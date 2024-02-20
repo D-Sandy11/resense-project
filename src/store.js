@@ -1,0 +1,18 @@
+import { configureStore } from "@reduxjs/toolkit";
+import { setupListeners } from "@reduxjs/toolkit/query";
+
+import collegeApi from "services/college";
+import { CollegeReducer } from 'features/College/slice.js';
+
+const store = configureStore({
+  reducer: {
+    colleges: CollegeReducer,
+    [collegeApi.reducerPath]: collegeApi.reducer,
+  },
+
+  middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(collegeApi.middleware),
+});
+
+setupListeners(store.dispatch);
+
+export default store;
