@@ -1,9 +1,9 @@
 import { Row, Col } from "antd";
 import { Outlet, Navigate } from "react-router-dom";
 
-import SideBar from "components/Sidebar";
+import SideBar from "features/app/components/sidebar";
 
-const AppLayout = () => {
+const Layout = () => {
   const isLoggedIn = true;
 
   if (!isLoggedIn) {
@@ -22,4 +22,4 @@ const AppLayout = () => {
   );
 };
 
-export default AppLayout;
+export default Layout;

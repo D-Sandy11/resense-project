@@ -2,7 +2,7 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import { Provider } from "react-redux";
 
-import App from "src/App.jsx";
+import App from "features/app/components/routes/";
 
 import store from "./store";
 

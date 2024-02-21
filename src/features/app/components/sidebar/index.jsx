@@ -3,8 +3,6 @@ import { Layout, Menu } from "antd";
 import { useNavigate } from "react-router-dom";
 import { DesktopOutlined, TeamOutlined } from "@ant-design/icons";
 
-import "./styles.scss";
-
 const SideBar = () => {
   let navigate = useNavigate();
   const items = [

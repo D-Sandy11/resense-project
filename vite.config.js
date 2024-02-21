@@ -8,11 +8,9 @@ export default defineConfig({
     alias: {
       src: "/src",
       features: "/src/features",
-      components: "/src/components",
       styles: "/src/styles",
       assets: "/src/assets",
       utils: "/src/utils",
-      services: "/src/services",
     },
   },
 });

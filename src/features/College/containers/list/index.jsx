@@ -5,23 +5,21 @@ import {
   useAddCollegeMutation,
   useUpdateCollegeMutation,
   useDeleteCollegeMutation,
-} from "services/college";
+} from "../../api";
 
-import CollegeList from "components/CollegeList";
+import CollegeList from "../../components/list";
 
-const CollegeListContainer = () => {
+const ListContainer = () => {
   const { data, isLoading, error } = useFetchCollegesQuery();
   const [addCollege] = useAddCollegeMutation();
   const [deleteCollege] = useDeleteCollegeMutation();
-  const [updateCollege, {  isError }] = useUpdateCollegeMutation();
-
   console.log(data, isLoading, error);
 
   if (isLoading) {
     return null;
   } else {
-    return <CollegeList data={data} onAddClick={addCollege} onEditClick={updateCollege} onDeleteClick={deleteCollege} />;
+    return <CollegeList data={data} onAddClick={addCollege} onEditClick={() => {}} onDeleteClick={deleteCollege} />;
   }
 };
 
-export default CollegeListContainer;
+export default ListContainer;

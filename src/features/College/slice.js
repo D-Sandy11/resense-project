@@ -13,16 +13,14 @@ const collegeSlice = createSlice({
     resetCollege: (state, action) => {
       state.college = {};
     },
-    
   },
   selectors: {
     selectColleges: (state) => state.college,
     selectCollege: (state) => state.college,
-
   },
 });
 
-export const { resetCollege, resetColleges  } = collegeSlice.actions;
+export const { resetCollege, resetColleges } = collegeSlice.actions;
 
 export const { selectCollege, selectColleges } = collegeSlice.selectors;
 

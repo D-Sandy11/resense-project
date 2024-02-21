@@ -1,8 +1,8 @@
 import { configureStore } from "@reduxjs/toolkit";
 import { setupListeners } from "@reduxjs/toolkit/query";
 
-import collegeApi from "services/college";
-import { CollegeReducer } from 'features/College/slice.js';
+import { CollegeReducer } from "features/college/slice";
+import collegeApi from "features/college/api";
 
 const store = configureStore({
   reducer: {
