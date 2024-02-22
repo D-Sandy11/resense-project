@@ -2,7 +2,7 @@
 
 ### 1. Clone repository
 
-`git clone git@github.com:Rsense-Technology-Solutions-Pvt-Ltd/blunode-rsense-react.git`
+`https://github.com/Rsense-Technology-Solutions-Pvt-Ltd/blunode-client-react.git`
 
 ### 2. Install libraries with npm
 
