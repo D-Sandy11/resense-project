@@ -1,0 +1,5 @@
+//prettierignore file
+
+build
+node_modules/
+dist/
