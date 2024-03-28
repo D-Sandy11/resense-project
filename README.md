@@ -2,17 +2,17 @@
 
 ### 1. Clone repository
 
-`git clone git@github.com:Rsense-Technology-Solutions-Pvt-Ltd/blunode-rsense-react.git`
+`git clone git@github.com:Rsense-Technology-Solutions-Pvt-Ltd/blunode-org-react.git`
 
 ### 2. Install libraries with npm
 
-Node version - v18.19.0
+Node version - v21.6.1
 
 `npm install`
 
 ### 3. Create .env file
 
-`cp .env.local.sample .env.local`
+`create .env.local at src level andcopy the content of .env.local.sample to .env.local `
 
 ### 4. Prettier formatting
 
@@ -27,6 +27,6 @@ create `.vscode/settings.json` file in root directory with the following setting
 
 ### 5. Start Server
 
-`npm run dev`
+`npm start`
 
 #### Happy coding!!!
