@@ -53,6 +53,10 @@ const LandingPageComponent: React.FC = () => {
 
   //TODO: API Call for access token
   const getAccessTokens = () => {
+    const otp = urlParams.get("otp");
+    const parentUuid = urlParams.get("parentUuid");
+    const userUuid = urlParams.get("userUuid");
+
     if (urlParams.has("userUuid")) {
       const { data }: any = authenticateUserWithInvitation({});
       if (data?.data?.all_accounts.length > 1) {
@@ -75,7 +79,7 @@ const LandingPageComponent: React.FC = () => {
         sessionStorage.setItem("CToken", data?.data?.logged_in_account?.token);
       }
     } else {
-      const { data }: any = authenticateUser({});
+      const { data }: any = authenticateUser({ parent_uid: parentUuid, otp: otp, uid: userUuid });
 
       if (data?.data?.all_accounts.length > 1) {
         dispatch(
