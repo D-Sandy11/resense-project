@@ -4,20 +4,38 @@ import { createApi } from "@reduxjs/toolkit/query/react";
 import axiosBaseQuery from "@/axiosconfig/baseQuery";
 
 import { POST } from "@/utils/constants/apiConstants";
-import { AUTH_SIGNIN, VALIDATE_INVITATION } from "@/utils/constants/urlConstant";
-
-interface IUser {
-  email: string;
-  otp: string;
-}
+import {
+  AUTHENTICATE_USER,
+  AUTHENTICATE_USER_WITH_INVITATION,
+  GENERATE_TOKEN,
+  VALIDATE_INVITATION,
+} from "@/utils/constants/urlConstant";
 
 const loginApi = createApi({
   reducerPath: "loginApi",
   baseQuery: axiosBaseQuery(),
   endpoints: (builder) => ({
-    loginUser: builder.mutation<void, Partial<IUser>>({
+    authenticateUser: builder.mutation<void, Partial<any>>({
       query: (data) => ({
-        url: AUTH_SIGNIN,
+        url: AUTHENTICATE_USER,
+        method: POST,
+        data,
+        showSuccesNotification: true,
+        showFailureNotification: true,
+      }),
+    }),
+    authenticateUserWithInvitation: builder.mutation<void, Partial<any>>({
+      query: (data) => ({
+        url: AUTHENTICATE_USER_WITH_INVITATION,
+        method: POST,
+        data,
+        showSuccesNotification: true,
+        showFailureNotification: true,
+      }),
+    }),
+    generateToken: builder.mutation<void, Partial<any>>({
+      query: (data) => ({
+        url: GENERATE_TOKEN,
         method: POST,
         data,
         showSuccesNotification: true,
@@ -36,6 +54,11 @@ const loginApi = createApi({
   }),
 });
 
-export const { useLoginUserMutation, useValidateInvitationMutation } = loginApi;
+export const {
+  useAuthenticateUserMutation,
+  useAuthenticateUserWithInvitationMutation,
+  useGenerateTokenMutation,
+  useValidateInvitationMutation,
+} = loginApi;
 
 export default loginApi;

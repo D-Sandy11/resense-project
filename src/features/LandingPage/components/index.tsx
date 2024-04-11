@@ -2,7 +2,11 @@
 import React, { useEffect } from "react";
 import { Button, Col, Row } from "antd";
 
-import { useLoginUserMutation, useValidateInvitationMutation } from "../api";
+import {
+  useAuthenticateUserMutation,
+  useAuthenticateUserWithInvitationMutation,
+  useValidateInvitationMutation,
+} from "../api";
 import { useAppDispatch } from "@/redux/reduxHooks";
 
 import { setLoginDetails } from "../slice";
@@ -14,7 +18,8 @@ const LandingPageComponent: React.FC = () => {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
 
-  const [loginuser] = useLoginUserMutation();
+  const [authenticateUser] = useAuthenticateUserMutation();
+  const [authenticateUserWithInvitation] = useAuthenticateUserWithInvitationMutation();
   const [validateInvitation] = useValidateInvitationMutation();
 
   const queryString = window.location.search;
@@ -27,17 +32,19 @@ const LandingPageComponent: React.FC = () => {
     if (urlParams.has("userUuid")) {
       const userUuid = urlParams.get("userUuid");
 
-      const result: any = validateInvitation({ user: { uid: userUuid } });
-      const { email, user_uid } = result.data;
+      const { data }: any = validateInvitation({ user: { uid: userUuid } });
+      const { email, uid } = data.attributes;
 
-      if (result.data?.success) {
+      if (data?.success) {
         window.location.replace(
-          `${LOGIN_WITH_USER_PLATFORM}appname=${ORG_APP_NAME}&action=invitation&userUuid=${user_uid}&email=${email}`,
+          `${LOGIN_WITH_USER_PLATFORM}appname=${ORG_APP_NAME}&action=invitation&userUuid=${uid}&email=${email}`,
         );
-      }
-
-      if (result.data?.error) {
-        //show message to the user that invitation is not valid
+      } else {
+        <Row justify="center">
+          <Col span={10}>
+            <h1>Invitation is not valid </h1>
+          </Col>
+        </Row>;
       }
     } else {
       window.location.replace(`${LOGIN_WITH_USER_PLATFORM}appname=${ORG_APP_NAME}&action=login`);
@@ -46,31 +53,54 @@ const LandingPageComponent: React.FC = () => {
 
   //TODO: API Call for access token
   const getAccessTokens = () => {
-    const { data }: any = loginuser({});
-
-    if (data?.user_accesses.length === 0) {
-      dispatch(
-        setLoginDetails({
-          userData: data,
-        }),
-      );
-      sessionStorage.setItem("PToken", data?.p_token);
-      sessionStorage.setItem("CToken", data?.c_token);
+    if (urlParams.has("userUuid")) {
+      const { data }: any = authenticateUserWithInvitation({});
+      if (data?.data?.all_accounts.length > 1) {
+        dispatch(
+          setLoginDetails({
+            userData: data?.data,
+          }),
+        );
+        sessionStorage.setItem("PToken", data?.data?.accesses?.token);
+        if (otp && parentUuid) {
+          navigate(ACCESS_LIST);
+        }
+      } else {
+        dispatch(
+          setLoginDetails({
+            userData: data?.data,
+          }),
+        );
+        sessionStorage.setItem("PToken", data?.data?.accesses?.token);
+        sessionStorage.setItem("CToken", data?.data?.logged_in_account?.token);
+      }
     } else {
-      dispatch(
-        setLoginDetails({
-          userData: data,
-        }),
-      );
-      if (otp && parentUuid) {
-        navigate(ACCESS_LIST);
+      const { data }: any = authenticateUser({});
+
+      if (data?.data?.all_accounts.length > 1) {
+        dispatch(
+          setLoginDetails({
+            userData: data?.data,
+          }),
+        );
+        sessionStorage.setItem("PToken", data?.data?.accesses?.token);
+        if (otp && parentUuid) {
+          navigate(ACCESS_LIST);
+        }
+      } else {
+        dispatch(
+          setLoginDetails({
+            userData: data?.data,
+          }),
+        );
+        sessionStorage.setItem("PToken", data?.data?.accesses?.token);
+        sessionStorage.setItem("CToken", data?.data?.logged_in_account?.token);
       }
     }
   };
 
   useEffect(() => {
     getAccessTokens();
-    console.log("yooo");
   }, [otp, parentUuid]);
 
   return (
