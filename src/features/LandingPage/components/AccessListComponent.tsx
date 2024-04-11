@@ -15,9 +15,9 @@ const AccessListComponent: React.FC = () => {
 
   const handleConnect = (item: any) => {
     const { data }: any = generateToken({ uid: item.uid });
-
     sessionStorage.setItem("CToken", data?.data?.logged_in_account?.token);
   };
+
   return (
     <List
       itemLayout="horizontal"
