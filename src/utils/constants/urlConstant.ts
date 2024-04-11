@@ -1,2 +1,2 @@
-export const AUTH_SIGNIN = "auth/login";
-export const VALIDATE_INVITATION = "auth/validate";
+export const AUTH_SIGNIN = "login";
+export const VALIDATE_INVITATION = "users/details";

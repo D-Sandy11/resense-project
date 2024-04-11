@@ -30,7 +30,7 @@ const routesConfig: Array<IRoutesConfig> = [
     key: "accesses",
     path: ACCESS_LIST,
     element: <AccessListComponent />,
-    isProtected: true,
+    isProtected: false,
   },
 ];
 
