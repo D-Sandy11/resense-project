@@ -1,30 +1,20 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
-interface ILoginDetails {
-  isAuthenticated: boolean;
-  token: string | number | null;
-}
 
 interface ILoginState {
-  loginDetails: ILoginDetails;
+  userData: any;
 }
 
 const initialState: ILoginState = {
-  loginDetails: {
-    isAuthenticated: false,
-    token: null,
-  },
+  userData: {},
 };
 
 const loginSlice = createSlice({
   name: "login",
   initialState,
   reducers: {
-    setLoginDetails: (state, action: PayloadAction<ILoginDetails>) => {
-      state.loginDetails = {
-        ...action.payload,
-        isAuthenticated: true,
-        token: action.payload.token,
-      };
+    setLoginDetails: (state, action: PayloadAction<any>) => {
+      state.userData = action.payload;
     },
   },
 });
