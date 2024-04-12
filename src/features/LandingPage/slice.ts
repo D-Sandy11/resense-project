@@ -3,6 +3,11 @@ import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 interface ILoginState {
   userData: any;
+  invitationDetails: {
+    isInvitationValid: false;
+    message: string;
+    email: string;
+  };
 }
 
 const initialState: ILoginState = {
@@ -22,6 +27,11 @@ const initialState: ILoginState = {
       ],
     },
   },
+  invitationDetails: {
+    isInvitationValid: false,
+    message: "",
+    email: "",
+  },
 };
 
 const loginSlice = createSlice({
@@ -31,9 +41,14 @@ const loginSlice = createSlice({
     setLoginDetails: (state, action: PayloadAction<any>) => {
       state.userData = action.payload;
     },
+    setInvitationDetails: (state, action: PayloadAction<any>) => {
+      state.invitationDetails.isInvitationValid = action.payload.isInvitationValid;
+      state.invitationDetails.message = action.payload.message;
+      state.invitationDetails.email = action.payload.email;
+    },
   },
 });
 
-export const { setLoginDetails } = loginSlice.actions;
+export const { setLoginDetails, setInvitationDetails } = loginSlice.actions;
 
 export const loginReducer = loginSlice.reducer;

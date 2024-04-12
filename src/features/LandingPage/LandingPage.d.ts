@@ -6,6 +6,7 @@ export interface IValidateInvitationResponse {
         email: string;
         uid: string;
       };
+      message: string;
     };
   } | void;
   error?: unknown;

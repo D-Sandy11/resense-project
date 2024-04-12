@@ -23,7 +23,10 @@ const getItem = (key: string): SessionValue | null => {
   }
 };
 
+const clear = (): void => sessionStorage.clear();
+
 export default {
   setItem,
   getItem,
+  clear,
 };

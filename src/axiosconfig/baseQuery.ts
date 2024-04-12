@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import axios, { AxiosError, AxiosRequestConfig, AxiosResponse } from "axios";
 import { BaseQueryFn } from "@reduxjs/toolkit/query";
 
@@ -22,21 +23,21 @@ const axiosBaseQuery =
       method?: AxiosRequestConfig["method"];
       data?: AxiosRequestConfig["data"];
       params?: AxiosRequestConfig["params"];
-      headers?: AxiosRequestConfig["headers"];
+      headers?: AxiosRequestConfig["headers"] | any;
       showSuccesNotification?: boolean;
       showFailureNotification?: boolean;
     },
     unknown,
     unknown
   > =>
-  async ({ url, method, data, showSuccesNotification = false, showFailureNotification = false }) => {
+  async ({ url, method, data, showSuccesNotification = false, showFailureNotification = false, headers }) => {
     try {
       //Axios configuration object
       const requestConfig: AxiosRequestConfig = {
         url,
         method,
         data,
-        // headers: "*", // Modify headers according to your API headers as default headers will get set automatically
+        headers,
       };
 
       //Axios request using config
