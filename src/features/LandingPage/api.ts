@@ -10,9 +10,9 @@ import {
   GENERATE_TOKEN,
   VALIDATE_INVITATION,
 } from "@/utils/constants/urlConstant";
-import session from "@/utils/helpers/session";
+// import session from "@/utils/helpers/session";
 
-const pToken = session.getItem("PToken");
+// const pToken = session.getItem("PToken");
 
 const loginApi = createApi({
   reducerPath: "loginApi",
@@ -41,7 +41,10 @@ const loginApi = createApi({
         url: GENERATE_TOKEN,
         method: POST,
         data,
-        headers: { token: pToken },
+        headers: {
+          Authorization:
+            "eyJhbGciOiJIUzI1NiJ9.eyJwYXJlbnRfdWlkIjoiMzYzMWVmMWItNGFjZS00YjczLThhZGEtZGUzYmRhNWRiNTcwIiwiZXhwIjoxNzEzMDkwMTA5fQ.ndiderzxZqs7jsL0HyR7VYOExecJYs1Yty247e8ZKmw",
+        },
         showSuccesNotification: true,
         showFailureNotification: true,
       }),

@@ -19,7 +19,7 @@ const AccessListComponent: React.FC = () => {
   const accessList = userData?.accesses?.all_accounts;
 
   const handleConnect = async (item: IItem) => {
-    const response: IGenerateToken = await generateToken({ uid: item.uid });
+    const response: IGenerateToken = await generateToken({ user: { uid: item.uid } });
     const userData = response?.data?.data;
 
     sessionStorage.setItem("CToken", userData?.logged_in_account?.token || "");
