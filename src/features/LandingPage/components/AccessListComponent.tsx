@@ -1,10 +1,15 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import React from "react";
 import { Avatar, List } from "antd";
-import { useGenerateTokenMutation } from "../api";
+
 import { RootState } from "@/redux/store";
 import { useAppSelector } from "@/redux/reduxHooks";
-// import { useLoginUserMutation } from "../api";
+import { useGenerateTokenMutation } from "../api";
+import { IGenerateToken } from "../LandingPage";
+
+interface IItem {
+  uid: string;
+  organisation_id: string;
+}
 
 const AccessListComponent: React.FC = () => {
   //TODO: API Call for access token
@@ -13,16 +18,18 @@ const AccessListComponent: React.FC = () => {
   const [generateToken] = useGenerateTokenMutation();
   const accessList = userData?.accesses?.all_accounts;
 
-  const handleConnect = (item: any) => {
-    const { data }: any = generateToken({ uid: item.uid });
-    sessionStorage.setItem("CToken", data?.data?.logged_in_account?.token);
+  const handleConnect = async (item: IItem) => {
+    const response: IGenerateToken = await generateToken({ uid: item.uid });
+    const userData = response?.data?.data;
+
+    sessionStorage.setItem("CToken", userData?.logged_in_account?.token || "");
   };
 
   return (
     <List
       itemLayout="horizontal"
       dataSource={accessList}
-      renderItem={(item: any, index) => (
+      renderItem={(item: IItem, index) => (
         <List.Item
           actions={[
             <a key="connect" onClick={() => handleConnect(item)}>

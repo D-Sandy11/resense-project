@@ -1,17 +1,21 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import React, { useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { Button, Col, Row } from "antd";
 
+import { useAppDispatch } from "@/redux/reduxHooks";
 import {
   useAuthenticateUserMutation,
   useAuthenticateUserWithInvitationMutation,
   useValidateInvitationMutation,
 } from "../api";
-import { useAppDispatch } from "@/redux/reduxHooks";
-
+import {
+  IAuthenticateUserResponse,
+  IAuthenticateUserWithInvitationResponse,
+  IValidateInvitationResponse,
+} from "../LandingPage";
 import { setLoginDetails } from "../slice";
+
 import { LOGIN_WITH_USER_PLATFORM, ORG_APP_NAME } from "@/utils/constants/apiConstants";
-import { useNavigate } from "react-router-dom";
 import { ACCESS_LIST } from "@/utils/constants/routeConstants";
 
 const LandingPageComponent: React.FC = () => {
@@ -31,16 +35,18 @@ const LandingPageComponent: React.FC = () => {
   const userUuid = urlParams.has("userUuid");
 
   //Hnadle on login click
-  const handleLoginWithBluNode = () => {
+  const handleLoginWithBluNode = async () => {
     //If userUuid is available in the url it means user has came to org platform using an invitation
     if (urlParams.has("userUuid")) {
       const userUuid = urlParams.get("userUuid");
 
       //In this case validate the invitation.
-      const { data }: any = validateInvitation({ user: { uid: userUuid } });
-      const { email, uid } = data.attributes;
+      const response: IValidateInvitationResponse = await validateInvitation({ user: { uid: userUuid } });
 
-      if (data?.success) {
+      const userData = response?.data?.data;
+
+      if (userData?.success) {
+        const { email, uid } = userData.attributes;
         //If Invitation is valid redirect user to USER-FE with app-name, action='invitation', userUuid and email
         window.location.replace(
           `${LOGIN_WITH_USER_PLATFORM}appname=${ORG_APP_NAME}&action=invitation&userUuid=${uid}&email=${email}`,
@@ -60,7 +66,7 @@ const LandingPageComponent: React.FC = () => {
   };
 
   //TODO: API Call for access token
-  const getAccessTokens = () => {
+  const getAccessTokens = async () => {
     //Fetch the values of following params
     const otp = urlParams.get("otp");
     const parentUuid = urlParams.get("parentUuid");
@@ -68,17 +74,23 @@ const LandingPageComponent: React.FC = () => {
 
     //If userUuid is available then integrate an API call by sending otp and parentuid else send userUuid along with them
     if (urlParams.has("userUuid")) {
-      const { data }: any = authenticateUserWithInvitation({ parent_uid: parentUuid, otp: otp });
+      const response: IAuthenticateUserWithInvitationResponse = await authenticateUserWithInvitation({
+        parent_uid: parentUuid,
+        otp: otp,
+      });
+
+      const userData = response?.data?.data;
+      const accesslist = userData?.all_accounts || [];
       // If user has more than one access
-      if (data?.data?.all_accounts.length > 1 && data?.data?.all_accounts.length !== 0) {
+      if (accesslist?.length > 1 && accesslist.length !== 0) {
         // Save the data in the reducer
         dispatch(
           setLoginDetails({
-            userData: data?.data,
+            userData: userData,
           }),
         );
         // Save the Parent token and redirect user to listing page
-        sessionStorage.setItem("PToken", data?.data?.accesses?.token);
+        sessionStorage.setItem("PToken", userData?.accesses?.token || "");
         if (otp && parentUuid) {
           navigate(ACCESS_LIST);
         }
@@ -87,24 +99,31 @@ const LandingPageComponent: React.FC = () => {
         // Save the data in the reducer
         dispatch(
           setLoginDetails({
-            userData: data?.data,
+            userData: userData,
           }),
         );
         // Save the Parent token and client token in the session storage
-        sessionStorage.setItem("PToken", data?.data?.accesses?.token);
-        sessionStorage.setItem("CToken", data?.data?.logged_in_account?.token);
+        sessionStorage.setItem("PToken", userData?.accesses?.token || "");
+        sessionStorage.setItem("CToken", userData?.logged_in_account?.token || "");
       }
     } else {
-      const { data }: any = authenticateUser({ parent_uid: parentUuid, otp: otp, uid: userUuid });
-      if (data?.data?.all_accounts.length > 1 && data?.data?.all_accounts.length !== 0) {
+      const response: IAuthenticateUserResponse = await authenticateUser({
+        parent_uid: parentUuid,
+        otp: otp,
+        uid: userUuid,
+      });
+
+      const userData = response?.data?.data;
+      const accesslist = userData?.all_accounts || [];
+      if (accesslist.length > 1 && accesslist.length !== 0) {
         // Save the data in the reducer
         dispatch(
           setLoginDetails({
-            userData: data?.data,
+            userData: userData,
           }),
         );
         // Save the Parent token and redirect user to listing page
-        sessionStorage.setItem("PToken", data?.data?.accesses?.token);
+        sessionStorage.setItem("PToken", userData?.accesses?.token || "");
         if (otp && parentUuid) {
           navigate(ACCESS_LIST);
         }
@@ -113,12 +132,12 @@ const LandingPageComponent: React.FC = () => {
         // Save the data in the reducer
         dispatch(
           setLoginDetails({
-            userData: data?.data,
+            userData: userData,
           }),
         );
         // Save the Parent token and client token in the session storage
-        sessionStorage.setItem("PToken", data?.data?.accesses?.token);
-        sessionStorage.setItem("CToken", data?.data?.logged_in_account?.token);
+        sessionStorage.setItem("PToken", userData?.accesses?.token || "");
+        sessionStorage.setItem("CToken", userData?.logged_in_account?.token || "");
       }
     }
   };
