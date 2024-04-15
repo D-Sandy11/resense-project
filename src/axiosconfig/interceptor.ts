@@ -9,7 +9,7 @@ import session from "@/utils/helpers/session";
 import { ERROR } from "@/utils/constants/appConstants";
 
 interface IError {
-  response: { data: { message: string }; status: number };
+  response: { data: { errors: [{ detail: string }] }; status: number };
 }
 
 axiosInstance.interceptors.request.use(
@@ -28,10 +28,10 @@ axiosInstance.interceptors.response.use(
   (response: AxiosResponse) => response,
   (error: IError) => {
     if (error?.response?.status === 401) {
-      store.dispatch(setNotification({ type: ERROR, message: error?.response?.data?.message }));
-      //handle unauthorized request here
+      session.clear();
+      store.dispatch(setNotification({ type: ERROR, message: error?.response?.data?.errors[0]?.detail }));
     } else {
-      store.dispatch(setNotification({ type: ERROR, message: error?.response?.data?.message }));
+      store.dispatch(setNotification({ type: ERROR, message: error?.response?.data?.errors[0]?.detail }));
     }
 
     return Promise.reject(error);

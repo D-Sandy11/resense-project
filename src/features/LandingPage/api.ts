@@ -25,7 +25,6 @@ const loginApi = createApi({
         method: POST,
         data,
         showSuccesNotification: true,
-        showFailureNotification: true,
       }),
     }),
     authenticateUserWithInvitation: builder.mutation<void, Partial<IAuthenticateUserWithInvitation>>({
@@ -34,7 +33,6 @@ const loginApi = createApi({
         method: POST,
         data,
         showSuccesNotification: true,
-        showFailureNotification: true,
       }),
     }),
     generateToken: builder.mutation<void, Partial<IGenerateToken>>({
@@ -47,7 +45,6 @@ const loginApi = createApi({
             "eyJhbGciOiJIUzI1NiJ9.eyJwYXJlbnRfdWlkIjoiMzYzMWVmMWItNGFjZS00YjczLThhZGEtZGUzYmRhNWRiNTcwIiwiZXhwIjoxNzEzMDkwMTA5fQ.ndiderzxZqs7jsL0HyR7VYOExecJYs1Yty247e8ZKmw",
         },
         showSuccesNotification: true,
-        showFailureNotification: true,
       }),
     }),
     validateInvitation: builder.mutation<void, Partial<IValidateInvitation>>({
@@ -55,7 +52,6 @@ const loginApi = createApi({
         url: VALIDATE_INVITATION,
         method: POST,
         data,
-        showFailureNotification: true,
         showSuccesNotification: true,
       }),
     }),

@@ -19,6 +19,8 @@ import { LOGIN_WITH_USER_PLATFORM, ORG_APP_NAME } from "@/utils/constants/apiCon
 import { ACCESS_LIST } from "@/utils/constants/routeConstants";
 import { RootState } from "@/redux/store";
 
+import "@/axiosconfig/interceptor";
+
 const LandingPageComponent: React.FC = () => {
   const dispatch = useAppDispatch();
   const navigate = useNavigate();
