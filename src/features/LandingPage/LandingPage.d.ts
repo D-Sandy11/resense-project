@@ -26,9 +26,30 @@ export interface IAuthenticateUserResponse {
   error?: unknown;
 }
 
-export interface IGenerateToken {
+export interface IGenerateTokenResponse {
   data?: {
     data: { success: boolean; logged_in_account: { token: "" } };
   } | void;
   error?: unknown;
+}
+
+//API types
+
+export interface IAuthenticateUser {
+  parent_uid: string | null;
+  otp: string | null;
+  uid: string | null;
+}
+
+export interface IAuthenticateUserWithInvitation {
+  parent_uid: string | null;
+  otp: string | null;
+}
+
+export interface IGenerateToken {
+  user: { uid: string | null };
+}
+
+export interface IValidateInvitation {
+  user: { uid: string | null };
 }

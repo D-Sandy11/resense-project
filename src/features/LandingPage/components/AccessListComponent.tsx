@@ -4,7 +4,7 @@ import { Avatar, List } from "antd";
 import { RootState } from "@/redux/store";
 import { useAppSelector } from "@/redux/reduxHooks";
 import { useGenerateTokenMutation } from "../api";
-import { IGenerateToken } from "../LandingPage";
+import { IGenerateTokenResponse } from "../LandingPage";
 
 interface IItem {
   uid: string;
@@ -12,16 +12,14 @@ interface IItem {
 }
 
 const AccessListComponent: React.FC = () => {
-  //TODO: API Call for access token
   const { userData } = useAppSelector((state: RootState) => state.login);
 
   const [generateToken] = useGenerateTokenMutation();
   const accessList = userData?.accesses?.all_accounts;
 
   const handleConnect = async (item: IItem) => {
-    const response: IGenerateToken = await generateToken({ user: { uid: item.uid } });
+    const response: IGenerateTokenResponse = await generateToken({ user: { uid: item.uid } });
     const userData = response?.data?.data;
-
     sessionStorage.setItem("CToken", userData?.logged_in_account?.token || "");
   };
 

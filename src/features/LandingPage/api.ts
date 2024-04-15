@@ -1,7 +1,8 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { createApi } from "@reduxjs/toolkit/query/react";
 
 import axiosBaseQuery from "@/axiosconfig/baseQuery";
+
+import { IAuthenticateUser, IAuthenticateUserWithInvitation, IGenerateToken, IValidateInvitation } from "./LandingPage";
 
 import { POST } from "@/utils/constants/apiConstants";
 import {
@@ -18,7 +19,7 @@ const loginApi = createApi({
   reducerPath: "loginApi",
   baseQuery: axiosBaseQuery(),
   endpoints: (builder) => ({
-    authenticateUser: builder.mutation<void, Partial<any>>({
+    authenticateUser: builder.mutation<void, Partial<IAuthenticateUser>>({
       query: (data) => ({
         url: AUTHENTICATE_USER,
         method: POST,
@@ -27,7 +28,7 @@ const loginApi = createApi({
         showFailureNotification: true,
       }),
     }),
-    authenticateUserWithInvitation: builder.mutation<void, Partial<any>>({
+    authenticateUserWithInvitation: builder.mutation<void, Partial<IAuthenticateUserWithInvitation>>({
       query: (data) => ({
         url: AUTHENTICATE_USER_WITH_INVITATION,
         method: POST,
@@ -36,7 +37,7 @@ const loginApi = createApi({
         showFailureNotification: true,
       }),
     }),
-    generateToken: builder.mutation<void, Partial<any>>({
+    generateToken: builder.mutation<void, Partial<IGenerateToken>>({
       query: (data) => ({
         url: GENERATE_TOKEN,
         method: POST,
@@ -49,7 +50,7 @@ const loginApi = createApi({
         showFailureNotification: true,
       }),
     }),
-    validateInvitation: builder.mutation<void, Partial<any>>({
+    validateInvitation: builder.mutation<void, Partial<IValidateInvitation>>({
       query: (data) => ({
         url: VALIDATE_INVITATION,
         method: POST,
