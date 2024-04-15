@@ -7,10 +7,10 @@ import { setNotification } from "@/shared/Notification/slice";
 import store from "@/redux/store";
 
 import { ERROR, SUCCESS } from "@/utils/constants/appConstants";
-import { API_URL } from "@/utils/constants/apiConstants";
+import { API_URL, API_VERSION } from "@/utils/constants/apiConstants";
 
 export const axiosInstance = axios.create({
-  baseURL: API_URL,
+  baseURL: `${API_URL}${API_VERSION}`,
   headers: {
     // Add any other headers or configurations you need
   },

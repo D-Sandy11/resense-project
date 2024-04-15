@@ -65,11 +65,11 @@ const LandingPageComponent: React.FC = () => {
       const userUuid = urlParams.get("userUuid");
       //If Invitation is valid redirect user to USER-FE with app-name, action='invitation', userUuid and email
       window.location.replace(
-        `${LOGIN_WITH_USER_PLATFORM}appname=${ORG_APP_NAME}&action=invitation&userUuid=${userUuid}&email=${invitationDetails?.email}`,
+        `${LOGIN_WITH_USER_PLATFORM}?appName=${ORG_APP_NAME}&action=invitation&userUuid=${userUuid}&email=${invitationDetails?.email}`,
       );
     } else {
       //If its a normal login then redirect user to USER-FE with app-name of ORG-FE and action='login'
-      window.location.replace(`${LOGIN_WITH_USER_PLATFORM}appname=${ORG_APP_NAME}&action=login`);
+      window.location.replace(`${LOGIN_WITH_USER_PLATFORM}?appName=${ORG_APP_NAME}&action=login`);
     }
   };
 
