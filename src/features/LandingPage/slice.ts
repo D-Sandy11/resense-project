@@ -6,7 +6,8 @@ interface IInvitationDetails {
   email: string;
 }
 interface ILoginState {
-  userData: unknown;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  userData: any;
   invitationDetails: IInvitationDetails;
 }
 
