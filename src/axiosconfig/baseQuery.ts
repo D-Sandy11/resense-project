@@ -1,18 +1,21 @@
 import axios, { AxiosError, AxiosRequestConfig, AxiosResponse } from "axios";
 import { BaseQueryFn } from "@reduxjs/toolkit/query";
 
-import { setNotification } from "@/shared/Notification/slice";
-
 import store from "@/redux/store";
 
+import { setNotification } from "@/shared/Notification/slice";
+
 import { ERROR, SUCCESS } from "@/utils/constants/appConstants";
-import { API_URL } from "@/utils/constants/apiConstants";
+import { API_URL, API_VERSION } from "@/utils/constants/apiConstants";
+
+const baseHeaders = {
+  "Content-Type": "application/json",
+  Accept: "application/json",
+};
 
 export const axiosInstance = axios.create({
-  baseURL: API_URL,
-  headers: {
-    // Add any other headers or configurations you need
-  },
+  baseURL: `${API_URL}${API_VERSION}`,
+  headers: baseHeaders,
 });
 
 const axiosBaseQuery =
@@ -29,14 +32,16 @@ const axiosBaseQuery =
     unknown,
     unknown
   > =>
-  async ({ url, method, data, showSuccesNotification = false, showFailureNotification = false }) => {
+  async ({ url, method, data, headers, showSuccesNotification = false, showFailureNotification = false }) => {
     try {
+      const customHeaders = { ...headers, ...baseHeaders };
+
       //Axios configuration object
       const requestConfig: AxiosRequestConfig = {
         url,
         method,
         data,
-        // headers: "*", // Modify headers according to your API headers as default headers will get set automatically
+        headers: customHeaders,
       };
 
       //Axios request using config

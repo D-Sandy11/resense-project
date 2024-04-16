@@ -2,30 +2,60 @@ import { createApi } from "@reduxjs/toolkit/query/react";
 
 import axiosBaseQuery from "@/axiosconfig/baseQuery";
 
-import { POST } from "@/utils/constants/apiConstants";
-import { AUTH_SIGNIN } from "@/utils/constants/urlConstant";
+import { IAuthenticateUser, IAuthenticateUserWithInvitation, IGenerateToken, IValidateInvitation } from "./LandingPage";
 
-interface IUser {
-  email: string;
-  otp: string;
-}
+import { POST } from "@/utils/constants/apiConstants";
+import {
+  AUTHENTICATE_USER,
+  AUTHENTICATE_USER_WITH_INVITATION,
+  GENERATE_TOKEN,
+  VALIDATE_INVITATION,
+} from "@/utils/constants/urlConstant";
 
 const loginApi = createApi({
   reducerPath: "loginApi",
   baseQuery: axiosBaseQuery(),
   endpoints: (builder) => ({
-    loginUser: builder.mutation<void, Partial<IUser>>({
+    authenticateUser: builder.mutation<void, Partial<IAuthenticateUser>>({
       query: (data) => ({
-        url: AUTH_SIGNIN,
+        url: AUTHENTICATE_USER,
         method: POST,
         data,
         showSuccesNotification: true,
-        showFailureNotification: true,
+      }),
+    }),
+    authenticateUserWithInvitation: builder.mutation<void, Partial<IAuthenticateUserWithInvitation>>({
+      query: (data) => ({
+        url: AUTHENTICATE_USER_WITH_INVITATION,
+        method: POST,
+        data,
+        showSuccesNotification: true,
+      }),
+    }),
+    generateToken: builder.mutation<void, Partial<IGenerateToken>>({
+      query: (data) => ({
+        url: GENERATE_TOKEN,
+        method: POST,
+        data,
+        showSuccesNotification: true,
+      }),
+    }),
+    validateInvitation: builder.mutation<void, Partial<IValidateInvitation>>({
+      query: (data) => ({
+        url: VALIDATE_INVITATION,
+        method: POST,
+        data,
+        showSuccesNotification: true,
       }),
     }),
   }),
 });
 
-export const { useLoginUserMutation } = loginApi;
+export const {
+  useAuthenticateUserMutation,
+  useAuthenticateUserWithInvitationMutation,
+  useGenerateTokenMutation,
+  useValidateInvitationMutation,
+} = loginApi;
 
 export default loginApi;

@@ -1,30 +1,55 @@
-export interface ILoginFormValues {
-  email: string;
-  password: string;
+export interface IValidateInvitationResponse {
+  data?: {
+    data: {
+      success: boolean;
+      attributes: {
+        email: string;
+        uid: string;
+      };
+      message: string;
+    };
+  } | void;
+  error?: unknown;
 }
 
-export interface IData {
-  expiry: string;
-  token: string;
-  username: string;
+export interface IAuthenticateUserWithInvitationResponse {
+  data?: {
+    data: { success: boolean; all_accounts: []; accesses: { token: string }; logged_in_account: { token: "" } };
+  } | void;
+  error?: unknown;
 }
 
-export interface ILoginRespone {
-  data: IData;
-  message: string;
-  success: boolean;
+export interface IAuthenticateUserResponse {
+  data?: {
+    data: { success: boolean; all_accounts: []; accesses: { token: string }; logged_in_account: { token: "" } };
+  } | void;
+  error?: unknown;
 }
 
-export interface IResponse {
-  data?: ILoginRespone | void;
-  error?:
-    | {
-        status: number | undefined;
-        data: Record<string, never>;
-      }
-    | SerializedError;
+export interface IGenerateTokenResponse {
+  data?: {
+    data: { success: boolean; logged_in_account: { token: "" } };
+  } | void;
+  error?: unknown;
 }
 
-export interface ILoginComponentProps {
-  handleLogin: (values: ILoginFormValues) => void;
+//API types
+
+export interface IAuthenticateUser {
+  parent_uid: string | null;
+  otp: string | null;
+  uid: string | null;
+}
+
+export interface IAuthenticateUserWithInvitation {
+  parent_uid: string | null;
+  otp: string | null;
+}
+
+export interface IGenerateToken {
+  user: { uid: string | null };
+}
+
+export interface IValidateInvitation {
+  user: { uid: string | null };
 }

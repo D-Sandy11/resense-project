@@ -1,3 +1,4 @@
 {
-  "loginButton": "Login with BluNode"
+  "loginButton": "Login with BluNode",
+  "errorFallbackMessage": "Something went wrong"
 }
