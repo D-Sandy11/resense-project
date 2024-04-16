@@ -1,6 +1,4 @@
-type SessionValue = string | number | boolean | object | null;
-
-const setItem = (key: string, value: SessionValue): void => {
+const setItem = (key: string, value: unknown) => {
   try {
     const serializableState = JSON.stringify(value);
     sessionStorage.setItem(key, serializableState);
@@ -9,11 +7,11 @@ const setItem = (key: string, value: SessionValue): void => {
   }
 };
 
-const getItem = (key: string): SessionValue | null => {
+const getItem = (key: string) => {
   try {
     const serializableState = sessionStorage.getItem(key);
     if (serializableState) {
-      return JSON.parse(serializableState) as SessionValue;
+      return JSON.parse(serializableState);
     } else {
       return null;
     }

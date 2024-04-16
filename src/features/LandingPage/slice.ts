@@ -1,13 +1,13 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
+interface IInvitationDetails {
+  isInvitationValid: boolean;
+  message: string;
+  email: string;
+}
 interface ILoginState {
-  userData: any;
-  invitationDetails: {
-    isInvitationValid: false;
-    message: string;
-    email: string;
-  };
+  userData: unknown;
+  invitationDetails: IInvitationDetails;
 }
 
 const initialState: ILoginState = {
@@ -38,10 +38,10 @@ const loginSlice = createSlice({
   name: "login",
   initialState,
   reducers: {
-    setLoginDetails: (state, action: PayloadAction<any>) => {
+    setLoginDetails: (state, action: PayloadAction<unknown>) => {
       state.userData = action.payload;
     },
-    setInvitationDetails: (state, action: PayloadAction<any>) => {
+    setInvitationDetails: (state, action: PayloadAction<IInvitationDetails>) => {
       state.invitationDetails.isInvitationValid = action.payload.isInvitationValid;
       state.invitationDetails.message = action.payload.message;
       state.invitationDetails.email = action.payload.email;

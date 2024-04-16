@@ -34,12 +34,14 @@ const axiosBaseQuery =
   > =>
   async ({ url, method, data, headers, showSuccesNotification = false, showFailureNotification = false }) => {
     try {
+      const customHeaders = { ...headers, ...baseHeaders };
+
       //Axios configuration object
       const requestConfig: AxiosRequestConfig = {
         url,
         method,
         data,
-        headers: { ...headers, ...baseHeaders },
+        headers: customHeaders,
       };
 
       //Axios request using config
