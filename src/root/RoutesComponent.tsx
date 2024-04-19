@@ -5,7 +5,9 @@ import PrivateRoute from "@/root/PrivateRoute";
 
 import routesConfig, { IRoutesConfig } from "./routesConfig";
 
-import { LANDING_PAGE } from "@/utils/constants/routeConstants";
+import { ROUTES } from "@/utils/constants/routeConstants";
+
+const { LANDING_PAGE } = ROUTES;
 
 const RoutesComponent: React.FC = () => {
   const getRoutes = () =>

@@ -2,9 +2,15 @@ import { ReactElement } from "react";
 
 import NotFound from "@/shared/NotFound";
 
-import { NOT_FOUND, LANDING_PAGE, ACCESS_LIST } from "@/utils/constants/routeConstants";
 import LandingPageContainer from "@/features/LandingPage/containers";
 import AccessListComponent from "@/features/LandingPage/components/AccessListComponent";
+import UniInstBasicDetailsComponent from "@/features/Settings/containers/uniInstituteDetailsContainer";
+import UniInstBluNodeDetailsComponent from "@/features/Settings/containers/uniInstituteDetailsContainer/bluNodeDetailsContainer";
+
+import { ROUTES, SETTINGS_ROUTES } from "@/utils/constants/routeConstants";
+
+const { NOT_FOUND, LANDING_PAGE, ACCESS_LIST, SETTINGS } = ROUTES;
+const { UNI_INSTITUTE_DETAILS, UNI_INST_BASIC_DETAILS, UNI_INST_BLUNODE_DETAILS } = SETTINGS_ROUTES;
 
 export interface IRoutesConfig {
   key: string;
@@ -30,6 +36,18 @@ const routesConfig: Array<IRoutesConfig> = [
     key: "accesses",
     path: ACCESS_LIST,
     element: <AccessListComponent />,
+    isProtected: false,
+  },
+  {
+    key: "uniInstituteBasicDetails",
+    path: SETTINGS + UNI_INSTITUTE_DETAILS + UNI_INST_BASIC_DETAILS,
+    element: <UniInstBasicDetailsComponent />,
+    isProtected: false,
+  },
+  {
+    key: "uniInstituteBluNodeDetails",
+    path: SETTINGS + UNI_INSTITUTE_DETAILS + UNI_INST_BLUNODE_DETAILS,
+    element: <UniInstBluNodeDetailsComponent />,
     isProtected: false,
   },
 ];
