@@ -16,7 +16,7 @@ const Notification: React.FC = () => {
 
   useEffect(() => {
     if (type === ERROR) {
-      notification.error({ message: message || translator("errorFallbackMessage") });
+      notification.error({ message: message || translator("error.errorFallbackMessage") });
     } else if (type === SUCCESS) {
       notification.success({ message });
     } else {

@@ -7,7 +7,7 @@ import routesConfig, { IRoutesConfig } from "./routesConfig";
 
 import { ROUTES } from "@/utils/constants/routeConstants";
 
-const { LANDING_PAGE } = ROUTES;
+const { DASHBOARD } = ROUTES;
 
 const RoutesComponent: React.FC = () => {
   const getRoutes = () =>
@@ -15,13 +15,10 @@ const RoutesComponent: React.FC = () => {
       route.isProtected ? (
         <React.Fragment key={route.key}>
           <Route path={route.path} key={route.key} element={<PrivateRoute route={route} />} />
-          <Route path="*" key="landingPage" element={<Navigate to={LANDING_PAGE} />} />
+          <Route path="*" key="dashboard" element={<Navigate to={DASHBOARD} />} />
         </React.Fragment>
       ) : (
-        <React.Fragment key={route.key}>
-          <Route key={route.key} path={route.path} element={route.element} />
-          <Route path="*" key="landingPage" element={<Navigate to={LANDING_PAGE} />} />
-        </React.Fragment>
+        <Route key={route.key} path={route.path} element={route.element} />
       ),
     );
   return (

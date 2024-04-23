@@ -1,22 +1,14 @@
-import axios, { AxiosError, AxiosRequestConfig, AxiosResponse } from "axios";
+import { AxiosError, AxiosRequestConfig, AxiosResponse } from "axios";
 import { BaseQueryFn } from "@reduxjs/toolkit/query";
 
 import store from "@/redux/store";
 
 import { setNotification } from "@/shared/Notification/slice";
+import axiosInstance, { baseHeaders } from "@/axiosconfig/axiosInstance";
+import "@/axiosconfig/interceptor";
 
 import { ERROR, SUCCESS } from "@/utils/constants/appConstants";
-import { API_URL, API_VERSION } from "@/utils/constants/apiConstants";
-
-const baseHeaders = {
-  "Content-Type": "application/json",
-  Accept: "application/json",
-};
-
-export const axiosInstance = axios.create({
-  baseURL: `${API_URL}${API_VERSION}`,
-  headers: baseHeaders,
-});
+import { GET } from "@/utils/constants/apiConstants";
 
 const axiosBaseQuery =
   (): BaseQueryFn<
@@ -37,12 +29,11 @@ const axiosBaseQuery =
       const customHeaders = { ...headers, ...baseHeaders };
 
       //Axios configuration object
-      const requestConfig: AxiosRequestConfig = {
-        url,
-        method,
-        data,
-        headers: customHeaders,
-      };
+
+      const requestConfig: AxiosRequestConfig =
+        method === GET
+          ? { url, method, params: data, headers: customHeaders }
+          : { url, method, data, headers: customHeaders };
 
       //Axios request using config
       const result: AxiosResponse = await axiosInstance(requestConfig);
@@ -56,7 +47,7 @@ const axiosBaseQuery =
     } catch (axiosError) {
       const error = axiosError as AxiosError;
 
-      //Show error notification if falg is true
+      //Show error notification if flag is true
       showFailureNotification && store.dispatch(setNotification({ type: ERROR, message: error?.message }));
 
       return {

@@ -21,10 +21,15 @@ const getItem = (key: string) => {
   }
 };
 
+const removeItem = (key: string) => {
+  sessionStorage.removeItem(key);
+};
+
 const clear = (): void => sessionStorage.clear();
 
 export default {
   setItem,
   getItem,
+  removeItem,
   clear,
 };

@@ -4,12 +4,13 @@ import axiosBaseQuery from "@/axiosconfig/baseQuery";
 
 import { IAuthenticateUser, IAuthenticateUserWithInvitation, IGenerateToken, IValidateInvitation } from "./LandingPage";
 
-import { POST } from "@/utils/constants/apiConstants";
+import { GET, POST } from "@/utils/constants/apiConstants";
 import {
   AUTHENTICATE_USER,
   AUTHENTICATE_USER_WITH_INVITATION,
   GENERATE_TOKEN,
   VALIDATE_INVITATION,
+  ACCESS_LIST,
 } from "@/utils/constants/urlConstant";
 
 const loginApi = createApi({
@@ -32,6 +33,12 @@ const loginApi = createApi({
         showSuccesNotification: true,
       }),
     }),
+    getAccessList: builder.query<void, Partial<unknown>>({
+      query: () => ({
+        url: ACCESS_LIST,
+        method: GET,
+      }),
+    }),
     generateToken: builder.mutation<void, Partial<IGenerateToken>>({
       query: (data) => ({
         url: GENERATE_TOKEN,
@@ -40,12 +47,11 @@ const loginApi = createApi({
         showSuccesNotification: true,
       }),
     }),
-    validateInvitation: builder.mutation<void, Partial<IValidateInvitation>>({
+    validateInvitation: builder.query<void, Partial<IValidateInvitation>>({
       query: (data) => ({
         url: VALIDATE_INVITATION,
-        method: POST,
+        method: GET,
         data,
-        showSuccesNotification: true,
       }),
     }),
   }),
@@ -55,7 +61,8 @@ export const {
   useAuthenticateUserMutation,
   useAuthenticateUserWithInvitationMutation,
   useGenerateTokenMutation,
-  useValidateInvitationMutation,
+  useValidateInvitationQuery,
+  useGetAccessListQuery,
 } = loginApi;
 
 export default loginApi;

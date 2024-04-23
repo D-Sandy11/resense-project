@@ -1,7 +1,24 @@
 {
-  "loginButton": "Login with BluNode",
-  "errorFallbackMessage": "Something went wrong",
-
+  "login": {
+    "loginButton": "Login with BluNode",
+    "listOfAccesses": "List of accesses",
+    "invalidInvitation": "Sorry, your invitation link is invalid.",
+    "invalidInvitationSubtext": "Please contact with the administrator.",
+    "connect": "Connect"
+  },
+  "logout": {
+    "logoutText": "Logout",
+    "switchButtonText": "Switch Login"
+  },
+  "landingPage": {
+    "welcomeText": "Welcome to organisation platform",
+    "welcomeSubtext": "This page is currently being developed. Thank you for your patience."
+  },
+  "dashboard": {
+    "welcomeText": "Welcome to the organisation dashboard",
+    "welcomeSubtext": "This page is currently being developed. Thank you for your patience."
+  },
+  "error": { "errorFallbackMessage": "Something went wrong" },
   "settings": {
     "uniInstDetails": {
       "toolTip": "If you wish to add/edit/delete any entity, raise a ticket to your support coordinator.",
