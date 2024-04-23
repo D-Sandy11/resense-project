@@ -2,22 +2,16 @@ import React from "react";
 import { AntdFlex, Typography, AntdDivider, AntdButton, AntdImage } from "@/core/AntdWrappers";
 import { EditOutlined } from "@/core/AntdIconsWrappers";
 
-import TabPanel from "@/features/Settings/components/uniInstituteDetails/TabPanel";
-
 import translator from "@/i18n/translator";
 
 import orgIcon from "@/assets/images/logo.png";
 
 const { Text, Title } = Typography;
 
-const BasicDetails: React.FC = () => {
+const BasicDetailsComponent: React.FC = () => {
   return (
     <AntdFlex vertical>
       <AntdFlex justify="space-between">
-        <AntdFlex>
-          <TabPanel />
-        </AntdFlex>
-
         <AntdFlex>
           <AntdButton type="default" icon={<EditOutlined />}>
             {translator("settings.uniInstDetails.edit")}
@@ -130,4 +124,4 @@ const BasicDetails: React.FC = () => {
   );
 };
 
-export default BasicDetails;
+export default BasicDetailsComponent;

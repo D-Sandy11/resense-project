@@ -1,7 +1,5 @@
-import AcademicYearsComponent from "@/features/Settings/components/academicYear";
-
-const AcademicYear = () => {
-  return <AcademicYearsComponent />;
+const Settings = () => {
+  return <></>;
 };
 
-export default AcademicYear;
+export default Settings;

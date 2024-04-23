@@ -4,11 +4,12 @@ import NotFound from "@/shared/NotFound";
 
 import LandingPageContainer from "@/features/LandingPage/containers";
 import AccessListComponent from "@/features/LandingPage/components/AccessListComponent";
-import UniInstBasicDetailsComponent from "@/features/Settings/containers/uniInstituteDetailsContainer";
-import UniInstBluNodeDetailsComponent from "@/features/Settings/containers/uniInstituteDetailsContainer/bluNodeDetailsContainer";
 import AcademicYears from "@/features/Settings/containers";
 
 import { ROUTES, SETTINGS_ROUTES } from "@/utils/constants/routeConstants";
+import BasicDetailContainer from "@/features/Settings/containers/UniOrInstiDetails/BasicDetailContainer";
+import BluNodeDetailContainer from "@/features/Settings/containers/UniOrInstiDetails/BluNodeDetailContainer";
+import UniOrInstiDetails from "@/features/Settings/containers/UniOrInstiDetails";
 
 const { NOT_FOUND, LANDING_PAGE, ACCESS_LIST, SETTINGS } = ROUTES;
 const { UNI_INSTITUTE_DETAILS, UNI_INST_BASIC_DETAILS, UNI_INST_BLUNODE_DETAILS, ACADEMIC_YEARS_DETAILS } =
@@ -41,15 +42,21 @@ const routesConfig: Array<IRoutesConfig> = [
     isProtected: false,
   },
   {
+    key: "uniInstituteBluNodeDetails",
+    path: SETTINGS + UNI_INSTITUTE_DETAILS,
+    element: <UniOrInstiDetails />,
+    isProtected: false,
+  },
+  {
     key: "uniInstituteBasicDetails",
     path: SETTINGS + UNI_INSTITUTE_DETAILS + UNI_INST_BASIC_DETAILS,
-    element: <UniInstBasicDetailsComponent />,
+    element: <BasicDetailContainer />,
     isProtected: false,
   },
   {
     key: "uniInstituteBluNodeDetails",
     path: SETTINGS + UNI_INSTITUTE_DETAILS + UNI_INST_BLUNODE_DETAILS,
-    element: <UniInstBluNodeDetailsComponent />,
+    element: <BluNodeDetailContainer />,
     isProtected: false,
   },
   {
