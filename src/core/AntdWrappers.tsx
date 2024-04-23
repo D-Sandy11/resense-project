@@ -1,8 +1,8 @@
 import React from "react";
 import {
-  // Layout as Ant,dLayout,
-  Flex,
-  Menu,
+  // Layout as AntdLayout,
+  Row as AntdRow,
+  Col as AntdCol,
   // Tabs as AntdTabs,
   Switch as AntdSwitch,
   Select,
@@ -23,9 +23,14 @@ import {
   Tooltip,
   Divider,
   Table,
+  Menu,
   Image as AntdImage,
+  Flex as AntdFlex,
 } from "antd";
 import {
+  // LayoutProps,
+  RowProps,
+  ColProps,
   // TabsProps,
   SwitchProps,
   // SelectProps,
@@ -33,10 +38,13 @@ import {
   DatePickerProps,
   ButtonProps,
   ImageProps,
+  FlexProps,
 } from "antd/es";
 
 // Exporting Ant Design components as a wrapper
 // const Layout: React.FC<LayoutProps> = (props) => <AntdLayout {...props} />;
+const Row: React.FC<RowProps> = (props) => <AntdRow {...props} />;
+const Col: React.FC<ColProps> = (props) => <AntdCol {...props} />;
 // const Tabs: React.FC<TabsProps> = (props) => <AntdTabs {...props} />;
 const Switch: React.FC<SwitchProps> = (props) => <AntdSwitch {...props} />;
 // const Select: React.FC<SelectProps> = (props) => <AntdSelect {...props} />;
@@ -45,8 +53,11 @@ const Checkbox: React.FC<CheckboxProps> = (props) => <AntdCheckbox {...props} />
 const DatePicker: React.FC<DatePickerProps> = (props) => <AntdDatePicker {...props} />;
 const Button: React.FC<ButtonProps> = (props) => <AntdButton {...props} />;
 const Image: React.FC<ImageProps> = (props) => <AntdImage {...props} />;
+const Flex: React.FC<FlexProps> = (props) => <AntdFlex {...props} />;
 
 // export { Layout as AntdLayout };
+export { Row as AntdRow };
+export { Col as AntdCol };
 // export { Tabs as AntdTabs };
 export { Switch as AntdSwitch };
 // export { Select as AntdSelect };

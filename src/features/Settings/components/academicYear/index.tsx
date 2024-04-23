@@ -9,11 +9,11 @@ import {
   AntdButton,
   AntdTypography,
   AntdLayout,
-} from "@/core/Antdwrappers";
+} from "@/core/AntdWrappers";
 
 import translator from "@/i18n/translator";
 
-import { academicDetails, academicYears, columns } from "@/features/Settings/components/academicYear/util";
+import { academicDetails, academicYears, columns } from "@/features/Settings/utils";
 
 const AcademicYearsComponent: React.FC = () => {
   const value = "horizontal";

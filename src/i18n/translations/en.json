@@ -1,7 +1,37 @@
 {
   "loginButton": "Login with BluNode",
   "errorFallbackMessage": "Something went wrong",
+
   "settings": {
+    "uniInstDetails": {
+      "toolTip": "If you wish to add/edit/delete any entity, raise a ticket to your support coordinator.",
+      "address": "Address",
+      "city": "City",
+      "pincode": "Pincode",
+      "country": "Country",
+      "state": "State",
+      "contact": "Contact",
+      "emailId": "Email id",
+      "contactNumber": "Contact number",
+      "establishment": "Establishment",
+      "establishmentAndComm": "Establishment/Commencement Year",
+      "orgLogo": "Organization Logo",
+      "basicDetails": "Basic Details",
+      "bluNodeDetails": "BluNode Details",
+      "edit": "Edit",
+      "orgAndYear": "Organization and Year",
+      "orgId": "Organization ID",
+      "startingYear": "Starting Academic Year",
+      "eduLevel": "Education Levels",
+      "eduLevelOffer1": "Education Level Offered 1",
+      "eduLevelOffer2": "Education Level Offered 2",
+      "activeFrom": "Active From",
+      "affiliationType": "Affiliation Type",
+      "appAffiliationType1": "Applicable Affiliation Type-I",
+      "appAffiliationType2": "Applicable Affiliation Type-II",
+      "appAffiliationType3": "Applicable Affiliation Type-III",
+      "subFaculty": "Sub-Faculty of Study"
+    },
     "academicYear": {
       "title": "Academic Years",
       "academicYearButton": "Add Academic Year",
