@@ -1,34 +1,30 @@
 import React from "react";
 import { AntdFlex, Typography, AntdDivider, AntdButton, AntdImage } from "@/core/AntdWrappers";
-import { EditOutlined } from "@/core/AntdIconsWrapper";
+import { EditOutlined } from "@/core/AntdIconsWrappers";
 
 import TabPanel from "@/features/Settings/components/uniInstituteDetails/TabPanel";
 
 import translator from "@/i18n/translator";
 
 import orgIcon from "@/assets/images/logo.png";
-import { Layout } from "antd";
 
 const { Text, Title } = Typography;
 
 const BasicDetails: React.FC = () => {
-  const value = "horizontal";
-
   return (
-    <Layout.Content>
+    <AntdFlex vertical>
       <AntdFlex justify="space-between">
-        <AntdFlex vertical={value === "horizontal"} align="left">
+        <AntdFlex>
           <TabPanel />
         </AntdFlex>
 
-        <AntdFlex vertical={value === "horizontal"} align="right">
+        <AntdFlex>
           <AntdButton type="default" icon={<EditOutlined />}>
             {translator("settings.uniInstDetails.edit")}
           </AntdButton>
         </AntdFlex>
       </AntdFlex>
-
-      <AntdFlex vertical>
+      <AntdFlex vertical justify="flex-start">
         <AntdDivider />
 
         <AntdFlex vertical gap="large">
@@ -130,7 +126,7 @@ const BasicDetails: React.FC = () => {
           </AntdFlex>
         </AntdFlex>
       </AntdFlex>
-    </Layout.Content>
+    </AntdFlex>
   );
 };
 

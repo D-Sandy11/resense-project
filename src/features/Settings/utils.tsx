@@ -1,6 +1,25 @@
 import { EditOutlined } from "@/core/AntdIconsWrappers";
 
-import { IAcademicDetails, IAcademicYear } from "@/features/Settings/components/academicYear/academicYear";
+import { IAcademicDetails, IAcademicYear, IsubFacultyData } from "@/features/Settings/settings";
+
+export const subFacultyData: IsubFacultyData[] = [
+  { srNo: "1", subFacultyOfStudy: "Engieering and Technology" },
+  { srNo: "2", subFacultyOfStudy: "Engieering and Technology" },
+  { srNo: "3", subFacultyOfStudy: "Engieering and Technology" },
+];
+
+export const subFacultyColumns = [
+  {
+    title: "Sr no",
+    dataIndex: "srNo",
+    key: "srNo",
+  },
+  {
+    title: "Sub-Faculty of Study",
+    dataIndex: "subFacultyOfStudy",
+    key: "subFacultyOfStudy",
+  },
+];
 
 export const academicDetails: IAcademicDetails[] = [
   {

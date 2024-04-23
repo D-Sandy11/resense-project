@@ -1,40 +1,18 @@
 import React from "react";
 import { AntdDivider, AntdButton, Typography, AntdTable, AntdTooltip, AntdFlex } from "@/core/AntdWrappers";
-import { EditOutlined, InfoCircleOutlined } from "@/core/AntdIconsWrapper";
+import { EditOutlined, InfoCircleOutlined } from "@/core/AntdIconsWrappers";
 
 import TabPanel from "@/features/Settings/components/uniInstituteDetails/TabPanel";
+import { subFacultyData, subFacultyColumns } from "@/features/Settings/utils";
 
 import translator from "@/i18n/translator";
 
-import { Layout } from "antd";
-
 const { Text, Title } = Typography;
 
-const subFacultyData = [
-  { srNo: "1", subFacultyOfStudy: "Engieering and Technology" },
-  { srNo: "2", subFacultyOfStudy: "Engieering and Technology" },
-  { srNo: "3", subFacultyOfStudy: "Engieering and Technology" },
-];
-
-const columns = [
-  {
-    title: "Sr no",
-    dataIndex: "srNo",
-    key: "srNo",
-  },
-  {
-    title: "Sub-Faculty of Study",
-    dataIndex: "subFacultyOfStudy",
-    key: "subFacultyOfStudy",
-  },
-];
-
 const BluNodeDetails: React.FC = () => {
-  const value = "horizontal";
-
   return (
-    <Layout.Content>
-      <AntdFlex vertical={value === "horizontal"} align="left">
+    <AntdFlex vertical>
+      <AntdFlex justify="space-between">
         <TabPanel />
       </AntdFlex>
 
@@ -146,11 +124,11 @@ const BluNodeDetails: React.FC = () => {
             </AntdTooltip>
           </AntdFlex>
           <AntdFlex>
-            <AntdTable dataSource={subFacultyData} columns={columns} pagination={false} />
+            <AntdTable dataSource={subFacultyData} columns={subFacultyColumns} pagination={false} />
           </AntdFlex>
         </AntdFlex>
       </AntdFlex>
-    </Layout.Content>
+    </AntdFlex>
   );
 };
 

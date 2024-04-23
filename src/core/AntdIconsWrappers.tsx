@@ -1,3 +1,3 @@
-import { EditOutlined } from "@ant-design/icons";
+import { EditOutlined, InfoCircleOutlined } from "@ant-design/icons";
 
-export { EditOutlined };
+export { EditOutlined, InfoCircleOutlined };

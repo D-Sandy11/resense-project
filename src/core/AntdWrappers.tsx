@@ -23,6 +23,7 @@ import {
   Tooltip,
   Divider,
   Table,
+  Menu,
   Image as AntdImage,
   Flex as AntdFlex,
 } from "antd";
@@ -64,7 +65,7 @@ export { Switch as AntdSwitch };
 export { Checkbox as AntdCheckbox };
 export { DatePicker as AntdDatePicker };
 export { Form as AntdForm };
-export { Input };
+export { Input as AntdInput };
 export { Button as AntdButton };
 export { Typography as AntdTypography };
 export { Tooltip as AntdTooltip };
@@ -85,3 +86,4 @@ export type { ButtonProps as AntdButtonProps };
 export { Space };
 export { Image as AntdImage };
 export { Flex as AntdFlex };
+export { Menu as AntdMenu };
