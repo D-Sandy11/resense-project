@@ -2,10 +2,15 @@ import { ReactElement } from "react";
 
 import NotFound from "@/shared/NotFound";
 
-import { NOT_FOUND, LANDING_PAGE, ACCESS_LIST } from "@/utils/constants/routeConstants";
 import LandingPageContainer from "@/features/LandingPage/containers";
 import AccessListComponent from "@/features/LandingPage/components/AccessListComponent";
 
+import { ROUTES, SETTINGS_ROUTES } from "@/utils/constants/routeConstants";
+import AcademicYears from "@/features/Settings/containers";
+
+const { NOT_FOUND, LANDING_PAGE, ACCESS_LIST, SETTINGS } = ROUTES;
+
+const { ACADEMIC_YEARS_DETAILS } = SETTINGS_ROUTES;
 export interface IRoutesConfig {
   key: string;
   path: string;
@@ -30,6 +35,12 @@ const routesConfig: Array<IRoutesConfig> = [
     key: "accesses",
     path: ACCESS_LIST,
     element: <AccessListComponent />,
+    isProtected: false,
+  },
+  {
+    key: "academicYear",
+    path: SETTINGS + ACADEMIC_YEARS_DETAILS,
+    element: <AcademicYears />,
     isProtected: false,
   },
 ];
