@@ -6,11 +6,13 @@ import LandingPageContainer from "@/features/LandingPage/containers";
 import AccessListComponent from "@/features/LandingPage/components/AccessListComponent";
 import UniInstBasicDetailsComponent from "@/features/Settings/containers/uniInstituteDetailsContainer";
 import UniInstBluNodeDetailsComponent from "@/features/Settings/containers/uniInstituteDetailsContainer/bluNodeDetailsContainer";
+import AcademicYears from "@/features/Settings/containers";
 
 import { ROUTES, SETTINGS_ROUTES } from "@/utils/constants/routeConstants";
 
 const { NOT_FOUND, LANDING_PAGE, ACCESS_LIST, SETTINGS } = ROUTES;
-const { UNI_INSTITUTE_DETAILS, UNI_INST_BASIC_DETAILS, UNI_INST_BLUNODE_DETAILS } = SETTINGS_ROUTES;
+const { UNI_INSTITUTE_DETAILS, UNI_INST_BASIC_DETAILS, UNI_INST_BLUNODE_DETAILS, ACADEMIC_YEARS_DETAILS } =
+  SETTINGS_ROUTES;
 
 export interface IRoutesConfig {
   key: string;
@@ -48,6 +50,12 @@ const routesConfig: Array<IRoutesConfig> = [
     key: "uniInstituteBluNodeDetails",
     path: SETTINGS + UNI_INSTITUTE_DETAILS + UNI_INST_BLUNODE_DETAILS,
     element: <UniInstBluNodeDetailsComponent />,
+    isProtected: false,
+  },
+  {
+    key: "academicYear",
+    path: SETTINGS + ACADEMIC_YEARS_DETAILS,
+    element: <AcademicYears />,
     isProtected: false,
   },
 ];

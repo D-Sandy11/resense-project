@@ -31,6 +31,11 @@
       "appAffiliationType2": "Applicable Affiliation Type-II",
       "appAffiliationType3": "Applicable Affiliation Type-III",
       "subFaculty": "Sub-Faculty of Study"
+    },
+    "academicYear": {
+      "title": "Academic Years",
+      "academicYearButton": "Add Academic Year",
+      "yearTitle": "2023-24"
     }
   }
 }
