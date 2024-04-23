@@ -1,5 +1,5 @@
 import React from "react";
-import { AntdRow, AntdCol, Typography, AntdDivider, AntdButton, AntdImage } from "@/core/AntdWrappers";
+import { AntdFlex, Typography, AntdDivider, AntdButton, AntdImage } from "@/core/AntdWrappers";
 import { EditOutlined } from "@/core/AntdIconsWrapper";
 
 import TabPanel from "@/features/Settings/components/uniInstituteDetails/TabPanel";
@@ -7,32 +7,38 @@ import TabPanel from "@/features/Settings/components/uniInstituteDetails/TabPane
 import translator from "@/i18n/translator";
 
 import orgIcon from "@/assets/images/logo.png";
+import { Layout } from "antd";
 
 const { Text, Title } = Typography;
 
 const BasicDetails: React.FC = () => {
-  return (
-    <AntdRow justify="space-between" align={"middle"}>
-      <AntdCol span={12}>
-        <TabPanel />
-      </AntdCol>
+  const value = "horizontal";
 
-      <AntdCol>
-        <AntdButton type="default" icon={<EditOutlined />}>
-          {translator("settings.uniInstDetails.edit")}
-        </AntdButton>
-      </AntdCol>
-      <AntdCol span={24}>
+  return (
+    <Layout.Content>
+      <AntdFlex justify="space-between">
+        <AntdFlex vertical={value === "horizontal"} align="left">
+          <TabPanel />
+        </AntdFlex>
+
+        <AntdFlex vertical={value === "horizontal"} align="right">
+          <AntdButton type="default" icon={<EditOutlined />}>
+            {translator("settings.uniInstDetails.edit")}
+          </AntdButton>
+        </AntdFlex>
+      </AntdFlex>
+
+      <AntdFlex vertical>
         <AntdDivider />
 
-        <AntdCol>
-          <AntdCol>
+        <AntdFlex vertical gap="large">
+          <AntdFlex>
             <Title level={5}>{translator("settings.uniInstDetails.address")}</Title>
-          </AntdCol>
+          </AntdFlex>
 
-          <AntdRow gutter={16}>
+          <AntdFlex justify="space-between" wrap="wrap">
             {/* Address column */}
-            <AntdCol span={8}>
+            <AntdFlex vertical>
               <Text type="secondary">{translator("settings.uniInstDetails.address")}</Text>
               <div>
                 <Text>Address Line 1</Text>
@@ -40,97 +46,91 @@ const BasicDetails: React.FC = () => {
               <div>
                 <Text>Address Line 2</Text>
               </div>
-            </AntdCol>
+            </AntdFlex>
 
             {/* City column */}
-            <AntdCol span={8}>
+            <AntdFlex vertical>
               <Text type="secondary">{translator("settings.uniInstDetails.city")}</Text>
               <div>
                 <Text>GopalPur</Text>
               </div>
-            </AntdCol>
+            </AntdFlex>
 
             {/* Pin  column */}
-            <AntdCol span={8}>
+            <AntdFlex vertical>
               <Text type="secondary">{translator("settings.uniInstDetails.pincode")}</Text>
               <div>
                 <Text>411033</Text>
               </div>
-            </AntdCol>
-          </AntdRow>
+            </AntdFlex>
 
-          <AntdRow gutter={16}>
             {/* City column */}
-            <AntdCol span={8}>
+
+            <AntdFlex vertical>
               <Text type="secondary">{translator("settings.uniInstDetails.country")}</Text>
               <div>
                 <Text>India</Text>
               </div>
-            </AntdCol>
-            <AntdCol span={8}>
+            </AntdFlex>
+            <AntdFlex vertical>
               <Text type="secondary">{translator("settings.uniInstDetails.state")}</Text>
               <div>
                 <Text>Maharashtra</Text>
               </div>
-            </AntdCol>
-          </AntdRow>
-        </AntdCol>
+            </AntdFlex>
+          </AntdFlex>
+        </AntdFlex>
 
         <AntdDivider />
 
-        <AntdCol>
-          <AntdCol>
+        <AntdFlex vertical>
+          <AntdFlex>
             <Title level={5}>{translator("settings.uniInstDetails.contact")}</Title>
-          </AntdCol>
+          </AntdFlex>
 
-          <AntdRow gutter={16}>
-            <AntdCol span={8}>
+          <AntdFlex gap="large">
+            <AntdFlex vertical>
               <Text type="secondary">{translator("settings.uniInstDetails.emailId")}</Text>
               <div>
                 <Text>coe@sveri.ac.in</Text>
               </div>
-            </AntdCol>
+            </AntdFlex>
 
-            <AntdCol span={8}>
+            <AntdFlex vertical>
               <Text type="secondary">{translator("settings.uniInstDetails.contactNumber")}</Text>
               <div>
                 <Text>9545553888</Text>
               </div>
-            </AntdCol>
-          </AntdRow>
-        </AntdCol>
+            </AntdFlex>
+          </AntdFlex>
+        </AntdFlex>
 
         <AntdDivider />
 
-        <AntdCol>
-          <AntdCol>
+        <AntdFlex vertical>
+          <AntdFlex>
             <Title level={5}>{translator("settings.uniInstDetails.establishment")}</Title>
-          </AntdCol>
-          <AntdRow gutter={16}>
-            <AntdCol span={8}>
-              <Text type="secondary">{translator("settings.uniInstDetails.establishmentAndComm")}</Text>
-              <div>
-                <Text>2019-2020</Text>
-              </div>
-            </AntdCol>
-          </AntdRow>
-        </AntdCol>
+          </AntdFlex>
+          <AntdFlex vertical>
+            <Text type="secondary">{translator("settings.uniInstDetails.establishmentAndComm")}</Text>
+            <div>
+              <Text>2019-2020</Text>
+            </div>
+          </AntdFlex>
+        </AntdFlex>
 
         <AntdDivider />
 
-        <AntdCol>
-          <AntdCol>
+        <AntdFlex vertical>
+          <AntdFlex>
             <Title level={5}>{translator("settings.uniInstDetails.orgLogo")}</Title>
-          </AntdCol>
-          <AntdCol>
-            <AntdImage
-              width={100} // Set the width of the image
-              src={orgIcon} // Update the path to your logo file
-            />
-          </AntdCol>
-        </AntdCol>
-      </AntdCol>
-    </AntdRow>
+          </AntdFlex>
+          <AntdFlex>
+            <AntdImage width={100} src={orgIcon} />
+          </AntdFlex>
+        </AntdFlex>
+      </AntdFlex>
+    </Layout.Content>
   );
 };
 

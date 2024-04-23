@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { AntdCol, AntdRow, AntdTabs } from "@/core/AntdWrappers";
+import { AntdTabs, AntdFlex } from "@/core/AntdWrappers";
 
 import translator from "@/i18n/translator";
 
@@ -28,18 +28,16 @@ const TabPanel: React.FC = () => {
   };
 
   return (
-    <AntdRow justify="start" align="middle" className="row-height">
-      <AntdCol span={14} offset={2} className="form-field-container">
-        <AntdTabs activeKey={activeKey} className="custom-tabs" onChange={handleTabChange}>
-          {tabsContent.map((tab) => (
-            <AntdTabs.TabPane
-              key={SETTINGS + tab.key}
-              tab={<Link to={SETTINGS + tab.key}>{translator(`settings.uniInstDetails.${tab.label}`)}</Link>}
-            />
-          ))}
-        </AntdTabs>
-      </AntdCol>
-    </AntdRow>
+    <AntdFlex justify="flex-start">
+      <AntdTabs activeKey={activeKey} className="custom-tabs" onChange={handleTabChange}>
+        {tabsContent.map((tab) => (
+          <AntdTabs.TabPane
+            key={SETTINGS + tab.key}
+            tab={<Link to={SETTINGS + tab.key}>{translator(`settings.uniInstDetails.${tab.label}`)}</Link>}
+          />
+        ))}
+      </AntdTabs>
+    </AntdFlex>
   );
 };
 

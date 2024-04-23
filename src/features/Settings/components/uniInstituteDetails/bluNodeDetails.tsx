@@ -1,10 +1,12 @@
 import React from "react";
-import { AntdRow, AntdCol, AntdDivider, AntdButton, Typography, AntdTable, AntdTooltip } from "@/core/AntdWrappers";
+import { AntdDivider, AntdButton, Typography, AntdTable, AntdTooltip, AntdFlex } from "@/core/AntdWrappers";
 import { EditOutlined, InfoCircleOutlined } from "@/core/AntdIconsWrapper";
 
 import TabPanel from "@/features/Settings/components/uniInstituteDetails/TabPanel";
 
 import translator from "@/i18n/translator";
+
+import { Layout } from "antd";
 
 const { Text, Title } = Typography;
 
@@ -28,124 +30,127 @@ const columns = [
 ];
 
 const BluNodeDetails: React.FC = () => {
-  return (
-    <AntdRow justify="space-between" align={"middle"}>
-      <AntdCol span={12}>
-        <TabPanel />
-      </AntdCol>
+  const value = "horizontal";
 
-      <AntdCol span={24}>
+  return (
+    <Layout.Content>
+      <AntdFlex vertical={value === "horizontal"} align="left">
+        <TabPanel />
+      </AntdFlex>
+
+      <AntdFlex vertical>
         <AntdDivider />
 
-        <AntdCol>
-          <AntdCol>
+        <AntdFlex vertical>
+          <AntdFlex>
             <Title level={5}>{translator("settings.uniInstDetails.orgAndYear")}</Title>
-          </AntdCol>
-          <AntdRow gutter={16}>
-            <AntdCol span={8}>
+          </AntdFlex>
+          <AntdFlex justify="flex-start" gap="large">
+            <div style={{ flex: 1 }}>
               <Text type="secondary">{translator("settings.uniInstDetails.orgId")}</Text>
               <div>
                 <Text>ABD1234ODE</Text>
               </div>
-            </AntdCol>
+            </div>
 
-            <AntdCol span={8}>
+            <div style={{ flex: 1 }}>
               <Text type="secondary">{translator("settings.uniInstDetails.startingYear")}</Text>
               <div>
                 <Text>2017-18</Text>
                 <AntdButton type="text" icon={<EditOutlined />} />
               </div>
-            </AntdCol>
-          </AntdRow>
-        </AntdCol>
+            </div>
+          </AntdFlex>
+        </AntdFlex>
 
         <AntdDivider />
 
-        <AntdCol>
-          <AntdRow align="middle">
+        <AntdFlex vertical>
+          <AntdFlex align="middle">
             <Title level={5}>{translator("settings.uniInstDetails.eduLevel")}</Title>
             <AntdTooltip title={translator("settings.uniInstDetails.toolTip")}>
               <InfoCircleOutlined />
             </AntdTooltip>
-          </AntdRow>
-          <AntdRow gutter={16}>
-            <AntdCol span={8}>
+          </AntdFlex>
+
+          <AntdFlex style={{ display: "flex" }}>
+            <div style={{ flex: 1 }}>
               <Text type="secondary">{translator("settings.uniInstDetails.eduLevelOffer1")}</Text>
               <div>
                 <Text>UG</Text>
               </div>
-            </AntdCol>
-            <AntdCol span={8}>
+            </div>
+            <div style={{ flex: 1 }}>
               <Text type="secondary">{translator("settings.uniInstDetails.activeFrom")}</Text>
               <div>
                 <Text>2017-18</Text>
                 <AntdButton type="text" icon={<EditOutlined />} />
               </div>
-            </AntdCol>
-          </AntdRow>
-          <AntdRow gutter={16}>
-            <AntdCol span={8}>
+            </div>
+          </AntdFlex>
+          <AntdFlex style={{ display: "flex" }}>
+            <div style={{ flex: 1 }}>
               <Text type="secondary">{translator("settings.uniInstDetails.eduLevelOffer2")}</Text>
               <div>
                 <Text>PG</Text>
               </div>
-            </AntdCol>
-            <AntdCol span={8}>
+            </div>
+            <div style={{ flex: 1 }}>
               <Text type="secondary">{translator("settings.uniInstDetails.activeFrom")}</Text>
               <div>
                 <Text>2017-18</Text>
                 <AntdButton type="text" icon={<EditOutlined />} />
               </div>
-            </AntdCol>
-          </AntdRow>
-        </AntdCol>
+            </div>
+          </AntdFlex>
+        </AntdFlex>
 
         <AntdDivider />
-        <AntdCol>
-          <AntdRow>
+        <AntdFlex vertical>
+          <AntdFlex>
             <Title level={5}>{translator("settings.uniInstDetails.affiliationType")}</Title>
             <AntdTooltip title={translator("settings.uniInstDetails.toolTip")}>
               <InfoCircleOutlined />
             </AntdTooltip>
-          </AntdRow>
+          </AntdFlex>
 
-          <AntdRow gutter={24}>
-            <AntdCol span={8}>
+          <AntdFlex style={{ display: "flex" }}>
+            <div style={{ flex: 1 }}>
               <Text type="secondary">{translator("settings.uniInstDetails.appAffiliationType1")}</Text>
               <div>
                 <Text>Address Line 1</Text>
               </div>
-            </AntdCol>
-            <AntdCol span={8}>
+            </div>
+            <div style={{ flex: 1 }}>
               <Text type="secondary">{translator("settings.uniInstDetails.appAffiliationType2")}</Text>
               <div>
                 <Text>GopalPur</Text>
               </div>
-            </AntdCol>
-            <AntdCol span={8}>
+            </div>
+            <div style={{ flex: 1 }}>
               <Text type="secondary">{translator("settings.uniInstDetails.appAffiliationType3")}</Text>
               <div>
                 <Text>411033</Text>
               </div>
-            </AntdCol>
-          </AntdRow>
-        </AntdCol>
+            </div>
+          </AntdFlex>
+        </AntdFlex>
 
         <AntdDivider />
 
-        <AntdCol>
-          <AntdRow>
+        <AntdFlex vertical>
+          <AntdFlex>
             <Title level={5}>{translator("settings.uniInstDetails.subFaculty")}</Title>
             <AntdTooltip title={translator("settings.uniInstDetails.toolTip")}>
               <InfoCircleOutlined />
             </AntdTooltip>
-          </AntdRow>
-          <AntdRow gutter={16}>
+          </AntdFlex>
+          <AntdFlex>
             <AntdTable dataSource={subFacultyData} columns={columns} pagination={false} />
-          </AntdRow>
-        </AntdCol>
-      </AntdCol>
-    </AntdRow>
+          </AntdFlex>
+        </AntdFlex>
+      </AntdFlex>
+    </Layout.Content>
   );
 };
 

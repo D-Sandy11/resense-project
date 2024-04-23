@@ -24,6 +24,7 @@ import {
   Divider,
   Table,
   Image as AntdImage,
+  Flex as AntdFlex,
 } from "antd";
 import {
   // LayoutProps,
@@ -36,6 +37,7 @@ import {
   DatePickerProps,
   ButtonProps,
   ImageProps,
+  FlexProps,
 } from "antd/es";
 
 // Exporting Ant Design components as a wrapper
@@ -50,6 +52,7 @@ const Checkbox: React.FC<CheckboxProps> = (props) => <AntdCheckbox {...props} />
 const DatePicker: React.FC<DatePickerProps> = (props) => <AntdDatePicker {...props} />;
 const Button: React.FC<ButtonProps> = (props) => <AntdButton {...props} />;
 const Image: React.FC<ImageProps> = (props) => <AntdImage {...props} />;
+const Flex: React.FC<FlexProps> = (props) => <AntdFlex {...props} />;
 
 // export { Layout as AntdLayout };
 export { Row as AntdRow };
@@ -81,3 +84,4 @@ export { Typography };
 export type { ButtonProps as AntdButtonProps };
 export { Space };
 export { Image as AntdImage };
+export { Flex as AntdFlex };
