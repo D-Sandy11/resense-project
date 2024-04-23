@@ -5,7 +5,9 @@ import appLayout from "@/shared/HOC/appLayout";
 
 import session from "@/utils/helpers/session";
 
-import { LANDING_PAGE } from "@/utils/constants/routeConstants";
+import { ROUTES } from "@/utils/constants/routeConstants";
+
+const { LANDING_PAGE } = ROUTES;
 
 interface IPrivateRoute {
   route: {

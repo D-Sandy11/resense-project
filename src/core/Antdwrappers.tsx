@@ -1,0 +1,78 @@
+import React from "react";
+import {
+  // Layout as Ant,dLayout,
+  Flex,
+  Menu,
+  // Tabs as AntdTabs,
+  Switch as AntdSwitch,
+  Select,
+  Checkbox as AntdCheckbox,
+  DatePicker as AntdDatePicker,
+  Form,
+  Input,
+  Button as AntdButton,
+  Space,
+  Radio,
+  Steps,
+  Typography,
+  List,
+  Avatar,
+  Modal,
+  Tabs,
+  Layout,
+  Tooltip,
+  Divider,
+  Table,
+  Image as AntdImage,
+} from "antd";
+import {
+  // TabsProps,
+  SwitchProps,
+  // SelectProps,
+  CheckboxProps,
+  DatePickerProps,
+  ButtonProps,
+  ImageProps,
+} from "antd/es";
+
+// Exporting Ant Design components as a wrapper
+// const Layout: React.FC<LayoutProps> = (props) => <AntdLayout {...props} />;
+// const Tabs: React.FC<TabsProps> = (props) => <AntdTabs {...props} />;
+const Switch: React.FC<SwitchProps> = (props) => <AntdSwitch {...props} />;
+// const Select: React.FC<SelectProps> = (props) => <AntdSelect {...props} />;
+// const Select: React.FC<SelectProps> = (props) => <Select {...props} />;
+const Checkbox: React.FC<CheckboxProps> = (props) => <AntdCheckbox {...props} />;
+const DatePicker: React.FC<DatePickerProps> = (props) => <AntdDatePicker {...props} />;
+const Button: React.FC<ButtonProps> = (props) => <AntdButton {...props} />;
+const Image: React.FC<ImageProps> = (props) => <AntdImage {...props} />;
+
+// export { Layout as AntdLayout };
+// export { Tabs as AntdTabs };
+export { Switch as AntdSwitch };
+// export { Select as AntdSelect };
+// export { Select };
+export { Checkbox as AntdCheckbox };
+export { DatePicker as AntdDatePicker };
+export { Form as AntdForm };
+export { Input as AntdInput };
+export { Button as AntdButton };
+export { Typography as AntdTypography };
+export { Tooltip as AntdTooltip };
+export { Divider as AntdDivider };
+export { Table as AntdTable };
+export { Select as AntdSelect };
+export { Layout as AntdLayout };
+export { List as AntdList };
+export { Avatar as AntdAvatar };
+export { Tabs as AntdTabs };
+export { Modal };
+export { Space as AntdSpace };
+export { Radio as AntdRadio };
+export { Select };
+export { Steps };
+export { Typography };
+export type { ButtonProps as AntdButtonProps };
+export { Space };
+export { Image as AntdImage };
+export { Flex as AntdFlex };
+export { Menu as AntdMenu };

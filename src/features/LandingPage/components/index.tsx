@@ -16,10 +16,12 @@ import {
 import { setInvitationDetails, setLoginDetails } from "../slice";
 
 import { LOGIN_WITH_USER_PLATFORM, ORG_APP_NAME } from "@/utils/constants/apiConstants";
-import { ACCESS_LIST } from "@/utils/constants/routeConstants";
 import { RootState } from "@/redux/store";
+import { ROUTES } from "@/utils/constants/routeConstants";
 
 import "@/axiosconfig/interceptor";
+
+const { ACCESS_LIST } = ROUTES;
 
 const LandingPageComponent: React.FC = () => {
   const dispatch = useAppDispatch();

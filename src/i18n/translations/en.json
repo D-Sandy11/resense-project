@@ -1,4 +1,11 @@
 {
   "loginButton": "Login with BluNode",
-  "errorFallbackMessage": "Something went wrong"
+  "errorFallbackMessage": "Something went wrong",
+  "settings": {
+    "academicYear": {
+      "title": "Academic Years",
+      "academicYearButton": "Add Academic Year",
+      "yearTitle": "2023-24"
+    }
+  }
 }
