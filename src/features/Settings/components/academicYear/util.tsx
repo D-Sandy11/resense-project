@@ -1,8 +1,8 @@
 import { EditOutlined } from "@/core/AntdIconsWrappers";
 
-import { AcademicDetails, AcademicYear } from "@/features/Settings/components/academicYear/academicYear";
+import { IAcademicDetails, IAcademicYear } from "@/features/Settings/components/academicYear/academicYear";
 
-export const academicDetails: AcademicDetails[] = [
+export const academicDetails: IAcademicDetails[] = [
   {
     key: "diploma",
     educationLevel: "Diploma",
@@ -23,7 +23,7 @@ export const academicDetails: AcademicDetails[] = [
   },
 ];
 
-export const academicYears: AcademicYear[] = [
+export const academicYears: IAcademicYear[] = [
   {
     key: "2023-24",
     academicYear: "2023-24",
