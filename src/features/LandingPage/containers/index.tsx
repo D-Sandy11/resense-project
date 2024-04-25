@@ -145,7 +145,7 @@ const LandingPageContainer: React.FC = () => {
 
   // To check if URL contains userUuid, if yes call handleValidateInvitation()
   useEffect(() => {
-    if (action === INVITATION && userUuid && userData?.success) {
+    if (action === INVITATION && userUuid) {
       handleValidateInvitation();
     }
   }, [userData?.success, action, userUuid]);
