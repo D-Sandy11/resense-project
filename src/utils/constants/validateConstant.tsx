@@ -1,0 +1,22 @@
+/* eslint-disable no-useless-escape */
+
+export const emailRegExp =
+  /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+
+export const phoneRegExp =
+  /^((\\+[1-9]{1,4}[ \\-]*)|(\\([0-9]{2,3}\\)[ \\-]*)|([0-9]{2,4})[ \\-]*)*?[0-9]{3,4}?[ \\-]*[0-9]{3,4}?$/;
+
+// character small and capital both, number and special symbol
+export const passwordRegExp = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[#@$!%*?&])[A-Za-z\d#@$!%*?&]+$/;
+
+export const otpRegExp = /^\d$/;
+
+export const nameRegx = /^[A-Za-z]+(\s[A-Za-z]+)?$/;
+
+export const roleRegx = /^super_admin$/;
+
+export const mobileRegExp = /^\d{10}$/;
+
+export const pinRegExp = /^\d{6}$/;
+
+export const clientIdExp = /^[a-zA-Z0-9]+$/;

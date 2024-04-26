@@ -76,7 +76,7 @@ export { Layout as AntdLayout };
 export { List as AntdList };
 export { Avatar as AntdAvatar };
 export { Tabs as AntdTabs };
-export { Modal };
+export { Modal as AntdModal };
 export { Space as AntdSpace };
 export { Radio as AntdRadio };
 export { Select };
