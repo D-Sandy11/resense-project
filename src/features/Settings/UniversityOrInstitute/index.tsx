@@ -1,5 +1,5 @@
 import React from "react";
-import UniOrInstiDetailsComponent from "../../components/UniInstituteDetails/UniOrInstiDetailsComponent";
+import UniOrInstiDetailsComponent from "@/features/Settings/UniversityOrInstitute/components/UniOrInstiDetailsComponent";
 
 const UniOrInstiDetails: React.FC = () => {
   return <UniOrInstiDetailsComponent />;

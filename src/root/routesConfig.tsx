@@ -6,16 +6,13 @@ import AccessList from "@/features/LandingPage/components/AccessList";
 import InvalidInvitation from "@/features/LandingPage/components/InvalidInvitation";
 
 import Dashboard from "@/features/Dashboard";
-import AcademicYears from "@/features/Settings/containers";
-import BasicDetailContainer from "@/features/Settings/containers/UniOrInstiDetails/BasicDetailContainer";
-import BluNodeDetailContainer from "@/features/Settings/containers/UniOrInstiDetails/BluNodeDetailContainer";
-import UniOrInstiDetails from "@/features/Settings/containers/UniOrInstiDetails";
+// import BasicDetailContainer from "@/features/Settings/containers/UniOrInstiDetails/BasicDetailContainer";
+// import BluNodeDetailContainer from "@/features/Settings/containers/UniOrInstiDetails/BluNodeDetailContainer";
 
-import { ROUTES, SETTINGS_ROUTES } from "@/utils/constants/routeConstants";
+import { ROUTES } from "@/utils/constants/routeConstants";
+import Settings from "@/features/Settings";
 
 const { NOT_FOUND, LANDING_PAGE, ACCESS_LIST, INVALID_INVITATION, DASHBOARD, SETTINGS } = ROUTES;
-const { UNI_INSTITUTE_DETAILS, UNI_INST_BASIC_DETAILS, UNI_INST_BLUNODE_DETAILS, ACADEMIC_YEARS_DETAILS } =
-  SETTINGS_ROUTES;
 
 export interface IRoutesConfig {
   key: string;
@@ -23,6 +20,8 @@ export interface IRoutesConfig {
   element: ReactElement;
   isProtected: boolean;
   isClient: boolean;
+  isHeader: boolean;
+  isSidebar: boolean;
 }
 
 const routesConfig: Array<IRoutesConfig> = [
@@ -32,6 +31,8 @@ const routesConfig: Array<IRoutesConfig> = [
     element: <NotFound />,
     isProtected: false,
     isClient: true,
+    isHeader: false,
+    isSidebar: false,
   },
   {
     key: "landingPage",
@@ -39,6 +40,8 @@ const routesConfig: Array<IRoutesConfig> = [
     element: <LandingPageContainer />,
     isProtected: false,
     isClient: true,
+    isHeader: false,
+    isSidebar: false,
   },
   {
     key: "accessList",
@@ -46,6 +49,8 @@ const routesConfig: Array<IRoutesConfig> = [
     element: <AccessList />,
     isProtected: true,
     isClient: false,
+    isHeader: false,
+    isSidebar: false,
   },
   {
     key: "invalidInvitation",
@@ -53,6 +58,8 @@ const routesConfig: Array<IRoutesConfig> = [
     element: <InvalidInvitation />,
     isProtected: false,
     isClient: true,
+    isHeader: false,
+    isSidebar: false,
   },
   {
     key: "dashboard",
@@ -60,35 +67,37 @@ const routesConfig: Array<IRoutesConfig> = [
     element: <Dashboard />,
     isProtected: true,
     isClient: true,
+    isHeader: true,
+    isSidebar: true,
   },
   {
-    key: "uniInstituteBluNodeDetails",
-    path: SETTINGS + UNI_INSTITUTE_DETAILS,
-    element: <UniOrInstiDetails />,
+    key: "settings",
+    path: SETTINGS + "/*",
+    element: <Settings />,
     isProtected: true,
     isClient: true,
+    isHeader: true,
+    isSidebar: false,
   },
-  {
-    key: "uniInstituteBasicDetails",
-    path: SETTINGS + UNI_INSTITUTE_DETAILS + UNI_INST_BASIC_DETAILS,
-    element: <BasicDetailContainer />,
-    isProtected: true,
-    isClient: true,
-  },
-  {
-    key: "uniInstituteBluNodeDetails",
-    path: SETTINGS + UNI_INSTITUTE_DETAILS + UNI_INST_BLUNODE_DETAILS,
-    element: <BluNodeDetailContainer />,
-    isProtected: true,
-    isClient: true,
-  },
-  {
-    key: "academicYear",
-    path: SETTINGS + ACADEMIC_YEARS_DETAILS,
-    element: <AcademicYears />,
-    isProtected: true,
-    isClient: true,
-  },
+
+  // {
+  //   key: "uniInstituteBasicDetails",
+  //   path: SETTINGS + UNI_INSTITUTE_DETAILS + UNI_INST_BASIC_DETAILS,
+  //   element: <BasicDetailContainer />,
+  //   isProtected: true,
+  //   isClient: true,
+  //   isHeader: true,
+  //   isSidebar: false,
+  // },
+  // {
+  //   key: "uniInstituteBluNodeDetails",
+  //   path: SETTINGS + UNI_INSTITUTE_DETAILS + UNI_INST_BLUNODE_DETAILS,
+  //   element: <BluNodeDetailContainer />,
+  //   isProtected: true,
+  //   isClient: true,
+  //   isHeader: true,
+  //   isSidebar: false,
+  // },
 ];
 
 export default routesConfig;

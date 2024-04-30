@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { Button, Col, Result, Row } from "antd";
 
+import { AntdButton, AntdCol, AntdResult, AntdRow } from "@/core/AntdWrappers";
 import session from "@/utils/helpers/session";
 import translator from "@/i18n/translator";
 
@@ -31,14 +31,14 @@ const LandingPageComponent: React.FC<ILandingPageComponent> = ({ handleLoginWith
 
   return (
     <>
-      <Row>
-        <Col span={3} offset={21}>
-          <Button onClick={handleLoginWithBluNode} type="primary">
+      <AntdRow>
+        <AntdCol span={3} offset={21}>
+          <AntdButton onClick={handleLoginWithBluNode} type="primary">
             {translator("login.loginButton")}
-          </Button>
-        </Col>
-      </Row>
-      <Result
+          </AntdButton>
+        </AntdCol>
+      </AntdRow>
+      <AntdResult
         status="info"
         title={translator("landingPage.welcomeText")}
         subTitle={translator("landingPage.welcomeSubtext")}

@@ -1,12 +1,13 @@
 import React from "react";
-import { Flex, Spin } from "antd";
-import { Loading3QuartersOutlined } from "@ant-design/icons";
+
+import { AntdFlex, AntdSpin } from "@/core/AntdWrappers";
+import { Loading3QuartersOutlined } from "@/core/AntdIconsWrappers";
 
 const CustomSpinner: React.FC = () => {
   return (
-    <Flex justify="center" align="center">
-      <Spin indicator={<Loading3QuartersOutlined style={{ fontSize: 26 }} spin />} />
-    </Flex>
+    <AntdFlex justify="center" align="center">
+      <AntdSpin indicator={<Loading3QuartersOutlined style={{ fontSize: 26 }} spin />} />
+    </AntdFlex>
   );
 };
 

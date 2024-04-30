@@ -1,8 +1,8 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
-import { Avatar, Button, Col, Flex, List, Row, Typography } from "antd";
 
 import CustomSpinner from "@/shared/CustomSpinner";
+import { AntdAvatar, AntdButton, AntdCol, AntdFlex, AntdList, AntdRow, AntdTypography } from "@/core/AntdWrappers";
 
 import { useGenerateTokenMutation, useGetAccessListQuery } from "@/features/LandingPage/api";
 import { setLoggedInUserDetails } from "@/features/LandingPage/slice";
@@ -51,42 +51,42 @@ const AccessList: React.FC = () => {
 
   return (
     <>
-      <Flex justify="flex-end" gap="middle">
-        <Button onClick={handleLogout} danger>
+      <AntdFlex justify="flex-end" gap="middle">
+        <AntdButton onClick={handleLogout} danger>
           {translator("logout.logoutText")}
-        </Button>
-      </Flex>
-      <Row justify="center" align="middle">
-        <Typography.Title level={3}> {translator("login.listOfAccesses")}</Typography.Title>
-      </Row>
+        </AntdButton>
+      </AntdFlex>
+      <AntdRow justify="center" align="middle">
+        <AntdTypography.Title level={3}> {translator("login.listOfAccesses")}</AntdTypography.Title>
+      </AntdRow>
 
-      <Row justify="center" align="middle">
-        <Col span={16}>
+      <AntdRow justify="center" align="middle">
+        <AntdCol span={16}>
           {isFetching ? (
             <CustomSpinner />
           ) : (
-            <List
+            <AntdList
               itemLayout="horizontal"
               dataSource={accessList}
               renderItem={(item: IItem, index) => (
-                <List.Item
+                <AntdList.Item
                   actions={[
                     <a key="connect" onClick={() => handleConnect(item)}>
                       {translator("login.connect")}
                     </a>,
                   ]}
                 >
-                  <List.Item.Meta
-                    avatar={<Avatar src={`https://api.dicebear.com/7.x/miniavs/svg?seed=${index}`} />}
+                  <AntdList.Item.Meta
+                    avatar={<AntdAvatar src={`https://api.dicebear.com/7.x/miniavs/svg?seed=${index}`} />}
                     title={item?.organisation?.name}
                   />
-                  <List.Item.Meta title={item?.userType} />
-                </List.Item>
+                  <AntdList.Item.Meta title={item?.userType} />
+                </AntdList.Item>
               )}
             />
           )}
-        </Col>
-      </Row>
+        </AntdCol>
+      </AntdRow>
     </>
   );
 };

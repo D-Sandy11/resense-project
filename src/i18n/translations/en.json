@@ -18,9 +18,16 @@
     "welcomeText": "Welcome to the organisation dashboard",
     "welcomeSubtext": "This page is currently being developed. Thank you for your patience."
   },
-  "error": { "errorFallbackMessage": "Something went wrong" },
+  "error": {
+    "errorFallbackMessage": "Something went wrong",
+    "notFound": "Sorry, the page you visited does not exist."
+  },
   "settings": {
+    "backToApplication": "Back To Application",
+    "settingsSidebarTitle": "Settings",
+    "searchInputText": "Quick search",
     "uniInstDetails": {
+      "title": "University/Institute Details",
       "toolTip": "If you wish to add/edit/delete any entity, raise a ticket to your support coordinator.",
       "address": "Address",
       "city": "City",
@@ -70,6 +77,10 @@
       "title": "Academic Years",
       "academicYearButton": "Add Academic Year",
       "yearTitle": "2023-24"
+    },
+    "admins": {
+      "title": "Admins",
+      "addAdmin": "Add Admin"
     }
   }
 }

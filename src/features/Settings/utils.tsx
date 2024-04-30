@@ -1,8 +1,30 @@
 import * as Yup from "yup";
 
-import { EditOutlined } from "@/core/AntdIconsWrappers";
-import { IAcademicDetails, IAcademicYear, IsubFacultyData } from "@/features/Settings/settings";
+import { IsubFacultyData } from "@/features/Settings/settings";
 import { phoneRegExp, pinRegExp } from "@/utils/constants/validateConstant";
+
+import { SETTINGS_ROUTES, ROUTES } from "@/utils/constants/routeConstants";
+
+const { NOT_FOUND } = ROUTES;
+const { UNI_INSTITUTE_DETAILS, ACADEMIC_YEARS_DETAILS, ADMINS } = SETTINGS_ROUTES;
+
+export const settingsMenuOptions = [
+  {
+    title: "University/Institute Details",
+    path: UNI_INSTITUTE_DETAILS,
+  },
+  { title: "Academic Years", path: ACADEMIC_YEARS_DETAILS },
+  { title: "Term Duration", path: NOT_FOUND },
+  { title: "Admins", path: ADMINS },
+  { title: "ERP Coordinators", path: NOT_FOUND },
+  { title: "Departments", path: NOT_FOUND },
+  { title: "Programs", path: NOT_FOUND },
+  { title: "Access Rights - User Type", path: NOT_FOUND },
+  { title: "Access Rights - Positions", path: NOT_FOUND },
+  { title: "Access Rights - Approval Process", path: NOT_FOUND },
+  { title: "Academic Master", path: NOT_FOUND },
+  { title: "Bank Details", path: NOT_FOUND },
+];
 
 export const subFacultyData: IsubFacultyData[] = [
   { srNo: "1", subFacultyOfStudy: "Engieering and Technology" },
@@ -20,75 +42,6 @@ export const subFacultyColumns = [
     title: "Sub-Faculty of Study",
     dataIndex: "subFacultyOfStudy",
     key: "subFacultyOfStudy",
-  },
-];
-
-export const academicDetails: IAcademicDetails[] = [
-  {
-    key: "diploma",
-    educationLevel: "Diploma",
-    startDate: "12/05/2021",
-    endDate: "12/05/2022",
-  },
-  {
-    key: "ug",
-    educationLevel: "UG",
-    startDate: "12/05/2021",
-    endDate: "12/05/2022",
-  },
-  {
-    key: "pg",
-    educationLevel: "PG",
-    startDate: "12/05/2021",
-    endDate: "12/05/2021",
-  },
-];
-
-export const academicYears: IAcademicYear[] = [
-  {
-    key: "2023-24",
-    academicYear: "2023-24",
-  },
-  {
-    key: "2022-23",
-    academicYear: "2022-23",
-  },
-  {
-    key: "2021-22",
-    academicYear: "2021-22",
-  },
-  {
-    key: "2020-21",
-    academicYear: "2020-21",
-  },
-  {
-    key: "2019-20",
-    academicYear: "2019-20",
-  },
-];
-
-export const columns = [
-  {
-    title: "Education Level",
-    dataIndex: "educationLevel",
-    key: "educationLevel",
-  },
-  {
-    title: "Academic Year Start Date",
-    dataIndex: "startDate",
-    key: "startDate",
-  },
-  {
-    title: "Academic Year End Date",
-    dataIndex: "endDate",
-    key: "endDate",
-  },
-  {
-    title: "Action",
-    key: "action",
-    render: () => (
-      <EditOutlined onClick={() => alert("Edit icon clicked")} style={{ color: "blue", cursor: "pointer" }} />
-    ),
   },
 ];
 

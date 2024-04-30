@@ -13,6 +13,8 @@ interface IPrivateRoute {
   route: {
     element: ReactElement;
     isClient: boolean;
+    isSidebar: boolean;
+    isHeader: boolean;
   };
 }
 const PrivateRoute: React.FC<IPrivateRoute> = ({ route }) => {
@@ -35,7 +37,7 @@ const PrivateRoute: React.FC<IPrivateRoute> = ({ route }) => {
     }
   }, [clientToken, parentToken]);
 
-  const componentToRender = appLayout(route.element);
+  const componentToRender = appLayout(route.element, route.isHeader, route.isSidebar);
 
   const renderComponent = () => {
     if (clientToken) {

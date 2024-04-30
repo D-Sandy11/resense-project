@@ -1,11 +1,12 @@
 import React from "react";
-import { Result } from "antd";
+
+import { AntdResult } from "@/core/AntdWrappers";
 
 import translator from "@/i18n/translator";
 
 const InvalidInvitation: React.FC = () => {
   return (
-    <Result
+    <AntdResult
       status="warning"
       title={translator("login.invalidInvitation")}
       subTitle={translator("login.invalidInvitationSubtext")}

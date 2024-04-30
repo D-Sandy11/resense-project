@@ -1,9 +1,7 @@
 import React from "react";
 import {
-  // Layout as AntdLayout,
   Row as AntdRow,
   Col as AntdCol,
-  // Tabs as AntdTabs,
   Switch as AntdSwitch,
   Select,
   Checkbox as AntdCheckbox,
@@ -24,8 +22,11 @@ import {
   Divider,
   Table,
   Menu,
+  Spin,
+  Popover,
   Image as AntdImage,
   Flex as AntdFlex,
+  Result,
 } from "antd";
 import {
   // LayoutProps,
@@ -84,6 +85,9 @@ export { Steps };
 export { Typography };
 export type { ButtonProps as AntdButtonProps };
 export { Space };
+export { Popover as AntdPopver };
 export { Image as AntdImage };
 export { Flex as AntdFlex };
 export { Menu as AntdMenu };
+export { Result as AntdResult };
+export { Spin as AntdSpin };
