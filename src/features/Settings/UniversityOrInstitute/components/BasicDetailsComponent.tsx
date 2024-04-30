@@ -6,7 +6,7 @@ import translator from "@/i18n/translator";
 
 import orgIcon from "@/assets/images/logo.png";
 import { useFormik } from "formik";
-import { basicDetailsInitialValues, validationSchemas } from "@/features/Settings/utils";
+import { basicDetailsInitialValues, validationSchemas } from "@/features/Settings/UniversityOrInstitute/utils";
 import CustomModal from "@/shared/CustomModal";
 import BasicDetailsEditModal from "./BasicDetailsEditModal";
 
@@ -51,16 +51,12 @@ const BasicDetailsComponent: React.FC = () => {
 
           <AntdFlex vertical>
             <Text type="secondary">{translator("settings.uniInstDetails.uniInstName")}</Text>
-            <div>
-              <Text>{basicDetailsInitialValues.uniInstName}</Text>
-            </div>
+            <Text>{basicDetailsInitialValues.uniInstName}</Text>
           </AntdFlex>
 
           <AntdFlex vertical>
             <Text type="secondary">{translator("settings.uniInstDetails.displayName")}</Text>
-            <div>
-              <Text>{basicDetailsInitialValues.displayName}</Text>
-            </div>
+            <Text>{basicDetailsInitialValues.displayName}</Text>
           </AntdFlex>
         </AntdFlex>
 
@@ -74,38 +70,26 @@ const BasicDetailsComponent: React.FC = () => {
           <AntdFlex justify="space-between" wrap="wrap">
             <AntdFlex vertical>
               <Text type="secondary">{translator("settings.uniInstDetails.address")}</Text>
-              <div>
-                <Text>{basicDetailsInitialValues.addressLine1}</Text>
-              </div>
-              <div>
-                <Text>{basicDetailsInitialValues.addressLine2}</Text>
-              </div>
+              <Text>{basicDetailsInitialValues.addressLine1}</Text>
+              <Text>{basicDetailsInitialValues.addressLine2}</Text>
             </AntdFlex>
 
             <AntdFlex vertical>
               <Text type="secondary">{translator("settings.uniInstDetails.city")}</Text>
-              <div>
-                <Text>{basicDetailsInitialValues.city}</Text>
-              </div>
+              <Text>{basicDetailsInitialValues.city}</Text>
             </AntdFlex>
 
             <AntdFlex vertical>
               <Text type="secondary">{translator("settings.uniInstDetails.pincode")}</Text>
-              <div>
-                <Text>{basicDetailsInitialValues.pincode}</Text>
-              </div>
+              <Text>{basicDetailsInitialValues.pincode}</Text>
             </AntdFlex>
             <AntdFlex vertical>
               <Text type="secondary">{translator("settings.uniInstDetails.country")}</Text>
-              <div>
-                <Text>{basicDetailsInitialValues.country}</Text>
-              </div>
+              <Text>{basicDetailsInitialValues.country}</Text>
             </AntdFlex>
             <AntdFlex vertical>
               <Text type="secondary">{translator("settings.uniInstDetails.state")}</Text>
-              <div>
-                <Text>{basicDetailsInitialValues.state}</Text>
-              </div>
+              <Text>{basicDetailsInitialValues.state}</Text>
             </AntdFlex>
           </AntdFlex>
         </AntdFlex>
@@ -120,16 +104,12 @@ const BasicDetailsComponent: React.FC = () => {
           <AntdFlex gap="large">
             <AntdFlex vertical>
               <Text type="secondary">{translator("settings.uniInstDetails.emailId")}</Text>
-              <div>
-                <Text>{basicDetailsInitialValues.emailId}</Text>
-              </div>
+              <Text>{basicDetailsInitialValues.emailId}</Text>
             </AntdFlex>
 
             <AntdFlex vertical>
               <Text type="secondary">{translator("settings.uniInstDetails.contactNumber")}</Text>
-              <div>
-                <Text>{basicDetailsInitialValues.contactNumber}</Text>
-              </div>
+              <Text>{basicDetailsInitialValues.contactNumber}</Text>
             </AntdFlex>
           </AntdFlex>
         </AntdFlex>
@@ -142,9 +122,7 @@ const BasicDetailsComponent: React.FC = () => {
           </AntdFlex>
           <AntdFlex vertical>
             <Text type="secondary">{translator("settings.uniInstDetails.establishmentAndComm")}</Text>
-            <div>
-              <Text>2019-2020</Text>
-            </div>
+            <Text>2019-2020</Text>
           </AntdFlex>
         </AntdFlex>
 

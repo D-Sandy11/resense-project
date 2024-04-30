@@ -26,6 +26,7 @@
     "backToApplication": "Back To Application",
     "settingsSidebarTitle": "Settings",
     "searchInputText": "Quick search",
+    "selectHere": "Select here",
     "uniInstDetails": {
       "title": "University/Institute Details",
       "toolTip": "If you wish to add/edit/delete any entity, raise a ticket to your support coordinator.",
@@ -55,6 +56,9 @@
       "appAffiliationType2": "Applicable Affiliation Type-II",
       "appAffiliationType3": "Applicable Affiliation Type-III",
       "subFaculty": "Sub-Faculty of Study",
+      "editStartingAcademicYear": "Edit Starting Academic Year",
+      "editEducationLevelDetails": "Edit Education Level Details- Active from",
+      "eduLevelOffer": "Education Level Offered",
       "name": "Name",
       "uniInstName": "University/Institute Name",
       "displayName": "Display Name",
@@ -71,7 +75,8 @@
       "emailRequired": "Please enter Email.",
       "contactInvalidRequired": "Please enter valid connect number",
       "contactRequired": "Please enter connect number.",
-      "editUniInstDetails": "Edit University / Institute Details"
+      "editUniInstDetails": "Edit University / Institute Details",
+      "selectHere": "Select here"
     },
     "academicYear": {
       "title": "Academic Years",

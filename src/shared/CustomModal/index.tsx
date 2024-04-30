@@ -10,11 +10,11 @@ interface CustomModalProps {
   footer?: React.ReactNode;
   width?: string | number;
   closable?: boolean;
-  primaryButtonText: string;
-  secondaryButtonText: string;
+  primaryButtonText?: string;
+  secondaryButtonText?: string;
   cancelText?: string;
   handlePrimaryButtonClick: () => void;
-  handleSecondaryButtonClick: () => void;
+  handleSecondaryButtonClick?: () => void;
   setIsModalVisible: React.Dispatch<React.SetStateAction<boolean>>;
 }
 

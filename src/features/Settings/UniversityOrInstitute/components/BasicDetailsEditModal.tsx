@@ -115,7 +115,7 @@ const BasicDetailsEditModal: React.FC<IbasicDetailsEditModal> = ({
             help={touched.country && errors.country ? translator(errors.country) : ""}
           >
             <Select
-              placeholder="Select here"
+              placeholder={translator("settings.selectHere")}
               onChange={(value) => setFieldValue("country", value)}
               value={values.country}
               style={{ width: "100%" }}
@@ -134,7 +134,7 @@ const BasicDetailsEditModal: React.FC<IbasicDetailsEditModal> = ({
             help={touched.state && errors.state ? translator(errors.state) : ""}
           >
             <Select
-              placeholder="Select here"
+              placeholder={translator("settings.selectHere")}
               onChange={(value) => setFieldValue("state", value)}
               value={values.state}
               style={{ width: "100%" }}

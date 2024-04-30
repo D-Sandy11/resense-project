@@ -1,37 +1,68 @@
-import React from "react";
-import { AntdDivider, AntdButton, Typography, AntdTable, AntdTooltip, AntdFlex } from "@/core/AntdWrappers";
+import React, { useState } from "react";
+import { AntdDivider, AntdButton, Typography, AntdTooltip, AntdFlex } from "@/core/AntdWrappers";
 import { EditOutlined, InfoCircleOutlined } from "@/core/AntdIconsWrappers";
 
-import { subFacultyData, subFacultyColumns } from "@/features/Settings/utils";
+import {
+  subFacultyColumns,
+  bluNodeDetailsInitialValues,
+  bluNodeDetailsModifier,
+  bluNodeDeailsValidationSchemas,
+} from "@/features/Settings/UniversityOrInstitute/utils";
+import BluNodeDetailsEditPage from "@/features/Settings/UniversityOrInstitute/components/BluNodeDetailsEditPage";
 
 import translator from "@/i18n/translator";
+import CustomModal from "@/shared/CustomModal";
+import { useFormik } from "formik";
+import { CustomTable } from "@/shared/CustomTable";
 
 const { Text, Title } = Typography;
 
 const BluNodeDetailsComponent: React.FC = () => {
+  const [isModalVisible, setIsModalVisible] = useState(false);
+  const [modalIdentifier, setModalIdentifier] = useState("");
+
+  const showEditModal = (identifier: string) => {
+    setIsModalVisible(true);
+    setModalIdentifier(identifier);
+  };
+
+  const formik = useFormik({
+    initialValues: bluNodeDetailsInitialValues,
+    validationSchema: bluNodeDeailsValidationSchemas,
+    onSubmit: (values, { setSubmitting }) => {
+      console.log("Form submitted with values:", values);
+      setSubmitting(false);
+    },
+  });
+
+  const handleFormSubmit = () => {
+    formik.handleSubmit();
+  };
+
   return (
     <AntdFlex vertical>
       <AntdDivider />
-
       <AntdFlex vertical>
         <AntdFlex>
           <Title level={5}>{translator("settings.uniInstDetails.orgAndYear")}</Title>
         </AntdFlex>
-        <AntdFlex justify="flex-start" gap="large">
-          <div style={{ flex: 1 }}>
+        <AntdFlex justify="space-between">
+          <AntdFlex style={{ flex: 1 }} vertical>
             <Text type="secondary">{translator("settings.uniInstDetails.orgId")}</Text>
-            <div>
-              <Text>ABD1234ODE</Text>
-            </div>
-          </div>
 
-          <div style={{ flex: 1 }}>
+            <Text>{bluNodeDetailsInitialValues.orgId}</Text>
+          </AntdFlex>
+
+          <AntdFlex style={{ flex: 1 }} vertical>
             <Text type="secondary">{translator("settings.uniInstDetails.startingYear")}</Text>
-            <div>
-              <Text>2017-18</Text>
-              <AntdButton type="text" icon={<EditOutlined />} />
-            </div>
-          </div>
+
+            <Text>{bluNodeDetailsInitialValues.startingYear}</Text>
+            <AntdButton
+              type="text"
+              icon={<EditOutlined />}
+              onClick={() => showEditModal(bluNodeDetailsModifier.StartingYear)}
+            />
+          </AntdFlex>
         </AntdFlex>
       </AntdFlex>
 
@@ -45,35 +76,42 @@ const BluNodeDetailsComponent: React.FC = () => {
           </AntdTooltip>
         </AntdFlex>
 
-        <AntdFlex style={{ display: "flex" }}>
-          <div style={{ flex: 1 }}>
+        <AntdFlex>
+          <AntdFlex style={{ flex: 1 }} vertical>
             <Text type="secondary">{translator("settings.uniInstDetails.eduLevelOffer1")}</Text>
-            <div>
-              <Text>UG</Text>
-            </div>
-          </div>
-          <div style={{ flex: 1 }}>
+
+            <Text>{bluNodeDetailsInitialValues.eduLevelOffer1}</Text>
+          </AntdFlex>
+          <AntdFlex style={{ flex: 1 }} vertical>
             <Text type="secondary">{translator("settings.uniInstDetails.activeFrom")}</Text>
-            <div>
-              <Text>2017-18</Text>
-              <AntdButton type="text" icon={<EditOutlined />} />
-            </div>
-          </div>
+
+            <AntdFlex>
+              <Text>{bluNodeDetailsInitialValues.activeFrom}</Text>
+              <AntdButton
+                type="text"
+                icon={<EditOutlined />}
+                onClick={() => showEditModal(bluNodeDetailsModifier.EduLevelOffer1)}
+              />
+            </AntdFlex>
+          </AntdFlex>
         </AntdFlex>
-        <AntdFlex style={{ display: "flex" }}>
-          <div style={{ flex: 1 }}>
+        <AntdFlex>
+          <AntdFlex style={{ flex: 1 }} vertical>
             <Text type="secondary">{translator("settings.uniInstDetails.eduLevelOffer2")}</Text>
-            <div>
-              <Text>PG</Text>
-            </div>
-          </div>
-          <div style={{ flex: 1 }}>
+
+            <Text>{bluNodeDetailsInitialValues.eduLevelOffer2}</Text>
+          </AntdFlex>
+          <AntdFlex style={{ flex: 1 }} vertical>
             <Text type="secondary">{translator("settings.uniInstDetails.activeFrom")}</Text>
-            <div>
-              <Text>2017-18</Text>
-              <AntdButton type="text" icon={<EditOutlined />} />
-            </div>
-          </div>
+            <AntdFlex>
+              <Text>{bluNodeDetailsInitialValues.activeFrom2}</Text>
+              <AntdButton
+                type="text"
+                icon={<EditOutlined />}
+                onClick={() => showEditModal(bluNodeDetailsModifier.EduLevelOffer2)}
+              />
+            </AntdFlex>
+          </AntdFlex>
         </AntdFlex>
       </AntdFlex>
 
@@ -86,25 +124,20 @@ const BluNodeDetailsComponent: React.FC = () => {
           </AntdTooltip>
         </AntdFlex>
 
-        <AntdFlex style={{ display: "flex" }}>
-          <div style={{ flex: 1 }}>
+        <AntdFlex>
+          <AntdFlex style={{ flex: 1 }} vertical>
             <Text type="secondary">{translator("settings.uniInstDetails.appAffiliationType1")}</Text>
-            <div>
-              <Text>Address Line 1</Text>
-            </div>
-          </div>
-          <div style={{ flex: 1 }}>
+
+            <Text>{bluNodeDetailsInitialValues.appAffiliationType1}</Text>
+          </AntdFlex>
+          <AntdFlex style={{ flex: 1 }} vertical>
             <Text type="secondary">{translator("settings.uniInstDetails.appAffiliationType2")}</Text>
-            <div>
-              <Text>GopalPur</Text>
-            </div>
-          </div>
-          <div style={{ flex: 1 }}>
+            <Text>{bluNodeDetailsInitialValues.appAffiliationType2}</Text>
+          </AntdFlex>
+          <AntdFlex style={{ flex: 1 }} vertical>
             <Text type="secondary">{translator("settings.uniInstDetails.appAffiliationType3")}</Text>
-            <div>
-              <Text>411033</Text>
-            </div>
-          </div>
+            <Text>{bluNodeDetailsInitialValues.appAffiliationType3}</Text>
+          </AntdFlex>
         </AntdFlex>
       </AntdFlex>
 
@@ -118,9 +151,42 @@ const BluNodeDetailsComponent: React.FC = () => {
           </AntdTooltip>
         </AntdFlex>
         <AntdFlex>
-          <AntdTable dataSource={subFacultyData} columns={subFacultyColumns} pagination={false} />
+          <CustomTable
+            isPagination={false}
+            dataSource={bluNodeDetailsInitialValues.subFacultyData}
+            columns={subFacultyColumns}
+          />
         </AntdFlex>
       </AntdFlex>
+
+      <CustomModal
+        title={
+          modalIdentifier === bluNodeDetailsModifier.StartingYear
+            ? translator("settings.uniInstDetails.editStartingAcademicYear")
+            : translator("settings.uniInstDetails.editEducationLevelDetails")
+        }
+        isOpen={isModalVisible}
+        footer={null}
+        width={700}
+        closable={false}
+        primaryButtonText="Update"
+        cancelText="Cancel"
+        handlePrimaryButtonClick={handleFormSubmit}
+        setIsModalVisible={setIsModalVisible}
+      >
+        <BluNodeDetailsEditPage
+          setFieldValue={formik.setFieldValue}
+          values={formik.values}
+          errors={formik.errors}
+          touched={formik.touched}
+          contentTitle={
+            modalIdentifier === bluNodeDetailsModifier.StartingYear
+              ? translator("settings.uniInstDetails.editStartingAcademicYear")
+              : translator("settings.uniInstDetails.eduLevelOffer")
+          }
+          modalIdentifier={modalIdentifier}
+        />
+      </CustomModal>
     </AntdFlex>
   );
 };
