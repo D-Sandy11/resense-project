@@ -1,5 +1,6 @@
 import { ArrowRightOutlined } from "@/core/AntdIconsWrappers";
 import { IItem } from "@/features/LandingPage/LandingPage";
+import logo from "@/assets/images/college-logo.png";
 
 export const accessListColumns = (handleConnect: (item: IItem) => void) => {
   return [
@@ -7,6 +8,7 @@ export const accessListColumns = (handleConnect: (item: IItem) => void) => {
       title: "Logo",
       dataIndex: "logo",
       key: "logo",
+      render: () => <img src={logo} alt="Logo" width={40} height={40} />,
     },
     {
       title: "Connect to",

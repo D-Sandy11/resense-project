@@ -15,6 +15,8 @@ import { accessListColumns } from "@/features/LandingPage/utils";
 import { CLIENT_TOKEN, LOGGED_IN_USER } from "@/utils/constants/appConstants";
 import { ROUTES } from "@/utils/constants/routeConstants";
 
+import "./style.scss";
+
 const { DASHBOARD, LANDING_PAGE } = ROUTES;
 
 const AccessList: React.FC = () => {
@@ -52,26 +54,32 @@ const AccessList: React.FC = () => {
   };
 
   return (
-    <>
+    <AntdFlex className="access-list-section flex-1 ovf-y px-4 py-2" gap={30} vertical>
       <AntdFlex justify="flex-end" gap="middle">
-        <AntdButton onClick={handleLogout} danger>
-          {translator("logout.logoutText")}
-        </AntdButton>
+        <AntdButton onClick={handleLogout}>{translator("logout.logoutText")}</AntdButton>
       </AntdFlex>
-      <AntdRow justify="center" align="middle">
-        <AntdTypography.Title level={3}> {translator("login.listOfAccesses")}</AntdTypography.Title>
-      </AntdRow>
+      <AntdTypography.Title level={2} className="text-light text-center">
+        {" "}
+        {translator("login.listOfAccesses")}
+      </AntdTypography.Title>
 
       <AntdRow justify="center" align="middle">
-        <AntdCol span={16}>
-          {isFetching ? (
-            <CustomSpinner />
-          ) : (
-            <AntdTable dataSource={accessList} columns={accessListColumns(handleConnect)} pagination={false} />
-          )}
+        <AntdCol span={12}>
+          <AntdFlex className="access-list-table-wrapper p-2">
+            {isFetching ? (
+              <CustomSpinner />
+            ) : (
+              <AntdTable
+                className="wp100 access-list-table"
+                dataSource={accessList}
+                columns={accessListColumns(handleConnect)}
+                pagination={false}
+              />
+            )}
+          </AntdFlex>
         </AntdCol>
       </AntdRow>
-    </>
+    </AntdFlex>
   );
 };
 

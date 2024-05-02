@@ -1,7 +1,7 @@
 import React from "react";
 import { Outlet } from "react-router";
 
-import { AntdLayout } from "@/core/AntdWrappers";
+import { AntdFlex, AntdLayout } from "@/core/AntdWrappers";
 import CustomHeader from "@/shared/CustomHeader";
 import CustomSidebar from "@/shared/CustomSidebar";
 
@@ -10,22 +10,22 @@ const { Header, Content, Sider } = AntdLayout;
 const appLayout = (wrappedComponent: React.ReactNode, isHeader: boolean, isSidebar: boolean) => {
   return (
     <>
-      <AntdLayout style={{ height: "100vh" }}>
+      <div className="d-flex flex-1 overflow-auto">
         {isSidebar && (
-          <Sider theme="light" trigger={null}>
+          <Sider theme="light" trigger={null} width="35%">
             <CustomSidebar />
           </Sider>
         )}
-        <AntdLayout>
+        <AntdFlex className="d-flex flex-column flex-1 overflow-auto">
           {isHeader && (
             <Header style={{ backgroundColor: "white" }}>
               <CustomHeader />
             </Header>
           )}
 
-          <Content>{wrappedComponent}</Content>
-        </AntdLayout>
-      </AntdLayout>
+          <Content className="d-flex flex-column flex-1 overflow-auto">{wrappedComponent}</Content>
+        </AntdFlex>
+      </div>
       <Outlet />
     </>
   );

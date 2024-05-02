@@ -1,0 +1,427 @@
+// Colors
+
+.text-light {
+  color: $white !important;
+}
+
+.bg-light {
+  background: $white !important;
+}
+
+//Flex Directions
+
+.flex-row {
+  flex-direction: column;
+}
+
+.flex-column {
+  flex-direction: column;
+}
+
+.flex-flow {
+  flex-flow: row wrap;
+}
+
+// Sizes
+
+.wp100 {
+  width: 100%;
+}
+
+.hp100 {
+  height: 100%;
+}
+
+// Image Properties
+
+.object-contain {
+  object-fit: contain;
+}
+
+.object-cover {
+  object-fit: cover;
+}
+
+// visibility Properties
+
+.v-show {
+  visibility: visible;
+}
+
+.v-hide {
+  visibility: hidden;
+}
+
+//Font Weight
+.fw-bold {
+  font-weight: $fw-700 !important;
+}
+
+.fw-semibold {
+  font-weight: $fw-600 !important;
+}
+
+.fw-medium {
+  font-weight: $fw-500 !important;
+}
+
+.fw-normal {
+  font-weight: $fw-400 !important;
+}
+
+//Text
+.text-uppercase {
+  text-transform: uppercase;
+}
+// Events
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+.p-events-none {
+  pointer-events: none;
+}
+
+// Text Properties
+
+.text-pre-line {
+  white-space: pre-line;
+}
+
+.text-nowrap {
+  white-space: nowrap;
+}
+
+.text-ellipsis {
+  text-overflow: ellipsis;
+}
+
+.text-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+//Flex
+.flex-1 {
+  flex: 1 !important;
+}
+
+// Margin Properties
+
+// For Margins and Paddings
+
+// spacing map
+$spacing-map: (
+  0: 0,
+  0\.5: 0.5rem,
+  1: 1rem,
+  1\.5: 1.5rem,
+  2: 2rem,
+  2\.5: 2.5rem,
+  3: 3rem,
+  3\.5: 3.5rem,
+  4: 4rem,
+  4\.5: 4.5rem,
+  5: 5rem,
+  5\.5: 5.5rem,
+  6: 6rem,
+  6\.5: 6.5rem,
+  7: 7rem,
+  7\.5: 7.5rem,
+  8: 8rem,
+  8\.5: 8.5rem,
+  9: 9rem,
+  9\.5: 9.5rem,
+);
+
+// spacing mixin
+@mixin spacing-modifier($property) {
+  @each $name, $space in $spacing-map {
+    &-#{$name} {
+      #{$property}: $space;
+    }
+  }
+}
+
+/* padding classes */
+.p {
+  @include spacing-modifier("padding");
+}
+
+/* padding-top classes */
+.pt,
+.py {
+  @include spacing-modifier("padding-top");
+}
+
+/* padding-bottom classes */
+.pb,
+.py {
+  @include spacing-modifier("padding-bottom");
+}
+
+/* padding-right classes */
+.pr,
+.px {
+  @include spacing-modifier("padding-right");
+}
+
+/* padding-left classes */
+.pl,
+.px {
+  @include spacing-modifier("padding-left");
+}
+
+/* margin classes */
+.m {
+  @include spacing-modifier("margin");
+}
+
+/* margin-top classes */
+.mt,
+.my {
+  @include spacing-modifier("margin-top");
+}
+
+/* margin-bottom classes */
+.mb,
+.my {
+  @include spacing-modifier("margin-bottom");
+}
+
+/* margin-right classes */
+.mr,
+.mx {
+  @include spacing-modifier("margin-right");
+}
+
+/* margin-left classes */
+.ml,
+.mx {
+  @include spacing-modifier("margin-left");
+}
+
+/* margin-top auto */
+.mt-auto,
+.my-auto {
+  margin-top: auto;
+}
+
+/* margin-bottom auto */
+.mb-auto,
+.my-auto {
+  margin-bottom: auto;
+}
+
+/* margin-right auto */
+.mr-auto,
+.mx-auto {
+  margin-right: auto;
+}
+
+/* margin-left auto */
+.ml-auto,
+.mx-auto {
+  margin-left: auto;
+}
+
+// Font Sizes
+
+$font-size-map: (
+  1: 0.5rem,
+  2: 0.625rem,
+  3: 0.75rem,
+  4: 0.875rem,
+  5: 1rem,
+  6: 1.125rem,
+  7: 1.25rem,
+  8: 1.375rem,
+  9: 1.5rem,
+  10: 1.75rem,
+  11: 2rem,
+  12: 2.5rem,
+  13: 3rem,
+);
+
+// font size mixin
+@mixin font-size-modifier($property) {
+  @each $name, $font-size in $font-size-map {
+    &-#{$name} {
+      #{$property}: $font-size;
+    }
+  }
+}
+
+/* font size classes */
+.fs {
+  @include font-size-modifier("font-size");
+}
+
+// flex/grid gap map
+$row-col-gap-map: (
+  1: 0.25rem,
+  2: 0.5rem,
+  3: 1rem,
+  4: 1.5rem,
+  5: 2rem,
+  6: 2.5rem,
+  7: 3rem,
+  8: 3.5rem,
+  9: 4rem,
+  10: 4.5rem,
+  11: 5rem,
+);
+
+// flex/grid gap mixin
+@mixin gap-modifier($property) {
+  @each $name, $gap in $row-col-gap-map {
+    &-#{$name} {
+      #{$property}: $gap;
+    }
+  }
+}
+
+/* flex/grid gap classes */
+.gap {
+  @include gap-modifier("gap");
+}
+
+// Position Properties
+
+$position-map: (
+  rel: relative,
+  abs: absolute,
+  stk: sticky,
+  fix: fixed,
+  stat: static,
+);
+
+// position mixin
+@mixin position-modifier($property) {
+  @each $name, $position in $position-map {
+    &-#{$name} {
+      #{$property}: $position;
+    }
+  }
+}
+
+/* position classes */
+.p {
+  @include position-modifier("position");
+}
+
+// Display Properties
+
+$display-map: (
+  flex: flex,
+  block: block,
+  none: none,
+);
+
+// display mixin
+@mixin display-modifier($property) {
+  @each $name, $display in $display-map {
+    &-#{$name} {
+      #{$property}: $display;
+    }
+  }
+}
+
+/* display classes */
+.d {
+  @include display-modifier("display");
+}
+
+// Justify Properties
+
+$justify-map: (
+  start: flex-start,
+  center: center,
+  end: flex-end,
+  between: space-between,
+  around: space-around,
+);
+
+// justify mixin
+@mixin justify-modifier($property) {
+  @each $name, $justify in $justify-map {
+    &-#{$name} {
+      #{$property}: $justify;
+    }
+  }
+}
+
+/* justify classes */
+.jst {
+  @include justify-modifier("justify-content");
+}
+
+// Align Properties
+
+$align-map: (
+  start: flex-start,
+  center: center,
+  end: flex-end,
+);
+
+// align mixin
+@mixin align-modifier($property) {
+  @each $name, $align in $align-map {
+    &-#{$name} {
+      #{$property}: $align;
+    }
+  }
+}
+
+/* align classes */
+.align {
+  @include align-modifier("align-items");
+}
+
+// Overflow Properties
+
+$overflow-map: (
+  auto: auto,
+  hide: hidden,
+  x: auto hidden,
+  y: hidden auto,
+);
+
+// overflow mixin
+@mixin overflow-modifier($property) {
+  @each $name, $overflow in $overflow-map {
+    &-#{$name} {
+      #{$property}: $overflow;
+    }
+  }
+}
+
+/* overflow classes */
+.ovf {
+  @include overflow-modifier("overflow");
+}
+
+// Text Align Properties
+
+$text-map: (
+  center: center,
+  left: left,
+  right: right,
+);
+
+// Text Align mixin
+@mixin text-modifier($property) {
+  @each $name, $text in $text-map {
+    &-#{$name} {
+      #{$property}: $text;
+    }
+  }
+}
+
+/* Text classes */
+
+.text {
+  @include text-modifier("text-align");
+}

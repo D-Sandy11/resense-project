@@ -1,0 +1,37 @@
+export const themeConfig = {
+  // refer below link for more clarity and easy customizations
+  // https://ant.design/theme-editor#Color
+  token: {
+    fontFamily: "'Noto Sans', sans-serif",
+    colorText: "#20293A",
+  },
+  components: {
+    // add component level Tokens here alognwith your component name first
+    Typography: {
+      titleMarginBottom: 0,
+      titleMarginTop: 0,
+    },
+    Button: {
+      colorPrimary: "#205CD1",
+      primaryColor: "#ffffff",
+      primaryShadow: "none",
+      colorPrimaryHover: "#3F91F7",
+      colorText: "#20293A",
+      paddingBlock: 4,
+      paddingInline: 16,
+      borderRadius: 8,
+      fontSize: 12,
+      fontWeight: 500,
+      defaultBg: "#EEEEEE",
+      defaultBorderColor: "#DBDBDB",
+      colorError: "#F5222D",
+      algorithm: true, // Enable algorithm
+    },
+    Table: {
+      headerBg: "#FAFAFA",
+      headerColor: "#7286A2",
+      fontWeightStrong: 400,
+      algorithm: true, // Enable algorithm
+    },
+  },
+};

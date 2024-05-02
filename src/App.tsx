@@ -6,13 +6,15 @@ import store from "@/redux/store";
 import NotificationComponent from "@/shared/Notification";
 import RoutesComponent from "@/root/RoutesComponent";
 
+import { themeConfig } from "./ThemeConfig";
+
 import "./i18n/i18n";
 
 function App() {
   const { i18n } = useTranslation();
 
   return (
-    <ConfigProvider direction={i18n.dir()}>
+    <ConfigProvider direction={i18n.dir()} theme={themeConfig}>
       <Provider store={store}>
         <AppProvider>
           <RoutesComponent />

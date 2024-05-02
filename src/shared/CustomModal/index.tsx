@@ -15,7 +15,7 @@ interface CustomModalProps {
   cancelText?: string;
   handlePrimaryButtonClick: () => void;
   handleSecondaryButtonClick?: () => void;
-  handleOnCancel: (identifier?: string) => void;
+  handleOnCancel: () => void;
 }
 
 const CustomModal: React.FC<CustomModalProps> = ({
