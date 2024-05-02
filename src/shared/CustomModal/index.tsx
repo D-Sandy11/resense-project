@@ -15,7 +15,7 @@ interface CustomModalProps {
   cancelText?: string;
   handlePrimaryButtonClick: () => void;
   handleSecondaryButtonClick?: () => void;
-  setIsModalVisible: React.Dispatch<React.SetStateAction<boolean>>;
+  handleOnCancel: (identifier?: string) => void;
 }
 
 const CustomModal: React.FC<CustomModalProps> = ({
@@ -28,7 +28,7 @@ const CustomModal: React.FC<CustomModalProps> = ({
   primaryButtonText,
   cancelText = "Cancel",
   handlePrimaryButtonClick,
-  setIsModalVisible,
+  handleOnCancel,
 }) => {
   const value = "horizontal";
   return (
@@ -44,7 +44,7 @@ const CustomModal: React.FC<CustomModalProps> = ({
             <AntdButton key="submit" type="primary" onClick={handlePrimaryButtonClick}>
               {primaryButtonText}
             </AntdButton>
-            <AntdButton onClick={() => setIsModalVisible(false)}>{cancelText}</AntdButton>
+            <AntdButton onClick={handleOnCancel}>{cancelText}</AntdButton>
           </AntdFlex>
         </AntdFlex>
       }

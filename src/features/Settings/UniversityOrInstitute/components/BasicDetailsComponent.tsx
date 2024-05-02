@@ -13,11 +13,8 @@ import BasicDetailsEditModal from "./BasicDetailsEditModal";
 const { Text, Title } = Typography;
 
 const BasicDetailsComponent: React.FC = () => {
-  const [isBasicDetailsEditModalVisible, setIsBasicDetailsEditModalVisible] = useState(false);
-
-  const showEditModal = () => {
-    setIsBasicDetailsEditModalVisible(true);
-  };
+  const [isBasicDetailsModalOpen, setIsBasicDetailsModalOpen] = useState(false);
+  const toggleBasicDetailsModalOpen = () => setIsBasicDetailsModalOpen(!isBasicDetailsModalOpen);
 
   const formik = useFormik({
     initialValues: basicDetailsInitialValues,
@@ -37,7 +34,7 @@ const BasicDetailsComponent: React.FC = () => {
     <AntdFlex vertical>
       <AntdFlex justify="space-between">
         <AntdFlex>
-          <AntdButton type="default" icon={<EditOutlined />} onClick={showEditModal}>
+          <AntdButton type="default" icon={<EditOutlined />} onClick={toggleBasicDetailsModalOpen}>
             {translator("settings.uniInstDetails.edit")}
           </AntdButton>
         </AntdFlex>
@@ -140,18 +137,14 @@ const BasicDetailsComponent: React.FC = () => {
 
       <CustomModal
         title={translator("settings.uniInstDetails.editUniInstDetails")}
-        isOpen={isBasicDetailsEditModalVisible}
+        isOpen={isBasicDetailsModalOpen}
         closable={false}
         footer={null}
         width={1000}
         primaryButtonText="Update"
-        secondaryButtonText="?"
         cancelText="Cancel"
         handlePrimaryButtonClick={handleFormSubmit}
-        handleSecondaryButtonClick={() => {
-          "?";
-        }}
-        setIsModalVisible={setIsBasicDetailsEditModalVisible}
+        handleOnCancel={toggleBasicDetailsModalOpen}
       >
         <BasicDetailsEditModal
           setFieldValue={formik.setFieldValue}

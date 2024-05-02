@@ -11,6 +11,9 @@ import {
   MenuOutlined,
   Loading3QuartersOutlined,
   MailOutlined,
+  MoreOutlined,
+  ArrowRightOutlined,
+  ArrowLeftOutlined,
 } from "@ant-design/icons";
 
 export {
@@ -26,4 +29,7 @@ export {
   MenuOutlined,
   Loading3QuartersOutlined,
   MailOutlined,
+  MoreOutlined,
+  ArrowRightOutlined,
+  ArrowLeftOutlined,
 };

@@ -21,10 +21,11 @@ const BluNodeDetailsComponent: React.FC = () => {
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [modalIdentifier, setModalIdentifier] = useState("");
 
-  const showEditModal = (identifier: string) => {
-    setIsModalVisible(true);
+  const handleModalIdentifier = (identifier: string) => {
     setModalIdentifier(identifier);
   };
+
+  const toggleModal = () => setIsModalVisible(!isModalVisible);
 
   const formik = useFormik({
     initialValues: bluNodeDetailsInitialValues,
@@ -60,7 +61,10 @@ const BluNodeDetailsComponent: React.FC = () => {
             <AntdButton
               type="text"
               icon={<EditOutlined />}
-              onClick={() => showEditModal(bluNodeDetailsModifier.StartingYear)}
+              onClick={() => {
+                toggleModal();
+                handleModalIdentifier(bluNodeDetailsModifier.StartingYear);
+              }}
             />
           </AntdFlex>
         </AntdFlex>
@@ -90,7 +94,10 @@ const BluNodeDetailsComponent: React.FC = () => {
               <AntdButton
                 type="text"
                 icon={<EditOutlined />}
-                onClick={() => showEditModal(bluNodeDetailsModifier.EduLevelOffer1)}
+                onClick={() => {
+                  toggleModal();
+                  handleModalIdentifier(bluNodeDetailsModifier.EduLevelOffer1);
+                }}
               />
             </AntdFlex>
           </AntdFlex>
@@ -108,7 +115,10 @@ const BluNodeDetailsComponent: React.FC = () => {
               <AntdButton
                 type="text"
                 icon={<EditOutlined />}
-                onClick={() => showEditModal(bluNodeDetailsModifier.EduLevelOffer2)}
+                onClick={() => {
+                  toggleModal();
+                  handleModalIdentifier(bluNodeDetailsModifier.EduLevelOffer2);
+                }}
               />
             </AntdFlex>
           </AntdFlex>
@@ -172,7 +182,7 @@ const BluNodeDetailsComponent: React.FC = () => {
         primaryButtonText="Update"
         cancelText="Cancel"
         handlePrimaryButtonClick={handleFormSubmit}
-        setIsModalVisible={setIsModalVisible}
+        handleOnCancel={toggleModal}
       >
         <BluNodeDetailsEditPage
           setFieldValue={formik.setFieldValue}

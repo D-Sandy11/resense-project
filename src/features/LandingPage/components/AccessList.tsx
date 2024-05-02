@@ -2,14 +2,15 @@ import React from "react";
 import { useNavigate } from "react-router-dom";
 
 import CustomSpinner from "@/shared/CustomSpinner";
-import { AntdAvatar, AntdButton, AntdCol, AntdFlex, AntdList, AntdRow, AntdTypography } from "@/core/AntdWrappers";
+import { AntdButton, AntdCol, AntdFlex, AntdRow, AntdTable, AntdTypography } from "@/core/AntdWrappers";
 
 import { useGenerateTokenMutation, useGetAccessListQuery } from "@/features/LandingPage/api";
-import { setLoggedInUserDetails } from "@/features/LandingPage/slice";
 import { IGenerateTokenResponse, IItem } from "@/features/LandingPage/LandingPage";
 import { useAppDispatch } from "@/redux/reduxHooks";
 import translator from "@/i18n/translator";
 import session from "@/utils/helpers/session";
+import { setLoggedInUserDetails } from "@/features/LandingPage/slice";
+import { accessListColumns } from "@/features/LandingPage/utils";
 
 import { CLIENT_TOKEN, LOGGED_IN_USER } from "@/utils/constants/appConstants";
 import { ROUTES } from "@/utils/constants/routeConstants";
@@ -33,6 +34,7 @@ const AccessList: React.FC = () => {
 
   const handleConnect = async (item: IItem) => {
     const { data }: IGenerateTokenResponse = await generateToken({ user: { uid: item.uid } });
+
     const loggedInUser = data?.data?.logged_in_account;
 
     if (data?.success) {
@@ -65,25 +67,7 @@ const AccessList: React.FC = () => {
           {isFetching ? (
             <CustomSpinner />
           ) : (
-            <AntdList
-              itemLayout="horizontal"
-              dataSource={accessList}
-              renderItem={(item: IItem, index) => (
-                <AntdList.Item
-                  actions={[
-                    <a key="connect" onClick={() => handleConnect(item)}>
-                      {translator("login.connect")}
-                    </a>,
-                  ]}
-                >
-                  <AntdList.Item.Meta
-                    avatar={<AntdAvatar src={`https://api.dicebear.com/7.x/miniavs/svg?seed=${index}`} />}
-                    title={item?.organisation?.name}
-                  />
-                  <AntdList.Item.Meta title={item?.userType} />
-                </AntdList.Item>
-              )}
-            />
+            <AntdTable dataSource={accessList} columns={accessListColumns(handleConnect)} pagination={false} />
           )}
         </AntdCol>
       </AntdRow>

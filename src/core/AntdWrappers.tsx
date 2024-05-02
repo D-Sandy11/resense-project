@@ -27,6 +27,7 @@ import {
   Image as AntdImage,
   Flex as AntdFlex,
   Result,
+  Tag,
 } from "antd";
 import {
   // LayoutProps,
@@ -91,3 +92,4 @@ export { Flex as AntdFlex };
 export { Menu as AntdMenu };
 export { Result as AntdResult };
 export { Spin as AntdSpin };
+export { Tag as AntdTag };

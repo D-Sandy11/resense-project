@@ -52,7 +52,7 @@ const CustomHeader: React.FC = () => {
     <AntdFlex align="center" justify="end" gap="middle">
       <SettingOutlined onClick={handleSettings} />
 
-      <AntdPopver content={content}>
+      <AntdPopver content={content} trigger="click">
         <img height={25} width={25} src={`https://api.dicebear.com/7.x/miniavs/svg?seed=1`} alt="profile" />
       </AntdPopver>
     </AntdFlex>

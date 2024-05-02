@@ -1,6 +1,6 @@
 import { AntdButton, AntdCol, AntdFlex, AntdRow, AntdTable, AntdTypography } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
-import { adminColumns, adminData } from "@/features/Settings/Admins/utils";
+import adminColumns, { adminData } from "@/features/Settings/Admins/utils";
 
 const AdminsComponent = () => {
   return (

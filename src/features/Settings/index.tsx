@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, Navigate, Outlet, Route, Routes } from "react-router-dom";
 
 import { AntdCol, AntdFlex, AntdList, AntdRow, AntdTypography, AntdInput } from "@/core/AntdWrappers";
-import { ArrowLeftOutlined } from "@ant-design/icons";
+import { ArrowLeftOutlined } from "@/core/AntdIconsWrappers";
 import UniOrInstiDetails from "@/features/Settings/UniversityOrInstitute";
 import AcademicYear from "@/features/Settings/AcademicYear";
 import Admins from "@/features/Settings/Admins";

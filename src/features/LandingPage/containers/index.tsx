@@ -9,17 +9,14 @@ import {
   useAuthenticateUserWithInvitationMutation,
   useValidateInvitationQuery,
 } from "@/features/LandingPage/api";
-import {
-  IAuthenticateUserResponse,
-  IAuthenticateUserWithInvitationResponse,
-  IValidateInvitationResponse,
-} from "@/features/LandingPage/LandingPage";
+import { IAuthenticateUserResponse, IAuthenticateUserWithInvitationResponse } from "@/features/LandingPage/LandingPage";
 import session from "@/utils/helpers/session";
 
 import { LOGIN_WITH_USER_PLATFORM, ORG_APP_NAME } from "@/utils/constants/apiConstants";
 import { ROUTES } from "@/utils/constants/routeConstants";
 import { ACTION, INVITATION, OTP, PARENT_UUID, USER_UUID } from "@/features/LandingPage/constants";
 import { CLIENT_TOKEN, LOGGED_IN_USER, PARENT_TOKEN } from "@/utils/constants/appConstants";
+import CustomSpinner from "@/shared/CustomSpinner";
 
 const { ACCESS_LIST, DASHBOARD, INVALID_INVITATION } = ROUTES;
 
@@ -37,7 +34,8 @@ const LandingPageContainer: React.FC = () => {
 
   const [authenticateUser] = useAuthenticateUserMutation();
   const [authenticateUserWithInvitation] = useAuthenticateUserWithInvitationMutation();
-  const data: IValidateInvitationResponse = useValidateInvitationQuery(
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const { data, isSuccess, isFetching }: any = useValidateInvitationQuery(
     userUuid
       ? {
           user: { uid: userUuid },
@@ -45,21 +43,23 @@ const LandingPageContainer: React.FC = () => {
       : skipToken,
   );
 
-  const userData = data?.data;
-
   // To handle Login with invitation case
   const handleValidateInvitation = () => {
     // If invitation valid redirect to user platform with userUuid, action and email else redirect to invalid invitation page
-    if (userData?.data && userData?.success) {
-      const { attributes } = userData.data;
-
-      const encodedEmail = btoa(attributes.email);
-
-      window.location.replace(
-        `${LOGIN_WITH_USER_PLATFORM}?appName=${ORG_APP_NAME}&action=invitation&userUuid=${userUuid}&email=${encodedEmail}`,
-      );
+    if (isFetching) {
+      return <CustomSpinner />;
     } else {
-      navigate(INVALID_INVITATION);
+      if (isSuccess) {
+        const { attributes } = data.data;
+
+        const encodedEmail = btoa(attributes.email);
+
+        window.location.replace(
+          `${LOGIN_WITH_USER_PLATFORM}?appName=${ORG_APP_NAME}&action=invitation&userUuid=${userUuid}&email=${encodedEmail}`,
+        );
+      } else {
+        navigate(INVALID_INVITATION);
+      }
     }
   };
 
@@ -148,7 +148,7 @@ const LandingPageContainer: React.FC = () => {
     if (action === INVITATION && userUuid) {
       handleValidateInvitation();
     }
-  }, [userData?.success, action, userUuid]);
+  }, [action, userUuid, isFetching]);
 
   return <LandingPageComponent handleLoginWithBluNode={handleLoginWithBluNode} />;
 };

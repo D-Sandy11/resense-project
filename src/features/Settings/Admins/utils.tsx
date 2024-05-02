@@ -1,48 +1,82 @@
-import { EditOutlined } from "@/core/AntdIconsWrappers";
-import { IAcademicDetails } from "@/features/Settings/settings";
+import { AntdTag } from "@/core/AntdWrappers";
+import { humanizeText } from "@/utils/textUtils";
+import ActionPopover from "./components/ActionPopover";
+import { BLUE, GREEN, RED } from "../constants";
 
-export const adminData: IAcademicDetails[] = [
+export const statusColumn = (item: string) => {
+  let colorType = GREEN;
+  if (item === "active") {
+    colorType = GREEN;
+  } else if (item === "inactive") {
+    colorType = RED;
+  } else if (item === "invitation_sent") {
+    colorType = BLUE;
+  } else {
+    colorType = GREEN;
+  }
+
+  return <AntdTag color={colorType}>{humanizeText(item)}</AntdTag>;
+};
+
+export const adminData = [
   {
-    key: "diploma",
-    educationLevel: "Diploma",
-    startDate: "12/05/2021",
-    endDate: "12/05/2022",
+    key: "asdajjk",
+    name: "Suraj Ronge",
+    name_blunode: "SB Ronge",
+    email: "sampleemail@gmail.com",
+    contact_no: "96543215",
+    status: "active",
   },
   {
-    key: "ug",
-    educationLevel: "UG",
-    startDate: "12/05/2021",
-    endDate: "12/05/2022",
+    key: "asdajjdsk",
+    name: "Rutuja Dhokchaule",
+    name_blunode: "Rutu Dhokchaule",
+    email: "sampleemail@gmail.com",
+    contact_no: "96543215",
+    status: "inactive",
   },
   {
-    key: "pg",
-    educationLevel: "PG",
-    startDate: "12/05/2021",
-    endDate: "12/05/2021",
+    key: "asdajjkgfhg",
+    name: "mahima Tripathi",
+    name_blunode: "MT Tripathi",
+    email: "sampleemail@gmail.com",
+    contact_no: "96543215",
+    status: "invitation_sent",
   },
 ];
 
-export const adminColumns = [
+const adminColumns = [
   {
-    title: "Education Level",
-    dataIndex: "educationLevel",
-    key: "educationLevel",
+    title: "Name",
+    dataIndex: "name",
+    key: "name",
   },
   {
-    title: "Academic Year Start Date",
-    dataIndex: "startDate",
-    key: "startDate",
+    title: "Name(as per BluNode Account) ",
+    dataIndex: "name_blunode",
+    key: "name_blunode",
   },
   {
-    title: "Academic Year End Date",
-    dataIndex: "endDate",
-    key: "endDate",
+    title: "Email",
+    dataIndex: "email",
+    key: "email",
+  },
+  {
+    title: "Contact No.",
+    dataIndex: "contact_no",
+    key: "contact_no",
+  },
+  {
+    title: "Status",
+    dataIndex: "status",
+    key: "status",
+    render: (item: string) => statusColumn(item),
   },
   {
     title: "Action",
     key: "action",
-    render: () => (
-      <EditOutlined onClick={() => alert("Edit icon clicked")} style={{ color: "blue", cursor: "pointer" }} />
-    ),
+    render: () => <ActionPopover />,
   },
 ];
+
+export default adminColumns;
