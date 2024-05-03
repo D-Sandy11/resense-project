@@ -1,15 +1,18 @@
 import React, { useState } from "react";
 
-import { AntdButton, AntdFlex, AntdTabs } from "@/core/AntdWrappers";
-import { MenuOutlined } from "@/core/AntdIconsWrappers";
+import { AntdTabs } from "@/core/AntdWrappers";
 import { MenuProps } from "antd";
 import { useNavigate } from "react-router-dom";
 import { tabItems } from "./utils";
+import { RootState } from "@/redux/store";
+import { useAppDispatch, useAppSelector } from "@/redux/reduxHooks";
+import { setMenuCollapsed } from "@/features/Dashboard/slice";
 
 const CustomSidebar: React.FC = () => {
   const [activeKey, setActiveKey] = useState<string>("myDashboard");
+  const dispatch = useAppDispatch();
 
-  const [collapsed, setCollapsed] = useState(false);
+  const { isMenuCollapsed } = useAppSelector((state: RootState) => state.app);
 
   const handleTabChange = (key: string) => {
     setActiveKey(key);
@@ -26,30 +29,20 @@ const CustomSidebar: React.FC = () => {
 
   const handleOnTabClick = (value: string) => {
     //TODO: need to handle onclick
+    dispatch(setMenuCollapsed({ collapsed: false }));
+
     console.log(value);
   };
 
   return (
-    <AntdFlex vertical gap="middle">
-      <AntdButton
-        type="text"
-        icon={<MenuOutlined />}
-        onClick={() => setCollapsed(!collapsed)}
-        style={{
-          fontSize: "16px",
-          width: 50,
-          height: 50,
-        }}
-      />
-      <AntdTabs
-        style={{ height: "100vh" }}
-        tabPosition="left"
-        activeKey={activeKey}
-        items={tabItems(collapsed, onClick)}
-        onChange={handleTabChange}
-        onTabClick={handleOnTabClick}
-      />
-    </AntdFlex>
+    <AntdTabs
+      style={{ height: "100vh" }}
+      tabPosition="left"
+      activeKey={activeKey}
+      items={tabItems(isMenuCollapsed, onClick)}
+      onChange={handleTabChange}
+      onTabClick={handleOnTabClick}
+    />
   );
 };
 

@@ -38,14 +38,12 @@ const menuItems: any = [
 ];
 
 export const tabItems: any = (collapsed: boolean | undefined, onClick: MenuClickEventHandler | undefined) => {
-  console.log(collapsed);
-
   return [
     {
       key: "myDashboard",
       label: "My Dashboard",
       icon: <AppstoreOutlined />,
-      children: (
+      children: !collapsed && (
         <AntdMenu
           style={{ width: "10rem", height: "100vh" }}
           theme="light"
@@ -60,7 +58,7 @@ export const tabItems: any = (collapsed: boolean | undefined, onClick: MenuClick
       key: "employee",
       label: "Employee",
       icon: <UserOutlined />,
-      children: (
+      children: !collapsed && (
         <AntdMenu
           style={{ width: "10rem", height: "100vh" }}
           theme="light"
@@ -74,7 +72,7 @@ export const tabItems: any = (collapsed: boolean | undefined, onClick: MenuClick
       key: "admission",
       label: "Admission",
       icon: <AuditOutlined />,
-      children: (
+      children: !collapsed && (
         <AntdMenu
           style={{ width: "10rem", height: "100vh" }}
           theme="light"
@@ -88,7 +86,7 @@ export const tabItems: any = (collapsed: boolean | undefined, onClick: MenuClick
       key: "attendance",
       label: "Attendance",
       icon: <CheckOutlined />,
-      children: (
+      children: !collapsed && (
         <AntdMenu
           style={{ width: "10rem", height: "100vh" }}
           theme="light"
