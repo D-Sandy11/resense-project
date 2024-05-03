@@ -81,11 +81,24 @@
     "academicYear": {
       "title": "Academic Years",
       "academicYearButton": "Add Academic Year",
-      "yearTitle": "2023-24"
-    },
-    "admins": {
-      "title": "Admins",
-      "addAdmin": "Add Admin"
+      "yearTitle": "2023-24",
+      "addAcademicYear": "Add Academic Year",
+      "add": "Add",
+      "cancel": "Cancel",
+      "diploma": "Diploma",
+      "academicyearstartDate": "Academic year start Date",
+      "academicyearEndDate": "Academic year End Date",
+      "checkboxText": "Apply changes to all the classes of all the educationLevel programs in Academic Duration for the selected academic year",
+      "ug": "UG",
+      "pg": "PG",
+      "update": "Update",
+      "date": "2018-19",
+      "editAcademicYears": "Edit Academic Years",
+      "startDateRequired": "Start date is required",
+      "startDateMessage": "Start date must be today or later",
+      "endDate": "End date is required",
+      "endDateMessage": "End date must be after start date",
+      "selectAcademicYear": "Select Academic Year"
     }
   }
 }

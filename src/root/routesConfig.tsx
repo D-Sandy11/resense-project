@@ -6,10 +6,9 @@ import AccessList from "@/features/LandingPage/components/AccessList";
 import InvalidInvitation from "@/features/LandingPage/components/InvalidInvitation";
 
 import Dashboard from "@/features/Dashboard";
-// import BasicDetailContainer from "@/features/Settings/containers/UniOrInstiDetails/BasicDetailContainer";
-// import BluNodeDetailContainer from "@/features/Settings/containers/UniOrInstiDetails/BluNodeDetailContainer";
 
 import { ROUTES } from "@/utils/constants/routeConstants";
+
 import Settings from "@/features/Settings";
 
 const { NOT_FOUND, LANDING_PAGE, ACCESS_LIST, INVALID_INVITATION, DASHBOARD, SETTINGS } = ROUTES;
@@ -79,7 +78,6 @@ const routesConfig: Array<IRoutesConfig> = [
     isHeader: true,
     isSidebar: false,
   },
-
   // {
   //   key: "uniInstituteBasicDetails",
   //   path: SETTINGS + UNI_INSTITUTE_DETAILS + UNI_INST_BASIC_DETAILS,

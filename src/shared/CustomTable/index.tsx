@@ -1,7 +1,7 @@
 import React from "react";
 import { Table } from "antd";
 import { ColumnsType, TablePaginationConfig } from "antd/es/table";
-import { IsubFacultyData } from "@/features/Settings/settings";
+import { IsubFacultyData, IAcademicDetails } from "@/features/Settings/settings";
 
 interface ISortTableProps<T> {
   dataSource: T[];
@@ -12,7 +12,7 @@ interface ISortTableProps<T> {
   isPagination: false | TablePaginationConfig | undefined;
 }
 
-export const CustomTable: React.FC<ISortTableProps<IsubFacultyData>> = ({
+export const CustomTable: React.FC<ISortTableProps<IsubFacultyData | IAcademicDetails>> = ({
   dataSource,
   columns,
   scroll,

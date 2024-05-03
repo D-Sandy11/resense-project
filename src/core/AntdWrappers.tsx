@@ -5,7 +5,7 @@ import {
   Switch as AntdSwitch,
   Select,
   Checkbox as AntdCheckbox,
-  DatePicker as AntdDatePicker,
+  DatePicker,
   Form,
   Input,
   Button as AntdButton,
@@ -15,7 +15,6 @@ import {
   Typography,
   List,
   Avatar,
-  Modal,
   Tabs,
   Layout,
   Tooltip,
@@ -27,6 +26,7 @@ import {
   Image as AntdImage,
   Flex as AntdFlex,
   Result,
+  Modal,
   Tag,
 } from "antd";
 import {
@@ -37,7 +37,7 @@ import {
   SwitchProps,
   // SelectProps,
   CheckboxProps,
-  DatePickerProps,
+  // DatePickerProps,
   ButtonProps,
   ImageProps,
   FlexProps,
@@ -52,7 +52,7 @@ const Switch: React.FC<SwitchProps> = (props) => <AntdSwitch {...props} />;
 // const Select: React.FC<SelectProps> = (props) => <AntdSelect {...props} />;
 // const Select: React.FC<SelectProps> = (props) => <Select {...props} />;
 const Checkbox: React.FC<CheckboxProps> = (props) => <AntdCheckbox {...props} />;
-const DatePicker: React.FC<DatePickerProps> = (props) => <AntdDatePicker {...props} />;
+// const DatePicker: React.FC<DatePickerProps> = (props) => <AntdDatePicker {...props} />;
 const Button: React.FC<ButtonProps> = (props) => <AntdButton {...props} />;
 const Image: React.FC<ImageProps> = (props) => <AntdImage {...props} />;
 const Flex: React.FC<FlexProps> = (props) => <AntdFlex {...props} />;
@@ -78,7 +78,6 @@ export { Layout as AntdLayout };
 export { List as AntdList };
 export { Avatar as AntdAvatar };
 export { Tabs as AntdTabs };
-export { Modal as AntdModal };
 export { Space as AntdSpace };
 export { Radio as AntdRadio };
 export { Select };
@@ -93,3 +92,4 @@ export { Menu as AntdMenu };
 export { Result as AntdResult };
 export { Spin as AntdSpin };
 export { Tag as AntdTag };
+export { Modal as AntdModal };

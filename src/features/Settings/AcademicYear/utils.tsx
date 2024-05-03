@@ -1,7 +1,8 @@
+import * as Yup from "yup";
 import { EditOutlined } from "@/core/AntdIconsWrappers";
 import { IAcademicDetails, IAcademicYear } from "@/features/Settings/settings";
 
-export const academicDetails: IAcademicDetails[] = [
+const academicDetails: IAcademicDetails[] = [
   {
     key: "diploma",
     educationLevel: "Diploma",
@@ -45,7 +46,9 @@ export const academicYears: IAcademicYear[] = [
   },
 ];
 
-export const columns = [
+type HandleEditClick = (record: IAcademicDetails) => void;
+
+export const columns = (handleEditClick: HandleEditClick) => [
   {
     title: "Education Level",
     dataIndex: "educationLevel",
@@ -64,8 +67,39 @@ export const columns = [
   {
     title: "Action",
     key: "action",
-    render: () => (
-      <EditOutlined onClick={() => alert("Edit icon clicked")} style={{ color: "blue", cursor: "pointer" }} />
+    render: (record: IAcademicDetails) => (
+      <EditOutlined onClick={() => handleEditClick(record)} style={{ color: "blue", cursor: "pointer" }} />
     ),
   },
 ];
+
+export const EditAcademicYearValidationSchema = Yup.object().shape({
+  startDate: Yup.date()
+    .required("settings.academicYear.startDateRequired")
+    .min(new Date(), "settings.academicYear.startDateMessage"),
+  endDate: Yup.date()
+    .required("settings.academicYear.endDate")
+    .min(Yup.ref("startDate"), "settings.academicYear.endDateMessage"),
+});
+
+export const AcademicYearInitialValues = {
+  // Define your initial form values here
+  startDate: "",
+  endDate: "",
+  applyToAll: false,
+};
+
+export const subFacultyColumns = [
+  {
+    title: "Sr no",
+    dataIndex: "srNo",
+    key: "srNo",
+  },
+  {
+    title: "Sub-Faculty of Study",
+    dataIndex: "subFacultyOfStudy",
+    key: "subFacultyOfStudy",
+  },
+];
+
+export default academicDetails;

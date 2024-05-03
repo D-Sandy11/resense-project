@@ -1,4 +1,5 @@
 import { SETTINGS_ROUTES, ROUTES } from "@/utils/constants/routeConstants";
+import { IsubFacultyData } from "./settings";
 
 const { NOT_FOUND } = ROUTES;
 const { UNI_INSTITUTE_DETAILS, ACADEMIC_YEARS_DETAILS, ADMINS } = SETTINGS_ROUTES;
@@ -19,4 +20,10 @@ export const settingsMenuOptions = [
   { title: "Access Rights - Approval Process", path: NOT_FOUND },
   { title: "Academic Master", path: NOT_FOUND },
   { title: "Bank Details", path: NOT_FOUND },
+];
+
+export const subFacultyData: IsubFacultyData[] = [
+  { srNo: "1", subFacultyOfStudy: "Engieering and Technology" },
+  { srNo: "2", subFacultyOfStudy: "Engieering and Technology" },
+  { srNo: "3", subFacultyOfStudy: "Engieering and Technology" },
 ];
