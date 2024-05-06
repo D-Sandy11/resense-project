@@ -3,7 +3,6 @@ import { ILoginState } from "./LandingPage";
 
 const initialState: ILoginState = {
   user: {
-    id: 0,
     name: "",
     uid: "",
     email: "",
@@ -11,9 +10,11 @@ const initialState: ILoginState = {
     status: false,
     created_at: "",
     updated_at: "",
-    org_uid: "",
     parent_uid: "",
-    invitation_expire_at: null,
+    org_uid: "",
+    userType: "",
+    organisation_name: "",
+    organisation_code: "",
   },
 };
 

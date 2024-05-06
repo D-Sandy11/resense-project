@@ -1,11 +1,12 @@
-import React from "react";
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import CustomSpinner from "@/shared/CustomSpinner";
 import { AntdButton, AntdCol, AntdFlex, AntdRow, AntdTable, AntdTypography } from "@/core/AntdWrappers";
 
 import { useGenerateTokenMutation, useGetAccessListQuery } from "@/features/LandingPage/api";
-import { IGenerateTokenResponse, IItem } from "@/features/LandingPage/LandingPage";
+import { IGenerateTokenResponse, IUser } from "@/features/LandingPage/LandingPage";
 import { useAppDispatch } from "@/redux/reduxHooks";
 import translator from "@/i18n/translator";
 import session from "@/utils/helpers/session";
@@ -23,10 +24,10 @@ const AccessList: React.FC = () => {
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const { data, isFetching }: any = useGetAccessListQuery({});
   const [generateToken] = useGenerateTokenMutation();
 
+  const [modifiedAccessList, setModifiedAccessList] = useState<IUser[]>([]);
   const accessList = data?.data?.accesses?.all_accounts || [];
 
   const handleLogout = () => {
@@ -34,13 +35,13 @@ const AccessList: React.FC = () => {
     navigate(LANDING_PAGE);
   };
 
-  const handleConnect = async (item: IItem) => {
+  const handleConnect = async (item: IUser) => {
     const { data }: IGenerateTokenResponse = await generateToken({ user: { uid: item.uid } });
 
     const loggedInUser = data?.data?.logged_in_account;
 
     if (data?.success) {
-      const userDetails = loggedInUser?.user;
+      const userDetails = loggedInUser?.user?.data?.attributes;
 
       // Save the data in the reducer
       dispatch(setLoggedInUserDetails({ user: userDetails }));
@@ -53,13 +54,16 @@ const AccessList: React.FC = () => {
     }
   };
 
+  useEffect(() => {
+    setModifiedAccessList(accessList.map((element: any) => element.attributes));
+  }, [accessList]);
+
   return (
     <AntdFlex className="access-list-section flex-1 ovf-y px-4 py-2" gap={30} vertical>
       <AntdFlex justify="flex-end" gap="middle">
         <AntdButton onClick={handleLogout}>{translator("logout.logoutText")}</AntdButton>
       </AntdFlex>
       <AntdTypography.Title level={2} className="text-light text-center">
-        {" "}
         {translator("login.listOfAccesses")}
       </AntdTypography.Title>
 
@@ -71,7 +75,7 @@ const AccessList: React.FC = () => {
             ) : (
               <AntdTable
                 className="wp100 access-list-table"
-                dataSource={accessList}
+                dataSource={modifiedAccessList}
                 columns={accessListColumns(handleConnect)}
                 pagination={false}
               />

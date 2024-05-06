@@ -5,6 +5,7 @@ import session from "@/utils/helpers/session";
 import translator from "@/i18n/translator";
 
 import { LOGGED_IN_USER } from "@/utils/constants/appConstants";
+import { humanizeText } from "@/utils/textUtils";
 
 const Dashboard: React.FC = () => {
   const loggedInUser = session.getItem(LOGGED_IN_USER);
@@ -12,7 +13,7 @@ const Dashboard: React.FC = () => {
   return (
     <AntdResult
       status="success"
-      title={translator("dashboard.welcomeText") + " " + loggedInUser?.name}
+      title={translator("dashboard.welcomeText") + " " + humanizeText(loggedInUser?.data?.attributes?.name)}
       subTitle={translator("dashboard.welcomeSubtext")}
     />
   );

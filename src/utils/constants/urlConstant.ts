@@ -1,5 +1,5 @@
-export const AUTHENTICATE_USER = "authenticate";
-export const AUTHENTICATE_USER_WITH_INVITATION = "validate_and_update_user";
-export const GENERATE_TOKEN = "generate_token";
+export const AUTHENTICATE_USER = "authentication/authenticate";
+export const AUTHENTICATE_USER_WITH_INVITATION = "authentication/validate_and_update_user";
+export const GENERATE_TOKEN = "authentication/generate_token";
+export const ACCESS_LIST = "authentication/access_list";
 export const VALIDATE_INVITATION = "users/details";
-export const ACCESS_LIST = "access_list";

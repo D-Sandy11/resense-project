@@ -1,13 +1,18 @@
 //component and comntainer types
-
-export interface IItem {
+interface IUser {
+  name: string;
   uid: string;
+  email: string;
+  contact: string;
+  status: boolean;
+  created_at: string;
+  updated_at: string;
+  parent_uid: string;
+  org_uid: string;
   userType: string;
-  organisation: {
-    name: string;
-  };
+  organisation_name: string;
+  organisation_code: string;
 }
-
 export interface IValidateInvitationResponse {
   data?: {
     data: {
@@ -24,7 +29,10 @@ export interface IValidateInvitationResponse {
 
 export interface IAuthenticateUserWithInvitationResponse {
   data?: {
-    data: { accesses: { token: string; all_accounts: [] }; logged_in_account: { token: ""; user: IUser } };
+    data: {
+      accesses: { token: string; all_accounts: [] };
+      logged_in_account: { token: ""; user: { data: { attributes: IUser } } };
+    };
     success: boolean;
     message: string;
   } | void;
@@ -33,7 +41,10 @@ export interface IAuthenticateUserWithInvitationResponse {
 
 export interface IAuthenticateUserResponse {
   data?: {
-    data: { accesses: { token: string; all_accounts: [] }; logged_in_account: { token: ""; user: IUser } };
+    data: {
+      accesses: { token: string; all_accounts: [] };
+      logged_in_account: { token: ""; user: { data: { attributes: IUser } } };
+    };
     success: boolean;
     message: string;
   } | void;
@@ -42,7 +53,7 @@ export interface IAuthenticateUserResponse {
 
 export interface IGenerateTokenResponse {
   data?: {
-    data: { logged_in_account: { token: ""; user: IUser } };
+    data: { logged_in_account: { token: ""; user: { data: { attributes: IUser } } } };
     success: boolean;
     message: string;
   } | void;
@@ -51,7 +62,7 @@ export interface IGenerateTokenResponse {
 
 export interface IGetAccessTokenResponse {
   data?: {
-    data: { accesses: { all_accounts: Array<IItem> } };
+    data: { accesses: { all_accounts: Array<IUser> } };
     success: boolean;
     message: string;
   } | void;
@@ -85,20 +96,6 @@ export interface IValidateInvitation {
 }
 
 //slice types
-interface IUser {
-  id: number;
-  name: string;
-  uid: string;
-  email: string;
-  contact: string;
-  status: boolean;
-  created_at: string;
-  updated_at: string;
-  org_uid: string;
-  parent_uid: string;
-  invitation_expire_at: string | null;
-}
-
 export interface ILoginState {
   user: IUser | undefined;
 }

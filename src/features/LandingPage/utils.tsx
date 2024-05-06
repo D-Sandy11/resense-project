@@ -1,8 +1,8 @@
 import { ArrowRightOutlined } from "@/core/AntdIconsWrappers";
-import { IItem } from "@/features/LandingPage/LandingPage";
+import { IUser } from "@/features/LandingPage/LandingPage";
 import logo from "@/assets/images/college-logo.png";
 
-export const accessListColumns = (handleConnect: (item: IItem) => void) => {
+export const accessListColumns = (handleConnect: (item: IUser) => void) => {
   return [
     {
       title: "Logo",
@@ -12,8 +12,8 @@ export const accessListColumns = (handleConnect: (item: IItem) => void) => {
     },
     {
       title: "Connect to",
-      dataIndex: "name",
-      key: "name",
+      dataIndex: "organisation_name",
+      key: "organisation_name",
     },
     {
       title: "Role",
@@ -22,8 +22,8 @@ export const accessListColumns = (handleConnect: (item: IItem) => void) => {
     },
     {
       title: "Action",
-      key: "contact_no",
-      render: (item: IItem) => <ArrowRightOutlined onClick={() => handleConnect(item)} />,
+      key: "connect",
+      render: (item: IUser) => <ArrowRightOutlined onClick={() => handleConnect(item)} />,
     },
   ];
 };
