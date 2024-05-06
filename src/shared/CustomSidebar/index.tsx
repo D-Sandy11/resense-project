@@ -1,48 +1,41 @@
 import React, { useState } from "react";
 
-import { AntdTabs } from "@/core/AntdWrappers";
-import { MenuProps } from "antd";
-import { useNavigate } from "react-router-dom";
+import { AntdFlex, AntdTabs } from "@/core/AntdWrappers";
 import { tabItems } from "./utils";
-import { RootState } from "@/redux/store";
 import { useAppDispatch, useAppSelector } from "@/redux/reduxHooks";
-import { setMenuCollapsed } from "@/features/Dashboard/slice";
+import { setMenuCollapsed } from "@/shared/CustomSidebar/slice";
+import MenuComponents from "./MenuComponents";
+import { RootState } from "@/redux/store";
 
 const CustomSidebar: React.FC = () => {
-  const [activeKey, setActiveKey] = useState<string>("myDashboard");
+  const [activeKey, setActiveKey] = useState<string>("dashboard");
   const dispatch = useAppDispatch();
 
-  const { isMenuCollapsed } = useAppSelector((state: RootState) => state.app);
+  const { isMenuCollapsed } = useAppSelector((state: RootState) => state.sidebar);
 
   const handleTabChange = (key: string) => {
     setActiveKey(key);
   };
 
-  const navigate = useNavigate();
-
-  const onClick: MenuProps["onClick"] = (e) => {
-    //handle navigations here
-    if (e.key === "sub1") {
-      navigate("/settings");
-    }
-  };
-
   const handleOnTabClick = (value: string) => {
     //TODO: need to handle onclick
     dispatch(setMenuCollapsed({ collapsed: false }));
-
     console.log(value);
   };
 
   return (
-    <AntdTabs
-      style={{ height: "100vh" }}
-      tabPosition="left"
-      activeKey={activeKey}
-      items={tabItems(isMenuCollapsed, onClick)}
-      onChange={handleTabChange}
-      onTabClick={handleOnTabClick}
-    />
+    <AntdFlex>
+      <AntdTabs
+        style={{ height: "100vh" }}
+        tabPosition="left"
+        hideAdd
+        activeKey={activeKey}
+        items={tabItems}
+        onChange={handleTabChange}
+        onTabClick={handleOnTabClick}
+      />
+      {!isMenuCollapsed && <MenuComponents activeKey={activeKey} />}
+    </AntdFlex>
   );
 };
 

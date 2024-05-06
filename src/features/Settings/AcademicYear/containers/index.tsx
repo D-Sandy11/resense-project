@@ -3,7 +3,7 @@ import AcademicYearsComponent from "@/features/Settings/AcademicYear/components"
 import { useFormik } from "formik";
 import { AcademicYearInitialValues, EditAcademicYearValidationSchema } from "@/features/Settings/AcademicYear/utils";
 
-const AcademicYear = () => {
+const AcademicYear: React.FC = () => {
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [isEditModalVisible, setEditModalVisible] = useState(false);
 

@@ -1,5 +1,5 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-import { AntdMenu } from "@/core/AntdWrappers";
+import { MenuProps, TabsProps } from "antd";
+
 import {
   AppstoreOutlined,
   AuditOutlined,
@@ -8,22 +8,25 @@ import {
   SettingOutlined,
   MailOutlined,
 } from "@/core/AntdIconsWrappers";
-import { MenuClickEventHandler } from "rc-menu/lib/interface";
 
-const menuItems: any = [
+import { ADMISSION, ATTENDANCE, DASHBOARD, EMPLOYEE } from "@/shared/CustomSidebar/constants";
+
+export type MenuItem = Required<MenuProps>["items"][number];
+
+export const dashboardMenu: MenuItem[] = [
   {
     key: "sub1",
-    label: "Navigation One",
+    label: "Dashboard 1",
     icon: <MailOutlined />,
   },
   {
     key: "sub2",
-    label: "Navigation Two",
+    label: "Dashboard 2",
     icon: <AppstoreOutlined />,
   },
   {
     key: "sub4",
-    label: "Navigation Three",
+    label: "Dashboard 3",
     icon: <SettingOutlined />,
   },
   {
@@ -31,70 +34,83 @@ const menuItems: any = [
     label: "Group",
     type: "group",
     children: [
-      { key: "13", label: "Option 13" },
-      { key: "14", label: "Option 14" },
+      { key: "13", label: "SubMenu 1" },
+      { key: "14", label: "SubMenu 2" },
     ],
   },
 ];
 
-export const tabItems: any = (collapsed: boolean | undefined, onClick: MenuClickEventHandler | undefined) => {
-  return [
-    {
-      key: "myDashboard",
-      label: "My Dashboard",
-      icon: <AppstoreOutlined />,
-      children: !collapsed && (
-        <AntdMenu
-          style={{ width: "10rem", height: "100vh" }}
-          theme="light"
-          mode="inline"
-          defaultSelectedKeys={["sub1"]}
-          items={menuItems}
-          onClick={onClick}
-        />
-      ),
-    },
-    {
-      key: "employee",
-      label: "Employee",
-      icon: <UserOutlined />,
-      children: !collapsed && (
-        <AntdMenu
-          style={{ width: "10rem", height: "100vh" }}
-          theme="light"
-          mode="inline"
-          defaultSelectedKeys={["sub1"]}
-          items={menuItems}
-        />
-      ),
-    },
-    {
-      key: "admission",
-      label: "Admission",
-      icon: <AuditOutlined />,
-      children: !collapsed && (
-        <AntdMenu
-          style={{ width: "10rem", height: "100vh" }}
-          theme="light"
-          mode="inline"
-          defaultSelectedKeys={["sub1"]}
-          items={menuItems}
-        />
-      ),
-    },
-    {
-      key: "attendance",
-      label: "Attendance",
-      icon: <CheckOutlined />,
-      children: !collapsed && (
-        <AntdMenu
-          style={{ width: "10rem", height: "100vh" }}
-          theme="light"
-          mode="inline"
-          defaultSelectedKeys={["sub1"]}
-          items={menuItems}
-        />
-      ),
-    },
-  ];
-};
+export const employeeMenu: MenuItem[] = [
+  {
+    key: "sub1",
+    label: "Employee 1",
+    icon: <MailOutlined />,
+  },
+  {
+    key: "sub2",
+    label: "Employee 2",
+    icon: <AppstoreOutlined />,
+  },
+];
+
+export const admissionMenu: MenuItem[] = [
+  {
+    key: "sub1",
+    label: "Admission 1",
+    icon: <MailOutlined />,
+  },
+  {
+    key: "sub2",
+    label: "Admission 2",
+    icon: <AppstoreOutlined />,
+  },
+  {
+    key: "grp",
+    label: "Group",
+    type: "group",
+    children: [
+      { key: "2", label: "SubMenu 1" },
+      { key: "2", label: "SubMenu 2" },
+      { key: "3", label: "SubMenu 3" },
+      { key: "4", label: "SubMenu 4" },
+    ],
+  },
+];
+
+export const attendanceMenu: MenuItem[] = [
+  {
+    key: "sub1",
+    label: "Attendance 1",
+  },
+  {
+    key: "sub2",
+    label: "Attendance 2",
+  },
+  {
+    key: "sub3",
+    label: "Attendance 3",
+  },
+];
+
+export const tabItems: TabsProps["items"] = [
+  {
+    key: DASHBOARD,
+    label: "My Dashboard",
+    icon: <AppstoreOutlined />,
+  },
+  {
+    key: EMPLOYEE,
+    label: "Employee",
+    icon: <UserOutlined />,
+  },
+  {
+    key: ADMISSION,
+    label: "Admission",
+    icon: <AuditOutlined />,
+  },
+  {
+    key: ATTENDANCE,
+    label: "Attendance",
+    icon: <CheckOutlined />,
+  },
+];

@@ -8,8 +8,8 @@ const initialState: IAppInitialState = {
   isMenuCollapsed: true,
 };
 
-const appSlice = createSlice({
-  name: "app",
+const sidebarSlice = createSlice({
+  name: "sidebar",
   initialState,
   reducers: {
     setMenuCollapsed: (state, action: PayloadAction<{ collapsed: boolean }>) => {
@@ -18,6 +18,6 @@ const appSlice = createSlice({
   },
 });
 
-export const { setMenuCollapsed } = appSlice.actions;
+export const { setMenuCollapsed } = sidebarSlice.actions;
 
-export const appReducer = appSlice.reducer;
+export const sidebarReducer = sidebarSlice.reducer;
