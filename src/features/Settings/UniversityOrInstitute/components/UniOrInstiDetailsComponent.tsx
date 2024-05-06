@@ -1,31 +1,25 @@
-import React, { useState } from "react";
-import { TabsProps } from "antd";
+import React from "react";
+import { AntdFlex, Typography } from "@/core/AntdWrappers";
 
-import { AntdFlex, AntdTabs, AntdTypography } from "@/core/AntdWrappers";
 import BasicDetailContainer from "@/features/Settings/UniversityOrInstitute/containers/BasicDetailContainer";
 import BluNodeDetailContainer from "@/features/Settings/UniversityOrInstitute/containers/BluNodeDetailContainer";
+import CustomTabs from "@/shared/CustomTab";
+
 import translator from "@/i18n/translator";
+import { SETTINGS_ROUTES } from "@/utils/constants/routeConstants";
+const { UNI_INST_BASIC_DETAILS, UNI_INST_BLUNODE_DETAILS } = SETTINGS_ROUTES;
 
-import { ROUTES, SETTINGS_ROUTES } from "@/utils/constants/routeConstants";
-
-const { SETTINGS } = ROUTES;
-const { UNI_INSTITUTE_DETAILS, UNI_INST_BASIC_DETAILS, UNI_INST_BLUNODE_DETAILS } = SETTINGS_ROUTES;
+const { Title } = Typography;
 
 const UniOrInstiDetailsComponent: React.FC = () => {
-  const [activeKey, setActiveKey] = useState<string>(SETTINGS + UNI_INSTITUTE_DETAILS + UNI_INST_BASIC_DETAILS);
-
-  const handleTabChange = (key: string) => {
-    setActiveKey(key);
-  };
-
-  const items: TabsProps["items"] = [
+  const items = [
     {
-      key: SETTINGS + UNI_INSTITUTE_DETAILS + UNI_INST_BASIC_DETAILS,
+      key: UNI_INST_BASIC_DETAILS,
       label: "Basic Details",
       children: <BasicDetailContainer />,
     },
     {
-      key: SETTINGS + UNI_INSTITUTE_DETAILS + UNI_INST_BLUNODE_DETAILS,
+      key: UNI_INST_BLUNODE_DETAILS,
       label: "BluNode Details",
       children: <BluNodeDetailContainer />,
     },
@@ -33,8 +27,8 @@ const UniOrInstiDetailsComponent: React.FC = () => {
 
   return (
     <AntdFlex vertical gap="middle">
-      <AntdTypography.Title level={4}>{translator("settings.uniInstDetails.title")}</AntdTypography.Title>
-      <AntdTabs activeKey={activeKey} items={items} onChange={handleTabChange}></AntdTabs>
+      <Title level={4}>{translator("settings.uniInstDetails.title")}</Title>
+      <CustomTabs items={items} />
     </AntdFlex>
   );
 };

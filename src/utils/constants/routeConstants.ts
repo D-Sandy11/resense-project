@@ -9,7 +9,7 @@ export const ROUTES = {
 
 export const SETTINGS_ROUTES = {
   //university or institute
-  UNI_INSTITUTE_DETAILS: "university-institute-details",
+  UNI_INSTITUTE_DETAILS: "university-institute-details" + "/*",
   UNI_INST_BASIC_DETAILS: "basic-details",
   UNI_INST_BLUNODE_DETAILS: "blunode-details",
 
