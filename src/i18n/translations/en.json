@@ -81,6 +81,27 @@
     "academicYear": {
       "title": "Academic Years",
       "academicYearButton": "Add Academic Year",
+      "yearTitle": "2023-24"
+    },
+    "termDuration": {
+      "title": "Term Duration",
+      "editTitle": "Edit Term Duration",
+      "academicYear": "Academic Year",
+      "educationLevels": "Education Levels",
+      "termType": "Term Type",
+      "academicPattern": "Academic Pattern",
+      "term1": "Term 1",
+      "term2": "Term 2",
+      "term3": "Term 3",
+      "startDate": "Start Date",
+      "endDate": "End Date",
+      "checkboxText": "Apply changes to all the classes of all the educationLevel programs in Academic Duration for the selected academic year",
+      "startDateRequired": "Start date is required",
+      "endDateRequired": "Start date is required"
+    },
+    "admins": {
+      "title": "Admins",
+      "addAdmin": "Add Admin",
       "yearTitle": "2023-24",
       "addAcademicYear": "Add Academic Year",
       "add": "Add",

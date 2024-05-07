@@ -3,7 +3,7 @@ import { AntdFlex, Typography, AntdDivider, AntdImage, AntdForm, AntdInput, Sele
 
 import translator from "@/i18n/translator";
 import orgIcon from "@/assets/images/logo.png";
-import { IbasicDetailsEditModal } from "@/features/Settings/settings";
+import { IbasicDetailsEditModal } from "../universityOrInstitute";
 
 const { Text, Title } = Typography;
 

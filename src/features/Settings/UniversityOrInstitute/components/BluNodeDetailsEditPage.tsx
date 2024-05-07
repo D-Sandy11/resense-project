@@ -2,7 +2,7 @@ import React from "react";
 import { AntdFlex, Typography, AntdForm, Select } from "@/core/AntdWrappers";
 
 import translator from "@/i18n/translator";
-import { IbluNodeDetailsEditModal } from "@/features/Settings/settings";
+import { IbluNodeDetailsEditModal } from "../universityOrInstitute";
 import {
   bluNodeDetailsModifier,
   startingYearOptions,

@@ -1,35 +1,23 @@
-import React, { useState } from "react";
+import React from "react";
 import { AntdFlex, Typography, AntdDivider, AntdButton, AntdImage } from "@/core/AntdWrappers";
 import { EditOutlined } from "@/core/AntdIconsWrappers";
 
 import translator from "@/i18n/translator";
 
 import orgIcon from "@/assets/images/logo.png";
-import { useFormik } from "formik";
-import { basicDetailsInitialValues, validationSchemas } from "@/features/Settings/UniversityOrInstitute/utils";
+import { basicDetailsInitialValues } from "@/features/Settings/UniversityOrInstitute/utils";
 import CustomModal from "@/shared/CustomModal";
 import BasicDetailsEditModal from "./BasicDetailsEditModal";
+import { IbasicDetailsComponentProps } from "../universityOrInstitute";
 
 const { Text, Title } = Typography;
 
-const BasicDetailsComponent: React.FC = () => {
-  const [isBasicDetailsModalOpen, setIsBasicDetailsModalOpen] = useState(false);
-  const toggleBasicDetailsModalOpen = () => setIsBasicDetailsModalOpen(!isBasicDetailsModalOpen);
-
-  const formik = useFormik({
-    initialValues: basicDetailsInitialValues,
-    validationSchema: validationSchemas,
-    onSubmit: (values, { setSubmitting }) => {
-      //Remove is console after API implementation.
-      console.log("Form submitted with values:", values);
-      setSubmitting(false);
-    },
-  });
-
-  const handleFormSubmit = () => {
-    formik.handleSubmit();
-  };
-
+const BasicDetailsComponent: React.FC<IbasicDetailsComponentProps> = ({
+  formik,
+  isBasicDetailsModalOpen,
+  toggleBasicDetailsModalOpen,
+  handleFormSubmit,
+}) => {
   return (
     <AntdFlex vertical>
       <AntdFlex justify="space-between">

@@ -18,4 +18,7 @@ export const SETTINGS_ROUTES = {
 
   //admin
   ADMINS: "admins",
+
+  //term duration
+  TERM_DURATION: "term-duration",
 };

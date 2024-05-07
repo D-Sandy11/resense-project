@@ -28,6 +28,7 @@ import {
   Result,
   Modal,
   Tag,
+  Card,
 } from "antd";
 
 import {
@@ -94,3 +95,4 @@ export { Result as AntdResult };
 export { Spin as AntdSpin };
 export { Tag as AntdTag };
 export { Modal as AntdModal };
+export { Card as AntdCard };

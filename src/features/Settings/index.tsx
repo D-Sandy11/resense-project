@@ -6,12 +6,13 @@ import { ArrowLeftOutlined } from "@/core/AntdIconsWrappers";
 import UniOrInstiDetails from "@/features/Settings/UniversityOrInstitute";
 import AcademicYear from "@/features/Settings/AcademicYear/containers";
 import Admins from "@/features/Settings/Admins";
+import TermDuration from "@/features/Settings/TermDuration/containers";
 
 import { settingsMenuOptions } from "@/features/Settings/utils";
 import translator from "@/i18n/translator";
 import { ROUTES, SETTINGS_ROUTES } from "@/utils/constants/routeConstants";
 
-const { UNI_INSTITUTE_DETAILS, ACADEMIC_YEARS_DETAILS, ADMINS } = SETTINGS_ROUTES;
+const { UNI_INSTITUTE_DETAILS, ACADEMIC_YEARS_DETAILS, ADMINS, TERM_DURATION } = SETTINGS_ROUTES;
 
 const { Search } = AntdInput;
 
@@ -62,6 +63,7 @@ const Settings = () => {
           <Route path={UNI_INSTITUTE_DETAILS} element={<UniOrInstiDetails />} />
           <Route path={ACADEMIC_YEARS_DETAILS} element={<AcademicYear />} />
           <Route path={ADMINS} element={<Admins />} />
+          <Route path={TERM_DURATION} element={<TermDuration />} />
           <Route path="*" element={<Navigate to={UNI_INSTITUTE_DETAILS} replace />} />
         </Routes>
         <Outlet />

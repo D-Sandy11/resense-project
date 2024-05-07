@@ -78,24 +78,6 @@ const routesConfig: Array<IRoutesConfig> = [
     isHeader: true,
     isSidebar: false,
   },
-  // {
-  //   key: "uniInstituteBasicDetails",
-  //   path: SETTINGS + UNI_INSTITUTE_DETAILS + UNI_INST_BASIC_DETAILS,
-  //   element: <BasicDetailContainer />,
-  //   isProtected: true,
-  //   isClient: true,
-  //   isHeader: true,
-  //   isSidebar: false,
-  // },
-  // {
-  //   key: "uniInstituteBluNodeDetails",
-  //   path: SETTINGS + UNI_INSTITUTE_DETAILS + UNI_INST_BLUNODE_DETAILS,
-  //   element: <BluNodeDetailContainer />,
-  //   isProtected: true,
-  //   isClient: true,
-  //   isHeader: true,
-  //   isSidebar: false,
-  // },
 ];
 
 export default routesConfig;

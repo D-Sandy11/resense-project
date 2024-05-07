@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import { AntdDivider, AntdButton, Typography, AntdTooltip, AntdFlex } from "@/core/AntdWrappers";
 import { EditOutlined, InfoCircleOutlined } from "@/core/AntdIconsWrappers";
 
@@ -6,40 +6,24 @@ import {
   subFacultyColumns,
   bluNodeDetailsInitialValues,
   bluNodeDetailsModifier,
-  bluNodeDeailsValidationSchemas,
 } from "@/features/Settings/UniversityOrInstitute/utils";
 import BluNodeDetailsEditPage from "@/features/Settings/UniversityOrInstitute/components/BluNodeDetailsEditPage";
 
 import translator from "@/i18n/translator";
 import CustomModal from "@/shared/CustomModal";
-import { useFormik } from "formik";
 import { CustomTable } from "@/shared/CustomTable";
+import { IbluNodeDetailsProps } from "../universityOrInstitute";
 
 const { Text, Title } = Typography;
 
-const BluNodeDetailsComponent: React.FC = () => {
-  const [isModalVisible, setIsModalVisible] = useState(false);
-  const [modalIdentifier, setModalIdentifier] = useState("");
-
-  const handleModalIdentifier = (identifier: string) => {
-    setModalIdentifier(identifier);
-  };
-
-  const toggleModal = () => setIsModalVisible(!isModalVisible);
-
-  const formik = useFormik({
-    initialValues: bluNodeDetailsInitialValues,
-    validationSchema: bluNodeDeailsValidationSchemas,
-    onSubmit: (values, { setSubmitting }) => {
-      console.log("Form submitted with values:", values);
-      setSubmitting(false);
-    },
-  });
-
-  const handleFormSubmit = () => {
-    formik.handleSubmit();
-  };
-
+const BluNodeDetailsComponent: React.FC<IbluNodeDetailsProps> = ({
+  isModalVisible,
+  modalIdentifier,
+  handleModalIdentifier,
+  toggleModal,
+  formik,
+  handleFormSubmit,
+}) => {
   return (
     <AntdFlex vertical>
       <AntdDivider />
