@@ -1,6 +1,6 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { AntdButton, AntdFlex, AntdTabs } from "@/core/AntdWrappers";
-import { Link, Navigate, Outlet, Route, Routes } from "react-router-dom";
+import { Link, Navigate, Outlet, Route, Routes, useLocation } from "react-router-dom";
 
 interface TabItem {
   key: string;
@@ -15,10 +15,17 @@ interface TabsComponentProps {
 }
 
 const Tabs: React.FC<TabsComponentProps> = ({ items, primaryButtonText, handlePrimaryButtonClick }) => {
-  // First tab item in array will be index item and default path
-  // Add /* to parent route to make these subroute work.
-
+  const location = useLocation();
   const [activeKey, setActiveKey] = useState<string>(items[0].key);
+
+  useEffect(() => {
+    // Check the current URL and set the active tab accordingly
+    const currentPath = location.pathname.split("/").pop();
+    const matchingItem = items.find((item) => item.key === currentPath);
+    if (matchingItem) {
+      setActiveKey(matchingItem.key);
+    }
+  }, [location.pathname, items]);
 
   const handleTabChange = (key: string) => {
     setActiveKey(key);
@@ -37,9 +44,14 @@ const Tabs: React.FC<TabsComponentProps> = ({ items, primaryButtonText, handlePr
           tabBarExtraContent={primaryButtonText ? ExtraContent : ""}
         >
           {items.map((item) => (
-            <AntdTabs.TabPane tab={<Link to={item.key}>{item.label}</Link>} key={item.key}>
-              {item.children}
-            </AntdTabs.TabPane>
+            <AntdTabs.TabPane
+              tab={
+                <Link style={{ padding: 20 }} to={item.key}>
+                  {item.label}
+                </Link>
+              }
+              key={item.key}
+            />
           ))}
         </AntdTabs>
       </AntdFlex>
