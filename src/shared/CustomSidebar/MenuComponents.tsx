@@ -46,7 +46,8 @@ const MenuComponents: React.FC<IMenuComponents> = ({ activeKey }) => {
 
   return (
     <AntdMenu
-      style={{ width: "10rem", height: "100vh" }}
+      style={{ width: "10rem" }}
+      className="ovf-y"
       theme="light"
       mode="inline"
       defaultSelectedKeys={[dashboardMenu[0]?.key as string]}

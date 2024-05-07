@@ -1,17 +1,14 @@
 // Colors
 
 .text-light {
-  color: $white !important;
+  color: $light !important;
 }
 
-.bg-light {
-  background: $white !important;
-}
 
 //Flex Directions
 
 .flex-row {
-  flex-direction: column;
+  flex-direction: row;
 }
 
 .flex-column {

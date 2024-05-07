@@ -1,0 +1,61 @@
+@import "src/assets/styles/core";
+
+.sidebar-menu {
+  .ant-tabs-nav {
+    &:before {
+      border: none;
+    }
+
+    .ant-tabs-ink-bar {
+      display: none;
+    }
+  }
+
+  &.ant-tabs-left {
+    .ant-tabs-tab {
+      padding: 0.25rem 0.75rem;
+    }
+  }
+  
+  .ant-tabs-tab {
+    &:hover {
+      color: unset;
+    }
+
+    .ant-tabs-tab-btn {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      grid-gap: 0.375rem;
+      color: $ebony-clay;
+      font-size: 0.625rem;
+      width: 100%;
+
+      .ant-tabs-tab-icon {
+        font-size: 18px;
+        &:not(:last-child){
+          margin-inline-end: 0;
+        }
+      }
+    }
+    &.ant-tabs-tab-active {
+      border-right: none;
+      .ant-tabs-tab-btn {
+        color: unset;
+        text-shadow: unset;
+      }
+      .ant-tabs-tab-icon {
+        > span {
+          background: $pattens-blue;
+          border-radius: 0.25rem;
+          padding: 0.25rem 0.75rem;
+        }
+      }
+    }
+  }
+
+  .ant-tabs-content-holder {
+    display: none;
+  }
+}

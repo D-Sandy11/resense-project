@@ -24,17 +24,19 @@ const CustomSidebar: React.FC = () => {
   };
 
   return (
-    <AntdFlex>
-      <AntdTabs
-        style={{ height: "100vh" }}
-        tabPosition="left"
-        hideAdd
-        activeKey={activeKey}
-        items={tabItems}
-        onChange={handleTabChange}
-        onTabClick={handleOnTabClick}
-      />
-      {!isMenuCollapsed && <MenuComponents activeKey={activeKey} />}
+    <AntdFlex className="ovf-y flex-1 flex-column">
+      <AntdFlex className="ovf-y flex-1 flex-row">
+        <AntdTabs
+          className="sidebar-menu"
+          tabPosition="left"
+          hideAdd
+          activeKey={activeKey}
+          items={tabItems}
+          onChange={handleTabChange}
+          onTabClick={handleOnTabClick}
+        />
+        {!isMenuCollapsed && <MenuComponents activeKey={activeKey} />}
+      </AntdFlex>
     </AntdFlex>
   );
 };

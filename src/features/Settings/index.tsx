@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, Navigate, Outlet, Route, Routes } from "react-router-dom";
 
-import { AntdCol, AntdFlex, AntdList, AntdRow, AntdTypography, AntdInput } from "@/core/AntdWrappers";
+import { AntdFlex, AntdList, AntdTypography, AntdInput } from "@/core/AntdWrappers";
 import { ArrowLeftOutlined } from "@/core/AntdIconsWrappers";
 import UniOrInstiDetails from "@/features/Settings/UniversityOrInstitute";
 import AcademicYear from "@/features/Settings/AcademicYear/containers";
@@ -28,33 +28,35 @@ const Settings = () => {
   };
 
   return (
-    <AntdRow justify="start">
-      <AntdCol span={4}>
+    <AntdFlex className="flex-1 ovf-y pt-1" gap={12}>
+      <AntdFlex className="sub-sidebar flex-1 ovf-y px-0.5">
         <AntdFlex vertical gap="middle">
-          <Link to={ROUTES.DASHBOARD}>
+          <Link to={ROUTES.DASHBOARD} className="back-btn-link">
             <AntdFlex gap="small">
               <ArrowLeftOutlined />
               {translator("settings.backToApplication")}
             </AntdFlex>
           </Link>
-          <AntdTypography.Title level={4} disabled>
-            {translator("settings.settingsSidebarTitle")}
-          </AntdTypography.Title>
-          <Search placeholder={translator("settings.searchInputText")} onSearch={handleOnSearch} />
-          <AntdList
-            bordered={false}
-            dataSource={menuOptions}
-            renderItem={(item) => (
-              <AntdList.Item>
-                <Link to={item.path}>
-                  <AntdTypography.Text>{item.title}</AntdTypography.Text>
-                </Link>
-              </AntdList.Item>
-            )}
-          />
+          <AntdFlex className="sub-sidebar-menu-wrap flex-column flex-1 ovf-y px-0.5 py-1" gap={12}>
+            <AntdTypography.Title level={5} disabled>
+              {translator("settings.settingsSidebarTitle")}
+            </AntdTypography.Title>
+            <Search placeholder={translator("settings.searchInputText")} onSearch={handleOnSearch} />
+            <AntdList
+              bordered={false}
+              dataSource={menuOptions}
+              renderItem={(item) => (
+                <AntdList.Item className="sub-sidebar-menu-list p-0.5">
+                  <Link to={item.path}>
+                    <AntdTypography.Text className="sub-sidebar-menu-list-item">{item.title}</AntdTypography.Text>
+                  </Link>
+                </AntdList.Item>
+              )}
+            />
+          </AntdFlex>
         </AntdFlex>
-      </AntdCol>
-      <AntdCol offset={1} span={19}>
+      </AntdFlex>
+      <AntdFlex className="flex-1 ovf-y">
         <Routes>
           <Route index element={<Navigate to={UNI_INSTITUTE_DETAILS} replace />} />
           <Route path={UNI_INSTITUTE_DETAILS} element={<UniOrInstiDetails />} />
@@ -63,8 +65,8 @@ const Settings = () => {
           <Route path="*" element={<Navigate to={UNI_INSTITUTE_DETAILS} replace />} />
         </Routes>
         <Outlet />
-      </AntdCol>
-    </AntdRow>
+      </AntdFlex>
+    </AntdFlex>
   );
 };
 

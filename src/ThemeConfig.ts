@@ -33,5 +33,9 @@ export const themeConfig = {
       fontWeightStrong: 400,
       algorithm: true, // Enable algorithm
     },
+    Layout: {
+      headerBg: "#E9F4FE",
+      siderBg: "#E9F4FE",
+    },
   },
 };

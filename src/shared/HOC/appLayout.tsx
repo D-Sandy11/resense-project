@@ -1,30 +1,36 @@
 import React from "react";
 import { Outlet } from "react-router";
+import { useAppSelector } from "@/redux/reduxHooks";
 
-import { AntdFlex, AntdLayout } from "@/core/AntdWrappers";
+import { AntdLayout } from "@/core/AntdWrappers";
 import CustomHeader from "@/shared/CustomHeader";
 import CustomSidebar from "@/shared/CustomSidebar";
+import { RootState } from "@/redux/store";
 
 const { Header, Content, Sider } = AntdLayout;
 
 const appLayout = (wrappedComponent: React.ReactNode, isHeader: boolean, isSidebar: boolean) => {
+  const { isMenuCollapsed } = useAppSelector((state: RootState) => state.sidebar);
+
   return (
     <>
-      <div className="d-flex flex-1 overflow-auto">
-        {isSidebar && (
-          <Sider theme="light" trigger={null} width="35%">
-            <CustomSidebar />
-          </Sider>
+      <div className="d-flex flex-column flex-1 ovf-y">
+        {isHeader && (
+          <Header className="site-header py-0.5 px-1">
+            <CustomHeader />
+          </Header>
         )}
-        <AntdFlex className="d-flex flex-column flex-1 overflow-auto">
-          {isHeader && (
-            <Header style={{ backgroundColor: "white" }}>
-              <CustomHeader />
-            </Header>
+        <AntdLayout className="d-flex flex-column flex-1 ovf-y">
+          {isSidebar && (
+            <Sider
+              trigger={null}
+              className={`dashboard-sider d-flex flex-column flex-1 ovf-y ${isMenuCollapsed ? "sidebar-collapsed" : ""}`}
+            >
+              <CustomSidebar />
+            </Sider>
           )}
-
-          <Content className="d-flex flex-column flex-1 overflow-auto">{wrappedComponent}</Content>
-        </AntdFlex>
+          <Content className="d-flex flex-column flex-1 ovf-y">{wrappedComponent}</Content>
+        </AntdLayout>
       </div>
       <Outlet />
     </>
