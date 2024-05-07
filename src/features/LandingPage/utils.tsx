@@ -17,7 +17,7 @@ export const accessListColumns = (handleConnect: (item: IUser) => void) => {
     },
     {
       title: "Role",
-      dataIndex: "userType",
+      dataIndex: "user_type",
       key: "userType",
     },
     {
