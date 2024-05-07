@@ -1,8 +1,9 @@
 import { ArrowRightOutlined } from "@/core/AntdIconsWrappers";
 import { IUser } from "@/features/LandingPage/LandingPage";
 import logo from "@/assets/images/college-logo.png";
+import { AntdTooltip } from "@/core/AntdWrappers";
 
-export const accessListColumns = (handleConnect: (item: IUser) => void) => {
+export const accessListColumns = (handleConnect: (item: IUser) => void, tooltipText: string) => {
   return [
     {
       title: "Logo",
@@ -23,7 +24,11 @@ export const accessListColumns = (handleConnect: (item: IUser) => void) => {
     {
       title: "Action",
       key: "connect",
-      render: (item: IUser) => <ArrowRightOutlined onClick={() => handleConnect(item)} />,
+      render: (item: IUser) => (
+        <AntdTooltip title={tooltipText}>
+          <ArrowRightOutlined onClick={() => handleConnect(item)} />
+        </AntdTooltip>
+      ),
     },
   ];
 };

@@ -76,7 +76,7 @@ const AccessList: React.FC = () => {
               <AntdTable
                 className="wp100 access-list-table"
                 dataSource={modifiedAccessList}
-                columns={accessListColumns(handleConnect)}
+                columns={accessListColumns(handleConnect, translator("login.connect"))}
                 pagination={false}
               />
             )}
