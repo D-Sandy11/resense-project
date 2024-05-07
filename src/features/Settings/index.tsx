@@ -4,8 +4,8 @@ import { Link, Navigate, Outlet, Route, Routes } from "react-router-dom";
 import { AntdFlex, AntdList, AntdTypography, AntdInput } from "@/core/AntdWrappers";
 import { ArrowLeftOutlined } from "@/core/AntdIconsWrappers";
 import UniOrInstiDetails from "@/features/Settings/UniversityOrInstitute";
+import Admins from "@/features/Settings/Admins/containers";
 import AcademicYear from "@/features/Settings/AcademicYear/containers";
-import Admins from "@/features/Settings/Admins";
 import TermDuration from "@/features/Settings/TermDuration/containers";
 
 import { settingsMenuOptions } from "@/features/Settings/utils";

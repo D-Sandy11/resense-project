@@ -120,6 +120,27 @@
       "endDate": "End date is required",
       "endDateMessage": "End date must be after start date",
       "selectAcademicYear": "Select Academic Year"
+    },
+    "admins": {
+      "title": "Admins",
+      "infoText": "Note: It is recommended to have at least two active admins.",
+      "addAdmin": "Add Admin",
+      "cancelButtonText": "Cancel",
+      "modal": {
+        "nameLabel": "Name",
+        "namePlaceholder": "Enter Name",
+        "emailLabel": "Email",
+        "emailPlaceholder": "Enter Email ID",
+        "cancelInvitationWarning": "Cancel invite deletes the invitation permanently.",
+        "cancelInvitationCheckboxText": "Apply changes to all the classes of all <education level> the programs in ‘Academic Duration’ for the selected academic year.",
+        "add": "Add",
+        "edit": "Edit",
+        "delete": "Delete",
+        "activate": "Activate",
+        "deactivate": "Deactivate",
+        "resendInvitation": "Resend Invitation",
+        "cancelInvitation": "Cancel Invitation"
+      }
     }
   }
 }

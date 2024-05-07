@@ -3,7 +3,8 @@ import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import CustomSpinner from "@/shared/CustomSpinner";
-import { AntdButton, AntdCol, AntdFlex, AntdRow, AntdTable, AntdTypography } from "@/core/AntdWrappers";
+import { AntdButton, AntdCol, AntdFlex, AntdRow, AntdTypography } from "@/core/AntdWrappers";
+import { CustomTable } from "@/shared/CustomTable";
 
 import { useGenerateTokenMutation, useGetAccessListQuery } from "@/features/LandingPage/api";
 import { IGenerateTokenResponse, IUser } from "@/features/LandingPage/LandingPage";
@@ -73,11 +74,11 @@ const AccessList: React.FC = () => {
             {isFetching ? (
               <CustomSpinner />
             ) : (
-              <AntdTable
+              <CustomTable
                 className="wp100 access-list-table"
                 dataSource={modifiedAccessList}
                 columns={accessListColumns(handleConnect, translator("login.connect"))}
-                pagination={false}
+                isPagination={false}
               />
             )}
           </AntdFlex>

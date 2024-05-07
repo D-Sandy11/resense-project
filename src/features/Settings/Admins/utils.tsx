@@ -1,22 +1,18 @@
-import { AntdTag } from "@/core/AntdWrappers";
-import { humanizeText } from "@/utils/textUtils";
-import ActionPopover from "./components/ActionPopover";
-import { BLUE, GREEN, RED } from "../constants";
+import * as Yup from "yup";
 
-export const statusColumn = (item: string) => {
-  let colorType = GREEN;
-  if (item === "active") {
-    colorType = GREEN;
-  } else if (item === "inactive") {
-    colorType = RED;
-  } else if (item === "invitation_sent") {
-    colorType = BLUE;
-  } else {
-    colorType = GREEN;
-  }
+import StatusTagComponent from "@/features/Settings/Admins/components/StatusTagComponent";
+import ActionPopoverContainer from "@/features/Settings/Admins/containers/ActionPopoverContainer";
+import { IAdminColumn } from "@/features/Settings/Admins/admins";
 
-  return <AntdTag color={colorType}>{humanizeText(item)}</AntdTag>;
+export const addAdminInitialValues = {
+  name: "",
+  email: "",
 };
+
+export const validationSchema = Yup.object().shape({
+  name: Yup.string().required(),
+  email: Yup.string().email().required(),
+});
 
 export const adminData = [
   {
@@ -70,12 +66,12 @@ const adminColumns = [
     title: "Status",
     dataIndex: "status",
     key: "status",
-    render: (item: string) => statusColumn(item),
+    render: (item: string) => <StatusTagComponent item={item} />,
   },
   {
     title: "Action",
     key: "action",
-    render: () => <ActionPopover />,
+    render: (item: IAdminColumn) => <ActionPopoverContainer item={item} />,
   },
 ];
 

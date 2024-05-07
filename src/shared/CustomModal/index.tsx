@@ -11,6 +11,7 @@ interface CustomModalProps {
   width?: string | number;
   closable?: boolean;
   primaryButtonText?: string;
+  isDanger?: boolean;
   secondaryButtonText?: string;
   cancelText?: string;
   handlePrimaryButtonClick: () => void;
@@ -26,22 +27,18 @@ const CustomModal: React.FC<CustomModalProps> = ({
   closable = false,
   children,
   primaryButtonText,
+  isDanger,
   cancelText = "Cancel",
   handlePrimaryButtonClick,
   handleOnCancel,
 }) => {
-  const value = "horizontal";
   return (
     <Modal
       title={
         <AntdFlex justify="space-between">
-          <AntdFlex vertical={value === "horizontal"} align="left">
-            <Title level={4} style={{ margin: 0 }}>
-              {title}
-            </Title>
-          </AntdFlex>
+          <Title level={5}>{title}</Title>
           <AntdFlex justify="end" gap="large">
-            <AntdButton key="submit" type="primary" onClick={handlePrimaryButtonClick}>
+            <AntdButton danger={isDanger} key="submit" type="primary" onClick={handlePrimaryButtonClick}>
               {primaryButtonText}
             </AntdButton>
             <AntdButton onClick={handleOnCancel}>{cancelText}</AntdButton>

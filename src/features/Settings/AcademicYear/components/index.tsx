@@ -44,6 +44,7 @@ const AcademicYearsComponent: React.FC<AcademicProps> = ({
           <CustomTable isPagination={false} dataSource={academicDetails} columns={columns(handleEditClick)} />
         </AntdFlex>
       </AntdFlex>
+
       <CustomModal
         title={translator("settings.academicYear.editAcademicYears")}
         isOpen={isEditModalVisible}
@@ -57,6 +58,7 @@ const AcademicYearsComponent: React.FC<AcademicProps> = ({
       >
         <AcademicYearEditForm formik={formik} />
       </CustomModal>
+
       <CustomModal
         title={translator("settings.academicYear.addAcademicYear")}
         isOpen={isModalVisible}
