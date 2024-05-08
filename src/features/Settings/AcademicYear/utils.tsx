@@ -73,7 +73,7 @@ export const columns = (handleEditClick: HandleEditClick) => [
   },
 ];
 
-export const EditAcademicYearValidationSchema = Yup.object().shape({
+export const validationSchemas = Yup.object().shape({
   startDate: Yup.date()
     .required("settings.academicYear.startDateRequired")
     .min(new Date(), "settings.academicYear.startDateMessage"),

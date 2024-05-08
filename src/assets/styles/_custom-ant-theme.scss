@@ -16,7 +16,7 @@
       padding: 0.25rem 0.75rem;
     }
   }
-  
+
   .ant-tabs-tab {
     &:hover {
       color: unset;
@@ -34,7 +34,7 @@
 
       .ant-tabs-tab-icon {
         font-size: 18px;
-        &:not(:last-child){
+        &:not(:last-child) {
           margin-inline-end: 0;
         }
       }

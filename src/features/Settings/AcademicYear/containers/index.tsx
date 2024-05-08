@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import AcademicYearsComponent from "@/features/Settings/AcademicYear/components";
 import { useFormik } from "formik";
-import { AcademicYearInitialValues, EditAcademicYearValidationSchema } from "@/features/Settings/AcademicYear/utils";
+import { AcademicYearInitialValues, validationSchemas } from "@/features/Settings/AcademicYear/utils";
 
 const AcademicYear: React.FC = () => {
   const [isModalVisible, setIsModalVisible] = useState(false);
@@ -12,7 +12,7 @@ const AcademicYear: React.FC = () => {
 
   const formik = useFormik({
     initialValues: AcademicYearInitialValues,
-    validationSchema: EditAcademicYearValidationSchema,
+    validationSchema: validationSchemas,
     onSubmit: (values, { setSubmitting }) => {
       console.log("Form submitted with values:", values);
       setSubmitting(false);
