@@ -11,11 +11,19 @@ require 'mina/git'
 #   repository   - Git repo to clone from. (needed by mina/git)
 #   branch       - Branch name to deploy. (needed by mina/git)
 
+env = ENV['on'] || 'dev'
+
+if env == 'staging'
+  set :domain, 'staging-app-org.blunode.in'
+  set :branch, ENV['branch'] || 'staging'
+else
+  set :domain, 'dev-app-org.blunode.in'
+  set :branch, ENV['branch'] || 'dev'
+end
+
 set :application_name, 'BluNode Organization Platform'
-set :domain, 'staging-app-org.blunode.in'
-set :deploy_to, '/home/ubuntu/bluenode-org-react'
+set :deploy_to, '/home/ubuntu/org/bluenode-org-react'
 set :repository, 'git@github.com:Rsense-Technology-Solutions-Pvt-Ltd/blunode-org-react.git'
-set :branch, ENV['branch'] || 'main'
 set :user, 'ubuntu'
 
 # Optional settings:
