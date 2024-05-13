@@ -34,8 +34,7 @@ const LandingPageContainer: React.FC = () => {
 
   const [authenticateUser] = useAuthenticateUserMutation();
   const [authenticateUserWithInvitation] = useAuthenticateUserWithInvitationMutation();
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const { data, isSuccess, isFetching }: any = useValidateInvitationQuery(
+  const { data, isSuccess, isFetching } = useValidateInvitationQuery(
     userUuid
       ? {
           user: { uid: userUuid },

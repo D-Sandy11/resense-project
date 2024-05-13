@@ -1,136 +1,151 @@
 import React, { useEffect, useState } from "react";
+import { skipToken } from "@reduxjs/toolkit/query";
 import { useFormik } from "formik";
 
-import { AntdList } from "@/core/AntdWrappers";
-import ActionPopoverComponent from "@/features/Settings/Admins/components/ActionPopoverComponent";
+import { AntdList, AntdPopver } from "@/core/AntdWrappers";
+import { MoreOutlined } from "@/core/AntdIconsWrappers";
+import CustomModal from "@/shared/CustomModal";
+import AdminModalBody from "@/features/Settings/Admins/components/AdminModalBody";
 
-import { addAdminInitialValues, validationSchema } from "@/features/Settings/Admins/utils";
-import { IAdminColumn, IModalConfig } from "@/features/Settings/Admins/admins";
-import { ACTIVE, INACTIVE } from "@/features/Settings/constants";
 import {
-  ACTIVATE_USER,
-  CANCEL_INVITATION,
-  DEACTIVATE_USER,
-  DELETE_USER,
-  EDIT_USER,
-  RESEND_INVITATION,
-} from "@/features/Settings/constants";
+  getSpecificDataForApiCall,
+  handleActionList,
+  handleOnActionClick,
+  modalConfig,
+  updateAdmiValues,
+  validationSchema,
+} from "@/features/Settings/Admins/utils";
+import { IAdminColumn, IFormValues, IUpdateAdminResponse } from "@/features/Settings/Admins/admins";
+import { useFetchAdminQuery, useUpdateAdminMutation } from "@/features/Settings/Admins/api";
+import session from "@/utils/helpers/session";
+import translator from "@/i18n/translator";
+
+import { LOGGED_IN_USER } from "@/utils/constants/appConstants";
+import { ACTIVATE_USER, CANCEL_INVITATION, DEACTIVATE_USER, RESEND_INVITATION } from "@/features/Settings/constants";
 
 interface IActionPopoverContainer {
   item: IAdminColumn;
+  minimunActiveCount: number;
 }
 
-const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => {
+const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, minimunActiveCount }) => {
+  const { data } = session.getItem(LOGGED_IN_USER);
+
+  // Maintaining list of actions to show in popover
+  const [actionList, setActionList] = useState([""]);
+  // Maintaining the selected action name
+  const [selectedAction, setSelectedAction] = useState<string | null>(null);
+
+  // Update admin mutation
+  const [updateAdminMutation] = useUpdateAdminMutation();
+
+  //Query to fetch selected admin data
+  const { data: adminData, refetch } = useFetchAdminQuery(
+    selectedAction
+      ? {
+          uid: item.uid,
+        }
+      : skipToken,
+  );
+
+  //Action Popover state and toggler function
   const [isOpen, setIsOpen] = useState(false);
   const togglePopoverOpen = () => setIsOpen(!isOpen);
 
+  //Edit Modal state and toggler function
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const toggleAddAdmin = () => setIsModalOpen(!isModalOpen);
+  const toggleModal = () => setIsModalOpen(!isModalOpen);
 
-  const [actionList, setActionList] = useState([""]);
-  const [selectedAction, setSelectedAction] = useState("");
+  //If the listing item is current user
+  const isCurrentUser = data?.attributes?.uid === item?.uid;
 
+  //To check weather to diable button on these modals
+  const disableButtonCondition =
+    selectedAction === ACTIVATE_USER || selectedAction === DEACTIVATE_USER || selectedAction === RESEND_INVITATION;
+  const inCancelInvitation = selectedAction === CANCEL_INVITATION;
+
+  // Formik hook
   const formik = useFormik({
-    initialValues: addAdminInitialValues,
-    validationSchema: validationSchema,
-    onSubmit: (values, { setSubmitting }) => {
-      //Remove is console after API implementation.
-      console.log("Form submitted with values:", values);
-      setSubmitting(false);
-    },
+    enableReinitialize: true,
+    initialValues: adminData
+      ? updateAdmiValues(adminData?.data?.attributes, inCancelInvitation)
+      : { email: "", name: "" },
+    validationSchema: validationSchema(inCancelInvitation),
+    onSubmit: (values) => handleOnUpdate(values),
   });
 
-  const handleFormSubmit = () => {
-    formik.handleSubmit();
+  // Handle on submit of edit modal
+  const handleOnUpdate = async (values: IFormValues) => {
+    const { data }: IUpdateAdminResponse = await updateAdminMutation(
+      getSpecificDataForApiCall(selectedAction!, values, item.uid),
+    );
+    data?.success && toggleModal();
+    data?.success && formik.resetForm();
   };
 
-  const handleActionList = () => {
-    if (item.status === ACTIVE) {
-      return setActionList([EDIT_USER, DELETE_USER, DEACTIVATE_USER]);
-    } else if (item.status === INACTIVE) {
-      return setActionList([EDIT_USER, DELETE_USER, ACTIVATE_USER]);
-    } else {
-      return setActionList([EDIT_USER, DELETE_USER, RESEND_INVITATION, CANCEL_INVITATION]);
-    }
+  // Handle on cancel of modal
+  const handleOnCancel = () => {
+    toggleModal();
+    formik.resetForm();
   };
 
-  const handleOnClick = (item: string) => {
-    switch (item) {
-      case EDIT_USER:
-        setSelectedAction(EDIT_USER);
-        togglePopoverOpen();
-        toggleAddAdmin();
-        break;
-      case DELETE_USER:
-        setSelectedAction(DELETE_USER);
-        togglePopoverOpen();
-        toggleAddAdmin();
-        break;
-      case ACTIVATE_USER:
-        setSelectedAction(ACTIVATE_USER);
-        togglePopoverOpen();
-        toggleAddAdmin();
-        break;
-      case DEACTIVATE_USER:
-        setSelectedAction(DEACTIVATE_USER);
-        togglePopoverOpen();
-        toggleAddAdmin();
-        break;
-      case RESEND_INVITATION:
-        setSelectedAction(RESEND_INVITATION);
-        togglePopoverOpen();
-        toggleAddAdmin();
-        break;
-      case CANCEL_INVITATION:
-        setSelectedAction(CANCEL_INVITATION);
-        togglePopoverOpen();
-        toggleAddAdmin();
-        break;
-      default:
-        break;
-    }
-  };
-
-  const modalConfig: IModalConfig = {
-    [EDIT_USER]: { title: "Edit Admin Details", primaryButtonText: "Update", primaryButtonType: "Primary" },
-    [ACTIVATE_USER]: { title: "Activate Admin", primaryButtonText: "Activate", primaryButtonType: "Primary" },
-    [DELETE_USER]: { title: "Delete Admin", primaryButtonText: "Delete", primaryButtonType: "danger" },
-    [DEACTIVATE_USER]: { title: "Deactivate Admin", primaryButtonText: "Deactivate", primaryButtonType: "danger" },
-    [RESEND_INVITATION]: { title: "Resend Invite", primaryButtonText: "Resend", primaryButtonType: "danger" },
-    [CANCEL_INVITATION]: {
-      title: "Cancel Admin Invite",
-      primaryButtonText: "Cancel Invitation",
-      primaryButtonType: "danger",
-    },
-  };
-
+  // Content of the popver i.e listing of actions
   const popoverContent = () => {
     return (
       <AntdList
         size="small"
         bordered={false}
         dataSource={actionList}
-        renderItem={(item) => <AntdList.Item onClick={() => handleOnClick(item)}>{item}</AntdList.Item>}
+        renderItem={(item) => (
+          <AntdList.Item onClick={() => handleOnActionClick(item, setSelectedAction, togglePopoverOpen, toggleModal)}>
+            {item}
+          </AntdList.Item>
+        )}
       />
     );
   };
 
+  //Modifying action list as per the status
   useEffect(() => {
-    handleActionList();
-  }, [item.status]);
+    //Added this check to avoid rerendering
+    if (isOpen) {
+      handleActionList(item.status, setActionList, isCurrentUser, minimunActiveCount);
+    }
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (selectedAction !== null) {
+      refetch();
+    }
+  }, [selectedAction]);
 
   return (
-    <ActionPopoverComponent
-      popoverContent={popoverContent}
-      isOpen={isOpen}
-      togglePopoverOpen={togglePopoverOpen}
-      modalConfig={modalConfig}
-      selectedAction={selectedAction}
-      isModalOpen={isModalOpen}
-      handleFormSubmit={handleFormSubmit}
-      toggleAddAdmin={toggleAddAdmin}
-      formik={formik}
-    />
+    <>
+      <AntdPopver
+        trigger="click"
+        content={popoverContent}
+        placement="bottomRight"
+        open={isOpen}
+        onOpenChange={togglePopoverOpen}
+      >
+        <MoreOutlined />
+      </AntdPopver>
+      <CustomModal
+        title={translator(modalConfig[selectedAction!]?.title) || ""}
+        isOpen={isModalOpen}
+        closable={false}
+        footer={null}
+        width={selectedAction === CANCEL_INVITATION ? 700 : 500}
+        primaryButtonText={translator(modalConfig[selectedAction!]?.primaryButtonText) || ""}
+        isDanger={modalConfig[selectedAction!]?.primaryButtonType === "danger" || false}
+        cancelText={translator("settings.admins.cancelButtonText")}
+        handlePrimaryButtonClick={formik.handleSubmit}
+        isPrimaryButtonDisabled={!disableButtonCondition && !(formik.isValid && formik.dirty)}
+        handleOnCancel={handleOnCancel}
+      >
+        <AdminModalBody formik={formik} selectedAction={selectedAction!} />
+      </CustomModal>
+    </>
   );
 };
 

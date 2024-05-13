@@ -17,6 +17,7 @@ interface CustomModalProps {
   handlePrimaryButtonClick: () => void;
   handleSecondaryButtonClick?: () => void;
   handleOnCancel: () => void;
+  isPrimaryButtonDisabled?: boolean;
 }
 
 const CustomModal: React.FC<CustomModalProps> = ({
@@ -31,6 +32,7 @@ const CustomModal: React.FC<CustomModalProps> = ({
   cancelText = "Cancel",
   handlePrimaryButtonClick,
   handleOnCancel,
+  isPrimaryButtonDisabled,
 }) => {
   return (
     <Modal
@@ -38,7 +40,13 @@ const CustomModal: React.FC<CustomModalProps> = ({
         <AntdFlex justify="space-between">
           <Title level={5}>{title}</Title>
           <AntdFlex justify="end" gap="large">
-            <AntdButton danger={isDanger} key="submit" type="primary" onClick={handlePrimaryButtonClick}>
+            <AntdButton
+              disabled={isPrimaryButtonDisabled}
+              danger={isDanger}
+              type="primary"
+              htmlType="submit"
+              onClick={handlePrimaryButtonClick}
+            >
               {primaryButtonText}
             </AntdButton>
             <AntdButton onClick={handleOnCancel}>{cancelText}</AntdButton>

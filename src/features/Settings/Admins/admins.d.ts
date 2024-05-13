@@ -1,4 +1,12 @@
-interface IModalConfig {
+// ************************************General Types***********************************************
+
+export interface IFormValues {
+  name: string;
+  email: string;
+  invitationCheckbox?: boolean;
+}
+
+export interface IModalConfig {
   [key: string]: {
     title: string;
     primaryButtonText: string;
@@ -7,10 +15,86 @@ interface IModalConfig {
 }
 
 export interface IAdminColumn {
-  key: string;
-  name: string;
-  name_blunode: string;
+  blunode_acc_name: null;
+  contact: string;
+  created_at: string;
   email: string;
-  contact_no: string;
+  name: string;
+  org_uid: string;
+  organisation_code: string;
+  organisation_name: string;
+  parent_uid: null;
   status: string;
+  uid: string;
+  updated_at: string;
+  user_type: string;
+}
+
+//*************************************************API Types***************************************
+
+//Fetch Admin List
+export interface IFetchAdminListRequest {
+  filter: {
+    org_uid: string;
+  };
+}
+
+type IItem = {
+  attributes: IAdminColumn;
+};
+export interface IFetchAccessListResponse {
+  data: Array<IItem>;
+  active_admin_count: number | undefined;
+  message: string;
+  success: boolean;
+}
+
+//Fetch admin
+export interface IFetchAdminRequest {
+  uid: item.uid;
+}
+
+export interface IFetchAdminResponse {
+  data: IItem;
+  message: string;
+  success: boolean;
+}
+
+// Create new admin
+export interface ICreateNewAdminRequest {
+  user: {
+    name: string;
+    email: string;
+  };
+}
+
+export interface ICreateNewAdminResponse {
+  data?: {
+    data: IItem;
+    message: string;
+    success: boolean;
+  } | void;
+  error?: unknown;
+}
+
+//Update Admin
+export type IUpdateAdminRequest =
+  | {
+      params: {
+        user: {
+          name?: string;
+          action_params: string;
+        };
+      };
+      uid: string;
+    }
+  | undefined;
+
+export interface IUpdateAdminResponse {
+  data?: {
+    data: IItem;
+    message: string;
+    success: boolean;
+  } | void;
+  error?: unknown;
 }

@@ -1,7 +1,9 @@
 import React from "react";
 import { Table } from "antd";
-
 import { ColumnsType, TablePaginationConfig } from "antd/es/table";
+
+import CustomSpinner from "@/shared/CustomSpinner";
+
 import { IsubFacultyData, IAcademicDetails } from "@/features/Settings/settings";
 import { IAdminColumn } from "@/features/Settings/Admins/admins";
 import { ItermDuration } from "@/features/Settings/TermDuration/termDuration";
@@ -10,15 +12,17 @@ import { IUser } from "@/features/LandingPage/LandingPage";
 type ICommonType = IsubFacultyData | ItermDuration | IAcademicDetails | IAdminColumn | IUser;
 
 interface ISortTableProps<T> {
+  isLoading?: boolean;
   dataSource: T[];
   columns: ColumnsType<T>;
   scroll?: { y: number | string };
   onRow?: () => { onClick: () => void };
   className?: string;
-  isPagination: false | TablePaginationConfig | undefined;
+  isPagination?: false | TablePaginationConfig | undefined;
 }
 
 export const CustomTable: React.FC<ISortTableProps<ICommonType>> = ({
+  isLoading = false,
   className,
   dataSource,
   columns,
@@ -29,6 +33,7 @@ export const CustomTable: React.FC<ISortTableProps<ICommonType>> = ({
 }) => {
   return (
     <Table
+      loading={{ indicator: <CustomSpinner />, spinning: isLoading }}
       className={className}
       pagination={isPagination}
       dataSource={dataSource}

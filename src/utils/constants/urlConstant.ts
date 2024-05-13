@@ -3,3 +3,6 @@ export const AUTHENTICATE_USER_WITH_INVITATION = "authentication/validate_and_up
 export const GENERATE_TOKEN = "authentication/generate_token";
 export const ACCESS_LIST = "authentication/access_list";
 export const VALIDATE_INVITATION = "users/details";
+
+//Admin APIs
+export const ADMIN_URL = "admins";

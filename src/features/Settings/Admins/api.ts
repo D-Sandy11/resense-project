@@ -1,42 +1,63 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import { createApi } from "@reduxjs/toolkit/query/react";
 
 import axiosBaseQuery from "@/axiosconfig/baseQuery";
 
-import { GET, POST } from "@/utils/constants/apiConstants";
+import { GET, POST, PUT } from "@/utils/constants/apiConstants";
 
-import { CREATE_ADMIN_URL, FETCH_ADMIN_LIST_URL, UPDATE_ADMIN_URL } from "@/features/Settings/Admins/constants";
+import { ADMIN_URL } from "@/utils/constants/urlConstant";
+import {
+  ICreateNewAdminRequest,
+  IFetchAccessListResponse,
+  IFetchAdminResponse,
+  IFetchAdminListRequest,
+  IUpdateAdminRequest,
+  IFetchAdminRequest,
+} from "@/features/Settings/Admins/admins";
 
 const adminApi = createApi({
   reducerPath: "adminApi",
   baseQuery: axiosBaseQuery(),
+  tagTypes: ["adminList"],
   endpoints: (builder) => ({
-    fetchAdminList: builder.query<void, Partial<any>>({
+    fetchAdminList: builder.query<IFetchAccessListResponse, IFetchAdminListRequest>({
       query: (data) => ({
-        url: FETCH_ADMIN_LIST_URL,
+        url: ADMIN_URL,
         method: GET,
         data,
       }),
+      providesTags: ["adminList"],
     }),
-    createNewAdmin: builder.mutation<void, Partial<any>>({
+    fetchAdmin: builder.query<IFetchAdminResponse, IFetchAdminRequest>({
       query: (data) => ({
-        url: CREATE_ADMIN_URL,
+        url: `${ADMIN_URL}/${data.uid}`,
+        method: GET,
+        showFailureNotification: true,
+      }),
+    }),
+    createNewAdmin: builder.mutation<void, ICreateNewAdminRequest>({
+      query: (data) => ({
+        url: ADMIN_URL,
         method: POST,
         data,
         showSuccesNotification: true,
+        showFailureNotification: true,
       }),
+      invalidatesTags: ["adminList"],
     }),
-    updateAdmin: builder.mutation<void, Partial<any>>({
+    updateAdmin: builder.mutation<void, IUpdateAdminRequest>({
       query: (data) => ({
-        url: UPDATE_ADMIN_URL,
-        method: POST,
-        data,
+        url: `${ADMIN_URL}/${data?.uid}`,
+        method: PUT,
+        data: data?.params,
         showSuccesNotification: true,
+        showFailureNotification: true,
       }),
+      invalidatesTags: ["adminList"],
     }),
   }),
 });
 
-export const { useFetchAdminListQuery, useCreateNewAdminMutation, useUpdateAdminMutation } = adminApi;
+export const { useFetchAdminListQuery, useFetchAdminQuery, useCreateNewAdminMutation, useUpdateAdminMutation } =
+  adminApi;
 
 export default adminApi;

@@ -10,15 +10,15 @@ import translator from "@/i18n/translator";
 import { ERROR, SUCCESS } from "@/utils/constants/appConstants";
 
 const Notification: React.FC = () => {
-  const { type, message } = useAppSelector((state: RootState) => state.notification);
+  const { type, message: errorMsg } = useAppSelector((state: RootState) => state.notification);
   const dispatch = useAppDispatch();
-  const { notification } = AppProvider.useApp();
+  const { message } = AppProvider.useApp();
 
   useEffect(() => {
     if (type === ERROR) {
-      notification.error({ message: message || translator("error.errorFallbackMessage") });
+      message.open({ type: "error", content: errorMsg || translator("error.errorFallbackMessage") });
     } else if (type === SUCCESS) {
-      notification.success({ message });
+      message.open({ type: "success", content: errorMsg });
     } else {
       return;
     }

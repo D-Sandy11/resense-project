@@ -1,4 +1,4 @@
-//component and comntainer types
+//******************************************General Types********************************************
 interface IUser {
   name: string;
   uid: string;
@@ -13,30 +13,18 @@ interface IUser {
   organisation_name: string;
   organisation_code: string;
 }
-export interface IValidateInvitationResponse {
-  data?: {
-    data: {
-      attributes: {
-        email: string;
-        uid: string;
-      };
-    } | null;
-    success: boolean;
-    message: string;
-  } | void;
-  error?: unknown;
+
+export interface IAllAccounts {
+  attributes: IUser;
 }
 
-export interface IAuthenticateUserWithInvitationResponse {
-  data?: {
-    data: {
-      accesses: { token: string; all_accounts: [] };
-      logged_in_account: { token: ""; user: { data: { attributes: IUser } } };
-    };
-    success: boolean;
-    message: string;
-  } | void;
-  error?: unknown;
+//*************************************API Types*********************************************
+// Authenticate User
+export interface IAuthenticateUserRequest {
+  user: {
+    parent_uid: string | null;
+    otp: string | null;
+  };
 }
 
 export interface IAuthenticateUserResponse {
@@ -51,6 +39,31 @@ export interface IAuthenticateUserResponse {
   error?: unknown;
 }
 
+// Autheticate user with invitation
+export interface IAuthenticateUserWithInvitationRequest {
+  user: {
+    parent_uid: string | null;
+    otp: string | null;
+    uid: string | null;
+  };
+}
+export interface IAuthenticateUserWithInvitationResponse {
+  data?: {
+    data: {
+      accesses: { token: string; all_accounts: [] };
+      logged_in_account: { token: ""; user: { data: { attributes: IUser } } };
+    };
+    success: boolean;
+    message: string;
+  } | void;
+  error?: unknown;
+}
+
+// Generate Token
+export interface IGenerateTokenRequest {
+  user: { uid: string | null };
+}
+
 export interface IGenerateTokenResponse {
   data?: {
     data: { logged_in_account: { token: ""; user: { data: { attributes: IUser } } } };
@@ -60,42 +73,26 @@ export interface IGenerateTokenResponse {
   error?: unknown;
 }
 
-export interface IGetAccessTokenResponse {
-  data?: {
-    data: { accesses: { all_accounts: Array<IUser> } };
-    success: boolean;
-    message: string;
-  } | void;
-  isFetching?: boolean;
-  error?: unknown;
+// GetAccessList
+export interface IGetAccessListResponse {
+  data: { accesses: { all_accounts: IAllAccounts[] } };
 }
 
-//API types
-
-export interface IAuthenticateUser {
-  user: {
-    parent_uid: string | null;
-    otp: string | null;
-  };
-}
-
-export interface IAuthenticateUserWithInvitation {
-  user: {
-    parent_uid: string | null;
-    otp: string | null;
-    uid: string | null;
-  };
-}
-
-export interface IGenerateToken {
+// Validate invitation
+export interface IValidateInvitationRequest {
   user: { uid: string | null };
 }
 
-export interface IValidateInvitation {
-  user: { uid: string | null };
+export interface IValidateInvitationResponse {
+  data: {
+    attributes: {
+      email: string;
+      uid: string;
+    };
+  };
 }
 
-//slice types
+//**********************************************Slice Types*****************************************
 export interface ILoginState {
   user: IUser | undefined;
 }

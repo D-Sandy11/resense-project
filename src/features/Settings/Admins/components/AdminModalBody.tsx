@@ -1,16 +1,27 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import React from "react";
+import { FormikProps } from "formik";
+
 import { AntdCheckbox, AntdFlex, AntdForm, AntdInput, Typography } from "@/core/AntdWrappers";
-import {
-  ACTIVATE_USER,
-  CANCEL_INVITATION,
-  DEACTIVATE_USER,
-  DELETE_USER,
-  RESEND_INVITATION,
-} from "@/features/Settings/constants";
+import { IFormValues } from "@/features/Settings/Admins/admins";
 import translator from "@/i18n/translator";
 
-const AdminModalBody: React.FC<any> = ({ handleChange, values, errors, touched, selectedAction }) => {
+import {
+  ACTIVATE_USER,
+  ADD_USER,
+  CANCEL_INVITATION,
+  DEACTIVATE_USER,
+  EDIT_USER,
+  RESEND_INVITATION,
+} from "@/features/Settings/constants";
+
+interface IAdminModalBody {
+  formik: FormikProps<IFormValues>;
+  selectedAction?: string;
+}
+
+const AdminModalBody: React.FC<IAdminModalBody> = ({ formik, selectedAction = ADD_USER }) => {
+  const { touched, errors, values, handleBlur, handleChange } = formik;
+
   return (
     <AntdForm layout="vertical">
       <AntdFlex vertical={selectedAction === CANCEL_INVITATION ? false : true} gap="small">
@@ -18,18 +29,18 @@ const AdminModalBody: React.FC<any> = ({ handleChange, values, errors, touched, 
           required
           label={translator("settings.admins.modal.nameLabel")}
           validateStatus={touched.name && errors.name ? "error" : ""}
-          help={touched.name && errors.name ? "Name is Required Field" : ""}
+          help={touched.name && errors.name ? translator(errors.name) : ""}
         >
           <AntdInput
             disabled={
               selectedAction === ACTIVATE_USER ||
               selectedAction === DEACTIVATE_USER ||
-              selectedAction === CANCEL_INVITATION ||
-              selectedAction === DELETE_USER
+              selectedAction === CANCEL_INVITATION
             }
             name="name"
             placeholder={translator("settings.admins.modal.namePlaceholder")}
             value={values.name}
+            onBlur={handleBlur}
             onChange={handleChange}
           />
         </AntdForm.Item>
@@ -38,19 +49,20 @@ const AdminModalBody: React.FC<any> = ({ handleChange, values, errors, touched, 
           required
           label={translator("settings.admins.modal.emailLabel")}
           validateStatus={touched.email && errors.email ? "error" : ""}
-          help={touched.email && errors.email ? "Email is required field" : ""}
+          help={touched.email && errors.email ? translator(errors.email) : ""}
         >
           <AntdInput
             disabled={
               selectedAction === ACTIVATE_USER ||
               selectedAction === DEACTIVATE_USER ||
               selectedAction === CANCEL_INVITATION ||
-              selectedAction === RESEND_INVITATION ||
-              selectedAction === DELETE_USER
+              selectedAction === EDIT_USER ||
+              selectedAction === RESEND_INVITATION
             }
             name="email"
             placeholder={translator("settings.admins.modal.emailPlaceholder")}
             value={values.email}
+            onBlur={handleBlur}
             onChange={handleChange}
           />
         </AntdForm.Item>
@@ -58,7 +70,14 @@ const AdminModalBody: React.FC<any> = ({ handleChange, values, errors, touched, 
       {selectedAction === CANCEL_INVITATION && (
         <AntdFlex vertical gap="middle">
           <Typography.Text>{translator("settings.admins.modal.cancelInvitationWarning")}</Typography.Text>
-          <AntdCheckbox>{translator("settings.admins.modal.cancelInvitationCheckboxText")} </AntdCheckbox>
+          <AntdForm.Item
+            validateStatus={touched.invitationCheckbox && errors.invitationCheckbox ? "error" : ""}
+            help={touched.invitationCheckbox && errors.invitationCheckbox ? translator(errors.invitationCheckbox) : ""}
+          >
+            <AntdCheckbox name="invitationCheckbox" value={values.email} onChange={formik.handleChange}>
+              {translator("settings.admins.modal.cancelInvitationCheckboxText")}
+            </AntdCheckbox>
+          </AntdForm.Item>
         </AntdFlex>
       )}
     </AntdForm>

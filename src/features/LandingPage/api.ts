@@ -2,7 +2,14 @@ import { createApi } from "@reduxjs/toolkit/query/react";
 
 import axiosBaseQuery from "@/axiosconfig/baseQuery";
 
-import { IAuthenticateUser, IAuthenticateUserWithInvitation, IGenerateToken, IValidateInvitation } from "./LandingPage";
+import {
+  IAuthenticateUserRequest,
+  IAuthenticateUserWithInvitationRequest,
+  IGenerateTokenRequest,
+  IGetAccessListResponse,
+  IValidateInvitationRequest,
+  IValidateInvitationResponse,
+} from "@/features/LandingPage/LandingPage";
 
 import { GET, POST } from "@/utils/constants/apiConstants";
 import {
@@ -17,7 +24,7 @@ const loginApi = createApi({
   reducerPath: "loginApi",
   baseQuery: axiosBaseQuery(),
   endpoints: (builder) => ({
-    authenticateUser: builder.mutation<void, Partial<IAuthenticateUser>>({
+    authenticateUser: builder.mutation<void, IAuthenticateUserRequest>({
       query: (data) => ({
         url: AUTHENTICATE_USER,
         method: POST,
@@ -25,7 +32,7 @@ const loginApi = createApi({
         showSuccesNotification: true,
       }),
     }),
-    authenticateUserWithInvitation: builder.mutation<void, Partial<IAuthenticateUserWithInvitation>>({
+    authenticateUserWithInvitation: builder.mutation<void, IAuthenticateUserWithInvitationRequest>({
       query: (data) => ({
         url: AUTHENTICATE_USER_WITH_INVITATION,
         method: POST,
@@ -33,13 +40,13 @@ const loginApi = createApi({
         showSuccesNotification: true,
       }),
     }),
-    getAccessList: builder.query<void, Partial<unknown>>({
+    getAccessList: builder.query<IGetAccessListResponse, object>({
       query: () => ({
         url: ACCESS_LIST,
         method: GET,
       }),
     }),
-    generateToken: builder.mutation<void, Partial<IGenerateToken>>({
+    generateToken: builder.mutation<void, IGenerateTokenRequest>({
       query: (data) => ({
         url: GENERATE_TOKEN,
         method: POST,
@@ -47,7 +54,7 @@ const loginApi = createApi({
         showSuccesNotification: true,
       }),
     }),
-    validateInvitation: builder.query<void, Partial<IValidateInvitation>>({
+    validateInvitation: builder.query<IValidateInvitationResponse, IValidateInvitationRequest>({
       query: (data) => ({
         url: VALIDATE_INVITATION,
         method: GET,

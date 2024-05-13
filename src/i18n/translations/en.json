@@ -120,7 +120,6 @@
     "admins": {
       "title": "Admins",
       "infoText": "Note: It is recommended to have at least two active admins.",
-      "addAdmin": "Add Admin",
       "cancelButtonText": "Cancel",
       "modal": {
         "nameLabel": "Name",
@@ -128,14 +127,42 @@
         "emailLabel": "Email",
         "emailPlaceholder": "Enter Email ID",
         "cancelInvitationWarning": "Cancel invite deletes the invitation permanently.",
-        "cancelInvitationCheckboxText": "Apply changes to all the classes of all <education level> the programs in ‘Academic Duration’ for the selected academic year.",
+        "cancelInvitationCheckboxText": "I accept to delete this invitation permanently.",
+        "nameRequired": "Please enter the name",
+        "emailValidRequired": "Please enter the valid email",
+        "emailRequired": "Please enter the Email",
+        "nameErrorMin": "Name should be grater than 2 characters",
+        "nameErrorMax": "Name should be less than 50 characters",
+        "nameErrorAlphanumeric": "Name should not contain any alphanumeric characters"
+      },
+      "modalTitle": {
+        "add": "Add Admin",
+        "edit": "Edit Admin Details",
+        "activate": "Activate Admin",
+        "deactivate": "Deactivate Admin",
+        "resendInvitation": "Resend Invite",
+        "cancelInvitation": "Cancel Admin Invite"
+      },
+      "buttons": {
         "add": "Add",
-        "edit": "Edit",
-        "delete": "Delete",
+        "edit": "Update",
         "activate": "Activate",
         "deactivate": "Deactivate",
-        "resendInvitation": "Resend Invitation",
+        "resendInvitation": "Resend",
         "cancelInvitation": "Cancel Invitation"
+      },
+      "table": {
+        "name": "Name",
+        "nameBlunode": "Name(as per BluNode Account)",
+        "email": "Email",
+        "contact": "Contact No.",
+        "status": "Status",
+        "action": "Action"
+      },
+      "status": {
+        "active": "Active",
+        "inactive": "Inactive",
+        "invitationSent": "Invitation Sent"
       }
     }
   }

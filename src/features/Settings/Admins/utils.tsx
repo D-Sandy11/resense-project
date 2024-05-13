@@ -2,76 +2,238 @@ import * as Yup from "yup";
 
 import StatusTagComponent from "@/features/Settings/Admins/components/StatusTagComponent";
 import ActionPopoverContainer from "@/features/Settings/Admins/containers/ActionPopoverContainer";
-import { IAdminColumn } from "@/features/Settings/Admins/admins";
 
-export const addAdminInitialValues = {
-  name: "",
-  email: "",
+import { IAdminColumn, IModalConfig, IUpdateAdminRequest } from "@/features/Settings/Admins/admins";
+import translator from "@/i18n/translator";
+
+import {
+  ACTIVATE_USER,
+  CANCEL_INVITATION,
+  DEACTIVATE_USER,
+  EDIT_USER,
+  RESEND_INVITATION,
+  ACTIVE,
+  INACTIVE,
+} from "@/features/Settings/constants";
+import { nameRegx } from "@/utils/constants/validateConstant";
+
+export const updateAdmiValues = (item: IAdminColumn, inCancelInvitation: boolean) => {
+  return inCancelInvitation
+    ? { name: item?.name, email: item?.email, invitationCheckbox: false }
+    : { name: item?.name, email: item?.email };
 };
 
-export const validationSchema = Yup.object().shape({
-  name: Yup.string().required(),
-  email: Yup.string().email().required(),
-});
+export const addAdminInitialValues = { name: "", email: "" };
 
-export const adminData = [
-  {
-    key: "asdajjk",
-    name: "Suraj Ronge",
-    name_blunode: "SB Ronge",
-    email: "sampleemail@gmail.com",
-    contact_no: "96543215",
-    status: "active",
-  },
-  {
-    key: "asdajjdsk",
-    name: "Rutuja Dhokchaule",
-    name_blunode: "Rutu Dhokchaule",
-    email: "sampleemail@gmail.com",
-    contact_no: "96543215",
-    status: "inactive",
-  },
-  {
-    key: "asdajjkgfhg",
-    name: "mahima Tripathi",
-    name_blunode: "MT Tripathi",
-    email: "sampleemail@gmail.com",
-    contact_no: "96543215",
-    status: "invitation_sent",
-  },
-];
+// validation schema of add admin
+export const validationSchema = (inCancelInvitation: boolean = false) =>
+  inCancelInvitation
+    ? Yup.object().shape({
+        name: Yup.string()
+          .matches(nameRegx, "settings.admins.modal.nameErrorAlphanumeric")
+          .min(2, "settings.admins.modal.nameErrorMin")
+          .max(50, "settings.admins.modal.nameErrorMax")
+          .required("settings.admins.modal.nameRequired"),
+        email: Yup.string()
+          .email("settings.admins.modal.emailValidRequired")
+          .required("settings.admins.modal.emailRequired"),
+        invitationCheckbox: Yup.bool().oneOf([true], "Please tick the checkbox"),
+      })
+    : Yup.object().shape({
+        name: Yup.string()
+          .matches(nameRegx, "settings.admins.modal.nameErrorAlphanumeric")
+          .min(2, "settings.admins.modal.nameErrorMin")
+          .max(50, "settings.admins.modal.nameErrorMax")
+          .required("settings.admins.modal.nameRequired"),
+        email: Yup.string()
+          .email("settings.admins.modal.emailValidRequired")
+          .required("settings.admins.modal.emailRequired"),
+      });
 
-const adminColumns = [
+// Action listing handling according to the status:
+// active => if(isCurrentUser || minimunActiveCount<=2)'Edit' else 'Edit','Deactivate'
+// inactive => 'Activate'
+// invitation sent =>  'Edit','Resend', 'Cancel'
+export const handleActionList = (
+  status: string,
+  setActionList: (value: Array<string>) => void,
+  isCurrentUser: boolean,
+  minimunActiveCount: number,
+) => {
+  if (status === ACTIVE) {
+    return setActionList(isCurrentUser || minimunActiveCount <= 2 ? [EDIT_USER] : [EDIT_USER, DEACTIVATE_USER]);
+  } else if (status === INACTIVE) {
+    return setActionList([ACTIVATE_USER]);
+  } else {
+    return setActionList([EDIT_USER, RESEND_INVITATION, CANCEL_INVITATION]);
+  }
+};
+
+// These are text configurations for modal according to the type of modal
+export const modalConfig: IModalConfig = {
+  [EDIT_USER]: {
+    title: "settings.admins.modalTitle.edit",
+    primaryButtonText: "settings.admins.buttons.edit",
+    primaryButtonType: "Primary",
+  },
+  [ACTIVATE_USER]: {
+    title: "settings.admins.modalTitle.activate",
+    primaryButtonText: "settings.admins.buttons.activate",
+    primaryButtonType: "Primary",
+  },
+  [DEACTIVATE_USER]: {
+    title: "settings.admins.modalTitle.deactivate",
+    primaryButtonText: "settings.admins.buttons.deactivate",
+    primaryButtonType: "danger",
+  },
+  [RESEND_INVITATION]: {
+    title: "settings.admins.modalTitle.resendInvitation",
+    primaryButtonText: "settings.admins.buttons.resendInvitation",
+    primaryButtonType: "danger",
+  },
+  [CANCEL_INVITATION]: {
+    title: "settings.admins.modalTitle.cancelInvitation",
+    primaryButtonText: "settings.admins.buttons.cancelInvitation",
+    primaryButtonType: "danger",
+  },
+};
+
+// On click of action open respective modal, maintain the selected modal state, toggle the listing popover
+export const handleOnActionClick = (
+  item: string,
+  setSelectedAction: (value: string) => void,
+  togglePopoverOpen: () => void,
+  toggleModal: () => void,
+) => {
+  switch (item) {
+    case EDIT_USER:
+      setSelectedAction(EDIT_USER);
+      togglePopoverOpen();
+      toggleModal();
+      break;
+    case ACTIVATE_USER:
+      setSelectedAction(ACTIVATE_USER);
+      togglePopoverOpen();
+      toggleModal();
+      break;
+    case DEACTIVATE_USER:
+      setSelectedAction(DEACTIVATE_USER);
+      togglePopoverOpen();
+      toggleModal();
+      break;
+    case RESEND_INVITATION:
+      setSelectedAction(RESEND_INVITATION);
+      togglePopoverOpen();
+      toggleModal();
+      break;
+    case CANCEL_INVITATION:
+      setSelectedAction(CANCEL_INVITATION);
+      togglePopoverOpen();
+      toggleModal();
+      break;
+    default:
+      break;
+  }
+};
+
+// This is to fetch params in respective modal for API call
+export const getSpecificDataForApiCall = (
+  selectedAction: string,
+  values: { name: string; email: string },
+  uid: string,
+): IUpdateAdminRequest => {
+  switch (selectedAction) {
+    case EDIT_USER:
+      return {
+        params: {
+          user: {
+            name: values.name,
+            action_params: "update",
+          },
+        },
+        uid: uid,
+      };
+    case ACTIVATE_USER:
+      return {
+        params: {
+          user: {
+            action_params: "active",
+          },
+        },
+        uid: uid,
+      };
+    case DEACTIVATE_USER:
+      return {
+        params: {
+          user: {
+            action_params: "inactive",
+          },
+        },
+        uid: uid,
+      };
+    case RESEND_INVITATION:
+      return {
+        params: {
+          user: {
+            name: values.name,
+            action_params: "resend",
+          },
+        },
+        uid: uid,
+      };
+    case CANCEL_INVITATION:
+      return {
+        params: {
+          user: {
+            action_params: "cancel",
+          },
+        },
+        uid: uid,
+      };
+    default:
+      break;
+  }
+};
+
+// TODO: Add Column type when expecting a parameter
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const adminColumns: any = (minimunActiveCount: number) => [
   {
-    title: "Name",
+    title: translator("settings.admins.table.name"),
     dataIndex: "name",
     key: "name",
   },
   {
-    title: "Name(as per BluNode Account) ",
-    dataIndex: "name_blunode",
-    key: "name_blunode",
+    title: translator("settings.admins.table.nameBlunode"),
+    dataIndex: "blunode_acc_name",
+    key: "blunode_acc_name",
   },
   {
-    title: "Email",
+    title: translator("settings.admins.table.email"),
     dataIndex: "email",
     key: "email",
   },
   {
-    title: "Contact No.",
-    dataIndex: "contact_no",
-    key: "contact_no",
+    title: translator("settings.admins.table.contact"),
+    dataIndex: "contact",
+    key: "contact",
   },
   {
-    title: "Status",
+    title: translator("settings.admins.table.status"),
     dataIndex: "status",
     key: "status",
+    filters: [
+      { text: translator("settings.admins.status.active"), value: "active" },
+      { text: translator("settings.admins.status.inactive"), value: "inactive" },
+      { text: translator("settings.admins.status.invitationSent"), value: "invitation_sent" },
+    ],
+    onFilter: (value: string, record: IAdminColumn) => record.status === value,
     render: (item: string) => <StatusTagComponent item={item} />,
   },
   {
-    title: "Action",
+    title: translator("settings.admins.table.action"),
     key: "action",
-    render: (item: IAdminColumn) => <ActionPopoverContainer item={item} />,
+    render: (item: IAdminColumn) => <ActionPopoverContainer item={item} minimunActiveCount={minimunActiveCount} />,
   },
 ];
 

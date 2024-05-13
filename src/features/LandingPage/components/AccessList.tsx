@@ -1,5 +1,4 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { useNavigate } from "react-router-dom";
 
 import CustomSpinner from "@/shared/CustomSpinner";
@@ -7,7 +6,7 @@ import { AntdButton, AntdCol, AntdFlex, AntdRow, AntdTypography } from "@/core/A
 import { CustomTable } from "@/shared/CustomTable";
 
 import { useGenerateTokenMutation, useGetAccessListQuery } from "@/features/LandingPage/api";
-import { IGenerateTokenResponse, IUser } from "@/features/LandingPage/LandingPage";
+import { IAllAccounts, IGenerateTokenResponse, IUser } from "@/features/LandingPage/LandingPage";
 import { useAppDispatch } from "@/redux/reduxHooks";
 import translator from "@/i18n/translator";
 import session from "@/utils/helpers/session";
@@ -25,10 +24,9 @@ const AccessList: React.FC = () => {
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
 
-  const { data, isFetching }: any = useGetAccessListQuery({});
+  const { data, isLoading } = useGetAccessListQuery({});
   const [generateToken] = useGenerateTokenMutation();
 
-  const [modifiedAccessList, setModifiedAccessList] = useState<IUser[]>([]);
   const accessList = data?.data?.accesses?.all_accounts || [];
 
   const handleLogout = () => {
@@ -36,6 +34,7 @@ const AccessList: React.FC = () => {
     navigate(LANDING_PAGE);
   };
 
+  //Handle on click of connect arrow
   const handleConnect = async (item: IUser) => {
     const { data }: IGenerateTokenResponse = await generateToken({ user: { uid: item.uid } });
 
@@ -55,9 +54,7 @@ const AccessList: React.FC = () => {
     }
   };
 
-  useEffect(() => {
-    setModifiedAccessList(accessList.map((element: any) => element.attributes));
-  }, [accessList]);
+  const modifyDataForListing: Array<IUser> = accessList.map((element: IAllAccounts) => element.attributes);
 
   return (
     <AntdFlex className="access-list-section flex-1 ovf-y px-4 py-2" gap={30} vertical>
@@ -71,12 +68,13 @@ const AccessList: React.FC = () => {
       <AntdRow justify="center" align="middle">
         <AntdCol span={12}>
           <AntdFlex className="access-list-table-wrapper p-2">
-            {isFetching ? (
+            {isLoading ? (
               <CustomSpinner />
             ) : (
               <CustomTable
+                isLoading={isLoading}
                 className="wp100 access-list-table"
-                dataSource={modifiedAccessList}
+                dataSource={modifyDataForListing}
                 columns={accessListColumns(handleConnect, translator("login.connect"))}
                 isPagination={false}
               />
