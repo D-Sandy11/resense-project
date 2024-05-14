@@ -1,5 +1,5 @@
 import React from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 
 import { AntdButton, AntdFlex, AntdPopver, AntdTypography } from "@/core/AntdWrappers";
 import { LogoutOutlined, MenuOutlined, UserSwitchOutlined } from "@/core/AntdIconsWrappers";
@@ -21,10 +21,14 @@ const { ACCESS_LIST, LANDING_PAGE, SETTINGS } = ROUTES;
 const CustomHeader: React.FC = () => {
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
+  const { pathname } = useLocation();
 
   const { isMenuCollapsed } = useAppSelector((state: RootState) => state.sidebar);
 
   const loggedInUser = session.getItem(LOGGED_IN_USER);
+
+  // Is settings page
+  const isSettingsPage = pathname.includes("settings");
 
   const handleSwitchLogin = () => {
     session.removeItem(CLIENT_TOKEN);
@@ -63,7 +67,9 @@ const CustomHeader: React.FC = () => {
   return (
     <AntdFlex align="center" justify="space-between" gap="middle">
       <AntdFlex>
-        <AntdButton className="mr-2.5" type="text" icon={<MenuOutlined />} onClick={handleOnCollapse} />
+        {!isSettingsPage && (
+          <AntdButton className="mr-2.5" type="text" icon={<MenuOutlined />} onClick={handleOnCollapse} />
+        )}
         <AntdButton type="link" className="p-0">
           <img src={logo} alt="Site logo" height={32} width="100%" />
         </AntdButton>
@@ -81,7 +87,7 @@ const CustomHeader: React.FC = () => {
         <AntdButton className="header-btn" type="text">
           {HTMLReactParser(NOTIFICATION)}
         </AntdButton>
-        <AntdButton className="header-btn" type="text" onClick={handleSettings}>
+        <AntdButton className={`header-btn ${isSettingsPage && "active"}`} type="text" onClick={handleSettings}>
           {HTMLReactParser(SETTING)}
         </AntdButton>
         <AntdFlex className="org-profile-box" align="center">

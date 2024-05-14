@@ -120,6 +120,7 @@ body {
 
       &:hover,
       &:focus,
+      &.active,
       &:active {
         background: $pattens-blue;
         border-radius: 4px;
