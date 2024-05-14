@@ -39,11 +39,11 @@ export interface IFetchAdminListRequest {
   };
 }
 
-type IItem = {
+type IAdminItem = {
   attributes: IAdminColumn;
 };
 export interface IFetchAccessListResponse {
-  data: Array<IItem>;
+  data: Array<IAdminItem>;
   active_admin_count: number | undefined;
   message: string;
   success: boolean;
@@ -55,7 +55,7 @@ export interface IFetchAdminRequest {
 }
 
 export interface IFetchAdminResponse {
-  data: IItem;
+  data: IAdminItem;
   message: string;
   success: boolean;
 }
@@ -70,7 +70,7 @@ export interface ICreateNewAdminRequest {
 
 export interface ICreateNewAdminResponse {
   data?: {
-    data: IItem;
+    data: IAdminItem;
     message: string;
     success: boolean;
   } | void;
@@ -92,7 +92,7 @@ export type IUpdateAdminRequest =
 
 export interface IUpdateAdminResponse {
   data?: {
-    data: IItem;
+    data: IAdminItem;
     message: string;
     success: boolean;
   } | void;

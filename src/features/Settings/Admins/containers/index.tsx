@@ -6,7 +6,6 @@ import { validationSchema, addAdminInitialValues } from "@/features/Settings/Adm
 import { useCreateNewAdminMutation, useFetchAdminListQuery } from "@/features/Settings/Admins/api";
 import session from "@/utils/helpers/session";
 import { ICreateNewAdminResponse, IFormValues } from "@/features/Settings/Admins/admins";
-import { modifyDataForListing } from "@/utils/helpers/arrayUtils";
 
 import { LOGGED_IN_USER } from "@/utils/constants/appConstants";
 
@@ -64,7 +63,7 @@ const Admins: React.FC = () => {
       toggleAddAdmin={toggleAddAdmin}
       isModalOpen={isModalOpen}
       handleOnCancel={handleOnCancel}
-      adminListData={adminList && modifyDataForListing(adminList)}
+      adminListData={adminList}
       minimunActiveCount={minimunActiveCount}
       isLoading={isLoading}
       formik={formik}

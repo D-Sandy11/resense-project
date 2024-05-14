@@ -6,7 +6,7 @@ import { AntdButton, AntdCol, AntdFlex, AntdRow, AntdTypography } from "@/core/A
 import { CustomTable } from "@/shared/CustomTable";
 
 import { useGenerateTokenMutation, useGetAccessListQuery } from "@/features/LandingPage/api";
-import { IAllAccounts, IGenerateTokenResponse, IUser } from "@/features/LandingPage/LandingPage";
+import { IGenerateTokenResponse, IUser } from "@/features/LandingPage/LandingPage";
 import { useAppDispatch } from "@/redux/reduxHooks";
 import translator from "@/i18n/translator";
 import session from "@/utils/helpers/session";
@@ -54,8 +54,6 @@ const AccessList: React.FC = () => {
     }
   };
 
-  const modifyDataForListing: Array<IUser> = accessList.map((element: IAllAccounts) => element.attributes);
-
   return (
     <AntdFlex className="access-list-section flex-1 ovf-y px-4 py-2" gap={30} vertical>
       <AntdFlex justify="flex-end" gap="middle">
@@ -74,7 +72,7 @@ const AccessList: React.FC = () => {
               <CustomTable
                 isLoading={isLoading}
                 className="wp100 access-list-table"
-                dataSource={modifyDataForListing}
+                dataSource={accessList}
                 columns={accessListColumns(handleConnect, translator("login.connect"))}
                 isPagination={false}
               />

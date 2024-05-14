@@ -200,27 +200,27 @@ export const getSpecificDataForApiCall = (
 const adminColumns: any = (minimunActiveCount: number) => [
   {
     title: translator("settings.admins.table.name"),
-    dataIndex: "name",
+    dataIndex: ["attributes", "name"],
     key: "name",
   },
   {
     title: translator("settings.admins.table.nameBlunode"),
-    dataIndex: "blunode_acc_name",
+    dataIndex: ["attributes", "blunode_acc_name"],
     key: "blunode_acc_name",
   },
   {
     title: translator("settings.admins.table.email"),
-    dataIndex: "email",
+    dataIndex: ["attributes", "email"],
     key: "email",
   },
   {
     title: translator("settings.admins.table.contact"),
-    dataIndex: "contact",
+    dataIndex: ["attributes", "contact"],
     key: "contact",
   },
   {
     title: translator("settings.admins.table.status"),
-    dataIndex: "status",
+    dataIndex: ["attributes", "status"],
     key: "status",
     filters: [
       { text: translator("settings.admins.status.active"), value: "active" },
@@ -233,7 +233,9 @@ const adminColumns: any = (minimunActiveCount: number) => [
   {
     title: translator("settings.admins.table.action"),
     key: "action",
-    render: (item: IAdminColumn) => <ActionPopoverContainer item={item} minimunActiveCount={minimunActiveCount} />,
+    render: (value: { attributes: IAdminColumn }) => (
+      <ActionPopoverContainer item={value.attributes} minimunActiveCount={minimunActiveCount} />
+    ),
   },
 ];
 

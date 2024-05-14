@@ -7,26 +7,26 @@ export const accessListColumns = (handleConnect: (item: IUser) => void, tooltipT
   return [
     {
       title: "Logo",
-      dataIndex: "logo",
+      dataIndex: ["attributes", "logo"],
       key: "logo",
       render: () => <img src={logo} alt="Logo" width={40} height={40} />,
     },
     {
       title: "Connect to",
-      dataIndex: "organisation_name",
+      dataIndex: ["attributes", "organisation_name"],
       key: "organisation_name",
     },
     {
       title: "Role",
-      dataIndex: "user_type",
+      dataIndex: ["attributes", "user_type"],
       key: "userType",
     },
     {
       title: "Action",
       key: "connect",
-      render: (item: IUser) => (
+      render: (item: { attributes: IUser }) => (
         <AntdTooltip title={tooltipText}>
-          <ArrowRightOutlined onClick={() => handleConnect(item)} />
+          <ArrowRightOutlined onClick={() => handleConnect(item.attributes)} />
         </AntdTooltip>
       ),
     },

@@ -5,11 +5,11 @@ import { ColumnsType, TablePaginationConfig } from "antd/es/table";
 import CustomSpinner from "@/shared/CustomSpinner";
 
 import { IsubFacultyData, IAcademicDetails } from "@/features/Settings/settings";
-import { IAdminColumn } from "@/features/Settings/Admins/admins";
+import { IAdminItem } from "@/features/Settings/Admins/admins";
 import { ItermDuration } from "@/features/Settings/TermDuration/termDuration";
-import { IUser } from "@/features/LandingPage/LandingPage";
+import { IAllAccounts } from "@/features/LandingPage/LandingPage";
 
-type ICommonType = IsubFacultyData | ItermDuration | IAcademicDetails | IAdminColumn | IUser;
+type ICommonType = IsubFacultyData | ItermDuration | IAcademicDetails | IAdminItem | IAllAccounts;
 
 interface ISortTableProps<T> {
   isLoading?: boolean;

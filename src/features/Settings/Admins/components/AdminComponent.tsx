@@ -6,17 +6,17 @@ import { InfoCircleOutlined } from "@/core/AntdIconsWrappers";
 import AdminModalBody from "@/features/Settings/Admins/components/AdminModalBody";
 import CustomModal from "@/shared/CustomModal";
 import { CustomTable } from "@/shared/CustomTable";
+import adminColumns from "@/features/Settings/Admins/utils";
 
-import { IAdminColumn, IFormValues } from "@/features/Settings/Admins/admins";
+import { IFormValues, IAdminItem } from "@/features/Settings/Admins/admins";
 import translator from "@/i18n/translator";
-import adminColumns from "../utils";
 
 interface IAdminsComponent {
   toggleAddAdmin: () => void;
   isModalOpen: boolean;
   handleOnCancel: () => void;
   formik: FormikProps<IFormValues>;
-  adminListData: Array<IAdminColumn> | undefined;
+  adminListData: Array<IAdminItem> | undefined;
   isLoading: boolean;
   minimunActiveCount: number | undefined;
 }
