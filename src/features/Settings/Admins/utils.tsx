@@ -234,7 +234,7 @@ const adminColumns: any = (activeAdminCount: number) => [
     title: translator("settings.admins.table.action"),
     key: "action",
     render: (value: { attributes: IAdminColumn }) => (
-      <ActionPopoverContainer item={value.attributes} minimunActiveCount={activeAdminCount} />
+      <ActionPopoverContainer item={value.attributes} activeAdminCount={activeAdminCount} />
     ),
   },
 ];
