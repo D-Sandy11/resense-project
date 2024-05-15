@@ -10,7 +10,7 @@ import { ICreateNewAdminResponse, IFormValues } from "@/features/Settings/Admins
 import { LOGGED_IN_USER } from "@/utils/constants/appConstants";
 
 const Admins: React.FC = () => {
-  const loggedInUser = session.getItem(LOGGED_IN_USER);
+  const { data: loggedInUser } = session.getItem(LOGGED_IN_USER);
 
   // Create new admin modal state and toggle function
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -23,14 +23,14 @@ const Admins: React.FC = () => {
   const { data: adminData, isLoading } = useFetchAdminListQuery(
     {
       filter: {
-        org_uid: loggedInUser?.org_uid,
+        org_uid: loggedInUser.attributes.org_uid,
       },
     },
     { refetchOnFocus: true },
   );
 
   const adminList = adminData?.data;
-  const minimunActiveCount = adminData?.active_admin_count;
+  const activeAdminCount = adminData?.active_admin_count;
 
   //formik configs
   const formik = useFormik({
@@ -64,7 +64,7 @@ const Admins: React.FC = () => {
       isModalOpen={isModalOpen}
       handleOnCancel={handleOnCancel}
       adminListData={adminList}
-      minimunActiveCount={minimunActiveCount}
+      activeAdminCount={activeAdminCount}
       isLoading={isLoading}
       formik={formik}
     />

@@ -58,10 +58,10 @@ export const handleActionList = (
   status: string,
   setActionList: (value: Array<string>) => void,
   isCurrentUser: boolean,
-  minimunActiveCount: number,
+  activeAdminCount: number,
 ) => {
   if (status === ACTIVE) {
-    return setActionList(isCurrentUser || minimunActiveCount <= 2 ? [EDIT_USER] : [EDIT_USER, DEACTIVATE_USER]);
+    return setActionList(!(isCurrentUser || activeAdminCount <= 2) ? [EDIT_USER, DEACTIVATE_USER] : [EDIT_USER]);
   } else if (status === INACTIVE) {
     return setActionList([ACTIVATE_USER]);
   } else {
@@ -197,7 +197,7 @@ export const getSpecificDataForApiCall = (
 
 // TODO: Add Column type when expecting a parameter
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-const adminColumns: any = (minimunActiveCount: number) => [
+const adminColumns: any = (activeAdminCount: number) => [
   {
     title: translator("settings.admins.table.name"),
     dataIndex: ["attributes", "name"],
@@ -234,7 +234,7 @@ const adminColumns: any = (minimunActiveCount: number) => [
     title: translator("settings.admins.table.action"),
     key: "action",
     render: (value: { attributes: IAdminColumn }) => (
-      <ActionPopoverContainer item={value.attributes} minimunActiveCount={minimunActiveCount} />
+      <ActionPopoverContainer item={value.attributes} minimunActiveCount={activeAdminCount} />
     ),
   },
 ];

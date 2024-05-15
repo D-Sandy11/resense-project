@@ -25,10 +25,10 @@ import { ACTIVATE_USER, CANCEL_INVITATION, DEACTIVATE_USER, RESEND_INVITATION } 
 
 interface IActionPopoverContainer {
   item: IAdminColumn;
-  minimunActiveCount: number;
+  activeAdminCount: number;
 }
 
-const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, minimunActiveCount }) => {
+const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, activeAdminCount }) => {
   const { data } = session.getItem(LOGGED_IN_USER);
 
   // Maintaining list of actions to show in popover
@@ -109,7 +109,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, minim
   useEffect(() => {
     //Added this check to avoid rerendering
     if (isOpen) {
-      handleActionList(item.status, setActionList, isCurrentUser, minimunActiveCount);
+      handleActionList(item.status, setActionList, isCurrentUser, activeAdminCount);
     }
   }, [isOpen]);
 

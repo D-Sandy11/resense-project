@@ -18,7 +18,7 @@ interface IAdminsComponent {
   formik: FormikProps<IFormValues>;
   adminListData: Array<IAdminItem> | undefined;
   isLoading: boolean;
-  minimunActiveCount: number | undefined;
+  activeAdminCount: number | undefined;
 }
 
 const AdminsComponent: React.FC<IAdminsComponent> = ({
@@ -28,7 +28,7 @@ const AdminsComponent: React.FC<IAdminsComponent> = ({
   formik,
   adminListData,
   isLoading,
-  minimunActiveCount,
+  activeAdminCount,
 }) => {
   return (
     <AntdFlex vertical gap="middle">
@@ -44,11 +44,7 @@ const AdminsComponent: React.FC<IAdminsComponent> = ({
         </AntdButton>
       </AntdFlex>
       <AntdFlex>
-        <CustomTable
-          isLoading={isLoading}
-          dataSource={adminListData || []}
-          columns={adminColumns(minimunActiveCount)}
-        />
+        <CustomTable isLoading={isLoading} dataSource={adminListData || []} columns={adminColumns(activeAdminCount)} />
       </AntdFlex>
 
       <CustomModal

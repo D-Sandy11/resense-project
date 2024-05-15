@@ -67,7 +67,7 @@
     margin: 0;
     padding-left: 2rem;
 
-    .ant-tabs-ink-bar { 
+    .ant-tabs-ink-bar {
       background: $primary;
     }
   }
@@ -75,7 +75,7 @@
   .ant-tabs {
     .ant-tabs-tab {
       .ant-tabs-tab-btn {
-        a{
+        a {
           color: rgba($dark, 0.85);
         }
       }
@@ -84,18 +84,17 @@
         .ant-tabs-tab-btn {
           text-shadow: unset;
 
-          a{
+          a {
             color: $primary;
-            
           }
         }
       }
-    }  
-    >.ant-tabs-nav {
+    }
+    > .ant-tabs-nav {
       &::before {
         border-color: $grey85;
       }
-    } 
+    }
   }
 }
 
