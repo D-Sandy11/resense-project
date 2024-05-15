@@ -9,7 +9,18 @@ import { IAdminItem } from "@/features/Settings/Admins/admins";
 import { ItermDuration } from "@/features/Settings/TermDuration/termDuration";
 import { IAllAccounts } from "@/features/LandingPage/LandingPage";
 
-type ICommonType = IsubFacultyData | ItermDuration | IAcademicDetails | IAdminItem | IAllAccounts;
+type ICommonType =
+  | IsubFacultyData
+  | ItermDuration
+  | IAcademicDetails
+  | IAdminItem
+  | IAllAccounts
+  | IAcademicDetails
+  | IUser
+  | IDepartmentColumn
+  | INonAcaDemicDepartmentColumn;
+import { IUser } from "@/features/LandingPage/LandingPage";
+import { IDepartmentColumn, INonAcaDemicDepartmentColumn } from "@/features/Settings/Departments/department";
 
 interface ISortTableProps<T> {
   isLoading?: boolean;
