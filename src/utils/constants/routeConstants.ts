@@ -21,4 +21,9 @@ export const SETTINGS_ROUTES = {
 
   //term duration
   TERM_DURATION: "term-duration",
+
+  //Departments
+  DEPARTMENTS: "departments/*",
+  ACTIVE_DEPARTMENTS: "active-Departments",
+  CLOSED_DEPARTMENTS: "closed-Departments",
 };

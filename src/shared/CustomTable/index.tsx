@@ -6,8 +6,16 @@ import { IsubFacultyData, IAcademicDetails } from "@/features/Settings/settings"
 import { IAdminColumn } from "@/features/Settings/Admins/admins";
 import { ItermDuration } from "@/features/Settings/TermDuration/termDuration";
 import { IUser } from "@/features/LandingPage/LandingPage";
+import { IDepartmentColumn, INonAcaDemicDepartmentColumn } from "@/features/Settings/Departments/department";
 
-type ICommonType = IsubFacultyData | ItermDuration | IAcademicDetails | IAdminColumn | IUser;
+type ICommonType =
+  | IsubFacultyData
+  | ItermDuration
+  | IAcademicDetails
+  | IAdminColumn
+  | IUser
+  | IDepartmentColumn
+  | INonAcaDemicDepartmentColumn;
 
 interface ISortTableProps<T> {
   dataSource: T[];

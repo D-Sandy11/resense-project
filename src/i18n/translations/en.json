@@ -137,6 +137,23 @@
         "resendInvitation": "Resend Invitation",
         "cancelInvitation": "Cancel Invitation"
       }
+    },
+    "departments": {
+      "title": "Departments",
+      "createDepartmentModalTitle": "Create Academic Department",
+      "createDepartment": "Create Academic Departments",
+      "createNonDepartment": "Create Non-academic Departments",
+      "academicDepartments": "Academic Departments",
+      "nonAcademicDepartments": "Non Academic Departments",
+      "nameAndcode": "Name And Code",
+      "departmentName": "Department Name",
+      "departmentCode": "Department Code",
+      "eduLevel": "Education Level",
+      "facultyOfStudy": "Faculty of Study",
+      "subFacultyOfStudy": "Sub-faculty of Study",
+      "commencementYear": "Commencement Year",
+      "closureYear": "Closure Year",
+      "departmentActiveWarning": "Department is currently Active"
     }
   }
 }

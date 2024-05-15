@@ -7,12 +7,13 @@ import UniOrInstiDetails from "@/features/Settings/UniversityOrInstitute";
 import Admins from "@/features/Settings/Admins/containers";
 import AcademicYear from "@/features/Settings/AcademicYear/containers";
 import TermDuration from "@/features/Settings/TermDuration/containers";
+import Departments from "@/features/Settings/Departments/containers";
 
 import { settingsMenuOptions } from "@/features/Settings/utils";
 import translator from "@/i18n/translator";
 import { ROUTES, SETTINGS_ROUTES } from "@/utils/constants/routeConstants";
 
-const { UNI_INSTITUTE_DETAILS, ACADEMIC_YEARS_DETAILS, ADMINS, TERM_DURATION } = SETTINGS_ROUTES;
+const { UNI_INSTITUTE_DETAILS, ACADEMIC_YEARS_DETAILS, ADMINS, TERM_DURATION, DEPARTMENTS } = SETTINGS_ROUTES;
 
 const { Search } = AntdInput;
 
@@ -64,6 +65,7 @@ const Settings = () => {
           <Route path={ACADEMIC_YEARS_DETAILS} element={<AcademicYear />} />
           <Route path={ADMINS} element={<Admins />} />
           <Route path={TERM_DURATION} element={<TermDuration />} />
+          <Route path={DEPARTMENTS} element={<Departments />} />
           <Route path="*" element={<Navigate to={UNI_INSTITUTE_DETAILS} replace />} />
         </Routes>
         <Outlet />

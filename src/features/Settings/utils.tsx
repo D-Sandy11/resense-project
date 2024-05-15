@@ -2,7 +2,7 @@ import { SETTINGS_ROUTES, ROUTES } from "@/utils/constants/routeConstants";
 import { IsubFacultyData } from "./settings";
 
 const { NOT_FOUND } = ROUTES;
-const { UNI_INSTITUTE_DETAILS, ACADEMIC_YEARS_DETAILS, ADMINS, TERM_DURATION } = SETTINGS_ROUTES;
+const { UNI_INSTITUTE_DETAILS, ACADEMIC_YEARS_DETAILS, ADMINS, TERM_DURATION, DEPARTMENTS } = SETTINGS_ROUTES;
 
 export const settingsMenuOptions = [
   {
@@ -13,7 +13,7 @@ export const settingsMenuOptions = [
   { title: "Term Duration", path: TERM_DURATION },
   { title: "Admins", path: ADMINS },
   { title: "ERP Coordinators", path: NOT_FOUND },
-  { title: "Departments", path: NOT_FOUND },
+  { title: "Departments", path: DEPARTMENTS },
   { title: "Programs", path: NOT_FOUND },
   { title: "Access Rights - User Type", path: NOT_FOUND },
   { title: "Access Rights - Positions", path: NOT_FOUND },
