@@ -5,6 +5,7 @@ import ActionPopoverContainer from "@/features/Settings/Admins/containers/Action
 
 import { IAdminColumn, IModalConfig, IUpdateAdminRequest } from "@/features/Settings/Admins/admins";
 import translator from "@/i18n/translator";
+import { mobileRegExp, nameRegx } from "@/utils/constants/validateConstant";
 
 import {
   ACTIVATE_USER,
@@ -15,15 +16,14 @@ import {
   ACTIVE,
   INACTIVE,
 } from "@/features/Settings/constants";
-import { nameRegx } from "@/utils/constants/validateConstant";
 
 export const updateAdmiValues = (item: IAdminColumn, inCancelInvitation: boolean) => {
   return inCancelInvitation
-    ? { name: item?.name, email: item?.email, invitationCheckbox: false }
-    : { name: item?.name, email: item?.email };
+    ? { name: item?.name, email: item?.email, contact: item?.contact, invitationCheckbox: false }
+    : { name: item?.name, email: item?.email, contact: item?.contact };
 };
 
-export const addAdminInitialValues = { name: "", email: "" };
+export const addAdminInitialValues = { name: "", email: "", contact: "" };
 
 // validation schema of add admin
 export const validationSchema = (inCancelInvitation: boolean = false) =>
@@ -37,6 +37,9 @@ export const validationSchema = (inCancelInvitation: boolean = false) =>
         email: Yup.string()
           .email("settings.admins.modal.emailValidRequired")
           .required("settings.admins.modal.emailRequired"),
+        contact: Yup.string()
+          .matches(mobileRegExp, "settings.admins.modal.contactError")
+          .required("settings.admins.modal.contactRequired"),
         invitationCheckbox: Yup.bool().oneOf([true], "Please tick the checkbox"),
       })
     : Yup.object().shape({
@@ -48,6 +51,9 @@ export const validationSchema = (inCancelInvitation: boolean = false) =>
         email: Yup.string()
           .email("settings.admins.modal.emailValidRequired")
           .required("settings.admins.modal.emailRequired"),
+        contact: Yup.string()
+          .matches(mobileRegExp, "settings.admins.modal.contactError")
+          .required("settings.admins.modal.contactRequired"),
       });
 
 // Action listing handling according to the status:
@@ -139,7 +145,7 @@ export const handleOnActionClick = (
 // This is to fetch params in respective modal for API call
 export const getSpecificDataForApiCall = (
   selectedAction: string,
-  values: { name: string; email: string },
+  values: { name: string; email: string; contact: string },
   uid: string,
 ): IUpdateAdminRequest => {
   switch (selectedAction) {
@@ -148,6 +154,7 @@ export const getSpecificDataForApiCall = (
         params: {
           user: {
             name: values.name,
+            contact: values.contact,
             action_params: "update",
           },
         },
@@ -176,6 +183,7 @@ export const getSpecificDataForApiCall = (
         params: {
           user: {
             name: values.name,
+            contact: values.contact,
             action_params: "resend",
           },
         },

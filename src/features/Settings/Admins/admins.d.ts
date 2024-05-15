@@ -3,6 +3,7 @@
 export interface IFormValues {
   name: string;
   email: string;
+  contact: string;
   invitationCheckbox?: boolean;
 }
 
@@ -65,6 +66,7 @@ export interface ICreateNewAdminRequest {
   user: {
     name: string;
     email: string;
+    contact: string;
   };
 }
 
@@ -83,6 +85,7 @@ export type IUpdateAdminRequest =
       params: {
         user: {
           name?: string;
+          contact?: string;
           action_params: string;
         };
       };

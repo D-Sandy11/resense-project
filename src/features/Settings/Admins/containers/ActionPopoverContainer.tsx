@@ -8,6 +8,7 @@ import CustomModal from "@/shared/CustomModal";
 import AdminModalBody from "@/features/Settings/Admins/components/AdminModalBody";
 
 import {
+  addAdminInitialValues,
   getSpecificDataForApiCall,
   handleActionList,
   handleOnActionClick,
@@ -69,7 +70,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, activ
     enableReinitialize: true,
     initialValues: adminData
       ? updateAdmiValues(adminData?.data?.attributes, inCancelInvitation)
-      : { email: "", name: "" },
+      : addAdminInitialValues,
     validationSchema: validationSchema(inCancelInvitation),
     onSubmit: (values) => handleOnUpdate(values),
   });

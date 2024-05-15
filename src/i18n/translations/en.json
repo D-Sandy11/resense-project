@@ -126,14 +126,18 @@
         "namePlaceholder": "Enter Name",
         "emailLabel": "Email",
         "emailPlaceholder": "Enter Email ID",
+        "contactLabel": "Contact No.",
+        "contactPlaceholder": "Enter Contact No.",
         "cancelInvitationWarning": "Cancel invite deletes the invitation permanently.",
         "cancelInvitationCheckboxText": "I accept to delete this invitation permanently.",
         "nameRequired": "Please enter the name",
         "emailValidRequired": "Please enter the valid email",
+        "contactRequired": "Please enter the contact number",
         "emailRequired": "Please enter the Email",
         "nameErrorMin": "Name should be grater than 2 characters",
         "nameErrorMax": "Name should be less than 50 characters",
-        "nameErrorAlphanumeric": "Name should not contain any alphanumeric characters"
+        "nameErrorAlphanumeric": "Name should not contain any alphanumeric characters",
+        "contactError": "The contact number must be exactly 10 digits"
       },
       "modalTitle": {
         "add": "Add Admin",

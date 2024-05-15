@@ -66,7 +66,27 @@ const AdminModalBody: React.FC<IAdminModalBody> = ({ formik, selectedAction = AD
             onChange={handleChange}
           />
         </AntdForm.Item>
+        <AntdForm.Item
+          required
+          label={translator("settings.admins.modal.contactLabel")}
+          validateStatus={touched.contact && errors.contact ? "error" : ""}
+          help={touched.contact && errors.contact ? translator(errors.contact) : ""}
+        >
+          <AntdInput
+            disabled={
+              selectedAction === ACTIVATE_USER ||
+              selectedAction === DEACTIVATE_USER ||
+              selectedAction === CANCEL_INVITATION
+            }
+            name="contact"
+            placeholder={translator("settings.admins.modal.contactPlaceholder")}
+            value={values.contact}
+            onBlur={handleBlur}
+            onChange={handleChange}
+          />
+        </AntdForm.Item>
       </AntdFlex>
+
       {selectedAction === CANCEL_INVITATION && (
         <AntdFlex vertical gap="middle">
           <Typography.Text>{translator("settings.admins.modal.cancelInvitationWarning")}</Typography.Text>
