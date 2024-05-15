@@ -37,21 +37,14 @@ const Tabs: React.FC<TabsComponentProps> = ({ items, primaryButtonText, handlePr
 
   return (
     <>
-      <AntdFlex vertical gap="middle">
+      <AntdFlex vertical gap="middle" className="rs-tabs">
         <AntdTabs
           activeKey={activeKey}
           onChange={handleTabChange}
           tabBarExtraContent={primaryButtonText ? ExtraContent : ""}
         >
           {items.map((item) => (
-            <AntdTabs.TabPane
-              tab={
-                <Link style={{ padding: 20 }} to={item.key}>
-                  {item.label}
-                </Link>
-              }
-              key={item.key}
-            />
+            <AntdTabs.TabPane tab={<Link to={item.key}>{item.label}</Link>} key={item.key} />
           ))}
         </AntdTabs>
       </AntdFlex>

@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Link, Navigate, Outlet, Route, Routes } from "react-router-dom";
+import HTMLReactParser from "html-react-parser/lib/index";
 
 import { AntdFlex, AntdList, AntdTypography, AntdInput } from "@/core/AntdWrappers";
-import { ArrowLeftOutlined } from "@/core/AntdIconsWrappers";
 import UniOrInstiDetails from "@/features/Settings/UniversityOrInstitute";
 import Admins from "@/features/Settings/Admins/containers";
 import AcademicYear from "@/features/Settings/AcademicYear/containers";
@@ -11,6 +11,7 @@ import TermDuration from "@/features/Settings/TermDuration/containers";
 import { settingsMenuOptions } from "@/features/Settings/utils";
 import translator from "@/i18n/translator";
 import { ROUTES, SETTINGS_ROUTES } from "@/utils/constants/routeConstants";
+import { LEFT_ARROW } from "@/assets/all-svg";
 
 const { UNI_INSTITUTE_DETAILS, ACADEMIC_YEARS_DETAILS, ADMINS, TERM_DURATION } = SETTINGS_ROUTES;
 
@@ -29,16 +30,16 @@ const Settings = () => {
   };
 
   return (
-    <AntdFlex className="flex-1 ovf-y pt-1" gap={12}>
-      <AntdFlex className="sub-sidebar flex-1 ovf-y px-0.5">
-        <AntdFlex vertical gap="middle">
+    <AntdFlex className="flex-1 ovf-y pt-1 px-0.5" gap={12}>
+      <AntdFlex className="sub-sidebar flex-1 ovf-y">
+        <AntdFlex vertical gap={20}>
           <Link to={ROUTES.DASHBOARD} className="back-btn-link">
             <AntdFlex gap="small">
-              <ArrowLeftOutlined />
+              {HTMLReactParser(LEFT_ARROW)}
               {translator("settings.backToApplication")}
             </AntdFlex>
           </Link>
-          <AntdFlex className="sub-sidebar-menu-wrap flex-column flex-1 ovf-y px-0.5 py-1" gap={12}>
+          <AntdFlex className="sub-sidebar-menu-wrap flex-column flex-1 ovf-y px-0.5 py-1 bg-light" gap={12}>
             <AntdTypography.Title level={5} disabled>
               {translator("settings.settingsSidebarTitle")}
             </AntdTypography.Title>

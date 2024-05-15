@@ -37,5 +37,9 @@ export const themeConfig = {
       headerBg: "#E9F4FE",
       siderBg: "#E9F4FE",
     },
+    Divider: {
+      colorSplit: "#DBDBDB",
+      marginLG: 20,
+    },
   },
 };

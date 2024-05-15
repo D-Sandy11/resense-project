@@ -26,9 +26,13 @@ const UniOrInstiDetailsComponent: React.FC = () => {
   ];
 
   return (
-    <AntdFlex vertical gap="middle">
-      <Title level={4}>{translator("settings.uniInstDetails.title")}</Title>
-      <CustomTabs items={items} />
+    <AntdFlex vertical gap="middle" className="flex-1 ovf-y">
+      <Title level={5}>{translator("settings.uniInstDetails.title")}</Title>
+      <AntdFlex className="flex-1 ovf-y flex-column rs-page-content">
+        <AntdFlex className="flex-column bg-light p-rel">
+          <CustomTabs items={items} />
+        </AntdFlex>
+      </AntdFlex>
     </AntdFlex>
   );
 };

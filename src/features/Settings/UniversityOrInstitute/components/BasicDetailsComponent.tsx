@@ -1,6 +1,8 @@
 import React from "react";
-import { AntdFlex, Typography, AntdDivider, AntdButton, AntdImage } from "@/core/AntdWrappers";
-import { EditOutlined } from "@/core/AntdIconsWrappers";
+
+import HTMLReactParser from "html-react-parser/lib/index";
+
+import { AntdFlex, Typography, AntdDivider, AntdButton, AntdImage, AntdRow, AntdCol } from "@/core/AntdWrappers";
 
 import translator from "@/i18n/translator";
 
@@ -9,8 +11,9 @@ import { basicDetailsInitialValues } from "@/features/Settings/UniversityOrInsti
 import CustomModal from "@/shared/CustomModal";
 import BasicDetailsEditModal from "./BasicDetailsEditModal";
 import { IbasicDetailsComponentProps } from "../universityOrInstitute";
+import { EDIT } from "@/assets/all-svg";
 
-const { Text, Title } = Typography;
+const { Text } = Typography;
 
 const BasicDetailsComponent: React.FC<IbasicDetailsComponentProps> = ({
   formik,
@@ -20,102 +23,143 @@ const BasicDetailsComponent: React.FC<IbasicDetailsComponentProps> = ({
 }) => {
   return (
     <AntdFlex vertical>
-      <AntdFlex justify="space-between">
+      <AntdFlex justify="space-between" className="rs-edit-btn p-abs">
         <AntdFlex>
-          <AntdButton type="default" icon={<EditOutlined />} onClick={toggleBasicDetailsModalOpen}>
+          <AntdButton
+            type="primary"
+            ghost
+            icon={HTMLReactParser(EDIT)}
+            onClick={toggleBasicDetailsModalOpen}
+            className="d-flex align-center"
+          >
             {translator("settings.uniInstDetails.edit")}
           </AntdButton>
         </AntdFlex>
       </AntdFlex>
-      <AntdFlex vertical justify="flex-start">
-        <AntdDivider />
-        <AntdFlex vertical gap="large">
+      <AntdFlex vertical justify="flex-start" className="py-1.5">
+        <AntdFlex vertical gap={12} className="px-2">
           <AntdFlex>
-            <Title level={5}>{translator("settings.uniInstDetails.name")}</Title>
+            <Text className="fs-5 fw-medium">{translator("settings.uniInstDetails.name")}</Text>
           </AntdFlex>
 
-          <AntdFlex vertical>
-            <Text type="secondary">{translator("settings.uniInstDetails.uniInstName")}</Text>
-            <Text>{basicDetailsInitialValues.uniInstName}</Text>
-          </AntdFlex>
-
-          <AntdFlex vertical>
-            <Text type="secondary">{translator("settings.uniInstDetails.displayName")}</Text>
-            <Text>{basicDetailsInitialValues.displayName}</Text>
-          </AntdFlex>
-        </AntdFlex>
-
-        <AntdDivider />
-
-        <AntdFlex vertical gap="large">
-          <AntdFlex>
-            <Title level={5}>{translator("settings.uniInstDetails.address")}</Title>
-          </AntdFlex>
-
-          <AntdFlex justify="space-between" wrap="wrap">
-            <AntdFlex vertical>
-              <Text type="secondary">{translator("settings.uniInstDetails.address")}</Text>
-              <Text>{basicDetailsInitialValues.addressLine1}</Text>
-              <Text>{basicDetailsInitialValues.addressLine2}</Text>
+          <AntdFlex vertical gap={20}>
+            <AntdFlex vertical gap="small">
+              <Text className="fs-3 form-label-text">
+                {translator("settings.uniInstDetails.uniInstName")}
+                <span className="error-message">*</span>
+              </Text>
+              <Text className="fs-4 form-text">{basicDetailsInitialValues.uniInstName}</Text>
             </AntdFlex>
 
-            <AntdFlex vertical>
-              <Text type="secondary">{translator("settings.uniInstDetails.city")}</Text>
-              <Text>{basicDetailsInitialValues.city}</Text>
-            </AntdFlex>
-
-            <AntdFlex vertical>
-              <Text type="secondary">{translator("settings.uniInstDetails.pincode")}</Text>
-              <Text>{basicDetailsInitialValues.pincode}</Text>
-            </AntdFlex>
-            <AntdFlex vertical>
-              <Text type="secondary">{translator("settings.uniInstDetails.country")}</Text>
-              <Text>{basicDetailsInitialValues.country}</Text>
-            </AntdFlex>
-            <AntdFlex vertical>
-              <Text type="secondary">{translator("settings.uniInstDetails.state")}</Text>
-              <Text>{basicDetailsInitialValues.state}</Text>
+            <AntdFlex vertical gap="small">
+              <Text className="fs-3 form-label-text">
+                {translator("settings.uniInstDetails.displayName")}
+                <span className="error-message">*</span>
+              </Text>
+              <Text className="fs-4 form-text">{basicDetailsInitialValues.displayName}</Text>
             </AntdFlex>
           </AntdFlex>
         </AntdFlex>
 
         <AntdDivider />
 
-        <AntdFlex vertical>
+        <AntdFlex vertical gap={12} className="px-2">
           <AntdFlex>
-            <Title level={5}>{translator("settings.uniInstDetails.contact")}</Title>
+            <Text className="fs-5 fw-medium">{translator("settings.uniInstDetails.address")}</Text>
           </AntdFlex>
 
-          <AntdFlex gap="large">
-            <AntdFlex vertical>
-              <Text type="secondary">{translator("settings.uniInstDetails.emailId")}</Text>
-              <Text>{basicDetailsInitialValues.emailId}</Text>
-            </AntdFlex>
+          <AntdRow gutter={[20, 20]}>
+            <AntdCol span={8}>
+              <AntdFlex vertical gap="small">
+                <Text className="fs-3 form-label-text">
+                  {translator("settings.uniInstDetails.address")}
+                  <span className="error-message">*</span>
+                </Text>
+                <Text className="fs-4 form-text">{basicDetailsInitialValues.addressLine1}</Text>
+                <Text className="fs-4 form-text">{basicDetailsInitialValues.addressLine2}</Text>
+              </AntdFlex>
+            </AntdCol>
 
-            <AntdFlex vertical>
-              <Text type="secondary">{translator("settings.uniInstDetails.contactNumber")}</Text>
-              <Text>{basicDetailsInitialValues.contactNumber}</Text>
-            </AntdFlex>
+            <AntdCol span={8}>
+              <AntdFlex vertical gap="small">
+                <Text className="fs-3 form-label-text">
+                  {translator("settings.uniInstDetails.city")}
+                  <span className="error-message">*</span>
+                </Text>
+                <Text className="fs-4 form-text">{basicDetailsInitialValues.city}</Text>
+              </AntdFlex>
+            </AntdCol>
+
+            <AntdCol span={8}>
+              <AntdFlex vertical gap="small">
+                <Text className="fs-3 form-label-text">
+                  {translator("settings.uniInstDetails.pincode")}
+                  <span className="error-message">*</span>
+                </Text>
+                <Text className="fs-4 form-text">{basicDetailsInitialValues.pincode}</Text>
+              </AntdFlex>
+            </AntdCol>
+            <AntdCol span={8}>
+              <AntdFlex vertical gap="small">
+                <Text className="fs-3 form-label-text">
+                  {translator("settings.uniInstDetails.country")}
+                  <span className="error-message">*</span>
+                </Text>
+                <Text className="fs-4 form-text">{basicDetailsInitialValues.country}</Text>
+              </AntdFlex>
+            </AntdCol>
+            <AntdCol span={8}>
+              <AntdFlex vertical gap="small">
+                <Text className="fs-3 form-label-text">
+                  {translator("settings.uniInstDetails.state")}
+                  <span className="error-message">*</span>
+                </Text>
+                <Text className="fs-4 form-text">{basicDetailsInitialValues.state}</Text>
+              </AntdFlex>
+            </AntdCol>
+          </AntdRow>
+        </AntdFlex>
+
+        <AntdDivider />
+
+        <AntdFlex vertical gap={12} className="px-2">
+          <AntdFlex>
+            <Text className="fs-5 fw-medium">{translator("settings.uniInstDetails.contact")}</Text>
+          </AntdFlex>
+
+          <AntdRow gutter={[20, 20]}>
+            <AntdCol span={8}>
+              <AntdFlex vertical gap={4}>
+                <Text className="fs-3 form-label-text">{translator("settings.uniInstDetails.emailId")}</Text>
+                <Text className="fs-4 form-text">{basicDetailsInitialValues.emailId}</Text>
+              </AntdFlex>
+            </AntdCol>
+            <AntdCol span={8}>
+              <AntdFlex vertical gap={4}>
+                <Text className="fs-3 form-label-text">{translator("settings.uniInstDetails.contactNumber")}</Text>
+                <Text className="fs-4 form-text">{basicDetailsInitialValues.contactNumber}</Text>
+              </AntdFlex>
+            </AntdCol>
+          </AntdRow>
+        </AntdFlex>
+
+        <AntdDivider />
+
+        <AntdFlex vertical gap={12} className="px-2">
+          <AntdFlex>
+            <Text className="fs-5 fw-medium">{translator("settings.uniInstDetails.establishment")}</Text>
+          </AntdFlex>
+          <AntdFlex vertical gap={4}>
+            <Text className="fs-3 form-label-text">{translator("settings.uniInstDetails.establishmentAndComm")}</Text>
+            <Text className="fs-4 form-text">2019-2020</Text>
           </AntdFlex>
         </AntdFlex>
 
         <AntdDivider />
 
-        <AntdFlex vertical>
+        <AntdFlex vertical gap={12} className="px-2">
           <AntdFlex>
-            <Title level={5}>{translator("settings.uniInstDetails.establishment")}</Title>
-          </AntdFlex>
-          <AntdFlex vertical>
-            <Text type="secondary">{translator("settings.uniInstDetails.establishmentAndComm")}</Text>
-            <Text>2019-2020</Text>
-          </AntdFlex>
-        </AntdFlex>
-
-        <AntdDivider />
-
-        <AntdFlex vertical>
-          <AntdFlex>
-            <Title level={5}>{translator("settings.uniInstDetails.orgLogo")}</Title>
+            <Text className="fs-5 fw-medium">{translator("settings.uniInstDetails.orgLogo")}</Text>
           </AntdFlex>
           <AntdFlex>
             <AntdImage width={100} src={orgIcon} />
@@ -128,11 +172,11 @@ const BasicDetailsComponent: React.FC<IbasicDetailsComponentProps> = ({
         isOpen={isBasicDetailsModalOpen}
         closable={false}
         footer={null}
-        width={1000}
         primaryButtonText="Update"
         cancelText="Cancel"
         handlePrimaryButtonClick={handleFormSubmit}
         handleOnCancel={toggleBasicDetailsModalOpen}
+        className="full-screen-modal"
       >
         <BasicDetailsEditModal
           setFieldValue={formik.setFieldValue}

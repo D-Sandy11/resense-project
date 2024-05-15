@@ -18,6 +18,7 @@ interface CustomModalProps {
   handleSecondaryButtonClick?: () => void;
   handleOnCancel: () => void;
   isPrimaryButtonDisabled?: boolean;
+  className?: string;
 }
 
 const CustomModal: React.FC<CustomModalProps> = ({
@@ -33,6 +34,7 @@ const CustomModal: React.FC<CustomModalProps> = ({
   handlePrimaryButtonClick,
   handleOnCancel,
   isPrimaryButtonDisabled,
+  className,
 }) => {
   return (
     <Modal
@@ -57,6 +59,7 @@ const CustomModal: React.FC<CustomModalProps> = ({
       footer={footer}
       width={width}
       closable={closable}
+      className={className}
     >
       {children}
     </Modal>

@@ -1,5 +1,6 @@
 @import "src/assets/styles/core";
 
+//Sidebar Menu
 .sidebar-menu {
   .ant-tabs-nav {
     &:before {
@@ -57,5 +58,77 @@
 
   .ant-tabs-content-holder {
     display: none;
+  }
+}
+
+//Custom Tabs
+.rs-tabs {
+  .ant-tabs-nav {
+    margin: 0;
+    padding-left: 2rem;
+
+    .ant-tabs-ink-bar { 
+      background: $primary;
+    }
+  }
+
+  .ant-tabs {
+    .ant-tabs-tab {
+      .ant-tabs-tab-btn {
+        a{
+          color: rgba($dark, 0.85);
+        }
+      }
+
+      &.ant-tabs-tab-active {
+        .ant-tabs-tab-btn {
+          text-shadow: unset;
+
+          a{
+            color: $primary;
+            
+          }
+        }
+      }
+    }  
+    >.ant-tabs-nav {
+      &::before {
+        border-color: $grey85;
+      }
+    } 
+  }
+}
+
+//Full Screen Modal
+.full-screen-modal {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 100vh;
+  margin: 0;
+  top: unset;
+  padding-bottom: 0;
+
+  .ant-modal-content {
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0;
+    height: 100vh;
+  }
+
+  .ant-modal-header {
+    position: fixed;
+    right: 0;
+    left: 0;
+    background: $alice-blue;
+    padding: 20px 24px;
+    z-index: 9999;
+    border-radius: 0;
+  }
+
+  .ant-modal-body {
+    padding: 80px 24px 20px;
+    margin-bottom: 0;
+    overflow-y: auto;
+    height: 100%;
   }
 }

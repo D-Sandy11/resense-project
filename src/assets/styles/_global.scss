@@ -152,7 +152,6 @@ body {
   width: 13rem;
 
   .sub-sidebar-menu-wrap {
-    background-color: $light;
     border-radius: 0.5rem;
   }
 
@@ -167,5 +166,15 @@ body {
 
   .sub-sidebar-menu-list-item {
     font-size: 0.75rem;
+  }
+}
+
+//Page Section
+.rs-page-content {
+  border-radius: 0.5rem;
+
+  .rs-edit-btn {
+    top: 0.5rem;
+    right: 2rem;
   }
 }
