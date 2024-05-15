@@ -227,7 +227,7 @@ const adminColumns: any = (activeAdminCount: number) => [
       { text: translator("settings.admins.status.inactive"), value: "inactive" },
       { text: translator("settings.admins.status.invitationSent"), value: "invitation_sent" },
     ],
-    onFilter: (value: string, record: IAdminColumn) => record.status === value,
+    onFilter: (value: string, record: { attributes: IAdminColumn }) => record.attributes.status === value,
     render: (item: string) => <StatusTagComponent item={item} />,
   },
   {
