@@ -8,6 +8,8 @@ import { IsubFacultyData, IAcademicDetails } from "@/features/Settings/settings"
 import { IAdminItem } from "@/features/Settings/Admins/admins";
 import { ItermDuration } from "@/features/Settings/TermDuration/termDuration";
 import { IAllAccounts } from "@/features/LandingPage/LandingPage";
+import { IUser } from "@/features/LandingPage/LandingPage";
+import { IDepartmentColumn, INonAcaDemicDepartmentColumn } from "@/features/Settings/Departments/department";
 
 type ICommonType =
   | IsubFacultyData
@@ -18,9 +20,10 @@ type ICommonType =
   | IAcademicDetails
   | IUser
   | IDepartmentColumn
+  | INonAcaDemicDepartmentColumn
+  | IUser
+  | IDepartmentColumn
   | INonAcaDemicDepartmentColumn;
-import { IUser } from "@/features/LandingPage/LandingPage";
-import { IDepartmentColumn, INonAcaDemicDepartmentColumn } from "@/features/Settings/Departments/department";
 
 interface ISortTableProps<T> {
   isLoading?: boolean;
