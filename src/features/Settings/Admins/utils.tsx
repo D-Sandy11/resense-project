@@ -7,10 +7,10 @@ import { IAdminColumn, IModalConfig, IUpdateAdminRequest } from "@/features/Sett
 import translator from "@/i18n/translator";
 
 import {
-  ACTIVATE_USER,
+  ACTIVATE as ACTIVATE_USER,
   CANCEL_INVITATION,
-  DEACTIVATE_USER,
-  EDIT_USER,
+  DEACTIVATE as DEACTIVATE_USER,
+  EDIT as EDIT_USER,
   RESEND_INVITATION,
   ACTIVE,
   INACTIVE,

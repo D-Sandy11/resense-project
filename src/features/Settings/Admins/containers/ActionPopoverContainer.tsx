@@ -21,7 +21,12 @@ import { IAdminColumn, IFormValues, IUpdateAdminResponse } from "@/features/Sett
 import { useFetchAdminQuery, useUpdateAdminMutation } from "@/features/Settings/Admins/api";
 import translator from "@/i18n/translator";
 
-import { ACTIVATE_USER, CANCEL_INVITATION, DEACTIVATE_USER, RESEND_INVITATION } from "@/features/Settings/constants";
+import {
+  ACTIVATE as ACTIVATE_USER,
+  CANCEL_INVITATION,
+  DEACTIVATE as DEACTIVATE_USER,
+  RESEND_INVITATION,
+} from "@/features/Settings/constants";
 
 interface IActionPopoverContainer {
   item: IAdminColumn;
