@@ -2,15 +2,17 @@ import React, { useState } from "react";
 import { useFormik } from "formik";
 
 import AdminsComponent from "@/features/Settings/Admins/components/AdminComponent";
+
+import { RootState } from "@/redux/store";
+import { useAppSelector } from "@/redux/reduxHooks";
 import { validationSchema, addAdminInitialValues } from "@/features/Settings/Admins/utils";
 import { useCreateNewAdminMutation, useFetchAdminListQuery } from "@/features/Settings/Admins/api";
-import session from "@/utils/helpers/session";
 import { ICreateNewAdminResponse, IFormValues } from "@/features/Settings/Admins/admins";
 
-import { LOGGED_IN_USER } from "@/utils/constants/appConstants";
-
 const Admins: React.FC = () => {
-  const { data: loggedInUser } = session.getItem(LOGGED_IN_USER);
+  const {
+    data: { attributes },
+  } = useAppSelector((state: RootState) => state.login);
 
   // Create new admin modal state and toggle function
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -23,7 +25,7 @@ const Admins: React.FC = () => {
   const { data: adminData, isLoading } = useFetchAdminListQuery(
     {
       filter: {
-        org_uid: loggedInUser.attributes.org_uid,
+        org_uid: attributes.org_uid,
       },
     },
     { refetchOnFocus: true },

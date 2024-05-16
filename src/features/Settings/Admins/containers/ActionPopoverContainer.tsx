@@ -7,6 +7,8 @@ import { MoreOutlined } from "@/core/AntdIconsWrappers";
 import CustomModal from "@/shared/CustomModal";
 import AdminModalBody from "@/features/Settings/Admins/components/AdminModalBody";
 
+import { useAppSelector } from "@/redux/reduxHooks";
+import { RootState } from "@/redux/store";
 import {
   getSpecificDataForApiCall,
   handleActionList,
@@ -17,10 +19,8 @@ import {
 } from "@/features/Settings/Admins/utils";
 import { IAdminColumn, IFormValues, IUpdateAdminResponse } from "@/features/Settings/Admins/admins";
 import { useFetchAdminQuery, useUpdateAdminMutation } from "@/features/Settings/Admins/api";
-import session from "@/utils/helpers/session";
 import translator from "@/i18n/translator";
 
-import { LOGGED_IN_USER } from "@/utils/constants/appConstants";
 import { ACTIVATE_USER, CANCEL_INVITATION, DEACTIVATE_USER, RESEND_INVITATION } from "@/features/Settings/constants";
 
 interface IActionPopoverContainer {
@@ -29,7 +29,9 @@ interface IActionPopoverContainer {
 }
 
 const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, activeAdminCount }) => {
-  const { data } = session.getItem(LOGGED_IN_USER);
+  const {
+    data: { attributes },
+  } = useAppSelector((state: RootState) => state.login);
 
   // Maintaining list of actions to show in popover
   const [actionList, setActionList] = useState([""]);
@@ -57,7 +59,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, activ
   const toggleModal = () => setIsModalOpen(!isModalOpen);
 
   //If the listing item is current user
-  const isCurrentUser = data?.attributes?.uid === item?.uid;
+  const isCurrentUser = attributes?.uid === item?.uid;
 
   //To check weather to diable button on these modals
   const disableButtonCondition =

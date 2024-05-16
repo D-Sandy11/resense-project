@@ -24,7 +24,7 @@ const StatusTagComponent = ({ item }: { item: string }) => {
     }
   }, [item]);
 
-  return <AntdTag color={status}>{humanizeText(item)}</AntdTag>;
+  return <AntdTag color={status}>{humanizeText(item || "")}</AntdTag>;
 };
 
 export default StatusTagComponent;

@@ -1,17 +1,22 @@
 //******************************************General Types********************************************
 interface IUser {
-  name: string;
-  uid: string;
-  email: string;
-  contact: string;
-  status: boolean;
-  created_at: string;
-  updated_at: string;
-  parent_uid: string;
-  org_uid: string;
-  userType: string;
-  organisation_name: string;
-  organisation_code: string;
+  id: string;
+  type: string;
+  attributes: {
+    name: string;
+    uid: string;
+    email: string;
+    contact: string;
+    status: string;
+    created_at: string;
+    updated_at: string;
+    parent_uid: string;
+    org_uid: string;
+    user_type: string;
+    blunode_acc_name: string | null;
+    organisation_name: string | null;
+    organisation_code: string | null;
+  };
 }
 
 export interface IAllAccounts {
@@ -31,7 +36,7 @@ export interface IAuthenticateUserResponse {
   data?: {
     data: {
       accesses: { token: string; all_accounts: [] };
-      logged_in_account: { token: ""; user: { data: { attributes: IUser } } };
+      logged_in_account: { token: ""; user: { data: { attributes: IUser }; access_count: number } };
     };
     success: boolean;
     message: string;
@@ -51,7 +56,7 @@ export interface IAuthenticateUserWithInvitationResponse {
   data?: {
     data: {
       accesses: { token: string; all_accounts: [] };
-      logged_in_account: { token: ""; user: { data: { attributes: IUser } } };
+      logged_in_account: { token: ""; user: { data: { attributes: IUser }; access_count: number } };
     };
     success: boolean;
     message: string;
@@ -66,7 +71,7 @@ export interface IGenerateTokenRequest {
 
 export interface IGenerateTokenResponse {
   data?: {
-    data: { logged_in_account: { token: ""; user: { data: { attributes: IUser } } } };
+    data: { logged_in_account: { token: ""; user: { data: { attributes: IUser }; access_count: number } } };
     success: boolean;
     message: string;
   } | void;
@@ -94,5 +99,8 @@ export interface IValidateInvitationResponse {
 
 //**********************************************Slice Types*****************************************
 export interface ILoginState {
-  user: IUser | undefined;
+  data: UserData;
+  access_count?: number;
+  clientToken?: string;
+  parentToken?: string;
 }

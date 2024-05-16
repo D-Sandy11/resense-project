@@ -24,9 +24,9 @@ export const accessListColumns = (handleConnect: (item: IUser) => void, tooltipT
     {
       title: "Action",
       key: "connect",
-      render: (item: { attributes: IUser }) => (
+      render: (item: IUser) => (
         <AntdTooltip title={tooltipText}>
-          <ArrowRightOutlined onClick={() => handleConnect(item.attributes)} />
+          <ArrowRightOutlined onClick={() => handleConnect(item)} />
         </AntdTooltip>
       ),
     },

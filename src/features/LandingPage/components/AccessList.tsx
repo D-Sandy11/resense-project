@@ -10,10 +10,9 @@ import { IGenerateTokenResponse, IUser } from "@/features/LandingPage/LandingPag
 import { useAppDispatch } from "@/redux/reduxHooks";
 import translator from "@/i18n/translator";
 import session from "@/utils/helpers/session";
-import { setLoggedInUserDetails } from "@/features/LandingPage/slice";
+import { resetLoginReducer, setClientToken, setLoggedInUserDetails } from "@/features/LandingPage/slice";
 import { accessListColumns } from "@/features/LandingPage/utils";
 
-import { CLIENT_TOKEN, LOGGED_IN_USER } from "@/utils/constants/appConstants";
 import { ROUTES } from "@/utils/constants/routeConstants";
 
 import "./style.scss";
@@ -30,25 +29,23 @@ const AccessList: React.FC = () => {
   const accessList = data?.data?.accesses?.all_accounts || [];
 
   const handleLogout = () => {
+    dispatch(resetLoginReducer());
     session.clear();
     navigate(LANDING_PAGE);
   };
 
   //Handle on click of connect arrow
   const handleConnect = async (item: IUser) => {
-    const { data }: IGenerateTokenResponse = await generateToken({ user: { uid: item.uid } });
+    const { data }: IGenerateTokenResponse = await generateToken({ user: { uid: item?.attributes?.uid } });
 
     const loggedInUser = data?.data?.logged_in_account;
 
     if (data?.success) {
-      const userDetails = loggedInUser?.user?.data?.attributes;
-
       // Save the data in the reducer
-      dispatch(setLoggedInUserDetails({ user: userDetails }));
+      dispatch(setLoggedInUserDetails({ loggedInUser: loggedInUser?.user }));
 
-      // Save the data in the session storage
-      session.setItem(CLIENT_TOKEN, loggedInUser?.token || "");
-      session.setItem(LOGGED_IN_USER, loggedInUser?.user);
+      // Save the client data in the session storage
+      dispatch(setClientToken({ clientToken: loggedInUser?.token || "" }));
 
       navigate(DASHBOARD);
     }
