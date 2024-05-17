@@ -6,15 +6,6 @@ export interface IFormValues {
   invitationCheckbox?: boolean;
 }
 
-// TODO: remove this type once code related to this is removed
-export interface IModalConfig {
-  [key: string]: {
-    title: string;
-    primaryButtonText: string;
-    primaryButtonType: "Primary" | "danger";
-  };
-}
-
 export interface IAdminColumn {
   blunode_acc_name: null;
   contact: string;
