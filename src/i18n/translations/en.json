@@ -121,7 +121,6 @@
       "title": "Admins",
       "selectAcademicYear": "Select Academic Year",
       "infoText": "Note: It is recommended to have at least two active admins.",
-      "cancelButtonText": "Cancel",
       "modal": {
         "nameLabel": "Name",
         "namePlaceholder": "Enter Name",
@@ -137,7 +136,7 @@
         "emailRequired": "Please enter the Email",
         "nameErrorMin": "Name should be grater than 2 characters",
         "nameErrorMax": "Name should be less than 50 characters",
-        "nameErrorAlphanumeric": "Name should not contain any alphanumeric characters",
+        "nameErrorAlphanumeric": "Name should not contain any numbers or special characters",
         "contactError": "The contact number must be exactly 10 digits"
       },
       "modalTitle": {
@@ -147,14 +146,6 @@
         "deactivate": "Deactivate Admin",
         "resendInvitation": "Resend Invite",
         "cancelInvitation": "Cancel Admin Invite"
-      },
-      "buttons": {
-        "add": "Add",
-        "edit": "Update",
-        "activate": "Activate",
-        "deactivate": "Deactivate",
-        "resendInvitation": "Resend",
-        "cancelInvitation": "Cancel Invitation"
       },
       "table": {
         "name": "Name",
@@ -179,6 +170,15 @@
     "deactivate": "Deactivate",
     "resendInvitation": "Resend Invitation",
     "cancelInvitation": "Cancel Invitation",
-    "cancelButtonText": "Cancel"
+    "cancelButtonText": "Cancel",
+    "buttons": {
+      "add": "Add",
+      "edit": "Update",
+      "delete": "Delete",
+      "activate": "Activate",
+      "deactivate": "Deactivate",
+      "resendInvitation": "Resend",
+      "cancelInvitation": "Cancel Invitation"
+    }
   }
 }

@@ -3,15 +3,15 @@ import * as Yup from "yup";
 import StatusTagComponent from "@/features/Settings/Admins/components/StatusTagComponent";
 import ActionPopoverContainer from "@/features/Settings/Admins/containers/ActionPopoverContainer";
 
-import { IAdminColumn, IModalConfig, IUpdateAdminRequest } from "@/features/Settings/Admins/admins";
+import { IAdminColumn, IFormValues, IUpdateAdminRequest } from "@/features/Settings/Admins/admins";
 import translator from "@/i18n/translator";
 import { mobileRegExp, nameRegx } from "@/utils/constants/validateConstant";
-
+import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
 import {
-  ACTIVATE as ACTIVATE_USER,
+  ACTIVATE,
   CANCEL_INVITATION,
-  DEACTIVATE as DEACTIVATE_USER,
-  EDIT as EDIT_USER,
+  DEACTIVATE,
+  EDIT,
   RESEND_INVITATION,
   ACTIVE,
   INACTIVE,
@@ -32,7 +32,7 @@ export const validationSchema = (inCancelInvitation: boolean = false) =>
         name: Yup.string()
           .matches(nameRegx, "settings.admins.modal.nameErrorAlphanumeric")
           .min(2, "settings.admins.modal.nameErrorMin")
-          .max(50, "settings.admins.modal.nameErrorMax")
+          .max(20, "settings.admins.modal.nameErrorMax")
           .required("settings.admins.modal.nameRequired"),
         email: Yup.string()
           .email("settings.admins.modal.emailValidRequired")
@@ -56,100 +56,71 @@ export const validationSchema = (inCancelInvitation: boolean = false) =>
           .required("settings.admins.modal.contactRequired"),
       });
 
+//Action list constant
+export const actionListArray: Array<IAction> = [
+  {
+    key: EDIT,
+    value: "modal.edit",
+    modalTitle: "settings.admins.modalTitle.edit",
+  },
+  {
+    key: ACTIVATE,
+    value: "modal.activate",
+    modalTitle: "settings.admins.modalTitle.activate",
+  },
+  {
+    key: DEACTIVATE,
+    value: "modal.deactivate",
+    modalTitle: "settings.admins.modalTitle.deactivate",
+  },
+  {
+    key: RESEND_INVITATION,
+    value: "modal.resendInvitation",
+    modalTitle: "settings.admins.modalTitle.resendInvitation",
+  },
+  {
+    key: CANCEL_INVITATION,
+    value: "modal.cancelInvitation",
+    modalTitle: "settings.admins.modalTitle.cancelInvitation",
+  },
+];
+
+//To filter the list according to status of the user
+const filterActionList = (data: Array<IAction>, keys: Array<string>) =>
+  data.filter((item: IAction) => keys.includes(item.key));
+
 // Action listing handling according to the status:
 // active => if(isCurrentUser || minimunActiveCount<=2)'Edit' else 'Edit','Deactivate'
 // inactive => 'Activate'
 // invitation sent =>  'Edit','Resend', 'Cancel'
+
 export const handleActionList = (
   status: string,
-  setActionList: (value: Array<string>) => void,
+  setActionList: (value: Array<IAction>) => void,
   isCurrentUser: boolean,
   activeAdminCount: number,
 ) => {
   if (status === ACTIVE) {
-    return setActionList(!(isCurrentUser || activeAdminCount <= 2) ? [EDIT_USER, DEACTIVATE_USER] : [EDIT_USER]);
+    return setActionList(
+      !(isCurrentUser || activeAdminCount <= 2)
+        ? filterActionList(actionListArray, [EDIT, DEACTIVATE])
+        : filterActionList(actionListArray, [EDIT]),
+    );
   } else if (status === INACTIVE) {
-    return setActionList([ACTIVATE_USER]);
+    return setActionList(filterActionList(actionListArray, [ACTIVATE]));
   } else {
-    return setActionList([EDIT_USER, RESEND_INVITATION, CANCEL_INVITATION]);
-  }
-};
-
-// These are text configurations for modal according to the type of modal
-export const modalConfig: IModalConfig = {
-  [EDIT_USER]: {
-    title: "settings.admins.modalTitle.edit",
-    primaryButtonText: "settings.admins.buttons.edit",
-    primaryButtonType: "Primary",
-  },
-  [ACTIVATE_USER]: {
-    title: "settings.admins.modalTitle.activate",
-    primaryButtonText: "settings.admins.buttons.activate",
-    primaryButtonType: "Primary",
-  },
-  [DEACTIVATE_USER]: {
-    title: "settings.admins.modalTitle.deactivate",
-    primaryButtonText: "settings.admins.buttons.deactivate",
-    primaryButtonType: "danger",
-  },
-  [RESEND_INVITATION]: {
-    title: "settings.admins.modalTitle.resendInvitation",
-    primaryButtonText: "settings.admins.buttons.resendInvitation",
-    primaryButtonType: "danger",
-  },
-  [CANCEL_INVITATION]: {
-    title: "settings.admins.modalTitle.cancelInvitation",
-    primaryButtonText: "settings.admins.buttons.cancelInvitation",
-    primaryButtonType: "danger",
-  },
-};
-
-// On click of action open respective modal, maintain the selected modal state, toggle the listing popover
-export const handleOnActionClick = (
-  item: string,
-  setSelectedAction: (value: string) => void,
-  togglePopoverOpen: () => void,
-  toggleModal: () => void,
-) => {
-  switch (item) {
-    case EDIT_USER:
-      setSelectedAction(EDIT_USER);
-      togglePopoverOpen();
-      toggleModal();
-      break;
-    case ACTIVATE_USER:
-      setSelectedAction(ACTIVATE_USER);
-      togglePopoverOpen();
-      toggleModal();
-      break;
-    case DEACTIVATE_USER:
-      setSelectedAction(DEACTIVATE_USER);
-      togglePopoverOpen();
-      toggleModal();
-      break;
-    case RESEND_INVITATION:
-      setSelectedAction(RESEND_INVITATION);
-      togglePopoverOpen();
-      toggleModal();
-      break;
-    case CANCEL_INVITATION:
-      setSelectedAction(CANCEL_INVITATION);
-      togglePopoverOpen();
-      toggleModal();
-      break;
-    default:
-      break;
+    return setActionList(filterActionList(actionListArray, [EDIT, RESEND_INVITATION, CANCEL_INVITATION]));
   }
 };
 
 // This is to fetch params in respective modal for API call
 export const getSpecificDataForApiCall = (
   selectedAction: string,
-  values: { name: string; email: string; contact: string },
+  values: IFormValues,
   uid: string,
 ): IUpdateAdminRequest => {
   switch (selectedAction) {
-    case EDIT_USER:
+    case EDIT:
       return {
         params: {
           user: {
@@ -160,7 +131,7 @@ export const getSpecificDataForApiCall = (
         },
         uid: uid,
       };
-    case ACTIVATE_USER:
+    case ACTIVATE:
       return {
         params: {
           user: {
@@ -169,7 +140,7 @@ export const getSpecificDataForApiCall = (
         },
         uid: uid,
       };
-    case DEACTIVATE_USER:
+    case DEACTIVATE:
       return {
         params: {
           user: {

@@ -2,24 +2,16 @@ import React from "react";
 import { FormikProps } from "formik";
 
 import { AntdCheckbox, AntdFlex, AntdForm, AntdInput, Typography } from "@/core/AntdWrappers";
-import { IFormValues } from "@/features/Settings/Admins/admins";
 import translator from "@/i18n/translator";
-
-import {
-  ACTIVATE as ACTIVATE_USER,
-  ADD as ADD_USER,
-  CANCEL_INVITATION,
-  DEACTIVATE as DEACTIVATE_USER,
-  EDIT as EDIT_USER,
-  RESEND_INVITATION,
-} from "@/features/Settings/constants";
+import { IFormValues } from "@/features/Settings/Admins/admins";
+import { ACTIVATE, ADD, CANCEL_INVITATION, DEACTIVATE, EDIT, RESEND_INVITATION } from "@/features/Settings/constants";
 
 interface IAdminModalBody {
   formik: FormikProps<IFormValues>;
   selectedAction?: string;
 }
 
-const AdminModalBody: React.FC<IAdminModalBody> = ({ formik, selectedAction = ADD_USER }) => {
+const AdminModalBody: React.FC<IAdminModalBody> = ({ formik, selectedAction = ADD }) => {
   const { touched, errors, values, handleBlur, handleChange } = formik;
 
   return (
@@ -33,9 +25,10 @@ const AdminModalBody: React.FC<IAdminModalBody> = ({ formik, selectedAction = AD
         >
           <AntdInput
             disabled={
-              selectedAction === ACTIVATE_USER ||
-              selectedAction === DEACTIVATE_USER ||
-              selectedAction === CANCEL_INVITATION
+              selectedAction === ACTIVATE ||
+              selectedAction === DEACTIVATE ||
+              selectedAction === CANCEL_INVITATION ||
+              selectedAction === RESEND_INVITATION
             }
             name="name"
             placeholder={translator("settings.admins.modal.namePlaceholder")}
@@ -53,10 +46,10 @@ const AdminModalBody: React.FC<IAdminModalBody> = ({ formik, selectedAction = AD
         >
           <AntdInput
             disabled={
-              selectedAction === ACTIVATE_USER ||
-              selectedAction === DEACTIVATE_USER ||
+              selectedAction === ACTIVATE ||
+              selectedAction === DEACTIVATE ||
               selectedAction === CANCEL_INVITATION ||
-              selectedAction === EDIT_USER ||
+              selectedAction === EDIT ||
               selectedAction === RESEND_INVITATION
             }
             name="email"
@@ -74,9 +67,10 @@ const AdminModalBody: React.FC<IAdminModalBody> = ({ formik, selectedAction = AD
         >
           <AntdInput
             disabled={
-              selectedAction === ACTIVATE_USER ||
-              selectedAction === DEACTIVATE_USER ||
-              selectedAction === CANCEL_INVITATION
+              selectedAction === ACTIVATE ||
+              selectedAction === DEACTIVATE ||
+              selectedAction === CANCEL_INVITATION ||
+              selectedAction === RESEND_INVITATION
             }
             name="contact"
             placeholder={translator("settings.admins.modal.contactPlaceholder")}
