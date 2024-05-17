@@ -1,19 +1,21 @@
 import React from "react";
 
 import { AntdResult } from "@/core/AntdWrappers";
-import session from "@/utils/helpers/session";
+import { useAppSelector } from "@/redux/reduxHooks";
+import { RootState } from "@/redux/store";
 import translator from "@/i18n/translator";
 
-import { LOGGED_IN_USER } from "@/utils/constants/appConstants";
 import { humanizeText } from "@/utils/textUtils";
 
 const Dashboard: React.FC = () => {
-  const loggedInUser = session.getItem(LOGGED_IN_USER);
+  const {
+    data: { attributes },
+  } = useAppSelector((state: RootState) => state.login);
 
   return (
     <AntdResult
       status="success"
-      title={translator("dashboard.welcomeText") + " " + humanizeText(loggedInUser?.data?.attributes?.name)}
+      title={translator("dashboard.welcomeText") + " " + humanizeText(attributes?.name || "")}
       subTitle={translator("dashboard.welcomeSubtext")}
     />
   );

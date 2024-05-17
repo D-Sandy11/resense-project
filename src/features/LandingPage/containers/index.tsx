@@ -3,20 +3,20 @@ import { useNavigate } from "react-router-dom";
 import { skipToken } from "@reduxjs/toolkit/query";
 
 import LandingPageComponent from "@/features/LandingPage/components";
+import CustomSpinner from "@/shared/CustomSpinner";
 
+import { useAppDispatch } from "@/redux/reduxHooks";
 import {
   useAuthenticateUserMutation,
   useAuthenticateUserWithInvitationMutation,
   useValidateInvitationQuery,
 } from "@/features/LandingPage/api";
 import { IAuthenticateUserResponse, IAuthenticateUserWithInvitationResponse } from "@/features/LandingPage/LandingPage";
-import session from "@/utils/helpers/session";
+import { setClientToken, setLoggedInUserDetails, setParentToken } from "@/features/LandingPage/slice";
 
 import { LOGIN_WITH_USER_PLATFORM, ORG_APP_NAME } from "@/utils/constants/apiConstants";
 import { ROUTES } from "@/utils/constants/routeConstants";
 import { ACTION, INVITATION, OTP, PARENT_UUID, USER_UUID } from "@/features/LandingPage/constants";
-import { CLIENT_TOKEN, LOGGED_IN_USER, PARENT_TOKEN } from "@/utils/constants/appConstants";
-import CustomSpinner from "@/shared/CustomSpinner";
 
 const { ACCESS_LIST, DASHBOARD, INVALID_INVITATION } = ROUTES;
 
@@ -31,6 +31,7 @@ const LandingPageContainer: React.FC = () => {
   const action = urlParams.get(ACTION);
 
   const navigate = useNavigate();
+  const dispatch = useAppDispatch();
 
   const [authenticateUser] = useAuthenticateUserMutation();
   const [authenticateUserWithInvitation] = useAuthenticateUserWithInvitationMutation();
@@ -87,16 +88,16 @@ const LandingPageContainer: React.FC = () => {
       if (data?.success) {
         if (accesslist?.length > 1) {
           // Store the Parent token and redirect user to listing page
-          session.setItem(PARENT_TOKEN, userData?.accesses?.token || "");
+          dispatch(setParentToken({ parentToken: userData?.accesses?.token || "" }));
 
           if (otp && parentUuid) {
             navigate(ACCESS_LIST);
           }
         } else {
-          // Save the Parent token and client token in the session storage
-          session.setItem(PARENT_TOKEN, userData?.accesses?.token || "");
-          session.setItem(CLIENT_TOKEN, userData?.logged_in_account?.token || "");
-          session.setItem(LOGGED_IN_USER, userData?.logged_in_account?.user || "");
+          // Save the data in the reducer
+          dispatch(setLoggedInUserDetails({ loggedInUser: userData?.logged_in_account?.user }));
+          dispatch(setParentToken({ parentToken: userData?.accesses?.token || "" }));
+          dispatch(setClientToken({ clientToken: userData?.logged_in_account?.token || "" }));
 
           navigate(DASHBOARD);
         }
@@ -115,17 +116,19 @@ const LandingPageContainer: React.FC = () => {
       if (data?.success) {
         if (accesslist.length > 1) {
           // Save the Parent token and redirect user to listing page
-          session.setItem(PARENT_TOKEN, userData?.accesses?.token || "");
+          dispatch(setParentToken({ parentToken: userData?.accesses?.token || "" }));
 
           if (otp && parentUuid) {
             navigate(ACCESS_LIST);
           }
         } else {
           // If user and single access
+          // Save the data in the reducer
+          dispatch(setLoggedInUserDetails({ loggedInUser: userData?.logged_in_account?.user }));
+
           // Save the Parent token and client token in the session storage
-          session.setItem(PARENT_TOKEN, userData?.accesses?.token || "");
-          session.setItem(CLIENT_TOKEN, userData?.logged_in_account?.token || "");
-          session.setItem(LOGGED_IN_USER, userData?.logged_in_account?.user || "");
+          dispatch(setParentToken({ parentToken: userData?.accesses?.token || "" }));
+          dispatch(setClientToken({ clientToken: userData?.logged_in_account?.token || "" }));
 
           navigate(DASHBOARD);
         }

@@ -6,8 +6,9 @@ import { setNotification } from "@/shared/Notification/slice";
 import axiosInstance from "@/axiosconfig/axiosInstance";
 import session from "@/utils/helpers/session";
 
-import { CLIENT_TOKEN, ERROR, PARENT_TOKEN } from "@/utils/constants/appConstants";
+import { ERROR, LOGGED_IN_USER } from "@/utils/constants/appConstants";
 import { ACCESS_LIST, VALIDATE_INVITATION } from "@/utils/constants/urlConstant";
+import { ILoginState } from "@/features/LandingPage/LandingPage";
 
 interface IError {
   config: { url: string };
@@ -16,13 +17,12 @@ interface IError {
 
 axiosInstance.interceptors.request.use(
   (config: InternalAxiosRequestConfig) => {
-    const cToken: string = session.getItem(CLIENT_TOKEN);
-    const pToken: string = session.getItem(PARENT_TOKEN);
+    const { parentToken, clientToken }: ILoginState = session.getItem(LOGGED_IN_USER);
 
     if (config.url === ACCESS_LIST) {
-      config.headers.Authorization = pToken && pToken;
+      config.headers.Authorization = parentToken && parentToken;
     } else {
-      config.headers.Authorization = cToken ? cToken : pToken;
+      config.headers.Authorization = clientToken ? clientToken : parentToken;
     }
 
     return config;

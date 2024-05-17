@@ -1,19 +1,19 @@
 import React from "react";
 import { useLocation, useNavigate } from "react-router-dom";
+import HTMLReactParser from "html-react-parser/lib/index";
 
 import { AntdButton, AntdFlex, AntdPopver, AntdTypography } from "@/core/AntdWrappers";
 import { LogoutOutlined, MenuOutlined, UserSwitchOutlined } from "@/core/AntdIconsWrappers";
 
 import session from "@/utils/helpers/session";
 import translator from "@/i18n/translator";
-import { CLIENT_TOKEN, LOGGED_IN_USER } from "@/utils/constants/appConstants";
-import { ROUTES } from "@/utils/constants/routeConstants";
 import { useAppDispatch, useAppSelector } from "@/redux/reduxHooks";
 import { setMenuCollapsed } from "@/shared/CustomSidebar/slice";
 import { RootState } from "@/redux/store";
+import { removeClientToken, removeDataAndAccessCount, resetLoginReducer } from "@/features/LandingPage/slice";
 import logo from "@/assets/images/blunoode-logo.svg";
 import orgLogo from "@/assets/images/org-icon.svg";
-import HTMLReactParser from "html-react-parser/lib/index";
+import { ROUTES } from "@/utils/constants/routeConstants";
 import { ALERT, HELP, NOTIFICATION, SETTING } from "@/assets/all-svg";
 
 const { ACCESS_LIST, LANDING_PAGE, SETTINGS } = ROUTES;
@@ -24,15 +24,14 @@ const CustomHeader: React.FC = () => {
   const { pathname } = useLocation();
 
   const { isMenuCollapsed } = useAppSelector((state: RootState) => state.sidebar);
-
-  const loggedInUser = session.getItem(LOGGED_IN_USER);
+  const { access_count: accessCount = 0 } = useAppSelector((state: RootState) => state.login);
 
   // Is settings page
   const isSettingsPage = pathname.includes("settings");
 
   const handleSwitchLogin = () => {
-    session.removeItem(CLIENT_TOKEN);
-    session.removeItem(LOGGED_IN_USER);
+    dispatch(removeClientToken());
+    dispatch(removeDataAndAccessCount());
     navigate(ACCESS_LIST);
   };
 
@@ -41,6 +40,7 @@ const CustomHeader: React.FC = () => {
   };
 
   const handleLogout = () => {
+    dispatch(resetLoginReducer());
     session.clear();
     navigate(LANDING_PAGE);
   };
@@ -50,7 +50,7 @@ const CustomHeader: React.FC = () => {
   const content = (
     <AntdFlex vertical style={{ width: "30vh" }}>
       <AntdFlex vertical gap="small">
-        {loggedInUser?.access_count > 1 && (
+        {accessCount > 1 && (
           <AntdButton onClick={handleSwitchLogin}>
             <UserSwitchOutlined />
             <AntdTypography.Text>{translator("logout.switchButtonText")}</AntdTypography.Text>

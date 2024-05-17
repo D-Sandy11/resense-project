@@ -6,11 +6,11 @@ import { IFormValues } from "@/features/Settings/Admins/admins";
 import translator from "@/i18n/translator";
 
 import {
-  ACTIVATE_USER,
-  ADD_USER,
+  ACTIVATE as ACTIVATE_USER,
+  ADD as ADD_USER,
   CANCEL_INVITATION,
-  DEACTIVATE_USER,
-  EDIT_USER,
+  DEACTIVATE as DEACTIVATE_USER,
+  EDIT as EDIT_USER,
   RESEND_INVITATION,
 } from "@/features/Settings/constants";
 

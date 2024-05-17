@@ -8,10 +8,10 @@ import translator from "@/i18n/translator";
 import { mobileRegExp, nameRegx } from "@/utils/constants/validateConstant";
 
 import {
-  ACTIVATE_USER,
+  ACTIVATE as ACTIVATE_USER,
   CANCEL_INVITATION,
-  DEACTIVATE_USER,
-  EDIT_USER,
+  DEACTIVATE as DEACTIVATE_USER,
+  EDIT as EDIT_USER,
   RESEND_INVITATION,
   ACTIVE,
   INACTIVE,
@@ -235,7 +235,7 @@ const adminColumns: any = (activeAdminCount: number) => [
       { text: translator("settings.admins.status.inactive"), value: "inactive" },
       { text: translator("settings.admins.status.invitationSent"), value: "invitation_sent" },
     ],
-    onFilter: (value: string, record: IAdminColumn) => record.status === value,
+    onFilter: (value: string, record: { attributes: IAdminColumn }) => record.attributes.status === value,
     render: (item: string) => <StatusTagComponent item={item} />,
   },
   {

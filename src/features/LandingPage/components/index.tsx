@@ -2,10 +2,10 @@ import React, { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
 import { AntdButton, AntdCol, AntdResult, AntdRow } from "@/core/AntdWrappers";
-import session from "@/utils/helpers/session";
 import translator from "@/i18n/translator";
+import { useAppSelector } from "@/redux/reduxHooks";
+import { RootState } from "@/redux/store";
 
-import { CLIENT_TOKEN, PARENT_TOKEN } from "@/utils/constants/appConstants";
 import { ROUTES } from "@/utils/constants/routeConstants";
 
 const { ACCESS_LIST, DASHBOARD } = ROUTES;
@@ -17,8 +17,7 @@ interface ILandingPageComponent {
 const LandingPageComponent: React.FC<ILandingPageComponent> = ({ handleLoginWithBluNode }) => {
   const navigate = useNavigate();
 
-  const parentToken = session.getItem(PARENT_TOKEN);
-  const clientToken = session.getItem(CLIENT_TOKEN);
+  const { parentToken, clientToken } = useAppSelector((state: RootState) => state.login);
 
   //if authtokens present redirect user in the application
   useEffect(() => {
