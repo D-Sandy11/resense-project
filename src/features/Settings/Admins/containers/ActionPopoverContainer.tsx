@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { skipToken } from "@reduxjs/toolkit/query";
-import { FormikValues, useFormik } from "formik";
+import { useFormik } from "formik";
 
 import AdminModalBody from "@/features/Settings/Admins/components/AdminModalBody";
 import CustomActionPopoverComponent from "@/shared/CustomActionPopover";
@@ -8,12 +8,13 @@ import CustomActionPopoverComponent from "@/shared/CustomActionPopover";
 import { useAppSelector } from "@/redux/reduxHooks";
 import { RootState } from "@/redux/store";
 import {
+  addAdminInitialValues,
   getSpecificDataForApiCall,
   handleActionList,
   updateAdmiValues,
   validationSchema,
 } from "@/features/Settings/Admins/utils";
-import { IAdminColumn, IUpdateAdminResponse } from "@/features/Settings/Admins/admins";
+import { IAdminColumn, IFormValues, IUpdateAdminResponse } from "@/features/Settings/Admins/admins";
 import { useFetchAdminQuery, useUpdateAdminMutation } from "@/features/Settings/Admins/api";
 import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
 import {
@@ -71,13 +72,13 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, activ
     enableReinitialize: true,
     initialValues: adminData
       ? updateAdmiValues(adminData?.data?.attributes, inCancelInvitation)
-      : { email: "", name: "" },
+      : addAdminInitialValues,
     validationSchema: validationSchema(inCancelInvitation),
     onSubmit: (values) => handleOnUpdate(values),
   });
 
   // Handle on submit of edit modal
-  const handleOnUpdate = async (values: FormikValues) => {
+  const handleOnUpdate = async (values: IFormValues) => {
     const { data }: IUpdateAdminResponse = await updateAdminMutation(
       getSpecificDataForApiCall(selectedAction!, values, item.uid),
     );

@@ -53,6 +53,7 @@ const Admins: React.FC = () => {
       user: {
         name: values.name,
         email: values.email,
+        contact: values.contact,
       },
     });
 

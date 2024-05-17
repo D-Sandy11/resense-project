@@ -1,12 +1,11 @@
 import * as Yup from "yup";
-import { FormikValues } from "formik";
 
 import StatusTagComponent from "@/features/Settings/Admins/components/StatusTagComponent";
 import ActionPopoverContainer from "@/features/Settings/Admins/containers/ActionPopoverContainer";
 
-import { IAdminColumn, IUpdateAdminRequest } from "@/features/Settings/Admins/admins";
+import { IAdminColumn, IFormValues, IUpdateAdminRequest } from "@/features/Settings/Admins/admins";
 import translator from "@/i18n/translator";
-import { nameRegx } from "@/utils/constants/validateConstant";
+import { mobileRegExp, nameRegx } from "@/utils/constants/validateConstant";
 import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
 import {
   ACTIVATE,
@@ -20,11 +19,11 @@ import {
 
 export const updateAdmiValues = (item: IAdminColumn, inCancelInvitation: boolean) => {
   return inCancelInvitation
-    ? { name: item?.name, email: item?.email, invitationCheckbox: false }
-    : { name: item?.name, email: item?.email };
+    ? { name: item?.name, email: item?.email, contact: item?.contact, invitationCheckbox: false }
+    : { name: item?.name, email: item?.email, contact: item?.contact };
 };
 
-export const addAdminInitialValues = { name: "", email: "" };
+export const addAdminInitialValues = { name: "", email: "", contact: "" };
 
 // validation schema of add admin
 export const validationSchema = (inCancelInvitation: boolean = false) =>
@@ -38,6 +37,9 @@ export const validationSchema = (inCancelInvitation: boolean = false) =>
         email: Yup.string()
           .email("settings.admins.modal.emailValidRequired")
           .required("settings.admins.modal.emailRequired"),
+        contact: Yup.string()
+          .matches(mobileRegExp, "settings.admins.modal.contactError")
+          .required("settings.admins.modal.contactRequired"),
         invitationCheckbox: Yup.bool().oneOf([true], "Please tick the checkbox"),
       })
     : Yup.object().shape({
@@ -49,13 +51,12 @@ export const validationSchema = (inCancelInvitation: boolean = false) =>
         email: Yup.string()
           .email("settings.admins.modal.emailValidRequired")
           .required("settings.admins.modal.emailRequired"),
+        contact: Yup.string()
+          .matches(mobileRegExp, "settings.admins.modal.contactError")
+          .required("settings.admins.modal.contactRequired"),
       });
 
-// Action listing handling according to the status:
-// active => if(isCurrentUser || minimunActiveCount<=2)'Edit' else 'Edit','Deactivate'
-// inactive => 'Activate'
-// invitation sent =>  'Edit','Resend', 'Cancel'
-
+//Action list constant
 export const actionListArray: Array<IAction> = [
   {
     key: EDIT,
@@ -88,6 +89,11 @@ export const actionListArray: Array<IAction> = [
 const filterActionList = (data: Array<IAction>, keys: Array<string>) =>
   data.filter((item: IAction) => keys.includes(item.key));
 
+// Action listing handling according to the status:
+// active => if(isCurrentUser || minimunActiveCount<=2)'Edit' else 'Edit','Deactivate'
+// inactive => 'Activate'
+// invitation sent =>  'Edit','Resend', 'Cancel'
+
 export const handleActionList = (
   status: string,
   setActionList: (value: Array<IAction>) => void,
@@ -110,7 +116,7 @@ export const handleActionList = (
 // This is to fetch params in respective modal for API call
 export const getSpecificDataForApiCall = (
   selectedAction: string,
-  values: FormikValues,
+  values: IFormValues,
   uid: string,
 ): IUpdateAdminRequest => {
   switch (selectedAction) {
@@ -119,6 +125,7 @@ export const getSpecificDataForApiCall = (
         params: {
           user: {
             name: values.name,
+            contact: values.contact,
             action_params: "update",
           },
         },
@@ -147,6 +154,7 @@ export const getSpecificDataForApiCall = (
         params: {
           user: {
             name: values.name,
+            contact: values.contact,
             action_params: "resend",
           },
         },
