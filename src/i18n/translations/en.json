@@ -133,7 +133,7 @@
         "emailRequired": "Please enter the Email",
         "nameErrorMin": "Name should be grater than 2 characters",
         "nameErrorMax": "Name should be less than 50 characters",
-        "nameErrorAlphanumeric": "Name should not contain any alphanumeric characters"
+        "nameErrorAlphanumeric": "Name should not contain any numbers or special characters"
       },
       "modalTitle": {
         "add": "Add Admin",

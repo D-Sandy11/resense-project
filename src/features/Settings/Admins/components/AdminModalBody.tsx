@@ -25,7 +25,10 @@ const AdminModalBody: React.FC<IAdminModalBody> = ({ formik, selectedAction = AD
         >
           <AntdInput
             disabled={
-              selectedAction === ACTIVATE || selectedAction === DEACTIVATE || selectedAction === CANCEL_INVITATION
+              selectedAction === ACTIVATE ||
+              selectedAction === DEACTIVATE ||
+              selectedAction === CANCEL_INVITATION ||
+              selectedAction === RESEND_INVITATION
             }
             name="name"
             placeholder={translator("settings.admins.modal.namePlaceholder")}
