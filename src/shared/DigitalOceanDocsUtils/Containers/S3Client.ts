@@ -107,6 +107,31 @@ class S3ClientSingleton {
     return data.ETag || "";
   }
 
+  public async viewFile(keyName: string): Promise<void> {
+    const params = {
+      Bucket: this.bucketName,
+      Key: keyName,
+    };
+
+    const command = new GetObjectCommand(params);
+    const url = await getSignedUrl(this.s3Client, command, { expiresIn: 3600 });
+
+    const fileExtension = keyName.split(".").pop()?.toLowerCase();
+
+    if (["pdf", "png", "jpg", "jpeg", "gif"].includes(fileExtension ?? "")) {
+      // Open in a new window
+      const fileWindow = window.open(url, "_blank");
+      if (fileWindow) {
+        fileWindow.document.title = keyName;
+      }
+    } else {
+      // Prompt the user to download or open the file
+      if (window.confirm(`Do you want to open ${keyName}?`)) {
+        window.open(url, "_blank");
+      }
+    }
+  }
+
   public async downloadFile(keyName: string): Promise<void> {
     const params = {
       Bucket: this.bucketName,

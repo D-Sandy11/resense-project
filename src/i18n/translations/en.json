@@ -180,5 +180,14 @@
       "resendInvitation": "Resend",
       "cancelInvitation": "Cancel Invitation"
     }
+  },
+  "documents": {
+    "upload": "Upload",
+    "delete": "Delete",
+    "cancel": "Cancel",
+    "file": "file",
+    "files": "files",
+    "deleteModalTitle": "Document Confirm Delete Modal",
+    "deleteModalContent": "Are you sure you want to permanatly delete this document?"
   }
 }

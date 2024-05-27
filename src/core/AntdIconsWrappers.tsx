@@ -14,6 +14,9 @@ import {
   MoreOutlined,
   ArrowRightOutlined,
   ArrowLeftOutlined,
+  PaperClipOutlined,
+  DeleteOutlined,
+  ArrowUpOutlined,
 } from "@ant-design/icons";
 
 export {
@@ -32,4 +35,7 @@ export {
   MoreOutlined,
   ArrowRightOutlined,
   ArrowLeftOutlined,
+  PaperClipOutlined,
+  DeleteOutlined,
+  ArrowUpOutlined,
 };
