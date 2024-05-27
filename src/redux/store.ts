@@ -4,6 +4,7 @@ import { setupListeners } from "@reduxjs/toolkit/query";
 import rootReducer from "./rootReducer";
 import loginApi from "@/features/LandingPage/api";
 import adminApi from "@/features/Settings/Admins/api";
+import documentsApi from "@/shared/DigitalOceanDocsUtils/api";
 import session from "@/utils/helpers/session";
 import { initialState } from "@/features/LandingPage/slice";
 
@@ -16,7 +17,8 @@ const preloadedState = {
 const store = configureStore({
   reducer: rootReducer,
   preloadedState,
-  middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat([loginApi.middleware, adminApi.middleware]),
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware().concat([loginApi.middleware, adminApi.middleware, documentsApi.middleware]),
   devTools: true,
 });
 
