@@ -45,7 +45,9 @@ const CustomActionPopoverComponent: React.FC<ICustomActionPopoverComponent> = ({
         bordered={false}
         dataSource={actionListArray}
         renderItem={(item: IAction) => (
-          <AntdList.Item onClick={() => handleOnActionClick(item)}>{translator(item.value)}</AntdList.Item>
+          <AntdList.Item onClick={() => handleOnActionClick(item)} className="cursor-pointer">
+            {translator(item.value)}
+          </AntdList.Item>
         )}
       />
     );

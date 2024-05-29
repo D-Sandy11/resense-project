@@ -52,17 +52,17 @@ const AccessList: React.FC = () => {
   };
 
   return (
-    <AntdFlex className="access-list-section flex-1 ovf-y px-4 py-2" gap={30} vertical>
+    <AntdFlex className="access-list-section flex-1 ovf-y" gap={30} vertical>
       <AntdFlex justify="flex-end" gap="middle">
         <AntdButton onClick={handleLogout}>{translator("logout.logoutText")}</AntdButton>
       </AntdFlex>
-      <AntdTypography.Title level={2} className="text-light text-center">
+      <AntdTypography.Title level={2} className="access-list-title text-light text-center">
         {translator("login.listOfAccesses")}
       </AntdTypography.Title>
 
       <AntdRow justify="center" align="middle">
-        <AntdCol span={12}>
-          <AntdFlex className="access-list-table-wrapper p-2">
+        <AntdCol sm={24} lg={12}>
+          <AntdFlex className="access-list-table-wrapper">
             {isLoading ? (
               <CustomSpinner />
             ) : (

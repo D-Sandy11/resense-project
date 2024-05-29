@@ -1,4 +1,5 @@
 @import "@/assets/styles/core";
+@import "@/assets/styles/utilities";
 
 //Access List Page
 %bg-properties {
@@ -10,15 +11,34 @@
 .access-list-section {
   background-image: url("@/assets/images/login-bg.png");
   @extend %bg-properties;
+  padding: 1.5rem 1rem;
+
+  @media (min-width: 992px) {
+    padding: 2rem 4rem;
+  }
+
+  .access-list-title {
+    font-size: 1.5rem;
+
+    @media (min-width: 992px) {
+      font-size: 1.875rem;
+    }
+  }
 }
 
 .access-list-table-wrapper {
   background-color: rgba(255, 255, 255, 0.2);
   border-radius: 0.75rem;
+  padding: 1rem;
+
+  @media (min-width: 992px) {
+    padding: 2rem;
+  }
 }
 
 .access-list-table {
   .ant-table {
     border-radius: 0;
+    @extend .ovf-auto;
   }
 }
