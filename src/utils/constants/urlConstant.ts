@@ -6,3 +6,10 @@ export const VALIDATE_INVITATION = "users/details";
 
 //Admin APIs
 export const ADMIN_URL = "admins";
+
+// API's for managing file operations of Digital Ocean
+export const DOCUMENTS_API_ENDPOINTS = {
+  UPLOAD_DOCUMENTS: "documents/upload",
+  LIST_DOCUMENTS: "documents/list_documents",
+  DELETE_DOCUEMT: "/documents",
+};
