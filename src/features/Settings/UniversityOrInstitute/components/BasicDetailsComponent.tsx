@@ -42,7 +42,7 @@ const BasicDetailsComponent: React.FC<IbasicDetailsComponentProps> = ({
             <Text className="fs-5 fw-medium">{translator("settings.uniInstDetails.name")}</Text>
           </AntdFlex>
 
-          <AntdFlex vertical gap={20}>
+          <AntdFlex vertical>
             <AntdFlex vertical gap="small">
               <Text className="fs-3 form-label-text">
                 {translator("settings.uniInstDetails.uniInstName")}
