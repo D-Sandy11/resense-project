@@ -12,6 +12,7 @@ import { settingsMenuOptions } from "@/features/Settings/utils";
 import translator from "@/i18n/translator";
 import { ROUTES, SETTINGS_ROUTES } from "@/utils/constants/routeConstants";
 import { LEFT_ARROW } from "@/assets/all-svg";
+import { themeConfig } from "@/ThemeConfig";
 
 const { UNI_INSTITUTE_DETAILS, ACADEMIC_YEARS_DETAILS, ADMINS, TERM_DURATION } = SETTINGS_ROUTES;
 
@@ -40,10 +41,14 @@ const Settings = () => {
             </AntdFlex>
           </Link>
           <AntdFlex className="sub-sidebar-menu-wrap flex-column flex-1 ovf-y px-0.5 py-1 bg-light" gap={12}>
-            <AntdTypography.Title level={5} disabled>
+            <AntdTypography.Title level={5} className="fw-bold" style={{ color: themeConfig.token.secondaryGrey }}>
               {translator("settings.settingsSidebarTitle")}
             </AntdTypography.Title>
-            <Search placeholder={translator("settings.searchInputText")} onSearch={handleOnSearch} />
+            <Search
+              className="rs-search-box"
+              placeholder={translator("settings.searchInputText")}
+              onSearch={handleOnSearch}
+            />
             <AntdList
               bordered={false}
               dataSource={menuOptions}

@@ -4,6 +4,7 @@ export const themeConfig = {
   token: {
     fontFamily: "'Noto Sans', sans-serif",
     colorText: "#20293A",
+    secondaryGrey: "#97A3B6",
   },
   components: {
     // add component level Tokens here alognwith your component name first

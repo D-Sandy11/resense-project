@@ -166,6 +166,14 @@ body {
 
   .sub-sidebar-menu-list-item {
     font-size: 0.75rem;
+
+    &.active {
+      background-color: $pattens-blue;
+    }
+  }
+
+  .sub-sidebar-head {
+    max-height: 3.5rem;
   }
 }
 
