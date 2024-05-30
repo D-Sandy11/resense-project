@@ -3,7 +3,12 @@ import * as Yup from "yup";
 import StatusTagComponent from "@/features/Settings/Admins/components/StatusTagComponent";
 import ActionPopoverContainer from "@/features/Settings/Admins/containers/ActionPopoverContainer";
 
-import { IAdminColumn, IFormValues, IUpdateAdminRequest } from "@/features/Settings/Admins/admins";
+import {
+  IAdminColumn,
+  IFormValues,
+  IUpdateAdminFormData,
+  IUpdateAdminRequest,
+} from "@/features/Settings/Admins/admins";
 import translator from "@/i18n/translator";
 import { mobileRegExp, nameRegx } from "@/utils/constants/validateConstant";
 import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
@@ -17,7 +22,7 @@ import {
   INACTIVE,
 } from "@/features/Settings/constants";
 
-export const updateAdmiValues = (item: IAdminColumn, inCancelInvitation: boolean) => {
+export const updateAdmiValues = (item: IUpdateAdminFormData, inCancelInvitation: boolean) => {
   return inCancelInvitation
     ? { name: item?.name, email: item?.email, contact: item?.contact, invitationCheckbox: false }
     : { name: item?.name, email: item?.email, contact: item?.contact };
@@ -153,8 +158,6 @@ export const getSpecificDataForApiCall = (
       return {
         params: {
           user: {
-            name: values.name,
-            contact: values.contact,
             action_params: "resend",
           },
         },
@@ -179,7 +182,7 @@ export const getSpecificDataForApiCall = (
 const adminColumns: any = (activeAdminCount: number) => [
   {
     title: translator("settings.admins.table.name"),
-    dataIndex: ["attributes", "name"],
+    dataIndex: ["attributes", "admin", "data", "attributes", "name"],
     key: "name",
   },
   {
@@ -189,24 +192,24 @@ const adminColumns: any = (activeAdminCount: number) => [
   },
   {
     title: translator("settings.admins.table.email"),
-    dataIndex: ["attributes", "email"],
+    dataIndex: ["attributes", "admin", "data", "attributes", "email"],
     key: "email",
   },
   {
     title: translator("settings.admins.table.contact"),
-    dataIndex: ["attributes", "contact"],
+    dataIndex: ["attributes", "admin", "data", "attributes", "contact"],
     key: "contact",
   },
   {
     title: translator("settings.admins.table.status"),
-    dataIndex: ["attributes", "status"],
+    dataIndex: ["attributes", "login_status"],
     key: "status",
     filters: [
       { text: translator("settings.admins.status.active"), value: "active" },
       { text: translator("settings.admins.status.inactive"), value: "inactive" },
       { text: translator("settings.admins.status.invitationSent"), value: "invitation_sent" },
     ],
-    onFilter: (value: string, record: { attributes: IAdminColumn }) => record.attributes.status === value,
+    onFilter: (value: string, record: { attributes: IAdminColumn }) => record.attributes.login_status === value,
     render: (item: string) => <StatusTagComponent item={item} />,
   },
   {

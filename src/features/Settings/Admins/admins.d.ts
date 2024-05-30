@@ -8,21 +8,32 @@ export interface IFormValues {
 }
 
 export interface IAdminColumn {
-  blunode_acc_name: null;
-  contact: string;
-  created_at: string;
-  email: string;
-  name: string;
-  org_uid: string;
-  organisation_code: string;
-  organisation_name: string;
-  parent_uid: null;
-  status: string;
   uid: string;
+  login_status: string;
+  created_at: string;
   updated_at: string;
+  parent_uid: string;
+  org_uid: string;
   user_type: string;
+  blunode_acc_name: null;
+  organisation_name: string;
+  organisation_code: string;
+  admin: {
+    data: {
+      attributes: {
+        name: string;
+        email: string;
+        contact: string;
+      };
+    };
+  };
 }
 
+interface IUpdateAdminFormData {
+  name: string;
+  email: string;
+  contact: string;
+}
 //*************************************************API Types***************************************
 
 //Fetch Admin List

@@ -54,6 +54,9 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, activ
       : skipToken,
   );
 
+  //Detructure the values from whole data
+  const adminInitialValues = adminData?.data?.attributes?.admin?.data?.attributes;
+
   // //Action Popover state and toggler function
   const [isOpen, setIsOpen] = useState(false);
   const togglePopoverOpen = () => setIsOpen(!isOpen);
@@ -70,9 +73,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, activ
   // Formik hook
   const formik = useFormik({
     enableReinitialize: true,
-    initialValues: adminData
-      ? updateAdmiValues(adminData?.data?.attributes, inCancelInvitation)
-      : addAdminInitialValues,
+    initialValues: adminData ? updateAdmiValues(adminInitialValues!, inCancelInvitation) : addAdminInitialValues,
     validationSchema: validationSchema(inCancelInvitation),
     onSubmit: (values) => handleOnUpdate(values),
   });
@@ -94,7 +95,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, activ
   useEffect(() => {
     //Added this check to avoid rerendering
     if (isOpen) {
-      handleActionList(item.status, setActionList, isCurrentUser, activeAdminCount);
+      handleActionList(item.login_status, setActionList, isCurrentUser, activeAdminCount);
     }
   }, [isOpen]);
 

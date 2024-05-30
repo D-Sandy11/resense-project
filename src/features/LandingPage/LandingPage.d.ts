@@ -91,8 +91,14 @@ export interface IValidateInvitationRequest {
 export interface IValidateInvitationResponse {
   data: {
     attributes: {
-      email: string;
       uid: string;
+      admin: {
+        data: {
+          attributes: {
+            email: string;
+          };
+        };
+      };
     };
   };
 }
