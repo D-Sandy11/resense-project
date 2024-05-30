@@ -36,7 +36,8 @@ const AccessList: React.FC = () => {
 
   //Handle on click of connect arrow
   const handleConnect = async (item: IUser) => {
-    const { data }: IGenerateTokenResponse = await generateToken({ user: { uid: item?.attributes?.uid } });
+    const response: IGenerateTokenResponse = await generateToken({ user: { uid: item?.attributes?.uid } });
+    const { data } = response;
 
     const loggedInUser = data?.data?.logged_in_account;
 

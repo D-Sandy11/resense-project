@@ -79,11 +79,15 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, activ
 
   // Handle on submit of edit modal
   const handleOnUpdate = async (values: IFormValues) => {
-    const { data }: IUpdateAdminResponse = await updateAdminMutation(
+    const response: IUpdateAdminResponse = await updateAdminMutation(
       getSpecificDataForApiCall(selectedAction!, values, item.uid),
     );
-    data?.success && toggleModal();
-    data?.success && formik.resetForm();
+    const { data } = response;
+
+    if (data?.success) {
+      toggleModal();
+      formik.resetForm();
+    }
   };
 
   //Modifying action list as per the status

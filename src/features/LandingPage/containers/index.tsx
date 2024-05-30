@@ -73,13 +73,14 @@ const LandingPageContainer: React.FC = () => {
     // If action === "invitation" is then call an API by sending otp,userUuid and parentuid.
     // Else call an API by sending otp and parentuid only
     if (userUuid) {
-      const { data }: IAuthenticateUserWithInvitationResponse = await authenticateUserWithInvitation({
+      const response: IAuthenticateUserWithInvitationResponse = await authenticateUserWithInvitation({
         user: {
           parent_uid: parentUuid,
           otp: otp,
           uid: userUuid,
         },
       });
+      const { data } = response;
 
       const userData = data?.data;
       const accesslist = userData?.accesses?.all_accounts || [];
@@ -103,12 +104,14 @@ const LandingPageContainer: React.FC = () => {
         }
       }
     } else if (otp && parentUuid) {
-      const { data }: IAuthenticateUserResponse = await authenticateUser({
+      const response: IAuthenticateUserResponse = await authenticateUser({
         user: {
           parent_uid: parentUuid,
           otp: otp,
         },
       });
+
+      const { data } = response;
 
       const userData = data?.data;
 
