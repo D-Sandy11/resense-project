@@ -19,6 +19,11 @@ export const SETTINGS_ROUTES = {
   //admin
   ADMINS: "admins",
 
+  //academic masters
+  ACADEMIC_MASTERS_DETAILS: "academic-masters-details" + "/*",
+  FACULTY_OF_STUDY: "faculty-of-studies",
+  PROGRAM_STRUCTURE: "program-structure",
+  PROGRAM_ADDITIONAL_REQUIREMENT: "program-additional-requirements",
   //term duration
   TERM_DURATION: "term-duration",
 };

@@ -101,6 +101,47 @@
       "endDateMessage": "End date must be after start date",
       "selectAcademicYear": "Select Academic Year"
     },
+    "academicMasters": {
+      "title": "Academic Masters",
+      "createButton": "Create",
+      "cancel": "Cancel",
+
+      "facultyOfStudy": {
+        "title": "Faculties of Study",
+        "createTitle": "Create Faculty of Study",
+        "editTitle": "Edit Faculty of Study",
+        "deleteTitle": "Delete Faculty of Study",
+        "facultyColumn": "Faculty of Study",
+        "subFacultyColumn": "Sub-Faculty of Study",
+        "actionColumn": "Action",
+        "mapSubFaculty": "Map Sub-Faculty of Study",
+        "facultyRequired": "Faculty of study is required",
+        "alphatbetsRequired": "Faculty of study should contain only alphabets",
+        "minCharactersRequired": "Faculty name must be at least 3 characters",
+        "maxCharactersRequired": "Faculty name must be at most 20 characters",
+        "subFacultyRequired": "Sub-Faculty of study is required",
+        "subFacultyMinRequired": "Please select at least one sub-faculty"
+      },
+      "additionalPrograms": {
+        "title": "Program Additional Requirements",
+        "createTitle": "Create Program Additional Requirements",
+        "editTitle": "Edit Program Additional Requirements",
+        "deleteTitle": "Delete Program Additional Requirements",
+        "label": "Program Additional Requirement",
+        "additionalProgramRequired": "Please enter additional program requirement ",
+        "additionalProgramErrorMin": "Name should be greater than 2 characters",
+        "additionalProgramErrorMax": "Name should be less than 60 characters",
+        "additionalProgramErrorAlphanumeric": "Name should not contain any numbers or special characters",
+        "additionalProgramTitle": "Program Additional Requirement",
+        "actionColumn": "Action"
+      },
+      "programStructure": {
+        "title": "Program Structures",
+        "createTitle": "Create Program Structure",
+        "editTitle": "Edit Program Structure",
+        "deleteTitle": "Delete Program Structure"
+      }
+    },
     "termDuration": {
       "title": "Term Duration",
       "editTitle": "Edit Term Duration",
@@ -130,13 +171,13 @@
         "contactPlaceholder": "Enter Contact No.",
         "cancelInvitationWarning": "Cancel invite deletes the invitation permanently.",
         "cancelInvitationCheckboxText": "I accept to delete this invitation permanently.",
-        "nameRequired": "Please enter the name",
         "emailValidRequired": "Please enter the valid email",
         "contactRequired": "Please enter the contact number",
         "emailRequired": "Please enter the Email",
-        "nameErrorMin": "Name should be grater than 2 characters",
-        "nameErrorMax": "Name should be less than 50 characters",
-        "nameErrorAlphanumeric": "Name should not contain any numbers or special characters",
+        "nameRequired": "Please enter the name",
+        "nameErrorMin": "Name should be greater than 2 characters",
+        "nameErrorMax": "Name should be less than 20 characters",
+        "nameErrorAlphanumeric": "Name should contain only alphabets, spaces or round brackets",
         "contactError": "The contact number must be exactly 10 digits"
       },
       "modalTitle": {
@@ -171,6 +212,7 @@
     "resendInvitation": "Resend Invitation",
     "cancelInvitation": "Cancel Invitation",
     "cancelButtonText": "Cancel",
+    "create": "Create",
     "buttons": {
       "add": "Add",
       "edit": "Update",
@@ -181,6 +223,7 @@
       "cancelInvitation": "Cancel Invitation"
     }
   },
+  "deleteConfirmationModalMsg": "Are you sure you want to delete ",
   "documents": {
     "upload": "Upload",
     "delete": "Delete",

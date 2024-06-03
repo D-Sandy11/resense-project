@@ -1,9 +1,12 @@
 import { configureStore } from "@reduxjs/toolkit";
 import { setupListeners } from "@reduxjs/toolkit/query";
 
-import rootReducer from "./rootReducer";
+import rootReducer from "@/redux/rootReducer";
+
 import loginApi from "@/features/LandingPage/api";
 import adminApi from "@/features/Settings/Admins/api";
+import facultyOfStudyApi from "@/features/Settings/AcademicMasters/FacultyOfStudy/api";
+import programAdditionalRequirementApi from "@/features/Settings/AcademicMasters/ProgramAdditionalRequirement/api";
 import documentsApi from "@/shared/DigitalOceanDocsUtils/api";
 import session from "@/utils/helpers/session";
 import { initialState } from "@/features/LandingPage/slice";
@@ -18,7 +21,13 @@ const store = configureStore({
   reducer: rootReducer,
   preloadedState,
   middleware: (getDefaultMiddleware) =>
-    getDefaultMiddleware().concat([loginApi.middleware, adminApi.middleware, documentsApi.middleware]),
+    getDefaultMiddleware().concat([
+      loginApi.middleware,
+      adminApi.middleware,
+      facultyOfStudyApi.middleware,
+      programAdditionalRequirementApi.middleware,
+      documentsApi.middleware,
+    ]),
   devTools: true,
 });
 

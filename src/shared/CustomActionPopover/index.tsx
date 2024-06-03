@@ -20,6 +20,7 @@ const CustomActionPopoverComponent: React.FC<ICustomActionPopoverComponent> = ({
   width,
   isPrimaryButtonDisabled,
   children,
+  className,
 }) => {
   //Find item from action list
   const findActionFromActionList = (item: string) => actionListArray.find((action: IAction) => action.key === item);
@@ -76,6 +77,7 @@ const CustomActionPopoverComponent: React.FC<ICustomActionPopoverComponent> = ({
         handlePrimaryButtonClick={formik.handleSubmit}
         isPrimaryButtonDisabled={isPrimaryButtonDisabled}
         handleOnCancel={handleOnCancel}
+        className={className}
       >
         {children}
       </CustomModal>

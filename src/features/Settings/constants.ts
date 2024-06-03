@@ -3,6 +3,10 @@ export const GREEN = "green";
 export const RED = "red";
 export const BLUE = "blue";
 
+//faculty action constants
+export const EDIT_FACULTY = "Edit";
+export const DELETE_FACULTY = "Delete";
+
 //status Constants
 export const ACTIVE = "active";
 export const INACTIVE = "inactive";

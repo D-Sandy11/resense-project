@@ -28,4 +28,5 @@ export interface ICustomActionPopoverComponent {
   width: number;
   isPrimaryButtonDisabled: boolean;
   children: React.ReactNode;
+  className?: string;
 }

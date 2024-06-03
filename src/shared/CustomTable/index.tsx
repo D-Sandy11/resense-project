@@ -8,8 +8,19 @@ import { IsubFacultyData, IAcademicDetails } from "@/features/Settings/settings"
 import { IAdminItem } from "@/features/Settings/Admins/admins";
 import { ItermDuration } from "@/features/Settings/TermDuration/termDuration";
 import { IAllAccounts } from "@/features/LandingPage/LandingPage";
+import { IFacultyData } from "@/features/Settings/AcademicMasters/FacultyOfStudy/faculty";
+import { IProgramRequirement } from "@/features/Settings/AcademicMasters/ProgramAdditionalRequirement/requirement";
+import { IProgramStructureItem } from "@/features/Settings/AcademicMasters/ProgramStructure/programStructure";
 
-type ICommonType = IsubFacultyData | ItermDuration | IAcademicDetails | IAdminItem | IAllAccounts;
+type ICommonType =
+  | IsubFacultyData
+  | ItermDuration
+  | IAcademicDetails
+  | IAdminItem
+  | IAllAccounts
+  | IFacultyData
+  | IProgramRequirement
+  | IProgramStructureItem;
 
 interface ISortTableProps<T> {
   isLoading?: boolean;
