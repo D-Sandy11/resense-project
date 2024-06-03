@@ -16,7 +16,7 @@ import { setClientToken, setLoggedInUserDetails, setParentToken } from "@/featur
 
 import { LOGIN_WITH_USER_PLATFORM, ORG_APP_NAME } from "@/utils/constants/apiConstants";
 import { ROUTES } from "@/utils/constants/routeConstants";
-import { ACTION, INVITATION, OTP, PARENT_UUID, USER_UUID } from "@/features/LandingPage/constants";
+import { ACTION, INVITATION, OTP, PARENT_UUID, USER_UUID, USERNAME } from "@/features/LandingPage/constants";
 
 const { ACCESS_LIST, DASHBOARD, INVALID_INVITATION } = ROUTES;
 
@@ -28,6 +28,7 @@ const LandingPageContainer: React.FC = () => {
   const otp = atob(urlParams.get(OTP) || "");
   const parentUuid = urlParams.get(PARENT_UUID);
   const userUuid = urlParams.get(USER_UUID);
+  const username = urlParams.get(USERNAME);
   const action = urlParams.get(ACTION);
 
   const navigate = useNavigate();
@@ -70,7 +71,7 @@ const LandingPageContainer: React.FC = () => {
 
   // To get access tokens from ORG-BE
   const getAccessTokens = async () => {
-    // If action === "invitation" is then call an API by sending otp,userUuid and parentuid.
+    // If action === "invitation" is then call an API by sending otp,userUuid,username and parentuid.
     // Else call an API by sending otp and parentuid only
     if (userUuid) {
       const response: IAuthenticateUserWithInvitationResponse = await authenticateUserWithInvitation({
@@ -78,6 +79,7 @@ const LandingPageContainer: React.FC = () => {
           parent_uid: parentUuid,
           otp: otp,
           uid: userUuid,
+          username: username,
         },
       });
       const { data } = response;
