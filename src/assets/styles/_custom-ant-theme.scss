@@ -119,7 +119,6 @@
     right: 0;
     left: 0;
     background: $alice-blue;
-    padding: 20px 24px;
     z-index: 9999;
     border-radius: 0;
   }
@@ -193,5 +192,23 @@
         padding: 0.25rem 1rem;
       }
     }
+  }
+}
+
+//Modal
+.rs-org-modal {
+  .ant-modal-content {
+    padding: 0;
+  }
+
+  .ant-modal-body {
+    padding: 1.25rem 1.875rem;
+  }
+}
+
+.rs-org-modal,
+.full-screen-modal {
+  .ant-modal-header {
+    padding: 1rem 1.875rem;
   }
 }

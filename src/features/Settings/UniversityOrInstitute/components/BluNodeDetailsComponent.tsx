@@ -187,6 +187,7 @@ const BluNodeDetailsComponent: React.FC<IbluNodeDetailsProps> = ({
         </AntdFlex>
       </AntdFlex>
       <CustomModal
+        className="rs-org-modal"
         title={
           modalIdentifier === bluNodeDetailsModifier.StartingYear
             ? translator("settings.uniInstDetails.editStartingAcademicYear")
