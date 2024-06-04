@@ -56,6 +56,12 @@ body {
 //Button
 .ant-btn {
   height: unset;
+
+  &.rs-button-icon {
+    svg {
+      font-size: 24px;
+    }
+  }
 }
 
 //Dashboard Sidebar

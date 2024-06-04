@@ -1,7 +1,7 @@
 import React from "react";
-import { Table } from "antd";
 import { ColumnsType, TablePaginationConfig } from "antd/es/table";
 
+import { AntdTable } from "@/core/AntdWrappers";
 import CustomSpinner from "@/shared/CustomSpinner";
 
 import { IsubFacultyData, IAcademicDetails } from "@/features/Settings/settings";
@@ -43,7 +43,7 @@ export const CustomTable: React.FC<ISortTableProps<ICommonType>> = ({
   ...otherProps
 }) => {
   return (
-    <Table
+    <AntdTable
       loading={{ indicator: <CustomSpinner />, spinning: isLoading }}
       className={className}
       pagination={isPagination}

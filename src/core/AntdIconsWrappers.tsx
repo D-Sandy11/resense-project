@@ -17,6 +17,7 @@ import {
   PaperClipOutlined,
   DeleteOutlined,
   ArrowUpOutlined,
+  HolderOutlined,
 } from "@ant-design/icons";
 
 export {
@@ -38,4 +39,5 @@ export {
   PaperClipOutlined,
   DeleteOutlined,
   ArrowUpOutlined,
+  HolderOutlined,
 };

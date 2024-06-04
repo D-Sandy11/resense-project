@@ -8,7 +8,7 @@ import {
   DatePicker,
   Form,
   Input,
-  Button as AntdButton,
+  Button,
   Space,
   Radio,
   Steps,
@@ -45,6 +45,8 @@ import {
   FlexProps,
 } from "antd/es";
 
+import type { ColumnsType } from "antd/es/table";
+
 // Exporting Ant Design components as a wrapper
 // const Layout: React.FC<LayoutProps> = (props) => <AntdLayout {...props} />;
 const Row: React.FC<RowProps> = (props) => <AntdRow {...props} />;
@@ -52,20 +54,15 @@ const Col: React.FC<ColProps> = (props) => <AntdCol {...props} />;
 // const Tabs: React.FC<TabsProps> = (props) => <AntdTabs {...props} />;
 const Switch: React.FC<SwitchProps> = (props) => <AntdSwitch {...props} />;
 // const Select: React.FC<SelectProps> = (props) => <AntdSelect {...props} />;
-// const Select: React.FC<SelectProps> = (props) => <Select {...props} />;
 const Checkbox: React.FC<CheckboxProps> = (props) => <AntdCheckbox {...props} />;
 // const DatePicker: React.FC<DatePickerProps> = (props) => <AntdDatePicker {...props} />;
-const Button: React.FC<ButtonProps> = (props) => <AntdButton {...props} />;
+// const Button: React.FC<ButtonProps> = (props) => <AntdButton {...props} />;
 const Image: React.FC<ImageProps> = (props) => <AntdImage {...props} />;
 const Flex: React.FC<FlexProps> = (props) => <AntdFlex {...props} />;
 
-// export { Layout as AntdLayout };
 export { Row as AntdRow };
 export { Col as AntdCol };
-// export { Tabs as AntdTabs };
 export { Switch as AntdSwitch };
-// export { Select as AntdSelect };
-// export { Select };
 export { Checkbox as AntdCheckbox };
 export { DatePicker as AntdDatePicker };
 export { Form as AntdForm };
@@ -96,3 +93,4 @@ export { Spin as AntdSpin };
 export { Tag as AntdTag };
 export { Modal as AntdModal };
 export { Card as AntdCard };
+export { ColumnsType };
