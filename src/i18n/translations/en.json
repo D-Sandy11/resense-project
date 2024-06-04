@@ -201,6 +201,29 @@
         "inactive": "Inactive",
         "invitationSent": "Invitation Sent"
       }
+    },
+    "educationalUnit": {
+      "title": "Educational Units",
+      "createButtonTitle": "Create Educational Unit",
+      "table": {
+        "columnNameTitle": "Educational Unit",
+        "columnCodeTitle": "Educational Unit Code",
+        "columnActionTitle": "Action"
+      },
+      "modal": {
+        "nameRequired": "Educational unit name is required",
+        "codeRequired": "Educational unit code is required",
+        "codeInvalid": "Please enter a 2-character code starting with a letter, followed by a number or letter",
+        "nameLabel": "Educational Unit Name",
+        "codeLabel": "Educational Unit Code",
+        "createButton": "Create",
+        "cancelButton": "Cancel"
+      },
+      "modalTitle": {
+        "create": "Create Educational Unit",
+        "edit": "Edit Educational Unit",
+        "delete": "Delete Educational Unit"
+      }
     }
   },
   "modal": {

@@ -11,6 +11,7 @@ import { IAllAccounts } from "@/features/LandingPage/LandingPage";
 import { IFacultyData } from "@/features/Settings/AcademicMasters/FacultyOfStudy/faculty";
 import { IProgramRequirement } from "@/features/Settings/AcademicMasters/ProgramAdditionalRequirement/requirement";
 import { IProgramStructureItem } from "@/features/Settings/AcademicMasters/ProgramStructure/programStructure";
+import { IEducationalUnitResponse } from "@/features/Settings/EducationalUnit/educational";
 
 type ICommonType =
   | IsubFacultyData
@@ -20,7 +21,8 @@ type ICommonType =
   | IAllAccounts
   | IFacultyData
   | IProgramRequirement
-  | IProgramStructureItem;
+  | IProgramStructureItem
+  | IEducationalUnitResponse;
 
 interface ISortTableProps<T> {
   isLoading?: boolean;

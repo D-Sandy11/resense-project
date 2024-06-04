@@ -20,3 +20,6 @@ export const DOCUMENTS_API_ENDPOINTS = {
   LIST_DOCUMENTS: "documents/list_documents",
   DELETE_DOCUEMT: "/documents",
 };
+
+//Educational Unit APIs
+export const EDUCATIONAL_UNIT_URL = "educational_units";

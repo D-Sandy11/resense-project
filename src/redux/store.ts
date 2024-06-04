@@ -8,6 +8,7 @@ import adminApi from "@/features/Settings/Admins/api";
 import facultyOfStudyApi from "@/features/Settings/AcademicMasters/FacultyOfStudy/api";
 import programAdditionalRequirementApi from "@/features/Settings/AcademicMasters/ProgramAdditionalRequirement/api";
 import documentsApi from "@/shared/DigitalOceanDocsUtils/api";
+import educationalUnitApi from "@/features/Settings/EducationalUnit/api";
 import session from "@/utils/helpers/session";
 import { initialState } from "@/features/LandingPage/slice";
 
@@ -27,6 +28,7 @@ const store = configureStore({
       facultyOfStudyApi.middleware,
       programAdditionalRequirementApi.middleware,
       documentsApi.middleware,
+      educationalUnitApi.middleware,
     ]),
   devTools: true,
 });

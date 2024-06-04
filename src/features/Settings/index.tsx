@@ -8,6 +8,7 @@ import Admins from "@/features/Settings/Admins/containers";
 import AcademicYear from "@/features/Settings/AcademicYear/containers";
 import TermDuration from "@/features/Settings/TermDuration/containers";
 import AcademicMasters from "./AcademicMasters";
+import EducationalUnit from "@/features/Settings/EducationalUnit/containers";
 
 import { settingsMenuOptions } from "@/features/Settings/utils";
 import translator from "@/i18n/translator";
@@ -16,7 +17,7 @@ import { LEFT_ARROW } from "@/assets/all-svg";
 
 import { themeConfig } from "@/ThemeConfig";
 
-const { UNI_INSTITUTE_DETAILS, ACADEMIC_YEARS_DETAILS, ADMINS, TERM_DURATION, ACADEMIC_MASTERS_DETAILS } =
+const { UNI_INSTITUTE_DETAILS, ACADEMIC_YEARS_DETAILS, ADMINS, TERM_DURATION, ACADEMIC_MASTERS_DETAILS, EDUCATIONAL_UNIT } =
   SETTINGS_ROUTES;
 
 const { Search } = AntdInput;
@@ -74,6 +75,7 @@ const Settings = () => {
           <Route path={ADMINS} element={<Admins />} />
           <Route path={ACADEMIC_MASTERS_DETAILS} element={<AcademicMasters />} />
           <Route path={TERM_DURATION} element={<TermDuration />} />
+          <Route path={EDUCATIONAL_UNIT} element={<EducationalUnit />} />
           <Route path="*" element={<Navigate to={UNI_INSTITUTE_DETAILS} replace />} />
         </Routes>
         <Outlet />

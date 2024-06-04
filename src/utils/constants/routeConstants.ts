@@ -26,4 +26,7 @@ export const SETTINGS_ROUTES = {
   PROGRAM_ADDITIONAL_REQUIREMENT: "program-additional-requirements",
   //term duration
   TERM_DURATION: "term-duration",
+
+  //educational unit
+  EDUCATIONAL_UNIT: "educational-units",
 };
