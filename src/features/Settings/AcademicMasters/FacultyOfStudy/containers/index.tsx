@@ -1,5 +1,4 @@
-import React, { useState } from "react";
-import { skipToken } from "@reduxjs/toolkit/query";
+import React, { useEffect, useState } from "react";
 import { useFormik } from "formik";
 
 import FacultyOfStudyComponent from "@/features/Settings/AcademicMasters/FacultyOfStudy/components";
@@ -14,6 +13,9 @@ import { facultyInitialValues, validationSchema } from "@/features/Settings/Acad
 import {
   ICreateFacultyResponse,
   IData,
+  IFacultyData,
+  ISubFacultyAttributes,
+  ISubFacultyOption,
   IfacultyAndSubFacultyDetails,
 } from "@/features/Settings/AcademicMasters/FacultyOfStudy/faculty";
 
@@ -26,12 +28,16 @@ const FacultyOfStudy: React.FC = () => {
   const { data: facultyOfStudyList, isLoading } = useFetchFacultyOfStudyListQuery();
 
   // Query to fetch sub-faculty list
-  const { data: subFacultyListData } = useFetchSubFacultyListQuery(
-    isModalOpen ? { value: ["sub_faculties"] } : skipToken,
-  );
+  const { data: subFacultyListData } = useFetchSubFacultyListQuery({ value: ["sub_faculties"] });
 
   // Mutation to create new admin
   const [createNewFacultyOfStudyMutation] = useCreateNewFacultyOfStudyMutation();
+
+  const subFacultyOptions = subFacultyListData?.data?.sub_faculties;
+  const facultyListData = facultyOfStudyList?.data;
+
+  //To maintain modified faculty list for table
+  const [modifiedFacultyList, setModifiedFacultyList] = useState<IFacultyData[]>([]);
 
   //formik configs
   const formik = useFormik({
@@ -62,15 +68,43 @@ const FacultyOfStudy: React.FC = () => {
     formik.resetForm();
   };
 
+  //As per the discussion, Adding label of selected action to show it in the column of the table og the faculty list
+  useEffect(() => {
+    const modifiedFacultyListData = facultyListData?.map((faculty: IFacultyData) => {
+      return {
+        ...faculty,
+        attributes: {
+          ...faculty.attributes,
+          sub_faculties: {
+            data: faculty.attributes.sub_faculties.data.map((subFaculty: ISubFacultyAttributes) => {
+              const key = subFaculty.attributes.subfaculty_key;
+              const matchingOption = subFacultyOptions?.find((option: ISubFacultyOption) => option.value === key);
+
+              return {
+                ...subFaculty,
+                attributes: {
+                  ...subFaculty.attributes,
+                  label: matchingOption ? matchingOption.label : undefined,
+                },
+              };
+            }),
+          },
+        },
+      };
+    });
+
+    setModifiedFacultyList(modifiedFacultyListData || []);
+  }, [subFacultyOptions, facultyListData]);
+
   return (
     <FacultyOfStudyComponent
       isModalOpen={isModalOpen}
       handleCreateFacultyClick={toggleModal}
       formik={formik}
       handleOnCancel={handleOnCancel}
-      facultyOfStudyList={facultyOfStudyList?.data || []}
-      isLoading={isLoading}
-      subFacultyOptions={subFacultyListData?.data?.sub_faculties || []}
+      facultyOfStudyList={modifiedFacultyList || []}
+      isLoading={isLoading && modifiedFacultyList.length === 0}
+      subFacultyOptions={subFacultyOptions || []}
     />
   );
 };

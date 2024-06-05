@@ -60,7 +60,7 @@ const facultyColumns = () => [
     dataIndex: ["attributes", "sub_faculties"],
     key: "subFacultyOfStudy",
     render: (record: { data: ISubFacultyAttributes[] }) =>
-      record?.data?.map((subFaculty, index) => <AntdTag key={index}>{subFaculty.attributes.subfaculty_key}</AntdTag>),
+      record?.data?.map((subFaculty, index) => <AntdTag key={index}>{subFaculty.attributes?.label}</AntdTag>),
   },
   {
     title: translator("settings.academicMasters.facultyOfStudy.actionColumn"),

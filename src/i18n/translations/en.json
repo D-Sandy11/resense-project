@@ -27,6 +27,21 @@
     "settingsSidebarTitle": "Settings",
     "searchInputText": "Quick search",
     "selectHere": "Select here",
+    "menuOptions": {
+      "universityInstituteDetails": "University/Institute Details",
+      "academicYears": "Academic Years",
+      "termDuration": "Term Duration",
+      "admins": "Admins",
+      "erpCoordinators": "ERP Coordinators",
+      "departments": "Departments",
+      "programs": "Programs",
+      "accessRightsUserType": "Access Rights - User Type",
+      "accessRightsPositions": "Access Rights - Positions",
+      "accessRightsApprovalProcess": "Access Rights - Approval Process",
+      "academicMastersDetails": "Academic Master",
+      "bankDetails": "Bank Details",
+      "educationalUnits": "Educational Units"
+    },
     "uniInstDetails": {
       "title": "University/Institute Details",
       "toolTip": "If you wish to add/edit/delete any entity, raise a ticket to your support coordinator.",

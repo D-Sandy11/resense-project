@@ -39,7 +39,7 @@ const FacultyOfStudyModalBody: React.FC<IFacultyAndSubFacultyDetailsEditModal> =
           <AntdSelect
             mode="multiple"
             showSearch
-            defaultValue={defaultSelectedOptions || []}
+            defaultValue={defaultSelectedOptions}
             onBlur={handleBlur}
             onChange={(value) => setFieldValue("subFacultyOfStudy", value)}
             options={subFacultyOptions}

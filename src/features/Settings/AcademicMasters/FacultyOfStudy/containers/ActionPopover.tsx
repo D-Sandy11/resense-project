@@ -26,6 +26,8 @@ import {
   IDeleteFacultyResponse,
   IFacultyAttributes,
   ISelectOption,
+  ISubFacultyAttributesData,
+  ISubFacultyOption,
   IUpdateFacultyResponse,
   IfacultyAndSubFacultyDetails,
 } from "@/features/Settings/AcademicMasters/FacultyOfStudy/faculty";
@@ -41,15 +43,6 @@ const ActionPopover: React.FC<IActionPopoverContainer> = ({ item }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const toggleModal = () => setIsModalOpen(!isModalOpen);
 
-  // State to maintain selected action
-  const [selectedAction, setSelectedAction] = useState("");
-
-  //Optoon list and selected option states
-  const [optionList, setOptionList] = useState<ISelectOption[]>([]);
-  const [defaultSelectedOptions, setDefaultSelectedOptions] = useState<string[]>([""]);
-
-  const isDeleteAction = selectedAction === DELETE;
-
   // Query to fetch sub-faculty list
   const { data: subFacultyListData } = useFetchSubFacultyListQuery(
     isModalOpen ? { value: ["sub_faculties"] } : skipToken,
@@ -58,15 +51,24 @@ const ActionPopover: React.FC<IActionPopoverContainer> = ({ item }) => {
   // Update faculty of study mutation
   const [updateFacultyOfStudyMutation] = useUpdateFacultyOfStudyMutation();
 
+  // Delete faculty of study mutation
+  const [deleteFacultyOfStudyMutation] = useDeleteFacultyOfStudyMutation();
+
   // SHOW API : Fetch particular faculty of study query
-  const { data: particularFacultyData } = useFetchParticularFacultyQuery(isModalOpen ? item.uid : skipToken);
+  const { data: particularFacultyData, isSuccess } = useFetchParticularFacultyQuery(isModalOpen ? item.uid : skipToken);
 
   const showUserData = particularFacultyData?.data?.attributes;
   const allSubFacultyOptions = subFacultyListData?.data?.sub_faculties;
-  const selectedSubFacultyOptions = showUserData?.sub_faculties?.data;
 
-  // Delete faculty of study mutation
-  const [deleteFacultyOfStudyMutation] = useDeleteFacultyOfStudyMutation();
+  // State to maintain selected action
+  const [selectedAction, setSelectedAction] = useState("");
+
+  //Option list and selected option states
+  const [optionList, setOptionList] = useState<ISelectOption[]>([]);
+  const [defaultSelectedOptions, setDefaultSelectedOptions] = useState<string[] | undefined>([""]);
+  const [selectedOptionValues, setSelectedOptionValues] = useState<ISubFacultyAttributesData[]>();
+
+  const isDeleteAction = selectedAction === DELETE;
 
   // On Update button click handler
   const handleOnUpdate = async (values: IfacultyAndSubFacultyDetails) => {
@@ -112,34 +114,38 @@ const ActionPopover: React.FC<IActionPopoverContainer> = ({ item }) => {
   //formik config
   const formik = useFormik({
     enableReinitialize: true,
-    initialValues: updateFacultyInitialValues(showUserData?.name || "", defaultSelectedOptions),
+    initialValues: updateFacultyInitialValues(showUserData?.name || "", defaultSelectedOptions || []),
     validationSchema: validationSchema,
     onSubmit: (values) => handleOnSubmit(values),
   });
 
-  // This modifies the  allSubFacultyOptions data by adding disabled key and creates new array for selected options
+  //To get selected subfaculties data from show API's response
   useEffect(() => {
-    if (allSubFacultyOptions && selectedSubFacultyOptions) {
-      const selectedValues = selectedSubFacultyOptions?.map((ele) => ele.attributes);
+    setSelectedOptionValues(showUserData?.sub_faculties?.data?.map((ele) => ele.attributes));
+  }, [isSuccess]);
 
-      const modifiedSubFacultyOptions = allSubFacultyOptions.map((item: { label: string; value: string }) => {
-        const matchingItem = selectedValues?.find((subItem) => item.value === subItem?.subfaculty_key);
+  //To set default selected option keys using selectedOptionValues  e.g ['pharmacy']
+  useEffect(() => {
+    const defaultSelectedOptions = selectedOptionValues?.map((ele: { subfaculty_key: string }) => ele.subfaculty_key);
+    setDefaultSelectedOptions(defaultSelectedOptions);
+  }, [selectedOptionValues]);
+
+  // This modifies the allSubFacultyOptions data by adding disabled key and creates new array for selected options by adding disabled field
+  useEffect(() => {
+    if (allSubFacultyOptions && selectedOptionValues && !isDeleteAction) {
+      const modifiedSubFacultyOptions = allSubFacultyOptions.map((subFacultyItem: ISubFacultyOption) => {
+        const matchingItem = selectedOptionValues?.find(
+          (subItem: { subfaculty_key: string }) => subFacultyItem.value === subItem?.subfaculty_key,
+        );
         if (matchingItem) {
-          return { ...item, disabled: matchingItem.is_disable };
+          return { ...subFacultyItem, disabled: matchingItem.is_disable };
         }
-        return item;
+        return subFacultyItem;
       });
 
-      // set modifiedSubFacultyOptions for select options
       setOptionList(modifiedSubFacultyOptions);
-
-      const defaultSelectedOptions: string[] = selectedValues?.map(
-        (ele: { subfaculty_key: string }) => ele.subfaculty_key,
-      );
-      // set defaultSelectedOptions
-      setDefaultSelectedOptions(defaultSelectedOptions);
     }
-  }, [allSubFacultyOptions, selectedSubFacultyOptions]);
+  }, [allSubFacultyOptions, selectedOptionValues]);
 
   return (
     <CustomActionPopoverComponent
@@ -156,11 +162,11 @@ const ActionPopover: React.FC<IActionPopoverContainer> = ({ item }) => {
     >
       {isDeleteAction ? (
         <CustomConfirmDeleteModal value={item.name} />
-      ) : defaultSelectedOptions?.length !== 0 ? (
+      ) : defaultSelectedOptions && optionList.length !== 0 ? (
         <FacultyOfStudyModalBody
           formik={formik}
           defaultSelectedOptions={defaultSelectedOptions}
-          subFacultyOptions={optionList || []}
+          subFacultyOptions={optionList}
         />
       ) : (
         <CustomSpinner />

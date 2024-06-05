@@ -1,27 +1,70 @@
 import { SETTINGS_ROUTES, ROUTES } from "@/utils/constants/routeConstants";
 import { IsubFacultyData } from "./settings";
+import translator from "@/i18n/translator";
 
 const { NOT_FOUND } = ROUTES;
-const { UNI_INSTITUTE_DETAILS, ACADEMIC_YEARS_DETAILS, ADMINS, TERM_DURATION, ACADEMIC_MASTERS_DETAILS, EDUCATIONAL_UNIT } =
-  SETTINGS_ROUTES;
+const {
+  UNI_INSTITUTE_DETAILS,
+  ACADEMIC_YEARS_DETAILS,
+  ADMINS,
+  TERM_DURATION,
+  ACADEMIC_MASTERS_DETAILS,
+  EDUCATIONAL_UNIT,
+} = SETTINGS_ROUTES;
 
-export const settingsMenuOptions = [
+export const settingsMenuOptions = () => [
   {
-    title: "University/Institute Details",
+    title: translator("settings.menuOptions.universityInstituteDetails"),
     path: UNI_INSTITUTE_DETAILS,
   },
-  { title: "Academic Years", path: ACADEMIC_YEARS_DETAILS },
-  { title: "Term Duration", path: TERM_DURATION },
-  { title: "Admins", path: ADMINS },
-  { title: "ERP Coordinators", path: NOT_FOUND },
-  { title: "Departments", path: NOT_FOUND },
-  { title: "Programs", path: NOT_FOUND },
-  { title: "Access Rights - User Type", path: NOT_FOUND },
-  { title: "Access Rights - Positions", path: NOT_FOUND },
-  { title: "Access Rights - Approval Process", path: NOT_FOUND },
-  { title: "Academic Master", path: ACADEMIC_MASTERS_DETAILS },
-  { title: "Bank Details", path: NOT_FOUND },
-  { title: "Educational Units", path: EDUCATIONAL_UNIT },
+  {
+    title: translator("settings.menuOptions.academicYears"),
+    path: ACADEMIC_YEARS_DETAILS,
+  },
+  {
+    title: translator("settings.menuOptions.termDuration"),
+    path: TERM_DURATION,
+  },
+  {
+    title: translator("settings.menuOptions.admins"),
+    path: ADMINS,
+  },
+  {
+    title: translator("settings.menuOptions.erpCoordinators"),
+    path: NOT_FOUND,
+  },
+  {
+    title: translator("settings.menuOptions.departments"),
+    path: NOT_FOUND,
+  },
+  {
+    title: translator("settings.menuOptions.programs"),
+    path: NOT_FOUND,
+  },
+  {
+    title: translator("settings.menuOptions.accessRightsUserType"),
+    path: NOT_FOUND,
+  },
+  {
+    title: translator("settings.menuOptions.accessRightsPositions"),
+    path: NOT_FOUND,
+  },
+  {
+    title: translator("settings.menuOptions.accessRightsApprovalProcess"),
+    path: NOT_FOUND,
+  },
+  {
+    title: translator("settings.menuOptions.academicMastersDetails"),
+    path: ACADEMIC_MASTERS_DETAILS,
+  },
+  {
+    title: translator("settings.menuOptions.bankDetails"),
+    path: NOT_FOUND,
+  },
+  {
+    title: translator("settings.menuOptions.educationalUnits"),
+    path: EDUCATIONAL_UNIT,
+  },
 ];
 
 export const subFacultyData: IsubFacultyData[] = [

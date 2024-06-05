@@ -6,10 +6,16 @@ export interface IModalConfig {
   };
 }
 
+export interface ISubFacultyAttributesData {
+  subfaculty_key: string;
+  is_disable?: boolean;
+  label?: string;
+}
+
 export interface ISubFacultyAttributes {
   id: string;
   type: string;
-  attributes: { subfaculty_key: string; is_disable?: boolean };
+  attributes: ISubFacultyAttributesData;
 }
 
 export interface IFacultyAttributes {

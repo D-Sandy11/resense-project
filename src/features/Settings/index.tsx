@@ -17,17 +17,23 @@ import { LEFT_ARROW } from "@/assets/all-svg";
 
 import { themeConfig } from "@/ThemeConfig";
 
-const { UNI_INSTITUTE_DETAILS, ACADEMIC_YEARS_DETAILS, ADMINS, TERM_DURATION, ACADEMIC_MASTERS_DETAILS, EDUCATIONAL_UNIT } =
-  SETTINGS_ROUTES;
+const {
+  UNI_INSTITUTE_DETAILS,
+  ACADEMIC_YEARS_DETAILS,
+  ADMINS,
+  TERM_DURATION,
+  ACADEMIC_MASTERS_DETAILS,
+  EDUCATIONAL_UNIT,
+} = SETTINGS_ROUTES;
 
 const { Search } = AntdInput;
 
 const Settings = () => {
-  const [menuOptions, setMenuOptions] = useState(settingsMenuOptions);
+  const [menuOptions, setMenuOptions] = useState(settingsMenuOptions());
 
   //handle filter menu options
   const handleOnSearch = (value: string) => {
-    const filteredOptions = settingsMenuOptions.filter((option) =>
+    const filteredOptions = settingsMenuOptions().filter((option: { title: string }) =>
       option.title.toLowerCase().includes(value.toLowerCase()),
     );
 
@@ -52,6 +58,8 @@ const Settings = () => {
               className="rs-search-box"
               placeholder={translator("settings.searchInputText")}
               onSearch={handleOnSearch}
+              onBlur={(event) => handleOnSearch(event.target.value)}
+              onChange={(event) => handleOnSearch(event.target.value)}
             />
             <AntdList
               bordered={false}
