@@ -27,6 +27,9 @@ export const SETTINGS_ROUTES = {
   //term duration
   TERM_DURATION: "term-duration",
 
+  //Bank Accounts
+  BANK_ACCOUNTS: "bank-accounts",
+
   //educational unit
   EDUCATIONAL_UNIT: "educational-units",
 };

@@ -26,3 +26,8 @@ export const clientIdExp = /^[a-zA-Z0-9]+$/;
 
 // This regex allows user to enter 2 alphanumeric code starting with alphabet
 export const educationalUnitCodeRegex = /^[a-zA-z][a-zA-Z0-9]$/;
+
+// Only number validation
+export const numberExp = /^[0-9]+$/;
+
+export const ifscExp = /^(?=.*[a-zA-Z])(?=.*[0-9])[a-zA-Z0-9]{11}$/;

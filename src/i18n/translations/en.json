@@ -239,8 +239,52 @@
         "edit": "Edit Educational Unit",
         "delete": "Delete Educational Unit"
       }
+    },
+    "bankaccounts": {
+      "title": "Bank Details",
+      "bankName": "Bank Name",
+      "branch": "Branch",
+      "ifsc": "IFSC",
+      "accountNumber": "Account Number",
+      "action": "Action",
+      "cancel": "Cancel",
+      "educationalUnit": "Educational Unit",
+      "addBankName": "Add Bank Name",
+      "addBankAccount": {
+        "addTitle": "Add Bank Account",
+        "editTitle": "Edit Bank Account",
+        "deleteTitle": "Delete Bank Account",
+        "addButton": "Add",
+        "editButton": "Save",
+        "deleteButton": "Delete",
+        "addBankButton": "Add Bank Account",
+        "addManually": "Add Manually",
+        "select": "Select From List",
+        "deleteMsg": "Are you sure you want to delete following Bank Account?",
+        "deleteCheckBoxMsg": "I confirm deleting the above bank account."
+      },
+      "validation": {
+        "educationalUnitRequired": "Please Select the Educational Unit",
+        "bankNameRequired": "Please Input the Bank Name",
+        "bankNameTooShort": "Bank Name is too short (minimum is 2 characters)",
+        "bankNameTooLong": "Bank Name is too long(maximum 50 characters",
+        "bankNameAlphabetic": "Bank Name should contain only alphabets",
+        "branchRequired": "Please Input the Branch",
+        "branchTooShort": "Branch is too short (minimum is 2 characters)",
+        "branchTooLong": "Branch is too Long(maximum 50 characters)",
+        "branchAlphabetic": "Branch should contain only alphabets",
+        "ifscRequired": "Please Input the IFSC",
+        "ifscTooShort": "IFSC should contain exactly 11 characters",
+        "ifscAlphanumeric": "IFSC should contain characters and numbers",
+        "accountNumberRequired": "Please Input the Account Number",
+        "accountNumberTooShort": "Account number is too short (minimum is 11 characters)",
+        "accountNumberTooLong": "Account number is too long (should be between 11 to 16 characters",
+        "accountNumberNumericOnly": "Account number should contain only numeric values",
+        "Please tick the checkbox": "Please tick the checkbox"
+      }
     }
   },
+
   "modal": {
     "add": "Add",
     "edit": "Edit",

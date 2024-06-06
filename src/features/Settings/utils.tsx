@@ -10,6 +10,7 @@ const {
   TERM_DURATION,
   ACADEMIC_MASTERS_DETAILS,
   EDUCATIONAL_UNIT,
+  BANK_ACCOUNTS,
 } = SETTINGS_ROUTES;
 
 export const settingsMenuOptions = () => [
@@ -59,7 +60,7 @@ export const settingsMenuOptions = () => [
   },
   {
     title: translator("settings.menuOptions.bankDetails"),
-    path: NOT_FOUND,
+    path: BANK_ACCOUNTS,
   },
   {
     title: translator("settings.menuOptions.educationalUnits"),

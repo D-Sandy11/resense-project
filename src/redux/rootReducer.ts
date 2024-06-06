@@ -2,9 +2,10 @@ import { combineReducers } from "@reduxjs/toolkit";
 
 import { notificationReducer } from "@/shared/Notification/slice";
 import { loginReducer } from "@/features/LandingPage/slice";
+import loginApi from "@/features/LandingPage/api";
+import bankAccountApi from "@/features/Settings/BankAccounts/api";
 import { sidebarReducer } from "@/shared/CustomSidebar/slice";
 
-import loginApi from "@/features/LandingPage/api";
 import adminApi from "@/features/Settings/Admins/api";
 import facultyOfStudyApi from "@/features/Settings/AcademicMasters/FacultyOfStudy/api";
 import programAdditionalRequirementApi from "@/features/Settings/AcademicMasters/ProgramAdditionalRequirement/api";
@@ -17,6 +18,7 @@ const rootReducer = combineReducers({
   notification: notificationReducer,
   [loginApi.reducerPath]: loginApi.reducer,
   [adminApi.reducerPath]: adminApi.reducer,
+  [bankAccountApi.reducerPath]: bankAccountApi.reducer,
   [facultyOfStudyApi.reducerPath]: facultyOfStudyApi.reducer,
   [programAdditionalRequirementApi.reducerPath]: programAdditionalRequirementApi.reducer,
   [documentsApi.reducerPath]: documentsApi.reducer,

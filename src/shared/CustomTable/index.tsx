@@ -5,9 +5,10 @@ import { AntdTable } from "@/core/AntdWrappers";
 import CustomSpinner from "@/shared/CustomSpinner";
 
 import { IsubFacultyData, IAcademicDetails } from "@/features/Settings/settings";
-import { IAdminItem } from "@/features/Settings/Admins/admins";
+import { IAdminColumn, IAdminItem } from "@/features/Settings/Admins/admins";
 import { ItermDuration } from "@/features/Settings/TermDuration/termDuration";
-import { IAllAccounts } from "@/features/LandingPage/LandingPage";
+import { IAllAccounts, IUser } from "@/features/LandingPage/LandingPage";
+import { IBankAccount } from "@/features/Settings/BankAccounts/AddBankAccount";
 import { IFacultyData } from "@/features/Settings/AcademicMasters/FacultyOfStudy/faculty";
 import { IProgramRequirement } from "@/features/Settings/AcademicMasters/ProgramAdditionalRequirement/requirement";
 import { IProgramStructureItem } from "@/features/Settings/AcademicMasters/ProgramStructure/programStructure";
@@ -17,6 +18,9 @@ type ICommonType =
   | IsubFacultyData
   | ItermDuration
   | IAcademicDetails
+  | IAdminColumn
+  | IUser
+  | IBankAccount
   | IAdminItem
   | IAllAccounts
   | IFacultyData

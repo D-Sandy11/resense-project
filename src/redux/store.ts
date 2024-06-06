@@ -13,6 +13,7 @@ import session from "@/utils/helpers/session";
 import { initialState } from "@/features/LandingPage/slice";
 
 import { LOGGED_IN_USER } from "@/utils/constants/appConstants";
+import bankAccountApi from "@/features/Settings/BankAccounts/api";
 
 const preloadedState = {
   login: session.getItem(LOGGED_IN_USER) || initialState,
@@ -25,6 +26,8 @@ const store = configureStore({
     getDefaultMiddleware().concat([
       loginApi.middleware,
       adminApi.middleware,
+      documentsApi.middleware,
+      bankAccountApi.middleware,
       facultyOfStudyApi.middleware,
       programAdditionalRequirementApi.middleware,
       documentsApi.middleware,

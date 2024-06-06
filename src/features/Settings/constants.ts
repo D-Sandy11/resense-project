@@ -20,3 +20,7 @@ export const ACTIVATE = "activate";
 export const DEACTIVATE = "deactivate";
 export const RESEND_INVITATION = "resendInvitation";
 export const CANCEL_INVITATION = "cancelInvitation";
+
+//bank account constants
+export const MANUAL = "manual";
+export const SELECT = "select";

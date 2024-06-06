@@ -7,6 +7,7 @@ import UniOrInstiDetails from "@/features/Settings/UniversityOrInstitute";
 import Admins from "@/features/Settings/Admins/containers";
 import AcademicYear from "@/features/Settings/AcademicYear/containers";
 import TermDuration from "@/features/Settings/TermDuration/containers";
+import BankAccounts from "./BankAccounts/containers";
 import AcademicMasters from "./AcademicMasters";
 import EducationalUnit from "@/features/Settings/EducationalUnit/containers";
 
@@ -24,6 +25,7 @@ const {
   TERM_DURATION,
   ACADEMIC_MASTERS_DETAILS,
   EDUCATIONAL_UNIT,
+  BANK_ACCOUNTS,
 } = SETTINGS_ROUTES;
 
 const { Search } = AntdInput;
@@ -86,6 +88,7 @@ const Settings = () => {
           <Route path={ACADEMIC_MASTERS_DETAILS} element={<AcademicMasters />} />
           <Route path={TERM_DURATION} element={<TermDuration />} />
           <Route path={EDUCATIONAL_UNIT} element={<EducationalUnit />} />
+          <Route path={BANK_ACCOUNTS} element={<BankAccounts />} />
           <Route path="*" element={<Navigate to={UNI_INSTITUTE_DETAILS} replace />} />
         </Routes>
         <Outlet />
