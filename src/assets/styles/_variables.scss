@@ -1,23 +1,27 @@
-$light: #ffffff;
-$dark: #000000;
-
-$lite-grey: #fefefe;
-$violet: #2a3870;
-$primary: #205cd1;
-$pattens-blue: #c1e0fc;
-$dogger-blue: #4096ff;
-$alice-blue: #e9f4fe;
-$ebony-clay: #20293a;
-$gull-gray: #97a3b6;
-$slate-gray: #677489;
-$black-russian: #0f172a;
-$sunset-orange: #ff4949;
-
-$grey300: #cfcfcf;
-$grey98: #f9f9f9;
-$grey86: #dbdbdb;
-$grey85: #d9d9d9;
-$grey76: #c2c2c2;
+:root {
+  --light: #ffffff;
+  --dark: #000000;
+  --grey300: #cfcfcf;
+  --grey98: #f9f9f9;
+  --grey98Shade: #fafafa;
+  --grey93: #eeeeee;
+  --grey86: #dbdbdb;
+  --grey85: #d9d9d9;
+  --grey70: #b3b3b3;
+  --grey76: #c2c2c2;
+  --primary: #205cd1;
+  --lite-grey: #fefefe;
+  --pattens-blue: #c1e0fc;
+  --dogger-blue: #4096ff;
+  --dodger-blue: #3f91f7;
+  --alice-blue: #e9f4fe;
+  --ebony-clay: #20293a;
+  --gull-gray: #97a3b6;
+  --slate-gray: #677489;
+  --light-slate-gray: #7286a2;
+  --black-russian: #0f172a;
+  --sunset-orange: #ff4949;
+}
 
 // Font Weights
 $fw-700: 700;

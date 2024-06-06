@@ -43,13 +43,15 @@ const Settings = () => {
   return (
     <AntdFlex className="flex-1 ovf-y pt-1 px-0.5" gap={12}>
       <AntdFlex className="sub-sidebar flex-1 ovf-y">
-        <AntdFlex vertical gap={20} className="wp100">
-          <Link to={ROUTES.DASHBOARD} className="back-btn-link">
-            <AntdFlex gap="small">
-              {HTMLReactParser(LEFT_ARROW)}
-              {translator("settings.backToApplication")}
-            </AntdFlex>
-          </Link>
+        <AntdFlex vertical gap={16}>
+          <AntdFlex className="rs-sub-page-head">
+            <Link to={ROUTES.DASHBOARD} className="back-btn-link">
+              <AntdFlex gap="small">
+                {HTMLReactParser(LEFT_ARROW)}
+                {translator("settings.backToApplication")}
+              </AntdFlex>
+            </Link>
+          </AntdFlex>
           <AntdFlex className="sub-sidebar-menu-wrap flex-column flex-1 ovf-y px-0.5 py-1 bg-light" gap={12}>
             <AntdTypography.Title level={5} className="fw-bold" style={{ color: themeConfig.token.secondaryGrey }}>
               {translator("settings.settingsSidebarTitle")}

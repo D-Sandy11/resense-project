@@ -43,7 +43,7 @@ const CustomModal: React.FC<CustomModalProps> = ({
           <Title level={5} className="fw-bold">
             {title}
           </Title>
-          <AntdFlex justify="end" gap="large">
+          <AntdFlex justify="end" className="modal-header-action-btn">
             <AntdButton
               disabled={isPrimaryButtonDisabled}
               danger={isDanger}

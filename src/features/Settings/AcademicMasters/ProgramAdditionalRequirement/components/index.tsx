@@ -42,8 +42,8 @@ const ProgramAdditonalRequirementComponent: React.FC<IProgramAdditionalRequireme
         <CustomModal
           title={translator("settings.academicMasters.additionalPrograms.createTitle")}
           isOpen={isModalOpen}
+          className="rs-org-modal rs-org-modal-md"
           footer={null}
-          width={600}
           closable={false}
           primaryButtonText={translator("settings.academicMasters.createButton")}
           cancelText={translator("settings.academicMasters.cancel")}
