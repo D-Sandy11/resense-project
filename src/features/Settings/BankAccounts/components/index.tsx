@@ -20,6 +20,8 @@ const BankAccountsComponent: React.FC<IBankAccountComponent> = ({
   dataSource,
   toggleAddAccount,
   educationListOptions,
+  bankNameInput,
+  handleRadioChange,
 }) => {
   //TODO -  Ths need to be changed when we gw=et get the user type while logging.
   // const showEduUnitName = dataSource.some((item) => item.attributes.edu_unit_name !== null);
@@ -60,6 +62,8 @@ const BankAccountsComponent: React.FC<IBankAccountComponent> = ({
           selectedAction={ADD}
           selectlist={selectlist}
           eduactionalListOptions={educationListOptions}
+          bankNameInput={bankNameInput}
+          handleRadioChange={handleRadioChange}
         />
       </CustomModal>
     </AntdFlex>

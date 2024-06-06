@@ -1,6 +1,7 @@
 import { useFormik } from "formik";
 import { useState } from "react";
 import { skipToken } from "@reduxjs/toolkit/query";
+import { RadioChangeEvent } from "antd";
 
 import BankAccountsComponent from "@/features/Settings/BankAccounts/components/index";
 
@@ -12,6 +13,7 @@ import {
 } from "@/features/Settings/BankAccounts/api";
 
 import { IAddBankAccount } from "@/features/Settings/BankAccounts/AddBankAccount";
+import { MANUAL, SELECT } from "@/features/Settings/constants";
 
 import { initialValues, validationSchema } from "@/features/Settings/BankAccounts/utils";
 
@@ -19,10 +21,16 @@ const BankAccounts: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const toggleAddAccount = () => setIsModalOpen(!isModalOpen);
 
+  const [bankNameInput, setBankNameInput] = useState(MANUAL);
+  const handleRadioChange = (e: RadioChangeEvent) => {
+    setBankNameInput(e.target.value);
+    formik.resetForm();
+  };
+
   const [addBankAccount] = useAddBankAccountMutation();
 
   const { data: bankAccountDataList } = useFetchBankAccountDetailsQuery();
-  const { data: selectListData } = useSelectListQuery(isModalOpen ? {} : skipToken);
+  const { data: selectListData } = useSelectListQuery(isModalOpen && bankNameInput == SELECT ? {} : skipToken);
   const { data: educationalUnitData } = useSelectEducationaUnitListQuery(isModalOpen ? {} : skipToken);
 
   const handleOnCancel = () => {
@@ -65,6 +73,8 @@ const BankAccounts: React.FC = () => {
       toggleAddAccount={toggleAddAccount}
       isModalOpen={isModalOpen}
       educationListOptions={educationalUnitData?.data?.educational_unit_list || []}
+      bankNameInput={bankNameInput}
+      handleRadioChange={handleRadioChange}
       // selectEducationalUnit={bankAccountDataList?.data?.attributes?.edu_unit_name}
     />
   );

@@ -4,7 +4,7 @@ import translator from "@/i18n/translator";
 
 import ActionPopOverContainer from "./containers/ActionPopOverContainer";
 
-import { clientIdExp, ifscExp, numberExp } from "@/utils/constants/validateConstant";
+import { bankNameRegx, ifscExp, numberExp } from "@/utils/constants/validateConstant";
 
 import {
   IAddBankAccount,
@@ -49,12 +49,12 @@ export const validationSchema = Yup.object().shape({
     .required("settings.bankaccounts.validation.bankNameRequired")
     .min(2, "settings.bankaccounts.validation.bankNameTooShort")
     .max(50, "settings.bankaccounts.validation.bankNameTooLong")
-    .matches(clientIdExp, "settings.bankaccounts.validation.bankNameAlphabetic"),
+    .matches(bankNameRegx, "settings.bankaccounts.validation.bankNameAlphabetic"),
   branch: Yup.string()
     .required("settings.bankaccounts.validation.branchRequired")
     .min(2, "settings.bankaccounts.validation.branchTooShort")
     .max(50, "settings.bankaccounts.validation.branchTooLong")
-    .matches(clientIdExp, "settings.bankaccounts.validation.branchAlphabetic"),
+    .matches(bankNameRegx, "settings.bankaccounts.validation.branchAlphabetic"),
   ifsc: Yup.string()
     .required("settings.bankaccounts.validation.ifscRequired")
     .length(11, "settings.bankaccounts.validation.ifscTooShort")
@@ -85,11 +85,6 @@ export const programActionList = () => [
 
 // export const columns = () => {
 export const commonColumns = () => [
-  {
-    title: "Educational Unit",
-    dataIndex: ["attributes", "edu_unit_name"],
-    key: "edu_unit_name",
-  },
   {
     title: translator("settings.bankaccounts.bankName"),
     dataIndex: ["attributes", "name"],

@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { useFormik } from "formik";
 import { skipToken } from "@reduxjs/toolkit/query";
+import { RadioChangeEvent } from "antd";
 
 import BankAccountModalBody from "@/features/Settings/BankAccounts/components/BankAccountModalBody";
 
@@ -25,7 +26,7 @@ import {
   IAddBankAccount,
   IUpdateBankAccount,
 } from "@/features/Settings/BankAccounts/AddBankAccount";
-import { DELETE, EDIT } from "@/features/Settings/constants";
+import { DELETE, EDIT, MANUAL, SELECT } from "@/features/Settings/constants";
 
 const ActionPopOverContainer: React.FC<IActionPopOverContainerprops> = ({ item }) => {
   const [editBankAccount] = useEditBankAccountMutation();
@@ -37,18 +38,25 @@ const ActionPopOverContainer: React.FC<IActionPopOverContainerprops> = ({ item }
   const [isModalOpen, setIsModalOpen] = useState(false);
   const toggleAddAccount = () => setIsModalOpen(!isModalOpen);
 
+  const [bankNameInput, setBankNameInput] = useState(MANUAL);
+  const handleRadioChange = (e: RadioChangeEvent) => {
+    setBankNameInput(e.target.value);
+    formik.resetForm();
+  };
+
   const [selectedAction, setSelectedAction] = useState("");
+
+  const isDeleteAction = selectedAction === DELETE;
+
   const { data: educationalUnitData } = useSelectEducationaUnitListQuery(isModalOpen ? {} : skipToken);
-  const { data: selectListData } = useSelectListQuery(isModalOpen ? {} : skipToken);
+  const { data: selectListData } = useSelectListQuery(isModalOpen && bankNameInput == SELECT ? {} : skipToken);
   const { data: bankAccountData } = useShowBankAccountDetailsQuery(
-    isModalOpen
+    isModalOpen && !isDeleteAction
       ? {
           uid: item.attributes.uid,
         }
       : skipToken,
   );
-
-  const isDeleteAction = selectedAction === DELETE;
 
   const handleOnUpdate = async (values: IUpdateBankAccount) => {
     const bankData: IUpdateBankAccount = {
@@ -127,6 +135,8 @@ const ActionPopOverContainer: React.FC<IActionPopOverContainerprops> = ({ item }
         selectlist={selectListData?.data?.list_of_banks || []}
         eduactionalListOptions={educationalUnitData?.data?.educational_unit_list || []}
         selectEducationalUnit={bankAccountData?.data?.attributes?.edu_unit_name}
+        bankNameInput={bankNameInput}
+        handleRadioChange={handleRadioChange}
       />
     </CustomActionPopoverComponent>
   );

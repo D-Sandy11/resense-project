@@ -1,6 +1,4 @@
-import React, { useState } from "react";
-
-import { RadioChangeEvent } from "antd";
+import React from "react";
 
 import {
   AntdCheckbox,
@@ -20,17 +18,14 @@ import { IBankAccountModalBodyProps } from "@/features/Settings/BankAccounts/Add
 const BankAccountModalBody: React.FC<IBankAccountModalBodyProps> = ({
   formik,
   selectedAction,
-  selectedEducationalUnit,
+  // selectedEducationalUnit,
   bankAccountValues,
   selectlist,
-  eduactionalListOptions,
+  // eduactionalListOptions,
+  bankNameInput,
+  handleRadioChange,
 }) => {
   // TDOD = need to handle the condition for ad edit and delete based on org type given during login
-  const [bankNameInput, setBankNameInput] = useState(MANUAL);
-
-  const handleRadioChange = (e: RadioChangeEvent) => {
-    setBankNameInput(e.target.value);
-  };
 
   return (
     <AntdForm layout="vertical" onFinish={formik.handleSubmit}>
@@ -38,7 +33,7 @@ const BankAccountModalBody: React.FC<IBankAccountModalBodyProps> = ({
         <>
           <AntdRow>
             <AntdCol span={12}>
-              <AntdForm.Item
+              {/* <AntdForm.Item
                 required
                 label={translator("settings.bankaccounts.educationalUnit")}
                 validateStatus={formik.touched.edu_unit_uid && formik.errors.edu_unit_uid ? "error" : ""}
@@ -55,7 +50,7 @@ const BankAccountModalBody: React.FC<IBankAccountModalBodyProps> = ({
                   value={formik.values.edu_unit_uid}
                   options={eduactionalListOptions}
                 ></AntdSelect>
-              </AntdForm.Item>
+              </AntdForm.Item> */}
             </AntdCol>
           </AntdRow>
           <AntdRow>
@@ -165,9 +160,9 @@ const BankAccountModalBody: React.FC<IBankAccountModalBodyProps> = ({
               {translator("settings.bankaccounts.addBankAccount.deleteMsg")}
             </AntdTypography.Title>
 
-            <AntdTypography.Text strong>{translator("settings.bankaccounts.educationalUnit")}:</AntdTypography.Text>
+            {/* <AntdTypography.Text strong>{translator("settings.bankaccounts.educationalUnit")}:</AntdTypography.Text>
             <AntdTypography.Text>{bankAccountValues.edu_unit_uid}</AntdTypography.Text>
-            <br />
+            <br /> */}
             <AntdTypography.Text strong>{translator("settings.bankaccounts.bankName")}:</AntdTypography.Text>
             <AntdTypography.Text>{bankAccountValues.name}</AntdTypography.Text>
             <br />

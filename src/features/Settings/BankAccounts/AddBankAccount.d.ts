@@ -1,3 +1,5 @@
+import { RadioChangeEvent } from "antd";
+
 export interface IBankAccount {
   id?: string;
   key?: string;
@@ -35,6 +37,8 @@ export interface IBankAccountModalBodyProps {
   formik: FormikProps<FormData>;
   eduactionalListOptions: ISelctListProps[];
   selectEducationalUnit?: string;
+  bankNameInput?: string;
+  handleRadioChange?: (e: RadioChangeEvent) => void;
 }
 
 export interface IBankAccountComponent {
@@ -46,6 +50,8 @@ export interface IBankAccountComponent {
   formik: FormikProps<IBankAccount>;
   toggleAddAccount: () => void;
   educationListOptions: ISelctListProps[];
+  bankNameInput?: string;
+  handleRadioChange?: (e: RadioChangeEvent) => void;
 }
 
 export interface IBankAccountList {
