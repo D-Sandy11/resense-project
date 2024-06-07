@@ -10,7 +10,7 @@ import { ERROR, LOGGED_IN_USER } from "@/utils/constants/appConstants";
 import { ACCESS_LIST, VALIDATE_INVITATION } from "@/utils/constants/urlConstant";
 import { ILoginState } from "@/features/LandingPage/LandingPage";
 
-interface IError {
+export interface IError {
   config: { url: string };
   response: { data: { errors: [{ detail: string }] }; status: number };
 }

@@ -3,7 +3,8 @@
     "loginButton": "Login with BluNode",
     "listOfAccesses": "List of accesses",
     "invalidInvitation": "Sorry, your invitation link is invalid.",
-    "invalidInvitationSubtext": "Please contact with the administrator.",
+    "invalidInvitationSubtext": "Reason of invalid invitation link",
+    "invalidInvitationHelpText": "Please contact the administrator.",
     "connect": "Connect"
   },
   "logout": {

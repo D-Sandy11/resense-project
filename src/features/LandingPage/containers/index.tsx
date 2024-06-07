@@ -36,7 +36,7 @@ const LandingPageContainer: React.FC = () => {
 
   const [authenticateUser] = useAuthenticateUserMutation();
   const [authenticateUserWithInvitation] = useAuthenticateUserWithInvitationMutation();
-  const { data, isSuccess, isFetching } = useValidateInvitationQuery(
+  const { data, isSuccess, isFetching, error } = useValidateInvitationQuery(
     userUuid
       ? {
           user: { uid: userUuid },
@@ -46,7 +46,7 @@ const LandingPageContainer: React.FC = () => {
 
   // To handle Login with invitation case
   const handleValidateInvitation = () => {
-    // If invitation valid redirect to user platform with userUuid, action and email else redirect to invalid invitation page
+    // If invitation is valid redirect to user platform with userUuid, action and email else redirect to invalid invitation page
     if (isFetching) {
       return <CustomSpinner />;
     } else {
@@ -59,7 +59,13 @@ const LandingPageContainer: React.FC = () => {
           `${LOGIN_WITH_USER_PLATFORM}?appName=${ORG_APP_NAME}&action=invitation&userUuid=${userUuid}&email=${encodedEmail}`,
         );
       } else {
-        navigate(INVALID_INVITATION);
+        const { data: errorMsg } = error as { data: string };
+
+        navigate(INVALID_INVITATION, {
+          state: {
+            errorMsg: errorMsg,
+          },
+        });
       }
     }
   };
