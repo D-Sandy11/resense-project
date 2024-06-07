@@ -15,8 +15,8 @@ import {
 } from "@/features/Settings/BankAccounts/api";
 
 import {
-  DeleteValidationSchema,
   deleteIntialValues,
+  deleteValidationSchema,
   programActionList,
   validationSchema,
 } from "@/features/Settings/BankAccounts/utils";
@@ -107,7 +107,7 @@ const ActionPopOverContainer: React.FC<IActionPopOverContainerprops> = ({ item }
 
   const formik = useFormik({
     initialValues: isDeleteAction ? deleteIntialValues : bankAccountValues,
-    validationSchema: isDeleteAction ? DeleteValidationSchema : validationSchema,
+    validationSchema: isDeleteAction ? deleteValidationSchema : validationSchema,
     onSubmit: (values) => {
       handleOnSubmit(values as IUpdateBankAccount);
     },

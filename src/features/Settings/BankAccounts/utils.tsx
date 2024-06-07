@@ -66,7 +66,7 @@ export const validationSchema = Yup.object().shape({
     .matches(numberExp, "settings.bankaccounts.validation.accountNumberNumericOnly"),
 });
 
-export const DeleteValidationSchema = Yup.object().shape({
+export const deleteValidationSchema = Yup.object().shape({
   confirmDelete: Yup.bool().oneOf([true], translator("Please tick the checkbox")),
 });
 
