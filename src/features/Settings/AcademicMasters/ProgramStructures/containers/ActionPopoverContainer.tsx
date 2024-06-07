@@ -68,9 +68,9 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
       toggleModal={toggleModal}
       selectedAction={selectedAction || ""}
       setSelectedAction={setSelectedAction}
-      width={1000}
-      isPrimaryButtonDisabled={!(formik.isValid && formik.dirty)}
-      className="full-screen-modal"
+      width={isDeleteSelected ? 700 : 1000}
+      isPrimaryButtonDisabled={!isDeleteSelected && !(formik.isValid && formik.dirty)}
+      className={!isDeleteSelected ? "full-screen-modal" : ""}
     >
       {isDeleteSelected ? (
         <CustomConfirmDeleteModal value={item.faculty} />

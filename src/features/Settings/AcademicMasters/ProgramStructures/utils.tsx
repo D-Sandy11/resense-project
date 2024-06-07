@@ -1,9 +1,10 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { DELETE, EDIT } from "../../constants";
 import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
-import ActionPopoverContainer from "./containers/ActionPopoverContainer";
+// import ActionPopoverContainer from "./containers/ActionPopoverContainer";
 import { IProgramStructure } from "./programStructure";
 import { AntdSelect } from "@/core/AntdWrappers";
+import translator from "@/i18n/translator";
 
 export const programStructureActionList: Array<IAction> = [
   {
@@ -191,79 +192,50 @@ export const classColumns = [
   },
 ];
 
-export const programData = [
+const programColumns = () => [
   {
-    attributes: {
-      faculty: "Engineering",
-      program_duration: "4 years",
-      no_of_classes: 40,
-      academic_pattern: "Semester",
-      academic_exam_pattern: "Continuous Assessment",
-      additional_mandatory_internship: "6 months",
-      promotional_algorithm: "GPA Based",
-      term_types: "Fall, Spring",
-    },
-  },
-  {
-    attributes: {
-      faculty: "Business Administration",
-      program_duration: "3 years",
-      no_of_classes: 30,
-      academic_pattern: "Trimester",
-      academic_exam_pattern: "Final Exam",
-      additional_mandatory_internship: "3 months",
-      promotional_algorithm: "Credit Based",
-      term_types: "Fall, Winter, Spring",
-    },
-  },
-];
-
-const programColumns = [
-  {
-    title: "Faculties of study",
-    dataIndex: ["attributes", "faculty"],
-    key: "facultyOfStudy",
-  },
-  {
-    title: "Program duration",
-    dataIndex: ["attributes", "program_duration"],
+    title: translator("settings.academicMasters.programStructure.columns.programDuration"),
+    dataIndex: ["attributes", "duration"],
     key: "programDuration",
   },
   {
-    title: "No. of Classes",
+    title: translator("settings.academicMasters.programStructure.columns.noOfClasses"),
     dataIndex: ["attributes", "no_of_classes"],
     key: "noOfClasses",
   },
   {
-    title: "Academic Pattern",
+    title: translator("settings.academicMasters.programStructure.columns.academicPattern"),
     dataIndex: ["attributes", "academic_pattern"],
     key: "academicPattern",
   },
   {
-    title: "Academic & Exam Pattern",
+    title: translator("settings.academicMasters.programStructure.columns.academicAndExamPattern"),
     dataIndex: ["attributes", "academic_exam_pattern"],
     key: "academicAndExamPattern",
   },
   {
-    title: "Additional Mandatory Internship",
-    dataIndex: ["attributes", "additional_mandatory_internship"],
+    title: translator("settings.academicMasters.programStructure.columns.additionalMandatoryInternship"),
+    dataIndex: ["attributes", "additional_internship_required"],
     key: "additionalMandatoryinternship",
+    render: (value: { attributes: IProgramStructure }) => (value ? translator("yes") : translator("no")),
   },
   {
-    title: "Promotional Algorithm",
-    dataIndex: ["attributes", "promotional_algorithm"],
+    title: translator("settings.academicMasters.programStructure.columns.promotionalAlgorithmn"),
+    dataIndex: ["attributes", "apply_promotion_algo"],
     key: "promotionalAlgorithm",
+    render: (value: { attributes: IProgramStructure }) => (value ? translator("yes") : translator("no")),
   },
   {
-    title: "Term Type(s)",
-    dataIndex: ["attributes", "term_types"],
+    title: translator("settings.academicMasters.programStructure.columns.termTypes"),
+    dataIndex: ["attributes", "term_type"],
     key: "termTypes",
   },
-  {
-    title: "Action",
-    key: "action",
-    render: (value: { attributes: IProgramStructure }) => <ActionPopoverContainer item={value.attributes} />,
-  },
+  //TODO: Will how to uncomment this once create and update features are ready to deploy
+  // {
+  //   title: translator("settings.academicMasters.programStructure.columns.action"),
+  //   key: "action",
+  //   render: (value: { attributes: IProgramStructure }) => <ActionPopoverContainer item={value.attributes} />,
+  // },
 ];
 
 export default programColumns;

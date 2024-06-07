@@ -1,7 +1,7 @@
 import React from "react";
 
 import FacultyOfStudy from "@/features/Settings/AcademicMasters/FacultyOfStudy/containers";
-import ProgramStructures from "@/features/Settings/AcademicMasters/ProgramStructure/containers";
+import ProgramStructures from "@/features/Settings/AcademicMasters/ProgramStructures/containers";
 import ProgramAdditonalRequirement from "./ProgramAdditionalRequirement/containers";
 
 import CustomTabs from "@/shared/CustomTab";
@@ -27,7 +27,6 @@ const AcademicMasters: React.FC = () => {
       key: PROGRAM_STRUCTURE,
       label: translator("settings.academicMasters.programStructure.title"),
       children: <ProgramStructures />,
-      disabled: true,
     },
     {
       key: PROGRAM_ADDITIONAL_REQUIREMENT,

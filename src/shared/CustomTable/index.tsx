@@ -11,8 +11,8 @@ import { IAllAccounts, IUser } from "@/features/LandingPage/LandingPage";
 import { IBankAccount } from "@/features/Settings/BankAccounts/AddBankAccount";
 import { IFacultyData } from "@/features/Settings/AcademicMasters/FacultyOfStudy/faculty";
 import { IProgramRequirement } from "@/features/Settings/AcademicMasters/ProgramAdditionalRequirement/requirement";
-import { IProgramStructureItem } from "@/features/Settings/AcademicMasters/ProgramStructure/programStructure";
 import { IEducationalUnitResponse } from "@/features/Settings/EducationalUnit/educational";
+import { IProgramStructureItem } from "@/features/Settings/AcademicMasters/ProgramStructures/programStructure";
 
 type ICommonType =
   | IsubFacultyData

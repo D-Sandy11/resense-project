@@ -33,7 +33,7 @@ const ProgramStructuresComponent: React.FC<IProgramStructuresComponent> = ({
           {translator("settings.academicMasters.programStructure.title")}
         </AntdTypography.Title>
         <AntdFlex justify="end">
-          <AntdButton type="primary" onClick={handleCreateFacultyClick}>
+          <AntdButton type="primary" disabled onClick={handleCreateFacultyClick}>
             {translator("settings.academicMasters.programStructure.createTitle")}
           </AntdButton>
         </AntdFlex>
@@ -42,7 +42,7 @@ const ProgramStructuresComponent: React.FC<IProgramStructuresComponent> = ({
             isLoading={isLoading}
             isPagination={false}
             dataSource={programStructureList || []}
-            columns={programColumns}
+            columns={programColumns()}
           />
         </AntdFlex>
 

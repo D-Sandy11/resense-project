@@ -2,15 +2,16 @@
 import React, { useState } from "react";
 import { useFormik } from "formik";
 
-import ProgramStructuresComponent from "../components";
-import { programData } from "../utils";
+import ProgramStructuresComponent from "@/features/Settings/AcademicMasters/ProgramStructures/components";
+
+import { useFetchProgramStructureListQuery } from "@/features/Settings/AcademicMasters/ProgramStructures/api";
 
 const ProgramStructures: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const toggleModal = () => setIsModalOpen(!isModalOpen);
 
   // Query to fetch faculty of Study list
-  // const { data: facultyOfStudyList, isLoading } = useFetchFacultyOfStudyListQuery();
+  const { data: programStructuresList, isLoading } = useFetchProgramStructureListQuery({}, { refetchOnFocus: true });
 
   //formik configs
   const formik = useFormik({
@@ -36,8 +37,8 @@ const ProgramStructures: React.FC = () => {
       handleCreateFacultyClick={toggleModal}
       formik={formik}
       handleOnCancel={handleOnCancel}
-      programStructureList={programData}
-      isLoading={false}
+      programStructureList={programStructuresList?.data}
+      isLoading={isLoading}
     />
   );
 };

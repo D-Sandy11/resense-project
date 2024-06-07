@@ -73,6 +73,7 @@ const AdminModalBody: React.FC<IAdminModalBody> = ({ formik, selectedAction = AD
               selectedAction === RESEND_INVITATION
             }
             name="contact"
+            type="number"
             placeholder={translator("settings.admins.modal.contactPlaceholder")}
             value={values.contact}
             onBlur={handleBlur}

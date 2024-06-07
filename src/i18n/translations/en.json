@@ -155,7 +155,17 @@
         "title": "Program Structures",
         "createTitle": "Create Program Structure",
         "editTitle": "Edit Program Structure",
-        "deleteTitle": "Delete Program Structure"
+        "deleteTitle": "Delete Program Structure",
+        "columns": {
+          "programDuration": "Program duration",
+          "noOfClasses": "No. of Classes",
+          "academicPattern": "Academic Pattern",
+          "academicAndExamPattern": "Academic & Exam Pattern",
+          "additionalMandatoryInternship": "Additional Mandatory Internship",
+          "promotionalAlgorithmn": "Promotional Algorithm",
+          "termTypes": "Term Type(s)",
+          "action": "Action"
+        }
       }
     },
     "termDuration": {
@@ -307,6 +317,8 @@
     }
   },
   "deleteConfirmationModalMsg": "Are you sure you want to delete ",
+  "yes": "Yes",
+  "no": "No",
   "documents": {
     "upload": "Upload",
     "delete": "Delete",

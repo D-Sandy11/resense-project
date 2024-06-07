@@ -11,7 +11,8 @@ export const passwordRegExp = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[#@$!%*?&])[A
 
 export const otpRegExp = /^\d$/;
 
-export const nameRegx = /^[A-Za-z]+(\s[A-Za-z]+)?$/;
+//Allow only alphabets and white spaces
+export const nameRegx = /^[A-Za-z ]+$/;
 
 //This regex allows user to enter alphababets and round braces.
 export const programAdditonalRequirementRegex = /^[\(\)a-zA-Z\s]+$/;

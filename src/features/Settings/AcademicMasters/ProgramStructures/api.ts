@@ -7,7 +7,7 @@ import { GET, POST, PUT } from "@/utils/constants/apiConstants";
 
 import { PROGRAM_STRUCTURE_URL } from "@/utils/constants/urlConstant";
 
-const adminApi = createApi({
+const programStructureApi = createApi({
   reducerPath: "programStructureApi",
   baseQuery: axiosBaseQuery(),
   tagTypes: ["programStructureList"],
@@ -55,6 +55,6 @@ export const {
   useFetchProgramStructureQuery,
   useCreateNewProgramStructureMutation,
   useUpdateProgramStructureMutation,
-} = adminApi;
+} = programStructureApi;
 
-export default adminApi;
+export default programStructureApi;
