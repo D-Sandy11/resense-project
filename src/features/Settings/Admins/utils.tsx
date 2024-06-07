@@ -51,7 +51,7 @@ export const validationSchema = (inCancelInvitation: boolean = false) =>
         name: Yup.string()
           .matches(nameRegx, "settings.admins.modal.nameErrorAlphanumeric")
           .min(2, "settings.admins.modal.nameErrorMin")
-          .max(50, "settings.admins.modal.nameErrorMax")
+          .max(20, "settings.admins.modal.nameErrorMax")
           .required("settings.admins.modal.nameRequired"),
         email: Yup.string()
           .email("settings.admins.modal.emailValidRequired")
