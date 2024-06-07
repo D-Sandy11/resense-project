@@ -157,6 +157,7 @@
         "editTitle": "Edit Program Structure",
         "deleteTitle": "Delete Program Structure",
         "columns": {
+          "programStructureName": "Program Structure Name",
           "programDuration": "Program duration",
           "noOfClasses": "No. of Classes",
           "academicPattern": "Academic Pattern",

@@ -194,6 +194,11 @@ export const classColumns = [
 
 const programColumns = () => [
   {
+    title: translator("settings.academicMasters.programStructure.columns.programStructureName"),
+    dataIndex: ["attributes", "name"],
+    key: "programStructureName",
+  },
+  {
     title: translator("settings.academicMasters.programStructure.columns.programDuration"),
     dataIndex: ["attributes", "duration"],
     key: "programDuration",
