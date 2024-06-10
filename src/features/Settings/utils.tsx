@@ -1,7 +1,6 @@
 import { SETTINGS_ROUTES, ROUTES } from "@/utils/constants/routeConstants";
 
 import { UNIVERSITY } from "@/features/Settings/constants";
-
 import translator from "@/i18n/translator";
 
 import { IsubFacultyData } from "@/features/Settings/settings";

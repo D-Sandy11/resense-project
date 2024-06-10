@@ -20,6 +20,11 @@ export interface IUploadDocumentRequest {
     resourceable_type: string;
     org_uid: string;
   }[];
+  file_name: string;
+  url: string;
+  resoureable_id: string; // uid
+  resoureable_type: string;
+  org_uid: string; //uuid
 }
 
 export interface IUploadDocumentResponse {

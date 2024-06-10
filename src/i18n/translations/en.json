@@ -1036,7 +1036,6 @@
   },
   "erpCoordinator": {
     "erpCoordinators": "ERP Coordinators",
-    "tooltip": "Only BluNode Coordinators and Admins will be able to raise tickets",
     "coordinator": "Coordinator",
     "coordinators": "Coordinators",
     "overall": "Overall",
@@ -1048,7 +1047,7 @@
     "beforeUploadMsg": "is too large. Maximum file size is",
     "maximunupload": "Maximum upload file size: 5 MB",
     "modal": {
-      "add": "Add ",
+      "add": "Add",
       "editModalPrefix": "Edit ",
       "editModalSuffix": " ERP Coordinator",
       "deleteModalPrefix": "Delete Record - ",

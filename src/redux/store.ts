@@ -76,6 +76,9 @@ const store = configureStore({
       approvalApi.middleware,
       questionBankApi.middleware,
       toolsApi.middleware,
+      adminApi.middleware,
+      documentsApi.middleware,
+      erpCoordinatorsApi.middleware,
     ]),
   devTools: true,
 });

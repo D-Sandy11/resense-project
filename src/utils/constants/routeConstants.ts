@@ -54,6 +54,7 @@ export const SETTINGS_ROUTES = {
 export const EMPLOYEES_ROUTES = {
   //employee record
   EMPLOYEE_RECORDS: "employee-records",
+
   //employee settings
   EMPLOYEE_SETTINGS: "employee-settings" + "/*",
   FORM_FIELDS: "form-fields",
@@ -80,6 +81,7 @@ export const ERP_COORDINATOR_ROUTES = {
 export const ACADEMIC_ROUTES = {
   COORDINATOR_TYPE: "coordinator-type",
 };
+
 export const ACADEMICS_ROUTES = {
   COURSE_MASTER: "/academics/course-management/masters",
   COURSE_MANAGEMENT: "course-management" + "/*",
