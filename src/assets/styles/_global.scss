@@ -203,3 +203,20 @@ body {
   border-radius: 0.5rem;
   border: 1px solid var(--grey86);
 }
+
+// button link dropdown
+.rs-org-link-dropdown {
+  .rs-org-link-dropdown-item {
+    span {
+      color: var(--primary);
+    }
+  }
+
+  &:hover {
+    .rs-org-link-dropdown-item {
+      span {
+        color: #69b1ff;
+      }
+    }
+  }
+}

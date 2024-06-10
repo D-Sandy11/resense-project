@@ -23,6 +23,7 @@ import visionMissionuniversityApi from "@/features/VisionAndMission/UniversityIn
 import visionMissionDepartmentApi from "@/features/VisionAndMission/DepartmentLevel/api";
 
 import employeeApi from "@/features/Employees/EmployeesRecords/api";
+import erpCoordinatorsApi from "@/features/Settings/ErpCoordinator/api";
 import session from "@/utils/helpers/session";
 import { initialState } from "@/features/LandingPage/slice";
 
@@ -56,6 +57,7 @@ const store = configureStore({
       visionMissionuniversityApi.middleware,
       visionMissionDepartmentApi.middleware,
       employeeApi.middleware,
+      erpCoordinatorsApi.middleware,
     ]),
   devTools: true,
 });

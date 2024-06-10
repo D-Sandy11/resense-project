@@ -270,6 +270,7 @@
       "title": "Admins",
       "selectAcademicYear": "Select Academic Year",
       "infoText": "Note: It is recommended to have at least two active admins.",
+      "cancelButtonText": "Cancel",
       "modal": {
         "nameLabel": "Name",
         "namePlaceholder": "Enter Name",
@@ -710,5 +711,38 @@
     "resetButton": "Reset",
     "applyButton": "Apply",
     "searchPlaceholder": "Search items"
+  },
+  "erpCoordinator": {
+    "erpCoordinators": "ERP Coordinators",
+    "coordinator": "Coordinator",
+    "coordinators": "Coordinators",
+    "overall": "Overall",
+    "academic": "Academic",
+    "office": "Office",
+    "modal": {
+      "add": "Add",
+      "editModalPrefix": "Edit ",
+      "editModalSuffix": " ERP Coordinator",
+      "deleteModalPrefix": "Delete Record - ",
+      "deleteModalSuffix": " ERP Coordinator"
+    },
+    "placeholder": {
+      "name": "Select a name",
+      "coordinatorType": "Select a coordinator type"
+    },
+    "name": "Name",
+    "employeeNumber": "Employee Number",
+    "academicCoordinatorType": "Academic Coordinator Type",
+    "from": "From",
+    "to": "To",
+    "status": "Status",
+    "documents": "Documents",
+    "action": "Action",
+    "dragDocumentsMessage": "Click or drag files to this area to upload",
+    "confirmDeleteDocumentsMessage": "The attached documents (if any) will also get deleted and cannot be recovered. Are you sure you want to delete the above record?",
+    "confirmDeleteMessage": "I confirm to delete this above record"
+  },
+  "accessRights": {
+    "accessRights": "Access Rights"
   }
 }

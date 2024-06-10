@@ -16,6 +16,7 @@ const {
   EDUCATIONAL_UNIT,
   BANK_ACCOUNTS,
   DEPARTMENTS,
+  ERP_COORDINATOR,
 } = SETTINGS_ROUTES;
 
 export const settingsMenuOptions = (orgType?: string) => [
@@ -40,7 +41,7 @@ export const settingsMenuOptions = (orgType?: string) => [
   },
   {
     title: translator("settings.menuOptions.erpCoordinators"),
-    path: NOT_FOUND,
+    path: ERP_COORDINATOR,
   },
   {
     title: translator("settings.menuOptions.departments"),

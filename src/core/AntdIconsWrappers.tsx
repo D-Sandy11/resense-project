@@ -28,6 +28,8 @@ import {
   CaretDownOutlined,
   CloseOutlined,
   ProfileFilled,
+  InboxOutlined,
+  EyeOutlined,
 } from "@ant-design/icons";
 
 export {
@@ -60,4 +62,6 @@ export {
   CaretDownOutlined,
   CloseOutlined,
   ProfileFilled,
+  InboxOutlined,
+  EyeOutlined,
 };

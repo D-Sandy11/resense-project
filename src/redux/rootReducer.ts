@@ -22,6 +22,7 @@ import visionMissionuniversityApi from "@/features/VisionAndMission/UniversityIn
 import visionMissionDepartmentApi from "@/features/VisionAndMission/DepartmentLevel/api";
 import academicYearApi from "@/features/Settings/AcademicYear/api";
 import employeeApi from "@/features/Employees/EmployeesRecords/api";
+import erpCoordinatorsApi from "@/features/Settings/ErpCoordinator/api";
 
 const rootReducer = combineReducers({
   login: loginReducer,
@@ -45,6 +46,7 @@ const rootReducer = combineReducers({
   [visionMissionuniversityApi.reducerPath]: visionMissionuniversityApi.reducer,
   [visionMissionDepartmentApi.reducerPath]: visionMissionDepartmentApi.reducer,
   [employeeApi.reducerPath]: employeeApi.reducer,
+  [erpCoordinatorsApi.reducerPath]: erpCoordinatorsApi.reducer,
 });
 
 export default rootReducer;

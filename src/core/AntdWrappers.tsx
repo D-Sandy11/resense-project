@@ -112,3 +112,4 @@ export { Dropdown as AntdDropdown };
 export { Collapse as AntdCollapse };
 export { Upload as AntdUpload };
 export { ColumnsType };
+export { Upload };

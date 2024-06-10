@@ -30,7 +30,7 @@ export interface IUploadDocumentRequest {
   url: string;
   resoureable_id: string; // uid
   resoureable_type: string;
-  org_id: string; //uuid
+  org_uid: string; //uuid
 }
 
 export interface IUploadDocumentResponse {
@@ -50,10 +50,6 @@ export interface IUploadDocumentResponse {
     };
   };
   message: string;
-}
-
-export interface IDeleteDocumentsRequest {
-  uid: string; //uid
 }
 
 export interface IDeleteDocumentsResponse {

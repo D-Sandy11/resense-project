@@ -9,6 +9,7 @@ export const themeConfig = {
     colorPrimary: "#205cd1",
     chambrayGrey: "var(--chambray-grey)",
     colorError: "#ff4949",
+    linkIconColor: "#7286A2",
   },
   components: {
     // add component level Tokens here alognwith your component name first
