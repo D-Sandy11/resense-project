@@ -176,7 +176,7 @@ const BluNodeDetailsComponent: React.FC<IbluNodeDetailsProps> = ({
             <AntdRow gutter={[20, 20]} className="wp100">
               <AntdCol span={8}>
                 <CustomTable
-                  className="rs-table"
+                  className="rs-org-table rs-org-small-table"
                   isPagination={false}
                   dataSource={bluNodeDetailsInitialValues.subFacultyData}
                   columns={subFacultyColumns}
@@ -187,7 +187,7 @@ const BluNodeDetailsComponent: React.FC<IbluNodeDetailsProps> = ({
         </AntdFlex>
       </AntdFlex>
       <CustomModal
-        className="rs-org-modal rs-org-modal-sm"
+        className="rs-org-modal rs-org-modal-md"
         title={
           modalIdentifier === bluNodeDetailsModifier.StartingYear
             ? translator("settings.uniInstDetails.editStartingAcademicYear")

@@ -127,6 +127,10 @@
     border-radius: 0;
   }
 
+  .modal-header-action-btn {
+    grid-gap: 0.75rem;
+  }
+
   .ant-modal-body {
     padding: 80px 24px 20px;
     margin-bottom: 0;
@@ -174,26 +178,6 @@
         background: transparent;
         border: none;
         outline: none;
-      }
-    }
-  }
-}
-
-//Table
-.rs-table {
-  .ant-table {
-    .ant-table-thead {
-      .ant-table-cell {
-        font-size: 0.75rem;
-        color: var(--gull-gray);
-        padding: 0.375rem 1rem;
-      }
-    }
-    .ant-table-tbody {
-      .ant-table-cell {
-        font-size: 0.813rem;
-        color: var(--ebony-clay);
-        padding: 0.25rem 1rem;
       }
     }
   }

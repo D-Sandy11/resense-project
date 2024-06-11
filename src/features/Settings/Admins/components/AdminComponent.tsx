@@ -48,12 +48,7 @@ const AdminsComponent: React.FC<IAdminsComponent> = ({
         </AntdButton>
       </AntdFlex>
       <AntdFlex className="rs-page-section flex-1">
-        <CustomTable
-          className="wp100"
-          isLoading={isLoading}
-          dataSource={adminListData || []}
-          columns={adminColumns(activeAdminCount)}
-        />
+        <CustomTable isLoading={isLoading} dataSource={adminListData || []} columns={adminColumns(activeAdminCount)} />
       </AntdFlex>
 
       <CustomModal
