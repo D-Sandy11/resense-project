@@ -22,7 +22,7 @@ const BasicDetailsComponent: React.FC<IbasicDetailsComponentProps> = ({
   handleFormSubmit,
 }) => {
   return (
-    <AntdFlex vertical>
+    <AntdFlex vertical className="flex-1 ovf-y">
       <AntdFlex justify="space-between" className="rs-edit-btn p-abs">
         <AntdFlex>
           <AntdButton
@@ -36,7 +36,7 @@ const BasicDetailsComponent: React.FC<IbasicDetailsComponentProps> = ({
           </AntdButton>
         </AntdFlex>
       </AntdFlex>
-      <AntdFlex vertical justify="flex-start" className="py-1.5">
+      <AntdFlex vertical justify="flex-start" className="py-1.5 flex-1 ovf-y">
         <AntdFlex vertical gap={12} className="px-2">
           <AntdFlex>
             <Text className="fw-medium">{translator("settings.uniInstDetails.name")}</Text>
@@ -46,7 +46,7 @@ const BasicDetailsComponent: React.FC<IbasicDetailsComponentProps> = ({
             <AntdFlex vertical gap="small">
               <Text className="fs-3 form-label-text">
                 {translator("settings.uniInstDetails.uniInstName")}
-                <span className="error-message">*</span>
+                <Text className="error-message">*</Text>
               </Text>
               <Text className="fs-4 form-text">{basicDetailsInitialValues.uniInstName}</Text>
             </AntdFlex>
