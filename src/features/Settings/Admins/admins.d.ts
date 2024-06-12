@@ -3,34 +3,37 @@
 export interface IFormValues {
   name: string;
   email: string;
+  contact: string;
   invitationCheckbox?: boolean;
 }
 
-// TODO: remove this type once code related to this is removed
-export interface IModalConfig {
-  [key: string]: {
-    title: string;
-    primaryButtonText: string;
-    primaryButtonType: "Primary" | "danger";
+export interface IAdminColumn {
+  uid: string;
+  login_status: string;
+  created_at: string;
+  updated_at: string;
+  parent_uid: string;
+  org_uid: string;
+  user_type: string;
+  blunode_acc_name: null;
+  organisation_name: string;
+  organisation_code: string;
+  admin: {
+    data: {
+      attributes: {
+        name: string;
+        email: string;
+        contact: string;
+      };
+    };
   };
 }
 
-export interface IAdminColumn {
-  blunode_acc_name: null;
-  contact: string;
-  created_at: string;
-  email: string;
+interface IUpdateAdminFormData {
   name: string;
-  org_uid: string;
-  organisation_code: string;
-  organisation_name: string;
-  parent_uid: null;
-  status: string;
-  uid: string;
-  updated_at: string;
-  user_type: string;
+  email: string;
+  contact: string;
 }
-
 //*************************************************API Types***************************************
 
 //Fetch Admin List
@@ -66,6 +69,7 @@ export interface ICreateNewAdminRequest {
   user: {
     name: string;
     email: string;
+    contact: string;
   };
 }
 
@@ -84,6 +88,7 @@ export type IUpdateAdminRequest =
       params: {
         user: {
           name?: string;
+          contact?: string;
           action_params: string;
         };
       };

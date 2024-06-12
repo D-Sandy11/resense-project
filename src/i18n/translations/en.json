@@ -3,7 +3,8 @@
     "loginButton": "Login with BluNode",
     "listOfAccesses": "List of accesses",
     "invalidInvitation": "Sorry, your invitation link is invalid.",
-    "invalidInvitationSubtext": "Please contact with the administrator.",
+    "invalidInvitationSubtext": "Reason of invalid invitation link",
+    "invalidInvitationHelpText": "Please contact the administrator.",
     "connect": "Connect"
   },
   "logout": {
@@ -27,6 +28,21 @@
     "settingsSidebarTitle": "Settings",
     "searchInputText": "Quick search",
     "selectHere": "Select here",
+    "menuOptions": {
+      "universityInstituteDetails": "University/Institute Details",
+      "academicYears": "Academic Years",
+      "termDuration": "Term Duration",
+      "admins": "Admins",
+      "erpCoordinators": "ERP Coordinators",
+      "departments": "Departments",
+      "programs": "Programs",
+      "accessRightsUserType": "Access Rights - User Type",
+      "accessRightsPositions": "Access Rights - Positions",
+      "accessRightsApprovalProcess": "Access Rights - Approval Process",
+      "academicMastersDetails": "Academic Master",
+      "bankDetails": "Bank Details",
+      "educationalUnits": "Educational Units"
+    },
     "uniInstDetails": {
       "title": "University/Institute Details",
       "toolTip": "If you wish to add/edit/delete any entity, raise a ticket to your support coordinator.",
@@ -101,6 +117,58 @@
       "endDateMessage": "End date must be after start date",
       "selectAcademicYear": "Select Academic Year"
     },
+    "academicMasters": {
+      "title": "Academic Masters",
+      "createButton": "Create",
+      "cancel": "Cancel",
+
+      "facultyOfStudy": {
+        "title": "Faculties of Study",
+        "createTitle": "Create Faculty of Study",
+        "editTitle": "Edit Faculty of Study",
+        "deleteTitle": "Delete Faculty of Study",
+        "facultyColumn": "Faculty of Study",
+        "subFacultyColumn": "Sub-Faculty of Study",
+        "actionColumn": "Action",
+        "mapSubFaculty": "Map Sub-Faculty of Study",
+        "facultyRequired": "Faculty of study is required",
+        "alphatbetsRequired": "Faculty of study should contain only alphabets",
+        "minCharactersRequired": "Faculty name must be at least 3 characters",
+        "maxCharactersRequired": "Faculty name must be at most 20 characters",
+        "subFacultyRequired": "Sub-Faculty of study is required",
+        "subFacultyMinRequired": "Please select at least one sub-faculty"
+      },
+      "additionalPrograms": {
+        "title": "Program Additional Requirements",
+        "createTitle": "Create Program Additional Requirements",
+        "editTitle": "Edit Program Additional Requirements",
+        "deleteTitle": "Delete Program Additional Requirements",
+        "label": "Program Additional Requirement",
+        "additionalProgramRequired": "Please enter additional program requirement ",
+        "additionalProgramErrorMin": "Name should be greater than 2 characters",
+        "additionalProgramErrorMax": "Name should be less than 60 characters",
+        "additionalProgramErrorAlphanumeric": "Name should not contain any numbers or special characters",
+        "additionalProgramTitle": "Program Additional Requirement",
+        "actionColumn": "Action"
+      },
+      "programStructure": {
+        "title": "Program Structures",
+        "createTitle": "Create Program Structure",
+        "editTitle": "Edit Program Structure",
+        "deleteTitle": "Delete Program Structure",
+        "columns": {
+          "programStructureName": "Program Structure Name",
+          "programDuration": "Program duration",
+          "noOfClasses": "No. of Classes",
+          "academicPattern": "Academic Pattern",
+          "academicAndExamPattern": "Academic & Exam Pattern",
+          "additionalMandatoryInternship": "Additional Mandatory Internship",
+          "promotionalAlgorithmn": "Promotional Algorithm",
+          "termTypes": "Term Type(s)",
+          "action": "Action"
+        }
+      }
+    },
     "termDuration": {
       "title": "Term Duration",
       "editTitle": "Edit Term Duration",
@@ -121,20 +189,23 @@
       "title": "Admins",
       "selectAcademicYear": "Select Academic Year",
       "infoText": "Note: It is recommended to have at least two active admins.",
-      "cancelButtonText": "Cancel",
       "modal": {
         "nameLabel": "Name",
         "namePlaceholder": "Enter Name",
         "emailLabel": "Email",
         "emailPlaceholder": "Enter Email ID",
+        "contactLabel": "Contact No.",
+        "contactPlaceholder": "Enter Contact No.",
         "cancelInvitationWarning": "Cancel invite deletes the invitation permanently.",
         "cancelInvitationCheckboxText": "I accept to delete this invitation permanently.",
-        "nameRequired": "Please enter the name",
         "emailValidRequired": "Please enter the valid email",
+        "contactRequired": "Please enter the contact number",
         "emailRequired": "Please enter the Email",
-        "nameErrorMin": "Name should be grater than 2 characters",
-        "nameErrorMax": "Name should be less than 50 characters",
-        "nameErrorAlphanumeric": "Name should not contain any alphanumeric characters"
+        "nameRequired": "Please enter the name",
+        "nameErrorMin": "Name should be greater than 2 characters",
+        "nameErrorMax": "Name should be less than 20 characters",
+        "nameErrorAlphanumeric": "Name should contain only alphabets, spaces or round brackets",
+        "contactError": "The contact number must be exactly 10 digits"
       },
       "modalTitle": {
         "add": "Add Admin",
@@ -143,14 +214,6 @@
         "deactivate": "Deactivate Admin",
         "resendInvitation": "Resend Invite",
         "cancelInvitation": "Cancel Admin Invite"
-      },
-      "buttons": {
-        "add": "Add",
-        "edit": "Update",
-        "activate": "Activate",
-        "deactivate": "Deactivate",
-        "resendInvitation": "Resend",
-        "cancelInvitation": "Cancel Invitation"
       },
       "table": {
         "name": "Name",
@@ -182,8 +245,75 @@
       "commencementYear": "Commencement Year",
       "closureYear": "Closure Year",
       "departmentActiveWarning": "Department is currently Active"
+    },
+    "educationalUnit": {
+      "title": "Educational Units",
+      "createButtonTitle": "Create Educational Unit",
+      "table": {
+        "columnNameTitle": "Educational Unit",
+        "columnCodeTitle": "Educational Unit Code",
+        "columnActionTitle": "Action"
+      },
+      "modal": {
+        "nameRequired": "Educational unit name is required",
+        "codeRequired": "Educational unit code is required",
+        "codeInvalid": "Please enter a 2-character code starting with a letter, followed by a number or letter",
+        "nameLabel": "Educational Unit Name",
+        "codeLabel": "Educational Unit Code",
+        "createButton": "Create",
+        "cancelButton": "Cancel"
+      },
+      "modalTitle": {
+        "create": "Create Educational Unit",
+        "edit": "Edit Educational Unit",
+        "delete": "Delete Educational Unit"
+      }
+    },
+    "bankaccounts": {
+      "title": "Bank Details",
+      "bankName": "Bank Name",
+      "branch": "Branch",
+      "ifsc": "IFSC",
+      "accountNumber": "Account Number",
+      "action": "Action",
+      "cancel": "Cancel",
+      "educationalUnit": "Educational Unit",
+      "addBankName": "Add Bank Name",
+      "addBankAccount": {
+        "addTitle": "Add Bank Account",
+        "editTitle": "Edit Bank Account",
+        "deleteTitle": "Delete Bank Account",
+        "addButton": "Add",
+        "editButton": "Save",
+        "deleteButton": "Delete",
+        "addBankButton": "Add Bank Account",
+        "addManually": "Add Manually",
+        "select": "Select From List",
+        "deleteMsg": "Are you sure you want to delete following Bank Account?",
+        "deleteCheckBoxMsg": "I confirm deleting the above bank account."
+      },
+      "validation": {
+        "educationalUnitRequired": "Please Select the Educational Unit",
+        "bankNameRequired": "Please Input the Bank Name",
+        "bankNameTooShort": "Bank Name is too short (minimum is 2 characters)",
+        "bankNameTooLong": "Bank Name is too long(maximum 50 characters",
+        "bankNameAlphabetic": "Bank Name should contain only alphabets",
+        "branchRequired": "Please Input the Branch",
+        "branchTooShort": "Branch is too short (minimum is 2 characters)",
+        "branchTooLong": "Branch is too Long(maximum 50 characters)",
+        "branchAlphabetic": "Branch should contain only alphabets",
+        "ifscRequired": "Please Input the IFSC",
+        "ifscTooShort": "IFSC should contain exactly 11 characters",
+        "ifscAlphanumeric": "IFSC should contain characters and numbers",
+        "accountNumberRequired": "Please Input the Account Number",
+        "accountNumberTooShort": "Account number is too short (minimum is 11 characters)",
+        "accountNumberTooLong": "Account number is too long (should be between 11 to 16 characters",
+        "accountNumberNumericOnly": "Account number should contain only numeric values",
+        "Please tick the checkbox": "Please tick the checkbox"
+      }
     }
   },
+
   "modal": {
     "add": "Add",
     "edit": "Edit",
@@ -192,6 +322,28 @@
     "deactivate": "Deactivate",
     "resendInvitation": "Resend Invitation",
     "cancelInvitation": "Cancel Invitation",
-    "cancelButtonText": "Cancel"
+    "cancelButtonText": "Cancel",
+    "create": "Create",
+    "buttons": {
+      "add": "Add",
+      "edit": "Update",
+      "delete": "Delete",
+      "activate": "Activate",
+      "deactivate": "Deactivate",
+      "resendInvitation": "Resend",
+      "cancelInvitation": "Cancel Invitation"
+    }
+  },
+  "deleteConfirmationModalMsg": "Are you sure you want to delete ",
+  "yes": "Yes",
+  "no": "No",
+  "documents": {
+    "upload": "Upload",
+    "delete": "Delete",
+    "cancel": "Cancel",
+    "file": "file",
+    "files": "files",
+    "deleteModalTitle": "Document Confirm Delete Modal",
+    "deleteModalContent": "Are you sure you want to permanatly delete this document?"
   }
 }

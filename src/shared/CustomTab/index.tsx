@@ -6,6 +6,7 @@ interface TabItem {
   key: string;
   label: string;
   children: React.ReactNode;
+  disabled?: boolean;
 }
 
 interface TabsComponentProps {
@@ -48,7 +49,15 @@ const Tabs: React.FC<TabsComponentProps> = ({ items, primaryButtonText, handlePr
           tabBarExtraContent={primaryButtonText ? ExtraContent : ""}
         >
           {items.map((item) => (
-            <AntdTabs.TabPane tab={<Link to={item.key}>{item.label}</Link>} key={item.key} />
+            <AntdTabs.TabPane
+              tab={
+                <Link style={{ padding: 20 }} to={item.key}>
+                  {item.label}
+                </Link>
+              }
+              disabled={item?.disabled || false}
+              key={item.key}
+            />
           ))}
         </AntdTabs>
       </AntdFlex>

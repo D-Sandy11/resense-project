@@ -1,0 +1,112 @@
+import React, { useEffect, useState } from "react";
+import { useFormik } from "formik";
+
+import FacultyOfStudyComponent from "@/features/Settings/AcademicMasters/FacultyOfStudy/components";
+
+import {
+  useCreateNewFacultyOfStudyMutation,
+  useFetchFacultyOfStudyListQuery,
+  useFetchSubFacultyListQuery,
+} from "@/features/Settings/AcademicMasters/FacultyOfStudy/api";
+
+import { facultyInitialValues, validationSchema } from "@/features/Settings/AcademicMasters/FacultyOfStudy/utils";
+import {
+  ICreateFacultyResponse,
+  IData,
+  IFacultyData,
+  ISubFacultyAttributes,
+  ISubFacultyOption,
+  IfacultyAndSubFacultyDetails,
+} from "@/features/Settings/AcademicMasters/FacultyOfStudy/faculty";
+
+const FacultyOfStudy: React.FC = () => {
+  // Create new faculty of study modal state and toggle function
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const toggleModal = () => setIsModalOpen(!isModalOpen);
+
+  // Query to fetch faculty of Study list
+  const { data: facultyOfStudyList, isLoading } = useFetchFacultyOfStudyListQuery();
+
+  // Query to fetch sub-faculty list
+  const { data: subFacultyListData } = useFetchSubFacultyListQuery({ value: ["sub_faculties"] });
+
+  // Mutation to create new admin
+  const [createNewFacultyOfStudyMutation] = useCreateNewFacultyOfStudyMutation();
+
+  const subFacultyOptions = subFacultyListData?.data?.sub_faculties;
+  const facultyListData = facultyOfStudyList?.data;
+
+  //To maintain modified faculty list for table
+  const [modifiedFacultyList, setModifiedFacultyList] = useState<IFacultyData[]>([]);
+
+  //formik configs
+  const formik = useFormik({
+    initialValues: facultyInitialValues,
+    validationSchema: validationSchema,
+    onSubmit: (values) => handleFormSubmit(values),
+  });
+
+  //On click of create new faculty of study button
+  const handleFormSubmit = async (values: IfacultyAndSubFacultyDetails) => {
+    const facultyData: IData = {
+      faculty: {
+        name: values.facultyOfStudy,
+        sub_faculties: values.subFacultyOfStudy.map((subFaculty) => ({ name: subFaculty })),
+      },
+    };
+    const response: ICreateFacultyResponse = await createNewFacultyOfStudyMutation(facultyData);
+    const { data } = response;
+    if (data?.success) {
+      toggleModal();
+      formik.resetForm();
+    }
+  };
+
+  //On click of cancel button
+  const handleOnCancel = () => {
+    toggleModal();
+    formik.resetForm();
+  };
+
+  //As per the discussion, Adding label of selected action to show it in the column of the table og the faculty list
+  useEffect(() => {
+    const modifiedFacultyListData = facultyListData?.map((faculty: IFacultyData) => {
+      return {
+        ...faculty,
+        attributes: {
+          ...faculty.attributes,
+          sub_faculties: {
+            data: faculty.attributes.sub_faculties.data.map((subFaculty: ISubFacultyAttributes) => {
+              const key = subFaculty.attributes.subfaculty_key;
+              const matchingOption = subFacultyOptions?.find((option: ISubFacultyOption) => option.value === key);
+
+              return {
+                ...subFaculty,
+                attributes: {
+                  ...subFaculty.attributes,
+                  label: matchingOption ? matchingOption.label : undefined,
+                },
+              };
+            }),
+          },
+        },
+      };
+    });
+
+    setModifiedFacultyList(modifiedFacultyListData || []);
+  }, [subFacultyOptions, facultyListData]);
+
+  return (
+    <FacultyOfStudyComponent
+      isModalOpen={isModalOpen}
+      handleCreateFacultyClick={toggleModal}
+      formik={formik}
+      handleOnCancel={handleOnCancel}
+      facultyOfStudyList={modifiedFacultyList || []}
+      isLoading={isLoading && modifiedFacultyList.length === 0}
+      subFacultyOptions={subFacultyOptions || []}
+    />
+  );
+};
+
+export default FacultyOfStudy;

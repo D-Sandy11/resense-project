@@ -50,6 +50,7 @@ export interface IAuthenticateUserWithInvitationRequest {
     parent_uid: string | null;
     otp: string | null;
     uid: string | null;
+    username: string | null;
   };
 }
 export interface IAuthenticateUserWithInvitationResponse {
@@ -91,8 +92,14 @@ export interface IValidateInvitationRequest {
 export interface IValidateInvitationResponse {
   data: {
     attributes: {
-      email: string;
       uid: string;
+      admin: {
+        data: {
+          attributes: {
+            email: string;
+          };
+        };
+      };
     };
   };
 }

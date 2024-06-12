@@ -1,13 +1,20 @@
 import { configureStore } from "@reduxjs/toolkit";
 import { setupListeners } from "@reduxjs/toolkit/query";
 
-import rootReducer from "./rootReducer";
+import rootReducer from "@/redux/rootReducer";
+
 import loginApi from "@/features/LandingPage/api";
 import adminApi from "@/features/Settings/Admins/api";
+import facultyOfStudyApi from "@/features/Settings/AcademicMasters/FacultyOfStudy/api";
+import programStructureApi from "@/features/Settings/AcademicMasters/ProgramStructures/api";
+import programAdditionalRequirementApi from "@/features/Settings/AcademicMasters/ProgramAdditionalRequirement/api";
+import documentsApi from "@/shared/DigitalOceanDocsUtils/api";
+import educationalUnitApi from "@/features/Settings/EducationalUnit/api";
 import session from "@/utils/helpers/session";
 import { initialState } from "@/features/LandingPage/slice";
 
 import { LOGGED_IN_USER } from "@/utils/constants/appConstants";
+import bankAccountApi from "@/features/Settings/BankAccounts/api";
 
 const preloadedState = {
   login: session.getItem(LOGGED_IN_USER) || initialState,
@@ -16,7 +23,18 @@ const preloadedState = {
 const store = configureStore({
   reducer: rootReducer,
   preloadedState,
-  middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat([loginApi.middleware, adminApi.middleware]),
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware().concat([
+      loginApi.middleware,
+      adminApi.middleware,
+      documentsApi.middleware,
+      bankAccountApi.middleware,
+      facultyOfStudyApi.middleware,
+      programStructureApi.middleware,
+      programAdditionalRequirementApi.middleware,
+      documentsApi.middleware,
+      educationalUnitApi.middleware,
+    ]),
   devTools: true,
 });
 

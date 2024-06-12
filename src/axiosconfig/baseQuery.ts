@@ -1,4 +1,4 @@
-import { AxiosError, AxiosRequestConfig, AxiosResponse } from "axios";
+import { AxiosRequestConfig, AxiosResponse } from "axios";
 import { BaseQueryFn } from "@reduxjs/toolkit/query";
 
 import store from "@/redux/store";
@@ -9,6 +9,7 @@ import "@/axiosconfig/interceptor";
 
 import { ERROR, SUCCESS } from "@/utils/constants/appConstants";
 import { GET } from "@/utils/constants/apiConstants";
+import { IError } from "@/axiosconfig/interceptor";
 
 const axiosBaseQuery =
   (): BaseQueryFn<
@@ -45,15 +46,16 @@ const axiosBaseQuery =
       //Return the response data
       return { data: responseData };
     } catch (axiosError) {
-      const error = axiosError as AxiosError;
+      const error = axiosError as IError;
 
       //Show error notification if flag is true
-      showFailureNotification && store.dispatch(setNotification({ type: ERROR, message: error?.message }));
+      showFailureNotification &&
+        store.dispatch(setNotification({ type: ERROR, message: error?.response?.data?.errors[0]?.detail }));
 
       return {
         error: {
           status: error.response?.status,
-          data: error.response?.data || error.message,
+          data: error?.response?.data?.errors[0]?.detail,
         },
       };
     }

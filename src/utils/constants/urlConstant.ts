@@ -4,5 +4,22 @@ export const GENERATE_TOKEN = "authentication/generate_token";
 export const ACCESS_LIST = "authentication/access_list";
 export const VALIDATE_INVITATION = "users/details";
 
+export const SYSTEM_CONSTANTS = "system_constant?type=f";
+
 //Admin APIs
 export const ADMIN_URL = "admins";
+
+//Academic Masters API
+export const FACULTY_OF_STUDY_URL = "faculties";
+export const PROGRAM_ADDITIONAL_REQUIREMENT_URL = "program_requirements";
+export const PROGRAM_STRUCTURE_URL = "program_structures";
+
+// API's for managing file operations of Digital Ocean
+export const DOCUMENTS_API_ENDPOINTS = {
+  UPLOAD_DOCUMENTS: "documents/upload",
+  LIST_DOCUMENTS: "documents/list_documents",
+  DELETE_DOCUEMT: "/documents",
+};
+
+//Educational Unit APIs
+export const EDUCATIONAL_UNIT_URL = "educational_units";

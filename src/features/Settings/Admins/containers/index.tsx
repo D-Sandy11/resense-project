@@ -49,15 +49,20 @@ const Admins: React.FC = () => {
 
   //On click of add button
   const handleOnSubmit = async (values: IFormValues) => {
-    const { data }: ICreateNewAdminResponse = await createAdminMutation({
+    const response: ICreateNewAdminResponse = await createAdminMutation({
       user: {
         name: values.name,
         email: values.email,
+        contact: values.contact,
       },
     });
 
-    data?.success && toggleAddAdmin();
-    data?.success && formik.resetForm();
+    const { data } = response;
+
+    if (data?.success) {
+      toggleAddAdmin();
+      formik.resetForm();
+    }
   };
 
   return (

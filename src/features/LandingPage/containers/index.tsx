@@ -16,7 +16,7 @@ import { setClientToken, setLoggedInUserDetails, setParentToken } from "@/featur
 
 import { LOGIN_WITH_USER_PLATFORM, ORG_APP_NAME } from "@/utils/constants/apiConstants";
 import { ROUTES } from "@/utils/constants/routeConstants";
-import { ACTION, INVITATION, OTP, PARENT_UUID, USER_UUID } from "@/features/LandingPage/constants";
+import { ACTION, INVITATION, OTP, PARENT_UUID, USER_UUID, USERNAME } from "@/features/LandingPage/constants";
 
 const { ACCESS_LIST, DASHBOARD, INVALID_INVITATION } = ROUTES;
 
@@ -28,6 +28,7 @@ const LandingPageContainer: React.FC = () => {
   const otp = atob(urlParams.get(OTP) || "");
   const parentUuid = urlParams.get(PARENT_UUID);
   const userUuid = urlParams.get(USER_UUID);
+  const username = urlParams.get(USERNAME);
   const action = urlParams.get(ACTION);
 
   const navigate = useNavigate();
@@ -35,7 +36,7 @@ const LandingPageContainer: React.FC = () => {
 
   const [authenticateUser] = useAuthenticateUserMutation();
   const [authenticateUserWithInvitation] = useAuthenticateUserWithInvitationMutation();
-  const { data, isSuccess, isFetching } = useValidateInvitationQuery(
+  const { data, isSuccess, isFetching, error } = useValidateInvitationQuery(
     userUuid
       ? {
           user: { uid: userUuid },
@@ -45,20 +46,26 @@ const LandingPageContainer: React.FC = () => {
 
   // To handle Login with invitation case
   const handleValidateInvitation = () => {
-    // If invitation valid redirect to user platform with userUuid, action and email else redirect to invalid invitation page
+    // If invitation is valid redirect to user platform with userUuid, action and email else redirect to invalid invitation page
     if (isFetching) {
       return <CustomSpinner />;
     } else {
       if (isSuccess) {
         const { attributes } = data.data;
 
-        const encodedEmail = btoa(attributes.email);
+        const encodedEmail = btoa(attributes?.admin?.data?.attributes?.email || "");
 
         window.location.replace(
           `${LOGIN_WITH_USER_PLATFORM}?appName=${ORG_APP_NAME}&action=invitation&userUuid=${userUuid}&email=${encodedEmail}`,
         );
       } else {
-        navigate(INVALID_INVITATION);
+        const { data: errorMsg } = error as { data: string };
+
+        navigate(INVALID_INVITATION, {
+          state: {
+            errorMsg: errorMsg,
+          },
+        });
       }
     }
   };
@@ -70,16 +77,18 @@ const LandingPageContainer: React.FC = () => {
 
   // To get access tokens from ORG-BE
   const getAccessTokens = async () => {
-    // If action === "invitation" is then call an API by sending otp,userUuid and parentuid.
+    // If action === "invitation" is then call an API by sending otp,userUuid,username and parentuid.
     // Else call an API by sending otp and parentuid only
     if (userUuid) {
-      const { data }: IAuthenticateUserWithInvitationResponse = await authenticateUserWithInvitation({
+      const response: IAuthenticateUserWithInvitationResponse = await authenticateUserWithInvitation({
         user: {
           parent_uid: parentUuid,
           otp: otp,
           uid: userUuid,
+          username: username,
         },
       });
+      const { data } = response;
 
       const userData = data?.data;
       const accesslist = userData?.accesses?.all_accounts || [];
@@ -103,12 +112,14 @@ const LandingPageContainer: React.FC = () => {
         }
       }
     } else if (otp && parentUuid) {
-      const { data }: IAuthenticateUserResponse = await authenticateUser({
+      const response: IAuthenticateUserResponse = await authenticateUser({
         user: {
           parent_uid: parentUuid,
           otp: otp,
         },
       });
+
+      const { data } = response;
 
       const userData = data?.data;
 

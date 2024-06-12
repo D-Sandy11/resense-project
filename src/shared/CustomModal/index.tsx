@@ -39,9 +39,11 @@ const CustomModal: React.FC<CustomModalProps> = ({
   return (
     <Modal
       title={
-        <AntdFlex justify="space-between">
-          <Title level={5}>{title}</Title>
-          <AntdFlex justify="end" gap="large">
+        <AntdFlex justify="space-between" align="center">
+          <Title level={5} className="fw-bold">
+            {title}
+          </Title>
+          <AntdFlex justify="end" className="modal-header-action-btn">
             <AntdButton
               disabled={isPrimaryButtonDisabled}
               danger={isDanger}

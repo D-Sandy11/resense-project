@@ -11,7 +11,11 @@ export const passwordRegExp = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[#@$!%*?&])[A
 
 export const otpRegExp = /^\d$/;
 
-export const nameRegx = /^[A-Za-z]+(\s[A-Za-z]+)?$/;
+//Allow only alphabets and white spaces
+export const nameRegx = /^[A-Za-z ]+$/;
+
+//This regex allows user to enter alphababets and round braces.
+export const programAdditonalRequirementRegex = /^[\(\)a-zA-Z\s]+$/;
 
 export const roleRegx = /^super_admin$/;
 
@@ -20,3 +24,14 @@ export const mobileRegExp = /^\d{10}$/;
 export const pinRegExp = /^\d{6}$/;
 
 export const clientIdExp = /^[a-zA-Z0-9]+$/;
+
+// This regex allows user to enter 2 alphanumeric code starting with alphabet
+export const educationalUnitCodeRegex = /^[a-zA-z][a-zA-Z0-9]$/;
+
+// This regex is for name which can contain space
+export const bankNameRegx = /^[A-Za-z\s]+$/;
+
+// Only number validation
+export const numberExp = /^[0-9]+$/;
+
+export const ifscExp = /^(?=.*[a-zA-Z])(?=.*[0-9])[a-zA-Z0-9]{11}$/;

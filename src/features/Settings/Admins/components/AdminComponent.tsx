@@ -1,15 +1,17 @@
 import React from "react";
 import { FormikProps } from "formik";
 
-import { AntdButton, AntdFlex, AntdTooltip, AntdTypography } from "@/core/AntdWrappers";
+import { AntdButton, AntdFlex, AntdTooltip, Typography } from "@/core/AntdWrappers";
 import { InfoCircleOutlined } from "@/core/AntdIconsWrappers";
 import AdminModalBody from "@/features/Settings/Admins/components/AdminModalBody";
 import CustomModal from "@/shared/CustomModal";
 import { CustomTable } from "@/shared/CustomTable";
-import adminColumns from "@/features/Settings/Admins/utils";
 
-import { IFormValues, IAdminItem } from "@/features/Settings/Admins/admins";
+import adminColumns from "@/features/Settings/Admins/utils";
+import { IAdminItem, IFormValues } from "@/features/Settings/Admins/admins";
 import translator from "@/i18n/translator";
+import { themeConfig } from "@/ThemeConfig";
+const { Title } = Typography;
 
 interface IAdminsComponent {
   toggleAddAdmin: () => void;
@@ -31,20 +33,27 @@ const AdminsComponent: React.FC<IAdminsComponent> = ({
   activeAdminCount,
 }) => {
   return (
-    <AntdFlex vertical gap="middle">
-      <AntdFlex justify="space-between">
-        <AntdFlex gap="small">
-          <AntdTypography.Title level={4}>{translator("settings.admins.title")}</AntdTypography.Title>
+    <AntdFlex vertical gap={16} className="flex-1 ovf-y">
+      <AntdFlex justify="space-between" className="rs-sub-page-head">
+        <AntdFlex gap="small" align="center">
+          <Title level={5} className="fw-bold">
+            {translator("settings.admins.title")}
+          </Title>
           <AntdTooltip placement="right" title={translator("settings.admins.infoText")}>
-            <InfoCircleOutlined />
+            <InfoCircleOutlined style={{ color: themeConfig.token.secondaryGrey }} />
           </AntdTooltip>
         </AntdFlex>
         <AntdButton onClick={toggleAddAdmin} type="primary">
           {translator("settings.admins.modalTitle.add")}
         </AntdButton>
       </AntdFlex>
-      <AntdFlex>
-        <CustomTable isLoading={isLoading} dataSource={adminListData || []} columns={adminColumns(activeAdminCount)} />
+      <AntdFlex className="rs-page-section flex-1">
+        <CustomTable
+          className="wp100"
+          isLoading={isLoading}
+          dataSource={adminListData || []}
+          columns={adminColumns(activeAdminCount)}
+        />
       </AntdFlex>
 
       <CustomModal
@@ -52,9 +61,9 @@ const AdminsComponent: React.FC<IAdminsComponent> = ({
         isOpen={isModalOpen}
         closable={false}
         footer={null}
-        width={500}
-        primaryButtonText={translator("settings.admins.buttons.add")}
-        cancelText={translator("settings.admins.cancelButtonText")}
+        className="rs-org-modal rs-org-modal-sm"
+        primaryButtonText={translator("modal.add")}
+        cancelText={translator("modal.cancelButtonText")}
         handlePrimaryButtonClick={formik.handleSubmit}
         isPrimaryButtonDisabled={!(formik.isValid && formik.dirty)}
         handleOnCancel={handleOnCancel}

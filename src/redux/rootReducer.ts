@@ -3,8 +3,15 @@ import { combineReducers } from "@reduxjs/toolkit";
 import { notificationReducer } from "@/shared/Notification/slice";
 import { loginReducer } from "@/features/LandingPage/slice";
 import loginApi from "@/features/LandingPage/api";
+import bankAccountApi from "@/features/Settings/BankAccounts/api";
 import { sidebarReducer } from "@/shared/CustomSidebar/slice";
+
 import adminApi from "@/features/Settings/Admins/api";
+import facultyOfStudyApi from "@/features/Settings/AcademicMasters/FacultyOfStudy/api";
+import programStructureApi from "@/features/Settings/AcademicMasters/ProgramStructures/api";
+import programAdditionalRequirementApi from "@/features/Settings/AcademicMasters/ProgramAdditionalRequirement/api";
+import documentsApi from "@/shared/DigitalOceanDocsUtils/api";
+import educationalUnitApi from "@/features/Settings/EducationalUnit/api";
 
 const rootReducer = combineReducers({
   login: loginReducer,
@@ -12,6 +19,12 @@ const rootReducer = combineReducers({
   notification: notificationReducer,
   [loginApi.reducerPath]: loginApi.reducer,
   [adminApi.reducerPath]: adminApi.reducer,
+  [bankAccountApi.reducerPath]: bankAccountApi.reducer,
+  [facultyOfStudyApi.reducerPath]: facultyOfStudyApi.reducer,
+  [programStructureApi.reducerPath]: programStructureApi.reducer,
+  [programAdditionalRequirementApi.reducerPath]: programAdditionalRequirementApi.reducer,
+  [documentsApi.reducerPath]: documentsApi.reducer,
+  [educationalUnitApi.reducerPath]: educationalUnitApi.reducer,
 });
 
 export default rootReducer;

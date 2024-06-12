@@ -3,7 +3,9 @@ export const themeConfig = {
   // https://ant.design/theme-editor#Color
   token: {
     fontFamily: "'Noto Sans', sans-serif",
-    colorText: "#20293A",
+    colorText: "var(--ebony-clay)",
+    secondaryGrey: "var(--gull-gray)",
+    grey86: "var(--grey86)",
   },
   components: {
     // add component level Tokens here alognwith your component name first
@@ -12,34 +14,58 @@ export const themeConfig = {
       titleMarginTop: 0,
     },
     Button: {
-      colorPrimary: "#205CD1",
-      primaryColor: "#ffffff",
+      colorPrimary: "var(--primary)",
+      primaryColor: "var(--light)",
       primaryShadow: "none",
-      colorPrimaryHover: "#3F91F7",
-      colorText: "#20293A",
-      paddingBlock: 4,
+      colorPrimaryHover: "var(--dodger-blue)",
+      colorText: "var(--ebony-clay)",
+      paddingBlock: 5,
       paddingInline: 16,
       borderRadius: 8,
       fontSize: 12,
       fontWeight: 500,
-      defaultBg: "#EEEEEE",
-      defaultBorderColor: "#DBDBDB",
-      colorError: "#F5222D",
-      algorithm: true, // Enable algorithm
+      defaultBg: "var(--grey93)",
+      defaultBorderColor: "var(--grey86)",
+      colorError: "var(--sunset-orange)",
     },
     Table: {
-      headerBg: "#FAFAFA",
-      headerColor: "#7286A2",
+      headerBg: "var(--grey98Shade)",
+      headerColor: "var(--light-slate-gray)",
       fontWeightStrong: 400,
-      algorithm: true, // Enable algorithm
     },
     Layout: {
-      headerBg: "#E9F4FE",
-      siderBg: "#E9F4FE",
+      headerBg: "var(--alice-blue)",
+      siderBg: "var(--alice-blue)",
     },
     Divider: {
-      colorSplit: "#DBDBDB",
+      colorSplit: "var(--grey86)",
       marginLG: 20,
+    },
+    Modal: {
+      headerBg: "var(--alice-blue)",
+      borderRadiusLG: 6,
+      marginXS: 0,
+      padding: 0,
+    },
+    Form: {
+      labelColor: "var(--slate-gray)",
+      labelFontSize: 12,
+    },
+    Input: {
+      colorTextPlaceholder: "var(--grey70)",
+      colorText: "rgba(15, 23, 42, 0.851)",
+      colorBorder: "var(--grey85)",
+      inputFontSize: 13,
+      paddingInline: 12,
+      paddingBlock: 6,
+      lineHeight: 1,
+    },
+    Select: {
+      colorBorder: "var(--grey85)",
+      colorTextPlaceholder: "var(--grey70)",
+      colorText: "rgba(15, 23, 42, 0.851)",
+      inputFontSize: 13,
+      lineHeight: 1,
     },
   },
 };

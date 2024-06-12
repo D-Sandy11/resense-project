@@ -19,6 +19,11 @@ export const SETTINGS_ROUTES = {
   //admin
   ADMINS: "admins",
 
+  //academic masters
+  ACADEMIC_MASTERS_DETAILS: "academic-masters-details" + "/*",
+  FACULTY_OF_STUDY: "faculty-of-studies",
+  PROGRAM_STRUCTURE: "program-structure",
+  PROGRAM_ADDITIONAL_REQUIREMENT: "program-additional-requirements",
   //term duration
   TERM_DURATION: "term-duration",
 
@@ -26,4 +31,9 @@ export const SETTINGS_ROUTES = {
   DEPARTMENTS: "departments/*",
   ACTIVE_DEPARTMENTS: "active-Departments",
   CLOSED_DEPARTMENTS: "closed-Departments",
+  //Bank Accounts
+  BANK_ACCOUNTS: "bank-accounts",
+
+  //educational unit
+  EDUCATIONAL_UNIT: "educational-units",
 };

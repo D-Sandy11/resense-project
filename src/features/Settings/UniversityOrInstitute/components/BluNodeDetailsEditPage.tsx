@@ -49,14 +49,14 @@ const BasicDetailsEditModal: React.FC<IbluNodeDetailsEditModal> = ({
 
       {(modalIdentifier === bluNodeDetailsModifier.EduLevelOffer1 ||
         modalIdentifier === bluNodeDetailsModifier.EduLevelOffer2) && (
-        <AntdFlex gap="large" justify="space-evenly">
-          <AntdFlex vertical>
+        <AntdFlex gap="large" justify="space-between">
+          <AntdFlex vertical className="flex-1">
             <Text type="secondary">{contentTitle}</Text>
             <div>
               <Text>{values.eduLevelOffer1}</Text>
             </div>
           </AntdFlex>
-          <AntdFlex vertical>
+          <AntdFlex vertical className="flex-1">
             <Text type="secondary">{translator("settings.uniInstDetails.activeFrom")}</Text>
             <AntdForm.Item
               validateStatus={touched.eduLevelOffer1 && errors.eduLevelOffer1 ? "error" : ""}

@@ -39,10 +39,10 @@ const BasicDetailsComponent: React.FC<IbasicDetailsComponentProps> = ({
       <AntdFlex vertical justify="flex-start" className="py-1.5">
         <AntdFlex vertical gap={12} className="px-2">
           <AntdFlex>
-            <Text className="fs-5 fw-medium">{translator("settings.uniInstDetails.name")}</Text>
+            <Text className="fw-medium">{translator("settings.uniInstDetails.name")}</Text>
           </AntdFlex>
 
-          <AntdFlex vertical gap={20}>
+          <AntdFlex vertical>
             <AntdFlex vertical gap="small">
               <Text className="fs-3 form-label-text">
                 {translator("settings.uniInstDetails.uniInstName")}
@@ -65,7 +65,7 @@ const BasicDetailsComponent: React.FC<IbasicDetailsComponentProps> = ({
 
         <AntdFlex vertical gap={12} className="px-2">
           <AntdFlex>
-            <Text className="fs-5 fw-medium">{translator("settings.uniInstDetails.address")}</Text>
+            <Text className="fw-medium">{translator("settings.uniInstDetails.address")}</Text>
           </AntdFlex>
 
           <AntdRow gutter={[20, 20]}>
@@ -124,7 +124,7 @@ const BasicDetailsComponent: React.FC<IbasicDetailsComponentProps> = ({
 
         <AntdFlex vertical gap={12} className="px-2">
           <AntdFlex>
-            <Text className="fs-5 fw-medium">{translator("settings.uniInstDetails.contact")}</Text>
+            <Text className="fw-medium">{translator("settings.uniInstDetails.contact")}</Text>
           </AntdFlex>
 
           <AntdRow gutter={[20, 20]}>
@@ -147,7 +147,7 @@ const BasicDetailsComponent: React.FC<IbasicDetailsComponentProps> = ({
 
         <AntdFlex vertical gap={12} className="px-2">
           <AntdFlex>
-            <Text className="fs-5 fw-medium">{translator("settings.uniInstDetails.establishment")}</Text>
+            <Text className="fw-medium">{translator("settings.uniInstDetails.establishment")}</Text>
           </AntdFlex>
           <AntdFlex vertical gap={4}>
             <Text className="fs-3 form-label-text">{translator("settings.uniInstDetails.establishmentAndComm")}</Text>
@@ -159,7 +159,7 @@ const BasicDetailsComponent: React.FC<IbasicDetailsComponentProps> = ({
 
         <AntdFlex vertical gap={12} className="px-2">
           <AntdFlex>
-            <Text className="fs-5 fw-medium">{translator("settings.uniInstDetails.orgLogo")}</Text>
+            <Text className="fw-medium">{translator("settings.uniInstDetails.orgLogo")}</Text>
           </AntdFlex>
           <AntdFlex>
             <AntdImage width={100} src={orgIcon} />

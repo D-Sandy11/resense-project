@@ -8,22 +8,36 @@ import Admins from "@/features/Settings/Admins/containers";
 import AcademicYear from "@/features/Settings/AcademicYear/containers";
 import TermDuration from "@/features/Settings/TermDuration/containers";
 import Departments from "@/features/Settings/Departments/containers";
+import BankAccounts from "./BankAccounts/containers";
+import AcademicMasters from "./AcademicMasters";
+import EducationalUnit from "@/features/Settings/EducationalUnit/containers";
 
 import { settingsMenuOptions } from "@/features/Settings/utils";
 import translator from "@/i18n/translator";
 import { ROUTES, SETTINGS_ROUTES } from "@/utils/constants/routeConstants";
 import { LEFT_ARROW } from "@/assets/all-svg";
 
-const { UNI_INSTITUTE_DETAILS, ACADEMIC_YEARS_DETAILS, ADMINS, TERM_DURATION, DEPARTMENTS } = SETTINGS_ROUTES;
+import { themeConfig } from "@/ThemeConfig";
+
+const {
+  UNI_INSTITUTE_DETAILS,
+  ACADEMIC_YEARS_DETAILS,
+  ADMINS,
+  TERM_DURATION,
+  ACADEMIC_MASTERS_DETAILS,
+  EDUCATIONAL_UNIT,
+  BANK_ACCOUNTS,
+  DEPARTMENTS,
+} = SETTINGS_ROUTES;
 
 const { Search } = AntdInput;
 
 const Settings = () => {
-  const [menuOptions, setMenuOptions] = useState(settingsMenuOptions);
+  const [menuOptions, setMenuOptions] = useState(settingsMenuOptions());
 
   //handle filter menu options
   const handleOnSearch = (value: string) => {
-    const filteredOptions = settingsMenuOptions.filter((option) =>
+    const filteredOptions = settingsMenuOptions().filter((option: { title: string }) =>
       option.title.toLowerCase().includes(value.toLowerCase()),
     );
 
@@ -33,18 +47,26 @@ const Settings = () => {
   return (
     <AntdFlex className="flex-1 ovf-y pt-1 px-0.5" gap={12}>
       <AntdFlex className="sub-sidebar flex-1 ovf-y">
-        <AntdFlex vertical gap={20}>
-          <Link to={ROUTES.DASHBOARD} className="back-btn-link">
-            <AntdFlex gap="small">
-              {HTMLReactParser(LEFT_ARROW)}
-              {translator("settings.backToApplication")}
-            </AntdFlex>
-          </Link>
+        <AntdFlex vertical gap={16}>
+          <AntdFlex className="rs-sub-page-head">
+            <Link to={ROUTES.DASHBOARD} className="back-btn-link">
+              <AntdFlex gap="small">
+                {HTMLReactParser(LEFT_ARROW)}
+                {translator("settings.backToApplication")}
+              </AntdFlex>
+            </Link>
+          </AntdFlex>
           <AntdFlex className="sub-sidebar-menu-wrap flex-column flex-1 ovf-y px-0.5 py-1 bg-light" gap={12}>
-            <AntdTypography.Title level={5} disabled>
+            <AntdTypography.Title level={5} className="fw-bold" style={{ color: themeConfig.token.secondaryGrey }}>
               {translator("settings.settingsSidebarTitle")}
             </AntdTypography.Title>
-            <Search placeholder={translator("settings.searchInputText")} onSearch={handleOnSearch} />
+            <Search
+              className="rs-search-box"
+              placeholder={translator("settings.searchInputText")}
+              onSearch={handleOnSearch}
+              onBlur={(event) => handleOnSearch(event.target.value)}
+              onChange={(event) => handleOnSearch(event.target.value)}
+            />
             <AntdList
               bordered={false}
               dataSource={menuOptions}
@@ -65,8 +87,11 @@ const Settings = () => {
           <Route path={UNI_INSTITUTE_DETAILS} element={<UniOrInstiDetails />} />
           <Route path={ACADEMIC_YEARS_DETAILS} element={<AcademicYear />} />
           <Route path={ADMINS} element={<Admins />} />
+          <Route path={ACADEMIC_MASTERS_DETAILS} element={<AcademicMasters />} />
           <Route path={TERM_DURATION} element={<TermDuration />} />
           <Route path={DEPARTMENTS} element={<Departments />} />
+          <Route path={EDUCATIONAL_UNIT} element={<EducationalUnit />} />
+          <Route path={BANK_ACCOUNTS} element={<BankAccounts />} />
           <Route path="*" element={<Navigate to={UNI_INSTITUTE_DETAILS} replace />} />
         </Routes>
         <Outlet />

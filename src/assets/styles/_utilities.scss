@@ -1,23 +1,23 @@
 // Colors
 
 .text-light {
-  color: $light !important;
+  color: var(--light) !important;
 }
 
 .bg-light {
-  background: $light !important;
+  background: var(--light) !important;
 }
 
 .form-label-text {
-  color: $slate-gray !important;
+  color: var(--slate-gray) !important;
 }
 
 .form-text {
-  color: rgba($black-russian, 0.85) !important;
+  color: rgba(var(--black-russian), 0.85) !important;
 }
 
 .error-message {
-  color: $sunset-orange !important;
+  color: var(--sunset-orange) !important;
 }
 //Flex Directions
 

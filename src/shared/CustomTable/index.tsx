@@ -1,15 +1,19 @@
 import React from "react";
-import { Table } from "antd";
 import { ColumnsType, TablePaginationConfig } from "antd/es/table";
 
+import { AntdTable } from "@/core/AntdWrappers";
 import CustomSpinner from "@/shared/CustomSpinner";
 
 import { IsubFacultyData, IAcademicDetails } from "@/features/Settings/settings";
-import { IAdminItem } from "@/features/Settings/Admins/admins";
+import { IAdminColumn, IAdminItem } from "@/features/Settings/Admins/admins";
 import { ItermDuration } from "@/features/Settings/TermDuration/termDuration";
-import { IAllAccounts } from "@/features/LandingPage/LandingPage";
-import { IUser } from "@/features/LandingPage/LandingPage";
 import { IDepartmentColumn, INonAcaDemicDepartmentColumn } from "@/features/Settings/Departments/department";
+import { IAllAccounts, IUser } from "@/features/LandingPage/LandingPage";
+import { IBankAccount } from "@/features/Settings/BankAccounts/AddBankAccount";
+import { IFacultyData } from "@/features/Settings/AcademicMasters/FacultyOfStudy/faculty";
+import { IProgramRequirement } from "@/features/Settings/AcademicMasters/ProgramAdditionalRequirement/requirement";
+import { IEducationalUnitResponse } from "@/features/Settings/EducationalUnit/educational";
+import { IProgramStructureItem } from "@/features/Settings/AcademicMasters/ProgramStructures/programStructure";
 
 type ICommonType =
   | IsubFacultyData
@@ -23,7 +27,16 @@ type ICommonType =
   | INonAcaDemicDepartmentColumn
   | IUser
   | IDepartmentColumn
-  | INonAcaDemicDepartmentColumn;
+  | INonAcaDemicDepartmentColumn
+  | IAdminColumn
+  | IUser
+  | IBankAccount
+  | IAdminItem
+  | IAllAccounts
+  | IFacultyData
+  | IProgramRequirement
+  | IProgramStructureItem
+  | IEducationalUnitResponse;
 
 interface ISortTableProps<T> {
   isLoading?: boolean;
@@ -46,7 +59,7 @@ export const CustomTable: React.FC<ISortTableProps<ICommonType>> = ({
   ...otherProps
 }) => {
   return (
-    <Table
+    <AntdTable
       loading={{ indicator: <CustomSpinner />, spinning: isLoading }}
       className={className}
       pagination={isPagination}
