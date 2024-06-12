@@ -1047,7 +1047,7 @@
     "beforeUploadMsg": "is too large. Maximum file size is",
     "maximunupload": "Maximum upload file size: 5 MB",
     "modal": {
-      "add": "Add",
+      "add": "Add ",
       "editModalPrefix": "Edit ",
       "editModalSuffix": " ERP Coordinator",
       "deleteModalPrefix": "Delete Record - ",
