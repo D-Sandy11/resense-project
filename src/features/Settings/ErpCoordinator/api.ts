@@ -17,7 +17,6 @@ const erpCoordinatorsApi = createApi({
         url: ERP_COORDINATORS,
         method: GET,
         data,
-        showSuccesNotification: true,
         showFailureNotification: true,
       }),
       providesTags: ["ErpCoordinatorsList"],
@@ -26,16 +25,14 @@ const erpCoordinatorsApi = createApi({
       query: (data) => ({
         url: `${ERP_COORDINATORS}/${data.uid}`,
         method: GET,
-        showSuccesNotification: true,
         showFailureNotification: true,
       }),
     }),
-    getErpCoordinatorsUsersList: builder.query<IErpCoordinatorsUsersListResponse, IErpCoordinatorsUsersListRequest>({
+    getErpCoordinatorsUsersList: builder.query<IErpCoordinatorsUsersListResponse, void>({
       query: (data) => ({
         url: ERP_COORDINATOR_USERS_LIST,
         method: GET,
         data,
-        showSuccesNotification: true,
         showFailureNotification: true,
       }),
     }),

@@ -14,45 +14,19 @@ import translator from "@/i18n/translator";
 import { themeConfig } from "@/ThemeConfig";
 import { ACADEMIC_ROUTES } from "@/utils/constants/routeConstants";
 import { DELETE, EDIT } from "@/features/Settings/constants";
-import { ACADEMIC, OFFICE, OVERALL } from "./constants";
+import { ACADEMIC, ACADEMIC_COORDINATOR, OFFICE, OFFICE_COORDINATOR, OVERALL, OVERALL_COORDINATOR } from "./constants";
 import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
 
-export interface IErpCoordinatorColumn {
-  attributes: {
-    uid: string;
-    name: string;
-    employeeCode: string;
-    academicCoordinatorType?: string;
-    from: string;
-    to: string;
-    status: string;
-    documents: void; // TODO: file type
-  };
-}
-
-export const erpCoordinatorData = [
-  {
-    key: "asdajjk",
-    name: "Suraj Ronge",
-    name_blunode: "SB Ronge",
-    email: "sampleemail@gmail.com",
-    contact_no: "96543215",
-    status: "active",
-  },
-  {
-    key: "asdajjkgfhg",
-    name: "mahima Tripathi",
-    name_blunode: "MT Tripathi",
-    email: "sampleemail@gmail.com",
-    contact_no: "96543215",
-    status: "inactive",
-  },
-];
-
-const erpCoordinatorTypes = [
+export const erpCoordinatorTypes = [
   { label: OVERALL, value: "erpCoordinator.overall" },
   { label: ACADEMIC, value: "erpCoordinator.academic" },
   { label: OFFICE, value: "erpCoordinator.office" },
+];
+
+export const erpCoordinatorTypesForGetListApi = [
+  { label: OVERALL, value: OVERALL_COORDINATOR },
+  { label: ACADEMIC, value: ACADEMIC_COORDINATOR },
+  { label: OFFICE, value: OFFICE_COORDINATOR },
 ];
 
 const getActionListArray = (erpCoordinatorType: string): IAction[] => [
@@ -74,13 +48,13 @@ const getActionListArray = (erpCoordinatorType: string): IAction[] => [
   },
 ];
 
+// Erp coordinators listing table columns
 export const overallAndOfficeErpCoordinatorColumns = (
   handleDocumentsClick: (documentsListParentUid: string) => void,
   handleDownloadFile: (filePath: string) => void,
   handleUploadFile: (info: UploadChangeParam<UploadFile<File>>, erpCoordinatorUid: string) => void,
   handleDeleteFile: (filePath: string, documentUid: string) => void,
   filesListArray: IFileElement[],
-  onFileChange: (info: UploadChangeParam<UploadFile<File>>) => void,
 ): ColumnType<IErpCoordinatorData>[] => [
   {
     title: translator("erpCoordinator.name"),
@@ -104,17 +78,6 @@ export const overallAndOfficeErpCoordinatorColumns = (
     render: (to_date) => (to_date ? to_date : "Present"),
   },
   {
-    title: translator("erpCoordinator.status"),
-    dataIndex: ["attributes", "status"],
-    key: "status",
-    filters: [
-      { text: "Active", value: "active" },
-      { text: "Inactive", value: "inactive" },
-    ],
-    onFilter: (value, record) => record.attributes.status === value,
-    render: (item: string) => <StatusTagComponent item={item} />,
-  },
-  {
     title: translator("erpCoordinator.documents"),
     key: "documents",
     render: (item) => (
@@ -126,9 +89,19 @@ export const overallAndOfficeErpCoordinatorColumns = (
         filesListArray={filesListArray}
         documentsListParentUid={item?.attributes?.uid}
         noOfDoc={item?.attributes?.number_of_documents}
-        onFileChange={onFileChange}
       />
     ),
+  },
+  {
+    title: translator("erpCoordinator.status"),
+    dataIndex: ["attributes", "status"],
+    key: "status",
+    filters: [
+      { text: "Active", value: "active" },
+      { text: "Inactive", value: "inactive" },
+    ],
+    onFilter: (value, record) => record.attributes.status === value,
+    render: (item: string) => <StatusTagComponent item={item} />,
   },
   {
     title: translator("erpCoordinator.action"),
@@ -148,7 +121,6 @@ export const academicErpCoordinatorColumns = (
   handleUploadFile: (info: UploadChangeParam<UploadFile<File>>, erpCoordinatorUid: string) => void,
   handleDeleteFile: (filePath: string, documentUid: string) => void,
   filesListArray: IFileElement[],
-  onFileChange: (info: UploadChangeParam<UploadFile<File>>) => void,
 ): ColumnType<IErpCoordinatorData>[] => [
   ...overallAndOfficeErpCoordinatorColumns(
     handleDocumentsClick,
@@ -156,7 +128,6 @@ export const academicErpCoordinatorColumns = (
     handleUploadFile,
     handleDeleteFile,
     filesListArray,
-    onFileChange,
   ).slice(0, 2), // Spreaded first three columns
 
   {
@@ -168,7 +139,7 @@ export const academicErpCoordinatorColumns = (
         </Link>
       </AntdFlex>
     ),
-    dataIndex: ["attributes", "academicCoordinatorType"],
+    dataIndex: ["attributes", "academic_coordinator_type"],
     key: "academicCoordinatorType",
   },
 
@@ -178,6 +149,5 @@ export const academicErpCoordinatorColumns = (
     handleUploadFile,
     handleDeleteFile,
     filesListArray,
-    onFileChange,
   ).slice(2), // Spreaded the rest of the columns
 ];

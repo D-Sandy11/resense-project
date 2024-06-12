@@ -8,3 +8,5 @@ export const ACADEMIC_COORDINATOR = "academic_coordinator";
 export const OFFICE_COORDINATOR = "office_coordinator";
 
 export const ERP_COORDINATOR_RESOURCEABLE_TYPE = "erp_coordinator";
+
+export const COORDINATOR_TYPE_ROUTE = "coordinator-type";

@@ -720,7 +720,7 @@
     "academic": "Academic",
     "office": "Office",
     "modal": {
-      "add": "Add",
+      "add": "Add ",
       "editModalPrefix": "Edit ",
       "editModalSuffix": " ERP Coordinator",
       "deleteModalPrefix": "Delete Record - ",
@@ -729,6 +729,12 @@
     "placeholder": {
       "name": "Select a name",
       "coordinatorType": "Select a coordinator type"
+    },
+    "errors": {
+      "nameRequired": "Name is required",
+      "fromDateRequired": "From date is required",
+      "fromDateGreaterThanToday": "From date should be greater than Today's date",
+      "toDateGreaterThanFromDate": "To date should be greater than From date"
     },
     "name": "Name",
     "employeeNumber": "Employee Number",
