@@ -5,6 +5,7 @@ export const ROUTES = {
   INVALID_INVITATION: "/invalid-invitation",
   DASHBOARD: "/dashboard",
   SETTINGS: "/settings",
+  EMPLOYEES: "/employees",
 };
 
 export const SETTINGS_ROUTES = {
@@ -32,4 +33,10 @@ export const SETTINGS_ROUTES = {
 
   //educational unit
   EDUCATIONAL_UNIT: "educational-units",
+};
+
+export const EMPLOYEE_ROUTES = {
+  GENDER: "employee-settings/masters/gender",
+  DESIGNATION: "employee-settings/masters/designation",
+  APPOINTMENT_TYPE: "employee-settings/masters/appointment",
 };

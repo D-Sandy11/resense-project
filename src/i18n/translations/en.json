@@ -23,6 +23,10 @@
     "errorFallbackMessage": "Something went wrong",
     "notFound": "Sorry, the page you visited does not exist."
   },
+  "employeeMenu": {
+    "formFields": "Form Fields",
+    "masters": "Masters"
+  },
   "settings": {
     "backToApplication": "Back To Application",
     "settingsSidebarTitle": "Settings",
@@ -328,5 +332,47 @@
     "files": "files",
     "deleteModalTitle": "Document Confirm Delete Modal",
     "deleteModalContent": "Are you sure you want to permanatly delete this document?"
+  },
+  "employeeMasters": {
+    "title": "Employee Masters",
+    "createButton": "Create",
+    "cancelButton": "Cancel",
+    "action": "Action",
+    "genderRequired": "Please Provide the Gender",
+    "designationRequired": "Please Provide the Designation",
+    "appointmentRequired": "Please Provide the Appointment Types",
+    "menuOptions": {
+      "gender": "Gender",
+      "designation": "Designation",
+      "appotintmentType": "Appointment Type"
+    },
+    "gender": {
+      "title": "Genders",
+      "addGenderButton": "New Genders",
+      "createTitle": "Create Genders",
+      "tooltip": "Common for employee and students",
+      "addPlacholder": "Enter Gender",
+      "editModalTitle": "Edit Gender",
+      "deleteModalTitle": "Delete Gender"
+    },
+    "designation": {
+      "title": "Designations",
+      "addDesignationButton": "New Designation",
+      "createTitle": "Create Designations",
+      "reOrder": "Reorder",
+      "doneButton": "Done",
+      "cancel": "Cancel",
+      "addPlacholder": "Enter Designation",
+      "editModalTitle": "Edit Designation",
+      "deleteModalTitle": "Delete Designation"
+    },
+    "appointments": {
+      "title": "Appointment Types",
+      "addAppointmentsButton": "New Appointment Types",
+      "createTitle": "Create Appointment",
+      "addPlaceholder": "Enter Appointment Type",
+      "editModalTitle": "Edit Appointment Type",
+      "deleteModalTitle": "Delete Appointment Type"
+    }
   }
 }

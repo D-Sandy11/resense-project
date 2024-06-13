@@ -23,3 +23,9 @@ export const DOCUMENTS_API_ENDPOINTS = {
 
 //Educational Unit APIs
 export const EDUCATIONAL_UNIT_URL = "educational_units";
+
+//Employee Masters APIs
+export const GENDER_URL = "genders";
+export const APPOINTMENT_TYPES_URL = "appointment_types";
+export const DESIGNATION_URL = "designations";
+export const DESIGNATION_REORDER_URL = "designations/reorder";
