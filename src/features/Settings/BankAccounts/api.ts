@@ -60,7 +60,7 @@ const bankAccountApi = createApi({
         method: DELETE,
         showSuccesNotification: true,
       }),
-      invalidatesTags: ["bank_accounts"],
+      // invalidatesTags: ["bank_accounts"],
     }),
     selectList: builder.query<ISelectListResponse, object>({
       query: (data) => ({

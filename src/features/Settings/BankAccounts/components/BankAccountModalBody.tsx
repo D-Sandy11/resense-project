@@ -78,6 +78,7 @@ const BankAccountModalBody: React.FC<IBankAccountModalBodyProps> = ({
                   >
                     <AntdInput
                       name="name"
+                      placeholder={translator("settings.bankaccounts.bankAccountPlaceholder")}
                       onChange={formik.handleChange}
                       onBlur={formik.handleBlur}
                       value={formik.values.name}
@@ -92,10 +93,15 @@ const BankAccountModalBody: React.FC<IBankAccountModalBodyProps> = ({
                     help={formik.touched.name && formik.errors.name ? translator(formik.errors.name) : ""}
                   >
                     <AntdSelect
+                      placeholder={translator("settings.bankaccounts.selectbankAccountPlaceholder")}
                       onChange={(value) => formik.setFieldValue("name", value)}
                       onBlur={() => formik.setFieldTouched("name", true)}
-                      value={formik.values.name}
-                      options={selectlist}
+                      value={formik.values.name || undefined}
+                      options={selectlist.map((option) => ({
+                        value: option.value,
+                        label: option.label,
+                      }))}
+                      allowClear
                     ></AntdSelect>
                   </AntdForm.Item>
                 )}
@@ -111,6 +117,7 @@ const BankAccountModalBody: React.FC<IBankAccountModalBodyProps> = ({
               >
                 <AntdInput
                   name="branch"
+                  placeholder={translator("settings.bankaccounts.branchPlaceholder")}
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
                   value={formik.values.branch}
@@ -129,6 +136,7 @@ const BankAccountModalBody: React.FC<IBankAccountModalBodyProps> = ({
               >
                 <AntdInput
                   name="ifsc"
+                  placeholder={translator("settings.bankaccounts.ifscPlaceholder")}
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
                   value={formik.values.ifsc}
@@ -150,6 +158,7 @@ const BankAccountModalBody: React.FC<IBankAccountModalBodyProps> = ({
                 <AntdInput
                   name="account_number"
                   type="number"
+                  placeholder={translator("settings.bankaccounts.accountNumberlaceholder")}
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
                   value={formik.values.account_number}
@@ -165,7 +174,7 @@ const BankAccountModalBody: React.FC<IBankAccountModalBodyProps> = ({
             <AntdTypography.Title level={5} className="pb-1.5">
               {translator("settings.bankaccounts.addBankAccount.deleteMsg")}
             </AntdTypography.Title>
-
+          {/* TODO */}
             {/* <AntdTypography.Text strong>{translator("settings.bankaccounts.educationalUnit")}:</AntdTypography.Text>
             <AntdTypography.Text>{bankAccountValues.edu_unit_uid}</AntdTypography.Text>
             <br /> */}

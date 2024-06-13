@@ -29,7 +29,7 @@ const BankAccounts: React.FC = () => {
 
   const [addBankAccount] = useAddBankAccountMutation();
 
-  const { data: bankAccountDataList } = useFetchBankAccountDetailsQuery();
+  const { data: bankAccountDataList } = useFetchBankAccountDetailsQuery(undefined, { refetchOnFocus: true });
   const { data: selectListData } = useSelectListQuery(isModalOpen && bankNameInput == SELECT ? {} : skipToken);
   const { data: educationalUnitData } = useSelectEducationaUnitListQuery(isModalOpen ? {} : skipToken);
 
@@ -50,7 +50,7 @@ const BankAccounts: React.FC = () => {
       branch: values.branch,
       ifsc: values.ifsc,
       account_number: values.account_number,
-      edu_unit_uid: values.edu_unit_uid,
+      // edu_unit_uid: values.edu_unit_uid,
     });
 
     if (data?.success) {
