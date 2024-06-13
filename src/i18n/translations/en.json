@@ -1036,6 +1036,7 @@
   },
   "erpCoordinator": {
     "erpCoordinators": "ERP Coordinators",
+    "tooltip": "Only BluNode Coordinators and Admins will be able to raise tickets",
     "coordinator": "Coordinator",
     "coordinators": "Coordinators",
     "overall": "Overall",
