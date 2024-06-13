@@ -39,13 +39,15 @@ const BankAccountsComponent: React.FC<IBankAccountComponent> = ({
         </AntdFlex>
       </AntdFlex>
       <AntdFlex className="rs-page-content flex-1 ovf-y flex-column">
-        <AntdFlex className="flex-column bg-light p-rel flex-1 ovf-y">
-          <CustomTable
-            isPagination={false}
-            dataSource={dataSource}
-            // columns={columns(showEduUnitName)}
-            columns={commonColumns()}
-          />
+        <AntdFlex className="flex-1 ovf-y">
+          <AntdFlex className="flex-column p-rel flex-1 ovf-y">
+            <CustomTable
+              className="table-bordered"
+              dataSource={dataSource}
+              // columns={columns(showEduUnitName)}
+              columns={commonColumns()}
+            />
+          </AntdFlex>
         </AntdFlex>
       </AntdFlex>
 

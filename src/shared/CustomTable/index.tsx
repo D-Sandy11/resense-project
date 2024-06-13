@@ -57,7 +57,7 @@ export const CustomTable = <T extends ICommonType>({
     <AntdTable
       loading={{ indicator: <CustomSpinner />, spinning: isLoading }}
       className={`rs-org-table wp100 ${className}`}
-      scroll={{ y: "max-content", ...scroll }}
+      scroll={scroll}
       pagination={isPagination}
       dataSource={dataSource}
       columns={columns}
