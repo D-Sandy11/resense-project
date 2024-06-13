@@ -28,7 +28,7 @@ const BasicDetailsEditModal: React.FC<IbluNodeDetailsEditModal> = ({
               <AntdCol span={12}>
                 <Text className="fs-3 form-label-text d-block mb-0.5">
                   {contentTitle}
-                  <Text className="error-message">*</Text>
+                  <Text className="error-message fs-2">*</Text>
                 </Text>
                 <AntdForm.Item
                   validateStatus={touched.startingYear && errors.startingYear ? "error" : ""}
@@ -59,7 +59,7 @@ const BasicDetailsEditModal: React.FC<IbluNodeDetailsEditModal> = ({
             <AntdRow>
               <AntdCol span={24}>
                 <Text className="fs-3 form-label-text d-block mb-0.5">
-                  {contentTitle} <Text className="error-message">*</Text>
+                  {contentTitle} <Text className="error-message fs-2">*</Text>
                 </Text>
                 <div>
                   <Text>{values.eduLevelOffer1}</Text>
@@ -71,7 +71,7 @@ const BasicDetailsEditModal: React.FC<IbluNodeDetailsEditModal> = ({
             <AntdRow>
               <AntdCol span={12}>
                 <Text className="fs-3 form-label-text">
-                  {translator("settings.uniInstDetails.activeFrom")} <Text className="error-message">*</Text>
+                  {translator("settings.uniInstDetails.activeFrom")} <Text className="error-message fs-2">*</Text>
                 </Text>
                 <AntdForm.Item
                   validateStatus={touched.eduLevelOffer1 && errors.eduLevelOffer1 ? "error" : ""}

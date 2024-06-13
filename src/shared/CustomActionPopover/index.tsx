@@ -7,6 +7,7 @@ import CustomModal from "@/shared/CustomModal";
 import { ICustomActionPopoverComponent, IAction } from "./customActionPopover";
 import translator from "@/i18n/translator";
 import { modalConfig } from "./util";
+import "./style.scss";
 
 const CustomActionPopoverComponent: React.FC<ICustomActionPopoverComponent> = ({
   actionListArray,
@@ -46,7 +47,7 @@ const CustomActionPopoverComponent: React.FC<ICustomActionPopoverComponent> = ({
         bordered={false}
         dataSource={actionListArray}
         renderItem={(item: IAction) => (
-          <AntdList.Item onClick={() => handleOnActionClick(item)} className="cursor-pointer">
+          <AntdList.Item onClick={() => handleOnActionClick(item)} className="fs-3 fw-medium py-1 cursor-pointer">
             {translator(item.value)}
           </AntdList.Item>
         )}
@@ -62,6 +63,7 @@ const CustomActionPopoverComponent: React.FC<ICustomActionPopoverComponent> = ({
         placement="bottomRight"
         open={isOpen}
         onOpenChange={togglePopoverOpen}
+        overlayClassName="rs-popover"
       >
         <MoreOutlined />
       </AntdPopver>
