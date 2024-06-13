@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { useFormik } from "formik";
+import dayjs from "dayjs";
 
 import ErpCoordinatorModalComponent from "../components/ErpCoordinatorModalComponent";
 
@@ -17,16 +18,16 @@ import {
   useUpdateErpCoordinatorMutation,
 } from "../api";
 
+import { getActionListArray } from "../utils";
 import { validationSchema } from "../validtions";
 import { SCHEMA_NAMES } from "@/shared/DigitalOceanDocsUtils/constants";
 import { DELETE, EDIT } from "@/features/Settings/constants";
 import { ERP_COORDINATOR_RESOURCEABLE_TYPE } from "../constants";
-import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
 import { IFileElement } from "@/shared/DigitalOceanDocsUtils/Components/FilesList";
+import { STANDARD_DATE_FORMAT } from "@/utils/constants/dateConstants";
 
 interface IErpCoordinatorActionPopoverContainer {
   rowData: IErpCoordinatorData;
-  getActionListArray: (erpCoordinatorType: string) => IAction[];
 }
 
 interface IFormValues {
@@ -40,10 +41,7 @@ interface IFormValues {
   numberOfDocuments: number;
 }
 
-const ErpCoordinatorActionPopoverContainer: React.FC<IErpCoordinatorActionPopoverContainer> = ({
-  rowData,
-  getActionListArray,
-}) => {
+const ErpCoordinatorActionPopoverContainer: React.FC<IErpCoordinatorActionPopoverContainer> = ({ rowData }) => {
   const [isOpen, setIsOpen] = useState(false);
   const togglePopoverOpen = () => setIsOpen(!isOpen);
 
