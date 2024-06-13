@@ -9,11 +9,14 @@ import {
   AntdRow,
   AntdSelect,
   AntdTypography,
+  Typography,
 } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
 
 import { DELETE, MANUAL, SELECT } from "@/features/Settings/constants";
 import { IBankAccountModalBodyProps } from "@/features/Settings/BankAccounts/AddBankAccount";
+
+const { Text } = Typography;
 
 const BankAccountModalBody: React.FC<IBankAccountModalBodyProps> = ({
   formik,
@@ -55,7 +58,11 @@ const BankAccountModalBody: React.FC<IBankAccountModalBodyProps> = ({
           </AntdRow>
           <AntdRow>
             <AntdCol span={12}>
-              <AntdForm.Item required label={translator("settings.bankaccounts.addBankName")}>
+              <AntdForm.Item required>
+                <Text className="fs-3 form-label-text d-block mb-0.5">
+                  {translator("settings.bankaccounts.addBankName")}
+                  <Text className="error-message fs-2">*</Text>
+                </Text>
                 <AntdRadio.Group value={bankNameInput} onChange={handleRadioChange}>
                   <AntdRadio value="manual">{translator("settings.bankaccounts.addBankAccount.addManually")}</AntdRadio>
                   <AntdRadio value="select">{translator("settings.bankaccounts.addBankAccount.select")}</AntdRadio>
@@ -63,13 +70,17 @@ const BankAccountModalBody: React.FC<IBankAccountModalBodyProps> = ({
               </AntdForm.Item>
             </AntdCol>
           </AntdRow>
-          <AntdRow gutter={40}>
+          <AntdRow gutter={60}>
             <AntdCol span={12}>
+              <Text className="fs-3 form-label-text d-block mb-0.5">
+                {translator("settings.bankaccounts.bankName")}
+                <Text className="error-message fs-2">*</Text>
+              </Text>
               <AntdForm.Item>
                 {bankNameInput === MANUAL && (
                   <AntdForm.Item
+                    className="mb-0"
                     required
-                    label={translator("settings.bankaccounts.bankName")}
                     validateStatus={formik.touched.name && formik.errors.name ? "error" : ""}
                     help={formik.touched.name && formik.errors.name ? translator(formik.errors.name) : ""}
                   >
@@ -83,8 +94,8 @@ const BankAccountModalBody: React.FC<IBankAccountModalBodyProps> = ({
                 )}
                 {bankNameInput === SELECT && (
                   <AntdForm.Item
+                    className="mb-0"
                     required
-                    label={translator("settings.bankaccounts.bankName")}
                     validateStatus={formik.touched.name && formik.errors.name ? "error" : ""}
                     help={formik.touched.name && formik.errors.name ? translator(formik.errors.name) : ""}
                   >
@@ -99,9 +110,13 @@ const BankAccountModalBody: React.FC<IBankAccountModalBodyProps> = ({
               </AntdForm.Item>
             </AntdCol>
             <AntdCol span={12}>
+              <Text className="fs-3 form-label-text d-block mb-0.5">
+                {translator("settings.bankaccounts.branch")}
+                <Text className="error-message fs-2">*</Text>
+              </Text>
               <AntdForm.Item
+                className="mb-0"
                 required
-                label={translator("settings.bankaccounts.branch")}
                 validateStatus={formik.touched.branch && formik.errors.branch ? "error" : ""}
                 help={formik.touched.branch && formik.errors.branch ? translator(formik.errors.branch) : ""}
               >
@@ -114,11 +129,15 @@ const BankAccountModalBody: React.FC<IBankAccountModalBodyProps> = ({
               </AntdForm.Item>
             </AntdCol>
           </AntdRow>
-          <AntdRow gutter={40}>
+          <AntdRow gutter={60}>
             <AntdCol span={12}>
+              <Text className="fs-3 form-label-text d-block mb-0.5">
+                {translator("settings.bankaccounts.ifsc")}
+                <Text className="error-message fs-2">*</Text>
+              </Text>
               <AntdForm.Item
+                className="mb-0"
                 required
-                label={translator("settings.bankaccounts.ifsc")}
                 validateStatus={formik.touched.ifsc && formik.errors.ifsc ? "error" : ""}
                 help={formik.touched.ifsc && formik.errors.ifsc ? translator(formik.errors.ifsc) : ""}
               >
@@ -131,9 +150,13 @@ const BankAccountModalBody: React.FC<IBankAccountModalBodyProps> = ({
               </AntdForm.Item>
             </AntdCol>
             <AntdCol span={12}>
+              <Text className="fs-3 form-label-text d-block mb-0.5">
+                {translator("settings.bankaccounts.accountNumber")}
+                <Text className="error-message fs-2">*</Text>
+              </Text>
               <AntdForm.Item
+                className="mb-0"
                 required
-                label={translator("settings.bankaccounts.accountNumber")}
                 validateStatus={formik.touched.account_number && formik.errors.account_number ? "error" : ""}
                 help={
                   formik.touched.account_number && formik.errors.account_number
@@ -156,27 +179,49 @@ const BankAccountModalBody: React.FC<IBankAccountModalBodyProps> = ({
       {selectedAction === DELETE && bankAccountValues && (
         <>
           <AntdForm.Item>
-            <AntdTypography.Title level={4}>
+            <AntdTypography.Title level={5} className="pb-1.5">
               {translator("settings.bankaccounts.addBankAccount.deleteMsg")}
             </AntdTypography.Title>
 
             {/* <AntdTypography.Text strong>{translator("settings.bankaccounts.educationalUnit")}:</AntdTypography.Text>
             <AntdTypography.Text>{bankAccountValues.edu_unit_uid}</AntdTypography.Text>
             <br /> */}
-            <AntdTypography.Text strong>{translator("settings.bankaccounts.bankName")}:</AntdTypography.Text>
-            <AntdTypography.Text>{bankAccountValues.name}</AntdTypography.Text>
-            <br />
-            <AntdTypography.Text strong>{translator("settings.bankaccounts.branch")}:</AntdTypography.Text>
-            <AntdTypography.Text>{bankAccountValues.branch}</AntdTypography.Text>
-            <br />
-            <AntdTypography.Text strong>{translator("settings.bankaccounts.ifsc")}:</AntdTypography.Text>
-            <AntdTypography.Text>{bankAccountValues.ifsc}</AntdTypography.Text>
-            <br />
-            <AntdTypography.Text strong>{translator("settings.bankaccounts.accountNumber")}:</AntdTypography.Text>
-            <AntdTypography.Text>{bankAccountValues.account_number}</AntdTypography.Text>
+            <AntdRow gutter={60}>
+              <AntdCol span={12}>
+                <Text className="fs-3 form-label-text d-block mb-0.5">
+                  {translator("settings.bankaccounts.bankName")}
+                  <Text className="error-message fs-2">*</Text>
+                </Text>
+                <AntdTypography.Text className="fs-3 form-text">{bankAccountValues.name}</AntdTypography.Text>
+              </AntdCol>
+              <AntdCol span={12}>
+                <Text className="fs-3 form-label-text d-block mb-0.5">
+                  {translator("settings.bankaccounts.branch")}
+                  <Text className="error-message fs-2">*</Text>
+                </Text>
+                <AntdTypography.Text className="fs-3 form-text">{bankAccountValues.branch}</AntdTypography.Text>
+              </AntdCol>
+            </AntdRow>
+            <AntdRow gutter={60}>
+              <AntdCol span={12}>
+                <Text className="fs-3 form-label-text d-block mb-0.5">
+                  {translator("settings.bankaccounts.ifsc")}
+                  <Text className="error-message fs-2">*</Text>
+                </Text>
+                <AntdTypography.Text className="fs-3 form-text">{bankAccountValues.ifsc}</AntdTypography.Text>
+              </AntdCol>
+              <AntdCol span={12}>
+                <Text className="fs-3 form-label-text d-block mb-0.5">
+                  {translator("settings.bankaccounts.accountNumber")}
+                  <Text className="error-message fs-2">*</Text>
+                </Text>
+                <AntdTypography.Text className="fs-3 form-text">{bankAccountValues.account_number}</AntdTypography.Text>
+              </AntdCol>
+            </AntdRow>
           </AntdForm.Item>
 
           <AntdForm.Item
+            className="mb-0"
             validateStatus={formik.touched.confirmDelete && formik.errors.confirmDelete ? "error" : ""}
             help={
               formik.touched.confirmDelete && formik.errors.confirmDelete ? translator(formik.errors.confirmDelete) : ""
