@@ -15,6 +15,6 @@ export const validationSchema = Yup.object().shape({
     .test("is-after-from", "erpCoordinator.errors.toDateGreaterThanFromDate", function (value) {
       const { from } = this.parent;
       if (!value) return true; // If `to` is null, skip validation
-      return value >= from;
+      return value > from;
     }),
 });

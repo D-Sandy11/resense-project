@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
 
 import {
   AntdButton,
@@ -14,6 +14,7 @@ import { ArrowUpOutlined, DeleteOutlined, PaperClipOutlined } from "@/core/AntdI
 import CustomModal from "@/shared/CustomModal";
 
 import translator from "@/i18n/translator";
+import { FileListContext } from "@/features/Settings/ErpCoordinator/containers/ErpCoordinatorListing";
 
 const { Text } = AntdTypography;
 
@@ -28,24 +29,14 @@ export interface IFileElement {
 }
 
 interface IFilesListComponent {
-  handleDocumentsClick: (documentsListParentUid: string) => void;
-  handleDownloadFile: (filePath: string) => void;
-  handleUploadFile: (info: UploadChangeParam<UploadFile<File>>, erpCoordinatorUid: string) => void;
-  handleDeleteFile: (filePath: string, documentUid: string) => void;
-  filesListArray: IFileElement[];
   documentsListParentUid: string;
   noOfDoc: number;
 }
 
-const FilesListComponent: React.FC<IFilesListComponent> = ({
-  handleDocumentsClick,
-  handleDownloadFile,
-  handleUploadFile,
-  handleDeleteFile,
-  documentsListParentUid,
-  filesListArray,
-  noOfDoc,
-}) => {
+const FilesListComponent: React.FC<IFilesListComponent> = ({ documentsListParentUid, noOfDoc }) => {
+  const { filesListArray, handleDocumentsClick, handleDownloadFile, handleUploadFile, handleDeleteFile } =
+    useContext(FileListContext);
+
   const [isPopOverListOpen, setIsPopOverListOpen] = useState(false);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [currentItem, setCurrentItem] = useState<IFileElement>();
@@ -86,6 +77,7 @@ const FilesListComponent: React.FC<IFilesListComponent> = ({
     handleDownloadFile(item?.attributes?.url);
   };
 
+  // TODO: Getting called 3 times because of and file upload status
   const handleUploadFileChange = (info: UploadChangeParam<UploadFile<File>>) => {
     handleUploadFile(info, documentsListParentUid);
   };
@@ -149,7 +141,7 @@ const FilesListComponent: React.FC<IFilesListComponent> = ({
           placement="bottomRight"
           open={isPopOverListOpen}
           onOpenChange={togglePopover}
-        ></AntdPopver>
+        />
       )}
 
       {isDeleteModalOpen && (

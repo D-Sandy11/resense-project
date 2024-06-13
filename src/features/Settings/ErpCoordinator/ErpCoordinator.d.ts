@@ -1,11 +1,20 @@
 // components types
 
+interface IEditDeleteErpCoordinatorFormValues {
+  name: string;
+  coordinatorType?: string;
+  from: string | null;
+  documents?: IFileElement[];
+  newDocuments?: File[];
+  to?: string | null;
+  employeeUid: string;
+  numberOfDocuments: number;
+}
+
 interface IErpCoordinatorComponent {
-  formik: FormikProps<FormValues>;
+  formik: FormikProps<IEditDeleteErpCoordinatorFormValues>;
   erpCoordinatorType: string;
   selectedAction?: string;
-  confirmDelete?: boolean;
-  setConfirmDelete?: (confirmDelete: boolean) => void;
 }
 
 // api types

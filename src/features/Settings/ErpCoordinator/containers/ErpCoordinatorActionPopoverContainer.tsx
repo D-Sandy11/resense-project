@@ -1,7 +1,6 @@
-import React, { useEffect, useState } from "react";
+import React, { createContext, useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { useFormik } from "formik";
-import dayjs from "dayjs";
 
 import ErpCoordinatorModalComponent from "../components/ErpCoordinatorModalComponent";
 
@@ -24,21 +23,23 @@ import { SCHEMA_NAMES } from "@/shared/DigitalOceanDocsUtils/constants";
 import { DELETE, EDIT } from "@/features/Settings/constants";
 import { ERP_COORDINATOR_RESOURCEABLE_TYPE } from "../constants";
 import { IFileElement } from "@/shared/DigitalOceanDocsUtils/Components/FilesList";
-import { STANDARD_DATE_FORMAT } from "@/utils/constants/dateConstants";
+
+// Define the shape of the context state
+interface IErpCoordinatoActionPopoverContext {
+  confirmDelete: boolean;
+  toggleConfirmDelete: () => void;
+}
+
+// Create the context with a default value
+const defaultContextValue: IErpCoordinatoActionPopoverContext = {
+  confirmDelete: false,
+  toggleConfirmDelete: () => {},
+};
+
+export const erpCoordinatoActionPopoverContext = createContext<IErpCoordinatoActionPopoverContext>(defaultContextValue);
 
 interface IErpCoordinatorActionPopoverContainer {
   rowData: IErpCoordinatorData;
-}
-
-interface IFormValues {
-  name: string;
-  coordinatorType?: string;
-  from: string | null;
-  documents?: IFileElement[];
-  newDocuments?: File[];
-  to?: string | null;
-  employeeUid: string;
-  numberOfDocuments: number;
 }
 
 const ErpCoordinatorActionPopoverContainer: React.FC<IErpCoordinatorActionPopoverContainer> = ({ rowData }) => {
@@ -49,6 +50,8 @@ const ErpCoordinatorActionPopoverContainer: React.FC<IErpCoordinatorActionPopove
   const toggleModal = () => setIsModalOpen(!isModalOpen);
 
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const toggleConfirmDelete = () => setConfirmDelete(!confirmDelete);
+
   const [selectedAction, setSelectedAction] = useState("");
 
   const location = useLocation();
@@ -78,7 +81,7 @@ const ErpCoordinatorActionPopoverContainer: React.FC<IErpCoordinatorActionPopove
 
       console.log("All documents deleted successfully", response);
     } catch (error) {
-      console.log("Error while deleting documents");
+      console.log("Error while deleting documents", error);
     }
   };
 
@@ -155,12 +158,17 @@ const ErpCoordinatorActionPopoverContainer: React.FC<IErpCoordinatorActionPopove
         setIsModalOpen(!isModalOpen);
         formik.resetForm();
         setSelectedAction("");
-        setConfirmDelete?.(false);
+        toggleConfirmDelete();
       }
     }
   };
 
-  const formik = useFormik<IFormValues>({
+  const handleOnModalCancelClick = () => {
+    setSelectedAction("");
+    toggleConfirmDelete();
+  };
+
+  const formik = useFormik<IEditDeleteErpCoordinatorFormValues>({
     initialValues: {
       name: "",
       coordinatorType: "",
@@ -177,20 +185,19 @@ const ErpCoordinatorActionPopoverContainer: React.FC<IErpCoordinatorActionPopove
 
   const onActionClick = async () => {
     if (rowData?.attributes) {
-      const {
-        uid,
-        employee_name,
-        employee_number,
-        employee_uid,
-        from_date,
-        to_date,
-        number_of_documents,
-        academic_coordinator_type,
-      } = rowData.attributes;
-
-      const erpCoordinatorRecord = await getErpCoordinatorTrigger({ uid });
+      const erpCoordinatorRecord = await getErpCoordinatorTrigger({ uid: rowData.attributes.uid });
 
       if (!erpCoordinatorLoading && erpCoordinatorRecord?.data?.success) {
+        const {
+          employee_name,
+          employee_number,
+          employee_uid,
+          from_date,
+          to_date,
+          number_of_documents,
+          academic_coordinator_type,
+        } = erpCoordinatorRecord.data.data.attributes;
+
         formik.setValues({
           name: `${employee_name} (${employee_number})`,
           coordinatorType: academic_coordinator_type,
@@ -210,12 +217,6 @@ const ErpCoordinatorActionPopoverContainer: React.FC<IErpCoordinatorActionPopove
     }
   };
 
-  // TODO: delete checkbox not working, fix it
-  const handleOnModalCancelClick = () => {
-    setSelectedAction("");
-    setConfirmDelete?.(false);
-  };
-
   useEffect(() => {
     if (selectedAction) {
       onActionClick();
@@ -223,26 +224,27 @@ const ErpCoordinatorActionPopoverContainer: React.FC<IErpCoordinatorActionPopove
   }, [selectedAction]);
 
   return (
-    <CustomActionPopoverComponent
-      actionListArray={actionListArray}
-      formik={formik}
-      isOpen={isOpen}
-      togglePopoverOpen={togglePopoverOpen}
-      isModalOpen={isModalOpen}
-      toggleModal={toggleModal}
-      selectedAction={selectedAction}
-      setSelectedAction={setSelectedAction}
-      isPrimaryButtonDisabled={selectedAction === DELETE && !confirmDelete}
-      handleOnModalCancelClick={handleOnModalCancelClick}
-      className="rs-org-modal rs-org-modal-md"
-    >
-      <ErpCoordinatorModalComponent
+    <erpCoordinatoActionPopoverContext.Provider value={{ confirmDelete, toggleConfirmDelete }}>
+      <CustomActionPopoverComponent
+        actionListArray={actionListArray}
         formik={formik}
-        erpCoordinatorType={currentPath}
+        isOpen={isOpen}
+        togglePopoverOpen={togglePopoverOpen}
+        isModalOpen={isModalOpen}
+        toggleModal={toggleModal}
         selectedAction={selectedAction}
-        {...(selectedAction === DELETE && { confirmDelete, setConfirmDelete })}
-      />
-    </CustomActionPopoverComponent>
+        setSelectedAction={setSelectedAction}
+        isPrimaryButtonDisabled={selectedAction === DELETE && !confirmDelete}
+        handleOnModalCancelClick={handleOnModalCancelClick}
+        className="rs-org-modal rs-org-modal-md"
+      >
+        <ErpCoordinatorModalComponent
+          formik={formik}
+          erpCoordinatorType={currentPath}
+          selectedAction={selectedAction}
+        />
+      </CustomActionPopoverComponent>
+    </erpCoordinatoActionPopoverContext.Provider>
   );
 };
 

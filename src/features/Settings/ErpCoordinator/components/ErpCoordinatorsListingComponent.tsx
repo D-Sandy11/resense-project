@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 import { FormikProps } from "formik";
 
-import { AntdButton, AntdFlex, AntdTypography, UploadChangeParam, UploadFile } from "@/core/AntdWrappers";
+import { AntdButton, AntdFlex, AntdTypography } from "@/core/AntdWrappers";
 import { UserOutlined } from "@/core/AntdIconsWrappers";
 import CustomModal from "@/shared/CustomModal";
 import CustomSpinner from "@/shared/CustomSpinner";
@@ -19,8 +19,7 @@ import AccessRightsTable from "@/shared/AccessRightsTable/AccessRightsTable";
 import { useGetErpCoordinatorsListQuery } from "../api";
 import { useAppSelector } from "@/redux/reduxHooks";
 import { RootState } from "@/redux/store";
-import { IFileElement } from "@/shared/DigitalOceanDocsUtils/Components/FilesList";
-import { IAddFormValues } from "../containers/ErpCoordinatorListing";
+import { IAddErpCoordinatorFormValues } from "../containers/ErpCoordinatorListing";
 
 // ---------------------------------------------------------------------------------------------------------------
 
@@ -29,13 +28,8 @@ const { Title } = AntdTypography;
 const { COORDINATOR_TYPE } = ACADEMIC_ROUTES;
 
 interface IErpCoordinatorsListingComponent {
-  filesListArray: IFileElement[];
-  formik: FormikProps<IAddFormValues>;
+  formik: FormikProps<IAddErpCoordinatorFormValues>;
   currentErpCoordinatorType: string;
-  handleDocumentsClick: (erpCoordinatorUid: string) => void;
-  handleDownloadFile: (filePath: string) => void;
-  handleUploadFile: (info: UploadChangeParam<UploadFile<File>>, erpCoordinatorUid: string) => void;
-  handleDeleteFile: (filePath: string, documentUid: string) => void;
   isAddErpCoordinatorModalOpen: boolean;
   handleOnCancel: () => void;
   handleAddCoordinator: () => void;
@@ -43,13 +37,8 @@ interface IErpCoordinatorsListingComponent {
 }
 
 const ErpCoordinatorsListingComponent: React.FC<IErpCoordinatorsListingComponent> = ({
-  filesListArray,
   formik,
   currentErpCoordinatorType,
-  handleDocumentsClick,
-  handleDownloadFile,
-  handleUploadFile,
-  handleDeleteFile,
   isAddErpCoordinatorModalOpen,
   handleOnCancel,
   handleAddCoordinator,
@@ -124,21 +113,7 @@ const ErpCoordinatorsListingComponent: React.FC<IErpCoordinatorsListingComponent
             className="wp100"
             dataSource={erpCoordinatorsList?.data || []}
             columns={
-              currentPath === ACADEMIC
-                ? academicErpCoordinatorColumns(
-                    handleDocumentsClick,
-                    handleDownloadFile,
-                    handleUploadFile,
-                    handleDeleteFile,
-                    filesListArray ? filesListArray : [],
-                  )
-                : overallAndOfficeErpCoordinatorColumns(
-                    handleDocumentsClick,
-                    handleDownloadFile,
-                    handleUploadFile,
-                    handleDeleteFile,
-                    filesListArray ? filesListArray : [],
-                  )
+              currentPath === ACADEMIC ? academicErpCoordinatorColumns() : overallAndOfficeErpCoordinatorColumns()
             }
             isPagination={false}
           />

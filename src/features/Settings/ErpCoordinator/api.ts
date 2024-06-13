@@ -17,7 +17,6 @@ const erpCoordinatorsApi = createApi({
         url: ERP_COORDINATORS,
         method: GET,
         data,
-        showFailureNotification: true,
       }),
       providesTags: ["erpCoordinatorsList"],
     }),
@@ -25,7 +24,6 @@ const erpCoordinatorsApi = createApi({
       query: (data) => ({
         url: `${ERP_COORDINATORS}/${data.uid}`,
         method: GET,
-        showFailureNotification: true,
       }),
     }),
     getErpCoordinatorsUsersList: builder.query<IErpCoordinatorsUsersListResponse, void>({
@@ -33,7 +31,6 @@ const erpCoordinatorsApi = createApi({
         url: ERP_COORDINATOR_USERS_LIST,
         method: GET,
         data,
-        showFailureNotification: true,
       }),
     }),
     addErpCoordinator: builder.mutation<IAddErpCoordinatorResponse, IAddErpCoordinatorRequest>({
@@ -42,7 +39,6 @@ const erpCoordinatorsApi = createApi({
         method: POST,
         data,
         showSuccesNotification: true,
-        showFailureNotification: true,
       }),
       invalidatesTags: ["erpCoordinatorsList"],
     }),
@@ -52,7 +48,6 @@ const erpCoordinatorsApi = createApi({
         method: PUT,
         data: data.erpCoordinatorData,
         showSuccesNotification: true,
-        showFailureNotification: true,
       }),
       invalidatesTags: ["erpCoordinatorsList"],
     }),
@@ -61,7 +56,6 @@ const erpCoordinatorsApi = createApi({
         url: `${ERP_COORDINATORS}/${uid}`,
         method: DELETE,
         showSuccesNotification: true,
-        showFailureNotification: true,
       }),
       invalidatesTags: ["erpCoordinatorsList"],
     }),

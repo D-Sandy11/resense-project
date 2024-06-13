@@ -72,22 +72,24 @@ const CustomActionPopoverComponent: React.FC<ICustomActionPopoverComponent> = ({
       >
         <MoreOutlined />
       </AntdPopver>
-      <CustomModal
-        title={translator(findActionFromActionList(selectedAction)?.modalTitle || "")}
-        isOpen={isModalOpen}
-        closable={false}
-        footer={null}
-        width={width}
-        primaryButtonText={translator(modalConfig[selectedAction]?.primaryButtonText) || ""}
-        isDanger={modalConfig[selectedAction]?.primaryButtonType === "danger" || false}
-        cancelText={translator("modal.cancelButtonText")}
-        handlePrimaryButtonClick={formik.handleSubmit}
-        isPrimaryButtonDisabled={isPrimaryButtonDisabled}
-        handleOnCancel={handleOnCancel}
-        className={className}
-      >
-        {children}
-      </CustomModal>
+      {isModalOpen && (
+        <CustomModal
+          title={translator(findActionFromActionList(selectedAction)?.modalTitle || "")}
+          isOpen={isModalOpen}
+          closable={false}
+          footer={null}
+          width={width}
+          primaryButtonText={translator(modalConfig[selectedAction]?.primaryButtonText) || ""}
+          isDanger={modalConfig[selectedAction]?.primaryButtonType === "danger" || false}
+          cancelText={translator("modal.cancelButtonText")}
+          handlePrimaryButtonClick={formik.handleSubmit}
+          isPrimaryButtonDisabled={isPrimaryButtonDisabled}
+          handleOnCancel={handleOnCancel}
+          className={className}
+        >
+          {children}
+        </CustomModal>
+      )}
     </>
   );
 };

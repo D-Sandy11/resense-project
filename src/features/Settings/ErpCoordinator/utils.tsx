@@ -9,6 +9,7 @@ import FilesListComponent, { IFileElement } from "@/shared/DigitalOceanDocsUtils
 import StatusTagComponent from "@/features/Settings/Admins/components/StatusTagComponent";
 
 import translator from "@/i18n/translator";
+import { formatDateToStnadardDateFormat } from "@/utils/dateUtils";
 
 import { themeConfig } from "@/ThemeConfig";
 import { ACADEMIC_ROUTES } from "@/utils/constants/routeConstants";
@@ -48,13 +49,7 @@ export const getActionListArray = (erpCoordinatorType: string): IAction[] => [
 ];
 
 // Erp coordinators listing table columns
-export const overallAndOfficeErpCoordinatorColumns = (
-  handleDocumentsClick: (documentsListParentUid: string) => void,
-  handleDownloadFile: (filePath: string) => void,
-  handleUploadFile: (info: UploadChangeParam<UploadFile<File>>, erpCoordinatorUid: string) => void,
-  handleDeleteFile: (filePath: string, documentUid: string) => void,
-  filesListArray: IFileElement[],
-): ColumnType<IErpCoordinatorData>[] => [
+export const overallAndOfficeErpCoordinatorColumns = (): ColumnType<IErpCoordinatorData>[] => [
   {
     title: translator("erpCoordinator.name"),
     dataIndex: ["attributes", "employee_name"],
@@ -69,23 +64,20 @@ export const overallAndOfficeErpCoordinatorColumns = (
     title: translator("erpCoordinator.from"),
     dataIndex: ["attributes", "from_date"],
     key: "from",
+    render: (_, record) => formatDateToStnadardDateFormat(record.attributes.from_date),
   },
   {
     title: translator("erpCoordinator.to"),
     dataIndex: ["attributes", "to_date"],
     key: "to",
-    render: (to_date) => (to_date ? to_date : "Present"),
+    render: (_, record) =>
+      record.attributes.to_date ? formatDateToStnadardDateFormat(record.attributes.to_date) : "Present",
   },
   {
     title: translator("erpCoordinator.documents"),
     key: "documents",
     render: (item) => (
       <FilesListComponent
-        handleDocumentsClick={handleDocumentsClick}
-        handleDownloadFile={handleDownloadFile}
-        handleUploadFile={handleUploadFile}
-        handleDeleteFile={handleDeleteFile}
-        filesListArray={filesListArray}
         documentsListParentUid={item?.attributes?.uid}
         noOfDoc={item?.attributes?.number_of_documents}
       />
@@ -114,20 +106,8 @@ export const overallAndOfficeErpCoordinatorColumns = (
 const { COORDINATOR_TYPE } = ACADEMIC_ROUTES;
 
 // TODO: use omit or pick to give type here instead of ColumnType<IErpCoordinatorData>[] add type for academic coordinator type in IErpCoordinatorData
-export const academicErpCoordinatorColumns = (
-  handleDocumentsClick: (documentsListParentUid: string) => void,
-  handleDownloadFile: (filePath: string) => void,
-  handleUploadFile: (info: UploadChangeParam<UploadFile<File>>, erpCoordinatorUid: string) => void,
-  handleDeleteFile: (filePath: string, documentUid: string) => void,
-  filesListArray: IFileElement[],
-): ColumnType<IErpCoordinatorData>[] => [
-  ...overallAndOfficeErpCoordinatorColumns(
-    handleDocumentsClick,
-    handleDownloadFile,
-    handleUploadFile,
-    handleDeleteFile,
-    filesListArray,
-  ).slice(0, 2), // Spreaded first three columns
+export const academicErpCoordinatorColumns = (): ColumnType<IErpCoordinatorData>[] => [
+  ...overallAndOfficeErpCoordinatorColumns().slice(0, 2), // Spreaded first three columns
 
   {
     title: (
@@ -142,11 +122,5 @@ export const academicErpCoordinatorColumns = (
     key: "academicCoordinatorType",
   },
 
-  ...overallAndOfficeErpCoordinatorColumns(
-    handleDocumentsClick,
-    handleDownloadFile,
-    handleUploadFile,
-    handleDeleteFile,
-    filesListArray,
-  ).slice(2), // Spreaded the rest of the columns
+  ...overallAndOfficeErpCoordinatorColumns().slice(2), // Spreaded the rest of the columns
 ];
