@@ -49,6 +49,8 @@ export const SETTINGS_ROUTES = {
   BOS: "bos",
   // approval based module
   APPROVAL_BASED_MODULE: "approval",
+  //programs
+  PROGRAM_LIST: "program-list",
 };
 
 export const EMPLOYEES_ROUTES = {
