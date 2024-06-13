@@ -459,7 +459,9 @@
     "file": "file",
     "files": "files",
     "deleteModalTitle": "Document Confirm Delete Modal",
-    "deleteModalContent": "Are you sure you want to permanatly delete this document?"
+    "deleteModalContent": "Are you sure you want to permanatly delete this document?",
+    "downloadFilePromt": "Do you want to download",
+    "viewFilePromt": "Do you want to opem"
   },
   "employeeMasters": {
     "title": "Employee Masters",
@@ -714,6 +716,7 @@
   },
   "erpCoordinator": {
     "erpCoordinators": "ERP Coordinators",
+    "tooltip": "Only BluNode Coordinators and Admins will be able to raise tickets",
     "coordinator": "Coordinator",
     "coordinators": "Coordinators",
     "overall": "Overall",

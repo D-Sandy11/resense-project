@@ -10,7 +10,7 @@ const { ERP_COORDINATORS, ERP_COORDINATOR_USERS_LIST } = ERP_COORDINATOR_API_END
 const erpCoordinatorsApi = createApi({
   reducerPath: "erpCoordinatorsApi",
   baseQuery: axiosBaseQuery(),
-  tagTypes: ["ErpCoordinatorsList"],
+  tagTypes: ["erpCoordinatorsList"],
   endpoints: (builder) => ({
     getErpCoordinatorsList: builder.query<IErpCoordinatorsListResponse, IErpCoordinatorsListRequest>({
       query: (data) => ({
@@ -19,7 +19,7 @@ const erpCoordinatorsApi = createApi({
         data,
         showFailureNotification: true,
       }),
-      providesTags: ["ErpCoordinatorsList"],
+      providesTags: ["erpCoordinatorsList"],
     }),
     getErpCoordinator: builder.query<IErpCoordinatorShowResponse, IErpCoordinatorShowRequest>({
       query: (data) => ({
@@ -44,7 +44,7 @@ const erpCoordinatorsApi = createApi({
         showSuccesNotification: true,
         showFailureNotification: true,
       }),
-      invalidatesTags: ["ErpCoordinatorsList"],
+      invalidatesTags: ["erpCoordinatorsList"],
     }),
     updateErpCoordinator: builder.mutation<IUpdateErpCoordinatorResponse, IUpdateErpCoordinatorRequest>({
       query: (data) => ({
@@ -54,7 +54,7 @@ const erpCoordinatorsApi = createApi({
         showSuccesNotification: true,
         showFailureNotification: true,
       }),
-      invalidatesTags: ["ErpCoordinatorsList"],
+      invalidatesTags: ["erpCoordinatorsList"],
     }),
     deleteErpCoordinator: builder.mutation<IDeleteErpCoordinatorResponse, string>({
       query: (uid) => ({
@@ -63,7 +63,7 @@ const erpCoordinatorsApi = createApi({
         showSuccesNotification: true,
         showFailureNotification: true,
       }),
-      invalidatesTags: ["ErpCoordinatorsList"],
+      invalidatesTags: ["erpCoordinatorsList"],
     }),
   }),
 });

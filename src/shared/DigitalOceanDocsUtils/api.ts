@@ -15,19 +15,18 @@ import {
 const documentsApi = createApi({
   reducerPath: "documentsApi",
   baseQuery: axiosBaseQuery(),
-  tagTypes: ["DocumentsList"],
+  tagTypes: ["documentsList"],
   endpoints: (builder) => ({
     listDocuments: builder.query<IListDocumentsResponse, IListDocumentsRequest>({
       query: (data) => ({
         url: DOCUMENTS_API_ENDPOINT,
         method: GET,
         data,
-        showSuccesNotification: true,
         showFailureNotification: true,
       }),
-      providesTags: ["DocumentsList"],
+      providesTags: ["documentsList"],
     }),
-    uploadDocument: builder.mutation<IUploadDocumentResponse, IUploadDocumentRequest[]>({
+    uploadDocument: builder.mutation<IUploadDocumentResponse, IUploadDocumentRequest>({
       query: (data) => ({
         url: DOCUMENTS_API_ENDPOINT,
         method: POST,
@@ -35,7 +34,7 @@ const documentsApi = createApi({
         showSuccesNotification: true,
         showFailureNotification: true,
       }),
-      invalidatesTags: ["DocumentsList"],
+      invalidatesTags: ["documentsList"],
     }),
     deleteDocuments: builder.mutation<IDeleteDocumentsResponse, string>({
       query: (uid) => ({
@@ -44,7 +43,7 @@ const documentsApi = createApi({
         showSuccesNotification: true,
         showFailureNotification: true,
       }),
-      invalidatesTags: ["DocumentsList"],
+      invalidatesTags: ["documentsList"],
     }),
   }),
 });

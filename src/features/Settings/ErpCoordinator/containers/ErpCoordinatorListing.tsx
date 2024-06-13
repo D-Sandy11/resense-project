@@ -4,23 +4,24 @@ import { useFormik } from "formik";
 
 import ErpCoordinatorsListingComponent from "../components/ErpCoordinatorsListingComponent";
 
+import { UploadChangeParam, UploadFile } from "@/core/AntdWrappers";
+
 import { useAppSelector } from "@/redux/reduxHooks";
 import { RootState } from "@/redux/store";
-
 import { s3ClientSingleton } from "@/shared/DigitalOceanDocsUtils/Containers/S3Client";
-import { SCHEMA_NAMES } from "@/shared/DigitalOceanDocsUtils/constants";
+
 import {
   useDeleteDocumentsMutation,
   useLazyListDocumentsQuery,
   useUploadDocumentMutation,
 } from "@/shared/DigitalOceanDocsUtils/api";
-import { UploadChangeParam, UploadFile } from "antd/es/upload";
-import { IFileElement } from "@/shared/DigitalOceanDocsUtils/Components/FilesList";
-import { validationSchema } from "../validtions";
 import { useAddErpCoordinatorMutation } from "../api";
 
+import { validationSchema } from "../validtions";
 import { ERP_COORDINATOR_RESOURCEABLE_TYPE } from "../constants";
+import { SCHEMA_NAMES } from "@/shared/DigitalOceanDocsUtils/constants";
 import { erpCoordinatorTypesForGetListApi } from "../utils";
+import { IFileElement } from "@/shared/DigitalOceanDocsUtils/Components/FilesList";
 
 export interface IAddFormValues {
   name: string | undefined;
@@ -30,7 +31,7 @@ export interface IAddFormValues {
 }
 
 const ErpCoordinatorsListing: React.FC = () => {
-  // TODO: active at top and deactivated at bottom
+  // TODO: need to test status active at top and deactivated at bottom will come from backend
 
   const [addErpCoordinator] = useAddErpCoordinatorMutation();
 
@@ -43,6 +44,7 @@ const ErpCoordinatorsListing: React.FC = () => {
   // ---------------------------------------------------------------------------------------------------------------
 
   //  Savig uploaded files data backend
+
   const [uploadDocument] = useUploadDocumentMutation();
 
   const uploadFileApiCall = async (documentsArray: IDocumentsPathArray[], erpCoordinatorUid: string) => {
@@ -83,16 +85,20 @@ const ErpCoordinatorsListing: React.FC = () => {
     try {
       const uploadPromises = filesArray?.map(async (file: File) => {
         const filePath = `${s3ClientSingleton.bucketName}/${org_uid}/${SCHEMA_NAMES.ERP_COORDINATOR}/${erpCoordinatorUid}/${file.name}`;
-        // setDocumentsPathArray((prevArray) => [...prevArray, { documentName: file.name, documentPath: filePath }]);
         documentsPathArray.push({ documentName: file.name, documentPath: filePath });
 
         await s3ClientSingleton.uploadFile(filePath, file);
-
-        results = await Promise.all(uploadPromises);
       });
+      results = await Promise.all(uploadPromises);
+      console.log("All files uploaded to digital ocean successfully:", results);
 
+      // TODO: add thik check for successful digital ocean file upload
+      // Check if all uploads were successful
+      // const allUploadsSuccessful = results.every((result) => result === true);
+
+      // if (allUploadsSuccessful) {
       uploadFileApiCall(documentsPathArray, erpCoordinatorUid);
-      console.log("All files uploaded successfully:", results);
+      // }
     } catch (error) {
       console.error("One or more file uploads failed:", error);
     }
@@ -101,6 +107,7 @@ const ErpCoordinatorsListing: React.FC = () => {
   // ----------------------------------------------------------------------------------------------------------------
 
   // Add erp coordinator modal
+
   const [isAddErpCoordinatorModalOpen, setIsAddErpCoordinatorModalOpen] = useState(false);
 
   const handleOnCancel = () => {
@@ -136,6 +143,7 @@ const ErpCoordinatorsListing: React.FC = () => {
 
     if (response?.data?.success) {
       await uploadDocumentToDigitalOcean(response?.data?.data?.attributes?.uid);
+
       setIsAddErpCoordinatorModalOpen(!isAddErpCoordinatorModalOpen);
       formik.resetForm();
     }
@@ -209,6 +217,7 @@ const ErpCoordinatorsListing: React.FC = () => {
       "documents",
       fileList.map((file) => file.originFileObj),
     );
+
     return fileList.map((file) => file.originFileObj);
   };
 
@@ -264,7 +273,7 @@ const ErpCoordinatorsListing: React.FC = () => {
     <ErpCoordinatorsListingComponent
       filesListArray={filesListArray}
       formik={formik}
-      currentErpCoordinatorType={currentErpCoordinatorType}
+      currentErpCoordinatorType={currentErpCoordinatorType ?? ""}
       handleDocumentsClick={handleDocumentsClick}
       handleDownloadFile={handleDownloadFile}
       handleUploadFile={handleUploadFile}

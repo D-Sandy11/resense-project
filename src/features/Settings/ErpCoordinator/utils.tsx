@@ -1,8 +1,7 @@
 import { Link } from "react-router-dom";
-import { UploadChangeParam, UploadFile } from "antd/es/upload";
 import { ColumnType } from "antd/es/table";
 
-import { AntdFlex } from "@/core/AntdWrappers";
+import { AntdFlex, UploadChangeParam, UploadFile } from "@/core/AntdWrappers";
 import { SettingOutlined } from "@/core/AntdIconsWrappers";
 
 import ErpCoordinatorActionPopoverContainer from "./containers/ErpCoordinatorActionPopoverContainer";
@@ -29,7 +28,7 @@ export const erpCoordinatorTypesForGetListApi = [
   { label: OFFICE, value: OFFICE_COORDINATOR },
 ];
 
-const getActionListArray = (erpCoordinatorType: string): IAction[] => [
+export const getActionListArray = (erpCoordinatorType: string): IAction[] => [
   {
     key: EDIT,
     value: "modal.edit",
@@ -107,7 +106,7 @@ export const overallAndOfficeErpCoordinatorColumns = (
     title: translator("erpCoordinator.action"),
     key: "action",
     render: (item: IErpCoordinatorData) => {
-      return <ErpCoordinatorActionPopoverContainer rowData={item} getActionListArray={getActionListArray} />;
+      return <ErpCoordinatorActionPopoverContainer rowData={item} />;
     },
   },
 ];

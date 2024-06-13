@@ -1,3 +1,5 @@
+import { IFileElement } from "./Components/FilesList";
+
 export interface IListDocumentsRequest {
   org_uid: string;
   resourceable_id: string;
@@ -6,31 +8,18 @@ export interface IListDocumentsRequest {
 
 export interface IListDocumentsResponse {
   success: boolean;
-  data: [
-    {
-      id: string;
-      type: string;
-      attributes: {
-        uid: string;
-        file_name: string;
-        url: string;
-        resourceable_id: string;
-        resourceable_type: string;
-        org_id: string;
-        created_at: string;
-        updated_at: string;
-      };
-    },
-  ];
+  data: IFileElement[];
   message: string;
 }
 
 export interface IUploadDocumentRequest {
-  file_name: string;
-  url: string;
-  resoureable_id: string; // uid
-  resoureable_type: string;
-  org_uid: string; //uuid
+  documents: {
+    file_name: string;
+    url: string;
+    resourceable_id: string; // uid
+    resourceable_type: string;
+    org_uid: string;
+  }[];
 }
 
 export interface IUploadDocumentResponse {

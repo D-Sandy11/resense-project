@@ -4,7 +4,7 @@ import { useLocation } from "react-router-dom";
 import { AntdFlex, AntdTooltip, AntdTypography } from "@/core/AntdWrappers";
 import { InfoCircleOutlined } from "@/core/AntdIconsWrappers";
 
-import ErpCoordinatorsListingComponent from "./ErpCoordinatorsListingComponent";
+import ErpCoordinatorsListing from "../containers/ErpCoordinatorListing";
 import AcademicCoordinatorTypes from "./AcademicCoordinatorTypes";
 
 import CustomTabs from "@/shared/CustomTab";
@@ -12,6 +12,7 @@ import CustomTabs from "@/shared/CustomTab";
 import translator from "@/i18n/translator";
 
 import { ERP_COORDINATOR_ROUTES } from "@/utils/constants/routeConstants";
+import { COORDINATOR_TYPE_ROUTE } from "../constants";
 
 const { Title } = AntdTypography;
 
@@ -26,17 +27,17 @@ const ErpCoordinatorsTabComponent: React.FC = () => {
     {
       key: OVERALL_ERP_COORDINATOR_ROUTE,
       label: "Overall ERP Coordinator",
-      children: <ErpCoordinatorsListingComponent />,
+      children: <ErpCoordinatorsListing />,
     },
     {
       key: ACADEMIC_ERP_COORDINATOR_ROUTE,
       label: "Academic ERP Coordinator",
-      children: <ErpCoordinatorsListingComponent />,
+      children: <ErpCoordinatorsListing />,
     },
     {
       key: OFFICE_ERP_COORDINATOR_ROUTE,
       label: "Office ERP Coordinator",
-      children: <ErpCoordinatorsListingComponent />,
+      children: <ErpCoordinatorsListing />,
     },
   ];
 
@@ -45,22 +46,25 @@ const ErpCoordinatorsTabComponent: React.FC = () => {
 
   return (
     <>
-      {currentPath === "coordinator-type" ? (
+      {currentPath === COORDINATOR_TYPE_ROUTE ? (
         <AcademicCoordinatorTypes />
       ) : (
-        <AntdFlex vertical gap="middle" className="flex-1 px-1">
-          <AntdFlex justify="space-between">
-            <AntdFlex gap="small">
-              <Title level={4}>{translator("erpCoordinatorerpCoordinators")}</Title>
-              <AntdTooltip
-                placement="topLeft"
-                title="Only BluNode Coordinators and Admins will be able to raise tickets"
-              >
+        <AntdFlex vertical gap={16} className="flex-1 ovf-y">
+          <AntdFlex justify="space-between" className="rs-sub-page-head">
+            <AntdFlex gap="small" align="center">
+              <Title level={5} className="fw-bold">
+                {translator("erpCoordinator.erpCoordinators")}
+              </Title>
+              <AntdTooltip placement="topLeft" title={translator("erpCoordinator.tooltip")}>
                 <InfoCircleOutlined />
               </AntdTooltip>
             </AntdFlex>
           </AntdFlex>
-          <CustomTabs items={erpCoordinatorTypesTabItems} />
+          <AntdFlex className="flex-1 ovf-y flex-column rs-page-content">
+            <AntdFlex className="flex-column bg-light p-rel">
+              <CustomTabs items={erpCoordinatorTypesTabItems} />
+            </AntdFlex>
+          </AntdFlex>
         </AntdFlex>
       )}
     </>
