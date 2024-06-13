@@ -51,6 +51,18 @@
         padding: 0.75rem 1rem;
         border-bottom: 0;
       }
+
+      tr {
+        &:first-child {
+          > *:first-child {
+            border-start-start-radius: 0;
+          }
+
+          > *:last-child {
+            border-start-end-radius: 0 !important;
+          }
+        }
+      }
     }
     .ant-table-tbody {
       .ant-table-cell {
