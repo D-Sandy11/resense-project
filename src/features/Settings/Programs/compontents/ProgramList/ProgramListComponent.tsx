@@ -1,0 +1,41 @@
+import { AntdButton, AntdFlex } from "@/core/AntdWrappers";
+import translator from "@/i18n/translator";
+import CustomModal from "@/shared/CustomModal";
+import React from "react";
+import { IProgramListComponentProps } from "../../program";
+import ProgramOnboard from "../OnboardProgram";
+
+const ProgramListComponent: React.FC<IProgramListComponentProps> = ({
+  isProdgramInfoModalOpen,
+  toggleProdgramInfoModalOpen,
+  handleFormSubmit,
+}) => {
+  return (
+    <AntdFlex>
+      <AntdFlex justify="space-between" className="rs-edit-btn p-abs">
+        <AntdFlex>
+          <AntdButton type="primary" ghost onClick={toggleProdgramInfoModalOpen} className="d-flex align-center">
+            {translator("settings.program.button.createProgram")}
+          </AntdButton>
+        </AntdFlex>
+      </AntdFlex>
+      <CustomModal
+        title={translator("settings.program.programInfo.title")}
+        isOpen={isProdgramInfoModalOpen}
+        closable={false}
+        footer={null}
+        primaryButtonText="Save And Next"
+        secondaryButtonText="Save As Draft"
+        cancelText="Cancel"
+        handlePrimaryButtonClick={handleFormSubmit}
+        handleOnCancel={toggleProdgramInfoModalOpen}
+        handleSecondaryButtonClick={handleFormSubmit}
+        className="full-screen-modal"
+      >
+        <ProgramOnboard />
+      </CustomModal>
+    </AntdFlex>
+  );
+};
+
+export default ProgramListComponent;

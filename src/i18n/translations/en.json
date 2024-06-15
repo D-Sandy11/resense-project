@@ -505,6 +505,19 @@
         "codePattern": "Code must be alphanumeric up-to 4 characters.",
         "facultyOfstudy": "Please Select Faculty of Study",
         "subFacultyOfstudy": "Please Select Sub-faculty of Study"
+      },
+    "program": {
+      "button": {
+        "createProgram": "Create Program",
+        "continue": "Continue",
+        "saveDraft": "Save As Draft",
+        "previous": "Previous",
+        "cancel": "Cancel",
+        "create": "Create"
+      },
+      "programInfo": {
+        "title": "Create Department-level Program",
+        "programPrimary": "Program Primary Details"
       }
     }
   },

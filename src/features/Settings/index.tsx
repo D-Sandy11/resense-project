@@ -18,6 +18,7 @@ import ErpCoordinators from "./ErpCoordinator/containers";
 import BoardOfStudies from "@/features/Settings/BoardOfStudies";
 import ApprovalBasedModule from "@/features/Settings/ApprovalBasedModule/containers";
 import ProgramListContainer from "@/features/Settings/Programs/containers/ProgramListContainer";
+import ProgramListContainer from "@/features/Settings/Programs/containers/ProgramList/ProgramListContainer";
 
 import { settingsMenuOptions, universitySettingsMenuOptions } from "@/features/Settings/utils";
 import translator from "@/i18n/translator";
