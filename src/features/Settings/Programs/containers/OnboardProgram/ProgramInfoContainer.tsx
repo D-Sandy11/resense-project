@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import ProgramOnboard from "@/features/Settings/Programs/compontents/OnboardProgram/index";
 import { RadioChangeEvent } from "antd";
 import { cbcElectiveSystem } from "@/features/Settings/Programs/utils";
