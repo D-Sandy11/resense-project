@@ -9,16 +9,15 @@ import translator from "@/i18n/translator";
 import { AntdButton } from "@/core/AntdWrappers";
 import { IProgramOnboard } from "../../program";
 
-const ProgramOnboard: React.FC<IProgramOnboard> = ({ cbcSelected, handleCbcChange }) => {
+const ProgramOnboard: React.FC<IProgramOnboard> = () => {
   const [current, setCurrent] = useState(0);
   const [form] = Form.useForm(); // Form instance
-  console.log("cbcSelectedcontainer ProgramOnboard- >>>", cbcSelected);
 
   const steps = [
     {
       key: "1",
       label: translator("settings.program.stepper.label.ProgramInfo"),
-      content: <ProgramInfoModal form={form} cbcSelected={cbcSelected} handleCbcChange={handleCbcChange} />,
+      content: <ProgramInfoModal form={form} />,
     },
     {
       key: "2",

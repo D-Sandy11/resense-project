@@ -1,6 +1,6 @@
-import React from "react";
+import React, { useState } from "react";
 
-import { FormProps } from "antd";
+import { FormProps, RadioChangeEvent } from "antd";
 import {
   AntdForm,
   AntdRow,
@@ -18,14 +18,20 @@ import { UploadOutlined } from "@ant-design/icons";
 
 import translator from "@/i18n/translator";
 import { IProgramInfoModalProps } from "@/features/Settings/Programs/program";
+import { cbcElectiveSystem } from "@/features/Settings/Programs/utils";
 
 const { Option } = AntdSelect;
+const { YES } = cbcElectiveSystem;
 
-const ProgramInfoModal: React.FC<IProgramInfoModalProps> = ({ form, cbcSelected, handleCbcChange }) => {
+const ProgramInfoModal: React.FC<IProgramInfoModalProps> = ({ form }) => {
   const onFinish: FormProps["onFinish"] = (values) => {
     console.log("Success:", values);
   };
-  console.log("cbcSelected", cbcSelected);
+  const [cbcSelected, setCbcSelected] = useState(false);
+
+  const handleCbcChange = (e: RadioChangeEvent) => {
+    setCbcSelected(e.target.value === YES);
+  };
   return (
     <>
       {/* programPrimary */}

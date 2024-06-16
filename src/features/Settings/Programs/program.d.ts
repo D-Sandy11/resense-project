@@ -6,14 +6,9 @@ export interface IProgramListComponentProps {
   handleDraft: () => void;
 }
 
-interface IProgramOnboard {
-  cbcSelected: boolean;
-  handleCbcChange: (e: RadioChangeEvent) => void;
-}
+interface IProgramOnboard {}
 interface IProgramInfoModalProps {
   form: FormInstance;
-  cbcSelected: boolean;
-  handleCbcChange: (e: RadioChangeEvent) => void;
 }
 interface IBatchWiseInfoModalProps {
   form: FormInstance;
