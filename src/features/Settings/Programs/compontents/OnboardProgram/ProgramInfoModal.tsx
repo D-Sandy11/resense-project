@@ -12,6 +12,7 @@ import {
   AntdTypography,
   AntdSelect,
   AntdUpload,
+  AntdTooltip,
 } from "@/core/AntdWrappers";
 import { UploadOutlined } from "@ant-design/icons";
 
@@ -125,7 +126,14 @@ const ProgramInfoModal: React.FC<IProgramInfoModalProps> = ({ form, cbcSelected,
         <AntdRow gutter={16}>
           <AntdCol span={8}>
             <AntdForm.Item
-              label={translator("settings.program.programInfo.label.EnrollmentNumber")}
+              label={
+                <span>
+                  {translator("settings.program.programInfo.label.EnrollmentNumber")}
+                  <AntdTooltip title={translator("settings.program.programInfo.enrollmentNumber")}>
+                    <span style={{ marginLeft: 8, cursor: "pointer", color: "#1890ff" }}>ⓘ</span>
+                  </AntdTooltip>
+                </span>
+              }
               name="EnrollmentNumber"
               rules={[{ required: true, message: translator("settings.program.programInfo.message.EnrollmentNumber") }]}
             >
@@ -143,7 +151,14 @@ const ProgramInfoModal: React.FC<IProgramInfoModalProps> = ({ form, cbcSelected,
           {/* Map to Parent Program */}
           <AntdCol span={8}>
             <AntdForm.Item
-              label={translator("settings.program.programInfo.label.parentProgram")}
+              label={
+                <span>
+                  {translator("settings.program.programInfo.label.parentProgram")}
+                  <AntdTooltip title={translator("settings.program.programInfo.parentProgram")}>
+                    <span style={{ marginLeft: 8, cursor: "pointer", color: "#1890ff" }}>ⓘ</span>
+                  </AntdTooltip>
+                </span>
+              }
               name="parentProgram"
               rules={[{ required: true, message: translator("settings.program.programInfo.message.parentProgram") }]}
             >
@@ -192,7 +207,14 @@ const ProgramInfoModal: React.FC<IProgramInfoModalProps> = ({ form, cbcSelected,
           {/* Institute Program Code */}
           <AntdCol span={8}>
             <AntdForm.Item
-              label={translator("settings.program.programInfo.label.instituteProgramCode")}
+              label={
+                <span>
+                  {translator("settings.program.programInfo.label.instituteProgramCode")}
+                  <AntdTooltip title={translator("settings.program.programInfo.instituteProgramCode")}>
+                    <span style={{ marginLeft: 8, cursor: "pointer", color: "#1890ff" }}>ⓘ</span>
+                  </AntdTooltip>
+                </span>
+              }
               name="instituteProgramCode"
               rules={[
                 { required: false, message: translator("settings.program.programInfo.message.instituteProgramCode") },

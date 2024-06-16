@@ -524,6 +524,9 @@
         "newEnterManually": "New-Enter Manually",
         "applicabilitydetails": "Applicability details",
         "cbcElectiveSystem": "Implementation of CBCS / Elective Course System",
+        "enrollmentNumber": "for University/Board Enrolment No. i.e., PRN, URN, etc.",
+        "instituteProgramCode": "This is the program code defined by regulatory authority.",
+        "parentProgram": "To be chosen only when creating a new program to accommodate structural changes not possible in its parent.",
         "label": {
           "programName": "Program Name",
           "programType": "Program Type",
