@@ -1,7 +1,8 @@
 import React from "react";
 import { Form, Input } from "antd";
+import { IQualificationModalProps } from "@/features/Settings/Programs/program";
 
-const QualificationModal = ({ form }) => {
+const QualificationModal: React.FC<IQualificationModalProps> = ({ form }) => {
   return (
     <Form form={form} layout="vertical">
       <Form.Item

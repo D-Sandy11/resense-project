@@ -1,36 +1,39 @@
 import React, { useState } from "react";
-import { Button, message, Form } from "antd";
+import { Form } from "antd";
 import CustomStepper from "@/shared/CustomStepper";
 import ProgramInfoModal from "./ProgramInfoModal";
 import BatchWiseInfoModal from "./BatchWiseInfoModal";
 import ProgramStructureModal from "./ProgramStructureModal";
 import QualificationModal from "./QualificationModal";
 import translator from "@/i18n/translator";
+import { AntdButton } from "@/core/AntdWrappers";
+import { IProgramOnboard } from "../../program";
 
-const ProgramOnboard = () => {
+const ProgramOnboard: React.FC<IProgramOnboard> = ({ cbcSelected, handleCbcChange }) => {
   const [current, setCurrent] = useState(0);
   const [form] = Form.useForm(); // Form instance
+  console.log("cbcSelectedcontainer ProgramOnboard- >>>", cbcSelected);
 
   const steps = [
     {
       key: "1",
-      label: "Program Info",
-      content: <ProgramInfoModal form={form} />, // Pass form instance as prop
+      label: translator("settings.program.stepper.label.ProgramInfo"),
+      content: <ProgramInfoModal form={form} cbcSelected={cbcSelected} handleCbcChange={handleCbcChange} />,
     },
     {
       key: "2",
-      label: "Program Structure",
-      content: <ProgramStructureModal form={form} />, // Pass form instance as prop
+      label: translator("settings.program.stepper.label.ProgramStructure"),
+      content: <ProgramStructureModal form={form} />,
     },
     {
       key: "3",
-      label: "Qualification Title(Degree)",
-      content: <QualificationModal form={form} />, // Pass form instance as prop
+      label: translator("settings.program.stepper.label.QualificationTitle"),
+      content: <QualificationModal form={form} />,
     },
     {
       key: "4",
-      label: "Batch-wise Info",
-      content: <BatchWiseInfoModal form={form} />, // Pass form instance as prop
+      label: translator("settings.program.stepper.label.BatchWiseInfo"),
+      content: <BatchWiseInfoModal form={form} />,
     },
   ];
 
@@ -47,13 +50,13 @@ const ProgramOnboard = () => {
   const handleFinish = async () => {
     const values = await form.validateFields();
     console.log("Form Values:", values);
-    form.submit();
 
     // Handle form submission logic here if needed
   };
 
-  const handleSecondaryButtonClick = () => {
-    message.success("Saved as draft!");
+  const handleSecondaryButtonClick = async () => {
+    const values = await form.validateFields(); // Validate current step's form fields
+    console.log("Current Step Values for draft:", values);
   };
 
   return (
@@ -61,34 +64,30 @@ const ProgramOnboard = () => {
       <CustomStepper steps={steps} current={current} next={next} prev={prev} />
       <Form form={form} onFinish={handleFinish} layout="vertical">
         <div style={{ marginTop: 24 }}>
-          {/* {steps[current].content}  */}
-          {/* Render current step content */}
-        </div>
-        <div style={{ marginTop: 24 }}>
           {current < steps.length - 1 && (
             <>
-              <Button type="primary" onClick={next}>
-                {translator("settings.program.button.continue")}
-              </Button>
-              <Button style={{ margin: "0 8px" }} onClick={handleSecondaryButtonClick}>
+              <AntdButton type="primary" onClick={next}>
+                {translator("settings.program.button.saveNext")}
+              </AntdButton>
+              <AntdButton style={{ margin: "0 8px" }} onClick={handleSecondaryButtonClick}>
                 {translator("settings.program.button.saveDraft")}
-              </Button>
-              <Button style={{ margin: "0 8px" }} onClick={prev}>
+              </AntdButton>
+              <AntdButton style={{ margin: "0 8px" }} onClick={prev}>
                 {translator("settings.program.button.previous")}
-              </Button>
+              </AntdButton>
             </>
           )}
           {current === steps.length - 1 && (
             <>
-              <Button type="primary" htmlType="submit">
+              <AntdButton type="primary" htmlType="submit">
                 {translator("settings.program.button.create")}
-              </Button>
-              <Button style={{ margin: "0 8px" }} onClick={handleSecondaryButtonClick}>
+              </AntdButton>
+              <AntdButton htmlType="submit" style={{ margin: "0 8px" }}>
                 {translator("settings.program.button.saveDraft")}
-              </Button>
-              <Button style={{ margin: "0 8px" }} onClick={prev}>
+              </AntdButton>
+              <AntdButton style={{ margin: "0 8px" }} onClick={prev}>
                 {translator("settings.program.button.previous")}
-              </Button>
+              </AntdButton>
             </>
           )}
         </div>

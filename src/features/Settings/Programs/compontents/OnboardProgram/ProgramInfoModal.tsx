@@ -1,20 +1,30 @@
-import React, { useState } from "react";
-import { Form, Input, Select, Radio, Row, Col, Upload, Button, FormProps } from "antd";
-import { AntdDivider, AntdTypography } from "@/core/AntdWrappers";
-import translator from "@/i18n/translator";
+import React from "react";
+
+import { FormProps } from "antd";
+import {
+  AntdForm,
+  AntdRow,
+  AntdCol,
+  AntdButton,
+  AntdDivider,
+  AntdRadio,
+  AntdInput,
+  AntdTypography,
+  AntdSelect,
+  AntdUpload,
+} from "@/core/AntdWrappers";
 import { UploadOutlined } from "@ant-design/icons";
 
-const { Option } = Select;
+import translator from "@/i18n/translator";
+import { IProgramInfoModalProps } from "@/features/Settings/Programs/program";
 
-const ProgramInfoModal = ({ form }) => {
-  const [cbcSelected, setCbcSelected] = useState(false);
+const { Option } = AntdSelect;
 
-  const handleCbcChange = (e) => {
-    setCbcSelected(e.target.value === "yes");
-  };
+const ProgramInfoModal: React.FC<IProgramInfoModalProps> = ({ form, cbcSelected, handleCbcChange }) => {
   const onFinish: FormProps["onFinish"] = (values) => {
     console.log("Success:", values);
   };
+  console.log("cbcSelected", cbcSelected);
   return (
     <>
       {/* programPrimary */}
@@ -22,278 +32,310 @@ const ProgramInfoModal = ({ form }) => {
         {translator("settings.program.programInfo.programPrimary")}
       </AntdTypography.Title>
 
-      <Form form={form} layout="vertical" onFinish={onFinish}>
-        <Row gutter={16}>
+      <AntdForm form={form} layout="vertical" onFinish={onFinish}>
+        <AntdRow gutter={16}>
           {/* Program Name */}
-          <Col span={8}>
-            <Form.Item
-              label="Program Name"
+          <AntdCol span={8}>
+            <AntdForm.Item
+              label={translator("settings.program.programInfo.label.programName")}
               name="programName"
-              rules={[{ required: true, message: "Please enter program name" }]}
+              rules={[{ required: true, message: translator("settings.program.programInfo.message.programName") }]}
             >
-              <Input />
-            </Form.Item>
-          </Col>
+              <AntdInput placeholder={translator("settings.program.programInfo.placeholder.programName")} />
+            </AntdForm.Item>
+          </AntdCol>
 
           {/* Program Type */}
-          <Col span={8}>
-            <Form.Item
-              label="Program Type"
+          <AntdCol span={8}>
+            <AntdForm.Item
+              label={translator("settings.program.programInfo.label.programType")}
               name="programType"
-              rules={[{ required: true, message: "Please select program type" }]}
+              rules={[{ required: true, message: translator("settings.program.programInfo.message.programType") }]}
             >
-              <Select>
+              <AntdSelect>
                 <Option value="ug">Undergraduate</Option>
                 <Option value="pg">Postgraduate</Option>
                 <Option value="diploma">Diploma</Option>
-              </Select>
-            </Form.Item>
-          </Col>
+              </AntdSelect>
+            </AntdForm.Item>
+          </AntdCol>
 
           {/* Educational Unit (conditional based on client type) */}
           {form.getFieldValue("clientType") === "university" && (
-            <Col span={8}>
-              <Form.Item
-                label="Educational Unit"
+            <AntdCol span={8}>
+              <AntdForm.Item
+                label={translator("settings.program.programInfo.label.educationalUnit")}
                 name="educationalUnit"
-                rules={[{ required: true, message: "Please select educational unit" }]}
+                rules={[
+                  { required: true, message: translator("settings.program.programInfo.message.educationalUnit") },
+                ]}
               >
-                <Input />
-              </Form.Item>
-            </Col>
+                <AntdInput placeholder={translator("settings.program.programInfo.placeholder.educationalUnit")} />
+              </AntdForm.Item>
+            </AntdCol>
           )}
-        </Row>
+        </AntdRow>
 
-        <Row gutter={16}>
+        <AntdRow gutter={16}>
           {/* Education Level */}
-          <Col span={8}>
-            <Form.Item
-              label="Education Level"
+          <AntdCol span={8}>
+            <AntdForm.Item
+              label={translator("settings.program.programInfo.label.educationLevel")}
               name="educationLevel"
-              rules={[{ required: true, message: "Please select education level" }]}
+              rules={[{ required: true, message: translator("settings.program.programInfo.message.educationLevel") }]}
             >
-              <Select>
+              <AntdSelect>
                 <Option value="ug">Undergraduate</Option>
                 <Option value="pg">Postgraduate</Option>
                 <Option value="diploma">Diploma</Option>
-              </Select>
-            </Form.Item>
-          </Col>
+              </AntdSelect>
+            </AntdForm.Item>
+          </AntdCol>
+
           {/* Department */}
-          <Col span={8}>
-            <Form.Item
-              label="Department"
+          <AntdCol span={8}>
+            <AntdForm.Item
+              label={translator("settings.program.programInfo.label.department")}
               name="department"
-              rules={[{ required: true, message: "Please select department" }]}
+              rules={[{ required: true, message: translator("settings.program.programInfo.message.department") }]}
             >
-              <Select>
+              <AntdSelect>
                 <Option value="dept1">Department 1</Option>
                 <Option value="dept2">Department 2</Option>
                 <Option value="dept3">Department 3</Option>
-              </Select>
-            </Form.Item>
-          </Col>
+              </AntdSelect>
+            </AntdForm.Item>
+          </AntdCol>
 
           {/* Commencement Year */}
-          <Col span={8}>
-            <Form.Item
-              label="Commencement Year"
+          <AntdCol span={8}>
+            <AntdForm.Item
+              label={translator("settings.program.programInfo.label.commencementYear")}
               name="commencementYear"
-              rules={[{ required: true, message: "Please select commencement year" }]}
+              rules={[{ required: true, message: translator("settings.program.programInfo.message.commencementYear") }]}
             >
-              <Select>
+              <AntdSelect>
                 <Option value="2022">2022</Option>
                 <Option value="2023">2023</Option>
                 <Option value="2024">2024</Option>
-              </Select>
-            </Form.Item>
-          </Col>
-        </Row>
-        <Row gutter={16}>
-          <Col span={8}>
-            <Form.Item
-              label="Label for Student Enrollment Number:"
+              </AntdSelect>
+            </AntdForm.Item>
+          </AntdCol>
+        </AntdRow>
+        <AntdRow gutter={16}>
+          <AntdCol span={8}>
+            <AntdForm.Item
+              label={translator("settings.program.programInfo.label.EnrollmentNumber")}
               name="EnrollmentNumber"
-              rules={[{ required: true, message: "Please enter program name" }]}
+              rules={[{ required: true, message: translator("settings.program.programInfo.message.EnrollmentNumber") }]}
             >
-              <Input />
-            </Form.Item>
-          </Col>
-        </Row>
+              <AntdInput placeholder={translator("settings.program.programInfo.placeholder.EnrollmentNumber")} />
+            </AntdForm.Item>
+          </AntdCol>
+        </AntdRow>
         <AntdDivider />
 
-        <AntdTypography.Title level={5}>Parent program faculty and code details</AntdTypography.Title>
+        <AntdTypography.Title level={5}>
+          {translator("settings.program.programInfo.ParentProgramfacultyTitle")}
+        </AntdTypography.Title>
 
-        <Row gutter={16}>
+        <AntdRow gutter={16}>
           {/* Map to Parent Program */}
-          <Col span={8}>
-            <Form.Item
-              label="Map to Parent Program"
+          <AntdCol span={8}>
+            <AntdForm.Item
+              label={translator("settings.program.programInfo.label.parentProgram")}
               name="parentProgram"
-              rules={[{ required: true, message: "Please select parent program" }]}
+              rules={[{ required: true, message: translator("settings.program.programInfo.message.parentProgram") }]}
             >
-              <Select>
+              <AntdSelect>
                 <Option value="parent1">Parent Program 1</Option>
                 <Option value="parent2">Parent Program 2</Option>
                 <Option value="parent3">Parent Program 3</Option>
-              </Select>
-            </Form.Item>
-          </Col>
+              </AntdSelect>
+            </AntdForm.Item>
+          </AntdCol>
 
           {/* Faculty of Study */}
-          <Col span={8}>
-            <Form.Item
-              label="Faculty of Study"
+          <AntdCol span={8}>
+            <AntdForm.Item
+              label={translator("settings.program.programInfo.label.facultyOfStudy")}
               name="facultyOfStudy"
-              rules={[{ required: true, message: "Please select faculty of study" }]}
+              rules={[{ required: true, message: translator("settings.program.programInfo.message.facultyOfStudy") }]}
             >
-              <Select>
+              <AntdSelect>
                 <Option value="faculty1">Faculty 1</Option>
                 <Option value="faculty2">Faculty 2</Option>
                 <Option value="faculty3">Faculty 3</Option>
-              </Select>
-            </Form.Item>
-          </Col>
+              </AntdSelect>
+            </AntdForm.Item>
+          </AntdCol>
 
           {/* Sub-faculty of Study */}
-          <Col span={8}>
-            <Form.Item
-              label="Sub-faculty of Study"
+          <AntdCol span={8}>
+            <AntdForm.Item
+              label={translator("settings.program.programInfo.label.subFacultyOfStudy")}
               name="subFacultyOfStudy"
-              rules={[{ required: true, message: "Please select sub-faculty of study" }]}
+              rules={[
+                { required: true, message: translator("settings.program.programInfo.message.subFacultyOfStudy") },
+              ]}
             >
-              <Select>
+              <AntdSelect>
                 <Option value="subfaculty1">Sub-faculty 1</Option>
                 <Option value="subfaculty2">Sub-faculty 2</Option>
                 <Option value="subfaculty3">Sub-faculty 3</Option>
-              </Select>
-            </Form.Item>
-          </Col>
-        </Row>
+              </AntdSelect>
+            </AntdForm.Item>
+          </AntdCol>
+        </AntdRow>
 
-        <Row gutter={16}>
+        <AntdRow gutter={16}>
           {/* Institute Program Code */}
-          <Col span={8}>
-            <Form.Item
-              label="Institute Program Code"
+          <AntdCol span={8}>
+            <AntdForm.Item
+              label={translator("settings.program.programInfo.label.instituteProgramCode")}
               name="instituteProgramCode"
-              rules={[{ required: false, message: "Please enter institute program code" }]}
+              rules={[
+                { required: false, message: translator("settings.program.programInfo.message.instituteProgramCode") },
+              ]}
             >
-              <Input />
-            </Form.Item>
-          </Col>
+              <AntdInput placeholder={translator("settings.program.programInfo.placeholder.instituteProgramCode")} />
+            </AntdForm.Item>
+          </AntdCol>
 
           {/* BluNode Program Code */}
-          <Form.Item
-            label="BluNode Program Code"
+          <AntdForm.Item
+            label={translator("settings.program.programInfo.label.blunodeProgramCode")}
             name="blunodeProgramCode"
-            rules={[{ required: true, message: "Please select BluNode program code" }]}
+            rules={[{ required: true, message: translator("settings.program.programInfo.message.blunodeProgramCode") }]}
           >
-            <Radio.Group>
-              <Radio value="systemGenerated">New-System Generated</Radio>
-              <Radio value="enterManually">New-Enter Manually</Radio>
-            </Radio.Group>
-          </Form.Item>
-        </Row>
+            <AntdRadio.Group>
+              <AntdRadio value={translator("settings.program.programInfo.radioValue.systemGenerated")}>
+                {translator("settings.program.programInfo.newSystemGenerated")}
+              </AntdRadio>
+              <AntdRadio value={translator("settings.program.programInfo.radioValue.enterManually")}>
+                {translator("settings.program.programInfo.newEnterManually")}
+              </AntdRadio>
+            </AntdRadio.Group>
+          </AntdForm.Item>
+        </AntdRow>
         <AntdDivider />
 
-        <AntdTypography.Title level={5}>Applicability details</AntdTypography.Title>
+        <AntdTypography.Title level={5}>
+          {translator("settings.program.programInfo.applicabilitydetails")}
+        </AntdTypography.Title>
 
-        <Row gutter={14}>
+        <AntdRow gutter={14}>
           {/* First-Year Department Applicable */}
-          <Col span={8}>
-            <Form.Item
-              label="First-Year Department Applicable"
+          <AntdCol span={8}>
+            <AntdForm.Item
+              label={translator("settings.program.programInfo.label.firstYearDepartmentApplicable")}
               name="firstYearDepartmentApplicable"
-              rules={[{ required: true, message: "Please select First-Year Department Applicable" }]}
+              rules={[
+                {
+                  required: true,
+                  message: translator("settings.program.programInfo.message.firstYearDepartmentApplicable"),
+                },
+              ]}
             >
-              <Radio.Group>
-                <Radio value="yes">Yes</Radio>
-                <Radio value="no">No</Radio>
-              </Radio.Group>
-            </Form.Item>
-          </Col>
+              <AntdRadio.Group>
+                <AntdRadio value="yes">Yes</AntdRadio>
+                <AntdRadio value="no">No</AntdRadio>
+              </AntdRadio.Group>
+            </AntdForm.Item>
+          </AntdCol>
 
           {/* Branch Transfer Applicable */}
-          <Col span={8}>
-            <Form.Item
-              label="Branch Transfer Applicable"
+          <AntdCol span={8}>
+            <AntdForm.Item
+              label={translator("settings.program.programInfo.label.branchTransferApplicable")}
               name="branchTransferApplicable"
-              rules={[{ required: true, message: "Please select Branch Transfer Applicable" }]}
+              rules={[
+                {
+                  required: true,
+                  message: translator("settings.program.programInfo.message.branchTransferApplicable"),
+                },
+              ]}
             >
-              <Radio.Group>
-                <Radio value="yes">Yes</Radio>
-                <Radio value="no">No</Radio>
-              </Radio.Group>
-            </Form.Item>
-          </Col>
-        </Row>
+              <AntdRadio.Group>
+                <AntdRadio value="yes">Yes</AntdRadio>
+                <AntdRadio value="no">No</AntdRadio>
+              </AntdRadio.Group>
+            </AntdForm.Item>
+          </AntdCol>
+        </AntdRow>
         <AntdDivider />
 
-        <AntdTypography.Title level={5}>Implementation of CBCS / Elective Course System:</AntdTypography.Title>
+        <AntdTypography.Title level={5}>
+          {translator("settings.program.programInfo.cbcElectiveSystem")}
+        </AntdTypography.Title>
 
-        <Row gutter={14}>
-          <Form.Item
-            label="Implementation of CBCS / Elective Course System"
+        <AntdRow gutter={14}>
+          <AntdForm.Item
+            label={translator("settings.program.programInfo.label.cbcElectiveSystem")}
             name="cbcElectiveSystem"
-            rules={[{ required: true, message: "Please select if CBCS / Elective Course System is implemented" }]}
+            rules={[{ required: true, message: translator("settings.program.programInfo.message.cbcElectiveSystem") }]}
           >
-            <Radio.Group onChange={handleCbcChange}>
-              <Radio value="yes">Yes</Radio>
-              <Radio value="no">No</Radio>
-            </Radio.Group>
-          </Form.Item>
-        </Row>
+            <AntdRadio.Group onChange={handleCbcChange}>
+              <AntdRadio value="yes">Yes</AntdRadio>
+              <AntdRadio value="no">No</AntdRadio>
+            </AntdRadio.Group>
+          </AntdForm.Item>
+        </AntdRow>
 
         {/* Conditionally Render Additional Fields */}
+
         {cbcSelected && (
-          <Row gutter={14}>
+          <AntdRow gutter={14}>
             {/* Year of Implementation */}
-            <Col span={8}>
-              <Form.Item
-                label="Year of Implementation"
+            <AntdCol span={8}>
+              <AntdForm.Item
+                label={translator("settings.program.programInfo.label.yearOfImplementation")}
                 name="yearOfImplementation"
-                rules={[{ required: true, message: "Please select Year of Implementation" }]}
+                rules={[
+                  { required: true, message: translator("settings.program.programInfo.message.yearOfImplementation") },
+                ]}
               >
-                <Select placeholder="Select Year" defaultValue="2023">
+                <AntdSelect placeholder="Select Year" defaultValue="2023">
                   <Option value="2023">2023</Option>
                   <Option value="2024">2024</Option>
                   <Option value="2025">2025</Option>
                   <Option value="2026">2026</Option>
-                </Select>
-              </Form.Item>
-            </Col>
+                </AntdSelect>
+              </AntdForm.Item>
+            </AntdCol>
 
             {/* Link to Document */}
-            <Col span={8}>
-              <Form.Item
-                label="Link to Document"
+            <AntdCol span={8}>
+              <AntdForm.Item
+                label={translator("settings.program.programInfo.label.yearOfImplementation")}
                 name="linkToDocument"
-                rules={[{ required: false, message: "Please enter Link to Document" }]}
+                rules={[
+                  { required: false, message: translator("settings.program.programInfo.message.linkToDocument") },
+                ]}
               >
-                <Input />
-              </Form.Item>
-            </Col>
+                <AntdInput placeholder={translator("settings.program.programInfo.placeholder.linkToDocument")} />
+              </AntdForm.Item>
+            </AntdCol>
 
             {/* Document Upload */}
-            <Form.Item
-              label="Document Upload"
+            <AntdForm.Item
+              label={translator("settings.program.programInfo.label.documentUpload")}
               name="documentUpload"
               valuePropName="fileList"
               getValueFromEvent={(e) => (Array.isArray(e) ? e : e && [e.file])}
-              rules={[{ required: false, message: "Please upload a Document" }]}
+              rules={[{ required: false, message: translator("settings.program.programInfo.message.documentUpload") }]}
             >
-              <Upload
+              <AntdUpload
                 name="file"
                 action="/upload.do"
                 showUploadList={false} // Hide the uploaded file list
               >
-                <Button icon={<UploadOutlined />}>Upload</Button>
-              </Upload>
-            </Form.Item>
-          </Row>
+                <AntdButton icon={<UploadOutlined />}>{translator("settings.program.button.upload")}</AntdButton>
+              </AntdUpload>
+            </AntdForm.Item>
+          </AntdRow>
         )}
-      </Form>
+      </AntdForm>
     </>
   );
 };

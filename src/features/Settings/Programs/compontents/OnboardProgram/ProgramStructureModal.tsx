@@ -1,7 +1,8 @@
 import React from "react";
 import { Form, Input } from "antd";
+import { IProgramStructureModalProps } from "@/features/Settings/Programs/program";
 
-const ProgramStructureModal = ({ form }) => {
+const ProgramStructureModal: React.FC<IProgramStructureModalProps> = ({ form }) => {
   return (
     <Form form={form} layout="vertical">
       <Form.Item
