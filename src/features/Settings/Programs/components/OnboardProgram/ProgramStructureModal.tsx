@@ -4,6 +4,9 @@ import { IProgramStructureModalProps } from "@/features/Settings/Programs/progra
 
 const ProgramStructureModal: React.FC<IProgramStructureModalProps> = ({ form }) => {
   return (
+    //I have not handled transalation here as once i start working thise step i will have to
+    // remove these fileds as this is written just to test the stepper
+
     <Form form={form} layout="vertical">
       <Form.Item
         label="Program Structure"
