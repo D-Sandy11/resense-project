@@ -3,7 +3,7 @@ import { ColumnsType, TablePaginationConfig } from "antd/es/table";
 import { AntdTable } from "@/core/AntdWrappers";
 import CustomSpinner from "@/shared/CustomSpinner";
 
-import { IsubFacultyData, IAcademicDetails } from "@/features/Settings/settings";
+import { IsubFacultyData } from "@/features/Settings/settings";
 import { IAdminColumn, IAdminItem } from "@/features/Settings/Admins/admins";
 import { ItermDuration } from "@/features/Settings/TermDuration/termDuration";
 import { IAllAccounts, IUser } from "@/features/LandingPage/LandingPage";
@@ -13,6 +13,8 @@ import { IProgramRequirement } from "@/features/Settings/AcademicMasters/Program
 import { IEducationalUnitResponse } from "@/features/Settings/EducationalUnit/educational";
 import { IProgramStructureItem } from "@/features/Settings/AcademicMasters/ProgramStructures/programStructure";
 import { IAppointmentData, IDesignationData, IGenderData } from "@/features/EmployeesSettings/Masters/employee_masters";
+import { IAcademicYear } from "@/features/Settings/AcademicYear/utils";
+import { IAcademicDetails } from "@/features/Settings/AcademicYear/academicYear";
 
 type ICommonType =
   | IsubFacultyData
@@ -20,6 +22,7 @@ type ICommonType =
   | IAcademicDetails
   | IAdminColumn
   | IUser
+  | IAcademicYear
   | IBankAccount
   | IAdminItem
   | IAllAccounts

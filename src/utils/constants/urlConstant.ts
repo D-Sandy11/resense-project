@@ -29,3 +29,9 @@ export const GENDER_URL = "genders";
 export const APPOINTMENT_TYPES_URL = "appointment_types";
 export const DESIGNATION_URL = "designations";
 export const DESIGNATION_REORDER_URL = "designations/reorder";
+//academic year api
+export const ACADEMICYEARURL = "org_academic_years/added_unadded_years";
+export const ACADEMICYEARPOSTURL = "org_academic_years";
+export const ACADEMICYEARGETURL = "org_academic_years/fetch_academic_year";
+export const ACADEMICYEARPUTURL = "org_academic_years/:uid";
+export const ACADEMICYEARAUTOFILLURL = "org_academic_years/auto_fetch_dates";

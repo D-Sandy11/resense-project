@@ -1,36 +1,59 @@
-import React from "react";
-import { AntdMenu, AntdDivider, AntdInput, AntdTypography, AntdFlex } from "@/core/AntdWrappers";
-import { IAcademicYear } from "@/features/Settings/settings";
+import React, { useState, useMemo } from "react";
+import { Menu, Divider, Input, Typography } from "antd";
+import { SearchOutlined } from "@ant-design/icons";
+import { AntdFlex } from "@/core/AntdWrappers";
+import translator from "@/i18n/translator";
+
+const { Title } = Typography;
 
 interface AcademicYearListProps {
-  academicYears: IAcademicYear[];
+  year: Array<{ value: string; label: string }>;
   title: string;
   onYearClick: (id: string) => void;
 }
 
-const CustomListWithSearch: React.FC<AcademicYearListProps> = ({ academicYears, title, onYearClick }) => {
+const CustomListWithSearch: React.FC<AcademicYearListProps> = ({ year, title, onYearClick }) => {
+  const academicYearsData = useMemo(
+    () =>
+      year.map((yr) => ({
+        key: yr.value,
+        academicYear: yr.label,
+        academicYearLowerCase: yr.label.toLowerCase(),
+      })),
+    [year],
+  );
+
+  const [searchTerm, setSearchTerm] = useState<string>("");
+
   const handleYearClick = (id: string) => {
     onYearClick(id);
   };
 
+  const filteredAcademicYears = academicYearsData.filter((yr) =>
+    yr.academicYearLowerCase.includes(searchTerm.toLowerCase()),
+  );
+
   return (
     <AntdFlex vertical>
-      <AntdFlex vertical={true} style={{ padding: 10, border: "1px solid #ccc", height: "100%" }}>
-        <AntdInput placeholder="Search" style={{ marginBottom: 16 }} />
-        <AntdMenu mode="inline" style={{ borderRight: 0 }}>
-          <AntdTypography.Title level={5} style={{ margin: 0 }}>
-            {title}
-          </AntdTypography.Title>
-          {academicYears.map((year, index) => (
-            <React.Fragment key={year.key}>
-              <AntdMenu.Item key={year.key} onClick={() => handleYearClick(year.key)}>
-                {year.academicYear}
-              </AntdMenu.Item>
-              {index < academicYears.length - 1 && <AntdDivider style={{ margin: 0 }} />}
-            </React.Fragment>
-          ))}
-        </AntdMenu>
-      </AntdFlex>
+      <Input
+        placeholder={translator("settings.academicYear.searchPlaceholder")}
+        value={searchTerm}
+        onChange={(e) => setSearchTerm(e.target.value)}
+        prefix={<SearchOutlined />}
+      />
+      <Menu mode="inline" style={{ borderRight: 0 }}>
+        <Title level={5} style={{ margin: 0 }}>
+          {title}
+        </Title>
+        {filteredAcademicYears.map((yr, index) => (
+          <React.Fragment key={yr.key}>
+            <Menu.Item key={yr.key} onClick={() => handleYearClick(yr.key)}>
+              {yr.academicYear}
+            </Menu.Item>
+            {index < filteredAcademicYears.length - 1 && <Divider style={{ margin: 0 }} />}
+          </React.Fragment>
+        ))}
+      </Menu>
     </AntdFlex>
   );
 };

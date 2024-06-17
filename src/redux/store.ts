@@ -10,7 +10,6 @@ import programStructureApi from "@/features/Settings/AcademicMasters/ProgramStru
 import programAdditionalRequirementApi from "@/features/Settings/AcademicMasters/ProgramAdditionalRequirement/api";
 import documentsApi from "@/shared/DigitalOceanDocsUtils/api";
 import educationalUnitApi from "@/features/Settings/EducationalUnit/api";
-import bankAccountApi from "@/features/Settings/BankAccounts/api";
 import genderApi from "@/features/EmployeesSettings/Masters/Genders/api";
 import appointmentApi from "@/features/EmployeesSettings/Masters/AppointmentTypes/api";
 import designationApi from "@/features/EmployeesSettings/Masters/Designation/api";
@@ -18,6 +17,8 @@ import session from "@/utils/helpers/session";
 import { initialState } from "@/features/LandingPage/slice";
 
 import { LOGGED_IN_USER } from "@/utils/constants/appConstants";
+import bankAccountApi from "@/features/Settings/BankAccounts/api";
+import academicYearApi from "@/features/Settings/AcademicYear/api";
 
 const preloadedState = {
   login: session.getItem(LOGGED_IN_USER) || initialState,
@@ -40,6 +41,7 @@ const store = configureStore({
       genderApi.middleware,
       appointmentApi.middleware,
       designationApi.middleware,
+      academicYearApi.middleware,
     ]),
   devTools: true,
 });

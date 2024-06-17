@@ -5,9 +5,10 @@ import { AntdButton, AntdFlex, Typography } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
 import AcademicYearEditForm from "@/features/Settings/AcademicYear/components/AcacemicYearEditModal";
 import AddAcademicYearEditModel from "@/features/Settings/AcademicYear/components/AddAcademicYearModal";
-import academicDetails, { academicYears, columns } from "@/features/Settings/AcademicYear/utils";
-import { AcademicProps } from "@/features/Settings/settings";
+import { columns } from "@/features/Settings/AcademicYear/utils";
+import { AcademicProps } from "@/features/Settings/AcademicYear/academicYear";
 import { CustomTable } from "@/shared/CustomTable";
+
 const { Title } = Typography;
 
 const AcademicYearsComponent: React.FC<AcademicProps> = ({
@@ -16,7 +17,11 @@ const AcademicYearsComponent: React.FC<AcademicProps> = ({
   handleEditClick,
   isModalVisible,
   isEditModalVisible,
-  formik,
+  addFormik,
+  editFormik,
+  dropDown,
+  year,
+  academicYearList,
 }) => {
   return (
     <AntdFlex vertical gap={16} className="flex-1 ovf-y">
@@ -34,14 +39,14 @@ const AcademicYearsComponent: React.FC<AcademicProps> = ({
         <AntdFlex>
           <AntdFlex vertical={true}>
             <CustomListWithSearch
-              academicYears={academicYears}
+              year={year}
               title={translator("settings.academicYear.addAcademicYear")}
               onYearClick={handleYearClick}
             />
           </AntdFlex>
           <AntdFlex vertical gap="middle">
             <Typography.Title level={5}>{translator("settings.academicYear.yearTitle")}</Typography.Title>
-            <CustomTable isPagination={false} dataSource={academicDetails} columns={columns(handleEditClick)} />
+            <CustomTable isPagination={false} dataSource={academicYearList} columns={columns()} />
           </AntdFlex>
         </AntdFlex>
       </AntdFlex>
@@ -57,7 +62,12 @@ const AcademicYearsComponent: React.FC<AcademicProps> = ({
         handlePrimaryButtonClick={() => {}}
         handleOnCancel={handleEditClick}
       >
-        <AcademicYearEditForm formik={formik} />
+        <AcademicYearEditForm
+          values={editFormik.values}
+          errors={editFormik.errors}
+          setFieldValue={editFormik.setFieldValue}
+          touched={editFormik.touched}
+        />
       </CustomModal>
 
       <CustomModal
@@ -71,7 +81,12 @@ const AcademicYearsComponent: React.FC<AcademicProps> = ({
         handlePrimaryButtonClick={() => {}}
         handleOnCancel={handleButtonClick}
       >
-        <AddAcademicYearEditModel formik={formik} />
+        <AddAcademicYearEditModel
+          values={addFormik.values}
+          errors={addFormik.errors}
+          setFieldValue={addFormik.setFieldValue}
+          dropDown={dropDown}
+        />
       </CustomModal>
     </AntdFlex>
   );
