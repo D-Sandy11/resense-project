@@ -22,31 +22,42 @@ const EducationalUnitComponent: React.FC<IEducationalUnitComponent> = ({
   isLoading,
 }) => {
   return (
-    <AntdFlex vertical gap="middle">
-      <AntdFlex justify="space-between">
-        <AntdFlex gap="small">
-          <Title level={4}>{translator("settings.educationalUnit.title")}</Title>
+    <AntdFlex vertical gap={16} className="flex-1 ovf-y">
+      <AntdFlex justify="space-between" className="rs-sub-page-head">
+        <Title level={5} className="fw-bold">
+          {translator("settings.educationalUnit.title")}
+        </Title>
+        <AntdFlex>
+          <AntdButton type="primary" onClick={handleCreateClick}>
+            {translator("settings.educationalUnit.createButtonTitle")}
+          </AntdButton>
         </AntdFlex>
-        <AntdButton type="primary" onClick={handleCreateClick}>
-          {translator("settings.educationalUnit.createButtonTitle")}
-        </AntdButton>
       </AntdFlex>
-
-      <AntdFlex>
-        <CustomTable isLoading={isLoading} isPagination={false} dataSource={educationalUnitList} columns={columns()} />
+      <AntdFlex className="rs-page-content flex-1 ovf-y flex-column">
+        <AntdFlex className="flex-1 ovf-y">
+          <AntdFlex className="flex-column p-rel flex-1 ovf-y">
+            <CustomTable
+              className="table-bordered"
+              isLoading={isLoading}
+              isPagination={false}
+              dataSource={educationalUnitList}
+              columns={columns()}
+            />
+          </AntdFlex>
+        </AntdFlex>
       </AntdFlex>
 
       <CustomModal
         title={translator("settings.educationalUnit.modalTitle.create")}
         isOpen={isModalOpen}
         footer={null}
-        width={600}
         closable={false}
         primaryButtonText={translator("settings.educationalUnit.modal.createButton")}
         cancelText={translator("settings.educationalUnit.modal.cancelButton")}
         handlePrimaryButtonClick={formik.handleSubmit}
         isPrimaryButtonDisabled={!(formik.isValid && formik.dirty)}
         handleOnCancel={handleOnCancel}
+        className="rs-org-modal rs-org-modal-md"
       >
         <EducationalUnitModalBody formik={formik} />
       </CustomModal>
