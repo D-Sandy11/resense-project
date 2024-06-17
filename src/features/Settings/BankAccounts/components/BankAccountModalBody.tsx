@@ -34,6 +34,7 @@ const BankAccountModalBody: React.FC<IBankAccountModalBodyProps> = ({
         <>
           <AntdRow>
             <AntdCol span={12}>
+              {/* TODO */}
               {/* <AntdForm.Item
                 required
                 label={translator("settings.bankaccounts.educationalUnit")}
@@ -92,6 +93,7 @@ const BankAccountModalBody: React.FC<IBankAccountModalBodyProps> = ({
                     validateStatus={formik.touched.name && formik.errors.name ? "error" : ""}
                     help={formik.touched.name && formik.errors.name ? translator(formik.errors.name) : ""}
                   >
+                    {/* TODO - need to refactor it using useForm() */}
                     <AntdSelect
                       placeholder={translator("settings.bankaccounts.selectbankAccountPlaceholder")}
                       onChange={(value) => formik.setFieldValue("name", value)}

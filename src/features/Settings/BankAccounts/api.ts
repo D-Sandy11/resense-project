@@ -77,6 +77,7 @@ const bankAccountApi = createApi({
       }),
     }),
   }),
+  refetchOnFocus: true,
 });
 
 export const {

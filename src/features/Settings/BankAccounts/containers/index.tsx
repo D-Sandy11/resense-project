@@ -29,7 +29,7 @@ const BankAccounts: React.FC = () => {
 
   const [addBankAccount] = useAddBankAccountMutation();
 
-  const { data: bankAccountDataList } = useFetchBankAccountDetailsQuery(undefined, { refetchOnFocus: true });
+  const { data: bankAccountDataList } = useFetchBankAccountDetailsQuery();
   const { data: selectListData } = useSelectListQuery(isModalOpen && bankNameInput == SELECT ? {} : skipToken);
   const { data: educationalUnitData } = useSelectEducationaUnitListQuery(isModalOpen ? {} : skipToken);
 
@@ -76,6 +76,7 @@ const BankAccounts: React.FC = () => {
       educationListOptions={educationalUnitData?.data?.educational_unit_list || []}
       bankNameInput={bankNameInput}
       handleRadioChange={handleRadioChange}
+      // TODO
       // selectEducationalUnit={bankAccountDataList?.data?.attributes?.edu_unit_name}
     />
   );
