@@ -2,8 +2,8 @@ import React from "react";
 import { AntdButton, AntdFlex } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
 import CustomModal from "@/shared/CustomModal";
-import { IProgramListComponentProps } from "../../program";
-import ProgramOnboard from "@/features/Settings/Programs/components/OnboardProgram/index";
+import { IProgramListComponentProps } from "@/features/Settings/Programs/program";
+import ProgramInfoContainer from "@/features/Settings/Programs/containers/OnboardProgram/ProgramInfoContainer";
 
 const ProgramListComponent: React.FC<IProgramListComponentProps> = ({
   isProdgramInfoModalOpen,
@@ -32,7 +32,7 @@ const ProgramListComponent: React.FC<IProgramListComponentProps> = ({
         handleSecondaryButtonClick={handleFormSubmit}
         className="full-screen-modal"
       >
-        <ProgramOnboard />
+        <ProgramInfoContainer />
       </CustomModal>
     </AntdFlex>
   );

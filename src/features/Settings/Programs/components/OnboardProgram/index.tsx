@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import { Form } from "antd";
 import CustomStepper from "@/shared/CustomStepper";
 import ProgramInfoModal from "./ProgramInfoModal";
@@ -9,15 +9,31 @@ import translator from "@/i18n/translator";
 import { AntdButton } from "@/core/AntdWrappers";
 import { IProgramOnboard } from "@/features/Settings/Programs/program";
 
-const ProgramOnboard: React.FC<IProgramOnboard> = () => {
-  const [current, setCurrent] = useState(0);
-  const [form] = Form.useForm(); // Form instance
+const ProgramOnboard: React.FC<IProgramOnboard> = ({
+  cbcSelected,
+  handleCbcChange,
+  next,
+  prev,
+  handleFinish,
+  handleSecondaryButtonClick,
+  form,
+  current,
+}) => {
+  // const [current, setCurrent] = useState(0);
+  // const [form] = Form.useForm(); // Form instance
 
   const steps = [
     {
       key: "1",
       label: translator("settings.program.stepper.label.ProgramInfo"),
-      content: <ProgramInfoModal form={form} />,
+      content: (
+        <ProgramInfoModal
+          form={form}
+          cbcSelected={cbcSelected}
+          handleCbcChange={handleCbcChange}
+          handleFinish={handleFinish}
+        />
+      ),
     },
     {
       key: "2",
@@ -35,28 +51,6 @@ const ProgramOnboard: React.FC<IProgramOnboard> = () => {
       content: <BatchWiseInfoModal form={form} />,
     },
   ];
-
-  const next = async () => {
-    const values = await form.validateFields(); // Validate current step's form fields
-    console.log("Current Step Values:", values);
-    setCurrent(current + 1); // Move to next step if validation passes
-  };
-
-  const prev = () => {
-    setCurrent(current - 1);
-  };
-
-  const handleFinish = async () => {
-    const values = await form.validateFields();
-    console.log("Form Values:", values);
-
-    // Handle form submission logic here if needed
-  };
-
-  const handleSecondaryButtonClick = async () => {
-    const values = await form.validateFields(); // Validate current step's form fields
-    console.log("Current Step Values for draft:", values);
-  };
 
   return (
     <>

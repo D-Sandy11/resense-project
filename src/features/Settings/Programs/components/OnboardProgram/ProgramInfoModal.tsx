@@ -1,6 +1,5 @@
-import React, { useState } from "react";
+import React from "react";
 
-import { FormProps, RadioChangeEvent } from "antd";
 import {
   AntdForm,
   AntdRow,
@@ -18,20 +17,10 @@ import { UploadOutlined } from "@ant-design/icons";
 
 import translator from "@/i18n/translator";
 import { IProgramInfoModalProps } from "@/features/Settings/Programs/program";
-import { cbcElectiveSystem } from "@/features/Settings/Programs/utils";
 
 const { Option } = AntdSelect;
-const { YES } = cbcElectiveSystem;
 
-const ProgramInfoModal: React.FC<IProgramInfoModalProps> = ({ form }) => {
-  const onFinish: FormProps["onFinish"] = (values) => {
-    console.log("Success:", values);
-  };
-  const [cbcSelected, setCbcSelected] = useState(false);
-
-  const handleCbcChange = (e: RadioChangeEvent) => {
-    setCbcSelected(e.target.value === YES);
-  };
+const ProgramInfoModal: React.FC<IProgramInfoModalProps> = ({ form, cbcSelected, handleCbcChange, handleFinish }) => {
   return (
     <>
       {/* programPrimary */}
@@ -39,7 +28,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModalProps> = ({ form }) => {
         {translator("settings.program.programInfo.programPrimary")}
       </AntdTypography.Title>
 
-      <AntdForm form={form} layout="vertical" onFinish={onFinish}>
+      <AntdForm form={form} layout="vertical" onFinish={handleFinish}>
         <AntdRow gutter={16}>
           {/* Program Name */}
           <AntdCol span={8}>
