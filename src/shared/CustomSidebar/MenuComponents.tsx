@@ -36,7 +36,7 @@ const MenuComponents: React.FC<IMenuComponents> = ({ activeKey }) => {
         setMenu(dashboardMenu);
         break;
       case EMPLOYEE:
-        setMenu(employeeMenu);
+        setMenu(employeeMenu());
         break;
       case ADMISSION:
         setMenu(admissionMenu);

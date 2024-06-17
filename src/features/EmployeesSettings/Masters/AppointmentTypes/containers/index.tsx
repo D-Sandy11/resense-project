@@ -19,7 +19,9 @@ const AppointmentTypesContainer: React.FC = () => {
   const toggleModalOpen = () => setIsModalOpen(!isModalOpen);
 
   const [addApponitmentMutation] = useAddAppointmentTypeMutation();
-  const { data: showApoointmentData, isLoading } = useListAppointmentTypeQuery();
+
+  const { data: showApoointmentData, isLoading } = useListAppointmentTypeQuery(undefined, { refetchOnFocus: true });
+
 
   const handleOnSubmit = async (values: IAppointmentType) => {
     const response = await addApponitmentMutation({

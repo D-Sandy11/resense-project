@@ -41,10 +41,10 @@ export const dashboardMenu: MenuItem[] = [
   },
 ];
 
-export const employeeMenu: MenuItem[] = [
+export const employeeMenu = (): MenuItem[] => [
   {
     key: "sub1",
-    label: "Employee Settings",
+    label: translator("employeeMenu.employeeSettings"),
     icon: <MailOutlined />,
     children: [
       { key: "formfields", label: translator("employeeMenu.formFields") },

@@ -26,7 +26,9 @@ const DesignationContainer: React.FC = () => {
 
   const [addDesignationMutation] = useAddDesignationMutation();
   const [updateDesignationOrderMutation] = useUpdateDesignationOrderMutation();
-  const { data: fetchDesignation, isLoading } = useListDesignationQuery();
+
+  const { data: fetchDesignation, isLoading } = useListDesignationQuery(undefined, { refetchOnFocus: true });
+
 
   const handleOnSubmit = async (values: IDesignationType) => {
     const response = await addDesignationMutation({

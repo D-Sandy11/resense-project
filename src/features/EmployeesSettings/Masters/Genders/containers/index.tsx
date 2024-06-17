@@ -14,7 +14,9 @@ const GenderContainer: React.FC = () => {
   const toggleModalOpen = () => setIsModalOpen(!isModalOpen);
 
   const [addGenderMutation] = useAddGenderMutation();
-  const { data: fetchGenderData } = useListGendersQuery();
+
+  const { data: fetchGenderData } = useListGendersQuery(undefined, { refetchOnFocus: true });
+
 
   const handleOnSubmit = async (values: IGenderType) => {
     const response = await addGenderMutation({
