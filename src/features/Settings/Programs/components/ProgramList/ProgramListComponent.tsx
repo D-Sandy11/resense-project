@@ -3,7 +3,7 @@ import { AntdButton, AntdFlex } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
 import CustomModal from "@/shared/CustomModal";
 import { IProgramListComponentProps } from "../../program";
-import ProgramOnboard from "@/features/Settings/Programs/compontents/OnboardProgram/index";
+import ProgramOnboard from "@/features/Settings/Programs/components/OnboardProgram/index";
 
 const ProgramListComponent: React.FC<IProgramListComponentProps> = ({
   isProdgramInfoModalOpen,

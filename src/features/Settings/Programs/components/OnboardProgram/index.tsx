@@ -7,7 +7,7 @@ import ProgramStructureModal from "./ProgramStructureModal";
 import QualificationModal from "./QualificationModal";
 import translator from "@/i18n/translator";
 import { AntdButton } from "@/core/AntdWrappers";
-import { IProgramOnboard } from "../../program";
+import { IProgramOnboard } from "@/features/Settings/Programs/program";
 
 const ProgramOnboard: React.FC<IProgramOnboard> = () => {
   const [current, setCurrent] = useState(0);
