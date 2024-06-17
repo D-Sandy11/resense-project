@@ -8,6 +8,7 @@ import {
   startingYearOptions,
   activeFromOptions,
 } from "@/features/Settings/UniversityOrInstitute/utils";
+import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 
 const { Text } = Typography;
 
@@ -26,10 +27,7 @@ const BasicDetailsEditModal: React.FC<IbluNodeDetailsEditModal> = ({
           <AntdCol span={12}>
             <AntdRow>
               <AntdCol span={12}>
-                <Text className="fs-3 form-label-text d-block mb-0.5">
-                  {contentTitle}
-                  <Text className="error-message fs-2">*</Text>
-                </Text>
+                <CustomAsteriskMark value={contentTitle} />
                 <AntdForm.Item
                   validateStatus={touched.startingYear && errors.startingYear ? "error" : ""}
                   help={touched.startingYear && errors.startingYear ? translator(errors.startingYear) : ""}
