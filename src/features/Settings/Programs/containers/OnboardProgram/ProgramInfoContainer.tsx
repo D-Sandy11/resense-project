@@ -2,6 +2,7 @@ import { useState } from "react";
 import ProgramOnboard from "@/features/Settings/Programs/components/OnboardProgram/index";
 import { Form, RadioChangeEvent } from "antd";
 import { cbcElectiveSystem } from "@/features/Settings/Programs/utils";
+import { alphaNumeric } from "@/utils/constants/validateConstant";
 
 const ProgramInfoContainer = () => {
   const [cbcSelected, setCbcSelected] = useState(false);
@@ -9,6 +10,7 @@ const ProgramInfoContainer = () => {
   const [form] = Form.useForm(); // Form instance
   const [current, setCurrent] = useState(0);
   const [selectedOption, setSelectedOption] = useState("");
+  const [inputValue, setInputValue] = useState("");
 
   const handleCbcChange = (e: RadioChangeEvent) => {
     setCbcSelected(e.target.value === YES);
@@ -36,6 +38,13 @@ const ProgramInfoContainer = () => {
     setSelectedOption(e.target.value);
   };
 
+  //alphanumeric
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value.replace(alphaNumeric, "");
+    setInputValue(value);
+  };
+  //numric
+
   return (
     <ProgramOnboard
       cbcSelected={cbcSelected}
@@ -48,6 +57,8 @@ const ProgramInfoContainer = () => {
       current={current}
       handleRadioChange={handleRadioChange}
       selectedOption={selectedOption}
+      handleInputChange={handleInputChange}
+      inputValue={inputValue}
     />
   );
 };

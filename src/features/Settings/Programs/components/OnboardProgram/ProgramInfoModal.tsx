@@ -29,6 +29,8 @@ const ProgramInfoModal: React.FC<IProgramInfoModalProps> = ({
   handleFinish,
   handleRadioChange,
   selectedOption,
+  inputValue,
+  handleInputChange,
 }) => {
   return (
     <>
@@ -43,10 +45,12 @@ const ProgramInfoModal: React.FC<IProgramInfoModalProps> = ({
           <AntdCol span={8}>
             <AntdForm.Item
               label={translator("settings.program.programInfo.label.programName")}
-              name="programName"
               rules={[{ required: true, message: translator("settings.program.programInfo.message.programName") }]}
             >
-              <AntdInput placeholder={translator("settings.program.programInfo.placeholder.programName")} />
+              <AntdInput
+                name="programName"
+                placeholder={translator("settings.program.programInfo.placeholder.programName")}
+              />
             </AntdForm.Item>
           </AntdCol>
 
@@ -70,12 +74,14 @@ const ProgramInfoModal: React.FC<IProgramInfoModalProps> = ({
             <AntdCol span={8}>
               <AntdForm.Item
                 label={translator("settings.program.programInfo.label.educationalUnit")}
-                name="educationalUnit"
                 rules={[
                   { required: true, message: translator("settings.program.programInfo.message.educationalUnit") },
                 ]}
               >
-                <AntdInput placeholder={translator("settings.program.programInfo.placeholder.educationalUnit")} />
+                <AntdInput
+                  name="educationalUnit"
+                  placeholder={translator("settings.program.programInfo.placeholder.educationalUnit")}
+                />
               </AntdForm.Item>
             </AntdCol>
           )}
@@ -138,10 +144,12 @@ const ProgramInfoModal: React.FC<IProgramInfoModalProps> = ({
                   </AntdTooltip>
                 </span>
               }
-              name="EnrollmentNumber"
               rules={[{ required: true, message: translator("settings.program.programInfo.message.EnrollmentNumber") }]}
             >
-              <AntdInput placeholder={translator("settings.program.programInfo.placeholder.EnrollmentNumber")} />
+              <AntdInput
+                name="EnrollmentNumber"
+                placeholder={translator("settings.program.programInfo.placeholder.EnrollmentNumber")}
+              />
             </AntdForm.Item>
           </AntdCol>
         </AntdRow>
@@ -219,12 +227,16 @@ const ProgramInfoModal: React.FC<IProgramInfoModalProps> = ({
                   </AntdTooltip>
                 </span>
               }
-              name="instituteProgramCode"
               rules={[
                 { required: false, message: translator("settings.program.programInfo.message.instituteProgramCode") },
               ]}
             >
-              <AntdInput placeholder={translator("settings.program.programInfo.placeholder.instituteProgramCode")} />
+              <AntdInput
+                name="instituteProgramCode"
+                value={inputValue}
+                onChange={handleInputChange}
+                placeholder={translator("settings.program.programInfo.placeholder.instituteProgramCode")}
+              />
             </AntdForm.Item>
           </AntdCol>
 
@@ -251,10 +263,12 @@ const ProgramInfoModal: React.FC<IProgramInfoModalProps> = ({
             <AntdCol span={8}>
               <AntdForm.Item
                 label={translator("settings.program.programInfo.label.programCode")}
-                name="promoCode"
                 rules={[{ required: true, message: translator("settings.program.programInfo.message.promoCode") }]}
               >
-                <AntdInput placeholder={translator("settings.program.programInfo.placeholder.promoCode")} />
+                <AntdInput
+                  name="promoCode"
+                  placeholder={translator("settings.program.programInfo.placeholder.promoCode")}
+                />
               </AntdForm.Item>
             </AntdCol>
           )}
@@ -348,13 +362,15 @@ const ProgramInfoModal: React.FC<IProgramInfoModalProps> = ({
             {/* Link to Document */}
             <AntdCol span={8}>
               <AntdForm.Item
-                label={translator("settings.program.programInfo.label.yearOfImplementation")}
-                name="linkToDocument"
+                label={translator("settings.program.programInfo.label.linkToDocument")}
                 rules={[
                   { required: false, message: translator("settings.program.programInfo.message.linkToDocument") },
                 ]}
               >
-                <AntdInput placeholder={translator("settings.program.programInfo.placeholder.linkToDocument")} />
+                <AntdInput
+                  name="linkToDocument"
+                  placeholder={translator("settings.program.programInfo.placeholder.linkToDocument")}
+                />
               </AntdForm.Item>
             </AntdCol>
 

@@ -17,6 +17,8 @@ interface IProgramOnboard {
   current: number;
   handleRadioChange: (e: RadioChangeEvent) => void;
   selectedOption: string;
+  handleInputChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  inputValue: string;
 }
 interface IProgramInfoModalProps {
   form: FormInstance;
@@ -25,6 +27,8 @@ interface IProgramInfoModalProps {
   handleFinish: () => Promise<void>;
   handleRadioChange: (e: RadioChangeEvent) => void;
   selectedOption: string;
+  handleInputChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  inputValue: string;
 }
 interface IBatchWiseInfoModalProps {
   form: FormInstance;

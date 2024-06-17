@@ -20,6 +20,8 @@ const ProgramOnboard: React.FC<IProgramOnboard> = ({
   current,
   handleRadioChange,
   selectedOption,
+  inputValue,
+  handleInputChange,
 }) => {
   const steps = [
     {
@@ -33,6 +35,8 @@ const ProgramOnboard: React.FC<IProgramOnboard> = ({
           handleFinish={handleFinish}
           handleRadioChange={handleRadioChange}
           selectedOption={selectedOption}
+          inputValue={inputValue}
+          handleInputChange={handleInputChange}
         />
       ),
     },

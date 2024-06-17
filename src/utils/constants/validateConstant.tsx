@@ -38,3 +38,5 @@ export const departmentCodeRegex = /^[a-zA-Z0-9]{2}$/;
 
 //alphanumeric up-to 4 characters.
 export const bosCodeRegex = /^[a-zA-Z0-9]{1,4}$/;
+
+export const alphaNumeric = /[^a-zA-Z0-9]/g;
