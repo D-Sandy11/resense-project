@@ -12,11 +12,8 @@ import { IFacultyData } from "@/features/Settings/AcademicMasters/FacultyOfStudy
 import { IProgramRequirement } from "@/features/Settings/AcademicMasters/ProgramAdditionalRequirement/requirement";
 import { IEducationalUnitResponse } from "@/features/Settings/EducationalUnit/educational";
 import { IProgramStructureItem } from "@/features/Settings/AcademicMasters/ProgramStructures/programStructure";
-import {
-  IAppointmentData,
-  IDesignationData,
-  IGenderData,
-} from "@/features/Employees/EmployeesSettings/Masters/employee_masters";
+import { IAppointmentData, IDesignationData, IGenderData } from "@/features/Employees/EmployeesSettings/Masters/employee_masters";
+import { ITableData } from "@/features/EmployeesSettings/FormFields/formfields";
 
 import "./style.scss";
 
@@ -35,7 +32,8 @@ type ICommonType =
   | IEducationalUnitResponse
   | IGenderData
   | IDesignationData
-  | IAppointmentData;
+  | IAppointmentData
+  | ITableData;
 
 interface ISortTableProps<T extends ICommonType> {
   isLoading?: boolean;
@@ -65,7 +63,7 @@ export const CustomTable = <T extends ICommonType>({
       className={`rs-org-table wp100 ${className}`}
       scroll={scroll}
       pagination={isPagination}
-      title={tableTitle ? () => <span>{tableTitle}</span> : undefined}
+      title={tableTitle ? () => <>{tableTitle}</> : undefined}
       dataSource={dataSource}
       columns={columns}
       onRow={onRow}
