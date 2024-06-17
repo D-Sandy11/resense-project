@@ -17,7 +17,6 @@ const GenderContainer: React.FC = () => {
 
   const { data: fetchGenderData } = useListGendersQuery(undefined, { refetchOnFocus: true });
 
-
   const handleOnSubmit = async (values: IGenderType) => {
     const response = await addGenderMutation({
       org_gender: {

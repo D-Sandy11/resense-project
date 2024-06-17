@@ -1,9 +1,11 @@
 import React from "react";
 
-import { AntdFlex, AntdForm, AntdInput, AntdSelect } from "@/core/AntdWrappers";
+import { AntdRow, AntdCol, AntdForm, AntdInput, AntdSelect, Typography } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
 
 import { IFacultyAndSubFacultyDetailsEditModal } from "@/features/Settings/AcademicMasters/FacultyOfStudy/faculty";
+
+const { Text } = Typography;
 
 const FacultyOfStudyModalBody: React.FC<IFacultyAndSubFacultyDetailsEditModal> = ({
   formik,
@@ -14,38 +16,49 @@ const FacultyOfStudyModalBody: React.FC<IFacultyAndSubFacultyDetailsEditModal> =
 
   return (
     <AntdForm layout="vertical">
-      <AntdFlex vertical>
-        <AntdForm.Item
-          required
-          label={translator("settings.academicMasters.facultyOfStudy.facultyColumn")}
-          validateStatus={touched.facultyOfStudy && errors.facultyOfStudy ? "error" : ""}
-          help={touched.facultyOfStudy && errors.facultyOfStudy ? translator(errors.facultyOfStudy) : ""}
-        >
-          <AntdInput
-            name="facultyOfStudy"
-            type="text"
-            value={values.facultyOfStudy}
-            onBlur={handleBlur}
-            onChange={handleChange}
-          />
-        </AntdForm.Item>
-
-        <AntdForm.Item
-          required
-          label={translator("settings.academicMasters.facultyOfStudy.mapSubFaculty")}
-          validateStatus={touched.subFacultyOfStudy && errors.subFacultyOfStudy ? "error" : ""}
-          help={touched.subFacultyOfStudy && errors.subFacultyOfStudy ? translator(errors.subFacultyOfStudy) : ""}
-        >
-          <AntdSelect
-            mode="multiple"
-            showSearch
-            defaultValue={defaultSelectedOptions}
-            onBlur={handleBlur}
-            onChange={(value) => setFieldValue("subFacultyOfStudy", value)}
-            options={subFacultyOptions}
-          />
-        </AntdForm.Item>
-      </AntdFlex>
+      <AntdRow>
+        <AntdCol span={12}>
+          <Text className="fs-3 form-label-text d-block mb-0.5">
+            {translator("settings.academicMasters.facultyOfStudy.facultyColumn")}
+            <Text className="error-message fs-2">*</Text>
+          </Text>
+          <AntdForm.Item
+            required
+            validateStatus={touched.facultyOfStudy && errors.facultyOfStudy ? "error" : ""}
+            help={touched.facultyOfStudy && errors.facultyOfStudy ? translator(errors.facultyOfStudy) : ""}
+          >
+            <AntdInput
+              name="facultyOfStudy"
+              type="text"
+              value={values.facultyOfStudy}
+              onBlur={handleBlur}
+              onChange={handleChange}
+            />
+          </AntdForm.Item>
+        </AntdCol>
+      </AntdRow>
+      <AntdRow>
+        <AntdCol span={12}>
+          <Text className="fs-3 form-label-text d-block mb-0.5">
+            {translator("settings.academicMasters.facultyOfStudy.mapSubFaculty")}
+            <Text className="error-message fs-2">*</Text>
+          </Text>
+          <AntdForm.Item
+            required
+            validateStatus={touched.subFacultyOfStudy && errors.subFacultyOfStudy ? "error" : ""}
+            help={touched.subFacultyOfStudy && errors.subFacultyOfStudy ? translator(errors.subFacultyOfStudy) : ""}
+          >
+            <AntdSelect
+              mode="multiple"
+              showSearch
+              defaultValue={defaultSelectedOptions}
+              onBlur={handleBlur}
+              onChange={(value) => setFieldValue("subFacultyOfStudy", value)}
+              options={subFacultyOptions}
+            />
+          </AntdForm.Item>
+        </AntdCol>
+      </AntdRow>
     </AntdForm>
   );
 };
