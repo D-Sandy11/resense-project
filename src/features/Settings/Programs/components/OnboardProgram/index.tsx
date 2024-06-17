@@ -66,9 +66,6 @@ const ProgramOnboard: React.FC<IProgramOnboard> = ({
               <AntdButton style={{ margin: "0 8px" }} onClick={handleSecondaryButtonClick}>
                 {translator("settings.program.button.saveDraft")}
               </AntdButton>
-              {/* <AntdButton style={{ margin: "0 8px" }} onClick={prev}>
-                {translator("settings.program.button.previous")}
-              </AntdButton> */}
             </>
           )}
           {current === steps.length - 1 && (
@@ -79,9 +76,6 @@ const ProgramOnboard: React.FC<IProgramOnboard> = ({
               <AntdButton htmlType="submit" style={{ margin: "0 8px" }}>
                 {translator("settings.program.button.saveDraft")}
               </AntdButton>
-              {/* <AntdButton style={{ margin: "0 8px" }} onClick={prev}>
-                {translator("settings.program.button.previous")}
-              </AntdButton> */}
             </>
           )}
         </div>
