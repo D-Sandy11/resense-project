@@ -15,12 +15,16 @@ interface IProgramOnboard {
   handleSecondaryButtonClick: () => Promise;
   form: FormInstance;
   current: number;
+  handleRadioChange: (e: RadioChangeEvent) => void;
+  selectedOption: string;
 }
 interface IProgramInfoModalProps {
   form: FormInstance;
   cbcSelected: boolean;
   handleCbcChange: (e: RadioChangeEvent) => void;
   handleFinish: () => Promise<void>;
+  handleRadioChange: (e: RadioChangeEvent) => void;
+  selectedOption: string;
 }
 interface IBatchWiseInfoModalProps {
   form: FormInstance;

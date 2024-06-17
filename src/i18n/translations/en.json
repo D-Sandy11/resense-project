@@ -545,7 +545,8 @@
           "cbcElectiveSystem": "Implementation of CBCS / Elective Course System",
           "yearOfImplementation": "Year of Implementation",
           "linkToDocument": "Link to Document",
-          "documentUpload": "Document Upload"
+          "documentUpload": "Document Upload",
+          "programCode": "Program Code"
         },
         "radioValue": {
           "systemGenerated": "systemGenerated",
@@ -556,7 +557,8 @@
           "educationalUnit": "Educational Unit",
           "EnrollmentNumber": "Student Enrollment Number",
           "instituteProgramCode": "Institute Program Code",
-          "linkToDocument": "Link to Document"
+          "linkToDocument": "Link to Document",
+          "promoCode": "Enter Progrom Code"
         },
         "message": {
           "programName": "Please enter program name",
@@ -576,7 +578,8 @@
           "cbcElectiveSystem": "Please select if CBCS / Elective Course System is implemented",
           "yearOfImplementation": "Please select Year of Implementation",
           "linkToDocument": "Please enter Link to Document",
-          "documentUpload": "Please upload a Document"
+          "documentUpload": "Please upload a Document",
+          "promoCode": "Please enter Program Code"
         }
       },
       "stepper": {

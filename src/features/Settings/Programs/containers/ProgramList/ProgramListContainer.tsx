@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import ProgramListComponent from "@/features/Settings/Programs/components/ProgramList/ProgramListComponent";
+import ProgramListComponent from "@/features/Settings/Programs/compontents/ProgramList/ProgramListComponent";
 
 const ProgramListContainer: React.FC = () => {
   const [isProdgramInfoModalOpen, setIsProdgramInfoModalOpen] = useState(false);

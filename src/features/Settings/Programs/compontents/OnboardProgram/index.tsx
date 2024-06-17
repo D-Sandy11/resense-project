@@ -18,10 +18,9 @@ const ProgramOnboard: React.FC<IProgramOnboard> = ({
   handleSecondaryButtonClick,
   form,
   current,
+  handleRadioChange,
+  selectedOption,
 }) => {
-  // const [current, setCurrent] = useState(0);
-  // const [form] = Form.useForm(); // Form instance
-
   const steps = [
     {
       key: "1",
@@ -32,6 +31,8 @@ const ProgramOnboard: React.FC<IProgramOnboard> = ({
           cbcSelected={cbcSelected}
           handleCbcChange={handleCbcChange}
           handleFinish={handleFinish}
+          handleRadioChange={handleRadioChange}
+          selectedOption={selectedOption}
         />
       ),
     },

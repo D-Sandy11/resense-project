@@ -20,7 +20,14 @@ import { IProgramInfoModalProps } from "@/features/Settings/Programs/program";
 
 const { Option } = AntdSelect;
 
-const ProgramInfoModal: React.FC<IProgramInfoModalProps> = ({ form, cbcSelected, handleCbcChange, handleFinish }) => {
+const ProgramInfoModal: React.FC<IProgramInfoModalProps> = ({
+  form,
+  cbcSelected,
+  handleCbcChange,
+  handleFinish,
+  handleRadioChange,
+  selectedOption,
+}) => {
   return (
     <>
       {/* programPrimary */}
@@ -220,20 +227,35 @@ const ProgramInfoModal: React.FC<IProgramInfoModalProps> = ({ form, cbcSelected,
           </AntdCol>
 
           {/* BluNode Program Code */}
-          <AntdForm.Item
-            label={translator("settings.program.programInfo.label.blunodeProgramCode")}
-            name="blunodeProgramCode"
-            rules={[{ required: true, message: translator("settings.program.programInfo.message.blunodeProgramCode") }]}
-          >
-            <AntdRadio.Group>
-              <AntdRadio value={translator("settings.program.programInfo.radioValue.systemGenerated")}>
-                {translator("settings.program.programInfo.newSystemGenerated")}
-              </AntdRadio>
-              <AntdRadio value={translator("settings.program.programInfo.radioValue.enterManually")}>
-                {translator("settings.program.programInfo.newEnterManually")}
-              </AntdRadio>
-            </AntdRadio.Group>
-          </AntdForm.Item>
+          <AntdCol span={8}>
+            <AntdForm.Item
+              label={translator("settings.program.programInfo.label.blunodeProgramCode")}
+              name="blunodeProgramCode"
+              rules={[
+                { required: true, message: translator("settings.program.programInfo.message.blunodeProgramCode") },
+              ]}
+            >
+              <AntdRadio.Group onChange={handleRadioChange}>
+                <AntdRadio value={translator("settings.program.programInfo.radioValue.systemGenerated")}>
+                  {translator("settings.program.programInfo.newSystemGenerated")}
+                </AntdRadio>
+                <AntdRadio value={translator("settings.program.programInfo.radioValue.enterManually")}>
+                  {translator("settings.program.programInfo.newEnterManually")}
+                </AntdRadio>
+              </AntdRadio.Group>
+            </AntdForm.Item>
+          </AntdCol>
+          {selectedOption === translator("settings.program.programInfo.radioValue.enterManually") && (
+            <AntdCol span={8}>
+              <AntdForm.Item
+                label={translator("settings.program.programInfo.label.programCode")}
+                name="promoCode"
+                rules={[{ required: true, message: translator("settings.program.programInfo.message.promoCode") }]}
+              >
+                <AntdInput placeholder={translator("settings.program.programInfo.placeholder.promoCode")} />
+              </AntdForm.Item>
+            </AntdCol>
+          )}
         </AntdRow>
         <AntdDivider />
 
