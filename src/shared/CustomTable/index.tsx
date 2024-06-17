@@ -13,6 +13,7 @@ import { IFacultyData } from "@/features/Settings/AcademicMasters/FacultyOfStudy
 import { IProgramRequirement } from "@/features/Settings/AcademicMasters/ProgramAdditionalRequirement/requirement";
 import { IEducationalUnitResponse } from "@/features/Settings/EducationalUnit/educational";
 import { IProgramStructureItem } from "@/features/Settings/AcademicMasters/ProgramStructures/programStructure";
+import { IAcademicYear } from "@/features/Settings/AcademicYear/utils";
 
 type ICommonType =
   | IsubFacultyData
@@ -26,7 +27,8 @@ type ICommonType =
   | IFacultyData
   | IProgramRequirement
   | IProgramStructureItem
-  | IEducationalUnitResponse;
+  | IEducationalUnitResponse
+  | IAcademicYear;
 
 interface ISortTableProps<T> {
   isLoading?: boolean;

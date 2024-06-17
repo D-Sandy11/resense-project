@@ -23,3 +23,10 @@ export const DOCUMENTS_API_ENDPOINTS = {
 
 //Educational Unit APIs
 export const EDUCATIONAL_UNIT_URL = "educational_units";
+
+//academic year api
+export const ACADEMICYEARURL = "org_academic_years/added_unadded_years";
+export const ACADEMICYEARPOSTURL = "org_academic_years";
+export const ACADEMICYEARGETURL = "org_academic_years/fetch_academic_year";
+export const ACADEMICYEARPUTURL = "org_academic_years/:uid";
+export const ACADEMICYEARAUTOFILLURL = "org_academic_years/auto_fetch_dates";

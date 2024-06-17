@@ -1,13 +1,12 @@
 import React from "react";
-import { AntdTypography, AntdFlex, AntdDatePicker, AntdForm } from "@/core/AntdWrappers";
+import { AntdTypography, AntdFlex, AntdDatePicker, AntdForm, AntdSelect } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
-import { IAcademicYearEditFormProps } from "@/features/Settings/settings";
+import { IAcademicYearAddFormProps } from "@/features/Settings/AcademicYear/academicYear";
 
 const { Title, Text } = AntdTypography;
+const { Option } = AntdSelect;
 
-const AddAcademicYearEditModel: React.FC<IAcademicYearEditFormProps> = ({ formik }) => {
-  const { setFieldValue, values } = formik;
-
+const AddAcademicYearEditModel: React.FC<IAcademicYearAddFormProps> = ({ values, errors, setFieldValue, dropDown }) => {
   return (
     <AntdForm layout="vertical">
       <AntdFlex vertical gap="small">
@@ -19,7 +18,22 @@ const AddAcademicYearEditModel: React.FC<IAcademicYearEditFormProps> = ({ formik
         <AntdFlex justify="space-between">
           <AntdFlex vertical>
             <Text>{translator("settings.academicYear.selectAcademicYear")}</Text>
-            <AntdDatePicker value={values.startDate} onChange={(value) => setFieldValue("startDate", value)} />
+            <AntdForm.Item
+              validateStatus={errors.selectStartDate ? "error" : ""}
+              help={errors.selectStartDate ? translator(errors.selectStartDate) : ""}
+            >
+              <AntdSelect
+                value={values.academicYear}
+                onChange={(value) => setFieldValue("academicYear", value)}
+                placeholder="select academic Year"
+              >
+                {dropDown.map((year) => (
+                  <Option key={year.value} value={year.value}>
+                    {year.label}
+                  </Option>
+                ))}
+              </AntdSelect>
+            </AntdForm.Item>
           </AntdFlex>
         </AntdFlex>
 
@@ -28,35 +42,73 @@ const AddAcademicYearEditModel: React.FC<IAcademicYearEditFormProps> = ({ formik
         <AntdFlex justify="space-between">
           <AntdFlex vertical>
             <Text>{translator("settings.academicYear.academicyearstartDate")}</Text>
-            <AntdDatePicker value={values.startDate} onChange={(value) => setFieldValue("startDate", value)} />
+            <AntdForm.Item
+              validateStatus={errors.diplomaStartDate ? "error" : ""}
+              help={errors.diplomaStartDate ? translator(errors.diplomaStartDate) : ""}
+            >
+              <AntdDatePicker
+                value={values.diplomaStartDate}
+                onChange={(value) => setFieldValue("diplomaStartDate", value)}
+              />
+            </AntdForm.Item>
           </AntdFlex>
           <AntdFlex vertical>
             <Text>{translator("settings.academicYear.academicyearEndDate")}</Text>
-            <AntdDatePicker value={values.endDate} onChange={(value) => setFieldValue("endDate", value)} />
+            <AntdForm.Item
+              validateStatus={errors.diplomaEndDate ? "error" : ""}
+              help={errors.diplomaEndDate ? translator(errors.diplomaEndDate) : ""}
+            >
+              <AntdDatePicker
+                value={values.diplomaEndDate}
+                onChange={(value) => setFieldValue("diplomaEndDate", value)}
+              />
+            </AntdForm.Item>
           </AntdFlex>
         </AntdFlex>
+
         <Title level={5}>{translator("settings.academicYear.ug")}</Title>
 
         <AntdFlex justify="space-between">
           <AntdFlex vertical>
             <Text>{translator("settings.academicYear.academicyearstartDate")}</Text>
-            <AntdDatePicker value={values.startDate} onChange={(value) => setFieldValue("startDate", value)} />
+            <AntdForm.Item
+              validateStatus={errors.ugStartDate ? "error" : ""}
+              help={errors.ugStartDate ? translator(errors.ugStartDate) : ""}
+            >
+              <AntdDatePicker value={values.ugStartDate} onChange={(value) => setFieldValue("ugStartDate", value)} />
+            </AntdForm.Item>
           </AntdFlex>
           <AntdFlex vertical>
             <Text>{translator("settings.academicYear.academicyearEndDate")}</Text>
-            <AntdDatePicker value={values.endDate} onChange={(value) => setFieldValue("endDate", value)} />
+            <AntdForm.Item
+              validateStatus={errors.ugEndDate ? "error" : ""}
+              help={errors.ugEndDate ? translator(errors.ugEndDate) : ""}
+            >
+              <AntdDatePicker value={values.ugEndDate} onChange={(value) => setFieldValue("ugEndDate", value)} />
+            </AntdForm.Item>
           </AntdFlex>
         </AntdFlex>
+
         <Title level={5}>{translator("settings.academicYear.pg")}</Title>
 
         <AntdFlex justify="space-between">
           <AntdFlex vertical>
             <Text>{translator("settings.academicYear.academicyearstartDate")}</Text>
-            <AntdDatePicker value={values.startDate} onChange={(value) => setFieldValue("startDate", value)} />
+            <AntdForm.Item
+              validateStatus={errors.pgStartDate ? "error" : ""}
+              help={errors.pgStartDate ? translator(errors.pgStartDate) : ""}
+            >
+              <AntdDatePicker value={values.pgStartDate} onChange={(value) => setFieldValue("pgStartDate", value)} />
+            </AntdForm.Item>
           </AntdFlex>
           <AntdFlex vertical>
             <Text>{translator("settings.academicYear.academicyearEndDate")}</Text>
-            <AntdDatePicker value={values.endDate} onChange={(value) => setFieldValue("endDate", value)} />
+            <AntdForm.Item
+              validateStatus={errors.pgEndDate ? "error" : ""}
+              help={errors.pgEndDate ? translator(errors.pgEndDate) : ""}
+            >
+              <AntdDatePicker value={values.pgEndDate} onChange={(value) => setFieldValue("pgEndDate", value)} />
+            </AntdForm.Item>
           </AntdFlex>
         </AntdFlex>
       </AntdFlex>

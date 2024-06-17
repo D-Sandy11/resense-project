@@ -15,6 +15,7 @@ import { initialState } from "@/features/LandingPage/slice";
 
 import { LOGGED_IN_USER } from "@/utils/constants/appConstants";
 import bankAccountApi from "@/features/Settings/BankAccounts/api";
+import academicYearApi from "@/features/Settings/AcademicYear/api";
 
 const preloadedState = {
   login: session.getItem(LOGGED_IN_USER) || initialState,
@@ -34,6 +35,7 @@ const store = configureStore({
       programAdditionalRequirementApi.middleware,
       documentsApi.middleware,
       educationalUnitApi.middleware,
+      academicYearApi.middleware,
     ]),
   devTools: true,
 });
