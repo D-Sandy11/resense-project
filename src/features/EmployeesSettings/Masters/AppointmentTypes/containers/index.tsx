@@ -22,7 +22,6 @@ const AppointmentTypesContainer: React.FC = () => {
 
   const { data: showApoointmentData, isLoading } = useListAppointmentTypeQuery(undefined, { refetchOnFocus: true });
 
-
   const handleOnSubmit = async (values: IAppointmentType) => {
     const response = await addApponitmentMutation({
       appointment_type: {
