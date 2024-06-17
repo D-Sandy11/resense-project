@@ -14,9 +14,9 @@ const ProgramInfoContainer = () => {
     setCbcSelected(e.target.value === YES);
   };
   const next = async () => {
-    const values = await form.validateFields(); // Validate current step's form fields
+    const values = await form.validateFields();
     console.log("Current Step Values:", values);
-    setCurrent(current + 1); // Move to next step if validation passes
+    setCurrent(current + 1);
   };
 
   const prev = () => {
@@ -26,12 +26,10 @@ const ProgramInfoContainer = () => {
   const handleFinish = async () => {
     const values = await form.validateFields();
     console.log("Form Values:", values);
-
-    // Handle form submission logic here if needed
   };
 
   const handleSecondaryButtonClick = async () => {
-    const values = await form.validateFields(); // Validate current step's form fields
+    const values = await form.validateFields();
     console.log("Current Step Values for draft:", values);
   };
   const handleRadioChange = (e: RadioChangeEvent) => {

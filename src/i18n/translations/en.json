@@ -590,6 +590,9 @@
           "QualificationTitle": "Qualification Title(Degree)",
           "BatchWiseInfo": "Batch-wise Info"
         }
+      },
+      "batchWiseInfoModal": {
+        "label": {}
       }
     }
   },
