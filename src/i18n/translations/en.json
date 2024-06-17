@@ -558,7 +558,8 @@
           "EnrollmentNumber": "Student Enrollment Number",
           "instituteProgramCode": "Institute Program Code",
           "linkToDocument": "Link to Document",
-          "promoCode": "Enter Progrom Code"
+          "promoCode": "Enter Progrom Code",
+          "selectYear": "Select Year"
         },
         "message": {
           "programName": "Please enter program name",

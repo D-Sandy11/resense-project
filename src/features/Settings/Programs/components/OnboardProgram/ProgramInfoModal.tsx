@@ -17,6 +17,8 @@ import { UploadOutlined } from "@ant-design/icons";
 
 import translator from "@/i18n/translator";
 import { IProgramInfoModalProps } from "@/features/Settings/Programs/program";
+import { InfoCircleOutlined } from "@/core/AntdIconsWrappers";
+import { themeConfig } from "@/ThemeConfig";
 
 const { Option } = AntdSelect;
 
@@ -132,7 +134,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModalProps> = ({
                 <span>
                   {translator("settings.program.programInfo.label.EnrollmentNumber")}
                   <AntdTooltip title={translator("settings.program.programInfo.enrollmentNumber")}>
-                    <span style={{ marginLeft: 8, cursor: "pointer", color: "#1890ff" }}>ⓘ</span>
+                    <InfoCircleOutlined style={{ marginLeft: 8, color: themeConfig.token.secondaryGrey }} />
                   </AntdTooltip>
                 </span>
               }
@@ -157,7 +159,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModalProps> = ({
                 <span>
                   {translator("settings.program.programInfo.label.parentProgram")}
                   <AntdTooltip title={translator("settings.program.programInfo.parentProgram")}>
-                    <span style={{ marginLeft: 8, cursor: "pointer", color: "#1890ff" }}>ⓘ</span>
+                    <InfoCircleOutlined style={{ marginLeft: 8, color: themeConfig.token.secondaryGrey }} />
                   </AntdTooltip>
                 </span>
               }
@@ -213,7 +215,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModalProps> = ({
                 <span>
                   {translator("settings.program.programInfo.label.instituteProgramCode")}
                   <AntdTooltip title={translator("settings.program.programInfo.instituteProgramCode")}>
-                    <span style={{ marginLeft: 8, cursor: "pointer", color: "#1890ff" }}>ⓘ</span>
+                    <InfoCircleOutlined style={{ marginLeft: 8, color: themeConfig.token.secondaryGrey }} />
                   </AntdTooltip>
                 </span>
               }
@@ -334,7 +336,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModalProps> = ({
                   { required: true, message: translator("settings.program.programInfo.message.yearOfImplementation") },
                 ]}
               >
-                <AntdSelect placeholder="Select Year" defaultValue="2023">
+                <AntdSelect placeholder={translator("settings.program.programInfo.placeholder.selectYear")}>
                   <Option value="2023">2023</Option>
                   <Option value="2024">2024</Option>
                   <Option value="2025">2025</Option>
