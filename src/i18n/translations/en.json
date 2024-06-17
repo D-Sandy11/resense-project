@@ -26,8 +26,7 @@
   "employeeMenu": {
     "formFields": "Form Fields",
     "masters": "Masters",
-    "employeeSettings":"Employee Settings"
-
+    "employeeSettings": "Employee Settings"
   },
   "settings": {
     "backToApplication": "Back To Application",
