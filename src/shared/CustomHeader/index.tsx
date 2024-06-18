@@ -27,7 +27,7 @@ const CustomHeader: React.FC = () => {
   const { access_count: accessCount = 0 } = useAppSelector((state: RootState) => state.login);
 
   // Is settings page
-  const isSettingsPage = pathname.includes("settings");
+  const isSettingsPage = pathname.includes("/settings");
 
   const handleSwitchLogin = () => {
     dispatch(removeClientToken());

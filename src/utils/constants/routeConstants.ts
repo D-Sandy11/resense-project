@@ -36,7 +36,7 @@ export const SETTINGS_ROUTES = {
 };
 
 export const EMPLOYEE_ROUTES = {
-  GENDER: "employee-settings/masters/gender",
-  DESIGNATION: "employee-settings/masters/designation",
-  APPOINTMENT_TYPE: "employee-settings/masters/appointment",
+  GENDER: "employee-settings-masters-gender",
+  DESIGNATION: "employee-settings-masters-designation",
+  APPOINTMENT_TYPE: "employee-settings-masters-appointment",
 };
