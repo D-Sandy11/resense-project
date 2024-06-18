@@ -4,15 +4,19 @@ import GenderContainer from "@/features/Employees/EmployeesSettings/Masters/Gend
 import DesignationContainer from "@/features/Employees/EmployeesSettings/Masters/Designation/containers/index";
 import AppointmentTypesContainer from "@/features/Employees/EmployeesSettings/Masters/AppointmentTypes/containers/index";
 
-import { AntdFlex, AntdTypography } from "@/core/AntdWrappers";
-import translator from "@/i18n/translator";
 import CustomTabs from "@/shared/CustomTab";
+
+import { AntdFlex, Typography } from "@/core/AntdWrappers";
+
+import translator from "@/i18n/translator";
 
 import { EMPLOYEES_ROUTES } from "@/utils/constants/routeConstants";
 
 const { GENDER, DESIGNATION, APPOINTMENT_TYPE } = EMPLOYEES_ROUTES;
 
-const EmployeeTabs: React.FC = () => {
+const { Title } = Typography;
+
+const EmployeeMastersContainer: React.FC = () => {
   const items = [
     {
       key: GENDER,
@@ -35,9 +39,9 @@ const EmployeeTabs: React.FC = () => {
   return (
     <AntdFlex vertical gap={16} className="flex-1 ovf-y">
       <AntdFlex justify="space-between" className="rs-sub-page-head">
-        <AntdTypography.Title level={5} className="fw-bold">
+        <Title level={5} className="fw-bold">
           {translator("employeeMasters.title")}
-        </AntdTypography.Title>
+        </Title>
       </AntdFlex>
       <AntdFlex className="flex-1 ovf-y flex-column rs-page-content">
         <AntdFlex className="flex-column bg-light p-rel">
@@ -48,4 +52,4 @@ const EmployeeTabs: React.FC = () => {
   );
 };
 
-export default EmployeeTabs;
+export default EmployeeMastersContainer;

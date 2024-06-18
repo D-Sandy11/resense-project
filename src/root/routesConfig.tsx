@@ -10,10 +10,8 @@ import Dashboard from "@/features/Dashboard";
 import { ROUTES } from "@/utils/constants/routeConstants";
 
 import Settings from "@/features/Settings";
-import FormFields from "@/features/EmployeesSettings/FormFields/containers";
-import EmployeeTabsContainer from "@/features/Employees/EmployeesSettings/Masters/EmployeeTabsContainer";
-
-const { NOT_FOUND, LANDING_PAGE, ACCESS_LIST, INVALID_INVITATION, DASHBOARD, SETTINGS, EMPLOYEES, FORMFIELDS } = ROUTES;
+import Employees from "@/features/Employees";
+const { NOT_FOUND, LANDING_PAGE, ACCESS_LIST, INVALID_INVITATION, DASHBOARD, SETTINGS, EMPLOYEES } = ROUTES;
 
 export interface IRoutesConfig {
   key: string;
@@ -83,19 +81,10 @@ const routesConfig: Array<IRoutesConfig> = [
   {
     key: "employees",
     path: EMPLOYEES + "/*",
-    element: <EmployeeTabsContainer />,
+    element: <Employees />,
     isProtected: true,
     isClient: true,
     isHeader: true,
-    isSidebar: true,
-  },
-  {
-    key: "formfields",
-    path: FORMFIELDS,
-    element: <FormFields />,
-    isProtected: false,
-    isClient: true,
-    isHeader: false,
     isSidebar: true,
   },
 ];

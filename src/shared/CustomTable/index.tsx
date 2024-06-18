@@ -1,5 +1,4 @@
 import { ColumnsType, TablePaginationConfig } from "antd/es/table";
-
 import { AntdTable } from "@/core/AntdWrappers";
 import CustomSpinner from "@/shared/CustomSpinner";
 
@@ -12,8 +11,12 @@ import { IFacultyData } from "@/features/Settings/AcademicMasters/FacultyOfStudy
 import { IProgramRequirement } from "@/features/Settings/AcademicMasters/ProgramAdditionalRequirement/requirement";
 import { IEducationalUnitResponse } from "@/features/Settings/EducationalUnit/educational";
 import { IProgramStructureItem } from "@/features/Settings/AcademicMasters/ProgramStructures/programStructure";
-import { IAppointmentData, IDesignationData, IGenderData } from "@/features/Employees/EmployeesSettings/Masters/employee_masters";
-import { ITableData } from "@/features/EmployeesSettings/FormFields/formfields";
+import {
+  IAppointmentData,
+  IDesignationData,
+  IGenderData,
+} from "@/features/Employees/EmployeesSettings/Masters/employee_masters";
+import { ICustomTableComponents, ITableData } from "@/features/Employees/EmployeesSettings/FormFields/formfields";
 
 import "./style.scss";
 
@@ -44,6 +47,7 @@ interface ISortTableProps<T extends ICommonType> {
   className?: string;
   isPagination?: false | TablePaginationConfig | undefined;
   tableTitle?: string;
+  components?: ICustomTableComponents;
 }
 
 export const CustomTable = <T extends ICommonType>({
@@ -55,6 +59,7 @@ export const CustomTable = <T extends ICommonType>({
   onRow,
   isPagination,
   tableTitle,
+  components,
   ...otherProps
 }: ISortTableProps<T>) => {
   return (
@@ -67,6 +72,7 @@ export const CustomTable = <T extends ICommonType>({
       dataSource={dataSource}
       columns={columns}
       onRow={onRow}
+      components={components}
       {...otherProps}
     />
   );

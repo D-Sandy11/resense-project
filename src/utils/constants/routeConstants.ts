@@ -6,7 +6,6 @@ export const ROUTES = {
   DASHBOARD: "/dashboard",
   SETTINGS: "/settings",
   EMPLOYEES: "/employees",
-  FORMFIELDS: "/formfields",
 };
 
 export const SETTINGS_ROUTES = {

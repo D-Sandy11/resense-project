@@ -38,3 +38,5 @@ export const UNI_INST_API = {
   ESTABLISHMENT_YEARS_URL: "academic_years",
   EDU_LEVEL_UPDATE_URL: "edu_levels/:uid",
 };
+// FormFields APIs
+export const FORMFIELDS = "employee_form_fields";
