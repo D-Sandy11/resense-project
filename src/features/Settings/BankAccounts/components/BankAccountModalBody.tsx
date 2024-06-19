@@ -9,14 +9,12 @@ import {
   AntdRow,
   AntdSelect,
   AntdTypography,
-  Typography,
 } from "@/core/AntdWrappers";
+import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import translator from "@/i18n/translator";
 
 import { DELETE, MANUAL, SELECT } from "@/features/Settings/constants";
 import { IBankAccountModalBodyProps } from "@/features/Settings/BankAccounts/AddBankAccount";
-
-const { Text } = Typography;
 
 const BankAccountModalBody: React.FC<IBankAccountModalBodyProps> = ({
   formik,
@@ -59,10 +57,7 @@ const BankAccountModalBody: React.FC<IBankAccountModalBodyProps> = ({
           <AntdRow>
             <AntdCol span={12}>
               <AntdForm.Item required>
-                <Text className="fs-3 form-label-text d-block mb-0.5">
-                  {translator("settings.bankaccounts.addBankName")}
-                  <Text className="error-message fs-2">*</Text>
-                </Text>
+                <CustomAsteriskMark value={translator("settings.bankaccounts.addBankName")} />
                 <AntdRadio.Group value={bankNameInput} onChange={handleRadioChange}>
                   <AntdRadio value="manual">{translator("settings.bankaccounts.addBankAccount.addManually")}</AntdRadio>
                   <AntdRadio value="select">{translator("settings.bankaccounts.addBankAccount.select")}</AntdRadio>
@@ -72,10 +67,7 @@ const BankAccountModalBody: React.FC<IBankAccountModalBodyProps> = ({
           </AntdRow>
           <AntdRow gutter={60}>
             <AntdCol span={12}>
-              <Text className="fs-3 form-label-text d-block mb-0.5">
-                {translator("settings.bankaccounts.bankName")}
-                <Text className="error-message fs-2">*</Text>
-              </Text>
+              <CustomAsteriskMark value={translator("settings.bankaccounts.bankName")} />
               <AntdForm.Item>
                 {bankNameInput === MANUAL && (
                   <AntdForm.Item
@@ -110,10 +102,7 @@ const BankAccountModalBody: React.FC<IBankAccountModalBodyProps> = ({
               </AntdForm.Item>
             </AntdCol>
             <AntdCol span={12}>
-              <Text className="fs-3 form-label-text d-block mb-0.5">
-                {translator("settings.bankaccounts.branch")}
-                <Text className="error-message fs-2">*</Text>
-              </Text>
+              <CustomAsteriskMark value={translator("settings.bankaccounts.branch")} />
               <AntdForm.Item
                 className="mb-0"
                 required
@@ -131,10 +120,7 @@ const BankAccountModalBody: React.FC<IBankAccountModalBodyProps> = ({
           </AntdRow>
           <AntdRow gutter={60}>
             <AntdCol span={12}>
-              <Text className="fs-3 form-label-text d-block mb-0.5">
-                {translator("settings.bankaccounts.ifsc")}
-                <Text className="error-message fs-2">*</Text>
-              </Text>
+              <CustomAsteriskMark value={translator("settings.bankaccounts.ifsc")} />
               <AntdForm.Item
                 className="mb-0"
                 required
@@ -150,10 +136,7 @@ const BankAccountModalBody: React.FC<IBankAccountModalBodyProps> = ({
               </AntdForm.Item>
             </AntdCol>
             <AntdCol span={12}>
-              <Text className="fs-3 form-label-text d-block mb-0.5">
-                {translator("settings.bankaccounts.accountNumber")}
-                <Text className="error-message fs-2">*</Text>
-              </Text>
+              <CustomAsteriskMark value={translator("settings.bankaccounts.accountNumber")} />
               <AntdForm.Item
                 className="mb-0"
                 required
@@ -188,33 +171,21 @@ const BankAccountModalBody: React.FC<IBankAccountModalBodyProps> = ({
             <br /> */}
             <AntdRow gutter={60}>
               <AntdCol span={12}>
-                <Text className="fs-3 form-label-text d-block mb-0.5">
-                  {translator("settings.bankaccounts.bankName")}
-                  <Text className="error-message fs-2">*</Text>
-                </Text>
+                <CustomAsteriskMark value={translator("settings.bankaccounts.bankName")} />
                 <AntdTypography.Text className="fs-3 form-text">{bankAccountValues.name}</AntdTypography.Text>
               </AntdCol>
               <AntdCol span={12}>
-                <Text className="fs-3 form-label-text d-block mb-0.5">
-                  {translator("settings.bankaccounts.branch")}
-                  <Text className="error-message fs-2">*</Text>
-                </Text>
+                <CustomAsteriskMark value={translator("settings.bankaccounts.branch")} />
                 <AntdTypography.Text className="fs-3 form-text">{bankAccountValues.branch}</AntdTypography.Text>
               </AntdCol>
             </AntdRow>
             <AntdRow gutter={60}>
               <AntdCol span={12}>
-                <Text className="fs-3 form-label-text d-block mb-0.5">
-                  {translator("settings.bankaccounts.ifsc")}
-                  <Text className="error-message fs-2">*</Text>
-                </Text>
+                <CustomAsteriskMark value={translator("settings.bankaccounts.ifsc")} />
                 <AntdTypography.Text className="fs-3 form-text">{bankAccountValues.ifsc}</AntdTypography.Text>
               </AntdCol>
               <AntdCol span={12}>
-                <Text className="fs-3 form-label-text d-block mb-0.5">
-                  {translator("settings.bankaccounts.accountNumber")}
-                  <Text className="error-message fs-2">*</Text>
-                </Text>
+                <CustomAsteriskMark value={translator("settings.bankaccounts.accountNumber")} />
                 <AntdTypography.Text className="fs-3 form-text">{bankAccountValues.account_number}</AntdTypography.Text>
               </AntdCol>
             </AntdRow>
