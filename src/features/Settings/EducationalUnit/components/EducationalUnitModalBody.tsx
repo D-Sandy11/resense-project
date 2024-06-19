@@ -1,11 +1,10 @@
 import React from "react";
 
-import { AntdCol, AntdForm, AntdInput, AntdRow, Typography } from "@/core/AntdWrappers";
+import { AntdCol, AntdForm, AntdInput, AntdRow } from "@/core/AntdWrappers";
+import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import translator from "@/i18n/translator";
 
 import { IEducationalUnitModal } from "@/features/Settings/EducationalUnit/educational";
-
-const { Text } = Typography;
 
 const EducationalUnitModalBody: React.FC<IEducationalUnitModal> = ({ formik }) => {
   const { touched, errors, values, handleBlur, handleChange } = formik;
@@ -14,10 +13,7 @@ const EducationalUnitModalBody: React.FC<IEducationalUnitModal> = ({ formik }) =
     <AntdForm layout="vertical">
       <AntdRow>
         <AntdCol span={12}>
-          <Text className="fs-3 form-label-text d-block mb-0.5">
-            {translator("settings.educationalUnit.modal.nameLabel")}
-            <Text className="error-message fs-2">*</Text>
-          </Text>
+          <CustomAsteriskMark value={translator("settings.educationalUnit.modal.nameLabel")} />
           <AntdForm.Item
             required
             validateStatus={touched.name && errors.name ? "error" : ""}
@@ -29,10 +25,7 @@ const EducationalUnitModalBody: React.FC<IEducationalUnitModal> = ({ formik }) =
       </AntdRow>
       <AntdRow>
         <AntdCol span={12}>
-          <Text className="fs-3 form-label-text d-block mb-0.5">
-            {translator("settings.educationalUnit.modal.codeLabel")}
-            <Text className="error-message fs-2">*</Text>
-          </Text>
+          <CustomAsteriskMark value={translator("settings.educationalUnit.modal.codeLabel")} />
           <AntdForm.Item
             required
             validateStatus={touched.code && errors.code ? "error" : ""}
