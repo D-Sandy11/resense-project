@@ -1,6 +1,12 @@
 import React from "react";
-import { AntdMenu, AntdDivider, AntdInput, AntdTypography, AntdFlex } from "@/core/AntdWrappers";
+import { AntdMenu, AntdDivider, AntdInput, Typography, AntdFlex } from "@/core/AntdWrappers";
 import { IAcademicYear } from "@/features/Settings/settings";
+import { SearchOutlined } from "@ant-design/icons";
+const { Text } = Typography;
+
+import { themeConfig } from "@/ThemeConfig";
+
+import "./style.scss";
 
 interface AcademicYearListProps {
   academicYears: IAcademicYear[];
@@ -14,16 +20,24 @@ const CustomListWithSearch: React.FC<AcademicYearListProps> = ({ academicYears, 
   };
 
   return (
-    <AntdFlex vertical>
-      <AntdFlex vertical={true} style={{ padding: 10, border: "1px solid #ccc", height: "100%" }}>
-        <AntdInput placeholder="Search" style={{ marginBottom: 16 }} />
-        <AntdMenu mode="inline" style={{ borderRight: 0 }}>
-          <AntdTypography.Title level={5} style={{ margin: 0 }}>
-            {title}
-          </AntdTypography.Title>
+    <AntdFlex vertical className="rs-org-custom-search">
+      <AntdFlex vertical={true} className="">
+        <AntdFlex className="rs-org-custom-search-head flex-column">
+          <AntdInput placeholder="Search" className="custom-serach-box" addonBefore={<SearchOutlined />} />
+          <AntdFlex className="custom-menu-list-head py-0.25">
+            <Text className="fs-3 m-0 wp100 text-center" style={{ color: themeConfig.token.secondaryGrey }}>
+              {title}
+            </Text>
+          </AntdFlex>
+        </AntdFlex>
+        <AntdMenu mode="inline" style={{ borderRight: 0 }} className="rs-org-custom-menu-list h-100 ovf-y">
           {academicYears.map((year, index) => (
             <React.Fragment key={year.key}>
-              <AntdMenu.Item key={year.key} onClick={() => handleYearClick(year.key)}>
+              <AntdMenu.Item
+                key={year.key}
+                onClick={() => handleYearClick(year.key)}
+                className="rs-org-custom-menu-list-menu fs-3 text-center"
+              >
                 {year.academicYear}
               </AntdMenu.Item>
               {index < academicYears.length - 1 && <AntdDivider style={{ margin: 0 }} />}
