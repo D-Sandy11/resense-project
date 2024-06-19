@@ -51,6 +51,7 @@ export const themeConfig = {
     Form: {
       labelColor: "var( --light-slate-gray)",
       labelFontSize: 12,
+      fontSize: 13,
     },
     Input: {
       colorTextPlaceholder: "var(--grey70)",
