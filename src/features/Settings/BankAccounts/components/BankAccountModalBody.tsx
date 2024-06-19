@@ -9,7 +9,6 @@ import {
   AntdRow,
   AntdSelect,
   AntdTypography,
-  Typography,
 } from "@/core/AntdWrappers";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import translator from "@/i18n/translator";
