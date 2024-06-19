@@ -22,12 +22,14 @@ const DesignationContainer: React.FC = () => {
 
   const [data, setData] = useState<IDataType[]>();
   const [isReordering, setIsReordering] = useState(false);
-  const toggleRedording = () => setIsReordering(!isReordering);
+  const toggleReordering = () => setIsReordering(!isReordering);
 
   const [addDesignationMutation] = useAddDesignationMutation();
   const [updateDesignationOrderMutation] = useUpdateDesignationOrderMutation();
 
-  const { data: fetchDesignation, isLoading } = useListDesignationQuery(undefined, { refetchOnFocus: true });
+  const [reload, setReload] = useState(false);
+
+  const { data: fetchDesignation, isLoading } = useListDesignationQuery();
 
   const handleOnSubmit = async (values: IDesignationType) => {
     const response = await addDesignationMutation({
@@ -50,18 +52,18 @@ const DesignationContainer: React.FC = () => {
 
   useEffect(() => {
     const transformedData: IDataType[] = fetchDesignation?.data.map((item: IDesignationData) => ({
-      key: item?.attributes?.uid, // Assuming id or key is present in the dataSource
+      key: item?.attributes?.uid,
       designation: item?.attributes?.designation,
     }));
     setData(transformedData);
-  }, [fetchDesignation?.data]);
+  }, [fetchDesignation?.data, reload]);
 
   const handleRowReorder = (reorderedData: IDataType[]) => {
     setData(reorderedData);
   };
 
   const handleReorderButtonClick = () => {
-    toggleRedording();
+    toggleReordering();
   };
 
   const handleDoneButtonClick = async () => {
@@ -75,12 +77,19 @@ const DesignationContainer: React.FC = () => {
 
       const { data: responseData } = response;
       if (responseData?.success) {
-        toggleRedording();
+        toggleReordering();
       }
     }
   };
+
   const handleCancelButtonClick = () => {
     setIsReordering(false);
+    setReload((prev) => !prev);
+  };
+
+  const handleOnCancel = () => {
+    toggleModalOpen();
+    formik.resetForm();
   };
 
   const formik = useFormik({
@@ -103,6 +112,7 @@ const DesignationContainer: React.FC = () => {
       handleReorderButtonClick={handleReorderButtonClick}
       handleDoneButtonClick={handleDoneButtonClick}
       handleCancelButtonClick={handleCancelButtonClick}
+      handleOnCancel={handleOnCancel}
     />
   );
 };

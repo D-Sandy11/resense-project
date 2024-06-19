@@ -102,7 +102,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainerDesignationProps> 
   return (
     <CustomActionPopoverComponent
       formik={formik}
-      actionListArray={programActionList(item?.attributes?.is_deletable && item?.attributes?.is_editable)}
+      actionListArray={programActionList()}
       isOpen={isOpen}
       selectedAction={selectedAction}
       togglePopoverOpen={togglePopoverOpen}

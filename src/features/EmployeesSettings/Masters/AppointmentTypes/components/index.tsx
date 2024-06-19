@@ -18,6 +18,7 @@ const AppointmentTypesComponent: React.FC<IAppointmentProps> = ({
   isLoading,
   toggleModalOpen,
   handleFormSubmit,
+  handleOnCancel,
 }) => {
   return (
     <AntdFlex vertical gap="middle">
@@ -47,7 +48,7 @@ const AppointmentTypesComponent: React.FC<IAppointmentProps> = ({
         primaryButtonText={translator("employeeMasters.createButton")}
         cancelText={translator("employeeMasters.cancelButton")}
         handlePrimaryButtonClick={handleFormSubmit}
-        handleOnCancel={toggleModalOpen}
+        handleOnCancel={handleOnCancel}
         isPrimaryButtonDisabled={!(formik.isValid && formik.dirty)}
       >
         <AppointmentModalBody formik={formik} />

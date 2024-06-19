@@ -58,6 +58,7 @@ const appointmentApi = createApi({
       invalidatesTags: ["appointment"],
     }),
   }),
+  refetchOnFocus: true,
 });
 
 export const {

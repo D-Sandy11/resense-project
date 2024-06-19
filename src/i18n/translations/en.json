@@ -339,9 +339,9 @@
     "createButton": "Create",
     "cancelButton": "Cancel",
     "action": "Action",
-    "genderRequired": "Please Provide the Gender",
-    "designationRequired": "Please Provide the Designation",
-    "appointmentRequired": "Please Provide the Appointment Types",
+    "genderRequired": "Please enter the Gender",
+    "designationRequired": "Please enter the Designation",
+    "appointmentRequired": "Please enter the Appointment Type",
     "menuOptions": {
       "gender": "Gender",
       "designation": "Designation",
@@ -349,16 +349,16 @@
     },
     "gender": {
       "title": "Genders",
-      "addGenderButton": "New Genders",
+      "addGenderButton": "Add New Genders",
       "createTitle": "Create Genders",
-      "tooltip": "Common for employee and students",
+      "tooltip": "The master is common for employee and students",
       "addPlacholder": "Enter Gender",
-      "editModalTitle": "Edit Gender",
-      "deleteModalTitle": "Delete Gender"
+      "editModalTitle": "Edit Genders",
+      "deleteModalTitle": "Delete Genders"
     },
     "designation": {
       "title": "Designations",
-      "addDesignationButton": "New Designation",
+      "addDesignationButton": "Add New Designation",
       "createTitle": "Create Designations",
       "reOrder": "Reorder",
       "doneButton": "Done",
@@ -369,8 +369,8 @@
     },
     "appointments": {
       "title": "Appointment Types",
-      "addAppointmentsButton": "New Appointment Types",
-      "createTitle": "Create Appointment",
+      "addAppointmentsButton": "Add New Appointment Types",
+      "createTitle": "Create Appointment Type",
       "addPlaceholder": "Enter Appointment Type",
       "editModalTitle": "Edit Appointment Type",
       "deleteModalTitle": "Delete Appointment Type"
