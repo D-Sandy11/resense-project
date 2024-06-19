@@ -98,7 +98,7 @@ const BankAccountModalBody: React.FC<IBankAccountModalBodyProps> = ({
                       placeholder={translator("settings.bankaccounts.selectbankAccountPlaceholder")}
                       onChange={(value) => formik.setFieldValue("name", value)}
                       onBlur={() => formik.setFieldTouched("name", true)}
-                      value={formik.values.name || undefined}
+                      value={formik.values.name || undefined} /*Todo need to change further*/
                       options={selectlist.map((option) => ({
                         value: option.value,
                         label: option.label,
@@ -176,7 +176,7 @@ const BankAccountModalBody: React.FC<IBankAccountModalBodyProps> = ({
             <AntdTypography.Title level={5} className="pb-1.5">
               {translator("settings.bankaccounts.addBankAccount.deleteMsg")}
             </AntdTypography.Title>
-          {/* TODO */}
+            {/* TODO */}
             {/* <AntdTypography.Text strong>{translator("settings.bankaccounts.educationalUnit")}:</AntdTypography.Text>
             <AntdTypography.Text>{bankAccountValues.edu_unit_uid}</AntdTypography.Text>
             <br /> */}

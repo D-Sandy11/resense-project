@@ -50,7 +50,7 @@ const BankAccounts: React.FC = () => {
       branch: values.branch,
       ifsc: values.ifsc,
       account_number: values.account_number,
-      // TODO
+      // TODO to add educational unit field later
       // edu_unit_uid: values.edu_unit_uid,
     });
 

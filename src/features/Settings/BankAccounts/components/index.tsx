@@ -38,40 +38,40 @@ const BankAccountsComponent: React.FC<IBankAccountComponent> = ({
           </AntdButton>
         </AntdFlex>
       </AntdFlex>
-      <AntdFlex className="rs-page-content flex-1 ovf-y flex-column">
-        <AntdFlex className="flex-1 ovf-y">
-          <AntdFlex className="flex-column p-rel flex-1 ovf-y">
-            <CustomTable
-              className="table-bordered"
-              dataSource={dataSource}
-              // columns={columns(showEduUnitName)}
-              columns={commonColumns()}
-            />
-          </AntdFlex>
-        </AntdFlex>
+      <AntdFlex justify="space-between">
+        <CustomTable
+          className="wp100"
+          isPagination={false}
+          dataSource={dataSource}
+          // Todo add educational unit which is required further.
+          // columns={columns(showEduUnitName)}
+          columns={commonColumns()}
+        />
       </AntdFlex>
 
-      <CustomModal
-        title={translator("settings.bankaccounts.addBankAccount.addBankButton")}
-        isOpen={isModalOpen}
-        closable={false}
-        footer={null}
-        primaryButtonText={translator("settings.bankaccounts.addBankAccount.addButton")}
-        cancelText={translator("settings.bankaccounts.cancel")}
-        handlePrimaryButtonClick={handleFormSubmit}
-        handleOnCancel={handleOnCancel}
-        isPrimaryButtonDisabled={!(formik.isValid && formik.dirty)}
-        className="rs-org-modal rs-org-modal-md"
-      >
-        <BankAccountModalBody
-          formik={formik}
-          selectedAction={ADD}
-          selectlist={selectlist}
-          eduactionalListOptions={educationListOptions}
-          bankNameInput={bankNameInput}
-          handleRadioChange={handleRadioChange}
-        />
-      </CustomModal>
+      {isModalOpen && (
+        <CustomModal
+          title={translator("settings.bankaccounts.addBankAccount.addBankButton")}
+          isOpen={isModalOpen}
+          closable={false}
+          footer={null}
+          width={700}
+          primaryButtonText={translator("settings.bankaccounts.addBankAccount.addButton")}
+          cancelText={translator("settings.bankaccounts.cancel")}
+          handlePrimaryButtonClick={handleFormSubmit}
+          handleOnCancel={handleOnCancel}
+          isPrimaryButtonDisabled={!(formik.isValid && formik.dirty)}
+        >
+          <BankAccountModalBody
+            formik={formik}
+            selectedAction={ADD}
+            selectlist={selectlist}
+            eduactionalListOptions={educationListOptions}
+            bankNameInput={bankNameInput}
+            handleRadioChange={handleRadioChange}
+          />
+        </CustomModal>
+      )}
     </AntdFlex>
   );
 };
