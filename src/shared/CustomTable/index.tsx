@@ -41,6 +41,7 @@ interface ISortTableProps<T extends ICommonType> {
   onRow?: () => { onClick: () => void };
   className?: string;
   isPagination?: false | TablePaginationConfig | undefined;
+  tableTitle?: string;
 }
 
 export const CustomTable = <T extends ICommonType>({
@@ -51,6 +52,7 @@ export const CustomTable = <T extends ICommonType>({
   scroll,
   onRow,
   isPagination,
+  tableTitle,
   ...otherProps
 }: ISortTableProps<T>) => {
   return (
@@ -59,6 +61,7 @@ export const CustomTable = <T extends ICommonType>({
       className={`rs-org-table wp100 ${className}`}
       scroll={scroll}
       pagination={isPagination}
+      title={tableTitle ? () => <span>{tableTitle}</span> : undefined}
       dataSource={dataSource}
       columns={columns}
       onRow={onRow}
