@@ -33,7 +33,7 @@ const UniOrInstiDetailsComponent: React.FC = () => {
         </Title>
       </AntdFlex>
       <AntdFlex className="flex-1 ovf-y flex-column rs-page-content">
-        <AntdFlex className="flex-column bg-light p-rel">
+        <AntdFlex className="flex-column bg-light p-rel flex-1 ovf-y">
           <CustomTabs items={items} />
         </AntdFlex>
       </AntdFlex>

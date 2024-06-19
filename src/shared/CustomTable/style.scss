@@ -1,0 +1,119 @@
+@import "@/assets/styles/core";
+@import "@/assets/styles/utilities";
+@import "@/assets/styles/custom-ant-theme";
+
+//Table
+
+.rs-org-table {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  height: 100%;
+  @extend .ovf-y;
+
+  .ant-spin-nested-loading {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    @extend .ovf-y;
+
+    .ant-spin-container,
+    .ant-table {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      @extend .ovf-y;
+    }
+
+    .ant-table-container {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .ant-table-container,
+    .ant-table-content {
+      @extend .ovf-y;
+    }
+  }
+
+  .ant-table {
+    background-color: transparent;
+
+    .ant-table-thead {
+      position: sticky;
+      top: 0;
+      background: var(--grey98Shade);
+      z-index: 2;
+
+      .ant-table-cell {
+        font-size: 0.75rem;
+        color: var(--light-slate-gray);
+        padding: 0.75rem 1rem;
+        border-bottom: 0;
+      }
+
+      tr {
+        &:first-child {
+          > *:first-child {
+            border-start-start-radius: 0;
+          }
+
+          > *:last-child {
+            border-start-end-radius: 0 !important;
+          }
+        }
+      }
+    }
+    .ant-table-tbody {
+      .ant-table-cell {
+        background-color: #fff;
+        font-size: 0.813rem;
+        color: var(--ebony-clay);
+        padding: 0.625rem 1rem;
+      }
+
+      tr {
+        &:last-child {
+          .ant-table-cell {
+            border-bottom: 0;
+          }
+        }
+      }
+    }
+  }
+
+  //Small Table
+  &.rs-org-small-table {
+    .ant-table {
+      .ant-table-thead {
+        padding: 1.25rem 0;
+        .ant-table-cell {
+          padding: 0.375rem 1rem;
+        }
+      }
+      .ant-table-tbody {
+        .ant-table-cell {
+          padding: 0.25rem 1rem;
+        }
+      }
+    }
+  }
+
+  //Borderd Table
+  &.table-bordered {
+    .ant-table-container {
+      background-color: var(--light);
+      border: 1px solid var(--grey86);
+      padding: 0.75rem 0;
+    }
+
+    .ant-table-content {
+      padding: 0 1.25rem;
+    }
+
+    .ant-table-container,
+    .ant-table-content {
+      border-radius: 0.5rem;
+    }
+  }
+}

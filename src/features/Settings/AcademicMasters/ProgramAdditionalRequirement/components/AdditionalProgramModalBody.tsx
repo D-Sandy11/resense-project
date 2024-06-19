@@ -1,6 +1,7 @@
 import React from "react";
 
-import { AntdFlex, AntdForm, AntdInput } from "@/core/AntdWrappers";
+import { AntdRow, AntdCol, AntdForm, AntdInput } from "@/core/AntdWrappers";
+import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import translator from "@/i18n/translator";
 
 import { ICreateAdditionalProgramModal } from "@/features/Settings/AcademicMasters/ProgramAdditionalRequirement/requirement";
@@ -10,26 +11,28 @@ const AdditionalProgramModalBody: React.FC<ICreateAdditionalProgramModal> = ({ f
 
   return (
     <AntdForm layout="vertical">
-      <AntdFlex vertical>
-        <AntdForm.Item
-          required
-          label={translator("settings.academicMasters.additionalPrograms.label")}
-          validateStatus={touched.program && errors.program ? "error" : ""}
-          help={touched.program && errors.program ? translator(errors.program) : ""}
-        >
-          <AntdInput
-            count={{
-              show: true,
-              max: 60,
-            }}
-            name="program"
-            type="text"
-            value={values.program}
-            onBlur={handleBlur}
-            onChange={handleChange}
-          />
-        </AntdForm.Item>
-      </AntdFlex>
+      <AntdRow>
+        <AntdCol span={18}>
+          <CustomAsteriskMark value={translator("settings.academicMasters.additionalPrograms.label")} />
+          <AntdForm.Item
+            required
+            validateStatus={touched.program && errors.program ? "error" : ""}
+            help={touched.program && errors.program ? translator(errors.program) : ""}
+          >
+            <AntdInput
+              count={{
+                show: true,
+                max: 60,
+              }}
+              name="program"
+              type="text"
+              value={values.program}
+              onBlur={handleBlur}
+              onChange={handleChange}
+            />
+          </AntdForm.Item>
+        </AntdCol>
+      </AntdRow>
     </AntdForm>
   );
 };

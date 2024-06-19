@@ -22,7 +22,7 @@ const BasicDetailsComponent: React.FC<IbasicDetailsComponentProps> = ({
   handleFormSubmit,
 }) => {
   return (
-    <AntdFlex vertical>
+    <AntdFlex vertical className="flex-1 ovf-y">
       <AntdFlex justify="space-between" className="rs-edit-btn p-abs">
         <AntdFlex>
           <AntdButton
@@ -36,7 +36,7 @@ const BasicDetailsComponent: React.FC<IbasicDetailsComponentProps> = ({
           </AntdButton>
         </AntdFlex>
       </AntdFlex>
-      <AntdFlex vertical justify="flex-start" className="py-1.5">
+      <AntdFlex vertical justify="flex-start" className="py-1.5 flex-1 ovf-y">
         <AntdFlex vertical gap={12} className="px-2">
           <AntdFlex>
             <Text className="fw-medium">{translator("settings.uniInstDetails.name")}</Text>
@@ -46,7 +46,7 @@ const BasicDetailsComponent: React.FC<IbasicDetailsComponentProps> = ({
             <AntdFlex vertical gap="small">
               <Text className="fs-3 form-label-text">
                 {translator("settings.uniInstDetails.uniInstName")}
-                <span className="error-message">*</span>
+                <Text className="error-message fs-2">*</Text>
               </Text>
               <Text className="fs-4 form-text">{basicDetailsInitialValues.uniInstName}</Text>
             </AntdFlex>
@@ -54,7 +54,7 @@ const BasicDetailsComponent: React.FC<IbasicDetailsComponentProps> = ({
             <AntdFlex vertical gap="small">
               <Text className="fs-3 form-label-text">
                 {translator("settings.uniInstDetails.displayName")}
-                <span className="error-message">*</span>
+                <span className="error-message fs-2">*</span>
               </Text>
               <Text className="fs-4 form-text">{basicDetailsInitialValues.displayName}</Text>
             </AntdFlex>
@@ -73,7 +73,7 @@ const BasicDetailsComponent: React.FC<IbasicDetailsComponentProps> = ({
               <AntdFlex vertical gap="small">
                 <Text className="fs-3 form-label-text">
                   {translator("settings.uniInstDetails.address")}
-                  <span className="error-message">*</span>
+                  <span className="error-message fs-2">*</span>
                 </Text>
                 <Text className="fs-4 form-text">{basicDetailsInitialValues.addressLine1}</Text>
                 <Text className="fs-4 form-text">{basicDetailsInitialValues.addressLine2}</Text>
@@ -84,7 +84,7 @@ const BasicDetailsComponent: React.FC<IbasicDetailsComponentProps> = ({
               <AntdFlex vertical gap="small">
                 <Text className="fs-3 form-label-text">
                   {translator("settings.uniInstDetails.city")}
-                  <span className="error-message">*</span>
+                  <span className="error-message fs-2">*</span>
                 </Text>
                 <Text className="fs-4 form-text">{basicDetailsInitialValues.city}</Text>
               </AntdFlex>
@@ -94,7 +94,7 @@ const BasicDetailsComponent: React.FC<IbasicDetailsComponentProps> = ({
               <AntdFlex vertical gap="small">
                 <Text className="fs-3 form-label-text">
                   {translator("settings.uniInstDetails.pincode")}
-                  <span className="error-message">*</span>
+                  <span className="error-message fs-2">*</span>
                 </Text>
                 <Text className="fs-4 form-text">{basicDetailsInitialValues.pincode}</Text>
               </AntdFlex>
@@ -103,7 +103,7 @@ const BasicDetailsComponent: React.FC<IbasicDetailsComponentProps> = ({
               <AntdFlex vertical gap="small">
                 <Text className="fs-3 form-label-text">
                   {translator("settings.uniInstDetails.country")}
-                  <span className="error-message">*</span>
+                  <span className="error-message fs-2">*</span>
                 </Text>
                 <Text className="fs-4 form-text">{basicDetailsInitialValues.country}</Text>
               </AntdFlex>
@@ -112,7 +112,7 @@ const BasicDetailsComponent: React.FC<IbasicDetailsComponentProps> = ({
               <AntdFlex vertical gap="small">
                 <Text className="fs-3 form-label-text">
                   {translator("settings.uniInstDetails.state")}
-                  <span className="error-message">*</span>
+                  <span className="error-message fs-2">*</span>
                 </Text>
                 <Text className="fs-4 form-text">{basicDetailsInitialValues.state}</Text>
               </AntdFlex>

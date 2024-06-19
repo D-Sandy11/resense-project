@@ -14,6 +14,8 @@ import { IEducationalUnitResponse } from "@/features/Settings/EducationalUnit/ed
 import { IProgramStructureItem } from "@/features/Settings/AcademicMasters/ProgramStructures/programStructure";
 import { IAppointmentData, IDesignationData, IGenderData } from "@/features/EmployeesSettings/Masters/employee_masters";
 
+import "./style.scss";
+
 type ICommonType =
   | IsubFacultyData
   | ItermDuration
@@ -54,11 +56,11 @@ export const CustomTable = <T extends ICommonType>({
   return (
     <AntdTable
       loading={{ indicator: <CustomSpinner />, spinning: isLoading }}
-      className={className}
+      className={`rs-org-table wp100 ${className}`}
+      scroll={scroll}
       pagination={isPagination}
       dataSource={dataSource}
       columns={columns}
-      scroll={scroll}
       onRow={onRow}
       {...otherProps}
     />

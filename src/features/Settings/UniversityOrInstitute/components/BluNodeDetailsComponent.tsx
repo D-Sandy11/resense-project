@@ -36,7 +36,7 @@ const BluNodeDetailsComponent: React.FC<IbluNodeDetailsProps> = ({
             <AntdCol span={8}>
               <AntdFlex vertical gap="small">
                 <Text className="fs-3 form-label-text">
-                  {translator("settings.uniInstDetails.orgId")} <span className="error-message">*</span>
+                  {translator("settings.uniInstDetails.orgId")} <span className="error-message fs-2">*</span>
                 </Text>
 
                 <Text className="fs-4 form-text">{bluNodeDetailsInitialValues.orgId}</Text>
@@ -45,7 +45,7 @@ const BluNodeDetailsComponent: React.FC<IbluNodeDetailsProps> = ({
             <AntdCol span={8}>
               <AntdFlex vertical gap="small">
                 <Text className="fs-3 form-label-text">
-                  {translator("settings.uniInstDetails.startingYear")} <span className="error-message">*</span>
+                  {translator("settings.uniInstDetails.startingYear")} <span className="error-message fs-2">*</span>
                 </Text>
                 <AntdFlex gap="small">
                   <Text className="fs-4 form-text">{bluNodeDetailsInitialValues.startingYear}</Text>
@@ -75,7 +75,7 @@ const BluNodeDetailsComponent: React.FC<IbluNodeDetailsProps> = ({
               <AntdCol span={8}>
                 <AntdFlex vertical gap="small">
                   <Text className="fs-3 form-label-text">
-                    {translator("settings.uniInstDetails.eduLevelOffer1")} <span className="error-message">*</span>
+                    {translator("settings.uniInstDetails.eduLevelOffer1")} <span className="error-message fs-2">*</span>
                   </Text>
                   <Text className="fs-4 form-text">{bluNodeDetailsInitialValues.eduLevelOffer1}</Text>
                 </AntdFlex>
@@ -83,7 +83,7 @@ const BluNodeDetailsComponent: React.FC<IbluNodeDetailsProps> = ({
               <AntdCol span={8}>
                 <AntdFlex vertical gap="small">
                   <Text className="fs-3 form-label-text">
-                    {translator("settings.uniInstDetails.activeFrom")} <span className="error-message">*</span>
+                    {translator("settings.uniInstDetails.activeFrom")} <span className="error-message fs-2">*</span>
                   </Text>
                   <AntdFlex gap="small">
                     <Text className="fs-4 form-text">{bluNodeDetailsInitialValues.activeFrom}</Text>
@@ -103,7 +103,7 @@ const BluNodeDetailsComponent: React.FC<IbluNodeDetailsProps> = ({
               <AntdCol span={8}>
                 <AntdFlex vertical gap="small">
                   <Text className="fs-3 form-label-text">
-                    {translator("settings.uniInstDetails.eduLevelOffer2")} <span className="error-message">*</span>
+                    {translator("settings.uniInstDetails.eduLevelOffer2")} <span className="error-message fs-2">*</span>
                   </Text>
                   <Text className="fs-4 form-text">{bluNodeDetailsInitialValues.eduLevelOffer2}</Text>
                 </AntdFlex>
@@ -111,7 +111,7 @@ const BluNodeDetailsComponent: React.FC<IbluNodeDetailsProps> = ({
               <AntdCol span={8}>
                 <AntdFlex vertical gap="small">
                   <Text className="fs-3 form-label-text">
-                    {translator("settings.uniInstDetails.activeFrom")} <span className="error-message">*</span>
+                    {translator("settings.uniInstDetails.activeFrom")} <span className="error-message fs-2">*</span>
                   </Text>
                   <AntdFlex gap="small">
                     <Text className="fs-4 form-text">{bluNodeDetailsInitialValues.activeFrom2}</Text>
@@ -176,7 +176,7 @@ const BluNodeDetailsComponent: React.FC<IbluNodeDetailsProps> = ({
             <AntdRow gutter={[20, 20]} className="wp100">
               <AntdCol span={8}>
                 <CustomTable
-                  className="rs-table"
+                  className="rs-org-table rs-org-small-table"
                   isPagination={false}
                   dataSource={bluNodeDetailsInitialValues.subFacultyData}
                   columns={subFacultyColumns}
@@ -187,7 +187,7 @@ const BluNodeDetailsComponent: React.FC<IbluNodeDetailsProps> = ({
         </AntdFlex>
       </AntdFlex>
       <CustomModal
-        className="rs-org-modal rs-org-modal-sm"
+        className="rs-org-modal rs-org-modal-md"
         title={
           modalIdentifier === bluNodeDetailsModifier.StartingYear
             ? translator("settings.uniInstDetails.editStartingAcademicYear")

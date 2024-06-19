@@ -126,6 +126,7 @@ const ActionPopOverContainer: React.FC<IActionPopOverContainerprops> = ({ item }
       isModalOpen={isModalOpen}
       isPrimaryButtonDisabled={formik.isValid && !formik.dirty}
       toggleModal={toggleAddAccount}
+      className="rs-org-modal rs-org-modal-md"
     >
       <BankAccountModalBody
         formik={formik}
