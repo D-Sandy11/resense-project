@@ -1,11 +1,10 @@
 import React from "react";
 
-import { AntdRow, AntdCol, AntdForm, AntdInput, AntdSelect, Typography } from "@/core/AntdWrappers";
+import { AntdRow, AntdCol, AntdForm, AntdInput, AntdSelect } from "@/core/AntdWrappers";
+import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import translator from "@/i18n/translator";
 
 import { IFacultyAndSubFacultyDetailsEditModal } from "@/features/Settings/AcademicMasters/FacultyOfStudy/faculty";
-
-const { Text } = Typography;
 
 const FacultyOfStudyModalBody: React.FC<IFacultyAndSubFacultyDetailsEditModal> = ({
   formik,
@@ -18,10 +17,7 @@ const FacultyOfStudyModalBody: React.FC<IFacultyAndSubFacultyDetailsEditModal> =
     <AntdForm layout="vertical">
       <AntdRow>
         <AntdCol span={12}>
-          <Text className="fs-3 form-label-text d-block mb-0.5">
-            {translator("settings.academicMasters.facultyOfStudy.facultyColumn")}
-            <Text className="error-message fs-2">*</Text>
-          </Text>
+          <CustomAsteriskMark value={translator("settings.academicMasters.facultyOfStudy.facultyColumn")} />
           <AntdForm.Item
             required
             validateStatus={touched.facultyOfStudy && errors.facultyOfStudy ? "error" : ""}
@@ -39,10 +35,8 @@ const FacultyOfStudyModalBody: React.FC<IFacultyAndSubFacultyDetailsEditModal> =
       </AntdRow>
       <AntdRow>
         <AntdCol span={12}>
-          <Text className="fs-3 form-label-text d-block mb-0.5">
-            {translator("settings.academicMasters.facultyOfStudy.mapSubFaculty")}
-            <Text className="error-message fs-2">*</Text>
-          </Text>
+          <CustomAsteriskMark value={translator("settings.academicMasters.facultyOfStudy.mapSubFaculty")} />
+
           <AntdForm.Item
             required
             validateStatus={touched.subFacultyOfStudy && errors.subFacultyOfStudy ? "error" : ""}

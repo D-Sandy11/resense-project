@@ -1,11 +1,10 @@
 import React from "react";
 
-import { AntdRow, AntdCol, AntdForm, AntdInput, Typography } from "@/core/AntdWrappers";
+import { AntdRow, AntdCol, AntdForm, AntdInput } from "@/core/AntdWrappers";
+import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import translator from "@/i18n/translator";
 
 import { ICreateAdditionalProgramModal } from "@/features/Settings/AcademicMasters/ProgramAdditionalRequirement/requirement";
-
-const { Text } = Typography;
 
 const AdditionalProgramModalBody: React.FC<ICreateAdditionalProgramModal> = ({ formik }) => {
   const { touched, errors, values, handleBlur, handleChange } = formik;
@@ -14,10 +13,7 @@ const AdditionalProgramModalBody: React.FC<ICreateAdditionalProgramModal> = ({ f
     <AntdForm layout="vertical">
       <AntdRow>
         <AntdCol span={18}>
-          <Text className="fs-3 form-label-text d-block mb-0.5">
-            {translator("settings.academicMasters.additionalPrograms.label")}
-            <Text className="error-message fs-2">*</Text>
-          </Text>
+          <CustomAsteriskMark value={translator("settings.academicMasters.additionalPrograms.label")} />
           <AntdForm.Item
             required
             validateStatus={touched.program && errors.program ? "error" : ""}
