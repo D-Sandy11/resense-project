@@ -14,7 +14,7 @@ interface ICustomConfirmDeleteModal {
 const CustomConfirmDeleteModal: React.FC<ICustomConfirmDeleteModal> = ({ value }) => {
   return (
     <AntdFlex>
-      <Text>
+      <Text className="fs-4">
         {translator("deleteConfirmationModalMsg")} {humanizeText(value || "")} ?
       </Text>
     </AntdFlex>
