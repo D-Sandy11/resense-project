@@ -7,6 +7,7 @@ import CustomModal from "@/shared/CustomModal";
 import { ICustomActionPopoverComponent, IAction } from "./customActionPopover";
 import translator from "@/i18n/translator";
 import { modalConfig } from "./util";
+
 import "./style.scss";
 
 const CustomActionPopoverComponent: React.FC<ICustomActionPopoverComponent> = ({
