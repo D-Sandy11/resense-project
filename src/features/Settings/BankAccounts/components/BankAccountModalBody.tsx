@@ -9,15 +9,12 @@ import {
   AntdRow,
   AntdSelect,
   AntdTypography,
-  Typography,
 } from "@/core/AntdWrappers";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import translator from "@/i18n/translator";
 
 import { DELETE, MANUAL, SELECT } from "@/features/Settings/constants";
 import { IBankAccountModalBodyProps } from "@/features/Settings/BankAccounts/AddBankAccount";
-
-const { Text } = Typography;
 
 const BankAccountModalBody: React.FC<IBankAccountModalBodyProps> = ({
   formik,
