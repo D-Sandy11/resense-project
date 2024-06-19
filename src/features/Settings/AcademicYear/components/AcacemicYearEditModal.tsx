@@ -1,34 +1,59 @@
 import React from "react";
-import { AntdFlex, AntdTypography, AntdDatePicker, AntdCheckbox, AntdForm } from "@/core/AntdWrappers";
+import {
+  AntdFlex,
+  AntdTypography,
+  AntdDatePicker,
+  AntdCheckbox,
+  AntdForm,
+  AntdCol,
+  AntdRow,
+} from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
 import { IAcademicYearEditFormProps } from "@/features/Settings/settings";
+import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 
-const { Title, Text } = AntdTypography;
+const { Text } = AntdTypography;
 
 const AcademicYearEditForm: React.FC<IAcademicYearEditFormProps> = ({ formik }) => {
   const { setFieldValue, values } = formik;
 
   return (
     <AntdForm>
-      <AntdFlex vertical gap="middle">
+      <AntdFlex vertical gap={20}>
         <AntdFlex vertical>
-          <Title level={5}>{translator("settings.academicYear.title")}</Title>
-          <Text>{translator("settings.academicYear.date")}</Text>
+          <CustomAsteriskMark value={translator("settings.academicYear.title")} />
+          <Text className="fs-4">{translator("settings.academicYear.date")}</Text>
         </AntdFlex>
 
-        <AntdTypography.Title level={5}>{translator("settings.academicYear.diploma")}</AntdTypography.Title>
-
-        <AntdFlex justify="space-between">
-          <AntdFlex vertical gap="small">
-            <Text>{translator("settings.academicYear.academicyearstartDate")}</Text>
-            <AntdDatePicker value={values.startDate} onChange={(value) => setFieldValue("startDate", value)} />
-          </AntdFlex>
-          <AntdFlex vertical gap="small">
-            <Text>{translator("settings.academicYear.academicyearEndDate")}</Text>
-            <AntdDatePicker value={values.endDate} onChange={(value) => setFieldValue("endDate", value)} />
-          </AntdFlex>
+        <AntdFlex className="flex-column" gap="small">
+          <Text className="fs-3 fw-bold">{translator("settings.academicYear.diploma")}</Text>
+          <AntdRow className="mb-1">
+            <AntdCol span={12}>
+              <AntdRow>
+                <AntdCol span={12}>
+                  <CustomAsteriskMark value={translator("settings.academicYear.academicyearstartDate")} />
+                  <AntdDatePicker
+                    value={values.startDate}
+                    onChange={(value) => setFieldValue("startDate", value)}
+                    className="wp100"
+                  />
+                </AntdCol>
+              </AntdRow>
+            </AntdCol>
+            <AntdCol span={12}>
+              <AntdRow>
+                <AntdCol span={12}>
+                  <CustomAsteriskMark value={translator("settings.academicYear.academicyearEndDate")} />
+                  <AntdDatePicker
+                    value={values.endDate}
+                    onChange={(value) => setFieldValue("endDate", value)}
+                    className="wp100"
+                  />
+                </AntdCol>
+              </AntdRow>
+            </AntdCol>
+          </AntdRow>
         </AntdFlex>
-
         <AntdCheckbox checked={values.applyToAll} onChange={(e) => setFieldValue("applyToAll", e.target.checked)}>
           {translator("settings.academicYear.checkboxText")}
         </AntdCheckbox>
