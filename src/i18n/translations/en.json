@@ -137,11 +137,11 @@
         "actionColumn": "Action",
         "mapSubFaculty": "Map Sub-Faculty of Study",
         "facultyRequired": "Faculty of study is required",
-        "alphatbetsRequired": "Faculty of study should contain only alphabets",
         "minCharactersRequired": "Faculty name must be at least 3 characters",
-        "maxCharactersRequired": "Faculty name must be at most 20 characters",
         "subFacultyRequired": "Sub-Faculty of study is required",
-        "subFacultyMinRequired": "Please select at least one sub-faculty"
+        "subFacultyMinRequired": "Please select at least one sub-faculty",
+        "facultyOfStudyPlaceholder": "Enter faculty of study",
+        "subFacultyPlaceholder": "Select sub-faculty of study"
       },
       "additionalPrograms": {
         "title": "Program Additional Requirements",
@@ -152,9 +152,9 @@
         "additionalProgramRequired": "Please enter additional program requirement ",
         "additionalProgramErrorMin": "Name should be greater than 2 characters",
         "additionalProgramErrorMax": "Name should be less than 60 characters",
-        "additionalProgramErrorAlphanumeric": "Name should not contain any numbers or special characters",
         "additionalProgramTitle": "Program Additional Requirement",
-        "actionColumn": "Action"
+        "actionColumn": "Action",
+        "additionalProgramPlaceholder": "Enter additional program requirement"
       },
       "programStructure": {
         "title": "Program Structures",

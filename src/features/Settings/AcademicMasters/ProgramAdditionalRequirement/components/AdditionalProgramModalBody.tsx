@@ -26,6 +26,7 @@ const AdditionalProgramModalBody: React.FC<ICreateAdditionalProgramModal> = ({ f
               }}
               name="program"
               type="text"
+              placeholder={translator("settings.academicMasters.additionalPrograms.additionalProgramPlaceholder")}
               value={values.program}
               onBlur={handleBlur}
               onChange={handleChange}

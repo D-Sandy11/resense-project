@@ -25,6 +25,7 @@ const FacultyOfStudyModalBody: React.FC<IFacultyAndSubFacultyDetailsEditModal> =
           >
             <AntdInput
               name="facultyOfStudy"
+              placeholder={translator("settings.academicMasters.facultyOfStudy.facultyOfStudyPlaceholder")}
               type="text"
               value={values.facultyOfStudy}
               onBlur={handleBlur}
@@ -46,6 +47,7 @@ const FacultyOfStudyModalBody: React.FC<IFacultyAndSubFacultyDetailsEditModal> =
               mode="multiple"
               showSearch
               defaultValue={defaultSelectedOptions}
+              placeholder={translator("settings.academicMasters.facultyOfStudy.subFacultyPlaceholder")}
               onBlur={handleBlur}
               onChange={(value) => setFieldValue("subFacultyOfStudy", value)}
               options={subFacultyOptions}

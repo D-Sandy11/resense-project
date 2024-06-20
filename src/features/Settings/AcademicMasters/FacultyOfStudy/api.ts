@@ -13,7 +13,7 @@ import {
 const facultyOfStudyApi = createApi({
   reducerPath: "facultyOfStudyApi",
   baseQuery: axiosBaseQuery(),
-  tagTypes: ["facultyOfStudyList"],
+  tagTypes: ["facultyOfStudyList", "particularFacultyOfStudy"],
   endpoints: (builder) => ({
     fetchFacultyOfStudyList: builder.query<IFacultyListResponse, void>({
       query: (data) => ({
@@ -46,7 +46,7 @@ const facultyOfStudyApi = createApi({
         data,
         showSuccesNotification: true,
       }),
-      invalidatesTags: ["facultyOfStudyList"],
+      invalidatesTags: ["facultyOfStudyList", "particularFacultyOfStudy"],
     }),
     deleteFacultyOfStudy: builder.mutation<void, string>({
       query: (facultyId) => ({
@@ -61,6 +61,7 @@ const facultyOfStudyApi = createApi({
         url: `${FACULTY_OF_STUDY_URL}/${facultyId}`,
         method: GET,
       }),
+      providesTags: ["particularFacultyOfStudy"],
     }),
   }),
 });

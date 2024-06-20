@@ -12,7 +12,6 @@ import {
 } from "@/features/Settings/AcademicMasters/FacultyOfStudy/faculty";
 import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
 import { DELETE, EDIT } from "@/features/Settings/constants";
-import { nameRegx } from "@/utils/constants/validateConstant";
 
 export const facultyInitialValues: IfacultyAndSubFacultyDetails = {
   facultyOfStudy: "",
@@ -25,9 +24,7 @@ export const updateFacultyInitialValues = (name: string, subFacultyOfStudy: stri
 
 export const validationSchema = Yup.object({
   facultyOfStudy: Yup.string()
-    .matches(nameRegx, "settings.academicMasters.facultyOfStudy.alphatbetsRequired")
     .min(3, "settings.academicMasters.facultyOfStudy.minCharactersRequired")
-    .max(20, "settings.academicMasters.facultyOfStudy.maxCharactersRequired")
     .required("settings.academicMasters.facultyOfStudy.facultyRequired"),
   subFacultyOfStudy: Yup.array()
     .of(Yup.string())
