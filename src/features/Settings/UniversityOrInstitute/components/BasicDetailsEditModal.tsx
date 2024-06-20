@@ -218,9 +218,7 @@ const BasicDetailsEditModal: React.FC<IbasicDetailsEditModal> = ({
             </AntdFlex>
             <AntdFlex vertical>
               <Text type="secondary">{translator("settings.uniInstDetails.establishmentAndComm")}</Text>
-              <div>
-                <Text>2019-2020</Text>
-              </div>
+              <Text>2019-2020</Text>
             </AntdFlex>
           </AntdFlex>
 

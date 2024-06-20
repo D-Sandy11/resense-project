@@ -59,9 +59,7 @@ const BasicDetailsEditModal: React.FC<IbluNodeDetailsEditModal> = ({
                 <Text className="fs-3 form-label-text d-block mb-0.5">
                   {contentTitle} <Text className="error-message fs-2">*</Text>
                 </Text>
-                <div>
-                  <Text>{values.eduLevelOffer1}</Text>
-                </div>
+                <Text>{values.eduLevelOffer1}</Text>
               </AntdCol>
             </AntdRow>
           </AntdCol>
