@@ -25,4 +25,8 @@ export const modalConfig: IModalConfig = {
     primaryButtonText: "modal.buttons.cancelInvitation",
     primaryButtonType: "danger",
   },
+  closeProgram: {
+    primaryButtonText: "modal.buttons.closeDepartment",
+    primaryButtonType: "Primary",
+  },
 };

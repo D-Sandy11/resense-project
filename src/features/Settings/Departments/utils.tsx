@@ -1,72 +1,77 @@
 import * as Yup from "yup";
+
+import { AntdTag } from "@/core/AntdWrappers";
+
 import ActionPopoverContainer from "@/features/Settings/Departments/containers/ActionPopoverContainer";
-import { IDepartmentColumn } from "./department";
 
-import StatusTagComponent from "@/features/Settings/Admins/components/StatusTagComponent";
+import { IDepartment } from "@/features/Settings/Departments/department";
+import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
 
-import { IAdminColumn, IModalConfig, IUpdateAdminRequest } from "@/features/Settings/Departments/department";
+import { EDIT, DELETE, CLOSE_PROGRAM, ACADEMIC, CLOSED_PROGRAM } from "@/features/Settings/constants";
+
 import translator from "@/i18n/translator";
-
-import {
-  ACTIVATE_USER,
-  CANCEL_INVITATION,
-  DEACTIVATE_USER,
-  EDIT_USER,
-  RESEND_INVITATION,
-  ACTIVE,
-  INACTIVE,
-} from "@/features/Settings/constants";
-import { nameRegx } from "@/utils/constants/validateConstant";
 
 export const departmentColumns: any = () => [
   {
     title: "Department Name",
-    dataIndex: "departmentName",
+    dataIndex: ["attributes", "name"],
     key: "departmentName",
   },
   {
     title: "Department Code",
-    dataIndex: "departmentCode",
+    dataIndex: ["attributes", "code"],
     key: "departmentCode",
   },
   {
     title: "Education Level",
-    dataIndex: "eduLevel",
+    dataIndex: ["attributes", "edu_levels"],
     key: "eduLevel",
+    render: (item: string[]) => item.map((item: string, index: number) => <AntdTag key={index}>{item}</AntdTag>),
   },
   {
     title: "Faculty of Study",
-    dataIndex: "facultyOfStudy",
+    dataIndex: ["attributes", "faculty_of_study"],
     key: "facultyOfStudy",
   },
   {
     title: "Sub faculty of Study",
-    dataIndex: "facultyOfStudy",
+    dataIndex: ["attributes", "subfaculty_of_study"],
     key: "facultyOfStudy",
+    render: (item: string[]) => item.map((item: string, index: number) => <AntdTag key={index}>{item}</AntdTag>),
   },
   {
     title: "Commencement Year",
-    dataIndex: "commencementYear",
+    dataIndex: ["attributes", "commencement_year"],
     key: "commencementYear",
   },
   {
     title: "Action",
     key: "action",
-    render: (item: IDepartmentColumn) => <ActionPopoverContainer item={item} />,
+    render: (item: IDepartment) => <ActionPopoverContainer item={item} />,
   },
 ];
 
 export const nonAcaDepartmentColumns: any = () => [
   {
     title: "Department Name",
-    dataIndex: ["attributes", "departmentName"],
+    dataIndex: ["attributes", "name"],
     key: "departmentName",
   },
-  // {
-  //   title: "Action",
-  //   key: "action",
-  //   render: (item: IAdminColumn) => <ActionPopoverContainer item={item}/>,
-  // },
+  {
+    title: "Department Code",
+    dataIndex: ["attributes", "code"],
+    key: "departmentCode",
+  },
+  {
+    title: "Education Unit",
+    dataIndex: ["attributes", "edu_unit_name"],
+    key: "eduLevel",
+  },
+  {
+    title: "Action",
+    key: "action",
+    render: (item: IDepartment) => <ActionPopoverContainer item={item} />,
+  },
 ];
 
 export const createAcademicInitialValues = {
@@ -76,18 +81,24 @@ export const createAcademicInitialValues = {
   facultyOfStudy: "",
   subFacultyOfStudy: [],
   commencementYear: "",
+  eduUnit: "",
+};
+export const createNonAcademicInitialValues = {
+  departmentName: "",
+  departmentCode: "",
+  eduUnit: "",
 };
 
 export const createAcademicValidationSchema = Yup.object().shape({
-  departmentName: Yup.string().required("Department Name is required"),
+  departmentName: Yup.string().required("settings.departments.departmentRequired"),
   departmentCode: Yup.string()
-    .required("Department Code is required")
-    .matches(/^[a-zA-Z0-9]{2}$/, "Department Code must be two alphanumeric characters"),
-  eduLevel: Yup.string().required("Education Level is required"),
-  facultyOfStudy: Yup.string().required("Faculty of Study is required"),
+    .required("settings.departments.departmentCodeRequired")
+    .matches(/^[a-zA-Z0-9]{4}$/, "settings.departments.departmentCodeCharacter"),
+  eduLevel: Yup.string().required("settings.departments.eduLevelRequired"),
+  facultyOfStudy: Yup.string().required("settings.departments.facultyRequired"),
   subFacultyOfStudy: Yup.array().test(
     "subFacultyOfStudy",
-    "Sub Faculty of Study is required",
+    "settings.departments.subFacultyRequired",
     (subFacultyOfStudy, { parent }) => {
       if (parent.facultyOfStudy) {
         return subFacultyOfStudy && subFacultyOfStudy.length > 0;
@@ -95,145 +106,65 @@ export const createAcademicValidationSchema = Yup.object().shape({
       return true;
     },
   ),
-  commencementYear: Yup.string().required("Commencement Year is required"),
+  commencementYear: Yup.string().required("settings.departments.commencementYearRequired"),
 });
 
-export const updateAdmiValues = (item: IAdminColumn, inCancelInvitation: boolean) => {
-  return inCancelInvitation
-    ? { name: item?.name, email: item?.email, invitationCheckbox: false }
-    : { name: item?.name, email: item?.email };
+export const createNonAcademicValidationSchema = Yup.object().shape({
+  departmentName: Yup.string().required("settings.departments.departmentRequired"),
+  departmentCode: Yup.string()
+    .required("settings.departments.departmentCodeRequired")
+    .matches(/^[a-zA-Z0-9]{4}$/, "settings.departments.departmentCodeCharacter"),
+  eduUnit: Yup.string().required("settings.departments.eduUnitRequired"),
+});
+
+export const editValidationSchema = (selectedAction: string | undefined, activeView: string) => {
+  selectedAction == EDIT
+    ? activeView == ACADEMIC
+      ? createAcademicValidationSchema
+      : createNonAcademicInitialValues
+    : selectedAction == CLOSE_PROGRAM
+      ? Yup.object().shape({
+          closureYear: Yup.string().required("Faculty of Study is required"),
+        })
+      : Yup.object().shape({});
 };
 
-export const addAdminInitialValues = { name: "", email: "" };
+const filterActionList = (data: Array<IAction>, keys: Array<string>) =>
+  data.filter((item: IAction) => keys.includes(item.key));
 
-// validation schema of add admin
-export const validationSchema = (inCancelInvitation: boolean = false) =>
-  inCancelInvitation
-    ? Yup.object().shape({
-        name: Yup.string()
-          .matches(nameRegx, "settings.admins.modal.nameErrorAlphanumeric")
-          .min(2, "settings.admins.modal.nameErrorMin")
-          .max(50, "settings.admins.modal.nameErrorMax")
-          .required("settings.admins.modal.nameRequired"),
-        email: Yup.string()
-          .email("settings.admins.modal.emailValidRequired")
-          .required("settings.admins.modal.emailRequired"),
-        invitationCheckbox: Yup.bool().oneOf([true], "Please tick the checkbox"),
-      })
-    : Yup.object().shape({
-        name: Yup.string()
-          .matches(nameRegx, "settings.admins.modal.nameErrorAlphanumeric")
-          .min(2, "settings.admins.modal.nameErrorMin")
-          .max(50, "settings.admins.modal.nameErrorMax")
-          .required("settings.admins.modal.nameRequired"),
-        email: Yup.string()
-          .email("settings.admins.modal.emailValidRequired")
-          .required("settings.admins.modal.emailRequired"),
-      });
-
-// Action listing handling according to the status:
-// active => if(isCurrentUser || minimunActiveCount<=2)'Edit' else 'Edit','Deactivate'
-// inactive => 'Activate'
-// invitation sent =>  'Edit','Resend', 'Cancel'
 export const handleActionList = (
-  status: string,
-  setActionList: (value: Array<string>) => void,
-  isCurrentUser: boolean,
-  activeAdminCount: number,
+  setActionList: (value: Array<IAction>) => void,
+  has_employee: boolean,
+  has_program: boolean,
+  type: string,
+  departmentStatus: string,
 ) => {
-  if (status === ACTIVE) {
-    return setActionList(!(isCurrentUser || activeAdminCount <= 2) ? [EDIT_USER, DEACTIVATE_USER] : [EDIT_USER]);
-  } else if (status === INACTIVE) {
-    return setActionList([ACTIVATE_USER]);
+  if (has_program == false && has_employee == false) {
+    if (type == ACADEMIC && departmentStatus !== CLOSED_PROGRAM) {
+      return setActionList(filterActionList(programActionList, [EDIT, DELETE, CLOSE_PROGRAM]));
+    } else {
+      return setActionList(filterActionList(programActionList, [EDIT, DELETE]));
+    }
   } else {
-    return setActionList([EDIT_USER, RESEND_INVITATION, CANCEL_INVITATION]);
+    return setActionList(filterActionList(programActionList, [EDIT, CLOSE_PROGRAM]));
   }
 };
 
-// These are text configurations for modal according to the type of modal
-export const modalConfig: IModalConfig = {
-  [EDIT_USER]: {
-    title: "settings.admins.modalTitle.edit",
-    primaryButtonText: "settings.admins.buttons.edit",
-    primaryButtonType: "Primary",
+export const programActionList: Array<IAction> = [
+  //export const actionListArray: Array<IAction> = [
+  {
+    key: EDIT,
+    value: "modal.edit",
+    modalTitle: translator("settings.departments.editTitle"),
   },
-  [ACTIVATE_USER]: {
-    title: "settings.admins.modalTitle.activate",
-    primaryButtonText: "settings.admins.buttons.activate",
-    primaryButtonType: "Primary",
+  {
+    key: DELETE,
+    value: "modal.delete",
+    modalTitle: translator("settings.departments.deleteTitle"),
   },
-  [DEACTIVATE_USER]: {
-    title: "settings.admins.modalTitle.deactivate",
-    primaryButtonText: "settings.admins.buttons.deactivate",
-    primaryButtonType: "danger",
+  {
+    key: CLOSE_PROGRAM,
+    value: "modal.closeProgram",
+    modalTitle: translator("settings.departments.closePromgram"),
   },
-  [RESEND_INVITATION]: {
-    title: "settings.admins.modalTitle.resendInvitation",
-    primaryButtonText: "settings.admins.buttons.resendInvitation",
-    primaryButtonType: "danger",
-  },
-  [CANCEL_INVITATION]: {
-    title: "settings.admins.modalTitle.cancelInvitation",
-    primaryButtonText: "settings.admins.buttons.cancelInvitation",
-    primaryButtonType: "danger",
-  },
-};
-
-// This is to fetch params in respective modal for API call
-export const getSpecificDataForApiCall = (
-  selectedAction: string,
-  values: { name: string; email: string },
-  uid: string,
-): IUpdateAdminRequest => {
-  switch (selectedAction) {
-    case EDIT_USER:
-      return {
-        params: {
-          user: {
-            name: values.name,
-            action_params: "update",
-          },
-        },
-        uid: uid,
-      };
-    case ACTIVATE_USER:
-      return {
-        params: {
-          user: {
-            action_params: "active",
-          },
-        },
-        uid: uid,
-      };
-    case DEACTIVATE_USER:
-      return {
-        params: {
-          user: {
-            action_params: "inactive",
-          },
-        },
-        uid: uid,
-      };
-    case RESEND_INVITATION:
-      return {
-        params: {
-          user: {
-            name: values.name,
-            action_params: "resend",
-          },
-        },
-        uid: uid,
-      };
-    case CANCEL_INVITATION:
-      return {
-        params: {
-          user: {
-            action_params: "cancel",
-          },
-        },
-        uid: uid,
-      };
-    default:
-      break;
-  }
-};
+];

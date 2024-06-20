@@ -244,7 +244,19 @@
       "subFacultyOfStudy": "Sub-faculty of Study",
       "commencementYear": "Commencement Year",
       "closureYear": "Closure Year",
-      "departmentActiveWarning": "Department is currently Active"
+      "departmentActiveWarning": "Department is currently Active",
+      "deleteTitle": "Delete Department",
+      "editTitle": "Edit Department",
+      "eduUnit": " Eductional Unit",
+      "closePromgram": "Close Department",
+      "departmentRequired": "Department Name is required",
+      "departmentCodeRequired": "Department Code is required",
+      "departmentCodeCharacter": "Department Code must be Four alphanumeric characters",
+      "eduLevelRequired": "Education Level is required",
+      "facultyRequired": "Faculty of Study is required",
+      "subFacultyRequired": "Sub Faculty of Study is required",
+      "commencementYearRequired": "Commencement Year is required",
+      "eduUnitRequired": "Education Unit is required"
     },
     "educationalUnit": {
       "title": "Educational Units",
@@ -261,7 +273,8 @@
         "nameLabel": "Educational Unit Name",
         "codeLabel": "Educational Unit Code",
         "createButton": "Create",
-        "cancelButton": "Cancel"
+        "cancelButton": "Cancel",
+        "closeProgram": "Close Program"
       },
       "modalTitle": {
         "create": "Create Educational Unit",
@@ -324,6 +337,7 @@
     "cancelInvitation": "Cancel Invitation",
     "cancelButtonText": "Cancel",
     "create": "Create",
+    "closeProgram": "Close Department",
     "buttons": {
       "add": "Add",
       "edit": "Update",
@@ -331,7 +345,8 @@
       "activate": "Activate",
       "deactivate": "Deactivate",
       "resendInvitation": "Resend",
-      "cancelInvitation": "Cancel Invitation"
+      "cancelInvitation": "Cancel Invitation",
+      "closeDepartment": "Close Department"
     }
   },
   "deleteConfirmationModalMsg": "Are you sure you want to delete ",

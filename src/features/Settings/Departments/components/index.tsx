@@ -1,65 +1,65 @@
-import React, { useState } from "react";
+import React from "react";
 
-import { AntdButton, AntdCard, AntdFlex, AntdTooltip, Typography } from "@/core/AntdWrappers";
-import { InfoCircleOutlined } from "@/core/AntdIconsWrappers";
-import AdminModalBody from "@/features/Settings/Admins/components/AdminModalBody";
+import { AntdButton, AntdCard, AntdFlex, Typography } from "@/core/AntdWrappers";
+
 import CustomModal from "@/shared/CustomModal";
-import CustomSpinner from "@/shared/CustomSpinner";
 import { CustomTable } from "@/shared/CustomTable";
-
-import { departmentColumns, nonAcaDepartmentColumns } from "@/features/Settings/Departments/utils";
-import { IDepartmentColumn, INonAcaDemicDepartmentColumn } from "@/features/Settings/Departments/department";
 import CreateAcademicDeptModal from "@/features/Settings/Departments/components/CreateAcademicDeptModal";
 import CustomTabs from "@/shared/CustomTab";
 
+import { departmentColumns, nonAcaDepartmentColumns } from "@/features/Settings/Departments/utils";
+import { ACADEMIC, NONACADEMIC } from "@/features/Settings/constants";
+
 import translator from "@/i18n/translator";
 
+import { IDepartmentComponent } from "@/features/Settings/Departments/department";
+
 import { SETTINGS_ROUTES } from "@/utils/constants/routeConstants";
-import EditAcademicDeptModal from "./EditAcademicDeptModal";
+
 const { ACTIVE_DEPARTMENTS, CLOSED_DEPARTMENTS } = SETTINGS_ROUTES;
 
 const { Title } = Typography;
 
-interface IDepartmentComponent {
-  toggleCreateAcademicDept: () => void;
-  isCreateAcademicModalOpen: boolean;
-  handleOnCancel: () => void;
-  formik: any;
-  departmentListData: Array<IDepartmentColumn>;
-  isLoading: boolean;
-  nonAcademicDeptList: any;
-}
-
-const AdminsComponent: React.FC<IDepartmentComponent> = ({
+const DepartmentsComponent: React.FC<IDepartmentComponent> = ({
   toggleCreateAcademicDept,
   isCreateAcademicModalOpen,
-  handleOnCancel,
   formik,
-  departmentListData,
-  isLoading,
   nonAcademicDeptList,
+  activeDepatList,
+  closedDepatList,
+  eduLevelData,
+  commencementYearData,
+  educationalUnitData,
+  facultyData,
+  subFacultyData,
+  handleFacultyChange,
+  handleEduLevelChange,
+  activeView,
+  setActiveView,
 }) => {
-  const [activeView, setActiveView] = useState("academic");
-
   const ActiveDepartments = () => {
-    return <CustomTable isPagination={false} dataSource={departmentListData} columns={departmentColumns()} />;
+    return (
+      <CustomTable isPagination={false} dataSource={activeDepatList} columns={departmentColumns()} className="wp100" />
+    );
   };
 
   const ClosedDepartments = () => {
-    return <CustomTable isPagination={false} dataSource={departmentListData} columns={departmentColumns()} />;
+    return (
+      <CustomTable isPagination={false} dataSource={closedDepatList} columns={departmentColumns()} className="wp100" />
+    );
   };
 
   const showAcademicDepartments = () => {
-    setActiveView("academic");
+    setActiveView(ACADEMIC);
   };
 
   const showNonAcademicDepartments = () => {
-    setActiveView("non-academic");
+    setActiveView(NONACADEMIC);
   };
 
   const renderView = () => {
     switch (activeView) {
-      case "academic":
+      case ACADEMIC:
         return (
           <CustomTabs
             items={items}
@@ -67,9 +67,21 @@ const AdminsComponent: React.FC<IDepartmentComponent> = ({
             handlePrimaryButtonClick={toggleCreateAcademicDept}
           />
         );
-      case "non-academic":
+      case NONACADEMIC:
         return (
-          <CustomTable isPagination={false} dataSource={nonAcademicDeptList} columns={nonAcaDepartmentColumns()} />
+          <AntdFlex vertical gap="large">
+            <AntdFlex justify="flex-end">
+              <AntdButton type="primary" onClick={toggleCreateAcademicDept}>
+                {translator("settings.departments.createNonDepartment")}
+              </AntdButton>
+            </AntdFlex>
+            <CustomTable
+              isPagination={false}
+              dataSource={nonAcademicDeptList}
+              columns={nonAcaDepartmentColumns()}
+              className="wp100"
+            />
+          </AntdFlex>
         );
       default:
         return null;
@@ -89,28 +101,6 @@ const AdminsComponent: React.FC<IDepartmentComponent> = ({
     },
   ];
   return (
-    // <AntdFlex vertical gap="middle">
-    //   <AntdFlex justify="space-between">
-    //     <AntdTypography.Title level={4}>{translator("settings.departments.title")}</AntdTypography.Title>
-
-    //     {/* <AntdButton onClick={toggleCreateAcademicDept} type="primary"> */}
-    //     <AntdButton onClick={() => {}} type="primary">
-    //       {translator("settings.departments.createDepartment")}
-    //     </AntdButton>
-    //   </AntdFlex>
-    //   <AntdFlex>
-    //     {isLoading ? (
-    //       <CustomSpinner />
-    //     ) : (
-    //       <CustomTable
-    //         isPagination={false}
-    //         dataSource={departmentListData}
-    //         columns={departmentColumns()}
-    //       />
-    //     )}
-    //   </AntdFlex>
-    // </AntdFlex>
-
     <AntdFlex vertical>
       <AntdFlex vertical gap="middle">
         <Title level={4}>{translator("settings.departments.title")}</Title>
@@ -127,34 +117,37 @@ const AdminsComponent: React.FC<IDepartmentComponent> = ({
 
         <AntdCard>{renderView()}</AntdCard>
       </AntdFlex>
-      <CustomModal
-        title={translator("settings.departments.createDepartmentModalTitle")}
-        isOpen={isCreateAcademicModalOpen}
-        closable={false}
-        footer={null}
-        width={1000}
-        primaryButtonText="Create"
-        cancelText="Cancel"
-        handlePrimaryButtonClick={formik.handleSubmit}
-        handleOnCancel={toggleCreateAcademicDept}
-      >
-        {/* <CreateAcademicDeptModal
-          setFieldValue={formik.setFieldValue}
-          values={formik.values}
-          errors={formik.errors}
-          touched={formik.touched}
-          handleChange={formik.handleChange}
-        /> */}
-        <EditAcademicDeptModal
-          setFieldValue={formik.setFieldValue}
-          values={formik.values}
-          errors={formik.errors}
-          touched={formik.touched}
-          handleChange={formik.handleChange}
-        />
-      </CustomModal>
+      {isCreateAcademicModalOpen && (
+        <CustomModal
+          title={translator("settings.departments.createDepartmentModalTitle")}
+          isOpen={isCreateAcademicModalOpen}
+          closable={false}
+          footer={null}
+          width={1000}
+          primaryButtonText="Create"
+          cancelText="Cancel"
+          handlePrimaryButtonClick={formik.handleSubmit}
+          handleOnCancel={toggleCreateAcademicDept}
+        >
+          <CreateAcademicDeptModal
+            setFieldValue={formik.setFieldValue}
+            values={formik.values}
+            errors={formik.errors}
+            touched={formik.touched}
+            handleChange={formik.handleChange}
+            eduLevelData={eduLevelData}
+            commencementYearData={commencementYearData}
+            educationalUnitData={educationalUnitData}
+            facultyData={facultyData}
+            subFacultyData={subFacultyData}
+            handleFacultyChange={handleFacultyChange}
+            handleEduLevelChange={handleEduLevelChange}
+            activeView={activeView}
+          />
+        </CustomModal>
+      )}
     </AntdFlex>
   );
 };
 
-export default AdminsComponent;
+export default DepartmentsComponent;

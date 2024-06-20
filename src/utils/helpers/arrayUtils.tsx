@@ -1,8 +1,7 @@
 import { IAdminColumn } from "@/features/Settings/Admins/admins";
 import { IDepartmentColumn } from "@/features/Settings/Departments/department";
 
-//type IListingData = IAdminColumn | IDepartmentColumn;
-type IListingData = IDepartmentColumn;
+type IListingData = IAdminColumn | IDepartmentColumn;
 type IItem = {
   attributes: IListingData;
 };

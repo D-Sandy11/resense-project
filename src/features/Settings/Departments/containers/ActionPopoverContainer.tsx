@@ -1,97 +1,202 @@
 import React, { useEffect, useState } from "react";
-import { skipToken } from "@reduxjs/toolkit/query";
 import { useFormik } from "formik";
 
-import { AntdList, AntdPopver } from "@/core/AntdWrappers";
-import { MoreOutlined } from "@/core/AntdIconsWrappers";
-import CustomModal from "@/shared/CustomModal";
+import { skipToken } from "@reduxjs/toolkit/query";
+
 import DepartmentModalBody from "@/features/Settings/Departments/components/DepartmentModalBody";
-
+import CustomActionPopoverComponent from "@/shared/CustomActionPopover";
 import {
-  getSpecificDataForApiCall,
-  handleActionList,
-  modalConfig,
-  updateAdmiValues,
-  validationSchema,
-} from "@/features/Settings/Departments/utils";
-import { IAdminColumn, IFormValues, IUpdateAdminResponse } from "@/features/Settings/Departments/department";
-import { IDepartmentColumn } from "@/features/Settings/Departments/department";
-//import { useFetchAdminQuery, useUpdateAdminMutation } from "@/features/Settings/Admins/api";
-import session from "@/utils/helpers/session";
-import translator from "@/i18n/translator";
+  useCloseDepartmentMutation,
+  useDeleteDepartmentMutation,
+  useFetchDepartmentDetailsQuery,
+  useFetchEduLevelFacultyCommYearQuery,
+  useUpdateDepartmentMutation,
+} from "@/features/Settings/Departments/api";
 
-import { LOGGED_IN_USER } from "@/utils/constants/appConstants";
-import {
-  ACTIVATE_USER,
-  CANCEL_INVITATION,
-  DEACTIVATE_USER,
-  DELETE_USER,
-  EDIT_USER,
-  RESEND_INVITATION,
-} from "@/features/Settings/constants";
+import { CLOSE_PROGRAM, DELETE, EDIT } from "@/features/Settings/constants";
+import { editValidationSchema, handleActionList } from "@/features/Settings/Departments/utils";
+
+import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
+import { IDepartment, IDepartmentAttributes, IEduLevel, IFaculty } from "@/features/Settings/Departments/department";
 
 interface IActionPopoverContainer {
-  item: IDepartmentColumn;
+  item: IDepartment;
 }
 
 const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => {
-  const { data } = session.getItem(LOGGED_IN_USER);
-
   // Maintaining list of actions to show in popover
-  const [actionList, setActionList] = useState([EDIT_USER, DELETE_USER]);
+  const [actionList, setActionList] = useState<IAction[]>([]);
+
   // Maintaining the selected action name
-  const [selectedAction, setSelectedAction] = useState<string | null>(null);
+  const [selectedAction, setSelectedAction] = useState<string | undefined>(undefined);
 
-  //   // Update admin mutation
-  //   const [updateAdminMutation] = useUpdateAdminMutation();
+  const isDeleteAction = selectedAction === DELETE;
 
-  //   //Query to fetch selected admin data
-  //   const { data: adminData, refetch } = useFetchAdminQuery(
-  //     selectedAction
-  //       ? {
-  //           uid: item.uid,
-  //         }
-  //       : skipToken,
-  //   );
+  const [commencementYearData, setcommencementYearData] = useState<Array<{ value: string; label: string }>>([]);
+  const [eduLevelData, seteduLevelData] = useState<Array<{ value: string; label: string }>>([]);
+  const [educationalUnitData, setEducationalUnitData] = useState<Array<{ value: string; label: string }>>([]);
+  const [facultyData, setFacultyData] = useState<Array<{ value: string; label: string }>>([]);
+  const [subFacultyData, setSubFacultyData] = useState<Array<{ value: string; label: string }>>([]);
 
-  //Action Popover state and toggler function
-  const [isOpen, setIsOpen] = useState(false);
-  const togglePopoverOpen = () => setIsOpen(!isOpen);
+  // Update admin mutation
+  const [updateDepartmentMutation] = useUpdateDepartmentMutation();
+
+  // to delete Department
+  const [deleteDepartment] = useDeleteDepartmentMutation();
+
+  //clsoe Department
+  const [closeDepartmentMutation] = useCloseDepartmentMutation();
 
   //Edit Modal state and toggler function
   const [isModalOpen, setIsModalOpen] = useState(false);
   const toggleModal = () => setIsModalOpen(!isModalOpen);
 
-  //If the listing item is current user
-  //const isCurrentUser = data?.attributes?.uid === item?.uid;
+  //Query to fetch selected admin data
+  const { data: departmentData, isSuccess: isDepartmentDataSucess } = useFetchDepartmentDetailsQuery(
+    isModalOpen
+      ? {
+          uid: item.attributes.uid,
+        }
+      : skipToken,
+  );
 
-  //To check weather to diable button on these modals
-  const disableButtonCondition =
-    selectedAction === ACTIVATE_USER || selectedAction === DEACTIVATE_USER || selectedAction === RESEND_INVITATION;
-  const inCancelInvitation = selectedAction === CANCEL_INVITATION;
+  const { data: dropdownData, isSuccess: isDropdownDataSucess } = useFetchEduLevelFacultyCommYearQuery();
 
-  // Formik hook
+  console.log("dropdownData" + JSON.stringify(dropdownData));
+
+  //Action Popover state and toggler function
+  const [isOpen, setIsOpen] = useState(false);
+  const togglePopoverOpen = () => setIsOpen(!isOpen);
+
+  useEffect(() => {
+    if (isOpen) {
+      handleActionList(
+        setActionList,
+        item.attributes.has_employee,
+        item.attributes.has_program,
+        item?.attributes?.type,
+        item?.attributes?.status,
+      );
+    }
+  }, [isOpen]);
+
+  // this use effect we are using for loading dropdown data.
+  useEffect(() => {
+    if (isDropdownDataSucess) {
+      const eduLevels =
+        dropdownData?.data?.edu_level?.map((level: IEduLevel) => ({
+          value: level.value,
+          label: level.label,
+        })) || [];
+      seteduLevelData(eduLevels);
+
+      const facultyData =
+        dropdownData?.data?.faculty?.map((level: IFaculty) => ({
+          value: level.value,
+          label: level.label,
+        })) || [];
+      setFacultyData(facultyData);
+
+      setEducationalUnitData(dropdownData?.data?.educational_unit_list);
+    }
+  }, [dropdownData]);
+
+  // OJ change of
+  const handleEduLevelChange = (selectedEduLevelValue: string) => {
+    const selectedLevel = dropdownData?.data?.edu_level?.find(
+      (level: IEduLevel) => level.value === selectedEduLevelValue,
+    );
+    if (selectedLevel) {
+      setcommencementYearData(selectedLevel.commencement_years || []);
+    }
+  };
+
+  // onchange of Faculty, chaging subfaculty
+  const handleFacultyChange = (selectedFacultyValue: string) => {
+    const selectedLevel = dropdownData?.data?.faculty?.find((level: IFaculty) => level.value === selectedFacultyValue);
+    if (selectedLevel) {
+      setSubFacultyData(selectedLevel.sub_faculty || []);
+    }
+  };
+
+  const handleOnEditDepartment = async (values: IDepartmentAttributes) => {
+    const uid = item.attributes.uid;
+    const payload = {
+      department: {
+        name: values.name,
+        code: values.code,
+        edu_unit_uid: values.eduUnit,
+        faculty_of_study_uid: values.faculty_of_study,
+        subfaculty_of_study: values.subfaculty_of_study,
+        edu_levels: values.edu_levels,
+        commencement_year: values.commencement_year,
+        type: item?.attributes?.type,
+        status: item?.attributes?.status,
+      },
+    };
+
+    const response: any = await updateDepartmentMutation({ uid: uid, payload: payload });
+    const { data } = response;
+
+    data?.success && toggleModal();
+    data?.success && formik.resetForm();
+  };
+
+  const handleOnDelete = async () => {
+    const response: any = await deleteDepartment(item.attributes.uid);
+    const { data } = response;
+
+    if (data?.success) {
+      toggleModal();
+    }
+  };
+
+  const handleOnCloseDepartment = async (values: IDepartmentAttributes) => {
+    const uid = item.attributes.uid;
+    const payload = {
+      department: {
+        closure_year: values.closureYear,
+        status: "closed",
+      },
+    };
+
+    const response: any = await closeDepartmentMutation({ uid: uid, payload: payload });
+    const { data } = response;
+
+    data?.success && toggleModal();
+    data?.success && formik.resetForm();
+  };
+
+  const handleOnSubmit = (values: any) => {
+    switch (selectedAction) {
+      case EDIT:
+        return handleOnEditDepartment(values);
+      case DELETE:
+        return handleOnDelete();
+      case CLOSE_PROGRAM:
+        return handleOnCloseDepartment(values);
+      default:
+        break;
+    }
+  };
+
+  const editModalInitialValues = {
+    eduUnit: departmentData?.data?.attributes?.edu_unit_uid,
+    name: departmentData?.data?.attributes?.name,
+    code: departmentData?.data?.attributes?.code,
+    edu_levels: departmentData?.data?.attributes?.edu_levels,
+    faculty_of_study: departmentData?.data?.attributes?.faculty_of_study_uid,
+    subfaculty_of_study: departmentData?.data?.attributes?.subfaculty_of_study,
+    commencement_year: departmentData?.data?.attributes?.commencement_year,
+    closureYear: "2012-13",
+  };
+
   const formik = useFormik({
     enableReinitialize: true,
-    // initialValues: adminData
-    //   ? updateAdmiValues(adminData?.data?.attributes, inCancelInvitation)
-    //   : { email: "", name: "" },
-    initialValues: {},
-    validationSchema: validationSchema(inCancelInvitation),
-    //onSubmit: (values) => handleOnUpdate(values),
-    onSubmit: (values) => {
-      console.log("values" + values);
-    },
+    initialValues: editModalInitialValues,
+    validationSchema: editValidationSchema(selectedAction, item?.attributes?.type),
+    onSubmit: (values) => handleOnSubmit(values),
   });
-
-  // Handle on submit of edit modal
-  //   const handleOnUpdate = async (values: IFormValues) => {
-  //     const { data }: IUpdateAdminResponse = await updateAdminMutation(
-  //       getSpecificDataForApiCall(selectedAction!, values, item.uid),
-  //     );
-  //     data?.success && toggleModal();
-  //     data?.success && formik.resetForm();
-  //   };
 
   // Handle on cancel of modal
   const handleOnCancel = () => {
@@ -99,69 +204,33 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
     formik.resetForm();
   };
 
-  // Content of the popver i.e listing of actions
-  const popoverContent = () => {
-    return (
-      <AntdList
-        size="small"
-        bordered={false}
-        dataSource={actionList}
-        renderItem={(item) => (
-          <AntdList.Item
-            onClick={() => {
-              setSelectedAction(item);
-              togglePopoverOpen();
-              toggleModal();
-            }}
-          >
-            {item}
-          </AntdList.Item>
-        )}
-      />
-    );
-  };
-
-  //   //Modifying action list as per the status
-  //   useEffect(() => {
-  //     //Added this check to avoid rerendering
-  //     if (isOpen) {
-  //       handleActionList(item.status, setActionList, isCurrentUser, activeAdminCount);
-  //     }
-  //   }, [isOpen]);
-
-  //   useEffect(() => {
-  //     if (selectedAction !== null) {
-  //       refetch();
-  //     }
-  //   }, [selectedAction]);
-
   return (
-    <>
-      <AntdPopver
-        trigger="click"
-        content={popoverContent}
-        placement="bottomRight"
-        open={isOpen}
-        onOpenChange={togglePopoverOpen}
-      >
-        <MoreOutlined />
-      </AntdPopver>
-      <CustomModal
-        title={translator(modalConfig[selectedAction!]?.title) || ""}
-        isOpen={isModalOpen}
-        closable={false}
-        footer={null}
-        width={selectedAction === CANCEL_INVITATION ? 700 : 500}
-        primaryButtonText={translator(modalConfig[selectedAction!]?.primaryButtonText) || ""}
-        isDanger={modalConfig[selectedAction!]?.primaryButtonType === "danger" || false}
-        cancelText={translator("settings.admins.cancelButtonText")}
-        handlePrimaryButtonClick={formik.handleSubmit}
-        //isPrimaryButtonDisabled={!disableButtonCondition && !(formik.isValid && formik.dirty)}
-        handleOnCancel={handleOnCancel}
-      >
-        <DepartmentModalBody formik={formik} selectedAction={selectedAction!} />
-      </CustomModal>
-    </>
+    <CustomActionPopoverComponent
+      formik={formik}
+      actionListArray={actionList}
+      isOpen={isOpen}
+      selectedAction={selectedAction}
+      togglePopoverOpen={togglePopoverOpen}
+      setSelectedAction={setSelectedAction}
+      width={700}
+      isModalOpen={isModalOpen}
+      isPrimaryButtonDisabled={!isDeleteAction && !(formik.isValid && formik.dirty)}
+      toggleModal={toggleModal}
+    >
+      <DepartmentModalBody
+        formik={formik}
+        item={item}
+        departmentData={departmentData}
+        selectedAction={selectedAction}
+        eduLevelData={eduLevelData}
+        commencementYearData={commencementYearData}
+        educationalUnitData={educationalUnitData}
+        facultyData={facultyData}
+        subFacultyData={subFacultyData}
+        handleFacultyChange={handleFacultyChange}
+        handleEduLevelChange={handleEduLevelChange}
+      />
+    </CustomActionPopoverComponent>
   );
 };
 

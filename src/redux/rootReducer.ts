@@ -12,6 +12,7 @@ import programStructureApi from "@/features/Settings/AcademicMasters/ProgramStru
 import programAdditionalRequirementApi from "@/features/Settings/AcademicMasters/ProgramAdditionalRequirement/api";
 import documentsApi from "@/shared/DigitalOceanDocsUtils/api";
 import educationalUnitApi from "@/features/Settings/EducationalUnit/api";
+import departmentsApi from "@/features/Settings/Departments/api";
 
 const rootReducer = combineReducers({
   login: loginReducer,
@@ -25,6 +26,7 @@ const rootReducer = combineReducers({
   [programAdditionalRequirementApi.reducerPath]: programAdditionalRequirementApi.reducer,
   [documentsApi.reducerPath]: documentsApi.reducer,
   [educationalUnitApi.reducerPath]: educationalUnitApi.reducer,
+  [departmentsApi.reducerPath]: departmentsApi.reducer,
 });
 
 export default rootReducer;

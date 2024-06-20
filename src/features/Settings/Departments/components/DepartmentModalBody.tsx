@@ -1,67 +1,46 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import React from "react";
-import { AntdCheckbox, AntdFlex, AntdForm, AntdInput, Typography } from "@/core/AntdWrappers";
-import {
-  ACTIVATE_USER,
-  CANCEL_INVITATION,
-  DEACTIVATE_USER,
-  DELETE_USER,
-  RESEND_INVITATION,
-} from "@/features/Settings/constants";
-import translator from "@/i18n/translator";
 
-const DepartmentModalBody: React.FC<any> = ({ handleChange, values, errors, touched, selectedAction }) => {
-  console.log("Seelcted action" + selectedAction);
+import { AntdForm } from "@/core/AntdWrappers";
+
+import EditAcademicDeptModal from "@/features/Settings/Departments/components/EditAcademicDeptModal";
+import CustomConfirmDeleteModal from "@/shared/CustomConfirmDeleteModal";
+
+import { CLOSE_PROGRAM, DELETE, EDIT } from "@/features/Settings/constants";
+
+const DepartmentModalBody: React.FC<any> = ({
+  formik,
+  selectedAction,
+  item,
+  departmentData,
+  eduLevelData,
+  commencementYearData,
+  facultyData,
+  subFacultyData,
+  handleFacultyChange,
+  handleEduLevelChange,
+  educationalUnitData,
+}) => {
   return (
     <AntdForm layout="vertical">
-      <AntdFlex vertical={selectedAction === CANCEL_INVITATION ? false : true} gap="small">
-        <AntdForm.Item
-          required
-          label={translator("settings.admins.modal.nameLabel")}
-          validateStatus={touched.name && errors.name ? "error" : ""}
-          help={touched.name && errors.name ? "Name is Required Field" : ""}
-        >
-          <AntdInput
-            disabled={
-              selectedAction === ACTIVATE_USER ||
-              selectedAction === DEACTIVATE_USER ||
-              selectedAction === CANCEL_INVITATION ||
-              selectedAction === DELETE_USER
-            }
-            name="name"
-            placeholder={translator("settings.admins.modal.namePlaceholder")}
-            value={values.name}
-            onChange={handleChange}
-          />
-        </AntdForm.Item>
-
-        <AntdForm.Item
-          required
-          label={translator("settings.admins.modal.emailLabel")}
-          validateStatus={touched.email && errors.email ? "error" : ""}
-          help={touched.email && errors.email ? "Email is required field" : ""}
-        >
-          <AntdInput
-            disabled={
-              selectedAction === ACTIVATE_USER ||
-              selectedAction === DEACTIVATE_USER ||
-              selectedAction === CANCEL_INVITATION ||
-              selectedAction === RESEND_INVITATION ||
-              selectedAction === DELETE_USER
-            }
-            name="email"
-            placeholder={translator("settings.admins.modal.emailPlaceholder")}
-            value={values.email}
-            onChange={handleChange}
-          />
-        </AntdForm.Item>
-      </AntdFlex>
-      {selectedAction === CANCEL_INVITATION && (
-        <AntdFlex vertical gap="middle">
-          <Typography.Text>{translator("settings.admins.modal.cancelInvitationWarning")}</Typography.Text>
-          <AntdCheckbox>{translator("settings.admins.modal.cancelInvitationCheckboxText")} </AntdCheckbox>
-        </AntdFlex>
+      {(selectedAction == EDIT || selectedAction == CLOSE_PROGRAM) && (
+        <EditAcademicDeptModal
+          setFieldValue={formik.setFieldValue}
+          values={formik.values}
+          errors={formik.errors}
+          touched={formik.touched}
+          handleChange={formik.handleChange}
+          departmentData={departmentData}
+          eduLevelData={eduLevelData}
+          commencementYearData={commencementYearData}
+          facultyData={facultyData}
+          subFacultyData={subFacultyData}
+          handleFacultyChange={handleFacultyChange}
+          handleEduLevelChange={handleEduLevelChange}
+          educationalUnitData={educationalUnitData}
+          selectedAction={selectedAction}
+        />
       )}
+      {selectedAction === DELETE && <CustomConfirmDeleteModal value={item?.attributes?.name} />}
     </AntdForm>
   );
 };
