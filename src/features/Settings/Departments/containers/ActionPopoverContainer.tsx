@@ -17,7 +17,13 @@ import { CLOSE_PROGRAM, DELETE, EDIT } from "@/features/Settings/constants";
 import { editValidationSchema, handleActionList } from "@/features/Settings/Departments/utils";
 
 import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
-import { IDepartment, IDepartmentAttributes, IEduLevel, IFaculty } from "@/features/Settings/Departments/department";
+import {
+  IDepartment,
+  IDepartmentAttributes,
+  IEduLevel,
+  IFaculty,
+  IHandleEditApiResponse,
+} from "@/features/Settings/Departments/department";
 
 interface IActionPopoverContainer {
   item: IDepartment;
@@ -52,7 +58,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
   const toggleModal = () => setIsModalOpen(!isModalOpen);
 
   //Query to fetch selected admin data
-  const { data: departmentData, isSuccess: isDepartmentDataSucess } = useFetchDepartmentDetailsQuery(
+  const { data: departmentData } = useFetchDepartmentDetailsQuery(
     isModalOpen
       ? {
           uid: item.attributes.uid,
@@ -61,8 +67,6 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
   );
 
   const { data: dropdownData, isSuccess: isDropdownDataSucess } = useFetchEduLevelFacultyCommYearQuery();
-
-  console.log("dropdownData" + JSON.stringify(dropdownData));
 
   //Action Popover state and toggler function
   const [isOpen, setIsOpen] = useState(false);
@@ -135,7 +139,8 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
       },
     };
 
-    const response: any = await updateDepartmentMutation({ uid: uid, payload: payload });
+    const response: IHandleEditApiResponse = await updateDepartmentMutation({ uid: uid, payload: payload });
+
     const { data } = response;
 
     data?.success && toggleModal();
@@ -143,7 +148,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
   };
 
   const handleOnDelete = async () => {
-    const response: any = await deleteDepartment(item.attributes.uid);
+    const response: IHandleEditApiResponse = await deleteDepartment(item.attributes.uid);
     const { data } = response;
 
     if (data?.success) {
@@ -160,14 +165,14 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
       },
     };
 
-    const response: any = await closeDepartmentMutation({ uid: uid, payload: payload });
+    const response: IHandleEditApiResponse = await closeDepartmentMutation({ uid: uid, payload: payload });
     const { data } = response;
 
     data?.success && toggleModal();
     data?.success && formik.resetForm();
   };
 
-  const handleOnSubmit = (values: any) => {
+  const handleOnSubmit = (values: IDepartmentAttributes) => {
     switch (selectedAction) {
       case EDIT:
         return handleOnEditDepartment(values);
@@ -198,11 +203,11 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
     onSubmit: (values) => handleOnSubmit(values),
   });
 
-  // Handle on cancel of modal
-  const handleOnCancel = () => {
-    toggleModal();
-    formik.resetForm();
-  };
+  // ToDO : Handle on cancel of modal
+  // const handleOnCancel = () => {
+  //   toggleModal();
+  //   formik.resetForm();
+  // };
 
   return (
     <CustomActionPopoverComponent

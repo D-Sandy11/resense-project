@@ -268,3 +268,49 @@ export interface IDropdownDataResponse {
     educational_unit_list: { value: string; label: string }[];
   };
 }
+
+export interface IHandleEditApiResponse {
+  data?: ResponseData;
+  message?: string;
+}
+
+interface IResponseData {
+  success: boolean;
+  data: IDepartmentData;
+}
+
+interface IDepartmentData {
+  id: string;
+  type: string;
+  attributes: IDepartmentAttributes;
+}
+
+interface IDepartmentAttributes {
+  uid?: string;
+  edu_unit_uid?: string;
+  name?: string;
+  code?: string;
+  subfaculty_of_study?: string[];
+  faculty_of_study_uid?: string;
+  is_seeded?: boolean;
+  type?: string;
+  commencement_year?: string;
+  status?: string;
+  closure_year?: string | null;
+  has_employee?: boolean;
+  has_program?: boolean;
+  faculty_of_study?: string;
+  edu_unit_name?: string;
+  edu_levels?: string[];
+  is_closable?: boolean;
+}
+
+export interface ICreateDepartmentValues {
+  departmentName?: string;
+  departmentCode?: string;
+  eduLevel?: string;
+  facultyOfStudy?: string;
+  subFacultyOfStudy?: string[];
+  commencementYear?: string;
+  eduUnit?: string;
+}

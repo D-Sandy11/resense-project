@@ -98,6 +98,7 @@ const CreateAcademicDeptModal: React.FC<ICreateAcademicModal> = ({
               help={touched.eduLevel && errors.eduLevel ? translator(errors.eduLevel) : ""}
             >
               <Select
+                //mode="multiple"
                 placeholder={translator("settings.selectHere")}
                 onChange={(value) => {
                   setFieldValue("eduLevel", value);

@@ -18,7 +18,7 @@ import {
 } from "@/features/Settings/Departments/utils";
 import { ACADEMIC } from "@/features/Settings/constants";
 
-import { IDepartment, IEduLevel, IFaculty } from "@/features/Settings/Departments/department";
+import { ICreateDepartmentValues, IDepartment, IEduLevel, IFaculty } from "@/features/Settings/Departments/department";
 
 const Departments: React.FC = () => {
   const [activeView, setActiveView] = useState(ACADEMIC);
@@ -163,6 +163,7 @@ const Departments: React.FC = () => {
 
   //On click of Create department button
   const handleOnCreateDepartment = async (values: any) => {
+    //ICreateDepartmentValues
     const { data }: any = await createDepartmentsMutation({
       department: {
         name: values.departmentName,
@@ -176,6 +177,9 @@ const Departments: React.FC = () => {
         status: "active",
       },
     });
+
+    console.log("handleOnCreateDepartment data" + JSON.stringify(data));
+
     data?.success && toggleCreateAcademicModal();
     data?.success && formik.resetForm();
   };
