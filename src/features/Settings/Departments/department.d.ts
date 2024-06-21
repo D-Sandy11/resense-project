@@ -314,3 +314,17 @@ export interface ICreateDepartmentValues {
   commencementYear?: string;
   eduUnit?: string;
 }
+
+export interface IDepartmentBodyProps {
+  formik: FormikProps<FormValues>;
+  selectedAction: string | undefined;
+  item: IDepartment;
+  departmentData: IDepartmentAttributes;
+  eduLevelData: IOption[];
+  commencementYearData: IOption[];
+  facultyData: IOption[];
+  subFacultyData: IOption[];
+  handleFacultyChange: (faculty: string) => void;
+  handleEduLevelChange: (eduLevel: string) => void;
+  educationalUnitData: IOption[];
+}

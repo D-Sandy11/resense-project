@@ -11,7 +11,7 @@ import { EDIT, DELETE, CLOSE_PROGRAM, ACADEMIC, CLOSED_PROGRAM } from "@/feature
 
 import translator from "@/i18n/translator";
 
-export const departmentColumns: any = () => [
+export const departmentColumns = () => [
   {
     title: "Department Name",
     dataIndex: ["attributes", "name"],
@@ -51,7 +51,7 @@ export const departmentColumns: any = () => [
   },
 ];
 
-export const nonAcaDepartmentColumns: any = () => [
+export const nonAcaDepartmentColumns = () => [
   {
     title: "Department Name",
     dataIndex: ["attributes", "name"],
