@@ -51,7 +51,7 @@ const ActionPopOverContainer: React.FC<IActionPopOverContainerprops> = ({ item }
   const { data: educationalUnitData } = useSelectEducationaUnitListQuery(isModalOpen ? {} : skipToken);
   const { data: selectListData } = useSelectListQuery(isModalOpen && bankNameInput == SELECT ? {} : skipToken);
   const { data: bankAccountData } = useShowBankAccountDetailsQuery(
-    isModalOpen && !isDeleteAction
+    isModalOpen
       ? {
           uid: item.attributes.uid,
         }
