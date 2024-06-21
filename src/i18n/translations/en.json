@@ -97,7 +97,12 @@
       "contactInvalidRequired": "Please enter valid connect number",
       "contactRequired": "Please enter connect number.",
       "editUniInstDetails": "Edit University / Institute Details",
-      "selectHere": "Select here"
+      "selectHere": "Select here",
+      "appAffiliationType": "Applicable Affiliation Type",
+      "eduLevelOfferRequired": "Please select Education level.",
+      "startingYearRequired": "Please select Starting Year.",
+      "update": "Update",
+      "cancel": "cancel"
     },
     "academicYear": {
       "title": "Academic Years",

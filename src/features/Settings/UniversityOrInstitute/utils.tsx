@@ -66,21 +66,15 @@ export const validationSchemas = Yup.object().shape({
     .required("settings.uniInstDetails.universityContactRequired"),
 });
 
-export const bluNodeDeailsValidationSchemas = Yup.object().shape({
-  //Will add validation while implementing API as we have only one field in this modal
+export const startingYearValidationSchemas = Yup.object().shape({
+  startingYear: Yup.string().required("settings.uniInstDetails.startingYearRequired"),
+});
+
+export const activeFromValidationSchemas = Yup.object().shape({
+  eduLevelOffer1: Yup.string().required("settings.uniInstDetails.eduLevelOfferRequired"),
 });
 
 export enum bluNodeDetailsModifier {
   StartingYear = "startingYear",
-  EduLevelOffer1 = "eduLevelOffer1",
-  EduLevelOffer2 = "eduLevelOffer2",
+  EduLevelOffer = "eduLevelOffer",
 }
-export const startingYearOptions = [
-  { value: "2012-13", label: "2012-13" },
-  { value: "2013-14", label: "2013-14" },
-];
-
-export const activeFromOptions = [
-  { value: "2012-13", label: "2012-13" },
-  { value: "2013-14", label: "2013-14" },
-];

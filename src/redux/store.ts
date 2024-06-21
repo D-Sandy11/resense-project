@@ -14,6 +14,7 @@ import bankAccountApi from "@/features/Settings/BankAccounts/api";
 import genderApi from "@/features/EmployeesSettings/Masters/Genders/api";
 import appointmentApi from "@/features/EmployeesSettings/Masters/AppointmentTypes/api";
 import designationApi from "@/features/EmployeesSettings/Masters/Designation/api";
+import universitesInstituteApi from "@/features/Settings/UniversityOrInstitute/api";
 import session from "@/utils/helpers/session";
 import { initialState } from "@/features/LandingPage/slice";
 
@@ -40,6 +41,7 @@ const store = configureStore({
       genderApi.middleware,
       appointmentApi.middleware,
       designationApi.middleware,
+      universitesInstituteApi.middleware,
     ]),
   devTools: true,
 });
