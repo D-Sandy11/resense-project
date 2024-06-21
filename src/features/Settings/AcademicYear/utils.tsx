@@ -1,6 +1,7 @@
 import * as Yup from "yup";
 import { EditOutlined } from "@/core/AntdIconsWrappers";
 import { IAcademicDetails, IAcademicYear } from "@/features/Settings/settings";
+import { themeConfig } from "@/ThemeConfig";
 
 const academicDetails: IAcademicDetails[] = [
   {
@@ -68,7 +69,10 @@ export const columns = (handleEditClick: HandleEditClick) => [
     title: "Action",
     key: "action",
     render: (record: IAcademicDetails) => (
-      <EditOutlined onClick={() => handleEditClick(record)} style={{ color: "blue", cursor: "pointer" }} />
+      <EditOutlined
+        onClick={() => handleEditClick(record)}
+        style={{ color: themeConfig.token.secondaryGrey, cursor: "pointer" }}
+      />
     ),
   },
 ];
