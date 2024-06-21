@@ -25,7 +25,7 @@ const AcademicYearEditForm: React.FC<IAcademicYearEditFormProps> = ({ formik }) 
           <Text className="fs-4">{translator("settings.academicYear.date")}</Text>
         </AntdFlex>
 
-        <AntdFlex className="flex-column" gap="small">
+        <AntdFlex vertical gap="small">
           <Text className="fs-3 fw-bold">{translator("settings.academicYear.diploma")}</Text>
           <AntdRow className="mb-1">
             <AntdCol span={12}>
