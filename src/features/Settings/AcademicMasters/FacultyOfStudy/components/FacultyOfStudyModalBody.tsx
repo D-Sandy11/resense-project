@@ -46,6 +46,7 @@ const FacultyOfStudyModalBody: React.FC<IFacultyAndSubFacultyDetailsEditModal> =
             <AntdSelect
               mode="multiple"
               showSearch
+              value={values.subFacultyOfStudy}
               defaultValue={defaultSelectedOptions}
               placeholder={translator("settings.academicMasters.facultyOfStudy.subFacultyPlaceholder")}
               onBlur={handleBlur}
