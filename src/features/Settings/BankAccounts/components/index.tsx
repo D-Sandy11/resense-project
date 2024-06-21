@@ -61,6 +61,7 @@ const BankAccountsComponent: React.FC<IBankAccountComponent> = ({
           handlePrimaryButtonClick={handleFormSubmit}
           handleOnCancel={handleOnCancel}
           isPrimaryButtonDisabled={!(formik.isValid && formik.dirty)}
+          className="rs-org-modal rs-org-modal-md"
         >
           <BankAccountModalBody
             formik={formik}
