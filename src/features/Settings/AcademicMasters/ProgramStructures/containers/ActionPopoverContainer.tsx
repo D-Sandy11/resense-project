@@ -69,7 +69,7 @@ import Placement from "../Placement.tsx/components";
 const { ANNUAL } = ACADEMIC_PATTERN_CONSTANTS;
 
 interface IActionPopoverContainer {
-  item: IProgramStructure;
+  item: any;
 }
 
 const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => {
