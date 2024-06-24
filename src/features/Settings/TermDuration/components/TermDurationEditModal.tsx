@@ -16,7 +16,6 @@ const TermDurationEditForm: React.FC<ITermDurationEditModal> = ({ setFieldValue,
           <Text className="form-text fs-4">{values.academicYear}</Text>
         </AntdCol>
         <AntdCol span={12}>
-          {" "}
           <AntdFlex vertical>
             <CustomAsteriskMark value={translator("settings.termDuration.educationLevels")} />
             <Text className="form-text fs-4">{values.educationLevel}</Text>
@@ -81,7 +80,6 @@ const TermDurationEditForm: React.FC<ITermDurationEditModal> = ({ setFieldValue,
           <AntdCol span={12}>
             <AntdRow>
               <AntdCol span={12}>
-                {" "}
                 <AntdForm.Item
                   validateStatus={errors.term2StartDate ? "error" : ""}
                   help={touched.term1StartDate && errors.term2StartDate ? translator(errors.term2StartDate) : ""}
@@ -99,7 +97,6 @@ const TermDurationEditForm: React.FC<ITermDurationEditModal> = ({ setFieldValue,
           <AntdCol span={12}>
             <AntdRow>
               <AntdCol span={12}>
-                {" "}
                 <AntdForm.Item
                   validateStatus={errors.term2EndDate ? "error" : ""}
                   help={touched.term2EndDate && errors.term2EndDate ? translator(errors.term2EndDate) : ""}
@@ -122,7 +119,6 @@ const TermDurationEditForm: React.FC<ITermDurationEditModal> = ({ setFieldValue,
           <AntdCol span={12}>
             <AntdRow>
               <AntdCol span={12}>
-                {" "}
                 <AntdForm.Item
                   validateStatus={errors.term3StartDate ? "error" : ""}
                   help={touched.term3StartDate && errors.term3StartDate ? translator(errors.term3StartDate) : ""}

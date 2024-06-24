@@ -47,7 +47,6 @@ const AddAcademicYearEditModel: React.FC<IAcademicYearEditFormProps> = ({ formik
           <AntdCol span={12}>
             <AntdRow>
               <AntdCol span={12}>
-                {" "}
                 <CustomAsteriskMark value={translator("settings.academicYear.academicyearEndDate")} />
                 <AntdDatePicker
                   value={values.endDate}
@@ -63,7 +62,6 @@ const AddAcademicYearEditModel: React.FC<IAcademicYearEditFormProps> = ({ formik
           <AntdCol span={12}>
             <AntdRow>
               <AntdCol span={12}>
-                {" "}
                 <CustomAsteriskMark value={translator("settings.academicYear.academicyearstartDate")} />
                 <AntdDatePicker
                   value={values.startDate}
@@ -76,7 +74,6 @@ const AddAcademicYearEditModel: React.FC<IAcademicYearEditFormProps> = ({ formik
           <AntdCol span={12}>
             <AntdRow>
               <AntdCol span={12}>
-                {" "}
                 <CustomAsteriskMark value={translator("settings.academicYear.academicyearEndDate")} />
                 <AntdDatePicker
                   value={values.endDate}
@@ -92,7 +89,6 @@ const AddAcademicYearEditModel: React.FC<IAcademicYearEditFormProps> = ({ formik
           <AntdCol span={12}>
             <AntdRow>
               <AntdCol span={12}>
-                {" "}
                 <CustomAsteriskMark value={translator("settings.academicYear.academicyearstartDate")} />
                 <AntdDatePicker
                   value={values.startDate}
@@ -105,7 +101,6 @@ const AddAcademicYearEditModel: React.FC<IAcademicYearEditFormProps> = ({ formik
           <AntdCol span={12}>
             <AntdRow>
               <AntdCol span={12}>
-                {" "}
                 <CustomAsteriskMark value={translator("settings.academicYear.academicyearEndDate")} />
                 <AntdDatePicker
                   value={values.endDate}
