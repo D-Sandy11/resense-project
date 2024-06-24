@@ -32,6 +32,9 @@ import {
   InputNumber,
   SelectProps,
   DatePickerProps,
+  Dropdown,
+  Collapse,
+  Upload,
 } from "antd";
 
 import {
@@ -103,4 +106,7 @@ export { Tag as AntdTag };
 export { Modal as AntdModal };
 export { Card as AntdCard };
 export { InputNumber as AntdInputNumber };
+export { Dropdown as AntdDropdown };
+export { Collapse as AntdCollapse };
+export { Upload as AntdUpload };
 export { ColumnsType };
