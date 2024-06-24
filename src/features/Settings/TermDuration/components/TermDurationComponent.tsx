@@ -8,12 +8,7 @@ import { AntdFlex, Typography, AntdTabs, AntdSelect, AntdCard } from "@/core/Ant
 
 import translator from "@/i18n/translator";
 
-import {
-  termDurationColumns,
-  academicYears,
-  termDurationData,
-  termDurationData1,
-} from "@/features/Settings/TermDuration/utils";
+import { termDurationColumns, termDurationData, termDurationData1 } from "@/features/Settings/TermDuration/utils";
 import { CustomTable } from "@/shared/CustomTable";
 import { ITermDurationProps } from "@/features/Settings/TermDuration/termDuration";
 
@@ -34,7 +29,11 @@ const TermDuration: React.FC<ITermDurationProps> = ({
   isEditModalOpen,
   toggleEditModal,
   handleFormSubmit,
+  academicYears,
+  termDataList,
 }) => {
+  console.log("termDataList" + JSON.stringify(termDataList));
+
   return (
     <AntdFlex vertical>
       <AntdFlex justify="space-between">
@@ -46,7 +45,7 @@ const TermDuration: React.FC<ITermDurationProps> = ({
       </AntdFlex>
       <AntdFlex gap="middle" justify="start">
         <CustomListWithSearch
-          academicYears={academicYears}
+          year={academicYears}
           title={translator("settings.termDuration.academicYear")}
           onYearClick={handleYearClick}
         />

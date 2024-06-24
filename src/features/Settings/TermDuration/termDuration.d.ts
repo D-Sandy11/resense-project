@@ -33,6 +33,11 @@ export interface ITermDurationEditModal {
   };
 }
 
+export interface IOption {
+  value: string; // This should be in the format "YYYY-YY"
+  label: string; // This should be the same as 'value'
+}
+
 export interface ITermDurationProps {
   formik: FormikProps<FormValues>;
   handleYearClick: (value: string) => void;
@@ -43,4 +48,49 @@ export interface ITermDurationProps {
   setEditModalVisible: React.Dispatch<React.SetStateAction<boolean>>;
   toggleEditModal: () => void;
   handleFormSubmit: () => void;
+  academicYears: IOption[];
+  termDataList: ITermAcademicPattern[] | undefined;
+}
+
+//// API responce interface ////
+
+export interface IFetchAcademicYearsRequest {
+  org_uid: string;
+}
+
+interface IAcademicData {
+  academic_years_dropdown: IOption[];
+}
+
+interface IFetchAcademicYearsResponse {
+  success: boolean;
+  data: IAcademicData;
+  message: string;
+}
+
+export interface IFetchTermDurationRequest {
+  org_uid: string;
+  academic_year?: string;
+  edu_level?: string;
+  term_type?: string;
+}
+
+export interface IFetchTermDurationResponse {
+  success: boolean;
+  data: ITermAcademicPattern[];
+  message: string;
+}
+
+interface ITermAcademicPattern {
+  id: string;
+  type: string;
+  attributes: ITermAcademicAttributes;
+}
+
+interface ITermAcademicAttributes {
+  uid: string;
+  academic_pattern: string;
+  term_name: string;
+  start_date: string;
+  end_date: string;
 }

@@ -16,6 +16,7 @@ import genderApi from "@/features/EmployeesSettings/Masters/Genders/api";
 import appointmentApi from "@/features/EmployeesSettings/Masters/AppointmentTypes/api";
 import designationApi from "@/features/EmployeesSettings/Masters/Designation/api";
 import universitesInstituteApi from "@/features/Settings/UniversityOrInstitute/api";
+import termDurationApi from "@/features/Settings/TermDuration/api";
 
 const rootReducer = combineReducers({
   login: loginReducer,
@@ -33,6 +34,7 @@ const rootReducer = combineReducers({
   [appointmentApi.reducerPath]: appointmentApi.reducer,
   [designationApi.reducerPath]: designationApi.reducer,
   [universitesInstituteApi.reducerPath]: universitesInstituteApi.reducer,
+  [termDurationApi.reducerPath]: termDurationApi.reducer,
 });
 
 export default rootReducer;

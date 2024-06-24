@@ -1,0 +1,44 @@
+import { createApi } from "@reduxjs/toolkit/query/react";
+
+import axiosBaseQuery from "@/axiosconfig/baseQuery";
+
+import { GET, POST, PUT } from "@/utils/constants/apiConstants";
+
+import { TERM_DURATION_URL } from "@/utils/constants/urlConstant";
+
+import {
+  IFetchAcademicYearsRequest,
+  IFetchAcademicYearsResponse,
+  IFetchTermDurationRequest,
+  IFetchTermDurationResponse,
+} from "@/features/Settings/TermDuration/termDuration";
+
+const { FETCH_ACADEMIC_YEARS, FETCH_TERM_DETAILS, UPDATE_ACADEMIC_PATTERN } = TERM_DURATION_URL;
+
+const termDurationApi = createApi({
+  reducerPath: "termDurationApi",
+  baseQuery: axiosBaseQuery(),
+  tagTypes: ["termDurationList"],
+  endpoints: (builder) => ({
+    fetchTermList: builder.query<IFetchTermDurationResponse, IFetchTermDurationRequest>({
+      query: (data) => ({
+        url: FETCH_TERM_DETAILS,
+        method: GET,
+        data,
+      }),
+      providesTags: ["termDurationList"],
+    }),
+    fetchAcademicYears: builder.query<IFetchAcademicYearsResponse, IFetchAcademicYearsRequest>({
+      query: (data) => ({
+        url: FETCH_ACADEMIC_YEARS,
+        method: GET,
+        data,
+        showFailureNotification: true,
+      }),
+    }),
+  }),
+});
+
+export const { useFetchTermListQuery, useFetchAcademicYearsQuery } = termDurationApi;
+
+export default termDurationApi;
