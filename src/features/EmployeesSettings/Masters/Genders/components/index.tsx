@@ -2,13 +2,15 @@ import React from "react";
 
 import GenderModalBody from "@/features/EmployeesSettings/Masters/Genders/components/GenderModalBody";
 
-import { AntdButton, AntdFlex, AntdTypography } from "@/core/AntdWrappers";
-import translator from "@/i18n/translator";
+import { AntdButton, AntdFlex, AntdTooltip, AntdTypography } from "@/core/AntdWrappers";
+import { InfoCircleOutlined } from "@/core/AntdIconsWrappers";
 import CustomModal from "@/shared/CustomModal";
 import { CustomTable } from "@/shared/CustomTable";
 
+import translator from "@/i18n/translator";
 import { genderColumns } from "@/features/EmployeesSettings/Masters/Genders/utils";
 
+import { themeConfig } from "@/ThemeConfig";
 import { IGenderProps } from "@/features/EmployeesSettings/Masters/employee_masters";
 
 const GenderComponent: React.FC<IGenderProps> = ({
@@ -17,13 +19,16 @@ const GenderComponent: React.FC<IGenderProps> = ({
   toggleModalOpen,
   handleFormSubmit,
   dataSource,
+  handleOnCancel,
 }) => {
-  console.log(dataSource);
   return (
     <AntdFlex vertical gap="middle">
       <AntdFlex justify="space-between" style={{ marginTop: 10 }}>
         <AntdFlex gap="small">
           <AntdTypography.Title level={4}> {translator("employeeMasters.gender.title")}</AntdTypography.Title>
+          <AntdTooltip placement="right" title={translator("employeeMasters.gender.tooltip")}>
+            <InfoCircleOutlined style={{ color: themeConfig.token.secondaryGrey }} />
+          </AntdTooltip>
         </AntdFlex>
         <AntdButton onClick={toggleModalOpen} type="primary">
           {translator("employeeMasters.gender.addGenderButton")}
@@ -42,7 +47,7 @@ const GenderComponent: React.FC<IGenderProps> = ({
         primaryButtonText={translator("employeeMasters.createButton")}
         cancelText={translator("employeeMasters.cancelButton")}
         handlePrimaryButtonClick={handleFormSubmit}
-        handleOnCancel={toggleModalOpen}
+        handleOnCancel={handleOnCancel}
         isPrimaryButtonDisabled={!(formik.isValid && formik.dirty)}
       >
         <GenderModalBody formik={formik} />

@@ -15,7 +15,7 @@ const GenderContainer: React.FC = () => {
 
   const [addGenderMutation] = useAddGenderMutation();
 
-  const { data: fetchGenderData } = useListGendersQuery(undefined, { refetchOnFocus: true });
+  const { data: fetchGenderData } = useListGendersQuery();
 
   const handleOnSubmit = async (values: IGenderType) => {
     const response = await addGenderMutation({
@@ -41,6 +41,11 @@ const GenderContainer: React.FC = () => {
     onSubmit: (values) => handleOnSubmit(values),
   });
 
+  const handleOnCancel = () => {
+    toggleModalOpen();
+    formik.resetForm();
+  };
+
   return (
     <GenderComponent
       formik={formik}
@@ -48,6 +53,7 @@ const GenderContainer: React.FC = () => {
       dataSource={fetchGenderData?.data || []}
       toggleModalOpen={toggleModalOpen}
       handleFormSubmit={handleFormSubmit}
+      handleOnCancel={handleOnCancel}
     />
   );
 };

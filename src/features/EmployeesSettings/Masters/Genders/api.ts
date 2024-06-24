@@ -58,6 +58,7 @@ const genderApi = createApi({
       invalidatesTags: ["gender"],
     }),
   }),
+  refetchOnFocus: true,
 });
 
 export const {

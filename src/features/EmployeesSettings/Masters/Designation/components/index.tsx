@@ -24,6 +24,7 @@ const DesignationComponent: React.FC<IDesignationProps> = ({
   handleDoneButtonClick,
   handleReorderButtonClick,
   handleRowReorder,
+  handleOnCancel,
 }) => {
   return (
     <AntdFlex vertical gap="middle">
@@ -74,7 +75,7 @@ const DesignationComponent: React.FC<IDesignationProps> = ({
         primaryButtonText={translator("employeeMasters.createButton")}
         cancelText={translator("employeeMasters.cancelButton")}
         handlePrimaryButtonClick={handleFormSubmit}
-        handleOnCancel={toggleModalOpen}
+        handleOnCancel={handleOnCancel}
         isPrimaryButtonDisabled={!(formik.isValid && formik.dirty)}
       >
         <DesignationModalBody formik={formik} />

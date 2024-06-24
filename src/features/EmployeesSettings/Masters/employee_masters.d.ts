@@ -17,6 +17,7 @@ export interface IGenderProps {
   dataSource: IGenderData[];
   toggleModalOpen: () => void;
   handleFormSubmit: () => void;
+  handleOnCancel: () => void;
 }
 export interface IGenderType {
   gender: string;
@@ -82,6 +83,7 @@ export interface IDesignationProps {
   handleReorderButtonClick: () => void;
   handleDoneButtonClick: () => void;
   handleCancelButtonClick: () => void;
+  handleOnCancel: () => void;
 }
 
 export interface IDesignationType {
@@ -173,6 +175,7 @@ export interface IAppointmentProps {
   toggleModalOpen: () => void;
   handleFormSubmit: () => void;
   isLoading: boolean;
+  handleOnCancel: () => void;
 }
 
 export interface IAppointmentColumnData {

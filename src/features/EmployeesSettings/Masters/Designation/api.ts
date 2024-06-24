@@ -68,6 +68,7 @@ const designationApi = createApi({
       invalidatesTags: ["designation"],
     }),
   }),
+  refetchOnFocus: true,
 });
 
 export const {

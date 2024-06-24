@@ -20,7 +20,7 @@ const AppointmentTypesContainer: React.FC = () => {
 
   const [addApponitmentMutation] = useAddAppointmentTypeMutation();
 
-  const { data: showApoointmentData, isLoading } = useListAppointmentTypeQuery(undefined, { refetchOnFocus: true });
+  const { data: showApoointmentData, isLoading } = useListAppointmentTypeQuery();
 
   const handleOnSubmit = async (values: IAppointmentType) => {
     const response = await addApponitmentMutation({
@@ -41,6 +41,11 @@ const AppointmentTypesContainer: React.FC = () => {
     formik.handleSubmit();
   };
 
+  const handleOnCancel = () => {
+    toggleModalOpen();
+    formik.resetForm();
+  };
+
   const formik = useFormik({
     initialValues: appointmentInitialValues,
     validationSchema: appointmentValidationSchemas,
@@ -54,6 +59,7 @@ const AppointmentTypesContainer: React.FC = () => {
       dataSource={showApoointmentData?.data || []}
       toggleModalOpen={toggleModalOpen}
       handleFormSubmit={handleFormSubmit}
+      handleOnCancel={handleOnCancel}
       isLoading={isLoading}
     />
   );

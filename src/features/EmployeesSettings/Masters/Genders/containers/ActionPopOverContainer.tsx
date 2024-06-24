@@ -97,7 +97,7 @@ const GenderActionPopOver: React.FC<IActionPopoverContainerGenderProps> = ({ ite
   return (
     <CustomActionPopoverComponent
       formik={formik}
-      actionListArray={programActionList(item?.attributes?.is_removable && item?.attributes?.is_editable)}
+      actionListArray={programActionList()}
       isOpen={isOpen}
       selectedAction={selectedAction}
       togglePopoverOpen={togglePopoverOpen}

@@ -104,7 +104,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainerAppointmentProps> 
   return (
     <CustomActionPopoverComponent
       formik={formik}
-      actionListArray={programActionList(true)}
+      actionListArray={programActionList()}
       isOpen={isOpen}
       selectedAction={selectedAction}
       togglePopoverOpen={togglePopoverOpen}
