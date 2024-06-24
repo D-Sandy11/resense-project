@@ -34,11 +34,11 @@ export const programActionList = () => [
   {
     key: EDIT,
     value: "modal.edit",
-    modalTitle: "employeeMasters.appointments.editModalTitle",
+    modalTitle: "employeeMasters.gender.editModalTitle",
   },
   {
     key: DELETE,
     value: "modal.delete",
-    modalTitle: "employeeMasters.appointments.deleteModalTitle",
+    modalTitle: "employeeMasters.gender.deleteModalTitle",
   },
 ];

@@ -360,16 +360,16 @@
     "gender": {
       "title": "Genders",
       "addGenderButton": "Add New Genders",
-      "createTitle": "Create Genders",
+      "createTitle": "Create Gender",
       "tooltip": "The master is common for employee and students",
       "addPlacholder": "Enter Gender",
-      "editModalTitle": "Edit Genders",
-      "deleteModalTitle": "Delete Genders"
+      "editModalTitle": "Edit Gender",
+      "deleteModalTitle": "Delete Gender"
     },
     "designation": {
       "title": "Designations",
       "addDesignationButton": "Add New Designation",
-      "createTitle": "Create Designations",
+      "createTitle": "Create Designation",
       "reOrder": "Reorder",
       "doneButton": "Done",
       "cancel": "Cancel",
