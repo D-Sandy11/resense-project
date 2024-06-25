@@ -192,8 +192,14 @@ body {
 .rs-page-content {
   border-radius: 0.5rem;
 
-  .rs-edit-btn {
+  .rs-action-item-wrap {
     top: 0.5rem;
     right: 2rem;
+    z-index: 1;
   }
+}
+
+.rs-card {
+  border-radius: 0.5rem;
+  border: 1px solid var(--grey86);
 }

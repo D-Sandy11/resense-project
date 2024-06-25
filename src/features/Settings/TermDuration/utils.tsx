@@ -3,6 +3,7 @@ import * as Yup from "yup";
 import { EditOutlined } from "@ant-design/icons";
 import { IAcademicYear } from "@/features/Settings/settings";
 import { ITermDurationEdit, ItermDuration } from "../TermDuration/termDuration";
+import { themeConfig } from "@/ThemeConfig";
 
 export type TermDurationData = {
   academicPattern: string;
@@ -55,7 +56,10 @@ export const termDurationColumns = (handleEdit: HandleEditFunction) => [
     title: "Action",
     key: "action",
     render: (record: TermDurationData) => (
-      <EditOutlined onClick={() => handleEdit(record)} style={{ color: "blue", cursor: "pointer" }} />
+      <EditOutlined
+        onClick={() => handleEdit(record)}
+        style={{ color: themeConfig.token.secondaryGrey, cursor: "pointer" }}
+      />
     ),
   },
 ];

@@ -33,7 +33,7 @@ const Settings = () => {
   return (
     <AntdFlex className="flex-1 ovf-y pt-1 px-0.5" gap={12}>
       <AntdFlex className="sub-sidebar flex-1 ovf-y">
-        <AntdFlex vertical gap={16}>
+        <AntdFlex vertical gap={16} className="wp100">
           <AntdFlex className="rs-sub-page-head">
             <Link to={ROUTES.EMPLOYEES} className="back-btn-link">
               <AntdFlex gap="small">

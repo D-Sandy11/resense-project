@@ -30,7 +30,7 @@ const BasicDetailsComponent: React.FC<IBasicDetailsComponentProps> = ({
 }) => {
   return (
     <AntdFlex vertical className="flex-1 ovf-y">
-      <AntdFlex justify="space-between" className="rs-edit-btn p-abs">
+      <AntdFlex justify="space-between" className="rs-action-item-wrap p-abs">
         <AntdFlex>
           <AntdButton
             type="primary"
