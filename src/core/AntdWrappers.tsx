@@ -29,6 +29,7 @@ import {
   Modal,
   Tag,
   Card,
+  InputNumber,
 } from "antd";
 
 import {
@@ -93,4 +94,5 @@ export { Spin as AntdSpin };
 export { Tag as AntdTag };
 export { Modal as AntdModal };
 export { Card as AntdCard };
+export { InputNumber as AntdInputNumber };
 export { ColumnsType };
