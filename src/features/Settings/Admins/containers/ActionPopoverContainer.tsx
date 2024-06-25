@@ -117,6 +117,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, activ
       setSelectedAction={setSelectedAction}
       width={selectedAction === CANCEL_INVITATION ? 700 : 500}
       isPrimaryButtonDisabled={!disableButtonCondition && !(formik.isValid && formik.dirty)}
+      className="rs-org-modal rs-org-modal-sm"
     >
       <AdminModalBody formik={formik} selectedAction={selectedAction!} />
     </CustomActionPopoverComponent>

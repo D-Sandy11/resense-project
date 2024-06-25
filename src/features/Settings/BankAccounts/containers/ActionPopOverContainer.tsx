@@ -51,7 +51,7 @@ const ActionPopOverContainer: React.FC<IActionPopOverContainerprops> = ({ item }
   const { data: educationalUnitData } = useSelectEducationaUnitListQuery(isModalOpen ? {} : skipToken);
   const { data: selectListData } = useSelectListQuery(isModalOpen && bankNameInput == SELECT ? {} : skipToken);
   const { data: bankAccountData } = useShowBankAccountDetailsQuery(
-    isModalOpen && !isDeleteAction
+    isModalOpen
       ? {
           uid: item.attributes.uid,
         }
@@ -126,6 +126,7 @@ const ActionPopOverContainer: React.FC<IActionPopOverContainerprops> = ({ item }
       isModalOpen={isModalOpen}
       isPrimaryButtonDisabled={formik.isValid && !formik.dirty}
       toggleModal={toggleAddAccount}
+      className="rs-org-modal rs-org-modal-md"
     >
       <BankAccountModalBody
         formik={formik}

@@ -1,27 +1,32 @@
 import React from "react";
 import { AntdFlex, Typography } from "@/core/AntdWrappers";
 
-import BasicDetailContainer from "@/features/Settings/UniversityOrInstitute/containers/BasicDetailContainer";
-import BluNodeDetailContainer from "@/features/Settings/UniversityOrInstitute/containers/BluNodeDetailContainer";
+import BasicDetailContainer from "@/features/Settings/UniversityOrInstitute/BasicDetails/containers";
+import BluNodeDetailContainer from "@/features/Settings/UniversityOrInstitute/BluNodeDetails/containers";
 import CustomTabs from "@/shared/CustomTab";
 
 import translator from "@/i18n/translator";
 import { SETTINGS_ROUTES } from "@/utils/constants/routeConstants";
+import { IOrgnizationItem } from "@/features/Settings/UniversityOrInstitute/universityOrInstitute";
 const { UNI_INST_BASIC_DETAILS, UNI_INST_BLUNODE_DETAILS } = SETTINGS_ROUTES;
 
 const { Title } = Typography;
 
-const UniOrInstiDetailsComponent: React.FC = () => {
+interface IUniOrInstiDetailsComponentProps {
+  organisationDetails: IOrgnizationItem;
+}
+
+const UniOrInstiDetailsComponent: React.FC<IUniOrInstiDetailsComponentProps> = ({ organisationDetails }) => {
   const items = [
     {
       key: UNI_INST_BASIC_DETAILS,
       label: "Basic Details",
-      children: <BasicDetailContainer />,
+      children: <BasicDetailContainer organisationDetails={organisationDetails} />,
     },
     {
       key: UNI_INST_BLUNODE_DETAILS,
       label: "BluNode Details",
-      children: <BluNodeDetailContainer />,
+      children: <BluNodeDetailContainer organisationDetails={organisationDetails} />,
     },
   ];
 
@@ -33,7 +38,7 @@ const UniOrInstiDetailsComponent: React.FC = () => {
         </Title>
       </AntdFlex>
       <AntdFlex className="flex-1 ovf-y flex-column rs-page-content">
-        <AntdFlex className="flex-column bg-light p-rel">
+        <AntdFlex className="flex-column bg-light p-rel flex-1 ovf-y">
           <CustomTabs items={items} />
         </AntdFlex>
       </AntdFlex>

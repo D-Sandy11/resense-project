@@ -17,9 +17,16 @@ const MenuComponents: React.FC<IMenuComponents> = ({ activeKey }) => {
   const navigate = useNavigate();
 
   const onClick: MenuProps["onClick"] = (e) => {
-    //TODO: Handle navigations here
-    if (e.key === "sub1") {
-      navigate("/settings");
+    switch (e.key) {
+      case "sub1":
+        navigate("/settings");
+        break;
+      case "masters":
+        navigate("/employees");
+        break;
+      default:
+        navigate("/dashboard");
+        break;
     }
   };
 
@@ -29,7 +36,7 @@ const MenuComponents: React.FC<IMenuComponents> = ({ activeKey }) => {
         setMenu(dashboardMenu);
         break;
       case EMPLOYEE:
-        setMenu(employeeMenu);
+        setMenu(employeeMenu());
         break;
       case ADMISSION:
         setMenu(admissionMenu);

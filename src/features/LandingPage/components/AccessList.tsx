@@ -61,15 +61,15 @@ const AccessList: React.FC = () => {
         {translator("login.listOfAccesses")}
       </AntdTypography.Title>
 
-      <AntdRow justify="center" align="middle">
-        <AntdCol sm={24} lg={12}>
-          <AntdFlex className="access-list-table-wrapper">
+      <AntdRow justify="center" align="middle" className="d-flex flex-column flex-1 ovf-y">
+        <AntdCol sm={24} lg={12} className="d-flex flex-1 ovf-y wp100">
+          <AntdFlex className="access-list-table-wrapper flex-1 ovf-y">
             {isLoading ? (
               <CustomSpinner />
             ) : (
               <CustomTable
                 isLoading={isLoading}
-                className="wp100 access-list-table"
+                className="wp100"
                 dataSource={accessList}
                 columns={accessListColumns(handleConnect, translator("login.connect"))}
                 isPagination={false}

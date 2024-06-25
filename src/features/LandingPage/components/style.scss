@@ -36,9 +36,8 @@
   }
 }
 
-.access-list-table {
+.access-list-table-wrapper {
   .ant-table {
-    border-radius: 0;
-    @extend .ovf-auto;
+    background: var(--light);
   }
 }

@@ -2,7 +2,7 @@ import React from "react";
 
 import CustomModal from "@/shared/CustomModal";
 import { CustomTable } from "@/shared/CustomTable";
-import { AntdButton, AntdFlex, AntdTypography, AntdCard } from "@/core/AntdWrappers";
+import { AntdButton, AntdFlex, AntdTypography } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
 import ProgramStructureModalBody from "./ProgramStructureModalBody";
 import { FormikProps } from "formik";
@@ -27,8 +27,8 @@ const ProgramStructuresComponent: React.FC<IProgramStructuresComponent> = ({
   isLoading,
 }) => {
   return (
-    <AntdCard>
-      <AntdFlex vertical>
+    <AntdFlex className="flex-1 ovf-y px-0.75 py-1.5">
+      <AntdFlex vertical className="flex-1 ovf-y px-0.5">
         <AntdTypography.Title level={4}>
           {translator("settings.academicMasters.programStructure.title")}
         </AntdTypography.Title>
@@ -37,7 +37,7 @@ const ProgramStructuresComponent: React.FC<IProgramStructuresComponent> = ({
             {translator("settings.academicMasters.programStructure.createTitle")}
           </AntdButton>
         </AntdFlex>
-        <AntdFlex>
+        <AntdFlex className="flex-1 ovf-y">
           <CustomTable
             isLoading={isLoading}
             isPagination={false}
@@ -61,7 +61,7 @@ const ProgramStructuresComponent: React.FC<IProgramStructuresComponent> = ({
           <ProgramStructureModalBody formik={formik} />
         </CustomModal>
       </AntdFlex>
-    </AntdCard>
+    </AntdFlex>
   );
 };
 

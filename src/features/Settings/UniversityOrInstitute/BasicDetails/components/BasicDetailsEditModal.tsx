@@ -1,4 +1,5 @@
 import React from "react";
+
 import {
   AntdFlex,
   Typography,
@@ -12,8 +13,10 @@ import {
 } from "@/core/AntdWrappers";
 
 import translator from "@/i18n/translator";
+
+import { IbasicDetailsEditModal } from "@/features/Settings/UniversityOrInstitute/universityOrInstitute";
+
 import orgIcon from "@/assets/images/logo.png";
-import { IbasicDetailsEditModal } from "../universityOrInstitute";
 
 const { Text, Title } = Typography;
 
@@ -23,6 +26,9 @@ const BasicDetailsEditModal: React.FC<IbasicDetailsEditModal> = ({
   values,
   errors,
   touched,
+  countryOptions,
+  stateOptions,
+  onCountryChange,
 }) => {
   return (
     <AntdForm layout="vertical">
@@ -44,21 +50,6 @@ const BasicDetailsEditModal: React.FC<IbasicDetailsEditModal> = ({
                   name="uniInstName"
                   placeholder={translator("settings.uniInstDetails.uniInstName")}
                   value={values.uniInstName}
-                  onChange={handleChange}
-                />
-              </AntdForm.Item>
-
-              <AntdForm.Item
-                wrapperCol={{ span: 15 }}
-                labelCol={{ span: 15 }}
-                label={translator("settings.uniInstDetails.displayName")}
-                validateStatus={touched.displayName && errors.displayName ? "error" : ""}
-                help={touched.displayName && errors.displayName ? translator(errors.displayName) : ""}
-              >
-                <AntdInput
-                  name="displayName"
-                  placeholder={translator("settings.uniInstDetails.displayName")}
-                  value={values.displayName}
                   onChange={handleChange}
                 />
               </AntdForm.Item>
@@ -130,6 +121,7 @@ const BasicDetailsEditModal: React.FC<IbasicDetailsEditModal> = ({
 
             <AntdRow gutter={160}>
               <AntdCol span={8}>
+                {/* To do  : We will implement using useForm()  */}
                 <AntdForm.Item
                   label={translator("settings.uniInstDetails.country")}
                   validateStatus={touched.country && errors.country ? "error" : ""}
@@ -137,17 +129,13 @@ const BasicDetailsEditModal: React.FC<IbasicDetailsEditModal> = ({
                 >
                   <Select
                     placeholder={translator("settings.selectHere")}
-                    onChange={(value) => setFieldValue("country", value)}
+                    onChange={(value) => {
+                      setFieldValue("country", value);
+                      onCountryChange(value);
+                    }}
                     value={values.country}
-                    style={{ width: "100%" }}
-                  >
-                    <Select.Option value="India" name="country">
-                      India
-                    </Select.Option>
-                    <Select.Option value="USA" name="country">
-                      USA
-                    </Select.Option>
-                  </Select>
+                    options={countryOptions}
+                  />
                 </AntdForm.Item>
               </AntdCol>
               <AntdCol span={8}>
@@ -160,15 +148,8 @@ const BasicDetailsEditModal: React.FC<IbasicDetailsEditModal> = ({
                     placeholder={translator("settings.selectHere")}
                     onChange={(value) => setFieldValue("state", value)}
                     value={values.state}
-                    style={{ width: "100%" }}
-                  >
-                    <Select.Option value="Maharashtra" name="state">
-                      Maharashtra
-                    </Select.Option>
-                    <Select.Option value="Punjab" name="state">
-                      Punjab
-                    </Select.Option>
-                  </Select>
+                    options={stateOptions}
+                  />
                 </AntdForm.Item>
               </AntdCol>
             </AntdRow>
@@ -219,7 +200,7 @@ const BasicDetailsEditModal: React.FC<IbasicDetailsEditModal> = ({
             <AntdFlex vertical>
               <Text type="secondary">{translator("settings.uniInstDetails.establishmentAndComm")}</Text>
               <div>
-                <Text>2019-2020</Text>
+                <Text>{values.establishment_year}</Text>
               </div>
             </AntdFlex>
           </AntdFlex>

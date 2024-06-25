@@ -23,6 +23,11 @@
     "errorFallbackMessage": "Something went wrong",
     "notFound": "Sorry, the page you visited does not exist."
   },
+  "employeeMenu": {
+    "formFields": "Form Fields",
+    "masters": "Masters",
+    "employeeSettings": "Employee Settings"
+  },
   "settings": {
     "backToApplication": "Back To Application",
     "settingsSidebarTitle": "Settings",
@@ -40,7 +45,7 @@
       "accessRightsPositions": "Access Rights - Positions",
       "accessRightsApprovalProcess": "Access Rights - Approval Process",
       "academicMastersDetails": "Academic Master",
-      "bankDetails": "Bank Details",
+      "bankDetails": "Bank Accounts",
       "educationalUnits": "Educational Units"
     },
     "uniInstDetails": {
@@ -92,7 +97,12 @@
       "contactInvalidRequired": "Please enter valid connect number",
       "contactRequired": "Please enter connect number.",
       "editUniInstDetails": "Edit University / Institute Details",
-      "selectHere": "Select here"
+      "selectHere": "Select here",
+      "appAffiliationType": "Applicable Affiliation Type",
+      "eduLevelOfferRequired": "Please select Education level.",
+      "startingYearRequired": "Please select Starting Year.",
+      "update": "Update",
+      "cancel": "cancel"
     },
     "academicYear": {
       "title": "Academic Years",
@@ -132,11 +142,11 @@
         "actionColumn": "Action",
         "mapSubFaculty": "Map Sub-Faculty of Study",
         "facultyRequired": "Faculty of study is required",
-        "alphatbetsRequired": "Faculty of study should contain only alphabets",
         "minCharactersRequired": "Faculty name must be at least 3 characters",
-        "maxCharactersRequired": "Faculty name must be at most 20 characters",
         "subFacultyRequired": "Sub-Faculty of study is required",
-        "subFacultyMinRequired": "Please select at least one sub-faculty"
+        "subFacultyMinRequired": "Please select at least one sub-faculty",
+        "facultyOfStudyPlaceholder": "Enter faculty of study",
+        "subFacultyPlaceholder": "Select sub-faculty of study"
       },
       "additionalPrograms": {
         "title": "Program Additional Requirements",
@@ -147,9 +157,9 @@
         "additionalProgramRequired": "Please enter additional program requirement ",
         "additionalProgramErrorMin": "Name should be greater than 2 characters",
         "additionalProgramErrorMax": "Name should be less than 60 characters",
-        "additionalProgramErrorAlphanumeric": "Name should not contain any numbers or special characters",
         "additionalProgramTitle": "Program Additional Requirement",
-        "actionColumn": "Action"
+        "actionColumn": "Action",
+        "additionalProgramPlaceholder": "Enter additional program requirement"
       },
       "programStructure": {
         "title": "Program Structures",
@@ -292,6 +302,11 @@
       "cancel": "Cancel",
       "educationalUnit": "Educational Unit",
       "addBankName": "Add Bank Name",
+      "bankAccountPlaceholder": "Enter Bank Account",
+      "selectbankAccountPlaceholder": "Select the bank account",
+      "branchPlaceholder": "Enter Branch",
+      "ifscPlaceholder": "Enter IFSC",
+      "accountNumberlaceholder": "Enter Account Number",
       "addBankAccount": {
         "addTitle": "Add Bank Account",
         "editTitle": "Edit Bank Account",
@@ -307,18 +322,18 @@
       },
       "validation": {
         "educationalUnitRequired": "Please Select the Educational Unit",
-        "bankNameRequired": "Please Input the Bank Name",
+        "bankNameRequired": "Please Enter the Bank Name",
         "bankNameTooShort": "Bank Name is too short (minimum is 2 characters)",
         "bankNameTooLong": "Bank Name is too long(maximum 50 characters",
         "bankNameAlphabetic": "Bank Name should contain only alphabets",
-        "branchRequired": "Please Input the Branch",
+        "branchRequired": "Please Enter the Branch",
         "branchTooShort": "Branch is too short (minimum is 2 characters)",
         "branchTooLong": "Branch is too Long(maximum 50 characters)",
         "branchAlphabetic": "Branch should contain only alphabets",
-        "ifscRequired": "Please Input the IFSC",
+        "ifscRequired": "Please Enter the IFSC",
         "ifscTooShort": "IFSC should contain exactly 11 characters",
         "ifscAlphanumeric": "IFSC should contain characters and numbers",
-        "accountNumberRequired": "Please Input the Account Number",
+        "accountNumberRequired": "Please Enter the Account Number",
         "accountNumberTooShort": "Account number is too short (minimum is 11 characters)",
         "accountNumberTooLong": "Account number is too long (should be between 11 to 16 characters",
         "accountNumberNumericOnly": "Account number should contain only numeric values",
@@ -360,5 +375,47 @@
     "files": "files",
     "deleteModalTitle": "Document Confirm Delete Modal",
     "deleteModalContent": "Are you sure you want to permanatly delete this document?"
+  },
+  "employeeMasters": {
+    "title": "Employee Masters",
+    "createButton": "Create",
+    "cancelButton": "Cancel",
+    "action": "Action",
+    "genderRequired": "Please enter the Gender",
+    "designationRequired": "Please enter the Designation",
+    "appointmentRequired": "Please enter the Appointment Type",
+    "menuOptions": {
+      "gender": "Gender",
+      "designation": "Designation",
+      "appotintmentType": "Appointment Type"
+    },
+    "gender": {
+      "title": "Genders",
+      "addGenderButton": "Add New Genders",
+      "createTitle": "Create Gender",
+      "tooltip": "The master is common for employee and students",
+      "addPlacholder": "Enter Gender",
+      "editModalTitle": "Edit Gender",
+      "deleteModalTitle": "Delete Gender"
+    },
+    "designation": {
+      "title": "Designations",
+      "addDesignationButton": "Add New Designation",
+      "createTitle": "Create Designation",
+      "reOrder": "Reorder",
+      "doneButton": "Done",
+      "cancel": "Cancel",
+      "addPlacholder": "Enter Designation",
+      "editModalTitle": "Edit Designation",
+      "deleteModalTitle": "Delete Designation"
+    },
+    "appointments": {
+      "title": "Appointment Types",
+      "addAppointmentsButton": "Add New Appointment Types",
+      "createTitle": "Create Appointment Type",
+      "addPlaceholder": "Enter Appointment Type",
+      "editModalTitle": "Edit Appointment Type",
+      "deleteModalTitle": "Delete Appointment Type"
+    }
   }
 }

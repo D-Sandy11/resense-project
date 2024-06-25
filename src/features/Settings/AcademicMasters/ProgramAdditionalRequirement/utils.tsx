@@ -8,8 +8,7 @@ import {
   IProgramRequirement,
 } from "@/features/Settings/AcademicMasters/ProgramAdditionalRequirement/requirement";
 import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
-import { DELETE, EDIT } from "../../constants";
-import { programAdditonalRequirementRegex } from "@/utils/constants/validateConstant";
+import { DELETE, EDIT } from "@/features/Settings/constants";
 
 //Program action list
 export const programActionList = (isDeletable: boolean = false): IAction[] => {
@@ -52,10 +51,6 @@ export const initialValues: IProgramData = {
 
 export const validationSchema = Yup.object({
   program: Yup.string()
-    .matches(
-      programAdditonalRequirementRegex,
-      "settings.academicMasters.additionalPrograms.additionalProgramErrorAlphanumeric",
-    )
     .min(2, "settings.academicMasters.additionalPrograms.additionalProgramErrorMin")
     .max(60, "settings.academicMasters.additionalPrograms.additionalProgramErrorMax")
     .required("settings.academicMasters.additionalPrograms.additionalProgramRequired"),

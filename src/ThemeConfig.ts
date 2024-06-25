@@ -6,6 +6,7 @@ export const themeConfig = {
     colorText: "var(--ebony-clay)",
     secondaryGrey: "var(--gull-gray)",
     grey86: "var(--grey86)",
+    colorPrimary: "#205cd1",
   },
   components: {
     // add component level Tokens here alognwith your component name first
@@ -26,7 +27,7 @@ export const themeConfig = {
       fontWeight: 500,
       defaultBg: "var(--grey93)",
       defaultBorderColor: "var(--grey86)",
-      colorError: "var(--sunset-orange)",
+      colorError: "var(--persian-red)",
     },
     Table: {
       headerBg: "var(--grey98Shade)",
@@ -48,8 +49,9 @@ export const themeConfig = {
       padding: 0,
     },
     Form: {
-      labelColor: "var(--slate-gray)",
+      labelColor: "var( --light-slate-gray)",
       labelFontSize: 12,
+      fontSize: 13,
     },
     Input: {
       colorTextPlaceholder: "var(--grey70)",
@@ -66,6 +68,14 @@ export const themeConfig = {
       colorText: "rgba(15, 23, 42, 0.851)",
       inputFontSize: 13,
       lineHeight: 1,
+    },
+    Radio: {
+      colorText: "rgba(15, 23, 42, 0.851)",
+      fontSize: 13,
+    },
+    Checkbox: {
+      colorText: "rgba(15, 23, 42, 0.851)",
+      fontSize: 13,
     },
   },
 };

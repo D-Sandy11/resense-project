@@ -5,6 +5,7 @@ export const ACCESS_LIST = "authentication/access_list";
 export const VALIDATE_INVITATION = "users/details";
 
 export const SYSTEM_CONSTANTS = "system_constant?type=f";
+export const REGIONS_URL = "regions";
 
 //Admin APIs
 export const ADMIN_URL = "admins";
@@ -30,4 +31,18 @@ export const DEPARTMENTS_ENDPOINTS = {
   FETCH_EDU_FACULTY_COMMENCEMENT_YEAR_URL: "departments/listing_data",
   CREATE_DEPARTMENT: "departments",
   UPDATE_DEPARTMENT: "departments/:uid",
+};
+
+//Employee Masters APIs
+export const GENDER_URL = "genders";
+export const APPOINTMENT_TYPES_URL = "appointment_types";
+export const DESIGNATION_URL = "designations";
+export const DESIGNATION_REORDER_URL = "designations/reorder";
+
+// Universites/institute APIs
+export const UNI_INST_API = {
+  ORGINASATION_URL: "organisations",
+  ORGANISATION_EDIT_URL: "organisations/:uid",
+  ESTABLISHMENT_YEARS_URL: "academic_years",
+  EDU_LEVEL_UPDATE_URL: "edu_levels/:uid",
 };

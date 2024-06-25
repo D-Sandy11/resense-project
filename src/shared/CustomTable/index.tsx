@@ -1,4 +1,3 @@
-import React from "react";
 import { ColumnsType, TablePaginationConfig } from "antd/es/table";
 
 import { AntdTable } from "@/core/AntdWrappers";
@@ -19,6 +18,9 @@ import { IFacultyData } from "@/features/Settings/AcademicMasters/FacultyOfStudy
 import { IProgramRequirement } from "@/features/Settings/AcademicMasters/ProgramAdditionalRequirement/requirement";
 import { IEducationalUnitResponse } from "@/features/Settings/EducationalUnit/educational";
 import { IProgramStructureItem } from "@/features/Settings/AcademicMasters/ProgramStructures/programStructure";
+import { IAppointmentData, IDesignationData, IGenderData } from "@/features/EmployeesSettings/Masters/employee_masters";
+
+import "./style.scss";
 
 type ICommonType =
   | IsubFacultyData
@@ -43,9 +45,12 @@ type ICommonType =
   | IProgramStructureItem
   | IEducationalUnitResponse
   | IDepartment
-  | IDepartmentAttributes;
+  | IDepartmentAttributes
+  | IGenderData
+  | IDesignationData
+  | IAppointmentData;
 
-interface ISortTableProps<T> {
+interface ISortTableProps<T extends ICommonType> {
   isLoading?: boolean;
   dataSource: T[];
   columns: ColumnsType<T>;
@@ -53,9 +58,10 @@ interface ISortTableProps<T> {
   onRow?: () => { onClick: () => void };
   className?: string;
   isPagination?: false | TablePaginationConfig | undefined;
+  tableTitle?: string;
 }
 
-export const CustomTable: React.FC<ISortTableProps<ICommonType>> = ({
+export const CustomTable = <T extends ICommonType>({
   isLoading = false,
   className,
   dataSource,
@@ -63,16 +69,18 @@ export const CustomTable: React.FC<ISortTableProps<ICommonType>> = ({
   scroll,
   onRow,
   isPagination,
+  tableTitle,
   ...otherProps
-}) => {
+}: ISortTableProps<T>) => {
   return (
     <AntdTable
       loading={{ indicator: <CustomSpinner />, spinning: isLoading }}
-      className={className}
+      className={`rs-org-table wp100 ${className}`}
+      scroll={scroll}
       pagination={isPagination}
+      title={tableTitle ? () => <span>{tableTitle}</span> : undefined}
       dataSource={dataSource}
       columns={columns}
-      scroll={scroll}
       onRow={onRow}
       {...otherProps}
     />

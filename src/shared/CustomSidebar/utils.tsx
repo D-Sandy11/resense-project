@@ -10,6 +10,7 @@ import {
 } from "@/core/AntdIconsWrappers";
 
 import { ADMISSION, ATTENDANCE, DASHBOARD, EMPLOYEE } from "@/shared/CustomSidebar/constants";
+import translator from "@/i18n/translator";
 
 export type MenuItem = Required<MenuProps>["items"][number];
 
@@ -40,11 +41,15 @@ export const dashboardMenu: MenuItem[] = [
   },
 ];
 
-export const employeeMenu: MenuItem[] = [
+export const employeeMenu = (): MenuItem[] => [
   {
     key: "sub1",
-    label: "Employee 1",
+    label: translator("employeeMenu.employeeSettings"),
     icon: <MailOutlined />,
+    children: [
+      { key: "formfields", label: translator("employeeMenu.formFields") },
+      { key: "masters", label: translator("employeeMenu.masters") },
+    ],
   },
   {
     key: "sub2",
