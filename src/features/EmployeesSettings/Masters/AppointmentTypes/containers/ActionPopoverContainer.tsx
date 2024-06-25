@@ -113,6 +113,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainerAppointmentProps> 
       isModalOpen={isModalOpen}
       isPrimaryButtonDisabled={!isDeleteAction && !(formik.isValid && formik.dirty)}
       toggleModal={toggleModal}
+      className="rs-org-modal rs-org-modal-md"
     >
       {isDeleteAction ? (
         <CustomConfirmDeleteModal value={formik.values.appt_type} />

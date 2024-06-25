@@ -50,6 +50,7 @@ const AppointmentTypesComponent: React.FC<IAppointmentProps> = ({
         handlePrimaryButtonClick={handleFormSubmit}
         handleOnCancel={handleOnCancel}
         isPrimaryButtonDisabled={!(formik.isValid && formik.dirty)}
+        className="rs-org-modal rs-org-modal-md"
       >
         <AppointmentModalBody formik={formik} />
       </CustomModal>

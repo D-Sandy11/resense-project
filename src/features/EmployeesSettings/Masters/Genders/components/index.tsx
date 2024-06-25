@@ -49,6 +49,7 @@ const GenderComponent: React.FC<IGenderProps> = ({
         handlePrimaryButtonClick={handleFormSubmit}
         handleOnCancel={handleOnCancel}
         isPrimaryButtonDisabled={!(formik.isValid && formik.dirty)}
+        className="rs-org-modal rs-org-modal-md"
       >
         <GenderModalBody formik={formik} />
       </CustomModal>
