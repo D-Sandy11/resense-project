@@ -77,6 +77,7 @@ const DesignationComponent: React.FC<IDesignationProps> = ({
         handlePrimaryButtonClick={handleFormSubmit}
         handleOnCancel={handleOnCancel}
         isPrimaryButtonDisabled={!(formik.isValid && formik.dirty)}
+        className="rs-org-modal rs-org-modal-md"
       >
         <DesignationModalBody formik={formik} />
       </CustomModal>
