@@ -164,7 +164,7 @@ const Departments: React.FC = () => {
   //On click of Create department button
   const handleOnCreateDepartment = async (values: any) => {
     //ICreateDepartmentValues
-    console.log("handleOnCreateDepartment data" + JSON.stringify(values)); 
+    console.log("handleOnCreateDepartment data" + JSON.stringify(values));
 
     const { data }: any = await createDepartmentsMutation({
       department: {
@@ -179,8 +179,6 @@ const Departments: React.FC = () => {
         status: "active",
       },
     });
-
-   
 
     data?.success && toggleCreateAcademicModal();
     data?.success && formik.resetForm();
