@@ -16,6 +16,8 @@ interface IEduLevelItem {
   attributes: {
     edu_level: string;
     active_from: string;
+    uid: string;
+    label: string;
   };
 }
 
@@ -32,6 +34,7 @@ const BasicDetailsEditModal: React.FC<IbluNodeDetailsEditModal> = ({
   const selectedStartingYear = (selectedItem as IStartingYearItem)?.startingYear;
   const selectedEduLevel = (selectedItem as IEduLevelItem)?.attributes?.edu_level;
   const selectedActiveFrom = (selectedItem as IEduLevelItem)?.attributes?.active_from;
+  const selectedEduUid = (selectedItem as IEduLevelItem)?.attributes?.uid;
 
   return (
     <>
@@ -70,12 +73,15 @@ const BasicDetailsEditModal: React.FC<IbluNodeDetailsEditModal> = ({
             <AntdFlex vertical className="flex-1">
               <Text type="secondary">{translator("settings.uniInstDetails.activeFrom")}</Text>
               <AntdForm.Item
-                validateStatus={touched.eduLevelOffer1 && errors.eduLevelOffer1 ? "error" : ""}
-                help={touched.eduLevelOffer1 && errors.eduLevelOffer1 ? translator(errors.eduLevelOffer1) : ""}
+                validateStatus={touched.activeFrom && errors.activeFrom ? "error" : ""}
+                help={touched.activeFrom && errors.activeFrom ? translator(errors.activeFrom) : ""}
               >
                 <Select
                   placeholder={translator("settings.selectHere")}
-                  onChange={(value) => setFieldValue("activeFrom", value)}
+                  onChange={(value) => {
+                    setFieldValue("activeFrom", value);
+                    setFieldValue("selectedEduId", selectedEduUid);
+                  }}
                   value={selectedActiveFrom || values.activeFrom}
                   options={academicYearsData}
                 />

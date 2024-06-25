@@ -84,7 +84,7 @@ const BluNodeDetailsComponent: React.FC<IBluNodeDetailsProps> = ({
                 <AntdCol span={8}>
                   <AntdFlex vertical gap="small">
                     <CustomAsteriskMark value={translator("settings.uniInstDetails.eduLevelOffer")} />
-                    <Text className="fs-4 form-text">{data.attributes.edu_level}</Text>
+                    <Text className="fs-4 form-text">{data.attributes.label}</Text>
                   </AntdFlex>
                 </AntdCol>
                 <AntdCol span={8}>
