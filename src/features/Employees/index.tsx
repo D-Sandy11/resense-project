@@ -15,6 +15,7 @@ const Employees = () => {
         <Routes>
           <Route index element={<Navigate to={EMPLOYEE_RECORDS} replace />} />
           <Route path={EMPLOYEE_SETTINGS} element={<EmployeesSettings />} />
+          {/* TODO */}
           {/* <Route path={EMPLOYEE_RECORDS} element={<EmployeeRecords />} /> */}
           <Route path="*" element={<Navigate to={EMPLOYEE_RECORDS} replace />} />
         </Routes>
