@@ -127,8 +127,6 @@ const BankAccountModalBody: React.FC<IBankAccountModalBodyProps> = ({
                 />
               </AntdForm.Item>
             </AntdCol>
-          </AntdRow>
-          <AntdRow gutter={60}>
             <AntdCol span={12}>
               <CustomAsteriskMark value={translator("settings.bankaccounts.ifsc")} />
               <AntdForm.Item
