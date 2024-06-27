@@ -127,8 +127,6 @@ const BankAccountModalBody: React.FC<IBankAccountModalBodyProps> = ({
                 />
               </AntdForm.Item>
             </AntdCol>
-          </AntdRow>
-          <AntdRow gutter={60}>
             <AntdCol span={12}>
               <CustomAsteriskMark value={translator("settings.bankaccounts.ifsc")} />
               <AntdForm.Item
@@ -182,7 +180,7 @@ const BankAccountModalBody: React.FC<IBankAccountModalBodyProps> = ({
             {/* <AntdTypography.Text strong>{translator("settings.bankaccounts.educationalUnit")}:</AntdTypography.Text>
             <AntdTypography.Text>{bankAccountValues.edu_unit_uid}</AntdTypography.Text>
             <br /> */}
-            <AntdRow gutter={60}>
+            <AntdRow gutter={[60, 24]}>
               <AntdCol span={12}>
                 <CustomAsteriskMark value={translator("settings.bankaccounts.bankName")} />
                 <AntdTypography.Text className="fs-3 form-text">{bankAccountValues.name}</AntdTypography.Text>
@@ -191,8 +189,6 @@ const BankAccountModalBody: React.FC<IBankAccountModalBodyProps> = ({
                 <CustomAsteriskMark value={translator("settings.bankaccounts.branch")} />
                 <AntdTypography.Text className="fs-3 form-text">{bankAccountValues.branch}</AntdTypography.Text>
               </AntdCol>
-            </AntdRow>
-            <AntdRow gutter={60}>
               <AntdCol span={12}>
                 <CustomAsteriskMark value={translator("settings.bankaccounts.ifsc")} />
                 <AntdTypography.Text className="fs-3 form-text">{bankAccountValues.ifsc}</AntdTypography.Text>
