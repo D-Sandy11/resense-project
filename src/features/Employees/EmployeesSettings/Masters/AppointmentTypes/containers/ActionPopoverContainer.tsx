@@ -1,0 +1,127 @@
+import React, { useEffect } from "react";
+import { useFormik } from "formik";
+import { useState } from "react";
+import { skipToken } from "@reduxjs/toolkit/query";
+
+import AppointmentModalBody from "@/features/Employees/EmployeesSettings/Masters/AppointmentTypes/components/AppointmentModalBody";
+
+import CustomActionPopoverComponent from "@/shared/CustomActionPopover";
+import CustomConfirmDeleteModal from "@/shared/CustomConfirmDeleteModal";
+import {
+  useDeleteAppointmentTypeMutation,
+  useShowAppointmentTypeQuery,
+  useUpdateAppointmentTypeMutation,
+} from "@/features/Employees/EmployeesSettings/Masters/AppointmentTypes/api";
+
+import {
+  appointmentInitialValues,
+  appointmentValidationSchemas,
+  programActionList,
+} from "@/features/Employees/EmployeesSettings/Masters/AppointmentTypes/utils";
+
+import { DELETE, EDIT } from "@/features/Employees/EmployeesSettings/constants";
+
+import {
+  IActionPopoverContainerAppointmentProps,
+  IAppointment,
+  IAppointmentType,
+} from "@/features/Employees/EmployeesSettings/Masters/employee_masters";
+
+const ActionPopoverContainer: React.FC<IActionPopoverContainerAppointmentProps> = ({ item }) => {
+  const [isOpen, setIsOpen] = useState(false);
+  const togglePopoverOpen = () => setIsOpen(!isOpen);
+
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const toggleModal = () => setIsModalOpen(!isModalOpen);
+  const [selectedAction, setSelectedAction] = useState("");
+
+  const isDeleteAction = selectedAction === DELETE;
+
+  const [updateAppointmentMutation] = useUpdateAppointmentTypeMutation();
+  const [deleteAppointmentMutation] = useDeleteAppointmentTypeMutation();
+
+  const { data: showApoointmentData, refetch } = useShowAppointmentTypeQuery(
+    isModalOpen
+      ? {
+          uid: item.attributes.uid,
+        }
+      : skipToken,
+  );
+
+  useEffect(() => {
+    if (isModalOpen) {
+      refetch();
+    }
+  }, [isModalOpen, refetch]);
+
+  const handleOnUpdate = async (values: IAppointmentType) => {
+    const appointmentData: IAppointment = {
+      appointment_type: {
+        appt_type: values.appt_type,
+      },
+    };
+    const response = await updateAppointmentMutation({
+      id: item.attributes.uid,
+      data: appointmentData,
+    });
+    const { data } = response;
+
+    if (data?.success) {
+      toggleModal();
+      formik.resetForm();
+    }
+  };
+
+  const handleOnDelete = async () => {
+    const response = await deleteAppointmentMutation(item.attributes.uid);
+    const { data } = response;
+
+    if (data?.success) {
+      toggleModal();
+    }
+  };
+
+  const handleOnSubmit = (values: IAppointmentType) => {
+    switch (selectedAction) {
+      case EDIT:
+        return handleOnUpdate(values);
+      case DELETE:
+        return handleOnDelete();
+      default:
+        break;
+    }
+  };
+
+  const formik = useFormik({
+    enableReinitialize: true,
+    initialValues: showApoointmentData
+      ? { appt_type: showApoointmentData?.data?.attributes?.appt_type }
+      : appointmentInitialValues,
+    validationSchema: appointmentValidationSchemas,
+    onSubmit: (values) => handleOnSubmit(values),
+  });
+
+  return (
+    <CustomActionPopoverComponent
+      formik={formik}
+      actionListArray={programActionList()}
+      isOpen={isOpen}
+      selectedAction={selectedAction}
+      togglePopoverOpen={togglePopoverOpen}
+      setSelectedAction={setSelectedAction}
+      width={700}
+      isModalOpen={isModalOpen}
+      isPrimaryButtonDisabled={!isDeleteAction && !(formik.isValid && formik.dirty)}
+      toggleModal={toggleModal}
+      className="rs-org-modal rs-org-modal-md"
+    >
+      {isDeleteAction ? (
+        <CustomConfirmDeleteModal value={formik.values.appt_type} />
+      ) : (
+        <AppointmentModalBody formik={formik} />
+      )}
+    </CustomActionPopoverComponent>
+  );
+};
+
+export default ActionPopoverContainer;
