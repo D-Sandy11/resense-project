@@ -17,6 +17,12 @@ import { ACTIVE, DELETE, EDIT, INACTIVE } from "@/features/Settings/constants";
 import { ACADEMIC, ACADEMIC_COORDINATOR, OFFICE, OFFICE_COORDINATOR, OVERALL, OVERALL_COORDINATOR } from "./constants";
 import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
 
+// TODO: remove this dummy data once academic coordinator type is done
+export const coordinatorTypesList = [
+  { value: "Diploma Coordinator", label: "Diploma Coordinator" },
+  { value: "UG & PG Coordinator", label: "UG & PG Coordinator" },
+];
+
 export const erpCoordinatorTypes = [
   { label: OVERALL, value: "erpCoordinator.overall" },
   { label: ACADEMIC, value: "erpCoordinator.academic" },

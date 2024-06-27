@@ -11,10 +11,15 @@ interface IEditDeleteErpCoordinatorFormValues {
   numberOfDocuments: number;
 }
 
+// TODO: use proper function types instead of any
 interface IErpCoordinatorComponent {
   formik: FormikProps<IEditDeleteErpCoordinatorFormValues>;
   erpCoordinatorType: string;
   selectedAction?: string;
+  onFileChange: any;
+  beforeUpload: any;
+  handleViewFileClick: any;
+  handleRemoveFile: any;
 }
 
 // api types

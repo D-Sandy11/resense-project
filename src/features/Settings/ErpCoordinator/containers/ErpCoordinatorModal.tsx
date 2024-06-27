@@ -1,0 +1,136 @@
+// TODO: need many changes, only pushed for UI changes
+
+import React from "react";
+import { FormikProps } from "formik";
+
+import ErpCoordinatorModalComponent from "../components/ErpCoordinatorModalComponent";
+import { AntdUpload, UploadChangeParam, UploadFile } from "@/core/AntdWrappers";
+
+import { setNotification } from "@/shared/Notification/slice";
+import { SUCCESS } from "@/utils/constants/appConstants";
+import { useAppDispatch } from "@/redux/reduxHooks";
+import { s3ClientSingleton } from "@/shared/DigitalOceanDocsUtils/Containers/S3Client";
+import { useDeleteDocumentsMutation } from "@/shared/DigitalOceanDocsUtils/api";
+import { ADD, EDIT } from "@/features/Settings/constants";
+
+interface IErpCoordinatorModal {
+  formik: FormikProps<IEditDeleteErpCoordinatorFormValues>;
+  erpCoordinatorType: string;
+  selectedAction?: string;
+}
+
+interface UploadedFile {
+  uid: string;
+  name: string;
+  status: string | undefined;
+  originFileObj: File;
+}
+
+const ErpCoordinatorModal: React.FC<IErpCoordinatorModal> = ({ formik, erpCoordinatorType, selectedAction = ADD }) => {
+  const dispatch = useAppDispatch();
+
+  // ------------------------------------------------------------------------------------------------------------------------
+
+  // File selector function
+
+  // maximum file size in MB
+  const maxSizeMB = 5;
+  const maxSizeBytes = maxSizeMB * 1024 * 1024;
+
+  const onFileChange = (info: UploadChangeParam<UploadFile<File>>) => {
+    debugger
+    const fileList: UploadedFile[] = info.fileList
+      .filter((file) => {
+        if (file.originFileObj && file.originFileObj.size > maxSizeBytes) {
+          return false; // Exclude files that exceed the size limit
+        }
+        return true;
+      })
+      .map((file) => ({
+        uid: file.uid,
+        name: file.name,
+        status: file.status ?? "done",
+        originFileObj: file.originFileObj as File,
+      }));
+
+    formik.setFieldValue(
+      "documents",
+      fileList.map((file) => file.originFileObj),
+    );
+  };
+
+  const beforeUpload = (file: File) => {
+    if (file.size > maxSizeBytes) {
+      dispatch(
+        setNotification({ type: SUCCESS, message: `${file.name} is too large. Maximum file size is ${maxSizeMB} MB.` }),
+      );
+      return AntdUpload.LIST_IGNORE; // This will prevent the file from being added to the list
+    }
+    return true;
+  };
+
+  // ------------------------------------------------------------------------------------------------------------------------
+
+  // Delete single Documents for Edit Erp coordinator
+
+  const [deleteDocuments] = useDeleteDocumentsMutation();
+
+  const deleteSingleDocumentFromDB = async (documentUid: string) => {
+    const deleteApiCallResponse = await deleteDocuments(documentUid);
+
+    console.log("deleteApiCallResponse", deleteApiCallResponse);
+  };
+
+  const deleteDocumentFromDigitalOcean = async (filePath: string) => {
+    const deleteFromDigitalOceanResponse = await s3ClientSingleton.deleteFile(filePath);
+
+    return deleteFromDigitalOceanResponse;
+  };
+
+  const handleDeleteFile = async (filePath: string, documentUid: string) => {
+    const deleteFromDigitalOceanResponse = await deleteDocumentFromDigitalOcean(filePath);
+
+    if (deleteFromDigitalOceanResponse) {
+      await deleteSingleDocumentFromDB(documentUid);
+    }
+  };
+
+  const handleDeleteClick = () => {
+    handleDeleteFile();
+  };
+
+  console.log("formik values ------------------", formik.values);
+
+  const handleViewFileClick = (doc) => {
+    s3ClientSingleton.viewFile(doc.attributes.url);
+  };
+
+  const handleRemoveFile = (file, fileList, actions) => {
+    if (selectedAction === ADD) {
+      fileList.filter((f) => f.uid !== file.uid);
+    } else if (selectedAction === EDIT) {
+      // if(newly added) {
+      // } else {
+      //   from db
+      // }
+    }
+    // Implement your custom remove logic here
+    console.log("Remove file:", file);
+  };
+
+  // ------------------------------------------------------------------------------------------------------------------------
+
+  return (
+    <ErpCoordinatorModalComponent
+      formik={formik}
+      erpCoordinatorType={erpCoordinatorType}
+      selectedAction={selectedAction}
+      onFileChange={onFileChange}
+      beforeUpload={beforeUpload}
+      handleViewFileClick={handleViewFileClick}
+      handleRemoveFile={handleRemoveFile}
+    />
+  );
+};
+
+export default ErpCoordinatorModal;
