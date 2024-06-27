@@ -1,11 +1,11 @@
 import { Link } from "react-router-dom";
 import { ColumnType } from "antd/es/table";
 
-import { AntdFlex, UploadChangeParam, UploadFile } from "@/core/AntdWrappers";
+import { AntdFlex } from "@/core/AntdWrappers";
 import { SettingOutlined } from "@/core/AntdIconsWrappers";
 
 import ErpCoordinatorActionPopoverContainer from "./containers/ErpCoordinatorActionPopoverContainer";
-import FilesListComponent, { IFileElement } from "@/shared/DigitalOceanDocsUtils/Components/FilesList";
+import FilesListComponent from "@/shared/DigitalOceanDocsUtils/Components/FilesList";
 import StatusTagComponent from "@/features/Settings/Admins/components/StatusTagComponent";
 
 import translator from "@/i18n/translator";
@@ -13,7 +13,7 @@ import { formatDateToStnadardDateFormat } from "@/utils/dateUtils";
 
 import { themeConfig } from "@/ThemeConfig";
 import { ACADEMIC_ROUTES } from "@/utils/constants/routeConstants";
-import { DELETE, EDIT } from "@/features/Settings/constants";
+import { ACTIVE, DELETE, EDIT, INACTIVE } from "@/features/Settings/constants";
 import { ACADEMIC, ACADEMIC_COORDINATOR, OFFICE, OFFICE_COORDINATOR, OVERALL, OVERALL_COORDINATOR } from "./constants";
 import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
 
@@ -29,6 +29,26 @@ export const erpCoordinatorTypesForGetListApi = [
   { label: OFFICE, value: OFFICE_COORDINATOR },
 ];
 
+// formik initial values
+export const addErpCoordinatorInitialValues = {
+  name: undefined,
+  from: null,
+  documents: [],
+  to: null,
+};
+
+export const editDeleteErpCoordinatorInitialValues = {
+  name: "",
+  coordinatorType: "",
+  from: null,
+  documents: [],
+  newDocuments: [],
+  to: null,
+  employeeUid: "",
+  numberOfDocuments: 0,
+};
+
+// actions listing array
 export const getActionListArray = (erpCoordinatorType: string): IAction[] => [
   {
     key: EDIT,
@@ -88,8 +108,8 @@ export const overallAndOfficeErpCoordinatorColumns = (): ColumnType<IErpCoordina
     dataIndex: ["attributes", "status"],
     key: "status",
     filters: [
-      { text: "Active", value: "active" },
-      { text: "Inactive", value: "inactive" },
+      { text: translator("erpCoordinator.active"), value: ACTIVE },
+      { text: translator("erpCoordinator.inactive"), value: INACTIVE },
     ],
     onFilter: (value, record) => record.attributes.status === value,
     render: (item: string) => <StatusTagComponent item={item} />,

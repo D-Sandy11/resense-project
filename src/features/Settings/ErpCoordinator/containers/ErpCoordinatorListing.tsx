@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { createContext, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { useFormik } from "formik";
 
@@ -15,20 +15,38 @@ import {
   useLazyListDocumentsQuery,
   useUploadDocumentMutation,
 } from "@/shared/DigitalOceanDocsUtils/api";
-import { useAddErpCoordinatorMutation } from "../api";
+import { useAddErpCoordinatorMutation, useGetErpCoordinatorsListQuery } from "../api";
 
 import { validationSchema } from "../validtions";
 import { ERP_COORDINATOR_RESOURCEABLE_TYPE } from "../constants";
 import { SCHEMA_NAMES } from "@/shared/DigitalOceanDocsUtils/constants";
-import { erpCoordinatorTypesForGetListApi } from "../utils";
+import { addErpCoordinatorInitialValues, erpCoordinatorTypesForGetListApi } from "../utils";
 import { IFileElement } from "@/shared/DigitalOceanDocsUtils/Components/FilesList";
 
-export interface IAddFormValues {
+export interface IAddErpCoordinatorFormValues {
   name: string | undefined;
   from: string | null;
   documents: File[] | null;
   to: string | null;
 }
+
+interface IFileListContext {
+  filesListArray: IFileElement[];
+  handleDocumentsClick: (erpCoordinatorUid: string) => void;
+  handleDownloadFile: (filePath: string) => void;
+  handleUploadFile: (info: UploadChangeParam<UploadFile<File>>, erpCoordinatorUid: string) => void;
+  handleDeleteFile: (filePath: string, documentUid: string) => void;
+}
+
+const defaultContextValue: IFileListContext = {
+  filesListArray: [],
+  handleDocumentsClick: () => {},
+  handleDownloadFile: () => {},
+  handleUploadFile: () => {},
+  handleDeleteFile: () => {},
+};
+
+export const FileListContext = createContext(defaultContextValue);
 
 const ErpCoordinatorsListing: React.FC = () => {
   // TODO: need to test status active at top and deactivated at bottom will come from backend
@@ -40,6 +58,20 @@ const ErpCoordinatorsListing: React.FC = () => {
       attributes: { org_uid },
     },
   } = useAppSelector((state: RootState) => state.login);
+
+  const location = useLocation();
+  const currentPath: string = location.pathname.split("/").pop() ?? "";
+
+  const currentErpCoordinatorType = erpCoordinatorTypesForGetListApi.find((type) => type.label === currentPath)?.value;
+
+  // ---------------------------------------------------------------------------------------------------------------
+
+  // Erp coordinators listing api
+
+  const { refetch: refetchErpCoordinatorsListApi } = useGetErpCoordinatorsListQuery({
+    erp_coordinator_type: currentErpCoordinatorType || "",
+    org_uid,
+  });
 
   // ---------------------------------------------------------------------------------------------------------------
 
@@ -63,6 +95,13 @@ const ErpCoordinatorsListing: React.FC = () => {
 
       const response = await uploadDocument(saveDocUrlsToBackendRequestParams);
 
+      // TODO:
+      // const allUploadsSuccessful = response?.data?.data.every((response) => result === true);
+
+      // if (allUploadsSuccessful) {
+      refetchErpCoordinatorsListApi();
+      // }
+
       console.log("Upload files to backend api response", response);
     } catch (error) {
       console.log("Error while multiple files api call", error);
@@ -82,8 +121,10 @@ const ErpCoordinatorsListing: React.FC = () => {
     const documentsPathArray: IDocumentsPathArray[] = [];
     let results;
 
+    const filesArrayToItterate = filesArray ? filesArray : formik.values.documents;
+
     try {
-      const uploadPromises = filesArray?.map(async (file: File) => {
+      const uploadPromises = filesArrayToItterate?.map(async (file: File) => {
         const filePath = `${s3ClientSingleton.bucketName}/${org_uid}/${SCHEMA_NAMES.ERP_COORDINATOR}/${erpCoordinatorUid}/${file.name}`;
         documentsPathArray.push({ documentName: file.name, documentPath: filePath });
 
@@ -92,13 +133,13 @@ const ErpCoordinatorsListing: React.FC = () => {
       results = await Promise.all(uploadPromises);
       console.log("All files uploaded to digital ocean successfully:", results);
 
-      // TODO: add thik check for successful digital ocean file upload
+      // TODO: add check for successful digital ocean file upload
       // Check if all uploads were successful
-      // const allUploadsSuccessful = results.every((result) => result === true);
+      const allUploadsSuccessful = results.every((result) => result === true);
 
-      // if (allUploadsSuccessful) {
-      uploadFileApiCall(documentsPathArray, erpCoordinatorUid);
-      // }
+      if (allUploadsSuccessful) {
+        uploadFileApiCall(documentsPathArray, erpCoordinatorUid);
+      }
     } catch (error) {
       console.error("One or more file uploads failed:", error);
     }
@@ -110,23 +151,20 @@ const ErpCoordinatorsListing: React.FC = () => {
 
   const [isAddErpCoordinatorModalOpen, setIsAddErpCoordinatorModalOpen] = useState(false);
 
+  const toggleIsAddErpCoordinatorModalOpen = () => setIsAddErpCoordinatorModalOpen(!isAddErpCoordinatorModalOpen);
+
   const handleOnCancel = () => {
-    setIsAddErpCoordinatorModalOpen(!isAddErpCoordinatorModalOpen);
     formik.resetForm();
+    toggleIsAddErpCoordinatorModalOpen();
   };
 
   const handleAddCoordinator = () => {
-    setIsAddErpCoordinatorModalOpen(!isAddErpCoordinatorModalOpen);
+    toggleIsAddErpCoordinatorModalOpen();
   };
 
   // ---------------------------------------------------------------------------------------------------------------
 
   // Create ERP Coordinator
-
-  const location = useLocation();
-  const currentPath: string = location.pathname.split("/").pop() ?? "";
-
-  const currentErpCoordinatorType = erpCoordinatorTypesForGetListApi.find((type) => type.label === currentPath)?.value;
 
   const createErpCoordinatorClick = async () => {
     const erpCoordinatorData = {
@@ -144,18 +182,13 @@ const ErpCoordinatorsListing: React.FC = () => {
     if (response?.data?.success) {
       await uploadDocumentToDigitalOcean(response?.data?.data?.attributes?.uid);
 
-      setIsAddErpCoordinatorModalOpen(!isAddErpCoordinatorModalOpen);
+      toggleIsAddErpCoordinatorModalOpen();
       formik.resetForm();
     }
   };
 
-  const formik = useFormik<IAddFormValues>({
-    initialValues: {
-      name: undefined,
-      from: null,
-      documents: null,
-      to: null,
-    },
+  const formik = useFormik<IAddErpCoordinatorFormValues>({
+    initialValues: addErpCoordinatorInitialValues,
     validationSchema,
     onSubmit: createErpCoordinatorClick,
   });
@@ -270,19 +303,18 @@ const ErpCoordinatorsListing: React.FC = () => {
   // ---------------------------------------------------------------------------------------------------------------
 
   return (
-    <ErpCoordinatorsListingComponent
-      filesListArray={filesListArray}
-      formik={formik}
-      currentErpCoordinatorType={currentErpCoordinatorType ?? ""}
-      handleDocumentsClick={handleDocumentsClick}
-      handleDownloadFile={handleDownloadFile}
-      handleUploadFile={handleUploadFile}
-      handleDeleteFile={handleDeleteFile}
-      isAddErpCoordinatorModalOpen={isAddErpCoordinatorModalOpen}
-      handleOnCancel={handleOnCancel}
-      handleAddCoordinator={handleAddCoordinator}
-      currentPath={currentPath}
-    />
+    <FileListContext.Provider
+      value={{ filesListArray, handleDocumentsClick, handleDownloadFile, handleUploadFile, handleDeleteFile }}
+    >
+      <ErpCoordinatorsListingComponent
+        formik={formik}
+        currentErpCoordinatorType={currentErpCoordinatorType ?? ""}
+        isAddErpCoordinatorModalOpen={isAddErpCoordinatorModalOpen}
+        handleOnCancel={handleOnCancel}
+        handleAddCoordinator={handleAddCoordinator}
+        currentPath={currentPath}
+      />
+    </FileListContext.Provider>
   );
 };
 

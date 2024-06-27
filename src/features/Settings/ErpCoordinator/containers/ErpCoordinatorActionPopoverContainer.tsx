@@ -17,7 +17,7 @@ import {
   useUpdateErpCoordinatorMutation,
 } from "../api";
 
-import { getActionListArray } from "../utils";
+import { editDeleteErpCoordinatorInitialValues, getActionListArray } from "../utils";
 import { validationSchema } from "../validtions";
 import { SCHEMA_NAMES } from "@/shared/DigitalOceanDocsUtils/constants";
 import { DELETE, EDIT } from "@/features/Settings/constants";
@@ -169,16 +169,7 @@ const ErpCoordinatorActionPopoverContainer: React.FC<IErpCoordinatorActionPopove
   };
 
   const formik = useFormik<IEditDeleteErpCoordinatorFormValues>({
-    initialValues: {
-      name: "",
-      coordinatorType: "",
-      from: null,
-      documents: [],
-      newDocuments: [],
-      to: null,
-      employeeUid: "",
-      numberOfDocuments: 0,
-    },
+    initialValues: editDeleteErpCoordinatorInitialValues,
     validationSchema,
     onSubmit: onErpCoordinatorModalSubmit,
   });

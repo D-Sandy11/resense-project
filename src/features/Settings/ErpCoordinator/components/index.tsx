@@ -5,7 +5,8 @@ import { AntdFlex, AntdTooltip, AntdTypography } from "@/core/AntdWrappers";
 import { InfoCircleOutlined } from "@/core/AntdIconsWrappers";
 
 import ErpCoordinatorsListing from "../containers/ErpCoordinatorListing";
-import AcademicCoordinatorTypes from "./AcademicCoordinatorTypes";
+// TODO: will be uncommented once academic coordinator type is created at backend
+// import AcademicCoordinatorTypes from "./AcademicCoordinatorTypes";
 
 import CustomTabs from "@/shared/CustomTab";
 
@@ -47,7 +48,9 @@ const ErpCoordinatorsTabComponent: React.FC = () => {
   return (
     <>
       {currentPath === COORDINATOR_TYPE_ROUTE ? (
-        <AcademicCoordinatorTypes />
+        // TODO: will be uncommented once academic coordinator type is created at backend
+        // <AcademicCoordinatorTypes />
+        <>Academic Coordinator Types</>
       ) : (
         <AntdFlex vertical gap={16} className="flex-1 ovf-y">
           <AntdFlex justify="space-between" className="rs-sub-page-head">

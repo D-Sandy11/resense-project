@@ -16,6 +16,8 @@ import CustomModal from "@/shared/CustomModal";
 import translator from "@/i18n/translator";
 import { FileListContext } from "@/features/Settings/ErpCoordinator/containers/ErpCoordinatorListing";
 
+import { ZERO } from "@/utils/constants/appConstants";
+
 const { Text } = AntdTypography;
 
 export interface IFileElement {
@@ -55,12 +57,11 @@ const FilesListComponent: React.FC<IFilesListComponent> = ({ documentsListParent
   };
 
   const onConfirmDocumentDeleteClick = () => {
-    toggleDeleteModal();
-
     if (currentItem) {
       const { attributes } = currentItem;
 
       handleDeleteFile(attributes?.url, attributes?.uid);
+      toggleDeleteModal();
     }
   };
 
@@ -111,7 +112,7 @@ const FilesListComponent: React.FC<IFilesListComponent> = ({ documentsListParent
 
   return (
     <>
-      {noOfDoc === 0 ? (
+      {noOfDoc === ZERO ? (
         <>
           <AntdUpload multiple onChange={handleUploadFileChange} showUploadList={false}>
             <AntdButton type="link" className="p-0">

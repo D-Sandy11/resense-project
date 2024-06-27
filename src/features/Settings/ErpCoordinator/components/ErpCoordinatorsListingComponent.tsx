@@ -11,11 +11,13 @@ import { CustomTable } from "@/shared/CustomTable";
 import translator from "@/i18n/translator";
 import { academicErpCoordinatorColumns, erpCoordinatorTypes, overallAndOfficeErpCoordinatorColumns } from "../utils";
 import ErpCoordinatorModalComponent from "./ErpCoordinatorModalComponent";
-import { ACADEMIC_ROUTES } from "@/utils/constants/routeConstants";
-import AcademicCoordinatorTypes from "./AcademicCoordinatorTypes";
+// TODO: will be uncommented once academic coordinator type is created at backend
+// import { ACADEMIC_ROUTES } from "@/utils/constants/routeConstants";
+// import AcademicCoordinatorTypes from "./AcademicCoordinatorTypes";
 import { ACADEMIC } from "../constants";
 
-import AccessRightsTable from "@/shared/AccessRightsTable/AccessRightsTable";
+// TODO: will be uncommented on merging access rights PR
+// import AccessRightsTable from "@/shared/AccessRightsTable/AccessRightsTable";
 import { useGetErpCoordinatorsListQuery } from "../api";
 import { useAppSelector } from "@/redux/reduxHooks";
 import { RootState } from "@/redux/store";
@@ -25,7 +27,7 @@ import { IAddErpCoordinatorFormValues } from "../containers/ErpCoordinatorListin
 
 const { Title } = AntdTypography;
 
-const { COORDINATOR_TYPE } = ACADEMIC_ROUTES;
+// const { COORDINATOR_TYPE } = ACADEMIC_ROUTES;
 
 interface IErpCoordinatorsListingComponent {
   formik: FormikProps<IAddErpCoordinatorFormValues>;
@@ -152,7 +154,9 @@ const ErpCoordinatorsListingComponent: React.FC<IErpCoordinatorsListingComponent
           handleOnCancel={toggleAccessRightsModal}
           className="full-screen-modal"
         >
-          <AccessRightsTable />
+          {/* TODO: will be uncommented on merging access rights PR */}
+          {/* <AccessRightsTable /> */}
+          <>Access Right Table</>
         </CustomModal>
       )}
 
@@ -160,7 +164,8 @@ const ErpCoordinatorsListingComponent: React.FC<IErpCoordinatorsListingComponent
       <AntdFlex vertical gap="middle" className="flex-1">
         <Routes>
           <Route index element={<Navigate to={""} replace />} />
-          <Route path={COORDINATOR_TYPE} element={<AcademicCoordinatorTypes />} />
+          {/* TODO: will be uncommented once academic coordinator type is created at backend */}
+          {/* <Route path={COORDINATOR_TYPE} element={<AcademicCoordinatorTypes />} /> */}
           <Route path="*" element={<Navigate to={""} replace />} />
         </Routes>
       </AntdFlex>
