@@ -209,7 +209,6 @@ const CreateAcademicDeptModal: React.FC<ICreateAcademicModal> = ({
               <AntdCol span={8}>
                 <CustomAsteriskMark value={translator("settings.departments.departmentName")} />
                 <AntdForm.Item
-                  label={translator("settings.departments.departmentName")}
                   validateStatus={touched.departmentName && errors.departmentName ? "error" : ""}
                   help={touched.departmentName && errors.departmentName ? translator(errors.departmentName) : ""}
                 >
@@ -224,7 +223,6 @@ const CreateAcademicDeptModal: React.FC<ICreateAcademicModal> = ({
               <AntdCol span={8}>
                 <CustomAsteriskMark value={translator("settings.departments.departmentCode")} />
                 <AntdForm.Item
-                  label={translator("settings.departments.departmentCode")}
                   validateStatus={touched.departmentCode && errors.departmentCode ? "error" : ""}
                   help={touched.departmentCode && errors.departmentCode ? translator(errors.departmentCode) : ""}
                 >
