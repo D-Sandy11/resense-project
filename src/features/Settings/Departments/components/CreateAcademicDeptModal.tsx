@@ -1,13 +1,13 @@
 import React from "react";
 
 import { AntdFlex, Typography, AntdDivider, AntdForm, AntdInput, Select, AntdCol, AntdRow } from "@/core/AntdWrappers";
+import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 
 import { ICreateAcademicModal } from "@/features/Settings/Departments/department";
 
 import { ACADEMIC } from "@/features/Settings/constants";
 
 import translator from "@/i18n/translator";
-import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 
 const { Text } = Typography;
 
