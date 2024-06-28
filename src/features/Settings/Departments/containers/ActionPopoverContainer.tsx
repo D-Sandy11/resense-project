@@ -221,6 +221,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
       isModalOpen={isModalOpen}
       isPrimaryButtonDisabled={!isDeleteAction && !(formik.isValid && formik.dirty)}
       toggleModal={toggleModal}
+      className={`rs-org-modal ${!isDeleteAction ? " rs-org-modal-md" : " rs-org-modal-sm"}`}
     >
       <DepartmentModalBody
         formik={formik}

@@ -1,6 +1,6 @@
 import React from "react";
 
-import { AntdButton, AntdCard, AntdFlex, Typography } from "@/core/AntdWrappers";
+import { AntdButton, AntdFlex, Typography } from "@/core/AntdWrappers";
 
 import CustomModal from "@/shared/CustomModal";
 import { CustomTable } from "@/shared/CustomTable";
@@ -61,15 +61,17 @@ const DepartmentsComponent: React.FC<IDepartmentComponent> = ({
     switch (activeView) {
       case ACADEMIC:
         return (
-          <CustomTabs
-            items={items}
-            primaryButtonText={"Create Academic Departments"}
-            handlePrimaryButtonClick={toggleCreateAcademicDept}
-          />
+          <AntdFlex vertical gap="large" className="p-0.75">
+            <CustomTabs
+              items={items}
+              primaryButtonText={"Create Academic Departments"}
+              handlePrimaryButtonClick={toggleCreateAcademicDept}
+            />
+          </AntdFlex>
         );
       case NONACADEMIC:
         return (
-          <AntdFlex vertical gap="large">
+          <AntdFlex vertical gap="small" className="p-0.75">
             <AntdFlex justify="flex-end">
               <AntdButton type="primary" onClick={toggleCreateAcademicDept}>
                 {translator("settings.departments.createNonDepartment")}
@@ -101,21 +103,29 @@ const DepartmentsComponent: React.FC<IDepartmentComponent> = ({
     },
   ];
   return (
-    <AntdFlex vertical>
-      <AntdFlex vertical gap="middle">
-        <Title level={4}>{translator("settings.departments.title")}</Title>
-
-        <AntdFlex gap="large">
-          <AntdButton onClick={showAcademicDepartments} type="default">
-            {translator("settings.departments.academicDepartments")}
-          </AntdButton>
-
-          <AntdButton onClick={showNonAcademicDepartments} type="default">
-            {translator("settings.departments.nonAcademicDepartments")}
-          </AntdButton>
+    <AntdFlex vertical gap={16} className="flex-1 ovf-y">
+      <AntdFlex justify="space-between" className="rs-sub-page-head">
+        <AntdFlex gap="small" align="center">
+          <Title level={5} className="fw-bold">
+            {translator("settings.departments.title")}
+          </Title>
         </AntdFlex>
+      </AntdFlex>
+      <AntdFlex className="rs-page-content flex-1 ovf-y flex-column">
+        <AntdFlex className="flex-1 ovf-y">
+          <AntdFlex className="flex-column p-rel flex-1 ovf-y" gap={12}>
+            <AntdFlex gap="large">
+              <AntdButton onClick={showAcademicDepartments} type="default">
+                {translator("settings.departments.academicDepartments")}
+              </AntdButton>
 
-        <AntdCard>{renderView()}</AntdCard>
+              <AntdButton onClick={showNonAcademicDepartments} type="default">
+                {translator("settings.departments.nonAcademicDepartments")}
+              </AntdButton>
+            </AntdFlex>
+            <AntdFlex className="rs-card flex-column bg-light p-rel mh100 ovf-y">{renderView()}</AntdFlex>
+          </AntdFlex>
+        </AntdFlex>
       </AntdFlex>
       {isCreateAcademicModalOpen && (
         <CustomModal
@@ -128,6 +138,7 @@ const DepartmentsComponent: React.FC<IDepartmentComponent> = ({
           cancelText="Cancel"
           handlePrimaryButtonClick={formik.handleSubmit}
           handleOnCancel={toggleCreateAcademicDept}
+          className="full-screen-modal"
         >
           <CreateAcademicDeptModal
             setFieldValue={formik.setFieldValue}

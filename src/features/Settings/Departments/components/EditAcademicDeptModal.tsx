@@ -1,13 +1,24 @@
 import React from "react";
-import { AntdFlex, Typography, AntdDivider, AntdForm, AntdInput, Select, AntdCheckbox } from "@/core/AntdWrappers";
+import {
+  AntdFlex,
+  Typography,
+  AntdDivider,
+  AntdForm,
+  AntdInput,
+  Select,
+  AntdCheckbox,
+  AntdCol,
+  AntdRow,
+} from "@/core/AntdWrappers";
 
 import { ACADEMIC, CLOSE_PROGRAM } from "@/features/Settings/constants";
 
 import { IEditAcademicModal } from "@/features/Settings/Departments/department";
 
 import translator from "@/i18n/translator";
+import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 
-const { Title } = Typography;
+const { Title, Text } = Typography;
 
 const EditAcademicDeptModal: React.FC<IEditAcademicModal> = ({
   setFieldValue,
@@ -28,14 +39,13 @@ const EditAcademicDeptModal: React.FC<IEditAcademicModal> = ({
   const departmentDetailData = departmentData?.data?.attributes;
 
   return (
-    <AntdForm layout="vertical">
-      <AntdFlex vertical align="flex-start">
-        <AntdFlex>
-          <Title level={5}>{translator("settings.departments.eduUnit")}</Title>
-        </AntdFlex>
-
+    <AntdForm layout="vertical" className="wp100">
+      <AntdFlex vertical gap="small" align="flex-start">
+        <Text className="fs-5 fw-medium">{translator("settings.departments.eduUnit")}</Text>
+        <CustomAsteriskMark value={translator("settings.departments.eduUnit")} />
         <AntdForm.Item
-          label={translator("settings.departments.eduUnit")}
+          wrapperCol={{ span: 10 }}
+          className="wp100"
           validateStatus={touched.eduUnit && errors.eduUnit ? "error" : ""}
           help={touched.eduUnit && errors.eduUnit ? translator(errors.eduUnit) : ""}
         >
@@ -48,40 +58,41 @@ const EditAcademicDeptModal: React.FC<IEditAcademicModal> = ({
           />
         </AntdForm.Item>
       </AntdFlex>
+      <AntdDivider />
       <AntdFlex vertical gap="small">
-        <AntdFlex>
-          <Title level={5}>{translator("settings.departments.nameAndcode")}</Title>
-        </AntdFlex>
-
-        <AntdFlex gap="large">
-          <AntdForm.Item
-            label={translator("settings.departments.departmentName")}
-            validateStatus={touched.name && errors.name ? "error" : ""}
-            help={touched.name && errors.name ? translator(errors.name) : ""}
-          >
-            <AntdInput
-              name="name"
-              placeholder={translator("settings.departments.departmentName")}
-              value={values.name}
-              onChange={handleChange}
-              disabled={selectedAction == CLOSE_PROGRAM}
-            />
-          </AntdForm.Item>
-
-          <AntdForm.Item
-            label={translator("settings.departments.departmentCode")}
-            validateStatus={touched.code && errors.code ? "error" : ""}
-            help={touched.code && errors.code ? translator(errors.code) : ""}
-          >
-            <AntdInput
-              name="code"
-              placeholder={translator("settings.departments.departmentCode")}
-              value={values.code}
-              onChange={handleChange}
-              disabled={departmentDetailData?.has_program || selectedAction == CLOSE_PROGRAM}
-            />
-          </AntdForm.Item>
-        </AntdFlex>
+        <Text className="fs-5 fw-medium">{translator("settings.departments.nameAndcode")}</Text>
+        <AntdRow className="wp100" gutter={60}>
+          <AntdCol span={12}>
+            <CustomAsteriskMark value={translator("settings.departments.departmentName")} />
+            <AntdForm.Item
+              validateStatus={touched.name && errors.name ? "error" : ""}
+              help={touched.name && errors.name ? translator(errors.name) : ""}
+            >
+              <AntdInput
+                name="name"
+                placeholder={translator("settings.departments.departmentName")}
+                value={values.name}
+                onChange={handleChange}
+                disabled={selectedAction == CLOSE_PROGRAM}
+              />
+            </AntdForm.Item>
+          </AntdCol>
+          <AntdCol span={12}>
+            <CustomAsteriskMark value={translator("settings.departments.departmentCode")} />
+            <AntdForm.Item
+              validateStatus={touched.code && errors.code ? "error" : ""}
+              help={touched.code && errors.code ? translator(errors.code) : ""}
+            >
+              <AntdInput
+                name="code"
+                placeholder={translator("settings.departments.departmentCode")}
+                value={values.code}
+                onChange={handleChange}
+                disabled={departmentDetailData?.has_program || selectedAction == CLOSE_PROGRAM}
+              />
+            </AntdForm.Item>
+          </AntdCol>
+        </AntdRow>
       </AntdFlex>
 
       {/* We need this if only we have academic level */}
