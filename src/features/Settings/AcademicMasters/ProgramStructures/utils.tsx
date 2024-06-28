@@ -146,6 +146,7 @@ export const classData = (
 
   return generateClassData;
 };
+
 //Class details columns config array
 export const classColumns = (): IClassColumns[] => [
   {
