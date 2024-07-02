@@ -91,6 +91,7 @@ export const editableCell: React.FC<IEditableCellProps> = ({
   ...restProps
 }) => {
   let inputNode: React.ReactNode;
+
   if (inputType === SELECT) {
     inputNode = (
       <AntdSelect disabled={!editable}>
@@ -103,7 +104,7 @@ export const editableCell: React.FC<IEditableCellProps> = ({
   }
 
   return (
-    // TODO cannot use Antd component here td must me used
+    // TODO cannot use Antd component here td must be used
     <td {...restProps}>
       {editing ? (
         <AntdForm.Item

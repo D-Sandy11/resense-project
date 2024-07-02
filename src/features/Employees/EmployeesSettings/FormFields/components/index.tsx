@@ -9,6 +9,8 @@ import { editableCell } from "@/features/Employees/EmployeesSettings/FormFields/
 
 import { IFormFieldProps } from "@/features/Employees/EmployeesSettings/FormFields/formfields";
 
+const { Search } = AntdInput;
+
 const FormFieldComponent: React.FC<IFormFieldProps> = ({
   dataSource,
   columns,
@@ -18,7 +20,6 @@ const FormFieldComponent: React.FC<IFormFieldProps> = ({
   filteredData,
   searchText,
 }) => {
-  const { Search } = AntdInput;
   return (
     <AntdRow>
       <AntdCol span={24}>

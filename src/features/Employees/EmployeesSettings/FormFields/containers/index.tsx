@@ -11,7 +11,16 @@ import {
 
 import { getColumns } from "@/features/Employees/EmployeesSettings/FormFields/utils";
 
-import { NO, YES } from "@/features/Employees/EmployeesSettings/FormFields/conatants";
+import {
+  FILTERABLE,
+  INCLUDED,
+  NO,
+  REQUIRED,
+  SELECT,
+  SORTABLE,
+  TEXT,
+  YES,
+} from "@/features/Employees/EmployeesSettings/FormFields/conatants";
 import { IEmployeeFormFieldAttributes, ITableData } from "@/features/Employees/EmployeesSettings/FormFields/formfields";
 
 const FormFields: React.FC = () => {
@@ -123,15 +132,15 @@ const FormFields: React.FC = () => {
     if (!col.editable) {
       return col;
     }
+
     return {
       ...col,
       onCell: (record: IEmployeeFormFieldAttributes) => {
         const editableKey = `can_edit_${col.dataIndex}`;
+
         return {
           record,
-          inputType: ["filterable", "sortable", "required", "included_in_create_emp_form"].includes(col.dataIndex)
-            ? "select"
-            : "text",
+          inputType: [FILTERABLE, SORTABLE, REQUIRED, INCLUDED].includes(col.dataIndex) ? SELECT : TEXT,
           dataIndex: col.dataIndex,
           title: col.title,
           editing: isEditing(record),
@@ -140,13 +149,11 @@ const FormFields: React.FC = () => {
       },
       render: (text: string, record: IEmployeeFormFieldAttributes) => {
         const editableKey = `can_edit_${col.dataIndex}`;
+
         if (isEditableKey(editableKey) && !record[editableKey]) {
-          return (
-            <>
-              <CustomAsteriskMark value={text} />
-            </>
-          );
+          return <CustomAsteriskMark value={text} />;
         }
+
         return text;
       },
     };

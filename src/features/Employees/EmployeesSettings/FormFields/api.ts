@@ -7,7 +7,7 @@ import { FORMFIELDS } from "@/utils/constants/urlConstant";
 import { IApiResponse, IUpdateForm } from "@/features/Employees/EmployeesSettings/FormFields/formfields";
 
 const formFieldsApi = createApi({
-  reducerPath: "FormFieldsApi",
+  reducerPath: "formFieldsApi",
   baseQuery: axiosBaseQuery(),
   tagTypes: ["form_fields"],
   endpoints: (builder) => ({
