@@ -48,6 +48,7 @@
       "accessRightsPositions": "Access Rights - Positions",
       "accessRightsApprovalProcess": "Access Rights - Approval Process",
       "academicMastersDetails": "Academic Masters",
+      "accessRights": "Access Rights",
       "bankDetails": "Bank Accounts",
       "educationalUnits": "Educational Units",
       "boardOfStudies": "Board of Studies",
@@ -671,7 +672,8 @@
       "closeDepartment": "Close Department",
       "create": "Create",
       "set": "Set",
-      "done": "Done"
+      "done": "Done",
+      "save": "Save"
     }
   },
   "deleteConfirmationModalMsg": "Are you sure you want to delete ",
@@ -1073,12 +1075,23 @@
     "status": "Status",
     "documents": "Documents",
     "action": "Action",
+    "active": "Active",
+    "inactive": "Inactive",
     "dragDocumentsMessage": "Click or drag files to this area to upload",
     "confirmDeleteDocumentsMessage": "The attached documents (if any) will also get deleted and cannot be recovered. Are you sure you want to delete the above record?",
     "confirmDeleteMessage": "I confirm to delete this above record"
   },
-  "accessRights": {
-    "accessRights": "Access Rights"
+  "accessTightsTable": {
+    "module": "Module",
+    "read": "Read",
+    "create": "Create",
+    "edit": "Edit",
+    "delete": "Delete",
+    "verify": "Verify",
+    "freez": "Freez",
+    "unfreez": "Unfreez",
+    "administrativeAccess": "Administrative Access",
+    "morePermisssions": "More Permissions"
   },
   "filter": {
     "active": "Active",
@@ -1277,5 +1290,76 @@
     "addTool": "Select New Tool",
     "selectOption": "Select Option",
     "toolSelection": "Tool Selection"
+  },
+  "accessRights": {
+    "accessRights": "Access Rights",
+    "tooltip": "Access Rights Tooltip",
+    "userTypes": {
+      "userTypes": "User Types",
+      "students": "Students",
+      "parents": "Parents",
+      "employees": "Employees",
+      "nonAcademicDept": "Non Academic Deptartments",
+      "academicDept": "Academic Deptartments",
+      "office": "Office",
+      "library": "Library",
+      "deptForTest": "Dept For Test",
+      "newDept": "New Dept",
+      "diploma": "Diploma",
+      "dTeachingAll":"Teaching Staff - All Academic Departments",
+      "dNonTeachingAll": "Non - Teaching Staff - All Academic Departments",
+      "ugPgPhd": "UG/PG/Ph.D.",
+      "ugTeachingFY":"Teaching Staff - First Year Department",
+      "ugNonTeachingFY": "Non - Teaching Staff - First Year Department",
+      "ugTeachingAll":"Teaching Staff - All Academic Departments Except First Year",
+      "ugNonTeachingAll": "Non - Teaching Staff - All Academic Departments Except First Year"
+    },
+    "positions": {
+      "positions": "Positions",
+      "searchPositions": "Search Positions",
+      "createPosition": "Create Position",
+      "reorder": "Reorder",
+      "position": "Position",
+      "positionType": "Position Type",
+      "instituteLevel": "Institute-level",
+      "deptLevel": "Department-level"
+    },
+    "employees": {
+      "employees": "Employees",
+      "searchEmployees": "Search Employees",
+      "name": "Employee Name",
+      "number": "Employee No.",
+      "department": "Department",
+      "designation": "Designation",
+      "employeeType": "Emplouee Type",
+      "employeeStatus": "Employee Status",
+      "list": "Employee List",
+      "management": "Management",
+      "office": "Office",
+      "assistantProf": "Assistant Professor",
+      "register": "Register",
+      "teaching": "Teaching",
+      "nonTeaching": "Non-Teaching"
+    },
+    "modal": {
+      "userTypes": "Access Rights - User Types",
+      "createPosition": "Access Rights - Create Position",
+      "editPosition": "Access Rights - Edit Position",
+      "deletePosition": "Delete Position",
+      "employees": "Access Rights - Employees",
+      "multipleEmployees": "Access Rights - Multiple Employees"
+    }
+  },
+  "table": {
+    "status": "Status",
+    "action": "Action",
+    "active": "Active",
+    "inactive": "Inactive"
+
+  },
+  "actionPopover": {
+    "edit": "Edit",
+    "delete": "Delete",
+    "markInactive": "Mark Inactive"
   }
 }

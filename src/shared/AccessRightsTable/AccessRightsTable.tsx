@@ -27,11 +27,19 @@ export interface IModuleData {
 // TODO: remove this prop as optional once this component is used and make it compulsory
 interface IAccessRightsTable {
   getAccessRightsData?: (data: IModuleData[]) => void;
+  mode: "view" | "edit";
+  accessRigthsData: IModuleData[];
 }
 
-const AccessRightsTable: React.FC<IAccessRightsTable> = ({ getAccessRightsData = () => {} }) => {
+const AccessRightsTable: React.FC<IAccessRightsTable> = ({
+  getAccessRightsData = () => {},
+  mode,
+  accessRigthsData,
+}) => {
   const [data, setData] = useState<IModuleData[]>(initialAccessRightsData);
   const [expandedKeys, setExpandedKeys] = useState<string[]>([]);
+
+  console.log("access rights mode --------", mode);
 
   // Note: this returns access rights data object from here
   getAccessRightsData(data);
