@@ -29,11 +29,10 @@ export const DragHandle: React.FC = () => {
 
   return (
     <AntdButton
-      className="rs-button-icon"
+      className="cursor-move"
       type="text"
       size="small"
-      icon={<HolderOutlined style={{ color: themeConfig.token.secondaryGrey }} />}
-      style={{ cursor: "move" }}
+      icon={<HolderOutlined style={{ color: themeConfig.token.secondaryGrey }} size={16} />}
       ref={setActivatorNodeRef}
       {...listeners}
     />
@@ -112,7 +111,7 @@ const CustomDraggableRowTable = <T extends { [rowKey: string]: UniqueIdentifier 
         strategy={verticalListSortingStrategy}
       >
         <AntdTable
-          className="wp100"
+          className="rs-org-table wp100"
           rowKey="key"
           components={{ body: { row: Row } }}
           columns={columns}

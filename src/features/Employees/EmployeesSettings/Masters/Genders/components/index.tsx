@@ -22,8 +22,8 @@ const GenderComponent: React.FC<IGenderProps> = ({
   handleOnCancel,
 }) => {
   return (
-    <AntdFlex vertical gap="middle">
-      <AntdFlex justify="space-between" style={{ marginTop: 10 }}>
+    <AntdFlex vertical gap="large" className="flex-1 ovf-y px-1 py-1.5">
+      <AntdFlex justify="space-between">
         <AntdFlex gap="small">
           <AntdTypography.Title level={4}> {translator("employeeMasters.gender.title")}</AntdTypography.Title>
           <AntdTooltip placement="right" title={translator("employeeMasters.gender.tooltip")}>
@@ -34,7 +34,7 @@ const GenderComponent: React.FC<IGenderProps> = ({
           {translator("employeeMasters.gender.addGenderButton")}
         </AntdButton>
       </AntdFlex>
-      <AntdFlex justify="space-between">
+      <AntdFlex justify="space-between" className="flex-1 ovf-y">
         <CustomTable dataSource={dataSource} columns={genderColumns()} isPagination={false} className="wp100" />
       </AntdFlex>
 

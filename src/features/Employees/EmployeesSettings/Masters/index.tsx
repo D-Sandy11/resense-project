@@ -6,15 +6,13 @@ import AppointmentTypesContainer from "@/features/Employees/EmployeesSettings/Ma
 
 import CustomTabs from "@/shared/CustomTab";
 
-import { AntdFlex, Typography } from "@/core/AntdWrappers";
+import { AntdFlex, AntdTypography } from "@/core/AntdWrappers";
 
 import translator from "@/i18n/translator";
 
 import { EMPLOYEES_ROUTES } from "@/utils/constants/routeConstants";
 
 const { GENDER, DESIGNATION, APPOINTMENT_TYPE } = EMPLOYEES_ROUTES;
-
-const { Title } = Typography;
 
 const EmployeeMastersContainer: React.FC = () => {
   const items = [
@@ -37,14 +35,14 @@ const EmployeeMastersContainer: React.FC = () => {
   ];
 
   return (
-    <AntdFlex vertical gap={16} className="flex-1 ovf-y">
-      <AntdFlex justify="space-between" className="rs-sub-page-head">
-        <Title level={5} className="fw-bold">
+    <AntdFlex vertical gap={20} className="flex-1 ovf-y p-1.5">
+      <AntdFlex justify="space-between" align="center">
+        <AntdTypography.Title level={5} className="fw-bold">
           {translator("employeeMasters.title")}
-        </Title>
+        </AntdTypography.Title>
       </AntdFlex>
       <AntdFlex className="flex-1 ovf-y flex-column rs-page-content">
-        <AntdFlex className="flex-column bg-light p-rel">
+        <AntdFlex className="rs-card flex-column bg-light p-rel mh100 ovf-y">
           <CustomTabs items={items} />
         </AntdFlex>
       </AntdFlex>

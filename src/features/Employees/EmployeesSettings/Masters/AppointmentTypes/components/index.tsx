@@ -21,16 +21,14 @@ const AppointmentTypesComponent: React.FC<IAppointmentProps> = ({
   handleOnCancel,
 }) => {
   return (
-    <AntdFlex vertical gap="middle">
+    <AntdFlex vertical gap="large" className="flex-1 ovf-y px-1 py-1.5">
       <AntdFlex justify="space-between">
-        <AntdFlex gap="small">
-          <AntdTypography.Title level={4}>{translator("employeeMasters.appointments.title")}</AntdTypography.Title>
-        </AntdFlex>
+        <AntdTypography.Title level={4}>{translator("employeeMasters.appointments.title")}</AntdTypography.Title>
         <AntdButton onClick={toggleModalOpen} type="primary">
           {translator("employeeMasters.appointments.addAppointmentsButton")}
         </AntdButton>
       </AntdFlex>
-      <AntdFlex>
+      <AntdFlex className="flex-1 ovf-y">
         <CustomTable
           isLoading={isLoading}
           dataSource={dataSource}

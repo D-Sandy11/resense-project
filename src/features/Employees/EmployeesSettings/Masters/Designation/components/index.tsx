@@ -27,12 +27,12 @@ const DesignationComponent: React.FC<IDesignationProps> = ({
   handleOnCancel,
 }) => {
   return (
-    <AntdFlex vertical gap="middle">
+    <AntdFlex vertical gap="large" className="flex-1 ovf-y px-1 py-1.5">
       <AntdFlex justify="space-between">
         <AntdFlex gap="small">
           <AntdTypography.Title level={4}>{translator("employeeMasters.designation.title")}</AntdTypography.Title>
         </AntdFlex>
-        <AntdFlex gap={5}>
+        <AntdFlex gap="middle">
           {!isReordering ? (
             <>
               <AntdButton onClick={handleReorderButtonClick} type="primary" ghost>
@@ -54,7 +54,7 @@ const DesignationComponent: React.FC<IDesignationProps> = ({
           )}
         </AntdFlex>
       </AntdFlex>
-      <AntdFlex>
+      <AntdFlex className="flex-1 ovf-y">
         {!isReordering ? (
           <CustomTable dataSource={dataSource} columns={designationColumn()} isPagination={false} className="wp100" />
         ) : (
