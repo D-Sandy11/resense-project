@@ -1,5 +1,4 @@
 import { ColumnsType, TablePaginationConfig } from "antd/es/table";
-
 import { AntdTable } from "@/core/AntdWrappers";
 import CustomSpinner from "@/shared/CustomSpinner";
 
@@ -17,6 +16,7 @@ import {
   IDesignationData,
   IGenderData,
 } from "@/features/Employees/EmployeesSettings/Masters/employee_masters";
+import { ICustomTableComponents, ITableData } from "@/features/Employees/EmployeesSettings/FormFields/formfields";
 
 import "./style.scss";
 
@@ -35,7 +35,8 @@ type ICommonType =
   | IEducationalUnitResponse
   | IGenderData
   | IDesignationData
-  | IAppointmentData;
+  | IAppointmentData
+  | ITableData;
 
 interface ISortTableProps<T extends ICommonType> {
   isLoading?: boolean;
@@ -46,6 +47,7 @@ interface ISortTableProps<T extends ICommonType> {
   className?: string;
   isPagination?: false | TablePaginationConfig | undefined;
   tableTitle?: string;
+  components?: ICustomTableComponents;
 }
 
 export const CustomTable = <T extends ICommonType>({
@@ -57,6 +59,7 @@ export const CustomTable = <T extends ICommonType>({
   onRow,
   isPagination,
   tableTitle,
+  components,
   ...otherProps
 }: ISortTableProps<T>) => {
   return (
@@ -65,10 +68,11 @@ export const CustomTable = <T extends ICommonType>({
       className={`rs-org-table wp100 ${className}`}
       scroll={scroll}
       pagination={isPagination}
-      title={tableTitle ? () => <span>{tableTitle}</span> : undefined}
+      title={tableTitle ? () => <>{tableTitle}</> : undefined}
       dataSource={dataSource}
       columns={columns}
       onRow={onRow}
+      components={components}
       {...otherProps}
     />
   );

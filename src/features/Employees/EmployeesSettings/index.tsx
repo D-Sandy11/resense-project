@@ -1,12 +1,13 @@
 import { Navigate, Outlet, Route, Routes } from "react-router-dom";
 
 import EmployeeMasters from "@/features/Employees/EmployeesSettings/Masters/index";
+import FormFields from "@/features/Employees/EmployeesSettings/FormFields/containers/index";
 
 import { AntdFlex } from "@/core/AntdWrappers";
 
 import { EMPLOYEES_ROUTES } from "@/utils/constants/routeConstants";
 
-const { MASTER } = EMPLOYEES_ROUTES;
+const { MASTER, FORM_FIELDS } = EMPLOYEES_ROUTES;
 
 const EmployeesSettings = () => {
   return (
@@ -15,8 +16,7 @@ const EmployeesSettings = () => {
         <Routes>
           <Route index element={<Navigate to={MASTER} replace />} />
           <Route path={MASTER} element={<EmployeeMasters />} />
-          {/* TODO */}
-          {/* <Route path={FORM_FIELDS} element={<EmployeeFormFields />} /> */}
+          <Route path={FORM_FIELDS} element={<FormFields />} />
           <Route path="*" element={<Navigate to={MASTER} replace />} />
         </Routes>
         <Outlet />

@@ -386,5 +386,24 @@
       "editModalTitle": "Edit Appointment Type",
       "deleteModalTitle": "Delete Appointment Type"
     }
+  },
+  "employeeFormFields": {
+    "title": "New Employee Form fields",
+    "noOfForms": "No of Form Fields",
+    "searchInput": "Input Search Text",
+    "notEditable": "Not Editable",
+    "showOutOf": "Showing 10 of",
+    "label": "Label",
+    "filterable": "Filterable",
+    "sortable": "Sortable",
+    "required": "Required",
+    "included": "Included in Create Employee Form",
+    "action": "Action",
+    "save": "Save",
+    "edit": "Edit",
+    "inputRequired": "Please enter",
+    "yes": "Yes",
+    "no": "No",
+    "pleaseInput": "Please enter"
   }
 }

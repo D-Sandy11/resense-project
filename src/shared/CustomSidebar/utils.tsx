@@ -46,7 +46,7 @@ export const employeeMenu = (): MenuItem[] => [
     key: "employeeSettings",
     label: translator("employeeMenu.employeeSettings"),
     children: [
-      { key: "formfields", label: translator("employeeMenu.formFields") },
+      { key: "formFields", label: translator("employeeMenu.formFields") },
       { key: "masters", label: translator("employeeMenu.masters") },
     ],
   },

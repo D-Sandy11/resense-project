@@ -19,6 +19,7 @@ import session from "@/utils/helpers/session";
 import { initialState } from "@/features/LandingPage/slice";
 
 import { LOGGED_IN_USER } from "@/utils/constants/appConstants";
+import formFieldsApi from "@/features/Employees/EmployeesSettings/FormFields/api";
 
 const preloadedState = {
   login: session.getItem(LOGGED_IN_USER) || initialState,
@@ -42,6 +43,7 @@ const store = configureStore({
       appointmentApi.middleware,
       designationApi.middleware,
       universitesInstituteApi.middleware,
+      formFieldsApi.middleware,
     ]),
   devTools: true,
 });
