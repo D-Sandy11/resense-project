@@ -55,6 +55,7 @@ const TermDuration: React.FC<ITermDurationProps> = ({
             <AntdFlex className="rs-card mh100 flex-column bg-light p-rel ovf-y">
               <AntdFlex justify="space-between" className="rs-action-item-wrap p-abs">
                 <AntdSelect
+                  style={{ width: "150px" }}
                   placeholder={translator("settings.termDuration.title")}
                   value={selectedTab}
                   //   onChange={handleFilterChange}

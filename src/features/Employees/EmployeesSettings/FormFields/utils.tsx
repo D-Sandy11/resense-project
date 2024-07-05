@@ -7,8 +7,6 @@ import translator from "@/i18n/translator";
 import { IEditableCellProps, ITableData } from "@/features/Employees/EmployeesSettings/FormFields/formfields";
 import { NO, SELECT, YES } from "./conatants";
 
-const { Option } = AntdSelect;
-
 export const getColumns = (
   isEditing: (record: ITableData) => boolean,
   edit: (record: Partial<ITableData> & { key: React.Key }) => void,
@@ -92,13 +90,13 @@ export const editableCell: React.FC<IEditableCellProps> = ({
 }) => {
   let inputNode: React.ReactNode;
 
+  const selectOptions = [
+    { value: YES, label: translator("employeeFormFields.yes") },
+    { value: NO, label: translator("employeeFormFields.no") },
+  ];
+
   if (inputType === SELECT) {
-    inputNode = (
-      <AntdSelect disabled={!editable}>
-        <Option value={YES}>{translator("employeeFormFields.yes")}</Option>
-        <Option value={NO}>{translator("employeeFormFields.no")}</Option>
-      </AntdSelect>
-    );
+    inputNode = <AntdSelect disabled={!editable} options={selectOptions}></AntdSelect>;
   } else {
     inputNode = <AntdInput disabled={!editable} />;
   }

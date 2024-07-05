@@ -1,5 +1,5 @@
 import React from "react";
-import { Typography, AntdForm, Select, AntdFlex } from "@/core/AntdWrappers";
+import { Typography, AntdForm, AntdFlex, AntdSelect } from "@/core/AntdWrappers";
 
 import translator from "@/i18n/translator";
 import { bluNodeDetailsModifier } from "@/features/Settings/UniversityOrInstitute/utils";
@@ -49,7 +49,7 @@ const BasicDetailsEditModal: React.FC<IbluNodeDetailsEditModal> = ({
               validateStatus={touched.startingYear && errors.startingYear ? "error" : ""}
               help={touched.startingYear && errors.startingYear ? translator(errors.startingYear) : ""}
             >
-              <Select
+              <AntdSelect
                 placeholder={translator("settings.selectHere")}
                 onChange={(value) => setFieldValue("startingYear", value)}
                 value={selectedStartingYear || values.startingYear}
@@ -76,7 +76,7 @@ const BasicDetailsEditModal: React.FC<IbluNodeDetailsEditModal> = ({
                 validateStatus={touched.activeFrom && errors.activeFrom ? "error" : ""}
                 help={touched.activeFrom && errors.activeFrom ? translator(errors.activeFrom) : ""}
               >
-                <Select
+                <AntdSelect
                   placeholder={translator("settings.selectHere")}
                   onChange={(value) => {
                     setFieldValue("activeFrom", value);
