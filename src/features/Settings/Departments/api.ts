@@ -6,6 +6,7 @@ import { DEPARTMENTS_ENDPOINTS, SYSTEM_CONSTANTS } from "@/utils/constants/urlCo
 import { DELETE } from "@/features/Settings/constants";
 
 import {
+  ICreateDepartmentResponce,
   ICreateNewDepartmentRequest,
   IDropdownDataResponse,
   IFetchDepartmentsResponce,
@@ -39,7 +40,7 @@ const departmentsApi = createApi({
         method: GET,
       }),
     }),
-    createNewDepartment: builder.mutation<void, ICreateNewDepartmentRequest>({
+    createNewDepartment: builder.mutation<ICreateDepartmentResponce, ICreateNewDepartmentRequest>({
       query: (data) => ({
         url: CREATE_DEPARTMENT,
         method: POST,

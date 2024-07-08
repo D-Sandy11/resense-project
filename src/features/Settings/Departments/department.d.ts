@@ -328,3 +328,31 @@ export interface IDepartmentBodyProps {
   handleEduLevelChange: (eduLevel: string) => void;
   educationalUnitData: IOption[];
 }
+
+interface ICreateDepartmentResponce {
+  success: boolean;
+  data: {
+    id: string;
+    type: string;
+    attributes: {
+      uid?: string;
+      edu_unit_uid?: string;
+      name?: string;
+      code?: string;
+      subfaculty_of_study?: string[];
+      faculty_of_study_uid?: string;
+      is_seeded?: boolean;
+      type?: string;
+      commencement_year?: string | null;
+      status?: string;
+      closure_year?: string | null;
+      has_employee?: boolean;
+      has_program?: boolean;
+      faculty_of_study?: string;
+      edu_unit_name?: string;
+      edu_levels?: string[];
+      is_closable?: boolean;
+    };
+  };
+  message: string;
+}

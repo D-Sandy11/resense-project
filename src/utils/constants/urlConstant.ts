@@ -28,7 +28,7 @@ export const EDUCATIONAL_UNIT_URL = "educational_units";
 export const DEPARTMENTS_ENDPOINTS = {
   FETCH_DEPARTMENTS_URL: "departments",
   FETCH_DEPARTMENT_DETAIL_URL: "departments/:uid",
-  FETCH_EDU_FACULTY_COMMENCEMENT_YEAR_URL: "departments/listing_data",
+  FETCH_EDU_FACULTY_COMMENCEMENT_YEAR_URL: "departments/fetch_dropdown_data",
   CREATE_DEPARTMENT: "departments",
   UPDATE_DEPARTMENT: "departments/:uid",
 };
