@@ -10,8 +10,9 @@ import CustomTabs from "@/shared/CustomTab";
 import translator from "@/i18n/translator";
 
 import { USER_TYPES_ROUTES } from "@/utils/constants/routeConstants";
+import { themeConfig } from "@/ThemeConfig";
 
-const { Title } = AntdTypography;
+const { Text } = AntdTypography;
 
 const { STUDENTS: STUDENTS_ROUTE, PARENTS: PARENTS_ROUTE, EMPLOYEES_USER_TYPE: EMPLOYEES_ROUTE } = USER_TYPES_ROUTES;
 
@@ -35,21 +36,15 @@ const UserTypes: React.FC = () => {
   ];
 
   return (
-    <AntdFlex vertical gap={16} className="flex-1 ovf-y mt-2">
-      <AntdFlex justify="space-between" className="rs-sub-page-head">
-        <AntdFlex gap="small" align="center">
-          <Title level={5} className="fw-bold  ml-2">
-            {translator("accessRights.userTypes.userTypes")}
-          </Title>
-          <AntdTooltip placement="topLeft" title={translator("accessRights.tooltip")}>
-            <InfoCircleOutlined />
-          </AntdTooltip>
-        </AntdFlex>
+    <AntdFlex vertical gap="small" className="rs-card bg-light flex-1 ovf-y">
+      <AntdFlex gap="small" align="center" className="px-1 pt-1">
+        <Text className="fw-bold">{translator("accessRights.userTypes.userTypes")}</Text>
+        <AntdTooltip placement="topLeft" title={translator("accessRights.tooltip")}>
+          <InfoCircleOutlined style={{ color: themeConfig.token.secondaryGrey }} />
+        </AntdTooltip>
       </AntdFlex>
-      <AntdFlex className="flex-1 ovf-y flex-column rs-page-content">
-        <AntdFlex className="flex-column bg-light p-rel">
-          <CustomTabs items={accessRightsTypesTabItems} />
-        </AntdFlex>
+      <AntdFlex className="flex-1 ovf-y flex-column">
+        <CustomTabs items={accessRightsTypesTabItems} />
       </AntdFlex>
     </AntdFlex>
   );

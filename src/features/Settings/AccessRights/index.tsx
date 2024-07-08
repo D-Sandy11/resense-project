@@ -11,6 +11,7 @@ import CustomTabs from "@/shared/CustomTab";
 import translator from "@/i18n/translator";
 
 import { ACCESS_RIGHTS_ROUTES } from "@/utils/constants/routeConstants";
+import { themeConfig } from "@/ThemeConfig";
 
 const { Title } = AntdTypography;
 
@@ -43,12 +44,12 @@ const AccessRights: React.FC = () => {
             {translator("accessRights.accessRights")}
           </Title>
           <AntdTooltip placement="topLeft" title={translator("accessRights.tooltip")}>
-            <InfoCircleOutlined />
+            <InfoCircleOutlined style={{ color: themeConfig.token.secondaryGrey }} />
           </AntdTooltip>
         </AntdFlex>
       </AntdFlex>
-      <AntdFlex className="flex-1 ovf-y flex-column rs-page-content">
-        <AntdFlex className="flex-column bg-light p-rel">
+      <AntdFlex className="flex-1 ovf-y flex-column">
+        <AntdFlex className="rs-card rs-tab-card p-rel flex-column bg-light mh100 ovf-y" gap="14px">
           <CustomTabs items={accessRightsTypesTabItems} />
         </AntdFlex>
       </AntdFlex>

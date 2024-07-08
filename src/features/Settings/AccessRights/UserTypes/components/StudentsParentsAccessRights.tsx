@@ -25,6 +25,7 @@ const StudentParentsAccessRights: React.FC = () => {
   useUpdateUserTypesAccessRightsMutation;
   const userType = "user type";
 
+  const userTypesAccessRights = {};
   const getAccessRightsData = (data) => {
     console.log("access rights data -------------------", data);
   };
@@ -32,9 +33,11 @@ const StudentParentsAccessRights: React.FC = () => {
   const updateAccessRightsClick = () => {};
 
   return (
-    <AntdFlex vertical>
-      <AntdFlex>
-        <AntdButton onClick={handleEditClick}>Edit</AntdButton>
+    <AntdFlex vertical className="flex-1 ovf-y p-1" gap="small">
+      <AntdFlex justify="end">
+        <AntdButton onClick={handleEditClick} type="primary">
+          Edit
+        </AntdButton>
       </AntdFlex>
       {editAccessRightsModal && (
         <CustomModal

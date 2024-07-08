@@ -1306,12 +1306,12 @@
       "deptForTest": "Dept For Test",
       "newDept": "New Dept",
       "diploma": "Diploma",
-      "dTeachingAll":"Teaching Staff - All Academic Departments",
+      "dTeachingAll": "Teaching Staff - All Academic Departments",
       "dNonTeachingAll": "Non - Teaching Staff - All Academic Departments",
       "ugPgPhd": "UG/PG/Ph.D.",
-      "ugTeachingFY":"Teaching Staff - First Year Department",
+      "ugTeachingFY": "Teaching Staff - First Year Department",
       "ugNonTeachingFY": "Non - Teaching Staff - First Year Department",
-      "ugTeachingAll":"Teaching Staff - All Academic Departments Except First Year",
+      "ugTeachingAll": "Teaching Staff - All Academic Departments Except First Year",
       "ugNonTeachingAll": "Non - Teaching Staff - All Academic Departments Except First Year"
     },
     "positions": {
@@ -1355,7 +1355,6 @@
     "action": "Action",
     "active": "Active",
     "inactive": "Inactive"
-
   },
   "actionPopover": {
     "edit": "Edit",

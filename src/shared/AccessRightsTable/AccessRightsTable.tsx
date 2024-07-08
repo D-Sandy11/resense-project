@@ -90,7 +90,7 @@ const AccessRightsTable: React.FC<IAccessRightsTable> = ({
 
   // TODO: use Text instead of span once design is fixed and also update inline style in expandIcon span
   return (
-    <AntdFlex className="p-1">
+    <AntdFlex className="flex-1 ovf-y">
       <AntdTable
         columns={accessRightsColumns(handleCheckboxChange, expandedKeys)}
         dataSource={dataSource}
@@ -110,7 +110,7 @@ const AccessRightsTable: React.FC<IAccessRightsTable> = ({
         }}
         pagination={false}
         rowKey="key"
-        className="wp100"
+        className="rs-org-table wp100"
       />
     </AntdFlex>
   );

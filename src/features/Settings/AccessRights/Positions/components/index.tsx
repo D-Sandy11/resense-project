@@ -5,7 +5,7 @@ import CustomDraggableRowTable, { DragHandle } from "@/shared/CustomDraggableRow
 import { UniqueIdentifier } from "@dnd-kit/core";
 import React, { useState } from "react";
 
-const { Title } = AntdTypography;
+const { Text } = AntdTypography;
 
 interface IDataType {
   [key: string]: UniqueIdentifier;
@@ -44,13 +44,9 @@ const PositionsComponent: React.FC = () => {
   };
 
   return (
-    <AntdFlex vertical gap={16} className="flex-1 ovf-y mt-2">
-      <AntdFlex justify="space-between" className="rs-sub-page-head">
-        <AntdFlex gap="small" align="center">
-          <Title level={5} className="fw-bold  ml-2">
-            {translator("accessRights.positions.positions")}
-          </Title>
-        </AntdFlex>
+    <AntdFlex vertical gap="small" className="rs-card bg-light flex-1 ovf-y">
+      <AntdFlex gap="small" align="center" className="px-1 pt-1">
+        <Text className="fs-5 fw-bold">{translator("accessRights.positions.positions")}</Text>
       </AntdFlex>
       <CustomDraggableRowTable<IDataType>
         data={initialData}
