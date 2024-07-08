@@ -42,6 +42,6 @@ export const UNI_INST_API = {
 //Term duration
 export const TERM_DURATION_URL = {
   FETCH_TERM_DETAILS: "term_durations",
-  FETCH_ACADEMIC_YEARS: "academic_year", //"org_academic_years/added_unadded_years";
+  FETCH_ACADEMIC_YEARS: "org_academic_years/added_unadded_years", //"academic_year",
   UPDATE_ACADEMIC_PATTERN: "term_durations/update_academic_pattern",
 };

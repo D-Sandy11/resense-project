@@ -26,7 +26,7 @@ export const SETTINGS_ROUTES = {
   PROGRAM_STRUCTURE: "program-structure",
   PROGRAM_ADDITIONAL_REQUIREMENT: "program-additional-requirements",
   //term duration
-  TERM_DURATION: "term-duration",
+  TERM_DURATION: "term-duration" + "/*",
 
   //Bank Accounts
   BANK_ACCOUNTS: "bank-accounts",

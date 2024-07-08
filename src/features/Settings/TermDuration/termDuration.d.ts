@@ -41,25 +41,32 @@ export interface IOption {
 export interface ITermDurationProps {
   formik: FormikProps<FormValues>;
   handleYearClick: (value: string) => void;
-  handleChange: (value: string) => void;
-  selectedTab: string;
-  setSelectedTab: React.Dispatch<React.SetStateAction<string>>;
+  //handleChange: (value: string) => void;
+  //selectedTab: string;
+  //setSelectedTab: React.Dispatch<React.SetStateAction<string>>;
   isEditModalOpen: boolean;
   setEditModalVisible: React.Dispatch<React.SetStateAction<boolean>>;
   toggleEditModal: () => void;
   handleFormSubmit: () => void;
   academicYears: IOption[];
   termDataList: ITermAcademicPattern[] | undefined;
+  listKeyValueData: IListKeyValueData;
+}
+
+interface IListKeyValueData {
+  sub_faculties?: { value: string; label: string }[];
+  affiliation_types?: { value: string; label: string }[];
+  edu_levels?: { value: string; label: string }[];
 }
 
 //// API responce interface ////
 
 export interface IFetchAcademicYearsRequest {
-  org_uid: string;
+  uid: string;
 }
 
 interface IAcademicData {
-  academic_years_dropdown: IOption[];
+  added_academic_years: IOption[];
 }
 
 interface IFetchAcademicYearsResponse {

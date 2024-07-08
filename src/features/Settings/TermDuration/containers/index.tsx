@@ -2,8 +2,12 @@ import { useEffect, useState } from "react";
 
 import TermDurationComponent from "@/features/Settings/TermDuration/components/TermDurationComponent";
 import { useFormik } from "formik";
-import { termDurationEditValidationSchema, termDurationInitialValues } from "@/features/Settings/TermDuration/utils";
-import { useFetchAcademicYearsQuery, useFetchTermListQuery } from "../api";
+import {
+  termDurationColumns,
+  termDurationEditValidationSchema,
+  termDurationInitialValues,
+} from "@/features/Settings/TermDuration/utils";
+import { useFetchAcademicYearsQuery, useFetchListKeyValueDataQuery, useFetchTermListQuery } from "../api";
 import { useAppSelector } from "@/redux/reduxHooks";
 import { RootState } from "@/redux/store";
 import { IOption, ITermAcademicPattern } from "../termDuration";
@@ -14,16 +18,17 @@ const TermDuration = () => {
   } = useAppSelector((state: RootState) => state.login);
 
   const { data: academicYearsData, isSuccess: isAcademicYearsDataSuccess } = useFetchAcademicYearsQuery({
-    org_uid: attributes.org_uid,
+    uid: attributes.org_uid,
   });
 
   const { data: termData, isSuccess: isTermDataSuccess } = useFetchTermListQuery({
     org_uid: attributes.org_uid,
-    academic_year: "2022-23",
-    edu_level: "pg",
-    term_type: "regular",
+    academic_year: "2024-25",
   });
-  //console.log("termData" + JSON.stringify(termData));
+
+  const { data: listKeyValueData } = useFetchListKeyValueDataQuery({
+    value: ["edu_levels"],
+  });
 
   const [termDataList, setTermDataList] = useState<ITermAcademicPattern[] | undefined>(undefined);
   const [academicYears, setAcademicYear] = useState<IOption[]>([]);
@@ -32,7 +37,7 @@ const TermDuration = () => {
   // to set Academic Year data
   useEffect(() => {
     if (isAcademicYearsDataSuccess) {
-      setAcademicYear(academicYearsData?.data?.academic_years_dropdown);
+      setAcademicYear(academicYearsData?.data?.added_academic_years);
     }
   }, [isAcademicYearsDataSuccess, academicYearsData]);
 
@@ -44,12 +49,6 @@ const TermDuration = () => {
   }, [isTermDataSuccess, termData]);
 
   const toggleEditModal = () => setEditModalVisible(!isEditModalOpen);
-
-  const [selectedTab, setSelectedTab] = useState("Diploma");
-
-  const handleChange = (key: string) => {
-    setSelectedTab(key);
-  };
 
   const handleYearClick = (id: string) => {
     console.log("Clicked year ID:", id);
@@ -70,19 +69,22 @@ const TermDuration = () => {
   };
 
   return (
-    <TermDurationComponent
-      formik={formik}
-      handleYearClick={handleYearClick}
-      handleChange={handleChange}
-      selectedTab={selectedTab}
-      setSelectedTab={setSelectedTab}
-      isEditModalOpen={isEditModalOpen}
-      setEditModalVisible={setEditModalVisible}
-      toggleEditModal={toggleEditModal}
-      handleFormSubmit={handleFormSubmit}
-      academicYears={academicYears}
-      termDataList={termDataList}
-    />
+    <>
+      {termDataList && listKeyValueData && (
+        <TermDurationComponent
+          formik={formik}
+          handleYearClick={handleYearClick}
+          isEditModalOpen={isEditModalOpen}
+          setEditModalVisible={setEditModalVisible}
+          toggleEditModal={toggleEditModal}
+          handleFormSubmit={handleFormSubmit}
+          academicYears={academicYears}
+          termDataList={termDataList}
+          listKeyValueData={listKeyValueData}
+          //tabItems={tabItems}
+        />
+      )}
+    </>
   );
 };
 

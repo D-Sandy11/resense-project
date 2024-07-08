@@ -4,7 +4,7 @@ import axiosBaseQuery from "@/axiosconfig/baseQuery";
 
 import { GET, POST, PUT } from "@/utils/constants/apiConstants";
 
-import { TERM_DURATION_URL } from "@/utils/constants/urlConstant";
+import { SYSTEM_CONSTANTS, TERM_DURATION_URL } from "@/utils/constants/urlConstant";
 
 import {
   IFetchAcademicYearsRequest,
@@ -36,9 +36,16 @@ const termDurationApi = createApi({
         showFailureNotification: true,
       }),
     }),
+    fetchListKeyValueData: builder.query<void, object>({
+      query: (data) => ({
+        url: SYSTEM_CONSTANTS,
+        method: GET,
+        data,
+      }),
+    }),
   }),
 });
 
-export const { useFetchTermListQuery, useFetchAcademicYearsQuery } = termDurationApi;
+export const { useFetchTermListQuery, useFetchAcademicYearsQuery, useFetchListKeyValueDataQuery } = termDurationApi;
 
 export default termDurationApi;

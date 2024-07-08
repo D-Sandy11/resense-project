@@ -3,6 +3,10 @@ import * as Yup from "yup";
 import { EditOutlined } from "@ant-design/icons";
 import { IAcademicYear } from "@/features/Settings/settings";
 import { ITermDurationEdit, ItermDuration } from "../TermDuration/termDuration";
+import translator from "@/i18n/translator";
+import { EDIT } from "../constants";
+import ActionPopOverContainer from "./containers/ActionPopOverContainer";
+import { convertToDateStr } from "@/utils/helpers/dateConverterHelper";
 
 export type TermDurationData = {
   academicPattern: string;
@@ -17,155 +21,72 @@ type HandleEditFunction = (rowData: TermDurationData) => void;
 
 export const termDurationColumns = (handleEdit: HandleEditFunction) => [
   {
-    title: "Scademic Pattern",
-    dataIndex: "academicPattern",
+    title: "Academic Pattern",
+    dataIndex: "academic_pattern",
     key: "academicPattern",
   },
+
   {
-    title: "Start Date",
-    dataIndex: "term1StartDate",
-    key: "term1StartDate",
+    title: "Term I",
+    children: [
+      {
+        title: "Start Date",
+        dataIndex: "term1_start_date",
+        key: "term1StartDate",
+        render: (item: string) => (item !== undefined ? convertToDateStr(item) : "-"),
+      },
+      {
+        title: "End Date",
+        dataIndex: "term1_end_date",
+        key: "term1EndDate",
+        render: (item: string) => (item !== undefined ? convertToDateStr(item) : "-"),
+      },
+    ],
   },
+
   {
-    title: "End Date",
-    dataIndex: "term1EndDate",
-    key: "term1EndDate",
+    title: "Term II",
+    children: [
+      {
+        title: "Start Date",
+        dataIndex: "term2_start_date",
+        key: "term2StartDate",
+        render: (item: string) => (item !== undefined ? convertToDateStr(item) : "-"),
+      },
+      {
+        title: "End Date",
+        dataIndex: "term2_end_date",
+        key: "term2EndDate",
+        render: (item: string) => (item !== undefined ? convertToDateStr(item) : "-"),
+      },
+    ],
   },
+
   {
-    title: "Start Date",
-    dataIndex: "term2StartDate",
-    key: "term2StartDate",
+    title: "Term III",
+    children: [
+      {
+        title: "Start Date",
+        dataIndex: "term3_start_date",
+        key: "term3StartDate",
+        render: (item: string) => (item !== undefined ? convertToDateStr(item) : "-"),
+      },
+      {
+        title: "End Date",
+        dataIndex: "term3_end_date",
+        key: "term3EndDate",
+        render: (item: string) => (item !== undefined ? convertToDateStr(item) : "-"),
+      },
+    ],
   },
-  {
-    title: "End Date",
-    dataIndex: "term2EndDate",
-    key: "term2EndDate",
-  },
-  {
-    title: "Start Date",
-    dataIndex: "term3StartDate",
-    key: "term3StartDate",
-  },
-  {
-    title: "End Date",
-    dataIndex: "term3EndDate",
-    key: "term3EndDate",
-  },
+
   {
     title: "Action",
     key: "action",
+    //render: (item: any) => <ActionPopOverContainer item={item} />,
     render: (record: TermDurationData) => (
       <EditOutlined onClick={() => handleEdit(record)} style={{ color: "blue", cursor: "pointer" }} />
     ),
-  },
-];
-
-export const academicYears: IAcademicYear[] = [
-  {
-    key: "2023-24",
-    academicYear: "2023-24",
-  },
-  {
-    key: "2022-23",
-    academicYear: "2022-23",
-  },
-  {
-    key: "2021-22",
-    academicYear: "2021-22",
-  },
-  {
-    key: "2020-21",
-    academicYear: "2020-21",
-  },
-  {
-    key: "2019-20",
-    academicYear: "2019-20",
-  },
-];
-
-export const termDurationData: ItermDuration[] = [
-  {
-    key: "annual",
-    academicPattern: "Annual",
-    term1StartDate: "",
-    term1EndDate: "",
-    term2StartDate: "string",
-    term2EndDate: "string",
-    term3StartDate: "string",
-    term3EndDate: "string",
-  },
-  {
-    key: "semester",
-    academicPattern: "Semester",
-    term1StartDate: "",
-    term1EndDate: "",
-    term2StartDate: "string",
-    term2EndDate: "string",
-    term3StartDate: "string",
-    term3EndDate: "string",
-  },
-  {
-    key: "trimester",
-    academicPattern: "Trimester",
-    term1StartDate: "",
-    term1EndDate: "",
-    term2StartDate: "string",
-    term2EndDate: "string",
-    term3StartDate: "string",
-    term3EndDate: "string",
-  },
-  {
-    key: "custom",
-    academicPattern: "Custom",
-    term1StartDate: "",
-    term1EndDate: "",
-    term2StartDate: "string",
-    term2EndDate: "string",
-    term3StartDate: "string",
-    term3EndDate: "string",
-  },
-];
-
-export const termDurationData1: ItermDuration[] = [
-  {
-    key: "annual",
-    academicPattern: "Annual",
-    term1StartDate: "12/12/2021",
-    term1EndDate: "12/12/2021",
-    term2StartDate: "-",
-    term2EndDate: "-",
-    term3StartDate: "12/12/2021",
-    term3EndDate: "12/12/2021",
-  },
-  {
-    key: "semester",
-    academicPattern: "Semester",
-    term1StartDate: "-",
-    term1EndDate: "-",
-    term2StartDate: "12/12/2021",
-    term2EndDate: "12/12/2021",
-    term3StartDate: "12/12/2021",
-    term3EndDate: "12/12/2021",
-  },
-  {
-    key: "trimester",
-    academicPattern: "Trimester",
-    term1StartDate: "-",
-    term1EndDate: "-",
-    term2StartDate: "-",
-    term2EndDate: "-",
-    term3StartDate: "-",
-    term3EndDate: "-",
-  },
-  {
-    key: "custom",
-    academicPattern: "Custom",
-    term1StartDate: "",
-    term1EndDate: "",
-    term2StartDate: "12/12/2021",
-    term2EndDate: "12/12/2021",
-    term3StartDate: "-",
-    term3EndDate: "-",
   },
 ];
 
@@ -191,3 +112,11 @@ export const termDurationEditValidationSchema = Yup.object().shape({
   term3StartDate: Yup.date().required("settings.termDuration.startDateRequired"),
   term3EndDate: Yup.date().required("settings.termDuration.endDateRequired"),
 });
+
+export const programActionList = () => [
+  {
+    key: EDIT,
+    value: "modal.edit",
+    modalTitle: translator("settings.termDuration.editTitle"),
+  },
+];
