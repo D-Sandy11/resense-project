@@ -83,10 +83,10 @@ export const termDurationColumns = (handleEdit: HandleEditFunction) => [
   {
     title: "Action",
     key: "action",
-    //render: (item: any) => <ActionPopOverContainer item={item} />,
-    render: (record: TermDurationData) => (
-      <EditOutlined onClick={() => handleEdit(record)} style={{ color: "blue", cursor: "pointer" }} />
-    ),
+    render: (item: any) => <ActionPopOverContainer item={item} />,
+    // render: (record: TermDurationData) => (
+    //   <EditOutlined onClick={() => handleEdit(record)} style={{ color: "blue", cursor: "pointer" }} />
+    // ),
   },
 ];
 
@@ -102,6 +102,9 @@ export const termDurationInitialValues: ITermDurationEdit = {
   educationLevel: "UG",
   termType: "Regular",
   academicPattern: "Trimester",
+  term1Uid: "",
+  term2Uid: "",
+  term3Uid: "",
 };
 
 export const termDurationEditValidationSchema = Yup.object().shape({

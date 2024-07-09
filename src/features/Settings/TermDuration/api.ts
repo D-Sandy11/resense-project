@@ -43,9 +43,24 @@ const termDurationApi = createApi({
         data,
       }),
     }),
+    editTermDuration: builder.mutation<any, any>({
+      //ICreateDepartmentResponce, ICreateNewDepartmentRequest
+      query: (data) => ({
+        url: UPDATE_ACADEMIC_PATTERN,
+        method: POST,
+        data,
+        showSuccesNotification: true,
+      }),
+      invalidatesTags: ["termDurationList"],
+    }),
   }),
 });
 
-export const { useFetchTermListQuery, useFetchAcademicYearsQuery, useFetchListKeyValueDataQuery } = termDurationApi;
+export const {
+  useFetchTermListQuery,
+  useFetchAcademicYearsQuery,
+  useFetchListKeyValueDataQuery,
+  useEditTermDurationMutation,
+} = termDurationApi;
 
 export default termDurationApi;

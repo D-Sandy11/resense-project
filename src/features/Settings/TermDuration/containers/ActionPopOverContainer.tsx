@@ -1,31 +1,15 @@
 import React, { useState } from "react";
 import { useFormik } from "formik";
-import { skipToken } from "@reduxjs/toolkit/query";
-import { RadioChangeEvent } from "antd";
 
 import TermDurationEditForm from "@/features/Settings/TermDuration/components/TermDurationEditModal";
-
 import CustomActionPopoverComponent from "@/shared/CustomActionPopover";
-import {
-  useDeleteBankAccountMutation,
-  useEditBankAccountMutation,
-  useSelectEducationaUnitListQuery,
-  useSelectListQuery,
-  useShowBankAccountDetailsQuery,
-} from "@/features/Settings/BankAccounts/api";
+import { useEditTermDurationMutation } from "@/features/Settings/TermDuration/api";
 
-import { deleteIntialValues, deleteValidationSchema, validationSchema } from "@/features/Settings/BankAccounts/utils";
-
-import {
-  IActionPopOverContainerprops,
-  IAddBankAccount,
-  IUpdateBankAccount,
-} from "@/features/Settings/BankAccounts/AddBankAccount";
-import { DELETE, EDIT, MANUAL, SELECT } from "@/features/Settings/constants";
-import { programActionList, termDurationEditValidationSchema, termDurationInitialValues } from "../utils";
+import { programActionList, termDurationEditValidationSchema } from "../utils";
+import { ITermDurationEdit, IActionPopOverContainerprops } from "../termDuration";
 
 const ActionPopOverContainer: React.FC<IActionPopOverContainerprops> = ({ item }) => {
-  const [editBankAccount] = useEditBankAccountMutation();
+  const [editTermDuration] = useEditTermDurationMutation();
 
   const [isOpen, setIsOpen] = useState(false);
   const togglePopoverOpen = () => setIsOpen(!isOpen);
@@ -35,29 +19,28 @@ const ActionPopOverContainer: React.FC<IActionPopOverContainerprops> = ({ item }
 
   const [selectedAction, setSelectedAction] = useState("");
 
-  //   const { data: educationalUnitData } = useSelectEducationaUnitListQuery(isModalOpen ? {} : skipToken);
-  //   const { data: selectListData } = useSelectListQuery(isModalOpen && bankNameInput == SELECT ? {} : skipToken);
-  //   const { data: bankAccountData } = useShowBankAccountDetailsQuery(
-  //     isModalOpen
-  //       ? {
-  //           uid: item.attributes.uid,
-  //         }
-  //       : skipToken,
-  //   );
-
-  const handleOnUpdate = async (values: IUpdateBankAccount) => {
-    const bankData: IUpdateBankAccount = {
-      name: values.name,
-      branch: values.branch,
-      ifsc: values.ifsc,
-      account_number: values.account_number,
-      edu_unit_uid: values.edu_unit_uid,
+  const handleOnUpdate = async (values: any) => {
+    const payLoad = {
+      term_duration: [
+        {
+          uid: values.term1Uid,
+          start_date: values.term1StartDate,
+          end_date: values.term1EndDate,
+        },
+        {
+          uid: values.term2Uid,
+          start_date: values.term2StartDate,
+          end_date: values.term2EndDate,
+        },
+        {
+          uid: values.term3Uid,
+          start_date: values.term3StartDate,
+          end_date: values.term3EndDate,
+        },
+      ],
     };
 
-    const response = await editBankAccount({
-      id: item.attributes.uid,
-      bank_account: bankData,
-    });
+    const response = await editTermDuration(payLoad);
     const { data } = response;
     if (data?.success) {
       toggleEditModal();
@@ -65,21 +48,34 @@ const ActionPopOverContainer: React.FC<IActionPopOverContainerprops> = ({ item }
     }
   };
 
+  const termDurationInitialValues: ITermDurationEdit = {
+    term1StartDate: item.term1_start_date,
+    term1EndDate: item.term1_end_date,
+    term2StartDate: item.term2_start_date,
+    term2EndDate: item.term2_end_date,
+    term3StartDate: item.term3_start_date,
+    term3EndDate: item.term3_end_date,
+    applyToAll: false,
+    academicYear: item.academicYear,
+    educationLevel: item.educationLevel,
+    termType: item.termType,
+    academicPattern: item.academic_pattern,
+    term1Uid: item.term1_uid,
+    term2Uid: item.term2_uid,
+    term3Uid: item.term3_uid,
+  };
+
   const formik = useFormik({
     initialValues: termDurationInitialValues,
     validationSchema: termDurationEditValidationSchema,
-    onSubmit: (values, { setSubmitting }) => {
-      //Remove is console after API implementation.
-      console.log("Form submitted with values:", values);
-      //handleOnUpdate(values);
-      setSubmitting(false);
-    },
+    // onSubmit: (values, { setSubmitting }) => {
+    //   console.log("Form submitted with values:", values);
+    //   //handleOnUpdate(values);
+    //   setSubmitting(false);
+    // },
+    onSubmit: (values) => handleOnUpdate(values),
     enableReinitialize: true,
   });
-
-  //   const handleFormSubmit = () => {
-  //     formik.handleSubmit();
-  //   };
 
   return (
     <CustomActionPopoverComponent

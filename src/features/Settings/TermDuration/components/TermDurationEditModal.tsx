@@ -1,5 +1,7 @@
 import React from "react";
 import { DatePicker } from "antd";
+import dayjs from "dayjs";
+
 import { AntdFlex, AntdForm, Typography, AntdCheckbox } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
 import { ITermDurationEditModal } from "@/features/Settings/TermDuration/termDuration";
@@ -7,6 +9,8 @@ import { ITermDurationEditModal } from "@/features/Settings/TermDuration/termDur
 const { Title, Text } = Typography;
 
 const TermDurationEditForm: React.FC<ITermDurationEditModal> = ({ setFieldValue, values, errors, touched }) => {
+  console.log("values" + JSON.stringify(values));
+
   return (
     <AntdForm layout="vertical">
       <AntdFlex vertical gap="large">
@@ -42,7 +46,11 @@ const TermDurationEditForm: React.FC<ITermDurationEditModal> = ({ setFieldValue,
           >
             <AntdFlex vertical>
               <Text type="secondary">{translator("settings.termDuration.startDate")}</Text>
-              <DatePicker value={values.term1StartDate} onChange={(value) => setFieldValue("term1StartDate", value)} />
+              <DatePicker
+                defaultValue={dayjs(values.term1StartDate, "YYYY/DD/MM")}
+                format="YYYY/DD/MM"
+                onChange={(value) => setFieldValue("term1EndDate", value)}
+              />
             </AntdFlex>
           </AntdForm.Item>
 
@@ -52,7 +60,11 @@ const TermDurationEditForm: React.FC<ITermDurationEditModal> = ({ setFieldValue,
           >
             <AntdFlex vertical>
               <Text type="secondary">{translator("settings.termDuration.endDate")}</Text>
-              <DatePicker value={values.term1EndDate} onChange={(value) => setFieldValue("term1EndDate", value)} />
+              <DatePicker
+                defaultValue={dayjs(values.term1EndDate, "YYYY/DD/MM")}
+                format="YYYY/DD/MM"
+                onChange={(value) => setFieldValue("term1EndDate", value)}
+              />
             </AntdFlex>
           </AntdForm.Item>
         </AntdFlex>
@@ -65,7 +77,11 @@ const TermDurationEditForm: React.FC<ITermDurationEditModal> = ({ setFieldValue,
           >
             <AntdFlex vertical>
               <Text type="secondary">{translator("settings.termDuration.startDate")}</Text>
-              <DatePicker value={values.term2StartDate} onChange={(value) => setFieldValue("term2StartDate", value)} />
+              <DatePicker
+                defaultValue={dayjs(values.term2StartDate, "YYYY/DD/MM")}
+                format="YYYY/DD/MM"
+                onChange={(value) => setFieldValue("term2StartDate", value)}
+              />
             </AntdFlex>
           </AntdForm.Item>
 
@@ -75,7 +91,11 @@ const TermDurationEditForm: React.FC<ITermDurationEditModal> = ({ setFieldValue,
           >
             <AntdFlex vertical>
               <Text type="secondary">{translator("settings.termDuration.endDate")}</Text>
-              <DatePicker value={values.term2EndDate} onChange={(value) => setFieldValue("term2EndDate", value)} />
+              <DatePicker
+                defaultValue={dayjs(values.term2EndDate, "YYYY/DD/MM")}
+                format="YYYY/DD/MM"
+                onChange={(value) => setFieldValue("term2EndDate", value)}
+              />
             </AntdFlex>
           </AntdForm.Item>
         </AntdFlex>
@@ -88,7 +108,11 @@ const TermDurationEditForm: React.FC<ITermDurationEditModal> = ({ setFieldValue,
           >
             <AntdFlex vertical>
               <Text type="secondary">{translator("settings.termDuration.startDate")}</Text>
-              <DatePicker value={values.term3StartDate} onChange={(value) => setFieldValue("Term3startDate", value)} />
+              <DatePicker
+                defaultValue={dayjs(values.term3StartDate, "YYYY/DD/MM")}
+                format="YYYY/DD/MM"
+                onChange={(value) => setFieldValue("Term3startDate", value)}
+              />
             </AntdFlex>
           </AntdForm.Item>
 
@@ -98,7 +122,11 @@ const TermDurationEditForm: React.FC<ITermDurationEditModal> = ({ setFieldValue,
           >
             <AntdFlex vertical>
               <Text type="secondary">{translator("settings.termDuration.endDate")}</Text>
-              <DatePicker value={values.term3EndDate} onChange={(value) => setFieldValue("term3EndDate", value)} />
+              <DatePicker
+                defaultValue={dayjs(values.term3EndDate, "YYYY/DD/MM")}
+                format="YYYY/DD/MM"
+                onChange={(value) => setFieldValue("term3EndDate", value)}
+              />
             </AntdFlex>
           </AntdForm.Item>
         </AntdFlex>

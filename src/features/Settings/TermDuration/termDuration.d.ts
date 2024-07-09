@@ -21,6 +21,9 @@ export interface ITermDurationEdit {
   educationLevel: string;
   termType: string;
   academicPattern: string;
+  term1Uid: string;
+  term2Uid: string;
+  term3Uid: string;
 }
 export interface ITermDurationEditModal {
   values: ITermDuration;
@@ -100,4 +103,46 @@ interface ITermAcademicAttributes {
   term_name: string;
   start_date: string;
   end_date: string;
+}
+
+export interface IActionPopOverItem {
+  term1_start_date: string;
+  term1_end_date: string;
+  term2_start_date: string;
+  term2_end_date: string;
+  term3_start_date: string;
+  term3_end_date: string;
+  applyToAll: boolean;
+  academicYear: string;
+  educationLevel: string;
+  termType: string;
+  academicPattern: string;
+  term1_uid: string;
+  term2_uid: string;
+  term3_uid: string;
+  academic_pattern: string;
+}
+
+export interface IActionPopOverContainerprops {
+  item: IActionPopOverItem;
+}
+
+interface TermAcademicPattern {
+  attributes: {
+    term_name: string;
+    start_date: string;
+    end_date: string;
+    uid: string;
+    academic_pattern: string;
+  };
+}
+
+// Main TermData structure
+export interface TermData {
+  attributes: {
+    academic_year: string;
+    edu_level: string;
+    term_type: string;
+    term_academic_patterns: TermAcademicPattern[];
+  };
 }
