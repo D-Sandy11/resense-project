@@ -3,19 +3,25 @@ import React from "react";
 import AccessRightsTable from "@/shared/AccessRightsTable/AccessRightsTable";
 
 import translator from "@/i18n/translator";
-import { AntdFlex, AntdTypography } from "@/core/AntdWrappers";
+import { AntdDivider, AntdFlex, AntdTypography } from "@/core/AntdWrappers";
 
 const { Text } = AntdTypography;
 
 const UserTypesAccessRightsModal: React.FC = ({ getAccessRightsData, userType }) => {
   return (
     <AntdFlex vertical>
-      <Text>User Type</Text>
-      <Text>{userType}</Text>
+      <AntdFlex vertical gap="small" className="mb-0.5">
+        <Text className="form-label-text fs-3">User Type</Text>
+        <Text className="form-text fs-4">{userType}</Text>
+      </AntdFlex>
       {/* TODO: will be uncommented on merging access rights PR */}
       {/* edit mode */}
 
-      <AccessRightsTable accessRigthsData={""} getAccessRightsData={getAccessRightsData} mode={"edit"} />
+      <AntdDivider />
+      <AntdFlex vertical gap="small">
+        <Text className="form-text fs-5 fw-medium">General Settings</Text>
+        <AccessRightsTable accessRigthsData={""} getAccessRightsData={getAccessRightsData} mode={"edit"} />
+      </AntdFlex>
       {/* <>Access Right Table</> */}
     </AntdFlex>
   );

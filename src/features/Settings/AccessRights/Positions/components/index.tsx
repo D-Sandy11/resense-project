@@ -10,7 +10,7 @@ import CustomModal from "@/shared/CustomModal";
 import PositionsModal from "./PositionsModal";
 import { useReorderPositionsMutation } from "../api";
 
-const { Title } = AntdTypography;
+const { Text } = AntdTypography;
 const { Search } = AntdInput;
 
 interface IDataType {
@@ -144,12 +144,10 @@ const PositionsComponent: React.FC = () => {
 
   return (
     <>
-      <AntdFlex vertical gap="middle">
-        <AntdFlex justify="space-between">
-          <AntdFlex gap="small">
-            <Title level={4}>{translator("accessRights.positions.positions")}</Title>
-          </AntdFlex>
-          <AntdFlex gap={5}>
+      <AntdFlex vertical gap="middle" className="rs-card bg-light flex-1 ovf-y">
+        <AntdFlex justify="space-between" gap="small" align="center" className="px-1 pt-1">
+          <Text className="fw-bold">{translator("accessRights.positions.positions")}</Text>
+          <AntdFlex gap={10}>
             {!isReordering ? (
               <>
                 <Search
@@ -178,7 +176,7 @@ const PositionsComponent: React.FC = () => {
             )}
           </AntdFlex>
         </AntdFlex>
-        <AntdFlex>
+        <AntdFlex className="px-1">
           {!isReordering ? (
             <CustomTable dataSource={[]} columns={positionColumn()} isPagination={false} className="wp100" />
           ) : (

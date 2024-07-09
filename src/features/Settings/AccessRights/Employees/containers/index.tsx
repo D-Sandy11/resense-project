@@ -6,7 +6,7 @@ const { Text } = AntdTypography;
 const Employees: React.FC = () => {
   return (
     <AntdFlex vertical gap="small" className="rs-card bg-light flex-1 ovf-y">
-      <AntdFlex gap="small" align="center" className="px-1 pt-1">
+      <AntdFlex gap="small" align="center" className="p-1">
         <Text className="fw-bold">Employees</Text>
       </AntdFlex>
       {/* <EmployeesComponent /> */}

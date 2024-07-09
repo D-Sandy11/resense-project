@@ -535,3 +535,12 @@
     overflow: hidden auto;
   }
 }
+
+//Ant button link
+.rs-org-btn-link {
+  white-space: pre-wrap;
+  text-align: left;
+  >span {
+    text-decoration: underline;
+  }
+}
