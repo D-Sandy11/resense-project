@@ -32,8 +32,11 @@ import approvalApi from "@/features/Settings/ApprovalBasedModule/api";
 import employeeApi from "@/features/Employees/EmployeesRecords/api";
 import erpCoordinatorsApi from "@/features/Settings/ErpCoordinator/api";
 import questionBankApi from "@/features/Academics/QuestionBank/api";
-import local from "@/utils/helpers/local";
+import accessRightsUserTypesApi from "@/features/Settings/AccessRights/UserTypes/api";
+import accessRightsPositionsApi from "@/features/Settings/AccessRights/Positions/api";
+// import accessRightsEmployeeApi from "@/features/Settings/AccessRights/Employees/api";
 import { initialState } from "@/features/LandingPage/slice";
+import local from "@/utils/helpers/local";
 
 import { LOGGED_IN_USER } from "@/utils/constants/appConstants";
 import toolsApi from "@/features/Academics/EvaluationTools/Tools/api";
@@ -79,6 +82,9 @@ const store = configureStore({
       adminApi.middleware,
       documentsApi.middleware,
       erpCoordinatorsApi.middleware,
+      accessRightsUserTypesApi.middleware,
+      accessRightsPositionsApi.middleware,
+      // accessRightsEmployeeApi.middleware,
     ]),
   devTools: true,
 });

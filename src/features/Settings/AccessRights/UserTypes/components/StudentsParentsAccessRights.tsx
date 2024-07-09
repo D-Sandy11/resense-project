@@ -8,6 +8,8 @@ import CustomModal from "@/shared/CustomModal";
 
 import translator from "@/i18n/translator";
 import { useGetUserTypesAccessRightsQuery, useUpdateUserTypesAccessRightsMutation } from "../api";
+import { useLocation } from "react-router-dom";
+import { userTypesList } from "../utils";
 
 const StudentParentsAccessRights: React.FC = () => {
   const [editAccessRightsModal, setEditAccessRightsModal] = useState(false);
@@ -20,12 +22,18 @@ const StudentParentsAccessRights: React.FC = () => {
     toggleEditAccessRightsModal();
   };
 
-  const { data: userTypesAccessRights } = useGetUserTypesAccessRightsQuery();
+  const location = useLocation();
+  const currentPath: string = location.pathname.split("/").pop() || "";
+  console.log("location", location.pathname.split("/").pop());
 
-  useUpdateUserTypesAccessRightsMutation;
+  const { data: userTypesAccessRights } = useGetUserTypesAccessRightsQuery({ userType: currentPath });
+
+  console.log("userTypesAccessRights", userTypesAccessRights);
+
   const userType = "user type";
 
-  const userTypesAccessRights = {};
+  // const
+  // const userTypesAccessRights = {};
   const getAccessRightsData = (data) => {
     console.log("access rights data -------------------", data);
   };
@@ -36,7 +44,7 @@ const StudentParentsAccessRights: React.FC = () => {
     <AntdFlex vertical className="flex-1 ovf-y p-1" gap="small">
       <AntdFlex justify="end">
         <AntdButton onClick={handleEditClick} type="primary">
-          Edit
+          {translator("modal.edit")}
         </AntdButton>
       </AntdFlex>
       {editAccessRightsModal && (
@@ -46,13 +54,13 @@ const StudentParentsAccessRights: React.FC = () => {
           closable={false}
           footer={null}
           width={500}
-          primaryButtonText={translator("modal.edit")}
+          primaryButtonText={translator("modal.update")}
           cancelText={translator("modal.cancelButtonText")}
           handlePrimaryButtonClick={updateAccessRightsClick}
           handleOnCancel={toggleEditAccessRightsModal}
           className="full-screen-modal"
         >
-          <UserTypesAccessRightsModal getAccessRightsData={getAccessRightsData} userType={userType} />
+          <UserTypesAccessRightsModal getAccessRightsData={getAccessRightsData} userType={userTypesList[currentPath]} />
         </CustomModal>
       )}
       {/* show mode */}

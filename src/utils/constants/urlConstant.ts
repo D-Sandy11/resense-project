@@ -118,3 +118,10 @@ export const DIFFICULTY_LEVEL_URL = "difficulty_levels";
 
 // Tools
 export const TOOLS = "tools";
+
+export const ACCESS_RIGHTS_API_ENDPOINTS = {
+  ACCESS_RIGHTS: "access_rights",
+  USER_TYPES: "user_type",
+  POSITIONS: "",
+  EMPLOYEES: "",
+};

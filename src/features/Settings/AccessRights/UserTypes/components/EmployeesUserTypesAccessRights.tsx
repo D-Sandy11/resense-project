@@ -9,6 +9,7 @@ import translator from "@/i18n/translator";
 
 import { themeConfig } from "@/ThemeConfig";
 import { USER_TYPES_EMPLOYEES } from "../constants";
+import { useUpdateUserTypesAccessRightsMutation } from "../api";
 
 const { Text } = AntdTypography;
 
@@ -29,6 +30,8 @@ const EmployeesUserTypesAccessRights: React.FC = () => {
   const [editAccessRightsModal, setEditAccessRightsModal] = useState(false);
   const [userType, setUserType] = useState("");
 
+  const [updateUserTypesAccessRights] = useUpdateUserTypesAccessRightsMutation();
+
   const toggleEditAccessRightsModal = () => {
     setEditAccessRightsModal(!editAccessRightsModal);
   };
@@ -44,11 +47,22 @@ const EmployeesUserTypesAccessRights: React.FC = () => {
     console.log("access rights data -------------------", data);
   };
 
-  const updateAccessRightsClick = () => {};
+  const updateAccessRightsClick = () => {
+    // const updateData: {
+    //   id: ,
+    //   accessRightsData: ,
+    // }
+
+    // const response = updateUserTypesAccessRights();
+
+    // if (response?.data?.success) {
+
+    // }
+  };
 
   return (
     <>
-      <AntdFlex>Non - Academic Departments</AntdFlex>
+      <AntdFlex>{translator("accessRights.userTypes.nonAcademicDept")}</AntdFlex>
       <AntdRow>
         <AntdCol span={4}>
           <AntdButton
@@ -94,7 +108,7 @@ const EmployeesUserTypesAccessRights: React.FC = () => {
         </AntdCol>
       </AntdRow>
 
-      <AntdFlex>Academic Departments</AntdFlex>
+      <AntdFlex>{translator("accessRights.userTypes.academicDept")}</AntdFlex>
       <AntdRow gutter={6}>
         {/* gutter for border */}
         {/* span for AntdCol width */}
@@ -165,7 +179,7 @@ const EmployeesUserTypesAccessRights: React.FC = () => {
           closable={false}
           footer={null}
           width={500}
-          primaryButtonText={translator("modal.edit")}
+          primaryButtonText={translator("modal.update")}
           cancelText={translator("modal.cancelButtonText")}
           handlePrimaryButtonClick={updateAccessRightsClick}
           handleOnCancel={toggleEditAccessRightsModal}

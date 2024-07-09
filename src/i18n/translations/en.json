@@ -659,6 +659,7 @@
     "setAywisePlacement": "Set Terms AY-wise",
     "editAywisePlacement": "Edit Terms AY-wise",
     "viewAywisePlacement": "View Terms AY-wise",
+    "update": "Update",
     "buttons": {
       "add": "Add",
       "edit": "Update",
@@ -1299,7 +1300,7 @@
       "students": "Students",
       "parents": "Parents",
       "employees": "Employees",
-      "nonAcademicDept": "Non Academic Deptartments",
+      "nonAcademicDept": "Non - Academic Deptartments",
       "academicDept": "Academic Deptartments",
       "office": "Office",
       "library": "Library",
