@@ -200,7 +200,7 @@ const PositionsComponent: React.FC = () => {
           handlePrimaryButtonClick={handleFormSubmit}
           handleOnCancel={handleOnCancel}
           isPrimaryButtonDisabled={false}
-          className="rs-org-modal rs-org-modal-md"
+          className="full-screen-modal"
         >
           <PositionsModal getAccessRightsData={getAccessRightsData} />
         </CustomModal>

@@ -70,11 +70,13 @@ const Select: React.FC<SelectProps> = (props) => {
   const { className, ...restProps } = props;
   return <AntdSelect className={`rs-org-select ${className}`} {...restProps} />;
 };
-const Checkbox: React.FC<CheckboxProps> = (props) => <AntdCheckbox {...props} />;
 const DatePicker: React.FC<DatePickerProps> = (props) => {
   const { className, ...restProps } = props;
   return <AntdDatePicker className={`rs-org-date-picker ${className}`} {...restProps} />;
 };
+// const Select: React.FC<SelectProps> = (props) => <AntdSelect {...props} />;
+const Checkbox: React.FC<CheckboxProps> = (props) => <AntdCheckbox className="rs-org-checkbox" {...props} />;
+// const DatePicker: React.FC<DatePickerProps> = (props) => <AntdDatePicker {...props} />;
 // const Button: React.FC<ButtonProps> = (props) => <AntdButton {...props} />;
 const Image: React.FC<ImageProps> = (props) => <AntdImage {...props} />;
 const Flex: React.FC<FlexProps> = (props) => <AntdFlex {...props} />;

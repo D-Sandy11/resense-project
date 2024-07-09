@@ -1323,7 +1323,8 @@
       "position": "Position",
       "positionType": "Position Type",
       "instituteLevel": "Institute-level",
-      "deptLevel": "Department-level"
+      "deptLevel": "Department-level",
+      "positionName": "Position Name"
     },
     "employees": {
       "employees": "Employees",

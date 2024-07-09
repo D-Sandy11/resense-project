@@ -544,3 +544,24 @@
     text-decoration: underline;
   }
 }
+
+//Ant Checkbox
+.rs-org-checkbox {
+  .ant-checkbox {
+    &.ant-checkbox-checked {
+      .ant-checkbox-inner {
+        border-radius: 0.125rem;
+
+        &::after {
+          background: url('../images/check.svg') no-repeat;
+          background-size: cover;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          width: 0.75rem;
+          height: 0.5rem;
+          border: none;
+        }
+      }
+    }
+  }
+}
