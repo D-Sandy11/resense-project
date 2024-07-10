@@ -266,7 +266,12 @@
       "facultyRequired": "Faculty of Study is required",
       "subFacultyRequired": "Sub Faculty of Study is required",
       "commencementYearRequired": "Commencement Year is required",
-      "eduUnitRequired": "Education Unit is required"
+      "eduUnitRequired": "Education Unit is required",
+      "educationUnit": "Education Unit",
+      "action": "Action",
+      "activeDepartments": "Active Departments",
+      "closedDepartments": "Closed Departments",
+      "create": "Create"
     },
     "educationalUnit": {
       "title": "Educational Units",

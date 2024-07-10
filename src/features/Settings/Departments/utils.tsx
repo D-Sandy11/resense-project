@@ -4,48 +4,49 @@ import { AntdTag } from "@/core/AntdWrappers";
 
 import ActionPopoverContainer from "@/features/Settings/Departments/containers/ActionPopoverContainer";
 
-import { IDepartment } from "@/features/Settings/Departments/department";
+import { IDepartment, IDropdownDataResponse, IEduLevel, IFaculty } from "@/features/Settings/Departments/department";
 import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
 
-import { EDIT, DELETE, CLOSE_PROGRAM, ACADEMIC, CLOSED_PROGRAM } from "@/features/Settings/constants";
+import { EDIT, DELETE, CLOSE_PROGRAM, ACADEMIC, CLOSED_DEPARMENTS } from "@/features/Settings/constants";
 
 import translator from "@/i18n/translator";
+import { departmentCodeRegex } from "@/utils/constants/validateConstant";
 
 export const departmentColumns = () => [
   {
-    title: "Department Name",
+    title: translator("settings.departments.departmentName"),
     dataIndex: ["attributes", "name"],
     key: "departmentName",
   },
   {
-    title: "Department Code",
+    title: translator("settings.departments.departmentCode"),
     dataIndex: ["attributes", "code"],
     key: "departmentCode",
   },
   {
-    title: "Education Level",
+    title: translator("settings.departments.eduLevel"),
     dataIndex: ["attributes", "edu_levels"],
     key: "eduLevel",
     render: (item: string[]) => item.map((item: string, index: number) => <AntdTag key={index}>{item}</AntdTag>),
   },
   {
-    title: "Faculty of Study",
+    title: translator("settings.departments.facultyOfStudy"),
     dataIndex: ["attributes", "faculty_of_study"],
     key: "facultyOfStudy",
   },
   {
-    title: "Sub faculty of Study",
+    title: translator("settings.departments.subFacultyOfStudy"),
     dataIndex: ["attributes", "subfaculty_of_study"],
     key: "facultyOfStudy",
     render: (item: string[]) => item.map((item: string, index: number) => <AntdTag key={index}>{item}</AntdTag>),
   },
   {
-    title: "Commencement Year",
+    title: translator("settings.departments.commencementYear"),
     dataIndex: ["attributes", "commencement_year"],
     key: "commencementYear",
   },
   {
-    title: "Action",
+    title: translator("settings.departments.action"),
     key: "action",
     render: (item: IDepartment) => <ActionPopoverContainer item={item} />,
   },
@@ -53,22 +54,22 @@ export const departmentColumns = () => [
 
 export const nonAcaDepartmentColumns = () => [
   {
-    title: "Department Name",
+    title: translator("settings.departments.departmentName"),
     dataIndex: ["attributes", "name"],
     key: "departmentName",
   },
   {
-    title: "Department Code",
+    title: translator("settings.departments.departmentCode"),
     dataIndex: ["attributes", "code"],
     key: "departmentCode",
   },
   {
-    title: "Education Unit",
+    title: translator("settings.departments.educationUnit"),
     dataIndex: ["attributes", "edu_unit_name"],
     key: "eduLevel",
   },
   {
-    title: "Action",
+    title: translator("settings.departments.action"),
     key: "action",
     render: (item: IDepartment) => <ActionPopoverContainer item={item} />,
   },
@@ -83,6 +84,7 @@ export const createAcademicInitialValues = {
   commencementYear: "",
   eduUnit: "",
 };
+
 export const createNonAcademicInitialValues = {
   departmentName: "",
   departmentCode: "",
@@ -93,7 +95,7 @@ export const createAcademicValidationSchema = Yup.object().shape({
   departmentName: Yup.string().required("settings.departments.departmentRequired"),
   departmentCode: Yup.string()
     .required("settings.departments.departmentCodeRequired")
-    .matches(/^[a-zA-Z0-9]{4}$/, "settings.departments.departmentCodeCharacter"),
+    .matches(departmentCodeRegex, "settings.departments.departmentCodeCharacter"),
   eduLevel: Yup.string().required("settings.departments.eduLevelRequired"),
   facultyOfStudy: Yup.string().required("settings.departments.facultyRequired"),
   subFacultyOfStudy: Yup.array().test(
@@ -113,7 +115,7 @@ export const createNonAcademicValidationSchema = Yup.object().shape({
   departmentName: Yup.string().required("settings.departments.departmentRequired"),
   departmentCode: Yup.string()
     .required("settings.departments.departmentCodeRequired")
-    .matches(/^[a-zA-Z0-9]{4}$/, "settings.departments.departmentCodeCharacter"),
+    .matches(departmentCodeRegex, "settings.departments.departmentCodeCharacter"),
   eduUnit: Yup.string().required("settings.departments.eduUnitRequired"),
 });
 
@@ -140,7 +142,7 @@ export const handleActionList = (
   departmentStatus: string,
 ) => {
   if (has_program == false && has_employee == false) {
-    if (type == ACADEMIC && departmentStatus !== CLOSED_PROGRAM) {
+    if (type == ACADEMIC && departmentStatus !== CLOSED_DEPARMENTS) {
       return setActionList(filterActionList(programActionList, [EDIT, DELETE, CLOSE_PROGRAM]));
     } else {
       return setActionList(filterActionList(programActionList, [EDIT, DELETE]));
@@ -168,3 +170,21 @@ export const programActionList: Array<IAction> = [
     modalTitle: translator("settings.departments.closePromgram"),
   },
 ];
+
+export const mapEduLevels = (dropdownData: IDropdownDataResponse): Array<{ value: string; label: string }> => {
+  return (
+    dropdownData?.data?.edu_level?.map((level: IEduLevel) => ({
+      value: level.value,
+      label: level.label,
+    })) || []
+  );
+};
+
+export const mapFaculty = (dropdownData: IDropdownDataResponse): Array<{ value: string; label: string }> => {
+  return (
+    dropdownData?.data?.faculty?.map((level: IFaculty) => ({
+      value: level.value,
+      label: level.label,
+    })) || []
+  );
+};

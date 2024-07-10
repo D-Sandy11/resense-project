@@ -10,6 +10,7 @@ import {
   ICreateNewDepartmentRequest,
   IDropdownDataResponse,
   IFetchDepartmentsResponce,
+  ISubFacultyListRequest,
   ISubFacultyListResponse,
   IUpdateDepartmentRequest,
 } from "@/features/Settings/Departments/department";
@@ -85,7 +86,8 @@ const departmentsApi = createApi({
       },
       invalidatesTags: ["departmentList"],
     }),
-    fetchSubFacultyList: builder.query<ISubFacultyListResponse, object>({
+
+    fetchSubFacultyList: builder.query<ISubFacultyListResponse, ISubFacultyListRequest>({
       query: (data) => ({
         url: SYSTEM_CONSTANTS,
         method: GET,

@@ -15,8 +15,10 @@ import {
   createAcademicInitialValues,
   createNonAcademicValidationSchema,
   createNonAcademicInitialValues,
+  mapEduLevels,
+  mapFaculty,
 } from "@/features/Settings/Departments/utils";
-import { ACADEMIC } from "@/features/Settings/constants";
+import { ACADEMIC, ACTIVE, CLOSED_DEPARMENTS } from "@/features/Settings/constants";
 
 import { ICreateDepartmentValues, IDepartment, IEduLevel, IFaculty } from "@/features/Settings/Departments/department";
 
@@ -67,6 +69,7 @@ const Departments: React.FC = () => {
   };
 
   // This use-effect is for Creating array for three Tables
+  // Here also we have changes key for dropdown and added labels also.
   useEffect(() => {
     if (isDepartmentDataSucess) {
       const closedAcademicDepartments: IDepartment[] = [];
@@ -93,9 +96,9 @@ const Departments: React.FC = () => {
         const { type, status } = department.attributes;
 
         if (type === ACADEMIC) {
-          if (status === "closed") {
+          if (status === CLOSED_DEPARMENTS) {
             closedAcademicDepartments.push(department);
-          } else if (status === "active") {
+          } else if (status === ACTIVE) {
             activeAcademicDepartments.push(department);
           }
         } else {
@@ -110,19 +113,8 @@ const Departments: React.FC = () => {
 
   useEffect(() => {
     if (isDropdownDataSucess) {
-      const eduLevels =
-        dropdownData?.data?.edu_level?.map((level: IEduLevel) => ({
-          value: level.value,
-          label: level.label,
-        })) || [];
-      seteduLevelData(eduLevels);
-
-      const facultyData =
-        dropdownData?.data?.faculty?.map((level: IFaculty) => ({
-          value: level.value,
-          label: level.label,
-        })) || [];
-      setFacultyData(facultyData);
+      seteduLevelData(mapEduLevels(dropdownData));
+      setFacultyData(mapFaculty(dropdownData));
 
       setEducationalUnitData(dropdownData?.data?.educational_unit_list);
     }
@@ -173,7 +165,7 @@ const Departments: React.FC = () => {
         edu_levels: [values.eduLevel ?? ""],
         commencement_year: values.commencementYear,
         type: activeView,
-        status: "active",
+        status: ACTIVE,
       },
     });
 

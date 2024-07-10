@@ -64,7 +64,7 @@ const DepartmentsComponent: React.FC<IDepartmentComponent> = ({
           <AntdFlex vertical gap="large" className="p-0.75">
             <CustomTabs
               items={items}
-              primaryButtonText={"Create Academic Departments"}
+              primaryButtonText={translator("settings.departments.createDepartment")}
               handlePrimaryButtonClick={toggleCreateAcademicDept}
             />
           </AntdFlex>
@@ -93,12 +93,12 @@ const DepartmentsComponent: React.FC<IDepartmentComponent> = ({
   const items = [
     {
       key: ACTIVE_DEPARTMENTS,
-      label: "Active Departments",
+      label: translator("settings.departments.activeDepartments"),
       children: <ActiveDepartments />,
     },
     {
       key: CLOSED_DEPARTMENTS,
-      label: "Closed Departments",
+      label: translator("settings.departments.closedDepartments"),
       children: <ClosedDepartments />,
     },
   ];
@@ -134,7 +134,7 @@ const DepartmentsComponent: React.FC<IDepartmentComponent> = ({
           closable={false}
           footer={null}
           width={1000}
-          primaryButtonText="Create"
+          primaryButtonText={translator("settings.departments.create")}
           cancelText="Cancel"
           handlePrimaryButtonClick={formik.handleSubmit}
           handleOnCancel={toggleCreateAcademicDept}

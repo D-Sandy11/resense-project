@@ -6,6 +6,7 @@ import EditAcademicDeptModal from "@/features/Settings/Departments/components/Ed
 import CustomConfirmDeleteModal from "@/shared/CustomConfirmDeleteModal";
 
 import { CLOSE_PROGRAM, DELETE, EDIT } from "@/features/Settings/constants";
+
 import { IDepartmentBodyProps } from "../department";
 
 const DepartmentModalBody: React.FC<IDepartmentBodyProps> = ({

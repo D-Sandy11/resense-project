@@ -11,12 +11,12 @@ import {
   AntdRow,
 } from "@/core/AntdWrappers";
 
-import { ACADEMIC, CLOSE_PROGRAM } from "@/features/Settings/constants";
-
-import { IEditAcademicModal } from "@/features/Settings/Departments/department";
+import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 
 import translator from "@/i18n/translator";
-import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
+
+import { ACADEMIC, CLOSE_PROGRAM } from "@/features/Settings/constants";
+import { IEditAcademicModal } from "@/features/Settings/Departments/department";
 
 const { Title, Text } = Typography;
 
@@ -159,7 +159,7 @@ const EditAcademicDeptModal: React.FC<IEditAcademicModal> = ({
               >
                 <Select
                   mode="multiple"
-                  placeholder="Select here"
+                  placeholder={translator("settings.selectHere")}
                   value={values.subfaculty_of_study}
                   onChange={(value) => setFieldValue("subfaculty_of_study", value)}
                   options={subFacultyData}

@@ -3,11 +3,10 @@ import React from "react";
 import { AntdFlex, Typography, AntdDivider, AntdForm, AntdInput, Select, AntdCol, AntdRow } from "@/core/AntdWrappers";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 
-import { ICreateAcademicModal } from "@/features/Settings/Departments/department";
-
-import { ACADEMIC } from "@/features/Settings/constants";
-
 import translator from "@/i18n/translator";
+
+import { ICreateAcademicModal } from "@/features/Settings/Departments/department";
+import { ACADEMIC } from "@/features/Settings/constants";
 
 const { Text } = Typography;
 
@@ -98,7 +97,6 @@ const CreateAcademicDeptModal: React.FC<ICreateAcademicModal> = ({
                 help={touched.eduLevel && errors.eduLevel ? translator(errors.eduLevel) : ""}
               >
                 <Select
-                  //mode="multiple"
                   placeholder={translator("settings.selectHere")}
                   onChange={(value) => {
                     setFieldValue("eduLevel", value);
@@ -146,7 +144,7 @@ const CreateAcademicDeptModal: React.FC<ICreateAcademicModal> = ({
                 >
                   <Select
                     mode="multiple"
-                    placeholder="Select here"
+                    placeholder={translator("settings.selectHere")}
                     value={values.subFacultyOfStudy}
                     onChange={(value) => setFieldValue("subFacultyOfStudy", value)}
                     options={subFacultyData}

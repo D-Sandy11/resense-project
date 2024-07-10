@@ -13,8 +13,13 @@ import {
   useUpdateDepartmentMutation,
 } from "@/features/Settings/Departments/api";
 
-import { CLOSE_PROGRAM, DELETE, EDIT } from "@/features/Settings/constants";
-import { editValidationSchema, handleActionList } from "@/features/Settings/Departments/utils";
+import { CLOSE_PROGRAM, CLOSED_DEPARMENTS, DELETE, EDIT } from "@/features/Settings/constants";
+import {
+  editValidationSchema,
+  handleActionList,
+  mapEduLevels,
+  mapFaculty,
+} from "@/features/Settings/Departments/utils";
 
 import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
 import {
@@ -87,19 +92,8 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
   // this use effect we are using for loading dropdown data.
   useEffect(() => {
     if (isDropdownDataSucess) {
-      const eduLevels =
-        dropdownData?.data?.edu_level?.map((level: IEduLevel) => ({
-          value: level.value,
-          label: level.label,
-        })) || [];
-      seteduLevelData(eduLevels);
-
-      const facultyData =
-        dropdownData?.data?.faculty?.map((level: IFaculty) => ({
-          value: level.value,
-          label: level.label,
-        })) || [];
-      setFacultyData(facultyData);
+      seteduLevelData(mapEduLevels(dropdownData));
+      setFacultyData(mapFaculty(dropdownData));
 
       setEducationalUnitData(dropdownData?.data?.educational_unit_list);
     }
@@ -161,7 +155,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
     const payload = {
       department: {
         closure_year: values.closureYear,
-        status: "closed",
+        status: CLOSED_DEPARMENTS,
       },
     };
 
@@ -202,12 +196,6 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
     validationSchema: editValidationSchema(selectedAction, item?.attributes?.type),
     onSubmit: (values) => handleOnSubmit(values),
   });
-
-  // ToDO : Handle on cancel of modal
-  // const handleOnCancel = () => {
-  //   toggleModal();
-  //   formik.resetForm();
-  // };
 
   return (
     <CustomActionPopoverComponent

@@ -144,13 +144,13 @@ export interface IOption {
   label: string;
 }
 
-interface EducationLevel {
+interface IEducationLevel {
   value: string;
   label: string;
   commencement_years: IOption[];
 }
 
-interface Faculty {
+interface IFaculty {
   value: string;
   label: string;
   sub_faculty: IOption[];
@@ -159,8 +159,8 @@ interface Faculty {
 // Main response data type
 export interface IDropdownData {
   educational_unit_list: IOption[];
-  edu_level: EducationLevel[];
-  faculty: Faculty[];
+  edu_level: IEducationLevel[];
+  faculty: IFaculty[];
 }
 
 // Complete response type
@@ -355,4 +355,8 @@ interface ICreateDepartmentResponce {
     };
   };
   message: string;
+}
+
+export interface ISubFacultyListRequest {
+  value: string[];
 }

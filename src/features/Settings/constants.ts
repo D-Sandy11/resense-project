@@ -29,4 +29,4 @@ export const SELECT = "select";
 //Departmesnts constants
 export const ACADEMIC = "academic";
 export const NONACADEMIC = "non-academic";
-export const CLOSED_PROGRAM = "closed";
+export const CLOSED_DEPARMENTS = "closed";
