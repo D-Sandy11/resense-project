@@ -250,7 +250,7 @@ interface IFetchAcademicYearResponse {
 //update program structure
 
 interface IUpdateProgramStructureRequest {
-  uid: string;
+  uid: string | undefined;
   params: {
     program_structure: IProgramStructure;
     academic_exam_pattern: IClassDetailData[];
@@ -280,4 +280,21 @@ interface IValidateProgramNameResponse {
   success: boolean;
   data: string;
   message: string;
+}
+
+//Fetch program structure
+interface IFetchProgramStructurRequest {
+  uid: string | undefined;
+}
+
+interface IFetchProgramStructurResponse {
+  success: boolean;
+  data: { attributes: IProgramStructure };
+  message: string;
+}
+
+//fetch program structure constant
+
+interface IFetchProgramStructurConstantRequest {
+  value: string[];
 }
