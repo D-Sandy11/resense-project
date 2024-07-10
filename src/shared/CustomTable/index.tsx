@@ -10,7 +10,11 @@ import { IBankAccount } from "@/features/Settings/BankAccounts/AddBankAccount";
 import { IFacultyData } from "@/features/Settings/AcademicMasters/FacultyOfStudy/faculty";
 import { IProgramRequirement } from "@/features/Settings/AcademicMasters/ProgramAdditionalRequirement/requirement";
 import { IEducationalUnitResponse } from "@/features/Settings/EducationalUnit/educational";
-import { IProgramStructureItem } from "@/features/Settings/AcademicMasters/ProgramStructures/programStructure";
+import {
+  IClassDetailData,
+  IComponents,
+  IProgramStructureItem,
+} from "@/features/Settings/AcademicMasters/ProgramStructures/programStructure";
 import {
   IAppointmentData,
   IDesignationData,
@@ -36,10 +40,13 @@ type ICommonType =
   | IGenderData
   | IDesignationData
   | IAppointmentData
-  | ITableData;
+  | ITableData
+  | IClassDetailData;
 
 interface ISortTableProps<T extends ICommonType> {
   isLoading?: boolean;
+  components?: IComponents | ICustomTableComponents;
+  rowClassName?: () => string;
   dataSource: T[];
   columns: ColumnsType<T>;
   scroll?: { y: number | string };
@@ -47,11 +54,12 @@ interface ISortTableProps<T extends ICommonType> {
   className?: string;
   isPagination?: false | TablePaginationConfig | undefined;
   tableTitle?: string;
-  components?: ICustomTableComponents;
 }
 
 export const CustomTable = <T extends ICommonType>({
   isLoading = false,
+  components,
+  rowClassName,
   className,
   dataSource,
   columns,
@@ -59,7 +67,6 @@ export const CustomTable = <T extends ICommonType>({
   onRow,
   isPagination,
   tableTitle,
-  components,
   ...otherProps
 }: ISortTableProps<T>) => {
   return (
@@ -67,12 +74,13 @@ export const CustomTable = <T extends ICommonType>({
       loading={{ indicator: <CustomSpinner />, spinning: isLoading }}
       className={`rs-org-table wp100 ${className}`}
       scroll={scroll}
+      components={components}
+      rowClassName={rowClassName}
       pagination={isPagination}
       title={tableTitle ? () => <>{tableTitle}</> : undefined}
       dataSource={dataSource}
       columns={columns}
       onRow={onRow}
-      components={components}
       {...otherProps}
     />
   );

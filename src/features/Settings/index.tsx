@@ -8,7 +8,7 @@ import Admins from "@/features/Settings/Admins/containers";
 import AcademicYear from "@/features/Settings/AcademicYear/containers";
 import TermDuration from "@/features/Settings/TermDuration/containers";
 import BankAccounts from "./BankAccounts/containers";
-import AcademicMasters from "./AcademicMasters";
+import AcademicMasters from "@/features/Settings/AcademicMasters";
 import EducationalUnit from "@/features/Settings/EducationalUnit/containers";
 
 import { settingsMenuOptions } from "@/features/Settings/utils";

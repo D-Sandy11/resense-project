@@ -16,7 +16,7 @@
     "welcomeSubtext": "This page is currently being developed. Thank you for your patience."
   },
   "dashboard": {
-    "welcomeText": "Welcome to the organisation dashboard",
+    "welcomeText": "Welcome to",
     "welcomeSubtext": "This page is currently being developed. Thank you for your patience."
   },
   "error": {
@@ -176,7 +176,23 @@
           "promotionalAlgorithmn": "Promotional Algorithm",
           "termTypes": "Term Type(s)",
           "action": "Action"
-        }
+        },
+        "primaryInformation": "Primary information",
+        "programStructureName": "Program Structure Name",
+        "programDuration": "Program Duration(Years)",
+        "noOfClasses": "No. of Classes",
+        "academicPattern": "Academic Pattern",
+        "academicAndExamPattern": "Academic & Exam Pattern",
+        "classDetails": "Class Details",
+        "internshipDetails": "Internship Details",
+        "additionalMandatoryInternship": "Additional Mandatory Internship (apart from regular curriculum)",
+        "internshipDuration": "Internship Duration (Years)",
+        "noOfCredits": "No. of Credits(if any)",
+        "noOfCreditsPlaceholder": "Enter Number of Credits",
+        "promotionAlgorithmAndTermTypes": "Promotion Algorithm and Term Type(s)",
+        "promotionAlgorithmn": "Promotion Algorithmn",
+        "termType": "Term Type(s)",
+        "termTypeSingle": "Term Type"
       }
     },
     "termDuration": {
