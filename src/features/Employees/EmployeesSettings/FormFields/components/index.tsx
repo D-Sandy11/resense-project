@@ -26,7 +26,7 @@ const FormFieldComponent: React.FC<IFormFieldProps> = ({
         <AntdTypography.Title level={4}>{translator("employeeFormFields.title")}</AntdTypography.Title>
       </AntdCol>
       <AntdCol span={24}>
-        {translator("employeeFormFields.noOfForms")}:{count}
+        {translator("employeeFormFields.noOfForms")}:{searchText ? filteredData.length : count}
       </AntdCol>
       <AntdCol span={6}>
         <Search placeholder={translator("employeeFormFields.searchInput")} onChange={(e) => onSearch(e.target.value)} />

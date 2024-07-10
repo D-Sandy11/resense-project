@@ -1,4 +1,9 @@
 interface ITableData {
+  can_edit_label: boolean;
+  can_edit_filterable: boolean;
+  can_edit_sortable: boolean;
+  can_edit_required: boolean;
+  can_edit_included_in_create_emp_form: boolean;
   uid: string;
   key: string;
   label: string;

@@ -89,6 +89,10 @@ const FormFields: React.FC = () => {
   const handleSave = async (key: React.Key) => {
     const row = (await form.validateFields()) as IEmployeeFormFieldAttributes;
 
+    if (row.required === YES) {
+      row.included_in_create_emp_form = YES;
+    }
+
     const newData = [...data];
     const index = newData.findIndex((item) => key === item.key);
     if (index > -1) {
@@ -97,10 +101,6 @@ const FormFields: React.FC = () => {
         ...item,
         ...row,
       });
-
-      if (row.required === YES) {
-        row.included_in_create_emp_form = YES;
-      }
 
       setData(newData);
       setEditingKey("");
