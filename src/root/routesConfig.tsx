@@ -97,7 +97,7 @@ const routesConfig: Array<IRoutesConfig> = [
     key: "settings",
     path: SETTINGS + "/*",
     element: <Settings />,
-    isProtected: true,
+    isProtected: false,
     isClient: true,
     isHeader: true,
     isSidebar: false,
