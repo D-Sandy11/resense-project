@@ -1,5 +1,5 @@
 import { useState } from "react";
-import ProgramOnboard from "@/features/Settings/Programs/components/OnboardProgram/index";
+import ProgramOnboard from "@/features/Settings/Programs/DepartmentLevel/components/OnboardProgram/index";
 import { Form, RadioChangeEvent } from "antd";
 import { cbcElectiveSystem } from "@/features/Settings/Programs/utils";
 import { alphaNumeric } from "@/utils/constants/validateConstant";

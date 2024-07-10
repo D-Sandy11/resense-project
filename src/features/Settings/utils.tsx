@@ -19,7 +19,7 @@ const {
   ERP_COORDINATOR,
   BOARD_OF_STUDIES,
   APPROVAL_BASED_MODULE,
-  PROGRAM_LIST,
+  PROGRAMS,
 } = SETTINGS_ROUTES;
 
 export const settingsMenuOptions = (orgType?: string) => [
@@ -52,7 +52,7 @@ export const settingsMenuOptions = (orgType?: string) => [
   },
   {
     title: translator("settings.menuOptions.programs"),
-    path: PROGRAM_LIST,
+    path: PROGRAMS,
   },
   {
     title: translator("settings.menuOptions.accessRightsUserType"),
