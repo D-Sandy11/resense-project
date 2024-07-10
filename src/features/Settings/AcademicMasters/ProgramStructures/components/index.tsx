@@ -67,7 +67,6 @@ const ProgramStructuresComponent: React.FC<IProgramStructuresComponent> = ({
   isPromotionAlgoDisabled,
 }) => {
   const formName = "programStructures";
-
   return (
     <AntdFlex vertical className="flex-1 ovf-y p-1" gap="middle">
       <AntdFlex justify="space-between" align="center">
