@@ -246,3 +246,38 @@ interface IFetchAcademicYearResponse {
   data: { attributes: IAcademicAttrivutes };
   message: string;
 }
+
+//update program structure
+
+interface IUpdateProgramStructureRequest {
+  uid: string;
+  params: {
+    program_structure: IProgramStructure;
+    academic_exam_pattern: IClassDetailData[];
+  };
+}
+interface IUpdatesProgramStructureResponse {
+  success: boolean;
+  data: IProgramStructure;
+  message: string;
+}
+
+//delete program structure
+interface IDeleteProgramStructureResponse {
+  success: boolean;
+  data: IProgramStructure;
+  message: string;
+}
+
+//validate program name
+
+interface IValidateProgramNameRequest {
+  program_structure: {
+    name: string;
+  };
+}
+interface IValidateProgramNameResponse {
+  success: boolean;
+  data: string;
+  message: string;
+}
