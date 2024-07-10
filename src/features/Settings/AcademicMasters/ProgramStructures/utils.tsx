@@ -41,7 +41,7 @@ export const initialValues: IProgramStructure = {
   academic_exam_pattern: "",
   additional_internship_required: "",
   additional_internship_duration: "",
-  apply_promotion_algo: false,
+  apply_promotion_algo: "",
   internship_no_of_credits: "",
   class_details: [],
 };
