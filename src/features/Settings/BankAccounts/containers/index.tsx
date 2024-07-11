@@ -40,7 +40,7 @@ const BankAccounts: React.FC = () => {
 
   const formik = useFormik({
     initialValues: initialValues,
-    validationSchema: validationSchema,
+    validationSchema: validationSchema(bankNameInput),
     onSubmit: (values) => handleOnSubmit(values),
   });
 

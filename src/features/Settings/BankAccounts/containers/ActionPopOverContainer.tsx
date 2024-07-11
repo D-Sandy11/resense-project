@@ -9,6 +9,7 @@ import CustomActionPopoverComponent from "@/shared/CustomActionPopover";
 import {
   useDeleteBankAccountMutation,
   useEditBankAccountMutation,
+  useFetchBankAccountDetailsQuery,
   useSelectEducationaUnitListQuery,
   useSelectListQuery,
   useShowBankAccountDetailsQuery,
@@ -58,6 +59,8 @@ const ActionPopOverContainer: React.FC<IActionPopOverContainerprops> = ({ item }
       : skipToken,
   );
 
+  const { refetch: refetchBankAccountDetails } = useFetchBankAccountDetailsQuery();
+
   const handleOnUpdate = async (values: IUpdateBankAccount) => {
     const bankData: IUpdateBankAccount = {
       name: values.name,
@@ -83,6 +86,7 @@ const ActionPopOverContainer: React.FC<IActionPopOverContainerprops> = ({ item }
     if (data?.success) {
       toggleAddAccount();
       formik.resetForm();
+      refetchBankAccountDetails();
     }
   };
 
@@ -107,7 +111,7 @@ const ActionPopOverContainer: React.FC<IActionPopOverContainerprops> = ({ item }
 
   const formik = useFormik({
     initialValues: isDeleteAction ? deleteIntialValues : bankAccountValues,
-    validationSchema: isDeleteAction ? deleteValidationSchema : validationSchema,
+    validationSchema: isDeleteAction ? deleteValidationSchema : validationSchema(bankNameInput),
     onSubmit: (values) => {
       handleOnSubmit(values as IUpdateBankAccount);
     },

@@ -10,8 +10,7 @@ import Dashboard from "@/features/Dashboard";
 import { ROUTES } from "@/utils/constants/routeConstants";
 
 import Settings from "@/features/Settings";
-import EmployeeTabsContainer from "@/features/EmployeesSettings/Masters/EmployeeTabsContainer";
-
+import Employees from "@/features/Employees";
 const { NOT_FOUND, LANDING_PAGE, ACCESS_LIST, INVALID_INVITATION, DASHBOARD, SETTINGS, EMPLOYEES } = ROUTES;
 
 export interface IRoutesConfig {
@@ -82,7 +81,7 @@ const routesConfig: Array<IRoutesConfig> = [
   {
     key: "employees",
     path: EMPLOYEES + "/*",
-    element: <EmployeeTabsContainer />,
+    element: <Employees />,
     isProtected: true,
     isClient: true,
     isHeader: true,

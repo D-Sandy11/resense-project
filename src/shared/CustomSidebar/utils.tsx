@@ -43,18 +43,16 @@ export const dashboardMenu: MenuItem[] = [
 
 export const employeeMenu = (): MenuItem[] => [
   {
-    key: "sub1",
+    key: "employeeSettings",
     label: translator("employeeMenu.employeeSettings"),
-    icon: <MailOutlined />,
     children: [
-      { key: "formfields", label: translator("employeeMenu.formFields") },
+      { key: "formFields", label: translator("employeeMenu.formFields") },
       { key: "masters", label: translator("employeeMenu.masters") },
     ],
   },
   {
-    key: "sub2",
-    label: "Employee 2",
-    icon: <AppstoreOutlined />,
+    key: "employee-record",
+    label: "Employee Record",
   },
 ];
 

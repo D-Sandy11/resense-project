@@ -39,8 +39,14 @@ export const SETTINGS_ROUTES = {
   EDUCATIONAL_UNIT: "educational-units",
 };
 
-export const EMPLOYEE_ROUTES = {
-  GENDER: "employee-settings-masters-gender",
-  DESIGNATION: "employee-settings-masters-designation",
-  APPOINTMENT_TYPE: "employee-settings-masters-appointment",
+export const EMPLOYEES_ROUTES = {
+  //employee record
+  EMPLOYEE_RECORDS: "employee-records",
+  //employee settings
+  EMPLOYEE_SETTINGS: "employee-settings" + "/*",
+  FORM_FIELDS: "form-fields",
+  MASTER: "master" + "/*",
+  GENDER: "gender",
+  APPOINTMENT_TYPE: "appointment-type",
+  DESIGNATION: "designation",
 };

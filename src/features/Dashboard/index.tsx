@@ -15,7 +15,7 @@ const Dashboard: React.FC = () => {
   return (
     <AntdResult
       status="success"
-      title={translator("dashboard.welcomeText") + " " + humanizeText(attributes?.name || "")}
+      title={translator("dashboard.welcomeText") + " " + humanizeText(attributes?.organisation_name) || ""}
       subTitle={translator("dashboard.welcomeSubtext")}
     />
   );
