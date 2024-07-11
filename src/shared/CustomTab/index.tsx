@@ -51,7 +51,7 @@ const Tabs: React.FC<TabsComponentProps> = ({ items, primaryButtonText, handlePr
           {items.map((item) => (
             <AntdTabs.TabPane
               tab={
-                <Link style={{ padding: 20 }} to={item.key}>
+                <Link className="fs-3" to={item.key}>
                   {item.label}
                 </Link>
               }
