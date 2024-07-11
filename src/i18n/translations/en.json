@@ -412,7 +412,7 @@
   "employeeFormFields": {
     "title": "New Employee Form fields",
     "noOfForms": "No of Form Fields",
-    "searchInput": "Input Search Text",
+    "searchInput": "Search by Label",
     "notEditable": "Not Editable",
     "showOutOf": "Showing 10 of",
     "label": "Label",
