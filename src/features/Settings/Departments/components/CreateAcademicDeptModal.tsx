@@ -43,7 +43,6 @@ const CreateAcademicDeptModal: React.FC<ICreateAcademicModal> = ({
                 placeholder={translator("settings.selectHere")}
                 onChange={(value) => setFieldValue("eduUnit", value)}
                 value={values.eduUnit}
-                style={{ width: "100%" }}
                 options={educationalUnitData}
               />
             </AntdForm.Item>
@@ -103,7 +102,6 @@ const CreateAcademicDeptModal: React.FC<ICreateAcademicModal> = ({
                     handleEduLevelChange(value);
                   }}
                   value={values.eduLevel}
-                  style={{ width: "100%" }}
                   options={eduLevelData}
                 />
               </AntdForm.Item>
@@ -129,7 +127,6 @@ const CreateAcademicDeptModal: React.FC<ICreateAcademicModal> = ({
                       handleFacultyChange(value);
                     }}
                     value={values.facultyOfStudy}
-                    style={{ width: "100%" }}
                     options={facultyData}
                   />
                 </AntdForm.Item>
@@ -170,7 +167,6 @@ const CreateAcademicDeptModal: React.FC<ICreateAcademicModal> = ({
                   placeholder={translator("settings.selectHere")}
                   onChange={(value) => setFieldValue("commencementYear", value)}
                   value={values.commencementYear}
-                  style={{ width: "100%" }}
                   options={commencementYearData}
                 />
               </AntdForm.Item>
