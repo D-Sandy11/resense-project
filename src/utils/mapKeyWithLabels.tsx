@@ -11,7 +11,7 @@ export const mapEduLevelWithLabels = (eduLevels: string[], facultyOptions: IOpti
   });
 };
 
-export const mapSubFacultyWithLabels = (subFacultyValues: string[], subFacultyOptions: Option[]) => {
+export const mapSubFacultyWithLabels = (subFacultyValues: string[], subFacultyOptions: IOption[]) => {
   return subFacultyValues.map((value) => {
     const matchingOption = subFacultyOptions?.find((option) => option.value === value);
     return matchingOption ? matchingOption.label : value;
