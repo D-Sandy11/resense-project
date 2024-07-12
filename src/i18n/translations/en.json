@@ -16,7 +16,7 @@
     "welcomeSubtext": "This page is currently being developed. Thank you for your patience."
   },
   "dashboard": {
-    "welcomeText": "Welcome to the organisation dashboard",
+    "welcomeText": "Welcome to",
     "welcomeSubtext": "This page is currently being developed. Thank you for your patience."
   },
   "error": {
@@ -176,7 +176,23 @@
           "promotionalAlgorithmn": "Promotional Algorithm",
           "termTypes": "Term Type(s)",
           "action": "Action"
-        }
+        },
+        "primaryInformation": "Primary information",
+        "programStructureName": "Program Structure Name",
+        "programDuration": "Program Duration(Years)",
+        "noOfClasses": "No. of Classes",
+        "academicPattern": "Academic Pattern",
+        "academicAndExamPattern": "Academic & Exam Pattern",
+        "classDetails": "Class Details",
+        "internshipDetails": "Internship Details",
+        "additionalMandatoryInternship": "Additional Mandatory Internship (apart from regular curriculum)",
+        "internshipDuration": "Internship Duration (Years)",
+        "noOfCredits": "No. of Credits(if any)",
+        "noOfCreditsPlaceholder": "Enter Number of Credits",
+        "promotionAlgorithmAndTermTypes": "Promotion Algorithm and Term Type(s)",
+        "promotionAlgorithmn": "Promotion Algorithmn",
+        "termType": "Term Type(s)",
+        "termTypeSingle": "Term Type"
       }
     },
     "termDuration": {
@@ -298,7 +314,7 @@
       }
     },
     "bankaccounts": {
-      "title": "Bank Details",
+      "title": "Bank Accounts",
       "bankName": "Bank Name",
       "branch": "Branch",
       "ifsc": "IFSC",
@@ -308,7 +324,7 @@
       "educationalUnit": "Educational Unit",
       "addBankName": "Add Bank Name",
       "bankAccountPlaceholder": "Enter Bank Account",
-      "selectbankAccountPlaceholder": "Select the bank account",
+      "selectbankAccountPlaceholder": "Select the Bank Name",
       "branchPlaceholder": "Enter Branch",
       "ifscPlaceholder": "Enter IFSC",
       "accountNumberlaceholder": "Enter Account Number",
@@ -327,18 +343,19 @@
       },
       "validation": {
         "educationalUnitRequired": "Please Select the Educational Unit",
-        "bankNameRequired": "Please Enter the Bank Name",
+        "bankNameRequired": "Please enter the Bank Name",
+        "selectBankNameRequired": "Please select the Bank Name",
         "bankNameTooShort": "Bank Name is too short (minimum is 2 characters)",
         "bankNameTooLong": "Bank Name is too long(maximum 50 characters",
         "bankNameAlphabetic": "Bank Name should contain only alphabets",
-        "branchRequired": "Please Enter the Branch",
+        "branchRequired": "Please enter the Branch",
         "branchTooShort": "Branch is too short (minimum is 2 characters)",
         "branchTooLong": "Branch is too Long(maximum 50 characters)",
         "branchAlphabetic": "Branch should contain only alphabets",
-        "ifscRequired": "Please Enter the IFSC",
+        "ifscRequired": "Please enter the IFSC",
         "ifscTooShort": "IFSC should contain exactly 11 characters",
         "ifscAlphanumeric": "IFSC should contain characters and numbers",
-        "accountNumberRequired": "Please Enter the Account Number",
+        "accountNumberRequired": "Please enter the Account Number",
         "accountNumberTooShort": "Account number is too short (minimum is 11 characters)",
         "accountNumberTooLong": "Account number is too long (should be between 11 to 16 characters",
         "accountNumberNumericOnly": "Account number should contain only numeric values",
@@ -422,5 +439,24 @@
       "editModalTitle": "Edit Appointment Type",
       "deleteModalTitle": "Delete Appointment Type"
     }
+  },
+  "employeeFormFields": {
+    "title": "New Employee Form fields",
+    "noOfForms": "No of Form Fields",
+    "searchInput": "Input Search Text",
+    "notEditable": "Not Editable",
+    "showOutOf": "Showing 10 of",
+    "label": "Label",
+    "filterable": "Filterable",
+    "sortable": "Sortable",
+    "required": "Required",
+    "included": "Included in Create Employee Form",
+    "action": "Action",
+    "save": "Save",
+    "edit": "Edit",
+    "inputRequired": "Please enter",
+    "yes": "Yes",
+    "no": "No",
+    "pleaseInput": "Please enter"
   }
 }

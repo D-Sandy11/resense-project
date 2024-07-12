@@ -3,9 +3,9 @@ import {
   Row as AntdRow,
   Col as AntdCol,
   Switch as AntdSwitch,
-  Select,
+  Select as AntdSelect,
   Checkbox as AntdCheckbox,
-  DatePicker,
+  DatePicker as AntdDatePicker,
   Form,
   Input,
   Button,
@@ -29,6 +29,9 @@ import {
   Modal,
   Tag,
   Card,
+  InputNumber,
+  SelectProps,
+  DatePickerProps,
 } from "antd";
 
 import {
@@ -53,9 +56,15 @@ const Row: React.FC<RowProps> = (props) => <AntdRow {...props} />;
 const Col: React.FC<ColProps> = (props) => <AntdCol {...props} />;
 // const Tabs: React.FC<TabsProps> = (props) => <AntdTabs {...props} />;
 const Switch: React.FC<SwitchProps> = (props) => <AntdSwitch {...props} />;
-// const Select: React.FC<SelectProps> = (props) => <AntdSelect {...props} />;
+const Select: React.FC<SelectProps> = (props) => {
+  const { className, ...restProps } = props;
+  return <AntdSelect className={`rs-org-select ${className}`} {...restProps} />;
+};
 const Checkbox: React.FC<CheckboxProps> = (props) => <AntdCheckbox {...props} />;
-// const DatePicker: React.FC<DatePickerProps> = (props) => <AntdDatePicker {...props} />;
+const DatePicker: React.FC<DatePickerProps> = (props) => {
+  const { className, ...restProps } = props;
+  return <AntdDatePicker className={`rs-org-date-picker ${className}`} {...restProps} />;
+};
 // const Button: React.FC<ButtonProps> = (props) => <AntdButton {...props} />;
 const Image: React.FC<ImageProps> = (props) => <AntdImage {...props} />;
 const Flex: React.FC<FlexProps> = (props) => <AntdFlex {...props} />;
@@ -93,4 +102,5 @@ export { Spin as AntdSpin };
 export { Tag as AntdTag };
 export { Modal as AntdModal };
 export { Card as AntdCard };
+export { InputNumber as AntdInputNumber };
 export { ColumnsType };

@@ -11,15 +11,16 @@ import programAdditionalRequirementApi from "@/features/Settings/AcademicMasters
 import documentsApi from "@/shared/DigitalOceanDocsUtils/api";
 import educationalUnitApi from "@/features/Settings/EducationalUnit/api";
 import bankAccountApi from "@/features/Settings/BankAccounts/api";
-import genderApi from "@/features/EmployeesSettings/Masters/Genders/api";
-import appointmentApi from "@/features/EmployeesSettings/Masters/AppointmentTypes/api";
-import designationApi from "@/features/EmployeesSettings/Masters/Designation/api";
+import genderApi from "@/features/Employees/EmployeesSettings/Masters/Genders/api";
+import appointmentApi from "@/features/Employees/EmployeesSettings/Masters/AppointmentTypes/api";
+import designationApi from "@/features/Employees/EmployeesSettings/Masters/Designation/api";
 import universitesInstituteApi from "@/features/Settings/UniversityOrInstitute/api";
 import session from "@/utils/helpers/session";
 import { initialState } from "@/features/LandingPage/slice";
 
 import { LOGGED_IN_USER } from "@/utils/constants/appConstants";
 import departmentsApi from "@/features/Settings/Departments/api";
+import formFieldsApi from "@/features/Employees/EmployeesSettings/FormFields/api";
 
 const preloadedState = {
   login: session.getItem(LOGGED_IN_USER) || initialState,
@@ -44,6 +45,7 @@ const store = configureStore({
       appointmentApi.middleware,
       designationApi.middleware,
       universitesInstituteApi.middleware,
+      formFieldsApi.middleware,
     ]),
   devTools: true,
 });

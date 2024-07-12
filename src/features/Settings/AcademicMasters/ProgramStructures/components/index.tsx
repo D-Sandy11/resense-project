@@ -1,31 +1,55 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import React from "react";
 
-import CustomModal from "@/shared/CustomModal";
-import { CustomTable } from "@/shared/CustomTable";
 import { AntdButton, AntdFlex, AntdTypography } from "@/core/AntdWrappers";
+import { CustomTable } from "@/shared/CustomTable";
+import ProgramStructureModalBody from "@/features/Settings/AcademicMasters/ProgramStructures/components/ProgramStructureModalBody";
+import NewCustomModal from "@/shared/NewCustomModal";
+
+import {
+  IClassDetailData,
+  IComponents,
+  IProgramColumns,
+  IProgramStructure,
+  IProgramStructureItem,
+} from "@/features/Settings/AcademicMasters/ProgramStructures/programStructure";
+import programColumns, { initialValues } from "@/features/Settings/AcademicMasters/ProgramStructures/utils";
 import translator from "@/i18n/translator";
-import ProgramStructureModalBody from "./ProgramStructureModalBody";
-import { FormikProps } from "formik";
-import { IProgramStructureItem } from "../programStructure";
-import programColumns from "../utils";
 
 export interface IProgramStructuresComponent {
   isModalOpen: boolean;
-  handleCreateFacultyClick: () => void;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  formik: FormikProps<any>;
+  toggleModal: () => void;
+  //TODO: Need to fix this type
+  form: any;
   handleOnCancel: () => void;
   programStructureList: Array<IProgramStructureItem> | undefined;
   isLoading: boolean;
+  handleOnNameSubmit: () => void;
+  selectOptions: any;
+  handleOnSubmit: (values: IProgramStructure) => void;
+  noOfClasses: string;
+  components: IComponents;
+  dataSource: IClassDetailData[];
+  columns: IProgramColumns[];
 }
+
 const ProgramStructuresComponent: React.FC<IProgramStructuresComponent> = ({
   isModalOpen,
-  handleCreateFacultyClick,
-  formik,
+  toggleModal,
+  form,
   programStructureList,
   handleOnCancel,
   isLoading,
+  handleOnNameSubmit,
+  selectOptions,
+  handleOnSubmit,
+  noOfClasses,
+  components,
+  dataSource,
+  columns,
 }) => {
+  const formName = "programStructures";
+
   return (
     <AntdFlex className="flex-1 ovf-y px-0.75 py-1.5">
       <AntdFlex vertical className="flex-1 ovf-y px-0.5">
@@ -33,7 +57,7 @@ const ProgramStructuresComponent: React.FC<IProgramStructuresComponent> = ({
           {translator("settings.academicMasters.programStructure.title")}
         </AntdTypography.Title>
         <AntdFlex justify="end">
-          <AntdButton type="primary" disabled onClick={handleCreateFacultyClick}>
+          <AntdButton type="primary" onClick={toggleModal}>
             {translator("settings.academicMasters.programStructure.createTitle")}
           </AntdButton>
         </AntdFlex>
@@ -46,7 +70,9 @@ const ProgramStructuresComponent: React.FC<IProgramStructuresComponent> = ({
           />
         </AntdFlex>
 
-        <CustomModal
+        <NewCustomModal
+          form={form}
+          formName={formName}
           title={translator("settings.academicMasters.programStructure.createTitle")}
           isOpen={isModalOpen}
           footer={null}
@@ -54,12 +80,23 @@ const ProgramStructuresComponent: React.FC<IProgramStructuresComponent> = ({
           closable={false}
           primaryButtonText={translator("settings.academicMasters.createButton")}
           cancelText={translator("settings.academicMasters.cancel")}
-          handlePrimaryButtonClick={formik.handleSubmit}
           handleOnCancel={handleOnCancel}
           className="full-screen-modal"
         >
-          <ProgramStructureModalBody formik={formik} />
-        </CustomModal>
+          <ProgramStructureModalBody
+            formName={formName}
+            isDeleteSelected={false}
+            form={form}
+            handleOnNameSubmit={handleOnNameSubmit}
+            selectOptions={selectOptions}
+            handleOnSubmit={handleOnSubmit}
+            noOfClasses={noOfClasses}
+            components={components}
+            dataSource={dataSource}
+            columns={columns}
+            initialValues={initialValues}
+          />
+        </NewCustomModal>
       </AntdFlex>
     </AntdFlex>
   );

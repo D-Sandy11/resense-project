@@ -18,6 +18,8 @@ import {
   DeleteOutlined,
   ArrowUpOutlined,
   HolderOutlined,
+  MinusCircleOutlined,
+  PlusCircleOutlined,
 } from "@ant-design/icons";
 
 export {
@@ -40,4 +42,6 @@ export {
   DeleteOutlined,
   ArrowUpOutlined,
   HolderOutlined,
+  MinusCircleOutlined,
+  PlusCircleOutlined,
 };

@@ -1,11 +1,45 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-import { DELETE, EDIT } from "../../constants";
+import ActionPopoverContainer from "@/features/Settings/AcademicMasters/ProgramStructures/containers/ActionPopoverContainer";
+
 import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
-// import ActionPopoverContainer from "./containers/ActionPopoverContainer";
-import { IProgramStructure } from "./programStructure";
-import { AntdSelect } from "@/core/AntdWrappers";
+import {
+  IClassColumns,
+  IClassDetailData,
+  IProgramColumns,
+  IProgramStructure,
+} from "@/features/Settings/AcademicMasters/ProgramStructures/programStructure";
 import translator from "@/i18n/translator";
 
+import { DELETE, EDIT } from "@/features/Settings/constants";
+
+//Initial values of update Form
+export const updatedInitialValues = (programStructureData: IProgramStructure | undefined) => ({
+  name: programStructureData?.name,
+  duration: programStructureData?.duration,
+  no_of_classes: programStructureData?.no_of_classes,
+  academic_pattern: programStructureData?.academic_pattern,
+  academic_exam_pattern: programStructureData?.academic_exam_pattern,
+  additional_internship_required: programStructureData?.additional_internship_required,
+  additional_internship_duration: programStructureData?.additional_internship_duration,
+  apply_promotion_algo: programStructureData?.apply_promotion_algo,
+  internship_no_of_credits: programStructureData?.internship_no_of_credits,
+  term_type: programStructureData?.term_type,
+});
+
+//Initial values of create Form
+export const initialValues: IProgramStructure = {
+  name: "",
+  duration: "",
+  no_of_classes: "",
+  academic_pattern: "",
+  academic_exam_pattern: "",
+  additional_internship_required: "",
+  additional_internship_duration: "",
+  apply_promotion_algo: "",
+  internship_no_of_credits: "",
+  term_type: ["Regular"],
+};
+
+//Action list configuration
 export const programStructureActionList: Array<IAction> = [
   {
     key: EDIT,
@@ -18,181 +52,83 @@ export const programStructureActionList: Array<IAction> = [
     modalTitle: "settings.academicMasters.programStructure.deleteTitle",
   },
 ];
+export const YES = "yes";
+export const NO = "no";
 
-export const classData: any = [
-  {
-    class: "First Year",
-    classDuration: [
-      { label: "1", value: "one" },
-      { label: "1.5", value: "oneNHalf" },
-    ],
-    academicTerms: [
-      { label: "Annual", value: "annual" },
-      { label: "Semester", value: "semester" },
-      { label: "Trimester", value: "trimester" },
-      { label: "Custom", value: "custom" },
-    ],
-    finalExamApplicable: [
-      { label: "Yes", value: "yes" },
-      { label: "No", value: "no" },
-    ],
-    finalExamConduction: [
-      { label: "Term-Wise", value: "termWise" },
-      { label: "Class-Wise", value: "classWise" },
-    ],
-  },
-  {
-    class: "Second Year",
-    classDuration: [
-      { label: "1", value: "one" },
-      { label: "1.5", value: "oneNHalf" },
-    ],
-    academicTerms: [
-      { label: "Annual", value: "annual" },
-      { label: "Semester", value: "semester" },
-      { label: "Trimester", value: "trimester" },
-      { label: "Custom", value: "custom" },
-    ],
-    finalExamApplicable: [
-      { label: "Yes", value: "yes" },
-      { label: "No", value: "no" },
-    ],
-    finalExamConduction: [
-      { label: "Term-Wise", value: "termWise" },
-      { label: "Class-Wise", value: "classWise" },
-    ],
-  },
-  {
-    class: "Third Year",
-    classDuration: [
-      { label: "1", value: "one" },
-      { label: "1.5", value: "oneNHalf" },
-    ],
-    academicTerms: [
-      { label: "Annual", value: "annual" },
-      { label: "Semester", value: "semester" },
-      { label: "Trimester", value: "trimester" },
-      { label: "Custom", value: "custom" },
-    ],
-    finalExamApplicable: [
-      { label: "Yes", value: "yes" },
-      { label: "No", value: "no" },
-    ],
-    finalExamConduction: [
-      { label: "Term-Wise", value: "termWise" },
-      { label: "Class-Wise", value: "classWise" },
-    ],
-  },
-  {
-    class: "Fourth Year",
-    classDuration: [
-      { label: "1", value: "one" },
-      { label: "1.5", value: "oneNHalf" },
-    ],
-    academicTerms: [
-      { label: "Annual", value: "annual" },
-      { label: "Semester", value: "semester" },
-      { label: "Trimester", value: "trimester" },
-      { label: "Custom", value: "custom" },
-    ],
-    finalExamApplicable: [
-      { label: "Yes", value: "yes" },
-      { label: "No", value: "no" },
-    ],
-    finalExamConduction: [
-      { label: "Term-Wise", value: "termWise" },
-      { label: "Class-Wise", value: "classWise" },
-    ],
-  },
-  {
-    class: "Fifth Year",
-    classDuration: [
-      { label: "1", value: "one" },
-      { label: "1.5", value: "oneNHalf" },
-    ],
-    academicTerms: [
-      { label: "Annual", value: "annual" },
-      { label: "Semester", value: "semester" },
-      { label: "Trimester", value: "trimester" },
-      { label: "Custom", value: "custom" },
-    ],
-    finalExamApplicable: [
-      { label: "Yes", value: "yes" },
-      { label: "No", value: "no" },
-    ],
-    finalExamConduction: [
-      { label: "Term-Wise", value: "termWise" },
-      { label: "Class-Wise", value: "classWise" },
-    ],
-  },
-  {
-    class: "Sixth Year",
-    classDuration: [
-      { label: "1", value: "one" },
-      { label: "1.5", value: "oneNHalf" },
-    ],
-    academicTerms: [
-      { label: "Annual", value: "annual" },
-      { label: "Semester", value: "semester" },
-      { label: "Trimester", value: "trimester" },
-      { label: "Custom", value: "custom" },
-    ],
-    finalExamApplicable: [
-      { label: "Yes", value: "yes" },
-      { label: "No", value: "no" },
-    ],
-    finalExamConduction: [
-      { label: "Term-Wise", value: "termWise" },
-      { label: "Class-Wise", value: "classWise" },
-    ],
-  },
+//Select options of yes/no select fields
+export const yesOrNoSelectOptions = [
+  { value: YES, label: "Yes" },
+  { value: NO, label: "No" },
 ];
 
-export const classColumns = [
+//No of classes confi objects
+const classYears = [
+  { key: 1, value: "First Year" },
+  { key: 2, value: "Second Year" },
+  { key: 3, value: "Third Year" },
+  { key: 4, value: "Fourth Year" },
+  { key: 5, value: "Fifth Year" },
+  { key: 6, value: "Sixth Year" },
+];
+
+//Creating data source for class details table
+export const classData = (
+  selectedNumberOfClasses: number,
+  existingData: IClassDetailData[] = [],
+): IClassDetailData[] => {
+  const generateClassData = classYears.slice(0, selectedNumberOfClasses).map((ele) => {
+    const existingClass: IClassDetailData = existingData.find((item: IClassDetailData) => item.key === ele.key)!;
+
+    return {
+      key: existingClass ? existingClass.key : ele.key,
+      uid: existingClass ? existingClass.uid : ele.key,
+      class_name: ele.value,
+      class_duration: existingClass ? existingClass.class_duration : "",
+      no_of_academic_terms: existingClass ? existingClass.no_of_academic_terms : "",
+      final_exam_applicable: existingClass ? existingClass.final_exam_applicable : "",
+      final_exam_conduction: existingClass ? existingClass.final_exam_conduction : "",
+    };
+  });
+
+  return generateClassData;
+};
+
+//TODO: translator for table titles
+//Class details columns config array
+export const classColumns: IClassColumns[] = [
   {
     title: "Class",
-    dataIndex: "class",
-    key: "class",
+    dataIndex: "class_name",
+    key: "class_name",
   },
   {
     title: "Class Duration",
-    dataIndex: "classDuration",
-    key: "classDuration",
-    render: (value: any) => {
-      return <AntdSelect style={{ width: 150 }} defaultValue={value[0].value} options={value} />;
-    },
-    // editable: true,
-    // render: (value: any) => {
-    //   return <AntdSelect style={{ width: 150 }} defaultValue={value[0].value} options={value} />;
-    // },
+    dataIndex: "class_duration",
+    key: "class_duration",
+    editable: true,
   },
   {
     title: "No. of Academic Terms",
-    dataIndex: "academicTerms",
-    key: "academicTerms",
-    render: (value: any) => {
-      return <AntdSelect style={{ width: 150 }} defaultValue={value[0].value} options={value} />;
-    },
+    dataIndex: "no_of_academic_terms",
+    key: "no_of_academic_terms",
+    editable: true,
   },
   {
     title: "Final Exam Applicable",
-    dataIndex: "finalExamApplicable",
-    key: "finalExamApplicable",
-    render: (value: any) => {
-      return <AntdSelect style={{ width: 150 }} defaultValue={value[0].value} options={value} />;
-    },
+    dataIndex: "final_exam_applicable",
+    key: "final_exam_applicable",
+    editable: true,
   },
   {
     title: "Final Exam Conduction",
-    dataIndex: "finalExamConduction",
-    key: "finalExamConduction",
-    render: (value: any) => {
-      return <AntdSelect style={{ width: 150 }} defaultValue={value[0].value} options={value} />;
-    },
+    dataIndex: "final_exam_conduction",
+    key: "final_exam_conduction",
+    editable: true,
   },
 ];
 
-const programColumns = () => [
+//Program structure list columns array
+const programColumns = (): IProgramColumns[] => [
   {
     title: translator("settings.academicMasters.programStructure.columns.programStructureName"),
     dataIndex: ["attributes", "name"],
@@ -222,25 +158,24 @@ const programColumns = () => [
     title: translator("settings.academicMasters.programStructure.columns.additionalMandatoryInternship"),
     dataIndex: ["attributes", "additional_internship_required"],
     key: "additionalMandatoryinternship",
-    render: (value: { attributes: IProgramStructure }) => (value ? translator("yes") : translator("no")),
+    render: (value: string) => (value === YES ? translator("yes") : translator("no")),
   },
   {
     title: translator("settings.academicMasters.programStructure.columns.promotionalAlgorithmn"),
     dataIndex: ["attributes", "apply_promotion_algo"],
     key: "promotionalAlgorithm",
-    render: (value: { attributes: IProgramStructure }) => (value ? translator("yes") : translator("no")),
+    render: (value: string) => (value === YES ? translator("yes") : translator("no")),
   },
   {
     title: translator("settings.academicMasters.programStructure.columns.termTypes"),
     dataIndex: ["attributes", "term_type"],
     key: "termTypes",
   },
-  //TODO: Will how to uncomment this once create and update features are ready to deploy
-  // {
-  //   title: translator("settings.academicMasters.programStructure.columns.action"),
-  //   key: "action",
-  //   render: (value: { attributes: IProgramStructure }) => <ActionPopoverContainer item={value.attributes} />,
-  // },
+  {
+    title: translator("settings.academicMasters.programStructure.columns.action"),
+    key: "action",
+    render: (value: { attributes: IProgramStructure }) => <ActionPopoverContainer item={value.attributes} />,
+  },
 ];
 
 export default programColumns;

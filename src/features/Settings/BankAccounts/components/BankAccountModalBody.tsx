@@ -5,6 +5,7 @@ import {
   AntdCol,
   AntdForm,
   AntdInput,
+  AntdInputNumber,
   AntdRadio,
   AntdRow,
   AntdSelect,
@@ -19,10 +20,10 @@ import { IBankAccountModalBodyProps } from "@/features/Settings/BankAccounts/Add
 const BankAccountModalBody: React.FC<IBankAccountModalBodyProps> = ({
   formik,
   selectedAction,
-  // selectedEducationalUnit,
+  // selectedEducationalUnit, TODO  need to use in optionselection list
   bankAccountValues,
   selectlist,
-  // eduactionalListOptions,
+  // eduactionalListOptions,  TODO need to use in optionselection list
   bankNameInput,
   handleRadioChange,
 }) => {
@@ -126,8 +127,6 @@ const BankAccountModalBody: React.FC<IBankAccountModalBodyProps> = ({
                 />
               </AntdForm.Item>
             </AntdCol>
-          </AntdRow>
-          <AntdRow gutter={60}>
             <AntdCol span={12}>
               <CustomAsteriskMark value={translator("settings.bankaccounts.ifsc")} />
               <AntdForm.Item
@@ -157,11 +156,12 @@ const BankAccountModalBody: React.FC<IBankAccountModalBodyProps> = ({
                     : ""
                 }
               >
-                <AntdInput
+                <AntdInputNumber
                   name="account_number"
-                  type="number"
+                  controls={false}
+                  className="wp100"
                   placeholder={translator("settings.bankaccounts.accountNumberlaceholder")}
-                  onChange={formik.handleChange}
+                  onChange={(value) => formik.setFieldValue("account_number", value)}
                   onBlur={formik.handleBlur}
                   value={formik.values.account_number}
                 />
@@ -180,7 +180,7 @@ const BankAccountModalBody: React.FC<IBankAccountModalBodyProps> = ({
             {/* <AntdTypography.Text strong>{translator("settings.bankaccounts.educationalUnit")}:</AntdTypography.Text>
             <AntdTypography.Text>{bankAccountValues.edu_unit_uid}</AntdTypography.Text>
             <br /> */}
-            <AntdRow gutter={60}>
+            <AntdRow gutter={[60, 24]}>
               <AntdCol span={12}>
                 <CustomAsteriskMark value={translator("settings.bankaccounts.bankName")} />
                 <AntdTypography.Text className="fs-3 form-text">{bankAccountValues.name}</AntdTypography.Text>
@@ -189,8 +189,6 @@ const BankAccountModalBody: React.FC<IBankAccountModalBodyProps> = ({
                 <CustomAsteriskMark value={translator("settings.bankaccounts.branch")} />
                 <AntdTypography.Text className="fs-3 form-text">{bankAccountValues.branch}</AntdTypography.Text>
               </AntdCol>
-            </AntdRow>
-            <AntdRow gutter={60}>
               <AntdCol span={12}>
                 <CustomAsteriskMark value={translator("settings.bankaccounts.ifsc")} />
                 <AntdTypography.Text className="fs-3 form-text">{bankAccountValues.ifsc}</AntdTypography.Text>

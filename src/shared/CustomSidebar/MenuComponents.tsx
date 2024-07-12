@@ -21,8 +21,14 @@ const MenuComponents: React.FC<IMenuComponents> = ({ activeKey }) => {
       case "sub1":
         navigate("/settings");
         break;
+      case "formFields":
+        navigate("/employees/employee-settings/form-fields");
+        break;
       case "masters":
-        navigate("/employees");
+        navigate("/employees/employee-settings/masters");
+        break;
+      case "employee-record":
+        navigate("/dashboard");
         break;
       default:
         navigate("/dashboard");

@@ -220,3 +220,51 @@
     }
   }
 }
+
+//Ant select
+.ant-select {
+  &.rs-org-select {
+    .ant-select-arrow {
+      height: calc(100% - 2px);
+      margin-top: 0;
+      right: 0.063rem;
+      top: 0.063rem;
+      border-radius: 0 0.375rem 0.375rem 0;
+      background-color: var(--grey98Shade);
+      padding: 0.25px 0.75rem;
+      border-left: 1px solid var(--grey85);
+
+      .anticon {
+        color: var(--grey75);
+      }
+    }
+  }
+}
+
+//Ant Deatpicker
+.ant-picker {
+  &.rs-org-date-picker {
+    padding: 0;
+
+    .ant-picker-suffix {
+      border-radius: 0 0.375rem 0.375rem 0;
+      background-color: var(--grey98Shade);
+      padding: 0.5rem 0.75rem;
+      border-left: 1px solid var(--grey85);
+    }
+
+    .anticon {
+      color: var(--grey75);
+    }
+
+    .ant-picker-clear {
+      padding-right: 0.75rem;
+    }
+
+    .ant-picker-input {
+      > input {
+        padding-left: 0.75rem;
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+import { IModalConfig } from "./newCustomActionPopover";
+
+//TODO: Using constants for primaryButtonType
+export const modalConfig: IModalConfig = {
+  edit: {
+    primaryButtonText: "modal.buttons.edit",
+    primaryButtonType: "Primary",
+  },
+  delete: {
+    primaryButtonText: "modal.buttons.delete",
+    primaryButtonType: "danger",
+  },
+  activate: {
+    primaryButtonText: "modal.buttons.activate",
+    primaryButtonType: "Primary",
+  },
+  deactivate: {
+    primaryButtonText: "modal.buttons.deactivate",
+    primaryButtonType: "danger",
+  },
+  resendInvitation: {
+    primaryButtonText: "modal.buttons.resendInvitation",
+    primaryButtonType: "danger",
+  },
+  cancelInvitation: {
+    primaryButtonText: "modal.buttons.cancelInvitation",
+    primaryButtonType: "danger",
+  },
+};
