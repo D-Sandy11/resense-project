@@ -13,9 +13,6 @@ import programAdditionalRequirementApi from "@/features/Settings/AcademicMasters
 import documentsApi from "@/shared/DigitalOceanDocsUtils/api";
 import educationalUnitApi from "@/features/Settings/EducationalUnit/api";
 import departmentsApi from "@/features/Settings/Departments/api";
-import genderApi from "@/features/EmployeesSettings/Masters/Genders/api";
-import appointmentApi from "@/features/EmployeesSettings/Masters/AppointmentTypes/api";
-import designationApi from "@/features/EmployeesSettings/Masters/Designation/api";
 import genderApi from "@/features/Employees/EmployeesSettings/Masters/Genders/api";
 import appointmentApi from "@/features/Employees/EmployeesSettings/Masters/AppointmentTypes/api";
 import designationApi from "@/features/Employees/EmployeesSettings/Masters/Designation/api";
