@@ -42,8 +42,8 @@ const EmployeeMastersContainer: React.FC = () => {
         </AntdTypography.Title>
       </AntdFlex>
       <AntdFlex className="flex-1 ovf-y flex-column rs-page-content">
-        <AntdFlex className="rs-card flex-column bg-light p-rel mh100 ovf-y">
-          <CustomTabs items={items} />
+        <AntdFlex className="flex-column p-rel mh100 ovf-y">
+          <CustomTabs items={items} className="rs-tab-level1" />
         </AntdFlex>
       </AntdFlex>
     </AntdFlex>
