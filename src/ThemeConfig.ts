@@ -7,6 +7,7 @@ export const themeConfig = {
     secondaryGrey: "var(--gull-gray)",
     grey86: "var(--grey86)",
     colorPrimary: "#205cd1",
+    chambrayGrey: "var(--chambray-grey)",
   },
   components: {
     // add component level Tokens here alognwith your component name first
