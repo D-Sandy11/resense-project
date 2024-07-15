@@ -113,12 +113,19 @@
       &::before {
         border-color: var(--grey85);
       }
+
+      .ant-tabs-nav-wrap {
+        &:after {
+          position: unset;
+        }
+      }
     }
 
     .ant-tabs-nav-operations {
       .ant-tabs-nav-more {
         padding: 0.75rem;
         background: linear-gradient(90deg, #ffffff 0%, #d5d5d5 100%);
+        border-radius: 0.25rem 0 0 0.25rem;
 
         span {
           position: relative;
