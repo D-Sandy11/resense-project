@@ -21,7 +21,11 @@ import {
   TEXT,
   YES,
 } from "@/features/Employees/EmployeesSettings/FormFields/conatants";
-import { IEmployeeFormFieldAttributes, ITableData } from "@/features/Employees/EmployeesSettings/FormFields/formfields";
+import {
+  IChangedValues,
+  IEmployeeFormFieldAttributes,
+  ITableData,
+} from "@/features/Employees/EmployeesSettings/FormFields/formfields";
 
 const FormFields: React.FC = () => {
   const [form] = AntdForm.useForm();
@@ -34,6 +38,9 @@ const FormFields: React.FC = () => {
 
   const [filteredData, setFilteredData] = useState(data);
   const [searchText, setSearchText] = useState("");
+
+  const [pageSize, setPageSize] = useState<number>(10);
+  const [currentPage, setCurrentPage] = useState<number>(1);
 
   const handleSearchChange = (value: string) => {
     setSearchText(value);
@@ -86,11 +93,23 @@ const FormFields: React.FC = () => {
     setEditingKey("");
   };
 
+  const handleValuesChange = (changedValues: IChangedValues) => {
+    if (changedValues.required === YES) {
+      form.setFieldsValue({ included_in_create_emp_form: YES });
+    }
+    if (changedValues.included_in_create_emp_form === NO) {
+      form.setFieldsValue({ required: NO });
+    }
+  };
+
   const handleSave = async (key: React.Key) => {
     const row = (await form.validateFields()) as IEmployeeFormFieldAttributes;
 
     if (row.required === YES) {
       row.included_in_create_emp_form = YES;
+    }
+    if (row.included_in_create_emp_form === NO) {
+      row.required = NO;
     }
 
     const newData = [...data];
@@ -159,6 +178,11 @@ const FormFields: React.FC = () => {
     };
   });
 
+  const currentPageData = searchText ? filteredData : data;
+  const start = (currentPage - 1) * pageSize;
+  const end = currentPage * pageSize;
+  const paginatedData = currentPageData.slice(start, end);
+
   return (
     <FormFieldComponent
       dataSource={data}
@@ -169,6 +193,11 @@ const FormFields: React.FC = () => {
       filteredData={filteredData}
       onSearch={handleSearchChange}
       searchText={searchText}
+      onValuesChange={handleValuesChange}
+      pageSize={pageSize}
+      setPageSize={setPageSize}
+      setCurrentPage={setCurrentPage}
+      paginatedData={paginatedData}
     />
   );
 };

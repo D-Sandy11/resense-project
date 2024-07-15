@@ -31,6 +31,11 @@ interface IFormFieldProps {
   onSearch: (value: string) => void;
   searchText: string;
   count?: number;
+  onValuesChange?: (changedValues: IChangedValues) => void;
+  pageSize: number;
+  setPageSize: (values: number) => void;
+  setCurrentPage: (values: number) => void;
+  paginatedData: IEmployeeFormFieldAttributes[];
 }
 
 interface IEditableCellProps extends React.HTMLAttributes<HTMLElement> {
@@ -76,4 +81,9 @@ export interface ICustomTableComponents {
   body: {
     cell: React.IEditableCellProps;
   };
+}
+
+interface IChangedValues {
+  required?: typeof YES | typeof NO;
+  included_in_create_emp_form?: typeof YES | typeof NO;
 }

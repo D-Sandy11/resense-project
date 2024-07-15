@@ -15,45 +15,47 @@ import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import translator from "@/i18n/translator";
 
 import { DELETE, MANUAL, SELECT } from "@/features/Settings/constants";
+import { UNIVERSITY } from "@/features/Settings/BankAccounts/contants";
+
 import { IBankAccountModalBodyProps } from "@/features/Settings/BankAccounts/AddBankAccount";
 
 const BankAccountModalBody: React.FC<IBankAccountModalBodyProps> = ({
   formik,
   selectedAction,
-  // selectedEducationalUnit, TODO  need to use in optionselection list
+  selectedEducationalUnit,
   bankAccountValues,
   selectlist,
-  // eduactionalListOptions,  TODO need to use in optionselection list
+  eduactionalListOptions,
   bankNameInput,
   handleRadioChange,
+  selectEducationalUnit,
 }) => {
-  // TDOD = need to handle the condition for ad edit and delete based on org type given during login
-
   return (
     <AntdForm layout="vertical" onFinish={formik.handleSubmit}>
       {selectedAction !== DELETE && (
         <>
           <AntdRow>
             <AntdCol span={12}>
-              {/* TODO */}
-              {/* <AntdForm.Item
-                required
-                label={translator("settings.bankaccounts.educationalUnit")}
-                validateStatus={formik.touched.edu_unit_uid && formik.errors.edu_unit_uid ? "error" : ""}
-                help={
-                  formik.touched.edu_unit_uid && formik.errors.edu_unit_uid
-                    ? translator(formik.errors.edu_unit_uid)
-                    : ""
-                }
-              >
-                <AntdSelect
-                  onChange={(value) => formik.setFieldValue("edu_unit_uid", value)}
-                  defaultValue={[selectedEducationalUnit]}
-                  onBlur={formik.handleBlur}
-                  value={formik.values.edu_unit_uid}
-                  options={eduactionalListOptions}
-                ></AntdSelect>
-              </AntdForm.Item> */}
+              {selectEducationalUnit === UNIVERSITY && (
+                <AntdForm.Item
+                  required
+                  label={translator("settings.bankaccounts.educationalUnit")}
+                  validateStatus={formik.touched.edu_unit_uid && formik.errors.edu_unit_uid ? "error" : ""}
+                  help={
+                    formik.touched.edu_unit_uid && formik.errors.edu_unit_uid
+                      ? translator(formik.errors.edu_unit_uid)
+                      : ""
+                  }
+                >
+                  <AntdSelect
+                    onChange={(value) => formik.setFieldValue("edu_unit_uid", value)}
+                    defaultValue={[selectedEducationalUnit]}
+                    onBlur={formik.handleBlur}
+                    value={formik.values.edu_unit_uid}
+                    options={eduactionalListOptions}
+                  ></AntdSelect>
+                </AntdForm.Item>
+              )}
             </AntdCol>
           </AntdRow>
           <AntdRow>
@@ -94,7 +96,6 @@ const BankAccountModalBody: React.FC<IBankAccountModalBodyProps> = ({
                     validateStatus={formik.touched.name && formik.errors.name ? "error" : ""}
                     help={formik.touched.name && formik.errors.name ? translator(formik.errors.name) : ""}
                   >
-                    {/* TODO - need to refactor it using useForm() */}
                     <AntdSelect
                       placeholder={translator("settings.bankaccounts.selectbankAccountPlaceholder")}
                       onChange={(value) => formik.setFieldValue("name", value)}
@@ -167,7 +168,7 @@ const BankAccountModalBody: React.FC<IBankAccountModalBodyProps> = ({
                 />
               </AntdForm.Item>
             </AntdCol>
-          </AntdRow>{" "}
+          </AntdRow>
         </>
       )}
       {selectedAction === DELETE && bankAccountValues && (
@@ -176,11 +177,16 @@ const BankAccountModalBody: React.FC<IBankAccountModalBodyProps> = ({
             <AntdTypography.Title level={5} className="pb-1.5">
               {translator("settings.bankaccounts.addBankAccount.deleteMsg")}
             </AntdTypography.Title>
-            {/* TODO */}
-            {/* <AntdTypography.Text strong>{translator("settings.bankaccounts.educationalUnit")}:</AntdTypography.Text>
-            <AntdTypography.Text>{bankAccountValues.edu_unit_uid}</AntdTypography.Text>
-            <br /> */}
+
             <AntdRow gutter={[60, 24]}>
+              <AntdCol span={24}>
+                {selectEducationalUnit === UNIVERSITY && (
+                  <>
+                    <CustomAsteriskMark value={translator("settings.bankaccounts.educationalUnit")} />
+                    <AntdTypography.Text>{bankAccountValues.edu_unit_name}</AntdTypography.Text>
+                  </>
+                )}
+              </AntdCol>
               <AntdCol span={12}>
                 <CustomAsteriskMark value={translator("settings.bankaccounts.bankName")} />
                 <AntdTypography.Text className="fs-3 form-text">{bankAccountValues.name}</AntdTypography.Text>

@@ -19,6 +19,11 @@ const FormFieldComponent: React.FC<IFormFieldProps> = ({
   onSearch,
   filteredData,
   searchText,
+  onValuesChange,
+  setPageSize,
+  pageSize,
+  setCurrentPage,
+  paginatedData,
 }) => {
   return (
     <AntdRow>
@@ -32,7 +37,7 @@ const FormFieldComponent: React.FC<IFormFieldProps> = ({
         <Search placeholder={translator("employeeFormFields.searchInput")} onChange={(e) => onSearch(e.target.value)} />
       </AntdCol>
       <AntdCol span={24}>
-        <AntdForm form={form} component={false}>
+        <AntdForm form={form} component={false} onValuesChange={onValuesChange}>
           <CustomTable
             components={{
               body: {
@@ -41,13 +46,20 @@ const FormFieldComponent: React.FC<IFormFieldProps> = ({
             }}
             isPagination={{
               showQuickJumper: true,
-              pageSize: 10,
+              showSizeChanger: true,
+              pageSize: pageSize,
+              onChange: (page, pageSize) => {
+                setCurrentPage(page);
+                setPageSize(pageSize);
+              },
             }}
             dataSource={searchText ? filteredData : dataSource}
             columns={columns}
           />
           <AntdTypography.Text>
-            {translator("employeeFormFields.showOutOf")} {count}
+            {translator("employeeFormFields.showOutOf")}
+            {paginatedData.length === 0 ? filteredData.length : paginatedData.length}
+            {translator("employeeFormFields.of")} {count}
           </AntdTypography.Text>
         </AntdForm>
         <CustomAsteriskMark value={translator("employeeFormFields.notEditable")} />

@@ -5,23 +5,21 @@ import { AntdFlex, Typography } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
 import { humanizeText } from "@/utils/textUtils";
 
-const { Text } = Typography;
+import { APPOINTMENT, DESIGNATION_TYPE, GENDER } from "@/features/Employees/EmployeesSettings/constants";
+import { IConfirmDeleteModal } from "@/features/Employees/EmployeesSettings/Masters/employee_masters";
 
-interface IConfirmDeleteModal {
-  value: string;
-  type: string;
-}
+const { Text } = Typography;
 
 const ConfirmDeleteModal: React.FC<IConfirmDeleteModal> = ({ value, type }) => {
   return (
     <AntdFlex>
       <Text className="fs-4">
         {translator("deleteConfirmationModalMsg")} <Text strong>{humanizeText(value || "")} </Text>
-        {type === "gender"
+        {type === GENDER
           ? translator("employeeMasters.gender.type")
-          : type === "designation"
+          : type === DESIGNATION_TYPE
             ? translator("employeeMasters.designation.type")
-            : type === "appointment"
+            : type === APPOINTMENT
               ? translator("employeeMasters.appointments.type")
               : ""}
         ?
