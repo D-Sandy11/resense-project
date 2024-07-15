@@ -4,16 +4,9 @@ interface IOption {
   label: string;
 }
 
-export const mapEduLevelWithLabels = (eduLevels: string[], facultyOptions: IOption[]) => {
-  return eduLevels.map((value) => {
-    const matchingOption = facultyOptions?.find((option) => option.value === value);
-    return matchingOption ? matchingOption.label : value;
-  });
-};
-
-export const mapSubFacultyWithLabels = (subFacultyValues: string[], subFacultyOptions: IOption[]) => {
-  return subFacultyValues.map((value) => {
-    const matchingOption = subFacultyOptions?.find((option) => option.value === value);
+export const mapValuesWithLabels = (values: string[], options: IOption[]) => {
+  return values.map((value) => {
+    const matchingOption = options?.find((option) => option.value === value);
     return matchingOption ? matchingOption.label : value;
   });
 };
