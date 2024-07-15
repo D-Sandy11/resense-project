@@ -32,7 +32,7 @@ const FormFieldComponent: React.FC<IFormFieldProps> = ({
       <AntdFlex vertical className="fs-2" gap="small">
         <Text className="fs-3" style={{ color: themeConfig.token.secondaryGrey }}>
           {translator("employeeFormFields.noOfForms")} -{" "}
-          <Text className="fs-3 fw-bold" style={{ color: themeConfig.token.secondaryGrey }}>
+          <Text className="fs-3 fw-bold" style={{ color: themeConfig.token.chambrayGrey }}>
             {count}
           </Text>
         </Text>
