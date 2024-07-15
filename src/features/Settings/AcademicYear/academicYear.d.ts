@@ -47,6 +47,8 @@ export interface AcademicProps {
   dropDown: Array<{ value: string; label: string }>;
   year: Array<{ value: string; label: string }>;
   academicYearList: IAcademicYear[]; // Add this line
+  onAcademicYearChange: (value: string) => void;
+  autoFilledValuesData: IAutoFetchDate[];
 }
 
 // TypeScript Interface
@@ -68,6 +70,8 @@ export interface IAcademicYearAddFormProps {
   errors: FormikErrors<IAddAcademicYearProps>;
   setFieldValue: (field: string, value: string | string[] | number | undefined) => void;
   dropDown: Array<{ value: string; label: string }>;
+  onAcademicYearChange: (value: string) => void;
+  autoFilledValuesData: IAutoFetchDate[];
 }
 
 // Update the interface for the props expected by AddAcademicYearEditModel
@@ -181,6 +185,22 @@ export interface IAutoFetchDatesResponse {
 }
 
 export interface IAcademicYearColumn {
+  edu_level: string;
+  start_date: string;
+  end_date: string;
+}
+
+export interface IAutofillDatesRespose {
+  success: boolean;
+  data: IData;
+  message: string;
+}
+
+interface IData {
+  auto_fetch_dates: IAutoFetchDate[];
+}
+
+export interface IAutoFetchDate {
   edu_level: string;
   start_date: string;
   end_date: string;

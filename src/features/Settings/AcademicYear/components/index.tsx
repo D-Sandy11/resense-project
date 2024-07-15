@@ -22,6 +22,8 @@ const AcademicYearsComponent: React.FC<AcademicProps> = ({
   dropDown,
   year,
   academicYearList,
+  onAcademicYearChange,
+  autoFilledValuesData,
 }) => {
   return (
     <AntdFlex vertical gap={16} className="flex-1 ovf-y">
@@ -51,7 +53,7 @@ const AcademicYearsComponent: React.FC<AcademicProps> = ({
         </AntdFlex>
       </AntdFlex>
 
-      <CustomModal
+      {/* <CustomModal
         title={translator("settings.academicYear.editAcademicYears")}
         isOpen={isEditModalVisible}
         closable={false}
@@ -68,26 +70,32 @@ const AcademicYearsComponent: React.FC<AcademicProps> = ({
           setFieldValue={editFormik.setFieldValue}
           touched={editFormik.touched}
         />
-      </CustomModal>
+      </CustomModal> */}
 
-      <CustomModal
-        title={translator("settings.academicYear.addAcademicYear")}
-        isOpen={isModalVisible}
-        closable={false}
-        footer={null}
-        width={700}
-        primaryButtonText="Update"
-        cancelText="Cancel"
-        handlePrimaryButtonClick={() => {}}
-        handleOnCancel={handleButtonClick}
-      >
-        <AddAcademicYearEditModel
-          values={addFormik.values}
-          errors={addFormik.errors}
-          setFieldValue={addFormik.setFieldValue}
-          dropDown={dropDown}
-        />
-      </CustomModal>
+      {isModalVisible && (
+        <>
+          <CustomModal
+            title={translator("settings.academicYear.addAcademicYear")}
+            isOpen={isModalVisible}
+            closable={false}
+            footer={null}
+            width={700}
+            primaryButtonText="Add"
+            cancelText="Cancel"
+            handlePrimaryButtonClick={() => addFormik.handleSubmit()}
+            handleOnCancel={handleButtonClick}
+          >
+            <AddAcademicYearEditModel
+              values={addFormik.values}
+              errors={addFormik.errors}
+              setFieldValue={addFormik.setFieldValue}
+              dropDown={dropDown}
+              onAcademicYearChange={onAcademicYearChange}
+              autoFilledValuesData={autoFilledValuesData}
+            />
+          </CustomModal>
+        </>
+      )}
     </AntdFlex>
   );
 };

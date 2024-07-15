@@ -1,4 +1,5 @@
 import React from "react";
+import dayjs from "dayjs";
 import { AntdTypography, AntdFlex, AntdDatePicker, AntdForm, AntdSelect } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
 import { IAcademicYearAddFormProps } from "@/features/Settings/AcademicYear/academicYear";
@@ -6,15 +7,18 @@ import { IAcademicYearAddFormProps } from "@/features/Settings/AcademicYear/acad
 const { Title, Text } = AntdTypography;
 const { Option } = AntdSelect;
 
-const AddAcademicYearEditModel: React.FC<IAcademicYearAddFormProps> = ({ values, errors, setFieldValue, dropDown }) => {
+const AddAcademicYearEditModel: React.FC<IAcademicYearAddFormProps> = ({
+  values,
+  errors,
+  setFieldValue,
+  dropDown,
+  onAcademicYearChange,
+  autoFilledValuesData,
+}) => {
+  const dateFormat = "YYYY-MM-DD";
   return (
     <AntdForm layout="vertical">
       <AntdFlex vertical gap="small">
-        <AntdFlex vertical={true}>
-          <Title level={5}>{translator("settings.academicYear.title")}</Title>
-          <Text>{translator("settings.academicYear.date")}</Text>
-        </AntdFlex>
-
         <AntdFlex justify="space-between">
           <AntdFlex vertical>
             <Text>{translator("settings.academicYear.selectAcademicYear")}</Text>
@@ -24,8 +28,11 @@ const AddAcademicYearEditModel: React.FC<IAcademicYearAddFormProps> = ({ values,
             >
               <AntdSelect
                 value={values.academicYear}
-                onChange={(value) => setFieldValue("academicYear", value)}
-                placeholder="select academic Year"
+                onChange={(value) => {
+                  onAcademicYearChange(value);
+                  setFieldValue("academicYear", value);
+                }}
+                placeholder="Select academic year"
               >
                 {dropDown.map((year) => (
                   <Option key={year.value} value={year.value}>
@@ -47,8 +54,9 @@ const AddAcademicYearEditModel: React.FC<IAcademicYearAddFormProps> = ({ values,
               help={errors.diplomaStartDate ? translator(errors.diplomaStartDate) : ""}
             >
               <AntdDatePicker
-                value={values.diplomaStartDate}
-                onChange={(value) => setFieldValue("diplomaStartDate", value)}
+                value={values.diplomaStartDate ? dayjs(values.diplomaStartDate, dateFormat) : null}
+                format={dateFormat}
+                onChange={(date) => setFieldValue("diplomaStartDate", date ? date.format(dateFormat) : null)}
               />
             </AntdForm.Item>
           </AntdFlex>
@@ -59,8 +67,9 @@ const AddAcademicYearEditModel: React.FC<IAcademicYearAddFormProps> = ({ values,
               help={errors.diplomaEndDate ? translator(errors.diplomaEndDate) : ""}
             >
               <AntdDatePicker
-                value={values.diplomaEndDate}
-                onChange={(value) => setFieldValue("diplomaEndDate", value)}
+                value={values.diplomaEndDate ? dayjs(values.diplomaEndDate, dateFormat) : null}
+                format={dateFormat}
+                onChange={(date) => setFieldValue("diplomaEndDate", date ? date.format(dateFormat) : null)}
               />
             </AntdForm.Item>
           </AntdFlex>
@@ -75,7 +84,11 @@ const AddAcademicYearEditModel: React.FC<IAcademicYearAddFormProps> = ({ values,
               validateStatus={errors.ugStartDate ? "error" : ""}
               help={errors.ugStartDate ? translator(errors.ugStartDate) : ""}
             >
-              <AntdDatePicker value={values.ugStartDate} onChange={(value) => setFieldValue("ugStartDate", value)} />
+              <AntdDatePicker
+                value={values.ugStartDate ? dayjs(values.ugStartDate, dateFormat) : null}
+                format={dateFormat}
+                onChange={(date) => setFieldValue("ugStartDate", date ? date.format(dateFormat) : null)}
+              />
             </AntdForm.Item>
           </AntdFlex>
           <AntdFlex vertical>
@@ -84,7 +97,11 @@ const AddAcademicYearEditModel: React.FC<IAcademicYearAddFormProps> = ({ values,
               validateStatus={errors.ugEndDate ? "error" : ""}
               help={errors.ugEndDate ? translator(errors.ugEndDate) : ""}
             >
-              <AntdDatePicker value={values.ugEndDate} onChange={(value) => setFieldValue("ugEndDate", value)} />
+              <AntdDatePicker
+                value={values.ugEndDate ? dayjs(values.ugEndDate, dateFormat) : null}
+                format={dateFormat}
+                onChange={(date) => setFieldValue("ugEndDate", date ? date.format(dateFormat) : null)}
+              />
             </AntdForm.Item>
           </AntdFlex>
         </AntdFlex>
@@ -98,7 +115,11 @@ const AddAcademicYearEditModel: React.FC<IAcademicYearAddFormProps> = ({ values,
               validateStatus={errors.pgStartDate ? "error" : ""}
               help={errors.pgStartDate ? translator(errors.pgStartDate) : ""}
             >
-              <AntdDatePicker value={values.pgStartDate} onChange={(value) => setFieldValue("pgStartDate", value)} />
+              <AntdDatePicker
+                value={values.pgStartDate ? dayjs(values.pgStartDate, dateFormat) : null}
+                format={dateFormat}
+                onChange={(date) => setFieldValue("pgStartDate", date ? date.format(dateFormat) : null)}
+              />
             </AntdForm.Item>
           </AntdFlex>
           <AntdFlex vertical>
@@ -107,7 +128,11 @@ const AddAcademicYearEditModel: React.FC<IAcademicYearAddFormProps> = ({ values,
               validateStatus={errors.pgEndDate ? "error" : ""}
               help={errors.pgEndDate ? translator(errors.pgEndDate) : ""}
             >
-              <AntdDatePicker value={values.pgEndDate} onChange={(value) => setFieldValue("pgEndDate", value)} />
+              <AntdDatePicker
+                value={values.pgEndDate ? dayjs(values.pgEndDate, dateFormat) : null}
+                format={dateFormat}
+                onChange={(date) => setFieldValue("pgEndDate", date ? date.format(dateFormat) : null)}
+              />
             </AntdForm.Item>
           </AntdFlex>
         </AntdFlex>
