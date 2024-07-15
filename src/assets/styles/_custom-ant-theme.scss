@@ -159,7 +159,6 @@
     }
   }
 
-<<<<<<< HEAD
   &.rs-tab-level1 {
     .rs-tabs {
       border-radius: 0.5rem;
@@ -169,29 +168,6 @@
         > .ant-tabs-nav {
           &::before {
             border: unset;
-=======
-    .ant-tabs-nav-operations {
-      .ant-tabs-nav-more {
-        padding: 0.75rem;
-        background: linear-gradient(90deg, #ffffff 0%, #d5d5d5 100%);
-
-        span {
-          position: relative;
-          width: 1.5rem;
-          height: 1.5rem;
-          svg {
-            display: none;
-          }
-          &::after {
-            content: "";
-            background: url("../images/right-double-arrow.svg") no-repeat;
-            width: 24px;
-            height: 24px;
-            position: absolute;
-            left: 50%;
-            top: 50%;
-            transform: translate(-50%, -50%);
->>>>>>> 62fd0f3 (Updated custom tab css)
           }
         }
       }
