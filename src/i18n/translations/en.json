@@ -368,6 +368,8 @@
     "add": "Add",
     "edit": "Edit",
     "delete": "Delete",
+    "freeze": "Freeze",
+    "unfreeze": "UnFreeze",
     "activate": "Activate",
     "deactivate": "Deactivate",
     "resendInvitation": "Resend Invitation",
@@ -375,15 +377,19 @@
     "cancelButtonText": "Cancel",
     "create": "Create",
     "closeProgram": "Close Department",
+    "download": "Download Report",
     "buttons": {
       "add": "Add",
       "edit": "Update",
       "delete": "Delete",
+      "freeze": "Freeze",
+      "unfreeze": "Unfreeze",
       "activate": "Activate",
       "deactivate": "Deactivate",
       "resendInvitation": "Resend",
       "cancelInvitation": "Cancel Invitation",
       "closeDepartment": "Close Department"
+      "create": "Create"
     }
   },
   "deleteConfirmationModalMsg": "Are you sure you want to delete ",
@@ -458,5 +464,64 @@
     "yes": "Yes",
     "no": "No",
     "pleaseInput": "Please enter"
+  },
+
+  "visiosnAndMission": {
+    "universityOrInstitue": {
+      "title": "University/Institute Vision & Mission",
+      "downloadReport": "Download Report",
+      "createButton": "Create Vision & Mission",
+      "vision": "Vision",
+      "mission": "Mission",
+      "approvedBy": "Approved By",
+      "mission_components": "Mission Components",
+      "primaryInformation": "Primary Information",
+      "additionalInformation": "Additional Information",
+      "documentForReference": "Document for Reference",
+      "noDocumentUploaded": "No Document Uploaded",
+      "upload": "Upload",
+      "educationalUnit": "Educational Unit",
+      "fromYear": "From Year",
+      "toYear": "To Year",
+      "academicYear": "Academic Year",
+      "selectEducationaList": "Select Educational Unit",
+      "selectFromYear": "Select From Year",
+      "selectToYear": "Select To Year",
+      "selectAcademicYear": "Select Academic Yaer",
+      "enterVision": "Enter Vision",
+      "enterMission": "Enter Mission",
+      "sampleText": "Sample Text",
+      "createModalTitle": "Create University/Institute Vision & Mission",
+      "updateModalTitle": "Update Univeristy Vision & Mission",
+      "freezeModalTitle": "Freeze Univeristy Vision & Mission",
+      "unfreezeModalTitle": "UnFreeze Univeristy Vision & Mission",
+      "deleteModalTitle": "Delete Univeristy Vision & Mission",
+      "downloadModalTitle": "University/Institute Vision & Mission - Download Report"
+    },
+    "department": {
+      "title": "Department Vision & Mission",
+      "departmentList": "Department",
+      "deptName": "Department Name",
+      "selectDepartmentList": "Select Department",
+      "createModalTitle": "Create Department Vision & Mission",
+      "updateModalTitle": "Update Department Vision & Mission",
+      "freezeModalTitle": "Freeze Department Vision & Mission",
+      "unfreezeModalTitle": "UnFreeze Department Vision & Mission",
+      "deleteModalTitle": "Delete Department Vision & Mission",
+      "downloadModalTitle": "Department Vision & Mission - Download Report"
+    },
+    "validations": {
+      "fromYearIsRequired": "Please select From Year",
+      "toYearIsRequired": "Please select To Year",
+      "visionIsRequired": "Please enter Vision",
+      "missionIsReuired": "Please enter Mission",
+      "visionCharacterLimit": "Vision must be at most 500 characters",
+      "missionCharacterLimit": "Mission must be at most 800 characters",
+      "descrptionIsRequired": "Please enter Description"
+    },
+    "routes": {
+      "university": "Univeristy Institute",
+      "department": "Department"
+    }
   }
 }

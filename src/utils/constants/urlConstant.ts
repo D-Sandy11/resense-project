@@ -40,6 +40,13 @@ export const APPOINTMENT_TYPES_URL = "appointment_types";
 export const DESIGNATION_URL = "designations";
 export const DESIGNATION_REORDER_URL = "designations/reorder";
 
+// Vision and Mission APIs
+export const VISION_AND_MISSION = "vision_and_missions";
+export const EDU_UNIT_URL = "vision_and_missions/listing_edu_unit";
+export const LIST_ACADEMIC_YEAR = "vision_and_missions/listing_academic_year";
+export const FREEZE_URL = "vision_and_missions/freeze";
+export const DOWNLOAD_REPORT = "vision_and_missions/report";
+
 // Universites/institute APIs
 export const UNI_INST_API = {
   ORGINASATION_URL: "organisations",

@@ -7,9 +7,10 @@ import {
   CheckOutlined,
   SettingOutlined,
   MailOutlined,
+  RightCircleOutlined,
 } from "@/core/AntdIconsWrappers";
 
-import { ADMISSION, ATTENDANCE, DASHBOARD, EMPLOYEE } from "@/shared/CustomSidebar/constants";
+import { ADMISSION, ATTENDANCE, DASHBOARD, EMPLOYEE, VISIONANDMISSION } from "@/shared/CustomSidebar/constants";
 import translator from "@/i18n/translator";
 
 export type MenuItem = Required<MenuProps>["items"][number];
@@ -95,6 +96,16 @@ export const attendanceMenu: MenuItem[] = [
   },
 ];
 
+export const vissionAndMissionMenu: MenuItem[] = [
+  {
+    key: "univeristyInstitute",
+    label: "University/Institute",
+  },
+  {
+    key: "department",
+    label: "Department",
+  },
+];
 export const tabItems: TabsProps["items"] = [
   {
     key: DASHBOARD,
@@ -115,5 +126,10 @@ export const tabItems: TabsProps["items"] = [
     key: ATTENDANCE,
     label: "Attendance",
     icon: <CheckOutlined />,
+  },
+  {
+    key: VISIONANDMISSION,
+    label: "VisionAndMission",
+    icon: <RightCircleOutlined />,
   },
 ];

@@ -21,6 +21,8 @@ import { initialState } from "@/features/LandingPage/slice";
 import { LOGGED_IN_USER } from "@/utils/constants/appConstants";
 import departmentsApi from "@/features/Settings/Departments/api";
 import formFieldsApi from "@/features/Employees/EmployeesSettings/FormFields/api";
+import visionMissionuniversityApi from "@/features/VisionAndMission/UniversityInstituteLevel/api";
+import visionMissionDepartmentApi from "@/features/VisionAndMission/DepartmentLevel/api";
 
 const preloadedState = {
   login: session.getItem(LOGGED_IN_USER) || initialState,
@@ -46,6 +48,8 @@ const store = configureStore({
       designationApi.middleware,
       universitesInstituteApi.middleware,
       formFieldsApi.middleware,
+      visionMissionuniversityApi.middleware,
+      visionMissionDepartmentApi.middleware,
     ]),
   devTools: true,
 });
