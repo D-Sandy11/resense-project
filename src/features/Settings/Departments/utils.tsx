@@ -153,7 +153,6 @@ export const handleActionList = (
 };
 
 export const programActionList: Array<IAction> = [
-  //export const actionListArray: Array<IAction> = [
   {
     key: EDIT,
     value: "modal.edit",
