@@ -6,6 +6,7 @@ export const ROUTES = {
   DASHBOARD: "/dashboard",
   SETTINGS: "/settings",
   EMPLOYEES: "/employees",
+  VISION_AND_MISSION: "/vision-and-mission",
 };
 
 export const SETTINGS_ROUTES = {
@@ -45,4 +46,9 @@ export const EMPLOYEES_ROUTES = {
   GENDER: "gender",
   APPOINTMENT_TYPE: "appointment-type",
   DESIGNATION: "designation",
+};
+
+export const VISION_AND_MISSION_ROUTES = {
+  UNIVERSITY_INSTITUTE: "univeristy-institute",
+  DEPARTMENT: "department",
 };
