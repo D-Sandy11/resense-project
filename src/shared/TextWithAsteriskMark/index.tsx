@@ -15,7 +15,7 @@ const TextWithAsteriskMark: React.FC<ITextWithAsteriskMark> = ({ value }) => {
   return (
     <>
       <Text className="fs-4" style={{ color: themeConfig.token.colorText }}>
-        {translator(value)}{" "}
+        {translator(value)}
         <Text className="fs-2" style={{ color: themeConfig.token.colorError }}>
           *
         </Text>
