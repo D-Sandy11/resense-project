@@ -4,7 +4,8 @@ import { useFormik } from "formik";
 import EducationalUnitComponent from "@/features/Settings/EducationalUnit/components";
 
 import { RootState } from "@/redux/store";
-import { useAppSelector } from "@/redux/reduxHooks";
+import { useAppDispatch, useAppSelector } from "@/redux/reduxHooks";
+import bankAccountApi from "@/features/Settings/BankAccounts/api";
 import {
   useCreateEducationalUnitMutation,
   useFetchEducationalUnitListQuery,
@@ -18,6 +19,8 @@ const EducationalUnit: React.FC = () => {
   // Create new educational unit modal state and toggle function
   const [isModalOpen, setIsModalOpen] = useState(false);
   const toggleModal = () => setIsModalOpen(!isModalOpen);
+
+  const dispatch = useAppDispatch();
 
   // fetch the organisation uid
   const {
@@ -55,6 +58,7 @@ const EducationalUnit: React.FC = () => {
     if (data?.success) {
       toggleModal();
       formik.resetForm();
+      dispatch(bankAccountApi.util.invalidateTags(["educationalList"]));
     }
   };
 
