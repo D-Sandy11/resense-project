@@ -1,11 +1,15 @@
 import * as Yup from "yup";
-import { EDIT } from "../constants";
-import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
-import ActionPopoverContainer from "./containers/ActionPopoverContainer";
-import { IAdminColumn } from "../Admins/admins";
-import translator from "@/i18n/translator";
+
 import { ColumnsType } from "antd/es/table";
-import { IAcademicYearColumn } from "./academicYear";
+
+import ActionPopoverContainer from "@/features/Settings/AcademicYear/containers/ActionPopoverContainer";
+
+import { EDIT } from "@/features/Settings/constants";
+import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
+
+import translator from "@/i18n/translator";
+
+import { IAcademicYearColumn } from "@/features/Settings/AcademicYear/academicYear";
 
 export const programActionList = (): IAction[] => [
   {
@@ -62,7 +66,7 @@ export const columns = (): ColumnsType<IAcademicYearColumn> => [
   {
     title: translator("settings.academicYear.action"),
     key: "action",
-    render: (_: string, record: IAdminColumn) => <ActionPopoverContainer item={record} />,
+    render: (_: string, record: IAcademicYearColumn) => <ActionPopoverContainer item={record} />,
   },
 ];
 
@@ -93,12 +97,6 @@ export const editValidationSchema = Yup.object().shape({
   applyToAll: Yup.boolean(),
 });
 
-// export const editInitialValues = {
-//   startDate: "",
-//   endDate: "",
-//   applyToAll: false,
-// };
-
 // export const editValidationSchema = Yup.object().shape({
 //   startDate: Yup.date().nullable().required("settings.academicYear.startDateRequired"),
 //   endDate: Yup.date()
@@ -127,4 +125,10 @@ export const validationSchema = Yup.object().shape({
     .min(Yup.ref("pgStartDate"), "settings.academicYear.pgEndDateValidation"),
 });
 
-// export default academicDetails;
+export const editAcademicYearInitialVal = {
+  academicType: "",
+  academicYear: "",
+  startDate: null,
+  endDate: null,
+  applyToAll: false,
+};

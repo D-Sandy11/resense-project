@@ -5,44 +5,43 @@ import { useFormik } from "formik";
 import CustomActionPopoverComponent from "@/shared/CustomActionPopover";
 import AcademicYearEditForm from "@/features/Settings/AcademicYear/components/AcacemicYearEditModal";
 
-import { editValidationSchema, programActionList } from "@/features/Settings/AcademicYear/utils";
+import {
+  editAcademicYearInitialVal,
+  editValidationSchema,
+  programActionList,
+} from "@/features/Settings/AcademicYear/utils";
 import { usePutAcademicYearMutation } from "@/features/Settings/AcademicYear/api";
 
-import { IAdminColumn } from "@/features/Settings/Admins/admins";
-import { IFormValues } from "../academicYear";
-
-interface IActionPopoverContainer {
-  item: IAdminColumn;
-}
+import { IActionPopoverContainer, IEditAcademicYear } from "@/features/Settings/AcademicYear/academicYear";
 
 const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => {
   const [updateAcademicYear] = usePutAcademicYearMutation();
 
   const [selectedAction, setSelectedAction] = useState<string | null>(null);
-  const [editInitialValues, setEditInitialValues] = useState({});
+  const [editInitialValues, setEditInitialValues] = useState<IEditAcademicYear>(editAcademicYearInitialVal);
 
-  // //Action Popover state and toggler function
+  // Action Popover state and toggler function
   const [isOpen, setIsOpen] = useState(false);
   const togglePopoverOpen = () => setIsOpen(!isOpen);
 
-  // //Edit Modal state and toggler function
+  // Edit Modal state and toggler function
   const [isModalOpen, setIsModalOpen] = useState(false);
   const toggleModal = () => setIsModalOpen(!isModalOpen);
 
   useEffect(() => {
-    const editInitialValues = {
+    const initialValues: IEditAcademicYear = {
       academicType: item.edu_level,
       academicYear: item.academicYear,
-      startDate: item.start_date,
-      endDate: item.end_date,
+      startDate: new Date(item.start_date),
+      endDate: new Date(item.end_date),
       applyToAll: false,
     };
 
-    setEditInitialValues(editInitialValues);
+    setEditInitialValues(initialValues);
   }, [item]);
 
-  // API call to create Academic year
-  const handleOnSubmit = async (values: IFormValues) => {
+  // API call to update Academic year
+  const handleOnSubmit = async (values: IEditAcademicYear) => {
     try {
       const uid = item.uid;
       const payload = {
@@ -57,15 +56,15 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
         editFormik.resetForm();
       }
     } catch (error) {
-      console.error("Error edit academic data:", error);
+      console.error("Error editing academic data:", error);
     }
   };
 
-  const editFormik = useFormik({
+  const editFormik = useFormik<IEditAcademicYear>({
     enableReinitialize: true,
     initialValues: editInitialValues,
     validationSchema: editValidationSchema,
-    onSubmit: (values) => handleOnSubmit(values),
+    onSubmit: handleOnSubmit,
   });
 
   return (

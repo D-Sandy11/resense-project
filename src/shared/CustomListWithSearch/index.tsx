@@ -1,7 +1,8 @@
 import React, { useState, useMemo } from "react";
-import { Menu, Divider, Input, Typography } from "antd";
-import { SearchOutlined } from "@ant-design/icons";
-import { AntdFlex } from "@/core/AntdWrappers";
+
+import { AntdMenu, AntdDivider, AntdInput, AntdFlex, Typography } from "@/core/AntdWrappers";
+import { SearchOutlined } from "@/core/AntdIconsWrappers";
+
 import translator from "@/i18n/translator";
 
 const { Title } = Typography;
@@ -35,25 +36,25 @@ const CustomListWithSearch: React.FC<AcademicYearListProps> = ({ year, title, on
 
   return (
     <AntdFlex vertical>
-      <Input
+      <AntdInput
         placeholder={translator("settings.academicYear.searchPlaceholder")}
         value={searchTerm}
         onChange={(e) => setSearchTerm(e.target.value)}
         prefix={<SearchOutlined />}
       />
-      <Menu mode="inline" style={{ borderRight: 0 }}>
+      <AntdMenu mode="inline" style={{ borderRight: 0 }}>
         <Title level={5} style={{ margin: 0 }}>
           {title}
         </Title>
         {filteredAcademicYears.map((yr, index) => (
           <React.Fragment key={yr.key}>
-            <Menu.Item key={yr.key} onClick={() => handleYearClick(yr.key)}>
+            <AntdMenu.Item key={yr.key} onClick={() => handleYearClick(yr.key)}>
               {yr.academicYear}
-            </Menu.Item>
-            {index < filteredAcademicYears.length - 1 && <Divider style={{ margin: 0 }} />}
+            </AntdMenu.Item>
+            {index < filteredAcademicYears.length - 1 && <AntdDivider style={{ margin: 0 }} />}
           </React.Fragment>
         ))}
-      </Menu>
+      </AntdMenu>
     </AntdFlex>
   );
 };

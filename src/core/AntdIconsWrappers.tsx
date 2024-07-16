@@ -18,6 +18,7 @@ import {
   DeleteOutlined,
   ArrowUpOutlined,
   HolderOutlined,
+  SearchOutlined,
 } from "@ant-design/icons";
 
 export {
@@ -40,4 +41,5 @@ export {
   DeleteOutlined,
   ArrowUpOutlined,
   HolderOutlined,
+  SearchOutlined,
 };

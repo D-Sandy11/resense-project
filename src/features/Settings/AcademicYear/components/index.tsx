@@ -1,24 +1,24 @@
 import React from "react";
+
+import { AntdButton, AntdFlex, Typography } from "@/core/AntdWrappers";
+
+import { CustomTable } from "@/shared/CustomTable";
 import CustomModal from "@/shared/CustomModal";
 import CustomListWithSearch from "@/shared/CustomListWithSearch";
-import { AntdButton, AntdFlex, Typography } from "@/core/AntdWrappers";
-import translator from "@/i18n/translator";
-import AcademicYearEditForm from "@/features/Settings/AcademicYear/components/AcacemicYearEditModal";
 import AddAcademicYearEditModel from "@/features/Settings/AcademicYear/components/AddAcademicYearModal";
+
+import translator from "@/i18n/translator";
 import { columns } from "@/features/Settings/AcademicYear/utils";
-import { AcademicProps } from "@/features/Settings/AcademicYear/academicYear";
-import { CustomTable } from "@/shared/CustomTable";
+
+import { IAcademicProps } from "@/features/Settings/AcademicYear/academicYear";
 
 const { Title } = Typography;
 
-const AcademicYearsComponent: React.FC<AcademicProps> = ({
+const AcademicYearsComponent: React.FC<IAcademicProps> = ({
   handleButtonClick,
   handleYearClick,
-  handleEditClick,
   isModalVisible,
-  isEditModalVisible,
   addFormik,
-  editFormik,
   dropDown,
   year,
   academicYearList,
@@ -52,25 +52,6 @@ const AcademicYearsComponent: React.FC<AcademicProps> = ({
           </AntdFlex>
         </AntdFlex>
       </AntdFlex>
-
-      {/* <CustomModal
-        title={translator("settings.academicYear.editAcademicYears")}
-        isOpen={isEditModalVisible}
-        closable={false}
-        footer={null}
-        width={700}
-        primaryButtonText="Update"
-        cancelText="Cancel"
-        handlePrimaryButtonClick={() => {}}
-        handleOnCancel={handleEditClick}
-      >
-        <AcademicYearEditForm
-          values={editFormik.values}
-          errors={editFormik.errors}
-          setFieldValue={editFormik.setFieldValue}
-          touched={editFormik.touched}
-        />
-      </CustomModal> */}
 
       {isModalVisible && (
         <>

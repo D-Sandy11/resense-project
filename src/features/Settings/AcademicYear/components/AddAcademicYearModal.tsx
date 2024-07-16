@@ -1,7 +1,10 @@
 import React from "react";
 import dayjs from "dayjs";
+
 import { AntdTypography, AntdFlex, AntdDatePicker, AntdForm, AntdSelect } from "@/core/AntdWrappers";
+
 import translator from "@/i18n/translator";
+
 import { IAcademicYearAddFormProps } from "@/features/Settings/AcademicYear/academicYear";
 
 const { Title, Text } = AntdTypography;
@@ -13,7 +16,6 @@ const AddAcademicYearEditModel: React.FC<IAcademicYearAddFormProps> = ({
   setFieldValue,
   dropDown,
   onAcademicYearChange,
-  autoFilledValuesData,
 }) => {
   const dateFormat = "YYYY-MM-DD";
   return (
@@ -56,7 +58,7 @@ const AddAcademicYearEditModel: React.FC<IAcademicYearAddFormProps> = ({
               <AntdDatePicker
                 value={values.diplomaStartDate ? dayjs(values.diplomaStartDate, dateFormat) : null}
                 format={dateFormat}
-                onChange={(date) => setFieldValue("diplomaStartDate", date ? date.format(dateFormat) : null)}
+                onChange={(date) => setFieldValue("diplomaStartDate", date ? date.format(dateFormat) : undefined)}
               />
             </AntdForm.Item>
           </AntdFlex>
@@ -69,7 +71,7 @@ const AddAcademicYearEditModel: React.FC<IAcademicYearAddFormProps> = ({
               <AntdDatePicker
                 value={values.diplomaEndDate ? dayjs(values.diplomaEndDate, dateFormat) : null}
                 format={dateFormat}
-                onChange={(date) => setFieldValue("diplomaEndDate", date ? date.format(dateFormat) : null)}
+                onChange={(date) => setFieldValue("diplomaEndDate", date ? date.format(dateFormat) : undefined)}
               />
             </AntdForm.Item>
           </AntdFlex>
@@ -87,7 +89,7 @@ const AddAcademicYearEditModel: React.FC<IAcademicYearAddFormProps> = ({
               <AntdDatePicker
                 value={values.ugStartDate ? dayjs(values.ugStartDate, dateFormat) : null}
                 format={dateFormat}
-                onChange={(date) => setFieldValue("ugStartDate", date ? date.format(dateFormat) : null)}
+                onChange={(date) => setFieldValue("ugStartDate", date ? date.format(dateFormat) : undefined)}
               />
             </AntdForm.Item>
           </AntdFlex>
@@ -100,7 +102,7 @@ const AddAcademicYearEditModel: React.FC<IAcademicYearAddFormProps> = ({
               <AntdDatePicker
                 value={values.ugEndDate ? dayjs(values.ugEndDate, dateFormat) : null}
                 format={dateFormat}
-                onChange={(date) => setFieldValue("ugEndDate", date ? date.format(dateFormat) : null)}
+                onChange={(date) => setFieldValue("ugEndDate", date ? date.format(dateFormat) : undefined)}
               />
             </AntdForm.Item>
           </AntdFlex>
@@ -118,7 +120,7 @@ const AddAcademicYearEditModel: React.FC<IAcademicYearAddFormProps> = ({
               <AntdDatePicker
                 value={values.pgStartDate ? dayjs(values.pgStartDate, dateFormat) : null}
                 format={dateFormat}
-                onChange={(date) => setFieldValue("pgStartDate", date ? date.format(dateFormat) : null)}
+                onChange={(date) => setFieldValue("pgStartDate", date ? date.format(dateFormat) : undefined)}
               />
             </AntdForm.Item>
           </AntdFlex>
@@ -131,7 +133,7 @@ const AddAcademicYearEditModel: React.FC<IAcademicYearAddFormProps> = ({
               <AntdDatePicker
                 value={values.pgEndDate ? dayjs(values.pgEndDate, dateFormat) : null}
                 format={dateFormat}
-                onChange={(date) => setFieldValue("pgEndDate", date ? date.format(dateFormat) : null)}
+                onChange={(date) => setFieldValue("pgEndDate", date ? date.format(dateFormat) : undefined)}
               />
             </AntdForm.Item>
           </AntdFlex>

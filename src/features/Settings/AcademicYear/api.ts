@@ -1,6 +1,9 @@
 import { createApi } from "@reduxjs/toolkit/query/react";
+
 import axiosBaseQuery from "@/axiosconfig/baseQuery";
+
 import { GET, POST, PUT } from "@/utils/constants/apiConstants";
+
 import {
   ACADEMICYEARAUTOFILLURL,
   ACADEMICYEARGETURL,
@@ -8,16 +11,17 @@ import {
   ACADEMICYEARPUTURL,
   ACADEMICYEARURL,
 } from "@/utils/constants/urlConstant";
+
 import {
-  IAcademicYearData,
-  ApiResponse,
+  IAcademicYearRequest,
+  IApiResponse,
   IAcademicYearOrgRequest,
   IAcademicYearsResponse,
   IApiResponseAcademicYear,
   IAcademicYearListRequest,
   IputApiResponse,
-  IputApiRequest,
   IAutoFetchDatesResponse,
+  IUpdateAcademicYearRequest,
 } from "@/features/Settings/AcademicYear/academicYear";
 
 const academicYearApi = createApi({
@@ -33,7 +37,7 @@ const academicYearApi = createApi({
       }),
       providesTags: ["academicDates"],
     }),
-    createNewAcademic: builder.mutation<ApiResponse, IAcademicYearData>({
+    createNewAcademic: builder.mutation<IApiResponse, IAcademicYearRequest>({
       query: (data) => ({
         url: ACADEMICYEARPOSTURL,
         method: POST,
@@ -51,7 +55,7 @@ const academicYearApi = createApi({
       }),
       providesTags: ["academicList"],
     }),
-    putAcademicYear: builder.mutation<IputApiResponse, IputApiRequest>({
+    putAcademicYear: builder.mutation<IputApiResponse, IUpdateAcademicYearRequest>({
       query: ({ uid, ...rest }) => ({
         url: ACADEMICYEARPUTURL.replace(":uid", uid),
         method: PUT,

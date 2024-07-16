@@ -1,42 +1,35 @@
-interface OrgAcademicYear {
-  edu_level: string;
+interface IOrgAcademicYear {
+  edu_level: "diploma" | "ug" | "pg";
   start_date: string;
   end_date: string;
 }
 
-export interface IAcademicYearData {
+export interface IAcademicYearRequest {
   academic_year: string;
   org_uid: string;
-  org_academic_year: OrgAcademicYear[];
+  org_academic_year: IOrgAcademicYear[];
 }
 
-export interface ApiResponse {
+export interface IApiResponse {
   success: boolean;
-  data: OrgAcademicYearData[];
+  data: IOrgAcademicYearData[];
   message: string;
 }
 
-interface OrgAcademicYearData {
+interface IOrgAcademicYearData {
   id: string;
   type: string;
-  attributes: OrgAcademicYearAttributes;
+  attributes: IOrgAcademicYearAttributes;
 }
 
-interface OrgAcademicYearAttributes {
+interface IOrgAcademicYearAttributes {
   uid: string;
   edu_level: string;
   start_date: string;
   end_date: string;
 }
 
-interface AcademicYearAttributes {
-  uid: string;
-  edu_level: string;
-  start_date: string;
-  end_date: string;
-}
-
-export interface AcademicProps {
+export interface IAcademicProps {
   handleButtonClick: () => void;
   handleYearClick: (id: string) => void;
   handleEditClick: () => void;
@@ -48,11 +41,13 @@ export interface AcademicProps {
   year: Array<{ value: string; label: string }>;
   academicYearList: IAcademicYear[]; // Add this line
   onAcademicYearChange: (value: string) => void;
-  autoFilledValuesData: IAutoFetchDate[];
+  autoFilledValuesData: IAcademicYearFormValues;
 }
 
 // TypeScript Interface
 export interface IEditAcademicYear {
+  academicType?: string;
+  academicYear?: Date | null | string;
   startDate: Date | null;
   endDate: Date | null;
   applyToAll: boolean;
@@ -71,7 +66,7 @@ export interface IAcademicYearAddFormProps {
   setFieldValue: (field: string, value: string | string[] | number | undefined) => void;
   dropDown: Array<{ value: string; label: string }>;
   onAcademicYearChange: (value: string) => void;
-  autoFilledValuesData: IAutoFetchDate[];
+  autoFilledValuesData?: IAcademicYearFormValues;
 }
 
 // Update the interface for the props expected by AddAcademicYearEditModel
@@ -82,7 +77,7 @@ export interface IAddAcademicYearEditModelProps {
     shouldValidate?: boolean | undefined,
   ) => void;
   handleChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
-  values: typeof AcademicYearInitialValues; // Assuming AcademicYearInitialValues is a constant
+  values: typeof AcademicYearInitialValues;
   errors: FormikErrors<typeof AcademicYearInitialValues>;
   touched: FormikTouched<typeof AcademicYearInitialValues>;
 }
@@ -94,7 +89,7 @@ export interface IAddAcademicYearEditModelProps {
     shouldValidate?: boolean | undefined,
   ) => void;
   handleChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
-  values: typeof AcademicYearInitialValues; // Assuming AcademicYearInitialValues is a constant
+  values: typeof AcademicYearInitialValues;
   errors: FormikErrors<typeof AcademicYearInitialValues>;
   touched: FormikTouched<typeof AcademicYearInitialValues>;
 }
@@ -159,10 +154,14 @@ export interface IputApiResponse {
   message: string;
 }
 
-export interface IputApiRequest {
-  uid: string;
-  start_date: string;
-  end_date: string;
+interface IEditAcademicYearPayload {
+  start_date: Date | null;
+  end_date: Date | null;
+}
+
+interface IUpdateAcademicYearRequest {
+  uid: string | undefined;
+  payload: IEditAcademicYearPayload;
 }
 
 // Interface for each auto-fetch date entry
@@ -188,6 +187,8 @@ export interface IAcademicYearColumn {
   edu_level: string;
   start_date: string;
   end_date: string;
+  uid?: string | undefined;
+  academicYear?: string;
 }
 
 export interface IAutofillDatesRespose {
@@ -204,4 +205,31 @@ export interface IAutoFetchDate {
   edu_level: string;
   start_date: string;
   end_date: string;
+}
+
+export interface IAcademicYearFormValues {
+  academicYear?: string;
+  diplomaStartDate?: string;
+  diplomaEndDate?: string;
+  ugStartDate?: string;
+  ugEndDate?: string;
+  pgStartDate?: string;
+  pgEndDate?: string;
+}
+
+export interface IActionPopoverContainer {
+  item: IItem;
+}
+
+interface IItem {
+  uid?: string | undefined;
+  edu_level: string;
+  start_date: string;
+  end_date: string;
+  academicYear?: string | undefined;
+}
+
+export interface IEditAcademicYear {
+  startDate: string;
+  endDate: string;
 }

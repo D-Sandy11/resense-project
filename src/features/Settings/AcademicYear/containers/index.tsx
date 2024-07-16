@@ -15,7 +15,7 @@ import {
   useGetAcademicYearQuery,
   useAutoFillAcademicYearQuery,
 } from "../api";
-import { IAutoFetchDate, IFormValues } from "@/features/Settings/AcademicYear/academicYear";
+import { IAcademicYearFormValues } from "@/features/Settings/AcademicYear/academicYear";
 import { skipToken } from "@reduxjs/toolkit/query";
 
 const AcademicYear: React.FC = () => {
@@ -26,8 +26,8 @@ const AcademicYear: React.FC = () => {
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [isEditModalVisible, setEditModalVisible] = useState(false);
   const [selectedAcademicYearForModal, setSelectedAcademicYearForModal] = useState("");
-  const [selectedAcademicYearFromList, setSelectedAcademicYearFromList] = useState("");
-  const [autoFilledValuesData, setAutoFilledValuesData] = useState<IAutoFetchDate[]>([]);
+  //const [selectedAcademicYearFromList, setSelectedAcademicYearFromList] = useState("");
+  const [autoFilledValuesData, setAutoFilledValuesData] = useState<{ [key: string]: string }>({});
   const [addFormInitialValues, setAddFormInitialValues] = useState({});
 
   const { data: autoFillQuery } = useAutoFillAcademicYearQuery(
@@ -117,26 +117,26 @@ const AcademicYear: React.FC = () => {
   });
 
   // API call to create Academic year
-  const handleOnSubmit = async (values: IFormValues) => {
+  const handleOnSubmit = async (values: IAcademicYearFormValues) => {
     try {
       const response = await createAcademicMutation({
-        academic_year: values.academicYear,
+        academic_year: values.academicYear || "", // Use a default value if undefined
         org_uid: attributes.org_uid,
         org_academic_year: [
           {
             edu_level: "diploma",
-            start_date: values.diplomaStartDate,
-            end_date: values.diplomaEndDate,
+            start_date: values.diplomaStartDate || "",
+            end_date: values.diplomaEndDate || "",
           },
           {
             edu_level: "ug",
-            start_date: values.ugStartDate,
-            end_date: values.ugEndDate,
+            start_date: values.ugStartDate || "",
+            end_date: values.ugEndDate || "",
           },
           {
             edu_level: "pg",
-            start_date: values.pgStartDate,
-            end_date: values.pgEndDate,
+            start_date: values.pgStartDate || "",
+            end_date: values.pgEndDate || "",
           },
         ],
       }).unwrap();

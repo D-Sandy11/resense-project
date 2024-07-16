@@ -10,13 +10,8 @@ import { IAcademicYearEditFormProps } from "@/features/Settings/AcademicYear/aca
 const { Title, Text } = AntdTypography;
 
 const AcademicYearEditForm: React.FC<IAcademicYearEditFormProps> = ({ values, errors, setFieldValue, touched }) => {
-  const handleDateChange = (field: string, value: string) => {
-    console.log(`${field}: `, value); // Debugging statement
-    setFieldValue(field, value);
-  };
-
   const dateFormat = "YYYY-MM-DD";
-  console.log("values==> " + JSON.stringify(values));
+
   return (
     <AntdForm layout="vertical">
       <AntdFlex vertical gap="small">
@@ -37,10 +32,7 @@ const AcademicYearEditForm: React.FC<IAcademicYearEditFormProps> = ({ values, er
               <AntdDatePicker
                 value={values.startDate ? dayjs(values.startDate, dateFormat) : null}
                 format={dateFormat}
-                onChange={(date) => setFieldValue("startDate", date ? date.format(dateFormat) : null)}
-
-                // value={values.startDate}
-                // onChange={(value) => handleDateChange("startDate", value)}
+                onChange={(date) => setFieldValue("startDate", date ? date.format(dateFormat) : undefined)}
               />
             </AntdForm.Item>
           </AntdFlex>
@@ -53,9 +45,7 @@ const AcademicYearEditForm: React.FC<IAcademicYearEditFormProps> = ({ values, er
               <AntdDatePicker
                 value={values.endDate ? dayjs(values.startDate, dateFormat) : null}
                 format={dateFormat}
-                onChange={(date) => setFieldValue("endDate", date ? date.format(dateFormat) : null)}
-
-                //value={values.endDate} onChange={(value) => handleDateChange("endDate", value)}
+                onChange={(date) => setFieldValue("endDate", date ? date.format(dateFormat) : undefined)}
               />
             </AntdForm.Item>
           </AntdFlex>
