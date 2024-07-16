@@ -38,17 +38,23 @@ const AcademicYearsComponent: React.FC<IAcademicProps> = ({
         </AntdFlex>
       </AntdFlex>
       <AntdFlex className="flex-1 ovf-y flex-column">
-        <AntdFlex>
-          <AntdFlex vertical={true}>
+        <AntdFlex className="flex-1 ovf-y" gap={12}>
+          <AntdFlex vertical={true} className="ovf-y">
             <CustomListWithSearch
               year={year}
               title={translator("settings.academicYear.addAcademicYear")}
               onYearClick={handleYearClick}
             />
           </AntdFlex>
-          <AntdFlex vertical gap="middle">
-            <Typography.Title level={5}>{translator("settings.academicYear.yearTitle")}</Typography.Title>
-            <CustomTable isPagination={false} dataSource={academicYearList} columns={columns()} />
+          <AntdFlex vertical gap="middle" className="flex-1 ovf-y">
+            {/* <Typography.Title level={5}>{translator("settings.academicYear.yearTitle")}</Typography.Title> */}
+            <CustomTable
+              className="table-with-heading"
+              isPagination={false}
+              dataSource={academicYearList}
+              columns={columns()}
+              tableTitle={translator("settings.academicYear.yearTitle")}
+            />
           </AntdFlex>
         </AntdFlex>
       </AntdFlex>
@@ -65,6 +71,7 @@ const AcademicYearsComponent: React.FC<IAcademicProps> = ({
             cancelText="Cancel"
             handlePrimaryButtonClick={() => addFormik.handleSubmit()}
             handleOnCancel={handleButtonClick}
+            className="rs-org-modal rs-org-modal-md"
           >
             <AddAcademicYearEditModel
               values={addFormik.values}

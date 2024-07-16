@@ -33,7 +33,11 @@ const Tabs: React.FC<TabsComponentProps> = ({ items, primaryButtonText, handlePr
   };
 
   const ExtraContent = {
-    right: <AntdButton onClick={handlePrimaryButtonClick}>{primaryButtonText}</AntdButton>,
+    right: (
+      <AntdButton type="primary" onClick={handlePrimaryButtonClick}>
+        {primaryButtonText}
+      </AntdButton>
+    ),
   };
 
   return (
@@ -57,7 +61,7 @@ const Tabs: React.FC<TabsComponentProps> = ({ items, primaryButtonText, handlePr
           ))}
         </AntdTabs>
       </AntdFlex>
-      <AntdFlex vertical gap="middle">
+      <AntdFlex vertical gap="middle" className="flex-1 ovf-y">
         <Routes>
           <Route index element={<Navigate to={activeKey} replace />} />
           {items.map((item) => (

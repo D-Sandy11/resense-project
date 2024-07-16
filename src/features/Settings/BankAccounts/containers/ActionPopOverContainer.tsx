@@ -9,6 +9,7 @@ import CustomActionPopoverComponent from "@/shared/CustomActionPopover";
 import {
   useDeleteBankAccountMutation,
   useEditBankAccountMutation,
+  useFetchBankAccountDetailsQuery,
   useSelectEducationaUnitListQuery,
   useSelectListQuery,
   useShowBankAccountDetailsQuery,
@@ -51,12 +52,14 @@ const ActionPopOverContainer: React.FC<IActionPopOverContainerprops> = ({ item }
   const { data: educationalUnitData } = useSelectEducationaUnitListQuery(isModalOpen ? {} : skipToken);
   const { data: selectListData } = useSelectListQuery(isModalOpen && bankNameInput == SELECT ? {} : skipToken);
   const { data: bankAccountData } = useShowBankAccountDetailsQuery(
-    isModalOpen && !isDeleteAction
+    isModalOpen
       ? {
           uid: item.attributes.uid,
         }
       : skipToken,
   );
+
+  const { refetch: refetchBankAccountDetails } = useFetchBankAccountDetailsQuery();
 
   const handleOnUpdate = async (values: IUpdateBankAccount) => {
     const bankData: IUpdateBankAccount = {
@@ -83,6 +86,7 @@ const ActionPopOverContainer: React.FC<IActionPopOverContainerprops> = ({ item }
     if (data?.success) {
       toggleAddAccount();
       formik.resetForm();
+      refetchBankAccountDetails();
     }
   };
 
@@ -107,7 +111,7 @@ const ActionPopOverContainer: React.FC<IActionPopOverContainerprops> = ({ item }
 
   const formik = useFormik({
     initialValues: isDeleteAction ? deleteIntialValues : bankAccountValues,
-    validationSchema: isDeleteAction ? deleteValidationSchema : validationSchema,
+    validationSchema: isDeleteAction ? deleteValidationSchema : validationSchema(bankNameInput),
     onSubmit: (values) => {
       handleOnSubmit(values as IUpdateBankAccount);
     },
@@ -126,6 +130,7 @@ const ActionPopOverContainer: React.FC<IActionPopOverContainerprops> = ({ item }
       isModalOpen={isModalOpen}
       isPrimaryButtonDisabled={formik.isValid && !formik.dirty}
       toggleModal={toggleAddAccount}
+      className="rs-org-modal rs-org-modal-md"
     >
       <BankAccountModalBody
         formik={formik}

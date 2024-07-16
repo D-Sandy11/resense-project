@@ -5,11 +5,13 @@ import {
   AntdCol,
   AntdForm,
   AntdInput,
+  AntdInputNumber,
   AntdRadio,
   AntdRow,
   AntdSelect,
   AntdTypography,
 } from "@/core/AntdWrappers";
+import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import translator from "@/i18n/translator";
 
 import { DELETE, MANUAL, SELECT } from "@/features/Settings/constants";
@@ -18,10 +20,10 @@ import { IBankAccountModalBodyProps } from "@/features/Settings/BankAccounts/Add
 const BankAccountModalBody: React.FC<IBankAccountModalBodyProps> = ({
   formik,
   selectedAction,
-  // selectedEducationalUnit,
+  // selectedEducationalUnit, TODO  need to use in optionselection list
   bankAccountValues,
   selectlist,
-  // eduactionalListOptions,
+  // eduactionalListOptions,  TODO need to use in optionselection list
   bankNameInput,
   handleRadioChange,
 }) => {
@@ -33,6 +35,7 @@ const BankAccountModalBody: React.FC<IBankAccountModalBodyProps> = ({
         <>
           <AntdRow>
             <AntdCol span={12}>
+              {/* TODO */}
               {/* <AntdForm.Item
                 required
                 label={translator("settings.bankaccounts.educationalUnit")}
@@ -55,7 +58,8 @@ const BankAccountModalBody: React.FC<IBankAccountModalBodyProps> = ({
           </AntdRow>
           <AntdRow>
             <AntdCol span={12}>
-              <AntdForm.Item required label={translator("settings.bankaccounts.addBankName")}>
+              <AntdForm.Item required>
+                <CustomAsteriskMark value={translator("settings.bankaccounts.addBankName")} />
                 <AntdRadio.Group value={bankNameInput} onChange={handleRadioChange}>
                   <AntdRadio value="manual">{translator("settings.bankaccounts.addBankAccount.addManually")}</AntdRadio>
                   <AntdRadio value="select">{translator("settings.bankaccounts.addBankAccount.select")}</AntdRadio>
@@ -63,18 +67,20 @@ const BankAccountModalBody: React.FC<IBankAccountModalBodyProps> = ({
               </AntdForm.Item>
             </AntdCol>
           </AntdRow>
-          <AntdRow gutter={40}>
+          <AntdRow gutter={60}>
             <AntdCol span={12}>
+              <CustomAsteriskMark value={translator("settings.bankaccounts.bankName")} />
               <AntdForm.Item>
                 {bankNameInput === MANUAL && (
                   <AntdForm.Item
+                    className="mb-0"
                     required
-                    label={translator("settings.bankaccounts.bankName")}
                     validateStatus={formik.touched.name && formik.errors.name ? "error" : ""}
                     help={formik.touched.name && formik.errors.name ? translator(formik.errors.name) : ""}
                   >
                     <AntdInput
                       name="name"
+                      placeholder={translator("settings.bankaccounts.bankAccountPlaceholder")}
                       onChange={formik.handleChange}
                       onBlur={formik.handleBlur}
                       value={formik.values.name}
@@ -83,47 +89,55 @@ const BankAccountModalBody: React.FC<IBankAccountModalBodyProps> = ({
                 )}
                 {bankNameInput === SELECT && (
                   <AntdForm.Item
+                    className="mb-0"
                     required
-                    label={translator("settings.bankaccounts.bankName")}
                     validateStatus={formik.touched.name && formik.errors.name ? "error" : ""}
                     help={formik.touched.name && formik.errors.name ? translator(formik.errors.name) : ""}
                   >
+                    {/* TODO - need to refactor it using useForm() */}
                     <AntdSelect
+                      placeholder={translator("settings.bankaccounts.selectbankAccountPlaceholder")}
                       onChange={(value) => formik.setFieldValue("name", value)}
                       onBlur={() => formik.setFieldTouched("name", true)}
-                      value={formik.values.name}
-                      options={selectlist}
+                      value={formik.values.name || undefined} /*Todo need to change further*/
+                      options={selectlist.map((option) => ({
+                        value: option.value,
+                        label: option.label,
+                      }))}
+                      allowClear
                     ></AntdSelect>
                   </AntdForm.Item>
                 )}
               </AntdForm.Item>
             </AntdCol>
             <AntdCol span={12}>
+              <CustomAsteriskMark value={translator("settings.bankaccounts.branch")} />
               <AntdForm.Item
+                className="mb-0"
                 required
-                label={translator("settings.bankaccounts.branch")}
                 validateStatus={formik.touched.branch && formik.errors.branch ? "error" : ""}
                 help={formik.touched.branch && formik.errors.branch ? translator(formik.errors.branch) : ""}
               >
                 <AntdInput
                   name="branch"
+                  placeholder={translator("settings.bankaccounts.branchPlaceholder")}
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
                   value={formik.values.branch}
                 />
               </AntdForm.Item>
             </AntdCol>
-          </AntdRow>
-          <AntdRow gutter={40}>
             <AntdCol span={12}>
+              <CustomAsteriskMark value={translator("settings.bankaccounts.ifsc")} />
               <AntdForm.Item
+                className="mb-0"
                 required
-                label={translator("settings.bankaccounts.ifsc")}
                 validateStatus={formik.touched.ifsc && formik.errors.ifsc ? "error" : ""}
                 help={formik.touched.ifsc && formik.errors.ifsc ? translator(formik.errors.ifsc) : ""}
               >
                 <AntdInput
                   name="ifsc"
+                  placeholder={translator("settings.bankaccounts.ifscPlaceholder")}
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
                   value={formik.values.ifsc}
@@ -131,9 +145,10 @@ const BankAccountModalBody: React.FC<IBankAccountModalBodyProps> = ({
               </AntdForm.Item>
             </AntdCol>
             <AntdCol span={12}>
+              <CustomAsteriskMark value={translator("settings.bankaccounts.accountNumber")} />
               <AntdForm.Item
+                className="mb-0"
                 required
-                label={translator("settings.bankaccounts.accountNumber")}
                 validateStatus={formik.touched.account_number && formik.errors.account_number ? "error" : ""}
                 help={
                   formik.touched.account_number && formik.errors.account_number
@@ -141,10 +156,12 @@ const BankAccountModalBody: React.FC<IBankAccountModalBodyProps> = ({
                     : ""
                 }
               >
-                <AntdInput
+                <AntdInputNumber
                   name="account_number"
-                  type="number"
-                  onChange={formik.handleChange}
+                  controls={false}
+                  className="wp100"
+                  placeholder={translator("settings.bankaccounts.accountNumberlaceholder")}
+                  onChange={(value) => formik.setFieldValue("account_number", value)}
                   onBlur={formik.handleBlur}
                   value={formik.values.account_number}
                 />
@@ -156,27 +173,35 @@ const BankAccountModalBody: React.FC<IBankAccountModalBodyProps> = ({
       {selectedAction === DELETE && bankAccountValues && (
         <>
           <AntdForm.Item>
-            <AntdTypography.Title level={4}>
+            <AntdTypography.Title level={5} className="pb-1.5">
               {translator("settings.bankaccounts.addBankAccount.deleteMsg")}
             </AntdTypography.Title>
-
+            {/* TODO */}
             {/* <AntdTypography.Text strong>{translator("settings.bankaccounts.educationalUnit")}:</AntdTypography.Text>
             <AntdTypography.Text>{bankAccountValues.edu_unit_uid}</AntdTypography.Text>
             <br /> */}
-            <AntdTypography.Text strong>{translator("settings.bankaccounts.bankName")}:</AntdTypography.Text>
-            <AntdTypography.Text>{bankAccountValues.name}</AntdTypography.Text>
-            <br />
-            <AntdTypography.Text strong>{translator("settings.bankaccounts.branch")}:</AntdTypography.Text>
-            <AntdTypography.Text>{bankAccountValues.branch}</AntdTypography.Text>
-            <br />
-            <AntdTypography.Text strong>{translator("settings.bankaccounts.ifsc")}:</AntdTypography.Text>
-            <AntdTypography.Text>{bankAccountValues.ifsc}</AntdTypography.Text>
-            <br />
-            <AntdTypography.Text strong>{translator("settings.bankaccounts.accountNumber")}:</AntdTypography.Text>
-            <AntdTypography.Text>{bankAccountValues.account_number}</AntdTypography.Text>
+            <AntdRow gutter={[60, 24]}>
+              <AntdCol span={12}>
+                <CustomAsteriskMark value={translator("settings.bankaccounts.bankName")} />
+                <AntdTypography.Text className="fs-3 form-text">{bankAccountValues.name}</AntdTypography.Text>
+              </AntdCol>
+              <AntdCol span={12}>
+                <CustomAsteriskMark value={translator("settings.bankaccounts.branch")} />
+                <AntdTypography.Text className="fs-3 form-text">{bankAccountValues.branch}</AntdTypography.Text>
+              </AntdCol>
+              <AntdCol span={12}>
+                <CustomAsteriskMark value={translator("settings.bankaccounts.ifsc")} />
+                <AntdTypography.Text className="fs-3 form-text">{bankAccountValues.ifsc}</AntdTypography.Text>
+              </AntdCol>
+              <AntdCol span={12}>
+                <CustomAsteriskMark value={translator("settings.bankaccounts.accountNumber")} />
+                <AntdTypography.Text className="fs-3 form-text">{bankAccountValues.account_number}</AntdTypography.Text>
+              </AntdCol>
+            </AntdRow>
           </AntdForm.Item>
 
           <AntdForm.Item
+            className="mb-0"
             validateStatus={formik.touched.confirmDelete && formik.errors.confirmDelete ? "error" : ""}
             help={
               formik.touched.confirmDelete && formik.errors.confirmDelete ? translator(formik.errors.confirmDelete) : ""

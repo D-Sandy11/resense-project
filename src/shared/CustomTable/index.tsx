@@ -1,25 +1,50 @@
 import { ColumnsType, TablePaginationConfig } from "antd/es/table";
-
 import { AntdTable } from "@/core/AntdWrappers";
 import CustomSpinner from "@/shared/CustomSpinner";
 
 import { IsubFacultyData } from "@/features/Settings/settings";
 import { IAdminColumn, IAdminItem } from "@/features/Settings/Admins/admins";
 import { ItermDuration } from "@/features/Settings/TermDuration/termDuration";
+import {
+  IDepartmentColumn,
+  INonAcaDemicDepartmentColumn,
+  IDepartment,
+  IDepartmentAttributes,
+} from "@/features/Settings/Departments/department";
 import { IAllAccounts, IUser } from "@/features/LandingPage/LandingPage";
 import { IBankAccount } from "@/features/Settings/BankAccounts/AddBankAccount";
 import { IFacultyData } from "@/features/Settings/AcademicMasters/FacultyOfStudy/faculty";
 import { IProgramRequirement } from "@/features/Settings/AcademicMasters/ProgramAdditionalRequirement/requirement";
 import { IEducationalUnitResponse } from "@/features/Settings/EducationalUnit/educational";
-import { IProgramStructureItem } from "@/features/Settings/AcademicMasters/ProgramStructures/programStructure";
-import { IAppointmentData, IDesignationData, IGenderData } from "@/features/EmployeesSettings/Masters/employee_masters";
+import {
+  IClassDetailData,
+  IComponents,
+  IProgramStructureItem,
+} from "@/features/Settings/AcademicMasters/ProgramStructures/programStructure";
+import {
+  IAppointmentData,
+  IDesignationData,
+  IGenderData,
+} from "@/features/Employees/EmployeesSettings/Masters/employee_masters";
+import { ICustomTableComponents, ITableData } from "@/features/Employees/EmployeesSettings/FormFields/formfields";
 import { IAcademicYear } from "@/features/Settings/AcademicYear/utils";
 import { IAcademicDetails } from "@/features/Settings/AcademicYear/academicYear";
+
+import "./style.scss";
 
 type ICommonType =
   | IsubFacultyData
   | ItermDuration
   | IAcademicDetails
+  | IAdminItem
+  | IAllAccounts
+  | IAcademicDetails
+  | IUser
+  | IDepartmentColumn
+  | INonAcaDemicDepartmentColumn
+  | IUser
+  | IDepartmentColumn
+  | INonAcaDemicDepartmentColumn
   | IAdminColumn
   | IUser
   | IAcademicYear
@@ -30,38 +55,51 @@ type ICommonType =
   | IProgramRequirement
   | IProgramStructureItem
   | IEducationalUnitResponse
+  | IDepartment
+  | IDepartmentAttributes
   | IGenderData
   | IDesignationData
-  | IAppointmentData;
+  | IAppointmentData
+  | ITableData
+  | IClassDetailData;
 
 interface ISortTableProps<T extends ICommonType> {
   isLoading?: boolean;
+  components?: IComponents | ICustomTableComponents;
+  rowClassName?: () => string;
   dataSource: T[];
   columns: ColumnsType<T>;
   scroll?: { y: number | string };
   onRow?: () => { onClick: () => void };
   className?: string;
   isPagination?: false | TablePaginationConfig | undefined;
+  tableTitle?: string;
 }
 
 export const CustomTable = <T extends ICommonType>({
   isLoading = false,
+  components,
+  rowClassName,
   className,
   dataSource,
   columns,
   scroll,
   onRow,
   isPagination,
+  tableTitle,
   ...otherProps
 }: ISortTableProps<T>) => {
   return (
     <AntdTable
       loading={{ indicator: <CustomSpinner />, spinning: isLoading }}
-      className={className}
+      className={`rs-org-table wp100 ${className}`}
+      scroll={scroll}
+      components={components}
+      rowClassName={rowClassName}
       pagination={isPagination}
+      title={tableTitle ? () => <>{tableTitle}</> : undefined}
       dataSource={dataSource}
       columns={columns}
-      scroll={scroll}
       onRow={onRow}
       {...otherProps}
     />

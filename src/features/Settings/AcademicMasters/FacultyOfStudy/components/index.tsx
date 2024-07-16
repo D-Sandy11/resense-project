@@ -4,7 +4,7 @@ import FacultyOfStudyModalBody from "@/features/Settings/AcademicMasters/Faculty
 
 import CustomModal from "@/shared/CustomModal";
 import { CustomTable } from "@/shared/CustomTable";
-import { AntdButton, AntdFlex, AntdTypography, AntdCard } from "@/core/AntdWrappers";
+import { AntdButton, AntdFlex, AntdTypography } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
 
 import facultyColumns from "@/features/Settings/AcademicMasters/FacultyOfStudy/utils";
@@ -21,8 +21,8 @@ const FacultyOfStudyComponent: React.FC<IFacultyOfStudyComponent> = ({
   subFacultyOptions,
 }) => {
   return (
-    <AntdCard>
-      <AntdFlex vertical>
+    <AntdFlex className="flex-1 ovf-y px-0.75 py-1.5">
+      <AntdFlex vertical className="flex-1 ovf-y px-0.5">
         <AntdTypography.Title level={4}>
           {translator("settings.academicMasters.facultyOfStudy.title")}
         </AntdTypography.Title>
@@ -31,7 +31,7 @@ const FacultyOfStudyComponent: React.FC<IFacultyOfStudyComponent> = ({
             {translator("settings.academicMasters.facultyOfStudy.createTitle")}
           </AntdButton>
         </AntdFlex>
-        <AntdFlex>
+        <AntdFlex className="flex-1 ovf-y">
           <CustomTable
             isLoading={isLoading}
             isPagination={false}
@@ -55,7 +55,7 @@ const FacultyOfStudyComponent: React.FC<IFacultyOfStudyComponent> = ({
           <FacultyOfStudyModalBody formik={formik} subFacultyOptions={subFacultyOptions} />
         </CustomModal>
       </AntdFlex>
-    </AntdCard>
+    </AntdFlex>
   );
 };
 

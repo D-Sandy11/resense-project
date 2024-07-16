@@ -11,7 +11,7 @@ import {
   IBankAccountList,
   IDeleteInitialValues,
 } from "@/features/Settings/BankAccounts/AddBankAccount";
-import { DELETE, EDIT } from "@/features/Settings/constants";
+import { DELETE, EDIT, MANUAL } from "@/features/Settings/constants";
 
 interface IBankInitialValues {
   name: string;
@@ -43,28 +43,33 @@ export const updateBankAccountValues = (item: IAddBankAccount) => {
   };
 };
 
-export const validationSchema = Yup.object().shape({
-  edu_unit_uid: Yup.string(),
-  name: Yup.string()
-    .required("settings.bankaccounts.validation.bankNameRequired")
-    .min(2, "settings.bankaccounts.validation.bankNameTooShort")
-    .max(50, "settings.bankaccounts.validation.bankNameTooLong")
-    .matches(bankNameRegx, "settings.bankaccounts.validation.bankNameAlphabetic"),
-  branch: Yup.string()
-    .required("settings.bankaccounts.validation.branchRequired")
-    .min(2, "settings.bankaccounts.validation.branchTooShort")
-    .max(50, "settings.bankaccounts.validation.branchTooLong")
-    .matches(bankNameRegx, "settings.bankaccounts.validation.branchAlphabetic"),
-  ifsc: Yup.string()
-    .required("settings.bankaccounts.validation.ifscRequired")
-    .length(11, "settings.bankaccounts.validation.ifscTooShort")
-    .matches(ifscExp, "settings.bankaccounts.validation.ifscAlphanumeric"),
-  account_number: Yup.string()
-    .required("settings.bankaccounts.validation.accountNumberRequired")
-    .min(11, "settings.bankaccounts.validation.accountNumberTooShort")
-    .max(16, "settings.bankaccounts.validation.accountNumberTooLong")
-    .matches(numberExp, "settings.bankaccounts.validation.accountNumberNumericOnly"),
-});
+export const validationSchema = (bankNameInput: string) =>
+  Yup.object().shape({
+    edu_unit_uid: Yup.string(),
+    name: Yup.string()
+      .required(
+        bankNameInput === MANUAL
+          ? "settings.bankaccounts.validation.bankNameRequired"
+          : "settings.bankaccounts.validation.selectBankNameRequired",
+      )
+      .min(2, "settings.bankaccounts.validation.bankNameTooShort")
+      .max(50, "settings.bankaccounts.validation.bankNameTooLong")
+      .matches(bankNameRegx, "settings.bankaccounts.validation.bankNameAlphabetic"),
+    branch: Yup.string()
+      .required("settings.bankaccounts.validation.branchRequired")
+      .min(2, "settings.bankaccounts.validation.branchTooShort")
+      .max(50, "settings.bankaccounts.validation.branchTooLong")
+      .matches(bankNameRegx, "settings.bankaccounts.validation.branchAlphabetic"),
+    ifsc: Yup.string()
+      .required("settings.bankaccounts.validation.ifscRequired")
+      .length(11, "settings.bankaccounts.validation.ifscTooShort")
+      .matches(ifscExp, "settings.bankaccounts.validation.ifscAlphanumeric"),
+    account_number: Yup.string()
+      .required("settings.bankaccounts.validation.accountNumberRequired")
+      .min(11, "settings.bankaccounts.validation.accountNumberTooShort")
+      .max(16, "settings.bankaccounts.validation.accountNumberTooLong")
+      .matches(numberExp, "settings.bankaccounts.validation.accountNumberNumericOnly"),
+  });
 
 export const deleteValidationSchema = Yup.object().shape({
   confirmDelete: Yup.bool().oneOf([true], translator("Please tick the checkbox")),
@@ -83,6 +88,7 @@ export const programActionList = () => [
   },
 ];
 
+// TODO
 // export const columns = () => {
 export const commonColumns = () => [
   {

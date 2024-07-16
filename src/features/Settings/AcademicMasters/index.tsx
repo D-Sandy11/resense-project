@@ -36,9 +36,17 @@ const AcademicMasters: React.FC = () => {
   ];
 
   return (
-    <AntdFlex vertical gap="middle">
-      <Title level={4}>{translator("settings.academicMasters.title")}</Title>
-      <CustomTabs items={items} />
+    <AntdFlex vertical gap={16} className="flex-1 ovf-y">
+      <AntdFlex justify="space-between" className="rs-sub-page-head">
+        <Title level={5} className="fw-bold">
+          {translator("settings.academicMasters.title")}
+        </Title>
+      </AntdFlex>
+      <AntdFlex className="rs-page-content flex-1 ovf-y flex-column">
+        <AntdFlex className="rs-card flex-column bg-light p-rel mh100 ovf-y">
+          <CustomTabs items={items} />
+        </AntdFlex>
+      </AntdFlex>
     </AntdFlex>
   );
 };

@@ -1,0 +1,64 @@
+import React, { useState } from "react";
+import { useFormik } from "formik";
+
+import GenderComponent from "@/features/Employees/EmployeesSettings/Masters/Genders/components/index";
+
+import { useAddGenderMutation, useListGendersQuery } from "@/features/Employees/EmployeesSettings/Masters/Genders/api";
+
+import {
+  genderInitialValues,
+  genderValidationSchemas,
+} from "@/features/Employees/EmployeesSettings/Masters/Genders/utils";
+
+import { IGenderType } from "@/features/Employees/EmployeesSettings/Masters/employee_masters";
+
+const GenderContainer: React.FC = () => {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const toggleModalOpen = () => setIsModalOpen(!isModalOpen);
+
+  const [addGenderMutation] = useAddGenderMutation();
+
+  const { data: fetchGenderData } = useListGendersQuery();
+
+  const handleOnSubmit = async (values: IGenderType) => {
+    const response = await addGenderMutation({
+      org_gender: {
+        gender: values.gender,
+      },
+    });
+    const { data } = response;
+
+    if (data?.success) {
+      toggleModalOpen();
+      formik.resetForm();
+    }
+  };
+
+  const handleFormSubmit = () => {
+    formik.handleSubmit();
+  };
+
+  const formik = useFormik({
+    initialValues: genderInitialValues,
+    validationSchema: genderValidationSchemas,
+    onSubmit: (values) => handleOnSubmit(values),
+  });
+
+  const handleOnCancel = () => {
+    toggleModalOpen();
+    formik.resetForm();
+  };
+
+  return (
+    <GenderComponent
+      formik={formik}
+      isModalOpen={isModalOpen}
+      dataSource={fetchGenderData?.data || []}
+      toggleModalOpen={toggleModalOpen}
+      handleFormSubmit={handleFormSubmit}
+      handleOnCancel={handleOnCancel}
+    />
+  );
+};
+
+export default GenderContainer;

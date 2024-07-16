@@ -19,6 +19,11 @@ import {
   ArrowUpOutlined,
   HolderOutlined,
   SearchOutlined,
+  MinusCircleOutlined,
+  PlusCircleOutlined,
+  FileOutlined,
+  PlusOutlined,
+  RightCircleOutlined,
 } from "@ant-design/icons";
 
 export {
@@ -42,4 +47,9 @@ export {
   ArrowUpOutlined,
   HolderOutlined,
   SearchOutlined,
+  MinusCircleOutlined,
+  PlusCircleOutlined,
+  FileOutlined,
+  PlusOutlined,
+  RightCircleOutlined,
 };

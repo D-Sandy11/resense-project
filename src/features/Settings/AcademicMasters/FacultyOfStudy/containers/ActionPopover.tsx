@@ -159,6 +159,7 @@ const ActionPopover: React.FC<IActionPopoverContainer> = ({ item }) => {
       setSelectedAction={setSelectedAction}
       width={700}
       isPrimaryButtonDisabled={!isDeleteAction && !(formik.isValid && formik.dirty)}
+      className="rs-org-modal rs-org-modal-md"
     >
       {isDeleteAction ? (
         <CustomConfirmDeleteModal value={item.name} />

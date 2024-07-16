@@ -16,7 +16,7 @@
     "welcomeSubtext": "This page is currently being developed. Thank you for your patience."
   },
   "dashboard": {
-    "welcomeText": "Welcome to the organisation dashboard",
+    "welcomeText": "Welcome to",
     "welcomeSubtext": "This page is currently being developed. Thank you for your patience."
   },
   "error": {
@@ -45,7 +45,7 @@
       "accessRightsPositions": "Access Rights - Positions",
       "accessRightsApprovalProcess": "Access Rights - Approval Process",
       "academicMastersDetails": "Academic Master",
-      "bankDetails": "Bank Details",
+      "bankDetails": "Bank Accounts",
       "educationalUnits": "Educational Units"
     },
     "uniInstDetails": {
@@ -97,7 +97,12 @@
       "contactInvalidRequired": "Please enter valid connect number",
       "contactRequired": "Please enter connect number.",
       "editUniInstDetails": "Edit University / Institute Details",
-      "selectHere": "Select here"
+      "selectHere": "Select here",
+      "appAffiliationType": "Applicable Affiliation Type",
+      "eduLevelOfferRequired": "Please select Education level.",
+      "startingYearRequired": "Please select Starting Year.",
+      "update": "Update",
+      "cancel": "cancel"
     },
     "academicYear": {
       "title": "Academic Years",
@@ -152,11 +157,11 @@
         "actionColumn": "Action",
         "mapSubFaculty": "Map Sub-Faculty of Study",
         "facultyRequired": "Faculty of study is required",
-        "alphatbetsRequired": "Faculty of study should contain only alphabets",
         "minCharactersRequired": "Faculty name must be at least 3 characters",
-        "maxCharactersRequired": "Faculty name must be at most 20 characters",
         "subFacultyRequired": "Sub-Faculty of study is required",
-        "subFacultyMinRequired": "Please select at least one sub-faculty"
+        "subFacultyMinRequired": "Please select at least one sub-faculty",
+        "facultyOfStudyPlaceholder": "Enter faculty of study",
+        "subFacultyPlaceholder": "Select sub-faculty of study"
       },
       "additionalPrograms": {
         "title": "Program Additional Requirements",
@@ -167,9 +172,9 @@
         "additionalProgramRequired": "Please enter additional program requirement ",
         "additionalProgramErrorMin": "Name should be greater than 2 characters",
         "additionalProgramErrorMax": "Name should be less than 60 characters",
-        "additionalProgramErrorAlphanumeric": "Name should not contain any numbers or special characters",
         "additionalProgramTitle": "Program Additional Requirement",
-        "actionColumn": "Action"
+        "actionColumn": "Action",
+        "additionalProgramPlaceholder": "Enter additional program requirement"
       },
       "programStructure": {
         "title": "Program Structures",
@@ -186,7 +191,23 @@
           "promotionalAlgorithmn": "Promotional Algorithm",
           "termTypes": "Term Type(s)",
           "action": "Action"
-        }
+        },
+        "primaryInformation": "Primary information",
+        "programStructureName": "Program Structure Name",
+        "programDuration": "Program Duration(Years)",
+        "noOfClasses": "No. of Classes",
+        "academicPattern": "Academic Pattern",
+        "academicAndExamPattern": "Academic & Exam Pattern",
+        "classDetails": "Class Details",
+        "internshipDetails": "Internship Details",
+        "additionalMandatoryInternship": "Additional Mandatory Internship (apart from regular curriculum)",
+        "internshipDuration": "Internship Duration (Years)",
+        "noOfCredits": "No. of Credits(if any)",
+        "noOfCreditsPlaceholder": "Enter Number of Credits",
+        "promotionAlgorithmAndTermTypes": "Promotion Algorithm and Term Type(s)",
+        "promotionAlgorithmn": "Promotion Algorithmn",
+        "termType": "Term Type(s)",
+        "termTypeSingle": "Term Type"
       }
     },
     "termDuration": {
@@ -249,6 +270,40 @@
         "invitationSent": "Invitation Sent"
       }
     },
+    "departments": {
+      "title": "Departments",
+      "createDepartmentModalTitle": "Create Academic Department",
+      "createDepartment": "Create Academic Departments",
+      "createNonDepartment": "Create Non-academic Departments",
+      "academicDepartments": "Academic Departments",
+      "nonAcademicDepartments": "Non Academic Departments",
+      "nameAndcode": "Name And Code",
+      "departmentName": "Department Name",
+      "departmentCode": "Department Code",
+      "eduLevel": "Education Level",
+      "facultyOfStudy": "Faculty of Study",
+      "subFacultyOfStudy": "Sub-faculty of Study",
+      "commencementYear": "Commencement Year",
+      "closureYear": "Closure Year",
+      "departmentActiveWarning": "Department is currently Active",
+      "deleteTitle": "Delete Department",
+      "editTitle": "Edit Department",
+      "eduUnit": " Eductional Unit",
+      "closePromgram": "Close Department",
+      "departmentRequired": "Department Name is required",
+      "departmentCodeRequired": "Department Code is required",
+      "departmentCodeCharacter": "Department Code must be Four alphanumeric characters",
+      "eduLevelRequired": "Education Level is required",
+      "facultyRequired": "Faculty of Study is required",
+      "subFacultyRequired": "Sub Faculty of Study is required",
+      "commencementYearRequired": "Commencement Year is required",
+      "eduUnitRequired": "Education Unit is required",
+      "educationUnit": "Education Unit",
+      "action": "Action",
+      "activeDepartments": "Active Departments",
+      "closedDepartments": "Closed Departments",
+      "create": "Create"
+    },
     "educationalUnit": {
       "title": "Educational Units",
       "createButtonTitle": "Create Educational Unit",
@@ -264,7 +319,8 @@
         "nameLabel": "Educational Unit Name",
         "codeLabel": "Educational Unit Code",
         "createButton": "Create",
-        "cancelButton": "Cancel"
+        "cancelButton": "Cancel",
+        "closeProgram": "Close Program"
       },
       "modalTitle": {
         "create": "Create Educational Unit",
@@ -273,7 +329,7 @@
       }
     },
     "bankaccounts": {
-      "title": "Bank Details",
+      "title": "Bank Accounts",
       "bankName": "Bank Name",
       "branch": "Branch",
       "ifsc": "IFSC",
@@ -282,6 +338,11 @@
       "cancel": "Cancel",
       "educationalUnit": "Educational Unit",
       "addBankName": "Add Bank Name",
+      "bankAccountPlaceholder": "Enter Bank Account",
+      "selectbankAccountPlaceholder": "Select the Bank Name",
+      "branchPlaceholder": "Enter Branch",
+      "ifscPlaceholder": "Enter IFSC",
+      "accountNumberlaceholder": "Enter Account Number",
       "addBankAccount": {
         "addTitle": "Add Bank Account",
         "editTitle": "Edit Bank Account",
@@ -297,18 +358,19 @@
       },
       "validation": {
         "educationalUnitRequired": "Please Select the Educational Unit",
-        "bankNameRequired": "Please Input the Bank Name",
+        "bankNameRequired": "Please enter the Bank Name",
+        "selectBankNameRequired": "Please select the Bank Name",
         "bankNameTooShort": "Bank Name is too short (minimum is 2 characters)",
         "bankNameTooLong": "Bank Name is too long(maximum 50 characters",
         "bankNameAlphabetic": "Bank Name should contain only alphabets",
-        "branchRequired": "Please Input the Branch",
+        "branchRequired": "Please enter the Branch",
         "branchTooShort": "Branch is too short (minimum is 2 characters)",
         "branchTooLong": "Branch is too Long(maximum 50 characters)",
         "branchAlphabetic": "Branch should contain only alphabets",
-        "ifscRequired": "Please Input the IFSC",
+        "ifscRequired": "Please enter the IFSC",
         "ifscTooShort": "IFSC should contain exactly 11 characters",
         "ifscAlphanumeric": "IFSC should contain characters and numbers",
-        "accountNumberRequired": "Please Input the Account Number",
+        "accountNumberRequired": "Please enter the Account Number",
         "accountNumberTooShort": "Account number is too short (minimum is 11 characters)",
         "accountNumberTooLong": "Account number is too long (should be between 11 to 16 characters",
         "accountNumberNumericOnly": "Account number should contain only numeric values",
@@ -321,20 +383,28 @@
     "add": "Add",
     "edit": "Edit",
     "delete": "Delete",
+    "freeze": "Freeze",
+    "unfreeze": "UnFreeze",
     "activate": "Activate",
     "deactivate": "Deactivate",
     "resendInvitation": "Resend Invitation",
     "cancelInvitation": "Cancel Invitation",
     "cancelButtonText": "Cancel",
     "create": "Create",
+    "closeProgram": "Close Department",
+    "download": "Download Report",
     "buttons": {
       "add": "Add",
       "edit": "Update",
       "delete": "Delete",
+      "freeze": "Freeze",
+      "unfreeze": "Unfreeze",
       "activate": "Activate",
       "deactivate": "Deactivate",
       "resendInvitation": "Resend",
-      "cancelInvitation": "Cancel Invitation"
+      "cancelInvitation": "Cancel Invitation",
+      "closeDepartment": "Close Department",
+      "create": "Create"
     }
   },
   "deleteConfirmationModalMsg": "Are you sure you want to delete ",
@@ -354,9 +424,9 @@
     "createButton": "Create",
     "cancelButton": "Cancel",
     "action": "Action",
-    "genderRequired": "Please Provide the Gender",
-    "designationRequired": "Please Provide the Designation",
-    "appointmentRequired": "Please Provide the Appointment Types",
+    "genderRequired": "Please enter the Gender",
+    "designationRequired": "Please enter the Designation",
+    "appointmentRequired": "Please enter the Appointment Type",
     "menuOptions": {
       "gender": "Gender",
       "designation": "Designation",
@@ -364,17 +434,17 @@
     },
     "gender": {
       "title": "Genders",
-      "addGenderButton": "New Genders",
-      "createTitle": "Create Genders",
-      "tooltip": "Common for employee and students",
+      "addGenderButton": "Add New Genders",
+      "createTitle": "Create Gender",
+      "tooltip": "The master is common for employee and students",
       "addPlacholder": "Enter Gender",
       "editModalTitle": "Edit Gender",
       "deleteModalTitle": "Delete Gender"
     },
     "designation": {
       "title": "Designations",
-      "addDesignationButton": "New Designation",
-      "createTitle": "Create Designations",
+      "addDesignationButton": "Add New Designation",
+      "createTitle": "Create Designation",
       "reOrder": "Reorder",
       "doneButton": "Done",
       "cancel": "Cancel",
@@ -384,11 +454,89 @@
     },
     "appointments": {
       "title": "Appointment Types",
-      "addAppointmentsButton": "New Appointment Types",
-      "createTitle": "Create Appointment",
+      "addAppointmentsButton": "Add New Appointment Types",
+      "createTitle": "Create Appointment Type",
       "addPlaceholder": "Enter Appointment Type",
       "editModalTitle": "Edit Appointment Type",
       "deleteModalTitle": "Delete Appointment Type"
+    }
+  },
+  "employeeFormFields": {
+    "title": "New Employee Form fields",
+    "noOfForms": "No of Form Fields",
+    "searchInput": "Input Search Text",
+    "notEditable": "Not Editable",
+    "showOutOf": "Showing 10 of",
+    "label": "Label",
+    "filterable": "Filterable",
+    "sortable": "Sortable",
+    "required": "Required",
+    "included": "Included in Create Employee Form",
+    "action": "Action",
+    "save": "Save",
+    "edit": "Edit",
+    "inputRequired": "Please enter",
+    "yes": "Yes",
+    "no": "No",
+    "pleaseInput": "Please enter"
+  },
+
+  "visiosnAndMission": {
+    "universityOrInstitue": {
+      "title": "University/Institute Vision & Mission",
+      "downloadReport": "Download Report",
+      "createButton": "Create Vision & Mission",
+      "vision": "Vision",
+      "mission": "Mission",
+      "approvedBy": "Approved By",
+      "mission_components": "Mission Components",
+      "primaryInformation": "Primary Information",
+      "additionalInformation": "Additional Information",
+      "documentForReference": "Document for Reference",
+      "noDocumentUploaded": "No Document Uploaded",
+      "upload": "Upload",
+      "educationalUnit": "Educational Unit",
+      "fromYear": "From Year",
+      "toYear": "To Year",
+      "academicYear": "Academic Year",
+      "selectEducationaList": "Select Educational Unit",
+      "selectFromYear": "Select From Year",
+      "selectToYear": "Select To Year",
+      "selectAcademicYear": "Select Academic Yaer",
+      "enterVision": "Enter Vision",
+      "enterMission": "Enter Mission",
+      "sampleText": "Sample Text",
+      "createModalTitle": "Create University/Institute Vision & Mission",
+      "updateModalTitle": "Update Univeristy Vision & Mission",
+      "freezeModalTitle": "Freeze Univeristy Vision & Mission",
+      "unfreezeModalTitle": "UnFreeze Univeristy Vision & Mission",
+      "deleteModalTitle": "Delete Univeristy Vision & Mission",
+      "downloadModalTitle": "University/Institute Vision & Mission - Download Report"
+    },
+    "department": {
+      "title": "Department Vision & Mission",
+      "departmentList": "Department",
+      "deptName": "Department Name",
+      "selectDepartmentList": "Select Department",
+      "createModalTitle": "Create Department Vision & Mission",
+      "updateModalTitle": "Update Department Vision & Mission",
+      "freezeModalTitle": "Freeze Department Vision & Mission",
+      "unfreezeModalTitle": "UnFreeze Department Vision & Mission",
+      "deleteModalTitle": "Delete Department Vision & Mission",
+      "downloadModalTitle": "Department Vision & Mission - Download Report"
+    },
+    "validations": {
+      "fromYearIsRequired": "Please select From Year",
+      "toYearIsRequired": "Please select To Year",
+      "visionIsRequired": "Please enter Vision",
+      "missionIsReuired": "Please enter Mission",
+      "visionCharacterLimit": "Vision must be at most 500 characters",
+      "missionCharacterLimit": "Mission must be at most 800 characters",
+      "descrptionIsRequired": "Please enter Description"
+    },
+    "routes": {
+      "university": "Univeristy Institute",
+      "department": "Department"
     }
   }
 }

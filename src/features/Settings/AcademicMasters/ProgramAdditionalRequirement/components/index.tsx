@@ -2,7 +2,7 @@ import React from "react";
 
 import AdditionalProgramModalBody from "@/features/Settings/AcademicMasters/ProgramAdditionalRequirement/components/AdditionalProgramModalBody";
 
-import { AntdButton, AntdCard, AntdFlex, Typography } from "@/core/AntdWrappers";
+import { AntdButton, AntdFlex, Typography } from "@/core/AntdWrappers";
 import { CustomTable } from "@/shared/CustomTable";
 import translator from "@/i18n/translator";
 import CustomModal from "@/shared/CustomModal";
@@ -22,15 +22,15 @@ const ProgramAdditonalRequirementComponent: React.FC<IProgramAdditionalRequireme
   isLoading,
 }) => {
   return (
-    <AntdCard>
-      <AntdFlex vertical>
-        <Title level={5}>{translator("settings.academicMasters.additionalPrograms.title")}</Title>
+    <AntdFlex className="flex-1 ovf-y px-0.75 py-1.5">
+      <AntdFlex vertical className="flex-1 ovf-y px-0.5">
+        <Title level={4}>{translator("settings.academicMasters.additionalPrograms.title")}</Title>
         <AntdFlex justify="end" style={{ marginBottom: "16px" }}>
           <AntdButton type="primary" onClick={handleCreateClick}>
             {translator("settings.academicMasters.additionalPrograms.createTitle")}
           </AntdButton>
         </AntdFlex>
-        <AntdFlex>
+        <AntdFlex className="flex-1 ovf-y">
           <CustomTable
             isLoading={isLoading}
             isPagination={false}
@@ -54,7 +54,7 @@ const ProgramAdditonalRequirementComponent: React.FC<IProgramAdditionalRequireme
           <AdditionalProgramModalBody formik={formik} />
         </CustomModal>
       </AntdFlex>
-    </AntdCard>
+    </AntdFlex>
   );
 };
 

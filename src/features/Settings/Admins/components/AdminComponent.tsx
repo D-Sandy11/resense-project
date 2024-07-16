@@ -47,13 +47,17 @@ const AdminsComponent: React.FC<IAdminsComponent> = ({
           {translator("settings.admins.modalTitle.add")}
         </AntdButton>
       </AntdFlex>
-      <AntdFlex className="rs-page-section flex-1">
-        <CustomTable
-          className="wp100"
-          isLoading={isLoading}
-          dataSource={adminListData || []}
-          columns={adminColumns(activeAdminCount)}
-        />
+      <AntdFlex className="rs-page-content flex-1 ovf-y flex-column">
+        <AntdFlex className="flex-1 ovf-y">
+          <AntdFlex className="flex-column p-rel flex-1 ovf-y">
+            <CustomTable
+              className="table-bordered"
+              isLoading={isLoading}
+              dataSource={adminListData || []}
+              columns={adminColumns(activeAdminCount)}
+            />
+          </AntdFlex>
+        </AntdFlex>
       </AntdFlex>
 
       <CustomModal

@@ -40,7 +40,7 @@ const BankAccounts: React.FC = () => {
 
   const formik = useFormik({
     initialValues: initialValues,
-    validationSchema: validationSchema,
+    validationSchema: validationSchema(bankNameInput),
     onSubmit: (values) => handleOnSubmit(values),
   });
 
@@ -50,7 +50,8 @@ const BankAccounts: React.FC = () => {
       branch: values.branch,
       ifsc: values.ifsc,
       account_number: values.account_number,
-      edu_unit_uid: values.edu_unit_uid,
+      // TODO to add educational unit field later
+      // edu_unit_uid: values.edu_unit_uid,
     });
 
     if (data?.success) {
@@ -75,6 +76,7 @@ const BankAccounts: React.FC = () => {
       educationListOptions={educationalUnitData?.data?.educational_unit_list || []}
       bankNameInput={bankNameInput}
       handleRadioChange={handleRadioChange}
+      // TODO
       // selectEducationalUnit={bankAccountDataList?.data?.attributes?.edu_unit_name}
     />
   );

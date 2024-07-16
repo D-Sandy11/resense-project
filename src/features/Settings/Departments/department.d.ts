@@ -1,0 +1,389 @@
+export interface IDepartmentColumn {
+  departmentName: string;
+  departmentCode: string;
+  eduLevel: string;
+  facultyOfStudy: string;
+  subFacultyOfStudy: string;
+  commencementYear: string;
+  has_employee: boolean;
+  has_program: boolean;
+}
+
+export interface INonAcaDemicDepartmentColumn {
+  departmentName: string;
+}
+
+export interface IDetails {
+  departmentName: string;
+  departmentCode: string;
+  eduLevel: string;
+  facultyOfStudy: string;
+  subFacultyOfStudy: string[];
+  commencementYear: string;
+  eduUnit: string;
+}
+
+export interface IEditDetails {
+  name?: string;
+  code?: string;
+  edu_levels?: string;
+  subfaculty_of_study?: string[];
+  faculty_of_study_uid?: string;
+  faculty_of_study?: string;
+  commencement_year?: string;
+  closure_year?: string | null;
+  eduUnit?: string;
+}
+
+export interface ICreateAcademicModal {
+  handleChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  values: IDetails;
+  errors: FormikErrors<IDetails>;
+  setFieldValue: (field: string, value: string | string[] | number | undefined) => void;
+  touched: FormikTouched<IDetails>;
+  dropdownData?: IDropdownData;
+  eduLevelData: IOption[];
+  commencementYearData: IOption[];
+  educationalUnitData: IOption[];
+  facultyData: IOption[];
+  subFacultyData: IOption[];
+  handleFacultyChange: (faculty: string) => void;
+  handleEduLevelChange: (eduLevel: string) => void;
+  activeView: string;
+}
+
+export interface IEditAcademicModal {
+  handleChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+  values: IEditDetails;
+  errors: FormikErrors<IEditDetails>;
+  setFieldValue: (field: string, value: string | string[] | number | undefined) => void;
+  touched: FormikTouched<IEditDetails>;
+  departmentData: IEditDepartmentAttributes;
+  eduLevelData?: IOption[];
+  commencementYearData?: IOption[];
+  educationalUnitData?: IOption[];
+  facultyData?: IOption[];
+  subFacultyData?: IOption[];
+  handleFacultyChange: (faculty: string) => void;
+  handleEduLevelChange: (eduLevel: string) => void;
+  selectedAction: string;
+}
+
+export type IUpdateAdminRequest =
+  | {
+      params: {
+        user: {
+          name?: string;
+          action_params: string;
+        };
+      };
+      uid: string;
+    }
+  | undefined;
+
+export interface IModalConfig {
+  [key: string]: {
+    title: string;
+    primaryButtonText: string;
+    primaryButtonType: "Primary" | "danger";
+  };
+}
+
+export interface IFormValues {
+  name: string;
+  email: string;
+  invitationCheckbox?: boolean;
+}
+
+export interface IUpdateAdminResponse {
+  data?: {
+    data: IAdminItem;
+    message: string;
+    success: boolean;
+  } | void;
+  error?: unknown;
+}
+
+export interface IFetchDepartmentListRequest {
+  filter: {
+    org_uid: string;
+  };
+}
+
+interface IDepartmentAttributes {
+  uid: string;
+  edu_unit_uid: string | null;
+  name: string;
+  code: string;
+  subfaculty_of_study: string[];
+  faculty_of_study_uid: string;
+  is_seeded: boolean;
+  type: string; // Can be "academic" or other types
+  commencement_year: string;
+  status: string; // Can be "active" or "closed"
+  closure_year: string | null;
+  faculty_of_study: string;
+  edu_unit_name: string | null;
+  edu_levels: string[];
+  type?: string;
+  status?: string;
+  has_employee: boolean;
+  has_program: boolean;
+  eduUnit: string;
+  closureYear?: string;
+}
+
+interface IEditDepartmentAttributes {
+  data?: {
+    attributes?: {
+      uid: string;
+      edu_unit_uid: string | null;
+      name: string;
+      code: string;
+      subfaculty_of_study: string[];
+      faculty_of_study_uid: string;
+      is_seeded: boolean;
+      type: string; // Can be "academic" or other types
+      commencement_year: string;
+      status: string; // Can be "active" or "closed"
+      closure_year: string | null;
+      faculty_of_study: string;
+      edu_unit_name: string | null;
+      edu_levels: string[];
+      type?: string;
+      status?: string;
+      has_employee: boolean;
+      has_program: boolean;
+      eduUnit: string;
+      closureYear?: string;
+    };
+  };
+}
+
+export interface IDepartment {
+  id?: string;
+  type?: string; // Assuming "department" is always the type for this structure
+  attributes: IDepartmentAttributes;
+}
+
+export interface IOption {
+  value: string;
+  label: string;
+}
+
+interface IEducationLevel {
+  value: string;
+  label: string;
+  commencement_years: IOption[];
+}
+
+interface IFaculty {
+  value: string;
+  label: string;
+  sub_faculty: IOption[];
+}
+
+// Main response data type
+export interface IDropdownData {
+  educational_unit_list: IOption[];
+  edu_level: IEducationLevel[];
+  faculty: IFaculty[];
+}
+
+// Complete response type
+export interface IDropdownApiResponse {
+  success: boolean;
+  data: IDropdownData;
+  message: string;
+}
+
+export interface IDepartmentComponent {
+  toggleCreateAcademicDept: () => void;
+  isCreateAcademicModalOpen: boolean;
+  handleOnCancel: () => void;
+  formik: FormikProps<FormValues>;
+  isLoading: boolean;
+  nonAcademicDeptList: IDepartment[];
+  activeDepatList: IDepartment[];
+  closedDepatList: IDepartment[];
+  dropdownData?: IDropdownData;
+  eduLevelData: IOption[];
+  commencementYearData: IOption[];
+  educationalUnitData: IOption[];
+  facultyData: IOption[];
+  subFacultyData: IOption[];
+  handleFacultyChange: (faculty: string) => void;
+  handleEduLevelChange: (eduLevel: string) => void;
+  activeView: string;
+  setActiveView: (activeView: string) => void;
+}
+
+interface IRequestDepartment {
+  name?: string;
+  code?: string;
+  edu_unit_uid?: string;
+  faculty_of_study_uid?: string;
+  subfaculty_of_study?: string[];
+  edu_levels?: string[];
+  commencement_year?: string;
+  type?: string;
+  status?: string;
+  closure_year?: string;
+}
+
+export interface ICreateNewDepartmentRequest {
+  department: IRequestDepartment;
+}
+
+export interface IFetchDepartmentDetailsRequest {
+  uid: string;
+}
+
+export interface IUpdateDepartmentRequest {
+  payload: { department?: IRequestDepartment };
+  uid: string;
+}
+
+export interface ISubFacultyListResponse {
+  success: boolean;
+  data: { sub_faculties: IOption[]; edu_levels: IOption[] };
+  message: string;
+}
+
+export interface ISubFacultyAttributesData {
+  subFaculty?: string;
+}
+
+export interface ISubFacultyAttributes {
+  id?: string;
+  attributes?: ISubFacultyAttributesData;
+}
+
+export interface IFetchDepartmentsResponce {
+  data?: {
+    data: IDepartment[];
+    message: string;
+    success: boolean;
+  } | void;
+  error?: unknown;
+}
+
+export interface IFetchDepartmentsResponce1 {
+  data?: {
+    data: IDepartment[];
+    message: string;
+    success: boolean;
+  } | void;
+}
+
+export interface IEduLevel {
+  value: string;
+  label: string;
+  commencement_years: { value: string; label: string }[];
+}
+
+export interface IFaculty {
+  value: string;
+  label: string;
+  sub_faculty: { value: string; label: string }[];
+}
+
+export interface IDropdownDataResponse {
+  data: {
+    edu_level: IEduLevel[];
+    faculty: IFaculty[];
+    educational_unit_list: { value: string; label: string }[];
+  };
+}
+
+export interface IHandleEditApiResponse {
+  data?: ResponseData;
+  message?: string;
+}
+
+interface IResponseData {
+  success: boolean;
+  data: IDepartmentData;
+}
+
+interface IDepartmentData {
+  id: string;
+  type: string;
+  attributes: IDepartmentAttributes;
+}
+
+interface IDepartmentAttributes {
+  uid?: string;
+  edu_unit_uid?: string;
+  name?: string;
+  code?: string;
+  subfaculty_of_study?: string[];
+  faculty_of_study_uid?: string;
+  is_seeded?: boolean;
+  type?: string;
+  commencement_year?: string;
+  status?: string;
+  closure_year?: string | null;
+  has_employee?: boolean;
+  has_program?: boolean;
+  faculty_of_study?: string;
+  edu_unit_name?: string;
+  edu_levels?: string[];
+  is_closable?: boolean;
+}
+
+export interface ICreateDepartmentValues {
+  departmentName?: string;
+  departmentCode?: string;
+  eduLevel?: string;
+  facultyOfStudy?: string;
+  subFacultyOfStudy?: string[];
+  commencementYear?: string;
+  eduUnit?: string;
+}
+
+export interface IDepartmentBodyProps {
+  formik: FormikProps<FormValues>;
+  selectedAction: string | undefined;
+  item: IDepartment;
+  departmentData: IEditDepartmentAttributes;
+  eduLevelData: IOption[];
+  commencementYearData: IOption[];
+  facultyData: IOption[];
+  subFacultyData: IOption[];
+  handleFacultyChange: (faculty: string) => void;
+  handleEduLevelChange: (eduLevel: string) => void;
+  educationalUnitData: IOption[];
+}
+
+interface ICreateDepartmentResponce {
+  success: boolean;
+  data: {
+    id: string;
+    type: string;
+    attributes: {
+      uid?: string;
+      edu_unit_uid?: string;
+      name?: string;
+      code?: string;
+      subfaculty_of_study?: string[];
+      faculty_of_study_uid?: string;
+      is_seeded?: boolean;
+      type?: string;
+      commencement_year?: string | null;
+      status?: string;
+      closure_year?: string | null;
+      has_employee?: boolean;
+      has_program?: boolean;
+      faculty_of_study?: string;
+      edu_unit_name?: string;
+      edu_levels?: string[];
+      is_closable?: boolean;
+    };
+  };
+  message: string;
+}
+
+export interface ISubFacultyListRequest {
+  value: string[];
+}

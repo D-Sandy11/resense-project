@@ -7,9 +7,10 @@ import {
   CheckOutlined,
   SettingOutlined,
   MailOutlined,
+  RightCircleOutlined,
 } from "@/core/AntdIconsWrappers";
 
-import { ADMISSION, ATTENDANCE, DASHBOARD, EMPLOYEE } from "@/shared/CustomSidebar/constants";
+import { ADMISSION, ATTENDANCE, DASHBOARD, EMPLOYEE, VISIONANDMISSION } from "@/shared/CustomSidebar/constants";
 import translator from "@/i18n/translator";
 
 export type MenuItem = Required<MenuProps>["items"][number];
@@ -43,18 +44,16 @@ export const dashboardMenu: MenuItem[] = [
 
 export const employeeMenu = (): MenuItem[] => [
   {
-    key: "sub1",
+    key: "employeeSettings",
     label: translator("employeeMenu.employeeSettings"),
-    icon: <MailOutlined />,
     children: [
-      { key: "formfields", label: translator("employeeMenu.formFields") },
+      { key: "formFields", label: translator("employeeMenu.formFields") },
       { key: "masters", label: translator("employeeMenu.masters") },
     ],
   },
   {
-    key: "sub2",
-    label: "Employee 2",
-    icon: <AppstoreOutlined />,
+    key: "employee-record",
+    label: "Employee Record",
   },
 ];
 
@@ -97,6 +96,16 @@ export const attendanceMenu: MenuItem[] = [
   },
 ];
 
+export const vissionAndMissionMenu: MenuItem[] = [
+  {
+    key: "univeristyInstitute",
+    label: "University/Institute",
+  },
+  {
+    key: "department",
+    label: "Department",
+  },
+];
 export const tabItems: TabsProps["items"] = [
   {
     key: DASHBOARD,
@@ -117,5 +126,10 @@ export const tabItems: TabsProps["items"] = [
     key: ATTENDANCE,
     label: "Attendance",
     icon: <CheckOutlined />,
+  },
+  {
+    key: VISIONANDMISSION,
+    label: "VisionAndMission",
+    icon: <RightCircleOutlined />,
   },
 ];

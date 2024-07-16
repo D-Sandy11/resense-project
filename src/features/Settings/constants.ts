@@ -20,7 +20,13 @@ export const ACTIVATE = "activate";
 export const DEACTIVATE = "deactivate";
 export const RESEND_INVITATION = "resendInvitation";
 export const CANCEL_INVITATION = "cancelInvitation";
+export const CLOSE_PROGRAM = "closeProgram";
 
 //bank account constants
 export const MANUAL = "manual";
 export const SELECT = "select";
+
+//Departmesnts constants
+export const ACADEMIC = "academic";
+export const NONACADEMIC = "non-academic";
+export const CLOSED_DEPARMENTS = "closed";

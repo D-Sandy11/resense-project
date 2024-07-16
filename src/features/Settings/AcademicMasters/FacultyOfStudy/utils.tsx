@@ -1,7 +1,7 @@
 import * as Yup from "yup";
 
 import ActionPopover from "@/features/Settings/AcademicMasters/FacultyOfStudy/containers/ActionPopover";
-import { AntdTag } from "@/core/AntdWrappers";
+import { AntdFlex, AntdTag } from "@/core/AntdWrappers";
 
 import translator from "@/i18n/translator";
 
@@ -12,7 +12,6 @@ import {
 } from "@/features/Settings/AcademicMasters/FacultyOfStudy/faculty";
 import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
 import { DELETE, EDIT } from "@/features/Settings/constants";
-import { nameRegx } from "@/utils/constants/validateConstant";
 
 export const facultyInitialValues: IfacultyAndSubFacultyDetails = {
   facultyOfStudy: "",
@@ -25,9 +24,7 @@ export const updateFacultyInitialValues = (name: string, subFacultyOfStudy: stri
 
 export const validationSchema = Yup.object({
   facultyOfStudy: Yup.string()
-    .matches(nameRegx, "settings.academicMasters.facultyOfStudy.alphatbetsRequired")
     .min(3, "settings.academicMasters.facultyOfStudy.minCharactersRequired")
-    .max(20, "settings.academicMasters.facultyOfStudy.maxCharactersRequired")
     .required("settings.academicMasters.facultyOfStudy.facultyRequired"),
   subFacultyOfStudy: Yup.array()
     .of(Yup.string())
@@ -60,8 +57,15 @@ const facultyColumns = () => [
     title: translator("settings.academicMasters.facultyOfStudy.subFacultyColumn"),
     dataIndex: ["attributes", "sub_faculties"],
     key: "subFacultyOfStudy",
-    render: (record: { data: ISubFacultyAttributes[] }) =>
-      record?.data?.map((subFaculty, index) => <AntdTag key={index}>{subFaculty.attributes?.label}</AntdTag>),
+    render: (record: { data: ISubFacultyAttributes[] }) => (
+      <AntdFlex wrap gap="small">
+        {record?.data?.map((subFaculty, index) => (
+          <AntdTag key={index} className="m-0">
+            {subFaculty.attributes?.label}
+          </AntdTag>
+        ))}
+      </AntdFlex>
+    ),
   },
   {
     title: translator("settings.academicMasters.facultyOfStudy.actionColumn"),

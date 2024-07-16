@@ -14,9 +14,6 @@ export const otpRegExp = /^\d$/;
 //Allow only alphabets and white spaces
 export const nameRegx = /^[A-Za-z ]+$/;
 
-//This regex allows user to enter alphababets and round braces.
-export const programAdditonalRequirementRegex = /^[\(\)a-zA-Z\s]+$/;
-
 export const roleRegx = /^super_admin$/;
 
 export const mobileRegExp = /^\d{10}$/;
@@ -35,3 +32,6 @@ export const bankNameRegx = /^[A-Za-z\s]+$/;
 export const numberExp = /^[0-9]+$/;
 
 export const ifscExp = /^(?=.*[a-zA-Z])(?=.*[0-9])[a-zA-Z0-9]{11}$/;
+
+// alphanumeric 4 char
+export const departmentCodeRegex = /^[a-zA-Z0-9]{4}$/;
