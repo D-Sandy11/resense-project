@@ -255,6 +255,40 @@
         "invitationSent": "Invitation Sent"
       }
     },
+    "departments": {
+      "title": "Departments",
+      "createDepartmentModalTitle": "Create Academic Department",
+      "createDepartment": "Create Academic Departments",
+      "createNonDepartment": "Create Non-academic Departments",
+      "academicDepartments": "Academic Departments",
+      "nonAcademicDepartments": "Non Academic Departments",
+      "nameAndcode": "Name And Code",
+      "departmentName": "Department Name",
+      "departmentCode": "Department Code",
+      "eduLevel": "Education Level",
+      "facultyOfStudy": "Faculty of Study",
+      "subFacultyOfStudy": "Sub-faculty of Study",
+      "commencementYear": "Commencement Year",
+      "closureYear": "Closure Year",
+      "departmentActiveWarning": "Department is currently Active",
+      "deleteTitle": "Delete Department",
+      "editTitle": "Edit Department",
+      "eduUnit": " Eductional Unit",
+      "closePromgram": "Close Department",
+      "departmentRequired": "Department Name is required",
+      "departmentCodeRequired": "Department Code is required",
+      "departmentCodeCharacter": "Department Code must be Four alphanumeric characters",
+      "eduLevelRequired": "Education Level is required",
+      "facultyRequired": "Faculty of Study is required",
+      "subFacultyRequired": "Sub Faculty of Study is required",
+      "commencementYearRequired": "Commencement Year is required",
+      "eduUnitRequired": "Education Unit is required",
+      "educationUnit": "Education Unit",
+      "action": "Action",
+      "activeDepartments": "Active Departments",
+      "closedDepartments": "Closed Departments",
+      "create": "Create"
+    },
     "educationalUnit": {
       "title": "Educational Units",
       "createButtonTitle": "Create Educational Unit",
@@ -270,7 +304,8 @@
         "nameLabel": "Educational Unit Name",
         "codeLabel": "Educational Unit Code",
         "createButton": "Create",
-        "cancelButton": "Cancel"
+        "cancelButton": "Cancel",
+        "closeProgram": "Close Program"
       },
       "modalTitle": {
         "create": "Create Educational Unit",
@@ -341,6 +376,7 @@
     "cancelInvitation": "Cancel Invitation",
     "cancelButtonText": "Cancel",
     "create": "Create",
+    "closeProgram": "Close Department",
     "download": "Download Report",
     "buttons": {
       "add": "Add",
@@ -352,6 +388,7 @@
       "deactivate": "Deactivate",
       "resendInvitation": "Resend",
       "cancelInvitation": "Cancel Invitation",
+      "closeDepartment": "Close Department",
       "create": "Create"
     }
   },

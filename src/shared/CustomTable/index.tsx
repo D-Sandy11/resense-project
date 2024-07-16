@@ -5,6 +5,12 @@ import CustomSpinner from "@/shared/CustomSpinner";
 import { IsubFacultyData, IAcademicDetails } from "@/features/Settings/settings";
 import { IAdminColumn, IAdminItem } from "@/features/Settings/Admins/admins";
 import { ItermDuration } from "@/features/Settings/TermDuration/termDuration";
+import {
+  IDepartmentColumn,
+  INonAcaDemicDepartmentColumn,
+  IDepartment,
+  IDepartmentAttributes,
+} from "@/features/Settings/Departments/department";
 import { IAllAccounts, IUser } from "@/features/LandingPage/LandingPage";
 import { IBankAccount } from "@/features/Settings/BankAccounts/AddBankAccount";
 import { IFacultyData } from "@/features/Settings/AcademicMasters/FacultyOfStudy/faculty";
@@ -28,6 +34,15 @@ type ICommonType =
   | IsubFacultyData
   | ItermDuration
   | IAcademicDetails
+  | IAdminItem
+  | IAllAccounts
+  | IAcademicDetails
+  | IUser
+  | IDepartmentColumn
+  | INonAcaDemicDepartmentColumn
+  | IUser
+  | IDepartmentColumn
+  | INonAcaDemicDepartmentColumn
   | IAdminColumn
   | IUser
   | IBankAccount
@@ -37,6 +52,8 @@ type ICommonType =
   | IProgramRequirement
   | IProgramStructureItem
   | IEducationalUnitResponse
+  | IDepartment
+  | IDepartmentAttributes
   | IGenderData
   | IDesignationData
   | IAppointmentData

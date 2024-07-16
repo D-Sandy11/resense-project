@@ -19,6 +19,7 @@ import session from "@/utils/helpers/session";
 import { initialState } from "@/features/LandingPage/slice";
 
 import { LOGGED_IN_USER } from "@/utils/constants/appConstants";
+import departmentsApi from "@/features/Settings/Departments/api";
 import formFieldsApi from "@/features/Employees/EmployeesSettings/FormFields/api";
 import visionMissionuniversityApi from "@/features/VisionAndMission/UniversityInstituteLevel/api";
 import visionMissionDepartmentApi from "@/features/VisionAndMission/DepartmentLevel/api";
@@ -41,6 +42,7 @@ const store = configureStore({
       programAdditionalRequirementApi.middleware,
       documentsApi.middleware,
       educationalUnitApi.middleware,
+      departmentsApi.middleware,
       genderApi.middleware,
       appointmentApi.middleware,
       designationApi.middleware,

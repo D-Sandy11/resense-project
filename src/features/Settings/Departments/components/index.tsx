@@ -1,0 +1,164 @@
+import React from "react";
+
+import { AntdButton, AntdFlex, Typography } from "@/core/AntdWrappers";
+
+import CustomModal from "@/shared/CustomModal";
+import { CustomTable } from "@/shared/CustomTable";
+import CreateAcademicDeptModal from "@/features/Settings/Departments/components/CreateAcademicDeptModal";
+import CustomTabs from "@/shared/CustomTab";
+
+import { departmentColumns, nonAcaDepartmentColumns } from "@/features/Settings/Departments/utils";
+import { ACADEMIC, NONACADEMIC } from "@/features/Settings/constants";
+
+import translator from "@/i18n/translator";
+
+import { IDepartmentComponent } from "@/features/Settings/Departments/department";
+
+import { SETTINGS_ROUTES } from "@/utils/constants/routeConstants";
+
+const { ACTIVE_DEPARTMENTS, CLOSED_DEPARTMENTS } = SETTINGS_ROUTES;
+
+const { Title } = Typography;
+
+const DepartmentsComponent: React.FC<IDepartmentComponent> = ({
+  toggleCreateAcademicDept,
+  isCreateAcademicModalOpen,
+  formik,
+  nonAcademicDeptList,
+  activeDepatList,
+  closedDepatList,
+  eduLevelData,
+  commencementYearData,
+  educationalUnitData,
+  facultyData,
+  subFacultyData,
+  handleFacultyChange,
+  handleEduLevelChange,
+  activeView,
+  setActiveView,
+}) => {
+  const ActiveDepartments = () => {
+    return (
+      <CustomTable isPagination={false} dataSource={activeDepatList} columns={departmentColumns()} className="wp100" />
+    );
+  };
+
+  const ClosedDepartments = () => {
+    return (
+      <CustomTable isPagination={false} dataSource={closedDepatList} columns={departmentColumns()} className="wp100" />
+    );
+  };
+
+  const showAcademicDepartments = () => {
+    setActiveView(ACADEMIC);
+  };
+
+  const showNonAcademicDepartments = () => {
+    setActiveView(NONACADEMIC);
+  };
+
+  const renderView = () => {
+    switch (activeView) {
+      case ACADEMIC:
+        return (
+          <AntdFlex vertical gap="large" className="p-0.75">
+            <CustomTabs
+              items={items}
+              primaryButtonText={translator("settings.departments.createDepartment")}
+              handlePrimaryButtonClick={toggleCreateAcademicDept}
+            />
+          </AntdFlex>
+        );
+      case NONACADEMIC:
+        return (
+          <AntdFlex vertical gap="small" className="p-0.75">
+            <AntdFlex justify="flex-end">
+              <AntdButton type="primary" onClick={toggleCreateAcademicDept}>
+                {translator("settings.departments.createNonDepartment")}
+              </AntdButton>
+            </AntdFlex>
+            <CustomTable
+              isPagination={false}
+              dataSource={nonAcademicDeptList}
+              columns={nonAcaDepartmentColumns()}
+              className="wp100"
+            />
+          </AntdFlex>
+        );
+      default:
+        return null;
+    }
+  };
+
+  const items = [
+    {
+      key: ACTIVE_DEPARTMENTS,
+      label: translator("settings.departments.activeDepartments"),
+      children: <ActiveDepartments />,
+    },
+    {
+      key: CLOSED_DEPARTMENTS,
+      label: translator("settings.departments.closedDepartments"),
+      children: <ClosedDepartments />,
+    },
+  ];
+  return (
+    <AntdFlex vertical gap={16} className="flex-1 ovf-y">
+      <AntdFlex justify="space-between" className="rs-sub-page-head">
+        <AntdFlex gap="small" align="center">
+          <Title level={5} className="fw-bold">
+            {translator("settings.departments.title")}
+          </Title>
+        </AntdFlex>
+      </AntdFlex>
+      <AntdFlex className="rs-page-content flex-1 ovf-y flex-column">
+        <AntdFlex className="flex-1 ovf-y">
+          <AntdFlex className="flex-column p-rel flex-1 ovf-y" gap={12}>
+            <AntdFlex gap="large">
+              <AntdButton onClick={showAcademicDepartments} type="default">
+                {translator("settings.departments.academicDepartments")}
+              </AntdButton>
+
+              <AntdButton onClick={showNonAcademicDepartments} type="default">
+                {translator("settings.departments.nonAcademicDepartments")}
+              </AntdButton>
+            </AntdFlex>
+            <AntdFlex className="rs-card flex-column bg-light p-rel mh100 ovf-y">{renderView()}</AntdFlex>
+          </AntdFlex>
+        </AntdFlex>
+      </AntdFlex>
+      {isCreateAcademicModalOpen && (
+        <CustomModal
+          title={translator("settings.departments.createDepartmentModalTitle")}
+          isOpen={isCreateAcademicModalOpen}
+          closable={false}
+          footer={null}
+          width={1000}
+          primaryButtonText={translator("settings.departments.create")}
+          cancelText="Cancel"
+          handlePrimaryButtonClick={formik.handleSubmit}
+          handleOnCancel={toggleCreateAcademicDept}
+          className="full-screen-modal"
+        >
+          <CreateAcademicDeptModal
+            setFieldValue={formik.setFieldValue}
+            values={formik.values}
+            errors={formik.errors}
+            touched={formik.touched}
+            handleChange={formik.handleChange}
+            eduLevelData={eduLevelData}
+            commencementYearData={commencementYearData}
+            educationalUnitData={educationalUnitData}
+            facultyData={facultyData}
+            subFacultyData={subFacultyData}
+            handleFacultyChange={handleFacultyChange}
+            handleEduLevelChange={handleEduLevelChange}
+            activeView={activeView}
+          />
+        </CustomModal>
+      )}
+    </AntdFlex>
+  );
+};
+
+export default DepartmentsComponent;

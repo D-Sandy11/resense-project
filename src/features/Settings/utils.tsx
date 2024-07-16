@@ -11,6 +11,7 @@ const {
   ACADEMIC_MASTERS_DETAILS,
   EDUCATIONAL_UNIT,
   BANK_ACCOUNTS,
+  DEPARTMENTS,
 } = SETTINGS_ROUTES;
 
 export const settingsMenuOptions = () => [
@@ -36,7 +37,7 @@ export const settingsMenuOptions = () => [
   },
   {
     title: translator("settings.menuOptions.departments"),
-    path: NOT_FOUND,
+    path: DEPARTMENTS,
   },
   {
     title: translator("settings.menuOptions.programs"),
