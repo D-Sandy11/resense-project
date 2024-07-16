@@ -58,7 +58,7 @@ export interface IEditAcademicModal {
   errors: FormikErrors<IEditDetails>;
   setFieldValue: (field: string, value: string | string[] | number | undefined) => void;
   touched: FormikTouched<IEditDetails>;
-  departmentData: IDepartmentAttributes;
+  departmentData: IEditDepartmentAttributes;
   eduLevelData?: IOption[];
   commencementYearData?: IOption[];
   educationalUnitData?: IOption[];
@@ -131,6 +131,33 @@ interface IDepartmentAttributes {
   has_program: boolean;
   eduUnit: string;
   closureYear?: string;
+}
+
+interface IEditDepartmentAttributes {
+  data?: {
+    attributes?: {
+      uid: string;
+      edu_unit_uid: string | null;
+      name: string;
+      code: string;
+      subfaculty_of_study: string[];
+      faculty_of_study_uid: string;
+      is_seeded: boolean;
+      type: string; // Can be "academic" or other types
+      commencement_year: string;
+      status: string; // Can be "active" or "closed"
+      closure_year: string | null;
+      faculty_of_study: string;
+      edu_unit_name: string | null;
+      edu_levels: string[];
+      type?: string;
+      status?: string;
+      has_employee: boolean;
+      has_program: boolean;
+      eduUnit: string;
+      closureYear?: string;
+    };
+  };
 }
 
 export interface IDepartment {
@@ -319,7 +346,7 @@ export interface IDepartmentBodyProps {
   formik: FormikProps<FormValues>;
   selectedAction: string | undefined;
   item: IDepartment;
-  departmentData: IDepartmentAttributes;
+  departmentData: IEditDepartmentAttributes;
   eduLevelData: IOption[];
   commencementYearData: IOption[];
   facultyData: IOption[];

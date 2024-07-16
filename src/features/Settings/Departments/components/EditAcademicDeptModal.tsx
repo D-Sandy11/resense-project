@@ -14,6 +14,7 @@ import {
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 
 import translator from "@/i18n/translator";
+import { closureYearArray } from "@/features/Settings/Departments/utils";
 
 import { ACADEMIC, CLOSE_PROGRAM } from "@/features/Settings/constants";
 import { IEditAcademicModal } from "@/features/Settings/Departments/department";
@@ -215,14 +216,8 @@ const EditAcademicDeptModal: React.FC<IEditAcademicModal> = ({
                 onChange={(value) => setFieldValue("closureYear", value)}
                 value={departmentDetailData?.closureYear}
                 style={{ width: "100%" }}
-              >
-                <Select.Option value="2023-24" name="closureYear">
-                  2023-24
-                </Select.Option>
-                <Select.Option value="2024-25" name="closureYear">
-                  2024-25
-                </Select.Option>
-              </Select>
+                options={closureYearArray}
+              />
             </AntdForm.Item>
           </AntdFlex>
         </>

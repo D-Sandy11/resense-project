@@ -187,3 +187,9 @@ export const mapFaculty = (dropdownData: IDropdownDataResponse): Array<{ value: 
     })) || []
   );
 };
+
+// TODO will remove this in future.Will get closure year form backend
+export const closureYearArray: { value: string; label: string }[] = [
+  { value: "2023-24", label: "2023-24" },
+  { value: "2024-25", label: "2024-25" },
+];
