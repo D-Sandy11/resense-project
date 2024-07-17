@@ -46,7 +46,7 @@ const TermDuration: React.FC<ITermDurationProps> = ({
         <AntdFlex className="flex-1 ovf-y" gap={12}>
           <AntdFlex vertical={true} className="ovf-y">
             <CustomListWithSearch
-              academicYears={academicYears}
+              year={academicYears}
               title={translator("settings.termDuration.academicYear")}
               onYearClick={handleYearClick}
             />
