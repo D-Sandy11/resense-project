@@ -49,8 +49,8 @@ export interface IAcademicProps {
 export interface IEditAcademicYear {
   academicType?: string;
   academicYear?: Date | null | string;
-  startDate: Date | null;
-  endDate: Date | null;
+  startDate: Date | null | string;
+  endDate: Date | null | string;
   applyToAll: boolean;
 }
 
@@ -157,8 +157,8 @@ export interface IputApiResponse {
 }
 
 interface IEditAcademicYearPayload {
-  start_date: Date | null;
-  end_date: Date | null;
+  start_date: Date | null | string;
+  end_date: Date | null | string;
 }
 
 interface IUpdateAcademicYearRequest {

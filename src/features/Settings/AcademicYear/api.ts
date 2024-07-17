@@ -56,10 +56,10 @@ const academicYearApi = createApi({
       providesTags: ["academicList"],
     }),
     putAcademicYear: builder.mutation<IputApiResponse, IUpdateAcademicYearRequest>({
-      query: ({ uid, ...rest }) => ({
-        url: ACADEMICYEARPUTURL.replace(":uid", uid),
+      query: ({ uid, payload }) => ({
+        url: `${ACADEMICYEARPUTURL}/${uid}`,
         method: PUT,
-        body: rest,
+        data: payload,
         showSuccesNotification: true,
       }),
       invalidatesTags: ["academicList"],

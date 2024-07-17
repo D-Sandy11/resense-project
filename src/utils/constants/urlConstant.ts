@@ -44,7 +44,7 @@ export const DESIGNATION_REORDER_URL = "designations/reorder";
 export const ACADEMICYEARURL = "org_academic_years/added_unadded_years";
 export const ACADEMICYEARPOSTURL = "org_academic_years";
 export const ACADEMICYEARGETURL = "org_academic_years/fetch_academic_year";
-export const ACADEMICYEARPUTURL = "org_academic_years/:uid";
+export const ACADEMICYEARPUTURL = "org_academic_years";
 export const ACADEMICYEARAUTOFILLURL = "org_academic_years/auto_fetch_dates";
 
 // Vision and Mission APIs

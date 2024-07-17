@@ -31,8 +31,8 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
     const initialValues: IEditAcademicYear = {
       academicType: item.edu_level,
       academicYear: item.academicYear,
-      startDate: new Date(item.start_date),
-      endDate: new Date(item.end_date),
+      startDate: item.start_date,
+      endDate: item.end_date,
       applyToAll: false,
     };
 
@@ -41,6 +41,8 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
 
   // API call to update Academic year
   const handleOnSubmit = async (values: IEditAcademicYear) => {
+    console.log("handleOnSubmit values" + JSON.stringify(values));
+
     try {
       const uid = item.uid;
       const payload = {
@@ -48,6 +50,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
         end_date: values.endDate,
       };
 
+      console.log(payload);
       const response = await updateAcademicYear({ uid: uid, payload: payload }).unwrap();
 
       if (response.success) {
@@ -63,7 +66,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
     enableReinitialize: true,
     initialValues: editInitialValues,
     validationSchema: editValidationSchema,
-    onSubmit: handleOnSubmit,
+    onSubmit: (values) => handleOnSubmit(values),
   });
 
   return (

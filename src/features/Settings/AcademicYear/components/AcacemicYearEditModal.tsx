@@ -6,6 +6,7 @@ import { AntdFlex, AntdTypography, AntdDatePicker, AntdCheckbox, AntdForm } from
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 
 import translator from "@/i18n/translator";
+import { DATE_FORMAT_YYYY_MM_DD } from "@/utils/constants/dateConstants";
 
 import { IAcademicYearEditFormProps } from "@/features/Settings/AcademicYear/academicYear";
 
@@ -18,8 +19,6 @@ const AcademicYearEditForm: React.FC<IAcademicYearEditFormProps> = ({
   touched,
   editFormik,
 }) => {
-  const dateFormat = "YYYY-MM-DD";
-
   return (
     <AntdForm layout="vertical">
       <AntdFlex vertical gap={20}>
@@ -38,9 +37,9 @@ const AcademicYearEditForm: React.FC<IAcademicYearEditFormProps> = ({
               help={errors.startDate && touched.startDate ? translator(errors.startDate) : ""}
             >
               <AntdDatePicker
-                value={values.startDate ? dayjs(values.startDate, dateFormat) : null}
-                format={dateFormat}
-                onChange={(date) => setFieldValue("startDate", date ? date.format(dateFormat) : undefined)}
+                value={values.startDate ? dayjs(values.startDate, DATE_FORMAT_YYYY_MM_DD) : null}
+                format={DATE_FORMAT_YYYY_MM_DD}
+                onChange={(date) => setFieldValue("startDate", date ? date.format(DATE_FORMAT_YYYY_MM_DD) : undefined)}
                 className="wp100"
               />
             </AntdForm.Item>
@@ -52,9 +51,9 @@ const AcademicYearEditForm: React.FC<IAcademicYearEditFormProps> = ({
               help={errors.endDate && touched.endDate ? translator(errors.endDate) : ""}
             >
               <AntdDatePicker
-                value={values.endDate ? dayjs(values.startDate, dateFormat) : null}
-                format={dateFormat}
-                onChange={(date) => setFieldValue("endDate", date ? date.format(dateFormat) : undefined)}
+                value={values.endDate ? dayjs(values.endDate, DATE_FORMAT_YYYY_MM_DD) : null}
+                format={DATE_FORMAT_YYYY_MM_DD}
+                onChange={(date) => setFieldValue("endDate", date ? date.format(DATE_FORMAT_YYYY_MM_DD) : undefined)}
                 className="wp100"
               />
             </AntdForm.Item>
@@ -65,11 +64,7 @@ const AcademicYearEditForm: React.FC<IAcademicYearEditFormProps> = ({
           validateStatus={errors.applyToAll && touched.applyToAll ? "error" : ""}
           help={errors.applyToAll && touched.applyToAll ? translator(errors.applyToAll) : ""}
         >
-          <AntdCheckbox
-            checked={values.checked}
-            onChange={editFormik.handleChange}
-            //onChange={(e) => setFieldValue("applyToAll", e.target.checked)}
-          >
+          <AntdCheckbox name="applyToAll" checked={values.applyToAll} onChange={editFormik.handleChange}>
             {translator("settings.academicYear.checkboxText")}
           </AntdCheckbox>
         </AntdForm.Item>
