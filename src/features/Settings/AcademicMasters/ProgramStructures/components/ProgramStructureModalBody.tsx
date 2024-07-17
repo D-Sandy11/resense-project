@@ -245,7 +245,7 @@ const ProgramStructureModalBody: React.FC<IProgramStructureModalBody> = ({
               </AntdForm.Item>
             </AntdCol>
             <AntdCol span={8}>
-              <Form.Item label={termTypeLable()}>
+              <Form.Item required label={termTypeLable()}>
                 <Form.List name="term_type">
                   {(fields, { add, remove }) => (
                     <>
