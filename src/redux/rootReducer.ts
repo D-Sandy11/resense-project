@@ -20,6 +20,7 @@ import universitesInstituteApi from "@/features/Settings/UniversityOrInstitute/a
 import formFieldsApi from "@/features/Employees/EmployeesSettings/FormFields/api";
 import visionMissionuniversityApi from "@/features/VisionAndMission/UniversityInstituteLevel/api";
 import visionMissionDepartmentApi from "@/features/VisionAndMission/DepartmentLevel/api";
+import academicYearApi from "@/features/Settings/AcademicYear/api";
 
 const rootReducer = combineReducers({
   login: loginReducer,
@@ -37,6 +38,7 @@ const rootReducer = combineReducers({
   [genderApi.reducerPath]: genderApi.reducer,
   [appointmentApi.reducerPath]: appointmentApi.reducer,
   [designationApi.reducerPath]: designationApi.reducer,
+  [academicYearApi.reducerPath]: academicYearApi.reducer,
   [universitesInstituteApi.reducerPath]: universitesInstituteApi.reducer,
   [formFieldsApi.reducerPath]: formFieldsApi.reducer,
   [visionMissionuniversityApi.reducerPath]: visionMissionuniversityApi.reducer,

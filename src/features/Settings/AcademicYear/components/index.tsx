@@ -1,22 +1,30 @@
 import React from "react";
+
+import { AntdButton, AntdFlex, Typography } from "@/core/AntdWrappers";
+
+import { CustomTable } from "@/shared/CustomTable";
 import CustomModal from "@/shared/CustomModal";
 import CustomListWithSearch from "@/shared/CustomListWithSearch";
-import { AntdButton, AntdFlex, Typography } from "@/core/AntdWrappers";
-import translator from "@/i18n/translator";
-import AcademicYearEditForm from "@/features/Settings/AcademicYear/components/AcacemicYearEditModal";
 import AddAcademicYearEditModel from "@/features/Settings/AcademicYear/components/AddAcademicYearModal";
-import academicDetails, { academicYears, columns } from "@/features/Settings/AcademicYear/utils";
-import { AcademicProps } from "@/features/Settings/settings";
-import { CustomTable } from "@/shared/CustomTable";
+
+import translator from "@/i18n/translator";
+import { columns } from "@/features/Settings/AcademicYear/utils";
+
+import { IAcademicProps } from "@/features/Settings/AcademicYear/academicYear";
+
 const { Title } = Typography;
 
-const AcademicYearsComponent: React.FC<AcademicProps> = ({
+const AcademicYearsComponent: React.FC<IAcademicProps> = ({
   handleButtonClick,
   handleYearClick,
-  handleEditClick,
   isModalVisible,
-  isEditModalVisible,
-  formik,
+  addFormik,
+  dropDown,
+  year,
+  academicYearList,
+  onAcademicYearChange,
+  autoFilledValuesData,
+  selectedAcademicYearFromList,
 }) => {
   return (
     <AntdFlex vertical gap={16} className="flex-1 ovf-y">
@@ -34,7 +42,7 @@ const AcademicYearsComponent: React.FC<AcademicProps> = ({
         <AntdFlex className="flex-1 ovf-y" gap={12}>
           <AntdFlex vertical={true} className="ovf-y">
             <CustomListWithSearch
-              academicYears={academicYears}
+              year={year}
               title={translator("settings.academicYear.addAcademicYear")}
               onYearClick={handleYearClick}
             />
@@ -43,43 +51,39 @@ const AcademicYearsComponent: React.FC<AcademicProps> = ({
             <CustomTable
               className="table-with-heading"
               isPagination={false}
-              dataSource={academicDetails}
-              columns={columns(handleEditClick)}
-              tableTitle={translator("settings.academicYear.yearTitle")}
+              dataSource={academicYearList}
+              columns={columns()}
+              tableTitle={selectedAcademicYearFromList}
             />
           </AntdFlex>
         </AntdFlex>
       </AntdFlex>
 
-      <CustomModal
-        title={translator("settings.academicYear.editAcademicYears")}
-        isOpen={isEditModalVisible}
-        closable={false}
-        footer={null}
-        width={700}
-        primaryButtonText="Update"
-        cancelText="Cancel"
-        handlePrimaryButtonClick={() => {}}
-        handleOnCancel={handleEditClick}
-        className="rs-org-modal rs-org-modal-md"
-      >
-        <AcademicYearEditForm formik={formik} />
-      </CustomModal>
-
-      <CustomModal
-        title={translator("settings.academicYear.addAcademicYear")}
-        isOpen={isModalVisible}
-        closable={false}
-        footer={null}
-        width={700}
-        primaryButtonText="Update"
-        cancelText="Cancel"
-        handlePrimaryButtonClick={() => {}}
-        handleOnCancel={handleButtonClick}
-        className="rs-org-modal rs-org-modal-md"
-      >
-        <AddAcademicYearEditModel formik={formik} />
-      </CustomModal>
+      {isModalVisible && (
+        <>
+          <CustomModal
+            title={translator("settings.academicYear.addAcademicYear")}
+            isOpen={isModalVisible}
+            closable={false}
+            footer={null}
+            width={700}
+            primaryButtonText="Add"
+            cancelText="Cancel"
+            handlePrimaryButtonClick={() => addFormik.handleSubmit()}
+            handleOnCancel={handleButtonClick}
+            className="rs-org-modal rs-org-modal-md"
+          >
+            <AddAcademicYearEditModel
+              values={addFormik.values}
+              errors={addFormik.errors}
+              setFieldValue={addFormik.setFieldValue}
+              dropDown={dropDown}
+              onAcademicYearChange={onAcademicYearChange}
+              autoFilledValuesData={autoFilledValuesData}
+            />
+          </CustomModal>
+        </>
+      )}
     </AntdFlex>
   );
 };

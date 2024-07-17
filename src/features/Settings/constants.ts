@@ -30,3 +30,8 @@ export const SELECT = "select";
 export const ACADEMIC = "academic";
 export const NONACADEMIC = "non-academic";
 export const CLOSED_DEPARMENTS = "closed";
+
+//Academic Year constants
+export const DIPLOMA = "diploma";
+export const UG = "ug";
+export const PG = "pg";
