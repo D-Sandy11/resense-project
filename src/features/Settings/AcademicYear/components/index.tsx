@@ -24,6 +24,7 @@ const AcademicYearsComponent: React.FC<IAcademicProps> = ({
   academicYearList,
   onAcademicYearChange,
   autoFilledValuesData,
+  selectedAcademicYearFromList,
 }) => {
   return (
     <AntdFlex vertical gap={16} className="flex-1 ovf-y">
@@ -47,13 +48,12 @@ const AcademicYearsComponent: React.FC<IAcademicProps> = ({
             />
           </AntdFlex>
           <AntdFlex vertical gap="middle" className="flex-1 ovf-y">
-            {/* <Typography.Title level={5}>{translator("settings.academicYear.yearTitle")}</Typography.Title> */}
             <CustomTable
               className="table-with-heading"
               isPagination={false}
               dataSource={academicYearList}
               columns={columns()}
-              tableTitle={translator("settings.academicYear.yearTitle")}
+              tableTitle={selectedAcademicYearFromList}
             />
           </AntdFlex>
         </AntdFlex>

@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from "react";
-
 import { useFormik } from "formik";
 
 import CustomActionPopoverComponent from "@/shared/CustomActionPopover";
@@ -85,6 +84,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
         errors={editFormik.errors}
         setFieldValue={editFormik.setFieldValue}
         touched={editFormik.touched}
+        editFormik={editFormik}
       />
     </CustomActionPopoverComponent>
   );

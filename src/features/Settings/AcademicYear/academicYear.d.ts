@@ -1,5 +1,5 @@
 interface IOrgAcademicYear {
-  edu_level: "diploma" | "ug" | "pg";
+  edu_level: string; // "diploma" | "ug" | "pg";
   start_date: string;
   end_date: string;
 }
@@ -39,9 +39,10 @@ export interface IAcademicProps {
   editFormik: FormikProps<FormValues>;
   dropDown: Array<{ value: string; label: string }>;
   year: Array<{ value: string; label: string }>;
-  academicYearList: IAcademicYear[]; // Add this line
+  academicYearList: IAcademicYear[];
   onAcademicYearChange: (value: string) => void;
   autoFilledValuesData: IAcademicYearFormValues;
+  selectedAcademicYearFromList: string;
 }
 
 // TypeScript Interface
@@ -58,6 +59,7 @@ export interface IAcademicYearEditFormProps {
   errors: FormikErrors<IAddAcademicYearProps>;
   setFieldValue: (field: string, value: string | string[] | number | undefined) => void;
   touched: FormikTouched<IEditAcademicYear>;
+  editFormik: FormikProps<FormData>;
 }
 
 export interface IAcademicYearAddFormProps {

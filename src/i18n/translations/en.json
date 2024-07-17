@@ -140,7 +140,10 @@
       "academicYearStartDate": "Academic Year Start Date",
       "academicYearEndDate": "Academic Year End Date",
       "action": "Action",
-      "searchPlaceholder": "search"
+      "searchPlaceholder": "search",
+      "editAcademicYear": "Edit Academic Year",
+      "startDateCol": "Start Date",
+      "endDateCol": "End Date"
     },
     "academicMasters": {
       "title": "Academic Masters",

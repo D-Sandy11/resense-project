@@ -11,7 +11,13 @@ import { IAcademicYearEditFormProps } from "@/features/Settings/AcademicYear/aca
 
 const { Text } = AntdTypography;
 
-const AcademicYearEditForm: React.FC<IAcademicYearEditFormProps> = ({ values, errors, setFieldValue, touched }) => {
+const AcademicYearEditForm: React.FC<IAcademicYearEditFormProps> = ({
+  values,
+  errors,
+  setFieldValue,
+  touched,
+  editFormik,
+}) => {
   const dateFormat = "YYYY-MM-DD";
 
   return (
@@ -61,7 +67,8 @@ const AcademicYearEditForm: React.FC<IAcademicYearEditFormProps> = ({ values, er
         >
           <AntdCheckbox
             checked={values.checked}
-            onChange={(e) => setFieldValue("applyToAll", e.target.checked ? "true" : "false")}
+            onChange={editFormik.handleChange}
+            //onChange={(e) => setFieldValue("applyToAll", e.target.checked)}
           >
             {translator("settings.academicYear.checkboxText")}
           </AntdCheckbox>

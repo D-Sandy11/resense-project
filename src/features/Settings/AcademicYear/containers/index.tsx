@@ -1,22 +1,27 @@
 import React, { useEffect, useState } from "react";
-import AcademicYearsComponent from "@/features/Settings/AcademicYear/components";
 import { useFormik } from "formik";
-import {
-  editInitialValues,
-  validationSchemas,
-  editValidationSchema,
-  IAcademicYear,
-} from "@/features/Settings/AcademicYear/utils";
+
 import { useAppSelector } from "@/redux/reduxHooks";
 import { RootState } from "@/redux/store";
+import { skipToken } from "@reduxjs/toolkit/query";
+
+import AcademicYearsComponent from "@/features/Settings/AcademicYear/components";
+
+import { DIPLOMA, PG, UG } from "@/features/Settings/constants";
 import {
   useFetchAcademicListQuery,
   useCreateNewAcademicMutation,
   useGetAcademicYearQuery,
   useAutoFillAcademicYearQuery,
-} from "../api";
+} from "@/features/Settings/AcademicYear/api";
+import {
+  editInitialValues,
+  editValidationSchema,
+  IAcademicYear,
+  validationSchema,
+} from "@/features/Settings/AcademicYear/utils";
+
 import { IAcademicYearFormValues } from "@/features/Settings/AcademicYear/academicYear";
-import { skipToken } from "@reduxjs/toolkit/query";
 
 const AcademicYear: React.FC = () => {
   const {
@@ -26,9 +31,11 @@ const AcademicYear: React.FC = () => {
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [isEditModalVisible, setEditModalVisible] = useState(false);
   const [selectedAcademicYearForModal, setSelectedAcademicYearForModal] = useState("");
-  //const [selectedAcademicYearFromList, setSelectedAcademicYearFromList] = useState("");
+  const [selectedAcademicYearFromList, setSelectedAcademicYearFromList] = useState("");
   const [autoFilledValuesData, setAutoFilledValuesData] = useState<{ [key: string]: string }>({});
   const [addFormInitialValues, setAddFormInitialValues] = useState({});
+
+  const [createAcademicMutation] = useCreateNewAcademicMutation();
 
   const { data: autoFillQuery } = useAutoFillAcademicYearQuery(
     isModalVisible && selectedAcademicYearForModal !== ""
@@ -72,20 +79,30 @@ const AcademicYear: React.FC = () => {
     setAddFormInitialValues(initialValues);
   }, [autoFilledValuesData]);
 
-  // APi call to load academic List
+  // API call to load academic List
   const { data: dropDownData } = useFetchAcademicListQuery({
     uid: attributes.org_uid,
   });
 
-  //API callto load Academic Year
-  const { data: academicYearList } = useGetAcademicYearQuery({
-    academic_year: "2024-25",
-    org_uid: attributes.org_uid,
-  });
-  const [createAcademicMutation] = useCreateNewAcademicMutation();
-
   const unaddedAcademicYears = dropDownData?.data?.unadded_academic_years || [];
   const addedAcademicYears = dropDownData?.data?.added_academic_years || [];
+
+  // Set the selected academic year from list on the first load
+  useEffect(() => {
+    if (addedAcademicYears.length > 0) {
+      setSelectedAcademicYearFromList(addedAcademicYears[0].value);
+    }
+  }, [addedAcademicYears]);
+
+  // API call to load Academic Year
+  const { data: academicYearList } = useGetAcademicYearQuery(
+    selectedAcademicYearFromList
+      ? {
+          academic_year: selectedAcademicYearFromList, //2024-25
+          org_uid: attributes.org_uid,
+        }
+      : skipToken,
+  );
 
   const extractedAcademicData: IAcademicYear[] =
     academicYearList?.data?.map(({ attributes }) => ({
@@ -93,7 +110,7 @@ const AcademicYear: React.FC = () => {
       edu_level: attributes.edu_level,
       start_date: attributes.start_date,
       end_date: attributes.end_date,
-      academicYear: "2018-19", //selectedAcademicYearFromList
+      academicYear: selectedAcademicYearFromList, //2018-19
     })) || [];
 
   const toggleModal = () => setIsModalVisible(!isModalVisible);
@@ -102,7 +119,7 @@ const AcademicYear: React.FC = () => {
   const addFormik = useFormik({
     enableReinitialize: true,
     initialValues: addFormInitialValues,
-    validationSchema: validationSchemas,
+    validationSchema: validationSchema,
     onSubmit: (values) => handleOnSubmit(values),
   });
 
@@ -124,17 +141,17 @@ const AcademicYear: React.FC = () => {
         org_uid: attributes.org_uid,
         org_academic_year: [
           {
-            edu_level: "diploma",
+            edu_level: DIPLOMA,
             start_date: values.diplomaStartDate || "",
             end_date: values.diplomaEndDate || "",
           },
           {
-            edu_level: "ug",
+            edu_level: UG,
             start_date: values.ugStartDate || "",
             end_date: values.ugEndDate || "",
           },
           {
-            edu_level: "pg",
+            edu_level: PG,
             start_date: values.pgStartDate || "",
             end_date: values.pgEndDate || "",
           },
@@ -151,7 +168,7 @@ const AcademicYear: React.FC = () => {
   };
 
   const handleYearClick = (id: string) => {
-    console.log("Clicked year ID:", id);
+    setSelectedAcademicYearFromList(id);
   };
 
   const onAcademicYearChange = (value: string) => {
@@ -172,6 +189,7 @@ const AcademicYear: React.FC = () => {
       academicYearList={extractedAcademicData}
       onAcademicYearChange={onAcademicYearChange}
       autoFilledValuesData={autoFilledValuesData}
+      selectedAcademicYearFromList={selectedAcademicYearFromList}
     />
   );
 };

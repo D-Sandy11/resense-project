@@ -15,17 +15,9 @@ export const programActionList = (): IAction[] => [
   {
     key: EDIT,
     value: "modal.edit",
-    modalTitle: "Edit Appointment Type",
+    modalTitle: translator("settings.academicYear.editAcademicYear"),
   },
 ];
-
-export const validationSchemas = Yup.object().shape({
-  //academicYear: Yup.date().required("settings.academicYear.startDateRequired"),
-  // .min(new Date(), "settings.academicYear.startDateMessage"),
-  // endDate: Yup.date()
-  //   .required("settings.academicYear.endDate")
-  //   .min(Yup.ref("startDate"), "settings.academicYear.endDateMessage"),
-});
 
 export const AcademicYearInitialValues = {
   startDate: "",
@@ -40,26 +32,19 @@ export interface IAcademicYear {
   end_date: string;
 }
 
-// export const academicDetails: IAcademicYear[] = accademicYearResponse.data.map((item) => ({
-//   uid: item.attributes.uid,
-//   edu_level: item.attributes.edu_level,
-//   start_date: item.attributes.start_date,
-//   end_date: item.attributes.end_date,
-// }));
-
 export const columns = (): ColumnsType<IAcademicYearColumn> => [
   {
-    title: "Education Level",
+    title: translator("settings.academicYear.educationLevel"),
     dataIndex: "edu_level",
     key: "edu_level",
   },
   {
-    title: "Start Date",
+    title: translator("settings.academicYear.startDateCol"),
     dataIndex: "start_date",
     key: "start_date",
   },
   {
-    title: "End Date",
+    title: translator("settings.academicYear.endDateCol"),
     dataIndex: "end_date",
     key: "end_date",
   },
@@ -96,15 +81,6 @@ export const editValidationSchema = Yup.object().shape({
     .min(Yup.ref("startDate"), "settings.academicYear.endDateMessage"),
   applyToAll: Yup.boolean(),
 });
-
-// export const editValidationSchema = Yup.object().shape({
-//   startDate: Yup.date().nullable().required("settings.academicYear.startDateRequired"),
-//   endDate: Yup.date()
-//     .nullable()
-//     .required("settings.academicYear.endDate")
-//     .min(Yup.ref("startDate"), "settings.academicYear.endDateMessage"),
-//   applyToAll: Yup.boolean(),
-// });
 
 export const validationSchema = Yup.object().shape({
   selectStartDate: Yup.array().nullable().required("settings.academicYear.selectStartDateRequired"),
