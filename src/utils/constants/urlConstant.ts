@@ -14,6 +14,7 @@ export const ADMIN_URL = "admins";
 export const FACULTY_OF_STUDY_URL = "faculties";
 export const PROGRAM_ADDITIONAL_REQUIREMENT_URL = "program_requirements";
 export const PROGRAM_STRUCTURE_URL = "program_structures";
+export const VALIDATE_PROGRAM_NAME = "program_structures/validate_name";
 
 // API's for managing file operations of Digital Ocean
 export const DOCUMENTS_API_ENDPOINTS = {
@@ -25,11 +26,33 @@ export const DOCUMENTS_API_ENDPOINTS = {
 //Educational Unit APIs
 export const EDUCATIONAL_UNIT_URL = "educational_units";
 
+export const DEPARTMENTS_ENDPOINTS = {
+  FETCH_DEPARTMENTS_URL: "departments",
+  FETCH_DEPARTMENT_DETAIL_URL: "departments/:uid",
+  FETCH_EDU_FACULTY_COMMENCEMENT_YEAR_URL: "departments/fetch_dropdown_data",
+  CREATE_DEPARTMENT: "departments",
+  UPDATE_DEPARTMENT: "departments/:uid",
+};
+
 //Employee Masters APIs
 export const GENDER_URL = "genders";
 export const APPOINTMENT_TYPES_URL = "appointment_types";
 export const DESIGNATION_URL = "designations";
 export const DESIGNATION_REORDER_URL = "designations/reorder";
+
+//academic year api
+export const ACADEMICYEARURL = "org_academic_years/added_unadded_years";
+export const ACADEMICYEARPOSTURL = "org_academic_years";
+export const ACADEMICYEARGETURL = "org_academic_years/fetch_academic_year";
+export const ACADEMICYEARPUTURL = "org_academic_years";
+export const ACADEMICYEARAUTOFILLURL = "org_academic_years/auto_fetch_dates";
+
+// Vision and Mission APIs
+export const VISION_AND_MISSION = "vision_and_missions";
+export const EDU_UNIT_URL = "vision_and_missions/listing_edu_unit";
+export const LIST_ACADEMIC_YEAR = "vision_and_missions/listing_academic_year";
+export const FREEZE_URL = "vision_and_missions/freeze";
+export const DOWNLOAD_REPORT = "vision_and_missions/report";
 
 // Universites/institute APIs
 export const UNI_INST_API = {
@@ -45,3 +68,5 @@ export const TERM_DURATION_URL = {
   FETCH_ACADEMIC_YEARS: "org_academic_years/added_unadded_years", //"academic_year",
   UPDATE_ACADEMIC_PATTERN: "term_durations/update_academic_pattern",
 };
+// FormFields APIs
+export const FORMFIELDS = "employee_form_fields";

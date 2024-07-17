@@ -71,7 +71,7 @@ export const startingYearValidationSchemas = Yup.object().shape({
 });
 
 export const activeFromValidationSchemas = Yup.object().shape({
-  eduLevelOffer1: Yup.string().required("settings.uniInstDetails.eduLevelOfferRequired"),
+  activeFrom: Yup.string().required("settings.uniInstDetails.eduLevelOfferRequired"),
 });
 
 export enum bluNodeDetailsModifier {

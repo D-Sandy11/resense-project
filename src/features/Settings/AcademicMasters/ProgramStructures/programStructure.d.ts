@@ -1,14 +1,135 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+
+import { FormInstance } from "antd";
+
 export interface IProgramStructure {
-  faculty: string;
-  program_duration: string;
-  no_of_classes: number;
+  uid?: string | undefined;
+  name: string;
+  duration: string;
+  no_of_classes: string;
   academic_pattern: string;
   academic_exam_pattern: string;
-  additional_mandatory_internship: string;
-  promotional_algorithm: string;
-  term_types: string;
+  additional_internship_required: string | boolean;
+  additional_internship_duration: string;
+  apply_promotion_algo: string | boolean;
+  internship_no_of_credits: string;
+  term_type?: Array<string>;
 }
 
 export interface IProgramStructureItem {
   attributes: IProgramStructure;
+}
+
+interface IEditableCell {
+  title: React.ReactNode;
+  editable: boolean;
+  dataIndex: string;
+  record: Item;
+  handleSave: (record: Item) => void;
+  selectOptions: any;
+  academicAndExamPattern: string;
+  academicPattern: string;
+}
+
+interface IEditableRow {
+  index: number;
+}
+
+type IComponents = {
+  body: {
+    row: FunctionComponent<IEditableRow>;
+    cell: FunctionComponent<IEditableCell>;
+  };
+};
+
+type ICreateContext = FormInstance<any> | null;
+
+//class detail table's data
+interface IClassDetailData {
+  key?: string | number | undefined;
+  uid: string | number;
+  class_name: string;
+  class_duration: string;
+  no_of_academic_terms: string;
+  final_exam_applicable: string;
+  final_exam_conduction: string;
+}
+
+interface IClassColumns {
+  title: string;
+  dataIndex: string;
+  key: string;
+  editable?: boolean;
+}
+
+interface IProgramColumns {
+  title: string;
+  dataIndex?: string | Array<string>;
+  key: string;
+  render?: any;
+}
+
+//-----------------------------------------------API Request and responses-----------------------------------
+
+//create program structure
+interface ICreateProgramStructureRequest {
+  program_structure: IProgramStructure;
+  academic_exam_pattern: IClassDetailData[];
+}
+interface ICreateProgramStructureResponse {
+  success: boolean;
+  data: IProgramStructure;
+  message: string;
+}
+
+//update program structure
+
+interface IUpdateProgramStructureRequest {
+  uid: string | undefined;
+  params: {
+    program_structure: IProgramStructure;
+    academic_exam_pattern: IClassDetailData[];
+  };
+}
+interface IUpdatesProgramStructureResponse {
+  success: boolean;
+  data: IProgramStructure;
+  message: string;
+}
+
+//delete program structure
+interface IDeleteProgramStructureResponse {
+  success: boolean;
+  data: IProgramStructure;
+  message: string;
+}
+
+//validate program name
+
+interface IValidateProgramNameRequest {
+  program_structure: {
+    name: string;
+  };
+}
+interface IValidateProgramNameResponse {
+  success: boolean;
+  data: string;
+  message: string;
+}
+
+//Fetch program structure
+interface IFetchProgramStructurRequest {
+  uid: string | undefined;
+}
+
+interface IFetchProgramStructurResponse {
+  success: boolean;
+  data: { attributes: IProgramStructure };
+  message: string;
+}
+
+//fetch program structure constant
+
+interface IFetchProgramStructurConstantRequest {
+  value: string[];
 }

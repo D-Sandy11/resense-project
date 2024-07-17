@@ -43,7 +43,7 @@ const AcademicMasters: React.FC = () => {
         </Title>
       </AntdFlex>
       <AntdFlex className="rs-page-content flex-1 ovf-y flex-column">
-        <AntdFlex className="flex-column bg-light p-rel flex-1 ovf-y">
+        <AntdFlex className="rs-card flex-column bg-light p-rel mh100 ovf-y">
           <CustomTabs items={items} />
         </AntdFlex>
       </AntdFlex>

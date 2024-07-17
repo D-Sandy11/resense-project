@@ -30,7 +30,7 @@ const BasicDetailsComponent: React.FC<IBasicDetailsComponentProps> = ({
 }) => {
   return (
     <AntdFlex vertical className="flex-1 ovf-y">
-      <AntdFlex justify="space-between" className="rs-edit-btn p-abs">
+      <AntdFlex justify="space-between" className="rs-action-item-wrap p-abs">
         <AntdFlex>
           <AntdButton
             type="primary"
@@ -48,14 +48,12 @@ const BasicDetailsComponent: React.FC<IBasicDetailsComponentProps> = ({
           <AntdFlex>
             <Text className="fw-medium">{translator("settings.uniInstDetails.name")}</Text>
           </AntdFlex>
-
-          <AntdFlex vertical>
-            <AntdFlex vertical gap="small">
+          <AntdFlex vertical gap={20}>
+            <AntdFlex vertical>
               <CustomAsteriskMark value={translator("settings.uniInstDetails.uniInstName")} />
               <Text className="fs-4 form-text">{basicDetailsInitialValues.uniInstName}</Text>
             </AntdFlex>
-
-            <AntdFlex vertical gap="small">
+            <AntdFlex vertical>
               <CustomAsteriskMark value={translator("settings.uniInstDetails.displayName")} />
               <Text className="fs-4 form-text">{basicDetailsInitialValues.displayName}</Text>
             </AntdFlex>
@@ -71,37 +69,29 @@ const BasicDetailsComponent: React.FC<IBasicDetailsComponentProps> = ({
 
           <AntdRow gutter={[20, 20]}>
             <AntdCol span={8}>
+              <CustomAsteriskMark value={translator("settings.uniInstDetails.address")} />
               <AntdFlex vertical gap="small">
-                <CustomAsteriskMark value={translator("settings.uniInstDetails.address")} />
                 <Text className="fs-4 form-text">{basicDetailsInitialValues.addressLine1}</Text>
                 <Text className="fs-4 form-text">{basicDetailsInitialValues.addressLine2}</Text>
               </AntdFlex>
             </AntdCol>
 
             <AntdCol span={8}>
-              <AntdFlex vertical gap="small">
-                <CustomAsteriskMark value={translator("settings.uniInstDetails.city")} />
-                <Text className="fs-4 form-text">{basicDetailsInitialValues.city}</Text>
-              </AntdFlex>
+              <CustomAsteriskMark value={translator("settings.uniInstDetails.city")} />
+              <Text className="fs-4 form-text">{basicDetailsInitialValues.city}</Text>
             </AntdCol>
 
             <AntdCol span={8}>
-              <AntdFlex vertical gap="small">
-                <CustomAsteriskMark value={translator("settings.uniInstDetails.pincode")} />
-                <Text className="fs-4 form-text">{basicDetailsInitialValues.pincode}</Text>
-              </AntdFlex>
+              <CustomAsteriskMark value={translator("settings.uniInstDetails.pincode")} />
+              <Text className="fs-4 form-text">{basicDetailsInitialValues.pincode}</Text>
             </AntdCol>
             <AntdCol span={8}>
-              <AntdFlex vertical gap="small">
-                <CustomAsteriskMark value={translator("settings.uniInstDetails.country")} />
-                <Text className="fs-4 form-text">{basicDetailsInitialValues.country}</Text>
-              </AntdFlex>
+              <CustomAsteriskMark value={translator("settings.uniInstDetails.country")} />
+              <Text className="fs-4 form-text">{basicDetailsInitialValues.country}</Text>
             </AntdCol>
             <AntdCol span={8}>
-              <AntdFlex vertical gap="small">
-                <CustomAsteriskMark value={translator("settings.uniInstDetails.state")} />
-                <Text className="fs-4 form-text">{basicDetailsInitialValues.state}</Text>
-              </AntdFlex>
+              <CustomAsteriskMark value={translator("settings.uniInstDetails.state")} />
+              <Text className="fs-4 form-text">{basicDetailsInitialValues.state}</Text>
             </AntdCol>
           </AntdRow>
         </AntdFlex>
@@ -115,13 +105,13 @@ const BasicDetailsComponent: React.FC<IBasicDetailsComponentProps> = ({
 
           <AntdRow gutter={[20, 20]}>
             <AntdCol span={8}>
-              <AntdFlex vertical gap={4}>
+              <AntdFlex vertical gap="small">
                 <Text className="fs-3 form-label-text">{translator("settings.uniInstDetails.emailId")}</Text>
                 <Text className="fs-4 form-text">{basicDetailsInitialValues.emailId}</Text>
               </AntdFlex>
             </AntdCol>
             <AntdCol span={8}>
-              <AntdFlex vertical gap={4}>
+              <AntdFlex vertical gap="small">
                 <Text className="fs-3 form-label-text">{translator("settings.uniInstDetails.contactNumber")}</Text>
                 <Text className="fs-4 form-text">{basicDetailsInitialValues.contactNumber}</Text>
               </AntdFlex>

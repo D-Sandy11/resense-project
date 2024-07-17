@@ -7,9 +7,9 @@ import {
   AntdImage,
   AntdForm,
   AntdInput,
-  Select,
   AntdRow,
   AntdCol,
+  AntdSelect,
 } from "@/core/AntdWrappers";
 
 import translator from "@/i18n/translator";
@@ -127,7 +127,8 @@ const BasicDetailsEditModal: React.FC<IbasicDetailsEditModal> = ({
                   validateStatus={touched.country && errors.country ? "error" : ""}
                   help={touched.country && errors.country ? translator(errors.country) : ""}
                 >
-                  <Select
+                  <AntdSelect
+                    className="rs-org-select"
                     placeholder={translator("settings.selectHere")}
                     onChange={(value) => {
                       setFieldValue("country", value);
@@ -144,7 +145,7 @@ const BasicDetailsEditModal: React.FC<IbasicDetailsEditModal> = ({
                   validateStatus={touched.state && errors.state ? "error" : ""}
                   help={touched.state && errors.state ? translator(errors.state) : ""}
                 >
-                  <Select
+                  <AntdSelect
                     placeholder={translator("settings.selectHere")}
                     onChange={(value) => setFieldValue("state", value)}
                     value={values.state}

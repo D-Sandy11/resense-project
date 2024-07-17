@@ -66,8 +66,7 @@ export const themeConfig = {
       colorBorder: "var(--grey85)",
       colorTextPlaceholder: "var(--grey70)",
       colorText: "rgba(15, 23, 42, 0.851)",
-      inputFontSize: 13,
-      lineHeight: 1,
+      fontSize: 13,
     },
     Radio: {
       colorText: "rgba(15, 23, 42, 0.851)",

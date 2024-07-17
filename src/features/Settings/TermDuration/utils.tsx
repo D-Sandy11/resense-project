@@ -1,8 +1,6 @@
 import * as Yup from "yup";
 
-import { EditOutlined } from "@ant-design/icons";
-import { IAcademicYear } from "@/features/Settings/settings";
-import { ITermDurationEdit, ItermDuration } from "../TermDuration/termDuration";
+import { ITermDurationEdit } from "../TermDuration/termDuration";
 import translator from "@/i18n/translator";
 import { EDIT } from "../constants";
 import ActionPopOverContainer from "./containers/ActionPopOverContainer";

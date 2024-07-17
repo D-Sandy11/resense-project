@@ -3,7 +3,7 @@ import CustomModal from "@/shared/CustomModal";
 import CustomListWithSearch from "@/shared/CustomListWithSearch";
 import TermDurationEditForm from "@/features/Settings/TermDuration/components/TermDurationEditModal";
 
-import { AntdFlex, Typography, AntdSelect, AntdCard } from "@/core/AntdWrappers";
+import { AntdFlex, Typography, AntdSelect, AntdCard, AntdTabs } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
 
 import { termDurationColumns } from "@/features/Settings/TermDuration/utils";
@@ -86,34 +86,48 @@ const TermDuration: React.FC<ITermDurationProps> = ({
   });
 
   return (
-    <AntdFlex vertical>
-      <AntdFlex justify="space-between">
-        <AntdFlex align="left">
-          <Title level={4} style={{ margin: 0 }}>
-            {translator("settings.termDuration.title")}
-          </Title>
-        </AntdFlex>
+    <AntdFlex vertical gap={16} className="flex-1 ovf-y">
+      <AntdFlex justify="space-between" className="rs-sub-page-head">
+        <Title level={5} className="fw-bold">
+          {translator("settings.termDuration.title")}
+        </Title>
       </AntdFlex>
-      <AntdFlex gap="middle" justify="start">
-        <CustomListWithSearch
-          year={academicYears}
-          title={translator("settings.termDuration.academicYear")}
-          onYearClick={handleYearClick}
-        />
-
-        <AntdCard title="2023-24" bordered={true}>
-          <AntdFlex>
-            <AntdFlex className="flex-column bg-light p-rel flex-1 ovf-y">
-              {items.length > 0 && <CustomTabs items={items} />}
-            </AntdFlex>
-            <AntdSelect
-              placeholder={translator("settings.termDuration.title")}
-              // value={selectedTab}
-              // onChange={handleFilterChange}
-              options={[{ value: "Regular", label: "Regular" }]}
+      <AntdFlex className="flex-1 ovf-y flex-column">
+        <AntdFlex className="flex-1 ovf-y" gap={12}>
+          <AntdFlex vertical={true} className="ovf-y">
+            <CustomListWithSearch
+              year={academicYears}
+              title={translator("settings.termDuration.academicYear")}
+              onYearClick={handleYearClick}
             />
           </AntdFlex>
-        </AntdCard>
+          <AntdFlex className="rs-page-content flex-1 ovf-y flex-column">
+            <AntdFlex className="rs-card mh100 flex-column bg-light p-rel ovf-y">
+              <AntdFlex justify="space-between" className="rs-action-item-wrap p-abs">
+                <AntdSelect
+                  style={{ width: "150px" }}
+                  placeholder={translator("settings.termDuration.title")}
+                  value={selectedTab}
+                  //   onChange={handleFilterChange}
+                  options={[{ value: "Regular", label: "Regular" }]}
+                />
+              </AntdFlex>
+              <AntdFlex vertical gap="middle" className="rs-tabs">
+                <AntdTabs defaultActiveKey="Diploma" onChange={handleChange}>
+                  {tabData.map((tab) => (
+                    <TabPane tab={tab.title} key={tab.key} className="px-0.75 py-1.5">
+                      <CustomTable
+                        isPagination={false}
+                        dataSource={tab.dataSource}
+                        columns={termDurationColumns(toggleEditModal)}
+                      />
+                    </TabPane>
+                  ))}
+                </AntdTabs>
+              </AntdFlex>
+            </AntdFlex>
+          </AntdFlex>
+        </AntdFlex>
       </AntdFlex>
 
       {isEditModalOpen && (
@@ -127,6 +141,7 @@ const TermDuration: React.FC<ITermDurationProps> = ({
           cancelText="Cancel"
           handlePrimaryButtonClick={handleFormSubmit}
           handleOnCancel={toggleEditModal}
+          className="rs-org-modal rs-org-modal-md"
         >
           <TermDurationEditForm
             setFieldValue={formik.setFieldValue}

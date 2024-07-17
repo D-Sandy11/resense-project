@@ -45,6 +45,7 @@ export interface IEduLevelItem {
     id?: string;
     edu_level: string;
     active_from: string;
+    label?: string;
   };
 }
 
@@ -233,6 +234,7 @@ export interface IValuesStartingYear {
   }[];
   affiliation_types: string[];
   activeFrom?: string;
+  selectedEduId: string;
 }
 
 export interface IBasicDetailContainerProps {
@@ -346,4 +348,11 @@ interface IListKeyValueData {
   sub_faculties: { value: string; label: string }[];
   affiliation_types: { value: string; label: string }[];
   edu_levels: { value: string; label: string }[];
+}
+
+export interface IModifiedEduLevel {
+  attributes: {
+    label: string | undefined;
+    edu_level: string;
+  };
 }
