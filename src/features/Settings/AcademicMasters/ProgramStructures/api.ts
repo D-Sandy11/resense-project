@@ -52,7 +52,6 @@ const programStructureApi = createApi({
         url: VALIDATE_PROGRAM_NAME,
         method: POST,
         data: data,
-        showFailureNotification: true,
       }),
     }),
     createNewProgramStructure: builder.mutation<ICreateProgramStructureResponse, ICreateProgramStructureRequest>({

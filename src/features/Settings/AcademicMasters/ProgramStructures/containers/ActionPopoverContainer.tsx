@@ -246,6 +246,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
       className={!isDeleteSelected ? "full-screen-modal" : "rs-org-modal rs-org-modal-sm"}
     >
       <ProgramStructureModalBody
+        item={item}
         formName={formName}
         isDeleteSelected={isDeleteSelected}
         form={form}

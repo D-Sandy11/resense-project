@@ -196,7 +196,7 @@
           "termTypes": "Term Type(s)",
           "action": "Action"
         },
-        "primaryInformation": "Primary information",
+        "primaryInformation": "Primary Information",
         "programStructureName": "Program Structure Name",
         "programDuration": "Program Duration(Years)",
         "noOfClasses": "No. of Classes",
@@ -211,6 +211,7 @@
         "promotionAlgorithmAndTermTypes": "Promotion Algorithm and Term Type(s)",
         "promotionAlgorithmn": "Promotion Algorithmn",
         "termType": "Term Type(s)",
+        "termTypeTooltip": "Add only if there are parallel odd batch(es)",
         "termTypeSingle": "Term Type"
       }
     },
