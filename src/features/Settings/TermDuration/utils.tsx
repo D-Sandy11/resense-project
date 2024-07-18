@@ -1,25 +1,17 @@
 import * as Yup from "yup";
 
-import { ITermDurationEdit } from "../TermDuration/termDuration";
-import translator from "@/i18n/translator";
-import { EDIT } from "../constants";
-import ActionPopOverContainer from "./containers/ActionPopOverContainer";
+import ActionPopOverContainer from "@/features/Settings/TermDuration/containers/ActionPopOverContainer";
+
 import { convertToDateStr } from "@/utils/helpers/dateConverterHelper";
 
-export type TermDurationData = {
-  academicPattern: string;
-  term1StartDate: string;
-  term1EndDate: string;
-  term2StartDate: string;
-  term2EndDate: string;
-  term3StartDate: string;
-  term3EndDate: string;
-};
-type HandleEditFunction = (rowData: TermDurationData) => void;
+import translator from "@/i18n/translator";
+import { EDIT } from "@/features/Settings/constants";
 
-export const termDurationColumns = (handleEdit: HandleEditFunction) => [
+import { IActionPopOverItem, ITermDurationEdit } from "@/features/Settings/TermDuration/termDuration";
+
+export const termDurationColumns = () => [
   {
-    title: "Academic Pattern",
+    title: translator("settings.termDuration.academicPattern"),
     dataIndex: "academic_pattern",
     key: "academicPattern",
   },
@@ -28,13 +20,13 @@ export const termDurationColumns = (handleEdit: HandleEditFunction) => [
     title: "Term I",
     children: [
       {
-        title: "Start Date",
+        title: translator("settings.termDuration.startDate"),
         dataIndex: "term1_start_date",
         key: "term1StartDate",
         render: (item: string) => (item !== undefined ? convertToDateStr(item) : "-"),
       },
       {
-        title: "End Date",
+        title: translator("settings.termDuration.endDate"),
         dataIndex: "term1_end_date",
         key: "term1EndDate",
         render: (item: string) => (item !== undefined ? convertToDateStr(item) : "-"),
@@ -46,13 +38,13 @@ export const termDurationColumns = (handleEdit: HandleEditFunction) => [
     title: "Term II",
     children: [
       {
-        title: "Start Date",
+        title: translator("settings.termDuration.startDate"),
         dataIndex: "term2_start_date",
         key: "term2StartDate",
         render: (item: string) => (item !== undefined ? convertToDateStr(item) : "-"),
       },
       {
-        title: "End Date",
+        title: translator("settings.termDuration.endDate"),
         dataIndex: "term2_end_date",
         key: "term2EndDate",
         render: (item: string) => (item !== undefined ? convertToDateStr(item) : "-"),
@@ -64,13 +56,13 @@ export const termDurationColumns = (handleEdit: HandleEditFunction) => [
     title: "Term III",
     children: [
       {
-        title: "Start Date",
+        title: translator("settings.termDuration.startDate"),
         dataIndex: "term3_start_date",
         key: "term3StartDate",
         render: (item: string) => (item !== undefined ? convertToDateStr(item) : "-"),
       },
       {
-        title: "End Date",
+        title: translator("settings.termDuration.endDate"),
         dataIndex: "term3_end_date",
         key: "term3EndDate",
         render: (item: string) => (item !== undefined ? convertToDateStr(item) : "-"),
@@ -79,12 +71,9 @@ export const termDurationColumns = (handleEdit: HandleEditFunction) => [
   },
 
   {
-    title: "Action",
+    title: translator("settings.termDuration.action"),
     key: "action",
-    render: (item: any) => <ActionPopOverContainer item={item} />,
-    // render: (record: TermDurationData) => (
-    //   <EditOutlined onClick={() => handleEdit(record)} style={{ color: "blue", cursor: "pointer" }} />
-    // ),
+    render: (item: IActionPopOverItem) => <ActionPopOverContainer item={item} />,
   },
 ];
 
@@ -105,14 +94,23 @@ export const termDurationInitialValues: ITermDurationEdit = {
   term3Uid: "",
 };
 
-export const termDurationEditValidationSchema = Yup.object().shape({
-  term1StartDate: Yup.date().required("settings.termDuration.startDateRequired"),
-  term1EndDate: Yup.date().required("settings.termDuration.endDateRequired"),
-  term2StartDate: Yup.date().required("settings.termDuration.startDateRequired"),
-  term2EndDate: Yup.date().required("settings.termDuration.endDateRequired"),
-  term3StartDate: Yup.date().required("settings.termDuration.startDateRequired"),
-  term3EndDate: Yup.date().required("settings.termDuration.endDateRequired"),
-});
+export const termDurationEditValidationSchema = (term1Uid: string, term2Uid: string, term3Uid: string) =>
+  term1Uid !== undefined
+    ? Yup.object().shape({
+        term1StartDate: Yup.date().required("settings.termDuration.startDateRequired"),
+        term1EndDate: Yup.date().required("settings.termDuration.endDateRequired"),
+      })
+    : term2Uid !== undefined
+      ? Yup.object().shape({
+          term2StartDate: Yup.date().required("settings.termDuration.startDateRequired"),
+          term2EndDate: Yup.date().required("settings.termDuration.endDateRequired"),
+        })
+      : term3Uid !== undefined
+        ? Yup.object().shape({
+            term3StartDate: Yup.date().required("settings.termDuration.startDateRequired"),
+            term3EndDate: Yup.date().required("settings.termDuration.endDateRequired"),
+          })
+        : "";
 
 export const programActionList = () => [
   {

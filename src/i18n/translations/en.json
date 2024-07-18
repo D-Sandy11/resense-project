@@ -227,7 +227,8 @@
       "endDate": "End Date",
       "checkboxText": "Apply changes to all the classes of all the educationLevel programs in Academic Duration for the selected academic year",
       "startDateRequired": "Start date is required",
-      "endDateRequired": "Start date is required"
+      "endDateRequired": "Start date is required",
+      "action": "Action"
     },
     "admins": {
       "title": "Admins",

@@ -1,12 +1,14 @@
 import React, { useState } from "react";
+
 import { useFormik } from "formik";
 
 import TermDurationEditForm from "@/features/Settings/TermDuration/components/TermDurationEditModal";
 import CustomActionPopoverComponent from "@/shared/CustomActionPopover";
-import { useEditTermDurationMutation } from "@/features/Settings/TermDuration/api";
 
-import { programActionList, termDurationEditValidationSchema } from "../utils";
-import { ITermDurationEdit, IActionPopOverContainerprops } from "../termDuration";
+import { useEditTermDurationMutation } from "@/features/Settings/TermDuration/api";
+import { programActionList, termDurationEditValidationSchema } from "@/features/Settings/TermDuration/utils";
+
+import { ITermDurationEdit, IActionPopOverContainerprops } from "@/features/Settings/TermDuration/termDuration";
 
 const ActionPopOverContainer: React.FC<IActionPopOverContainerprops> = ({ item }) => {
   const [editTermDuration] = useEditTermDurationMutation();
@@ -19,25 +21,27 @@ const ActionPopOverContainer: React.FC<IActionPopOverContainerprops> = ({ item }
 
   const [selectedAction, setSelectedAction] = useState("");
 
-  const handleOnUpdate = async (values: any) => {
+  const handleOnUpdate = async (values: ITermDurationEdit) => {
+    const termDurations = [
+      {
+        uid: values.term1Uid,
+        start_date: values.term1StartDate,
+        end_date: values.term1EndDate,
+      },
+      {
+        uid: values.term2Uid,
+        start_date: values.term2StartDate,
+        end_date: values.term2EndDate,
+      },
+      {
+        uid: values.term3Uid,
+        start_date: values.term3StartDate,
+        end_date: values.term3EndDate,
+      },
+    ];
+
     const payLoad = {
-      term_duration: [
-        {
-          uid: values.term1Uid,
-          start_date: values.term1StartDate,
-          end_date: values.term1EndDate,
-        },
-        {
-          uid: values.term2Uid,
-          start_date: values.term2StartDate,
-          end_date: values.term2EndDate,
-        },
-        {
-          uid: values.term3Uid,
-          start_date: values.term3StartDate,
-          end_date: values.term3EndDate,
-        },
-      ],
+      term_duration: termDurations.filter((term) => term.uid),
     };
 
     const response = await editTermDuration(payLoad);
@@ -67,12 +71,7 @@ const ActionPopOverContainer: React.FC<IActionPopOverContainerprops> = ({ item }
 
   const formik = useFormik({
     initialValues: termDurationInitialValues,
-    validationSchema: termDurationEditValidationSchema,
-    // onSubmit: (values, { setSubmitting }) => {
-    //   console.log("Form submitted with values:", values);
-    //   //handleOnUpdate(values);
-    //   setSubmitting(false);
-    // },
+    validationSchema: termDurationEditValidationSchema(item.term1_uid, item.term2_uid, item.term3_uid),
     onSubmit: (values) => handleOnUpdate(values),
     enableReinitialize: true,
   });

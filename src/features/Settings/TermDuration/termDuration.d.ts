@@ -54,12 +54,16 @@ export interface ITermDurationProps {
   academicYears: IOption[];
   termDataList: ITermAcademicPattern[] | undefined;
   listKeyValueData: IListKeyValueData;
+  transformTermData: (data: ITermData) => { [key: string]: string }[];
 }
 
 interface IListKeyValueData {
   sub_faculties?: { value: string; label: string }[];
   affiliation_types?: { value: string; label: string }[];
   edu_levels?: { value: string; label: string }[];
+  data: {
+    edu_levels: { value: string; label: string }[];
+  };
 }
 
 //// API responce interface ////
@@ -103,6 +107,7 @@ interface ITermAcademicAttributes {
   term_name: string;
   start_date: string;
   end_date: string;
+  edu_level: string;
 }
 
 export interface IActionPopOverItem {
@@ -137,12 +142,90 @@ interface TermAcademicPattern {
   };
 }
 
-// Main TermData structure
-export interface TermData {
+interface ITermAcademicPattern {
   attributes: {
-    academic_year: string;
-    edu_level: string;
-    term_type: string;
-    term_academic_patterns: TermAcademicPattern[];
+    term_name: string;
+    start_date: string;
+    end_date: string;
+    uid: string;
+    academic_pattern: string;
   };
+}
+
+interface ITermAcademicAttributes {
+  academic_year: string;
+  edu_level: string;
+  term_type: string;
+  term_academic_patterns: ITermAcademicPattern[];
+}
+
+export interface ITermData {
+  attributes: ITermAcademicAttributes;
+}
+
+export interface ITermDataTransformed {
+  term1_start_date: string;
+  term1_end_date: string;
+  term1_uid: string;
+  academic_pattern: string;
+  academicYear: string;
+  educationLevel: string;
+  termType: string;
+  term2_start_date?: string;
+  term2_end_date?: string;
+  term2_uid?: string;
+  term3_start_date?: string;
+  term3_end_date?: string;
+  term3_uid?: string;
+}
+
+export interface ITabChildrenProps {
+  eduLevel: string;
+}
+
+export interface ITermDurationDataRequest {
+  term_duration?: ITermDurationRequest[];
+}
+
+interface ITermDurationRequest {
+  uid: string | undefined;
+  start_date: string;
+  end_date: string;
+}
+
+interface IValuesOnUpdate {
+  term1StartDate?: string;
+  term1EndDate?: string;
+  term2StartDate?: string;
+  term2EndDate?: string;
+  term3StartDate?: string;
+  term3EndDate?: string;
+  applyToAll?: boolean;
+  academicYear?: string;
+  educationLevel?: string;
+  termType?: string;
+  academicPattern?: string;
+  term1Uid?: string;
+  term2Uid?: string;
+  term3Uid?: string;
+}
+
+interface ITermAcademicPatternAttributes {
+  uid: string;
+  academic_pattern: string;
+  term_name: string;
+  start_date: string;
+  end_date: string;
+}
+
+interface ITermAcademicPattern {
+  id: string;
+  type: string;
+  attributes: ITermAcademicPatternAttributes;
+}
+
+export interface IEditApiResponse {
+  success: boolean;
+  data: ITermAcademicPattern[];
+  message: string;
 }

@@ -2,15 +2,17 @@ import { createApi } from "@reduxjs/toolkit/query/react";
 
 import axiosBaseQuery from "@/axiosconfig/baseQuery";
 
-import { GET, POST, PUT } from "@/utils/constants/apiConstants";
+import { GET, PUT } from "@/utils/constants/apiConstants";
 
 import { SYSTEM_CONSTANTS, TERM_DURATION_URL } from "@/utils/constants/urlConstant";
 
 import {
+  IEditApiResponse,
   IFetchAcademicYearsRequest,
   IFetchAcademicYearsResponse,
   IFetchTermDurationRequest,
   IFetchTermDurationResponse,
+  ITermDurationDataRequest,
 } from "@/features/Settings/TermDuration/termDuration";
 
 const { FETCH_ACADEMIC_YEARS, FETCH_TERM_DETAILS, UPDATE_ACADEMIC_PATTERN } = TERM_DURATION_URL;
@@ -43,11 +45,10 @@ const termDurationApi = createApi({
         data,
       }),
     }),
-    editTermDuration: builder.mutation<any, any>({
-      //ICreateDepartmentResponce, ICreateNewDepartmentRequest
+    editTermDuration: builder.mutation<IEditApiResponse, ITermDurationDataRequest>({
       query: (data) => ({
         url: UPDATE_ACADEMIC_PATTERN,
-        method: POST,
+        method: PUT,
         data,
         showSuccesNotification: true,
       }),

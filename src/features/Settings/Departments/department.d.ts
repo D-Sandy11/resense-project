@@ -129,7 +129,7 @@ interface IDepartmentAttributes {
   status?: string;
   has_employee: boolean;
   has_program: boolean;
-  eduUnit: string;
+  eduUnit?: string;
   closureYear?: string;
 }
 

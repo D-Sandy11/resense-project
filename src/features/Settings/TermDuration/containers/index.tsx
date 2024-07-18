@@ -1,16 +1,19 @@
 import { useEffect, useState } from "react";
 
-import TermDurationComponent from "@/features/Settings/TermDuration/components/TermDurationComponent";
 import { useFormik } from "formik";
-import {
-  termDurationColumns,
-  termDurationEditValidationSchema,
-  termDurationInitialValues,
-} from "@/features/Settings/TermDuration/utils";
-import { useFetchAcademicYearsQuery, useFetchListKeyValueDataQuery, useFetchTermListQuery } from "../api";
 import { useAppSelector } from "@/redux/reduxHooks";
 import { RootState } from "@/redux/store";
-import { IOption, ITermAcademicPattern } from "../termDuration";
+
+import TermDurationComponent from "@/features/Settings/TermDuration/components/TermDurationComponent";
+
+import { termDurationEditValidationSchema, termDurationInitialValues } from "@/features/Settings/TermDuration/utils";
+import {
+  useFetchAcademicYearsQuery,
+  useFetchListKeyValueDataQuery,
+  useFetchTermListQuery,
+} from "@/features/Settings/TermDuration/api";
+
+import { IOption, ITermAcademicPattern, ITermData } from "@/features/Settings/TermDuration/termDuration";
 
 const TermDuration = () => {
   const {
@@ -68,6 +71,29 @@ const TermDuration = () => {
     formik.handleSubmit();
   };
 
+  const transformTermData = (data: ITermData) => {
+    const consolidatedData: { [key: string]: string } = {};
+
+    const academicYear = data.attributes.academic_year;
+    const educationLevel = data.attributes.edu_level;
+    const termType = data.attributes.term_type;
+
+    data.attributes.term_academic_patterns.forEach((pattern: ITermAcademicPattern) => {
+      console.log("pattern" + JSON.stringify(pattern));
+
+      const termName = pattern.attributes.term_name;
+
+      consolidatedData[`${termName}_start_date`] = pattern.attributes.start_date;
+      consolidatedData[`${termName}_end_date`] = pattern.attributes.end_date;
+      consolidatedData[`${termName}_uid`] = pattern.attributes.uid;
+      consolidatedData[`academic_pattern`] = pattern.attributes.academic_pattern;
+      consolidatedData[`academicYear`] = academicYear;
+      consolidatedData[`educationLevel`] = educationLevel;
+      consolidatedData[`termType`] = termType;
+    });
+    return [consolidatedData];
+  };
+
   return (
     <>
       {termDataList && listKeyValueData && (
@@ -81,6 +107,7 @@ const TermDuration = () => {
           academicYears={academicYears}
           termDataList={termDataList}
           listKeyValueData={listKeyValueData}
+          transformTermData={transformTermData}
           //tabItems={tabItems}
         />
       )}
