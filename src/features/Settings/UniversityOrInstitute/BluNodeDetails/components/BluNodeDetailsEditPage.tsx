@@ -1,10 +1,13 @@
 import React from "react";
-import { Typography, AntdForm, AntdFlex, AntdSelect } from "@/core/AntdWrappers";
+import { Typography, AntdForm, AntdFlex, AntdSelect, AntdTooltip } from "@/core/AntdWrappers";
 
 import translator from "@/i18n/translator";
 import { bluNodeDetailsModifier } from "@/features/Settings/UniversityOrInstitute/utils";
 
 import { IbluNodeDetailsEditModal } from "@/features/Settings/UniversityOrInstitute/universityOrInstitute";
+import { InfoCircleOutlined } from "@/core/AntdIconsWrappers";
+
+import { themeConfig } from "@/ThemeConfig";
 
 const { Text } = Typography;
 
@@ -41,8 +44,11 @@ const BasicDetailsEditModal: React.FC<IbluNodeDetailsEditModal> = ({
       {modalIdentifier === bluNodeDetailsModifier.StartingYear && (
         <AntdForm layout="vertical">
           <AntdFlex vertical>
-            <AntdFlex>
+            <AntdFlex gap={12}>
               <Text type="secondary">{contentTitle}</Text>
+              <AntdTooltip title={translator("settings.uniInstDetails.startingYearHelpText")}>
+                <InfoCircleOutlined style={{ color: themeConfig.token.secondaryGrey }} />
+              </AntdTooltip>
             </AntdFlex>
 
             <AntdForm.Item
