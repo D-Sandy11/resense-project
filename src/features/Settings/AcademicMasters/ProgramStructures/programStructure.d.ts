@@ -22,7 +22,7 @@ export interface IProgramStructureItem {
 }
 
 interface IEditableCell {
-  title: React.ReactNode;
+  title: { props: { value: string } };
   editable: boolean;
   dataIndex: string;
   record: Item;
@@ -57,7 +57,7 @@ interface IClassDetailData {
 }
 
 interface IClassColumns {
-  title: string;
+  title: string | ReactElement;
   dataIndex: string;
   key: string;
   editable?: boolean;

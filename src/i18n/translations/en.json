@@ -185,6 +185,21 @@
         "createTitle": "Create Program Structure",
         "editTitle": "Edit Program Structure",
         "deleteTitle": "Delete Program Structure",
+        "classYears": {
+          "firstYear": "First Year",
+          "secondYear": "Second Year",
+          "thirdYear": "Third Year",
+          "fourthYear": "Fourth Year",
+          "fifthYear": "Fifth Year",
+          "sixthYear": "Sixth Year"
+        },
+        "classColumns": {
+          "class": "Class",
+          "classDuration": "Class Duration",
+          "noOfAcademicTerms": "No. of Academic Terms",
+          "finalExamApplicable": "Final Exam Applicable",
+          "finalExamConduction": "Final Exam Conduction"
+        },
         "columns": {
           "programStructureName": "Program Structure Name",
           "programDuration": "Program duration",
