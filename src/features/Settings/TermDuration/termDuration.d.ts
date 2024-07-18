@@ -37,20 +37,17 @@ export interface ITermDurationEditModal {
 }
 
 export interface IOption {
-  value: string; // This should be in the format "YYYY-YY"
-  label: string; // This should be the same as 'value'
+  value: string;
+  label: string;
 }
 
 export interface ITermDurationProps {
-  formik: FormikProps<FormValues>;
+  formik?: FormikProps<FormValues>;
   handleYearClick: (value: string) => void;
-  //handleChange: (value: string) => void;
-  //selectedTab: string;
-  //setSelectedTab: React.Dispatch<React.SetStateAction<string>>;
-  isEditModalOpen: boolean;
-  setEditModalVisible: React.Dispatch<React.SetStateAction<boolean>>;
-  toggleEditModal: () => void;
-  handleFormSubmit: () => void;
+  isEditModalOpen?: boolean;
+  setEditModalVisible?: React.Dispatch<React.SetStateAction<boolean>>;
+  toggleEditModal?: () => void;
+  handleFormSubmit?: () => void;
   academicYears: IOption[];
   termDataList: ITermAcademicPattern[] | undefined;
   listKeyValueData: IListKeyValueData;

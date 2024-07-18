@@ -2,12 +2,9 @@ import React from "react";
 
 import { AntdFlex, Typography, AntdSelect } from "@/core/AntdWrappers";
 
-import CustomModal from "@/shared/CustomModal";
 import CustomTab from "@/shared/CustomTab";
 import { CustomTable } from "@/shared/CustomTable";
 import CustomListWithSearch from "@/shared/CustomListWithSearch";
-
-import TermDurationEditForm from "@/features/Settings/TermDuration/components/TermDurationEditModal";
 
 import { termDurationColumns } from "@/features/Settings/TermDuration/utils";
 
@@ -18,11 +15,7 @@ import { ITabChildrenProps, ITermDurationProps } from "@/features/Settings/TermD
 const { Title } = Typography;
 
 const TermDuration: React.FC<ITermDurationProps> = ({
-  formik,
   handleYearClick,
-  isEditModalOpen,
-  toggleEditModal,
-  handleFormSubmit,
   academicYears,
   termDataList,
   listKeyValueData,
@@ -76,41 +69,33 @@ const TermDuration: React.FC<ITermDurationProps> = ({
               onYearClick={handleYearClick}
             />
           </AntdFlex>
-          <AntdFlex className="rs-page-content flex-1 ovf-y flex-column">
-            <AntdFlex className="rs-card mh100 flex-column bg-light p-rel ovf-y">
-              <AntdFlex justify="space-between" className="rs-action-item-wrap p-abs">
-                <AntdSelect
-                  style={{ width: "150px" }}
-                  placeholder={translator("settings.termDuration.title")}
-                  options={[{ value: "Regular", label: "Regular" }]}
-                />
-              </AntdFlex>
-              <AntdFlex vertical gap="middle" className="rs-tabs">
-                {tabItems.length > 0 && <CustomTab items={tabItems} />}
+
+          {termDataList ? (
+            <AntdFlex className="rs-page-content flex-1 ovf-y flex-column">
+              <AntdFlex className="rs-card mh100 flex-column bg-light p-rel ovf-y">
+                <AntdFlex justify="space-between" className="rs-action-item-wrap p-abs">
+                  <AntdSelect
+                    style={{ width: "150px" }}
+                    placeholder={translator("settings.termDuration.title")}
+                    options={[{ value: "Regular", label: "Regular" }]}
+                  />
+                </AntdFlex>
+                <AntdFlex vertical gap="middle" className="rs-tabs">
+                  {tabItems.length > 0 && <CustomTab items={tabItems} />}
+                </AntdFlex>
               </AntdFlex>
             </AntdFlex>
-          </AntdFlex>
+          ) : (
+            <AntdFlex className="rs-page-content flex-1 ovf-y flex-column">
+              <AntdFlex className="rs-card mh100 flex-column bg-light p-rel ovf-y">
+                <Title level={5} className="fw-bold">
+                  {translator("settings.termDuration.noDataFound")}
+                </Title>
+              </AntdFlex>
+            </AntdFlex>
+          )}
         </AntdFlex>
       </AntdFlex>
-      <CustomModal
-        title={translator("settings.termDuration.editTitle")}
-        isOpen={isEditModalOpen}
-        closable={false}
-        footer={null}
-        width={500}
-        primaryButtonText="Update"
-        cancelText="Cancel"
-        handlePrimaryButtonClick={handleFormSubmit}
-        handleOnCancel={toggleEditModal}
-        className="rs-org-modal rs-org-modal-md"
-      >
-        <TermDurationEditForm
-          setFieldValue={formik.setFieldValue}
-          values={formik.values}
-          errors={formik.errors}
-          touched={formik.touched}
-        />
-      </CustomModal>
     </AntdFlex>
   );
 };
