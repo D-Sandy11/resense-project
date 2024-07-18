@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 
 import { useAppSelector } from "@/redux/reduxHooks";
 import { RootState } from "@/redux/store";
@@ -11,8 +11,15 @@ import {
   useFetchTermListQuery,
 } from "@/features/Settings/TermDuration/api";
 
-import { IOption, ITermAcademicPattern, ITermData } from "@/features/Settings/TermDuration/termDuration";
+import {
+  IOption,
+  ITabChildrenProps,
+  ITermAcademicPattern,
+  ITermData,
+} from "@/features/Settings/TermDuration/termDuration";
 import { skipToken } from "@reduxjs/toolkit/query";
+import { CustomTable } from "@/shared/CustomTable";
+import { termDurationColumns } from "../utils";
 
 const TermDuration = () => {
   const {
@@ -21,7 +28,6 @@ const TermDuration = () => {
 
   const [termDataList, setTermDataList] = useState<ITermAcademicPattern[] | undefined>(undefined);
   const [academicYears, setAcademicYear] = useState<IOption[]>([]);
-  const [isEditModalOpen, setEditModalVisible] = useState(false);
   const [selectedAcademicYearFromList, setSelectedAcademicYearFromList] = useState("");
 
   // API to get academci Years
@@ -43,6 +49,7 @@ const TermDuration = () => {
   const { data: listKeyValueData } = useFetchListKeyValueDataQuery({
     value: ["edu_levels"],
   });
+  console.log("listKeyValueData" + JSON.stringify(listKeyValueData));
 
   // to set Academic Year data
   useEffect(() => {
@@ -61,12 +68,11 @@ const TermDuration = () => {
     }
   }, [isTermDataSuccess, termData]);
 
-  const toggleEditModal = () => setEditModalVisible(!isEditModalOpen);
-
   const handleYearClick = (id: string) => {
     setSelectedAcademicYearFromList(id);
   };
 
+  // This code is for trasforming data in required format
   const transformTermData = (data: ITermData) => {
     const consolidatedData: { [key: string]: string } = {};
 
@@ -88,18 +94,47 @@ const TermDuration = () => {
     return [consolidatedData];
   };
 
+  // Written this function to find out matching
+  const getMatchingObject = (eduLevel: string, listKeyValueData: { value: string; label: string }[] | undefined) => {
+    const match = listKeyValueData?.find((item) => item.value === eduLevel);
+    return match ? match.label : null;
+  };
+
+  // This is tab children
+  const TabChildren: React.FC<ITabChildrenProps> = ({ eduLevel }) => {
+    const termData = termDataList?.find((term) => term?.attributes?.edu_level === eduLevel);
+    const transformedTermData = termData ? transformTermData(termData) : [];
+
+    return (
+      <CustomTable
+        isPagination={false}
+        dataSource={transformedTermData}
+        columns={termDurationColumns()}
+        className="wp100"
+      />
+    );
+  };
+
+  const tabItems =
+    termDataList?.map((term) => {
+      const eduLevel = term.attributes.edu_level;
+      const matchedEduLevelData = getMatchingObject(eduLevel, listKeyValueData?.data?.edu_levels);
+
+      return {
+        key: eduLevel,
+        label: matchedEduLevelData ?? "",
+        children: <TabChildren eduLevel={eduLevel} />,
+      };
+    }) ?? [];
+
   return (
     <>
       {listKeyValueData && (
         <TermDurationComponent
           handleYearClick={handleYearClick}
-          isEditModalOpen={isEditModalOpen}
-          setEditModalVisible={setEditModalVisible}
-          toggleEditModal={toggleEditModal}
           academicYears={academicYears}
           termDataList={termDataList}
-          listKeyValueData={listKeyValueData}
-          transformTermData={transformTermData}
+          tabItems={tabItems}
         />
       )}
     </>

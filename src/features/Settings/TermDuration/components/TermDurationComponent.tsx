@@ -3,56 +3,15 @@ import React from "react";
 import { AntdFlex, Typography, AntdSelect } from "@/core/AntdWrappers";
 
 import CustomTab from "@/shared/CustomTab";
-import { CustomTable } from "@/shared/CustomTable";
 import CustomListWithSearch from "@/shared/CustomListWithSearch";
-
-import { termDurationColumns } from "@/features/Settings/TermDuration/utils";
 
 import translator from "@/i18n/translator";
 
-import { ITabChildrenProps, ITermDurationProps } from "@/features/Settings/TermDuration/termDuration";
+import { ITermDurationProps } from "@/features/Settings/TermDuration/termDuration";
 
 const { Title } = Typography;
 
-const TermDuration: React.FC<ITermDurationProps> = ({
-  handleYearClick,
-  academicYears,
-  termDataList,
-  listKeyValueData,
-  transformTermData,
-}) => {
-  const getMatchingObject = (eduLevel: string, listKeyValueData: { value: string; label: string }[]) => {
-    const match = listKeyValueData.find((item) => item.value === eduLevel);
-    return match ? match.label : null;
-  };
-
-  // This is tab children
-  const TabChildren: React.FC<ITabChildrenProps> = ({ eduLevel }) => {
-    const termData = termDataList?.find((term) => term?.attributes?.edu_level === eduLevel);
-    const transformedTermData = termData ? transformTermData(termData) : [];
-
-    return (
-      <CustomTable
-        isPagination={false}
-        dataSource={transformedTermData}
-        columns={termDurationColumns()} //toggleEditModal
-        className="wp100"
-      />
-    );
-  };
-  // This code is for TabItems
-  const tabItems =
-    termDataList?.map((term) => {
-      const eduLevel = term.attributes.edu_level;
-      const matchedEduLevelData = getMatchingObject(eduLevel, listKeyValueData?.data.edu_levels);
-
-      return {
-        key: eduLevel,
-        label: matchedEduLevelData ?? "",
-        children: <TabChildren eduLevel={eduLevel} />,
-      };
-    }) ?? [];
-
+const TermDuration: React.FC<ITermDurationProps> = ({ handleYearClick, academicYears, termDataList, tabItems }) => {
   return (
     <AntdFlex vertical gap={16} className="flex-1 ovf-y">
       <AntdFlex justify="space-between" className="rs-sub-page-head">

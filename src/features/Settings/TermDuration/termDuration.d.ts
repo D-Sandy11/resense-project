@@ -42,23 +42,23 @@ export interface IOption {
 }
 
 export interface ITermDurationProps {
-  formik?: FormikProps<FormValues>;
   handleYearClick: (value: string) => void;
-  isEditModalOpen?: boolean;
-  setEditModalVisible?: React.Dispatch<React.SetStateAction<boolean>>;
-  toggleEditModal?: () => void;
-  handleFormSubmit?: () => void;
   academicYears: IOption[];
   termDataList: ITermAcademicPattern[] | undefined;
-  listKeyValueData: IListKeyValueData;
-  transformTermData: (data: ITermData) => { [key: string]: string }[];
+  tabItems: ITabItem[];
+}
+
+interface ITabItem {
+  key: string;
+  label: string;
+  children: ReactNode;
 }
 
 interface IListKeyValueData {
   sub_faculties?: { value: string; label: string }[];
   affiliation_types?: { value: string; label: string }[];
   edu_levels?: { value: string; label: string }[];
-  data: {
+  data?: {
     edu_levels: { value: string; label: string }[];
   };
 }
@@ -225,4 +225,26 @@ export interface IEditApiResponse {
   success: boolean;
   data: ITermAcademicPattern[];
   message: string;
+}
+
+export interface ITermDurationSection {
+  term: string;
+  values: ITermDuration;
+  setFieldValue: (field: string, value: string | string[] | number | undefined | boolean) => void;
+  errors: {
+    [key: string]: string | undefined; // Error messages for each field
+  };
+  touched: {
+    [key: string]: boolean; // Boolean flags indicating whether each field has been touched
+  };
+}
+
+export interface IListKeyValueDataResponse {
+  data?: IListKeyValueData;
+}
+
+interface IListKeyValueData {
+  sub_faculties: { value: string; label: string }[];
+  affiliation_types: { value: string; label: string }[];
+  edu_levels: { value: string; label: string }[];
 }
