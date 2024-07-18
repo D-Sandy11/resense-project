@@ -1,3 +1,4 @@
+import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import ActionPopoverContainer from "@/features/Settings/AcademicMasters/ProgramStructures/containers/ActionPopoverContainer";
 
 import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
@@ -10,7 +11,7 @@ import {
 import translator from "@/i18n/translator";
 
 import { DELETE, EDIT } from "@/features/Settings/constants";
-import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
+import { NO, YES } from "@/features/Settings/AcademicMasters/ProgramStructures/constants";
 
 //Initial values of update Form
 export const updatedInitialValues = (programStructureData: IProgramStructure | undefined) => ({
@@ -53,8 +54,6 @@ export const programStructureActionList: Array<IAction> = [
     modalTitle: "settings.academicMasters.programStructure.deleteTitle",
   },
 ];
-export const YES = "yes";
-export const NO = "no";
 
 //Select options of yes/no select fields
 export const yesOrNoSelectOptions = [

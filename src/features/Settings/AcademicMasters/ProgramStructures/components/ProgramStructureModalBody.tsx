@@ -25,7 +25,8 @@ import {
   IProgramStructure,
 } from "@/features/Settings/AcademicMasters/ProgramStructures/programStructure";
 import translator from "@/i18n/translator";
-import { YES, yesOrNoSelectOptions } from "@/features/Settings/AcademicMasters/ProgramStructures/utils";
+import { yesOrNoSelectOptions } from "@/features/Settings/AcademicMasters/ProgramStructures/utils";
+import { DIFFERENT, YES } from "@/features/Settings/AcademicMasters/ProgramStructures/constants";
 
 import { themeConfig } from "@/ThemeConfig";
 
@@ -65,7 +66,7 @@ const ProgramStructureModalBody: React.FC<IProgramStructureModalBody> = ({
 
   const isPromotionAlgoYes = promotionAlgo === YES;
   const isAdditionalMandatoryInternshipRequired = additionalMandatoryInternshipRequired === YES;
-  const isAcademicAndExamPatternDifferent = academicAndExamPattern === "different";
+  const isAcademicAndExamPatternDifferent = academicAndExamPattern === DIFFERENT;
 
   //To handle label of Term Type
   const termTypeLable = () => (
