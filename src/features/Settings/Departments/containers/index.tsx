@@ -12,17 +12,21 @@ import {
 
 import {
   createAcademicValidationSchema,
-  createAcademicInitialValues,
   createNonAcademicValidationSchema,
-  createNonAcademicInitialValues,
   mapEduLevels,
   mapFaculty,
 } from "@/features/Settings/Departments/utils";
 import { ACADEMIC, ACTIVE, CLOSED_DEPARMENTS } from "@/features/Settings/constants";
 
 import { ICreateDepartmentValues, IDepartment, IEduLevel, IFaculty } from "@/features/Settings/Departments/department";
+import { useAppSelector } from "@/redux/reduxHooks";
+import { RootState } from "@/redux/store";
 
 const Departments: React.FC = () => {
+  const {
+    data: { attributes },
+  } = useAppSelector((state: RootState) => state.login);
+
   const [activeView, setActiveView] = useState(ACADEMIC);
   const [isCreateAcademicModalOpen, setIsCreateAcademicModalOpen] = useState(false);
 
@@ -115,8 +119,10 @@ const Departments: React.FC = () => {
     if (isDropdownDataSucess) {
       seteduLevelData(mapEduLevels(dropdownData));
       setFacultyData(mapFaculty(dropdownData));
-
-      setEducationalUnitData(dropdownData?.data?.educational_unit_list);
+      setEducationalUnitData([
+        { value: attributes.organisation_code, label: attributes.organisation_name },
+        ...(dropdownData?.data?.educational_unit_list ?? []),
+      ]);
     }
   }, [dropdownData]);
 
@@ -139,8 +145,11 @@ const Departments: React.FC = () => {
 
   //formik configs
   const formik = useFormik({
-    initialValues: activeView == ACADEMIC ? createAcademicInitialValues : createNonAcademicInitialValues,
-    validationSchema: activeView == ACADEMIC ? createAcademicValidationSchema : createNonAcademicValidationSchema,
+    initialValues: activeView == ACADEMIC ? {} : {},
+    validationSchema:
+      activeView == ACADEMIC
+        ? createAcademicValidationSchema(attributes.organisation_type)
+        : createNonAcademicValidationSchema(attributes.organisation_type),
     onSubmit: (values, { setSubmitting }) => {
       handleOnCreateDepartment(values);
       setSubmitting(false);
@@ -194,6 +203,7 @@ const Departments: React.FC = () => {
           handleEduLevelChange={handleEduLevelChange}
           activeView={activeView}
           setActiveView={setActiveView}
+          organisationType={attributes.organisation_type}
         />
       )}
     </>

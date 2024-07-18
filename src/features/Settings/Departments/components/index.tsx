@@ -36,6 +36,8 @@ const DepartmentsComponent: React.FC<IDepartmentComponent> = ({
   handleEduLevelChange,
   activeView,
   setActiveView,
+  handleOnCancel,
+  organisationType,
 }) => {
   const ActiveDepartments = () => {
     return (
@@ -129,7 +131,11 @@ const DepartmentsComponent: React.FC<IDepartmentComponent> = ({
       </AntdFlex>
       {isCreateAcademicModalOpen && (
         <CustomModal
-          title={translator("settings.departments.createDepartmentModalTitle")}
+          title={
+            activeView == ACADEMIC
+              ? translator("settings.departments.createDepartmentModalTitle")
+              : translator("settings.departments.createNonDepartment")
+          }
           isOpen={isCreateAcademicModalOpen}
           closable={false}
           footer={null}
@@ -137,7 +143,7 @@ const DepartmentsComponent: React.FC<IDepartmentComponent> = ({
           primaryButtonText={translator("settings.departments.create")}
           cancelText="Cancel"
           handlePrimaryButtonClick={formik.handleSubmit}
-          handleOnCancel={toggleCreateAcademicDept}
+          handleOnCancel={handleOnCancel}
           className="full-screen-modal"
         >
           <CreateAcademicDeptModal
@@ -154,6 +160,7 @@ const DepartmentsComponent: React.FC<IDepartmentComponent> = ({
             handleFacultyChange={handleFacultyChange}
             handleEduLevelChange={handleEduLevelChange}
             activeView={activeView}
+            organisationType={organisationType}
           />
         </CustomModal>
       )}

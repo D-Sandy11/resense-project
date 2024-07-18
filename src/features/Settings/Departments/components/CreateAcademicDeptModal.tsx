@@ -8,6 +8,8 @@ import translator from "@/i18n/translator";
 import { ICreateAcademicModal } from "@/features/Settings/Departments/department";
 import { ACADEMIC } from "@/features/Settings/constants";
 
+import { orgType } from "@/features/Settings/Departments/utils";
+
 const { Text } = Typography;
 
 const CreateAcademicDeptModal: React.FC<ICreateAcademicModal> = ({
@@ -24,29 +26,32 @@ const CreateAcademicDeptModal: React.FC<ICreateAcademicModal> = ({
   handleFacultyChange,
   handleEduLevelChange,
   activeView,
+  organisationType,
 }) => {
   return (
     <>
       {activeView == ACADEMIC ? (
         // This form is for create Academic Departments.
         <AntdForm layout="vertical" className="wp100">
-          <AntdFlex vertical gap="small" align="flex-start">
-            <Text className="fs-5 fw-medium">{translator("settings.departments.eduUnit")}</Text>
-            <AntdForm.Item
-              wrapperCol={{ span: 7 }}
-              className="wp100"
-              label={translator("settings.departments.eduUnit")}
-              validateStatus={touched.eduUnit && errors.eduUnit ? "error" : ""}
-              help={touched.eduUnit && errors.eduUnit ? translator(errors.eduUnit) : ""}
-            >
-              <Select
-                placeholder={translator("settings.selectHere")}
-                onChange={(value) => setFieldValue("eduUnit", value)}
-                value={values.eduUnit}
-                options={educationalUnitData}
-              />
-            </AntdForm.Item>
-          </AntdFlex>
+          {organisationType == orgType.UNIVERSITY && (
+            <AntdFlex vertical gap="small" align="flex-start">
+              <Text className="fs-5 fw-medium">{translator("settings.departments.eduUnit")}</Text>
+              <AntdForm.Item
+                wrapperCol={{ span: 7 }}
+                className="wp100"
+                label={translator("settings.departments.eduUnit")}
+                validateStatus={touched.eduUnit && errors.eduUnit ? "error" : ""}
+                help={touched.eduUnit && errors.eduUnit ? translator(errors.eduUnit) : ""}
+              >
+                <Select
+                  placeholder={translator("settings.selectHere")}
+                  onChange={(value) => setFieldValue("eduUnit", value)}
+                  value={values.eduUnit}
+                  options={educationalUnitData}
+                />
+              </AntdForm.Item>
+            </AntdFlex>
+          )}
 
           <AntdDivider />
           <AntdFlex vertical gap="small">

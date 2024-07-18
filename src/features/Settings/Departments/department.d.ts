@@ -50,6 +50,7 @@ export interface ICreateAcademicModal {
   handleFacultyChange: (faculty: string) => void;
   handleEduLevelChange: (eduLevel: string) => void;
   activeView: string;
+  organisationType: string;
 }
 
 export interface IEditAcademicModal {
@@ -216,6 +217,7 @@ export interface IDepartmentComponent {
   handleEduLevelChange: (eduLevel: string) => void;
   activeView: string;
   setActiveView: (activeView: string) => void;
+  organisationType: string;
 }
 
 interface IRequestDepartment {

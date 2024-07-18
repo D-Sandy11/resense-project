@@ -91,33 +91,42 @@ export const createNonAcademicInitialValues = {
   eduUnit: "",
 };
 
-export const createAcademicValidationSchema = Yup.object().shape({
-  departmentName: Yup.string().required("settings.departments.departmentRequired"),
-  departmentCode: Yup.string()
-    .required("settings.departments.departmentCodeRequired")
-    .matches(departmentCodeRegex, "settings.departments.departmentCodeCharacter"),
-  eduLevel: Yup.string().required("settings.departments.eduLevelRequired"),
-  facultyOfStudy: Yup.string().required("settings.departments.facultyRequired"),
-  subFacultyOfStudy: Yup.array().test(
-    "subFacultyOfStudy",
-    "settings.departments.subFacultyRequired",
-    (subFacultyOfStudy, { parent }) => {
-      if (parent.facultyOfStudy) {
-        return subFacultyOfStudy && subFacultyOfStudy.length > 0;
-      }
-      return true;
-    },
-  ),
-  commencementYear: Yup.string().required("settings.departments.commencementYearRequired"),
-});
+export const createAcademicValidationSchema = (organisationType: string) =>
+  Yup.object().shape({
+    eduUnit:
+      organisationType == orgType.UNIVERSITY
+        ? Yup.string().required("settings.departments.eduUnitRequired")
+        : Yup.string(),
+    departmentName: Yup.string().required("settings.departments.departmentRequired"),
+    departmentCode: Yup.string()
+      .required("settings.departments.departmentCodeRequired")
+      .matches(departmentCodeRegex, "settings.departments.departmentCodeCharacter"),
+    eduLevel: Yup.string().required("settings.departments.eduLevelRequired"),
+    facultyOfStudy: Yup.string().required("settings.departments.facultyRequired"),
+    subFacultyOfStudy: Yup.array().test(
+      "subFacultyOfStudy",
+      "settings.departments.subFacultyRequired",
+      (subFacultyOfStudy, { parent }) => {
+        if (parent.facultyOfStudy) {
+          return subFacultyOfStudy && subFacultyOfStudy.length > 0;
+        }
+        return true;
+      },
+    ),
+    commencementYear: Yup.string().required("settings.departments.commencementYearRequired"),
+  });
 
-export const createNonAcademicValidationSchema = Yup.object().shape({
-  departmentName: Yup.string().required("settings.departments.departmentRequired"),
-  departmentCode: Yup.string()
-    .required("settings.departments.departmentCodeRequired")
-    .matches(departmentCodeRegex, "settings.departments.departmentCodeCharacter"),
-  eduUnit: Yup.string().required("settings.departments.eduUnitRequired"),
-});
+export const createNonAcademicValidationSchema = (organisationType: string) =>
+  Yup.object().shape({
+    eduUnit:
+      organisationType == orgType.UNIVERSITY
+        ? Yup.string().required("settings.departments.eduUnitRequired")
+        : Yup.string(),
+    departmentName: Yup.string().required("settings.departments.departmentRequired"),
+    departmentCode: Yup.string()
+      .required("settings.departments.departmentCodeRequired")
+      .matches(departmentCodeRegex, "settings.departments.departmentCodeCharacter"),
+  });
 
 export const editValidationSchema = (selectedAction: string | undefined, activeView: string) => {
   selectedAction == EDIT
@@ -193,3 +202,7 @@ export const closureYearArray: { value: string; label: string }[] = [
   { value: "2023-24", label: "2023-24" },
   { value: "2024-25", label: "2024-25" },
 ];
+
+export const orgType = {
+  UNIVERSITY: "University",
+};
