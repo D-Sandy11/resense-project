@@ -2,9 +2,15 @@ import { ColumnsType, TablePaginationConfig } from "antd/es/table";
 import { AntdTable } from "@/core/AntdWrappers";
 import CustomSpinner from "@/shared/CustomSpinner";
 
-import { IsubFacultyData, IAcademicDetails } from "@/features/Settings/settings";
+import { IsubFacultyData } from "@/features/Settings/settings";
 import { IAdminColumn, IAdminItem } from "@/features/Settings/Admins/admins";
 import { ItermDuration } from "@/features/Settings/TermDuration/termDuration";
+import {
+  IDepartmentColumn,
+  INonAcaDemicDepartmentColumn,
+  IDepartment,
+  IDepartmentAttributes,
+} from "@/features/Settings/Departments/department";
 import { IAllAccounts, IUser } from "@/features/LandingPage/LandingPage";
 import { IBankAccount } from "@/features/Settings/BankAccounts/AddBankAccount";
 import { IFacultyData } from "@/features/Settings/AcademicMasters/FacultyOfStudy/faculty";
@@ -21,6 +27,8 @@ import {
   IGenderData,
 } from "@/features/Employees/EmployeesSettings/Masters/employee_masters";
 import { ICustomTableComponents, ITableData } from "@/features/Employees/EmployeesSettings/FormFields/formfields";
+import { IAcademicYear } from "@/features/Settings/AcademicYear/utils";
+import { IAcademicDetails } from "@/features/Settings/AcademicYear/academicYear";
 
 import "./style.scss";
 
@@ -28,8 +36,18 @@ type ICommonType =
   | IsubFacultyData
   | ItermDuration
   | IAcademicDetails
+  | IAdminItem
+  | IAllAccounts
+  | IAcademicDetails
+  | IUser
+  | IDepartmentColumn
+  | INonAcaDemicDepartmentColumn
+  | IUser
+  | IDepartmentColumn
+  | INonAcaDemicDepartmentColumn
   | IAdminColumn
   | IUser
+  | IAcademicYear
   | IBankAccount
   | IAdminItem
   | IAllAccounts
@@ -37,6 +55,8 @@ type ICommonType =
   | IProgramRequirement
   | IProgramStructureItem
   | IEducationalUnitResponse
+  | IDepartment
+  | IDepartmentAttributes
   | IGenderData
   | IDesignationData
   | IAppointmentData

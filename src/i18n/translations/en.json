@@ -102,7 +102,8 @@
       "eduLevelOfferRequired": "Please select Education level.",
       "startingYearRequired": "Please select Starting Year.",
       "update": "Update",
-      "cancel": "cancel"
+      "cancel": "cancel",
+      "startingYearHelpText": "Academic Year from which you want to save/view the data. It can be changed anytime depending upon your requirements and the data being filled in the BluNode"
     },
     "academicYear": {
       "title": "Academic Years",
@@ -125,7 +126,25 @@
       "startDateMessage": "Start date must be today or later",
       "endDate": "End date is required",
       "endDateMessage": "End date must be after start date",
-      "selectAcademicYear": "Select Academic Year"
+      "selectAcademicYear": "Select Academic Year",
+      "selectStartDateRequired": "Select start date is required",
+      "diplomaStartDateRequired": "Diploma start date is required",
+      "diplomaEndDateRequired": "Diploma end date is required",
+      "diplomaEndDateValidation": "Diploma end date must be after start date",
+      "ugStartDateRequired": "UG start date is required",
+      "ugEndDateRequired": "UG end date is required",
+      "ugEndDateValidation": "UG end date must be after start date",
+      "pgStartDateRequired": "PG start date is required",
+      "pgEndDateRequired": "PG end date is required",
+      "pgEndDateValidation": "PG end date must be after start date",
+      "educationLevel": "Education Level",
+      "academicYearStartDate": "Academic Year Start Date",
+      "academicYearEndDate": "Academic Year End Date",
+      "action": "Action",
+      "searchPlaceholder": "search",
+      "editAcademicYear": "Edit Academic Year",
+      "startDateCol": "Start Date",
+      "endDateCol": "End Date"
     },
     "academicMasters": {
       "title": "Academic Masters",
@@ -255,6 +274,40 @@
         "invitationSent": "Invitation Sent"
       }
     },
+    "departments": {
+      "title": "Departments",
+      "createDepartmentModalTitle": "Create Academic Department",
+      "createDepartment": "Create Academic Departments",
+      "createNonDepartment": "Create Non-academic Departments",
+      "academicDepartments": "Academic Departments",
+      "nonAcademicDepartments": "Non Academic Departments",
+      "nameAndcode": "Name And Code",
+      "departmentName": "Department Name",
+      "departmentCode": "Department Code",
+      "eduLevel": "Education Level",
+      "facultyOfStudy": "Faculty of Study",
+      "subFacultyOfStudy": "Sub-faculty of Study",
+      "commencementYear": "Commencement Year",
+      "closureYear": "Closure Year",
+      "departmentActiveWarning": "Department is currently Active",
+      "deleteTitle": "Delete Department",
+      "editTitle": "Edit Department",
+      "eduUnit": " Eductional Unit",
+      "closePromgram": "Close Department",
+      "departmentRequired": "Department Name is required",
+      "departmentCodeRequired": "Department Code is required",
+      "departmentCodeCharacter": "Department Code must be Four alphanumeric characters",
+      "eduLevelRequired": "Education Level is required",
+      "facultyRequired": "Faculty of Study is required",
+      "subFacultyRequired": "Sub Faculty of Study is required",
+      "commencementYearRequired": "Commencement Year is required",
+      "eduUnitRequired": "Education Unit is required",
+      "educationUnit": "Education Unit",
+      "action": "Action",
+      "activeDepartments": "Active Departments",
+      "closedDepartments": "Closed Departments",
+      "create": "Create"
+    },
     "educationalUnit": {
       "title": "Educational Units",
       "createButtonTitle": "Create Educational Unit",
@@ -270,7 +323,8 @@
         "nameLabel": "Educational Unit Name",
         "codeLabel": "Educational Unit Code",
         "createButton": "Create",
-        "cancelButton": "Cancel"
+        "cancelButton": "Cancel",
+        "closeProgram": "Close Program"
       },
       "modalTitle": {
         "create": "Create Educational Unit",
@@ -333,20 +387,28 @@
     "add": "Add",
     "edit": "Edit",
     "delete": "Delete",
+    "freeze": "Freeze",
+    "unfreeze": "UnFreeze",
     "activate": "Activate",
     "deactivate": "Deactivate",
     "resendInvitation": "Resend Invitation",
     "cancelInvitation": "Cancel Invitation",
     "cancelButtonText": "Cancel",
     "create": "Create",
+    "closeProgram": "Close Department",
+    "download": "Download Report",
     "buttons": {
       "add": "Add",
       "edit": "Update",
       "delete": "Delete",
+      "freeze": "Freeze",
+      "unfreeze": "Unfreeze",
       "activate": "Activate",
       "deactivate": "Deactivate",
       "resendInvitation": "Resend",
-      "cancelInvitation": "Cancel Invitation"
+      "cancelInvitation": "Cancel Invitation",
+      "closeDepartment": "Close Department",
+      "create": "Create"
     }
   },
   "deleteConfirmationModalMsg": "Are you sure you want to delete ",
@@ -409,7 +471,7 @@
   "employeeFormFields": {
     "title": "New Employee Form fields",
     "noOfForms": "No of Form Fields",
-    "searchInput": "Input Search Text",
+    "searchInput": "Search by Label",
     "notEditable": "Not Editable",
     "showOutOf": "Showing ",
     "of": " of",
@@ -426,5 +488,64 @@
     "yes": "Yes",
     "no": "No",
     "pleaseInput": "Please enter"
+  },
+
+  "visiosnAndMission": {
+    "universityOrInstitue": {
+      "title": "University/Institute Vision & Mission",
+      "downloadReport": "Download Report",
+      "createButton": "Create Vision & Mission",
+      "vision": "Vision",
+      "mission": "Mission",
+      "approvedBy": "Approved By",
+      "mission_components": "Mission Components",
+      "primaryInformation": "Primary Information",
+      "additionalInformation": "Additional Information",
+      "documentForReference": "Document for Reference",
+      "noDocumentUploaded": "No Document Uploaded",
+      "upload": "Upload",
+      "educationalUnit": "Educational Unit",
+      "fromYear": "From Year",
+      "toYear": "To Year",
+      "academicYear": "Academic Year",
+      "selectEducationaList": "Select Educational Unit",
+      "selectFromYear": "Select From Year",
+      "selectToYear": "Select To Year",
+      "selectAcademicYear": "Select Academic Yaer",
+      "enterVision": "Enter Vision",
+      "enterMission": "Enter Mission",
+      "sampleText": "Sample Text",
+      "createModalTitle": "Create University/Institute Vision & Mission",
+      "updateModalTitle": "Update Univeristy Vision & Mission",
+      "freezeModalTitle": "Freeze Univeristy Vision & Mission",
+      "unfreezeModalTitle": "UnFreeze Univeristy Vision & Mission",
+      "deleteModalTitle": "Delete Univeristy Vision & Mission",
+      "downloadModalTitle": "University/Institute Vision & Mission - Download Report"
+    },
+    "department": {
+      "title": "Department Vision & Mission",
+      "departmentList": "Department",
+      "deptName": "Department Name",
+      "selectDepartmentList": "Select Department",
+      "createModalTitle": "Create Department Vision & Mission",
+      "updateModalTitle": "Update Department Vision & Mission",
+      "freezeModalTitle": "Freeze Department Vision & Mission",
+      "unfreezeModalTitle": "UnFreeze Department Vision & Mission",
+      "deleteModalTitle": "Delete Department Vision & Mission",
+      "downloadModalTitle": "Department Vision & Mission - Download Report"
+    },
+    "validations": {
+      "fromYearIsRequired": "Please select From Year",
+      "toYearIsRequired": "Please select To Year",
+      "visionIsRequired": "Please enter Vision",
+      "missionIsReuired": "Please enter Mission",
+      "visionCharacterLimit": "Vision must be at most 500 characters",
+      "missionCharacterLimit": "Mission must be at most 800 characters",
+      "descrptionIsRequired": "Please enter Description"
+    },
+    "routes": {
+      "university": "Univeristy Institute",
+      "department": "Department"
+    }
   }
 }

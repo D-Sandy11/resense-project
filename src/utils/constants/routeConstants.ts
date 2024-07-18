@@ -6,6 +6,7 @@ export const ROUTES = {
   DASHBOARD: "/dashboard",
   SETTINGS: "/settings",
   EMPLOYEES: "/employees",
+  VISION_AND_MISSION: "/vision-and-mission",
 };
 
 export const SETTINGS_ROUTES = {
@@ -28,6 +29,10 @@ export const SETTINGS_ROUTES = {
   //term duration
   TERM_DURATION: "term-duration",
 
+  //Departments
+  DEPARTMENTS: "departments/*",
+  ACTIVE_DEPARTMENTS: "active-Departments",
+  CLOSED_DEPARTMENTS: "closed-Departments",
   //Bank Accounts
   BANK_ACCOUNTS: "bank-accounts",
 
@@ -45,4 +50,9 @@ export const EMPLOYEES_ROUTES = {
   GENDER: "gender",
   APPOINTMENT_TYPE: "appointment-type",
   DESIGNATION: "designation",
+};
+
+export const VISION_AND_MISSION_ROUTES = {
+  UNIVERSITY_INSTITUTE: "univeristy-institute",
+  DEPARTMENT: "department",
 };

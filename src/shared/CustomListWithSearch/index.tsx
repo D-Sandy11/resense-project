@@ -1,7 +1,8 @@
-import React from "react";
-import { AntdMenu, AntdDivider, AntdInput, Typography, AntdFlex } from "@/core/AntdWrappers";
-import { IAcademicYear } from "@/features/Settings/settings";
-import { SearchOutlined } from "@ant-design/icons";
+import React, { useState, useMemo } from "react";
+
+import { AntdMenu, AntdDivider, AntdInput, AntdFlex, Typography } from "@/core/AntdWrappers";
+import { SearchOutlined } from "@/core/AntdIconsWrappers";
+
 const { Text } = Typography;
 
 import { themeConfig } from "@/ThemeConfig";
@@ -9,15 +10,31 @@ import { themeConfig } from "@/ThemeConfig";
 import "./style.scss";
 
 interface AcademicYearListProps {
-  academicYears: IAcademicYear[];
+  year: Array<{ value: string; label: string }>;
   title: string;
   onYearClick: (id: string) => void;
 }
 
-const CustomListWithSearch: React.FC<AcademicYearListProps> = ({ academicYears, title, onYearClick }) => {
+const CustomListWithSearch: React.FC<AcademicYearListProps> = ({ year, title, onYearClick }) => {
+  const academicYearsData = useMemo(
+    () =>
+      year.map((yr) => ({
+        key: yr.value,
+        academicYear: yr.label,
+        academicYearLowerCase: yr.label.toLowerCase(),
+      })),
+    [year],
+  );
+
+  const [searchTerm] = useState<string>("");
+
   const handleYearClick = (id: string) => {
     onYearClick(id);
   };
+
+  const filteredAcademicYears = academicYearsData.filter((yr) =>
+    yr.academicYearLowerCase.includes(searchTerm.toLowerCase()),
+  );
 
   return (
     <AntdFlex vertical className="rs-org-custom-search">
@@ -31,16 +48,16 @@ const CustomListWithSearch: React.FC<AcademicYearListProps> = ({ academicYears, 
           </AntdFlex>
         </AntdFlex>
         <AntdMenu mode="inline" style={{ borderRight: 0 }} className="rs-org-custom-menu-list h-100 ovf-y">
-          {academicYears.map((year, index) => (
-            <React.Fragment key={year.key}>
+          {filteredAcademicYears.map((yr, index) => (
+            <React.Fragment key={yr.key}>
               <AntdMenu.Item
-                key={year.key}
-                onClick={() => handleYearClick(year.key)}
+                key={yr.key}
+                onClick={() => handleYearClick(yr.key)}
                 className="rs-org-custom-menu-list-menu fs-3 text-center"
               >
-                {year.academicYear}
+                {yr.academicYear}
               </AntdMenu.Item>
-              {index < academicYears.length - 1 && <AntdDivider style={{ margin: 0 }} />}
+              {index < filteredAcademicYears.length - 1 && <AntdDivider style={{ margin: 0 }} />}
             </React.Fragment>
           ))}
         </AntdMenu>

@@ -5,6 +5,14 @@ export const modalConfig: IModalConfig = {
     primaryButtonText: "modal.buttons.edit",
     primaryButtonType: "Primary",
   },
+  freeze: {
+    primaryButtonText: "modal.buttons.freeze",
+    primaryButtonType: "Primary",
+  },
+  unfreeze: {
+    primaryButtonText: "modal.buttons.unfreeze",
+    primaryButtonType: "Primary",
+  },
   delete: {
     primaryButtonText: "modal.buttons.delete",
     primaryButtonType: "danger",
@@ -24,5 +32,9 @@ export const modalConfig: IModalConfig = {
   cancelInvitation: {
     primaryButtonText: "modal.buttons.cancelInvitation",
     primaryButtonType: "danger",
+  },
+  closeProgram: {
+    primaryButtonText: "modal.buttons.closeDepartment",
+    primaryButtonType: "Primary",
   },
 };

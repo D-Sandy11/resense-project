@@ -1,7 +1,7 @@
 import * as Yup from "yup";
 
 import ActionPopover from "@/features/Settings/AcademicMasters/FacultyOfStudy/containers/ActionPopover";
-import { AntdTag } from "@/core/AntdWrappers";
+import { AntdFlex, AntdTag } from "@/core/AntdWrappers";
 
 import translator from "@/i18n/translator";
 
@@ -57,8 +57,15 @@ const facultyColumns = () => [
     title: translator("settings.academicMasters.facultyOfStudy.subFacultyColumn"),
     dataIndex: ["attributes", "sub_faculties"],
     key: "subFacultyOfStudy",
-    render: (record: { data: ISubFacultyAttributes[] }) =>
-      record?.data?.map((subFaculty, index) => <AntdTag key={index}>{subFaculty.attributes?.label}</AntdTag>),
+    render: (record: { data: ISubFacultyAttributes[] }) => (
+      <AntdFlex wrap gap="small">
+        {record?.data?.map((subFaculty, index) => (
+          <AntdTag key={index} className="m-0">
+            {subFaculty.attributes?.label}
+          </AntdTag>
+        ))}
+      </AntdFlex>
+    ),
   },
   {
     title: translator("settings.academicMasters.facultyOfStudy.actionColumn"),

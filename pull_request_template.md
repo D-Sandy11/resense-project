@@ -7,6 +7,9 @@ _Add an x in between the brackets to check off a relevant item, eg: [x]_
 - [ ] Self-reviewed the code prior to submitting PR
 - [ ] Done a thorough testing on local
 - [ ] Update ticket and sub-tasks status
+- [ ] Data checked with backend DB
+- [ ] Dev integration Done
+- [ ] Development done as per Acceptance Criteria
 
 ### Pull Request Description
 

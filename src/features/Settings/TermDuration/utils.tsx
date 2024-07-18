@@ -1,8 +1,9 @@
 import * as Yup from "yup";
 
 import { EditOutlined } from "@ant-design/icons";
-import { IAcademicYear } from "@/features/Settings/settings";
+
 import { ITermDurationEdit, ItermDuration } from "../TermDuration/termDuration";
+
 import { themeConfig } from "@/ThemeConfig";
 
 export type TermDurationData = {
@@ -64,26 +65,18 @@ export const termDurationColumns = (handleEdit: HandleEditFunction) => [
   },
 ];
 
-export const academicYears: IAcademicYear[] = [
+export const academicYears: { label: string; value: string }[] = [
   {
-    key: "2023-24",
-    academicYear: "2023-24",
+    label: "2023-24",
+    value: "2023-24",
   },
   {
-    key: "2022-23",
-    academicYear: "2022-23",
+    label: "2022-23",
+    value: "2022-23",
   },
   {
-    key: "2021-22",
-    academicYear: "2021-22",
-  },
-  {
-    key: "2020-21",
-    academicYear: "2020-21",
-  },
-  {
-    key: "2019-20",
-    academicYear: "2019-20",
+    label: "2021-22",
+    value: "2021-22",
   },
 ];
 

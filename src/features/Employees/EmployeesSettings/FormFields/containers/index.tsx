@@ -3,7 +3,7 @@ import React, { useEffect, useState } from "react";
 import FormFieldComponent from "@/features/Employees/EmployeesSettings/FormFields/components/index";
 
 import { AntdForm } from "@/core/AntdWrappers";
-import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
+import TextWithAsteriskMark from "@/shared/TextWithAsteriskMark";
 import {
   useFetchFormFieldDetailsQuery,
   useUpdateFormFieldMutation,
@@ -170,7 +170,7 @@ const FormFields: React.FC = () => {
         const editableKey = `can_edit_${col.dataIndex}`;
 
         if (isEditableKey(editableKey) && !record[editableKey]) {
-          return <CustomAsteriskMark value={text} />;
+          return <TextWithAsteriskMark value={text} />;
         }
 
         return text;

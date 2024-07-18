@@ -15,11 +15,16 @@ import genderApi from "@/features/Employees/EmployeesSettings/Masters/Genders/ap
 import appointmentApi from "@/features/Employees/EmployeesSettings/Masters/AppointmentTypes/api";
 import designationApi from "@/features/Employees/EmployeesSettings/Masters/Designation/api";
 import universitesInstituteApi from "@/features/Settings/UniversityOrInstitute/api";
+import academicYearApi from "@/features/Settings/AcademicYear/api";
+import departmentsApi from "@/features/Settings/Departments/api";
+import formFieldsApi from "@/features/Employees/EmployeesSettings/FormFields/api";
+import visionMissionuniversityApi from "@/features/VisionAndMission/UniversityInstituteLevel/api";
+import visionMissionDepartmentApi from "@/features/VisionAndMission/DepartmentLevel/api";
+
 import session from "@/utils/helpers/session";
 import { initialState } from "@/features/LandingPage/slice";
 
 import { LOGGED_IN_USER } from "@/utils/constants/appConstants";
-import formFieldsApi from "@/features/Employees/EmployeesSettings/FormFields/api";
 
 const preloadedState = {
   login: session.getItem(LOGGED_IN_USER) || initialState,
@@ -39,11 +44,15 @@ const store = configureStore({
       programAdditionalRequirementApi.middleware,
       documentsApi.middleware,
       educationalUnitApi.middleware,
+      departmentsApi.middleware,
       genderApi.middleware,
       appointmentApi.middleware,
       designationApi.middleware,
+      academicYearApi.middleware,
       universitesInstituteApi.middleware,
       formFieldsApi.middleware,
+      visionMissionuniversityApi.middleware,
+      visionMissionDepartmentApi.middleware,
     ]),
   devTools: true,
 });

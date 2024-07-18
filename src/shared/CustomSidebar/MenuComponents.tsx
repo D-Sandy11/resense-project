@@ -3,9 +3,16 @@ import { useNavigate } from "react-router-dom";
 
 import { MenuProps } from "antd";
 import { AntdMenu } from "@/core/AntdWrappers";
-import { MenuItem, admissionMenu, attendanceMenu, dashboardMenu, employeeMenu } from "@/shared/CustomSidebar/utils";
+import {
+  MenuItem,
+  admissionMenu,
+  attendanceMenu,
+  dashboardMenu,
+  employeeMenu,
+  vissionAndMissionMenu,
+} from "@/shared/CustomSidebar/utils";
 
-import { ADMISSION, ATTENDANCE, DASHBOARD, EMPLOYEE } from "@/shared/CustomSidebar/constants";
+import { ADMISSION, ATTENDANCE, DASHBOARD, EMPLOYEE, VISIONANDMISSION } from "@/shared/CustomSidebar/constants";
 
 interface IMenuComponents {
   activeKey: string;
@@ -30,6 +37,12 @@ const MenuComponents: React.FC<IMenuComponents> = ({ activeKey }) => {
       case "employee-record":
         navigate("/dashboard");
         break;
+      case "univeristyInstitute":
+        navigate("/vision-and-mission/univeristy-institute");
+        break;
+      case "department":
+        navigate("/vision-and-mission/department");
+        break;
       default:
         navigate("/dashboard");
         break;
@@ -49,6 +62,9 @@ const MenuComponents: React.FC<IMenuComponents> = ({ activeKey }) => {
         break;
       case ATTENDANCE:
         setMenu(attendanceMenu);
+        break;
+      case VISIONANDMISSION:
+        setMenu(vissionAndMissionMenu);
         break;
       default:
         break;

@@ -33,7 +33,11 @@ const Tabs: React.FC<TabsComponentProps> = ({ items, primaryButtonText, handlePr
   };
 
   const ExtraContent = {
-    right: <AntdButton onClick={handlePrimaryButtonClick}>{primaryButtonText}</AntdButton>,
+    right: (
+      <AntdButton type="primary" onClick={handlePrimaryButtonClick}>
+        {primaryButtonText}
+      </AntdButton>
+    ),
   };
 
   return (
