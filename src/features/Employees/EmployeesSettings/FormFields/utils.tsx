@@ -63,17 +63,25 @@ export const getColumns = (
     dataIndex: "action",
     render: (_: string, record: ITableData) => {
       const editable = isEditing(record);
+      const allFieldsRequired =
+        record.can_edit_label ||
+        record.can_edit_filterable ||
+        record.can_edit_sortable ||
+        record.can_edit_required ||
+        record.can_edit_included_in_create_emp_form;
       return editable ? (
         <>
           <AntdTypography.Link onClick={() => save(record.key)} style={{ marginRight: 8 }}>
             {translator("employeeFormFields.save")}
           </AntdTypography.Link>
-          <AntdTypography.Link onClick={cancel}>Cancel</AntdTypography.Link>
+          <AntdTypography.Link onClick={cancel}>{translator("employeeFormFields.cancel")}</AntdTypography.Link>
         </>
       ) : (
-        <AntdTypography.Link disabled={isEditing(record)} onClick={() => edit(record)}>
-          {translator("employeeFormFields.edit")}
-        </AntdTypography.Link>
+        allFieldsRequired && (
+          <AntdTypography.Link disabled={isEditing(record)} onClick={() => edit(record)}>
+            {translator("employeeFormFields.edit")}
+          </AntdTypography.Link>
+        )
       );
     },
   },

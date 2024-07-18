@@ -212,3 +212,8 @@ export interface IAppointmentColumn {
   key: string;
   render?: (text: string, item: IAppointmentData) => JSX.Element;
 }
+
+interface IConfirmDeleteModal {
+  value: string;
+  type: string;
+}

@@ -16,8 +16,14 @@ import { IAddBankAccount } from "@/features/Settings/BankAccounts/AddBankAccount
 import { MANUAL, SELECT } from "@/features/Settings/constants";
 
 import { initialValues, validationSchema } from "@/features/Settings/BankAccounts/utils";
+import { useAppSelector } from "@/redux/reduxHooks";
+import { RootState } from "@/redux/store";
 
 const BankAccounts: React.FC = () => {
+  const {
+    data: { attributes },
+  } = useAppSelector((state: RootState) => state.login);
+
   const [isModalOpen, setIsModalOpen] = useState(false);
   const toggleAddAccount = () => setIsModalOpen(!isModalOpen);
 
@@ -50,8 +56,7 @@ const BankAccounts: React.FC = () => {
       branch: values.branch,
       ifsc: values.ifsc,
       account_number: values.account_number,
-      // TODO to add educational unit field later
-      // edu_unit_uid: values.edu_unit_uid,
+      edu_unit_uid: values.edu_unit_uid,
     });
 
     if (data?.success) {
@@ -76,8 +81,7 @@ const BankAccounts: React.FC = () => {
       educationListOptions={educationalUnitData?.data?.educational_unit_list || []}
       bankNameInput={bankNameInput}
       handleRadioChange={handleRadioChange}
-      // TODO
-      // selectEducationalUnit={bankAccountDataList?.data?.attributes?.edu_unit_name}
+      selectEducationalUnit={attributes.organisation_type}
     />
   );
 };

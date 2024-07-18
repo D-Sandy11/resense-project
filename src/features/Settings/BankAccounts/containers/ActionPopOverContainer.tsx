@@ -29,7 +29,14 @@ import {
 } from "@/features/Settings/BankAccounts/AddBankAccount";
 import { DELETE, EDIT, MANUAL, SELECT } from "@/features/Settings/constants";
 
+import { useAppSelector } from "@/redux/reduxHooks";
+import { RootState } from "@/redux/store";
+
 const ActionPopOverContainer: React.FC<IActionPopOverContainerprops> = ({ item }) => {
+  const {
+    data: { attributes },
+  } = useAppSelector((state: RootState) => state.login);
+
   const [editBankAccount] = useEditBankAccountMutation();
   const [deleteBankAccount] = useDeleteBankAccountMutation();
 
@@ -107,6 +114,7 @@ const ActionPopOverContainer: React.FC<IActionPopOverContainerprops> = ({ item }
     branch: bankAccountData?.data?.attributes?.branch,
     ifsc: bankAccountData?.data?.attributes?.ifsc,
     account_number: bankAccountData?.data?.attributes?.account_number,
+    edu_unit_name: bankAccountData?.data?.attributes?.edu_unit_name,
   };
 
   const formik = useFormik({
@@ -139,7 +147,7 @@ const ActionPopOverContainer: React.FC<IActionPopOverContainerprops> = ({ item }
         selectedEducationalUnit={bankAccountValues.edu_unit_uid}
         selectlist={selectListData?.data?.list_of_banks || []}
         eduactionalListOptions={educationalUnitData?.data?.educational_unit_list || []}
-        selectEducationalUnit={bankAccountData?.data?.attributes?.edu_unit_name}
+        selectEducationalUnit={attributes.organisation_type}
         bankNameInput={bankNameInput}
         handleRadioChange={handleRadioChange}
       />

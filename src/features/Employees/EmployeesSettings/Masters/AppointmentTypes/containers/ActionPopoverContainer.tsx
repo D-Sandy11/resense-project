@@ -6,7 +6,8 @@ import { skipToken } from "@reduxjs/toolkit/query";
 import AppointmentModalBody from "@/features/Employees/EmployeesSettings/Masters/AppointmentTypes/components/AppointmentModalBody";
 
 import CustomActionPopoverComponent from "@/shared/CustomActionPopover";
-import CustomConfirmDeleteModal from "@/shared/CustomConfirmDeleteModal";
+import ConfirmDeleteModal from "@/features/Employees/EmployeesSettings/Masters/ConfirmDeleteModal";
+
 import {
   useDeleteAppointmentTypeMutation,
   useShowAppointmentTypeQuery,
@@ -19,7 +20,7 @@ import {
   programActionList,
 } from "@/features/Employees/EmployeesSettings/Masters/AppointmentTypes/utils";
 
-import { DELETE, EDIT } from "@/features/Employees/EmployeesSettings/constants";
+import { APPOINTMENT, DELETE, EDIT } from "@/features/Employees/EmployeesSettings/constants";
 
 import {
   IActionPopoverContainerAppointmentProps,
@@ -116,7 +117,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainerAppointmentProps> 
       className="rs-org-modal rs-org-modal-md"
     >
       {isDeleteAction ? (
-        <CustomConfirmDeleteModal value={formik.values.appt_type} />
+        <ConfirmDeleteModal value={formik.values.appt_type} type={APPOINTMENT} />
       ) : (
         <AppointmentModalBody formik={formik} />
       )}

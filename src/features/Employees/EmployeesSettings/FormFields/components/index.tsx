@@ -1,6 +1,6 @@
 import React from "react";
 
-import { AntdCol, AntdFlex, AntdForm, AntdInput, AntdRow, AntdTypography, Typography } from "@/core/AntdWrappers";
+import { AntdCol, AntdForm, AntdInput, AntdRow, AntdTypography } from "@/core/AntdWrappers";
 import { CustomTable } from "@/shared/CustomTable";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 
@@ -8,10 +8,8 @@ import translator from "@/i18n/translator";
 import { editableCell } from "@/features/Employees/EmployeesSettings/FormFields/utils";
 
 import { IFormFieldProps } from "@/features/Employees/EmployeesSettings/FormFields/formfields";
-import { themeConfig } from "@/ThemeConfig";
 
 const { Search } = AntdInput;
-const { Text } = Typography;
 
 const FormFieldComponent: React.FC<IFormFieldProps> = ({
   dataSource,
@@ -21,57 +19,52 @@ const FormFieldComponent: React.FC<IFormFieldProps> = ({
   onSearch,
   filteredData,
   searchText,
+  onValuesChange,
+  setPageSize,
+  pageSize,
+  setCurrentPage,
+  paginatedData,
 }) => {
   return (
-    <AntdFlex vertical gap={20} className="flex-1 ovf-y p-1.5">
-      <AntdFlex justify="space-between" align="center" className="mb-0.25">
-        <AntdTypography.Title level={5} className="fw-bold">
-          {translator("employeeFormFields.title")}
-        </AntdTypography.Title>
-      </AntdFlex>
-      <AntdFlex vertical className="fs-2" gap="small">
-        <Text className="fs-3" style={{ color: themeConfig.token.secondaryGrey }}>
-          {translator("employeeFormFields.noOfForms")} -
-          <Text className="fs-3 fw-bold" style={{ color: themeConfig.token.chambrayGrey }}>
-            {count}
-          </Text>
-        </Text>
-        <AntdRow>
-          <AntdCol span={4}>
-            <Search
-              className="rs-search-box"
-              placeholder={translator("employeeFormFields.searchInput")}
-              onChange={(e) => onSearch(e.target.value)}
-            />
-          </AntdCol>
-        </AntdRow>
-      </AntdFlex>
-
-      <AntdFlex vertical className="flex-1 ovf-y">
-        <AntdForm form={form} component={false} className="flex-1 ovf-y">
-          <AntdFlex className="flex-1 ovf-y">
-            <CustomTable
-              className="table-bordered"
-              components={{
-                body: {
-                  cell: editableCell,
-                },
-              }}
-              isPagination={{
-                showQuickJumper: true,
-                pageSize: 10,
-              }}
-              dataSource={searchText ? filteredData : dataSource}
-              columns={columns}
-            />
-          </AntdFlex>
-          <CustomAsteriskMark value={translator("employeeFormFields.notEditable")} />
+    <AntdRow>
+      <AntdCol span={24}>
+        <AntdTypography.Title level={4}>{translator("employeeFormFields.title")}</AntdTypography.Title>
+      </AntdCol>
+      <AntdCol span={24}>
+        {translator("employeeFormFields.noOfForms")}:{searchText ? filteredData.length : count}
+      </AntdCol>
+      <AntdCol span={6}>
+        <Search placeholder={translator("employeeFormFields.searchInput")} onChange={(e) => onSearch(e.target.value)} />
+      </AntdCol>
+      <AntdCol span={24}>
+        <AntdForm form={form} component={false} onValuesChange={onValuesChange}>
+          <CustomTable
+            components={{
+              body: {
+                cell: editableCell,
+              },
+            }}
+            isPagination={{
+              showQuickJumper: true,
+              showSizeChanger: true,
+              pageSize: pageSize,
+              onChange: (page, pageSize) => {
+                setCurrentPage(page);
+                setPageSize(pageSize);
+              },
+            }}
+            dataSource={searchText ? filteredData : dataSource}
+            columns={columns}
+          />
           <AntdTypography.Text>
-            {translator("employeeFormFields.showOutOf")} {count}
+            {translator("employeeFormFields.showOutOf")}
+            {paginatedData.length === 0 ? filteredData.length : paginatedData.length}
+            {translator("employeeFormFields.of")} {count}
           </AntdTypography.Text>
         </AntdForm>
-      </AntdFlex>
-    </AntdFlex>
+        <CustomAsteriskMark value={translator("employeeFormFields.notEditable")} />
+      </AntdCol>
+    </AntdRow>
   );
 };
 

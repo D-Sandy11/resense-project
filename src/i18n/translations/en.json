@@ -438,6 +438,7 @@
     },
     "gender": {
       "title": "Genders",
+      "type": "gender",
       "addGenderButton": "Add New Genders",
       "createTitle": "Create Gender",
       "tooltip": "The master is common for employee and students",
@@ -447,6 +448,7 @@
     },
     "designation": {
       "title": "Designations",
+      "type": "designation",
       "addDesignationButton": "Add New Designation",
       "createTitle": "Create Designation",
       "reOrder": "Reorder",
@@ -458,6 +460,7 @@
     },
     "appointments": {
       "title": "Appointment Types",
+      "type": "appointment type",
       "addAppointmentsButton": "Add New Appointment Types",
       "createTitle": "Create Appointment Type",
       "addPlaceholder": "Enter Appointment Type",
@@ -470,7 +473,8 @@
     "noOfForms": "No of Form Fields",
     "searchInput": "Search by Label",
     "notEditable": "Not Editable",
-    "showOutOf": "Showing 10 of",
+    "showOutOf": "Showing ",
+    "of": " of",
     "label": "Label",
     "filterable": "Filterable",
     "sortable": "Sortable",
@@ -479,6 +483,7 @@
     "action": "Action",
     "save": "Save",
     "edit": "Edit",
+    "cancel": "Cancel",
     "inputRequired": "Please enter",
     "yes": "Yes",
     "no": "No",

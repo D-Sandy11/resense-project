@@ -11,7 +11,7 @@ import {
   useUpdateGenderMutation,
 } from "@/features/Employees/EmployeesSettings/Masters/Genders/api";
 import CustomActionPopoverComponent from "@/shared/CustomActionPopover";
-import CustomConfirmDeleteModal from "@/shared/CustomConfirmDeleteModal";
+import ConfirmDeleteModal from "@/features/Employees/EmployeesSettings/Masters/ConfirmDeleteModal";
 
 import {
   genderInitialValues,
@@ -19,7 +19,7 @@ import {
   programActionList,
 } from "@/features/Employees/EmployeesSettings/Masters/Genders/utils";
 
-import { DELETE, EDIT } from "@/features/Employees/EmployeesSettings/constants";
+import { DELETE, EDIT, GENDER } from "@/features/Employees/EmployeesSettings/constants";
 import {
   IActionPopoverContainerGenderProps,
   IGender,
@@ -108,7 +108,11 @@ const GenderActionPopOver: React.FC<IActionPopoverContainerGenderProps> = ({ ite
       toggleModal={toggleModal}
       className="rs-org-modal rs-org-modal-md"
     >
-      {isDeleteAction ? <CustomConfirmDeleteModal value={formik.values.gender} /> : <GenderModalBody formik={formik} />}
+      {isDeleteAction ? (
+        <ConfirmDeleteModal value={formik.values.gender} type={GENDER} />
+      ) : (
+        <GenderModalBody formik={formik} />
+      )}
     </CustomActionPopoverComponent>
   );
 };
