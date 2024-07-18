@@ -1,6 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import React, { useEffect } from "react";
-import { Form, InputNumber } from "antd";
 
 import {
   AntdCol,
@@ -12,6 +11,7 @@ import {
   AntdSelect,
   AntdTooltip,
   AntdTypography,
+  AntdInputNumber,
 } from "@/core/AntdWrappers";
 import { InfoCircleOutlined, MinusCircleOutlined, PlusCircleOutlined } from "@/core/AntdIconsWrappers";
 
@@ -59,9 +59,9 @@ const ProgramStructureModalBody: React.FC<IProgramStructureModalBody> = ({
   columns,
   initialValues,
 }) => {
-  const promotionAlgo = Form.useWatch("apply_promotion_algo", form);
-  const academicAndExamPattern = Form.useWatch("academic_exam_pattern", form);
-  const additionalMandatoryInternshipRequired = Form.useWatch("additional_internship_required", form);
+  const promotionAlgo = AntdForm.useWatch("apply_promotion_algo", form);
+  const academicAndExamPattern = AntdForm.useWatch("academic_exam_pattern", form);
+  const additionalMandatoryInternshipRequired = AntdForm.useWatch("additional_internship_required", form);
 
   const isPromotionAlgoYes = promotionAlgo === YES;
   const isAdditionalMandatoryInternshipRequired = additionalMandatoryInternshipRequired === YES;
@@ -215,7 +215,7 @@ const ProgramStructureModalBody: React.FC<IProgramStructureModalBody> = ({
                     ]}
                     validateTrigger={["onBlur", "onChange"]}
                   >
-                    <InputNumber
+                    <AntdInputNumber
                       controls={false}
                       style={{ width: 300 }}
                       placeholder={translator("settings.academicMasters.programStructure.noOfCreditsPlaceholder")}
@@ -245,13 +245,13 @@ const ProgramStructureModalBody: React.FC<IProgramStructureModalBody> = ({
               </AntdForm.Item>
             </AntdCol>
             <AntdCol span={8}>
-              <Form.Item required label={termTypeLable()}>
-                <Form.List name="term_type">
+              <AntdForm.Item required label={termTypeLable()}>
+                <AntdForm.List name="term_type">
                   {(fields, { add, remove }) => (
                     <>
                       {fields.map((field: any, index) => (
                         <AntdFlex key={index} gap={10}>
-                          <Form.Item
+                          <AntdForm.Item
                             {...field}
                             validateTrigger={["onChange", "onBlur"]}
                             rules={[{ required: true, message: "Please input term type or delete this field." }]}
@@ -264,12 +264,12 @@ const ProgramStructureModalBody: React.FC<IProgramStructureModalBody> = ({
                               value={index === 0 ? "Regular" : index === 1 ? "Odd" : field.value}
                               readOnly={index < 2}
                             />
-                          </Form.Item>
+                          </AntdForm.Item>
                           {fields.length > 1 && index > 0 && <MinusCircleOutlined onClick={() => remove(field.name)} />}
                         </AntdFlex>
                       ))}
                       {!isPromotionAlgoYes && (
-                        <Form.Item>
+                        <AntdForm.Item>
                           <PlusCircleOutlined
                             onClick={() => {
                               if (fields.length === 1) {
@@ -279,12 +279,12 @@ const ProgramStructureModalBody: React.FC<IProgramStructureModalBody> = ({
                               }
                             }}
                           />
-                        </Form.Item>
+                        </AntdForm.Item>
                       )}
                     </>
                   )}
-                </Form.List>
-              </Form.Item>
+                </AntdForm.List>
+              </AntdForm.Item>
             </AntdCol>
           </AntdRow>
         </AntdFlex>

@@ -14,6 +14,7 @@ export interface IProgramStructure {
   apply_promotion_algo: string | boolean;
   internship_no_of_credits: string;
   term_type?: Array<string>;
+  ae_pattern?: IClassDetailData[];
 }
 
 export interface IProgramStructureItem {
