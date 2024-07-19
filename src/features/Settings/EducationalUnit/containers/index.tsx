@@ -1,8 +1,11 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useFormik } from "formik";
 
 import EducationalUnitComponent from "@/features/Settings/EducationalUnit/components";
 
+import { RootState } from "@/redux/store";
+import { useAppDispatch, useAppSelector } from "@/redux/reduxHooks";
+import bankAccountApi from "@/features/Settings/BankAccounts/api";
 import {
   useCreateEducationalUnitMutation,
   useFetchEducationalUnitListQuery,
@@ -17,11 +20,24 @@ const EducationalUnit: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const toggleModal = () => setIsModalOpen(!isModalOpen);
 
+  const dispatch = useAppDispatch();
+
+  // fetch the organisation uid
+  const {
+    data: {
+      attributes: { org_uid },
+    },
+  } = useAppSelector((state: RootState) => state.login);
+
   // Query to fetch Educational Unit list
-  const { data: educationalUnitList, isLoading } = useFetchEducationalUnitListQuery();
+  const { data: educationalUnitList, isLoading, refetch: refetchEduUnitList } = useFetchEducationalUnitListQuery();
 
   // Mutation to create new admin
   const [createEducationalUnitMutation] = useCreateEducationalUnitMutation();
+
+  useEffect(() => {
+    refetchEduUnitList();
+  }, [org_uid]);
 
   //formik configs
   const formik = useFormik({
@@ -42,6 +58,7 @@ const EducationalUnit: React.FC = () => {
     if (data?.success) {
       toggleModal();
       formik.resetForm();
+      dispatch(bankAccountApi.util.invalidateTags(["educationalList"]));
     }
   };
 

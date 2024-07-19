@@ -35,3 +35,6 @@ export const CLOSED_DEPARMENTS = "closed";
 export const DIPLOMA = "diploma";
 export const UG = "ug";
 export const PG = "pg";
+
+//Educational Unit constants
+export const UNIVERSITY = " University";

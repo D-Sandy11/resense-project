@@ -63,6 +63,10 @@ export const settingsMenuOptions = () => [
     title: translator("settings.menuOptions.bankDetails"),
     path: BANK_ACCOUNTS,
   },
+];
+
+export const universitySettingsMenuOptions = () => [
+  ...settingsMenuOptions(),
   {
     title: translator("settings.menuOptions.educationalUnits"),
     path: EDUCATIONAL_UNIT,
