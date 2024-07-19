@@ -24,6 +24,10 @@ import {
   FileOutlined,
   PlusOutlined,
   RightCircleOutlined,
+  LeftCircleOutlined,
+  CaretDownOutlined,
+  CloseOutlined,
+  ProfileFilled,
 } from "@ant-design/icons";
 
 export {
@@ -52,4 +56,8 @@ export {
   FileOutlined,
   PlusOutlined,
   RightCircleOutlined,
+  LeftCircleOutlined,
+  CaretDownOutlined,
+  CloseOutlined,
+  ProfileFilled,
 };

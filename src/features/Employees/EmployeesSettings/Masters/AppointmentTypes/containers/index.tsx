@@ -1,11 +1,13 @@
 import React, { useState } from "react";
 import { useFormik } from "formik";
 
+import { useAppDispatch } from "@/redux/reduxHooks";
 import AppointmentTypesComponent from "@/features/Employees/EmployeesSettings/Masters/AppointmentTypes/components";
 import {
   useAddAppointmentTypeMutation,
   useListAppointmentTypeQuery,
 } from "@/features/Employees/EmployeesSettings/Masters/AppointmentTypes/api";
+import employeeApi from "@/features/Employees/EmployeesRecords/api";
 
 import {
   appointmentInitialValues,
@@ -15,6 +17,7 @@ import {
 import { IAppointmentType } from "@/features/Employees/EmployeesSettings/Masters/employee_masters";
 
 const AppointmentTypesContainer: React.FC = () => {
+  const dispatch = useAppDispatch();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const toggleModalOpen = () => setIsModalOpen(!isModalOpen);
 
@@ -34,6 +37,7 @@ const AppointmentTypesContainer: React.FC = () => {
     if (data?.success) {
       toggleModalOpen();
       formik.resetForm();
+      dispatch(employeeApi.util.invalidateTags(["employeeDropdownList"]));
     }
   };
 

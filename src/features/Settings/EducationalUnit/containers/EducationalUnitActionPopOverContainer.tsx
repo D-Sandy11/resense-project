@@ -7,6 +7,7 @@ import { useAppDispatch } from "@/redux/reduxHooks";
 import CustomActionPopoverComponent from "@/shared/CustomActionPopover";
 import CustomConfirmDeleteModal from "@/shared/CustomConfirmDeleteModal";
 import bankAccountApi from "@/features/Settings/BankAccounts/api";
+import employeeApi from "@/features/Employees/EmployeesRecords/api";
 import {
   useDeleteEducationalUnitMutation,
   useUpdateEducationalUnitMutation,
@@ -62,6 +63,7 @@ const EducationalUnitActionPopOverContainer: React.FC<IEducationalUnitActionPopO
       toggleModal();
       formik.resetForm();
       dispatch(bankAccountApi.util.invalidateTags(["educationalList"]));
+      dispatch(employeeApi.util.invalidateTags(["employeeDropdownList"]));
     }
   };
 
@@ -73,6 +75,7 @@ const EducationalUnitActionPopOverContainer: React.FC<IEducationalUnitActionPopO
     if (data?.success) {
       toggleModal();
       dispatch(bankAccountApi.util.invalidateTags(["educationalList"]));
+      dispatch(employeeApi.util.invalidateTags(["employeeDropdownList"]));
     }
   };
 

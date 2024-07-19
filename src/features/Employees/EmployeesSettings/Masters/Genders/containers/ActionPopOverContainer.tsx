@@ -12,6 +12,8 @@ import {
 } from "@/features/Employees/EmployeesSettings/Masters/Genders/api";
 import CustomActionPopoverComponent from "@/shared/CustomActionPopover";
 import ConfirmDeleteModal from "@/features/Employees/EmployeesSettings/Masters/ConfirmDeleteModal";
+import employeeApi from "@/features/Employees/EmployeesRecords/api";
+import { useAppDispatch } from "@/redux/reduxHooks";
 
 import {
   genderInitialValues,
@@ -27,6 +29,8 @@ import {
 } from "@/features/Employees/EmployeesSettings/Masters/employee_masters";
 
 const GenderActionPopOver: React.FC<IActionPopoverContainerGenderProps> = ({ item }) => {
+  const dispatch = useAppDispatch();
+
   const [isOpen, setIsOpen] = useState(false);
   const togglePopoverOpen = () => setIsOpen(!isOpen);
 
@@ -67,13 +71,17 @@ const GenderActionPopOver: React.FC<IActionPopoverContainerGenderProps> = ({ ite
     if (data?.success) {
       toggleModal();
       formik.resetForm();
+      dispatch(employeeApi.util.invalidateTags(["employeeDropdownList"]));
     }
   };
   const handleOnDelete = async () => {
     const response = await deleteGenderMutation(item.attributes.uid);
 
     const { data } = response;
-    data?.success && toggleModal();
+    if (data?.success) {
+      toggleModal();
+      dispatch(employeeApi.util.invalidateTags(["employeeDropdownList"]));
+    }
   };
 
   const handleOnSubmit = (values: IGenderType) => {

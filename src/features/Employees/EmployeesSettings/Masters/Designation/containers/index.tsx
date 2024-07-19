@@ -8,6 +8,8 @@ import {
   useListDesignationQuery,
   useUpdateDesignationOrderMutation,
 } from "@/features/Employees/EmployeesSettings/Masters/Designation/api";
+import employeeApi from "@/features/Employees/EmployeesRecords/api";
+import { useAppDispatch } from "@/redux/reduxHooks";
 
 import {
   designationInitialValues,
@@ -21,6 +23,8 @@ import {
 } from "@/features/Employees/EmployeesSettings/Masters/employee_masters";
 
 const DesignationContainer: React.FC = () => {
+  const dispatch = useAppDispatch();
+
   const [isModalOpen, setIsModalOpen] = useState(false);
   const toggleModalOpen = () => setIsModalOpen(!isModalOpen);
 
@@ -47,6 +51,7 @@ const DesignationContainer: React.FC = () => {
     if (data?.success) {
       toggleModalOpen();
       formik.resetForm();
+      dispatch(employeeApi.util.invalidateTags(["employeeDropdownList"]));
     }
   };
 

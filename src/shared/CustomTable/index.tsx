@@ -69,7 +69,7 @@ interface ISortTableProps<T extends ICommonType> {
   rowClassName?: () => string;
   dataSource: T[];
   columns: ColumnsType<T>;
-  scroll?: { y: number | string };
+  scroll?: { y?: number | string; x?: number | true | string };
   onRow?: () => { onClick: () => void };
   className?: string;
   isPagination?: false | TablePaginationConfig | undefined;

@@ -1,0 +1,278 @@
+import React from "react";
+
+import EmployeeNumberPreferenceModalBody from "@/features/Employees/EmployeesRecords/components/EmployeeNumberPreferenceModalBody";
+import { ICreateJoiningInformationModalBody } from "@/features/Employees/EmployeesRecords/employeeRecord";
+
+import {
+  AntdCol,
+  AntdDivider,
+  AntdFlex,
+  AntdForm,
+  AntdInput,
+  AntdRow,
+  AntdSelect,
+  AntdTypography,
+  Steps,
+} from "@/core/AntdWrappers";
+import { LeftCircleOutlined, SettingOutlined } from "@/core/AntdIconsWrappers";
+import CustomModal from "@/shared/CustomModal";
+import translator from "@/i18n/translator";
+
+import { validationSchema } from "@/features/Employees/EmployeesRecords/utils";
+
+import { UNIVERSITY } from "@/features/Employees/EmployeesRecords/constants";
+
+const { Title } = AntdTypography;
+const { Item } = AntdForm;
+
+const JoiningInformationCreateModalBody: React.FC<ICreateJoiningInformationModalBody> = ({
+  orgType,
+  employeeDropdownList,
+  form,
+  handleOnSubmit,
+  handleSelectedStep,
+  employeesFormFields,
+  handleOnNumberPreferenceSubmit,
+  selectedDesignation,
+  handleDesignationChange,
+  nonSeededDesignations,
+  departments,
+  handleDepartmentChange,
+  filteredEmployeeTypes,
+  handleEducationalUnitChange,
+  handleRadioChange,
+  isModalOpen,
+  toggleModal,
+  radioValue,
+  numberPreferenceForm,
+}) => {
+  return (
+    <AntdForm form={form} layout="vertical" onFinish={handleOnSubmit}>
+      <AntdFlex vertical={true} gap={"middle"}>
+        <AntdFlex>
+          <AntdFlex>
+            <LeftCircleOutlined onClick={handleSelectedStep} />
+          </AntdFlex>
+          <Steps
+            size="small"
+            current={1}
+            items={[
+              { title: translator("employee.employeeRecord.modal.employeeInformationStep") },
+              { title: translator("employee.employeeRecord.modal.joiningInformationStep") },
+            ]}
+          />
+        </AntdFlex>
+        <AntdDivider />
+        {/* Joining Details */}
+        <Title level={5}>{translator("employee.employeeRecord.modal.joiningDetailsTitle")}</Title>
+        <AntdRow gutter={50}>
+          {employeesFormFields?.appointment_date?.is_include && (
+            <AntdCol span={8}>
+              <Item
+                name="appointment_date"
+                label={translator("employee.employeeRecord.modal.appointmentDateField")}
+                rules={[
+                  ...(employeesFormFields?.appointment_date?.is_require ? validationSchema.appointment_date : []),
+                ]}
+              >
+                <AntdInput type="date" onBlur={() => form.validateFields(["appointment_date"])} />
+              </Item>
+            </AntdCol>
+          )}
+          {employeesFormFields?.joining_date?.is_include && (
+            <AntdCol span={8}>
+              <Item
+                name="joining_date"
+                label={translator("employee.employeeRecord.modal.joiningDateField")}
+                rules={[...(employeesFormFields.joining_date.is_require ? validationSchema.joining_date : [])]}
+              >
+                <AntdInput type="date" />
+              </Item>
+            </AntdCol>
+          )}
+          {orgType === UNIVERSITY && (
+            <AntdCol span={8}>
+              <Item
+                name="edu_unit_uid"
+                label={translator("employee.employeeRecord.modal.educationalUnitField")}
+                rules={validationSchema.educational_unit}
+              >
+                <AntdSelect
+                  className="wp100"
+                  placeholder={translator("employee.employeeRecord.modal.educationalUnitPlaceholder")}
+                  options={employeeDropdownList?.educational_unit_list}
+                  onChange={handleEducationalUnitChange}
+                />
+              </Item>
+            </AntdCol>
+          )}
+          {employeesFormFields?.department_uid?.is_include && (
+            <AntdCol span={8}>
+              <Item
+                name="department_uid"
+                label={translator("employee.employeeRecord.modal.departmentField")}
+                rules={[...(employeesFormFields.department_uid.is_require ? validationSchema.department : [])]}
+              >
+                <AntdSelect
+                  className="wp100"
+                  placeholder={translator("employee.employeeRecord.modal.departmentPlaceholder")}
+                  options={orgType != UNIVERSITY ? employeeDropdownList?.list_of_departments : departments}
+                  onChange={handleDepartmentChange}
+                />
+              </Item>
+            </AntdCol>
+          )}
+        </AntdRow>
+        <AntdDivider />
+
+        {/* Appointment Details */}
+        <Title level={5}>{translator("employee.employeeRecord.modal.appointmentDetailsTitle")}</Title>
+        <AntdRow gutter={50}>
+          {employeesFormFields?.employee_type?.is_include && (
+            <AntdCol span={8}>
+              <Item
+                name="employee_type"
+                label={translator("employee.employeeRecord.modal.employeeTypeField")}
+                rules={[...(employeesFormFields?.employee_type?.is_require ? validationSchema.employee_type : [])]}
+              >
+                <AntdSelect
+                  className="wp100"
+                  placeholder={translator("employee.employeeRecord.modal.employeeTypePlaceholder")}
+                  options={
+                    filteredEmployeeTypes?.length === 0 ? employeeDropdownList?.employee_types : filteredEmployeeTypes
+                  }
+                />
+              </Item>
+            </AntdCol>
+          )}
+          {employeesFormFields?.designation_uid?.is_include && (
+            <AntdCol span={8}>
+              <Item
+                name="designation_uid"
+                label={translator("employee.employeeRecord.modal.designationField")}
+                rules={[...(employeesFormFields.designation_uid.is_require ? validationSchema.designation_uid : [])]}
+              >
+                <AntdSelect
+                  className="wp100"
+                  placeholder={translator("employee.employeeRecord.modal.designationPlaceholder")}
+                  options={employeeDropdownList?.designation_list}
+                  onChange={handleDesignationChange}
+                />
+              </Item>
+            </AntdCol>
+          )}
+          {selectedDesignation?.is_seeded && (
+            <AntdCol span={8}>
+              <Item
+                name="additional_designation_uid"
+                label={translator("employee.employeeRecord.modal.additionalDesignationField")}
+                rules={[...(employeesFormFields?.designation_uid?.is_require ? validationSchema.designation_uid : [])]}
+              >
+                <AntdSelect
+                  className="wp100"
+                  placeholder={translator("employee.employeeRecord.modal.additionalDesignationPlaceholder")}
+                  options={nonSeededDesignations}
+                />
+              </Item>
+            </AntdCol>
+          )}
+          {employeesFormFields?.appointment_type_uid?.is_include && (
+            <AntdCol span={8}>
+              <Item
+                name="appointment_type_uid"
+                label={translator("employee.employeeRecord.modal.appointmentTypeField")}
+                rules={[
+                  ...(employeesFormFields.appointment_type_uid.is_require ? validationSchema.appointment_type : []),
+                ]}
+              >
+                <AntdSelect
+                  className="wp100"
+                  placeholder={translator("employee.employeeRecord.modal.appointmentTypePlaceholder")}
+                  options={employeeDropdownList?.appointment_type_list}
+                />
+              </Item>
+            </AntdCol>
+          )}
+          {employeesFormFields?.appointment_subtype?.is_include && (
+            <AntdCol span={8}>
+              <Item
+                name="appointment_sub_type"
+                label={translator("employee.employeeRecord.modal.appointmentSubTypeField")}
+                rules={[
+                  ...(employeesFormFields.appointment_subtype.is_require ? validationSchema.appointment_sub_type : []),
+                ]}
+              >
+                <AntdSelect
+                  className="wp100"
+                  placeholder={translator("employee.employeeRecord.modal.appointmentSubTypePlaceholder")}
+                  options={employeeDropdownList?.appointment_subtypes}
+                />
+              </Item>
+            </AntdCol>
+          )}
+          {employeesFormFields?.employee_number?.is_include && (
+            <AntdCol span={8}>
+              <Item
+                label={translator("employee.employeeRecord.modal.employeeNumberField")}
+                name="employee_number"
+                rules={[...(employeesFormFields.employee_number.is_require ? validationSchema.employee_number : [])]}
+              >
+                <AntdInput
+                  addonAfter={<SettingOutlined onClick={toggleModal} />}
+                  placeholder={translator("employee.employeeRecord.modal.employeeNumberPlaceholder")}
+                  disabled={employeeDropdownList?.employee_number_logic?.auto_generate}
+                />
+              </Item>
+            </AntdCol>
+          )}
+        </AntdRow>
+        <AntdDivider />
+
+        {/* Employee Status Details */}
+        <Title level={5}>{translator("employee.employeeRecord.modal.employeeStatusDetailsTitle")}</Title>
+        <AntdRow gutter={50}>
+          {employeesFormFields?.employment_status?.is_include && (
+            <AntdCol span={8}>
+              <Item
+                name="employment_status"
+                label={translator("employee.employeeRecord.modal.employmentStatusField")}
+                rules={[
+                  ...(employeesFormFields.employment_status.is_require ? validationSchema.employment_status : []),
+                ]}
+              >
+                <AntdSelect
+                  className="wp100"
+                  placeholder={translator("employee.employeeRecord.modal.employmentStatusPlaceholder")}
+                  options={employeeDropdownList?.employment_status}
+                />
+              </Item>
+            </AntdCol>
+          )}
+        </AntdRow>
+
+        {isModalOpen && (
+          <CustomModal
+            className="rs-org-modal rs-org-modal-md"
+            title={translator("employee.employeeRecord.modal.numberPreferenceTitle")}
+            isOpen={isModalOpen}
+            footer={null}
+            closable={false}
+            primaryButtonText={translator("employee.employeeRecord.modal.saveButtonText")}
+            cancelText={translator("employee.employeeRecord.modal.cancelButton")}
+            handlePrimaryButtonClick={numberPreferenceForm.submit}
+            handleOnCancel={toggleModal}
+          >
+            <EmployeeNumberPreferenceModalBody
+              form={numberPreferenceForm}
+              handleOnSubmit={handleOnNumberPreferenceSubmit}
+              handleRadioChange={handleRadioChange}
+              radioValue={radioValue}
+            />
+          </CustomModal>
+        )}
+      </AntdFlex>
+    </AntdForm>
+  );
+};
+
+export default JoiningInformationCreateModalBody;

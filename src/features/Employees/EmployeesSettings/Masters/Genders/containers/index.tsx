@@ -3,7 +3,9 @@ import { useFormik } from "formik";
 
 import GenderComponent from "@/features/Employees/EmployeesSettings/Masters/Genders/components/index";
 
+import { useAppDispatch } from "@/redux/reduxHooks";
 import { useAddGenderMutation, useListGendersQuery } from "@/features/Employees/EmployeesSettings/Masters/Genders/api";
+import employeeApi from "@/features/Employees/EmployeesRecords/api";
 
 import {
   genderInitialValues,
@@ -13,6 +15,8 @@ import {
 import { IGenderType } from "@/features/Employees/EmployeesSettings/Masters/employee_masters";
 
 const GenderContainer: React.FC = () => {
+  const dispatch = useAppDispatch();
+
   const [isModalOpen, setIsModalOpen] = useState(false);
   const toggleModalOpen = () => setIsModalOpen(!isModalOpen);
 
@@ -31,6 +35,7 @@ const GenderContainer: React.FC = () => {
     if (data?.success) {
       toggleModalOpen();
       formik.resetForm();
+      dispatch(employeeApi.util.invalidateTags(["employeeDropdownList"]));
     }
   };
 

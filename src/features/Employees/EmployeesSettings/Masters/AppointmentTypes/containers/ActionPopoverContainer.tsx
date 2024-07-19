@@ -27,8 +27,12 @@ import {
   IAppointment,
   IAppointmentType,
 } from "@/features/Employees/EmployeesSettings/Masters/employee_masters";
+import { useAppDispatch } from "@/redux/reduxHooks";
+import employeeApi from "@/features/Employees/EmployeesRecords/api";
 
 const ActionPopoverContainer: React.FC<IActionPopoverContainerAppointmentProps> = ({ item }) => {
+  const dispatch = useAppDispatch();
+
   const [isOpen, setIsOpen] = useState(false);
   const togglePopoverOpen = () => setIsOpen(!isOpen);
 
@@ -70,6 +74,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainerAppointmentProps> 
     if (data?.success) {
       toggleModal();
       formik.resetForm();
+      dispatch(employeeApi.util.invalidateTags(["employeeDropdownList"]));
     }
   };
 
@@ -79,6 +84,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainerAppointmentProps> 
 
     if (data?.success) {
       toggleModal();
+      dispatch(employeeApi.util.invalidateTags(["employeeDropdownList"]));
     }
   };
 

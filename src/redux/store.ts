@@ -21,6 +21,7 @@ import formFieldsApi from "@/features/Employees/EmployeesSettings/FormFields/api
 import visionMissionuniversityApi from "@/features/VisionAndMission/UniversityInstituteLevel/api";
 import visionMissionDepartmentApi from "@/features/VisionAndMission/DepartmentLevel/api";
 
+import employeeApi from "@/features/Employees/EmployeesRecords/api";
 import session from "@/utils/helpers/session";
 import { initialState } from "@/features/LandingPage/slice";
 
@@ -53,6 +54,7 @@ const store = configureStore({
       formFieldsApi.middleware,
       visionMissionuniversityApi.middleware,
       visionMissionDepartmentApi.middleware,
+      employeeApi.middleware,
     ]),
   devTools: true,
 });

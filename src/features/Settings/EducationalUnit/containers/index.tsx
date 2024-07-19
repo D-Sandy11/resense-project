@@ -6,6 +6,7 @@ import EducationalUnitComponent from "@/features/Settings/EducationalUnit/compon
 import { RootState } from "@/redux/store";
 import { useAppDispatch, useAppSelector } from "@/redux/reduxHooks";
 import bankAccountApi from "@/features/Settings/BankAccounts/api";
+import employeeApi from "@/features/Employees/EmployeesRecords/api";
 import {
   useCreateEducationalUnitMutation,
   useFetchEducationalUnitListQuery,
@@ -16,11 +17,10 @@ import { initialValues, validationSchema } from "@/features/Settings/Educational
 import { IEducationalData, IEducationalUnitResponseData } from "@/features/Settings/EducationalUnit/educational";
 
 const EducationalUnit: React.FC = () => {
+  const dispatch = useAppDispatch();
   // Create new educational unit modal state and toggle function
   const [isModalOpen, setIsModalOpen] = useState(false);
   const toggleModal = () => setIsModalOpen(!isModalOpen);
-
-  const dispatch = useAppDispatch();
 
   // fetch the organisation uid
   const {
@@ -59,6 +59,7 @@ const EducationalUnit: React.FC = () => {
       toggleModal();
       formik.resetForm();
       dispatch(bankAccountApi.util.invalidateTags(["educationalList"]));
+      dispatch(employeeApi.util.invalidateTags(["employeeDropdownList"]));
     }
   };
 

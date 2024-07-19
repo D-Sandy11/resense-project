@@ -52,6 +52,7 @@ import {
 } from "antd/es";
 
 import type { ColumnsType } from "antd/es/table";
+import type { FormProps as AntdFormProps } from "antd/es/form";
 
 // Exporting Ant Design components as a wrapper
 // const Layout: React.FC<LayoutProps> = (props) => <AntdLayout {...props} />;
@@ -95,6 +96,7 @@ export { Select };
 export { Steps };
 export { Typography };
 export type { ButtonProps as AntdButtonProps };
+export type { AntdFormProps };
 export { Space };
 export { Popover as AntdPopver };
 export { Image as AntdImage };
