@@ -37,4 +37,4 @@ export const UG = "ug";
 export const PG = "pg";
 
 //Educational Unit constants
-export const UNIVERSITY = " University";
+export const UNIVERSITY = "University";
