@@ -51,7 +51,6 @@ const AdminsComponent: React.FC<IAdminsComponent> = ({
         <AntdFlex className="flex-1 ovf-y">
           <AntdFlex className="flex-column p-rel flex-1 ovf-y">
             <CustomTable
-              className="table-bordered"
               isLoading={isLoading}
               dataSource={adminListData || []}
               columns={adminColumns(activeAdminCount)}

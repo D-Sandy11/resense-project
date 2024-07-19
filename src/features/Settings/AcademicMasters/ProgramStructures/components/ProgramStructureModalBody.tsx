@@ -30,6 +30,8 @@ import { DIFFERENT, YES } from "@/features/Settings/AcademicMasters/ProgramStruc
 
 import { themeConfig } from "@/ThemeConfig";
 
+import "./style.scss";
+
 interface IProgramStructureModalBody {
   item?: IProgramStructure;
   formName: string;
@@ -90,149 +92,158 @@ const ProgramStructureModalBody: React.FC<IProgramStructureModalBody> = ({
       {isDeleteSelected ? (
         <CustomConfirmDeleteModal value={item?.name || ""} />
       ) : (
-        <AntdFlex vertical={true} gap={"middle"}>
+        <AntdFlex vertical={true}>
           {/* Primary information */}
-          <AntdTypography.Title level={5}>
-            {translator("settings.academicMasters.programStructure.primaryInformation")}
-          </AntdTypography.Title>
-          <AntdRow gutter={50}>
-            <AntdCol span={8}>
-              <AntdForm.Item
-                required
-                name="name"
-                label={translator("settings.academicMasters.programStructure.programStructureName")}
-                rules={[{ required: true }]}
-                validateTrigger={["onBlur", "onChange"]}
-              >
-                <AntdInput
-                  placeholder={translator("settings.academicMasters.programStructure.programStructureName")}
-                  onBlur={handleOnNameSubmit}
-                />
-              </AntdForm.Item>
-            </AntdCol>
-            <AntdCol span={8}>
-              <AntdForm.Item
-                required
-                label={translator("settings.academicMasters.programStructure.programDuration")}
-                name="duration"
-                rules={[{ required: true }]}
-                validateTrigger={["onBlur", "onChange"]}
-              >
-                <AntdSelect options={selectOptions?.program_durations} />
-              </AntdForm.Item>
-            </AntdCol>
-            <AntdCol span={8}>
-              <AntdForm.Item
-                required
-                label={translator("settings.academicMasters.programStructure.noOfClasses")}
-                name="no_of_classes"
-                rules={[{ required: true }]}
-                validateTrigger={["onBlur", "onChange"]}
-              >
-                <AntdSelect options={selectOptions?.no_of_classes} />
-              </AntdForm.Item>
-            </AntdCol>
-          </AntdRow>
-          <AntdRow gutter={50}>
-            <AntdCol span={8}>
-              <AntdForm.Item
-                required
-                label={translator("settings.academicMasters.programStructure.academicPattern")}
-                name="academic_pattern"
-                rules={[{ required: true }]}
-                validateTrigger={["onBlur", "onChange"]}
-              >
-                <AntdSelect options={selectOptions?.academic_patterns} />
-              </AntdForm.Item>
-            </AntdCol>
-            <AntdCol span={8}>
-              <AntdForm.Item
-                required
-                label={translator("settings.academicMasters.programStructure.academicAndExamPattern")}
-                name="academic_exam_pattern"
-                rules={[{ required: true }]}
-                validateTrigger={["onBlur", "onChange"]}
-              >
-                <AntdSelect options={selectOptions?.academic_exam_patterns} />
-              </AntdForm.Item>
-            </AntdCol>
-          </AntdRow>
+          <AntdFlex vertical={true} gap={12}>
+            <AntdTypography.Text className="fs-5 fw-medium">
+              {translator("settings.academicMasters.programStructure.primaryInformation")}
+            </AntdTypography.Text>
+            <AntdRow gutter={152}>
+              <AntdCol span={8}>
+                <AntdForm.Item
+                  required
+                  name="name"
+                  label={translator("settings.academicMasters.programStructure.programStructureName")}
+                  rules={[{ required: true }]}
+                  validateTrigger={["onBlur", "onChange"]}
+                >
+                  <AntdInput
+                    placeholder={translator("settings.academicMasters.programStructure.programStructureName")}
+                    onBlur={handleOnNameSubmit}
+                  />
+                </AntdForm.Item>
+              </AntdCol>
+              <AntdCol span={8}>
+                <AntdForm.Item
+                  required
+                  label={translator("settings.academicMasters.programStructure.programDuration")}
+                  name="duration"
+                  rules={[{ required: true }]}
+                  validateTrigger={["onBlur", "onChange"]}
+                >
+                  <AntdSelect options={selectOptions?.program_durations} />
+                </AntdForm.Item>
+              </AntdCol>
+              <AntdCol span={8}>
+                <AntdForm.Item
+                  required
+                  label={translator("settings.academicMasters.programStructure.noOfClasses")}
+                  name="no_of_classes"
+                  rules={[{ required: true }]}
+                  validateTrigger={["onBlur", "onChange"]}
+                >
+                  <AntdSelect options={selectOptions?.no_of_classes} />
+                </AntdForm.Item>
+              </AntdCol>
+              <AntdCol span={8}>
+                <AntdForm.Item
+                  required
+                  label={translator("settings.academicMasters.programStructure.academicPattern")}
+                  name="academic_pattern"
+                  rules={[{ required: true }]}
+                  validateTrigger={["onBlur", "onChange"]}
+                >
+                  <AntdSelect options={selectOptions?.academic_patterns} />
+                </AntdForm.Item>
+              </AntdCol>
+              <AntdCol span={8}>
+                <AntdForm.Item
+                  required
+                  label={translator("settings.academicMasters.programStructure.academicAndExamPattern")}
+                  name="academic_exam_pattern"
+                  rules={[{ required: true }]}
+                  validateTrigger={["onBlur", "onChange"]}
+                >
+                  <AntdSelect options={selectOptions?.academic_exam_patterns} />
+                </AntdForm.Item>
+              </AntdCol>
+            </AntdRow>
+          </AntdFlex>
           <AntdDivider />
 
           {/* Class Details */}
           {noOfClasses && (
             <>
-              <AntdTypography.Title level={5}>
-                {translator("settings.academicMasters.programStructure.classDetails")}
-              </AntdTypography.Title>
-              <AntdRow>
-                <CustomTable
-                  components={components}
-                  rowClassName={() => "editable-row"}
-                  dataSource={dataSource}
-                  columns={columns}
-                  isPagination={false}
-                />
-              </AntdRow>
+              <AntdFlex vertical={true} gap={20}>
+                <AntdTypography.Text className="fs-5 fw-medium">
+                  {translator("settings.academicMasters.programStructure.classDetails")}
+                </AntdTypography.Text>
+                <AntdRow>
+                  <CustomTable
+                    components={components}
+                    rowClassName={() => "editable-row"}
+                    dataSource={dataSource}
+                    columns={columns}
+                    isPagination={false}
+                    className="table-with-footer class-details-table"
+                  />
+                </AntdRow>
+              </AntdFlex>
               <AntdDivider />
             </>
           )}
 
           {/* Internship Details */}
-          <AntdTypography.Title level={5}>
-            {translator("settings.academicMasters.programStructure.internshipDetails")}
-          </AntdTypography.Title>
-          <AntdRow gutter={50}>
-            <AntdCol span={8}>
-              <AntdForm.Item
-                required
-                label={translator("settings.academicMasters.programStructure.additionalMandatoryInternship")}
-                name="additional_internship_required"
-                rules={[{ required: true }]}
-                validateTrigger={["onBlur", "onChange"]}
-              >
-                <AntdSelect options={yesOrNoSelectOptions} />
-              </AntdForm.Item>
-            </AntdCol>
-            {isAdditionalMandatoryInternshipRequired && (
-              <>
-                <AntdCol span={8}>
-                  <AntdForm.Item
-                    required
-                    label={translator("settings.academicMasters.programStructure.internshipDuration")}
-                    name="additional_internship_duration"
-                    rules={[{ required: true }]}
-                    validateTrigger={["onBlur", "onChange"]}
-                  >
-                    <AntdSelect options={selectOptions?.additional_mandatory_internship_durations} />
-                  </AntdForm.Item>
-                </AntdCol>
-                <AntdCol span={8}>
-                  <AntdForm.Item
-                    label={translator("settings.academicMasters.programStructure.noOfCredits")}
-                    name="internship_no_of_credits"
-                    rules={[
-                      { type: "number", min: 0, max: 99, message: "No. of Credits(if any) must be between 0-99" },
-                    ]}
-                    validateTrigger={["onBlur", "onChange"]}
-                  >
-                    <AntdInputNumber
-                      controls={false}
-                      style={{ width: 300 }}
-                      placeholder={translator("settings.academicMasters.programStructure.noOfCreditsPlaceholder")}
-                    />
-                  </AntdForm.Item>
-                </AntdCol>
-              </>
-            )}
-          </AntdRow>
+          <AntdFlex vertical={true} gap={12}>
+            <AntdTypography.Text className="fs-5 fw-medium">
+              {translator("settings.academicMasters.programStructure.internshipDetails")}
+            </AntdTypography.Text>
+            <AntdRow gutter={152}>
+              <AntdCol span={8}>
+                <AntdForm.Item
+                  required
+                  label={translator("settings.academicMasters.programStructure.additionalMandatoryInternship")}
+                  name="additional_internship_required"
+                  rules={[{ required: true }]}
+                  validateTrigger={["onBlur", "onChange"]}
+                >
+                  <AntdSelect options={yesOrNoSelectOptions} />
+                </AntdForm.Item>
+              </AntdCol>
+              {isAdditionalMandatoryInternshipRequired && (
+                <>
+                  <AntdCol span={8}>
+                    <AntdForm.Item
+                      required
+                      label={translator("settings.academicMasters.programStructure.internshipDuration")}
+                      name="additional_internship_duration"
+                      rules={[{ required: true }]}
+                      validateTrigger={["onBlur", "onChange"]}
+                    >
+                      <AntdSelect options={selectOptions?.additional_mandatory_internship_durations} />
+                    </AntdForm.Item>
+                  </AntdCol>
+                  <AntdCol span={8}>
+                    <AntdForm.Item
+                      label={translator("settings.academicMasters.programStructure.noOfCredits")}
+                      name="internship_no_of_credits"
+                      rules={[
+                        { type: "number", min: 0, max: 99, message: "No. of Credits(if any) must be between 0-99" },
+                      ]}
+                      validateTrigger={["onBlur", "onChange"]}
+                    >
+                      <AntdInputNumber
+                        controls={false}
+                        className="wp100"
+                        placeholder={translator("settings.academicMasters.programStructure.noOfCreditsPlaceholder")}
+                      />
+                    </AntdForm.Item>
+                  </AntdCol>
+                </>
+              )}
+            </AntdRow>
+          </AntdFlex>
           <AntdDivider />
 
           {/* Promotion Algorithm and Term Types */}
-          <AntdTypography.Title level={5}>
-            {translator("settings.academicMasters.programStructure.promotionAlgorithmAndTermTypes")}
-          </AntdTypography.Title>
-
+          <AntdFlex vertical={true} gap={12}>
+            <AntdTypography.Text className="fs-5 fw-medium">
+              {translator("settings.academicMasters.programStructure.promotionAlgorithmAndTermTypes")}
+              <AntdTypography.Text className="fs-2" style={{ color: themeConfig.token.colorError }}>
+                *
+              </AntdTypography.Text>
+            </AntdTypography.Text>
+          </AntdFlex>
           <AntdRow gutter={50}>
             <AntdCol span={8}>
               <AntdForm.Item

@@ -34,10 +34,14 @@
   @media (min-width: 992px) {
     padding: 2rem;
   }
-}
 
-.access-list-table-wrapper {
   .ant-table {
     background: var(--light);
+
+    .ant-table-container,
+    .ant-table-content {
+      border: none;
+      border-radius: 0;
+    }
   }
 }

@@ -101,30 +101,35 @@ export const classColumns = (): IClassColumns[] => [
     title: <CustomAsteriskMark value={"settings.academicMasters.programStructure.classColumns.class"} />,
     dataIndex: "class_name",
     key: "class_name",
+    width: "20%",
   },
   {
     title: <CustomAsteriskMark value={"settings.academicMasters.programStructure.classColumns.classDuration"} />,
     dataIndex: "class_duration",
     key: "class_duration",
     editable: true,
+    width: "20%",
   },
   {
     title: <CustomAsteriskMark value={"settings.academicMasters.programStructure.classColumns.noOfAcademicTerms"} />,
     dataIndex: "no_of_academic_terms",
     key: "no_of_academic_terms",
     editable: true,
+    width: "20%",
   },
   {
     title: <CustomAsteriskMark value={"settings.academicMasters.programStructure.classColumns.finalExamApplicable"} />,
     dataIndex: "final_exam_applicable",
     key: "final_exam_applicable",
     editable: true,
+    width: "20%",
   },
   {
     title: <CustomAsteriskMark value={"settings.academicMasters.programStructure.classColumns.finalExamConduction"} />,
     dataIndex: "final_exam_conduction",
     key: "final_exam_conduction",
     editable: true,
+    width: "20%",
   },
 ];
 

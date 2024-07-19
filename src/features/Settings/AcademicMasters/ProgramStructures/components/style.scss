@@ -1,0 +1,16 @@
+@import "@/assets/styles/core";
+@import "@/assets/styles/utilities";
+@import "@/assets/styles/custom-ant-theme";
+
+.rs-org-table {
+  &.class-details-table {
+    .ant-table {
+      .ant-table-tbody {
+        .ant-table-cell {
+          vertical-align: top;
+          transition: none;
+        }
+      }
+    }
+  }
+}

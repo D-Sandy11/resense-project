@@ -61,6 +61,7 @@ interface IClassColumns {
   dataIndex: string;
   key: string;
   editable?: boolean;
+  width?: string;
 }
 
 interface IProgramColumns {
