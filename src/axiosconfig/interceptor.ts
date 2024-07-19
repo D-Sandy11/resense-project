@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+
 import { AxiosError, AxiosResponse, InternalAxiosRequestConfig } from "axios";
 
 import store from "@/redux/store";
@@ -12,7 +14,9 @@ import { ILoginState } from "@/features/LandingPage/LandingPage";
 
 export interface IError {
   config: { url: string };
-  response: { data: { errors: [{ detail: string }] }; status: number };
+  response: { data: { errors: any }; status: number };
+  // Disabled eslint for file because need to handle in future once we change all files for field level.
+  // response: { data: { errors: [{ detail: string }] }; status: number };
 }
 
 axiosInstance.interceptors.request.use(
@@ -36,10 +40,19 @@ axiosInstance.interceptors.response.use(
   (error: IError) => {
     if (error?.response?.status === 401) {
       session.clear();
-      store.dispatch(setNotification({ type: ERROR, message: error?.response?.data?.errors[0]?.detail }));
+      store.dispatch(setNotification({ type: ERROR, message: error?.response?.data?.errors[0]?.details }));
+    } else if (error?.response?.status === 422) {
+      // TODO: We ahve added this for UAT, need to handle errors field-wise
+      // Currrently we are showing first element array of first object for now.
+
+      const keys = Object.keys(error?.response?.data?.errors);
+      const firstValueArray = error?.response?.data?.errors[keys[0]];
+
+      session.clear();
+      store.dispatch(setNotification({ type: ERROR, message: firstValueArray[0] }));
     } else {
       if (!error?.config?.url.includes(VALIDATE_INVITATION)) {
-        store.dispatch(setNotification({ type: ERROR, message: error?.response?.data?.errors[0]?.detail }));
+        store.dispatch(setNotification({ type: ERROR, message: error?.response?.data?.errors[0]?.details }));
       }
     }
     return Promise.reject(error);
