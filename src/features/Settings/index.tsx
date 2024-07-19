@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Link, Navigate, Outlet, Route, Routes } from "react-router-dom";
 import HTMLReactParser from "html-react-parser/lib/index";
+
 import { useAppSelector } from "@/redux/reduxHooks";
 import { RootState } from "@/redux/store";
-
 import { AntdFlex, AntdList, AntdTypography, AntdInput } from "@/core/AntdWrappers";
 import UniOrInstiDetails from "@/features/Settings/UniversityOrInstitute";
 import Admins from "@/features/Settings/Admins/containers";
@@ -17,6 +17,7 @@ import EducationalUnit from "@/features/Settings/EducationalUnit/containers";
 import { settingsMenuOptions, universitySettingsMenuOptions } from "@/features/Settings/utils";
 import translator from "@/i18n/translator";
 import { ROUTES, SETTINGS_ROUTES } from "@/utils/constants/routeConstants";
+import { UNIVERSITY } from "@/features/Settings/constants";
 import { LEFT_ARROW } from "@/assets/all-svg";
 
 import { themeConfig } from "@/ThemeConfig";
@@ -42,7 +43,7 @@ const Settings = () => {
   const orgType = attributes.organisation_type;
 
   // menu options based on org type
-  const menuData = orgType === "University" ? universitySettingsMenuOptions() : settingsMenuOptions();
+  const menuData = orgType === UNIVERSITY ? universitySettingsMenuOptions() : settingsMenuOptions();
 
   const [menuOptions, setMenuOptions] = useState(menuData);
 
@@ -101,7 +102,7 @@ const Settings = () => {
           <Route path={ACADEMIC_MASTERS_DETAILS} element={<AcademicMasters />} />
           <Route path={TERM_DURATION} element={<TermDuration />} />
           <Route path={DEPARTMENTS} element={<Departments />} />
-          {orgType === "University" && <Route path={EDUCATIONAL_UNIT} element={<EducationalUnit />} />}
+          {orgType === UNIVERSITY && <Route path={EDUCATIONAL_UNIT} element={<EducationalUnit />} />}
           <Route path={BANK_ACCOUNTS} element={<BankAccounts />} />
           <Route path="*" element={<Navigate to={UNI_INSTITUTE_DETAILS} replace />} />
         </Routes>
