@@ -14,7 +14,7 @@ import {
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 
 import translator from "@/i18n/translator";
-import { closureYearArray } from "@/features/Settings/Departments/utils";
+import { closureYearArray, orgType } from "@/features/Settings/Departments/utils";
 
 import { ACADEMIC, CLOSE_PROGRAM } from "@/features/Settings/constants";
 import { IEditAcademicModal } from "@/features/Settings/Departments/department";
@@ -36,30 +36,36 @@ const EditAcademicDeptModal: React.FC<IEditAcademicModal> = ({
   handleFacultyChange,
   handleEduLevelChange,
   selectedAction,
+  organisationType,
 }) => {
   const departmentDetailData = departmentData?.data?.attributes;
 
   return (
     <AntdForm layout="vertical" className="wp100">
-      <AntdFlex vertical gap="small" align="flex-start">
-        <Text className="fs-5 fw-medium">{translator("settings.departments.eduUnit")}</Text>
-        <CustomAsteriskMark value={translator("settings.departments.eduUnit")} />
-        <AntdForm.Item
-          wrapperCol={{ span: 10 }}
-          className="wp100"
-          validateStatus={touched.eduUnit && errors.eduUnit ? "error" : ""}
-          help={touched.eduUnit && errors.eduUnit ? translator(errors.eduUnit) : ""}
-        >
-          <Select
-            placeholder={translator("settings.selectHere")}
-            onChange={(value) => setFieldValue("eduUnit", value)}
-            value={values.eduUnit}
-            options={educationalUnitData}
-            disabled={selectedAction == CLOSE_PROGRAM}
-          />
-        </AntdForm.Item>
-      </AntdFlex>
-      <AntdDivider />
+      {organisationType == orgType.UNIVERSITY && (
+        <>
+          <AntdFlex vertical gap="small" align="flex-start">
+            <Text className="fs-5 fw-medium">{translator("settings.departments.eduUnit")}</Text>
+            <CustomAsteriskMark value={translator("settings.departments.eduUnit")} />
+            <AntdForm.Item
+              wrapperCol={{ span: 10 }}
+              className="wp100"
+              validateStatus={touched.eduUnit && errors.eduUnit ? "error" : ""}
+              help={touched.eduUnit && errors.eduUnit ? translator(errors.eduUnit) : ""}
+            >
+              <Select
+                placeholder={translator("settings.selectHere")}
+                onChange={(value) => setFieldValue("eduUnit", value)}
+                value={values.eduUnit}
+                options={educationalUnitData}
+                disabled={selectedAction == CLOSE_PROGRAM || departmentDetailData?.is_seeded}
+              />
+            </AntdForm.Item>
+          </AntdFlex>
+          <AntdDivider />
+        </>
+      )}
+
       <AntdFlex vertical gap="small">
         <Text className="fs-5 fw-medium">{translator("settings.departments.nameAndcode")}</Text>
         <AntdRow className="wp100" gutter={60}>
@@ -84,13 +90,19 @@ const EditAcademicDeptModal: React.FC<IEditAcademicModal> = ({
               validateStatus={touched.code && errors.code ? "error" : ""}
               help={touched.code && errors.code ? translator(errors.code) : ""}
             >
-              <AntdInput
-                name="code"
-                placeholder={translator("settings.departments.departmentCode")}
-                value={values.code}
-                onChange={handleChange}
-                disabled={departmentDetailData?.has_program || selectedAction == CLOSE_PROGRAM}
-              />
+              <AntdFlex>
+                <AntdInput
+                  name="code"
+                  placeholder={translator("settings.departments.departmentCode")}
+                  value={values.code}
+                  onChange={handleChange}
+                  disabled={
+                    departmentDetailData?.has_program ||
+                    selectedAction == CLOSE_PROGRAM ||
+                    departmentDetailData?.is_seeded
+                  }
+                />
+              </AntdFlex>
             </AntdForm.Item>
           </AntdCol>
         </AntdRow>
@@ -119,7 +131,11 @@ const EditAcademicDeptModal: React.FC<IEditAcademicModal> = ({
                 }}
                 value={values.edu_levels}
                 options={eduLevelData}
-                disabled={departmentDetailData?.has_program || selectedAction == CLOSE_PROGRAM}
+                disabled={
+                  departmentDetailData?.has_program ||
+                  selectedAction == CLOSE_PROGRAM ||
+                  departmentDetailData?.is_seeded
+                }
               />
             </AntdForm.Item>
           </AntdFlex>
@@ -145,7 +161,11 @@ const EditAcademicDeptModal: React.FC<IEditAcademicModal> = ({
                   }}
                   value={values.faculty_of_study}
                   options={facultyData}
-                  disabled={departmentDetailData?.has_program || selectedAction == CLOSE_PROGRAM}
+                  disabled={
+                    departmentDetailData?.has_program ||
+                    selectedAction == CLOSE_PROGRAM ||
+                    departmentDetailData?.is_seeded
+                  }
                 />
               </AntdForm.Item>
 
@@ -164,7 +184,7 @@ const EditAcademicDeptModal: React.FC<IEditAcademicModal> = ({
                   value={values.subfaculty_of_study}
                   onChange={(value) => setFieldValue("subfaculty_of_study", value)}
                   options={subFacultyData}
-                  disabled={selectedAction == CLOSE_PROGRAM}
+                  disabled={selectedAction == CLOSE_PROGRAM || departmentDetailData?.is_seeded}
                 />
               </AntdForm.Item>
             </AntdFlex>
@@ -187,7 +207,7 @@ const EditAcademicDeptModal: React.FC<IEditAcademicModal> = ({
                 onChange={(value) => setFieldValue("commencement_year", value)}
                 value={values.commencement_year}
                 options={commencementYearData}
-                disabled={selectedAction == CLOSE_PROGRAM}
+                disabled={selectedAction == CLOSE_PROGRAM || departmentDetailData?.is_seeded}
               />
             </AntdForm.Item>
           </AntdFlex>

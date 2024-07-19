@@ -70,6 +70,7 @@ export interface IEditAcademicModal {
   handleFacultyChange: (faculty: string) => void;
   handleEduLevelChange: (eduLevel: string) => void;
   selectedAction: string;
+  organisationType: string;
 }
 
 export type IUpdateAdminRequest =
@@ -165,7 +166,7 @@ interface IEditDepartmentAttributes {
 
 export interface IDepartment {
   id?: string;
-  type?: string; // Assuming "department" is always the type for this structure
+  type?: string;
   attributes: IDepartmentAttributes;
 }
 
@@ -360,6 +361,7 @@ export interface IDepartmentBodyProps {
   handleFacultyChange: (faculty: string) => void;
   handleEduLevelChange: (eduLevel: string) => void;
   educationalUnitData: IOption[];
+  organisationType: string;
 }
 
 interface ICreateDepartmentResponce {

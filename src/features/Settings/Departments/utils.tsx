@@ -91,48 +91,61 @@ export const createNonAcademicInitialValues = {
   eduUnit: "",
 };
 
-export const createAcademicValidationSchema = (organisationType: string) =>
-  Yup.object().shape({
-    eduUnit:
-      organisationType == orgType.UNIVERSITY
-        ? Yup.string().required("settings.departments.eduUnitRequired")
-        : Yup.string(),
-    departmentName: Yup.string().required("settings.departments.departmentRequired"),
-    departmentCode: Yup.string()
-      .required("settings.departments.departmentCodeRequired")
-      .matches(departmentCodeRegex, "settings.departments.departmentCodeCharacter"),
-    eduLevel: Yup.string().required("settings.departments.eduLevelRequired"),
-    facultyOfStudy: Yup.string().required("settings.departments.facultyRequired"),
-    subFacultyOfStudy: Yup.array().test(
-      "subFacultyOfStudy",
-      "settings.departments.subFacultyRequired",
-      (subFacultyOfStudy, { parent }) => {
-        if (parent.facultyOfStudy) {
-          return subFacultyOfStudy && subFacultyOfStudy.length > 0;
-        }
-        return true;
-      },
-    ),
-    commencementYear: Yup.string().required("settings.departments.commencementYearRequired"),
-  });
+export const createAcademicValidationSchema = (organisationType: string, is_seeded: boolean | undefined = false) =>
+  is_seeded
+    ? Yup.object().shape({
+        departmentName: Yup.string().required("settings.departments.departmentRequired"),
+      })
+    : Yup.object().shape({
+        eduUnit:
+          organisationType == orgType.UNIVERSITY
+            ? Yup.string().required("settings.departments.eduUnitRequired")
+            : Yup.string(),
+        departmentName: Yup.string().required("settings.departments.departmentRequired"),
+        departmentCode: Yup.string()
+          .required("settings.departments.departmentCodeRequired")
+          .matches(departmentCodeRegex, "settings.departments.departmentCodeCharacter"),
+        eduLevel: Yup.string().required("settings.departments.eduLevelRequired"),
+        facultyOfStudy: Yup.string().required("settings.departments.facultyRequired"),
+        subFacultyOfStudy: Yup.array().test(
+          "subFacultyOfStudy",
+          "settings.departments.subFacultyRequired",
+          (subFacultyOfStudy, { parent }) => {
+            if (parent.facultyOfStudy) {
+              return subFacultyOfStudy && subFacultyOfStudy.length > 0;
+            }
+            return true;
+          },
+        ),
+        commencementYear: Yup.string().required("settings.departments.commencementYearRequired"),
+      });
 
-export const createNonAcademicValidationSchema = (organisationType: string) =>
-  Yup.object().shape({
-    eduUnit:
-      organisationType == orgType.UNIVERSITY
-        ? Yup.string().required("settings.departments.eduUnitRequired")
-        : Yup.string(),
-    departmentName: Yup.string().required("settings.departments.departmentRequired"),
-    departmentCode: Yup.string()
-      .required("settings.departments.departmentCodeRequired")
-      .matches(departmentCodeRegex, "settings.departments.departmentCodeCharacter"),
-  });
+export const createNonAcademicValidationSchema = (organisationType: string, is_seeded: boolean | undefined = false) =>
+  is_seeded == true
+    ? Yup.object().shape({
+        departmentName: Yup.string().required("settings.departments.departmentRequired"),
+      })
+    : Yup.object().shape({
+        eduUnit:
+          organisationType == orgType.UNIVERSITY
+            ? Yup.string().required("settings.departments.eduUnitRequired")
+            : Yup.string(),
+        departmentName: Yup.string().required("settings.departments.departmentRequired"),
+        departmentCode: Yup.string()
+          .required("settings.departments.departmentCodeRequired")
+          .matches(departmentCodeRegex, "settings.departments.departmentCodeCharacter"),
+      });
 
-export const editValidationSchema = (selectedAction: string | undefined, activeView: string) => {
+export const editValidationSchema = (
+  selectedAction: string | undefined,
+  activeView: string,
+  is_seeded: boolean,
+  organisationType: string,
+) => {
   selectedAction == EDIT
     ? activeView == ACADEMIC
-      ? createAcademicValidationSchema
-      : createNonAcademicInitialValues
+      ? createAcademicValidationSchema(organisationType, is_seeded)
+      : createNonAcademicValidationSchema(organisationType, is_seeded)
     : selectedAction == CLOSE_PROGRAM
       ? Yup.object().shape({
           closureYear: Yup.string().required("Faculty of Study is required"),
@@ -149,10 +162,11 @@ export const handleActionList = (
   has_program: boolean,
   type: string,
   departmentStatus: string,
+  is_seeded: boolean,
 ) => {
   if (has_program == false && has_employee == false) {
     if (type == ACADEMIC && departmentStatus !== CLOSED_DEPARMENTS) {
-      return setActionList(filterActionList(programActionList, [EDIT, DELETE, CLOSE_PROGRAM]));
+      return setActionList(filterActionList(programActionList, is_seeded ? [EDIT] : [EDIT, DELETE, CLOSE_PROGRAM]));
     } else {
       return setActionList(filterActionList(programActionList, [EDIT, DELETE]));
     }
