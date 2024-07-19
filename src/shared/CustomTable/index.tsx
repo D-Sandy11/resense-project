@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+
 import { ColumnsType, TablePaginationConfig } from "antd/es/table";
 import { AntdTable } from "@/core/AntdWrappers";
 import CustomSpinner from "@/shared/CustomSpinner";
@@ -29,6 +31,7 @@ import {
 import { ICustomTableComponents, ITableData } from "@/features/Employees/EmployeesSettings/FormFields/formfields";
 import { IAcademicYear } from "@/features/Settings/AcademicYear/utils";
 import { IAcademicDetails } from "@/features/Settings/AcademicYear/academicYear";
+import { IEmployeeColumns } from "@/features/Employees/EmployeesRecords/employeeRecord";
 
 import "./style.scss";
 
@@ -61,7 +64,8 @@ type ICommonType =
   | IDesignationData
   | IAppointmentData
   | ITableData
-  | IClassDetailData;
+  | IClassDetailData
+  | IEmployeeColumns;
 
 interface ISortTableProps<T extends ICommonType> {
   isLoading?: boolean;
@@ -74,6 +78,8 @@ interface ISortTableProps<T extends ICommonType> {
   className?: string;
   isPagination?: false | TablePaginationConfig | undefined;
   tableTitle?: string;
+  rowSelection?: any; // TODO: type
+  onChange?: any; // TODO: type
 }
 
 export const CustomTable = <T extends ICommonType>({
@@ -87,6 +93,8 @@ export const CustomTable = <T extends ICommonType>({
   onRow,
   isPagination,
   tableTitle,
+  rowSelection,
+  onChange,
   ...otherProps
 }: ISortTableProps<T>) => {
   return (
@@ -96,6 +104,8 @@ export const CustomTable = <T extends ICommonType>({
       scroll={scroll}
       components={components}
       rowClassName={rowClassName}
+      rowSelection={rowSelection}
+      onChange={onChange}
       pagination={isPagination}
       title={tableTitle ? () => <>{tableTitle}</> : undefined}
       dataSource={dataSource}
