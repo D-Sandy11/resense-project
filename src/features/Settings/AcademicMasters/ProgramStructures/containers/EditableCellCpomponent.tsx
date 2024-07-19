@@ -2,8 +2,11 @@ import React, { useContext, useEffect } from "react";
 
 import { AntdForm, AntdSelect } from "@/core/AntdWrappers";
 
-import { NO, YES, yesOrNoSelectOptions } from "@/features/Settings/AcademicMasters/ProgramStructures/utils";
+import { yesOrNoSelectOptions } from "@/features/Settings/AcademicMasters/ProgramStructures/utils";
 import { ICreateContext, IEditableCell } from "@/features/Settings/AcademicMasters/ProgramStructures/programStructure";
+import { NO, YES } from "@/features/Settings/AcademicMasters/ProgramStructures/constants";
+
+import translator from "@/i18n/translator";
 
 export const EditableContext = React.createContext<ICreateContext>(null);
 
@@ -90,7 +93,7 @@ const EditableCell: React.FC<React.PropsWithChildren<IEditableCell>> = ({
         required
         key={dataIndex}
         name={dataIndex}
-        rules={[{ required: true, message: `${title} is required` }]}
+        rules={[{ required: true, message: `${translator(title?.props?.value)} is required` }]}
         validateTrigger={["onChange"]}
         initialValue={getInitialValue()}
       >

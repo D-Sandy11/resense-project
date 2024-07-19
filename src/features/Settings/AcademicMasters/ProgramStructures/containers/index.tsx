@@ -85,7 +85,7 @@ const ProgramStructures: React.FC = () => {
   };
 
   // Update the columns of table by adding onCell property
-  const columns = classColumns.map((col) => {
+  const columns = classColumns().map((col) => {
     if (!col.editable) {
       return col;
     }

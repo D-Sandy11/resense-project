@@ -14,6 +14,7 @@ export interface IProgramStructure {
   apply_promotion_algo: string | boolean;
   internship_no_of_credits: string;
   term_type?: Array<string>;
+  ae_pattern?: IClassDetailData[];
 }
 
 export interface IProgramStructureItem {
@@ -21,7 +22,7 @@ export interface IProgramStructureItem {
 }
 
 interface IEditableCell {
-  title: React.ReactNode;
+  title: { props: { value: string } };
   editable: boolean;
   dataIndex: string;
   record: Item;
@@ -56,7 +57,7 @@ interface IClassDetailData {
 }
 
 interface IClassColumns {
-  title: string;
+  title: string | ReactElement;
   dataIndex: string;
   key: string;
   editable?: boolean;

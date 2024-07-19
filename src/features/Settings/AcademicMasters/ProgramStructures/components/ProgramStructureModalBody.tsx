@@ -1,6 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import React from "react";
-import { Form, InputNumber, Typography } from "antd";
+import React, { useEffect } from "react";
 
 import {
   AntdCol,
@@ -10,11 +9,14 @@ import {
   AntdInput,
   AntdRow,
   AntdSelect,
+  AntdTooltip,
   AntdTypography,
+  AntdInputNumber,
 } from "@/core/AntdWrappers";
-import { MinusCircleOutlined, PlusCircleOutlined } from "@/core/AntdIconsWrappers";
+import { InfoCircleOutlined, MinusCircleOutlined, PlusCircleOutlined } from "@/core/AntdIconsWrappers";
 
 import { CustomTable } from "@/shared/CustomTable";
+import CustomConfirmDeleteModal from "@/shared/CustomConfirmDeleteModal";
 
 import {
   IClassDetailData,
@@ -23,12 +25,13 @@ import {
   IProgramStructure,
 } from "@/features/Settings/AcademicMasters/ProgramStructures/programStructure";
 import translator from "@/i18n/translator";
-import { YES, yesOrNoSelectOptions } from "@/features/Settings/AcademicMasters/ProgramStructures/utils";
-import { humanizeText } from "@/utils/textUtils";
+import { yesOrNoSelectOptions } from "@/features/Settings/AcademicMasters/ProgramStructures/utils";
+import { DIFFERENT, YES } from "@/features/Settings/AcademicMasters/ProgramStructures/constants";
 
-const { Text } = Typography;
+import { themeConfig } from "@/ThemeConfig";
 
 interface IProgramStructureModalBody {
+  item?: IProgramStructure;
   formName: string;
   isDeleteSelected: boolean;
   form: any;
@@ -42,8 +45,9 @@ interface IProgramStructureModalBody {
   columns: IProgramColumns[];
   initialValues: IProgramStructure | undefined | any;
 }
-// TODO: Adding translators and rules for every field
+
 const ProgramStructureModalBody: React.FC<IProgramStructureModalBody> = ({
+  item,
   formName,
   isDeleteSelected,
   form,
@@ -56,20 +60,35 @@ const ProgramStructureModalBody: React.FC<IProgramStructureModalBody> = ({
   columns,
   initialValues,
 }) => {
-  const promotionAlgo = Form.useWatch("apply_promotion_algo", form);
-  const additionalMandatoryInternshipRequired = Form.useWatch("additional_internship_required", form);
+  const promotionAlgo = AntdForm.useWatch("apply_promotion_algo", form);
+  const academicAndExamPattern = AntdForm.useWatch("academic_exam_pattern", form);
+  const additionalMandatoryInternshipRequired = AntdForm.useWatch("additional_internship_required", form);
 
   const isPromotionAlgoYes = promotionAlgo === YES;
   const isAdditionalMandatoryInternshipRequired = additionalMandatoryInternshipRequired === YES;
+  const isAcademicAndExamPatternDifferent = academicAndExamPattern === DIFFERENT;
+
+  //To handle label of Term Type
+  const termTypeLable = () => (
+    <AntdTooltip placement="right" title={translator("settings.academicMasters.programStructure.termTypeTooltip")}>
+      <AntdFlex gap={5}>
+        {translator("settings.academicMasters.programStructure.termType")}
+        <InfoCircleOutlined style={{ color: themeConfig.token.secondaryGrey }} />
+      </AntdFlex>
+    </AntdTooltip>
+  );
+
+  //To set values for promotion algorithm based on academicAndExamPattern
+  useEffect(() => {
+    if (isAcademicAndExamPatternDifferent) {
+      form.setFieldValue("apply_promotion_algo", "no");
+    }
+  }, [academicAndExamPattern]);
 
   return (
     <AntdForm layout="vertical" initialValues={initialValues} form={form} name={formName} onFinish={handleOnSubmit}>
       {isDeleteSelected ? (
-        <AntdFlex>
-          <Text>
-            {translator("deleteConfirmationModalMsg")} {humanizeText(initialValues?.name || "")} ?
-          </Text>
-        </AntdFlex>
+        <CustomConfirmDeleteModal value={item?.name || ""} />
       ) : (
         <AntdFlex vertical={true} gap={"middle"}>
           {/* Primary information */}
@@ -88,7 +107,6 @@ const ProgramStructureModalBody: React.FC<IProgramStructureModalBody> = ({
                 <AntdInput
                   placeholder={translator("settings.academicMasters.programStructure.programStructureName")}
                   onBlur={handleOnNameSubmit}
-                  onPressEnter={handleOnNameSubmit}
                 />
               </AntdForm.Item>
             </AntdCol>
@@ -198,7 +216,7 @@ const ProgramStructureModalBody: React.FC<IProgramStructureModalBody> = ({
                     ]}
                     validateTrigger={["onBlur", "onChange"]}
                   >
-                    <InputNumber
+                    <AntdInputNumber
                       controls={false}
                       style={{ width: 300 }}
                       placeholder={translator("settings.academicMasters.programStructure.noOfCreditsPlaceholder")}
@@ -224,17 +242,17 @@ const ProgramStructureModalBody: React.FC<IProgramStructureModalBody> = ({
                 rules={[{ required: true }]}
                 validateTrigger={["onBlur", "onChange"]}
               >
-                <AntdSelect options={yesOrNoSelectOptions} />
+                <AntdSelect disabled={isAcademicAndExamPatternDifferent} options={yesOrNoSelectOptions} />
               </AntdForm.Item>
             </AntdCol>
             <AntdCol span={8}>
-              <Form.Item label={translator("settings.academicMasters.programStructure.termType")}>
-                <Form.List name="term_type">
+              <AntdForm.Item required label={termTypeLable()}>
+                <AntdForm.List name="term_type">
                   {(fields, { add, remove }) => (
                     <>
                       {fields.map((field: any, index) => (
                         <AntdFlex key={index} gap={10}>
-                          <Form.Item
+                          <AntdForm.Item
                             {...field}
                             validateTrigger={["onChange", "onBlur"]}
                             rules={[{ required: true, message: "Please input term type or delete this field." }]}
@@ -247,12 +265,12 @@ const ProgramStructureModalBody: React.FC<IProgramStructureModalBody> = ({
                               value={index === 0 ? "Regular" : index === 1 ? "Odd" : field.value}
                               readOnly={index < 2}
                             />
-                          </Form.Item>
+                          </AntdForm.Item>
                           {fields.length > 1 && index > 0 && <MinusCircleOutlined onClick={() => remove(field.name)} />}
                         </AntdFlex>
                       ))}
                       {!isPromotionAlgoYes && (
-                        <Form.Item>
+                        <AntdForm.Item>
                           <PlusCircleOutlined
                             onClick={() => {
                               if (fields.length === 1) {
@@ -262,12 +280,12 @@ const ProgramStructureModalBody: React.FC<IProgramStructureModalBody> = ({
                               }
                             }}
                           />
-                        </Form.Item>
+                        </AntdForm.Item>
                       )}
                     </>
                   )}
-                </Form.List>
-              </Form.Item>
+                </AntdForm.List>
+              </AntdForm.Item>
             </AntdCol>
           </AntdRow>
         </AntdFlex>

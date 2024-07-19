@@ -20,7 +20,7 @@ const CustomAsteriskMark: React.FC<ICustomAsteriskMark> = ({ value }) => {
       <Text className="fs-3 form-label-text d-block mb-0.5">
         {translator(value)}
         <Text className="fs-2" style={{ color: themeConfig.token.colorError }}>
-          *
+          {""} *
         </Text>
       </Text>
     </>

@@ -84,7 +84,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
 
   const programStructureData = data?.data?.attributes;
   const isDeleteSelected = selectedAction === DELETE;
-  // const classDetails = programStructureData?.ae_pattern;
+  const classDetails = programStructureData?.ae_pattern;
 
   // Update faculty of study mutation
   const [validateNameMutation] = useValidateProgramNameMutation();
@@ -120,7 +120,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
   };
 
   //Update the columns of table by adding onCell property
-  const columns = classColumns.map((col) => {
+  const columns = classColumns().map((col) => {
     if (!col.editable) {
       return col;
     }
@@ -215,15 +215,21 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
   };
 
   useEffect(() => {
-    const selectedClassData = classData(noOfClasses, dataSource);
-    setDatasource(selectedClassData);
-  }, [noOfClasses]);
+    //To merge the data which is coming from backend
+    const mergeData = (classDetails: IClassDetailData[], dataSource: IClassDetailData[]) => {
+      return dataSource.map((item: IClassDetailData) => {
+        const backendItem = classDetails?.find(
+          (classDetailsItem: IClassDetailData) => classDetailsItem.class_name === item.class_name,
+        );
+        return backendItem ? { ...item, ...backendItem } : item;
+      });
+    };
 
-  useEffect(() => {
-    if (selectedAction !== null) {
-      refetch();
-    }
-  }, [selectedAction]);
+    const selectedClassData = classData(noOfClasses, dataSource);
+    const mergedData = mergeData(classDetails || [], selectedClassData);
+
+    setDatasource(mergedData);
+  }, [noOfClasses]);
 
   //set dynamic initial values of the form, because form does not re-render even if initial values changed
   useEffect(() => {
@@ -231,6 +237,13 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
     setInitialValues(newInitialValues);
     form.setFieldsValue(newInitialValues);
   }, [programStructureData, form]);
+
+  //To fetch the data when action is selected
+  useEffect(() => {
+    if (selectedAction !== null) {
+      refetch();
+    }
+  }, [selectedAction]);
 
   return (
     <NewCustomActionPopoverComponent
@@ -246,6 +259,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
       className={!isDeleteSelected ? "full-screen-modal" : "rs-org-modal rs-org-modal-sm"}
     >
       <ProgramStructureModalBody
+        item={item}
         formName={formName}
         isDeleteSelected={isDeleteSelected}
         form={form}

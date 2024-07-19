@@ -1,3 +1,4 @@
+import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import ActionPopoverContainer from "@/features/Settings/AcademicMasters/ProgramStructures/containers/ActionPopoverContainer";
 
 import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
@@ -10,6 +11,7 @@ import {
 import translator from "@/i18n/translator";
 
 import { DELETE, EDIT } from "@/features/Settings/constants";
+import { NO, YES } from "@/features/Settings/AcademicMasters/ProgramStructures/constants";
 
 //Initial values of update Form
 export const updatedInitialValues = (programStructureData: IProgramStructure | undefined) => ({
@@ -52,8 +54,6 @@ export const programStructureActionList: Array<IAction> = [
     modalTitle: "settings.academicMasters.programStructure.deleteTitle",
   },
 ];
-export const YES = "yes";
-export const NO = "no";
 
 //Select options of yes/no select fields
 export const yesOrNoSelectOptions = [
@@ -61,14 +61,14 @@ export const yesOrNoSelectOptions = [
   { value: NO, label: "No" },
 ];
 
-//No of classes confi objects
-const classYears = [
-  { key: 1, value: "First Year" },
-  { key: 2, value: "Second Year" },
-  { key: 3, value: "Third Year" },
-  { key: 4, value: "Fourth Year" },
-  { key: 5, value: "Fifth Year" },
-  { key: 6, value: "Sixth Year" },
+//No of classes config objects
+const classYears = () => [
+  { key: 1, value: translator("settings.academicMasters.programStructure.classYears.firstYear") },
+  { key: 2, value: translator("settings.academicMasters.programStructure.classYears.secondYear") },
+  { key: 3, value: translator("settings.academicMasters.programStructure.classYears.thirdYear") },
+  { key: 4, value: translator("settings.academicMasters.programStructure.classYears.fourthYear") },
+  { key: 5, value: translator("settings.academicMasters.programStructure.classYears.fifthYear") },
+  { key: 6, value: translator("settings.academicMasters.programStructure.classYears.sixthYear") },
 ];
 
 //Creating data source for class details table
@@ -76,51 +76,52 @@ export const classData = (
   selectedNumberOfClasses: number,
   existingData: IClassDetailData[] = [],
 ): IClassDetailData[] => {
-  const generateClassData = classYears.slice(0, selectedNumberOfClasses).map((ele) => {
-    const existingClass: IClassDetailData = existingData.find((item: IClassDetailData) => item.key === ele.key)!;
+  const generateClassData = classYears()
+    .slice(0, selectedNumberOfClasses)
+    .map((ele) => {
+      const existingClass: IClassDetailData = existingData.find((item: IClassDetailData) => item.key === ele.key)!;
 
-    return {
-      key: existingClass ? existingClass.key : ele.key,
-      uid: existingClass ? existingClass.uid : ele.key,
-      class_name: ele.value,
-      class_duration: existingClass ? existingClass.class_duration : "",
-      no_of_academic_terms: existingClass ? existingClass.no_of_academic_terms : "",
-      final_exam_applicable: existingClass ? existingClass.final_exam_applicable : "",
-      final_exam_conduction: existingClass ? existingClass.final_exam_conduction : "",
-    };
-  });
+      return {
+        key: existingClass ? existingClass.key : ele.key,
+        uid: existingClass ? existingClass.uid : ele.key,
+        class_name: ele.value,
+        class_duration: existingClass ? existingClass.class_duration : "",
+        no_of_academic_terms: existingClass ? existingClass.no_of_academic_terms : "",
+        final_exam_applicable: existingClass ? existingClass.final_exam_applicable : "",
+        final_exam_conduction: existingClass ? existingClass.final_exam_conduction : "",
+      };
+    });
 
   return generateClassData;
 };
 
-//TODO: translator for table titles
 //Class details columns config array
-export const classColumns: IClassColumns[] = [
+export const classColumns = (): IClassColumns[] => [
   {
-    title: "Class",
+    title: <CustomAsteriskMark value={"settings.academicMasters.programStructure.classColumns.class"} />,
     dataIndex: "class_name",
     key: "class_name",
   },
   {
-    title: "Class Duration",
+    title: <CustomAsteriskMark value={"settings.academicMasters.programStructure.classColumns.classDuration"} />,
     dataIndex: "class_duration",
     key: "class_duration",
     editable: true,
   },
   {
-    title: "No. of Academic Terms",
+    title: <CustomAsteriskMark value={"settings.academicMasters.programStructure.classColumns.noOfAcademicTerms"} />,
     dataIndex: "no_of_academic_terms",
     key: "no_of_academic_terms",
     editable: true,
   },
   {
-    title: "Final Exam Applicable",
+    title: <CustomAsteriskMark value={"settings.academicMasters.programStructure.classColumns.finalExamApplicable"} />,
     dataIndex: "final_exam_applicable",
     key: "final_exam_applicable",
     editable: true,
   },
   {
-    title: "Final Exam Conduction",
+    title: <CustomAsteriskMark value={"settings.academicMasters.programStructure.classColumns.finalExamConduction"} />,
     dataIndex: "final_exam_conduction",
     key: "final_exam_conduction",
     editable: true,
