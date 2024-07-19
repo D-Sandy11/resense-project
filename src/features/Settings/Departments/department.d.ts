@@ -51,6 +51,8 @@ export interface ICreateAcademicModal {
   handleEduLevelChange: (eduLevel: string) => void;
   activeView: string;
   organisationType: string;
+  onEduUnitChanged: (value: string, option: React.ReactNode) => void;
+  deptCodePreFix: string;
 }
 
 export interface IEditAcademicModal {
@@ -218,6 +220,8 @@ export interface IDepartmentComponent {
   activeView: string;
   setActiveView: (activeView: string) => void;
   organisationType: string;
+  onEduUnitChanged: (value: string, option: React.ReactNode) => void;
+  deptCodePreFix: string;
 }
 
 interface IRequestDepartment {

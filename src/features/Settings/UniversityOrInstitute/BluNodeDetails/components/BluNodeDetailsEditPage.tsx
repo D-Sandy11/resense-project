@@ -35,7 +35,7 @@ const BasicDetailsEditModal: React.FC<IbluNodeDetailsEditModal> = ({
   academicYearsData,
 }) => {
   const selectedStartingYear = (selectedItem as IStartingYearItem)?.startingYear;
-  const selectedEduLevel = (selectedItem as IEduLevelItem)?.attributes?.edu_level;
+  const selectedEduLevel = (selectedItem as IEduLevelItem)?.attributes?.label;
   const selectedActiveFrom = (selectedItem as IEduLevelItem)?.attributes?.active_from;
   const selectedEduUid = (selectedItem as IEduLevelItem)?.attributes?.uid;
 

@@ -9,6 +9,7 @@ import { ICreateAcademicModal } from "@/features/Settings/Departments/department
 import { ACADEMIC } from "@/features/Settings/constants";
 
 import { orgType } from "@/features/Settings/Departments/utils";
+import { DefaultOptionType } from "antd/es/select";
 
 const { Text } = Typography;
 
@@ -27,6 +28,8 @@ const CreateAcademicDeptModal: React.FC<ICreateAcademicModal> = ({
   handleEduLevelChange,
   activeView,
   organisationType,
+  onEduUnitChanged,
+  deptCodePreFix,
 }) => {
   return (
     <>
@@ -45,7 +48,10 @@ const CreateAcademicDeptModal: React.FC<ICreateAcademicModal> = ({
               >
                 <Select
                   placeholder={translator("settings.selectHere")}
-                  onChange={(value) => setFieldValue("eduUnit", value)}
+                  onChange={(value, option) => {
+                    setFieldValue("eduUnit", value);
+                    onEduUnitChanged(value, (option as DefaultOptionType).label);
+                  }}
                   value={values.eduUnit}
                   options={educationalUnitData}
                 />
@@ -77,12 +83,17 @@ const CreateAcademicDeptModal: React.FC<ICreateAcademicModal> = ({
                   validateStatus={touched.departmentCode && errors.departmentCode ? "error" : ""}
                   help={touched.departmentCode && errors.departmentCode ? translator(errors.departmentCode) : ""}
                 >
-                  <AntdInput
-                    name="departmentCode"
-                    placeholder={translator("settings.departments.departmentCode")}
-                    value={values.departmentCode}
-                    onChange={handleChange}
-                  />
+                  <AntdFlex>
+                    {deptCodePreFix !== "" && (
+                      <AntdInput value={deptCodePreFix} disabled style={{ width: "50px", marginRight: "8px" }} />
+                    )}
+                    <AntdInput
+                      name="departmentCode"
+                      placeholder={translator("settings.departments.departmentCode")}
+                      value={values.departmentCode}
+                      onChange={handleChange}
+                    />
+                  </AntdFlex>
                 </AntdForm.Item>
               </AntdCol>
             </AntdRow>

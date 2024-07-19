@@ -38,6 +38,8 @@ const DepartmentsComponent: React.FC<IDepartmentComponent> = ({
   setActiveView,
   handleOnCancel,
   organisationType,
+  onEduUnitChanged,
+  deptCodePreFix,
 }) => {
   const ActiveDepartments = () => {
     return (
@@ -117,11 +119,11 @@ const DepartmentsComponent: React.FC<IDepartmentComponent> = ({
         <AntdFlex className="flex-1 ovf-y">
           <AntdFlex className="flex-column p-rel flex-1 ovf-y" gap={12}>
             <AntdFlex gap="large">
-              <AntdButton onClick={showAcademicDepartments} type="default">
+              <AntdButton onClick={showAcademicDepartments} type={activeView == ACADEMIC ? "primary" : "default"}>
                 {translator("settings.departments.academicDepartments")}
               </AntdButton>
 
-              <AntdButton onClick={showNonAcademicDepartments} type="default">
+              <AntdButton onClick={showNonAcademicDepartments} type={activeView == NONACADEMIC ? "primary" : "default"}>
                 {translator("settings.departments.nonAcademicDepartments")}
               </AntdButton>
             </AntdFlex>
@@ -161,6 +163,8 @@ const DepartmentsComponent: React.FC<IDepartmentComponent> = ({
             handleEduLevelChange={handleEduLevelChange}
             activeView={activeView}
             organisationType={organisationType}
+            onEduUnitChanged={onEduUnitChanged}
+            deptCodePreFix={deptCodePreFix}
           />
         </CustomModal>
       )}
