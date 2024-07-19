@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+
 import { FormInstance } from "antd";
 import React from "react";
 
@@ -14,7 +16,7 @@ export interface IFilterValues {
   value: string[];
 }
 
-export interface IColumn {
+export interface IEmployeeColumns {
   key: string;
   title: string;
   dataIndex?: string[] | string;
@@ -45,7 +47,7 @@ export interface IEmployeeComponent {
   employeeCount: IEmployeeCount | undefined;
   employeesFormFields: IEmployeeFormFieldsResponse | undefined;
   isLoading: boolean;
-  employeeDropdownList: IEmployeesDropdownApiResponseData | undefined;
+  employeeDropdownList: any | undefined; // TODO: type
   handleOnSubmitForm2: (values: IEmployeeFormFields) => void;
   handleOnSubmitForm1: (values: IEmployeeFormFields) => void;
   handleOnSearch: (values: string) => void;
@@ -228,7 +230,7 @@ export interface IEmployeeApiResponseData {
 
 export interface IEmployeesDropdownApiResponse {
   success: true;
-  data: IEmployeesDropdownApiResponseData;
+  data: any; //IEmployeesDropdownApiResponseData; //TODO: doing afterwards
   message: string;
 }
 

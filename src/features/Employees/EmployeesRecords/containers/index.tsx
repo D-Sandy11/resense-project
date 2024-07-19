@@ -167,6 +167,7 @@ const EmployeeRecords: React.FC = () => {
           ...col,
           filters:
             (formFieldConfig?.is_filter || col?.key == EDUCATIONAL_UNIT_UID) &&
+            filterInfo?.items &&
             employeeDropdownList?.data?.[filterInfo?.items]?.map((item: IDropdownValues) => ({
               text: item.label,
               value: item.value,

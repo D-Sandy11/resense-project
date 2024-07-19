@@ -4,14 +4,14 @@ import translator from "@/i18n/translator";
 
 import { emailRegExp, mobileRegExp } from "@/utils/constants/validateConstant";
 import {
-  IColumn,
   IEmployeeApiResponseData,
+  IEmployeeColumns,
   IEmployeeFormFields,
 } from "@/features/Employees/EmployeesRecords/employeeRecord";
 
 import { DEFAULT, FREEZE, LEFT, RIGHT, SELECTABLE } from "@/features/Employees/EmployeesRecords/constants";
 
-export const columns: () => IColumn[] = () => [
+export const columns: () => IEmployeeColumns[] = () => [
   {
     title: translator("employee.employeeRecord.columnTitle.employeeName"),
     dataIndex: ["attributes", "display_name"],
