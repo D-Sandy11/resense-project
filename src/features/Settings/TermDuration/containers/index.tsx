@@ -49,7 +49,6 @@ const TermDuration = () => {
   const { data: listKeyValueData } = useFetchListKeyValueDataQuery({
     value: ["edu_levels"],
   });
-  console.log("listKeyValueData" + JSON.stringify(listKeyValueData));
 
   // to set Academic Year data
   useEffect(() => {
