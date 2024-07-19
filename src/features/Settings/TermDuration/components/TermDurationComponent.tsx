@@ -11,7 +11,13 @@ import { ITermDurationProps } from "@/features/Settings/TermDuration/termDuratio
 
 const { Title } = Typography;
 
-const TermDuration: React.FC<ITermDurationProps> = ({ handleYearClick, academicYears, termDataList, tabItems }) => {
+const TermDuration: React.FC<ITermDurationProps> = ({
+  handleYearClick,
+  academicYears,
+  termDataList,
+  tabItems,
+  onTermTypeChange,
+}) => {
   return (
     <AntdFlex vertical gap={16} className="flex-1 ovf-y">
       <AntdFlex justify="space-between" className="rs-sub-page-head">
@@ -37,6 +43,9 @@ const TermDuration: React.FC<ITermDurationProps> = ({ handleYearClick, academicY
                     style={{ width: "150px" }}
                     placeholder={translator("settings.termDuration.title")}
                     options={[{ value: "Regular", label: "Regular" }]}
+                    onChange={(value) => {
+                      onTermTypeChange(value);
+                    }}
                   />
                 </AntdFlex>
                 <AntdFlex vertical gap="middle" className="rs-tabs">

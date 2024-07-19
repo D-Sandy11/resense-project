@@ -46,6 +46,7 @@ export interface ITermDurationProps {
   academicYears: IOption[];
   termDataList: ITermAcademicPattern[] | undefined;
   tabItems: ITabItem[];
+  onTermTypeChange: (selectedTermType: string) => void;
 }
 
 interface ITabItem {

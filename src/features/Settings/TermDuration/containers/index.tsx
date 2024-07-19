@@ -114,6 +114,10 @@ const TermDuration = () => {
     );
   };
 
+  const onTermTypeChange = (selectedTermType: string) => {
+    console.log("selectedTermType" + selectedTermType);
+  };
+
   const tabItems =
     termDataList?.map((term) => {
       const eduLevel = term.attributes.edu_level;
@@ -134,6 +138,7 @@ const TermDuration = () => {
           academicYears={academicYears}
           termDataList={termDataList}
           tabItems={tabItems}
+          onTermTypeChange={onTermTypeChange}
         />
       )}
     </>
