@@ -229,7 +229,10 @@
       "startDateRequired": "Start date is required",
       "endDateRequired": "Start date is required",
       "action": "Action",
-      "noDataFound": "No Data Found for Selected Academic Year"
+      "noDataFound": "No Data Found for Selected Academic Year",
+      "termI": "Term I",
+      "termII": "Term II",
+      "termIII": "Term III"
     },
     "admins": {
       "title": "Admins",

@@ -17,7 +17,7 @@ export const termDurationColumns = () => [
   },
 
   {
-    title: "Term I",
+    title: translator("settings.termDuration.termI"),
     children: [
       {
         title: translator("settings.termDuration.startDate"),
@@ -35,7 +35,7 @@ export const termDurationColumns = () => [
   },
 
   {
-    title: "Term II",
+    title: translator("settings.termDuration.termII"),
     children: [
       {
         title: translator("settings.termDuration.startDate"),
@@ -53,7 +53,7 @@ export const termDurationColumns = () => [
   },
 
   {
-    title: "Term III",
+    title: translator("settings.termDuration.termIII"),
     children: [
       {
         title: translator("settings.termDuration.startDate"),

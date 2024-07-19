@@ -13,6 +13,7 @@ import {
   IFetchTermDurationRequest,
   IFetchTermDurationResponse,
   IListKeyValueDataResponse,
+  ISystemConstApiRequest,
   ITermDurationDataRequest,
 } from "@/features/Settings/TermDuration/termDuration";
 
@@ -39,7 +40,7 @@ const termDurationApi = createApi({
         showFailureNotification: true,
       }),
     }),
-    fetchListKeyValueData: builder.query<IListKeyValueDataResponse, object>({
+    fetchListKeyValueData: builder.query<IListKeyValueDataResponse, ISystemConstApiRequest>({
       query: (data) => ({
         url: SYSTEM_CONSTANTS,
         method: GET,

@@ -248,3 +248,7 @@ interface IListKeyValueData {
   affiliation_types: { value: string; label: string }[];
   edu_levels: { value: string; label: string }[];
 }
+
+export interface ISystemConstApiRequest {
+  value: string[];
+}
