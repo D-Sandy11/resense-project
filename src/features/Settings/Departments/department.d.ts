@@ -50,6 +50,9 @@ export interface ICreateAcademicModal {
   handleFacultyChange: (faculty: string) => void;
   handleEduLevelChange: (eduLevel: string) => void;
   activeView: string;
+  organisationType: string;
+  onEduUnitChanged: (value: string, option: React.ReactNode) => void;
+  deptCodePreFix: string;
 }
 
 export interface IEditAcademicModal {
@@ -67,6 +70,7 @@ export interface IEditAcademicModal {
   handleFacultyChange: (faculty: string) => void;
   handleEduLevelChange: (eduLevel: string) => void;
   selectedAction: string;
+  organisationType: string;
 }
 
 export type IUpdateAdminRequest =
@@ -162,7 +166,7 @@ interface IEditDepartmentAttributes {
 
 export interface IDepartment {
   id?: string;
-  type?: string; // Assuming "department" is always the type for this structure
+  type?: string;
   attributes: IDepartmentAttributes;
 }
 
@@ -216,6 +220,9 @@ export interface IDepartmentComponent {
   handleEduLevelChange: (eduLevel: string) => void;
   activeView: string;
   setActiveView: (activeView: string) => void;
+  organisationType: string;
+  onEduUnitChanged: (value: string, option: React.ReactNode) => void;
+  deptCodePreFix: string;
 }
 
 interface IRequestDepartment {
@@ -354,6 +361,7 @@ export interface IDepartmentBodyProps {
   handleFacultyChange: (faculty: string) => void;
   handleEduLevelChange: (eduLevel: string) => void;
   educationalUnitData: IOption[];
+  organisationType: string;
 }
 
 interface ICreateDepartmentResponce {

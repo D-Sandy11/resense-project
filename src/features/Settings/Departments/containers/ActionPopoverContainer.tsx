@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { useFormik } from "formik";
 
+import { useAppSelector } from "@/redux/reduxHooks";
+import { RootState } from "@/redux/store";
 import { skipToken } from "@reduxjs/toolkit/query";
 
 import DepartmentModalBody from "@/features/Settings/Departments/components/DepartmentModalBody";
@@ -35,6 +37,10 @@ interface IActionPopoverContainer {
 }
 
 const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => {
+  const {
+    data: { attributes },
+  } = useAppSelector((state: RootState) => state.login);
+
   // Maintaining list of actions to show in popover
   const [actionList, setActionList] = useState<IAction[]>([]);
 
@@ -85,6 +91,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
         item.attributes.has_program,
         item?.attributes?.type,
         item?.attributes?.status,
+        item?.attributes?.is_seeded,
       );
     }
   }, [isOpen]);
@@ -193,7 +200,12 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
   const formik = useFormik({
     enableReinitialize: true,
     initialValues: editModalInitialValues,
-    validationSchema: editValidationSchema(selectedAction, item?.attributes?.type),
+    validationSchema: editValidationSchema(
+      selectedAction,
+      item?.attributes?.type,
+      departmentData?.data?.attributes?.is_seeded,
+      attributes.organisation_type,
+    ),
     onSubmit: (values) => handleOnSubmit(values),
   });
 
@@ -223,6 +235,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
         subFacultyData={subFacultyData}
         handleFacultyChange={handleFacultyChange}
         handleEduLevelChange={handleEduLevelChange}
+        organisationType={attributes.organisation_type}
       />
     </CustomActionPopoverComponent>
   );

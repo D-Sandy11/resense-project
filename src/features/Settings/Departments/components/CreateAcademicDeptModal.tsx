@@ -8,6 +8,9 @@ import translator from "@/i18n/translator";
 import { ICreateAcademicModal } from "@/features/Settings/Departments/department";
 import { ACADEMIC } from "@/features/Settings/constants";
 
+import { orgType } from "@/features/Settings/Departments/utils";
+import { DefaultOptionType } from "antd/es/select";
+
 const { Text } = Typography;
 
 const CreateAcademicDeptModal: React.FC<ICreateAcademicModal> = ({
@@ -24,31 +27,41 @@ const CreateAcademicDeptModal: React.FC<ICreateAcademicModal> = ({
   handleFacultyChange,
   handleEduLevelChange,
   activeView,
+  organisationType,
+  onEduUnitChanged,
+  deptCodePreFix,
 }) => {
   return (
     <>
       {activeView == ACADEMIC ? (
         // This form is for create Academic Departments.
         <AntdForm layout="vertical" className="wp100">
-          <AntdFlex vertical gap="small" align="flex-start">
-            <Text className="fs-5 fw-medium">{translator("settings.departments.eduUnit")}</Text>
-            <AntdForm.Item
-              wrapperCol={{ span: 7 }}
-              className="wp100"
-              label={translator("settings.departments.eduUnit")}
-              validateStatus={touched.eduUnit && errors.eduUnit ? "error" : ""}
-              help={touched.eduUnit && errors.eduUnit ? translator(errors.eduUnit) : ""}
-            >
-              <Select
-                placeholder={translator("settings.selectHere")}
-                onChange={(value) => setFieldValue("eduUnit", value)}
-                value={values.eduUnit}
-                options={educationalUnitData}
-              />
-            </AntdForm.Item>
-          </AntdFlex>
+          {organisationType == orgType.UNIVERSITY && (
+            <>
+              <AntdFlex vertical gap="small" align="flex-start">
+                <Text className="fs-5 fw-medium">{translator("settings.departments.eduUnit")}</Text>
+                <AntdForm.Item
+                  wrapperCol={{ span: 7 }}
+                  className="wp100"
+                  label={translator("settings.departments.eduUnit")}
+                  validateStatus={touched.eduUnit && errors.eduUnit ? "error" : ""}
+                  help={touched.eduUnit && errors.eduUnit ? translator(errors.eduUnit) : ""}
+                >
+                  <Select
+                    placeholder={translator("settings.selectHere")}
+                    onChange={(value, option) => {
+                      setFieldValue("eduUnit", value);
+                      onEduUnitChanged(value, (option as DefaultOptionType).label);
+                    }}
+                    value={values.eduUnit}
+                    options={educationalUnitData}
+                  />
+                </AntdForm.Item>
+              </AntdFlex>
+              <AntdDivider />
+            </>
+          )}
 
-          <AntdDivider />
           <AntdFlex vertical gap="small">
             <Text className="fs-5 fw-medium">{translator("settings.departments.nameAndcode")}</Text>
             <AntdRow className="wp100" gutter={40}>
@@ -72,12 +85,17 @@ const CreateAcademicDeptModal: React.FC<ICreateAcademicModal> = ({
                   validateStatus={touched.departmentCode && errors.departmentCode ? "error" : ""}
                   help={touched.departmentCode && errors.departmentCode ? translator(errors.departmentCode) : ""}
                 >
-                  <AntdInput
-                    name="departmentCode"
-                    placeholder={translator("settings.departments.departmentCode")}
-                    value={values.departmentCode}
-                    onChange={handleChange}
-                  />
+                  <AntdFlex>
+                    {deptCodePreFix !== "" && (
+                      <AntdInput value={deptCodePreFix} disabled style={{ width: "50px", marginRight: "8px" }} />
+                    )}
+                    <AntdInput
+                      name="departmentCode"
+                      placeholder={translator("settings.departments.departmentCode")}
+                      value={values.departmentCode}
+                      onChange={handleChange}
+                    />
+                  </AntdFlex>
                 </AntdForm.Item>
               </AntdCol>
             </AntdRow>

@@ -36,6 +36,10 @@ const DepartmentsComponent: React.FC<IDepartmentComponent> = ({
   handleEduLevelChange,
   activeView,
   setActiveView,
+  handleOnCancel,
+  organisationType,
+  onEduUnitChanged,
+  deptCodePreFix,
 }) => {
   const ActiveDepartments = () => {
     return (
@@ -115,11 +119,11 @@ const DepartmentsComponent: React.FC<IDepartmentComponent> = ({
         <AntdFlex className="flex-1 ovf-y">
           <AntdFlex className="flex-column p-rel flex-1 ovf-y" gap={12}>
             <AntdFlex gap="large">
-              <AntdButton onClick={showAcademicDepartments} type="default">
+              <AntdButton onClick={showAcademicDepartments} type={activeView == ACADEMIC ? "primary" : "default"}>
                 {translator("settings.departments.academicDepartments")}
               </AntdButton>
 
-              <AntdButton onClick={showNonAcademicDepartments} type="default">
+              <AntdButton onClick={showNonAcademicDepartments} type={activeView == NONACADEMIC ? "primary" : "default"}>
                 {translator("settings.departments.nonAcademicDepartments")}
               </AntdButton>
             </AntdFlex>
@@ -129,7 +133,11 @@ const DepartmentsComponent: React.FC<IDepartmentComponent> = ({
       </AntdFlex>
       {isCreateAcademicModalOpen && (
         <CustomModal
-          title={translator("settings.departments.createDepartmentModalTitle")}
+          title={
+            activeView == ACADEMIC
+              ? translator("settings.departments.createDepartmentModalTitle")
+              : translator("settings.departments.createNonDepartment")
+          }
           isOpen={isCreateAcademicModalOpen}
           closable={false}
           footer={null}
@@ -137,7 +145,7 @@ const DepartmentsComponent: React.FC<IDepartmentComponent> = ({
           primaryButtonText={translator("settings.departments.create")}
           cancelText="Cancel"
           handlePrimaryButtonClick={formik.handleSubmit}
-          handleOnCancel={toggleCreateAcademicDept}
+          handleOnCancel={handleOnCancel}
           className="full-screen-modal"
         >
           <CreateAcademicDeptModal
@@ -154,6 +162,9 @@ const DepartmentsComponent: React.FC<IDepartmentComponent> = ({
             handleFacultyChange={handleFacultyChange}
             handleEduLevelChange={handleEduLevelChange}
             activeView={activeView}
+            organisationType={organisationType}
+            onEduUnitChanged={onEduUnitChanged}
+            deptCodePreFix={deptCodePreFix}
           />
         </CustomModal>
       )}
