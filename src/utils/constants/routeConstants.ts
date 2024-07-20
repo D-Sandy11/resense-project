@@ -55,6 +55,9 @@ export const EMPLOYEES_ROUTES = {
   GENDER: "gender",
   APPOINTMENT_TYPE: "appointment-type",
   DESIGNATION: "designation",
+
+  //employee login
+  EMPLOYEE_LOGINS: "employee-logins",
 };
 
 export const VISION_AND_MISSION_ROUTES = {
