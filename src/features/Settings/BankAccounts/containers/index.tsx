@@ -1,7 +1,9 @@
 import { useFormik } from "formik";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { skipToken } from "@reduxjs/toolkit/query";
 import { RadioChangeEvent } from "antd";
+import { useAppSelector } from "@/redux/reduxHooks";
+import { RootState } from "@/redux/store";
 
 import BankAccountsComponent from "@/features/Settings/BankAccounts/components/index";
 
@@ -16,12 +18,16 @@ import { IAddBankAccount } from "@/features/Settings/BankAccounts/AddBankAccount
 import { MANUAL, SELECT } from "@/features/Settings/constants";
 
 import { initialValues, validationSchema } from "@/features/Settings/BankAccounts/utils";
-import { useAppSelector } from "@/redux/reduxHooks";
-import { RootState } from "@/redux/store";
 
 const BankAccounts: React.FC = () => {
   const {
     data: { attributes },
+  } = useAppSelector((state: RootState) => state.login);
+
+  const {
+    data: {
+      attributes: { org_uid },
+    },
   } = useAppSelector((state: RootState) => state.login);
 
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -35,9 +41,13 @@ const BankAccounts: React.FC = () => {
 
   const [addBankAccount] = useAddBankAccountMutation();
 
-  const { data: bankAccountDataList } = useFetchBankAccountDetailsQuery();
+  const { data: bankAccountDataList, refetch: refetchData } = useFetchBankAccountDetailsQuery();
   const { data: selectListData } = useSelectListQuery(isModalOpen && bankNameInput == SELECT ? {} : skipToken);
   const { data: educationalUnitData } = useSelectEducationaUnitListQuery(isModalOpen ? {} : skipToken);
+
+  useEffect(() => {
+    refetchData();
+  }, [org_uid]);
 
   const handleOnCancel = () => {
     toggleAddAccount();

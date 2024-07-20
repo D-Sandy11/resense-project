@@ -26,6 +26,8 @@ import {
   IEmployeeFormFieldAttributes,
   ITableData,
 } from "@/features/Employees/EmployeesSettings/FormFields/formfields";
+import { TablePaginationConfig } from "antd/es/table/InternalTable";
+import { FilterValue } from "antd/es/table/interface";
 
 const FormFields: React.FC = () => {
   const [form] = AntdForm.useForm();
@@ -41,6 +43,8 @@ const FormFields: React.FC = () => {
 
   const [pageSize, setPageSize] = useState<number>(10);
   const [currentPage, setCurrentPage] = useState<number>(1);
+
+  const [filteredDataSource, setFilteredDataSource] = useState<ITableData[]>(data);
 
   const handleSearchChange = (value: string) => {
     setSearchText(value);
@@ -178,6 +182,32 @@ const FormFields: React.FC = () => {
     };
   });
 
+  // Effect to update the filtered data source when search text or data changes
+  useEffect(() => {
+    setFilteredDataSource(searchText ? filteredData : data);
+  }, [searchText, filteredData, data]);
+
+  // Handler to update the filtered data source based on table pagination and column filters
+  const handleTableChange = (
+    _pagination: TablePaginationConfig | undefined, // Pagination configuration
+    filters: Record<string, FilterValue | null>, // Column filters applied to the table
+  ) => {
+    let currentData = searchText ? filteredData : data; // Determine the current data source based on search text
+
+    // Check if filters exist and are not empty
+    if (filters && Object.keys(filters).length > 0) {
+      // Iterate over each filter key
+      (Object.keys(filters) as (keyof IEmployeeFormFieldAttributes)[]).forEach((key) => {
+        if (filters[key] !== null) {
+          // Filter the current data based on the filter values for each key
+          currentData = currentData.filter((item) => filters[key]?.includes(item[key] as string | number));
+        }
+      });
+    }
+
+    setFilteredDataSource(currentData); // Update the filtered data source with the filtered results
+  };
+
   const currentPageData = searchText ? filteredData : data;
   const start = (currentPage - 1) * pageSize;
   const end = currentPage * pageSize;
@@ -185,19 +215,18 @@ const FormFields: React.FC = () => {
 
   return (
     <FormFieldComponent
-      dataSource={data}
       columns={mergedColumns}
       form={form}
       cancel={handleCancel}
       count={apiData?.form_field}
-      filteredData={filteredData}
       onSearch={handleSearchChange}
-      searchText={searchText}
       onValuesChange={handleValuesChange}
       pageSize={pageSize}
       setPageSize={setPageSize}
       setCurrentPage={setCurrentPage}
       paginatedData={paginatedData}
+      filteredDataSource={filteredDataSource}
+      handleTableChange={handleTableChange}
     />
   );
 };

@@ -26,7 +26,6 @@ export const getColumns = (
       { text: YES, value: YES },
       { text: NO, value: NO },
     ],
-    onFilter: (value: string, record: ITableData) => record.filterable.includes(value),
   },
   {
     title: translator("employeeFormFields.sortable"),
@@ -36,7 +35,6 @@ export const getColumns = (
       { text: YES, value: YES },
       { text: NO, value: NO },
     ],
-    onFilter: (value: string, record: ITableData) => record.sortable.includes(value),
   },
   {
     title: translator("employeeFormFields.required"),
@@ -46,7 +44,6 @@ export const getColumns = (
       { text: YES, value: YES },
       { text: NO, value: NO },
     ],
-    onFilter: (value: string, record: ITableData) => record.required.includes(value),
   },
   {
     title: translator("employeeFormFields.included"),
@@ -56,7 +53,6 @@ export const getColumns = (
       { text: YES, value: YES },
       { text: NO, value: NO },
     ],
-    onFilter: (value: string, record: ITableData) => record.included_in_create_emp_form.includes(value),
   },
   {
     title: translator("employeeFormFields.action"),

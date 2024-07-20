@@ -1,5 +1,7 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useFormik } from "formik";
+import { useAppSelector } from "@/redux/reduxHooks";
+import { RootState } from "@/redux/store";
 
 import { useAppDispatch } from "@/redux/reduxHooks";
 import AppointmentTypesComponent from "@/features/Employees/EmployeesSettings/Masters/AppointmentTypes/components";
@@ -18,12 +20,22 @@ import { IAppointmentType } from "@/features/Employees/EmployeesSettings/Masters
 
 const AppointmentTypesContainer: React.FC = () => {
   const dispatch = useAppDispatch();
+  const {
+    data: {
+      attributes: { org_uid },
+    },
+  } = useAppSelector((state: RootState) => state.login);
+
   const [isModalOpen, setIsModalOpen] = useState(false);
   const toggleModalOpen = () => setIsModalOpen(!isModalOpen);
 
   const [addApponitmentMutation] = useAddAppointmentTypeMutation();
 
-  const { data: showApoointmentData, isLoading } = useListAppointmentTypeQuery();
+  const { data: showApoointmentData, isLoading, refetch: refetchData } = useListAppointmentTypeQuery();
+
+  useEffect(() => {
+    refetchData();
+  }, [org_uid]);
 
   const handleOnSubmit = async (values: IAppointmentType) => {
     const response = await addApponitmentMutation({
