@@ -17,7 +17,7 @@ if env == 'staging'
   set :domain, 'staging-app-org.blunode.in'
   set :branch, ENV['branch'] || 'staging'
 elsif env == 'uat'
-  set :domain == 'uat-org.blunode.in'
+  set :domain, 'uat-org.blunode.in'
   set :branch, ENV['branch'] || 'uat'
 else
   set :domain, 'dev-app-org.blunode.in'
