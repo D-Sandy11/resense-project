@@ -25,6 +25,7 @@ const AcademicYearsComponent: React.FC<IAcademicProps> = ({
   onAcademicYearChange,
   autoFilledValuesData,
   selectedAcademicYearFromList,
+  autoFetchDates,
 }) => {
   return (
     <AntdFlex vertical gap={16} className="flex-1 ovf-y">
@@ -80,6 +81,7 @@ const AcademicYearsComponent: React.FC<IAcademicProps> = ({
               dropDown={dropDown}
               onAcademicYearChange={onAcademicYearChange}
               autoFilledValuesData={autoFilledValuesData}
+              autoFetchDates={autoFetchDates}
             />
           </CustomModal>
         </>

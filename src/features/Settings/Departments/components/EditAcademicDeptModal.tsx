@@ -18,6 +18,7 @@ import { closureYearArray, orgType } from "@/features/Settings/Departments/utils
 
 import { ACADEMIC, CLOSE_PROGRAM } from "@/features/Settings/constants";
 import { IEditAcademicModal } from "@/features/Settings/Departments/department";
+import { DefaultOptionType } from "antd/es/select";
 
 const { Title, Text } = Typography;
 
@@ -37,6 +38,7 @@ const EditAcademicDeptModal: React.FC<IEditAcademicModal> = ({
   handleEduLevelChange,
   selectedAction,
   organisationType,
+  onEduUnitChanged,
 }) => {
   const departmentDetailData = departmentData?.data?.attributes;
 
@@ -55,7 +57,10 @@ const EditAcademicDeptModal: React.FC<IEditAcademicModal> = ({
             >
               <Select
                 placeholder={translator("settings.selectHere")}
-                onChange={(value) => setFieldValue("eduUnit", value)}
+                onChange={(value, option) => {
+                  setFieldValue("eduUnit", value);
+                  onEduUnitChanged(value, (option as DefaultOptionType).label);
+                }}
                 value={values.eduUnit}
                 options={educationalUnitData}
                 disabled={selectedAction == CLOSE_PROGRAM || departmentDetailData?.is_seeded}
@@ -91,6 +96,9 @@ const EditAcademicDeptModal: React.FC<IEditAcademicModal> = ({
               help={touched.code && errors.code ? translator(errors.code) : ""}
             >
               <AntdFlex>
+                {values.deptCodePreFix !== "" && (
+                  <AntdInput value={values.deptCodePreFix} disabled style={{ width: "60px", marginRight: "8px" }} />
+                )}
                 <AntdInput
                   name="code"
                   placeholder={translator("settings.departments.departmentCode")}
@@ -119,6 +127,8 @@ const EditAcademicDeptModal: React.FC<IEditAcademicModal> = ({
             </AntdFlex>
 
             <AntdForm.Item
+              wrapperCol={{ span: 10 }}
+              className="wp100"
               label={translator("settings.departments.eduLevel")}
               validateStatus={touched.edu_levels && errors.edu_levels ? "error" : ""}
               help={touched.edu_levels && errors.edu_levels ? translator(errors.edu_levels) : ""}
@@ -226,6 +236,8 @@ const EditAcademicDeptModal: React.FC<IEditAcademicModal> = ({
             </AntdFlex>
 
             <AntdForm.Item
+              wrapperCol={{ span: 10 }}
+              className="wp100"
               label={translator("settings.departments.closureYear")}
               validateStatus={touched.closureYear && errors.closureYear ? "error" : ""}
               help={touched.closureYear && errors.closureYear ? translator(errors.closureYear) : ""}

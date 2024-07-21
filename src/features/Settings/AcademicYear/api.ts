@@ -10,6 +10,7 @@ import {
   ACADEMICYEARPOSTURL,
   ACADEMICYEARPUTURL,
   ACADEMICYEARURL,
+  SYSTEM_CONSTANTS,
 } from "@/utils/constants/urlConstant";
 
 import {
@@ -22,6 +23,8 @@ import {
   IputApiResponse,
   IAutoFetchDatesResponse,
   IUpdateAcademicYearRequest,
+  ISubFacultyListResponse,
+  ISubFacultyListRequest,
 } from "@/features/Settings/AcademicYear/academicYear";
 
 const academicYearApi = createApi({
@@ -73,6 +76,13 @@ const academicYearApi = createApi({
       }),
       providesTags: ["academicList", "academicDates"],
     }),
+    fetchSubFacultyList: builder.query<ISubFacultyListResponse, ISubFacultyListRequest>({
+      query: (data) => ({
+        url: SYSTEM_CONSTANTS,
+        method: GET,
+        data,
+      }),
+    }),
   }),
 });
 
@@ -82,6 +92,7 @@ export const {
   usePutAcademicYearMutation,
   useGetAcademicYearQuery,
   useAutoFillAcademicYearQuery,
+  useFetchSubFacultyListQuery,
 } = academicYearApi;
 
 export default academicYearApi;

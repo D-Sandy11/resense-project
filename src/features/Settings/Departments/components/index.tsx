@@ -39,7 +39,7 @@ const DepartmentsComponent: React.FC<IDepartmentComponent> = ({
   handleOnCancel,
   organisationType,
   onEduUnitChanged,
-  deptCodePreFix,
+  selectedClubbedVal,
 }) => {
   const ActiveDepartments = () => {
     return (
@@ -164,7 +164,7 @@ const DepartmentsComponent: React.FC<IDepartmentComponent> = ({
             activeView={activeView}
             organisationType={organisationType}
             onEduUnitChanged={onEduUnitChanged}
-            deptCodePreFix={deptCodePreFix}
+            selectedClubbedVal={selectedClubbedVal}
           />
         </CustomModal>
       )}

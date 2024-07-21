@@ -81,6 +81,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
       setSelectedAction={setSelectedAction}
       width={700}
       isPrimaryButtonDisabled={!(editFormik.isValid && editFormik.dirty)}
+      className="rs-org-modal rs-org-modal-md"
     >
       <AcademicYearEditForm
         values={editFormik.values}

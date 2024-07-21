@@ -128,7 +128,7 @@
       "endDate": "End date is required",
       "endDateMessage": "End date must be after start date",
       "selectAcademicYear": "Select Academic Year",
-      "selectStartDateRequired": "Select start date is required",
+      "selectStartDateRequired": "Academic year is required",
       "diplomaStartDateRequired": "Diploma start date is required",
       "diplomaEndDateRequired": "Diploma end date is required",
       "diplomaEndDateValidation": "Diploma end date must be after start date",
@@ -145,7 +145,11 @@
       "searchPlaceholder": "search",
       "editAcademicYear": "Edit Academic Year",
       "startDateCol": "Start Date",
-      "endDateCol": "End Date"
+      "endDateCol": "End Date",
+      "a_diploma": "Diploma",
+      "b_ug": "UG",
+      "c_pg": "PG",
+      "d_phd": "PHD"
     },
     "academicMasters": {
       "title": "Academic Masters",
@@ -333,7 +337,8 @@
       "action": "Action",
       "activeDepartments": "Active Departments",
       "closedDepartments": "Closed Departments",
-      "create": "Create"
+      "create": "Create",
+      "departmentUniversityCodeCharacter": "Department Code must be Two alphanumeric characters"
     },
     "educationalUnit": {
       "title": "Educational Units",

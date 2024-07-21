@@ -69,7 +69,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
   const toggleModal = () => setIsModalOpen(!isModalOpen);
 
   //Query to fetch selected admin data
-  const { data: departmentData } = useFetchDepartmentDetailsQuery(
+  const { data: departmentData, refetch } = useFetchDepartmentDetailsQuery(
     isModalOpen
       ? {
           uid: item.attributes.uid,
@@ -101,8 +101,11 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
     if (isDropdownDataSucess) {
       seteduLevelData(mapEduLevels(dropdownData));
       setFacultyData(mapFaculty(dropdownData));
-
-      setEducationalUnitData(dropdownData?.data?.educational_unit_list);
+      // setEducationalUnitData(dropdownData?.data?.educational_unit_list);
+      setEducationalUnitData([
+        { value: attributes.org_uid, label: attributes.organisation_name },
+        ...(dropdownData?.data?.educational_unit_list ?? []),
+      ]);
     }
   }, [dropdownData]);
 
@@ -129,8 +132,8 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
     const payload = {
       department: {
         name: values.name,
-        code: values.code,
-        edu_unit_uid: values.eduUnit,
+        code: values.deptCodePreFix + values.code,
+        edu_unit_uid: values.eduUnit == attributes.org_uid ? "" : values.eduUnit,
         faculty_of_study_uid: values.faculty_of_study,
         subfaculty_of_study: values.subfaculty_of_study,
         edu_levels: values.edu_levels,
@@ -146,6 +149,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
 
     data?.success && toggleModal();
     data?.success && formik.resetForm();
+    refetch();
   };
 
   const handleOnDelete = async () => {
@@ -187,14 +191,24 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
   };
 
   const editModalInitialValues = {
-    eduUnit: departmentData?.data?.attributes?.edu_unit_uid,
+    eduUnit:
+      departmentData?.data?.attributes?.edu_unit_uid != null
+        ? departmentData?.data?.attributes?.edu_unit_uid
+        : attributes.org_uid,
     name: departmentData?.data?.attributes?.name,
-    code: departmentData?.data?.attributes?.code,
+    code:
+      departmentData?.data?.attributes?.edu_unit_uid != null
+        ? departmentData?.data?.attributes?.code.substring(2, 4)
+        : departmentData?.data?.attributes?.code.substring(0, 2),
     edu_levels: departmentData?.data?.attributes?.edu_levels,
     faculty_of_study: departmentData?.data?.attributes?.faculty_of_study_uid,
     subfaculty_of_study: departmentData?.data?.attributes?.subfaculty_of_study,
     commencement_year: departmentData?.data?.attributes?.commencement_year,
     closureYear: "2012-13",
+    deptCodePreFix:
+      departmentData?.data?.attributes?.edu_unit_uid != null
+        ? departmentData?.data?.attributes?.code.substring(0, 2)
+        : "",
   };
 
   const formik = useFormik({
@@ -208,6 +222,16 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
     ),
     onSubmit: (values) => handleOnSubmit(values),
   });
+
+  // This is for changing preFix and  Clearing it.I
+  const onEduUnitChanged = (value: string, option: React.ReactNode) => {
+    if (value !== attributes.org_uid) {
+      const deptCodePreFix = option?.toString().substring(0, 2) || "";
+      formik.setFieldValue("deptCodePreFix", deptCodePreFix);
+    } else {
+      formik.setFieldValue("deptCodePreFix", "");
+    }
+  };
 
   return (
     <CustomActionPopoverComponent
@@ -236,6 +260,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
         handleFacultyChange={handleFacultyChange}
         handleEduLevelChange={handleEduLevelChange}
         organisationType={attributes.organisation_type}
+        onEduUnitChanged={onEduUnitChanged}
       />
     </CustomActionPopoverComponent>
   );

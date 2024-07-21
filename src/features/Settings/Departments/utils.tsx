@@ -83,12 +83,16 @@ export const createAcademicInitialValues = {
   subFacultyOfStudy: [],
   commencementYear: "",
   eduUnit: "",
+  deptCodePreFix: "",
+  selectedClubbedVal: "",
 };
 
 export const createNonAcademicInitialValues = {
   departmentName: "",
   departmentCode: "",
   eduUnit: "",
+  deptCodePreFix: "",
+  selectedClubbedVal: "",
 };
 
 export const createAcademicValidationSchema = (organisationType: string, is_seeded: boolean | undefined = false) =>
@@ -104,7 +108,7 @@ export const createAcademicValidationSchema = (organisationType: string, is_seed
         departmentName: Yup.string().required("settings.departments.departmentRequired"),
         departmentCode: Yup.string()
           .required("settings.departments.departmentCodeRequired")
-          .matches(departmentCodeRegex, "settings.departments.departmentCodeCharacter"),
+          .matches(departmentCodeRegex, "settings.departments.departmentUniversityCodeCharacter"),
         eduLevel: Yup.string().required("settings.departments.eduLevelRequired"),
         facultyOfStudy: Yup.string().required("settings.departments.facultyRequired"),
         subFacultyOfStudy: Yup.array().test(
@@ -133,7 +137,7 @@ export const createNonAcademicValidationSchema = (organisationType: string, is_s
         departmentName: Yup.string().required("settings.departments.departmentRequired"),
         departmentCode: Yup.string()
           .required("settings.departments.departmentCodeRequired")
-          .matches(departmentCodeRegex, "settings.departments.departmentCodeCharacter"),
+          .matches(departmentCodeRegex, "settings.departments.departmentUniversityCodeCharacter"),
       });
 
 export const editValidationSchema = (

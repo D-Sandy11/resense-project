@@ -29,7 +29,7 @@ const CreateAcademicDeptModal: React.FC<ICreateAcademicModal> = ({
   activeView,
   organisationType,
   onEduUnitChanged,
-  deptCodePreFix,
+  selectedClubbedVal,
 }) => {
   return (
     <>
@@ -53,7 +53,7 @@ const CreateAcademicDeptModal: React.FC<ICreateAcademicModal> = ({
                       setFieldValue("eduUnit", value);
                       onEduUnitChanged(value, (option as DefaultOptionType).label);
                     }}
-                    value={values.eduUnit}
+                    value={values.eduUnit || undefined}
                     options={educationalUnitData}
                   />
                 </AntdForm.Item>
@@ -86,8 +86,8 @@ const CreateAcademicDeptModal: React.FC<ICreateAcademicModal> = ({
                   help={touched.departmentCode && errors.departmentCode ? translator(errors.departmentCode) : ""}
                 >
                   <AntdFlex>
-                    {deptCodePreFix !== "" && (
-                      <AntdInput value={deptCodePreFix} disabled style={{ width: "50px", marginRight: "8px" }} />
+                    {values.deptCodePreFix !== "" && (
+                      <AntdInput value={values.deptCodePreFix} disabled style={{ width: "50px", marginRight: "8px" }} />
                     )}
                     <AntdInput
                       name="departmentCode"
@@ -113,15 +113,21 @@ const CreateAcademicDeptModal: React.FC<ICreateAcademicModal> = ({
                 validateStatus={touched.eduLevel && errors.eduLevel ? "error" : ""}
                 help={touched.eduLevel && errors.eduLevel ? translator(errors.eduLevel) : ""}
               >
-                <Select
-                  placeholder={translator("settings.selectHere")}
-                  onChange={(value) => {
-                    setFieldValue("eduLevel", value);
-                    handleEduLevelChange(value);
-                  }}
-                  value={values.eduLevel}
-                  options={eduLevelData}
-                />
+                <AntdFlex>
+                  <Select
+                    placeholder={translator("settings.selectHere")}
+                    onChange={(value) => {
+                      setFieldValue("eduLevel", value);
+                      handleEduLevelChange(value);
+                    }}
+                    value={values.eduLevel || undefined}
+                    options={eduLevelData}
+                  />
+                  {/* As per requirement I am adding this condition to show "UG/PG/PHD" selected in disabled input */}
+                  {selectedClubbedVal !== "" && (
+                    <AntdInput value={selectedClubbedVal} disabled style={{ width: "150px", marginLeft: "8px" }} />
+                  )}
+                </AntdFlex>
               </AntdForm.Item>
             </AntdFlex>
           </AntdFlex>
@@ -144,7 +150,7 @@ const CreateAcademicDeptModal: React.FC<ICreateAcademicModal> = ({
                       setFieldValue("facultyOfStudy", value);
                       handleFacultyChange(value);
                     }}
-                    value={values.facultyOfStudy}
+                    value={values.facultyOfStudy || undefined}
                     options={facultyData}
                   />
                 </AntdForm.Item>
@@ -160,7 +166,7 @@ const CreateAcademicDeptModal: React.FC<ICreateAcademicModal> = ({
                   <Select
                     mode="multiple"
                     placeholder={translator("settings.selectHere")}
-                    value={values.subFacultyOfStudy}
+                    value={values.subFacultyOfStudy || undefined}
                     onChange={(value) => setFieldValue("subFacultyOfStudy", value)}
                     options={subFacultyData}
                   />
@@ -184,7 +190,7 @@ const CreateAcademicDeptModal: React.FC<ICreateAcademicModal> = ({
                 <Select
                   placeholder={translator("settings.selectHere")}
                   onChange={(value) => setFieldValue("commencementYear", value)}
-                  value={values.commencementYear}
+                  value={values.commencementYear || undefined}
                   options={commencementYearData}
                 />
               </AntdForm.Item>
@@ -194,27 +200,32 @@ const CreateAcademicDeptModal: React.FC<ICreateAcademicModal> = ({
       ) : (
         // This form is for create nonAcademic Departments.
         <AntdForm layout="vertical" className="wp100">
-          <AntdFlex vertical gap="small" align="flex-start">
-            <Text className="fs-5 fw-medium">{translator("settings.departments.eduUnit")}</Text>
+          {organisationType == orgType.UNIVERSITY && (
+            <>
+              <AntdFlex vertical gap="small" align="flex-start">
+                <Text className="fs-5 fw-medium">{translator("settings.departments.eduUnit")}</Text>
 
-            <AntdForm.Item
-              wrapperCol={{ span: 7 }}
-              className="wp100"
-              label={translator("settings.departments.eduUnit")}
-              validateStatus={touched.eduUnit && errors.eduUnit ? "error" : ""}
-              help={touched.eduUnit && errors.eduUnit ? translator(errors.eduUnit) : ""}
-            >
-              <Select
-                placeholder={translator("settings.selectHere")}
-                onChange={(value) => setFieldValue("eduUnit", value)}
-                value={values.eduUnit}
-                style={{ width: "100%" }}
-                options={educationalUnitData}
-              />
-            </AntdForm.Item>
-          </AntdFlex>
-
-          <AntdDivider />
+                <AntdForm.Item
+                  wrapperCol={{ span: 7 }}
+                  className="wp100"
+                  label={translator("settings.departments.eduUnit")}
+                  validateStatus={touched.eduUnit && errors.eduUnit ? "error" : ""}
+                  help={touched.eduUnit && errors.eduUnit ? translator(errors.eduUnit) : ""}
+                >
+                  <Select
+                    placeholder={translator("settings.selectHere")}
+                    onChange={(value, option) => {
+                      setFieldValue("eduUnit", value);
+                      onEduUnitChanged(value, (option as DefaultOptionType).label);
+                    }}
+                    value={values.eduUnit || undefined}
+                    options={educationalUnitData}
+                  />
+                </AntdForm.Item>
+              </AntdFlex>
+              <AntdDivider />
+            </>
+          )}
           <AntdFlex vertical gap="small">
             <Text className="fs-5 fw-medium">{translator("settings.departments.nameAndcode")}</Text>
             <AntdRow className="wp100" gutter={40}>
@@ -238,12 +249,17 @@ const CreateAcademicDeptModal: React.FC<ICreateAcademicModal> = ({
                   validateStatus={touched.departmentCode && errors.departmentCode ? "error" : ""}
                   help={touched.departmentCode && errors.departmentCode ? translator(errors.departmentCode) : ""}
                 >
-                  <AntdInput
-                    name="departmentCode"
-                    placeholder={translator("settings.departments.departmentCode")}
-                    value={values.departmentCode}
-                    onChange={handleChange}
-                  />
+                  <AntdFlex>
+                    {values.deptCodePreFix !== "" && (
+                      <AntdInput value={values.deptCodePreFix} disabled style={{ width: "50px", marginRight: "8px" }} />
+                    )}
+                    <AntdInput
+                      name="departmentCode"
+                      placeholder={translator("settings.departments.departmentCode")}
+                      value={values.departmentCode}
+                      onChange={handleChange}
+                    />
+                  </AntdFlex>
                 </AntdForm.Item>
               </AntdCol>
             </AntdRow>

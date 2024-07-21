@@ -11,12 +11,15 @@ import {
 } from "@/features/Settings/Departments/api";
 
 import {
+  createAcademicInitialValues,
   createAcademicValidationSchema,
+  createNonAcademicInitialValues,
   createNonAcademicValidationSchema,
   mapEduLevels,
   mapFaculty,
 } from "@/features/Settings/Departments/utils";
 import { ACADEMIC, ACTIVE, CLOSED_DEPARMENTS } from "@/features/Settings/constants";
+import { mapValuesWithLabels } from "@/utils/mapKeyWithLabels";
 
 import { ICreateDepartmentValues, IDepartment, IEduLevel, IFaculty } from "@/features/Settings/Departments/department";
 import { useAppSelector } from "@/redux/reduxHooks";
@@ -39,7 +42,7 @@ const Departments: React.FC = () => {
   const [educationalUnitData, setEducationalUnitData] = useState<Array<{ value: string; label: string }>>([]);
   const [facultyData, setFacultyData] = useState<Array<{ value: string; label: string }>>([]);
   const [subFacultyData, setSubFacultyData] = useState<Array<{ value: string; label: string }>>([]);
-  const [deptCodePreFix, setDeptCodePreFix] = useState("");
+  const [selectedClubbedVal, setSelectedClubbedVal] = useState("");
 
   const toggleCreateAcademicModal = () => setIsCreateAcademicModalOpen(!isCreateAcademicModalOpen);
 
@@ -57,20 +60,6 @@ const Departments: React.FC = () => {
   const subFacultyOptions = listData?.data?.sub_faculties;
   const facultyOptions = listData?.data?.edu_levels;
 
-  const mapSubFacultyWithLabels = (subFacultyValues: string[]) => {
-    return subFacultyValues.map((value) => {
-      const matchingOption = subFacultyOptions?.find((option) => option.value === value);
-      return matchingOption ? matchingOption.label : value;
-    });
-  };
-
-  const mapEduLevelWithLabels = (eduLevels: string[]) => {
-    return eduLevels.map((value) => {
-      const matchingOption = facultyOptions?.find((option) => option.value === value);
-      return matchingOption ? matchingOption.label : value;
-    });
-  };
-
   useEffect(() => {
     if (isDepartmentDataSucess) {
       const closedAcademicDepartments: IDepartment[] = [];
@@ -82,8 +71,8 @@ const Departments: React.FC = () => {
             const { subfaculty_of_study, edu_levels } = department.attributes;
             const updatedAttributes = {
               ...department.attributes,
-              subfaculty_of_study: mapSubFacultyWithLabels(subfaculty_of_study),
-              edu_levels: mapEduLevelWithLabels(edu_levels),
+              subfaculty_of_study: mapValuesWithLabels(subfaculty_of_study, subFacultyOptions),
+              edu_levels: mapValuesWithLabels(edu_levels, facultyOptions),
             };
 
             return {
@@ -125,6 +114,10 @@ const Departments: React.FC = () => {
   }, [dropdownData, isDropdownDataSucess, attributes]);
 
   const handleEduLevelChange = (selectedEduLevelValue: string) => {
+    // Checked with conststants
+    selectedEduLevelValue == ("b_ug" || "c_pg" || "d_phd")
+      ? setSelectedClubbedVal("UG/PG/PHD")
+      : setSelectedClubbedVal("");
     const selectedLevel = dropdownData?.data?.edu_level?.find(
       (level: IEduLevel) => level.value === selectedEduLevelValue,
     );
@@ -142,7 +135,7 @@ const Departments: React.FC = () => {
 
   // formik configs
   const formik = useFormik({
-    initialValues: activeView === ACADEMIC ? {} : {},
+    initialValues: activeView === ACADEMIC ? createAcademicInitialValues : createNonAcademicInitialValues,
     validationSchema:
       activeView === ACADEMIC
         ? createAcademicValidationSchema(attributes.organisation_type)
@@ -163,7 +156,8 @@ const Departments: React.FC = () => {
       department: {
         name: values.departmentName,
         // this condition is for if select university is selected for Educational unit
-        code: values.eduUnit == attributes.org_uid ? values.departmentCode : deptCodePreFix + values.departmentCode,
+        code:
+          values.eduUnit == attributes.org_uid ? values.departmentCode : values.deptCodePreFix + values.departmentCode,
         edu_unit_uid: values.eduUnit == attributes.org_uid ? "" : values.eduUnit,
         faculty_of_study_uid: values.facultyOfStudy,
         subfaculty_of_study: values.subFacultyOfStudy,
@@ -183,10 +177,9 @@ const Departments: React.FC = () => {
   // This is for changing preFix and  Clearing it.I
   const onEduUnitChanged = (value: string, option: React.ReactNode) => {
     if (value !== attributes.org_uid) {
-      const deptCodePreFix = option?.toString().substring(0, 2) || "";
-      setDeptCodePreFix(deptCodePreFix);
+      formik.setFieldValue("deptCodePreFix", option?.toString().substring(0, 2));
     } else {
-      setDeptCodePreFix("");
+      formik.setFieldValue("deptCodePreFix", "");
     }
   };
 
@@ -213,7 +206,7 @@ const Departments: React.FC = () => {
           setActiveView={setActiveView}
           organisationType={attributes.organisation_type}
           onEduUnitChanged={onEduUnitChanged}
-          deptCodePreFix={deptCodePreFix}
+          selectedClubbedVal={selectedClubbedVal}
         />
       )}
     </>
