@@ -228,7 +228,17 @@
         "promotionAlgorithmn": "Promotion Algorithmn",
         "termType": "Term Type(s)",
         "termTypeTooltip": "Add only if there are parallel odd batch(es)",
-        "termTypeSingle": "Term Type"
+        "addTermType": "Add Term Type",
+        "programStructureNameRequired": "Please Enter Name",
+        "programDurationRequired": "Please Enter Duration",
+        "noOfClassesRequired": "Please Enter No. Of Classes",
+        "academicPatternRequired": "Please Enter Academic Pattern",
+        "academicAndExamPatternRequired": "Please Enter Academic And Exam Pattern",
+        "additionalMandatoryInternshipRequired": "Please Enter Additional Mandatory Internship",
+        "internshipDurationRequired": "Please Enter Internship Duration",
+        "noOfCreditsReuired": "Please Enter No. Of Credits",
+        "noOfCreditsMinMax": "No. Of Credits(if any) Must Be Between 0-99",
+        "promotionAlgorithmnRequired": "Please Enter Promotion Algorithm"
       }
     },
     "termDuration": {

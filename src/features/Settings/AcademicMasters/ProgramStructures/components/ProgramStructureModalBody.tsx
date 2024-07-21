@@ -9,28 +9,39 @@ import {
   AntdInput,
   AntdRow,
   AntdSelect,
-  AntdTooltip,
   AntdTypography,
   AntdInputNumber,
+  AntdButton,
 } from "@/core/AntdWrappers";
-import { InfoCircleOutlined, MinusCircleOutlined, PlusCircleOutlined } from "@/core/AntdIconsWrappers";
 
 import { CustomTable } from "@/shared/CustomTable";
 import CustomConfirmDeleteModal from "@/shared/CustomConfirmDeleteModal";
+import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 
 import {
   IClassDetailData,
   IComponents,
   IProgramColumns,
   IProgramStructure,
+  ITermTypeData,
 } from "@/features/Settings/AcademicMasters/ProgramStructures/programStructure";
 import translator from "@/i18n/translator";
-import { yesOrNoSelectOptions } from "@/features/Settings/AcademicMasters/ProgramStructures/utils";
-import { DIFFERENT, YES } from "@/features/Settings/AcademicMasters/ProgramStructures/constants";
-
-import { themeConfig } from "@/ThemeConfig";
+import { termTypesColumns, yesOrNoSelectOptions } from "@/features/Settings/AcademicMasters/ProgramStructures/utils";
+import { DIFFERENT, FORM_KEYS, NO, YES } from "@/features/Settings/AcademicMasters/ProgramStructures/constants";
 
 import "./style.scss";
+
+const {
+  NAME,
+  DURATION,
+  NO_OF_CLASSES,
+  ACADEMIC_PATTERN,
+  ACADEMIC_EXAM_PATTERN,
+  ADDITIONAL_INTERNSHIP_REQUIRED,
+  ADDITIONAL_INTERNSHIP_DURATION,
+  APPLY_PROMOTION_ALGO,
+  INTERNSHIP_NO_OF_CREDITS,
+} = FORM_KEYS;
 
 interface IProgramStructureModalBody {
   item?: IProgramStructure;
@@ -46,6 +57,10 @@ interface IProgramStructureModalBody {
   dataSource: IClassDetailData[];
   columns: IProgramColumns[];
   initialValues: IProgramStructure | undefined | any;
+  handleOnAddTermType: () => void;
+  handleOnDeleteTermType: () => void;
+  termTypeDataSource: ITermTypeData[];
+  isPromotionAlgoNo: boolean;
 }
 
 const ProgramStructureModalBody: React.FC<IProgramStructureModalBody> = ({
@@ -61,31 +76,30 @@ const ProgramStructureModalBody: React.FC<IProgramStructureModalBody> = ({
   dataSource,
   columns,
   initialValues,
+  handleOnAddTermType,
+  handleOnDeleteTermType,
+  termTypeDataSource,
+  isPromotionAlgoNo,
 }) => {
-  const promotionAlgo = AntdForm.useWatch("apply_promotion_algo", form);
-  const academicAndExamPattern = AntdForm.useWatch("academic_exam_pattern", form);
-  const additionalMandatoryInternshipRequired = AntdForm.useWatch("additional_internship_required", form);
+  const academicAndExamPattern = AntdForm.useWatch(ACADEMIC_EXAM_PATTERN, form);
+  const additionalMandatoryInternshipRequired = AntdForm.useWatch(ADDITIONAL_INTERNSHIP_REQUIRED, form);
 
-  const isPromotionAlgoYes = promotionAlgo === YES;
   const isAdditionalMandatoryInternshipRequired = additionalMandatoryInternshipRequired === YES;
   const isAcademicAndExamPatternDifferent = academicAndExamPattern === DIFFERENT;
-
-  //To handle label of Term Type
-  const termTypeLable = () => (
-    <AntdTooltip placement="right" title={translator("settings.academicMasters.programStructure.termTypeTooltip")}>
-      <AntdFlex gap={5}>
-        {translator("settings.academicMasters.programStructure.termType")}
-        <InfoCircleOutlined style={{ color: themeConfig.token.secondaryGrey }} />
-      </AntdFlex>
-    </AntdTooltip>
-  );
 
   //To set values for promotion algorithm based on academicAndExamPattern
   useEffect(() => {
     if (isAcademicAndExamPatternDifferent) {
-      form.setFieldValue("apply_promotion_algo", "no");
+      form.setFieldValue(APPLY_PROMOTION_ALGO, NO);
     }
   }, [academicAndExamPattern]);
+
+  //To clear data selected in following fields when additionalMandatoryInternshipRequired is NO
+  useEffect(() => {
+    if (additionalMandatoryInternshipRequired === NO) {
+      form.resetFields([INTERNSHIP_NO_OF_CREDITS, ADDITIONAL_INTERNSHIP_DURATION]);
+    }
+  }, [additionalMandatoryInternshipRequired]);
 
   return (
     <AntdForm layout="vertical" initialValues={initialValues} form={form} name={formName} onFinish={handleOnSubmit}>
@@ -100,11 +114,18 @@ const ProgramStructureModalBody: React.FC<IProgramStructureModalBody> = ({
             </AntdTypography.Text>
             <AntdRow gutter={152}>
               <AntdCol span={8}>
+                <CustomAsteriskMark
+                  value={translator("settings.academicMasters.programStructure.programStructureName")}
+                />
                 <AntdForm.Item
                   required
-                  name="name"
-                  label={translator("settings.academicMasters.programStructure.programStructureName")}
-                  rules={[{ required: true }]}
+                  name={NAME}
+                  rules={[
+                    {
+                      required: true,
+                      message: translator("settings.academicMasters.programStructure.programStructureNameRequired"),
+                    },
+                  ]}
                   validateTrigger={["onBlur", "onChange"]}
                 >
                   <AntdInput
@@ -114,44 +135,66 @@ const ProgramStructureModalBody: React.FC<IProgramStructureModalBody> = ({
                 </AntdForm.Item>
               </AntdCol>
               <AntdCol span={8}>
+                <CustomAsteriskMark value={translator("settings.academicMasters.programStructure.programDuration")} />
                 <AntdForm.Item
                   required
-                  label={translator("settings.academicMasters.programStructure.programDuration")}
-                  name="duration"
-                  rules={[{ required: true }]}
+                  name={DURATION}
+                  rules={[
+                    {
+                      required: true,
+                      message: translator("settings.academicMasters.programStructure.programDurationRequired"),
+                    },
+                  ]}
                   validateTrigger={["onBlur", "onChange"]}
                 >
                   <AntdSelect options={selectOptions?.program_durations} />
                 </AntdForm.Item>
               </AntdCol>
               <AntdCol span={8}>
+                <CustomAsteriskMark value={translator("settings.academicMasters.programStructure.noOfClasses")} />
                 <AntdForm.Item
                   required
-                  label={translator("settings.academicMasters.programStructure.noOfClasses")}
-                  name="no_of_classes"
-                  rules={[{ required: true }]}
+                  name={NO_OF_CLASSES}
+                  rules={[
+                    {
+                      required: true,
+                      message: translator("settings.academicMasters.programStructure.noOfClassesRequired"),
+                    },
+                  ]}
                   validateTrigger={["onBlur", "onChange"]}
                 >
                   <AntdSelect options={selectOptions?.no_of_classes} />
                 </AntdForm.Item>
               </AntdCol>
               <AntdCol span={8}>
+                <CustomAsteriskMark value={translator("settings.academicMasters.programStructure.academicPattern")} />
                 <AntdForm.Item
                   required
-                  label={translator("settings.academicMasters.programStructure.academicPattern")}
-                  name="academic_pattern"
-                  rules={[{ required: true }]}
+                  name={ACADEMIC_PATTERN}
+                  rules={[
+                    {
+                      required: true,
+                      message: translator("settings.academicMasters.programStructure.academicPatternRequired"),
+                    },
+                  ]}
                   validateTrigger={["onBlur", "onChange"]}
                 >
                   <AntdSelect options={selectOptions?.academic_patterns} />
                 </AntdForm.Item>
               </AntdCol>
               <AntdCol span={8}>
+                <CustomAsteriskMark
+                  value={translator("settings.academicMasters.programStructure.academicAndExamPattern")}
+                />
                 <AntdForm.Item
                   required
-                  label={translator("settings.academicMasters.programStructure.academicAndExamPattern")}
-                  name="academic_exam_pattern"
-                  rules={[{ required: true }]}
+                  name={ACADEMIC_EXAM_PATTERN}
+                  rules={[
+                    {
+                      required: true,
+                      message: translator("settings.academicMasters.programStructure.academicAndExamPatternRequired"),
+                    },
+                  ]}
                   validateTrigger={["onBlur", "onChange"]}
                 >
                   <AntdSelect options={selectOptions?.academic_exam_patterns} />
@@ -190,11 +233,20 @@ const ProgramStructureModalBody: React.FC<IProgramStructureModalBody> = ({
             </AntdTypography.Text>
             <AntdRow gutter={152}>
               <AntdCol span={8}>
+                <CustomAsteriskMark
+                  value={translator("settings.academicMasters.programStructure.additionalMandatoryInternship")}
+                />
                 <AntdForm.Item
                   required
-                  label={translator("settings.academicMasters.programStructure.additionalMandatoryInternship")}
-                  name="additional_internship_required"
-                  rules={[{ required: true }]}
+                  name={ADDITIONAL_INTERNSHIP_REQUIRED}
+                  rules={[
+                    {
+                      required: true,
+                      message: translator(
+                        "settings.academicMasters.programStructure.additionalMandatoryInternshipRequired",
+                      ),
+                    },
+                  ]}
                   validateTrigger={["onBlur", "onChange"]}
                 >
                   <AntdSelect options={yesOrNoSelectOptions} />
@@ -203,11 +255,18 @@ const ProgramStructureModalBody: React.FC<IProgramStructureModalBody> = ({
               {isAdditionalMandatoryInternshipRequired && (
                 <>
                   <AntdCol span={8}>
+                    <CustomAsteriskMark
+                      value={translator("settings.academicMasters.programStructure.internshipDuration")}
+                    />
                     <AntdForm.Item
                       required
-                      label={translator("settings.academicMasters.programStructure.internshipDuration")}
-                      name="additional_internship_duration"
-                      rules={[{ required: true }]}
+                      name={ADDITIONAL_INTERNSHIP_DURATION}
+                      rules={[
+                        {
+                          required: true,
+                          message: translator("settings.academicMasters.programStructure.internshipDurationRequired"),
+                        },
+                      ]}
                       validateTrigger={["onBlur", "onChange"]}
                     >
                       <AntdSelect options={selectOptions?.additional_mandatory_internship_durations} />
@@ -216,15 +275,20 @@ const ProgramStructureModalBody: React.FC<IProgramStructureModalBody> = ({
                   <AntdCol span={8}>
                     <AntdForm.Item
                       label={translator("settings.academicMasters.programStructure.noOfCredits")}
-                      name="internship_no_of_credits"
+                      name={INTERNSHIP_NO_OF_CREDITS}
                       rules={[
-                        { type: "number", min: 0, max: 99, message: "No. of Credits(if any) must be between 0-99" },
+                        {
+                          min: 0,
+                          max: 99,
+                          message: translator("settings.academicMasters.programStructure.noOfCreditsMinMax"),
+                        },
                       ]}
                       validateTrigger={["onBlur", "onChange"]}
                     >
                       <AntdInputNumber
+                        type="number"
                         controls={false}
-                        className="wp100"
+                        style={{ width: 300 }}
                         placeholder={translator("settings.academicMasters.programStructure.noOfCreditsPlaceholder")}
                       />
                     </AntdForm.Item>
@@ -239,64 +303,38 @@ const ProgramStructureModalBody: React.FC<IProgramStructureModalBody> = ({
           <AntdFlex vertical={true} gap={12}>
             <AntdTypography.Text className="fs-5 fw-medium">
               {translator("settings.academicMasters.programStructure.promotionAlgorithmAndTermTypes")}
-              <AntdTypography.Text className="fs-2" style={{ color: themeConfig.token.colorError }}>
-                *
-              </AntdTypography.Text>
             </AntdTypography.Text>
           </AntdFlex>
-          <AntdRow gutter={50}>
+          <AntdRow gutter={152}>
             <AntdCol span={8}>
+              <CustomAsteriskMark value={translator("settings.academicMasters.programStructure.promotionAlgorithmn")} />
               <AntdForm.Item
                 required
-                label={translator("settings.academicMasters.programStructure.promotionAlgorithmn")}
-                name="apply_promotion_algo"
-                rules={[{ required: true }]}
+                name={APPLY_PROMOTION_ALGO}
+                rules={[
+                  {
+                    required: true,
+                    message: translator("settings.academicMasters.programStructure.promotionAlgorithmnRequired"),
+                  },
+                ]}
                 validateTrigger={["onBlur", "onChange"]}
               >
                 <AntdSelect disabled={isAcademicAndExamPatternDifferent} options={yesOrNoSelectOptions} />
               </AntdForm.Item>
             </AntdCol>
+          </AntdRow>
+          <AntdRow gutter={50}>
             <AntdCol span={8}>
-              <AntdForm.Item required label={termTypeLable()}>
-                <AntdForm.List name="term_type">
-                  {(fields, { add, remove }) => (
-                    <>
-                      {fields.map((field: any, index) => (
-                        <AntdFlex key={index} gap={10}>
-                          <AntdForm.Item
-                            {...field}
-                            validateTrigger={["onChange", "onBlur"]}
-                            rules={[{ required: true, message: "Please input term type or delete this field." }]}
-                            noStyle
-                          >
-                            <AntdInput
-                              style={{ width: 200 }}
-                              placeholder={translator("settings.academicMasters.programStructure.termTypeSingle")}
-                              disabled={index < 2 || isPromotionAlgoYes}
-                              value={index === 0 ? "Regular" : index === 1 ? "Odd" : field.value}
-                              readOnly={index < 2}
-                            />
-                          </AntdForm.Item>
-                          {fields.length > 1 && index > 0 && <MinusCircleOutlined onClick={() => remove(field.name)} />}
-                        </AntdFlex>
-                      ))}
-                      {!isPromotionAlgoYes && (
-                        <AntdForm.Item>
-                          <PlusCircleOutlined
-                            onClick={() => {
-                              if (fields.length === 1) {
-                                add("Odd");
-                              } else {
-                                add();
-                              }
-                            }}
-                          />
-                        </AntdForm.Item>
-                      )}
-                    </>
-                  )}
-                </AntdForm.List>
-              </AntdForm.Item>
+              <CustomTable
+                dataSource={termTypeDataSource}
+                columns={termTypesColumns(handleOnDeleteTermType)}
+                isPagination={false}
+                footer={() => (
+                  <AntdButton disabled={!isPromotionAlgoNo} onClick={handleOnAddTermType}>
+                    {translator("settings.academicMasters.programStructure.addTermType")}
+                  </AntdButton>
+                )}
+              />
             </AntdCol>
           </AntdRow>
         </AntdFlex>

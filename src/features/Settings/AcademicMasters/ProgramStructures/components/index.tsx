@@ -12,6 +12,7 @@ import {
   IProgramColumns,
   IProgramStructure,
   IProgramStructureItem,
+  ITermTypeData,
 } from "@/features/Settings/AcademicMasters/ProgramStructures/programStructure";
 import programColumns, { initialValues } from "@/features/Settings/AcademicMasters/ProgramStructures/utils";
 import translator from "@/i18n/translator";
@@ -33,6 +34,10 @@ export interface IProgramStructuresComponent {
   components: IComponents;
   dataSource: IClassDetailData[];
   columns: IProgramColumns[];
+  handleOnAddTermType: () => void;
+  handleOnDeleteTermType: () => void;
+  termTypeDataSource: ITermTypeData[];
+  isPromotionAlgoNo: boolean;
 }
 
 const ProgramStructuresComponent: React.FC<IProgramStructuresComponent> = ({
@@ -49,6 +54,10 @@ const ProgramStructuresComponent: React.FC<IProgramStructuresComponent> = ({
   components,
   dataSource,
   columns,
+  handleOnAddTermType,
+  handleOnDeleteTermType,
+  termTypeDataSource,
+  isPromotionAlgoNo,
 }) => {
   const formName = "programStructures";
 
@@ -94,6 +103,10 @@ const ProgramStructuresComponent: React.FC<IProgramStructuresComponent> = ({
           dataSource={dataSource}
           columns={columns}
           initialValues={initialValues}
+          handleOnAddTermType={handleOnAddTermType}
+          handleOnDeleteTermType={handleOnDeleteTermType}
+          termTypeDataSource={termTypeDataSource}
+          isPromotionAlgoNo={isPromotionAlgoNo}
         />
       </NewCustomModal>
     </AntdFlex>

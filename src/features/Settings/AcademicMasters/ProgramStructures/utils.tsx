@@ -7,11 +7,17 @@ import {
   IClassDetailData,
   IProgramColumns,
   IProgramStructure,
+  ITermTypeData,
 } from "@/features/Settings/AcademicMasters/ProgramStructures/programStructure";
 import translator from "@/i18n/translator";
 
 import { DELETE, EDIT } from "@/features/Settings/constants";
-import { NO, YES } from "@/features/Settings/AcademicMasters/ProgramStructures/constants";
+import { NO, ODD, YES } from "@/features/Settings/AcademicMasters/ProgramStructures/constants";
+import { DeleteOutlined, InfoCircleOutlined } from "@/core/AntdIconsWrappers";
+import { MouseEventHandler } from "react";
+import { AntdFlex, AntdTag, AntdTooltip } from "@/core/AntdWrappers";
+
+import { themeConfig } from "@/ThemeConfig";
 
 //Initial values of update Form
 export const updatedInitialValues = (programStructureData: IProgramStructure | undefined) => ({
@@ -24,7 +30,6 @@ export const updatedInitialValues = (programStructureData: IProgramStructure | u
   additional_internship_duration: programStructureData?.additional_internship_duration,
   apply_promotion_algo: programStructureData?.apply_promotion_algo,
   internship_no_of_credits: programStructureData?.internship_no_of_credits,
-  term_type: programStructureData?.term_type,
 });
 
 //Initial values of create Form
@@ -38,7 +43,6 @@ export const initialValues: IProgramStructure = {
   additional_internship_duration: "",
   apply_promotion_algo: "",
   internship_no_of_credits: "",
-  term_type: ["Regular"],
 };
 
 //Action list configuration
@@ -133,6 +137,37 @@ export const classColumns = (): IClassColumns[] => [
   },
 ];
 
+//Term Types table
+export const termTypesData = [
+  {
+    term_item: "Regular",
+  },
+  {
+    term_item: "Odd",
+  },
+];
+
+//Term Types table
+export const termTypesColumns = (handleOnDeleteTermType: MouseEventHandler<HTMLSpanElement> | undefined) => [
+  {
+    title: (
+      <AntdFlex gap={10}>
+        <CustomAsteriskMark value={"settings.academicMasters.programStructure.termType"} />
+        <AntdTooltip placement="right" title={translator("settings.academicMasters.programStructure.termTypeTooltip")}>
+          <InfoCircleOutlined style={{ color: themeConfig.token.secondaryGrey }} />
+        </AntdTooltip>
+      </AntdFlex>
+    ),
+    dataIndex: "term_item",
+    key: "term_item",
+  },
+  {
+    render: (value: { term_item: string }) => {
+      return value.term_item === ODD && <DeleteOutlined onClick={handleOnDeleteTermType} />;
+    },
+  },
+];
+
 //Program structure list columns array
 const programColumns = (): IProgramColumns[] => [
   {
@@ -176,6 +211,15 @@ const programColumns = (): IProgramColumns[] => [
     title: translator("settings.academicMasters.programStructure.columns.termTypes"),
     dataIndex: ["attributes", "term_type"],
     key: "termTypes",
+    render: (value: ITermTypeData[]) => (
+      <AntdFlex wrap gap="small">
+        {value?.map((termItem, index) => (
+          <AntdTag key={index} className="m-0">
+            {termItem.term_item}
+          </AntdTag>
+        ))}
+      </AntdFlex>
+    ),
   },
   {
     title: translator("settings.academicMasters.programStructure.columns.action"),

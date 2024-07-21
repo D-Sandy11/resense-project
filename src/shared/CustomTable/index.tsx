@@ -22,6 +22,7 @@ import {
   IClassDetailData,
   IComponents,
   IProgramStructureItem,
+  ITermTypeData,
 } from "@/features/Settings/AcademicMasters/ProgramStructures/programStructure";
 import {
   IAppointmentData,
@@ -34,6 +35,7 @@ import { IAcademicDetails } from "@/features/Settings/AcademicYear/academicYear"
 import { IEmployeeColumns } from "@/features/Employees/EmployeesRecords/employeeRecord";
 
 import "./style.scss";
+import { ReactNode } from "react";
 
 type ICommonType =
   | IsubFacultyData
@@ -65,7 +67,8 @@ type ICommonType =
   | IAppointmentData
   | ITableData
   | IClassDetailData
-  | IEmployeeColumns;
+  | IEmployeeColumns
+  | ITermTypeData;
 
 interface ISortTableProps<T extends ICommonType> {
   isLoading?: boolean;
@@ -75,6 +78,7 @@ interface ISortTableProps<T extends ICommonType> {
   columns: ColumnsType<T>;
   scroll?: { y?: number | string; x?: number | true | string };
   onRow?: () => { onClick: () => void };
+  footer?: () => ReactNode;
   className?: string;
   isPagination?: false | TablePaginationConfig | undefined;
   tableTitle?: string;
@@ -87,6 +91,7 @@ export const CustomTable = <T extends ICommonType>({
   components,
   rowClassName,
   className,
+  footer,
   dataSource,
   columns,
   scroll,
@@ -107,6 +112,7 @@ export const CustomTable = <T extends ICommonType>({
       rowSelection={rowSelection}
       onChange={onChange}
       pagination={isPagination}
+      footer={footer}
       title={tableTitle ? () => <>{tableTitle}</> : undefined}
       dataSource={dataSource}
       columns={columns}

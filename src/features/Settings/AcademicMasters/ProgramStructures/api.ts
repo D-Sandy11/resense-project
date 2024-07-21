@@ -13,6 +13,7 @@ import {
   IFetchProgramStructurConstantRequest,
   IFetchProgramStructurRequest,
   IFetchProgramStructurResponse,
+  IProgramStructureItem,
   IUpdateProgramStructureRequest,
   IUpdatesProgramStructureResponse,
   IValidateProgramNameRequest,
@@ -25,7 +26,7 @@ const programStructureApi = createApi({
   baseQuery: axiosBaseQuery(),
   tagTypes: ["programStructureList"],
   endpoints: (builder) => ({
-    fetchProgramStructureList: builder.query<any, object>({
+    fetchProgramStructureList: builder.query<{ data: IProgramStructureItem[] }, object>({
       query: (data) => ({
         url: PROGRAM_STRUCTURE_URL,
         method: GET,
@@ -39,6 +40,7 @@ const programStructureApi = createApi({
         method: GET,
         data,
       }),
+      providesTags: ["programStructureList"],
     }),
     fetchProgramStructureConstants: builder.query<any, IFetchProgramStructurConstantRequest>({
       query: (data) => ({

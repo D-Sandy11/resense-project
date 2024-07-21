@@ -13,7 +13,7 @@ export interface IProgramStructure {
   additional_internship_duration: string;
   apply_promotion_algo: string | boolean;
   internship_no_of_credits: string;
-  term_type?: Array<string>;
+  term_type?: ITermTypeData[];
   ae_pattern?: IClassDetailData[];
 }
 
@@ -54,6 +54,10 @@ interface IClassDetailData {
   no_of_academic_terms: string;
   final_exam_applicable: string;
   final_exam_conduction: string;
+}
+
+interface ITermTypeData {
+  term_item: string;
 }
 
 interface IClassColumns {
