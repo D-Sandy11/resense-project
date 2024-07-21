@@ -121,4 +121,30 @@
       }
     }
   }
+
+  &.rs-org-table-with-footer {
+    .ant-table {
+      border: 1px solid var(--grey86);
+      border-radius: 0.5rem;
+
+      .table-footer-btn {
+        background-color: var(--gull-gray);
+        border: none;
+        border-radius: 0.25rem;
+      }
+    }
+
+    .ant-table-container {
+      border: none;
+    }
+
+    .ant-table-footer {
+      padding: 0.25rem 1rem;
+      background-color: var(--athens-gray);
+
+      .table-footer-btn-text {
+        color: var(--slate-gray);
+      }
+    }
+  }
 }
