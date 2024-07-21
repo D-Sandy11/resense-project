@@ -38,13 +38,13 @@ const FormFields: React.FC = () => {
 
   const [updateFormField] = useUpdateFormFieldMutation();
 
-  const [filteredData, setFilteredData] = useState(data);
+  const [filteredData, setFilteredData] = useState<IEmployeeFormFieldAttributes[]>([]);
   const [searchText, setSearchText] = useState("");
 
   const [pageSize, setPageSize] = useState<number>(10);
   const [currentPage, setCurrentPage] = useState<number>(1);
 
-  const [filteredDataSource, setFilteredDataSource] = useState<ITableData[]>(data);
+  const [filteredDataSource, setFilteredDataSource] = useState<ITableData[]>([]);
 
   const handleSearchChange = (value: string) => {
     setSearchText(value);
@@ -77,6 +77,8 @@ const FormFields: React.FC = () => {
         included_in_create_emp_form: item.attributes.included_in_create_emp_form ? YES : NO,
       }));
       setData(fetchedData);
+      setFilteredData(fetchedData);
+      setFilteredDataSource(fetchedData);
     }
   }, [apiData, error]);
 
@@ -126,21 +128,25 @@ const FormFields: React.FC = () => {
       });
 
       setData(newData);
+      setFilteredDataSource(newData);
+      setSearchText("");
       setEditingKey("");
 
       await updateFormField({
         uid: item.uid,
         data: {
           label: row.label,
-          is_filterable: row.filterable == YES ? true : false,
-          is_sortable: row.sortable == YES ? true : false,
-          is_required: row.required == YES ? true : false,
-          included_in_create_emp_form: row.included_in_create_emp_form == YES ? true : false,
+          is_filterable: row.filterable === YES,
+          is_sortable: row.sortable === YES,
+          is_required: row.required === YES,
+          included_in_create_emp_form: row.included_in_create_emp_form === YES,
         },
       });
     } else {
       newData.push(row);
       setData(newData);
+      setFilteredDataSource(newData);
+      setSearchText("");
       setEditingKey("");
     }
   };
@@ -227,6 +233,7 @@ const FormFields: React.FC = () => {
       paginatedData={paginatedData}
       filteredDataSource={filteredDataSource}
       handleTableChange={handleTableChange}
+      searchText={searchText}
     />
   );
 };

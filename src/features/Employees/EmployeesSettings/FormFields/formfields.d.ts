@@ -1,5 +1,4 @@
 import { TablePaginationConfig } from "antd";
-
 interface ITableData {
   can_edit_label: boolean;
   can_edit_filterable: boolean;
@@ -40,6 +39,7 @@ interface IFormFieldProps {
     _pagination: TablePaginationConfig | undefined,
     filters: Record<string, FilterValue | null>,
   ) => void;
+  searchText: string;
 }
 
 interface IEditableCellProps extends React.HTMLAttributes<HTMLElement> {
