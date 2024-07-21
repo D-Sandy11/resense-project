@@ -32,19 +32,27 @@ export const validationSchema = Yup.object({
     .required("settings.academicMasters.facultyOfStudy.subFacultyRequired"),
 });
 
-//Faculty actoion list
-export const facultyActionList: Array<IAction> = [
-  {
-    key: EDIT,
-    value: "modal.edit",
-    modalTitle: "settings.academicMasters.facultyOfStudy.editTitle",
-  },
-  {
-    key: DELETE,
-    value: "modal.delete",
-    modalTitle: "settings.academicMasters.facultyOfStudy.deleteTitle",
-  },
-];
+//Faculty action list
+export const facultyActionList = (isDeletable: boolean = false): IAction[] => {
+  const actionList: IAction[] = [
+    {
+      key: EDIT,
+      value: "modal.edit",
+      modalTitle: "settings.academicMasters.facultyOfStudy.editTitle",
+    },
+    {
+      key: DELETE,
+      value: "modal.delete",
+      modalTitle: "settings.academicMasters.facultyOfStudy.deleteTitle",
+    },
+  ];
+
+  if (isDeletable) {
+    return actionList;
+  } else {
+    return actionList.filter((ele) => ele.key !== DELETE);
+  }
+};
 
 //Faculty columns
 const facultyColumns = () => [
