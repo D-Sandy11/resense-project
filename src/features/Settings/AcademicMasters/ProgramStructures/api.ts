@@ -24,7 +24,7 @@ import {
 const programStructureApi = createApi({
   reducerPath: "programStructureApi",
   baseQuery: axiosBaseQuery(),
-  tagTypes: ["programStructureList"],
+  tagTypes: ["programStructureList", "programStructure"],
   endpoints: (builder) => ({
     fetchProgramStructureList: builder.query<{ data: IProgramStructureItem[] }, object>({
       query: (data) => ({
@@ -40,7 +40,7 @@ const programStructureApi = createApi({
         method: GET,
         data,
       }),
-      providesTags: ["programStructureList"],
+      providesTags: ["programStructure"],
     }),
     fetchProgramStructureConstants: builder.query<any, IFetchProgramStructurConstantRequest>({
       query: (data) => ({
@@ -72,7 +72,7 @@ const programStructureApi = createApi({
         data: data?.params,
         showSuccesNotification: true,
       }),
-      invalidatesTags: ["programStructureList"],
+      invalidatesTags: ["programStructureList", "programStructure"],
     }),
     deleteProgramStructure: builder.mutation<IDeleteProgramStructureResponse, string | undefined>({
       query: (uid) => ({

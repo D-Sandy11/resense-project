@@ -279,6 +279,7 @@ const ProgramStructureModalBody: React.FC<IProgramStructureModalBody> = ({
                       name={INTERNSHIP_NO_OF_CREDITS}
                       rules={[
                         {
+                          type: "number",
                           min: 0,
                           max: 99,
                           message: translator("settings.academicMasters.programStructure.noOfCreditsMinMax"),
