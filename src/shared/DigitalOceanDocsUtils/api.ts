@@ -18,6 +18,7 @@ const { UPLOAD_DOCUMENTS, LIST_DOCUMENTS, DELETE_DOCUEMT } = DOCUMENTS_API_ENDPO
 const documentsApi = createApi({
   reducerPath: "documentsApi",
   baseQuery: axiosBaseQuery(),
+  tagTypes: ["documentsList"],
   endpoints: (builder) => ({
     listDocuments: builder.query<IListDocumentsResponse, IListDocumentsRequest>({
       query: (data) => ({
@@ -26,6 +27,7 @@ const documentsApi = createApi({
         showSuccesNotification: true,
         showFailureNotification: true,
       }),
+      providesTags: ["documentsList"],
     }),
     uploadDocument: builder.mutation<IUploadDocumentResponse, IUploadDocumentRequest[]>({
       query: (data) => ({

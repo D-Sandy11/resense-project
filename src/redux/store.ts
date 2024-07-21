@@ -2,6 +2,7 @@ import { configureStore } from "@reduxjs/toolkit";
 import { setupListeners } from "@reduxjs/toolkit/query";
 
 import rootReducer from "@/redux/rootReducer";
+import invalidateCacheMiddleware from "@/redux/invaliadteCacheMiddleware";
 
 import loginApi from "@/features/LandingPage/api";
 import adminApi from "@/features/Settings/Admins/api";
@@ -37,13 +38,13 @@ const store = configureStore({
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware().concat([
       loginApi.middleware,
+      invalidateCacheMiddleware,
       adminApi.middleware,
       documentsApi.middleware,
       bankAccountApi.middleware,
       facultyOfStudyApi.middleware,
       programStructureApi.middleware,
       programAdditionalRequirementApi.middleware,
-      documentsApi.middleware,
       educationalUnitApi.middleware,
       departmentsApi.middleware,
       genderApi.middleware,
