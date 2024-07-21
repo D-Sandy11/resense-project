@@ -13,6 +13,7 @@ import {
   AntdInputNumber,
   AntdButton,
 } from "@/core/AntdWrappers";
+import { PlusOutlined } from "@/core/AntdIconsWrappers";
 
 import { CustomTable } from "@/shared/CustomTable";
 import CustomConfirmDeleteModal from "@/shared/CustomConfirmDeleteModal";
@@ -288,7 +289,7 @@ const ProgramStructureModalBody: React.FC<IProgramStructureModalBody> = ({
                       <AntdInputNumber
                         type="number"
                         controls={false}
-                        style={{ width: 300 }}
+                        className="wp100"
                         placeholder={translator("settings.academicMasters.programStructure.noOfCreditsPlaceholder")}
                       />
                     </AntdForm.Item>
@@ -323,17 +324,27 @@ const ProgramStructureModalBody: React.FC<IProgramStructureModalBody> = ({
               </AntdForm.Item>
             </AntdCol>
           </AntdRow>
-          <AntdRow gutter={50}>
+          <AntdRow gutter={152}>
             <AntdCol span={8}>
               <CustomTable
                 dataSource={termTypeDataSource}
                 columns={termTypesColumns(handleOnDeleteTermType)}
                 isPagination={false}
                 footer={() => (
-                  <AntdButton disabled={!isPromotionAlgoNo} onClick={handleOnAddTermType}>
-                    {translator("settings.academicMasters.programStructure.addTermType")}
-                  </AntdButton>
+                  <>
+                    <AntdButton
+                      disabled={!isPromotionAlgoNo}
+                      onClick={handleOnAddTermType}
+                      className="table-footer-btn px-0.25 py-0 mr-0.5 text-light"
+                    >
+                      <PlusOutlined />
+                    </AntdButton>
+                    <AntdTypography.Text className="fs-3 table-footer-btn-text">
+                      {translator("settings.academicMasters.programStructure.addTermType")}
+                    </AntdTypography.Text>
+                  </>
                 )}
+                className="rs-org-table-with-footer class-details-table"
               />
             </AntdCol>
           </AntdRow>
