@@ -22,6 +22,7 @@ const FormFieldComponent: React.FC<IFormFieldProps> = ({
   paginatedData,
   filteredDataSource,
   handleTableChange,
+  searchText,
 }) => {
   return (
     <AntdFlex vertical gap={20} className="flex-1 ovf-y p-1.5">
@@ -41,6 +42,7 @@ const FormFieldComponent: React.FC<IFormFieldProps> = ({
           <AntdCol span={4}>
             <Search
               className="rs-search-box"
+              value={searchText}
               placeholder={translator("employeeFormFields.searchInput")}
               onChange={(e) => onSearch(e.target.value)}
             />
