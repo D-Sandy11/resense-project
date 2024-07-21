@@ -28,7 +28,7 @@ import {
 } from "@/features/Settings/AcademicMasters/ProgramStructures/programStructure";
 import translator from "@/i18n/translator";
 import { termTypesColumns, yesOrNoSelectOptions } from "@/features/Settings/AcademicMasters/ProgramStructures/utils";
-import { DIFFERENT, FORM_KEYS, NO, YES } from "@/features/Settings/AcademicMasters/ProgramStructures/constants";
+import { DIFFERENT, FORM_KEYS, NO, SAME, YES } from "@/features/Settings/AcademicMasters/ProgramStructures/constants";
 
 import "./style.scss";
 
@@ -82,18 +82,21 @@ const ProgramStructureModalBody: React.FC<IProgramStructureModalBody> = ({
   termTypeDataSource,
   isPromotionAlgoNo,
 }) => {
+  const hasLongDurationClass = dataSource.some((classItem) => Number(classItem.class_duration) > 1);
+
   const academicAndExamPattern = AntdForm.useWatch(ACADEMIC_EXAM_PATTERN, form);
   const additionalMandatoryInternshipRequired = AntdForm.useWatch(ADDITIONAL_INTERNSHIP_REQUIRED, form);
 
   const isAdditionalMandatoryInternshipRequired = additionalMandatoryInternshipRequired === YES;
   const isAcademicAndExamPatternDifferent = academicAndExamPattern === DIFFERENT;
+  const isAcademicExamPatternSameAndClassDurationLong = hasLongDurationClass && academicAndExamPattern === SAME;
 
   //To set values for promotion algorithm based on academicAndExamPattern
   useEffect(() => {
-    if (isAcademicAndExamPatternDifferent) {
+    if (isAcademicAndExamPatternDifferent || isAcademicExamPatternSameAndClassDurationLong) {
       form.setFieldValue(APPLY_PROMOTION_ALGO, NO);
     }
-  }, [academicAndExamPattern]);
+  }, [academicAndExamPattern, hasLongDurationClass]);
 
   //To clear data selected in following fields when additionalMandatoryInternshipRequired is NO
   useEffect(() => {
@@ -321,7 +324,10 @@ const ProgramStructureModalBody: React.FC<IProgramStructureModalBody> = ({
                 ]}
                 validateTrigger={["onBlur", "onChange"]}
               >
-                <AntdSelect disabled={isAcademicAndExamPatternDifferent} options={yesOrNoSelectOptions} />
+                <AntdSelect
+                  disabled={isAcademicAndExamPatternDifferent || isAcademicExamPatternSameAndClassDurationLong}
+                  options={yesOrNoSelectOptions}
+                />
               </AntdForm.Item>
             </AntdCol>
           </AntdRow>
