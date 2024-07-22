@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from "react";
+
 import { useFormik } from "formik";
+import { useAppDispatch } from "@/redux/reduxHooks";
 
 import FacultyOfStudyComponent from "@/features/Settings/AcademicMasters/FacultyOfStudy/components";
 
@@ -8,6 +10,7 @@ import {
   useFetchFacultyOfStudyListQuery,
   useFetchSubFacultyListQuery,
 } from "@/features/Settings/AcademicMasters/FacultyOfStudy/api";
+import departmentsApi from "@/features/Settings/Departments/api";
 
 import { facultyInitialValues, validationSchema } from "@/features/Settings/AcademicMasters/FacultyOfStudy/utils";
 import {
@@ -21,6 +24,7 @@ import {
 
 const FacultyOfStudy: React.FC = () => {
   // Create new faculty of study modal state and toggle function
+  const dispatch = useAppDispatch();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const toggleModal = () => setIsModalOpen(!isModalOpen);
 
@@ -59,6 +63,7 @@ const FacultyOfStudy: React.FC = () => {
     if (data?.success) {
       toggleModal();
       formik.resetForm();
+      dispatch(departmentsApi.util.invalidateTags(["deparmentDropdownList"]));
     }
   };
 

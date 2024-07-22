@@ -52,6 +52,7 @@ const invalidateCacheMiddleware = (storeAPI: any) => (next: any) => (action: any
     storeAPI.dispatch(universitesInstituteApi.util.invalidateTags(["organisationList"]));
     storeAPI.dispatch(visionMissionDepartmentApi.util.invalidateTags(["department"]));
     storeAPI.dispatch(visionMissionuniversityApi.util.invalidateTags(["university"]));
+    storeAPI.dispatch(departmentsApi.util.invalidateTags(["deparmentDropdownList"]));
   }
 
   return result;

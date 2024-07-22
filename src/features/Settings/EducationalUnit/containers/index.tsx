@@ -7,6 +7,7 @@ import { RootState } from "@/redux/store";
 import { useAppDispatch, useAppSelector } from "@/redux/reduxHooks";
 import bankAccountApi from "@/features/Settings/BankAccounts/api";
 import employeeApi from "@/features/Employees/EmployeesRecords/api";
+import departmentsApi from "@/features/Settings/Departments/api";
 import {
   useCreateEducationalUnitMutation,
   useFetchEducationalUnitListQuery,
@@ -60,6 +61,7 @@ const EducationalUnit: React.FC = () => {
       formik.resetForm();
       dispatch(bankAccountApi.util.invalidateTags(["educationalList"]));
       dispatch(employeeApi.util.invalidateTags(["employeeDropdownList"]));
+      dispatch(departmentsApi.util.invalidateTags(["deparmentDropdownList"]));
     }
   };
 
