@@ -21,6 +21,7 @@ export interface ISubFacultyAttributes {
 export interface IFacultyAttributes {
   name: string;
   uid: string;
+  is_removable?: boolean;
   sub_faculties: {
     data: ISubFacultyAttributes[];
   };

@@ -149,7 +149,7 @@ const ActionPopover: React.FC<IActionPopoverContainer> = ({ item }) => {
 
   return (
     <CustomActionPopoverComponent
-      actionListArray={facultyActionList}
+      actionListArray={facultyActionList(item?.is_removable)}
       formik={formik}
       isOpen={isOpen}
       togglePopoverOpen={togglePopoverOpen}
