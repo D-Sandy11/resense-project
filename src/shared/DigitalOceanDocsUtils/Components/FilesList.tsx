@@ -4,6 +4,7 @@ import React, { useContext, useState } from "react";
 
 import {
   AntdButton,
+  AntdDivider,
   AntdFlex,
   AntdList,
   AntdPopver,
@@ -87,6 +88,7 @@ const FilesListComponent: React.FC<IFilesListComponent> = ({ documentsListParent
     console.log(info.fileList);
     setDocList(info.fileList);
     // handleUploadFile(info, documentsListParentUid);
+    handleUploadFileChange(info);
   };
 
   const beforeUpload = (file: any) => {
@@ -106,10 +108,12 @@ const FilesListComponent: React.FC<IFilesListComponent> = ({ documentsListParent
                 <PaperClipOutlined className="fs-6" />
                 {item.attributes.file_name}
               </AntdButton>
-              <DeleteOutlined onClick={() => handleDeleteClick(item)} />
+              <DeleteOutlined onClick={() => handleDeleteClick(item)} className="ml-1" />
             </AntdList.Item>
           )}
         />
+
+        <AntdDivider />
 
         <AntdUpload
           multiple
@@ -127,7 +131,7 @@ const FilesListComponent: React.FC<IFilesListComponent> = ({ documentsListParent
           }
           beforeUpload={beforeUpload}
         >
-          <AntdButton type="link">
+          <AntdButton type="primary" className="wp-100">
             <ArrowUpOutlined />
             {translator("documents.upload")}
           </AntdButton>

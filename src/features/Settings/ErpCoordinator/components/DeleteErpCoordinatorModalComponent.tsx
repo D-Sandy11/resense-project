@@ -1,12 +1,17 @@
 import React, { useContext } from "react";
 
 import { AntdCheckbox, AntdCol, AntdFlex, AntdRow, AntdTypography } from "@/core/AntdWrappers";
-import translator from "@/i18n/translator";
-import { ACADEMIC } from "../constants";
 import { EyeOutlined, PaperClipOutlined } from "@/core/AntdIconsWrappers";
-import { erpCoordinatoActionPopoverContext } from "../containers/ErpCoordinatorActionPopoverContainer";
-import { IFileElement } from "@/shared/DigitalOceanDocsUtils/Components/FilesList";
+
+import { ErpCoordinatoActionPopoverContext } from "../ErpCoordinatoActionPopoverContext";
+
+import translator from "@/i18n/translator";
 import { IEditDeleteErpCoordinatorFormValues } from "../ErpCoordinator";
+
+import { ACADEMIC } from "../constants";
+import { IFileElement } from "@/shared/DigitalOceanDocsUtils/Components/FilesList";
+
+import "./style.scss";
 
 const { Text } = AntdTypography;
 
@@ -21,7 +26,7 @@ const DeleteErpCoordinatorModalComponent: React.FC<IDeleteErpCoordinatorModalCom
   erpCoordinatorType,
   handleViewFileClick,
 }) => {
-  const { confirmDelete, toggleConfirmDelete } = useContext(erpCoordinatoActionPopoverContext);
+  const { confirmDelete, toggleConfirmDelete } = useContext(ErpCoordinatoActionPopoverContext);
 
   return (
     <AntdFlex vertical gap={24}>
@@ -62,8 +67,9 @@ const DeleteErpCoordinatorModalComponent: React.FC<IDeleteErpCoordinatorModalCom
           <Text strong>{translator("erpCoordinator.documents")}</Text>
         </AntdCol>
         <AntdCol span={24}>
-          <AntdRow gutter={[8, 8]}>
+          <AntdFlex vertical>
             {values.documents?.map((doc: IFileElement) => (
+              // TODO: this is for showing documents list in box format
               // <AntdCol key={index} style={{ width: "2cm", height: "2cm" }}>
               //   <AntdFlex
               //     style={{
@@ -93,22 +99,16 @@ const DeleteErpCoordinatorModalComponent: React.FC<IDeleteErpCoordinatorModalCom
               //   </AntdFlex>
               // </AntdCol>
               <>
-                <AntdRow className="ant-upload-list-item ant-upload-list-item-done" align="middle">
-                  <AntdCol flex="auto">
-                    <AntdRow align="middle">
-                      <PaperClipOutlined style={{ marginRight: 8 }} />
-                      <Text>{doc.attributes.file_name}</Text>
-                    </AntdRow>
-                  </AntdCol>
-                  <AntdCol>
-                    <AntdRow align="middle">
-                      <EyeOutlined onClick={() => handleViewFileClick(doc)} />
-                    </AntdRow>
-                  </AntdCol>
-                </AntdRow>
+                <AntdFlex className="ant-upload-list-item ant-upload-list-item-done p-0.25" align="middle" gap="small">
+                  <AntdFlex align="middle">
+                    <PaperClipOutlined className="mr-0.5" />
+                    <Text>{doc.attributes.file_name}</Text>
+                  </AntdFlex>
+                  <EyeOutlined onClick={() => handleViewFileClick(doc)} />
+                </AntdFlex>
               </>
             ))}
-          </AntdRow>
+          </AntdFlex>
         </AntdCol>
       </AntdRow>
 

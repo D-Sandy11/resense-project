@@ -10,6 +10,7 @@ import { DeleteOutlined, EyeOutlined, InboxOutlined, PaperClipOutlined } from "@
 import {
   AntdCol,
   AntdDatePicker,
+  AntdFlex,
   AntdForm,
   AntdRow,
   AntdSelect,
@@ -26,6 +27,8 @@ import { coordinatorTypesList } from "../utils";
 import CustomModal from "@/shared/CustomModal";
 import { UploadedFile } from "../containers/ErpCoordinatorModal";
 import { IErpCoordinatorComponent } from "../ErpCoordinator";
+
+import "./style.scss";
 
 const { Dragger } = AntdUpload;
 const { Text } = AntdTypography;
@@ -85,21 +88,25 @@ const ErpCoordinatorModalComponent: React.FC<IErpCoordinatorComponent> = ({
   const customItemRender = (originNode: any, file: any, fileList: any, actions: any) => {
     console.log(originNode, file, fileList, actions);
     return (
-      <AntdRow className="ant-upload-list-item ant-upload-list-item-done" align="middle">
-        <AntdCol flex="auto">
-          <AntdRow align="middle">
+      <AntdFlex
+        className="rs-upload-list ant-upload-list-item ant-upload-list-item-done p-0.5"
+        align="middle"
+        gap="middle"
+      >
+        <AntdFlex className="flex-1">
+          <AntdFlex align="middle" gap="small">
             <PaperClipOutlined style={{ marginRight: 8 }} />
             <Text>{file.name ? file.name : file.originFileObj.attributes.file_name}</Text>
-          </AntdRow>
-        </AntdCol>
-        <AntdCol>
-          <AntdRow align="middle">
+          </AntdFlex>
+        </AntdFlex>
+        <AntdFlex>
+          <AntdFlex align="middle" gap="small">
             {/* TODO: @sangeeta please add some space inbetween eye and delete icons */}
             {!file.name && <EyeOutlined onClick={() => handleViewFileClick(file)} />}
             <DeleteOutlined onClick={() => handleRemoveFile(file)} />
-          </AntdRow>
-        </AntdCol>
-      </AntdRow>
+          </AntdFlex>
+        </AntdFlex>
+      </AntdFlex>
     );
   };
 
@@ -189,7 +196,7 @@ const ErpCoordinatorModalComponent: React.FC<IErpCoordinatorComponent> = ({
                 </AntdForm.Item>
               </AntdCol>
             </AntdRow>
-            <AntdForm.Item label={translator("erpCoordinator.documents")}>
+            <AntdForm.Item label={translator("erpCoordinator.documents")} className="rs-file-upload-wrapper">
               <Dragger
                 name="documents"
                 multiple
@@ -229,7 +236,7 @@ const ErpCoordinatorModalComponent: React.FC<IErpCoordinatorComponent> = ({
                 <p className="ant-upload-drag-icon">
                   <InboxOutlined />
                 </p>
-                <p className="ant-upload-text">{translator("erpCoordinator.dragDocumentsMessage")}</p>
+                <Text className="ant-upload-text">{translator("erpCoordinator.dragDocumentsMessage")}</Text>
               </Dragger>
             </AntdForm.Item>
           </AntdForm>

@@ -1,0 +1,20 @@
+@import "@/assets/styles/core";
+@import "@/assets/styles/utilities";
+@import "@/assets/styles/custom-ant-theme";
+
+.ant-upload-wrapper {
+  .ant-upload-list {
+    .ant-upload-list-item {
+      &.rs-upload-list {
+        height: unset;
+        margin-top: 0;
+      }
+    }
+  }
+}
+
+.rs-file-upload-wrapper {
+  .ant-upload-list {
+    margin-top: 1rem;
+  }
+}

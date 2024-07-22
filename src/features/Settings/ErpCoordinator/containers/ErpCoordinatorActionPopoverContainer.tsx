@@ -1,14 +1,14 @@
-import React, { createContext, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { useFormik } from "formik";
 
 import CustomActionPopoverComponent from "@/shared/CustomActionPopover";
 
-import { s3ClientSingleton } from "@/shared/DigitalOceanDocsUtils/Containers/S3Client";
 import { useAppSelector } from "@/redux/reduxHooks";
 import { RootState } from "@/redux/store";
 
-import { useDeleteDocumentsMutation, useLazyListDocumentsQuery } from "@/shared/DigitalOceanDocsUtils/api";
+import { ErpCoordinatoActionPopoverContext } from "../ErpCoordinatoActionPopoverContext";
+import { useLazyListDocumentsQuery } from "@/shared/DigitalOceanDocsUtils/api";
 import {
   useDeleteErpCoordinatorMutation,
   useLazyGetErpCoordinatorQuery,
@@ -17,26 +17,10 @@ import {
 
 import { editDeleteErpCoordinatorInitialValues, getActionListArray } from "../utils";
 import { validationSchema } from "../validtions";
-import { SCHEMA_NAMES } from "@/shared/DigitalOceanDocsUtils/constants";
 import { DELETE, EDIT } from "@/features/Settings/constants";
 import { ERP_COORDINATOR_RESOURCEABLE_TYPE } from "../constants";
-import { IFileElement } from "@/shared/DigitalOceanDocsUtils/Components/FilesList";
 import ErpCoordinatorModal from "./ErpCoordinatorModal";
 import { IEditDeleteErpCoordinatorFormValues, IErpCoordinatorData } from "../ErpCoordinator";
-
-// Define the shape of the context state
-interface IErpCoordinatoActionPopoverContext {
-  confirmDelete: boolean;
-  toggleConfirmDelete: () => void;
-}
-
-// Create the context with a default value
-const defaultContextValue: IErpCoordinatoActionPopoverContext = {
-  confirmDelete: false,
-  toggleConfirmDelete: () => {},
-};
-
-export const erpCoordinatoActionPopoverContext = createContext<IErpCoordinatoActionPopoverContext>(defaultContextValue);
 
 interface IErpCoordinatorActionPopoverContainer {
   rowData: IErpCoordinatorData;
@@ -70,34 +54,34 @@ const ErpCoordinatorActionPopoverContainer: React.FC<IErpCoordinatorActionPopove
 
   // Delete all documents for particular Erp Coordinator from backend
 
-  const [deleteDocuments] = useDeleteDocumentsMutation();
+  // const [deleteDocuments] = useDeleteDocumentsMutation();
 
-  const deleteAllDocumentsFromDB = async (documents: IFileElement[]) => {
-    try {
-      const response = documents?.map(async (doc: IFileElement) => {
-        const deleteApiCallResponse = await deleteDocuments(doc?.attributes?.uid);
-        return deleteApiCallResponse;
-      });
+  // const deleteAllDocumentsFromDB = async (documents: IFileElement[]) => {
+  //   try {
+  //     const response = documents?.map(async (doc: IFileElement) => {
+  //       const deleteApiCallResponse = await deleteDocuments(doc?.attributes?.uid);
+  //       return deleteApiCallResponse;
+  //     });
 
-      console.log("All documents deleted successfully", response);
-    } catch (error) {
-      console.log("Error while deleting documents", error);
-    }
-  };
+  //     console.log("All documents deleted successfully", response);
+  //   } catch (error) {
+  //     console.log("Error while deleting documents", error);
+  //   }
+  // };
 
-  const deleteAllDocumentsForErpCoordinatorFromDigitalOcean = async (erpCoordinatorUid: string) => {
-    try {
-      const filePath = `${s3ClientSingleton.bucketName}/${org_uid}/${SCHEMA_NAMES.ERP_COORDINATOR}/${erpCoordinatorUid}`;
+  // const deleteAllDocumentsForErpCoordinatorFromDigitalOcean = async (erpCoordinatorUid: string) => {
+  //   try {
+  //     const filePath = `${s3ClientSingleton.bucketName}/${org_uid}/${SCHEMA_NAMES.ERP_COORDINATOR}/${erpCoordinatorUid}`;
 
-      const deleteFromDigitalOceanResponse = await s3ClientSingleton.deleteFile(filePath);
+  //     const deleteFromDigitalOceanResponse = await s3ClientSingleton.deleteFile(filePath);
 
-      if (deleteFromDigitalOceanResponse && formik?.values?.documents) {
-        deleteAllDocumentsFromDB(formik.values.documents);
-      }
-    } catch (error) {
-      console.log("Documents delete failed", error);
-    }
-  };
+  //     if (deleteFromDigitalOceanResponse && formik?.values?.documents) {
+  //       deleteAllDocumentsFromDB(formik.values.documents);
+  //     }
+  //   } catch (error) {
+  //     console.log("Documents delete failed", error);
+  //   }
+  // };
 
   // -------------------------------------------------------------------------------------------------------------
 
@@ -152,9 +136,6 @@ const ErpCoordinatorActionPopoverContainer: React.FC<IErpCoordinatorActionPopove
       const response = await deleteErpCoordinator(rowData?.attributes?.uid);
 
       if (response?.data?.success) {
-        if (response?.data?.data?.attributes.number_of_documents)
-          await deleteAllDocumentsForErpCoordinatorFromDigitalOcean(rowData?.attributes?.uid);
-
         setIsModalOpen(!isModalOpen);
         formik.resetForm();
         setSelectedAction("");
@@ -215,7 +196,7 @@ const ErpCoordinatorActionPopoverContainer: React.FC<IErpCoordinatorActionPopove
   }, [selectedAction]);
 
   return (
-    <erpCoordinatoActionPopoverContext.Provider value={{ confirmDelete, toggleConfirmDelete }}>
+    <ErpCoordinatoActionPopoverContext.Provider value={{ confirmDelete, toggleConfirmDelete }}>
       <CustomActionPopoverComponent
         actionListArray={actionListArray}
         formik={formik}
@@ -231,7 +212,7 @@ const ErpCoordinatorActionPopoverContainer: React.FC<IErpCoordinatorActionPopove
       >
         <ErpCoordinatorModal formik={formik} erpCoordinatorType={currentPath} selectedAction={selectedAction} />
       </CustomActionPopoverComponent>
-    </erpCoordinatoActionPopoverContext.Provider>
+    </ErpCoordinatoActionPopoverContext.Provider>
   );
 };
 
