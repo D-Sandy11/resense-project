@@ -22,7 +22,6 @@ import { IBankAccountModalBodyProps } from "@/features/Settings/BankAccounts/Add
 const BankAccountModalBody: React.FC<IBankAccountModalBodyProps> = ({
   formik,
   selectedAction,
-  selectedEducationalUnit,
   bankAccountValues,
   selectlist,
   eduactionalListOptions,
@@ -49,7 +48,7 @@ const BankAccountModalBody: React.FC<IBankAccountModalBodyProps> = ({
                 >
                   <AntdSelect
                     onChange={(value) => formik.setFieldValue("edu_unit_uid", value)}
-                    value={selectedEducationalUnit}
+                    value={formik.values.edu_unit_uid}
                     options={eduactionalListOptions}
                     onBlur={formik.handleBlur}
                     className="wp100"

@@ -34,9 +34,9 @@ const BankAccounts: React.FC = () => {
   const toggleAddAccount = () => setIsModalOpen(!isModalOpen);
 
   const [bankNameInput, setBankNameInput] = useState(MANUAL);
+
   const handleRadioChange = (e: RadioChangeEvent) => {
     setBankNameInput(e.target.value);
-    formik.resetForm();
   };
 
   const [addBankAccount] = useAddBankAccountMutation();
