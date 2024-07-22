@@ -405,7 +405,7 @@
         "branchAlphabetic": "Branch should contain alphabets",
         "ifscRequired": "Please enter the IFSC",
         "ifscTooShort": "IFSC should contain exactly 11 characters",
-        "ifscAlphanumeric": "IFSC Code must start with four alphabets followed by seven digits",
+        "ifscAlphanumeric": "IFSC Code must start with 4 alphabets followed by 0 and 6 digits or alphabets",
         "accountNumberRequired": "Please enter the Account Number",
         "accountNumberTooShort": "Account number is too short (minimum is 11 characters)",
         "accountNumberTooLong": "Account number is too long (should be between 11 to 16 characters",

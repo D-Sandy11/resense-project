@@ -49,11 +49,12 @@ const BankAccountModalBody: React.FC<IBankAccountModalBodyProps> = ({
                 >
                   <AntdSelect
                     onChange={(value) => formik.setFieldValue("edu_unit_uid", value)}
-                    defaultValue={[selectedEducationalUnit]}
-                    onBlur={formik.handleBlur}
-                    value={formik.values.edu_unit_uid}
+                    value={selectedEducationalUnit}
                     options={eduactionalListOptions}
-                  ></AntdSelect>
+                    onBlur={formik.handleBlur}
+                    className="wp100"
+                    placeholder={translator("visiosnAndMission.universityOrInstitue.selectEducationaList")}
+                  />
                 </AntdForm.Item>
               )}
             </AntdCol>
