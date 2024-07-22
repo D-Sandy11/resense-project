@@ -69,7 +69,11 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
   const toggleModal = () => setIsModalOpen(!isModalOpen);
 
   //Query to fetch selected admin data
-  const { data: departmentData, refetch } = useFetchDepartmentDetailsQuery(
+  const {
+    data: departmentData,
+    isSuccess: isDepartDataSucess,
+    refetch,
+  } = useFetchDepartmentDetailsQuery(
     isModalOpen
       ? {
           uid: item.attributes.uid,
@@ -104,7 +108,11 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
       // setEducationalUnitData(dropdownData?.data?.educational_unit_list);
       setEducationalUnitData(dropdownData?.data?.educational_unit_list ?? []);
     }
-  }, [dropdownData]);
+    if (isDepartDataSucess) {
+      // This is to load subfaculty data
+      handleFacultyChange(departmentData?.data?.attributes?.faculty_of_study_uid);
+    }
+  }, [dropdownData, departmentData]);
 
   // OJ change of
   const handleEduLevelChange = (selectedEduLevelValue: string) => {
