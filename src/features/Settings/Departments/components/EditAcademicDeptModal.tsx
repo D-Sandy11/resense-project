@@ -250,7 +250,6 @@ const EditAcademicDeptModal: React.FC<IEditAcademicModal> = ({
                     placeholder={translator("settings.selectHere")}
                     onChange={(value) => setFieldValue("closureYear", value)}
                     value={departmentDetailData?.closureYear}
-                    style={{ width: "100%" }}
                     options={closureYearArray}
                   />
                 </AntdForm.Item>
