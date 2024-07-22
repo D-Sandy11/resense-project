@@ -32,6 +32,7 @@ const adminApi = createApi({
         url: `${ADMIN_URL}/${data.uid}`,
         method: GET,
       }),
+      providesTags: ["adminList"],
     }),
     createNewAdmin: builder.mutation<void, ICreateNewAdminRequest>({
       query: (data) => ({
