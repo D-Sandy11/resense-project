@@ -99,11 +99,11 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, activ
     }
   }, [isOpen]);
 
-  // useEffect(() => {
-  //   if (selectedAction !== null) {
-  //     refetch();
-  //   }
-  // }, [selectedAction]);
+  useEffect(() => {
+    if (selectedAction !== CANCEL_INVITATION) {
+      refetch();
+    }
+  }, [selectedAction]);
 
   return (
     <CustomActionPopoverComponent
