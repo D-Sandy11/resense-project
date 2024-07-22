@@ -111,6 +111,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
     if (isDepartDataSucess) {
       // This is to load subfaculty data
       handleFacultyChange(departmentData?.data?.attributes?.faculty_of_study_uid);
+      handleEduLevelChange(departmentData?.data?.attributes?.edu_levels[0]);
     }
   }, [dropdownData, departmentData]);
 
