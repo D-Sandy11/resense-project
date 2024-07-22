@@ -106,10 +106,7 @@ const Departments: React.FC = () => {
     if (isDropdownDataSucess) {
       seteduLevelData(mapEduLevels(dropdownData));
       setFacultyData(mapFaculty(dropdownData));
-      setEducationalUnitData([
-        { value: attributes.org_uid, label: attributes.organisation_name },
-        ...(dropdownData?.data?.educational_unit_list ?? []),
-      ]);
+      setEducationalUnitData(dropdownData?.data?.educational_unit_list ?? []);
     }
   }, [dropdownData, isDropdownDataSucess, attributes]);
 
@@ -155,10 +152,8 @@ const Departments: React.FC = () => {
     const response = await createDepartmentsMutation({
       department: {
         name: values.departmentName,
-        // this condition is for if select university is selected for Educational unit
-        code:
-          values.eduUnit == attributes.org_uid ? values.departmentCode : values.deptCodePreFix + values.departmentCode,
-        edu_unit_uid: values.eduUnit == attributes.org_uid ? "" : values.eduUnit,
+        code: values.deptCodePreFix + values.departmentCode,
+        edu_unit_uid: values.eduUnit,
         faculty_of_study_uid: values.facultyOfStudy,
         subfaculty_of_study: values.subFacultyOfStudy,
         edu_levels: [values.eduLevel ?? ""],
@@ -175,12 +170,9 @@ const Departments: React.FC = () => {
   };
 
   // This is for changing preFix and  Clearing it.I
-  const onEduUnitChanged = (value: string, option: React.ReactNode) => {
-    if (value !== attributes.org_uid) {
-      formik.setFieldValue("deptCodePreFix", option?.toString().substring(0, 2));
-    } else {
-      formik.setFieldValue("deptCodePreFix", "");
-    }
+  const onEduUnitChanged = (option: React.ReactNode) => {
+    //console.log("value"+value);
+    formik.setFieldValue("deptCodePreFix", option?.toString().substring(0, 2));
   };
 
   return (
