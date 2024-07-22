@@ -39,6 +39,7 @@ const EditAcademicDeptModal: React.FC<IEditAcademicModal> = ({
   selectedAction,
   organisationType,
   onEduUnitChanged,
+  selectedClubbedVal,
 }) => {
   const departmentDetailData = departmentData?.data?.attributes;
 
@@ -133,20 +134,26 @@ const EditAcademicDeptModal: React.FC<IEditAcademicModal> = ({
               validateStatus={touched.edu_levels && errors.edu_levels ? "error" : ""}
               help={touched.edu_levels && errors.edu_levels ? translator(errors.edu_levels) : ""}
             >
-              <Select
-                placeholder={translator("settings.selectHere")}
-                onChange={(value) => {
-                  setFieldValue("edu_levels", value);
-                  handleEduLevelChange(value);
-                }}
-                value={values.edu_levels}
-                options={eduLevelData}
-                disabled={
-                  departmentDetailData?.has_program ||
-                  selectedAction == CLOSE_PROGRAM ||
-                  departmentDetailData?.is_seeded
-                }
-              />
+              <AntdFlex>
+                <Select
+                  placeholder={translator("settings.selectHere")}
+                  onChange={(value) => {
+                    setFieldValue("edu_levels", value);
+                    handleEduLevelChange(value);
+                  }}
+                  value={values.edu_levels}
+                  options={eduLevelData}
+                  disabled={
+                    departmentDetailData?.has_program ||
+                    selectedAction == CLOSE_PROGRAM ||
+                    departmentDetailData?.is_seeded
+                  }
+                />
+                {/* As per requirement I am adding this condition to show "UG/PG/PHD" selected in disabled input */}
+                {selectedClubbedVal !== "" && (
+                  <AntdInput value={selectedClubbedVal} disabled style={{ width: "150px", marginLeft: "8px" }} />
+                )}
+              </AntdFlex>
             </AntdForm.Item>
           </AntdFlex>
 

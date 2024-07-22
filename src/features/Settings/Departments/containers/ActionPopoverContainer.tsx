@@ -54,6 +54,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
   const [educationalUnitData, setEducationalUnitData] = useState<Array<{ value: string; label: string }>>([]);
   const [facultyData, setFacultyData] = useState<Array<{ value: string; label: string }>>([]);
   const [subFacultyData, setSubFacultyData] = useState<Array<{ value: string; label: string }>>([]);
+  const [selectedClubbedVal, setSelectedClubbedVal] = useState("");
 
   // Update admin mutation
   const [updateDepartmentMutation] = useUpdateDepartmentMutation();
@@ -117,6 +118,9 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
 
   // OJ change of
   const handleEduLevelChange = (selectedEduLevelValue: string) => {
+    const validValues = ["b_ug", "c_pg", "d_phd"];
+    validValues?.includes(selectedEduLevelValue) ? setSelectedClubbedVal("UG/PG/PHD") : setSelectedClubbedVal("");
+
     const selectedLevel = dropdownData?.data?.edu_level?.find(
       (level: IEduLevel) => level.value === selectedEduLevelValue,
     );
@@ -254,6 +258,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
         handleEduLevelChange={handleEduLevelChange}
         organisationType={attributes.organisation_type}
         onEduUnitChanged={onEduUnitChanged}
+        selectedClubbedVal={selectedClubbedVal}
       />
     </CustomActionPopoverComponent>
   );

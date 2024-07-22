@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useFormik } from "formik";
 import { skipToken } from "@reduxjs/toolkit/query";
 
-import { useAppSelector } from "@/redux/reduxHooks";
+import { useAppDispatch, useAppSelector } from "@/redux/reduxHooks";
 import { RootState } from "@/redux/store";
 
 import BluNodeDetailsComponent from "@/features/Settings/UniversityOrInstitute/BluNodeDetails/components/BluNodeDetailsComponent";
@@ -12,6 +12,7 @@ import {
   useUpdataEduLevelsMutation,
   useUpdataOrganisationMutation,
 } from "@/features/Settings/UniversityOrInstitute/api";
+import departmentsApi from "@/features/Settings/Departments/api";
 
 import {
   activeFromValidationSchemas,
@@ -34,6 +35,7 @@ const BluNodeDetailContainer: React.FC<IBluNodeDetailContainerProps> = ({ organi
     data: { attributes },
   } = useAppSelector((state: RootState) => state.login);
 
+  const dispatch = useAppDispatch();
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [modalIdentifier, setModalIdentifier] = useState("");
   const [academicYearsData, setAcademicYearsData] = useState<IOption[] | null>(null);
@@ -138,6 +140,7 @@ const BluNodeDetailContainer: React.FC<IBluNodeDetailContainerProps> = ({ organi
     if (data?.success) {
       toggleModal();
       formik.resetForm();
+      dispatch(departmentsApi.util.invalidateTags(["deparmentDropdownList"]));
     }
   };
 
