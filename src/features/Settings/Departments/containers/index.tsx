@@ -171,7 +171,6 @@ const Departments: React.FC = () => {
 
   // This is for changing preFix and  Clearing it.I
   const onEduUnitChanged = (option: React.ReactNode) => {
-    //console.log("value"+value);
     formik.setFieldValue("deptCodePreFix", option?.toString().substring(0, 2));
   };
 
