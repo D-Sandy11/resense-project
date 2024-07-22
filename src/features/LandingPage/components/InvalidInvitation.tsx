@@ -10,7 +10,7 @@ const { Text } = AntdTypography;
 const InvalidInvitation: React.FC = () => {
   const location = useLocation();
   const data = location.state;
-  console.log(location);
+
   const subtitleComponent = () => {
     return (
       <AntdFlex vertical>
