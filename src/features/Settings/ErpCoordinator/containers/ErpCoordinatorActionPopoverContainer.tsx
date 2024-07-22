@@ -2,8 +2,6 @@ import React, { createContext, useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { useFormik } from "formik";
 
-import ErpCoordinatorModalComponent from "../components/ErpCoordinatorModalComponent";
-
 import CustomActionPopoverComponent from "@/shared/CustomActionPopover";
 
 import { s3ClientSingleton } from "@/shared/DigitalOceanDocsUtils/Containers/S3Client";
@@ -23,6 +21,8 @@ import { SCHEMA_NAMES } from "@/shared/DigitalOceanDocsUtils/constants";
 import { DELETE, EDIT } from "@/features/Settings/constants";
 import { ERP_COORDINATOR_RESOURCEABLE_TYPE } from "../constants";
 import { IFileElement } from "@/shared/DigitalOceanDocsUtils/Components/FilesList";
+import ErpCoordinatorModal from "./ErpCoordinatorModal";
+import { IEditDeleteErpCoordinatorFormValues, IErpCoordinatorData } from "../ErpCoordinator";
 
 // Define the shape of the context state
 interface IErpCoordinatoActionPopoverContext {
@@ -229,11 +229,7 @@ const ErpCoordinatorActionPopoverContainer: React.FC<IErpCoordinatorActionPopove
         handleOnModalCancelClick={handleOnModalCancelClick}
         className="rs-org-modal rs-org-modal-md"
       >
-        <ErpCoordinatorModalComponent
-          formik={formik}
-          erpCoordinatorType={currentPath}
-          selectedAction={selectedAction}
-        />
+        <ErpCoordinatorModal formik={formik} erpCoordinatorType={currentPath} selectedAction={selectedAction} />
       </CustomActionPopoverComponent>
     </erpCoordinatoActionPopoverContext.Provider>
   );

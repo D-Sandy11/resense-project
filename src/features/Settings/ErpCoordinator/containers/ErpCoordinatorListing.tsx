@@ -1,12 +1,13 @@
-import React, { createContext, useState } from "react";
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import React, { createContext, useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { useFormik } from "formik";
 
 import ErpCoordinatorsListingComponent from "../components/ErpCoordinatorsListingComponent";
 
-import { UploadChangeParam, UploadFile } from "@/core/AntdWrappers";
+import { UploadFile } from "@/core/AntdWrappers";
 
-import { useAppSelector } from "@/redux/reduxHooks";
+import { useAppDispatch, useAppSelector } from "@/redux/reduxHooks";
 import { RootState } from "@/redux/store";
 import { s3ClientSingleton } from "@/shared/DigitalOceanDocsUtils/Containers/S3Client";
 
@@ -15,7 +16,7 @@ import {
   useLazyListDocumentsQuery,
   useUploadDocumentMutation,
 } from "@/shared/DigitalOceanDocsUtils/api";
-import { useAddErpCoordinatorMutation, useGetErpCoordinatorsListQuery } from "../api";
+import erpCoordinatorsApi, { useAddErpCoordinatorMutation } from "../api";
 
 import { validationSchema } from "../validtions";
 import { ERP_COORDINATOR_RESOURCEABLE_TYPE } from "../constants";
@@ -34,7 +35,7 @@ interface IFileListContext {
   filesListArray: IFileElement[];
   handleDocumentsClick: (erpCoordinatorUid: string) => void;
   handleDownloadFile: (filePath: string) => void;
-  handleUploadFile: (info: UploadChangeParam<UploadFile<File>>, erpCoordinatorUid: string) => void;
+  handleUploadFile: (info: UploadFile<File>, erpCoordinatorUid: string) => void;
   handleDeleteFile: (filePath: string, documentUid: string) => void;
 }
 
@@ -59,6 +60,8 @@ const ErpCoordinatorsListing: React.FC = () => {
     },
   } = useAppSelector((state: RootState) => state.login);
 
+  const dispatch = useAppDispatch();
+
   const location = useLocation();
   const currentPath: string = location.pathname.split("/").pop() ?? "";
 
@@ -68,10 +71,10 @@ const ErpCoordinatorsListing: React.FC = () => {
 
   // Erp coordinators listing api
 
-  const { refetch: refetchErpCoordinatorsListApi } = useGetErpCoordinatorsListQuery({
-    erp_coordinator_type: currentErpCoordinatorType || "",
-    org_uid,
-  });
+  // const { refetch: refetchErpCoordinatorsListApi } = useGetErpCoordinatorsListQuery({
+  //   erp_coordinator_type: currentErpCoordinatorType || "",
+  //   org_uid,
+  // });
 
   // ---------------------------------------------------------------------------------------------------------------
 
@@ -99,7 +102,8 @@ const ErpCoordinatorsListing: React.FC = () => {
       // const allUploadsSuccessful = response?.data?.data.every((response) => result === true);
 
       // if (allUploadsSuccessful) {
-      refetchErpCoordinatorsListApi();
+      // refetchErpCoordinatorsListApi();
+      dispatch(erpCoordinatorsApi.util.invalidateTags(["erpCoordinatorsList"]));
       // }
 
       console.log("Upload files to backend api response", response);
@@ -121,27 +125,51 @@ const ErpCoordinatorsListing: React.FC = () => {
     const documentsPathArray: IDocumentsPathArray[] = [];
     let results;
 
-    const filesArrayToItterate = filesArray ? filesArray : formik.values.documents;
-
+    // Dinesh previous: const filesArrayToItterate = filesArray ? filesArray : formik.values.documents;
+    const filesArrayToItterate = filesArray.length ? filesArray : formik.values.documents || [];
+    // documents = filesArray.length ? filesArray : formik.values.documents;
+    // const filesArrayToItterate = documents;
+    // fixes;
     try {
-      const uploadPromises = filesArrayToItterate?.map(async (file: File) => {
-        const filePath = `${s3ClientSingleton.bucketName}/${org_uid}/${SCHEMA_NAMES.ERP_COORDINATOR}/${erpCoordinatorUid}/${file.name}`;
-        documentsPathArray.push({ documentName: file.name, documentPath: filePath });
+      // Dinesh: added if block
+      if (filesArrayToItterate.length > 0) {
+        const uploadPromises = filesArrayToItterate?.map(async (file: File) => {
+          const filePath = `${s3ClientSingleton.bucketName}/${org_uid}/${SCHEMA_NAMES.ERP_COORDINATOR}/${erpCoordinatorUid}/${file.name}`;
+          documentsPathArray.push({ documentName: file.name, documentPath: filePath });
 
-        await s3ClientSingleton.uploadFile(filePath, file);
-      });
-      results = await Promise.all(uploadPromises);
-      console.log("All files uploaded to digital ocean successfully:", results);
+          await s3ClientSingleton.uploadFile(filePath, file);
+        });
+        results = await Promise.all(uploadPromises);
+        console.log("All files uploaded to digital ocean successfully:", results);
 
-      // TODO: add check for successful digital ocean file upload
-      // Check if all uploads were successful
-      const allUploadsSuccessful = results.every((result) => result === true);
+        // TODO: add check for successful digital ocean file upload
+        // Check if all uploads were successful
+        // const allUploadsSuccessful = results.every((result) => result === true);
 
-      if (allUploadsSuccessful) {
+        // if (allUploadsSuccessful) {
+
+        // const filePath = `${s3ClientSingleton.bucketName}/${org_uid}/${SCHEMA_NAMES.ERP_COORDINATOR}/${erpCoordinatorUid}/${file.name}`;
+        // documentsPathArray.push({ documentName: file.name, documentPath: filePath });
+
+        // const response = await s3ClientSingleton.uploadFile(filePath, file);
+        // if (response) {
         uploadFileApiCall(documentsPathArray, erpCoordinatorUid);
+        // }
+        // }
       }
     } catch (error) {
       console.error("One or more file uploads failed:", error);
+    }
+  };
+
+  const uploadSingleDocumentToDigitalOcean = async (erpCoordinatorUid: string, file: any) => {
+    const documentsPathArray = [];
+    const filePath = `${s3ClientSingleton.bucketName}/${org_uid}/${SCHEMA_NAMES.ERP_COORDINATOR}/${erpCoordinatorUid}/${file.name}`;
+    documentsPathArray.push({ documentName: file.name, documentPath: filePath });
+
+    const response = await s3ClientSingleton.uploadFile(filePath, file);
+    if (response) {
+      uploadFileApiCall(documentsPathArray, erpCoordinatorUid);
     }
   };
 
@@ -180,14 +208,16 @@ const ErpCoordinatorsListing: React.FC = () => {
     const response = await addErpCoordinator(erpCoordinatorData);
 
     if (response?.data?.success) {
-      await uploadDocumentToDigitalOcean(response?.data?.data?.attributes?.uid);
-
+      if (formik.values.documents) {
+        await uploadDocumentToDigitalOcean(response?.data?.data?.attributes?.uid);
+      }
       toggleIsAddErpCoordinatorModalOpen();
       formik.resetForm();
     }
   };
 
-  const formik = useFormik<IAddErpCoordinatorFormValues>({
+  // const formik = useFormik<IAddErpCoordinatorFormValues>({
+  const formik = useFormik<any>({
     initialValues: addErpCoordinatorInitialValues,
     validationSchema,
     onSubmit: createErpCoordinatorClick,
@@ -199,7 +229,14 @@ const ErpCoordinatorsListing: React.FC = () => {
 
   const [filesListArray, setFilesListArray] = useState<IFileElement[]>([]);
 
-  const [trigger] = useLazyListDocumentsQuery();
+  const [trigger, { data }] = useLazyListDocumentsQuery();
+
+  useEffect(() => {
+    if (data) {
+      const docList = data.data;
+      setFilesListArray(docList);
+    }
+  }, [data?.data?.length]);
 
   const handleDocumentsClick = async (erpCoordinatorUid: string) => {
     const response = await trigger({
@@ -216,47 +253,60 @@ const ErpCoordinatorsListing: React.FC = () => {
 
   // Upload Documents
 
-  interface UploadedFile {
-    uid: string;
-    name: string;
-    status: string | undefined;
-    originFileObj: File;
-  }
+  // interface UploadedFile {
+  //   uid: string;
+  //   name: string;
+  //   status: string | undefined;
+  //   originFileObj: File;
+  // }
 
-  // TODO: write common function of this funtion (use useContext)
+  // TODO: write common function of this funtion
 
+  // let documents = [];
   // File selector function
 
   // maximum file size in MB
-  const maxSizeMB = 5;
-  const maxSizeBytes = maxSizeMB * 1024 * 1024;
+  // const maxSizeMB = 5;
+  // const maxSizeBytes = maxSizeMB * 1024 * 1024;
 
-  const onFileChange = (info: UploadChangeParam<UploadFile<File>>) => {
-    const fileList: UploadedFile[] = info.fileList
-      .filter((file) => {
-        if (file.originFileObj && file.originFileObj.size > maxSizeBytes) {
-          return false; // Exclude files that exceed the size limit
-        }
-        return true;
-      })
-      .map((file) => ({
-        uid: file.uid,
-        name: file.name,
-        status: file.status ?? "done",
-        originFileObj: file.originFileObj as File,
-      }));
+  // const onFileChange = (info: UploadChangeParam<UploadFile<File>>) => {
+  //   const fileList: UploadedFile[] = info.fileList
+  //     .filter((file) => {
+  //       if (file.originFileObj && file.originFileObj.size > maxSizeBytes && file.status === "uploading") {
+  //         return false; // Exclude files that exceed the size limit
+  //       }
+  //       return true;
+  //     })
+  //     .map((file) => {
+  //       return {
+  //         uid: file.uid,
+  //         name: file.name,
+  //         status: file.status ?? "done",
+  //         originFileObj: file.originFileObj as File,
+  //       };
+  //     });
 
-    formik.setFieldValue(
-      "documents",
-      fileList.map((file) => file.originFileObj),
-    );
+  //   formik.setFieldValue(
+  //     "documents",
+  //     fileList.map((file) => file.originFileObj),
+  //   );
 
-    return fileList.map((file) => file.originFileObj);
-  };
+  //   documents = fileList.map((file) => file.originFileObj);
 
-  const handleUploadFile = (info: UploadChangeParam<UploadFile<File>>, erpCoordinatorUid: string) => {
-    const filesArray = onFileChange(info);
-    uploadDocumentToDigitalOcean(erpCoordinatorUid, filesArray);
+  //   return fileList.map((file) => file.originFileObj);
+  // };
+
+  // const handleUploadFile = (info: UploadChangeParam<UploadFile<File>>, erpCoordinatorUid: string) => {
+  const handleUploadFile = (file: UploadFile<File>, erpCoordinatorUid: string) => {
+    // const filesArray = onFileChange(info);
+
+    const fileObj = {
+      uid: file.uid,
+      name: file.name,
+      status: file.status ?? "done",
+      originFileObj: file.originFileObj as File,
+    };
+    uploadSingleDocumentToDigitalOcean(erpCoordinatorUid, fileObj);
   };
 
   // ---------------------------------------------------------------------------------------------------------------
@@ -280,7 +330,9 @@ const ErpCoordinatorsListing: React.FC = () => {
   const deleteSingleDocumentFromDB = async (documentUid: string) => {
     try {
       const deleteApiCallResponse = await deleteDocuments(documentUid);
-      console.log("Document deleted succssfully", deleteApiCallResponse);
+      if (deleteApiCallResponse) {
+        dispatch(erpCoordinatorsApi.util.invalidateTags(["erpCoordinatorsList"]));
+      }
     } catch (error) {
       console.log("Document delete failed", error);
     }
@@ -304,7 +356,13 @@ const ErpCoordinatorsListing: React.FC = () => {
 
   return (
     <FileListContext.Provider
-      value={{ filesListArray, handleDocumentsClick, handleDownloadFile, handleUploadFile, handleDeleteFile }}
+      value={{
+        filesListArray,
+        handleDocumentsClick,
+        handleDownloadFile,
+        handleUploadFile,
+        handleDeleteFile,
+      }}
     >
       <ErpCoordinatorsListingComponent
         formik={formik}

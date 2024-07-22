@@ -3,9 +3,10 @@ import React, { useContext } from "react";
 import { AntdCheckbox, AntdCol, AntdFlex, AntdRow, AntdTypography } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
 import { ACADEMIC } from "../constants";
-import { EyeOutlined } from "@/core/AntdIconsWrappers";
+import { EyeOutlined, PaperClipOutlined } from "@/core/AntdIconsWrappers";
 import { erpCoordinatoActionPopoverContext } from "../containers/ErpCoordinatorActionPopoverContainer";
 import { IFileElement } from "@/shared/DigitalOceanDocsUtils/Components/FilesList";
+import { IEditDeleteErpCoordinatorFormValues } from "../ErpCoordinator";
 
 const { Text } = AntdTypography;
 
@@ -62,35 +63,50 @@ const DeleteErpCoordinatorModalComponent: React.FC<IDeleteErpCoordinatorModalCom
         </AntdCol>
         <AntdCol span={24}>
           <AntdRow gutter={[8, 8]}>
-            {values.documents?.map((doc: IFileElement, index) => (
-              <AntdCol key={index} style={{ width: "2cm", height: "2cm" }}>
-                <AntdFlex
-                  style={{
-                    width: "100%",
-                    height: "100%",
-                    border: "1px solid #d9d9d9",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    position: "relative",
-                    overflow: "hidden",
-                  }}
-                >
-                  <EyeOutlined style={{ fontSize: "24px" }} onClick={() => handleViewFileClick(doc)} />
-                  <Text
-                    style={{
-                      position: "absolute",
-                      bottom: "0",
-                      background: "rgba(0, 0, 0, 0.5)",
-                      color: "#fff",
-                      width: "100%",
-                      textAlign: "center",
-                    }}
-                  >
-                    {doc.attributes.file_name}
-                  </Text>
-                </AntdFlex>
-              </AntdCol>
+            {values.documents?.map((doc: IFileElement) => (
+              // <AntdCol key={index} style={{ width: "2cm", height: "2cm" }}>
+              //   <AntdFlex
+              //     style={{
+              //       width: "100%",
+              //       height: "100%",
+              //       border: "1px solid #d9d9d9",
+              //       display: "flex",
+              //       alignItems: "center",
+              //       justifyContent: "center",
+              //       position: "relative",
+              //       overflow: "hidden",
+              //     }}
+              //   >
+              //     <EyeOutlined style={{ fontSize: "24px" }} onClick={() => handleViewFileClick(doc)} />
+              //     <Text
+              //       style={{
+              //         position: "absolute",
+              //         bottom: "0",
+              //         background: "rgba(0, 0, 0, 0.5)",
+              //         color: "#fff",
+              //         width: "100%",
+              //         textAlign: "center",
+              //       }}
+              //     >
+              //       {doc.attributes.file_name}
+              //     </Text>
+              //   </AntdFlex>
+              // </AntdCol>
+              <>
+                <AntdRow className="ant-upload-list-item ant-upload-list-item-done" align="middle">
+                  <AntdCol flex="auto">
+                    <AntdRow align="middle">
+                      <PaperClipOutlined style={{ marginRight: 8 }} />
+                      <Text>{doc.attributes.file_name}</Text>
+                    </AntdRow>
+                  </AntdCol>
+                  <AntdCol>
+                    <AntdRow align="middle">
+                      <EyeOutlined onClick={() => handleViewFileClick(doc)} />
+                    </AntdRow>
+                  </AntdCol>
+                </AntdRow>
+              </>
             ))}
           </AntdRow>
         </AntdCol>

@@ -1,6 +1,7 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 // TODO: need many changes, only pushed for UI changes
 
-import React from "react";
+import React, { useState } from "react";
 import dayjs from "dayjs";
 
 import { useGetErpCoordinatorsUsersListQuery } from "../api";
@@ -14,8 +15,6 @@ import {
   AntdSelect,
   AntdTypography,
   AntdUpload,
-  UploadChangeParam,
-  UploadFile,
 } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
 
@@ -24,6 +23,9 @@ import { STANDARD_DATE_FORMAT } from "@/utils/constants/dateConstants";
 import { ADD, DELETE, EDIT } from "@/features/Settings/constants";
 import DeleteErpCoordinatorModalComponent from "./DeleteErpCoordinatorModalComponent";
 import { coordinatorTypesList } from "../utils";
+import CustomModal from "@/shared/CustomModal";
+import { UploadedFile } from "../containers/ErpCoordinatorModal";
+import { IErpCoordinatorComponent } from "../ErpCoordinator";
 
 const { Dragger } = AntdUpload;
 const { Text } = AntdTypography;
@@ -35,8 +37,10 @@ const ErpCoordinatorModalComponent: React.FC<IErpCoordinatorComponent> = ({
   onFileChange,
   beforeUpload,
   handleViewFileClick,
-  handleRemoveFile,
+  handleDeleteFile,
 }) => {
+  // const { onFileChange } = useContext(FileListContext);
+
   const { touched, errors, values, handleBlur, setFieldValue } = formik;
 
   const { data: usersList } = useGetErpCoordinatorsUsersListQuery();
@@ -46,30 +50,53 @@ const ErpCoordinatorModalComponent: React.FC<IErpCoordinatorComponent> = ({
   //   setConfirmDelete?.(true);
   // };
 
-  const customItemRender = (originNode, file, fileList, actions) => {
-    // <div className="ant-upload-list-item ant-upload-list-item-done">
-    //   <span className="ant-upload-list-item-info">
-    //     <span>{file.name}</span>
-    //   </span>
-    //   <span className="ant-upload-list-item-actions">
-    //     <EyeOutlined onClick={() => handleViewFileClick(file)} style={{ marginRight: 8 }} />
-    //     <DeleteOutlined onClick={() => handleRemoveFile(file)} />
-    //   </span>
-    // </div>
-    // debugger;
+  const [isDeleteDocModalOpen, setIsDeleteDocModalOpen] = useState(false);
+
+  const handleCancelDocModalClick = () => {
+    setIsDeleteDocModalOpen(!isDeleteDocModalOpen);
+  };
+
+  const toggleDeleteDocModal = () => {
+    setIsDeleteDocModalOpen(!isDeleteDocModalOpen);
+  };
+
+  const [currentItem, setCurrentItem] = useState<any>();
+
+  const onConfirmDocumentDeleteClick = () => {
+    console.log(currentItem);
+    if (currentItem) {
+      handleDeleteFile(currentItem?.originFileObj?.attributes?.url, currentItem?.originFileObj?.attributes?.uid);
+      toggleDeleteDocModal();
+    }
+  };
+
+  const handleRemoveFile = (file: UploadedFile) => {
+    if (file.name) {
+      setFieldValue(
+        "documents",
+        values.documents.filter((doc: UploadedFile) => doc.uid != file.uid),
+      );
+    } else {
+      setCurrentItem(file);
+      toggleDeleteDocModal();
+    }
+  };
+
+  const customItemRender = (originNode: any, file: any, fileList: any, actions: any) => {
+    console.log(originNode, file, fileList, actions);
     return (
       <AntdRow className="ant-upload-list-item ant-upload-list-item-done" align="middle">
         <AntdCol flex="auto">
           <AntdRow align="middle">
             <PaperClipOutlined style={{ marginRight: 8 }} />
-            <Text>{file.name}</Text>
+            <Text>{file.name ? file.name : file.originFileObj.attributes.file_name}</Text>
           </AntdRow>
         </AntdCol>
         <AntdCol>
           <AntdRow align="middle">
             {/* TODO: @sangeeta please add some space inbetween eye and delete icons */}
-            <EyeOutlined onClick={() => handleViewFileClick(file)} />
-            <DeleteOutlined onClick={() => handleRemoveFile(file, fileList, actions)} />
+            {!file.name && <EyeOutlined onClick={() => handleViewFileClick(file)} />}
+            <DeleteOutlined onClick={() => handleRemoveFile(file)} />
           </AntdRow>
         </AntdCol>
       </AntdRow>
@@ -79,113 +106,108 @@ const ErpCoordinatorModalComponent: React.FC<IErpCoordinatorComponent> = ({
   return (
     <>
       {selectedAction !== DELETE ? (
-        <AntdForm layout="vertical">
-          <AntdRow gutter={[32, 32]}>
-            <AntdCol span={12}>
-              <Text className="fs-3 form-label-text">
-                {translator("erpCoordinator.name")} <Text className="error-message">*</Text>
-              </Text>
-              <AntdForm.Item
-                validateStatus={touched.name && errors.name ? "error" : ""}
-                help={touched.name && errors.name ? translator(errors.name) : ""}
-              >
-                <AntdSelect
-                  showSearch
-                  placeholder={translator("erpCoordinator.placeholder.name")}
-                  disabled={selectedAction === EDIT}
-                  value={formik.values.name || undefined}
-                  onChange={(value: { value: string; label: string }) => setFieldValue("name", value)}
-                  options={usersList?.data?.employee_details || []}
-                />
-              </AntdForm.Item>
-            </AntdCol>
-            <AntdCol span={12}>
-              {erpCoordinatorType === ACADEMIC && (
+        <>
+          <AntdForm layout="vertical">
+            <AntdRow gutter={[32, 32]}>
+              <AntdCol span={12}>
+                <Text className="fs-3 form-label-text">
+                  {translator("erpCoordinator.name")} <Text className="error-message">*</Text>
+                </Text>
                 <AntdForm.Item
-                  label={translator("erpCoordinator.academicCoordinatorType")} // star dyayacha
-                  // required
-                  validateStatus={touched.coordinatorType && errors.coordinatorType ? "error" : ""}
-                  help={touched.coordinatorType && errors.coordinatorType ? translator(errors.coordinatorType) : ""}
+                  validateStatus={touched.name && errors.name ? "error" : ""}
+                  help={touched.name && errors.name ? translator(errors.name) : ""}
                 >
                   <AntdSelect
                     showSearch
-                    placeholder={translator("erpCoordinator.placeholder.coordinatorType")}
-                    // optionFilterProp="children"
-                    onChange={(value: { value: string; label: string }) => setFieldValue("coordinatorType", value)}
-                    options={coordinatorTypesList}
+                    placeholder={translator("erpCoordinator.placeholder.name")}
+                    disabled={selectedAction === EDIT}
+                    value={formik.values.name || undefined}
+                    onChange={(value: { value: string; label: string }) => setFieldValue("name", value)}
+                    options={usersList?.data?.employee_details || []}
                   />
                 </AntdForm.Item>
-              )}
-            </AntdCol>
-          </AntdRow>
+              </AntdCol>
+              <AntdCol span={12}>
+                {erpCoordinatorType === ACADEMIC && (
+                  <AntdForm.Item
+                    label={translator("erpCoordinator.academicCoordinatorType")} // star dyayacha
+                    // required
+                    validateStatus={touched.coordinatorType && errors.coordinatorType ? "error" : ""}
+                    help={touched.coordinatorType && errors.coordinatorType ? translator(errors.coordinatorType) : ""}
+                  >
+                    <AntdSelect
+                      showSearch
+                      placeholder={translator("erpCoordinator.placeholder.coordinatorType")}
+                      // optionFilterProp="children"
+                      onChange={(value: { value: string; label: string }) => setFieldValue("coordinatorType", value)}
+                      options={coordinatorTypesList}
+                    />
+                  </AntdForm.Item>
+                )}
+              </AntdCol>
+            </AntdRow>
 
-          <AntdRow gutter={[32, 32]}>
-            <AntdCol span={12}>
-              <Text className="fs-3 form-label-text">
-                {translator("erpCoordinator.from")} <Text className="error-message">*</Text>
-              </Text>
-              <AntdForm.Item
-                validateStatus={touched.from && errors.from ? "error" : ""}
-                help={touched.from && errors.from ? translator(errors.from) : ""}
-              >
-                <AntdDatePicker
-                  name="from"
-                  format={STANDARD_DATE_FORMAT}
-                  // onChange={(date: Dayjs | null) => {
-                  onChange={(date, dateString: string | string[]) => {
-                    if (date && date.isValid()) {
-                      setFieldValue("from", date.format("YYYY/MM/DD"));
-                    }
-                  }}
-                  onBlur={handleBlur}
-                  value={values.from ? dayjs(values.from) : null}
-                />
-              </AntdForm.Item>
-            </AntdCol>
-            <AntdCol span={12}>
-              <AntdForm.Item
-                label={translator("erpCoordinator.to")}
-                validateStatus={touched.to && errors.to ? "error" : ""}
-                help={touched.to && errors.to ? translator(errors.to) : ""}
-              >
-                <AntdDatePicker
-                  name="to"
-                  format={STANDARD_DATE_FORMAT}
-                  onChange={(date, dateString: string | string[]) => {
-                    if (date && date.isValid()) {
-                      // const formattedDate = date.toDate();
-                      setFieldValue("to", date.format("YYYY/MM/DD"));
-
-                      // setFieldValue("to", date);
-                    }
-                  }}
-                  onBlur={handleBlur}
-                  value={values.to ? dayjs(values.to) : null}
-                />
-              </AntdForm.Item>
-            </AntdCol>
-          </AntdRow>
-          {/* TODO: upload cha status check karaycha uploading error done ani magch file select cha function call karaycha */}
-          <AntdForm.Item label={translator("erpCoordinator.documents")}>
-            <Dragger
-              name="documents"
-              multiple
-              onChange={onFileChange}
-              beforeUpload={beforeUpload}
-              accept=".pdf,.doc,.docx,.txt,.jpg,.jpeg,.png,"
-              fileList={
-                values.documents
-                  ? values.documents.map((file: File) => ({
-                      uid: (file as any).uid, // TODO: need to give proper type instead of any
-                      name: file.name,
-                      status: "done",
-                      originFileObj: file,
-                    }))
-                  : []
-
+            <AntdRow gutter={[32, 32]}>
+              <AntdCol span={12}>
+                <Text className="fs-3 form-label-text">
+                  {translator("erpCoordinator.from")} <Text className="error-message">*</Text>
+                </Text>
+                <AntdForm.Item
+                  validateStatus={touched.from && errors.from ? "error" : ""}
+                  help={touched.from && errors.from ? translator(errors.from) : ""}
+                >
+                  <AntdDatePicker
+                    name="from"
+                    format={STANDARD_DATE_FORMAT}
+                    onChange={(date) => {
+                      if (date && date.isValid()) {
+                        setFieldValue("from", date.format("YYYY/MM/DD"));
+                      }
+                    }}
+                    onBlur={handleBlur}
+                    value={values.from ? dayjs(values.from) : null}
+                  />
+                </AntdForm.Item>
+              </AntdCol>
+              <AntdCol span={12}>
+                <AntdForm.Item
+                  label={translator("erpCoordinator.to")}
+                  validateStatus={touched.to && errors.to ? "error" : ""}
+                  help={touched.to && errors.to ? translator(errors.to) : ""}
+                >
+                  <AntdDatePicker
+                    name="to"
+                    format={STANDARD_DATE_FORMAT}
+                    onChange={(date) => {
+                      if (date && date.isValid()) {
+                        setFieldValue("to", date.format("YYYY/MM/DD"));
+                      }
+                    }}
+                    onBlur={handleBlur}
+                    value={values.to ? dayjs(values.to) : null}
+                  />
+                </AntdForm.Item>
+              </AntdCol>
+            </AntdRow>
+            <AntdForm.Item label={translator("erpCoordinator.documents")}>
+              <Dragger
+                name="documents"
+                multiple
+                onChange={onFileChange}
+                beforeUpload={beforeUpload}
+                accept=".pdf,.doc,.docx,.txt,.jpg,.jpeg,.png,"
+                fileList={
+                  values.documents
+                    ? values.documents.map((file: File) => ({
+                        uid: (file as any).uid,
+                        name: file.name,
+                        status: "done",
+                        originFileObj: file,
+                      }))
+                    : []
+                }
                 // values.documents
                 // ? values.documents.map((file: File) => {
-                //     debugger;
                 //     // file.attributes ?
                 //     // ({
                 //     //   uid: file?.attributes ? file?.attributes?.uid : file.uid, // Assuming name is unique for simplicity
@@ -201,17 +223,34 @@ const ErpCoordinatorModalComponent: React.FC<IErpCoordinatorComponent> = ({
                 //     });
                 //   })
                 // : []
-              }
-              itemRender={customItemRender} // Add this line
+                itemRender={customItemRender} // Add this line
+              >
+                {/* TODO: @sangeeta remove p tag and use some proper css to fix this */}
+                <p className="ant-upload-drag-icon">
+                  <InboxOutlined />
+                </p>
+                <p className="ant-upload-text">{translator("erpCoordinator.dragDocumentsMessage")}</p>
+              </Dragger>
+            </AntdForm.Item>
+          </AntdForm>
+          {isDeleteDocModalOpen && (
+            <CustomModal
+              title={translator("documents.deleteModalTitle")}
+              isOpen={isDeleteDocModalOpen}
+              closable={false}
+              footer={null}
+              width={700}
+              primaryButtonText={translator("documents.delete")}
+              cancelText={translator("documents.cancel")}
+              handlePrimaryButtonClick={onConfirmDocumentDeleteClick}
+              handleOnCancel={handleCancelDocModalClick}
+              isDanger={true}
+              className="rs-org-modal rs-org-modal-sm"
             >
-              {/* TODO: @sangeeta remove p tag and use some proper css to fix this */}
-              <p className="ant-upload-drag-icon">
-                <InboxOutlined />
-              </p>
-              <p className="ant-upload-text">{translator("erpCoordinator.dragDocumentsMessage")}</p>
-            </Dragger>
-          </AntdForm.Item>
-        </AntdForm>
+              {translator("documents.deleteModalContent")}
+            </CustomModal>
+          )}
+        </>
       ) : (
         <DeleteErpCoordinatorModalComponent
           values={values}

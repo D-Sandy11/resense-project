@@ -1,0 +1,4 @@
+export const API_TAG_TYPES = {
+  DOCUMENTS_LIST: "documentsList",
+  ERP_COORDINATORS_LIST: "erpCoordinatorsList",
+};

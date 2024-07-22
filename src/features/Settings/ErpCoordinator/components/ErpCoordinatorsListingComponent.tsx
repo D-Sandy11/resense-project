@@ -1,36 +1,37 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import React, { useEffect, useState } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
-import { FormikProps } from "formik";
 
 import { AntdButton, AntdFlex, AntdTypography } from "@/core/AntdWrappers";
 import { UserOutlined } from "@/core/AntdIconsWrappers";
 import CustomModal from "@/shared/CustomModal";
 import CustomSpinner from "@/shared/CustomSpinner";
 import { CustomTable } from "@/shared/CustomTable";
+// TODO: will be use after merging access rights feature
+// import AccessRightsTable from "@/shared/AccessRightsTable/AccessRightsTable";
 
+import { useAppSelector } from "@/redux/reduxHooks";
+import { RootState } from "@/redux/store";
 import translator from "@/i18n/translator";
+import { useGetErpCoordinatorsListQuery } from "../api";
 import { academicErpCoordinatorColumns, erpCoordinatorTypes, overallAndOfficeErpCoordinatorColumns } from "../utils";
-import ErpCoordinatorModalComponent from "./ErpCoordinatorModalComponent";
+
 // TODO: will be uncommented once academic coordinator type is created at backend
 // import { ACADEMIC_ROUTES } from "@/utils/constants/routeConstants";
 // import AcademicCoordinatorTypes from "./AcademicCoordinatorTypes";
 import { ACADEMIC } from "../constants";
-
-// TODO: will be uncommented on merging access rights PR
-// import AccessRightsTable from "@/shared/AccessRightsTable/AccessRightsTable";
-import { useGetErpCoordinatorsListQuery } from "../api";
-import { useAppSelector } from "@/redux/reduxHooks";
-import { RootState } from "@/redux/store";
-import { IAddErpCoordinatorFormValues } from "../containers/ErpCoordinatorListing";
+import ErpCoordinatorModal from "../containers/ErpCoordinatorModal";
 
 // ---------------------------------------------------------------------------------------------------------------
 
 const { Title } = AntdTypography;
 
+// TODO: will be use after merging access rights feature
 // const { COORDINATOR_TYPE } = ACADEMIC_ROUTES;
 
 interface IErpCoordinatorsListingComponent {
-  formik: FormikProps<IAddErpCoordinatorFormValues>;
+  // formik: FormikProps<IAddErpCoordinatorFormValues>;
+  formik: any;
   currentErpCoordinatorType: string;
   isAddErpCoordinatorModalOpen: boolean;
   handleOnCancel: () => void;
@@ -70,7 +71,7 @@ const ErpCoordinatorsListingComponent: React.FC<IErpCoordinatorsListingComponent
 
   const {
     data: erpCoordinatorsList,
-    isLoading: erpCoordinatorsListLoading,
+    isLoading: isErpCoordinatorsListLoading,
     refetch: refetchErpCoordinatorsListApi,
   } = useGetErpCoordinatorsListQuery({
     erp_coordinator_type: currentErpCoordinatorType || "",
@@ -108,14 +109,16 @@ const ErpCoordinatorsListingComponent: React.FC<IErpCoordinatorsListingComponent
         </AntdFlex>
       </AntdFlex>
       <AntdFlex>
-        {erpCoordinatorsListLoading ? (
+        {isErpCoordinatorsListLoading ? (
           <CustomSpinner />
         ) : (
           <CustomTable
             className="wp100"
             dataSource={erpCoordinatorsList?.data || []}
             columns={
-              currentPath === ACADEMIC ? academicErpCoordinatorColumns() : overallAndOfficeErpCoordinatorColumns()
+              (currentPath === ACADEMIC
+                ? academicErpCoordinatorColumns()
+                : overallAndOfficeErpCoordinatorColumns()) as any
             }
             isPagination={false}
           />
@@ -136,7 +139,7 @@ const ErpCoordinatorsListingComponent: React.FC<IErpCoordinatorsListingComponent
           handleOnCancel={handleOnCancel}
           className="rs-org-modal rs-org-modal-md"
         >
-          <ErpCoordinatorModalComponent formik={formik} erpCoordinatorType={currentPath} />
+          <ErpCoordinatorModal formik={formik} erpCoordinatorType={currentPath} />
         </CustomModal>
       )}
 

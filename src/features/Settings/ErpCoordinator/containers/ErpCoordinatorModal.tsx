@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 // TODO: need many changes, only pushed for UI changes
 
 import React from "react";
@@ -12,6 +13,7 @@ import { useAppDispatch } from "@/redux/reduxHooks";
 import { s3ClientSingleton } from "@/shared/DigitalOceanDocsUtils/Containers/S3Client";
 import { useDeleteDocumentsMutation } from "@/shared/DigitalOceanDocsUtils/api";
 import { ADD, EDIT } from "@/features/Settings/constants";
+import { IEditDeleteErpCoordinatorFormValues } from "../ErpCoordinator";
 
 interface IErpCoordinatorModal {
   formik: FormikProps<IEditDeleteErpCoordinatorFormValues>;
@@ -19,7 +21,7 @@ interface IErpCoordinatorModal {
   selectedAction?: string;
 }
 
-interface UploadedFile {
+export interface UploadedFile {
   uid: string;
   name: string;
   status: string | undefined;
@@ -38,7 +40,6 @@ const ErpCoordinatorModal: React.FC<IErpCoordinatorModal> = ({ formik, erpCoordi
   const maxSizeBytes = maxSizeMB * 1024 * 1024;
 
   const onFileChange = (info: UploadChangeParam<UploadFile<File>>) => {
-    debugger
     const fileList: UploadedFile[] = info.fileList
       .filter((file) => {
         if (file.originFileObj && file.originFileObj.size > maxSizeBytes) {
@@ -46,12 +47,15 @@ const ErpCoordinatorModal: React.FC<IErpCoordinatorModal> = ({ formik, erpCoordi
         }
         return true;
       })
-      .map((file) => ({
-        uid: file.uid,
-        name: file.name,
-        status: file.status ?? "done",
-        originFileObj: file.originFileObj as File,
-      }));
+      .map((file) => {
+        console.log(file.status);
+        return {
+          uid: file.uid,
+          name: file.name,
+          status: file.status ?? "done",
+          originFileObj: file.originFileObj as File,
+        };
+      });
 
     formik.setFieldValue(
       "documents",
@@ -60,6 +64,7 @@ const ErpCoordinatorModal: React.FC<IErpCoordinatorModal> = ({ formik, erpCoordi
   };
 
   const beforeUpload = (file: File) => {
+    // debugger
     if (file.size > maxSizeBytes) {
       dispatch(
         setNotification({ type: SUCCESS, message: `${file.name} is too large. Maximum file size is ${maxSizeMB} MB.` }),
@@ -95,17 +100,16 @@ const ErpCoordinatorModal: React.FC<IErpCoordinatorModal> = ({ formik, erpCoordi
     }
   };
 
-  const handleDeleteClick = () => {
-    handleDeleteFile();
-  };
-
   console.log("formik values ------------------", formik.values);
 
-  const handleViewFileClick = (doc) => {
-    s3ClientSingleton.viewFile(doc.attributes.url);
+  // const handleViewFileClick = (doc: { attributes: { url: string } }) => {
+  const handleViewFileClick = (file: any) => {
+    const filePath = file?.originFileObj ? file?.originFileObj?.attributes.url : file?.attributes.url;
+    s3ClientSingleton.viewFile(filePath);
   };
 
-  const handleRemoveFile = (file, fileList, actions) => {
+  const handleRemoveFile = (file: UploadedFile, fileList: UploadedFile[], actions: any) => {
+    console.log(actions);
     if (selectedAction === ADD) {
       fileList.filter((f) => f.uid !== file.uid);
     } else if (selectedAction === EDIT) {
@@ -129,6 +133,7 @@ const ErpCoordinatorModal: React.FC<IErpCoordinatorModal> = ({ formik, erpCoordi
       beforeUpload={beforeUpload}
       handleViewFileClick={handleViewFileClick}
       handleRemoveFile={handleRemoveFile}
+      handleDeleteFile={handleDeleteFile}
     />
   );
 };

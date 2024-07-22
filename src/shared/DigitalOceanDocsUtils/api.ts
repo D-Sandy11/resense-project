@@ -4,6 +4,7 @@ import axiosBaseQuery from "@/axiosconfig/baseQuery";
 
 import { GET, POST, DELETE } from "@/utils/constants/apiConstants";
 import { DOCUMENTS_API_ENDPOINT } from "@/utils/constants/urlConstant";
+import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
 import {
   IDeleteDocumentsResponse,
   IListDocumentsRequest,
@@ -12,10 +13,12 @@ import {
   IUploadDocumentResponse,
 } from "./DigitalOceanDocs";
 
+const { DOCUMENTS_LIST } = API_TAG_TYPES;
+
 const documentsApi = createApi({
   reducerPath: "documentsApi",
   baseQuery: axiosBaseQuery(),
-  tagTypes: ["documentsList"],
+  tagTypes: [DOCUMENTS_LIST],
   endpoints: (builder) => ({
     listDocuments: builder.query<IListDocumentsResponse, IListDocumentsRequest>({
       query: (data) => ({
@@ -23,7 +26,7 @@ const documentsApi = createApi({
         method: GET,
         data,
       }),
-      providesTags: ["documentsList"],
+      providesTags: [DOCUMENTS_LIST],
     }),
     uploadDocument: builder.mutation<IUploadDocumentResponse, IUploadDocumentRequest>({
       query: (data) => ({
@@ -32,7 +35,7 @@ const documentsApi = createApi({
         data,
         showSuccesNotification: true,
       }),
-      invalidatesTags: ["documentsList"],
+      invalidatesTags: [DOCUMENTS_LIST],
     }),
     deleteDocuments: builder.mutation<IDeleteDocumentsResponse, string>({
       query: (uid) => ({
@@ -40,7 +43,7 @@ const documentsApi = createApi({
         method: DELETE,
         showSuccesNotification: true,
       }),
-      invalidatesTags: ["documentsList"],
+      invalidatesTags: [DOCUMENTS_LIST],
     }),
   }),
 });

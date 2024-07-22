@@ -1,6 +1,7 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 // components types
 
-interface IEditDeleteErpCoordinatorFormValues {
+export interface IEditDeleteErpCoordinatorFormValues {
   name: string;
   coordinatorType?: string;
   from: string | null;
@@ -12,13 +13,14 @@ interface IEditDeleteErpCoordinatorFormValues {
 }
 
 // TODO: use proper function types instead of any
-interface IErpCoordinatorComponent {
+export interface IErpCoordinatorComponent {
   formik: FormikProps<IEditDeleteErpCoordinatorFormValues>;
   erpCoordinatorType: string;
   selectedAction?: string;
   onFileChange: any;
   beforeUpload: any;
   handleViewFileClick: any;
+  handleDeleteFile: any;
   handleRemoveFile: any;
 }
 

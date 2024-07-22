@@ -14,6 +14,7 @@ import translator from "@/i18n/translator";
 
 import { ERP_COORDINATOR_ROUTES } from "@/utils/constants/routeConstants";
 import { COORDINATOR_TYPE_ROUTE } from "../constants";
+import NotFound from "@/shared/NotFound";
 
 const { Title } = AntdTypography;
 
@@ -33,7 +34,7 @@ const ErpCoordinatorsTabComponent: React.FC = () => {
     {
       key: ACADEMIC_ERP_COORDINATOR_ROUTE,
       label: "Academic ERP Coordinator",
-      children: <ErpCoordinatorsListing />,
+      children: <NotFound />,
     },
     {
       key: OFFICE_ERP_COORDINATOR_ROUTE,

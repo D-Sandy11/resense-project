@@ -461,7 +461,7 @@
     "deleteModalTitle": "Document Confirm Delete Modal",
     "deleteModalContent": "Are you sure you want to permanatly delete this document?",
     "downloadFilePromt": "Do you want to download",
-    "viewFilePromt": "Do you want to opem"
+    "viewFilePromt": "Do you want to open"
   },
   "employeeMasters": {
     "title": "Employee Masters",

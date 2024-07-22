@@ -16,6 +16,7 @@ import { ACADEMIC_ROUTES } from "@/utils/constants/routeConstants";
 import { ACTIVE, DELETE, EDIT, INACTIVE } from "@/features/Settings/constants";
 import { ACADEMIC, ACADEMIC_COORDINATOR, OFFICE, OFFICE_COORDINATOR, OVERALL, OVERALL_COORDINATOR } from "./constants";
 import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
+import { IErpCoordinatorData } from "./ErpCoordinator";
 
 // TODO: remove this dummy data once academic coordinator type is done
 export const coordinatorTypesList = [

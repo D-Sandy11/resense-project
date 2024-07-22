@@ -4,13 +4,28 @@ import axiosBaseQuery from "@/axiosconfig/baseQuery";
 
 import { GET, POST, DELETE, PUT } from "@/utils/constants/apiConstants";
 import { ERP_COORDINATOR_API_ENDPOINTS } from "@/utils/constants/urlConstant";
+import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
+import {
+  IAddErpCoordinatorRequest,
+  IAddErpCoordinatorResponse,
+  IDeleteErpCoordinatorResponse,
+  IErpCoordinatorShowRequest,
+  IErpCoordinatorShowResponse,
+  IErpCoordinatorsListRequest,
+  IErpCoordinatorsListResponse,
+  IErpCoordinatorsUsersListResponse,
+  IUpdateErpCoordinatorRequest,
+  IUpdateErpCoordinatorResponse,
+} from "./ErpCoordinator";
 
 const { ERP_COORDINATORS, ERP_COORDINATOR_USERS_LIST } = ERP_COORDINATOR_API_ENDPOINTS;
+
+const { ERP_COORDINATORS_LIST } = API_TAG_TYPES;
 
 const erpCoordinatorsApi = createApi({
   reducerPath: "erpCoordinatorsApi",
   baseQuery: axiosBaseQuery(),
-  tagTypes: ["erpCoordinatorsList"],
+  tagTypes: [ERP_COORDINATORS_LIST],
   endpoints: (builder) => ({
     getErpCoordinatorsList: builder.query<IErpCoordinatorsListResponse, IErpCoordinatorsListRequest>({
       query: (data) => ({
@@ -18,7 +33,7 @@ const erpCoordinatorsApi = createApi({
         method: GET,
         data,
       }),
-      providesTags: ["erpCoordinatorsList"],
+      providesTags: [ERP_COORDINATORS_LIST],
     }),
     getErpCoordinator: builder.query<IErpCoordinatorShowResponse, IErpCoordinatorShowRequest>({
       query: (data) => ({
@@ -40,7 +55,7 @@ const erpCoordinatorsApi = createApi({
         data,
         showSuccesNotification: true,
       }),
-      invalidatesTags: ["erpCoordinatorsList"],
+      invalidatesTags: [ERP_COORDINATORS_LIST],
     }),
     updateErpCoordinator: builder.mutation<IUpdateErpCoordinatorResponse, IUpdateErpCoordinatorRequest>({
       query: (data) => ({
@@ -49,7 +64,7 @@ const erpCoordinatorsApi = createApi({
         data: data.erpCoordinatorData,
         showSuccesNotification: true,
       }),
-      invalidatesTags: ["erpCoordinatorsList"],
+      invalidatesTags: [ERP_COORDINATORS_LIST],
     }),
     deleteErpCoordinator: builder.mutation<IDeleteErpCoordinatorResponse, string>({
       query: (uid) => ({
@@ -57,7 +72,7 @@ const erpCoordinatorsApi = createApi({
         method: DELETE,
         showSuccesNotification: true,
       }),
-      invalidatesTags: ["erpCoordinatorsList"],
+      invalidatesTags: [ERP_COORDINATORS_LIST],
     }),
   }),
 });

@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import React, { useContext, useState } from "react";
 
 import {
@@ -43,6 +45,8 @@ const FilesListComponent: React.FC<IFilesListComponent> = ({ documentsListParent
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
   const [currentItem, setCurrentItem] = useState<IFileElement>();
 
+  const [docList, setDocList] = useState<any>([]);
+
   const togglePopover = () => {
     setIsPopOverListOpen(!isPopOverListOpen);
   };
@@ -80,7 +84,13 @@ const FilesListComponent: React.FC<IFilesListComponent> = ({ documentsListParent
 
   // TODO: Getting called 3 times because of and file upload status
   const handleUploadFileChange = (info: UploadChangeParam<UploadFile<File>>) => {
-    handleUploadFile(info, documentsListParentUid);
+    console.log(info.fileList);
+    setDocList(info.fileList);
+    // handleUploadFile(info, documentsListParentUid);
+  };
+
+  const beforeUpload = (file: any) => {
+    handleUploadFile(file, documentsListParentUid);
   };
 
   const popoverContent = () => {
@@ -93,6 +103,7 @@ const FilesListComponent: React.FC<IFilesListComponent> = ({ documentsListParent
           renderItem={(item: IFileElement) => (
             <AntdList.Item>
               <AntdButton type="link" onClick={() => handleOnFileClick(item)} className="p-0">
+                <PaperClipOutlined className="fs-6" />
                 {item.attributes.file_name}
               </AntdButton>
               <DeleteOutlined onClick={() => handleDeleteClick(item)} />
@@ -100,7 +111,22 @@ const FilesListComponent: React.FC<IFilesListComponent> = ({ documentsListParent
           )}
         />
 
-        <AntdUpload multiple onChange={handleUploadFileChange}>
+        <AntdUpload
+          multiple
+          // onChange={handleUploadFileChange}
+          // customRequest={handleUploadFileChange1}
+          fileList={
+            docList
+              ? docList.map((file: File) => ({
+                  uid: (file as any).uid, // TODO: need to give proper type instead of any
+                  name: file.name,
+                  status: "done",
+                  originFileObj: file,
+                }))
+              : []
+          }
+          beforeUpload={beforeUpload}
+        >
           <AntdButton type="link">
             <ArrowUpOutlined />
             {translator("documents.upload")}
@@ -114,7 +140,7 @@ const FilesListComponent: React.FC<IFilesListComponent> = ({ documentsListParent
     <>
       {noOfDoc === ZERO ? (
         <>
-          <AntdUpload multiple onChange={handleUploadFileChange} showUploadList={false}>
+          <AntdUpload multiple showUploadList={false} beforeUpload={beforeUpload}>
             <AntdButton type="link" className="p-0">
               <ArrowUpOutlined />
               {translator("documents.upload")}
