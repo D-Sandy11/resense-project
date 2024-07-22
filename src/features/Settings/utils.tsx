@@ -1,6 +1,10 @@
 import { SETTINGS_ROUTES, ROUTES } from "@/utils/constants/routeConstants";
-import { IsubFacultyData } from "./settings";
+
+import { UNIVERSITY } from "@/features/Settings/constants";
+
 import translator from "@/i18n/translator";
+
+import { IsubFacultyData } from "@/features/Settings/settings";
 
 const { NOT_FOUND } = ROUTES;
 const {
@@ -14,9 +18,12 @@ const {
   DEPARTMENTS,
 } = SETTINGS_ROUTES;
 
-export const settingsMenuOptions = () => [
+export const settingsMenuOptions = (orgType?: string) => [
   {
-    title: translator("settings.menuOptions.universityInstituteDetails"),
+    title:
+      orgType == UNIVERSITY
+        ? translator("settings.uniInstDetails.universityTitle")
+        : translator("settings.uniInstDetails.instituteTitle"),
     path: UNI_INSTITUTE_DETAILS,
   },
   {
@@ -65,8 +72,8 @@ export const settingsMenuOptions = () => [
   },
 ];
 
-export const universitySettingsMenuOptions = () => [
-  ...settingsMenuOptions(),
+export const universitySettingsMenuOptions = (orgType: string) => [
+  ...settingsMenuOptions(orgType),
   {
     title: translator("settings.menuOptions.educationalUnits"),
     path: EDUCATIONAL_UNIT,

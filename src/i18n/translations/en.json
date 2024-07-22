@@ -51,6 +51,8 @@
     },
     "uniInstDetails": {
       "title": "University/Institute Details",
+      "universityTitle": "University Details",
+      "instituteTitle": "Institute Details",
       "toolTip": "If you wish to add/edit/delete any entity, raise a ticket to your support coordinator.",
       "address": "Address",
       "city": "City",

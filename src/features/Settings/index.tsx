@@ -43,13 +43,13 @@ const Settings = () => {
   const orgType = attributes.organisation_type;
 
   // menu options based on org type
-  const menuData = orgType === UNIVERSITY ? universitySettingsMenuOptions() : settingsMenuOptions();
+  const menuData = orgType === UNIVERSITY ? universitySettingsMenuOptions(orgType) : settingsMenuOptions(orgType);
 
   const [menuOptions, setMenuOptions] = useState(menuData);
 
   //handle filter menu options
   const handleOnSearch = (value: string) => {
-    const filteredOptions = settingsMenuOptions().filter((option: { title: string }) =>
+    const filteredOptions = settingsMenuOptions(orgType).filter((option: { title: string }) =>
       option.title.toLowerCase().includes(value.toLowerCase()),
     );
 
