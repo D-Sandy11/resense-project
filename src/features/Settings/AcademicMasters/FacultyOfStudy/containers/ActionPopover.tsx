@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useFormik } from "formik";
 import { skipToken } from "@reduxjs/toolkit/query";
+import { useAppDispatch } from "@/redux/reduxHooks";
 
 import FacultyOfStudyModalBody from "@/features/Settings/AcademicMasters/FacultyOfStudy/components/FacultyOfStudyModalBody";
 import CustomConfirmDeleteModal from "@/shared/CustomConfirmDeleteModal";
@@ -13,6 +14,7 @@ import {
   useFetchSubFacultyListQuery,
   useUpdateFacultyOfStudyMutation,
 } from "@/features/Settings/AcademicMasters/FacultyOfStudy/api";
+import departmentsApi from "@/features/Settings/Departments/api";
 
 import {
   facultyActionList,
@@ -37,6 +39,7 @@ interface IActionPopoverContainer {
 }
 
 const ActionPopover: React.FC<IActionPopoverContainer> = ({ item }) => {
+  const dispatch = useAppDispatch();
   const [isOpen, setIsOpen] = useState(false);
   const togglePopoverOpen = () => setIsOpen(!isOpen);
 
@@ -87,6 +90,7 @@ const ActionPopover: React.FC<IActionPopoverContainer> = ({ item }) => {
     if (data?.success) {
       toggleModal();
       formik.resetForm();
+      dispatch(departmentsApi.util.invalidateTags(["deparmentDropdownList"]));
     }
   };
 
@@ -97,6 +101,7 @@ const ActionPopover: React.FC<IActionPopoverContainer> = ({ item }) => {
     const { data } = response;
     if (data?.success) {
       toggleModal();
+      dispatch(departmentsApi.util.invalidateTags(["deparmentDropdownList"]));
     }
   };
 

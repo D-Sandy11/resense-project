@@ -8,6 +8,7 @@ import CustomActionPopoverComponent from "@/shared/CustomActionPopover";
 import CustomConfirmDeleteModal from "@/shared/CustomConfirmDeleteModal";
 import bankAccountApi from "@/features/Settings/BankAccounts/api";
 import employeeApi from "@/features/Employees/EmployeesRecords/api";
+import departmentsApi from "@/features/Settings/Departments/api";
 import {
   useDeleteEducationalUnitMutation,
   useUpdateEducationalUnitMutation,
@@ -64,6 +65,7 @@ const EducationalUnitActionPopOverContainer: React.FC<IEducationalUnitActionPopO
       formik.resetForm();
       dispatch(bankAccountApi.util.invalidateTags(["educationalList"]));
       dispatch(employeeApi.util.invalidateTags(["employeeDropdownList"]));
+      dispatch(departmentsApi.util.invalidateTags(["deparmentDropdownList"]));
     }
   };
 
@@ -76,6 +78,7 @@ const EducationalUnitActionPopOverContainer: React.FC<IEducationalUnitActionPopO
       toggleModal();
       dispatch(bankAccountApi.util.invalidateTags(["educationalList"]));
       dispatch(employeeApi.util.invalidateTags(["employeeDropdownList"]));
+      dispatch(departmentsApi.util.invalidateTags(["deparmentDropdownList"]));
     }
   };
 
