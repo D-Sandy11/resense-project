@@ -112,9 +112,9 @@ const Departments: React.FC = () => {
 
   const handleEduLevelChange = (selectedEduLevelValue: string) => {
     // Checked with conststants
-    selectedEduLevelValue == ("b_ug" || "c_pg" || "d_phd")
-      ? setSelectedClubbedVal("UG/PG/PHD")
-      : setSelectedClubbedVal("");
+    const validValues = ["b_ug", "c_pg", "d_phd"];
+    validValues?.includes(selectedEduLevelValue) ? setSelectedClubbedVal("UG/PG/PHD") : setSelectedClubbedVal("");
+
     const selectedLevel = dropdownData?.data?.edu_level?.find(
       (level: IEduLevel) => level.value === selectedEduLevelValue,
     );
@@ -145,6 +145,7 @@ const Departments: React.FC = () => {
 
   const handleOnCancel = () => {
     toggleCreateAcademicModal();
+    setSelectedClubbedVal("");
     formik.resetForm();
   };
 
@@ -165,6 +166,7 @@ const Departments: React.FC = () => {
 
     if (response?.data?.success) {
       toggleCreateAcademicModal();
+      setSelectedClubbedVal("");
       formik.resetForm();
     }
   };

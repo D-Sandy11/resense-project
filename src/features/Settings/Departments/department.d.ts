@@ -75,6 +75,7 @@ export interface IEditAcademicModal {
   selectedAction: string;
   organisationType: string;
   onEduUnitChanged: (option: React.ReactNode) => void;
+  selectedClubbedVal: string;
 }
 
 export type IUpdateAdminRequest =
@@ -369,6 +370,7 @@ export interface IDepartmentBodyProps {
   educationalUnitData: IOption[];
   organisationType: string;
   onEduUnitChanged: (option: React.ReactNode) => void;
+  selectedClubbedVal: string;
 }
 
 interface ICreateDepartmentResponce {
