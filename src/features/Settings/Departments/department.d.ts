@@ -54,7 +54,7 @@ export interface ICreateAcademicModal {
   handleEduLevelChange: (eduLevel: string) => void;
   activeView: string;
   organisationType: string;
-  onEduUnitChanged: (value: string, option: React.ReactNode) => void;
+  onEduUnitChanged: (option: React.ReactNode) => void;
   selectedClubbedVal: string;
 }
 
@@ -74,7 +74,7 @@ export interface IEditAcademicModal {
   handleEduLevelChange: (eduLevel: string) => void;
   selectedAction: string;
   organisationType: string;
-  onEduUnitChanged: (value: string, option: React.ReactNode) => void;
+  onEduUnitChanged: (option: React.ReactNode) => void;
 }
 
 export type IUpdateAdminRequest =
@@ -226,7 +226,7 @@ export interface IDepartmentComponent {
   activeView: string;
   setActiveView: (activeView: string) => void;
   organisationType: string;
-  onEduUnitChanged: (value: string, option: React.ReactNode) => void;
+  onEduUnitChanged: (option: React.ReactNode) => void;
   selectedClubbedVal: string;
 }
 
@@ -368,7 +368,7 @@ export interface IDepartmentBodyProps {
   handleEduLevelChange: (eduLevel: string) => void;
   educationalUnitData: IOption[];
   organisationType: string;
-  onEduUnitChanged: (value: string, option: React.ReactNode) => void;
+  onEduUnitChanged: (option: React.ReactNode) => void;
 }
 
 interface ICreateDepartmentResponce {

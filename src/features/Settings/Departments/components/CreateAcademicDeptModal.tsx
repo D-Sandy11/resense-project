@@ -51,7 +51,7 @@ const CreateAcademicDeptModal: React.FC<ICreateAcademicModal> = ({
                     placeholder={translator("settings.selectHere")}
                     onChange={(value, option) => {
                       setFieldValue("eduUnit", value);
-                      onEduUnitChanged(value, (option as DefaultOptionType).label);
+                      onEduUnitChanged((option as DefaultOptionType).label);
                     }}
                     value={values.eduUnit || undefined}
                     options={educationalUnitData}
@@ -216,7 +216,7 @@ const CreateAcademicDeptModal: React.FC<ICreateAcademicModal> = ({
                     placeholder={translator("settings.selectHere")}
                     onChange={(value, option) => {
                       setFieldValue("eduUnit", value);
-                      onEduUnitChanged(value, (option as DefaultOptionType).label);
+                      onEduUnitChanged((option as DefaultOptionType).label);
                     }}
                     value={values.eduUnit || undefined}
                     options={educationalUnitData}
