@@ -2,6 +2,8 @@
 import React, { useEffect, useState } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 
+import ErpCoordinatorModal from "../containers/ErpCoordinatorModal";
+
 import { AntdButton, AntdFlex, AntdTypography } from "@/core/AntdWrappers";
 import { UserOutlined } from "@/core/AntdIconsWrappers";
 import CustomModal from "@/shared/CustomModal";
@@ -14,13 +16,13 @@ import { useAppSelector } from "@/redux/reduxHooks";
 import { RootState } from "@/redux/store";
 import translator from "@/i18n/translator";
 import { useGetErpCoordinatorsListQuery } from "../api";
+
 import { academicErpCoordinatorColumns, erpCoordinatorTypes, overallAndOfficeErpCoordinatorColumns } from "../utils";
 
 // TODO: will be uncommented once academic coordinator type is created at backend
 // import { ACADEMIC_ROUTES } from "@/utils/constants/routeConstants";
 // import AcademicCoordinatorTypes from "./AcademicCoordinatorTypes";
 import { ACADEMIC } from "../constants";
-import ErpCoordinatorModal from "../containers/ErpCoordinatorModal";
 
 // ---------------------------------------------------------------------------------------------------------------
 

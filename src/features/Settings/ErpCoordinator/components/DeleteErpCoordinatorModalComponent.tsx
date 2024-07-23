@@ -1,15 +1,14 @@
 import React, { useContext } from "react";
 
+import { ErpCoordinatoActionPopoverContext } from "@/features/Settings/ErpCoordinator/ErpCoordinatoActionPopoverContext";
+
 import { AntdCheckbox, AntdCol, AntdFlex, AntdRow, AntdTypography } from "@/core/AntdWrappers";
 import { EyeOutlined, PaperClipOutlined } from "@/core/AntdIconsWrappers";
-
-import { ErpCoordinatoActionPopoverContext } from "../ErpCoordinatoActionPopoverContext";
-
-import translator from "@/i18n/translator";
-import { IEditDeleteErpCoordinatorFormValues } from "../ErpCoordinator";
-
-import { ACADEMIC } from "../constants";
 import { IFileElement } from "@/shared/DigitalOceanDocsUtils/Components/FilesList";
+import translator from "@/i18n/translator";
+
+import { ACADEMIC } from "@/features/Settings/ErpCoordinator/constants";
+import { IEditDeleteErpCoordinatorFormValues } from "@/features/Settings/ErpCoordinator/ErpCoordinator";
 
 import "./style.scss";
 

@@ -722,6 +722,10 @@
     "overall": "Overall",
     "academic": "Academic",
     "office": "Office",
+    "overallERPCoordinator": "Overall ERP Coordinator",
+    "academicERPCoordinator": "Academic ERP Coordinator",
+    "officeERPCoordinator": "Office ERP Coordinator",
+    "beforeUploadMsg": "is too large. Maximum file size is",
     "modal": {
       "add": "Add ",
       "editModalPrefix": "Edit ",

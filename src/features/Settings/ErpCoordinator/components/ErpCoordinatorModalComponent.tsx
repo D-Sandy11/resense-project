@@ -4,9 +4,11 @@
 import React, { useState } from "react";
 import dayjs from "dayjs";
 
-import { useGetErpCoordinatorsUsersListQuery } from "../api";
-import { DeleteOutlined, EyeOutlined, InboxOutlined, PaperClipOutlined } from "@/core/AntdIconsWrappers";
+import { IErpCoordinatorComponent } from "../ErpCoordinator";
+import DeleteErpCoordinatorModalComponent from "./DeleteErpCoordinatorModalComponent";
 
+import { DeleteOutlined, EyeOutlined, InboxOutlined, PaperClipOutlined } from "@/core/AntdIconsWrappers";
+import { useGetErpCoordinatorsUsersListQuery } from "../api";
 import {
   AntdCol,
   AntdDatePicker,
@@ -18,15 +20,14 @@ import {
   AntdUpload,
 } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
+import CustomModal from "@/shared/CustomModal";
+
+import { coordinatorTypesList } from "../utils";
 
 import { ACADEMIC } from "../constants";
 import { STANDARD_DATE_FORMAT } from "@/utils/constants/dateConstants";
 import { ADD, DELETE, EDIT } from "@/features/Settings/constants";
-import DeleteErpCoordinatorModalComponent from "./DeleteErpCoordinatorModalComponent";
-import { coordinatorTypesList } from "../utils";
-import CustomModal from "@/shared/CustomModal";
 import { UploadedFile } from "../containers/ErpCoordinatorModal";
-import { IErpCoordinatorComponent } from "../ErpCoordinator";
 
 import "./style.scss";
 

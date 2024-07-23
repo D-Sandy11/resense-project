@@ -5,15 +5,18 @@ import React from "react";
 import { FormikProps } from "formik";
 
 import ErpCoordinatorModalComponent from "../components/ErpCoordinatorModalComponent";
+
 import { AntdUpload, UploadChangeParam, UploadFile } from "@/core/AntdWrappers";
 
 import { setNotification } from "@/shared/Notification/slice";
-import { SUCCESS } from "@/utils/constants/appConstants";
 import { useAppDispatch } from "@/redux/reduxHooks";
 import { s3ClientSingleton } from "@/shared/DigitalOceanDocsUtils/Containers/S3Client";
 import { useDeleteDocumentsMutation } from "@/shared/DigitalOceanDocsUtils/api";
+
+import { SUCCESS } from "@/utils/constants/appConstants";
 import { ADD } from "@/features/Settings/constants";
 import { IEditDeleteErpCoordinatorFormValues } from "../ErpCoordinator";
+import translator from "@/i18n/translator";
 
 interface IErpCoordinatorModal {
   formik: FormikProps<IEditDeleteErpCoordinatorFormValues>;
@@ -67,7 +70,10 @@ const ErpCoordinatorModal: React.FC<IErpCoordinatorModal> = ({ formik, erpCoordi
     // debugger
     if (file.size > maxSizeBytes) {
       dispatch(
-        setNotification({ type: SUCCESS, message: `${file.name} is too large. Maximum file size is ${maxSizeMB} MB.` }),
+        setNotification({
+          type: SUCCESS,
+          message: `${file.name} ${translator("erpCoordinator.beforeUploadMsg")} ${maxSizeMB} MB.`,
+        }),
       );
       return AntdUpload.LIST_IGNORE; // This will prevent the file from being added to the list
     }

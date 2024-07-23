@@ -9,12 +9,11 @@ import ErpCoordinatorsListing from "../containers/ErpCoordinatorListing";
 // import AcademicCoordinatorTypes from "./AcademicCoordinatorTypes";
 
 import CustomTabs from "@/shared/CustomTab";
-
+import NotFound from "@/shared/NotFound";
 import translator from "@/i18n/translator";
 
-import { ERP_COORDINATOR_ROUTES } from "@/utils/constants/routeConstants";
 import { COORDINATOR_TYPE_ROUTE } from "../constants";
-import NotFound from "@/shared/NotFound";
+import { ERP_COORDINATOR_ROUTES } from "@/utils/constants/routeConstants";
 
 const { Title } = AntdTypography;
 
@@ -28,17 +27,17 @@ const ErpCoordinatorsTabComponent: React.FC = () => {
   const erpCoordinatorTypesTabItems = [
     {
       key: OVERALL_ERP_COORDINATOR_ROUTE,
-      label: "Overall ERP Coordinator",
+      label: translator("erpCoordinator.overallERPCoordinator"),
       children: <ErpCoordinatorsListing />,
     },
     {
       key: ACADEMIC_ERP_COORDINATOR_ROUTE,
-      label: "Academic ERP Coordinator",
+      label: translator("erpCoordinator.academicERPCoordinator"),
       children: <NotFound />,
     },
     {
       key: OFFICE_ERP_COORDINATOR_ROUTE,
-      label: "Office ERP Coordinator",
+      label: translator("erpCoordinator.officeERPCoordinator"),
       children: <ErpCoordinatorsListing />,
     },
   ];

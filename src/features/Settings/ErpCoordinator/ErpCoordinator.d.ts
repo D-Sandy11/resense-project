@@ -115,3 +115,7 @@ interface IDeleteErpCoordinatorResponse {
   message: string;
   success: boolean;
 }
+
+interface IErpCoordinatorActionPopoverContainer {
+  rowData: IErpCoordinatorData;
+}

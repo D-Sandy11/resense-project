@@ -18,10 +18,11 @@ import {
 } from "@/shared/DigitalOceanDocsUtils/api";
 import erpCoordinatorsApi, { useAddErpCoordinatorMutation } from "../api";
 
+import { addErpCoordinatorInitialValues, erpCoordinatorTypesForGetListApi } from "../utils";
 import { validationSchema } from "../validtions";
+
 import { ERP_COORDINATOR_RESOURCEABLE_TYPE } from "../constants";
 import { SCHEMA_NAMES } from "@/shared/DigitalOceanDocsUtils/constants";
-import { addErpCoordinatorInitialValues, erpCoordinatorTypesForGetListApi } from "../utils";
 import { IFileElement } from "@/shared/DigitalOceanDocsUtils/Components/FilesList";
 
 // TODO: move interfaces to types file

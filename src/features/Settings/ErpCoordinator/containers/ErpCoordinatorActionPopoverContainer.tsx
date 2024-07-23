@@ -3,32 +3,33 @@ import React, { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { useFormik } from "formik";
 
-import CustomActionPopoverComponent from "@/shared/CustomActionPopover";
+import ErpCoordinatorModal from "@/features/Settings/ErpCoordinator/containers/ErpCoordinatorModal";
 
 import { useAppDispatch, useAppSelector } from "@/redux/reduxHooks";
 import { RootState } from "@/redux/store";
 
-import { ErpCoordinatoActionPopoverContext } from "../ErpCoordinatoActionPopoverContext";
+import { ErpCoordinatoActionPopoverContext } from "@/features/Settings/ErpCoordinator/ErpCoordinatoActionPopoverContext";
+import CustomActionPopoverComponent from "@/shared/CustomActionPopover";
+import { s3ClientSingleton } from "@/shared/DigitalOceanDocsUtils/Containers/S3Client";
+import { SCHEMA_NAMES } from "@/shared/DigitalOceanDocsUtils/constants";
 import { useLazyListDocumentsQuery, useUploadDocumentMutation } from "@/shared/DigitalOceanDocsUtils/api";
 import erpCoordinatorsApi, {
   useDeleteErpCoordinatorMutation,
   useLazyGetErpCoordinatorQuery,
   useUpdateErpCoordinatorMutation,
-} from "../api";
+} from "@/features/Settings/ErpCoordinator/api";
 
-import { editDeleteErpCoordinatorInitialValues, getActionListArray } from "../utils";
-import { validationSchema } from "../validtions";
+import { editDeleteErpCoordinatorInitialValues, getActionListArray } from "@/features/Settings/ErpCoordinator/utils";
+
 import { DELETE, EDIT } from "@/features/Settings/constants";
-import { ERP_COORDINATOR_RESOURCEABLE_TYPE } from "../constants";
-import ErpCoordinatorModal from "./ErpCoordinatorModal";
-import { IEditDeleteErpCoordinatorFormValues, IErpCoordinatorData } from "../ErpCoordinator";
-import { s3ClientSingleton } from "@/shared/DigitalOceanDocsUtils/Containers/S3Client";
-import { SCHEMA_NAMES } from "@/shared/DigitalOceanDocsUtils/constants";
-import { IDocumentsPathArray } from "./ErpCoordinatorListing";
+import { ERP_COORDINATOR_RESOURCEABLE_TYPE } from "@/features/Settings/ErpCoordinator/constants";
 
-interface IErpCoordinatorActionPopoverContainer {
-  rowData: IErpCoordinatorData;
-}
+import {
+  IEditDeleteErpCoordinatorFormValues,
+  IErpCoordinatorActionPopoverContainer,
+} from "@/features/Settings/ErpCoordinator/ErpCoordinator";
+import { IDocumentsPathArray } from "@/features/Settings/ErpCoordinator/containers/ErpCoordinatorListing";
+import { validationSchema } from "@/features/Settings/ErpCoordinator/validtions";
 
 const ErpCoordinatorActionPopoverContainer: React.FC<IErpCoordinatorActionPopoverContainer> = ({ rowData }) => {
   const [isOpen, setIsOpen] = useState(false);
