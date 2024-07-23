@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 
 import { AntdDivider, AntdButton, Typography, AntdTooltip, AntdFlex, AntdRow, AntdCol } from "@/core/AntdWrappers";
 import { EditOutlined, InfoCircleOutlined } from "@/core/AntdIconsWrappers";
@@ -11,36 +11,23 @@ import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import { subFacultyColumns, bluNodeDetailsModifier } from "@/features/Settings/UniversityOrInstitute/utils";
 import translator from "@/i18n/translator";
 
-import {
-  IBasicDetailsOrganizationValues,
-  IEduLevelItem,
-  IBluNodeDetailsProps,
-} from "@/features/Settings/UniversityOrInstitute/universityOrInstitute";
+import { IEduLevelItem, IBluNodeDetailsProps } from "@/features/Settings/UniversityOrInstitute/universityOrInstitute";
 
 import { themeConfig } from "@/ThemeConfig";
 
 const { Text } = Typography;
 
-type TItemType = IEduLevelItem | IBasicDetailsOrganizationValues;
-
 const BluNodeDetailsComponent: React.FC<IBluNodeDetailsProps> = ({
   isModalVisible,
   modalIdentifier,
-  handleModalIdentifier,
   toggleModal,
   formik,
   handleFormSubmit,
   bluNodeDetailsInitialValues,
   academicYearsData,
+  handleEditClick,
+  selectedItem,
 }) => {
-  const [selectedItem, setSelectedItem] = useState<null | IEduLevelItem | typeof bluNodeDetailsInitialValues>(null);
-
-  const handleEditClick = (item: TItemType, modifier: string) => {
-    setSelectedItem(item);
-    toggleModal();
-    handleModalIdentifier(modifier);
-  };
-
   return (
     <AntdFlex vertical>
       <AntdFlex vertical justify="flex-start" className="py-1.5">
