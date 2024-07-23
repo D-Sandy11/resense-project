@@ -21,6 +21,8 @@ import { FileListContext } from "@/features/Settings/ErpCoordinator/containers/E
 
 import { ZERO } from "@/utils/constants/appConstants";
 
+import "./style.scss";
+
 const { Text } = AntdTypography;
 
 export interface IFileElement {
@@ -114,28 +116,30 @@ const FilesListComponent: React.FC<IFilesListComponent> = ({ documentsListParent
         />
 
         <AntdDivider />
-
-        <AntdUpload
-          multiple
-          // onChange={handleUploadFileChange}
-          // customRequest={handleUploadFileChange1}
-          fileList={
-            docList
-              ? docList.map((file: File) => ({
-                  uid: (file as any).uid, // TODO: need to give proper type instead of any
-                  name: file.name,
-                  status: "done",
-                  originFileObj: file,
-                }))
-              : []
-          }
-          beforeUpload={beforeUpload}
-        >
-          <AntdButton type="primary" className="wp-100">
-            <ArrowUpOutlined />
-            {translator("documents.upload")}
-          </AntdButton>
-        </AntdUpload>
+        <AntdFlex gap="middle">
+          <AntdUpload
+            multiple
+            // onChange={handleUploadFileChange}
+            // customRequest={handleUploadFileChange1}
+            fileList={
+              docList
+                ? docList.map((file: File) => ({
+                    uid: (file as any).uid, // TODO: need to give proper type instead of any
+                    name: file.name,
+                    status: "done",
+                    originFileObj: file,
+                  }))
+                : []
+            }
+            beforeUpload={beforeUpload}
+          >
+            <AntdButton type="primary" className="wp-100">
+              <ArrowUpOutlined />
+              {translator("documents.upload")}
+            </AntdButton>
+          </AntdUpload>
+          <AntdButton onClick={togglePopover}>{translator("modal.cancelButtonText")}</AntdButton>
+        </AntdFlex>
       </>
     );
   };
@@ -172,6 +176,7 @@ const FilesListComponent: React.FC<IFilesListComponent> = ({ documentsListParent
           placement="bottomRight"
           open={isPopOverListOpen}
           onOpenChange={togglePopover}
+          className="erp-doc-popover"
         />
       )}
 

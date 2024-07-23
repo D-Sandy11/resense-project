@@ -11,7 +11,7 @@ export const validationSchema = Yup.object().shape({
     .min(yesterday, "erpCoordinator.errors.fromDateGreaterThanToday"),
   to: Yup.date()
     .nullable()
-    .min(yesterday, "erpCoordinator.errors.fromDateGreaterThanToday")
+    .min(yesterday, "erpCoordinator.errors.toDateGreaterThanToday")
     .test("is-after-from", "erpCoordinator.errors.toDateGreaterThanFromDate", function (value) {
       const { from } = this.parent;
       if (!value) return true; // If `to` is null, skip validation

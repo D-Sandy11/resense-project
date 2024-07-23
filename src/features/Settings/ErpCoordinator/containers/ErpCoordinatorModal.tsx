@@ -12,11 +12,13 @@ import { setNotification } from "@/shared/Notification/slice";
 import { useAppDispatch } from "@/redux/reduxHooks";
 import { s3ClientSingleton } from "@/shared/DigitalOceanDocsUtils/Containers/S3Client";
 import { useDeleteDocumentsMutation } from "@/shared/DigitalOceanDocsUtils/api";
+import erpCoordinatorsApi from "../api";
+
+import translator from "@/i18n/translator";
 
 import { SUCCESS } from "@/utils/constants/appConstants";
 import { ADD } from "@/features/Settings/constants";
 import { IEditDeleteErpCoordinatorFormValues } from "../ErpCoordinator";
-import translator from "@/i18n/translator";
 
 interface IErpCoordinatorModal {
   formik: FormikProps<IEditDeleteErpCoordinatorFormValues>;
@@ -67,7 +69,6 @@ const ErpCoordinatorModal: React.FC<IErpCoordinatorModal> = ({ formik, erpCoordi
   };
 
   const beforeUpload = (file: File) => {
-    // debugger
     if (file.size > maxSizeBytes) {
       dispatch(
         setNotification({
@@ -89,8 +90,23 @@ const ErpCoordinatorModal: React.FC<IErpCoordinatorModal> = ({ formik, erpCoordi
   const deleteSingleDocumentFromDB = async (documentUid: string) => {
     const deleteApiCallResponse = await deleteDocuments(documentUid);
 
+    // TODO: on doc delete in edit modal, list not rerendering
+    if (deleteApiCallResponse?.data?.success) {
+      dispatch(erpCoordinatorsApi.util.invalidateTags(["erpCoordinatorsList"]));
+
+      // formik.values set doc in formik after delete
+      formik.setFieldValue(
+        "documents",
+        formik?.values?.documents?.filter((doc: any) => doc?.attributes?.uid != documentUid),
+      );
+
+      dispatch(erpCoordinatorsApi.util.invalidateTags(["erpCoordinatorShow"]));
+    }
+
     console.log("deleteApiCallResponse", deleteApiCallResponse);
   };
+
+  console.log("first------------------", formik.values.documents);
 
   const deleteDocumentFromDigitalOcean = async (filePath: string) => {
     const deleteFromDigitalOceanResponse = await s3ClientSingleton.deleteFile(filePath);

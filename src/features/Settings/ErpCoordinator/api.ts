@@ -20,12 +20,12 @@ import {
 
 const { ERP_COORDINATORS, ERP_COORDINATOR_USERS_LIST } = ERP_COORDINATOR_API_ENDPOINTS;
 
-const { ERP_COORDINATORS_LIST } = API_TAG_TYPES;
+const { ERP_COORDINATORS_LIST, ERP_COORDINATOR_SHOW } = API_TAG_TYPES;
 
 const erpCoordinatorsApi = createApi({
   reducerPath: "erpCoordinatorsApi",
   baseQuery: axiosBaseQuery(),
-  tagTypes: [ERP_COORDINATORS_LIST],
+  tagTypes: [ERP_COORDINATORS_LIST, ERP_COORDINATOR_SHOW],
   endpoints: (builder) => ({
     getErpCoordinatorsList: builder.query<IErpCoordinatorsListResponse, IErpCoordinatorsListRequest>({
       query: (data) => ({
@@ -40,6 +40,7 @@ const erpCoordinatorsApi = createApi({
         url: `${ERP_COORDINATORS}/${data.uid}`,
         method: GET,
       }),
+      providesTags: [ERP_COORDINATOR_SHOW],
     }),
     getErpCoordinatorsUsersList: builder.query<IErpCoordinatorsUsersListResponse, void>({
       query: (data) => ({
