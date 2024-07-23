@@ -31,7 +31,7 @@ const AcademicYearEditForm: React.FC<IAcademicYearEditFormProps> = ({
 
         <AntdFlex justify="space-between">
           <AntdFlex vertical gap="small">
-            <Text>{translator("settings.academicYear.academicyearstartDate")}</Text>
+            <Text className="fs-3 form-label-text">{translator("settings.academicYear.academicyearstartDate")}</Text>
             <AntdForm.Item
               validateStatus={errors.startDate && touched.startDate ? "error" : ""}
               help={errors.startDate && touched.startDate ? translator(errors.startDate) : ""}
@@ -45,7 +45,7 @@ const AcademicYearEditForm: React.FC<IAcademicYearEditFormProps> = ({
             </AntdForm.Item>
           </AntdFlex>
           <AntdFlex vertical gap="small">
-            <Text>{translator("settings.academicYear.academicyearEndDate")}</Text>
+            <Text className="fs-3 form-label-text">{translator("settings.academicYear.academicyearEndDate")}</Text>
             <AntdForm.Item
               validateStatus={errors.endDate && touched.endDate ? "error" : ""}
               help={errors.endDate && touched.endDate ? translator(errors.endDate) : ""}
