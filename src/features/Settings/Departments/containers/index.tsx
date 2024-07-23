@@ -19,7 +19,7 @@ import {
   mapFaculty,
 } from "@/features/Settings/Departments/utils";
 import { ACADEMIC, ACTIVE, CLOSED_DEPARMENTS } from "@/features/Settings/constants";
-import { mapValuesWithLabels } from "@/utils/mapKeyWithLabels";
+import { mapValuesWithLabelsForDeparments } from "@/utils/mapKeyWithLabels";
 
 import { ICreateDepartmentValues, IDepartment, IEduLevel, IFaculty } from "@/features/Settings/Departments/department";
 import { useAppSelector } from "@/redux/reduxHooks";
@@ -71,8 +71,8 @@ const Departments: React.FC = () => {
             const { subfaculty_of_study, edu_levels } = department.attributes;
             const updatedAttributes = {
               ...department.attributes,
-              subfaculty_of_study: mapValuesWithLabels(subfaculty_of_study, subFacultyOptions),
-              edu_levels: mapValuesWithLabels(edu_levels, facultyOptions),
+              subfaculty_of_study: mapValuesWithLabelsForDeparments(subfaculty_of_study, subFacultyOptions),
+              edu_levels: mapValuesWithLabelsForDeparments(edu_levels, facultyOptions),
             };
 
             return {

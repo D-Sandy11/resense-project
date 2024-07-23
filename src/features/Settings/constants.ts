@@ -38,6 +38,7 @@ export const PG = "pg";
 
 //Educational Unit constants
 export const UNIVERSITY = "University";
+export const UGPGPHD = "UG/PG/PHD";
 
 //system constants
 export const PROGRAM_DURATIONS_CONSTANTS = "program_durations";
