@@ -25,7 +25,7 @@ const FormFieldComponent: React.FC<IFormFieldProps> = ({
   searchText,
 }) => {
   return (
-    <AntdFlex vertical gap={20} className="flex-1 ovf-y p-1.5">
+    <AntdFlex vertical gap={20} className="flex-1 ovf-y">
       <AntdFlex justify="space-between" align="center" className="mb-0.25">
         <AntdTypography.Title level={5} className="fw-bold">
           {translator("employeeFormFields.title")}
@@ -77,7 +77,9 @@ const FormFieldComponent: React.FC<IFormFieldProps> = ({
           <CustomAsteriskMark value={translator("employeeFormFields.notEditable")} />
           <AntdTypography.Text>
             {translator("employeeFormFields.showOutOf")}
-            {paginatedData.length === 0 ? filteredDataSource.length : paginatedData.length}
+            <AntdTypography.Text className="fw-bold">
+              {paginatedData.length === 0 ? filteredDataSource.length : paginatedData.length}
+            </AntdTypography.Text>
             {translator("employeeFormFields.of")} {count}
           </AntdTypography.Text>
         </AntdForm>

@@ -49,12 +49,13 @@ const JoiningInformationCreateModalBody: React.FC<ICreateJoiningInformationModal
   return (
     <AntdForm form={form} layout="vertical" onFinish={handleOnSubmit}>
       <AntdFlex vertical={true} gap={"middle"}>
-        <AntdFlex>
+        <AntdFlex className="rs-org-steps-wrap py-1">
           <AntdFlex>
             <LeftCircleOutlined onClick={handleSelectedStep} />
           </AntdFlex>
           <Steps
             size="small"
+            className="rs-org-steps align-center jst-center"
             current={1}
             items={[
               { title: translator("employee.employeeRecord.modal.employeeInformationStep") },
