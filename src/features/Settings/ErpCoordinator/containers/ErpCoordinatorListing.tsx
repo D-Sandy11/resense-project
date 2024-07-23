@@ -24,6 +24,7 @@ import { SCHEMA_NAMES } from "@/shared/DigitalOceanDocsUtils/constants";
 import { addErpCoordinatorInitialValues, erpCoordinatorTypesForGetListApi } from "../utils";
 import { IFileElement } from "@/shared/DigitalOceanDocsUtils/Components/FilesList";
 
+// TODO: move interfaces to types file
 export interface IAddErpCoordinatorFormValues {
   name: string | undefined;
   from: string | null;
@@ -31,6 +32,12 @@ export interface IAddErpCoordinatorFormValues {
   to: string | null;
 }
 
+export interface IDocumentsPathArray {
+  documentName: string;
+  documentPath: string;
+}
+
+// TODO: move this context to context's file
 interface IFileListContext {
   filesListArray: IFileElement[];
   handleDocumentsClick: (erpCoordinatorUid: string) => void;
@@ -115,11 +122,6 @@ const ErpCoordinatorsListing: React.FC = () => {
   // ---------------------------------------------------------------------------------------------------------------
 
   // Upload multiple files to Digital ocean
-
-  interface IDocumentsPathArray {
-    documentName: string;
-    documentPath: string;
-  }
 
   const uploadDocumentToDigitalOcean = async (erpCoordinatorUid: string, filesArray: File[] = []) => {
     const documentsPathArray: IDocumentsPathArray[] = [];

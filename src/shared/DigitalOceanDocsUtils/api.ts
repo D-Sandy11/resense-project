@@ -33,7 +33,7 @@ const documentsApi = createApi({
         url: DOCUMENTS_API_ENDPOINT,
         method: POST,
         data,
-        showSuccesNotification: true,
+        // showSuccesNotification: true,
       }),
       invalidatesTags: [DOCUMENTS_LIST],
     }),
@@ -41,7 +41,7 @@ const documentsApi = createApi({
       query: (uid) => ({
         url: `${DOCUMENTS_API_ENDPOINT}/${uid}`,
         method: DELETE,
-        showSuccesNotification: true,
+        // showSuccesNotification: true,
       }),
       invalidatesTags: [DOCUMENTS_LIST],
     }),

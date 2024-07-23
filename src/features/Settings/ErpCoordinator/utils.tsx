@@ -115,8 +115,8 @@ export const overallAndOfficeErpCoordinatorColumns = (): ColumnType<IErpCoordina
     dataIndex: ["attributes", "status"],
     key: "status",
     filters: [
-      { text: translator("erpCoordinator.active"), value: ACTIVE },
-      { text: translator("erpCoordinator.inactive"), value: INACTIVE },
+      { text: translator("filter.active"), value: ACTIVE },
+      { text: translator("filter.inactive"), value: INACTIVE },
     ],
     onFilter: (value, record) => record.attributes.status === value,
     render: (item: string) => <StatusTagComponent item={item} />,

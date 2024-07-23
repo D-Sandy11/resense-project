@@ -21,7 +21,7 @@ export interface IErpCoordinatorComponent {
   beforeUpload: any;
   handleViewFileClick: any;
   handleDeleteFile: any;
-  handleRemoveFile: any;
+  // handleRemoveFile: any;
 }
 
 // api types
@@ -104,6 +104,7 @@ interface IUpdateErpCoordinatorRequest {
 }
 
 interface IUpdateErpCoordinatorResponse {
+  [x: string]: any;
   data: IErpCoordinatorData;
   message: string;
   success: boolean;

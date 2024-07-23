@@ -12,7 +12,7 @@ import { SUCCESS } from "@/utils/constants/appConstants";
 import { useAppDispatch } from "@/redux/reduxHooks";
 import { s3ClientSingleton } from "@/shared/DigitalOceanDocsUtils/Containers/S3Client";
 import { useDeleteDocumentsMutation } from "@/shared/DigitalOceanDocsUtils/api";
-import { ADD, EDIT } from "@/features/Settings/constants";
+import { ADD } from "@/features/Settings/constants";
 import { IEditDeleteErpCoordinatorFormValues } from "../ErpCoordinator";
 
 interface IErpCoordinatorModal {
@@ -100,27 +100,25 @@ const ErpCoordinatorModal: React.FC<IErpCoordinatorModal> = ({ formik, erpCoordi
     }
   };
 
-  console.log("formik values ------------------", formik.values);
-
   // const handleViewFileClick = (doc: { attributes: { url: string } }) => {
   const handleViewFileClick = (file: any) => {
     const filePath = file?.originFileObj ? file?.originFileObj?.attributes.url : file?.attributes.url;
     s3ClientSingleton.viewFile(filePath);
   };
 
-  const handleRemoveFile = (file: UploadedFile, fileList: UploadedFile[], actions: any) => {
-    console.log(actions);
-    if (selectedAction === ADD) {
-      fileList.filter((f) => f.uid !== file.uid);
-    } else if (selectedAction === EDIT) {
-      // if(newly added) {
-      // } else {
-      //   from db
-      // }
-    }
-    // Implement your custom remove logic here
-    console.log("Remove file:", file);
-  };
+  // const handleRemoveFile = (file: UploadedFile, fileList: UploadedFile[], actions: any) => {
+  //   console.log(actions);
+  //   if (selectedAction === ADD) {
+  //     fileList.filter((f) => f.uid !== file.uid);
+  //   } else if (selectedAction === EDIT) {
+  //     // if(newly added) {
+  //     // } else {
+  //     //   from db
+  //     // }
+  //   }
+  //   // Implement your custom remove logic here
+  //   console.log("Remove file:", file);
+  // };
 
   // ------------------------------------------------------------------------------------------------------------------------
 
@@ -132,7 +130,7 @@ const ErpCoordinatorModal: React.FC<IErpCoordinatorModal> = ({ formik, erpCoordi
       onFileChange={onFileChange}
       beforeUpload={beforeUpload}
       handleViewFileClick={handleViewFileClick}
-      handleRemoveFile={handleRemoveFile}
+      // handleRemoveFile={handleRemoveFile}
       handleDeleteFile={handleDeleteFile}
     />
   );

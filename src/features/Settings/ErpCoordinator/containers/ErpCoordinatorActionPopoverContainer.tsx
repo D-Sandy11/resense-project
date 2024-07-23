@@ -1,15 +1,16 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import React, { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { useFormik } from "formik";
 
 import CustomActionPopoverComponent from "@/shared/CustomActionPopover";
 
-import { useAppSelector } from "@/redux/reduxHooks";
+import { useAppDispatch, useAppSelector } from "@/redux/reduxHooks";
 import { RootState } from "@/redux/store";
 
 import { ErpCoordinatoActionPopoverContext } from "../ErpCoordinatoActionPopoverContext";
-import { useLazyListDocumentsQuery } from "@/shared/DigitalOceanDocsUtils/api";
-import {
+import { useLazyListDocumentsQuery, useUploadDocumentMutation } from "@/shared/DigitalOceanDocsUtils/api";
+import erpCoordinatorsApi, {
   useDeleteErpCoordinatorMutation,
   useLazyGetErpCoordinatorQuery,
   useUpdateErpCoordinatorMutation,
@@ -21,6 +22,9 @@ import { DELETE, EDIT } from "@/features/Settings/constants";
 import { ERP_COORDINATOR_RESOURCEABLE_TYPE } from "../constants";
 import ErpCoordinatorModal from "./ErpCoordinatorModal";
 import { IEditDeleteErpCoordinatorFormValues, IErpCoordinatorData } from "../ErpCoordinator";
+import { s3ClientSingleton } from "@/shared/DigitalOceanDocsUtils/Containers/S3Client";
+import { SCHEMA_NAMES } from "@/shared/DigitalOceanDocsUtils/constants";
+import { IDocumentsPathArray } from "./ErpCoordinatorListing";
 
 interface IErpCoordinatorActionPopoverContainer {
   rowData: IErpCoordinatorData;
@@ -41,6 +45,8 @@ const ErpCoordinatorActionPopoverContainer: React.FC<IErpCoordinatorActionPopove
   const location = useLocation();
   const currentPath: string = location.pathname.split("/").pop() ?? "";
   const actionListArray = getActionListArray(currentPath);
+
+  const dispatch = useAppDispatch();
 
   const {
     data: {
@@ -103,44 +109,166 @@ const ErpCoordinatorActionPopoverContainer: React.FC<IErpCoordinatorActionPopove
 
   // -------------------------------------------------------------------------------------------------------------
 
+  const [uploadDocument] = useUploadDocumentMutation();
+
+  const uploadFileApiCall = async (documentsArray: IDocumentsPathArray[], erpCoordinatorUid: string) => {
+    try {
+      const documentsRequestArray = documentsArray?.map((doc) => ({
+        file_name: doc.documentName,
+        url: doc.documentPath,
+        resourceable_id: erpCoordinatorUid,
+        resourceable_type: ERP_COORDINATOR_RESOURCEABLE_TYPE,
+        org_uid,
+      }));
+
+      const saveDocUrlsToBackendRequestParams = {
+        documents: documentsRequestArray,
+      };
+
+      const response = await uploadDocument(saveDocUrlsToBackendRequestParams);
+
+      // TODO:
+      // const allUploadsSuccessful = response?.data?.data.every((response) => result === true);
+
+      // if (allUploadsSuccessful) {
+      // refetchErpCoordinatorsListApi();
+      dispatch(erpCoordinatorsApi.util.invalidateTags(["erpCoordinatorsList"]));
+      // }
+
+      console.log("Upload files to backend api response", response);
+    } catch (error) {
+      console.log("Error while multiple files api call", error);
+    }
+  };
+
+  const uploadDocumentToDigitalOcean = async (erpCoordinatorUid: string, filesArray: File[] = []) => {
+    const documentsPathArray: IDocumentsPathArray[] = [];
+    let results;
+
+    // Dinesh previous: const filesArrayToItterate = filesArray ? filesArray : formik.values.documents;
+    const filesArrayToItterate = filesArray.length ? filesArray : formik.values.documents || [];
+    // documents = filesArray.length ? filesArray : formik.values.documents;
+    // const filesArrayToItterate = documents;
+    // fixes;
+    try {
+      // Dinesh: added if block
+      if (filesArrayToItterate.length > 0) {
+        const uploadPromises = filesArrayToItterate?.map(async (file: File) => {
+          const filePath = `${s3ClientSingleton.bucketName}/${org_uid}/${SCHEMA_NAMES.ERP_COORDINATOR}/${erpCoordinatorUid}/${file.name}`;
+          documentsPathArray.push({ documentName: file.name, documentPath: filePath });
+
+          await s3ClientSingleton.uploadFile(filePath, file);
+        });
+        results = await Promise.all(uploadPromises);
+        console.log("All files uploaded to digital ocean successfully:", results);
+
+        // TODO: add check for successful digital ocean file upload
+        // Check if all uploads were successful
+        // const allUploadsSuccessful = results.every((result) => result === true);
+
+        // if (allUploadsSuccessful) {
+
+        // const filePath = `${s3ClientSingleton.bucketName}/${org_uid}/${SCHEMA_NAMES.ERP_COORDINATOR}/${erpCoordinatorUid}/${file.name}`;
+        // documentsPathArray.push({ documentName: file.name, documentPath: filePath });
+
+        // const response = await s3ClientSingleton.uploadFile(filePath, file);
+        // if (response) {
+        uploadFileApiCall(documentsPathArray, erpCoordinatorUid);
+        // }
+        // }
+      }
+    } catch (error) {
+      console.error("One or more file uploads failed:", error);
+    }
+  };
+
+  // const uploadSingleDocumentToDigitalOcean = async (erpCoordinatorUid: string, file: any) => {
+  //   const documentsPathArray = [];
+  //   const filePath = `${s3ClientSingleton.bucketName}/${org_uid}/${SCHEMA_NAMES.ERP_COORDINATOR}/${erpCoordinatorUid}/${file.name}`;
+  //   documentsPathArray.push({ documentName: file.name, documentPath: filePath });
+
+  //   const response = await s3ClientSingleton.uploadFile(filePath, file);
+  //   if (response) {
+  //     uploadFileApiCall(documentsPathArray, erpCoordinatorUid);
+  //   }
+  // };
+
+  // TODO: move to constants file
+
+  // maximum file size in MB
+  const maxSizeMB = 5;
+  const maxSizeBytes = maxSizeMB * 1024 * 1024;
+
+  const handleOnEditDocuments = (erpCoordinatorUid: string, filesList: any) => {
+    const newlyUploadedFiles = filesList.filter((file: any) => !file.attributes);
+
+    if (newlyUploadedFiles) {
+      const fileList: any = newlyUploadedFiles
+        .filter((file: any) => {
+          if (file.originFileObj && file.originFileObj.size > maxSizeBytes && file.status === "uploading") {
+            return false; // Exclude files that exceed the size limit
+          }
+          return true;
+        })
+        .map((file: any) => {
+          return {
+            uid: file.uid,
+            name: file.name,
+            status: file.status ?? "done",
+            originFileObj: file.originFileObj as File,
+          };
+        });
+
+      uploadDocumentToDigitalOcean(erpCoordinatorUid, fileList);
+    }
+  };
+
+  // -------------------------------------------------------------------------------------------------------------
+
   // Edit and Delete Erp Coordinator API calls
 
   const [updateErpCoordinator] = useUpdateErpCoordinatorMutation();
   const [deleteErpCoordinator] = useDeleteErpCoordinatorMutation();
 
   const onErpCoordinatorModalSubmit = async () => {
-    if (selectedAction === EDIT) {
-      // Edit api call
-      const erpCoordinatorData = {
-        erp_coordinator: {
-          from_date: formik.values.from,
-          to_date: formik.values.to,
-        },
-      };
+    try {
+      if (selectedAction === EDIT) {
+        // Edit api call
+        const erpCoordinatorData = {
+          erp_coordinator: {
+            from_date: formik.values.from,
+            to_date: formik.values.to,
+          },
+        };
 
-      const data = {
-        erpCoordinatorData,
-        uid: rowData?.attributes?.uid,
-      };
+        const data = {
+          erpCoordinatorData,
+          uid: rowData?.attributes?.uid,
+        };
 
-      const response = await updateErpCoordinator(data);
+        const response = await updateErpCoordinator(data);
 
-      if (response?.data?.success) {
-        setIsModalOpen(!isModalOpen);
-        formik.resetForm();
-        setSelectedAction("");
+        if (response?.data?.success) {
+          handleOnEditDocuments(response?.data?.data?.attributes?.uid, formik?.values?.documents);
+
+          setIsModalOpen(!isModalOpen);
+          formik.resetForm();
+          setSelectedAction("");
+        }
       }
-    }
-    if (selectedAction === DELETE) {
-      // Delete api call
-      const response = await deleteErpCoordinator(rowData?.attributes?.uid);
+      if (selectedAction === DELETE) {
+        // Delete api call
+        const response = await deleteErpCoordinator(rowData?.attributes?.uid);
 
-      if (response?.data?.success) {
-        setIsModalOpen(!isModalOpen);
-        formik.resetForm();
-        setSelectedAction("");
-        toggleConfirmDelete();
+        if (response?.data?.success) {
+          setIsModalOpen(!isModalOpen);
+          formik.resetForm();
+          setSelectedAction("");
+          toggleConfirmDelete();
+        }
       }
+    } catch (error) {
+      console.log("Error while uploading or deleting doc", error);
     }
   };
 

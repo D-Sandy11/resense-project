@@ -753,5 +753,9 @@
   },
   "accessRights": {
     "accessRights": "Access Rights"
+  },
+  "filter": {
+    "active": "Active",
+    "inactive": "Inactive"
   }
 }

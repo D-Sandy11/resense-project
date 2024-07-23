@@ -187,6 +187,7 @@ const FilesListComponent: React.FC<IFilesListComponent> = ({ documentsListParent
           handlePrimaryButtonClick={onConfirmDocumentDeleteClick}
           handleOnCancel={handleCancelClick}
           isDanger={true}
+          className="rs-org-modal rs-org-modal-sm"
         >
           {translator("documents.deleteModalContent")}
         </CustomModal>
