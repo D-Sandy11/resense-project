@@ -11,7 +11,7 @@ const { EMPLOYEE_RECORDS, EMPLOYEE_SETTINGS } = EMPLOYEES_ROUTES;
 
 const Employees = () => {
   return (
-    <AntdFlex className="flex-1 ovf-y pt-1 px-0.5" gap={12}>
+    <AntdFlex className="flex-1 ovf-y py-1 px-0.5" gap={12}>
       <AntdFlex className="flex-1 ovf-y">
         <Routes>
           <Route index element={<Navigate to={EMPLOYEE_RECORDS} replace />} />

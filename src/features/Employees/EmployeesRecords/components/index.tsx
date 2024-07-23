@@ -12,6 +12,7 @@ import {
   AntdInput,
   AntdRow,
   AntdSpace,
+  AntdTypography,
   Typography,
 } from "@/core/AntdWrappers";
 import { CaretDownOutlined, ProfileFilled } from "@/core/AntdIconsWrappers";
@@ -25,7 +26,7 @@ import { columns, filterData } from "@/features/Employees/EmployeesRecords/utils
 
 import { IEmployeeComponent } from "@/features/Employees/EmployeesRecords/employeeRecord";
 
-const { Title, Text } = Typography;
+const { Text } = Typography;
 
 const { Search } = AntdInput;
 
@@ -58,27 +59,30 @@ const EmployeeComponent: React.FC<IEmployeeComponent> = ({
   form,
 }) => {
   return (
-    <AntdFlex vertical gap="middle" className="wp100">
+    <AntdFlex vertical gap={20} className="flex-1 ovf-y pt-0.25 px-0.75">
       {/* Header Section */}
-      <AntdFlex justify="space-between">
-        <AntdFlex gap="small">
-          <Title level={4}>{translator("employee.employeeRecord.title")}</Title>
-        </AntdFlex>
+      <AntdFlex justify="space-between" align="center" className="mb-0.25">
+        <AntdTypography.Title level={5} className="fw-bold">
+          {translator("employee.employeeRecord.title")}
+        </AntdTypography.Title>
         <AntdButton type="primary" onClick={handleCreateClick}>
           {translator("employee.employeeRecord.createButton")}
         </AntdButton>
       </AntdFlex>
 
       {/* Employee Counts Section */}
-      <AntdFlex gap="large">
+      <AntdFlex gap="small">
         <Text>
-          {translator("employee.employeeRecord.activeStaff")} - {employeeCount?.total_active_employees}
+          {translator("employee.employeeRecord.activeStaff")} -{" "}
+          <Text className="fw-semibold">{employeeCount?.total_active_employees}</Text>,
         </Text>
         <Text>
-          {translator("employee.employeeRecord.teachingStaff")} - {employeeCount?.active_teaching_staff}
+          {translator("employee.employeeRecord.teachingStaff")} -{" "}
+          <Text className="fw-semibold">{employeeCount?.active_teaching_staff}</Text>,
         </Text>
         <Text>
-          {translator("employee.employeeRecord.nonTeachingStaff")} - {employeeCount?.active_non_teaching_staff}
+          {translator("employee.employeeRecord.nonTeachingStaff")} -{" "}
+          <Text className="fw-semibold">{employeeCount?.active_non_teaching_staff}</Text>
         </Text>
       </AntdFlex>
 
