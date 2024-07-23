@@ -21,6 +21,7 @@ import {
   handleActionList,
   mapEduLevels,
   mapFaculty,
+  orgType,
 } from "@/features/Settings/Departments/utils";
 
 import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
@@ -203,13 +204,17 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
   const editModalInitialValues = {
     eduUnit: departmentData?.data?.attributes?.edu_unit_uid,
     name: departmentData?.data?.attributes?.name,
-    code: departmentData?.data?.attributes?.code.substring(2, 4),
+    code:
+      attributes.organisation_type == orgType.UNIVERSITY
+        ? departmentData?.data?.attributes?.code.substring(2, 4)
+        : departmentData?.data?.attributes?.code.substring(0, 2),
     edu_levels: departmentData?.data?.attributes?.edu_levels,
     faculty_of_study: departmentData?.data?.attributes?.faculty_of_study_uid,
     subfaculty_of_study: departmentData?.data?.attributes?.subfaculty_of_study,
     commencement_year: departmentData?.data?.attributes?.commencement_year,
     closureYear: "2012-13",
-    deptCodePreFix: departmentData?.data?.attributes?.code.substring(0, 2),
+    deptCodePreFix:
+      attributes.organisation_type == orgType.UNIVERSITY ? departmentData?.data?.attributes?.code.substring(0, 2) : "",
   };
 
   const formik = useFormik({
