@@ -9,135 +9,199 @@ import {
   IEmployeeFormFields,
 } from "@/features/Employees/EmployeesRecords/employeeRecord";
 
-import { DEFAULT, FREEZE, LEFT, RIGHT, SELECTABLE } from "@/features/Employees/EmployeesRecords/constants";
+import {
+  DEFAULT,
+  FREEZE,
+  LEFT,
+  RIGHT,
+  SELECTABLE,
+  UNIVERSITY,
+  alphabetReg,
+} from "@/features/Employees/EmployeesRecords/constants";
 
-export const columns: () => IEmployeeColumns[] = () => [
-  {
-    title: translator("employee.employeeRecord.columnTitle.employeeName"),
-    dataIndex: ["attributes", "display_name"],
-    key: "display_name",
-    fixed: LEFT,
-    width: 150,
-    checked: true,
-    visibility: FREEZE,
-  },
-  {
-    title: translator("employee.employeeRecord.columnTitle.employeeNumber"),
-    dataIndex: ["attributes", "employee_number"],
-    key: "employee_number",
-    fixed: LEFT,
-    width: 150,
-    checked: true,
-    visibility: FREEZE,
-  },
-  {
-    title: translator("employee.employeeRecord.columnTitle.educationalUnit"),
-    dataIndex: ["attributes", "educational_name"],
-    key: "edu_unit_uid",
-    checked: true,
-    visibility: DEFAULT,
-  },
-  {
-    title: translator("employee.employeeRecord.columnTitle.department"),
-    dataIndex: ["attributes", "department"],
-    key: "department_uid",
-    checked: true,
-    visibility: DEFAULT,
-  },
-  {
-    title: translator("employee.employeeRecord.columnTitle.designation"),
-    dataIndex: ["attributes", "designation"],
-    key: "designation_uid",
-    checked: true,
-    visibility: DEFAULT,
-  },
-  {
-    title: translator("employee.employeeRecord.columnTitle.dateOfJoining"),
-    dataIndex: ["attributes", "joining_date"],
-    key: "joining_date",
-    checked: true,
-    visibility: SELECTABLE,
-  },
-  {
-    title: translator("employee.employeeRecord.columnTitle.employeeType"),
-    dataIndex: ["attributes", "employee_type"],
-    key: "employee_type",
-    checked: true,
-    visibility: DEFAULT,
-  },
-  {
-    title: translator("employee.employeeRecord.columnTitle.employmentStatus"),
-    dataIndex: ["attributes", "employment_status"],
-    key: "employment_status",
-    checked: true,
-    visibility: DEFAULT,
-  },
-  {
-    title: translator("employee.employeeRecord.columnTitle.mobileNumber"),
-    dataIndex: ["attributes", "mobile"],
-    key: "mobile",
-    checked: true,
-    visibility: SELECTABLE,
-  },
-  {
-    title: translator("employee.employeeRecord.columnTitle.personalEmail"),
-    dataIndex: ["attributes", "personal_email"],
-    key: "personal_email",
-    checked: true,
-    visibility: SELECTABLE,
-  },
-  {
-    title: translator("employee.employeeRecord.columnTitle.alternativeMobileNumber"),
-    dataIndex: ["attributes", "alternate_mobile"],
-    key: "alternate_mobile",
-    checked: true,
-    visibility: SELECTABLE,
-  },
-  {
-    title: translator("employee.employeeRecord.columnTitle.appointmentDate"),
-    dataIndex: ["attributes", "appointment_date"],
-    key: "appointment_date",
-    checked: true,
-    visibility: SELECTABLE,
-  },
-  {
-    title: translator("employee.employeeRecord.columnTitle.gender"),
-    dataIndex: ["attributes", "gender"],
-    key: "gender_uid",
-    checked: true,
-    visibility: SELECTABLE,
-  },
-  {
-    title: translator("employee.employeeRecord.columnTitle.officialEmail"),
-    dataIndex: ["attributes", "official_email"],
-    key: "official_email",
-    checked: true,
-    visibility: SELECTABLE,
-  },
-  {
-    title: translator("employee.employeeRecord.columnTitle.appointmentType"),
-    dataIndex: ["attributes", "appointment_type"],
-    key: "appointment_type_uid",
-    checked: true,
-    visibility: SELECTABLE,
-  },
-  {
-    title: translator("employee.employeeRecord.columnTitle.appointmentSubType"),
-    dataIndex: ["attributes", "appointment_subtype"],
-    key: "appointment_subtype",
-    checked: true,
-    visibility: SELECTABLE,
-  },
-  {
-    title: translator("employee.employeeRecord.columnTitle.action"),
-    key: "operation",
-    fixed: RIGHT,
-    width: 150,
-    visibility: FREEZE,
-    checked: true,
-    render: (item: IEmployeeApiResponseData) => <AccessRecordContainer item={item.attributes} />,
-  },
-];
+export const columns: (orgType: string) => IEmployeeColumns[] = (orgType) => {
+  const baseColumns: IEmployeeColumns[] = [
+    {
+      title: translator("employee.employeeRecord.columnTitle.employeeName"),
+      dataIndex: ["attributes", "display_name"],
+      key: "display_name",
+      fixed: LEFT,
+      width: 150,
+      checked: true,
+      visibility: FREEZE,
+      render: (text: string) => text || "_",
+    },
+    {
+      title: translator("employee.employeeRecord.columnTitle.employeeNumber"),
+      dataIndex: ["attributes", "employee_number"],
+      key: "employee_number",
+      fixed: LEFT,
+      width: 150,
+      checked: true,
+      sorter: true,
+      visibility: FREEZE,
+      render: (text: string) => text || "_",
+    },
+    {
+      title: "First Name",
+      dataIndex: ["attributes", "first_name"],
+      key: "first_name",
+      checked: true,
+      visibility: SELECTABLE,
+      render: (text: string) => text || "_",
+    },
+    {
+      title: "Middle Name",
+      dataIndex: ["attributes", "middle_name"],
+      key: "middle_name",
+      checked: true,
+      visibility: SELECTABLE,
+      render: (text: string) => text || "_",
+    },
+    {
+      title: "Last Name",
+      dataIndex: ["attributes", "last_name"],
+      key: "last_name",
+      checked: true,
+      visibility: SELECTABLE,
+      render: (text: string) => text || "_",
+    },
+    {
+      title: "Mother's Name",
+      dataIndex: ["attributes", "mother_name"],
+      key: "mother_name",
+      checked: true,
+      visibility: SELECTABLE,
+      render: (text: string) => text || "_",
+    },
+    {
+      title: translator("employee.employeeRecord.columnTitle.department"),
+      dataIndex: ["attributes", "department"],
+      key: "department_uid",
+      checked: true,
+      visibility: DEFAULT,
+      render: (text: string) => text || "_",
+    },
+    {
+      title: translator("employee.employeeRecord.columnTitle.designation"),
+      dataIndex: ["attributes", "designation"],
+      key: "designation_uid",
+      checked: true,
+      visibility: DEFAULT,
+      render: (text: string) => text || "_",
+    },
+    {
+      title: translator("employee.employeeRecord.columnTitle.dateOfJoining"),
+      dataIndex: ["attributes", "joining_date"],
+      key: "joining_date",
+      checked: true,
+      visibility: SELECTABLE,
+      render: (text: string) => text || "_",
+    },
+    {
+      title: translator("employee.employeeRecord.columnTitle.employeeType"),
+      dataIndex: ["attributes", "employee_type"],
+      key: "employee_type",
+      checked: true,
+      visibility: DEFAULT,
+      render: (text: string) => text || "_",
+    },
+    {
+      title: translator("employee.employeeRecord.columnTitle.employmentStatus"),
+      dataIndex: ["attributes", "employment_status"],
+      key: "employment_status",
+      checked: true,
+      visibility: DEFAULT,
+      render: (text: string) => text || "_",
+    },
+    {
+      title: translator("employee.employeeRecord.columnTitle.mobileNumber"),
+      dataIndex: ["attributes", "mobile"],
+      key: "mobile",
+      checked: true,
+      visibility: SELECTABLE,
+      render: (text: string) => text || "_",
+    },
+    {
+      title: translator("employee.employeeRecord.columnTitle.personalEmail"),
+      dataIndex: ["attributes", "personal_email"],
+      key: "personal_email",
+      checked: true,
+      visibility: SELECTABLE,
+      render: (text: string) => text || "_",
+    },
+    {
+      title: translator("employee.employeeRecord.columnTitle.alternativeMobileNumber"),
+      dataIndex: ["attributes", "alternate_mobile"],
+      key: "alternate_mobile",
+      checked: true,
+      visibility: SELECTABLE,
+      render: (text: string) => text || "_",
+    },
+    {
+      title: translator("employee.employeeRecord.columnTitle.appointmentDate"),
+      dataIndex: ["attributes", "appointment_date"],
+      key: "appointment_date",
+      checked: true,
+      visibility: SELECTABLE,
+      render: (text: string) => text || "_",
+    },
+    {
+      title: translator("employee.employeeRecord.columnTitle.gender"),
+      dataIndex: ["attributes", "gender"],
+      key: "gender_uid",
+      checked: true,
+      visibility: SELECTABLE,
+      render: (text: string) => text || "_",
+    },
+    {
+      title: translator("employee.employeeRecord.columnTitle.officialEmail"),
+      dataIndex: ["attributes", "official_email"],
+      key: "official_email",
+      checked: true,
+      visibility: SELECTABLE,
+      render: (text: string) => text || "_",
+    },
+    {
+      title: translator("employee.employeeRecord.columnTitle.appointmentType"),
+      dataIndex: ["attributes", "appointment_type"],
+      key: "appointment_type_uid",
+      checked: true,
+      visibility: SELECTABLE,
+      render: (text: string) => text || "_",
+    },
+    {
+      title: translator("employee.employeeRecord.columnTitle.appointmentSubType"),
+      dataIndex: ["attributes", "appointment_subtype"],
+      key: "appointment_subtype",
+      checked: true,
+      visibility: SELECTABLE,
+      render: (text: string) => text || "_",
+    },
+    {
+      title: translator("employee.employeeRecord.columnTitle.action"),
+      key: "operation",
+      fixed: RIGHT,
+      width: 150,
+      visibility: FREEZE,
+      checked: true,
+      render: (item: IEmployeeApiResponseData) => <AccessRecordContainer item={item.attributes} />,
+    },
+  ];
+
+  if (orgType === UNIVERSITY) {
+    baseColumns.splice(2, 0, {
+      title: translator("employee.employeeRecord.columnTitle.educationalUnit"),
+      dataIndex: ["attributes", "educational_name"],
+      key: "edu_unit_uid",
+      checked: true,
+      visibility: DEFAULT,
+      render: (text: string) => text || "_",
+    });
+  }
+
+  return baseColumns;
+};
 
 export const initialValues: IEmployeeFormFields = {
   first_name: "",
@@ -153,60 +217,76 @@ export const initialValues: IEmployeeFormFields = {
   employee_number: "",
 };
 
-export const validationSchema = {
-  first_name: [{ required: true, message: translator("employee.employeeRecord.modal.validation.firstNameRequired") }],
-  middle_name: [{ required: true, message: translator("employee.employeeRecord.modal.validation.middleNameRequired") }],
-  mother_name: [{ required: true, message: translator("employee.employeeRecord.modal.validation.motherNameRequired") }],
-  last_name: [{ required: true, message: translator("employee.employeeRecord.modal.validation.lastNameRequired") }],
-  display_name: [
-    { required: true, message: translator("employee.employeeRecord.modal.validation.displayNameRequired") },
-  ],
-  gender: [{ required: true, message: translator("employee.employeeRecord.modal.validation.genderRequired") }],
-  personal_email: [
-    { required: true, message: translator("employee.employeeRecord.modal.validation.personalEmailRequired") },
-    { pattern: emailRegExp, message: translator("employee.employeeRecord.modal.validation.emailInvalid") },
-  ],
-  official_email: [
-    { required: true, message: translator("employee.employeeRecord.modal.validation.officialEmailRequired") },
-    { pattern: emailRegExp, message: translator("employee.employeeRecord.modal.validation.emailInvalid") },
-  ],
-  mobile_no: [
-    { required: true, message: translator("employee.employeeRecord.modal.validation.mobileNumberRequired") },
-    { pattern: mobileRegExp, message: translator("employee.employeeRecord.modal.validation.mobileInvalid") },
-  ],
-  alternative_mobile_no: [
-    { required: true, message: translator("employee.employeeRecord.modal.validation.alternateMobileNumberRequired") },
-    { pattern: mobileRegExp, message: translator("employee.employeeRecord.modal.validation.mobileInvalid") },
-  ],
-  appointment_date: [
-    { required: true, message: translator("employee.employeeRecord.modal.validation.appointmentDateRequired") },
-  ],
-  joining_date: [
-    { required: true, message: translator("employee.employeeRecord.modal.validation.joiningDateRequired") },
-  ],
-  educational_unit: [
-    { required: true, message: translator("employee.employeeRecord.modal.validation.educationalUnitRequired") },
-  ],
-  department: [{ required: true, message: translator("employee.employeeRecord.modal.validation.departmentRequired") }],
-  employee_type: [
-    { required: true, message: translator("employee.employeeRecord.modal.validation.employeeTypeRequired") },
-  ],
-  designation_uid: [
-    { required: true, message: translator("employee.employeeRecord.modal.validation.designationRequired") },
-  ],
-  appointment_type: [
-    { required: true, message: translator("employee.employeeRecord.modal.validation.appointmentTypeRequired") },
-  ],
-  appointment_sub_type: [
-    { required: true, message: translator("employee.employeeRecord.modal.validation.appointmentSubTypeRequired") },
-  ],
-  employee_number: [
-    { required: true, message: translator("employee.employeeRecord.modal.validation.employeeNumberRequired") },
-  ],
-  employment_status: [
-    { required: true, message: translator("employee.employeeRecord.modal.validation.employmentStatusRequired") },
-  ],
-};
+export const validationSchema = () => [
+  {
+    first_name: [
+      { required: true, message: translator("employee.employeeRecord.modal.validation.firstNameRequired") },
+      { pattern: alphabetReg, message: translator("employee.employeeRecord.modal.validation.alphabetOnly") },
+    ],
+    middle_name: [
+      { required: true, message: translator("employee.employeeRecord.modal.validation.middleNameRequired") },
+      { pattern: alphabetReg, message: translator("employee.employeeRecord.modal.validation.alphabetOnly") },
+    ],
+    mother_name: [
+      { required: true, message: translator("employee.employeeRecord.modal.validation.motherNameRequired") },
+      { pattern: alphabetReg, message: translator("employee.employeeRecord.modal.validation.alphabetOnly") },
+    ],
+    last_name: [
+      { required: true, message: translator("employee.employeeRecord.modal.validation.lastNameRequired") },
+      { pattern: alphabetReg, message: translator("employee.employeeRecord.modal.validation.alphabetOnly") },
+    ],
+    display_name: [
+      { required: true, message: translator("employee.employeeRecord.modal.validation.displayNameRequired") },
+    ],
+    gender: [{ required: true, message: translator("employee.employeeRecord.modal.validation.genderRequired") }],
+    personal_email: [
+      { required: true, message: translator("employee.employeeRecord.modal.validation.personalEmailRequired") },
+      { pattern: emailRegExp, message: translator("employee.employeeRecord.modal.validation.emailInvalid") },
+    ],
+    official_email: [
+      { required: true, message: translator("employee.employeeRecord.modal.validation.officialEmailRequired") },
+      { pattern: emailRegExp, message: translator("employee.employeeRecord.modal.validation.emailInvalid") },
+    ],
+    mobile_no: [
+      { required: true, message: translator("employee.employeeRecord.modal.validation.mobileNumberRequired") },
+      { pattern: mobileRegExp, message: translator("employee.employeeRecord.modal.validation.mobileInvalid") },
+    ],
+    alternative_mobile_no: [
+      { required: true, message: translator("employee.employeeRecord.modal.validation.alternateMobileNumberRequired") },
+      { pattern: mobileRegExp, message: translator("employee.employeeRecord.modal.validation.mobileInvalid") },
+    ],
+    appointment_date: [
+      { required: true, message: translator("employee.employeeRecord.modal.validation.appointmentDateRequired") },
+    ],
+    joining_date: [
+      { required: true, message: translator("employee.employeeRecord.modal.validation.joiningDateRequired") },
+    ],
+    educational_unit: [
+      { required: true, message: translator("employee.employeeRecord.modal.validation.educationalUnitRequired") },
+    ],
+    department: [
+      { required: true, message: translator("employee.employeeRecord.modal.validation.departmentRequired") },
+    ],
+    employee_type: [
+      { required: true, message: translator("employee.employeeRecord.modal.validation.employeeTypeRequired") },
+    ],
+    designation_uid: [
+      { required: true, message: translator("employee.employeeRecord.modal.validation.designationRequired") },
+    ],
+    appointment_type: [
+      { required: true, message: translator("employee.employeeRecord.modal.validation.appointmentTypeRequired") },
+    ],
+    appointment_sub_type: [
+      { required: true, message: translator("employee.employeeRecord.modal.validation.appointmentSubTypeRequired") },
+    ],
+    employee_number: [
+      { required: true, message: translator("employee.employeeRecord.modal.validation.employeeNumberRequired") },
+    ],
+    employment_status: [
+      { required: true, message: translator("employee.employeeRecord.modal.validation.employmentStatusRequired") },
+    ],
+  },
+];
 
 //Employee Number Preference
 

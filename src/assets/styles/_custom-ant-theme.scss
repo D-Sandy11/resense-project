@@ -180,6 +180,18 @@
       }
     }
   }
+  &.rs-search-box-clear {
+    .ant-input-affix-wrapper {
+      border: none;
+      padding: 0.625rem 0.75rem;
+      border-radius: 0px;
+      box-shadow: none;
+      border-top-left-radius: 8px;
+      border-bottom-left-radius: 8px;
+      border-top-right-radius: 0px;
+      border-bottom-right-radius: 0px;
+    }
+  }
 }
 
 //Modal

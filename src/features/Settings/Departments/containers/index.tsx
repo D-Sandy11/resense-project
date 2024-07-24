@@ -9,6 +9,7 @@ import {
   useFetchEduLevelFacultyCommYearQuery,
   useFetchSubFacultyListQuery,
 } from "@/features/Settings/Departments/api";
+import employeeApi from "@/features/Employees/EmployeesRecords/api";
 
 import {
   createAcademicInitialValues,
@@ -22,10 +23,11 @@ import { ACADEMIC, ACTIVE, CLOSED_DEPARMENTS } from "@/features/Settings/constan
 import { mapValuesWithLabels } from "@/utils/mapKeyWithLabels";
 
 import { ICreateDepartmentValues, IDepartment, IEduLevel, IFaculty } from "@/features/Settings/Departments/department";
-import { useAppSelector } from "@/redux/reduxHooks";
+import { useAppDispatch, useAppSelector } from "@/redux/reduxHooks";
 import { RootState } from "@/redux/store";
 
 const Departments: React.FC = () => {
+  const dispatch = useAppDispatch();
   const {
     data: { attributes },
   } = useAppSelector((state: RootState) => state.login);
@@ -168,6 +170,7 @@ const Departments: React.FC = () => {
       toggleCreateAcademicModal();
       setSelectedClubbedVal("");
       formik.resetForm();
+      dispatch(employeeApi.util.invalidateTags(["employeeDropdownList"]));
     }
   };
 

@@ -100,13 +100,11 @@ const AccessJoiningInformationModalBody: React.FC<IAccessEmployeeModalBody> = ({
               </Item>
             </AntdCol>
           )}
-          {employeesFormFields?.employee_number?.is_include && (
-            <AntdCol span={8}>
-              <Item required label={translator("employee.employeeRecord.modal.employeeNumberField")}>
-                <Text className="fs-4 form-text">{item?.employee_number}</Text>
-              </Item>
-            </AntdCol>
-          )}
+          <AntdCol span={8}>
+            <Item required label={translator("employee.employeeRecord.modal.employeeNumberField")}>
+              <Text className="fs-4 form-text">{item?.employee_number}</Text>
+            </Item>
+          </AntdCol>
         </AntdRow>
         <AntdDivider />
 
