@@ -4,10 +4,12 @@ import FormFieldComponent from "@/features/Employees/EmployeesSettings/FormField
 
 import { AntdForm } from "@/core/AntdWrappers";
 import TextWithAsteriskMark from "@/shared/TextWithAsteriskMark";
+import { useAppDispatch } from "@/redux/reduxHooks";
 import {
   useFetchFormFieldDetailsQuery,
   useUpdateFormFieldMutation,
 } from "@/features/Employees/EmployeesSettings/FormFields/api";
+import employeeApi from "@/features/Employees/EmployeesRecords/api";
 
 import { getColumns } from "@/features/Employees/EmployeesSettings/FormFields/utils";
 
@@ -30,6 +32,7 @@ import { TablePaginationConfig } from "antd/es/table/InternalTable";
 import { FilterValue } from "antd/es/table/interface";
 
 const FormFields: React.FC = () => {
+  const dispatch = useAppDispatch();
   const [form] = AntdForm.useForm();
   const { data: apiData, error } = useFetchFormFieldDetailsQuery();
 
@@ -142,6 +145,8 @@ const FormFields: React.FC = () => {
           included_in_create_emp_form: row.included_in_create_emp_form === YES,
         },
       });
+
+      dispatch(employeeApi.util.invalidateTags(["employeeList"]));
     } else {
       newData.push(row);
       setData(newData);

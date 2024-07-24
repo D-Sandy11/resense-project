@@ -13,3 +13,6 @@ export const NON_ACADEMIC = "non-academic";
 export const NON_TEACHING = "non_teaching";
 export const LEFT = "left";
 export const RIGHT = "right";
+
+//employee regex
+export const alphabetReg = /^[A-Za-z]+$/;

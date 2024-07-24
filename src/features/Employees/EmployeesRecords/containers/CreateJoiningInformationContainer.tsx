@@ -56,6 +56,7 @@ const CreateJoiningInformationContainer: React.FC<ICreateJoiningInformationConta
 
   // list all the departments based on the selected educational unit
   const [departments, setDepartments] = useState<IDropdownValues[] | undefined>([]);
+  const [selectedEducationalUnit, setSelectedEducationalUnit] = useState<string | null>(null);
 
   // Handler for educational unit change
   const handleEducationalUnitChange = (value: string) => {
@@ -63,6 +64,7 @@ const CreateJoiningInformationContainer: React.FC<ICreateJoiningInformationConta
       (unit: IDropdownValues) => unit.value === value,
     );
     setDepartments(selectedUnit ? selectedUnit.list_of_departments : []);
+    setSelectedEducationalUnit(value);
 
     // Reset the department field
     form.resetFields(["department_uid"]);
@@ -106,6 +108,7 @@ const CreateJoiningInformationContainer: React.FC<ICreateJoiningInformationConta
 
   return (
     <JoiningInformationCreateModalBody
+      selectedEducationalUnit={selectedEducationalUnit}
       orgType={orgType}
       employeeDropdownList={employeeDropdownList}
       form={form}

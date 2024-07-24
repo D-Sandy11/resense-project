@@ -22,7 +22,7 @@ import CustomFilterSelector from "@/shared/CustomFilterSelector";
 import CustomColumnSelector from "@/shared/CustomColumnSelector/index";
 import translator from "@/i18n/translator";
 
-import { columns, filterData } from "@/features/Employees/EmployeesRecords/utils";
+import { filterData } from "@/features/Employees/EmployeesRecords/utils";
 
 import { IEmployeeComponent } from "@/features/Employees/EmployeesRecords/employeeRecord";
 
@@ -52,6 +52,7 @@ const EmployeeComponent: React.FC<IEmployeeComponent> = ({
   selectedRowKeys,
   onSelectChange,
   filteredColumns,
+  tableColumns,
   availableFilterColumns,
   setCurrentPage,
   setPageSize,
@@ -87,42 +88,45 @@ const EmployeeComponent: React.FC<IEmployeeComponent> = ({
       </AntdFlex>
 
       {/* Filters Section */}
-      <AntdCard style={{ padding: "1px" }}>
-        <AntdRow gutter={16}>
-          {availableFilterColumns.map((data: { key: string; title: string; items: string }, index) => {
-            return (
-              <AntdRow key={index}>
-                <AntdCol>
-                  <CustomFilterSelector
-                    column={data.key}
-                    title={data?.title}
-                    items={employeeDropdownList?.[data.items]}
-                    onApply={handleOnApply}
-                  />
-                </AntdCol>
-                {index < filterData.length - 1 && (
+      {availableFilterColumns.length > 0 && (
+        <AntdCard style={{ padding: "1px" }}>
+          <AntdRow gutter={16}>
+            {availableFilterColumns.map((data: { key: string; title: string; items: string }, index) => {
+              return (
+                <AntdRow key={index}>
                   <AntdCol>
-                    <AntdDivider type="vertical" style={{ height: "100%" }} />
+                    <CustomFilterSelector
+                      column={data.key}
+                      title={data?.title}
+                      items={employeeDropdownList?.[data.items]}
+                      onApply={handleOnApply}
+                    />
                   </AntdCol>
-                )}
-              </AntdRow>
-            );
-          })}
-        </AntdRow>
-      </AntdCard>
+                  {index < filterData.length - 1 && (
+                    <AntdCol>
+                      <AntdDivider type="vertical" style={{ height: "100%" }} />
+                    </AntdCol>
+                  )}
+                </AntdRow>
+              );
+            })}
+          </AntdRow>
+        </AntdCard>
+      )}
 
       {/* Search and Actions Section */}
       <AntdRow gutter={50}>
         <AntdCol span={7}>
           <Search
-            className="rs-search-box"
+            className="rs-search-box rs-search-box-clear"
             placeholder={translator("employee.employeeRecord.searchEmployeePlaceholder")}
             onSearch={(value) => handleOnSearch(value)}
+            allowClear
           />
         </AntdCol>
 
         <AntdCol span={4} offset={3}>
-          <CustomColumnSelector columns={columns()} checkedList={checkedList} setCheckedList={setCheckedList} />
+          <CustomColumnSelector columns={tableColumns} checkedList={checkedList} setCheckedList={setCheckedList} />
         </AntdCol>
 
         <AntdCol span={4}>

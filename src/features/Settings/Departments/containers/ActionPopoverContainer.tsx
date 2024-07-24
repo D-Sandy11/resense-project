@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useFormik } from "formik";
 
-import { useAppSelector } from "@/redux/reduxHooks";
+import { useAppDispatch, useAppSelector } from "@/redux/reduxHooks";
 import { RootState } from "@/redux/store";
 import { skipToken } from "@reduxjs/toolkit/query";
 
@@ -14,6 +14,7 @@ import {
   useFetchEduLevelFacultyCommYearQuery,
   useUpdateDepartmentMutation,
 } from "@/features/Settings/Departments/api";
+import employeeApi from "@/features/Employees/EmployeesRecords/api";
 
 import { CLOSE_PROGRAM, CLOSED_DEPARMENTS, DELETE, EDIT } from "@/features/Settings/constants";
 import {
@@ -38,6 +39,7 @@ interface IActionPopoverContainer {
 }
 
 const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => {
+  const dispatch = useAppDispatch();
   const {
     data: { attributes },
   } = useAppSelector((state: RootState) => state.login);
@@ -158,8 +160,11 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
 
     const { data } = response;
 
-    data?.success && toggleModal();
-    data?.success && formik.resetForm();
+    if (data?.success) {
+      toggleModal();
+      formik.resetForm();
+      dispatch(employeeApi.util.invalidateTags(["employeeDropdownList"]));
+    }
     refetch();
   };
 

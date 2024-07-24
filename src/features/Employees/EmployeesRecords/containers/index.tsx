@@ -15,6 +15,7 @@ import { columns, filterData, initialValues } from "@/features/Employees/Employe
 
 import {
   IDropdownValues,
+  IEmployeeColumns,
   IEmployeeFormFields,
   IEmployeeMutationResponse,
   IFilterValues,
@@ -33,6 +34,7 @@ const EmployeeRecords: React.FC = () => {
   const {
     data: { attributes },
   } = useAppSelector((state: RootState) => state.login);
+  const orgType = attributes.organisation_type;
 
   //form instance
   const [form] = AntdForm.useForm();
@@ -52,30 +54,22 @@ const EmployeeRecords: React.FC = () => {
 
   // Create new employee modal state and toggle function
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const toggleModal = () => {
-    setIsModalOpen(!isModalOpen);
-
-    // set employee number if auto generate is true
-    employeeDropdownList?.data?.employee_number_logic?.auto_generate &&
-      form.setFieldsValue({
-        employee_number: employeeDropdownList.data?.employee_number_logic?.employee_number,
-      });
-  };
+  const toggleModal = () => setIsModalOpen(!isModalOpen);
 
   // State to manage Step
   const [isStep1, setIsStep1] = useState(true);
   const handleSelectedStep = () => setIsStep1(!isStep1);
+
+  // const set columns based on organisation type
+  const tableColumns: IEmployeeColumns[] = columns(orgType);
 
   // state to manage the selected rows
   const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
 
   // state to manage the checked list for column selector
   const [checkedList, setCheckedList] = useState<string[]>(
-    columns()
-      .filter((col) => col.checked)
-      .map((item) => item.key!),
+    tableColumns.filter((col) => col.checked).map((item) => item.key!),
   );
-
   // state to manage the filter values
   const [filterValues, setFilterValues] = useState<IFilterValues[]>([]);
   const [filterString, setFilterString] = useState<string>("");
@@ -92,12 +86,16 @@ const EmployeeRecords: React.FC = () => {
     filterString,
     sortString,
   });
-
   //Query to fetch dropdown list
   const { data: employeeDropdownList } = useFetchEmployeeDropdownListQuery();
 
   // Mutation to create new employee
   const [createEmployeeMutation] = useCreateEmployeeMutation();
+
+  // set employee number
+  form.setFieldsValue({
+    employee_number: employeeDropdownList?.data?.employee_number_logic?.employee_number,
+  });
 
   // function to handle when filter is applied
   const handleOnApply = (keys: string[], column: string) => {
@@ -147,7 +145,6 @@ const EmployeeRecords: React.FC = () => {
       order: sorter.order === ASCEND ? ASC : DESC,
     };
     setSortOrders(newSortOrders);
-    // }
   };
 
   // function to handle the selected rows
@@ -156,7 +153,7 @@ const EmployeeRecords: React.FC = () => {
   };
 
   // function to handle the filtered columns for the table
-  const filteredColumns = columns()
+  const filteredColumns = tableColumns
     .map((col) => {
       const filterInfo: { key: string; title: string; items?: string } | undefined = filterData().find(
         (filter) => filter.key === col.key,
@@ -275,6 +272,7 @@ const EmployeeRecords: React.FC = () => {
       selectedRowKeys={selectedRowKeys}
       onSelectChange={onSelectChange}
       filteredColumns={filteredColumns}
+      tableColumns={tableColumns}
       availableFilterColumns={availableFilterColumns}
       setCurrentPage={setCurrentPage}
       pageSize={pageSize}

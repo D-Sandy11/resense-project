@@ -669,6 +669,7 @@
           "lastNameRequired": "Enter Last Name",
           "motherNameRequired": "Enter Mother's Name",
           "displayNameRequired": "Select Display Name",
+          "alphabetOnly": "Only alphabetic characters are allowed",
           "genderRequired": "Select Gender",
           "personalEmailRequired": "Enter Personal Email",
           "emailInvalid": "Enter Valid Email",

@@ -58,6 +58,7 @@ export interface IEmployeeComponent {
   selectedRowKeys: React.Key[];
   onSelectChange: (keys: React.Key[]) => void;
   filteredColumns: IColumn[];
+  tableColumns: IEmployeeColumns[];
   availableFilterColumns: IFilterColumns[];
   setCurrentPage: (values: number) => void;
   handleTableChange: (
@@ -121,6 +122,7 @@ export interface ICreateJoiningInformationContainer {
 }
 
 export interface ICreateJoiningInformationModalBody {
+  selectedEducationalUnit: string | null;
   orgType: string;
   employeeDropdownList: IEmployeesDropdownApiResponseData | undefined;
   form: FormInstance;

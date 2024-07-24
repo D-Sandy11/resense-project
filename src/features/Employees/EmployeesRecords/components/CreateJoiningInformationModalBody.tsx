@@ -27,6 +27,7 @@ const { Title } = AntdTypography;
 const { Item } = AntdForm;
 
 const JoiningInformationCreateModalBody: React.FC<ICreateJoiningInformationModalBody> = ({
+  selectedEducationalUnit,
   orgType,
   employeeDropdownList,
   form,
@@ -77,7 +78,7 @@ const JoiningInformationCreateModalBody: React.FC<ICreateJoiningInformationModal
                 name="appointment_date"
                 label={translator("employee.employeeRecord.modal.appointmentDateField")}
                 rules={[
-                  ...(employeesFormFields?.appointment_date?.is_require ? validationSchema.appointment_date : []),
+                  ...(employeesFormFields?.appointment_date?.is_require ? validationSchema()[0].appointment_date : []),
                 ]}
               >
                 <AntdInput type="date" onBlur={() => form.validateFields(["appointment_date"])} />
@@ -89,7 +90,7 @@ const JoiningInformationCreateModalBody: React.FC<ICreateJoiningInformationModal
               <Item
                 name="joining_date"
                 label={translator("employee.employeeRecord.modal.joiningDateField")}
-                rules={[...(employeesFormFields.joining_date.is_require ? validationSchema.joining_date : [])]}
+                rules={[...(employeesFormFields.joining_date.is_require ? validationSchema()[0].joining_date : [])]}
               >
                 <AntdInput type="date" />
               </Item>
@@ -100,7 +101,7 @@ const JoiningInformationCreateModalBody: React.FC<ICreateJoiningInformationModal
               <Item
                 name="edu_unit_uid"
                 label={translator("employee.employeeRecord.modal.educationalUnitField")}
-                rules={validationSchema.educational_unit}
+                rules={validationSchema()[0].educational_unit}
               >
                 <AntdSelect
                   className="wp100"
@@ -116,13 +117,14 @@ const JoiningInformationCreateModalBody: React.FC<ICreateJoiningInformationModal
               <Item
                 name="department_uid"
                 label={translator("employee.employeeRecord.modal.departmentField")}
-                rules={[...(employeesFormFields.department_uid.is_require ? validationSchema.department : [])]}
+                rules={[...(employeesFormFields.department_uid.is_require ? validationSchema()[0].department : [])]}
               >
                 <AntdSelect
                   className="wp100"
                   placeholder={translator("employee.employeeRecord.modal.departmentPlaceholder")}
                   options={orgType != UNIVERSITY ? employeeDropdownList?.list_of_departments : departments}
                   onChange={handleDepartmentChange}
+                  disabled={orgType === UNIVERSITY ? !selectedEducationalUnit : false}
                 />
               </Item>
             </AntdCol>
@@ -138,7 +140,7 @@ const JoiningInformationCreateModalBody: React.FC<ICreateJoiningInformationModal
               <Item
                 name="employee_type"
                 label={translator("employee.employeeRecord.modal.employeeTypeField")}
-                rules={[...(employeesFormFields?.employee_type?.is_require ? validationSchema.employee_type : [])]}
+                rules={[...(employeesFormFields?.employee_type?.is_require ? validationSchema()[0].employee_type : [])]}
               >
                 <AntdSelect
                   className="wp100"
@@ -155,7 +157,9 @@ const JoiningInformationCreateModalBody: React.FC<ICreateJoiningInformationModal
               <Item
                 name="designation_uid"
                 label={translator("employee.employeeRecord.modal.designationField")}
-                rules={[...(employeesFormFields.designation_uid.is_require ? validationSchema.designation_uid : [])]}
+                rules={[
+                  ...(employeesFormFields.designation_uid.is_require ? validationSchema()[0].designation_uid : []),
+                ]}
               >
                 <AntdSelect
                   className="wp100"
@@ -171,7 +175,9 @@ const JoiningInformationCreateModalBody: React.FC<ICreateJoiningInformationModal
               <Item
                 name="additional_designation_uid"
                 label={translator("employee.employeeRecord.modal.additionalDesignationField")}
-                rules={[...(employeesFormFields?.designation_uid?.is_require ? validationSchema.designation_uid : [])]}
+                rules={[
+                  ...(employeesFormFields?.designation_uid?.is_require ? validationSchema()[0].designation_uid : []),
+                ]}
               >
                 <AntdSelect
                   className="wp100"
@@ -187,7 +193,9 @@ const JoiningInformationCreateModalBody: React.FC<ICreateJoiningInformationModal
                 name="appointment_type_uid"
                 label={translator("employee.employeeRecord.modal.appointmentTypeField")}
                 rules={[
-                  ...(employeesFormFields.appointment_type_uid.is_require ? validationSchema.appointment_type : []),
+                  ...(employeesFormFields.appointment_type_uid.is_require
+                    ? validationSchema()[0].appointment_type
+                    : []),
                 ]}
               >
                 <AntdSelect
@@ -204,7 +212,9 @@ const JoiningInformationCreateModalBody: React.FC<ICreateJoiningInformationModal
                 name="appointment_sub_type"
                 label={translator("employee.employeeRecord.modal.appointmentSubTypeField")}
                 rules={[
-                  ...(employeesFormFields.appointment_subtype.is_require ? validationSchema.appointment_sub_type : []),
+                  ...(employeesFormFields.appointment_subtype.is_require
+                    ? validationSchema()[0].appointment_sub_type
+                    : []),
                 ]}
               >
                 <AntdSelect
@@ -215,21 +225,19 @@ const JoiningInformationCreateModalBody: React.FC<ICreateJoiningInformationModal
               </Item>
             </AntdCol>
           )}
-          {employeesFormFields?.employee_number?.is_include && (
-            <AntdCol span={8}>
-              <Item
-                label={translator("employee.employeeRecord.modal.employeeNumberField")}
-                name="employee_number"
-                rules={[...(employeesFormFields.employee_number.is_require ? validationSchema.employee_number : [])]}
-              >
-                <AntdInput
-                  addonAfter={<SettingOutlined onClick={toggleModal} />}
-                  placeholder={translator("employee.employeeRecord.modal.employeeNumberPlaceholder")}
-                  disabled={employeeDropdownList?.employee_number_logic?.auto_generate}
-                />
-              </Item>
-            </AntdCol>
-          )}
+          <AntdCol span={8}>
+            <Item
+              label={translator("employee.employeeRecord.modal.employeeNumberField")}
+              name="employee_number"
+              rules={validationSchema()[0].employee_number}
+            >
+              <AntdInput
+                addonAfter={<SettingOutlined onClick={toggleModal} />}
+                placeholder={translator("employee.employeeRecord.modal.employeeNumberPlaceholder")}
+                disabled={employeeDropdownList?.employee_number_logic?.auto_generate}
+              />
+            </Item>
+          </AntdCol>
         </AntdRow>
         <AntdDivider />
 
@@ -242,7 +250,7 @@ const JoiningInformationCreateModalBody: React.FC<ICreateJoiningInformationModal
                 name="employment_status"
                 label={translator("employee.employeeRecord.modal.employmentStatusField")}
                 rules={[
-                  ...(employeesFormFields.employment_status.is_require ? validationSchema.employment_status : []),
+                  ...(employeesFormFields.employment_status.is_require ? validationSchema()[0].employment_status : []),
                 ]}
               >
                 <AntdSelect
