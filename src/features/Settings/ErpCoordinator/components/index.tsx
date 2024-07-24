@@ -9,7 +9,8 @@ import ErpCoordinatorsListing from "../containers/ErpCoordinatorListing";
 // import AcademicCoordinatorTypes from "./AcademicCoordinatorTypes";
 
 import CustomTabs from "@/shared/CustomTab";
-import NotFound from "@/shared/NotFound";
+import UnderDevelopmentPage from "@/shared/UnderDevelopmentPage";
+
 import translator from "@/i18n/translator";
 
 import { COORDINATOR_TYPE_ROUTE } from "../constants";
@@ -33,7 +34,7 @@ const ErpCoordinatorsTabComponent: React.FC = () => {
     {
       key: ACADEMIC_ERP_COORDINATOR_ROUTE,
       label: translator("erpCoordinator.academicERPCoordinator"),
-      children: <NotFound />,
+      children: <UnderDevelopmentPage />,
     },
     {
       key: OFFICE_ERP_COORDINATOR_ROUTE,

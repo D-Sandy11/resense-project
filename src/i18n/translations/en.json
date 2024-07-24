@@ -23,6 +23,7 @@
     "errorFallbackMessage": "Something went wrong",
     "notFound": "Sorry, the page you visited does not exist."
   },
+  "underDevelopment": "This page is currently under development !",
   "employeeMenu": {
     "formFields": "Form Fields",
     "masters": "Masters",
@@ -461,7 +462,8 @@
     "deleteModalTitle": "Document Confirm Delete Modal",
     "deleteModalContent": "Are you sure you want to permanatly delete this document?",
     "downloadFilePromt": "Do you want to download",
-    "viewFilePromt": "Do you want to open"
+    "viewFilePromt": "Do you want to open",
+    "documentsUploadSuccess": "Documents uploaded successfully"
   },
   "employeeMasters": {
     "title": "Employee Masters",

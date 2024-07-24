@@ -19,6 +19,7 @@ import erpCoordinatorsApi, {
   useUpdateErpCoordinatorMutation,
 } from "@/features/Settings/ErpCoordinator/api";
 import { setNotification } from "@/shared/Notification/slice";
+import translator from "@/i18n/translator";
 
 import { editDeleteErpCoordinatorInitialValues, getActionListArray } from "@/features/Settings/ErpCoordinator/utils";
 
@@ -137,7 +138,7 @@ const ErpCoordinatorActionPopoverContainer: React.FC<IErpCoordinatorActionPopove
       if (response?.data) {
         dispatch(erpCoordinatorsApi.util.invalidateTags(["erpCoordinatorsList"]));
         // }
-        dispatch(setNotification({ type: SUCCESS, message: "Documents uploaded successfully" }));
+        dispatch(setNotification({ type: SUCCESS, message: translator("documents.documentsUploadSuccess") }));
       }
 
       console.log("Upload files to backend api response", response);
