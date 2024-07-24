@@ -18,18 +18,19 @@ import erpCoordinatorsApi, {
   useLazyGetErpCoordinatorQuery,
   useUpdateErpCoordinatorMutation,
 } from "@/features/Settings/ErpCoordinator/api";
+import { setNotification } from "@/shared/Notification/slice";
 
 import { editDeleteErpCoordinatorInitialValues, getActionListArray } from "@/features/Settings/ErpCoordinator/utils";
 
 import { DELETE, EDIT } from "@/features/Settings/constants";
 import { ERP_COORDINATOR_RESOURCEABLE_TYPE } from "@/features/Settings/ErpCoordinator/constants";
-
 import {
   IEditDeleteErpCoordinatorFormValues,
   IErpCoordinatorActionPopoverContainer,
 } from "@/features/Settings/ErpCoordinator/ErpCoordinator";
 import { IDocumentsPathArray } from "@/features/Settings/ErpCoordinator/containers/ErpCoordinatorListing";
 import { validationSchema } from "@/features/Settings/ErpCoordinator/validtions";
+import { SUCCESS } from "@/utils/constants/appConstants";
 
 const ErpCoordinatorActionPopoverContainer: React.FC<IErpCoordinatorActionPopoverContainer> = ({ rowData }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -133,8 +134,11 @@ const ErpCoordinatorActionPopoverContainer: React.FC<IErpCoordinatorActionPopove
 
       // if (allUploadsSuccessful) {
       // refetchErpCoordinatorsListApi();
-      dispatch(erpCoordinatorsApi.util.invalidateTags(["erpCoordinatorsList"]));
-      // }
+      if (response?.data) {
+        dispatch(erpCoordinatorsApi.util.invalidateTags(["erpCoordinatorsList"]));
+        // }
+        dispatch(setNotification({ type: SUCCESS, message: "Documents uploaded successfully" }));
+      }
 
       console.log("Upload files to backend api response", response);
     } catch (error) {
