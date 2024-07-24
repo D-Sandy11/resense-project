@@ -29,8 +29,9 @@ const CreateEmployeeInformationModalBody: React.FC<IEmployeeInformationCreateMod
   return (
     <AntdForm form={form} layout="vertical" initialValues={initialValues} onFinish={handleOnSubmit}>
       <AntdFlex vertical={true} gap={"middle"}>
-        <AntdFlex>
+        <AntdFlex className="rs-org-steps-wrap py-1">
           <Steps
+            className="rs-org-steps align-center jst-center"
             size="small"
             current={0}
             items={[
@@ -39,7 +40,6 @@ const CreateEmployeeInformationModalBody: React.FC<IEmployeeInformationCreateMod
             ]}
           />
         </AntdFlex>
-        <AntdDivider />
 
         {/* Personal information */}
         <Title level={5}>{translator("employee.employeeRecord.modal.personalInformationTitle")}</Title>
