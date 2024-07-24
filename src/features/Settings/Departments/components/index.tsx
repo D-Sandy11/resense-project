@@ -43,13 +43,23 @@ const DepartmentsComponent: React.FC<IDepartmentComponent> = ({
 }) => {
   const ActiveDepartments = () => {
     return (
-      <CustomTable isPagination={false} dataSource={activeDepatList} columns={departmentColumns()} className="wp100" />
+      <CustomTable
+        isPagination={false}
+        dataSource={activeDepatList}
+        columns={departmentColumns(organisationType)}
+        className="wp100"
+      />
     );
   };
 
   const ClosedDepartments = () => {
     return (
-      <CustomTable isPagination={false} dataSource={closedDepatList} columns={departmentColumns()} className="wp100" />
+      <CustomTable
+        isPagination={false}
+        dataSource={closedDepatList}
+        columns={departmentColumns(organisationType)}
+        className="wp100"
+      />
     );
   };
 
@@ -84,7 +94,7 @@ const DepartmentsComponent: React.FC<IDepartmentComponent> = ({
             <CustomTable
               isPagination={false}
               dataSource={nonAcademicDeptList}
-              columns={nonAcaDepartmentColumns()}
+              columns={nonAcaDepartmentColumns(organisationType)}
               className="wp100"
             />
           </AntdFlex>

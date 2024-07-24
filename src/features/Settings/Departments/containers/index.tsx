@@ -68,11 +68,11 @@ const Departments: React.FC = () => {
 
       const updatedDepartments = Array.isArray(departmentData?.data)
         ? departmentData.data.map((department: IDepartment) => {
-            const { subfaculty_of_study, edu_levels } = department.attributes;
+            const { subfaculty_of_study, edu_levels, is_seeded } = department.attributes;
             const updatedAttributes = {
               ...department.attributes,
-              subfaculty_of_study: mapValuesWithLabelsForDeparments(subfaculty_of_study, subFacultyOptions),
-              edu_levels: mapValuesWithLabelsForDeparments(edu_levels, facultyOptions),
+              subfaculty_of_study: mapValuesWithLabelsForDeparments(subfaculty_of_study, subFacultyOptions, is_seeded),
+              edu_levels: mapValuesWithLabelsForDeparments(edu_levels, facultyOptions, is_seeded),
             };
 
             return {
