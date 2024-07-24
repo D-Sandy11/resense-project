@@ -27,8 +27,16 @@ export const designationColumn = () => [
     title: translator("employeeMasters.action"),
     dataIndex: "action",
     key: "action",
-    render: (_: string, record: IDesignationData) =>
-      record.attributes.is_editable && record.attributes.is_deletable ? <ActionPopoverContainer item={record} /> : "",
+    render: (_: string, record: IDesignationData) => {
+      const attributes = record?.attributes;
+      const isEditable = attributes?.is_editable;
+      const isRemovable = attributes?.is_deletable;
+
+      if (isEditable || isRemovable) {
+        return <ActionPopoverContainer item={record} />;
+      }
+      return null;
+    },
   },
 ];
 
@@ -37,15 +45,21 @@ export const reorderColumns: ColumnsType<IDataType> = [
   { key: "sort", align: "center", width: 80, render: () => <DragHandle /> },
 ];
 
-export const programActionList = () => [
-  {
-    key: EDIT,
-    value: "modal.edit",
-    modalTitle: "employeeMasters.designation.editModalTitle",
-  },
-  {
-    key: DELETE,
-    value: "modal.delete",
-    modalTitle: "employeeMasters.designation.deleteModalTitle",
-  },
-];
+export const programActionList = (isEditable: boolean, isRemovable: boolean) => {
+  const actions = [];
+  if (isEditable) {
+    actions.push({
+      key: EDIT,
+      value: "modal.edit",
+      modalTitle: "employeeMasters.designation.editModalTitle",
+    });
+  }
+  if (isRemovable) {
+    actions.push({
+      key: DELETE,
+      value: "modal.delete",
+      modalTitle: "employeeMasters.designation.deleteModalTitle",
+    });
+  }
+  return actions;
+};
