@@ -5,6 +5,7 @@ export const themeConfig = {
     fontFamily: "'Noto Sans', sans-serif",
     colorText: "var(--ebony-clay)",
     secondaryGrey: "var(--gull-gray)",
+    linkIconColor: "#7286A2", // TODO: @sangeeta use colour constants here
     grey86: "var(--grey86)",
     colorPrimary: "#205cd1",
     chambrayGrey: "var(--chambray-grey)",

@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
+import { ReactNode } from "react";
 import { ColumnsType, TablePaginationConfig } from "antd/es/table";
 import { AntdTable } from "@/core/AntdWrappers";
 import CustomSpinner from "@/shared/CustomSpinner";
@@ -35,7 +36,7 @@ import { IAcademicDetails } from "@/features/Settings/AcademicYear/academicYear"
 import { IEmployeeColumns } from "@/features/Employees/EmployeesRecords/employeeRecord";
 
 import "./style.scss";
-import { ReactNode } from "react";
+import { IErpCoordinatorData } from "@/features/Settings/ErpCoordinator/ErpCoordinator";
 
 type ICommonType =
   | IsubFacultyData
@@ -68,7 +69,8 @@ type ICommonType =
   | ITableData
   | IClassDetailData
   | IEmployeeColumns
-  | ITermTypeData;
+  | ITermTypeData
+  | IErpCoordinatorData;
 
 interface ISortTableProps<T extends ICommonType> {
   isLoading?: boolean;

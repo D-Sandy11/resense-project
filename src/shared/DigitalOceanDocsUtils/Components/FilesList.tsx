@@ -1,60 +1,79 @@
-import React, { useState } from "react";
+/* eslint-disable @typescript-eslint/no-explicit-any */
+/* eslint-disable @typescript-eslint/no-unused-vars */
+import React, { useContext, useState } from "react";
 
+import {
+  AntdButton,
+  AntdDivider,
+  AntdFlex,
+  AntdList,
+  AntdPopver,
+  AntdTypography,
+  AntdUpload,
+  UploadChangeParam,
+  UploadFile,
+} from "@/core/AntdWrappers";
+import { ArrowUpOutlined, DeleteOutlined, PaperClipOutlined } from "@/core/AntdIconsWrappers";
 import CustomModal from "@/shared/CustomModal";
 
-import { AntdButton, AntdList, AntdPopver } from "@/core/AntdWrappers";
-import { ArrowUpOutlined, DeleteOutlined, PaperClipOutlined } from "@/core/AntdIconsWrappers";
 import translator from "@/i18n/translator";
+import { FileListContext } from "@/features/Settings/ErpCoordinator/containers/ErpCoordinatorListing";
 
-interface IFileElement {
-  uid: string;
-  file_name: string;
-  url: string;
-  resoureable_id: string;
-  resoureable_type: string;
+import { ZERO } from "@/utils/constants/appConstants";
+
+import "./style.scss";
+
+const { Text } = AntdTypography;
+
+export interface IFileElement {
+  attributes: {
+    uid: string;
+    file_name: string;
+    url: string;
+    resoureable_id: string;
+    resoureable_type: string;
+  };
 }
 
 interface IFilesListComponent {
-  handleOnFileNameClick: (item: IFileElement) => void;
-  filesListArray: IFileElement[];
+  documentsListParentUid: string;
   noOfDoc: number;
 }
 
-const FilesListComponent: React.FC<IFilesListComponent> = ({ filesListArray, noOfDoc }) => {
-  const [isOpen, setIsOpen] = useState(false);
+const FilesListComponent: React.FC<IFilesListComponent> = ({ documentsListParentUid, noOfDoc }) => {
+  const { filesListArray, handleDocumentsClick, handleDownloadFile, handleUploadFile, handleDeleteFile } =
+    useContext(FileListContext);
+
+  const [isPopOverListOpen, setIsPopOverListOpen] = useState(false);
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
+  const [currentItem, setCurrentItem] = useState<IFileElement>();
+
+  const [docList, setDocList] = useState<any>([]);
 
   const togglePopover = () => {
-    setIsOpen(!isOpen);
+    setIsPopOverListOpen(!isPopOverListOpen);
   };
 
-  // TODO: removing all console logs after proper testing
-  console.log(filesListArray);
-
-  // dummy data, will be removed after testing this component properly
-  const filesListArray1: IFileElement[] = [
-    {
-      uid: "a",
-      file_name: "file1",
-      url: "https://images.pexels.com/photos/206359/pexels-photo-206359.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
-      resoureable_id: "1",
-      resoureable_type: "erp_coordinator",
-    },
-    {
-      uid: "b",
-      file_name: "file2",
-      url: "https://images.pexels.com/photos/206359/pexels-photo-206359.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
-      resoureable_id: "2",
-      resoureable_type: "erp_coordinator",
-    },
-  ];
+  const onDocumentsListClick = () => {
+    togglePopover();
+    handleDocumentsClick(documentsListParentUid);
+  };
 
   const toggleDeleteModal = () => {
     setIsDeleteModalOpen(!isDeleteModalOpen);
   };
 
-  const handleDeleteClick = (item: unknown) => {
-    console.log("inside delete click", item);
+  const onConfirmDocumentDeleteClick = () => {
+    if (currentItem) {
+      const { attributes } = currentItem;
+
+      handleDeleteFile(attributes?.url, attributes?.uid);
+      toggleDeleteModal();
+    }
+  };
+
+  const handleDeleteClick = (item: IFileElement) => {
+    setCurrentItem(item);
     toggleDeleteModal();
   };
 
@@ -62,12 +81,20 @@ const FilesListComponent: React.FC<IFilesListComponent> = ({ filesListArray, noO
     setIsDeleteModalOpen(!isDeleteModalOpen);
   };
 
-  const handleOnFileNameClick = () => {
-    console.log("inside handleOnFileNameClick1");
+  const handleOnFileClick = (item: IFileElement) => {
+    handleDownloadFile(item?.attributes?.url);
   };
 
-  const handleUploadClick = () => {
-    console.log("inside handleUploadClick");
+  // TODO: Getting called 3 times because of and file upload status
+  const handleUploadFileChange = (info: UploadChangeParam<UploadFile<File>>) => {
+    console.log(info.fileList);
+    setDocList(info.fileList);
+    // handleUploadFile(info, documentsListParentUid);
+    handleUploadFileChange(info);
+  };
+
+  const beforeUpload = (file: any) => {
+    handleUploadFile(file, documentsListParentUid);
   };
 
   const popoverContent = () => {
@@ -76,49 +103,83 @@ const FilesListComponent: React.FC<IFilesListComponent> = ({ filesListArray, noO
         <AntdList
           size="small"
           bordered={false}
-          dataSource={filesListArray1}
+          dataSource={filesListArray}
           renderItem={(item: IFileElement) => (
-            <>
-              <AntdList.Item>
-                <AntdButton type="link" onClick={handleOnFileNameClick}>
-                  {item.file_name}
-                </AntdButton>
-                <DeleteOutlined onClick={handleDeleteClick} />
-              </AntdList.Item>
-            </>
+            <AntdList.Item>
+              <AntdButton type="link" onClick={() => handleOnFileClick(item)} className="p-0">
+                <PaperClipOutlined className="fs-6" />
+                {item.attributes.file_name}
+              </AntdButton>
+              <DeleteOutlined onClick={() => handleDeleteClick(item)} className="ml-1" />
+            </AntdList.Item>
           )}
         />
-        <AntdButton type="link" onClick={handleUploadClick}>
-          <ArrowUpOutlined />
-          {translator("documents.upload")}
-        </AntdButton>
+
+        <AntdDivider />
+        <AntdFlex gap="middle">
+          <AntdUpload
+            multiple
+            // onChange={handleUploadFileChange}
+            // customRequest={handleUploadFileChange1}
+            fileList={
+              docList
+                ? docList.map((file: File) => ({
+                    uid: (file as any).uid, // TODO: need to give proper type instead of any
+                    name: file.name,
+                    status: "done",
+                    originFileObj: file,
+                  }))
+                : []
+            }
+            beforeUpload={beforeUpload}
+          >
+            <AntdButton type="primary" className="wp-100">
+              <ArrowUpOutlined />
+              {translator("documents.upload")}
+            </AntdButton>
+          </AntdUpload>
+          <AntdButton onClick={togglePopover}>{translator("modal.cancelButtonText")}</AntdButton>
+        </AntdFlex>
       </>
     );
   };
 
   return (
     <>
-      {noOfDoc === 0 ? (
-        <AntdButton type="link" onClick={handleUploadClick}>
-          <ArrowUpOutlined />
-          {translator("documents.upload")}
-        </AntdButton>
+      {noOfDoc === ZERO ? (
+        <>
+          <AntdUpload multiple showUploadList={false} beforeUpload={beforeUpload}>
+            <AntdButton type="link" className="p-0">
+              <ArrowUpOutlined />
+              {translator("documents.upload")}
+            </AntdButton>
+          </AntdUpload>
+        </>
       ) : (
-        <AntdButton onClick={togglePopover}>
-          <PaperClipOutlined />
-          {noOfDoc}
-          {noOfDoc === 1 ? translator("documents.file") : translator("documents.files")}
+        <AntdButton onClick={onDocumentsListClick} type="link" className="rs-org-link-dropdown p-0">
+          <AntdFlex gap={6}>
+            <PaperClipOutlined className="fs-6" />
+            <AntdFlex gap={4} className="rs-org-link-dropdown-item">
+              <Text className="fs-4">{noOfDoc}</Text>
+              <Text className="fs-4">
+                {noOfDoc === 1 ? translator("documents.file") : translator("documents.files")}
+              </Text>
+            </AntdFlex>
+          </AntdFlex>
         </AntdButton>
       )}
-      {isOpen && (
+
+      {isPopOverListOpen && (
         <AntdPopver
           trigger="click"
           content={popoverContent}
           placement="bottomRight"
-          open={isOpen}
+          open={isPopOverListOpen}
           onOpenChange={togglePopover}
-        ></AntdPopver>
+          className="erp-doc-popover"
+        />
       )}
+
       {isDeleteModalOpen && (
         <CustomModal
           title={translator("documents.deleteModalTitle")}
@@ -128,9 +189,10 @@ const FilesListComponent: React.FC<IFilesListComponent> = ({ filesListArray, noO
           width={700}
           primaryButtonText={translator("documents.delete")}
           cancelText={translator("documents.cancel")}
-          handlePrimaryButtonClick={toggleDeleteModal}
+          handlePrimaryButtonClick={onConfirmDocumentDeleteClick}
           handleOnCancel={handleCancelClick}
           isDanger={true}
+          className="rs-org-modal rs-org-modal-sm"
         >
           {translator("documents.deleteModalContent")}
         </CustomModal>

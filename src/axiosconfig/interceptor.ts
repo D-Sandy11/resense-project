@@ -23,7 +23,7 @@ axiosInstance.interceptors.request.use(
   (config: InternalAxiosRequestConfig) => {
     const { parentToken, clientToken }: ILoginState = session.getItem(LOGGED_IN_USER);
 
-    if (config.url === ACCESS_LIST) {
+    if (config?.url === ACCESS_LIST) {
       config.headers.Authorization = parentToken && parentToken;
     } else {
       config.headers.Authorization = clientToken ? clientToken : parentToken;

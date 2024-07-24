@@ -270,6 +270,7 @@
       "title": "Admins",
       "selectAcademicYear": "Select Academic Year",
       "infoText": "Note: It is recommended to have at least two active admins.",
+      "cancelButtonText": "Cancel",
       "modal": {
         "nameLabel": "Name",
         "namePlaceholder": "Enter Name",
@@ -458,7 +459,9 @@
     "file": "file",
     "files": "files",
     "deleteModalTitle": "Document Confirm Delete Modal",
-    "deleteModalContent": "Are you sure you want to permanatly delete this document?"
+    "deleteModalContent": "Are you sure you want to permanatly delete this document?",
+    "downloadFilePromt": "Do you want to download",
+    "viewFilePromt": "Do you want to open"
   },
   "employeeMasters": {
     "title": "Employee Masters",
@@ -710,5 +713,53 @@
     "resetButton": "Reset",
     "applyButton": "Apply",
     "searchPlaceholder": "Search items"
+  },
+  "erpCoordinator": {
+    "erpCoordinators": "ERP Coordinators",
+    "tooltip": "Only BluNode Coordinators and Admins will be able to raise tickets",
+    "coordinator": "Coordinator",
+    "coordinators": "Coordinators",
+    "overall": "Overall",
+    "academic": "Academic",
+    "office": "Office",
+    "overallERPCoordinator": "Overall ERP Coordinator",
+    "academicERPCoordinator": "Academic ERP Coordinator",
+    "officeERPCoordinator": "Office ERP Coordinator",
+    "beforeUploadMsg": "is too large. Maximum file size is",
+    "modal": {
+      "add": "Add ",
+      "editModalPrefix": "Edit ",
+      "editModalSuffix": " ERP Coordinator",
+      "deleteModalPrefix": "Delete Record - ",
+      "deleteModalSuffix": " ERP Coordinator"
+    },
+    "placeholder": {
+      "name": "Select a name",
+      "coordinatorType": "Select a coordinator type"
+    },
+    "errors": {
+      "nameRequired": "Name is required",
+      "fromDateRequired": "From date is required",
+      "fromDateGreaterThanToday": "From date should be greater than Today's date",
+      "toDateGreaterThanFromDate": "To date should be greater than From date"
+    },
+    "name": "Name",
+    "employeeNumber": "Employee Number",
+    "academicCoordinatorType": "Academic Coordinator Type",
+    "from": "From",
+    "to": "To",
+    "status": "Status",
+    "documents": "Documents",
+    "action": "Action",
+    "dragDocumentsMessage": "Click or drag files to this area to upload",
+    "confirmDeleteDocumentsMessage": "The attached documents (if any) will also get deleted and cannot be recovered. Are you sure you want to delete the above record?",
+    "confirmDeleteMessage": "I confirm to delete this above record"
+  },
+  "accessRights": {
+    "accessRights": "Access Rights"
+  },
+  "filter": {
+    "active": "Active",
+    "inactive": "Inactive"
   }
 }

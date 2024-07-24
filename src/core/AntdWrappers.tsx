@@ -54,6 +54,8 @@ import {
 import type { ColumnsType } from "antd/es/table";
 import type { FormProps as AntdFormProps } from "antd/es/form";
 
+import { UploadChangeParam, UploadFile } from "antd/es/upload";
+
 // Exporting Ant Design components as a wrapper
 // const Layout: React.FC<LayoutProps> = (props) => <AntdLayout {...props} />;
 const Row: React.FC<RowProps> = (props) => <AntdRow {...props} />;
@@ -111,4 +113,8 @@ export { InputNumber as AntdInputNumber };
 export { Dropdown as AntdDropdown };
 export { Collapse as AntdCollapse };
 export { Upload as AntdUpload };
+export { Upload };
+
 export { ColumnsType };
+export type { UploadChangeParam };
+export type { UploadFile };

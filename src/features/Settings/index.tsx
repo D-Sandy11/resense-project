@@ -13,14 +13,16 @@ import Departments from "@/features/Settings/Departments/containers";
 import BankAccounts from "./BankAccounts/containers";
 import AcademicMasters from "@/features/Settings/AcademicMasters";
 import EducationalUnit from "@/features/Settings/EducationalUnit/containers";
+import ErpCoordinators from "./ErpCoordinator/containers";
 
 import { settingsMenuOptions, universitySettingsMenuOptions } from "@/features/Settings/utils";
 import translator from "@/i18n/translator";
-import { ROUTES, SETTINGS_ROUTES } from "@/utils/constants/routeConstants";
-import { UNIVERSITY } from "@/features/Settings/constants";
-import { LEFT_ARROW } from "@/assets/all-svg";
 
+import { UNIVERSITY } from "@/features/Settings/constants";
 import { themeConfig } from "@/ThemeConfig";
+import { ROUTES, SETTINGS_ROUTES } from "@/utils/constants/routeConstants";
+
+import { LEFT_ARROW } from "@/assets/all-svg";
 
 const {
   UNI_INSTITUTE_DETAILS,
@@ -31,6 +33,7 @@ const {
   EDUCATIONAL_UNIT,
   BANK_ACCOUNTS,
   DEPARTMENTS,
+  ERP_COORDINATOR,
 } = SETTINGS_ROUTES;
 
 const { Search } = AntdInput;
@@ -104,6 +107,7 @@ const Settings = () => {
           <Route path={DEPARTMENTS} element={<Departments />} />
           {orgType === UNIVERSITY && <Route path={EDUCATIONAL_UNIT} element={<EducationalUnit />} />}
           <Route path={BANK_ACCOUNTS} element={<BankAccounts />} />
+          <Route path={ERP_COORDINATOR} element={<ErpCoordinators />} />
           <Route path="*" element={<Navigate to={UNI_INSTITUTE_DETAILS} replace />} />
         </Routes>
         <Outlet />

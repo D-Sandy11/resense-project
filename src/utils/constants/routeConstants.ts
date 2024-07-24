@@ -38,6 +38,9 @@ export const SETTINGS_ROUTES = {
 
   //educational unit
   EDUCATIONAL_UNIT: "educational-units",
+
+  //erp coordinator
+  ERP_COORDINATOR: "erp-coordinator/*",
 };
 
 export const EMPLOYEES_ROUTES = {
@@ -55,4 +58,14 @@ export const EMPLOYEES_ROUTES = {
 export const VISION_AND_MISSION_ROUTES = {
   UNIVERSITY_INSTITUTE: "univeristy-institute",
   DEPARTMENT: "department",
+};
+
+export const ERP_COORDINATOR_ROUTES = {
+  OVERALL: "overall",
+  ACADEMIC: "academic/*",
+  OFFICE: "office",
+};
+
+export const ACADEMIC_ROUTES = {
+  COORDINATOR_TYPE: "coordinator-type",
 };

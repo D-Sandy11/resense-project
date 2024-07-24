@@ -33,7 +33,7 @@ const invalidateCacheMiddleware = (storeAPI: any) => (next: any) => (action: any
   const result = next(action);
 
   if (action.type === "login/setClientToken") {
-    storeAPI.dispatch(documentsApi.util.invalidateTags(["documentsList"]));
+    storeAPI.dispatch(documentsApi.util.invalidateTags(["DocumentsList"]));
     storeAPI.dispatch(educationalUnitApi.util.invalidateTags(["educationalUnitList"]));
     storeAPI.dispatch(facultyOfStudyApi.util.invalidateTags(["facultyOfStudyList"]));
     storeAPI.dispatch(programAdditionalRequirementApi.util.invalidateTags(["ProgramAdditionalRequirementList"]));
