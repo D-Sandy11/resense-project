@@ -17,6 +17,7 @@ import {
   useUploadDocumentMutation,
 } from "@/shared/DigitalOceanDocsUtils/api";
 import erpCoordinatorsApi, { useAddErpCoordinatorMutation } from "../api";
+import { setNotification } from "@/shared/Notification/slice";
 
 import { addErpCoordinatorInitialValues, erpCoordinatorTypesForGetListApi } from "../utils";
 import { validationSchema } from "../validtions";
@@ -24,6 +25,7 @@ import { validationSchema } from "../validtions";
 import { ERP_COORDINATOR_RESOURCEABLE_TYPE } from "../constants";
 import { SCHEMA_NAMES } from "@/shared/DigitalOceanDocsUtils/constants";
 import { IFileElement } from "@/shared/DigitalOceanDocsUtils/Components/FilesList";
+import { SUCCESS } from "@/utils/constants/appConstants";
 
 // TODO: move interfaces to types file
 export interface IAddErpCoordinatorFormValues {
@@ -111,11 +113,15 @@ const ErpCoordinatorsListing: React.FC = () => {
 
       // if (allUploadsSuccessful) {
       // refetchErpCoordinatorsListApi();
-      dispatch(erpCoordinatorsApi.util.invalidateTags(["erpCoordinatorsList"]));
-      // }
+      if (response?.data) {
+        dispatch(erpCoordinatorsApi.util.invalidateTags(["erpCoordinatorsList"]));
+        // }
+        dispatch(setNotification({ type: SUCCESS, message: "Documents uploaded successfully" }));
+      }
 
       console.log("Upload files to backend api response", response);
     } catch (error) {
+      // TODO: add console.error everywhere
       console.log("Error while multiple files api call", error);
     }
   };
