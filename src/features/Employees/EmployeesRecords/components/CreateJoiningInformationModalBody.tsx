@@ -21,6 +21,7 @@ import translator from "@/i18n/translator";
 import { validationSchema } from "@/features/Employees/EmployeesRecords/utils";
 
 import { UNIVERSITY } from "@/features/Employees/EmployeesRecords/constants";
+import { themeConfig } from "@/ThemeConfig";
 
 const { Title } = AntdTypography;
 const { Item } = AntdForm;
@@ -51,7 +52,11 @@ const JoiningInformationCreateModalBody: React.FC<ICreateJoiningInformationModal
       <AntdFlex vertical={true} gap={"middle"}>
         <AntdFlex className="rs-org-steps-wrap py-1">
           <AntdFlex>
-            <LeftCircleOutlined onClick={handleSelectedStep} />
+            <LeftCircleOutlined
+              onClick={handleSelectedStep}
+              className="fs-9"
+              style={{ color: themeConfig.token.secondaryGrey }}
+            />
           </AntdFlex>
           <Steps
             size="small"
@@ -63,7 +68,6 @@ const JoiningInformationCreateModalBody: React.FC<ICreateJoiningInformationModal
             ]}
           />
         </AntdFlex>
-        <AntdDivider />
         {/* Joining Details */}
         <Title level={5}>{translator("employee.employeeRecord.modal.joiningDetailsTitle")}</Title>
         <AntdRow gutter={50}>
