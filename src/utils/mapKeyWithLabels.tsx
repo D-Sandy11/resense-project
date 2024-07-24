@@ -13,14 +13,21 @@ export const mapValuesWithLabels = (values: string[], options: IOption[] | undef
   });
 };
 
-export const mapValuesWithLabelsForDeparments = (values: string[], options: IOption[] | undefined) => {
+export const mapValuesWithLabelsForDeparments = (
+  values: string[],
+  options: IOption[] | undefined,
+  is_seeded: boolean,
+) => {
+  if (!options) return values;
+
   return values.map((value) => {
-    const matchingOption = options?.find((option) => option.value === value);
-    return matchingOption
-      ? ["b_ug", "c_pg", "d_phd"].includes(matchingOption.value)
-        ? UGPGPHD
-        : matchingOption.label
-      : value;
+    const matchingOption = options.find((option) => option.value === value);
+
+    if (!matchingOption) return value;
+
+    if (is_seeded) return matchingOption.label;
+
+    return ["b_ug", "c_pg", "d_phd"].includes(matchingOption.value) ? UGPGPHD : matchingOption.label;
   });
 };
 

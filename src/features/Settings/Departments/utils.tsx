@@ -12,68 +12,88 @@ import { EDIT, DELETE, CLOSE_PROGRAM, ACADEMIC, CLOSED_DEPARMENTS } from "@/feat
 import translator from "@/i18n/translator";
 import { departmentCodeRegex } from "@/utils/constants/validateConstant";
 
-export const departmentColumns = () => [
-  {
-    title: translator("settings.departments.departmentName"),
-    dataIndex: ["attributes", "name"],
-    key: "departmentName",
-  },
-  {
-    title: translator("settings.departments.departmentCode"),
-    dataIndex: ["attributes", "code"],
-    key: "departmentCode",
-  },
-  {
-    title: translator("settings.departments.eduLevel"),
-    dataIndex: ["attributes", "edu_levels"],
-    key: "eduLevel",
-    render: (item: string[]) => item.map((item: string, index: number) => <AntdTag key={index}>{item}</AntdTag>),
-  },
-  {
-    title: translator("settings.departments.facultyOfStudy"),
-    dataIndex: ["attributes", "faculty_of_study"],
-    key: "facultyOfStudy",
-  },
-  {
-    title: translator("settings.departments.subFacultyOfStudy"),
-    dataIndex: ["attributes", "subfaculty_of_study"],
-    key: "facultyOfStudy",
-    render: (item: string[]) => item.map((item: string, index: number) => <AntdTag key={index}>{item}</AntdTag>),
-  },
-  {
-    title: translator("settings.departments.commencementYear"),
-    dataIndex: ["attributes", "commencement_year"],
-    key: "commencementYear",
-  },
-  {
-    title: translator("settings.departments.action"),
-    key: "action",
-    render: (item: IDepartment) => <ActionPopoverContainer item={item} />,
-  },
-];
+export const departmentColumns = (organisationType: string) => {
+  const columns = [
+    {
+      title: translator("settings.departments.departmentName"),
+      dataIndex: ["attributes", "name"],
+      key: "departmentName",
+    },
+    {
+      title: translator("settings.departments.departmentCode"),
+      dataIndex: ["attributes", "code"],
+      key: "departmentCode",
+    },
+    {
+      title: translator("settings.departments.educationUnit"),
+      dataIndex: ["attributes", "edu_unit_name"],
+      key: "eduLevel",
+    },
+    {
+      title: translator("settings.departments.eduLevel"),
+      dataIndex: ["attributes", "edu_levels"],
+      key: "eduLevel",
+      render: (item: string[]) => item.map((item: string, index: number) => <AntdTag key={index}>{item}</AntdTag>),
+    },
+    {
+      title: translator("settings.departments.facultyOfStudy"),
+      dataIndex: ["attributes", "faculty_of_study"],
+      key: "facultyOfStudy",
+    },
+    {
+      title: translator("settings.departments.subFacultyOfStudy"),
+      dataIndex: ["attributes", "subfaculty_of_study"],
+      key: "facultyOfStudy",
+      render: (item: string[]) => item.map((item: string, index: number) => <AntdTag key={index}>{item}</AntdTag>),
+    },
+    {
+      title: translator("settings.departments.commencementYear"),
+      dataIndex: ["attributes", "commencement_year"],
+      key: "commencementYear",
+    },
+    {
+      title: translator("settings.departments.action"),
+      key: "action",
+      render: (item: IDepartment) => <ActionPopoverContainer item={item} />,
+    },
+  ];
 
-export const nonAcaDepartmentColumns = () => [
-  {
-    title: translator("settings.departments.departmentName"),
-    dataIndex: ["attributes", "name"],
-    key: "departmentName",
-  },
-  {
-    title: translator("settings.departments.departmentCode"),
-    dataIndex: ["attributes", "code"],
-    key: "departmentCode",
-  },
-  {
-    title: translator("settings.departments.educationUnit"),
-    dataIndex: ["attributes", "edu_unit_name"],
-    key: "eduLevel",
-  },
-  {
-    title: translator("settings.departments.action"),
-    key: "action",
-    render: (item: IDepartment) => <ActionPopoverContainer item={item} />,
-  },
-];
+  if (organisationType !== orgType.UNIVERSITY) {
+    return columns.filter((column) => column.key !== "eduLevel");
+  }
+
+  return columns;
+};
+
+export const nonAcaDepartmentColumns = (organisationType: string) => {
+  const columns = [
+    {
+      title: translator("settings.departments.departmentName"),
+      dataIndex: ["attributes", "name"],
+      key: "departmentName",
+    },
+    {
+      title: translator("settings.departments.departmentCode"),
+      dataIndex: ["attributes", "code"],
+      key: "departmentCode",
+    },
+    {
+      title: translator("settings.departments.educationUnit"),
+      dataIndex: ["attributes", "edu_unit_name"],
+      key: "eduLevel",
+    },
+    {
+      title: translator("settings.departments.action"),
+      key: "action",
+      render: (item: IDepartment) => <ActionPopoverContainer item={item} />,
+    },
+  ];
+  if (organisationType !== orgType.UNIVERSITY) {
+    return columns.filter((column) => column.key !== "eduLevel");
+  }
+
+  return columns;
+};
 
 export const createAcademicInitialValues = {
   departmentName: "",

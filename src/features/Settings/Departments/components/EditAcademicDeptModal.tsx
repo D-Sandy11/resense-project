@@ -138,7 +138,7 @@ const EditAcademicDeptModal: React.FC<IEditAcademicModal> = ({
                 <Select
                   placeholder={translator("settings.selectHere")}
                   onChange={(value) => {
-                    setFieldValue("edu_levels", value);
+                    setFieldValue("edu_levels", [value]);
                     handleEduLevelChange(value);
                   }}
                   value={values.edu_levels}
