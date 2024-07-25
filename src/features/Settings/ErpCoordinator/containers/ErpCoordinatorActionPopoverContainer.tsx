@@ -150,13 +150,10 @@ const ErpCoordinatorActionPopoverContainer: React.FC<IErpCoordinatorActionPopove
     const documentsPathArray: IDocumentsPathArray[] = [];
     let results;
 
-    // Dinesh previous: const filesArrayToItterate = filesArray ? filesArray : formik.values.documents;
     const filesArrayToItterate = filesArray.length ? filesArray : formik.values.documents || [];
     // documents = filesArray.length ? filesArray : formik.values.documents;
     // const filesArrayToItterate = documents;
-    // fixes;
     try {
-      // Dinesh: added if block
       if (filesArrayToItterate.length > 0) {
         const uploadPromises = filesArrayToItterate?.map(async (file: File) => {
           const filePath = `${s3ClientSingleton.bucketName}/${org_uid}/${SCHEMA_NAMES.ERP_COORDINATOR}/${erpCoordinatorUid}/${file.name}`;

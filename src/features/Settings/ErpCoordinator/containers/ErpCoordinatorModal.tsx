@@ -45,26 +45,44 @@ const ErpCoordinatorModal: React.FC<IErpCoordinatorModal> = ({ formik, erpCoordi
   const maxSizeBytes = maxSizeMB * 1024 * 1024;
 
   const onFileChange = (info: UploadChangeParam<UploadFile<File>>) => {
-    const fileList: UploadedFile[] = info.fileList
-      .filter((file) => {
-        if (file.originFileObj && file.originFileObj.size > maxSizeBytes) {
-          return false; // Exclude files that exceed the size limit
-        }
-        return true;
-      })
-      .map((file) => {
-        console.log(file.status);
-        return {
-          uid: file.uid,
-          name: file.name,
-          status: file.status ?? "done",
-          originFileObj: file.originFileObj as File,
-        };
-      });
+    // const fileList: UploadedFile[] = info.fileList
+    //   .filter((file) => {
+    //     if (file.originFileObj && file.originFileObj.size > maxSizeBytes) {
+    //       return false; // Exclude files that exceed the size limit
+    //     }
+    //     return true;
+    //   })
+    //   .map((file) => {
+    //     console.log(file.status);
+    //     return {
+    //       uid: file.uid,
+    //       name: file.name,
+    //       status: file.status ?? "done",
+    //       originFileObj: file.originFileObj as File,
+    //     };
+    //   });
+
+    const uploadedDocList: any = formik?.values.documents?.map((file) => file) || [];
+
+    // fileList.forEach((file) => {
+    //   uploadedDocList.push(file.originFileObj);
+    // });
+
+    const { file } = info;
+
+    const newlyUploadedFile = {
+      uid: file.uid,
+      name: file.name,
+      status: file.status ?? "done",
+      originFileObj: file.originFileObj as File,
+    };
+
+    uploadedDocList?.push(newlyUploadedFile);
 
     formik.setFieldValue(
       "documents",
-      fileList.map((file) => file.originFileObj),
+      // fileList.map((file) => file.originFileObj),
+      uploadedDocList,
     );
   };
 
@@ -78,7 +96,7 @@ const ErpCoordinatorModal: React.FC<IErpCoordinatorModal> = ({ formik, erpCoordi
       );
       return AntdUpload.LIST_IGNORE; // This will prevent the file from being added to the list
     }
-    return true;
+    return false;
   };
 
   // ------------------------------------------------------------------------------------------------------------------------

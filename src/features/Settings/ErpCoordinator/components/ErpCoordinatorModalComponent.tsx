@@ -69,7 +69,7 @@ const ErpCoordinatorModalComponent: React.FC<IErpCoordinatorComponent> = ({
   const onConfirmDocumentDeleteClick = () => {
     console.log(currentItem);
     if (currentItem) {
-      handleDeleteFile(currentItem?.originFileObj?.attributes?.url, currentItem?.originFileObj?.attributes?.uid);
+      handleDeleteFile(currentItem?.attributes?.url, currentItem?.attributes?.uid);
       toggleDeleteDocModal();
     }
   };
@@ -86,28 +86,34 @@ const ErpCoordinatorModalComponent: React.FC<IErpCoordinatorComponent> = ({
     }
   };
 
-  const customItemRender = (originNode: any, file: any, fileList: any, actions: any) => {
-    console.log(originNode, file, fileList, actions);
+  // const customItemRender = (originNode: any, file: any, fileList: any, actions: any) => {
+  const customItemRender = () => {
     return (
-      <AntdFlex
-        className="rs-upload-list ant-upload-list-item ant-upload-list-item-done p-0.5"
-        align="middle"
-        gap="middle"
-      >
-        <AntdFlex className="flex-1">
-          <AntdFlex align="middle" gap="small">
-            <PaperClipOutlined style={{ marginRight: 8 }} />
-            <Text>{file.name ? file.name : file.originFileObj.attributes.file_name}</Text>
-          </AntdFlex>
-        </AntdFlex>
-        <AntdFlex>
-          <AntdFlex align="middle" gap="small">
-            {/* TODO: @sangeeta please add some space inbetween eye and delete icons */}
-            {!file.name && <EyeOutlined onClick={() => handleViewFileClick(file)} />}
-            <DeleteOutlined onClick={() => handleRemoveFile(file)} />
-          </AntdFlex>
-        </AntdFlex>
-      </AntdFlex>
+      <>
+        {values.documents?.map((file: any) => {
+          return (
+            <AntdFlex
+              className="rs-upload-list ant-upload-list-item ant-upload-list-item-done p-0.5"
+              align="middle"
+              gap="middle"
+              key={file.name ? file.name : file?.attributes?.file_name}
+            >
+              <AntdFlex className="flex-1">
+                <AntdFlex align="middle" gap="small">
+                  <PaperClipOutlined style={{ marginRight: 8 }} />
+                  <Text>{file.name ? file.name : file?.attributes?.file_name}</Text>
+                </AntdFlex>
+              </AntdFlex>
+              <AntdFlex>
+                <AntdFlex align="middle" gap="small">
+                  {!file.name && <EyeOutlined onClick={() => handleViewFileClick(file)} />}
+                  <DeleteOutlined onClick={() => handleRemoveFile(file)} />
+                </AntdFlex>
+              </AntdFlex>
+            </AntdFlex>
+          );
+        })}
+      </>
     );
   };
 
@@ -204,16 +210,16 @@ const ErpCoordinatorModalComponent: React.FC<IErpCoordinatorComponent> = ({
                 onChange={onFileChange}
                 beforeUpload={beforeUpload}
                 accept=".pdf,.doc,.docx,.txt,.jpg,.jpeg,.png,"
-                fileList={
-                  values.documents
-                    ? values.documents.map((file: File) => ({
-                        uid: (file as any).uid,
-                        name: file.name,
-                        status: "done",
-                        originFileObj: file,
-                      }))
-                    : []
-                }
+                // fileList={
+                //   values.documents
+                //     ? values.documents.map((file: File) => ({
+                //         uid: (file as any).uid,
+                //         name: file.name,
+                //         status: "done",
+                //         originFileObj: file,
+                //       }))
+                //     : []
+                // }
                 // values.documents
                 // ? values.documents.map((file: File) => {
                 //     // file.attributes ?
@@ -231,7 +237,8 @@ const ErpCoordinatorModalComponent: React.FC<IErpCoordinatorComponent> = ({
                 //     });
                 //   })
                 // : []
-                itemRender={customItemRender} // Add this line
+                // itemRender={customItemRender} // Add this line
+                itemRender={() => null} // for not showing antd's custom renderer
               >
                 {/* TODO: @sangeeta remove p tag and use some proper css to fix this */}
                 <p className="ant-upload-drag-icon">
@@ -240,6 +247,7 @@ const ErpCoordinatorModalComponent: React.FC<IErpCoordinatorComponent> = ({
                 <Text className="ant-upload-text">{translator("erpCoordinator.dragDocumentsMessage")}</Text>
               </Dragger>
             </AntdForm.Item>
+            <>{customItemRender()}</>
           </AntdForm>
           {isDeleteDocModalOpen && (
             <CustomModal
