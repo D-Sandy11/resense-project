@@ -18,6 +18,7 @@ import {
 } from "@/shared/DigitalOceanDocsUtils/api";
 import erpCoordinatorsApi, { useAddErpCoordinatorMutation } from "../api";
 import { setNotification } from "@/shared/Notification/slice";
+import translator from "@/i18n/translator";
 
 import { addErpCoordinatorInitialValues, erpCoordinatorTypesForGetListApi } from "../utils";
 import { validationSchema } from "../validtions";
@@ -116,7 +117,7 @@ const ErpCoordinatorsListing: React.FC = () => {
       if (response?.data) {
         dispatch(erpCoordinatorsApi.util.invalidateTags(["erpCoordinatorsList"]));
         // }
-        dispatch(setNotification({ type: SUCCESS, message: "Documents uploaded successfully" }));
+        dispatch(setNotification({ type: SUCCESS, message: translator("documents.documentsUploadSuccess") }));
       }
 
       console.log("Upload files to backend api response", response);

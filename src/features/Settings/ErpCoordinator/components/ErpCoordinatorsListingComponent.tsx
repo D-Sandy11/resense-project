@@ -9,6 +9,7 @@ import { UserOutlined } from "@/core/AntdIconsWrappers";
 import CustomModal from "@/shared/CustomModal";
 import CustomSpinner from "@/shared/CustomSpinner";
 import { CustomTable } from "@/shared/CustomTable";
+import UnderDevelopmentPage from "@/shared/UnderDevelopmentPage";
 // TODO: will be use after merging access rights feature
 // import AccessRightsTable from "@/shared/AccessRightsTable/AccessRightsTable";
 
@@ -161,7 +162,7 @@ const ErpCoordinatorsListingComponent: React.FC<IErpCoordinatorsListingComponent
         >
           {/* TODO: will be uncommented on merging access rights PR */}
           {/* <AccessRightsTable /> */}
-          <>Access Right Table</>
+          <UnderDevelopmentPage />
         </CustomModal>
       )}
 
