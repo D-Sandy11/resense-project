@@ -16,3 +16,6 @@ export const RIGHT = "right";
 
 //employee regex
 export const alphabetReg = /^[A-Za-z]+$/;
+
+//date constant
+export const DATE_FORMAT = "DD-MM-YYYY";

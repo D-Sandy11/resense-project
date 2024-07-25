@@ -51,8 +51,8 @@ const CreateEmployeeInformationModalBody: React.FC<IEmployeeInformationCreateMod
                 label={translator("employee.employeeRecord.modal.firstNameField")}
                 rules={[
                   ...(employeesFormFields.first_name.is_require
-                    ? validationSchema()[0].first_name
-                    : [validationSchema()[0].first_name[1]]),
+                    ? validationSchema().first_name
+                    : [validationSchema().first_name[1]]),
                 ]}
               >
                 <AntdInput placeholder={translator("employee.employeeRecord.modal.firstNamePlaceholder")} />
@@ -66,8 +66,8 @@ const CreateEmployeeInformationModalBody: React.FC<IEmployeeInformationCreateMod
                 label={translator("employee.employeeRecord.modal.middleNameField")}
                 rules={[
                   ...(employeesFormFields.middle_name.is_require
-                    ? validationSchema()[0].middle_name
-                    : [validationSchema()[0].middle_name[1]]),
+                    ? validationSchema().middle_name
+                    : [validationSchema().middle_name[1]]),
                 ]}
               >
                 <AntdInput placeholder={translator("employee.employeeRecord.modal.middleNamePlaceholder")} />
@@ -81,8 +81,8 @@ const CreateEmployeeInformationModalBody: React.FC<IEmployeeInformationCreateMod
                 label={translator("employee.employeeRecord.modal.lastNameField")}
                 rules={[
                   ...(employeesFormFields.last_name.is_require
-                    ? validationSchema()[0].last_name
-                    : [validationSchema()[0].last_name[1]]),
+                    ? validationSchema().last_name
+                    : [validationSchema().last_name[1]]),
                 ]}
               >
                 <AntdInput placeholder={translator("employee.employeeRecord.modal.lastNamePlaceholder")} />
@@ -96,8 +96,8 @@ const CreateEmployeeInformationModalBody: React.FC<IEmployeeInformationCreateMod
                 label={translator("employee.employeeRecord.modal.motherNameField")}
                 rules={[
                   ...(employeesFormFields?.mother_name?.is_require
-                    ? validationSchema()[0].mother_name
-                    : [validationSchema()[0].mother_name[1]]),
+                    ? validationSchema().mother_name
+                    : [validationSchema().mother_name[1]]),
                 ]}
               >
                 <AntdInput placeholder={translator("employee.employeeRecord.modal.motherNamePlaceholder")} />
@@ -109,7 +109,7 @@ const CreateEmployeeInformationModalBody: React.FC<IEmployeeInformationCreateMod
               <Item
                 name="display_name"
                 label={translator("employee.employeeRecord.modal.displayNameField")}
-                rules={[...(employeesFormFields.display_name.is_require ? validationSchema()[0].display_name : [])]}
+                rules={[...(employeesFormFields.display_name.is_require ? validationSchema().display_name : [])]}
               >
                 <AntdSelect
                   className="wp100"
@@ -124,7 +124,7 @@ const CreateEmployeeInformationModalBody: React.FC<IEmployeeInformationCreateMod
               <Item
                 name="gender_uid"
                 label={translator("employee.employeeRecord.modal.genderField")}
-                rules={[...(employeesFormFields.gender_uid.is_require ? validationSchema()[0].gender : [])]}
+                rules={[...(employeesFormFields.gender_uid.is_require ? validationSchema().gender : [])]}
               >
                 <AntdSelect
                   className="wp100"
@@ -147,8 +147,8 @@ const CreateEmployeeInformationModalBody: React.FC<IEmployeeInformationCreateMod
                 label={translator("employee.employeeRecord.modal.personalEmailField")}
                 rules={[
                   ...(employeesFormFields?.personal_email?.is_require
-                    ? validationSchema()[0].personal_email
-                    : [validationSchema()[0].personal_email[1]]),
+                    ? validationSchema().personal_email
+                    : [validationSchema().personal_email[1]]),
                 ]}
               >
                 <AntdInput placeholder={translator("employee.employeeRecord.modal.personalEmailPlaceholder")} />
@@ -162,8 +162,8 @@ const CreateEmployeeInformationModalBody: React.FC<IEmployeeInformationCreateMod
                 name="official_email"
                 rules={[
                   ...(employeesFormFields?.official_email?.is_require
-                    ? validationSchema()[0].official_email
-                    : [validationSchema()[0].official_email[1]]),
+                    ? validationSchema().official_email
+                    : [validationSchema().official_email[1]]),
                 ]}
               >
                 <AntdInput placeholder={translator("employee.employeeRecord.modal.officialEmailPlaceholder")} />
@@ -177,8 +177,8 @@ const CreateEmployeeInformationModalBody: React.FC<IEmployeeInformationCreateMod
                 label={translator("employee.employeeRecord.modal.mobileNumberField")}
                 rules={[
                   ...(employeesFormFields?.mobile?.is_require
-                    ? validationSchema()[0].mobile_no
-                    : [validationSchema()[0].mobile_no[1]]),
+                    ? validationSchema().mobile_no
+                    : [validationSchema().mobile_no[1]]),
                 ]}
               >
                 <AntdInput placeholder={translator("employee.employeeRecord.modal.mobileNumberPlaceholder")} />
@@ -192,8 +192,8 @@ const CreateEmployeeInformationModalBody: React.FC<IEmployeeInformationCreateMod
                 name="alternative_mobile_no"
                 rules={[
                   ...(employeesFormFields?.alternate_mobile?.is_require
-                    ? validationSchema()[0].alternative_mobile_no
-                    : [validationSchema()[0].alternative_mobile_no[1]]),
+                    ? validationSchema().alternative_mobile_no
+                    : [validationSchema().alternative_mobile_no[1]]),
                 ]}
               >
                 <AntdInput

@@ -28,6 +28,7 @@ import {
   FREEZE,
   UNIVERSITY_VALUE,
 } from "@/features/Employees/EmployeesRecords/constants";
+import { UNIVERSITY } from "@/features/Settings/constants";
 
 const EmployeeRecords: React.FC = () => {
   // use to fetch the organisation type
@@ -91,11 +92,6 @@ const EmployeeRecords: React.FC = () => {
 
   // Mutation to create new employee
   const [createEmployeeMutation] = useCreateEmployeeMutation();
-
-  // set employee number
-  form.setFieldsValue({
-    employee_number: employeeDropdownList?.data?.employee_number_logic?.employee_number,
-  });
 
   // function to handle when filter is applied
   const handleOnApply = (keys: string[], column: string) => {
@@ -194,7 +190,8 @@ const EmployeeRecords: React.FC = () => {
     const formFieldConfig = employeesList?.employee_form_fields?.[data.key];
     return (
       !tableColumnKeys.includes(data.key) &&
-      ((formFieldConfig?.is_include && formFieldConfig?.is_filter) || data?.key == EDUCATIONAL_UNIT_UID)
+      ((formFieldConfig?.is_include && formFieldConfig?.is_filter) ||
+        (orgType === UNIVERSITY && data?.key == EDUCATIONAL_UNIT_UID))
     );
   });
 

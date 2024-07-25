@@ -1,3 +1,6 @@
+import dayjs from "dayjs";
+import { FormInstance, Rule } from "antd/es/form";
+
 import AccessRecordContainer from "@/features/Employees/EmployeesRecords/containers/AccessRecordContainer";
 
 import translator from "@/i18n/translator";
@@ -217,76 +220,94 @@ export const initialValues: IEmployeeFormFields = {
   employee_number: "",
 };
 
-export const validationSchema = () => [
-  {
-    first_name: [
-      { required: true, message: translator("employee.employeeRecord.modal.validation.firstNameRequired") },
-      { pattern: alphabetReg, message: translator("employee.employeeRecord.modal.validation.alphabetOnly") },
-    ],
-    middle_name: [
-      { required: true, message: translator("employee.employeeRecord.modal.validation.middleNameRequired") },
-      { pattern: alphabetReg, message: translator("employee.employeeRecord.modal.validation.alphabetOnly") },
-    ],
-    mother_name: [
-      { required: true, message: translator("employee.employeeRecord.modal.validation.motherNameRequired") },
-      { pattern: alphabetReg, message: translator("employee.employeeRecord.modal.validation.alphabetOnly") },
-    ],
-    last_name: [
-      { required: true, message: translator("employee.employeeRecord.modal.validation.lastNameRequired") },
-      { pattern: alphabetReg, message: translator("employee.employeeRecord.modal.validation.alphabetOnly") },
-    ],
-    display_name: [
-      { required: true, message: translator("employee.employeeRecord.modal.validation.displayNameRequired") },
-    ],
-    gender: [{ required: true, message: translator("employee.employeeRecord.modal.validation.genderRequired") }],
-    personal_email: [
-      { required: true, message: translator("employee.employeeRecord.modal.validation.personalEmailRequired") },
-      { pattern: emailRegExp, message: translator("employee.employeeRecord.modal.validation.emailInvalid") },
-    ],
-    official_email: [
-      { required: true, message: translator("employee.employeeRecord.modal.validation.officialEmailRequired") },
-      { pattern: emailRegExp, message: translator("employee.employeeRecord.modal.validation.emailInvalid") },
-    ],
-    mobile_no: [
-      { required: true, message: translator("employee.employeeRecord.modal.validation.mobileNumberRequired") },
-      { pattern: mobileRegExp, message: translator("employee.employeeRecord.modal.validation.mobileInvalid") },
-    ],
-    alternative_mobile_no: [
-      { required: true, message: translator("employee.employeeRecord.modal.validation.alternateMobileNumberRequired") },
-      { pattern: mobileRegExp, message: translator("employee.employeeRecord.modal.validation.mobileInvalid") },
-    ],
-    appointment_date: [
-      { required: true, message: translator("employee.employeeRecord.modal.validation.appointmentDateRequired") },
-    ],
-    joining_date: [
-      { required: true, message: translator("employee.employeeRecord.modal.validation.joiningDateRequired") },
-    ],
-    educational_unit: [
-      { required: true, message: translator("employee.employeeRecord.modal.validation.educationalUnitRequired") },
-    ],
-    department: [
-      { required: true, message: translator("employee.employeeRecord.modal.validation.departmentRequired") },
-    ],
-    employee_type: [
-      { required: true, message: translator("employee.employeeRecord.modal.validation.employeeTypeRequired") },
-    ],
-    designation_uid: [
-      { required: true, message: translator("employee.employeeRecord.modal.validation.designationRequired") },
-    ],
-    appointment_type: [
-      { required: true, message: translator("employee.employeeRecord.modal.validation.appointmentTypeRequired") },
-    ],
-    appointment_sub_type: [
-      { required: true, message: translator("employee.employeeRecord.modal.validation.appointmentSubTypeRequired") },
-    ],
-    employee_number: [
-      { required: true, message: translator("employee.employeeRecord.modal.validation.employeeNumberRequired") },
-    ],
-    employment_status: [
-      { required: true, message: translator("employee.employeeRecord.modal.validation.employmentStatusRequired") },
-    ],
-  },
-];
+export const validationSchema = (form?: FormInstance): { [key: string]: Rule[] } => ({
+  first_name: [
+    { required: true, message: translator("employee.employeeRecord.modal.validation.firstNameRequired") },
+    { pattern: alphabetReg, message: translator("employee.employeeRecord.modal.validation.alphabetOnly") },
+  ],
+  middle_name: [
+    { required: true, message: translator("employee.employeeRecord.modal.validation.middleNameRequired") },
+    { pattern: alphabetReg, message: translator("employee.employeeRecord.modal.validation.alphabetOnly") },
+  ],
+  mother_name: [
+    { required: true, message: translator("employee.employeeRecord.modal.validation.motherNameRequired") },
+    { pattern: alphabetReg, message: translator("employee.employeeRecord.modal.validation.alphabetOnly") },
+  ],
+  last_name: [
+    { required: true, message: translator("employee.employeeRecord.modal.validation.lastNameRequired") },
+    { pattern: alphabetReg, message: translator("employee.employeeRecord.modal.validation.alphabetOnly") },
+  ],
+  display_name: [
+    { required: true, message: translator("employee.employeeRecord.modal.validation.displayNameRequired") },
+  ],
+  gender: [{ required: true, message: translator("employee.employeeRecord.modal.validation.genderRequired") }],
+  personal_email: [
+    { required: true, message: translator("employee.employeeRecord.modal.validation.personalEmailRequired") },
+    { pattern: emailRegExp, message: translator("employee.employeeRecord.modal.validation.emailInvalid") },
+  ],
+  official_email: [
+    { required: true, message: translator("employee.employeeRecord.modal.validation.officialEmailRequired") },
+    { pattern: emailRegExp, message: translator("employee.employeeRecord.modal.validation.emailInvalid") },
+  ],
+  mobile_no: [
+    { required: true, message: translator("employee.employeeRecord.modal.validation.mobileNumberRequired") },
+    { pattern: mobileRegExp, message: translator("employee.employeeRecord.modal.validation.mobileInvalid") },
+  ],
+  alternative_mobile_no: [
+    { required: true, message: translator("employee.employeeRecord.modal.validation.alternateMobileNumberRequired") },
+    { pattern: mobileRegExp, message: translator("employee.employeeRecord.modal.validation.mobileInvalid") },
+  ],
+  appointment_date: [
+    { required: true, message: translator("employee.employeeRecord.modal.validation.appointmentDateRequired") },
+    {
+      validator: async (_, value) => {
+        const joiningDate = form?.getFieldValue("joining_date");
+        if (joiningDate && value && dayjs(value).isAfter(dayjs(joiningDate), "day")) {
+          return Promise.reject(
+            new Error(translator("employee.employeeRecord.modal.validation.appointmentDateBeforeJoining")),
+          );
+        }
+        return Promise.resolve();
+      },
+    },
+  ],
+  joining_date: [
+    { required: true, message: translator("employee.employeeRecord.modal.validation.joiningDateRequired") },
+    {
+      validator: async (_, value) => {
+        const appointmentDate = form?.getFieldValue("appointment_date");
+        if (appointmentDate && value && dayjs(value).isBefore(dayjs(appointmentDate), "day")) {
+          return Promise.reject(
+            new Error(translator("employee.employeeRecord.modal.validation.joiningDateAfterAppointment")),
+          );
+        }
+        return Promise.resolve();
+      },
+    },
+  ],
+  educational_unit: [
+    { required: true, message: translator("employee.employeeRecord.modal.validation.educationalUnitRequired") },
+  ],
+  department: [{ required: true, message: translator("employee.employeeRecord.modal.validation.departmentRequired") }],
+  employee_type: [
+    { required: true, message: translator("employee.employeeRecord.modal.validation.employeeTypeRequired") },
+  ],
+  designation_uid: [
+    { required: true, message: translator("employee.employeeRecord.modal.validation.designationRequired") },
+  ],
+  appointment_type: [
+    { required: true, message: translator("employee.employeeRecord.modal.validation.appointmentTypeRequired") },
+  ],
+  appointment_sub_type: [
+    { required: true, message: translator("employee.employeeRecord.modal.validation.appointmentSubTypeRequired") },
+  ],
+  employee_number: [
+    { required: true, message: translator("employee.employeeRecord.modal.validation.employeeNumberRequired") },
+  ],
+  employment_status: [
+    { required: true, message: translator("employee.employeeRecord.modal.validation.employmentStatusRequired") },
+  ],
+});
 
 //Employee Number Preference
 
