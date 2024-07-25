@@ -12,8 +12,9 @@ const AccessEmployeeInformationModalBody: React.FC<IAccessEmployeeModalBody> = (
   return (
     <AntdForm layout="vertical">
       <AntdFlex vertical={true} gap={"middle"}>
-        <AntdFlex>
+        <AntdFlex className="rs-org-steps-wrap py-1">
           <Steps
+            className="rs-org-steps align-center jst-center"
             size="small"
             current={0}
             items={[
@@ -22,7 +23,6 @@ const AccessEmployeeInformationModalBody: React.FC<IAccessEmployeeModalBody> = (
             ]}
           />
         </AntdFlex>
-        <AntdDivider />
 
         {/* Personal information */}
         <Title level={5}>{translator("employee.employeeRecord.modal.personalInformationTitle")}</Title>
