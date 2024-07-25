@@ -10,20 +10,21 @@ export interface ItermDuration {
 }
 
 export interface ITermDurationEdit {
-  term1StartDate: string;
-  term1EndDate: string;
-  term2StartDate: string;
-  term2EndDate: string;
-  term3StartDate: string;
-  term3EndDate: string;
+  [key: string]: string | boolean | undefined;
+  // term1StartDate: string;
+  // term1EndDate: string;
+  // term2StartDate: string;
+  // term2EndDate: string;
+  // term3StartDate: string;
+  // term3EndDate: string;
   applyToAll: boolean;
   academicYear: string;
   educationLevel: string;
   termType: string;
   academicPattern: string;
-  term1Uid: string;
-  term2Uid: string;
-  term3Uid: string;
+  // term1Uid: string;
+  // term2Uid: string;
+  // term3Uid: string;
 }
 export interface ITermDurationEditModal {
   values: ITermDuration;
@@ -32,7 +33,7 @@ export interface ITermDurationEditModal {
     [key: string]: string | undefined; // Error messages for each field
   };
   touched: {
-    [key: string]: boolean; // Boolean flags indicating whether each field has been touched
+    [key: string]: boolean | undefined; // Boolean flags indicating whether each field has been touched
   };
 }
 
@@ -41,10 +42,24 @@ export interface IOption {
   label: string;
 }
 
+interface TermDetail {
+  academic_pattern: string;
+  start_date: string; // ISO 8601 date string
+  end_date: string; // ISO 8601 date string
+  uid: string; // Unique identifier
+  term_name: string;
+}
+
+interface IAcademicLevels {
+  a_diploma: TermDetail[];
+  b_ug: TermDetail[];
+  c_pg: TermDetail[];
+}
+
 export interface ITermDurationProps {
   handleYearClick: (value: string) => void;
   academicYears: IOption[];
-  termDataList: ITermAcademicPattern[] | undefined;
+  termDataList: { [key: string]: ITerm1[] } | undefined;
   tabItems: ITabItem[];
   onTermTypeChange: (selectedTermType: string) => void;
 }
@@ -93,10 +108,34 @@ export interface IFetchTermDurationResponse {
   message: string;
 }
 
+interface ITermDurations {
+  [educationLevel: string]: ITerm[];
+}
+
+export interface IFetchTermDurationResponseNew {
+  success: boolean;
+  data: {
+    term_durations: ITermDurations; // Add this to match the response structure
+  };
+  message: string;
+}
+
 interface ITermAcademicPattern {
   id: string;
   type: string;
   attributes: ITermAcademicAttributes;
+}
+
+interface ITerm {
+  academic_pattern?: string;
+  start_date: string | undefined | boolean;
+  end_date: string | undefined | boolean;
+  uid?: string | undefined;
+  term_name: string | undefined;
+}
+
+interface ITermDurations {
+  [educationLevel: string]: ITerm[];
 }
 
 interface ITermAcademicAttributes {
@@ -140,7 +179,7 @@ interface TermAcademicPattern {
   };
 }
 
-interface ITermAcademicPattern {
+interface ITermAcademicPatternNew {
   attributes: {
     term_name: string;
     start_date: string;
@@ -150,15 +189,19 @@ interface ITermAcademicPattern {
   };
 }
 
-interface ITermAcademicAttributes {
+interface ITermAcademicAttributesForTerm {
   academic_year: string;
   edu_level: string;
   term_type: string;
-  term_academic_patterns: ITermAcademicPattern[];
+  term_academic_patterns: ITermAcademicPatternNew[];
 }
 
 export interface ITermData {
-  attributes: ITermAcademicAttributes;
+  attributes: ITermAcademicAttributesForTerm;
+  start_date?: string;
+  term_name?: string;
+  end_date?: string;
+  uid?: string;
 }
 
 export interface ITermDataTransformed {
@@ -181,14 +224,35 @@ export interface ITabChildrenProps {
   eduLevel: string;
 }
 
+// export interface ITermDurationDataRequest {
+//   term_duration?: ITermDurationRequest[];
+// }
+
+// interface ITermDurationRequest {
+//   uid: string | undefined;
+//   start_date: string;
+//   end_date: string;
+//   academic_year? : string;
+// }
+
 export interface ITermDurationDataRequest {
   term_duration?: ITermDurationRequest[];
+  academic_year?: string;
+  edu_level?: string;
+  academic_pattern?: string;
+  academic_pattern_record?: ITerm[];
 }
 
 interface ITermDurationRequest {
   uid: string | undefined;
-  start_date: string;
-  end_date: string;
+  start_date: string | undefined | boolean;
+  end_date: string | undefined | boolean;
+}
+
+interface ITerm {
+  term_name: string;
+  start_date: string | boolean;
+  end_date: string | boolean;
 }
 
 interface IValuesOnUpdate {
@@ -216,7 +280,7 @@ interface ITermAcademicPatternAttributes {
   end_date: string;
 }
 
-interface ITermAcademicPattern {
+interface ITermEditAcademicPattern {
   id: string;
   type: string;
   attributes: ITermAcademicPatternAttributes;
@@ -224,7 +288,7 @@ interface ITermAcademicPattern {
 
 export interface IEditApiResponse {
   success: boolean;
-  data: ITermAcademicPattern[];
+  data: ITermEditAcademicPattern[];
   message: string;
 }
 
@@ -235,8 +299,8 @@ export interface ITermDurationSection {
   errors: {
     [key: string]: string | undefined; // Error messages for each field
   };
-  touched: {
-    [key: string]: boolean; // Boolean flags indicating whether each field has been touched
+  touched?: {
+    [key: string]: boolean | undefined; // Boolean flags indicating whether each field has been touched
   };
 }
 

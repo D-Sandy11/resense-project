@@ -227,12 +227,13 @@
       "endDate": "End Date",
       "checkboxText": "Apply changes to all the classes of all the educationLevel programs in Academic Duration for the selected academic year",
       "startDateRequired": "Start date is required",
-      "endDateRequired": "Start date is required",
+      "endDateRequired": "End date is required",
       "action": "Action",
       "noDataFound": "No Data Found for Selected Academic Year",
       "termI": "Term I",
       "termII": "Term II",
-      "termIII": "Term III"
+      "termIII": "Term III",
+      "dateRangeValidation": "End Date should be greater than Start date."
     },
     "admins": {
       "title": "Admins",

@@ -1,41 +1,42 @@
 import React, { useEffect, useState } from "react";
-
 import { useAppSelector } from "@/redux/reduxHooks";
 import { RootState } from "@/redux/store";
-
 import TermDurationComponent from "@/features/Settings/TermDuration/components/TermDurationComponent";
-
 import {
   useFetchAcademicYearsQuery,
   useFetchListKeyValueDataQuery,
   useFetchTermListQuery,
 } from "@/features/Settings/TermDuration/api";
-
-import {
-  IOption,
-  ITabChildrenProps,
-  ITermAcademicPattern,
-  ITermData,
-} from "@/features/Settings/TermDuration/termDuration";
+import { IOption, ITabChildrenProps } from "@/features/Settings/TermDuration/termDuration";
 import { skipToken } from "@reduxjs/toolkit/query";
 import { CustomTable } from "@/shared/CustomTable";
 import { termDurationColumns } from "../utils";
+
+interface ITerm1 {
+  academic_pattern?: string;
+  start_date: string | undefined | boolean;
+  end_date: string | undefined | boolean;
+  uid?: string | undefined;
+  term_name: string | undefined;
+}
 
 const TermDuration = () => {
   const {
     data: { attributes },
   } = useAppSelector((state: RootState) => state.login);
 
-  const [termDataList, setTermDataList] = useState<ITermAcademicPattern[] | undefined>(undefined);
+  //const [termDataList, setTermDataList] = useState<{ [key: string]: ITermData[] } | undefined>(undefined);
+  const [termDataList, setTermDataList] = useState<{ [key: string]: ITerm1[] } | undefined>(undefined);
+
   const [academicYears, setAcademicYear] = useState<IOption[]>([]);
   const [selectedAcademicYearFromList, setSelectedAcademicYearFromList] = useState("");
 
-  // API to get academci Years
+  // API to get academic Years
   const { data: academicYearsData, isSuccess: isAcademicYearsDataSuccess } = useFetchAcademicYearsQuery({
     uid: attributes.org_uid,
   });
 
-  // Api to load TermList data
+  // API to load TermList data
   const { data: termData, isSuccess: isTermDataSuccess } = useFetchTermListQuery(
     selectedAcademicYearFromList
       ? {
@@ -50,7 +51,7 @@ const TermDuration = () => {
     value: ["edu_levels"],
   });
 
-  // to set Academic Year data
+  // Set Academic Year data
   useEffect(() => {
     if (isAcademicYearsDataSuccess) {
       setAcademicYear(academicYearsData?.data?.added_academic_years);
@@ -60,10 +61,10 @@ const TermDuration = () => {
     }
   }, [isAcademicYearsDataSuccess, academicYearsData]);
 
-  // To set Term List data
+  // Set Term List data
   useEffect(() => {
-    if (isAcademicYearsDataSuccess) {
-      setTermDataList(termData?.data);
+    if (isTermDataSuccess) {
+      setTermDataList(termData?.data?.term_durations);
     }
   }, [isTermDataSuccess, termData]);
 
@@ -71,39 +72,36 @@ const TermDuration = () => {
     setSelectedAcademicYearFromList(id);
   };
 
-  // This code is for trasforming data in required format
-  const transformTermData = (data: ITermData) => {
-    const consolidatedData: { [key: string]: string } = {};
+  const transformTermData = (eduLevel: string) => {
+    if (!termDataList || !termDataList[eduLevel]) return [];
 
-    const academicYear = data.attributes.academic_year;
-    const educationLevel = data.attributes.edu_level;
-    const termType = data.attributes.term_type;
+    const data = termDataList[eduLevel];
+    const consolidatedData: { [key: string]: string | undefined | boolean } = {};
+    data.forEach((pattern) => {
+      const termName = pattern.term_name;
 
-    data.attributes.term_academic_patterns.forEach((pattern: ITermAcademicPattern) => {
-      const termName = pattern.attributes.term_name;
-
-      consolidatedData[`${termName}_start_date`] = pattern.attributes.start_date;
-      consolidatedData[`${termName}_end_date`] = pattern.attributes.end_date;
-      consolidatedData[`${termName}_uid`] = pattern.attributes.uid;
-      consolidatedData[`academic_pattern`] = pattern.attributes.academic_pattern;
-      consolidatedData[`academicYear`] = academicYear;
-      consolidatedData[`educationLevel`] = educationLevel;
-      consolidatedData[`termType`] = termType;
+      consolidatedData[`${termName}_start_date`] = pattern.start_date;
+      consolidatedData[`${termName}_end_date`] = pattern.end_date;
+      consolidatedData[`${termName}_uid`] = pattern.uid;
     });
+
+    consolidatedData[`academic_pattern`] = "semester";
+    consolidatedData[`academicYear`] = selectedAcademicYearFromList;
+    consolidatedData[`educationLevel`] = eduLevel;
+    consolidatedData[`termType`] = "regular";
+
     return [consolidatedData];
   };
 
-  // Written this function to find out matching
+  // Function to find the matching object
   const getMatchingObject = (eduLevel: string, listKeyValueData: { value: string; label: string }[] | undefined) => {
     const match = listKeyValueData?.find((item) => item.value === eduLevel);
     return match ? match.label : null;
   };
 
-  // This is tab children
+  // TabChildren component
   const TabChildren: React.FC<ITabChildrenProps> = ({ eduLevel }) => {
-    const termData = termDataList?.find((term) => term?.attributes?.edu_level === eduLevel);
-    const transformedTermData = termData ? transformTermData(termData) : [];
-
+    const transformedTermData = termDataList ? transformTermData(eduLevel) : [];
     return (
       <CustomTable
         isPagination={false}
@@ -115,20 +113,20 @@ const TermDuration = () => {
   };
 
   const onTermTypeChange = (selectedTermType: string) => {
+    //TODO: Added console to avoid commit issue, Need to implement feature in future
     console.log("selectedTermType" + selectedTermType);
   };
 
   const tabItems =
-    termDataList?.map((term) => {
-      const eduLevel = term.attributes.edu_level;
+    termDataList &&
+    Object.keys(termDataList).map((eduLevel) => {
       const matchedEduLevelData = getMatchingObject(eduLevel, listKeyValueData?.data?.edu_levels);
-
       return {
         key: eduLevel,
         label: matchedEduLevelData ?? "",
         children: <TabChildren eduLevel={eduLevel} />,
       };
-    }) ?? [];
+    });
 
   return (
     <>
@@ -137,7 +135,7 @@ const TermDuration = () => {
           handleYearClick={handleYearClick}
           academicYears={academicYears}
           termDataList={termDataList}
-          tabItems={tabItems}
+          tabItems={tabItems || []}
           onTermTypeChange={onTermTypeChange}
         />
       )}

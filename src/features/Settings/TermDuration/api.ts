@@ -11,7 +11,7 @@ import {
   IFetchAcademicYearsRequest,
   IFetchAcademicYearsResponse,
   IFetchTermDurationRequest,
-  IFetchTermDurationResponse,
+  IFetchTermDurationResponseNew,
   IListKeyValueDataResponse,
   ISystemConstApiRequest,
   ITermDurationDataRequest,
@@ -24,7 +24,7 @@ const termDurationApi = createApi({
   baseQuery: axiosBaseQuery(),
   tagTypes: ["termDurationList"],
   endpoints: (builder) => ({
-    fetchTermList: builder.query<IFetchTermDurationResponse, IFetchTermDurationRequest>({
+    fetchTermList: builder.query<IFetchTermDurationResponseNew, IFetchTermDurationRequest>({
       query: (data) => ({
         url: FETCH_TERM_DETAILS,
         method: GET,

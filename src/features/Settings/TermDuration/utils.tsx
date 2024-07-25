@@ -94,23 +94,54 @@ export const termDurationInitialValues: ITermDurationEdit = {
   term3Uid: "",
 };
 
-export const termDurationEditValidationSchema = (term1Uid: string, term2Uid: string, term3Uid: string) =>
-  term1Uid !== undefined
-    ? Yup.object().shape({
-        term1StartDate: Yup.date().required("settings.termDuration.startDateRequired"),
-        term1EndDate: Yup.date().required("settings.termDuration.endDateRequired"),
-      })
-    : term2Uid !== undefined
-      ? Yup.object().shape({
-          term2StartDate: Yup.date().required("settings.termDuration.startDateRequired"),
-          term2EndDate: Yup.date().required("settings.termDuration.endDateRequired"),
-        })
-      : term3Uid !== undefined
-        ? Yup.object().shape({
-            term3StartDate: Yup.date().required("settings.termDuration.startDateRequired"),
-            term3EndDate: Yup.date().required("settings.termDuration.endDateRequired"),
-          })
-        : "";
+// TODO : Will use this schema in future once we make everything dynamic
+
+// export const termDurationEditValidationSchema = (academic_pattern: string) => {
+
+//   let schema = {};
+
+//   if (academic_pattern === "semester") {
+//     schema = {
+//       term1StartDate: Yup.date().required("settings.termDuration.startDateRequired"),
+//       term1EndDate: Yup.date().required("settings.termDuration.endDateRequired")
+//        .min(Yup.ref("term1StartDate"), "settings.termDuration.dateRangeValidation"),
+
+//       term2StartDate: Yup.date().required("settings.termDuration.startDateRequired"),
+//       term2EndDate: Yup.date().required("settings.termDuration.endDateRequired")
+//         .min(Yup.ref("term2StartDate"), "settings.termDuration.dateRangeValidation--"),
+//     };
+//   } else if (academic_pattern === "trimester") {
+//     schema = {
+//       term1StartDate: Yup.date().required("settings.termDuration.startDateRequired"),
+//       term1EndDate: Yup.date()
+//         .required("settings.termDuration.endDateRequired")
+//         .min(Yup.ref("term1StartDate"), "settings.termDuration.dateRangeValidation"),
+
+//       term2StartDate: Yup.date().required("settings.termDuration.startDateRequired"),
+//       term2EndDate: Yup.date()
+//         .required("settings.termDuration.endDateRequired")
+//         .min(Yup.ref("term2StartDate"), "settings.termDuration.dateRangeValidation"),
+
+//       term3StartDate: Yup.date().required("settings.termDuration.startDateRequired"),
+//       term3EndDate: Yup.date()
+//         .required("settings.termDuration.endDateRequired")
+//         .min(Yup.ref("term3StartDate"), "settings.termDuration.dateRangeValidation"),
+//     };
+//   }
+// }
+
+export const termDurationEditValidationSchema = () =>
+  Yup.object().shape({
+    term1StartDate: Yup.date().required("settings.termDuration.startDateRequired"),
+    term1EndDate: Yup.date()
+      .required("settings.termDuration.endDateRequired")
+      .min(Yup.ref("term1StartDate"), "settings.termDuration.dateRangeValidation"),
+
+    term2StartDate: Yup.date().required("settings.termDuration.startDateRequired"),
+    term2EndDate: Yup.date()
+      .required("settings.termDuration.endDateRequired")
+      .min(Yup.ref("term2StartDate"), "settings.termDuration.dateRangeValidation--"),
+  });
 
 export const programActionList = () => [
   {

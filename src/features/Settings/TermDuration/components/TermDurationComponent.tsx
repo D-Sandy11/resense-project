@@ -1,6 +1,6 @@
 import React from "react";
 
-import { AntdFlex, Typography, AntdSelect } from "@/core/AntdWrappers";
+import { AntdFlex, Typography } from "@/core/AntdWrappers";
 
 import CustomTab from "@/shared/CustomTab";
 import CustomListWithSearch from "@/shared/CustomListWithSearch";
@@ -16,7 +16,7 @@ const TermDuration: React.FC<ITermDurationProps> = ({
   academicYears,
   termDataList,
   tabItems,
-  onTermTypeChange,
+  //onTermTypeChange, TODO : Need to implement in future
 }) => {
   return (
     <AntdFlex vertical gap={16} className="flex-1 ovf-y">
@@ -38,6 +38,7 @@ const TermDuration: React.FC<ITermDurationProps> = ({
           {termDataList ? (
             <AntdFlex className="rs-page-content flex-1 ovf-y flex-column">
               <AntdFlex className="rs-card mh100 flex-column bg-light p-rel ovf-y">
+                {/* ToDo: This feature will need to implement in future
                 <AntdFlex justify="space-between" className="rs-action-item-wrap p-abs">
                   <AntdSelect
                     style={{ width: "150px" }}
@@ -47,7 +48,7 @@ const TermDuration: React.FC<ITermDurationProps> = ({
                       onTermTypeChange(value);
                     }}
                   />
-                </AntdFlex>
+                </AntdFlex> */}
                 <AntdFlex vertical gap="middle" className="rs-tabs">
                   {tabItems.length > 0 && <CustomTab items={tabItems} />}
                 </AntdFlex>
