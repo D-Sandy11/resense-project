@@ -10,6 +10,7 @@ import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
 import translator from "@/i18n/translator";
 
 import { IAcademicYearColumn } from "@/features/Settings/AcademicYear/academicYear";
+import { AntdTag } from "@/core/AntdWrappers";
 
 export const programActionList = (): IAction[] => [
   {
@@ -37,6 +38,7 @@ export const columns = (): ColumnsType<IAcademicYearColumn> => [
     title: translator("settings.academicYear.educationLevel"),
     dataIndex: "edu_level",
     key: "edu_level",
+    render: (item: string[]) => <AntdTag>{item}</AntdTag>,
   },
   {
     title: translator("settings.academicYear.startDateCol"),
@@ -56,7 +58,7 @@ export const columns = (): ColumnsType<IAcademicYearColumn> => [
 ];
 
 export const initialValues = {
-  selectStartDate: [],
+  academicYear: "",
   diplomaStartDate: "",
   diplomaEndDate: "",
   ugStartDate: "",
@@ -83,7 +85,7 @@ export const editValidationSchema = Yup.object().shape({
 });
 
 export const validationSchema = Yup.object().shape({
-  selectStartDate: Yup.array().nullable().required("settings.academicYear.selectStartDateRequired"),
+  academicYear: Yup.date().nullable().required("settings.academicYear.selectStartDateRequired"),
   diplomaStartDate: Yup.date().nullable().required("settings.academicYear.diplomaStartDateRequired"),
   diplomaEndDate: Yup.date()
     .nullable()
@@ -100,6 +102,25 @@ export const validationSchema = Yup.object().shape({
     .required("settings.academicYear.pgEndDateRequired")
     .min(Yup.ref("pgStartDate"), "settings.academicYear.pgEndDateValidation"),
 });
+
+export const generateValidationSchema = (fields: string[]) => {
+  const shape: { [key: string]: Yup.DateSchema<Date | null> } = {
+    academicYear: Yup.date().nullable().required("settings.academicYear.selectStartDateRequired"),
+  };
+
+  fields.forEach((field: string) => {
+    const startField = `${field}StartDate`;
+    const endField = `${field}EndDate`;
+
+    shape[startField] = Yup.date().nullable().required(`settings.academicYear.${field.toLowerCase()}StartDateRequired`);
+    shape[endField] = Yup.date()
+      .nullable()
+      .required(`settings.academicYear.${field.toLowerCase()}EndDateRequired`)
+      .min(Yup.ref(startField), `settings.academicYear.${field.toLowerCase()}EndDateValidation`);
+  });
+
+  return Yup.object().shape(shape);
+};
 
 export const editAcademicYearInitialVal = {
   academicType: "",

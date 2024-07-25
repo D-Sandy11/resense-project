@@ -12,8 +12,11 @@ import {
   DeleteObjectCommandOutput,
   ListObjectsCommandOutput,
   _Object as S3Object,
+  HeadObjectCommand,
 } from "@aws-sdk/client-s3";
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
+
+import translator from "@/i18n/translator";
 
 class S3ClientSingleton {
   private static instance: S3ClientSingleton | null = null;
@@ -93,72 +96,132 @@ class S3ClientSingleton {
   //   }
   // }
 
-  public async uploadFile(path: string, file: File): Promise<string> {
+  public async uploadFile(path: string, file: File): Promise<boolean> {
     const params = {
       ACL: "private" as ObjectCannedACL,
       Bucket: this.bucketName,
       Key: path,
       Body: file,
+      ContentType: file.type, // Set the correct content type of the file
     };
 
-    const put = new PutObjectCommand(params);
-    console.log("put in class", put);
-    const data = await this.send(put);
-    return data.ETag || "";
+    try {
+      const putCommand = new PutObjectCommand(params);
+      const uploadResponse = await this.send(putCommand);
+
+      return [200, 204].includes(uploadResponse.$metadata.httpStatusCode || 0);
+    } catch (error) {
+      console.log("Error occured while uploading documents", error);
+
+      return false;
+    }
   }
 
-  public async viewFile(keyName: string): Promise<void> {
-    const params = {
+  private async generatePresignedUrl(keyName: string, contentDisposition: string): Promise<string> {
+    // Fetch the object's metadata first to get the content type
+    const headParams = {
       Bucket: this.bucketName,
       Key: keyName,
     };
 
-    const command = new GetObjectCommand(params);
-    const url = await getSignedUrl(this.s3Client, command, { expiresIn: 3600 });
+    const headCommand = new HeadObjectCommand(headParams);
+    const metadata = await this.s3Client.send(headCommand);
+    const contentType = metadata.ContentType;
 
-    const fileExtension = keyName.split(".").pop()?.toLowerCase();
+    // Create the GetObjectCommand with the appropriate headers
+    const getParams = {
+      Bucket: this.bucketName,
+      Key: keyName,
+      ResponseContentType: contentType,
+      ResponseContentDisposition: contentDisposition,
+    };
+    const getCommand = new GetObjectCommand(getParams);
 
-    if (["pdf", "png", "jpg", "jpeg", "gif"].includes(fileExtension ?? "")) {
-      // Open in a new window
-      const fileWindow = window.open(url, "_blank");
-      if (fileWindow) {
-        fileWindow.document.title = keyName;
-      }
-    } else {
+    const url = await getSignedUrl(this.s3Client, getCommand, { expiresIn: 3600 });
+
+    return url;
+  }
+
+  private getFileName(filePath: string) {
+    // Split the file path by the slash character
+    const parts = filePath.split("/");
+    // The last part of the array is the file name
+    return parts[parts.length - 1];
+  }
+
+  public async viewFile(keyName: string): Promise<void> {
+    try {
+      const url = await this.generatePresignedUrl(keyName, "inline");
+
+      const fileExtension = keyName.split(".").pop()?.toLowerCase();
+
+      const fileName = this.getFileName(keyName);
+
       // Prompt the user to download or open the file
-      if (window.confirm(`Do you want to open ${keyName}?`)) {
-        window.open(url, "_blank");
+      if (window.confirm(`${translator("documents.viewFilePromt")} ${fileName}?`)) {
+        if (["pdf", "png", "jpg", "jpeg", "gif"].includes(fileExtension ?? "")) {
+          // Open in a new window to view
+          const fileWindow = window.open("", "_blank");
+
+          if (fileWindow) {
+            fileWindow.location.href = url;
+            fileWindow.document.title = fileName;
+          } else {
+            // Fallback if window couldn't be opened
+            window.location.href = url;
+          }
+        } else {
+          window.open(url, "_blank");
+        }
       }
+    } catch (error) {
+      console.error("Error while generating presigned URL for viewing", error);
     }
   }
 
   public async downloadFile(keyName: string): Promise<void> {
-    const params = {
-      Bucket: this.bucketName,
-      Key: keyName,
-    };
+    try {
+      const url = await this.generatePresignedUrl(keyName, "attachment");
 
-    const command = new GetObjectCommand(params);
-    const url = await getSignedUrl(this.s3Client, command, { expiresIn: 3600 });
-    window.open(url, "_blank");
+      const fileName = this.getFileName(keyName);
+
+      if (window.confirm(`${translator("documents.downloadFilePromt")} ${fileName}?`)) {
+        window.open(url, "_blank");
+      }
+    } catch (error) {
+      console.error("Error while generating presigned URL for downloading", error);
+    }
   }
 
   public async listFiles(): Promise<(string | undefined)[]> {
-    const params = {
-      Bucket: this.bucketName,
-    };
+    try {
+      const params = {
+        Bucket: this.bucketName,
+      };
 
-    const data = await this.send(new ListObjectsCommand(params));
-    return data.Contents ? data.Contents.map((obj: S3Object) => obj.Key) : [];
+      const data = await this.send(new ListObjectsCommand(params));
+
+      return data.Contents ? data.Contents.map((obj: S3Object) => obj.Key) : [];
+    } catch (error) {
+      console.log("Error in listing files", error);
+      return [];
+    }
   }
 
-  public async deleteFile(keyName: string): Promise<void> {
-    const params = {
-      Bucket: this.bucketName,
-      Key: keyName,
-    };
+  public async deleteFile(keyName: string): Promise<boolean> {
+    try {
+      const params = {
+        Bucket: this.bucketName,
+        Key: keyName,
+      };
 
-    await this.send(new DeleteObjectCommand(params));
+      const deleteResponse = await this.send(new DeleteObjectCommand(params));
+
+      return [200, 204].includes(deleteResponse.$metadata.httpStatusCode || 0);
+    } catch (error) {
+      console.log("Error in file delete", error);
+      return false;
+    }
   }
 }
 

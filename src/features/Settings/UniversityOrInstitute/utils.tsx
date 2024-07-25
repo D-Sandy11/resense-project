@@ -3,6 +3,8 @@ import * as Yup from "yup";
 import { IsubFacultyData } from "@/features/Settings/settings";
 import { phoneRegExp, pinRegExp } from "@/utils/constants/validateConstant";
 
+import { IModifiedEduLevel } from "@/features/Settings/UniversityOrInstitute/universityOrInstitute";
+
 export const subFacultyData: IsubFacultyData[] = [
   { srNo: "1", subFacultyOfStudy: "Engieering and Technology" },
   { srNo: "2", subFacultyOfStudy: "Engieering and Technology" },
@@ -78,3 +80,23 @@ export enum bluNodeDetailsModifier {
   StartingYear = "startingYear",
   EduLevelOffer = "eduLevelOffer",
 }
+
+export const getMatchingObjects = (arr1: string[], arr2: { value: string; label: string }[]) => {
+  return arr2.filter((item) => arr1?.includes(item.value)).map((item) => item.label);
+};
+
+export const getMatchingObjectsEduLevel = (
+  eduLevels: { attributes: { edu_level: string } }[],
+  eduLevelList: { value: string; label: string }[],
+): IModifiedEduLevel[] => {
+  return eduLevels.map((level) => {
+    const eduLevelValue = level.attributes.edu_level;
+    const matchingLabel = eduLevelList.find((item) => item.value === eduLevelValue)?.label;
+    return {
+      attributes: {
+        ...level.attributes,
+        label: matchingLabel,
+      },
+    };
+  });
+};

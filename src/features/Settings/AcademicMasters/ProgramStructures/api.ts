@@ -13,6 +13,7 @@ import {
   IFetchProgramStructurConstantRequest,
   IFetchProgramStructurRequest,
   IFetchProgramStructurResponse,
+  IProgramStructureItem,
   IUpdateProgramStructureRequest,
   IUpdatesProgramStructureResponse,
   IValidateProgramNameRequest,
@@ -23,9 +24,9 @@ import {
 const programStructureApi = createApi({
   reducerPath: "programStructureApi",
   baseQuery: axiosBaseQuery(),
-  tagTypes: ["programStructureList"],
+  tagTypes: ["programStructureList", "programStructure"],
   endpoints: (builder) => ({
-    fetchProgramStructureList: builder.query<any, object>({
+    fetchProgramStructureList: builder.query<{ data: IProgramStructureItem[] }, object>({
       query: (data) => ({
         url: PROGRAM_STRUCTURE_URL,
         method: GET,
@@ -39,6 +40,7 @@ const programStructureApi = createApi({
         method: GET,
         data,
       }),
+      providesTags: ["programStructure"],
     }),
     fetchProgramStructureConstants: builder.query<any, IFetchProgramStructurConstantRequest>({
       query: (data) => ({
@@ -52,7 +54,6 @@ const programStructureApi = createApi({
         url: VALIDATE_PROGRAM_NAME,
         method: POST,
         data: data,
-        showFailureNotification: true,
       }),
     }),
     createNewProgramStructure: builder.mutation<ICreateProgramStructureResponse, ICreateProgramStructureRequest>({
@@ -71,7 +72,7 @@ const programStructureApi = createApi({
         data: data?.params,
         showSuccesNotification: true,
       }),
-      invalidatesTags: ["programStructureList"],
+      invalidatesTags: ["programStructureList", "programStructure"],
     }),
     deleteProgramStructure: builder.mutation<IDeleteProgramStructureResponse, string | undefined>({
       query: (uid) => ({

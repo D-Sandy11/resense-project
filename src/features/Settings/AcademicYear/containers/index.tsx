@@ -7,21 +7,17 @@ import { skipToken } from "@reduxjs/toolkit/query";
 
 import AcademicYearsComponent from "@/features/Settings/AcademicYear/components";
 
-import { DIPLOMA, PG, UG } from "@/features/Settings/constants";
 import {
   useFetchAcademicListQuery,
   useCreateNewAcademicMutation,
   useGetAcademicYearQuery,
   useAutoFillAcademicYearQuery,
+  useFetchSubFacultyListQuery,
 } from "@/features/Settings/AcademicYear/api";
-import {
-  editInitialValues,
-  editValidationSchema,
-  IAcademicYear,
-  validationSchema,
-} from "@/features/Settings/AcademicYear/utils";
+import { generateValidationSchema, IAcademicYear } from "@/features/Settings/AcademicYear/utils";
 
 import { IAcademicYearFormValues } from "@/features/Settings/AcademicYear/academicYear";
+import { mapSingleValueWithLabels } from "@/utils/mapKeyWithLabels";
 
 const AcademicYear: React.FC = () => {
   const {
@@ -34,8 +30,12 @@ const AcademicYear: React.FC = () => {
   const [selectedAcademicYearFromList, setSelectedAcademicYearFromList] = useState("");
   const [autoFilledValuesData, setAutoFilledValuesData] = useState<{ [key: string]: string }>({});
   const [addFormInitialValues, setAddFormInitialValues] = useState({});
+  const [validationSchema, setValidationSchema] = useState(generateValidationSchema([]));
 
   const [createAcademicMutation] = useCreateNewAcademicMutation();
+
+  const { data: listData } = useFetchSubFacultyListQuery({ value: ["edu_levels"] });
+  const eduLevelsOptions = listData?.data?.edu_levels;
 
   const { data: autoFillQuery } = useAutoFillAcademicYearQuery(
     isModalVisible && selectedAcademicYearForModal !== ""
@@ -46,9 +46,9 @@ const AcademicYear: React.FC = () => {
       : skipToken,
   );
 
-  //Transforming array to required object.
+  // Transforming array to required object and extracting fields dynamically
   useEffect(() => {
-    if (autoFillQuery) {
+    if (autoFillQuery && autoFillQuery.data?.auto_fetch_dates) {
       type TransformedObject = {
         [key: string]: string;
       };
@@ -61,6 +61,9 @@ const AcademicYear: React.FC = () => {
         {} as TransformedObject,
       );
       setAutoFilledValuesData(transformedObject);
+
+      const fields = autoFillQuery.data.auto_fetch_dates.map(({ edu_level }) => edu_level);
+      setValidationSchema(generateValidationSchema(fields));
     }
   }, [autoFillQuery]);
 
@@ -68,16 +71,17 @@ const AcademicYear: React.FC = () => {
   useEffect(() => {
     const initialValues = {
       academicYear: selectedAcademicYearForModal,
-      diplomaStartDate: autoFilledValuesData.diplomaStartDate,
-      diplomaEndDate: autoFilledValuesData.diplomaEndDate,
-      ugStartDate: autoFilledValuesData.ugStartDate,
-      ugEndDate: autoFilledValuesData.ugEndDate,
-      pgStartDate: autoFilledValuesData.pgStartDate,
-      pgEndDate: autoFilledValuesData.pgEndDate,
+      ...Object.keys(autoFilledValuesData).reduce(
+        (acc, key) => {
+          acc[key] = autoFilledValuesData[key];
+          return acc;
+        },
+        {} as { [key: string]: string },
+      ),
     };
 
     setAddFormInitialValues(initialValues);
-  }, [autoFilledValuesData]);
+  }, [autoFilledValuesData, selectedAcademicYearForModal]);
 
   // API call to load academic List
   const { data: dropDownData } = useFetchAcademicListQuery({
@@ -98,7 +102,7 @@ const AcademicYear: React.FC = () => {
   const { data: academicYearList } = useGetAcademicYearQuery(
     selectedAcademicYearFromList
       ? {
-          academic_year: selectedAcademicYearFromList, //2024-25
+          academic_year: selectedAcademicYearFromList,
           org_uid: attributes.org_uid,
         }
       : skipToken,
@@ -107,10 +111,10 @@ const AcademicYear: React.FC = () => {
   const extractedAcademicData: IAcademicYear[] =
     academicYearList?.data?.map(({ attributes }) => ({
       uid: attributes.uid,
-      edu_level: attributes.edu_level,
+      edu_level: mapSingleValueWithLabels(attributes.edu_level, eduLevelsOptions),
       start_date: attributes.start_date,
       end_date: attributes.end_date,
-      academicYear: selectedAcademicYearFromList, //2018-19
+      academicYear: selectedAcademicYearFromList,
     })) || [];
 
   const toggleModal = () => setIsModalVisible(!isModalVisible);
@@ -123,44 +127,31 @@ const AcademicYear: React.FC = () => {
     onSubmit: (values) => handleOnSubmit(values),
   });
 
-  const editFormik = useFormik({
-    initialValues: editInitialValues,
-    validationSchema: editValidationSchema,
-    onSubmit: (values, { setSubmitting }) => {
-      console.log("Form submitted with values:", values);
-      editFormik.resetForm();
-      setSubmitting(false);
-    },
-  });
-
   // API call to create Academic year
   const handleOnSubmit = async (values: IAcademicYearFormValues) => {
     try {
+      // Extract the edu_levels dynamically
+      const eduLevels = Object.keys(values)
+        .filter((key) => key.endsWith("StartDate"))
+        .map((key) => key.replace("StartDate", ""));
+
+      const org_academic_year = eduLevels.map((level) => ({
+        edu_level: level,
+        start_date: (values as IAcademicYearFormValues)[`${level}StartDate`] || "",
+        end_date: (values as IAcademicYearFormValues)[`${level}EndDate`] || "",
+      }));
+
       const response = await createAcademicMutation({
-        academic_year: values.academicYear || "", // Use a default value if undefined
+        academic_year: values.academicYear || "",
         org_uid: attributes.org_uid,
-        org_academic_year: [
-          {
-            edu_level: DIPLOMA,
-            start_date: values.diplomaStartDate || "",
-            end_date: values.diplomaEndDate || "",
-          },
-          {
-            edu_level: UG,
-            start_date: values.ugStartDate || "",
-            end_date: values.ugEndDate || "",
-          },
-          {
-            edu_level: PG,
-            start_date: values.pgStartDate || "",
-            end_date: values.pgEndDate || "",
-          },
-        ],
+        org_academic_year,
       }).unwrap();
 
       if (response.success) {
         toggleModal();
         addFormik.resetForm();
+        setAddFormInitialValues({});
+        setSelectedAcademicYearForModal("");
       }
     } catch (error) {
       console.error("Error creating academic year:", error);
@@ -175,9 +166,16 @@ const AcademicYear: React.FC = () => {
     setSelectedAcademicYearForModal(value);
   };
 
+  const handleOnCancel = () => {
+    toggleModal();
+    addFormik.resetForm();
+    setAddFormInitialValues({});
+    setSelectedAcademicYearForModal("");
+  };
+
   return (
     <AcademicYearsComponent
-      handleButtonClick={toggleModal}
+      handleButtonClick={handleOnCancel}
       handleYearClick={handleYearClick}
       handleEditClick={toggleEditModal}
       isModalVisible={isModalVisible}
@@ -185,11 +183,11 @@ const AcademicYear: React.FC = () => {
       dropDown={unaddedAcademicYears}
       year={addedAcademicYears}
       addFormik={addFormik}
-      editFormik={editFormik}
       academicYearList={extractedAcademicData}
       onAcademicYearChange={onAcademicYearChange}
       autoFilledValuesData={autoFilledValuesData}
       selectedAcademicYearFromList={selectedAcademicYearFromList}
+      autoFetchDates={autoFillQuery?.data.auto_fetch_dates}
     />
   );
 };

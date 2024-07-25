@@ -6,7 +6,8 @@ import { skipToken } from "@reduxjs/toolkit/query";
 import AppointmentModalBody from "@/features/Employees/EmployeesSettings/Masters/AppointmentTypes/components/AppointmentModalBody";
 
 import CustomActionPopoverComponent from "@/shared/CustomActionPopover";
-import CustomConfirmDeleteModal from "@/shared/CustomConfirmDeleteModal";
+import ConfirmDeleteModal from "@/features/Employees/EmployeesSettings/Masters/ConfirmDeleteModal";
+
 import {
   useDeleteAppointmentTypeMutation,
   useShowAppointmentTypeQuery,
@@ -19,15 +20,19 @@ import {
   programActionList,
 } from "@/features/Employees/EmployeesSettings/Masters/AppointmentTypes/utils";
 
-import { DELETE, EDIT } from "@/features/Employees/EmployeesSettings/constants";
+import { APPOINTMENT, DELETE, EDIT } from "@/features/Employees/EmployeesSettings/constants";
 
 import {
   IActionPopoverContainerAppointmentProps,
   IAppointment,
   IAppointmentType,
 } from "@/features/Employees/EmployeesSettings/Masters/employee_masters";
+import { useAppDispatch } from "@/redux/reduxHooks";
+import employeeApi from "@/features/Employees/EmployeesRecords/api";
 
 const ActionPopoverContainer: React.FC<IActionPopoverContainerAppointmentProps> = ({ item }) => {
+  const dispatch = useAppDispatch();
+
   const [isOpen, setIsOpen] = useState(false);
   const togglePopoverOpen = () => setIsOpen(!isOpen);
 
@@ -69,6 +74,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainerAppointmentProps> 
     if (data?.success) {
       toggleModal();
       formik.resetForm();
+      dispatch(employeeApi.util.invalidateTags(["employeeDropdownList"]));
     }
   };
 
@@ -78,6 +84,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainerAppointmentProps> 
 
     if (data?.success) {
       toggleModal();
+      dispatch(employeeApi.util.invalidateTags(["employeeDropdownList"]));
     }
   };
 
@@ -104,7 +111,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainerAppointmentProps> 
   return (
     <CustomActionPopoverComponent
       formik={formik}
-      actionListArray={programActionList()}
+      actionListArray={programActionList(item.attributes.is_removable)}
       isOpen={isOpen}
       selectedAction={selectedAction}
       togglePopoverOpen={togglePopoverOpen}
@@ -116,7 +123,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainerAppointmentProps> 
       className="rs-org-modal rs-org-modal-md"
     >
       {isDeleteAction ? (
-        <CustomConfirmDeleteModal value={formik.values.appt_type} />
+        <ConfirmDeleteModal value={formik.values.appt_type} type={APPOINTMENT} />
       ) : (
         <AppointmentModalBody formik={formik} />
       )}

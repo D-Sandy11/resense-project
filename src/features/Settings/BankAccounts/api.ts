@@ -18,7 +18,7 @@ import { BANK_ACCOUNT_URL, BANK_LIST, EDUCATIONAL_UNIT } from "@/features/Settin
 const bankAccountApi = createApi({
   reducerPath: "BankAccountApi",
   baseQuery: axiosBaseQuery(),
-  tagTypes: ["bank_accounts"],
+  tagTypes: ["bank_accounts", "educationalList"],
   endpoints: (builder) => ({
     addBankAccount: builder.mutation<IBankAccountResponse, IAddBankAccount>({
       query: (data) => ({
@@ -74,6 +74,7 @@ const bankAccountApi = createApi({
         method: GET,
         data,
       }),
+      providesTags: ["educationalList"],
     }),
   }),
   refetchOnFocus: true,

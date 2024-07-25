@@ -7,3 +7,16 @@ export interface IsubFacultyData {
   srNo: string;
   subFacultyOfStudy: string;
 }
+
+export interface ISelectOption {
+  label: string;
+  value: string;
+  disabled?: boolean;
+}
+
+export interface IErrorResponse {
+  status: number;
+  data: {
+    base: string[];
+  };
+}

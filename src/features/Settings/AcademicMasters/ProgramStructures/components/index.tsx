@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import React from "react";
 
-import { AntdButton, AntdFlex, AntdTypography } from "@/core/AntdWrappers";
+import { AntdButton, AntdFlex, Typography } from "@/core/AntdWrappers";
 import { CustomTable } from "@/shared/CustomTable";
 import ProgramStructureModalBody from "@/features/Settings/AcademicMasters/ProgramStructures/components/ProgramStructureModalBody";
 import NewCustomModal from "@/shared/NewCustomModal";
@@ -12,9 +12,12 @@ import {
   IProgramColumns,
   IProgramStructure,
   IProgramStructureItem,
+  ITermTypeData,
 } from "@/features/Settings/AcademicMasters/ProgramStructures/programStructure";
 import programColumns, { initialValues } from "@/features/Settings/AcademicMasters/ProgramStructures/utils";
 import translator from "@/i18n/translator";
+
+const { Text } = Typography;
 
 export interface IProgramStructuresComponent {
   isModalOpen: boolean;
@@ -31,6 +34,10 @@ export interface IProgramStructuresComponent {
   components: IComponents;
   dataSource: IClassDetailData[];
   columns: IProgramColumns[];
+  handleOnAddTermType: () => void;
+  handleOnDeleteTermType: () => void;
+  termTypeDataSource: ITermTypeData[];
+  isPromotionAlgoNo: boolean;
 }
 
 const ProgramStructuresComponent: React.FC<IProgramStructuresComponent> = ({
@@ -47,57 +54,61 @@ const ProgramStructuresComponent: React.FC<IProgramStructuresComponent> = ({
   components,
   dataSource,
   columns,
+  handleOnAddTermType,
+  handleOnDeleteTermType,
+  termTypeDataSource,
+  isPromotionAlgoNo,
 }) => {
   const formName = "programStructures";
 
   return (
-    <AntdFlex className="flex-1 ovf-y px-0.75 py-1.5">
-      <AntdFlex vertical className="flex-1 ovf-y px-0.5">
-        <AntdTypography.Title level={4}>
-          {translator("settings.academicMasters.programStructure.title")}
-        </AntdTypography.Title>
-        <AntdFlex justify="end">
-          <AntdButton type="primary" onClick={toggleModal}>
-            {translator("settings.academicMasters.programStructure.createTitle")}
-          </AntdButton>
-        </AntdFlex>
-        <AntdFlex className="flex-1 ovf-y">
-          <CustomTable
-            isLoading={isLoading}
-            isPagination={false}
-            dataSource={programStructureList || []}
-            columns={programColumns()}
-          />
-        </AntdFlex>
-
-        <NewCustomModal
-          form={form}
-          formName={formName}
-          title={translator("settings.academicMasters.programStructure.createTitle")}
-          isOpen={isModalOpen}
-          footer={null}
-          width={1000}
-          closable={false}
-          primaryButtonText={translator("settings.academicMasters.createButton")}
-          cancelText={translator("settings.academicMasters.cancel")}
-          handleOnCancel={handleOnCancel}
-          className="full-screen-modal"
-        >
-          <ProgramStructureModalBody
-            formName={formName}
-            isDeleteSelected={false}
-            form={form}
-            handleOnNameSubmit={handleOnNameSubmit}
-            selectOptions={selectOptions}
-            handleOnSubmit={handleOnSubmit}
-            noOfClasses={noOfClasses}
-            components={components}
-            dataSource={dataSource}
-            columns={columns}
-            initialValues={initialValues}
-          />
-        </NewCustomModal>
+    <AntdFlex vertical className="flex-1 ovf-y p-1" gap="middle">
+      <AntdFlex justify="space-between" align="center">
+        <Text className="fs-5 fw-bold">{translator("settings.academicMasters.programStructure.title")}</Text>
+        <AntdButton type="primary" onClick={toggleModal}>
+          {translator("settings.academicMasters.programStructure.createTitle")}
+        </AntdButton>
       </AntdFlex>
+      <AntdFlex className="flex-1 ovf-y">
+        <CustomTable
+          isLoading={isLoading}
+          isPagination={false}
+          dataSource={programStructureList || []}
+          columns={programColumns()}
+        />
+      </AntdFlex>
+
+      <NewCustomModal
+        form={form}
+        formName={formName}
+        title={translator("settings.academicMasters.programStructure.createTitle")}
+        isOpen={isModalOpen}
+        footer={null}
+        width={1000}
+        closable={false}
+        primaryButtonText={translator("settings.academicMasters.createButton")}
+        cancelText={translator("settings.academicMasters.cancel")}
+        handleOnCancel={handleOnCancel}
+        className="full-screen-modal"
+      >
+        <ProgramStructureModalBody
+          formName={formName}
+          isDeleteSelected={false}
+          form={form}
+          handleOnNameSubmit={handleOnNameSubmit}
+          selectOptions={selectOptions}
+          handleOnSubmit={handleOnSubmit}
+          noOfClasses={noOfClasses}
+          components={components}
+          dataSource={dataSource}
+          columns={columns}
+          initialValues={initialValues}
+          handleOnAddTermType={handleOnAddTermType}
+          handleOnDeleteTermType={handleOnDeleteTermType}
+          termTypeDataSource={termTypeDataSource}
+          isPromotionAlgoNo={isPromotionAlgoNo}
+        />
+      </NewCustomModal>
     </AntdFlex>
   );
 };

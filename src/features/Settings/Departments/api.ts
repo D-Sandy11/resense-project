@@ -26,7 +26,7 @@ const {
 const departmentsApi = createApi({
   reducerPath: "departmentsApi",
   baseQuery: axiosBaseQuery(),
-  tagTypes: ["departmentList"],
+  tagTypes: ["departmentList", "deparmentDropdownList"],
   endpoints: (builder) => ({
     fetchDepartments: builder.query<IFetchDepartmentsResponce, void>({
       query: () => ({
@@ -40,6 +40,7 @@ const departmentsApi = createApi({
         url: FETCH_EDU_FACULTY_COMMENCEMENT_YEAR_URL,
         method: GET,
       }),
+      providesTags: ["deparmentDropdownList"],
     }),
     createNewDepartment: builder.mutation<ICreateDepartmentResponce, ICreateNewDepartmentRequest>({
       query: (data) => ({

@@ -1,25 +1,18 @@
 import React from "react";
-import { Typography, AntdForm, AntdFlex, AntdSelect } from "@/core/AntdWrappers";
+import { Typography, AntdForm, AntdFlex, AntdSelect, AntdTooltip } from "@/core/AntdWrappers";
 
 import translator from "@/i18n/translator";
 import { bluNodeDetailsModifier } from "@/features/Settings/UniversityOrInstitute/utils";
 
-import { IbluNodeDetailsEditModal } from "@/features/Settings/UniversityOrInstitute/universityOrInstitute";
+import {
+  IbluNodeDetailsEditModal,
+  IEduLevelItem,
+} from "@/features/Settings/UniversityOrInstitute/universityOrInstitute";
+import { InfoCircleOutlined } from "@/core/AntdIconsWrappers";
+
+import { themeConfig } from "@/ThemeConfig";
 
 const { Text } = Typography;
-
-interface IStartingYearItem {
-  startingYear: string;
-}
-
-interface IEduLevelItem {
-  attributes: {
-    edu_level: string;
-    active_from: string;
-    uid: string;
-    label: string;
-  };
-}
 
 const BasicDetailsEditModal: React.FC<IbluNodeDetailsEditModal> = ({
   contentTitle,
@@ -31,8 +24,7 @@ const BasicDetailsEditModal: React.FC<IbluNodeDetailsEditModal> = ({
   selectedItem,
   academicYearsData,
 }) => {
-  const selectedStartingYear = (selectedItem as IStartingYearItem)?.startingYear;
-  const selectedEduLevel = (selectedItem as IEduLevelItem)?.attributes?.edu_level;
+  const selectedEduLevel = (selectedItem as IEduLevelItem)?.attributes?.label;
   const selectedActiveFrom = (selectedItem as IEduLevelItem)?.attributes?.active_from;
   const selectedEduUid = (selectedItem as IEduLevelItem)?.attributes?.uid;
 
@@ -41,8 +33,11 @@ const BasicDetailsEditModal: React.FC<IbluNodeDetailsEditModal> = ({
       {modalIdentifier === bluNodeDetailsModifier.StartingYear && (
         <AntdForm layout="vertical">
           <AntdFlex vertical>
-            <AntdFlex>
+            <AntdFlex gap={12}>
               <Text type="secondary">{contentTitle}</Text>
+              <AntdTooltip title={translator("settings.uniInstDetails.startingYearHelpText")}>
+                <InfoCircleOutlined style={{ color: themeConfig.token.secondaryGrey }} />
+              </AntdTooltip>
             </AntdFlex>
 
             <AntdForm.Item
@@ -52,7 +47,7 @@ const BasicDetailsEditModal: React.FC<IbluNodeDetailsEditModal> = ({
               <AntdSelect
                 placeholder={translator("settings.selectHere")}
                 onChange={(value) => setFieldValue("startingYear", value)}
-                value={selectedStartingYear || values.startingYear}
+                value={values.startingYear}
                 style={{ width: "40%" }}
                 options={academicYearsData}
               />
@@ -82,7 +77,7 @@ const BasicDetailsEditModal: React.FC<IbluNodeDetailsEditModal> = ({
                     setFieldValue("activeFrom", value);
                     setFieldValue("selectedEduId", selectedEduUid);
                   }}
-                  value={selectedActiveFrom || values.activeFrom}
+                  value={values.activeFrom || selectedActiveFrom}
                   options={academicYearsData}
                 />
               </AntdForm.Item>

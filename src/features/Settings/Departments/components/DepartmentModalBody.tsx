@@ -21,6 +21,9 @@ const DepartmentModalBody: React.FC<IDepartmentBodyProps> = ({
   handleFacultyChange,
   handleEduLevelChange,
   educationalUnitData,
+  organisationType,
+  onEduUnitChanged,
+  selectedClubbedVal,
 }) => {
   return (
     <AntdForm layout="vertical">
@@ -40,6 +43,9 @@ const DepartmentModalBody: React.FC<IDepartmentBodyProps> = ({
           handleEduLevelChange={handleEduLevelChange}
           educationalUnitData={educationalUnitData}
           selectedAction={selectedAction}
+          organisationType={organisationType}
+          onEduUnitChanged={onEduUnitChanged}
+          selectedClubbedVal={selectedClubbedVal}
         />
       )}
       {selectedAction === DELETE && <CustomConfirmDeleteModal value={item?.attributes?.name} />}

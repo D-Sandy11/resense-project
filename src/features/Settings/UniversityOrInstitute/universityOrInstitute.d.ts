@@ -42,16 +42,19 @@ export interface IbasicDetailsEditModal {
 
 export interface IEduLevelItem {
   attributes: {
+    uid?: string;
     id?: string;
     edu_level: string;
-    active_from: string;
+    active_from?: string;
     label?: string;
+    activeFrom?: string;
   };
 }
 
 interface IStartingYearItem {
   startingYear: string;
   orgId: string;
+  activeFrom?: string;
 }
 
 type SelectedItem = IEduLevelItem | IStartingYearItem | null;
@@ -63,7 +66,7 @@ export interface IbluNodeDetailsEditModal {
   setFieldValue: (field: string, value: string | string[] | number | undefined) => void;
   touched: FormikTouched<IbluNodeDetails>;
   modalIdentifier: string;
-  selectedItem: SelectedItem;
+  selectedItem: IEduLevelItem | IValuesStartingYear | null; //SelectedItem;
   academicYearsData: IUpdateUninstAcademicResponse;
 }
 
@@ -86,12 +89,14 @@ export interface IBasicDetailsComponentProps {
 export interface IBluNodeDetailsProps {
   isModalVisible: boolean;
   modalIdentifier: string;
-  handleModalIdentifier: (value: string) => void;
+  handleModalIdentifier?: (value: string) => void;
   toggleModal: () => void;
   formik: FormikProps<FormValues>;
   handleFormSubmit: () => void;
   bluNodeDetailsInitialValues: IBluNodeDetailsInitialValuesi;
   academicYearsData: IUpdateUniInstAcademicResponsei;
+  handleEditClick: (item: TItemType, modifier: string) => void;
+  selectedItem: IEduLevelItem | IValuesStartingYear | null; //SelectedItem;
 }
 
 interface IAdmin {
@@ -233,8 +238,9 @@ export interface IValuesStartingYear {
     };
   }[];
   affiliation_types: string[];
-  activeFrom?: string;
+  activeFrom: string | undefined;
   selectedEduId: string;
+  active_from?: string;
 }
 
 export interface IBasicDetailContainerProps {

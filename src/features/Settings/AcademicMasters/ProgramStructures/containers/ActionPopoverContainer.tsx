@@ -13,11 +13,13 @@ import {
   IClassDetailData,
   IEditableRow,
   IProgramStructure,
+  ITermTypeData,
 } from "@/features/Settings/AcademicMasters/ProgramStructures/programStructure";
 import {
   classColumns,
   classData,
   programStructureActionList,
+  termTypesData,
   updatedInitialValues,
 } from "@/features/Settings/AcademicMasters/ProgramStructures/utils";
 import {
@@ -28,7 +30,19 @@ import {
   useValidateProgramNameMutation,
 } from "@/features/Settings/AcademicMasters/ProgramStructures/api";
 
-import { DELETE } from "@/utils/constants/apiConstants";
+import { FORM_KEYS, NO } from "@/features/Settings/AcademicMasters/ProgramStructures/constants";
+import {
+  PROGRAM_DURATIONS_CONSTANTS,
+  NO_OF_CLASSES_CONSTANTS,
+  ACADEMIC_PATTERNS_CONSTANTS,
+  ACADEMIC_EXAM_PATTERNS_CONSTANTS,
+  ADDITIONAL_MANDATORY_INTERNSHIP_DURATIONS_CONSTANTS,
+  CLASS_DURATIONS_CONSTANTS,
+  FINAL_EXAM_CONDUCTIONS_CONSTANTS,
+  CUSTOM_ACADEMIC_EXAM_PATTERN_CONSTANTS,
+  EDIT,
+  DELETE,
+} from "@/features/Settings/constants";
 
 interface IActionPopoverContainer {
   item: IProgramStructure;
@@ -44,6 +58,9 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
   //class details table data
   const [dataSource, setDatasource] = useState<IClassDetailData[]>([]);
 
+  // Term Type table data
+  const [termTypeDataSource, setTermTypeDataSource] = useState<ITermTypeData[]>([]);
+
   //initial values for update form
   const [initialValues, setInitialValues] = useState<IProgramStructure | object>({});
 
@@ -55,13 +72,14 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
     isModalOpen
       ? {
           value: [
-            "program_durations",
-            "no_of_classes",
-            "academic_patterns",
-            "academic_exam_patterns",
-            "additional_mandatory_internship_durations",
-            "class_durations",
-            "final_exam_conductions",
+            PROGRAM_DURATIONS_CONSTANTS,
+            NO_OF_CLASSES_CONSTANTS,
+            ACADEMIC_PATTERNS_CONSTANTS,
+            ACADEMIC_EXAM_PATTERNS_CONSTANTS,
+            ADDITIONAL_MANDATORY_INTERNSHIP_DURATIONS_CONSTANTS,
+            CLASS_DURATIONS_CONSTANTS,
+            FINAL_EXAM_CONDUCTIONS_CONSTANTS,
+            CUSTOM_ACADEMIC_EXAM_PATTERN_CONSTANTS,
           ],
         }
       : skipToken,
@@ -74,8 +92,8 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
   const [deleteProgramStructure] = useDeleteProgramStructureMutation();
 
   //Query to fetch selected program structure data
-  const { data, refetch } = useFetchProgramStructureQuery(
-    selectedAction
+  const { data } = useFetchProgramStructureQuery(
+    selectedAction === EDIT
       ? {
           uid: item.uid,
         }
@@ -84,7 +102,8 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
 
   const programStructureData = data?.data?.attributes;
   const isDeleteSelected = selectedAction === DELETE;
-  // const classDetails = programStructureData?.ae_pattern;
+  const classDetails = programStructureData?.ae_pattern;
+  const termTypeData = programStructureData?.term_type;
 
   // Update faculty of study mutation
   const [validateNameMutation] = useValidateProgramNameMutation();
@@ -95,8 +114,12 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
   const formName = isDeleteSelected ? "deleteProgramStructure" : "updateProgramStructure";
 
   //Get the value of selected number of classes for showing those many rows in class details
-  const noOfClasses = AntdForm.useWatch("no_of_classes", form);
-  const academicAndExamPattern = AntdForm.useWatch("academic_exam_pattern", form);
+  const noOfClasses = AntdForm.useWatch(FORM_KEYS.NO_OF_CLASSES, form);
+  const academicAndExamPattern = AntdForm.useWatch(FORM_KEYS.ACADEMIC_EXAM_PATTERN, form);
+  const academicPattern = AntdForm.useWatch(FORM_KEYS.ACADEMIC_PATTERN, form);
+  const promotionAlgo = AntdForm.useWatch(FORM_KEYS.APPLY_PROMOTION_ALGO, form);
+
+  const isPromotionAlgoNo = promotionAlgo === NO;
 
   const EditableRow: React.FC<IEditableRow> = ({ index, ...props }) => {
     //Table's form instance
@@ -120,7 +143,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
   };
 
   //Update the columns of table by adding onCell property
-  const columns = classColumns.map((col) => {
+  const columns = classColumns().map((col) => {
     if (!col.editable) {
       return col;
     }
@@ -135,6 +158,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
         handleSave,
         selectOptions: systemConstantsData?.data,
         academicAndExamPattern,
+        academicPattern,
       }),
     };
   });
@@ -158,14 +182,14 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
   const handleOnNameSubmit = async () => {
     const response = await validateNameMutation({
       program_structure: {
-        name: form.getFieldValue("name"),
+        name: form.getFieldValue(FORM_KEYS.NAME),
       },
     });
 
     if (!response?.data?.success) {
       form.setFields([
         {
-          name: "name",
+          name: FORM_KEYS.NAME,
           errors: [`${response?.data?.message}`],
         },
       ]);
@@ -185,13 +209,13 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
         additional_internship_duration: values.additional_internship_duration,
         apply_promotion_algo: values.apply_promotion_algo,
         internship_no_of_credits: values.internship_no_of_credits,
-        term_type: values.term_type,
+        term_type: termTypeDataSource,
       },
       academic_exam_pattern: dataSource,
     };
 
     const response = await updateProgramStructureMutation({
-      uid: programStructureData?.uid,
+      uid: item.uid,
       params: programstructureData,
     });
 
@@ -205,7 +229,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
 
   //On Delete Button Click Event
   const handleOnDelete = async () => {
-    const response = await deleteProgramStructure(programStructureData?.uid);
+    const response = await deleteProgramStructure(item.uid);
 
     const { data } = response;
 
@@ -215,15 +239,21 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
   };
 
   useEffect(() => {
-    const selectedClassData = classData(noOfClasses, dataSource);
-    setDatasource(selectedClassData);
-  }, [noOfClasses]);
+    //To merge the data which is coming from backend
+    const mergeData = (classDetails: IClassDetailData[], dataSource: IClassDetailData[]) => {
+      return dataSource.map((item: IClassDetailData) => {
+        const backendItem = classDetails?.find(
+          (classDetailsItem: IClassDetailData) => classDetailsItem.class_name === item.class_name,
+        );
+        return backendItem ? { ...item, ...backendItem } : item;
+      });
+    };
 
-  useEffect(() => {
-    if (selectedAction !== null) {
-      refetch();
-    }
-  }, [selectedAction]);
+    const selectedClassData = classData(noOfClasses, dataSource);
+    const mergedData = mergeData(classDetails || [], selectedClassData);
+
+    setDatasource(mergedData);
+  }, [noOfClasses, classDetails]);
 
   //set dynamic initial values of the form, because form does not re-render even if initial values changed
   useEffect(() => {
@@ -231,6 +261,32 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
     setInitialValues(newInitialValues);
     form.setFieldsValue(newInitialValues);
   }, [programStructureData, form]);
+
+  //Handle on add term type
+  const handleOnAddTermType = () => {
+    setTermTypeDataSource(termTypesData);
+  };
+
+  //Handle on delete term type
+  const handleOnDeleteTermType = () => {
+    setTermTypeDataSource(termTypesData?.slice(0, -1));
+  };
+
+  //Set term types data source on mount
+  useEffect(() => {
+    if (termTypeData?.length) {
+      setTermTypeDataSource(termTypeData);
+    } else {
+      setTermTypeDataSource(termTypesData?.slice(0, -1));
+    }
+  }, [termTypesData, termTypeData]);
+
+  //If promotion algo changes clear the termtypes to default
+  useEffect(() => {
+    if (!isPromotionAlgoNo) {
+      setTermTypeDataSource(termTypesData?.slice(0, -1));
+    }
+  }, [isPromotionAlgoNo]);
 
   return (
     <NewCustomActionPopoverComponent
@@ -246,6 +302,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
       className={!isDeleteSelected ? "full-screen-modal" : "rs-org-modal rs-org-modal-sm"}
     >
       <ProgramStructureModalBody
+        item={item}
         formName={formName}
         isDeleteSelected={isDeleteSelected}
         form={form}
@@ -257,6 +314,10 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
         dataSource={dataSource}
         columns={columns}
         initialValues={isDeleteSelected ? {} : initialValues}
+        handleOnAddTermType={handleOnAddTermType}
+        handleOnDeleteTermType={handleOnDeleteTermType}
+        termTypeDataSource={termTypeDataSource}
+        isPromotionAlgoNo={isPromotionAlgoNo}
       />
     </NewCustomActionPopoverComponent>
   );

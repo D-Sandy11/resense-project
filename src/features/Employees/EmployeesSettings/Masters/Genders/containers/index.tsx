@@ -1,9 +1,13 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useFormik } from "formik";
+import { useAppSelector } from "@/redux/reduxHooks";
+import { RootState } from "@/redux/store";
 
 import GenderComponent from "@/features/Employees/EmployeesSettings/Masters/Genders/components/index";
 
+import { useAppDispatch } from "@/redux/reduxHooks";
 import { useAddGenderMutation, useListGendersQuery } from "@/features/Employees/EmployeesSettings/Masters/Genders/api";
+import employeeApi from "@/features/Employees/EmployeesRecords/api";
 
 import {
   genderInitialValues,
@@ -13,12 +17,23 @@ import {
 import { IGenderType } from "@/features/Employees/EmployeesSettings/Masters/employee_masters";
 
 const GenderContainer: React.FC = () => {
+  const dispatch = useAppDispatch();
+  const {
+    data: {
+      attributes: { org_uid },
+    },
+  } = useAppSelector((state: RootState) => state.login);
+
   const [isModalOpen, setIsModalOpen] = useState(false);
   const toggleModalOpen = () => setIsModalOpen(!isModalOpen);
 
   const [addGenderMutation] = useAddGenderMutation();
 
-  const { data: fetchGenderData } = useListGendersQuery();
+  const { data: fetchGenderData, refetch: refetchData } = useListGendersQuery();
+
+  useEffect(() => {
+    refetchData();
+  }, [org_uid]);
 
   const handleOnSubmit = async (values: IGenderType) => {
     const response = await addGenderMutation({
@@ -31,6 +46,7 @@ const GenderContainer: React.FC = () => {
     if (data?.success) {
       toggleModalOpen();
       formik.resetForm();
+      dispatch(employeeApi.util.invalidateTags(["employeeDropdownList"]));
     }
   };
 

@@ -2,6 +2,8 @@ import { useState } from "react";
 import { Link, Navigate, Outlet, Route, Routes } from "react-router-dom";
 import HTMLReactParser from "html-react-parser/lib/index";
 
+import { useAppSelector } from "@/redux/reduxHooks";
+import { RootState } from "@/redux/store";
 import { AntdFlex, AntdList, AntdTypography, AntdInput } from "@/core/AntdWrappers";
 import UniOrInstiDetails from "@/features/Settings/UniversityOrInstitute";
 import Admins from "@/features/Settings/Admins/containers";
@@ -11,13 +13,16 @@ import Departments from "@/features/Settings/Departments/containers";
 import BankAccounts from "./BankAccounts/containers";
 import AcademicMasters from "@/features/Settings/AcademicMasters";
 import EducationalUnit from "@/features/Settings/EducationalUnit/containers";
+import ErpCoordinators from "./ErpCoordinator/containers";
 
-import { settingsMenuOptions } from "@/features/Settings/utils";
+import { settingsMenuOptions, universitySettingsMenuOptions } from "@/features/Settings/utils";
 import translator from "@/i18n/translator";
-import { ROUTES, SETTINGS_ROUTES } from "@/utils/constants/routeConstants";
-import { LEFT_ARROW } from "@/assets/all-svg";
 
+import { UNIVERSITY } from "@/features/Settings/constants";
 import { themeConfig } from "@/ThemeConfig";
+import { ROUTES, SETTINGS_ROUTES } from "@/utils/constants/routeConstants";
+
+import { LEFT_ARROW } from "@/assets/all-svg";
 
 const {
   UNI_INSTITUTE_DETAILS,
@@ -28,16 +33,26 @@ const {
   EDUCATIONAL_UNIT,
   BANK_ACCOUNTS,
   DEPARTMENTS,
+  ERP_COORDINATOR,
 } = SETTINGS_ROUTES;
 
 const { Search } = AntdInput;
 
 const Settings = () => {
-  const [menuOptions, setMenuOptions] = useState(settingsMenuOptions());
+  // fetch organisation type
+  const {
+    data: { attributes },
+  } = useAppSelector((state: RootState) => state.login);
+  const orgType = attributes.organisation_type;
+
+  // menu options based on org type
+  const menuData = orgType === UNIVERSITY ? universitySettingsMenuOptions(orgType) : settingsMenuOptions(orgType);
+
+  const [menuOptions, setMenuOptions] = useState(menuData);
 
   //handle filter menu options
   const handleOnSearch = (value: string) => {
-    const filteredOptions = settingsMenuOptions().filter((option: { title: string }) =>
+    const filteredOptions = settingsMenuOptions(orgType).filter((option: { title: string }) =>
       option.title.toLowerCase().includes(value.toLowerCase()),
     );
 
@@ -90,8 +105,9 @@ const Settings = () => {
           <Route path={ACADEMIC_MASTERS_DETAILS} element={<AcademicMasters />} />
           <Route path={TERM_DURATION} element={<TermDuration />} />
           <Route path={DEPARTMENTS} element={<Departments />} />
-          <Route path={EDUCATIONAL_UNIT} element={<EducationalUnit />} />
+          {orgType === UNIVERSITY && <Route path={EDUCATIONAL_UNIT} element={<EducationalUnit />} />}
           <Route path={BANK_ACCOUNTS} element={<BankAccounts />} />
+          <Route path={ERP_COORDINATOR} element={<ErpCoordinators />} />
           <Route path="*" element={<Navigate to={UNI_INSTITUTE_DETAILS} replace />} />
         </Routes>
         <Outlet />

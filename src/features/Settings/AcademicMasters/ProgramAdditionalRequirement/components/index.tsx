@@ -11,7 +11,7 @@ import { columns } from "@/features/Settings/AcademicMasters/ProgramAdditionalRe
 
 import { IProgramAdditionalRequirementComponent } from "@/features/Settings/AcademicMasters/ProgramAdditionalRequirement/requirement";
 
-const { Title } = Typography;
+const { Text } = Typography;
 
 const ProgramAdditonalRequirementComponent: React.FC<IProgramAdditionalRequirementComponent> = ({
   formik,
@@ -22,38 +22,36 @@ const ProgramAdditonalRequirementComponent: React.FC<IProgramAdditionalRequireme
   isLoading,
 }) => {
   return (
-    <AntdFlex className="flex-1 ovf-y px-0.75 py-1.5">
-      <AntdFlex vertical className="flex-1 ovf-y px-0.5">
-        <Title level={4}>{translator("settings.academicMasters.additionalPrograms.title")}</Title>
-        <AntdFlex justify="end" style={{ marginBottom: "16px" }}>
-          <AntdButton type="primary" onClick={handleCreateClick}>
-            {translator("settings.academicMasters.additionalPrograms.createTitle")}
-          </AntdButton>
-        </AntdFlex>
-        <AntdFlex className="flex-1 ovf-y">
-          <CustomTable
-            isLoading={isLoading}
-            isPagination={false}
-            dataSource={additionalProgramList}
-            columns={columns()}
-          />
-        </AntdFlex>
-
-        <CustomModal
-          title={translator("settings.academicMasters.additionalPrograms.createTitle")}
-          isOpen={isModalOpen}
-          className="rs-org-modal rs-org-modal-md"
-          footer={null}
-          closable={false}
-          primaryButtonText={translator("settings.academicMasters.createButton")}
-          cancelText={translator("settings.academicMasters.cancel")}
-          handlePrimaryButtonClick={formik.handleSubmit}
-          isPrimaryButtonDisabled={!(formik.isValid && formik.dirty)}
-          handleOnCancel={handleOnCancel}
-        >
-          <AdditionalProgramModalBody formik={formik} />
-        </CustomModal>
+    <AntdFlex vertical className="flex-1 ovf-y p-1" gap="middle">
+      <AntdFlex justify="space-between" align="center">
+        <Text className="fs-5 fw-bold">{translator("settings.academicMasters.additionalPrograms.title")}</Text>
+        <AntdButton type="primary" onClick={handleCreateClick}>
+          {translator("settings.academicMasters.additionalPrograms.createTitle")}
+        </AntdButton>
       </AntdFlex>
+      <AntdFlex className="flex-1 ovf-y">
+        <CustomTable
+          isLoading={isLoading}
+          isPagination={false}
+          dataSource={additionalProgramList}
+          columns={columns()}
+        />
+      </AntdFlex>
+
+      <CustomModal
+        title={translator("settings.academicMasters.additionalPrograms.createTitle")}
+        isOpen={isModalOpen}
+        className="rs-org-modal rs-org-modal-md"
+        footer={null}
+        closable={false}
+        primaryButtonText={translator("settings.academicMasters.createButton")}
+        cancelText={translator("settings.academicMasters.cancel")}
+        handlePrimaryButtonClick={formik.handleSubmit}
+        isPrimaryButtonDisabled={!(formik.isValid && formik.dirty)}
+        handleOnCancel={handleOnCancel}
+      >
+        <AdditionalProgramModalBody formik={formik} />
+      </CustomModal>
     </AntdFlex>
   );
 };

@@ -14,10 +14,11 @@ import {
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 
 import translator from "@/i18n/translator";
-import { closureYearArray } from "@/features/Settings/Departments/utils";
+import { closureYearArray, orgType } from "@/features/Settings/Departments/utils";
 
 import { ACADEMIC, CLOSE_PROGRAM } from "@/features/Settings/constants";
 import { IEditAcademicModal } from "@/features/Settings/Departments/department";
+import { DefaultOptionType } from "antd/es/select";
 
 const { Title, Text } = Typography;
 
@@ -36,30 +37,41 @@ const EditAcademicDeptModal: React.FC<IEditAcademicModal> = ({
   handleFacultyChange,
   handleEduLevelChange,
   selectedAction,
+  organisationType,
+  onEduUnitChanged,
+  selectedClubbedVal,
 }) => {
   const departmentDetailData = departmentData?.data?.attributes;
 
   return (
     <AntdForm layout="vertical" className="wp100">
-      <AntdFlex vertical gap="small" align="flex-start">
-        <Text className="fs-5 fw-medium">{translator("settings.departments.eduUnit")}</Text>
-        <CustomAsteriskMark value={translator("settings.departments.eduUnit")} />
-        <AntdForm.Item
-          wrapperCol={{ span: 10 }}
-          className="wp100"
-          validateStatus={touched.eduUnit && errors.eduUnit ? "error" : ""}
-          help={touched.eduUnit && errors.eduUnit ? translator(errors.eduUnit) : ""}
-        >
-          <Select
-            placeholder={translator("settings.selectHere")}
-            onChange={(value) => setFieldValue("eduUnit", value)}
-            value={values.eduUnit}
-            options={educationalUnitData}
-            disabled={selectedAction == CLOSE_PROGRAM}
-          />
-        </AntdForm.Item>
-      </AntdFlex>
-      <AntdDivider />
+      {organisationType == orgType.UNIVERSITY && (
+        <>
+          <AntdFlex vertical gap="small" align="flex-start">
+            <Text className="fs-5 fw-medium">{translator("settings.departments.eduUnit")}</Text>
+            <CustomAsteriskMark value={translator("settings.departments.eduUnit")} />
+            <AntdForm.Item
+              wrapperCol={{ span: 10 }}
+              className="wp100"
+              validateStatus={touched.eduUnit && errors.eduUnit ? "error" : ""}
+              help={touched.eduUnit && errors.eduUnit ? translator(errors.eduUnit) : ""}
+            >
+              <Select
+                placeholder={translator("settings.selectHere")}
+                onChange={(value, option) => {
+                  setFieldValue("eduUnit", value);
+                  onEduUnitChanged((option as DefaultOptionType).label);
+                }}
+                value={values.eduUnit}
+                options={educationalUnitData}
+                disabled={selectedAction == CLOSE_PROGRAM || departmentDetailData?.is_seeded}
+              />
+            </AntdForm.Item>
+          </AntdFlex>
+          <AntdDivider />
+        </>
+      )}
+
       <AntdFlex vertical gap="small">
         <Text className="fs-5 fw-medium">{translator("settings.departments.nameAndcode")}</Text>
         <AntdRow className="wp100" gutter={60}>
@@ -84,13 +96,22 @@ const EditAcademicDeptModal: React.FC<IEditAcademicModal> = ({
               validateStatus={touched.code && errors.code ? "error" : ""}
               help={touched.code && errors.code ? translator(errors.code) : ""}
             >
-              <AntdInput
-                name="code"
-                placeholder={translator("settings.departments.departmentCode")}
-                value={values.code}
-                onChange={handleChange}
-                disabled={departmentDetailData?.has_program || selectedAction == CLOSE_PROGRAM}
-              />
+              <AntdFlex>
+                {values.deptCodePreFix !== "" && (
+                  <AntdInput value={values.deptCodePreFix} disabled style={{ width: "60px", marginRight: "8px" }} />
+                )}
+                <AntdInput
+                  name="code"
+                  placeholder={translator("settings.departments.departmentCode")}
+                  value={values.code}
+                  onChange={handleChange}
+                  disabled={
+                    departmentDetailData?.has_program ||
+                    selectedAction == CLOSE_PROGRAM ||
+                    departmentDetailData?.is_seeded
+                  }
+                />
+              </AntdFlex>
             </AntdForm.Item>
           </AntdCol>
         </AntdRow>
@@ -107,89 +128,110 @@ const EditAcademicDeptModal: React.FC<IEditAcademicModal> = ({
             </AntdFlex>
 
             <AntdForm.Item
+              wrapperCol={{ span: 10 }}
+              className="wp100"
               label={translator("settings.departments.eduLevel")}
               validateStatus={touched.edu_levels && errors.edu_levels ? "error" : ""}
               help={touched.edu_levels && errors.edu_levels ? translator(errors.edu_levels) : ""}
             >
-              <Select
-                placeholder={translator("settings.selectHere")}
-                onChange={(value) => {
-                  setFieldValue("edu_levels", value);
-                  handleEduLevelChange(value);
-                }}
-                value={values.edu_levels}
-                options={eduLevelData}
-                disabled={departmentDetailData?.has_program || selectedAction == CLOSE_PROGRAM}
-              />
-            </AntdForm.Item>
-          </AntdFlex>
-
-          <AntdDivider />
-
-          <AntdFlex vertical align="flex-start">
-            <AntdFlex>
-              <Title level={5}>{translator("settings.departments.facultyOfStudy")}</Title>
-            </AntdFlex>
-
-            <AntdFlex gap="large">
-              <AntdForm.Item
-                label={translator("settings.departments.facultyOfStudy")}
-                validateStatus={touched.faculty_of_study && errors.faculty_of_study ? "error" : ""}
-                help={touched.faculty_of_study && errors.faculty_of_study ? translator(errors.faculty_of_study) : ""}
-              >
+              <AntdFlex>
                 <Select
                   placeholder={translator("settings.selectHere")}
                   onChange={(value) => {
-                    setFieldValue("faculty_of_study", value);
-                    handleFacultyChange(value);
+                    setFieldValue("edu_levels", [value]);
+                    handleEduLevelChange(value);
                   }}
-                  value={values.faculty_of_study}
-                  options={facultyData}
-                  disabled={departmentDetailData?.has_program || selectedAction == CLOSE_PROGRAM}
+                  value={values.edu_levels}
+                  options={eduLevelData}
+                  disabled={
+                    departmentDetailData?.has_program ||
+                    selectedAction == CLOSE_PROGRAM ||
+                    departmentDetailData?.is_seeded
+                  }
                 />
-              </AntdForm.Item>
-
-              <AntdForm.Item
-                label={translator("settings.departments.subFacultyOfStudy")}
-                validateStatus={touched.subfaculty_of_study && errors.subfaculty_of_study ? "error" : ""}
-                help={
-                  touched.subfaculty_of_study && errors.subfaculty_of_study
-                    ? translator(errors.subfaculty_of_study)
-                    : ""
-                }
-              >
-                <Select
-                  mode="multiple"
-                  placeholder={translator("settings.selectHere")}
-                  value={values.subfaculty_of_study}
-                  onChange={(value) => setFieldValue("subfaculty_of_study", value)}
-                  options={subFacultyData}
-                  disabled={selectedAction == CLOSE_PROGRAM}
-                />
-              </AntdForm.Item>
-            </AntdFlex>
+                {/* As per requirement I am adding this condition to show "UG/PG/PHD" selected in disabled input */}
+                {selectedClubbedVal !== "" && (
+                  <AntdInput value={selectedClubbedVal} disabled style={{ width: "150px", marginLeft: "8px" }} />
+                )}
+              </AntdFlex>
+            </AntdForm.Item>
           </AntdFlex>
 
           <AntdDivider />
 
           <AntdFlex vertical align="flex-start">
-            <AntdFlex>
-              <Title level={5}>{translator("settings.departments.commencementYear")}</Title>
-            </AntdFlex>
+            <Title level={5}>{translator("settings.departments.facultyOfStudy")}</Title>
 
-            <AntdForm.Item
-              label={translator("settings.departments.commencementYear")}
-              validateStatus={touched.commencement_year && errors.commencement_year ? "error" : ""}
-              help={touched.commencement_year && errors.commencement_year ? translator(errors.commencement_year) : ""}
-            >
-              <Select
-                placeholder={translator("settings.selectHere")}
-                onChange={(value) => setFieldValue("commencement_year", value)}
-                value={values.commencement_year}
-                options={commencementYearData}
-                disabled={selectedAction == CLOSE_PROGRAM}
-              />
-            </AntdForm.Item>
+            <AntdRow className="wp100" gutter={60}>
+              <AntdCol span={12}>
+                <AntdForm.Item
+                  label={translator("settings.departments.facultyOfStudy")}
+                  validateStatus={touched.faculty_of_study && errors.faculty_of_study ? "error" : ""}
+                  help={touched.faculty_of_study && errors.faculty_of_study ? translator(errors.faculty_of_study) : ""}
+                >
+                  <Select
+                    placeholder={translator("settings.selectHere")}
+                    onChange={(value) => {
+                      setFieldValue("faculty_of_study", value);
+                      handleFacultyChange(value);
+                    }}
+                    value={values.faculty_of_study}
+                    options={facultyData}
+                    disabled={
+                      departmentDetailData?.has_program ||
+                      selectedAction == CLOSE_PROGRAM ||
+                      departmentDetailData?.is_seeded
+                    }
+                  />
+                </AntdForm.Item>
+              </AntdCol>
+
+              <AntdCol span={12}>
+                <AntdForm.Item
+                  label={translator("settings.departments.subFacultyOfStudy")}
+                  validateStatus={touched.subfaculty_of_study && errors.subfaculty_of_study ? "error" : ""}
+                  help={
+                    touched.subfaculty_of_study && errors.subfaculty_of_study
+                      ? translator(errors.subfaculty_of_study)
+                      : ""
+                  }
+                >
+                  <Select
+                    mode="multiple"
+                    placeholder={translator("settings.selectHere")}
+                    value={values.subfaculty_of_study}
+                    onChange={(value) => setFieldValue("subfaculty_of_study", value)}
+                    options={subFacultyData}
+                    disabled={selectedAction == CLOSE_PROGRAM || departmentDetailData?.is_seeded}
+                  />
+                </AntdForm.Item>
+              </AntdCol>
+            </AntdRow>
+          </AntdFlex>
+
+          <AntdDivider />
+
+          <AntdFlex vertical align="flex-start">
+            <Title level={5}>{translator("settings.departments.commencementYear")}</Title>
+            <AntdRow className="wp100" gutter={60}>
+              <AntdCol span={12}>
+                <AntdForm.Item
+                  label={translator("settings.departments.commencementYear")}
+                  validateStatus={touched.commencement_year && errors.commencement_year ? "error" : ""}
+                  help={
+                    touched.commencement_year && errors.commencement_year ? translator(errors.commencement_year) : ""
+                  }
+                >
+                  <Select
+                    placeholder={translator("settings.selectHere")}
+                    onChange={(value) => setFieldValue("commencement_year", value)}
+                    value={values.commencement_year}
+                    options={commencementYearData}
+                    disabled={selectedAction == CLOSE_PROGRAM || departmentDetailData?.is_seeded}
+                  />
+                </AntdForm.Item>
+              </AntdCol>
+            </AntdRow>
           </AntdFlex>
         </>
       )}
@@ -197,28 +239,29 @@ const EditAcademicDeptModal: React.FC<IEditAcademicModal> = ({
         <>
           <AntdDivider />
 
-          <AntdFlex vertical align="flex-start" gap="large">
-            <AntdFlex>
-              <Title level={5}>{translator("settings.departments.closureYear")}</Title>
-            </AntdFlex>
-            <AntdFlex vertical gap="middle">
+          <AntdFlex vertical align="flex-start">
+            <Title level={5}>{translator("settings.departments.closureYear")}</Title>
+
+            <AntdFlex vertical>
               <AntdCheckbox>{translator("settings.departments.departmentActiveWarning")}</AntdCheckbox>
             </AntdFlex>
-
-            <AntdForm.Item
-              label={translator("settings.departments.closureYear")}
-              validateStatus={touched.closureYear && errors.closureYear ? "error" : ""}
-              help={touched.closureYear && errors.closureYear ? translator(errors.closureYear) : ""}
-            >
-              {/* TODO : Will add Closure year APIs */}
-              <Select
-                placeholder={translator("settings.selectHere")}
-                onChange={(value) => setFieldValue("closureYear", value)}
-                value={departmentDetailData?.closureYear}
-                style={{ width: "100%" }}
-                options={closureYearArray}
-              />
-            </AntdForm.Item>
+            <AntdRow className="wp100" gutter={60}>
+              <AntdCol span={12}>
+                <AntdForm.Item
+                  label={translator("settings.departments.closureYear")}
+                  validateStatus={touched.closureYear && errors.closureYear ? "error" : ""}
+                  help={touched.closureYear && errors.closureYear ? translator(errors.closureYear) : ""}
+                >
+                  {/* TODO : Will add Closure year APIs */}
+                  <Select
+                    placeholder={translator("settings.selectHere")}
+                    onChange={(value) => setFieldValue("closureYear", value)}
+                    value={departmentDetailData?.closureYear}
+                    options={closureYearArray}
+                  />
+                </AntdForm.Item>
+              </AntdCol>
+            </AntdRow>
           </AntdFlex>
         </>
       )}

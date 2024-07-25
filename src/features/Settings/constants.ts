@@ -35,3 +35,17 @@ export const CLOSED_DEPARMENTS = "closed";
 export const DIPLOMA = "diploma";
 export const UG = "ug";
 export const PG = "pg";
+
+//Educational Unit constants
+export const UNIVERSITY = "University";
+export const UGPGPHD = "UG/PG/PHD";
+
+//system constants
+export const PROGRAM_DURATIONS_CONSTANTS = "program_durations";
+export const NO_OF_CLASSES_CONSTANTS = "no_of_classes";
+export const ACADEMIC_PATTERNS_CONSTANTS = "academic_patterns";
+export const ACADEMIC_EXAM_PATTERNS_CONSTANTS = "academic_exam_patterns";
+export const ADDITIONAL_MANDATORY_INTERNSHIP_DURATIONS_CONSTANTS = "additional_mandatory_internship_durations";
+export const CLASS_DURATIONS_CONSTANTS = "class_durations";
+export const FINAL_EXAM_CONDUCTIONS_CONSTANTS = "final_exam_conductions";
+export const CUSTOM_ACADEMIC_EXAM_PATTERN_CONSTANTS = "custom_academic_exam_pattern";

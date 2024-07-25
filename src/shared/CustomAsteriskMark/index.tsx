@@ -3,6 +3,7 @@ import React from "react";
 import { Typography } from "@/core/AntdWrappers";
 
 import translator from "@/i18n/translator";
+import { themeConfig } from "@/ThemeConfig";
 
 const { Text } = Typography;
 
@@ -18,7 +19,9 @@ const CustomAsteriskMark: React.FC<ICustomAsteriskMark> = ({ value }) => {
     <>
       <Text className="fs-3 form-label-text d-block mb-0.5">
         {translator(value)}
-        <Text className="error-message fs-2">*</Text>
+        <Text className="fs-2" style={{ color: themeConfig.token.colorError }}>
+          {""} *
+        </Text>
       </Text>
     </>
   );

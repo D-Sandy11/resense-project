@@ -1,8 +1,13 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useFormik } from "formik";
 
 import EducationalUnitComponent from "@/features/Settings/EducationalUnit/components";
 
+import { RootState } from "@/redux/store";
+import { useAppDispatch, useAppSelector } from "@/redux/reduxHooks";
+import bankAccountApi from "@/features/Settings/BankAccounts/api";
+import employeeApi from "@/features/Employees/EmployeesRecords/api";
+import departmentsApi from "@/features/Settings/Departments/api";
 import {
   useCreateEducationalUnitMutation,
   useFetchEducationalUnitListQuery,
@@ -13,15 +18,27 @@ import { initialValues, validationSchema } from "@/features/Settings/Educational
 import { IEducationalData, IEducationalUnitResponseData } from "@/features/Settings/EducationalUnit/educational";
 
 const EducationalUnit: React.FC = () => {
+  const dispatch = useAppDispatch();
   // Create new educational unit modal state and toggle function
   const [isModalOpen, setIsModalOpen] = useState(false);
   const toggleModal = () => setIsModalOpen(!isModalOpen);
 
+  // fetch the organisation uid
+  const {
+    data: {
+      attributes: { org_uid },
+    },
+  } = useAppSelector((state: RootState) => state.login);
+
   // Query to fetch Educational Unit list
-  const { data: educationalUnitList, isLoading } = useFetchEducationalUnitListQuery();
+  const { data: educationalUnitList, isLoading, refetch: refetchEduUnitList } = useFetchEducationalUnitListQuery();
 
   // Mutation to create new admin
   const [createEducationalUnitMutation] = useCreateEducationalUnitMutation();
+
+  useEffect(() => {
+    refetchEduUnitList();
+  }, [org_uid]);
 
   //formik configs
   const formik = useFormik({
@@ -42,6 +59,9 @@ const EducationalUnit: React.FC = () => {
     if (data?.success) {
       toggleModal();
       formik.resetForm();
+      dispatch(bankAccountApi.util.invalidateTags(["educationalList"]));
+      dispatch(employeeApi.util.invalidateTags(["employeeDropdownList"]));
+      dispatch(departmentsApi.util.invalidateTags(["deparmentDropdownList"]));
     }
   };
 

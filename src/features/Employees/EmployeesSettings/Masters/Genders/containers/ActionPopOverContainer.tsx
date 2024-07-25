@@ -11,7 +11,9 @@ import {
   useUpdateGenderMutation,
 } from "@/features/Employees/EmployeesSettings/Masters/Genders/api";
 import CustomActionPopoverComponent from "@/shared/CustomActionPopover";
-import CustomConfirmDeleteModal from "@/shared/CustomConfirmDeleteModal";
+import ConfirmDeleteModal from "@/features/Employees/EmployeesSettings/Masters/ConfirmDeleteModal";
+import employeeApi from "@/features/Employees/EmployeesRecords/api";
+import { useAppDispatch } from "@/redux/reduxHooks";
 
 import {
   genderInitialValues,
@@ -19,7 +21,7 @@ import {
   programActionList,
 } from "@/features/Employees/EmployeesSettings/Masters/Genders/utils";
 
-import { DELETE, EDIT } from "@/features/Employees/EmployeesSettings/constants";
+import { DELETE, EDIT, GENDER } from "@/features/Employees/EmployeesSettings/constants";
 import {
   IActionPopoverContainerGenderProps,
   IGender,
@@ -27,6 +29,8 @@ import {
 } from "@/features/Employees/EmployeesSettings/Masters/employee_masters";
 
 const GenderActionPopOver: React.FC<IActionPopoverContainerGenderProps> = ({ item }) => {
+  const dispatch = useAppDispatch();
+
   const [isOpen, setIsOpen] = useState(false);
   const togglePopoverOpen = () => setIsOpen(!isOpen);
 
@@ -67,13 +71,17 @@ const GenderActionPopOver: React.FC<IActionPopoverContainerGenderProps> = ({ ite
     if (data?.success) {
       toggleModal();
       formik.resetForm();
+      dispatch(employeeApi.util.invalidateTags(["employeeDropdownList"]));
     }
   };
   const handleOnDelete = async () => {
     const response = await deleteGenderMutation(item.attributes.uid);
 
     const { data } = response;
-    data?.success && toggleModal();
+    if (data?.success) {
+      toggleModal();
+      dispatch(employeeApi.util.invalidateTags(["employeeDropdownList"]));
+    }
   };
 
   const handleOnSubmit = (values: IGenderType) => {
@@ -97,7 +105,7 @@ const GenderActionPopOver: React.FC<IActionPopoverContainerGenderProps> = ({ ite
   return (
     <CustomActionPopoverComponent
       formik={formik}
-      actionListArray={programActionList()}
+      actionListArray={programActionList(item.attributes.is_editable, item.attributes.is_removable)}
       isOpen={isOpen}
       selectedAction={selectedAction}
       togglePopoverOpen={togglePopoverOpen}
@@ -108,7 +116,11 @@ const GenderActionPopOver: React.FC<IActionPopoverContainerGenderProps> = ({ ite
       toggleModal={toggleModal}
       className="rs-org-modal rs-org-modal-md"
     >
-      {isDeleteAction ? <CustomConfirmDeleteModal value={formik.values.gender} /> : <GenderModalBody formik={formik} />}
+      {isDeleteAction ? (
+        <ConfirmDeleteModal value={formik.values.gender} type={GENDER} />
+      ) : (
+        <GenderModalBody formik={formik} />
+      )}
     </CustomActionPopoverComponent>
   );
 };

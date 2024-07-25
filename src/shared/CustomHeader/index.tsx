@@ -19,6 +19,10 @@ import { ALERT, HELP, NOTIFICATION, SETTING } from "@/assets/all-svg";
 const { ACCESS_LIST, LANDING_PAGE, SETTINGS } = ROUTES;
 
 const CustomHeader: React.FC = () => {
+  const {
+    data: { attributes },
+  } = useAppSelector((state: RootState) => state.login);
+
   const navigate = useNavigate();
   const dispatch = useAppDispatch();
   const { pathname } = useLocation();
@@ -75,9 +79,7 @@ const CustomHeader: React.FC = () => {
         </AntdButton>
       </AntdFlex>
       <AntdFlex gap={20} align="center">
-        <AntdTypography.Text className="organization-name">
-          University of the Highland and Island, Perth College
-        </AntdTypography.Text>
+        <AntdTypography.Text className="organization-name">{attributes?.organisation_name}</AntdTypography.Text>
         <AntdButton className="header-btn" type="text">
           {HTMLReactParser(ALERT)}
         </AntdButton>

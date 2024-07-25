@@ -13,7 +13,8 @@ export interface IProgramStructure {
   additional_internship_duration: string;
   apply_promotion_algo: string | boolean;
   internship_no_of_credits: string;
-  term_type?: Array<string>;
+  term_type?: ITermTypeData[];
+  ae_pattern?: IClassDetailData[];
 }
 
 export interface IProgramStructureItem {
@@ -21,7 +22,7 @@ export interface IProgramStructureItem {
 }
 
 interface IEditableCell {
-  title: React.ReactNode;
+  title: { props: { value: string } };
   editable: boolean;
   dataIndex: string;
   record: Item;
@@ -55,11 +56,16 @@ interface IClassDetailData {
   final_exam_conduction: string;
 }
 
+interface ITermTypeData {
+  term_item: string;
+}
+
 interface IClassColumns {
-  title: string;
+  title: string | ReactElement;
   dataIndex: string;
   key: string;
   editable?: boolean;
+  width?: string;
 }
 
 interface IProgramColumns {

@@ -2,6 +2,7 @@ import { configureStore } from "@reduxjs/toolkit";
 import { setupListeners } from "@reduxjs/toolkit/query";
 
 import rootReducer from "@/redux/rootReducer";
+import invalidateCacheMiddleware from "@/redux/invaliadteCacheMiddleware";
 
 import loginApi from "@/features/LandingPage/api";
 import adminApi from "@/features/Settings/Admins/api";
@@ -22,6 +23,8 @@ import formFieldsApi from "@/features/Employees/EmployeesSettings/FormFields/api
 import visionMissionuniversityApi from "@/features/VisionAndMission/UniversityInstituteLevel/api";
 import visionMissionDepartmentApi from "@/features/VisionAndMission/DepartmentLevel/api";
 
+import employeeApi from "@/features/Employees/EmployeesRecords/api";
+import erpCoordinatorsApi from "@/features/Settings/ErpCoordinator/api";
 import session from "@/utils/helpers/session";
 import { initialState } from "@/features/LandingPage/slice";
 
@@ -37,13 +40,13 @@ const store = configureStore({
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware().concat([
       loginApi.middleware,
+      invalidateCacheMiddleware,
       adminApi.middleware,
       documentsApi.middleware,
       bankAccountApi.middleware,
       facultyOfStudyApi.middleware,
       programStructureApi.middleware,
       programAdditionalRequirementApi.middleware,
-      documentsApi.middleware,
       educationalUnitApi.middleware,
       departmentsApi.middleware,
       genderApi.middleware,
@@ -55,6 +58,8 @@ const store = configureStore({
       formFieldsApi.middleware,
       visionMissionuniversityApi.middleware,
       visionMissionDepartmentApi.middleware,
+      employeeApi.middleware,
+      erpCoordinatorsApi.middleware,
     ]),
   devTools: true,
 });

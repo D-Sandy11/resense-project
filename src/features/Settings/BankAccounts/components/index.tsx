@@ -8,8 +8,11 @@ import { CustomTable } from "@/shared/CustomTable";
 import CustomModal from "@/shared/CustomModal";
 import translator from "@/i18n/translator";
 
+import { columns } from "@/features/Settings/BankAccounts/utils";
+
 import { ADD } from "@/features/Settings/constants";
-import { commonColumns } from "@/features/Settings/BankAccounts/utils";
+import { UNIVERSITY } from "@/features/Settings/BankAccounts/contants";
+
 const { Title } = Typography;
 
 const BankAccountsComponent: React.FC<IBankAccountComponent> = ({
@@ -23,9 +26,9 @@ const BankAccountsComponent: React.FC<IBankAccountComponent> = ({
   educationListOptions,
   bankNameInput,
   handleRadioChange,
+  selectEducationalUnit,
 }) => {
-  //TODO -  Ths need to be changed when we gw=et get the user type while logging.
-  // const showEduUnitName = dataSource.some((item) => item.attributes.edu_unit_name !== null);
+  const showEduUnitName = selectEducationalUnit === UNIVERSITY;
   return (
     <AntdFlex vertical gap={16} className="flex-1 ovf-y">
       <AntdFlex justify="space-between" className="rs-sub-page-head">
@@ -43,9 +46,7 @@ const BankAccountsComponent: React.FC<IBankAccountComponent> = ({
           className="wp100"
           isPagination={false}
           dataSource={dataSource}
-          // Todo add educational unit which is required further.
-          // columns={columns(showEduUnitName)}
-          columns={commonColumns()}
+          columns={columns(showEduUnitName)}
         />
       </AntdFlex>
 
@@ -70,6 +71,7 @@ const BankAccountsComponent: React.FC<IBankAccountComponent> = ({
             eduactionalListOptions={educationListOptions}
             bankNameInput={bankNameInput}
             handleRadioChange={handleRadioChange}
+            selectEducationalUnit={selectEducationalUnit}
           />
         </CustomModal>
       )}

@@ -1,4 +1,10 @@
+import { TablePaginationConfig } from "antd";
 interface ITableData {
+  can_edit_label: boolean;
+  can_edit_filterable: boolean;
+  can_edit_sortable: boolean;
+  can_edit_required: boolean;
+  can_edit_included_in_create_emp_form: boolean;
   uid: string;
   key: string;
   label: string;
@@ -18,14 +24,22 @@ interface IEditableCellProps extends React.HTMLAttributes<HTMLElement> {
 }
 
 interface IFormFieldProps {
-  dataSource: ITableData[];
   columns: ColumnsType<ITableData>;
   form: FormInstance;
   cancel: () => void;
-  filteredData: ITableData[];
   onSearch: (value: string) => void;
-  searchText: string;
   count?: number;
+  onValuesChange?: (changedValues: IChangedValues) => void;
+  pageSize: number;
+  setPageSize: (values: number) => void;
+  setCurrentPage: (values: number) => void;
+  paginatedData: IEmployeeFormFieldAttributes[];
+  filteredDataSource: ITableData[];
+  handleTableChange: (
+    _pagination: TablePaginationConfig | undefined,
+    filters: Record<string, FilterValue | null>,
+  ) => void;
+  searchText: string;
 }
 
 interface IEditableCellProps extends React.HTMLAttributes<HTMLElement> {
@@ -71,4 +85,9 @@ export interface ICustomTableComponents {
   body: {
     cell: React.IEditableCellProps;
   };
+}
+
+interface IChangedValues {
+  required?: typeof YES | typeof NO;
+  included_in_create_emp_form?: typeof YES | typeof NO;
 }

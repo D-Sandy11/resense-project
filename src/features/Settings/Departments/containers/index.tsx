@@ -9,20 +9,29 @@ import {
   useFetchEduLevelFacultyCommYearQuery,
   useFetchSubFacultyListQuery,
 } from "@/features/Settings/Departments/api";
+import employeeApi from "@/features/Employees/EmployeesRecords/api";
 
 import {
-  createAcademicValidationSchema,
   createAcademicInitialValues,
-  createNonAcademicValidationSchema,
+  createAcademicValidationSchema,
   createNonAcademicInitialValues,
+  createNonAcademicValidationSchema,
   mapEduLevels,
   mapFaculty,
 } from "@/features/Settings/Departments/utils";
 import { ACADEMIC, ACTIVE, CLOSED_DEPARMENTS } from "@/features/Settings/constants";
+import { mapValuesWithLabelsForDeparments } from "@/utils/mapKeyWithLabels";
 
 import { ICreateDepartmentValues, IDepartment, IEduLevel, IFaculty } from "@/features/Settings/Departments/department";
+import { useAppDispatch, useAppSelector } from "@/redux/reduxHooks";
+import { RootState } from "@/redux/store";
 
 const Departments: React.FC = () => {
+  const dispatch = useAppDispatch();
+  const {
+    data: { attributes },
+  } = useAppSelector((state: RootState) => state.login);
+
   const [activeView, setActiveView] = useState(ACADEMIC);
   const [isCreateAcademicModalOpen, setIsCreateAcademicModalOpen] = useState(false);
 
@@ -35,17 +44,17 @@ const Departments: React.FC = () => {
   const [educationalUnitData, setEducationalUnitData] = useState<Array<{ value: string; label: string }>>([]);
   const [facultyData, setFacultyData] = useState<Array<{ value: string; label: string }>>([]);
   const [subFacultyData, setSubFacultyData] = useState<Array<{ value: string; label: string }>>([]);
+  const [selectedClubbedVal, setSelectedClubbedVal] = useState("");
 
   const toggleCreateAcademicModal = () => setIsCreateAcademicModalOpen(!isCreateAcademicModalOpen);
 
-  //Mutation to create new admin
+  // Mutation to create new admin
   const [createDepartmentsMutation] = useCreateNewDepartmentMutation();
 
-  //Query To load Dropdowns data
-
+  // Query to load Dropdowns data
   const { data: dropdownData, isSuccess: isDropdownDataSucess } = useFetchEduLevelFacultyCommYearQuery();
 
-  //Query to fetch Department list
+  // Query to fetch Department list
   const { data: departmentData, isSuccess: isDepartmentDataSucess } = useFetchDepartmentsQuery();
 
   const { data: listData } = useFetchSubFacultyListQuery({ value: ["sub_faculties", "edu_levels"] });
@@ -53,23 +62,6 @@ const Departments: React.FC = () => {
   const subFacultyOptions = listData?.data?.sub_faculties;
   const facultyOptions = listData?.data?.edu_levels;
 
-  // Created this function to map values in original array for subfaculties from const
-  const mapSubFacultyWithLabels = (subFacultyValues: string[]) => {
-    return subFacultyValues.map((value) => {
-      const matchingOption = subFacultyOptions?.find((option) => option.value === value);
-      return matchingOption ? matchingOption.label : value;
-    });
-  };
-
-  const mapEduLevelWithLabels = (eduLevels: string[]) => {
-    return eduLevels.map((value) => {
-      const matchingOption = facultyOptions?.find((option) => option.value === value);
-      return matchingOption ? matchingOption.label : value;
-    });
-  };
-
-  // This use-effect is for Creating array for three Tables
-  // Here also we have changes key for dropdown and added labels also.
   useEffect(() => {
     if (isDepartmentDataSucess) {
       const closedAcademicDepartments: IDepartment[] = [];
@@ -78,11 +70,11 @@ const Departments: React.FC = () => {
 
       const updatedDepartments = Array.isArray(departmentData?.data)
         ? departmentData.data.map((department: IDepartment) => {
-            const { subfaculty_of_study, edu_levels } = department.attributes;
+            const { subfaculty_of_study, edu_levels, is_seeded } = department.attributes;
             const updatedAttributes = {
               ...department.attributes,
-              subfaculty_of_study: mapSubFacultyWithLabels(subfaculty_of_study),
-              edu_levels: mapEduLevelWithLabels(edu_levels),
+              subfaculty_of_study: mapValuesWithLabelsForDeparments(subfaculty_of_study, subFacultyOptions, is_seeded),
+              edu_levels: mapValuesWithLabelsForDeparments(edu_levels, facultyOptions, is_seeded),
             };
 
             return {
@@ -105,22 +97,26 @@ const Departments: React.FC = () => {
           nonAcademicDepartments.push(department);
         }
       });
+
       setActiveDepatList(activeAcademicDepartments);
       setClosedDepatList(closedAcademicDepartments);
       setNonAcademicDeptList(nonAcademicDepartments);
     }
-  }, [departmentData]);
+  }, [departmentData, isDepartmentDataSucess]);
 
   useEffect(() => {
     if (isDropdownDataSucess) {
       seteduLevelData(mapEduLevels(dropdownData));
       setFacultyData(mapFaculty(dropdownData));
-
-      setEducationalUnitData(dropdownData?.data?.educational_unit_list);
+      setEducationalUnitData(dropdownData?.data?.educational_unit_list ?? []);
     }
-  }, [dropdownData]);
+  }, [dropdownData, isDropdownDataSucess, attributes]);
 
   const handleEduLevelChange = (selectedEduLevelValue: string) => {
+    // Checked with conststants
+    const validValues = ["b_ug", "c_pg", "d_phd"];
+    validValues?.includes(selectedEduLevelValue) ? setSelectedClubbedVal("UG/PG/PHD") : setSelectedClubbedVal("");
+
     const selectedLevel = dropdownData?.data?.edu_level?.find(
       (level: IEduLevel) => level.value === selectedEduLevelValue,
     );
@@ -129,7 +125,6 @@ const Departments: React.FC = () => {
     }
   };
 
-  // onchange of Faculty, chaging subfaculty
   const handleFacultyChange = (selectedFacultyValue: string) => {
     const selectedLevel = dropdownData?.data?.faculty?.find((level: IFaculty) => level.value === selectedFacultyValue);
     if (selectedLevel) {
@@ -137,28 +132,30 @@ const Departments: React.FC = () => {
     }
   };
 
-  //formik configs
+  // formik configs
   const formik = useFormik({
-    initialValues: activeView == ACADEMIC ? createAcademicInitialValues : createNonAcademicInitialValues,
-    validationSchema: activeView == ACADEMIC ? createAcademicValidationSchema : createNonAcademicValidationSchema,
+    initialValues: activeView === ACADEMIC ? createAcademicInitialValues : createNonAcademicInitialValues,
+    validationSchema:
+      activeView === ACADEMIC
+        ? createAcademicValidationSchema(attributes.organisation_type)
+        : createNonAcademicValidationSchema(attributes.organisation_type),
     onSubmit: (values, { setSubmitting }) => {
       handleOnCreateDepartment(values);
       setSubmitting(false);
     },
   });
 
-  //On click of cancel button
   const handleOnCancel = () => {
     toggleCreateAcademicModal();
+    setSelectedClubbedVal("");
     formik.resetForm();
   };
 
-  //On click of Create department button
   const handleOnCreateDepartment = async (values: ICreateDepartmentValues) => {
     const response = await createDepartmentsMutation({
       department: {
         name: values.departmentName,
-        code: values.departmentCode,
+        code: values.deptCodePreFix + values.departmentCode,
         edu_unit_uid: values.eduUnit,
         faculty_of_study_uid: values.facultyOfStudy,
         subfaculty_of_study: values.subFacultyOfStudy,
@@ -169,8 +166,17 @@ const Departments: React.FC = () => {
       },
     });
 
-    response?.data?.success && toggleCreateAcademicModal();
-    response?.data?.success && formik.resetForm();
+    if (response?.data?.success) {
+      toggleCreateAcademicModal();
+      setSelectedClubbedVal("");
+      formik.resetForm();
+      dispatch(employeeApi.util.invalidateTags(["employeeDropdownList"]));
+    }
+  };
+
+  // This is for changing preFix and  Clearing it.I
+  const onEduUnitChanged = (option: React.ReactNode) => {
+    formik.setFieldValue("deptCodePreFix", option?.toString().substring(0, 2));
   };
 
   return (
@@ -194,6 +200,9 @@ const Departments: React.FC = () => {
           handleEduLevelChange={handleEduLevelChange}
           activeView={activeView}
           setActiveView={setActiveView}
+          organisationType={attributes.organisation_type}
+          onEduUnitChanged={onEduUnitChanged}
+          selectedClubbedVal={selectedClubbedVal}
         />
       )}
     </>

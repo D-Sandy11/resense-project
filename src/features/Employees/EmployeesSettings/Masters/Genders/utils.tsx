@@ -24,21 +24,34 @@ export const genderColumns = () => [
     title: translator("employeeMasters.action"),
     dataIndex: "action",
     key: "action",
-    render: (_: string, record: IGenderData) =>
-      record.attributes.is_editable && record.attributes.is_removable ? <GenderActionPopOver item={record} /> : "",
-    // TODO : Action Columun to be right aligned
-    // align: "right" as AlignType,
+    render: (_: string, record: IGenderData) => {
+      const attributes = record?.attributes;
+      const isEditable = attributes?.is_editable;
+      const isRemovable = attributes?.is_removable;
+
+      if (isEditable || isRemovable) {
+        return <GenderActionPopOver item={record} />;
+      }
+      return null;
+    },
   },
 ];
-export const programActionList = () => [
-  {
-    key: EDIT,
-    value: "modal.edit",
-    modalTitle: "employeeMasters.gender.editModalTitle",
-  },
-  {
-    key: DELETE,
-    value: "modal.delete",
-    modalTitle: "employeeMasters.gender.deleteModalTitle",
-  },
-];
+
+export const programActionList = (isEditable: boolean, isRemovable: boolean) => {
+  const actions = [];
+  if (isEditable) {
+    actions.push({
+      key: EDIT,
+      value: "modal.edit",
+      modalTitle: "employeeMasters.gender.editModalTitle",
+    });
+  }
+  if (isRemovable) {
+    actions.push({
+      key: DELETE,
+      value: "modal.delete",
+      modalTitle: "employeeMasters.gender.deleteModalTitle",
+    });
+  }
+  return actions;
+};

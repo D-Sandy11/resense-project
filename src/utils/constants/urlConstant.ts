@@ -17,10 +17,12 @@ export const PROGRAM_STRUCTURE_URL = "program_structures";
 export const VALIDATE_PROGRAM_NAME = "program_structures/validate_name";
 
 // API's for managing file operations of Digital Ocean
-export const DOCUMENTS_API_ENDPOINTS = {
-  UPLOAD_DOCUMENTS: "documents/upload",
-  LIST_DOCUMENTS: "documents/list_documents",
-  DELETE_DOCUEMT: "/documents",
+export const DOCUMENTS_API_ENDPOINT = "documents";
+
+// ERP Co-ordinator API endpoints
+export const ERP_COORDINATOR_API_ENDPOINTS = {
+  ERP_COORDINATORS: "erp_coordinators",
+  ERP_COORDINATOR_USERS_LIST: "erp_coordinators/employee_details",
 };
 
 //Educational Unit APIs
@@ -70,3 +72,10 @@ export const TERM_DURATION_URL = {
 };
 // FormFields APIs
 export const FORMFIELDS = "employee_form_fields";
+
+// Employees Record APIs
+export const EMPLOYEES_URL = "employees";
+export const EMPLOYEES_DROPDOWN_URL = "employees/employees_list";
+
+//OrgSettings APIs
+export const ORG_SETTING_URL = "org_settings";

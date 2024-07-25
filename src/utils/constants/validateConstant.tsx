@@ -26,12 +26,12 @@ export const clientIdExp = /^[a-zA-Z0-9]+$/;
 export const educationalUnitCodeRegex = /^[a-zA-z][a-zA-Z0-9]$/;
 
 // This regex is for name which can contain space
-export const bankNameRegx = /^[A-Za-z\s]+$/;
+export const bankNameRegx = /^[A-Za-z\s,\.]+$/;
 
 // Only number validation
 export const numberExp = /^[0-9]+$/;
 
-export const ifscExp = /^(?=.*[a-zA-Z])(?=.*[0-9])[a-zA-Z0-9]{11}$/;
+export const ifscExp = /^[A-Z]{4}0[A-Z0-9]{6}$/;
 
 // alphanumeric 4 char
-export const departmentCodeRegex = /^[a-zA-Z0-9]{4}$/;
+export const departmentCodeRegex = /^[a-zA-Z0-9]{2}$/;

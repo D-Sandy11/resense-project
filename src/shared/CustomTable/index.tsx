@@ -1,3 +1,6 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+
+import { ReactNode } from "react";
 import { ColumnsType, TablePaginationConfig } from "antd/es/table";
 import { AntdTable } from "@/core/AntdWrappers";
 import CustomSpinner from "@/shared/CustomSpinner";
@@ -20,6 +23,7 @@ import {
   IClassDetailData,
   IComponents,
   IProgramStructureItem,
+  ITermTypeData,
 } from "@/features/Settings/AcademicMasters/ProgramStructures/programStructure";
 import {
   IAppointmentData,
@@ -29,8 +33,10 @@ import {
 import { ICustomTableComponents, ITableData } from "@/features/Employees/EmployeesSettings/FormFields/formfields";
 import { IAcademicYear } from "@/features/Settings/AcademicYear/utils";
 import { IAcademicDetails } from "@/features/Settings/AcademicYear/academicYear";
+import { IEmployeeColumns } from "@/features/Employees/EmployeesRecords/employeeRecord";
 
 import "./style.scss";
+import { IErpCoordinatorData } from "@/features/Settings/ErpCoordinator/ErpCoordinator";
 
 type ICommonType =
   | IsubFacultyData
@@ -62,7 +68,10 @@ type ICommonType =
   | IAppointmentData
   | ITableData
   | IClassDetailData
-  | ITermDataTransformed;
+  | ITermDataTransformed
+  | IEmployeeColumns
+  | ITermTypeData
+  | IErpCoordinatorData;
 
 interface ISortTableProps<T extends ICommonType> {
   isLoading?: boolean;
@@ -70,11 +79,14 @@ interface ISortTableProps<T extends ICommonType> {
   rowClassName?: () => string;
   dataSource: T[];
   columns: ColumnsType<T>;
-  scroll?: { y: number | string };
+  scroll?: { y?: number | string; x?: number | true | string };
   onRow?: () => { onClick: () => void };
+  footer?: () => ReactNode;
   className?: string;
   isPagination?: false | TablePaginationConfig | undefined;
   tableTitle?: string;
+  rowSelection?: any; // TODO: type
+  onChange?: any; // TODO: type
 }
 
 export const CustomTable = <T extends ICommonType>({
@@ -82,12 +94,15 @@ export const CustomTable = <T extends ICommonType>({
   components,
   rowClassName,
   className,
+  footer,
   dataSource,
   columns,
   scroll,
   onRow,
   isPagination,
   tableTitle,
+  rowSelection,
+  onChange,
   ...otherProps
 }: ISortTableProps<T>) => {
   return (
@@ -97,7 +112,10 @@ export const CustomTable = <T extends ICommonType>({
       scroll={scroll}
       components={components}
       rowClassName={rowClassName}
+      rowSelection={rowSelection}
+      onChange={onChange}
       pagination={isPagination}
+      footer={footer}
       title={tableTitle ? () => <>{tableTitle}</> : undefined}
       dataSource={dataSource}
       columns={columns}

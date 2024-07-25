@@ -29,15 +29,20 @@ export const appointmentColumn = () => [
   },
 ];
 
-export const programActionList = () => [
-  {
-    key: EDIT,
-    value: "modal.edit",
-    modalTitle: "employeeMasters.appointments.editModalTitle",
-  },
-  {
-    key: DELETE,
-    value: "modal.delete",
-    modalTitle: "employeeMasters.appointments.deleteModalTitle",
-  },
-];
+export const programActionList = (isRemovable: boolean) => {
+  const actions = [
+    {
+      key: EDIT,
+      value: "modal.edit",
+      modalTitle: "employeeMasters.appointments.editModalTitle",
+    },
+  ];
+  if (isRemovable) {
+    actions.push({
+      key: DELETE,
+      value: "modal.delete",
+      modalTitle: "employeeMasters.appointments.deleteModalTitle",
+    });
+  }
+  return actions;
+};

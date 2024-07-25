@@ -3,11 +3,13 @@ import React, { useEffect, useState } from "react";
 import FormFieldComponent from "@/features/Employees/EmployeesSettings/FormFields/components/index";
 
 import { AntdForm } from "@/core/AntdWrappers";
-import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
+import TextWithAsteriskMark from "@/shared/TextWithAsteriskMark";
+import { useAppDispatch } from "@/redux/reduxHooks";
 import {
   useFetchFormFieldDetailsQuery,
   useUpdateFormFieldMutation,
 } from "@/features/Employees/EmployeesSettings/FormFields/api";
+import employeeApi from "@/features/Employees/EmployeesRecords/api";
 
 import { getColumns } from "@/features/Employees/EmployeesSettings/FormFields/utils";
 
@@ -21,9 +23,16 @@ import {
   TEXT,
   YES,
 } from "@/features/Employees/EmployeesSettings/FormFields/conatants";
-import { IEmployeeFormFieldAttributes, ITableData } from "@/features/Employees/EmployeesSettings/FormFields/formfields";
+import {
+  IChangedValues,
+  IEmployeeFormFieldAttributes,
+  ITableData,
+} from "@/features/Employees/EmployeesSettings/FormFields/formfields";
+import { TablePaginationConfig } from "antd/es/table/InternalTable";
+import { FilterValue } from "antd/es/table/interface";
 
 const FormFields: React.FC = () => {
+  const dispatch = useAppDispatch();
   const [form] = AntdForm.useForm();
   const { data: apiData, error } = useFetchFormFieldDetailsQuery();
 
@@ -32,8 +41,13 @@ const FormFields: React.FC = () => {
 
   const [updateFormField] = useUpdateFormFieldMutation();
 
-  const [filteredData, setFilteredData] = useState(data);
+  const [filteredData, setFilteredData] = useState<IEmployeeFormFieldAttributes[]>([]);
   const [searchText, setSearchText] = useState("");
+
+  const [pageSize, setPageSize] = useState<number>(10);
+  const [currentPage, setCurrentPage] = useState<number>(1);
+
+  const [filteredDataSource, setFilteredDataSource] = useState<ITableData[]>([]);
 
   const handleSearchChange = (value: string) => {
     setSearchText(value);
@@ -66,6 +80,8 @@ const FormFields: React.FC = () => {
         included_in_create_emp_form: item.attributes.included_in_create_emp_form ? YES : NO,
       }));
       setData(fetchedData);
+      setFilteredData(fetchedData);
+      setFilteredDataSource(fetchedData);
     }
   }, [apiData, error]);
 
@@ -86,8 +102,24 @@ const FormFields: React.FC = () => {
     setEditingKey("");
   };
 
+  const handleValuesChange = (changedValues: IChangedValues) => {
+    if (changedValues.required === YES) {
+      form.setFieldsValue({ included_in_create_emp_form: YES });
+    }
+    if (changedValues.included_in_create_emp_form === NO) {
+      form.setFieldsValue({ required: NO });
+    }
+  };
+
   const handleSave = async (key: React.Key) => {
     const row = (await form.validateFields()) as IEmployeeFormFieldAttributes;
+
+    if (row.required === YES) {
+      row.included_in_create_emp_form = YES;
+    }
+    if (row.included_in_create_emp_form === NO) {
+      row.required = NO;
+    }
 
     const newData = [...data];
     const index = newData.findIndex((item) => key === item.key);
@@ -98,26 +130,28 @@ const FormFields: React.FC = () => {
         ...row,
       });
 
-      if (row.required === YES) {
-        row.included_in_create_emp_form = YES;
-      }
-
       setData(newData);
+      setFilteredDataSource(newData);
+      setSearchText("");
       setEditingKey("");
 
       await updateFormField({
         uid: item.uid,
         data: {
           label: row.label,
-          is_filterable: row.filterable == YES ? true : false,
-          is_sortable: row.sortable == YES ? true : false,
-          is_required: row.required == YES ? true : false,
-          included_in_create_emp_form: row.included_in_create_emp_form == YES ? true : false,
+          is_filterable: row.filterable === YES,
+          is_sortable: row.sortable === YES,
+          is_required: row.required === YES,
+          included_in_create_emp_form: row.included_in_create_emp_form === YES,
         },
       });
+
+      dispatch(employeeApi.util.invalidateTags(["employeeList"]));
     } else {
       newData.push(row);
       setData(newData);
+      setFilteredDataSource(newData);
+      setSearchText("");
       setEditingKey("");
     }
   };
@@ -151,7 +185,7 @@ const FormFields: React.FC = () => {
         const editableKey = `can_edit_${col.dataIndex}`;
 
         if (isEditableKey(editableKey) && !record[editableKey]) {
-          return <CustomAsteriskMark value={text} />;
+          return <TextWithAsteriskMark value={text} />;
         }
 
         return text;
@@ -159,15 +193,51 @@ const FormFields: React.FC = () => {
     };
   });
 
+  // Effect to update the filtered data source when search text or data changes
+  useEffect(() => {
+    setFilteredDataSource(searchText ? filteredData : data);
+  }, [searchText, filteredData, data]);
+
+  // Handler to update the filtered data source based on table pagination and column filters
+  const handleTableChange = (
+    _pagination: TablePaginationConfig | undefined, // Pagination configuration
+    filters: Record<string, FilterValue | null>, // Column filters applied to the table
+  ) => {
+    let currentData = searchText ? filteredData : data; // Determine the current data source based on search text
+
+    // Check if filters exist and are not empty
+    if (filters && Object.keys(filters).length > 0) {
+      // Iterate over each filter key
+      (Object.keys(filters) as (keyof IEmployeeFormFieldAttributes)[]).forEach((key) => {
+        if (filters[key] !== null) {
+          // Filter the current data based on the filter values for each key
+          currentData = currentData.filter((item) => filters[key]?.includes(item[key] as string | number));
+        }
+      });
+    }
+
+    setFilteredDataSource(currentData); // Update the filtered data source with the filtered results
+  };
+
+  const currentPageData = searchText ? filteredData : data;
+  const start = (currentPage - 1) * pageSize;
+  const end = currentPage * pageSize;
+  const paginatedData = currentPageData.slice(start, end);
+
   return (
     <FormFieldComponent
-      dataSource={data}
       columns={mergedColumns}
       form={form}
       cancel={handleCancel}
       count={apiData?.form_field}
-      filteredData={filteredData}
       onSearch={handleSearchChange}
+      onValuesChange={handleValuesChange}
+      pageSize={pageSize}
+      setPageSize={setPageSize}
+      setCurrentPage={setCurrentPage}
+      paginatedData={paginatedData}
+      filteredDataSource={filteredDataSource}
+      handleTableChange={handleTableChange}
       searchText={searchText}
     />
   );

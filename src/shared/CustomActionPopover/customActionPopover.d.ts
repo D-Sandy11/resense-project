@@ -25,8 +25,9 @@ export interface ICustomActionPopoverComponent {
   toggleModal: () => void;
   selectedAction: string | undefined;
   setSelectedAction: (action: string) => void;
-  width: number;
+  width?: number;
   isPrimaryButtonDisabled: boolean;
   children: React.ReactNode;
   className?: string;
+  handleOnModalCancelClick?: () => void;
 }

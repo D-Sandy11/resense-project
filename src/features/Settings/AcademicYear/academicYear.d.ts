@@ -36,13 +36,13 @@ export interface IAcademicProps {
   isModalVisible: boolean;
   isEditModalVisible: boolean;
   addFormik: FormikProps<FormValues>;
-  editFormik: FormikProps<FormValues>;
   dropDown: Array<{ value: string; label: string }>;
   year: Array<{ value: string; label: string }>;
   academicYearList: IAcademicYear[];
   onAcademicYearChange: (value: string) => void;
   autoFilledValuesData: IAcademicYearFormValues;
   selectedAcademicYearFromList: string;
+  autoFetchDates: IautoFetchDates[] | undefined;
 }
 
 // TypeScript Interface
@@ -69,6 +69,13 @@ export interface IAcademicYearAddFormProps {
   dropDown: Array<{ value: string; label: string }>;
   onAcademicYearChange: (value: string) => void;
   autoFilledValuesData?: IAcademicYearFormValues;
+  autoFetchDates: IautoFetchDates[] | undefined;
+}
+
+interface IautoFetchDates {
+  edu_level: string;
+  start_date: string;
+  end_date: string;
 }
 
 // Update the interface for the props expected by AddAcademicYearEditModel
@@ -166,6 +173,21 @@ interface IUpdateAcademicYearRequest {
   payload: IEditAcademicYearPayload;
 }
 
+interface IOption {
+  value: string;
+  label: string;
+}
+
+export interface ISubFacultyListResponse {
+  success: boolean;
+  data: { edu_levels: IOption[] };
+  message: string;
+}
+
+export interface ISubFacultyListRequest {
+  value: string[];
+}
+
 // Interface for each auto-fetch date entry
 interface IAutoFetchDate {
   edu_level: string;
@@ -211,12 +233,7 @@ export interface IAutoFetchDate {
 
 export interface IAcademicYearFormValues {
   academicYear?: string;
-  diplomaStartDate?: string;
-  diplomaEndDate?: string;
-  ugStartDate?: string;
-  ugEndDate?: string;
-  pgStartDate?: string;
-  pgEndDate?: string;
+  [key: string]: string | undefined;
 }
 
 export interface IActionPopoverContainer {
@@ -234,4 +251,11 @@ interface IItem {
 export interface IEditAcademicYear {
   startDate: string;
   endDate: string;
+}
+
+export interface IAcademicYearSection {
+  level: string;
+  values: IAddAcademicYearProps;
+  errors: FormikErrors<IAddAcademicYearProps>;
+  setFieldValue: (field: string, value: string | string[] | number | undefined) => void;
 }

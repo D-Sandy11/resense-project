@@ -6,7 +6,8 @@ import { skipToken } from "@reduxjs/toolkit/query";
 import DesignationModalBody from "@/features/Employees/EmployeesSettings/Masters/Designation/components/DesignationModalBody";
 
 import CustomActionPopoverComponent from "@/shared/CustomActionPopover";
-import CustomConfirmDeleteModal from "@/shared/CustomConfirmDeleteModal";
+import ConfirmDeleteModal from "@/features/Employees/EmployeesSettings/Masters/ConfirmDeleteModal";
+
 import {
   useDeleteDesignationMutation,
   useShowDesignationQuery,
@@ -19,14 +20,18 @@ import {
   programActionList,
 } from "@/features/Employees/EmployeesSettings/Masters/Designation/utils";
 
-import { DELETE, EDIT } from "@/features/Employees/EmployeesSettings/constants";
+import { DELETE, DESIGNATION_TYPE, EDIT } from "@/features/Employees/EmployeesSettings/constants";
 import {
   IActionPopoverContainerDesignationProps,
   IDesignation,
   IDesignationType,
 } from "@/features/Employees/EmployeesSettings/Masters/employee_masters";
+import { useAppDispatch } from "@/redux/reduxHooks";
+import employeeApi from "@/features/Employees/EmployeesRecords/api";
 
 const ActionPopoverContainer: React.FC<IActionPopoverContainerDesignationProps> = ({ item }) => {
+  const dispatch = useAppDispatch();
+
   const [isOpen, setIsOpen] = useState(false);
   const togglePopoverOpen = () => setIsOpen(!isOpen);
 
@@ -67,6 +72,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainerDesignationProps> 
     if (data?.success) {
       toggleModal();
       formik.resetForm();
+      dispatch(employeeApi.util.invalidateTags(["employeeDropdownList"]));
     }
   };
 
@@ -76,6 +82,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainerDesignationProps> 
 
     if (data?.success) {
       toggleModal();
+      dispatch(employeeApi.util.invalidateTags(["employeeDropdownList"]));
     }
   };
 
@@ -102,7 +109,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainerDesignationProps> 
   return (
     <CustomActionPopoverComponent
       formik={formik}
-      actionListArray={programActionList()}
+      actionListArray={programActionList(item.attributes.is_editable, item.attributes.is_deletable)}
       isOpen={isOpen}
       selectedAction={selectedAction}
       togglePopoverOpen={togglePopoverOpen}
@@ -114,7 +121,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainerDesignationProps> 
       className="rs-org-modal rs-org-modal-md"
     >
       {isDeleteAction ? (
-        <CustomConfirmDeleteModal value={formik.values.designation} />
+        <ConfirmDeleteModal value={formik.values.designation} type={DESIGNATION_TYPE} />
       ) : (
         <DesignationModalBody formik={formik} />
       )}

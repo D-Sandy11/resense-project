@@ -3,8 +3,12 @@ import { useFormik } from "formik";
 
 import EducationalUnitModalBody from "@/features/Settings/EducationalUnit/components/EducationalUnitModalBody";
 
+import { useAppDispatch } from "@/redux/reduxHooks";
 import CustomActionPopoverComponent from "@/shared/CustomActionPopover";
 import CustomConfirmDeleteModal from "@/shared/CustomConfirmDeleteModal";
+import bankAccountApi from "@/features/Settings/BankAccounts/api";
+import employeeApi from "@/features/Employees/EmployeesRecords/api";
+import departmentsApi from "@/features/Settings/Departments/api";
 import {
   useDeleteEducationalUnitMutation,
   useUpdateEducationalUnitMutation,
@@ -21,6 +25,8 @@ import {
 import { DELETE, EDIT } from "@/features/Settings/constants";
 
 const EducationalUnitActionPopOverContainer: React.FC<IEducationalUnitActionPopOverContainer> = ({ item }) => {
+  const dispatch = useAppDispatch();
+
   // Create new educational unit popover state and toggle function
   const [isOpen, setIsOpen] = useState(false);
   const togglePopoverOpen = () => setIsOpen(!isOpen);
@@ -57,6 +63,9 @@ const EducationalUnitActionPopOverContainer: React.FC<IEducationalUnitActionPopO
     if (data?.success) {
       toggleModal();
       formik.resetForm();
+      dispatch(bankAccountApi.util.invalidateTags(["educationalList"]));
+      dispatch(employeeApi.util.invalidateTags(["employeeDropdownList"]));
+      dispatch(departmentsApi.util.invalidateTags(["deparmentDropdownList"]));
     }
   };
 
@@ -67,6 +76,9 @@ const EducationalUnitActionPopOverContainer: React.FC<IEducationalUnitActionPopO
 
     if (data?.success) {
       toggleModal();
+      dispatch(bankAccountApi.util.invalidateTags(["educationalList"]));
+      dispatch(employeeApi.util.invalidateTags(["employeeDropdownList"]));
+      dispatch(departmentsApi.util.invalidateTags(["deparmentDropdownList"]));
     }
   };
 

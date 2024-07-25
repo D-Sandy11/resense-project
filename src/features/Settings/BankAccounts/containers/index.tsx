@@ -1,7 +1,9 @@
 import { useFormik } from "formik";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { skipToken } from "@reduxjs/toolkit/query";
 import { RadioChangeEvent } from "antd";
+import { useAppSelector } from "@/redux/reduxHooks";
+import { RootState } from "@/redux/store";
 
 import BankAccountsComponent from "@/features/Settings/BankAccounts/components/index";
 
@@ -18,20 +20,34 @@ import { MANUAL, SELECT } from "@/features/Settings/constants";
 import { initialValues, validationSchema } from "@/features/Settings/BankAccounts/utils";
 
 const BankAccounts: React.FC = () => {
+  const {
+    data: { attributes },
+  } = useAppSelector((state: RootState) => state.login);
+
+  const {
+    data: {
+      attributes: { org_uid },
+    },
+  } = useAppSelector((state: RootState) => state.login);
+
   const [isModalOpen, setIsModalOpen] = useState(false);
   const toggleAddAccount = () => setIsModalOpen(!isModalOpen);
 
   const [bankNameInput, setBankNameInput] = useState(MANUAL);
+
   const handleRadioChange = (e: RadioChangeEvent) => {
     setBankNameInput(e.target.value);
-    formik.resetForm();
   };
 
   const [addBankAccount] = useAddBankAccountMutation();
 
-  const { data: bankAccountDataList } = useFetchBankAccountDetailsQuery();
+  const { data: bankAccountDataList, refetch: refetchData } = useFetchBankAccountDetailsQuery();
   const { data: selectListData } = useSelectListQuery(isModalOpen && bankNameInput == SELECT ? {} : skipToken);
   const { data: educationalUnitData } = useSelectEducationaUnitListQuery(isModalOpen ? {} : skipToken);
+
+  useEffect(() => {
+    refetchData();
+  }, [org_uid]);
 
   const handleOnCancel = () => {
     toggleAddAccount();
@@ -50,8 +66,7 @@ const BankAccounts: React.FC = () => {
       branch: values.branch,
       ifsc: values.ifsc,
       account_number: values.account_number,
-      // TODO to add educational unit field later
-      // edu_unit_uid: values.edu_unit_uid,
+      edu_unit_uid: values.edu_unit_uid,
     });
 
     if (data?.success) {
@@ -76,8 +91,7 @@ const BankAccounts: React.FC = () => {
       educationListOptions={educationalUnitData?.data?.educational_unit_list || []}
       bankNameInput={bankNameInput}
       handleRadioChange={handleRadioChange}
-      // TODO
-      // selectEducationalUnit={bankAccountDataList?.data?.attributes?.edu_unit_name}
+      selectEducationalUnit={attributes.organisation_type}
     />
   );
 };

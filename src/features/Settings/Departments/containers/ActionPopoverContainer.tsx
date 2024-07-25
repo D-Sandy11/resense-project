@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { useFormik } from "formik";
 
+import { useAppDispatch, useAppSelector } from "@/redux/reduxHooks";
+import { RootState } from "@/redux/store";
 import { skipToken } from "@reduxjs/toolkit/query";
 
 import DepartmentModalBody from "@/features/Settings/Departments/components/DepartmentModalBody";
@@ -12,6 +14,7 @@ import {
   useFetchEduLevelFacultyCommYearQuery,
   useUpdateDepartmentMutation,
 } from "@/features/Settings/Departments/api";
+import employeeApi from "@/features/Employees/EmployeesRecords/api";
 
 import { CLOSE_PROGRAM, CLOSED_DEPARMENTS, DELETE, EDIT } from "@/features/Settings/constants";
 import {
@@ -19,6 +22,7 @@ import {
   handleActionList,
   mapEduLevels,
   mapFaculty,
+  orgType,
 } from "@/features/Settings/Departments/utils";
 
 import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
@@ -35,6 +39,11 @@ interface IActionPopoverContainer {
 }
 
 const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => {
+  const dispatch = useAppDispatch();
+  const {
+    data: { attributes },
+  } = useAppSelector((state: RootState) => state.login);
+
   // Maintaining list of actions to show in popover
   const [actionList, setActionList] = useState<IAction[]>([]);
 
@@ -48,6 +57,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
   const [educationalUnitData, setEducationalUnitData] = useState<Array<{ value: string; label: string }>>([]);
   const [facultyData, setFacultyData] = useState<Array<{ value: string; label: string }>>([]);
   const [subFacultyData, setSubFacultyData] = useState<Array<{ value: string; label: string }>>([]);
+  const [selectedClubbedVal, setSelectedClubbedVal] = useState("");
 
   // Update admin mutation
   const [updateDepartmentMutation] = useUpdateDepartmentMutation();
@@ -63,7 +73,11 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
   const toggleModal = () => setIsModalOpen(!isModalOpen);
 
   //Query to fetch selected admin data
-  const { data: departmentData } = useFetchDepartmentDetailsQuery(
+  const {
+    data: departmentData,
+    isSuccess: isDepartDataSucess,
+    refetch,
+  } = useFetchDepartmentDetailsQuery(
     isModalOpen
       ? {
           uid: item.attributes.uid,
@@ -85,6 +99,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
         item.attributes.has_program,
         item?.attributes?.type,
         item?.attributes?.status,
+        item?.attributes?.is_seeded,
       );
     }
   }, [isOpen]);
@@ -94,13 +109,21 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
     if (isDropdownDataSucess) {
       seteduLevelData(mapEduLevels(dropdownData));
       setFacultyData(mapFaculty(dropdownData));
-
-      setEducationalUnitData(dropdownData?.data?.educational_unit_list);
+      // setEducationalUnitData(dropdownData?.data?.educational_unit_list);
+      setEducationalUnitData(dropdownData?.data?.educational_unit_list ?? []);
     }
-  }, [dropdownData]);
+    if (isDepartDataSucess) {
+      // This is to load subfaculty data
+      handleFacultyChange(departmentData?.data?.attributes?.faculty_of_study_uid);
+      handleEduLevelChange(departmentData?.data?.attributes?.edu_levels[0]);
+    }
+  }, [dropdownData, departmentData]);
 
   // OJ change of
   const handleEduLevelChange = (selectedEduLevelValue: string) => {
+    const validValues = ["b_ug", "c_pg", "d_phd"];
+    validValues?.includes(selectedEduLevelValue) ? setSelectedClubbedVal("UG/PG/PHD") : setSelectedClubbedVal("");
+
     const selectedLevel = dropdownData?.data?.edu_level?.find(
       (level: IEduLevel) => level.value === selectedEduLevelValue,
     );
@@ -122,7 +145,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
     const payload = {
       department: {
         name: values.name,
-        code: values.code,
+        code: values.deptCodePreFix + values.code,
         edu_unit_uid: values.eduUnit,
         faculty_of_study_uid: values.faculty_of_study,
         subfaculty_of_study: values.subfaculty_of_study,
@@ -137,8 +160,12 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
 
     const { data } = response;
 
-    data?.success && toggleModal();
-    data?.success && formik.resetForm();
+    if (data?.success) {
+      toggleModal();
+      formik.resetForm();
+      dispatch(employeeApi.util.invalidateTags(["employeeDropdownList"]));
+    }
+    refetch();
   };
 
   const handleOnDelete = async () => {
@@ -182,20 +209,36 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
   const editModalInitialValues = {
     eduUnit: departmentData?.data?.attributes?.edu_unit_uid,
     name: departmentData?.data?.attributes?.name,
-    code: departmentData?.data?.attributes?.code,
+    code:
+      attributes.organisation_type == orgType.UNIVERSITY
+        ? departmentData?.data?.attributes?.code.substring(2, 4)
+        : departmentData?.data?.attributes?.code.substring(0, 2),
     edu_levels: departmentData?.data?.attributes?.edu_levels,
     faculty_of_study: departmentData?.data?.attributes?.faculty_of_study_uid,
     subfaculty_of_study: departmentData?.data?.attributes?.subfaculty_of_study,
     commencement_year: departmentData?.data?.attributes?.commencement_year,
     closureYear: "2012-13",
+    deptCodePreFix:
+      attributes.organisation_type == orgType.UNIVERSITY ? departmentData?.data?.attributes?.code.substring(0, 2) : "",
   };
 
   const formik = useFormik({
     enableReinitialize: true,
     initialValues: editModalInitialValues,
-    validationSchema: editValidationSchema(selectedAction, item?.attributes?.type),
+    validationSchema: editValidationSchema(
+      selectedAction,
+      item?.attributes?.type,
+      departmentData?.data?.attributes?.is_seeded,
+      attributes.organisation_type,
+    ),
     onSubmit: (values) => handleOnSubmit(values),
   });
+
+  // This is for changing preFix and  Clearing it.I
+  const onEduUnitChanged = (option: React.ReactNode) => {
+    const deptCodePreFix = option?.toString().substring(0, 2) || "";
+    formik.setFieldValue("deptCodePreFix", deptCodePreFix);
+  };
 
   return (
     <CustomActionPopoverComponent
@@ -223,6 +266,9 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
         subFacultyData={subFacultyData}
         handleFacultyChange={handleFacultyChange}
         handleEduLevelChange={handleEduLevelChange}
+        organisationType={attributes.organisation_type}
+        onEduUnitChanged={onEduUnitChanged}
+        selectedClubbedVal={selectedClubbedVal}
       />
     </CustomActionPopoverComponent>
   );

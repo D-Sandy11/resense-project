@@ -21,6 +21,8 @@ export interface IDetails {
   subFacultyOfStudy: string[];
   commencementYear: string;
   eduUnit: string;
+  selectedClubbedVal?: string;
+  deptCodePreFix?: string;
 }
 
 export interface IEditDetails {
@@ -33,6 +35,7 @@ export interface IEditDetails {
   commencement_year?: string;
   closure_year?: string | null;
   eduUnit?: string;
+  deptCodePreFix?: string;
 }
 
 export interface ICreateAcademicModal {
@@ -50,6 +53,9 @@ export interface ICreateAcademicModal {
   handleFacultyChange: (faculty: string) => void;
   handleEduLevelChange: (eduLevel: string) => void;
   activeView: string;
+  organisationType: string;
+  onEduUnitChanged: (option: React.ReactNode) => void;
+  selectedClubbedVal: string;
 }
 
 export interface IEditAcademicModal {
@@ -67,6 +73,9 @@ export interface IEditAcademicModal {
   handleFacultyChange: (faculty: string) => void;
   handleEduLevelChange: (eduLevel: string) => void;
   selectedAction: string;
+  organisationType: string;
+  onEduUnitChanged: (option: React.ReactNode) => void;
+  selectedClubbedVal: string;
 }
 
 export type IUpdateAdminRequest =
@@ -131,6 +140,7 @@ interface IDepartmentAttributes {
   has_program: boolean;
   eduUnit?: string;
   closureYear?: string;
+  deptCodePreFix?: string;
 }
 
 interface IEditDepartmentAttributes {
@@ -162,7 +172,7 @@ interface IEditDepartmentAttributes {
 
 export interface IDepartment {
   id?: string;
-  type?: string; // Assuming "department" is always the type for this structure
+  type?: string;
   attributes: IDepartmentAttributes;
 }
 
@@ -216,6 +226,9 @@ export interface IDepartmentComponent {
   handleEduLevelChange: (eduLevel: string) => void;
   activeView: string;
   setActiveView: (activeView: string) => void;
+  organisationType: string;
+  onEduUnitChanged: (option: React.ReactNode) => void;
+  selectedClubbedVal: string;
 }
 
 interface IRequestDepartment {
@@ -340,6 +353,7 @@ export interface ICreateDepartmentValues {
   subFacultyOfStudy?: string[];
   commencementYear?: string;
   eduUnit?: string;
+  deptCodePreFix: string;
 }
 
 export interface IDepartmentBodyProps {
@@ -354,6 +368,9 @@ export interface IDepartmentBodyProps {
   handleFacultyChange: (faculty: string) => void;
   handleEduLevelChange: (eduLevel: string) => void;
   educationalUnitData: IOption[];
+  organisationType: string;
+  onEduUnitChanged: (option: React.ReactNode) => void;
+  selectedClubbedVal: string;
 }
 
 interface ICreateDepartmentResponce {

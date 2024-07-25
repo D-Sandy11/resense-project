@@ -3,9 +3,9 @@ import { createApi } from "@reduxjs/toolkit/query/react";
 import axiosBaseQuery from "@/axiosconfig/baseQuery";
 
 import { GET, POST, DELETE } from "@/utils/constants/apiConstants";
-import { DOCUMENTS_API_ENDPOINTS } from "@/utils/constants/urlConstant";
+import { DOCUMENTS_API_ENDPOINT } from "@/utils/constants/urlConstant";
+import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
 import {
-  IDeleteDocumentsRequest,
   IDeleteDocumentsResponse,
   IListDocumentsRequest,
   IListDocumentsResponse,
@@ -13,41 +13,46 @@ import {
   IUploadDocumentResponse,
 } from "./DigitalOceanDocs";
 
-const { UPLOAD_DOCUMENTS, LIST_DOCUMENTS, DELETE_DOCUEMT } = DOCUMENTS_API_ENDPOINTS;
+const { DOCUMENTS_LIST } = API_TAG_TYPES;
 
 const documentsApi = createApi({
   reducerPath: "documentsApi",
   baseQuery: axiosBaseQuery(),
+  tagTypes: [DOCUMENTS_LIST],
   endpoints: (builder) => ({
     listDocuments: builder.query<IListDocumentsResponse, IListDocumentsRequest>({
       query: (data) => ({
-        url: `${LIST_DOCUMENTS}/${data}`,
+        url: DOCUMENTS_API_ENDPOINT,
         method: GET,
-        showSuccesNotification: true,
-        showFailureNotification: true,
+        data,
       }),
+      providesTags: [DOCUMENTS_LIST],
     }),
-    uploadDocument: builder.mutation<IUploadDocumentResponse, IUploadDocumentRequest[]>({
+    uploadDocument: builder.mutation<IUploadDocumentResponse, IUploadDocumentRequest>({
       query: (data) => ({
-        url: UPLOAD_DOCUMENTS,
+        url: DOCUMENTS_API_ENDPOINT,
         method: POST,
         data,
-        showSuccesNotification: true,
-        showFailureNotification: true,
+        // showSuccesNotification: true,
       }),
+      invalidatesTags: [DOCUMENTS_LIST],
     }),
-    deleteDocuments: builder.mutation<IDeleteDocumentsResponse, IDeleteDocumentsRequest>({
-      query: (data) => ({
-        url: `${DELETE_DOCUEMT}/${data.uid}`,
+    deleteDocuments: builder.mutation<IDeleteDocumentsResponse, string>({
+      query: (uid) => ({
+        url: `${DOCUMENTS_API_ENDPOINT}/${uid}`,
         method: DELETE,
-        data,
         showSuccesNotification: true,
-        showFailureNotification: true,
       }),
+      invalidatesTags: [DOCUMENTS_LIST],
     }),
   }),
 });
 
-export const { useListDocumentsQuery, useUploadDocumentMutation, useDeleteDocumentsMutation } = documentsApi;
+export const {
+  useListDocumentsQuery,
+  useLazyListDocumentsQuery,
+  useUploadDocumentMutation,
+  useDeleteDocumentsMutation,
+} = documentsApi;
 
 export default documentsApi;

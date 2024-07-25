@@ -88,45 +88,42 @@ export const programActionList = () => [
   },
 ];
 
-// TODO
-// export const columns = () => {
-export const commonColumns = () => [
-  {
-    title: translator("settings.bankaccounts.bankName"),
-    dataIndex: ["attributes", "name"],
-    key: "name",
-  },
-  {
-    title: translator("settings.bankaccounts.branch"),
-    dataIndex: ["attributes", "branch"],
-    key: "branch",
-  },
-  {
-    title: translator("settings.bankaccounts.ifsc"),
-    dataIndex: ["attributes", "ifsc"],
-    key: "ifsc",
-  },
-  {
-    title: translator("settings.bankaccounts.accountNumber"),
-    dataIndex: ["attributes", "account_number"],
-    key: "account_number",
-  },
-  {
-    title: translator("settings.bankaccounts.action"),
-    key: "action",
-    render: (item: IBankAccountList) => <ActionPopOverContainer item={item} />,
-  },
-];
+export const columns = (showEduUnitName: boolean) => {
+  const commonColumns = [
+    {
+      title: translator("settings.bankaccounts.bankName"),
+      dataIndex: ["attributes", "name"],
+      key: "name",
+    },
+    {
+      title: translator("settings.bankaccounts.branch"),
+      dataIndex: ["attributes", "branch"],
+      key: "branch",
+    },
+    {
+      title: translator("settings.bankaccounts.ifsc"),
+      dataIndex: ["attributes", "ifsc"],
+      key: "ifsc",
+    },
+    {
+      title: translator("settings.bankaccounts.accountNumber"),
+      dataIndex: ["attributes", "account_number"],
+      key: "account_number",
+    },
+    {
+      title: translator("settings.bankaccounts.action"),
+      key: "action",
+      render: (item: IBankAccountList) => <ActionPopOverContainer item={item} />,
+    },
+  ];
 
-//  TODO - this condition should be assigned based on org_type.
+  if (showEduUnitName) {
+    commonColumns.unshift({
+      title: translator("settings.bankaccounts.educationalUnit"),
+      dataIndex: ["attributes", "edu_unit_name"],
+      key: "edu_unit_name",
+    });
+  }
 
-// if (showEduUnitName) {
-//   commonColumns.unshift({
-//     title: "Educational Unit",
-//     dataIndex: ["attributes", "edu_unit_name"],
-//     key: "edu_unit_name",
-//   });
-// }
-
-// return commonColumns;
-// };
+  return commonColumns;
+};

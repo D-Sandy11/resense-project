@@ -1,0 +1,61 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+
+import employeeApi from "@/features/Employees/EmployeesRecords/api";
+import formFieldsApi from "@/features/Employees/EmployeesSettings/FormFields/api";
+import appointmentApi from "@/features/Employees/EmployeesSettings/Masters/AppointmentTypes/api";
+import designationApi from "@/features/Employees/EmployeesSettings/Masters/Designation/api";
+import genderApi from "@/features/Employees/EmployeesSettings/Masters/Genders/api";
+import facultyOfStudyApi from "@/features/Settings/AcademicMasters/FacultyOfStudy/api";
+import programAdditionalRequirementApi from "@/features/Settings/AcademicMasters/ProgramAdditionalRequirement/api";
+import programStructureApi from "@/features/Settings/AcademicMasters/ProgramStructures/api";
+import academicYearApi from "@/features/Settings/AcademicYear/api";
+import adminApi from "@/features/Settings/Admins/api";
+import bankAccountApi from "@/features/Settings/BankAccounts/api";
+import departmentsApi from "@/features/Settings/Departments/api";
+import educationalUnitApi from "@/features/Settings/EducationalUnit/api";
+import universitesInstituteApi from "@/features/Settings/UniversityOrInstitute/api";
+import visionMissionDepartmentApi from "@/features/VisionAndMission/DepartmentLevel/api";
+import visionMissionuniversityApi from "@/features/VisionAndMission/UniversityInstituteLevel/api";
+import documentsApi from "@/shared/DigitalOceanDocsUtils/api";
+
+// TODO: just mismatching single type, if anyone can fix this just do it or we'll fix this after UAT deployment
+
+// import { Middleware, Dispatch, MiddlewareAPI, Action } from "@reduxjs/toolkit";
+// import { RootState } from "./store";
+
+// const invalidateCacheMiddleware: Middleware<{}, RootState> =
+//   (storeAPI: MiddlewareAPI<Dispatch<Action<string>>, RootState>) =>
+//   (next: Dispatch<Action<string>>) =>
+//   (action: Action<string>) => {
+
+// Middleware to watch for changes and invalidate cache
+const invalidateCacheMiddleware = (storeAPI: any) => (next: any) => (action: any) => {
+  const result = next(action);
+
+  if (action.type === "login/setClientToken") {
+    storeAPI.dispatch(documentsApi.util.invalidateTags(["DocumentsList"]));
+    storeAPI.dispatch(educationalUnitApi.util.invalidateTags(["educationalUnitList"]));
+    storeAPI.dispatch(facultyOfStudyApi.util.invalidateTags(["facultyOfStudyList"]));
+    storeAPI.dispatch(programAdditionalRequirementApi.util.invalidateTags(["ProgramAdditionalRequirementList"]));
+    storeAPI.dispatch(employeeApi.util.invalidateTags(["employeeList"]));
+    storeAPI.dispatch(employeeApi.util.invalidateTags(["employeeDropdownList"]));
+    storeAPI.dispatch(bankAccountApi.util.invalidateTags(["bank_accounts"]));
+    storeAPI.dispatch(bankAccountApi.util.invalidateTags(["educationalList"]));
+    storeAPI.dispatch(appointmentApi.util.invalidateTags(["appointment"]));
+    storeAPI.dispatch(designationApi.util.invalidateTags(["designation"]));
+    storeAPI.dispatch(genderApi.util.invalidateTags(["gender"]));
+    storeAPI.dispatch(formFieldsApi.util.invalidateTags(["form_fields"]));
+    storeAPI.dispatch(programStructureApi.util.invalidateTags(["programStructureList"]));
+    storeAPI.dispatch(academicYearApi.util.invalidateTags(["academicList"]));
+    storeAPI.dispatch(adminApi.util.invalidateTags(["adminList"]));
+    storeAPI.dispatch(departmentsApi.util.invalidateTags(["departmentList"]));
+    storeAPI.dispatch(universitesInstituteApi.util.invalidateTags(["organisationList"]));
+    storeAPI.dispatch(visionMissionDepartmentApi.util.invalidateTags(["department"]));
+    storeAPI.dispatch(visionMissionuniversityApi.util.invalidateTags(["university"]));
+    storeAPI.dispatch(departmentsApi.util.invalidateTags(["deparmentDropdownList"]));
+  }
+
+  return result;
+};
+
+export default invalidateCacheMiddleware;

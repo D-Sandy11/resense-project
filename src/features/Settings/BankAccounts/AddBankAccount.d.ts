@@ -18,6 +18,7 @@ export interface IAddBankAccount {
   ifsc?: string | undefined;
   account_number?: string | undefined;
   edu_unit_uid?: string | undefined;
+  edu_unit_name?: string;
 }
 export interface IUpdateBankAccount {
   id?: string;
@@ -52,6 +53,7 @@ export interface IBankAccountComponent {
   educationListOptions: ISelctListProps[];
   bankNameInput?: string;
   handleRadioChange?: (e: RadioChangeEvent) => void;
+  selectEducationalUnit?: string;
 }
 
 export interface IBankAccountList {

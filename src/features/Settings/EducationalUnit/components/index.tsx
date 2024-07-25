@@ -37,7 +37,6 @@ const EducationalUnitComponent: React.FC<IEducationalUnitComponent> = ({
         <AntdFlex className="flex-1 ovf-y">
           <AntdFlex className="flex-column p-rel flex-1 ovf-y">
             <CustomTable
-              className="table-bordered"
               isLoading={isLoading}
               isPagination={false}
               dataSource={educationalUnitList}

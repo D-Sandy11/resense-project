@@ -40,6 +40,7 @@ const axiosBaseQuery =
       const result: AxiosResponse = await axiosInstance(requestConfig);
 
       const responseData = result?.data;
+
       //Show success message via notification component
       showSuccesNotification && store.dispatch(setNotification({ type: SUCCESS, message: responseData?.message }));
 
@@ -55,7 +56,7 @@ const axiosBaseQuery =
       return {
         error: {
           status: error.response?.status,
-          data: error?.response?.data?.errors[0]?.detail,
+          data: error?.response?.data?.errors,
         },
       };
     }

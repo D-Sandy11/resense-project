@@ -47,7 +47,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, activ
 
   //Query to fetch selected admin data
   const { data: adminData, refetch } = useFetchAdminQuery(
-    selectedAction
+    selectedAction !== CANCEL_INVITATION
       ? {
           uid: item.uid,
         }
@@ -100,7 +100,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, activ
   }, [isOpen]);
 
   useEffect(() => {
-    if (selectedAction !== null) {
+    if (selectedAction !== CANCEL_INVITATION) {
       refetch();
     }
   }, [selectedAction]);

@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useFormik } from "formik";
+import { useAppSelector } from "@/redux/reduxHooks";
+import { RootState } from "@/redux/store";
 
 import DesignationComponent from "@/features/Employees/EmployeesSettings/Masters/Designation/components/index";
 
@@ -8,6 +10,8 @@ import {
   useListDesignationQuery,
   useUpdateDesignationOrderMutation,
 } from "@/features/Employees/EmployeesSettings/Masters/Designation/api";
+import employeeApi from "@/features/Employees/EmployeesRecords/api";
+import { useAppDispatch } from "@/redux/reduxHooks";
 
 import {
   designationInitialValues,
@@ -21,6 +25,13 @@ import {
 } from "@/features/Employees/EmployeesSettings/Masters/employee_masters";
 
 const DesignationContainer: React.FC = () => {
+  const dispatch = useAppDispatch();
+  const {
+    data: {
+      attributes: { org_uid },
+    },
+  } = useAppSelector((state: RootState) => state.login);
+
   const [isModalOpen, setIsModalOpen] = useState(false);
   const toggleModalOpen = () => setIsModalOpen(!isModalOpen);
 
@@ -33,7 +44,11 @@ const DesignationContainer: React.FC = () => {
 
   const [reload, setReload] = useState(false);
 
-  const { data: fetchDesignation, isLoading } = useListDesignationQuery();
+  const { data: fetchDesignation, isLoading, refetch: refetchData } = useListDesignationQuery();
+
+  useEffect(() => {
+    refetchData();
+  }, [org_uid]);
 
   const handleOnSubmit = async (values: IDesignationType) => {
     const response = await addDesignationMutation({
@@ -47,6 +62,7 @@ const DesignationContainer: React.FC = () => {
     if (data?.success) {
       toggleModalOpen();
       formik.resetForm();
+      dispatch(employeeApi.util.invalidateTags(["employeeDropdownList"]));
     }
   };
 

@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useFormik } from "formik";
 import { skipToken } from "@reduxjs/toolkit/query";
-
-import { useAppSelector } from "@/redux/reduxHooks";
+import { useAppDispatch, useAppSelector } from "@/redux/reduxHooks";
 import { RootState } from "@/redux/store";
 
 import BluNodeDetailsComponent from "@/features/Settings/UniversityOrInstitute/BluNodeDetails/components/BluNodeDetailsComponent";
@@ -12,32 +11,40 @@ import {
   useUpdataEduLevelsMutation,
   useUpdataOrganisationMutation,
 } from "@/features/Settings/UniversityOrInstitute/api";
+import departmentsApi from "@/features/Settings/Departments/api";
 
 import {
   activeFromValidationSchemas,
   bluNodeDetailsModifier,
+  getMatchingObjects,
+  getMatchingObjectsEduLevel,
   startingYearValidationSchemas,
 } from "@/features/Settings/UniversityOrInstitute/utils";
 
 import {
   IBluNodeDetailContainerProps,
+  IEduLevelItem,
   IModifiedEduLevel,
   IOption,
   IUpdateUniInstResponse,
   IValuesStartingYear,
 } from "@/features/Settings/UniversityOrInstitute/universityOrInstitute";
 
+type TItemType = IEduLevelItem | IValuesStartingYear;
+
 const BluNodeDetailContainer: React.FC<IBluNodeDetailContainerProps> = ({ organisationDetails }) => {
   const {
     data: { attributes },
   } = useAppSelector((state: RootState) => state.login);
 
+  const dispatch = useAppDispatch();
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [modalIdentifier, setModalIdentifier] = useState("");
   const [academicYearsData, setAcademicYearsData] = useState<IOption[] | null>(null);
   const [modifiedSubFacultyList, setModifiedSubFacultyList] = useState<string[]>([]);
   const [modifiedAffiliationTypeList, setModifiedAffiliationTypeList] = useState<string[]>([]);
-  const [modifiedEduLevel, setModifiedEduLevel] = useState<IModifiedEduLevel[]>([]); // Updated type
+  const [modifiedEduLevel, setModifiedEduLevel] = useState<IModifiedEduLevel[]>([]);
+  const [selectedItem, setSelectedItem] = useState<null | IEduLevelItem | IValuesStartingYear>(null);
 
   const [updataeOrganistaion] = useUpdataOrganisationMutation();
   const [updateEduLevel] = useUpdataEduLevelsMutation();
@@ -68,26 +75,6 @@ const BluNodeDetailContainer: React.FC<IBluNodeDetailContainerProps> = ({ organi
 
   useEffect(() => {
     if (listKeyValueData && organisationDetails) {
-      const getMatchingObjects = (arr1: string[], arr2: { value: string; label: string }[]) => {
-        return arr2.filter((item) => arr1.includes(item.value)).map((item) => item.label);
-      };
-
-      const getMatchingObjectsEduLevel = (
-        eduLevels: { attributes: { edu_level: string } }[],
-        eduLevelList: { value: string; label: string }[],
-      ): IModifiedEduLevel[] => {
-        return eduLevels.map((level) => {
-          const eduLevelValue = level.attributes.edu_level;
-          const matchingLabel = eduLevelList.find((item) => item.value === eduLevelValue)?.label;
-          return {
-            attributes: {
-              ...level.attributes,
-              label: matchingLabel,
-            },
-          };
-        });
-      };
-
       // For subFaculty
       const subFacultiesData = organisationDetails.attributes?.sub_faculties;
       const matchedSubFacultyData = getMatchingObjects(subFacultiesData, listKeyValueData.data.sub_faculties);
@@ -110,16 +97,19 @@ const BluNodeDetailContainer: React.FC<IBluNodeDetailContainerProps> = ({ organi
     subFacultyOfStudy: option,
   }));
 
+  //Added Type Gurad here, because using same block to differet edit
   const bluNodeDetailsInitialValues: IValuesStartingYear = {
     orgId: organisationDetails.attributes.org_code,
     startingYear: organisationDetails.attributes.starting_academic_year,
     subFacultyData: formattedsubFacultiesOptions,
     edu_level: modifiedEduLevel,
     affiliation_types: modifiedAffiliationTypeList,
+    activeFrom: selectedItem && "attributes" in selectedItem ? selectedItem.attributes.activeFrom : undefined,
     selectedEduId: "",
   };
 
   const formik = useFormik({
+    enableReinitialize: true,
     initialValues: bluNodeDetailsInitialValues,
     validationSchema:
       modalIdentifier === bluNodeDetailsModifier.StartingYear
@@ -156,11 +146,18 @@ const BluNodeDetailContainer: React.FC<IBluNodeDetailContainerProps> = ({ organi
     if (data?.success) {
       toggleModal();
       formik.resetForm();
+      dispatch(departmentsApi.util.invalidateTags(["deparmentDropdownList"]));
     }
   };
 
   const handleFormSubmit = () => {
     formik.handleSubmit();
+  };
+
+  const handleEditClick = (item: TItemType, modifier: string) => {
+    setSelectedItem(item);
+    toggleModal();
+    handleModalIdentifier(modifier);
   };
 
   return (
@@ -173,6 +170,8 @@ const BluNodeDetailContainer: React.FC<IBluNodeDetailContainerProps> = ({ organi
       handleFormSubmit={handleFormSubmit}
       bluNodeDetailsInitialValues={bluNodeDetailsInitialValues}
       academicYearsData={academicYearsData}
+      handleEditClick={handleEditClick}
+      selectedItem={selectedItem}
     />
   );
 };

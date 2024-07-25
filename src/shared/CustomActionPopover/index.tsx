@@ -2,10 +2,12 @@ import React from "react";
 
 import { AntdList, AntdPopver } from "@/core/AntdWrappers";
 import { MoreOutlined } from "@/core/AntdIconsWrappers";
+
 import CustomModal from "@/shared/CustomModal";
 
-import { ICustomActionPopoverComponent, IAction } from "./customActionPopover";
 import translator from "@/i18n/translator";
+
+import { ICustomActionPopoverComponent, IAction } from "./customActionPopover";
 import { modalConfig } from "./util";
 
 import "./style.scss";
@@ -23,6 +25,7 @@ const CustomActionPopoverComponent: React.FC<ICustomActionPopoverComponent> = ({
   isPrimaryButtonDisabled,
   children,
   className,
+  handleOnModalCancelClick,
 }) => {
   //Find item from action list
   const findActionFromActionList = (item: string) => actionListArray.find((action: IAction) => action.key === item);
@@ -36,6 +39,7 @@ const CustomActionPopoverComponent: React.FC<ICustomActionPopoverComponent> = ({
 
   // Handle on cancel of modal
   const handleOnCancel = () => {
+    handleOnModalCancelClick && handleOnModalCancelClick();
     toggleModal();
     formik.resetForm();
   };
@@ -68,22 +72,24 @@ const CustomActionPopoverComponent: React.FC<ICustomActionPopoverComponent> = ({
       >
         <MoreOutlined />
       </AntdPopver>
-      <CustomModal
-        title={translator(findActionFromActionList(selectedAction)?.modalTitle || "")}
-        isOpen={isModalOpen}
-        closable={false}
-        footer={null}
-        width={width}
-        primaryButtonText={translator(modalConfig[selectedAction]?.primaryButtonText) || ""}
-        isDanger={modalConfig[selectedAction]?.primaryButtonType === "danger" || false}
-        cancelText={translator("modal.cancelButtonText")}
-        handlePrimaryButtonClick={formik.handleSubmit}
-        isPrimaryButtonDisabled={isPrimaryButtonDisabled}
-        handleOnCancel={handleOnCancel}
-        className={className}
-      >
-        {children}
-      </CustomModal>
+      {isModalOpen && (
+        <CustomModal
+          title={translator(findActionFromActionList(selectedAction)?.modalTitle || "")}
+          isOpen={isModalOpen}
+          closable={false}
+          footer={null}
+          width={width}
+          primaryButtonText={translator(modalConfig[selectedAction]?.primaryButtonText) || ""}
+          isDanger={modalConfig[selectedAction]?.primaryButtonType === "danger" || false}
+          cancelText={translator("modal.cancelButtonText")}
+          handlePrimaryButtonClick={formik.handleSubmit}
+          isPrimaryButtonDisabled={isPrimaryButtonDisabled}
+          handleOnCancel={handleOnCancel}
+          className={className}
+        >
+          {children}
+        </CustomModal>
+      )}
     </>
   );
 };
