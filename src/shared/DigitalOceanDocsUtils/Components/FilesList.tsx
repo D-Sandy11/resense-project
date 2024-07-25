@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import React, { useContext, useState } from "react";
+import { useDispatch } from "react-redux";
 
 import {
   AntdButton,
@@ -18,8 +19,9 @@ import CustomModal from "@/shared/CustomModal";
 
 import translator from "@/i18n/translator";
 import { FileListContext } from "@/features/Settings/ErpCoordinator/containers/ErpCoordinatorListing";
+import { setNotification } from "@/shared/Notification/slice";
 
-import { ZERO } from "@/utils/constants/appConstants";
+import { SUCCESS, ZERO } from "@/utils/constants/appConstants";
 
 import "./style.scss";
 
@@ -93,8 +95,24 @@ const FilesListComponent: React.FC<IFilesListComponent> = ({ documentsListParent
     handleUploadFileChange(info);
   };
 
+  // maximum file size in MB
+  const maxSizeMB = 5;
+  const maxSizeBytes = maxSizeMB * 1024 * 1024;
+
+  const dispatch = useDispatch();
+
   const beforeUpload = (file: any) => {
+    if (file.size > maxSizeBytes) {
+      dispatch(
+        setNotification({
+          type: SUCCESS,
+          message: `${file.name} ${translator("erpCoordinator.beforeUploadMsg")} ${maxSizeMB} MB.`,
+        }),
+      );
+      return AntdUpload.LIST_IGNORE; // This will prevent the file from being added to the list
+    }
     handleUploadFile(file, documentsListParentUid);
+    return false; // returned false to prevent antd uploads default behavior of uploading file on action prop
   };
 
   const popoverContent = () => {
