@@ -36,6 +36,14 @@ const CreateJoiningInformationContainer: React.FC<ICreateJoiningInformationConta
   // Mutation to create new employee
   const [createOrgSettingMutation] = useCreateOrgSettingMutation();
 
+  // set employee number
+  {
+    employeeDropdownList?.employee_number_logic?.auto_generate &&
+      form.setFieldsValue({
+        employee_number: employeeDropdownList?.employee_number_logic?.employee_number,
+      });
+  }
+
   //On click of Employee Number Preference setting  button
   const handleOnNumberPreferenceSubmit: AntdFormProps<IEmployeeNumberPreference>["onFinish"] = async (values) => {
     numberPreferenceForm.validateFields();

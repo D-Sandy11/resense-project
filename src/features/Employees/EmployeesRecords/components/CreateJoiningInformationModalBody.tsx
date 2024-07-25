@@ -11,10 +11,11 @@ import {
   AntdInput,
   AntdRow,
   AntdSelect,
+  AntdTooltip,
   AntdTypography,
   Steps,
 } from "@/core/AntdWrappers";
-import { LeftCircleOutlined, SettingOutlined } from "@/core/AntdIconsWrappers";
+import { LeftCircleOutlined, SettingOutlined, InfoCircleOutlined } from "@/core/AntdIconsWrappers";
 import CustomModal from "@/shared/CustomModal";
 import translator from "@/i18n/translator";
 
@@ -125,6 +126,10 @@ const JoiningInformationCreateModalBody: React.FC<ICreateJoiningInformationModal
                   options={orgType != UNIVERSITY ? employeeDropdownList?.list_of_departments : departments}
                   onChange={handleDepartmentChange}
                   disabled={orgType === UNIVERSITY ? !selectedEducationalUnit : false}
+                  showSearch
+                  filterOption={(input, option) =>
+                    typeof option?.label === "string" && option.label.toLowerCase().includes(input.toLowerCase())
+                  }
                 />
               </Item>
             </AntdCol>
@@ -248,7 +253,17 @@ const JoiningInformationCreateModalBody: React.FC<ICreateJoiningInformationModal
             <AntdCol span={8}>
               <Item
                 name="employment_status"
-                label={translator("employee.employeeRecord.modal.employmentStatusField")}
+                label={
+                  <span>
+                    {translator("employee.employeeRecord.modal.employmentStatusField")}
+                    <AntdTooltip
+                      placement="right"
+                      title={translator("employee.employeeRecord.employmentStatusTooltip")}
+                    >
+                      <InfoCircleOutlined style={{ color: themeConfig.token.secondaryGrey, marginLeft: 4 }} />
+                    </AntdTooltip>
+                  </span>
+                }
                 rules={[
                   ...(employeesFormFields.employment_status.is_require ? validationSchema()[0].employment_status : []),
                 ]}
