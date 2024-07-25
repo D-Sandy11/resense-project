@@ -7,6 +7,7 @@ import { LeftCircleOutlined } from "@/core/AntdIconsWrappers";
 import translator from "@/i18n/translator";
 
 import { UNIVERSITY } from "@/features/Employees/EmployeesRecords/constants";
+import { themeConfig } from "@/ThemeConfig";
 
 const { Text, Title } = AntdTypography;
 const { Item } = AntdForm;
@@ -20,11 +21,16 @@ const AccessJoiningInformationModalBody: React.FC<IAccessEmployeeModalBody> = ({
   return (
     <AntdForm layout="vertical">
       <AntdFlex vertical={true} gap={"middle"}>
-        <AntdFlex>
+        <AntdFlex className="rs-org-steps-wrap py-1">
           <AntdFlex>
-            <LeftCircleOutlined onClick={handleSelectedStep} />
+            <LeftCircleOutlined
+              onClick={handleSelectedStep}
+              className="fs-9"
+              style={{ color: themeConfig.token.secondaryGrey }}
+            />
           </AntdFlex>
           <Steps
+            className="rs-org-steps align-center jst-center"
             size="small"
             current={1}
             items={[
@@ -33,7 +39,6 @@ const AccessJoiningInformationModalBody: React.FC<IAccessEmployeeModalBody> = ({
             ]}
           />
         </AntdFlex>
-        <AntdDivider />
 
         {/* Joining Details */}
         <Title level={5}>{translator("employee.employeeRecord.modal.joiningDetailsTitle")}</Title>
