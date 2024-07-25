@@ -193,7 +193,6 @@ const FilesListComponent: React.FC<IFilesListComponent> = ({ documentsListParent
           content={popoverContent}
           placement="bottomRight"
           open={isPopOverListOpen}
-          onOpenChange={togglePopover}
           className="erp-doc-popover"
         />
       )}
