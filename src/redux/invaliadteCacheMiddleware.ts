@@ -17,6 +17,7 @@ import universitesInstituteApi from "@/features/Settings/UniversityOrInstitute/a
 import visionMissionDepartmentApi from "@/features/VisionAndMission/DepartmentLevel/api";
 import visionMissionuniversityApi from "@/features/VisionAndMission/UniversityInstituteLevel/api";
 import documentsApi from "@/shared/DigitalOceanDocsUtils/api";
+import termDurationApi from "@/features/Settings/TermDuration/api";
 
 // TODO: just mismatching single type, if anyone can fix this just do it or we'll fix this after UAT deployment
 
@@ -53,6 +54,7 @@ const invalidateCacheMiddleware = (storeAPI: any) => (next: any) => (action: any
     storeAPI.dispatch(visionMissionDepartmentApi.util.invalidateTags(["department"]));
     storeAPI.dispatch(visionMissionuniversityApi.util.invalidateTags(["university"]));
     storeAPI.dispatch(departmentsApi.util.invalidateTags(["deparmentDropdownList"]));
+    storeAPI.dispatch(termDurationApi.util.invalidateTags(["termDurationList"]));
   }
 
   return result;
