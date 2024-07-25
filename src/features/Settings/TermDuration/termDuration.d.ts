@@ -11,20 +11,11 @@ export interface ItermDuration {
 
 export interface ITermDurationEdit {
   [key: string]: string | boolean | undefined;
-  // term1StartDate: string;
-  // term1EndDate: string;
-  // term2StartDate: string;
-  // term2EndDate: string;
-  // term3StartDate: string;
-  // term3EndDate: string;
   applyToAll: boolean;
   academicYear: string;
   educationLevel: string;
   termType: string;
   academicPattern: string;
-  // term1Uid: string;
-  // term2Uid: string;
-  // term3Uid: string;
 }
 export interface ITermDurationEditModal {
   values: ITermDuration;
@@ -44,9 +35,9 @@ export interface IOption {
 
 interface TermDetail {
   academic_pattern: string;
-  start_date: string; // ISO 8601 date string
-  end_date: string; // ISO 8601 date string
-  uid: string; // Unique identifier
+  start_date: string;
+  end_date: string;
+  uid: string;
   term_name: string;
 }
 
@@ -115,7 +106,7 @@ interface ITermDurations {
 export interface IFetchTermDurationResponseNew {
   success: boolean;
   data: {
-    term_durations: ITermDurations; // Add this to match the response structure
+    term_durations: ITermDurations;
   };
   message: string;
 }
@@ -169,7 +160,7 @@ export interface IActionPopOverContainerprops {
   item: IActionPopOverItem;
 }
 
-interface TermAcademicPattern {
+interface ITermAcademicPattern {
   attributes: {
     term_name: string;
     start_date: string;
@@ -223,17 +214,6 @@ export interface ITermDataTransformed {
 export interface ITabChildrenProps {
   eduLevel: string;
 }
-
-// export interface ITermDurationDataRequest {
-//   term_duration?: ITermDurationRequest[];
-// }
-
-// interface ITermDurationRequest {
-//   uid: string | undefined;
-//   start_date: string;
-//   end_date: string;
-//   academic_year? : string;
-// }
 
 export interface ITermDurationDataRequest {
   term_duration?: ITermDurationRequest[];
@@ -297,10 +277,10 @@ export interface ITermDurationSection {
   values: ITermDuration;
   setFieldValue: (field: string, value: string | string[] | number | undefined | boolean) => void;
   errors: {
-    [key: string]: string | undefined; // Error messages for each field
+    [key: string]: string | undefined;
   };
   touched?: {
-    [key: string]: boolean | undefined; // Boolean flags indicating whether each field has been touched
+    [key: string]: boolean | undefined;
   };
 }
 

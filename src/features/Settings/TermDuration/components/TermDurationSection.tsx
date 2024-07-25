@@ -16,8 +16,6 @@ const TermDurationSection: React.FC<ITermDurationSection> = ({ term, values, err
   const startDateField = `${term}StartDate`;
   const endDateField = `${term}EndDate`;
 
-  //if (!values[termUid]) return null;
-
   return (
     <AntdFlex vertical gap="small">
       <Text className="fs-3 fw-bold">{translator(`settings.termDuration.${term}`)}</Text>

@@ -1,16 +1,29 @@
 import React, { useEffect, useState } from "react";
+
 import { useAppSelector } from "@/redux/reduxHooks";
 import { RootState } from "@/redux/store";
+import { skipToken } from "@reduxjs/toolkit/query";
+
 import TermDurationComponent from "@/features/Settings/TermDuration/components/TermDurationComponent";
+
+import { CustomTable } from "@/shared/CustomTable";
+import {
+  ACADEMIC_PATTERN,
+  ACADEMIC_YEAR,
+  EDUCATION_LEVEL,
+  REGULAR,
+  SEMESTER,
+  TERM_TYPE,
+} from "@/features/Settings/constants";
 import {
   useFetchAcademicYearsQuery,
   useFetchListKeyValueDataQuery,
   useFetchTermListQuery,
 } from "@/features/Settings/TermDuration/api";
+
 import { IOption, ITabChildrenProps } from "@/features/Settings/TermDuration/termDuration";
-import { skipToken } from "@reduxjs/toolkit/query";
-import { CustomTable } from "@/shared/CustomTable";
-import { termDurationColumns } from "../utils";
+
+import { termDurationColumns } from "@/features/Settings/TermDuration/utils";
 
 interface ITerm1 {
   academic_pattern?: string;
@@ -25,7 +38,6 @@ const TermDuration = () => {
     data: { attributes },
   } = useAppSelector((state: RootState) => state.login);
 
-  //const [termDataList, setTermDataList] = useState<{ [key: string]: ITermData[] } | undefined>(undefined);
   const [termDataList, setTermDataList] = useState<{ [key: string]: ITerm1[] } | undefined>(undefined);
 
   const [academicYears, setAcademicYear] = useState<IOption[]>([]);
@@ -85,10 +97,10 @@ const TermDuration = () => {
       consolidatedData[`${termName}_uid`] = pattern.uid;
     });
 
-    consolidatedData[`academic_pattern`] = "semester";
-    consolidatedData[`academicYear`] = selectedAcademicYearFromList;
-    consolidatedData[`educationLevel`] = eduLevel;
-    consolidatedData[`termType`] = "regular";
+    consolidatedData[ACADEMIC_PATTERN] = SEMESTER;
+    consolidatedData[ACADEMIC_YEAR] = selectedAcademicYearFromList;
+    consolidatedData[EDUCATION_LEVEL] = eduLevel;
+    consolidatedData[TERM_TYPE] = REGULAR;
 
     return [consolidatedData];
   };

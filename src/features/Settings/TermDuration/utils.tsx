@@ -32,6 +32,7 @@ export const termDurationColumns = () => [
         render: (item: string) => (item !== undefined ? convertToDateStr(item) : "-"),
       },
     ],
+    onHeaderCell,
   },
 
   {
@@ -50,6 +51,7 @@ export const termDurationColumns = () => [
         render: (item: string) => (item !== undefined ? convertToDateStr(item) : "-"),
       },
     ],
+    onHeaderCell,
   },
 
   {
@@ -68,6 +70,7 @@ export const termDurationColumns = () => [
         render: (item: string) => (item !== undefined ? convertToDateStr(item) : "-"),
       },
     ],
+    onHeaderCell,
   },
 
   {
@@ -76,6 +79,12 @@ export const termDurationColumns = () => [
     render: (item: IActionPopOverItem) => <ActionPopOverContainer item={item} />,
   },
 ];
+
+const onHeaderCell = () => ({
+  style: {
+    backgroundColor: "#E9F4FE",
+  },
+});
 
 export const termDurationInitialValues: ITermDurationEdit = {
   term1StartDate: "",

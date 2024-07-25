@@ -1,9 +1,14 @@
 import React, { useState } from "react";
+
 import { useFormik } from "formik";
+
 import TermDurationEditForm from "@/features/Settings/TermDuration/components/TermDurationEditModal";
 import CustomActionPopoverComponent from "@/shared/CustomActionPopover";
+
 import { useEditTermDurationMutation } from "@/features/Settings/TermDuration/api";
 import { programActionList, termDurationEditValidationSchema } from "@/features/Settings/TermDuration/utils";
+import { TERM_PATTERN } from "@/features/Settings/constants";
+
 import {
   ITermDurationEdit,
   IActionPopOverContainerprops,
@@ -31,10 +36,9 @@ const ActionPopOverContainer: React.FC<IActionPopOverContainerprops> = ({ item }
       isTermDatesUndefined([item.term1_start_date, item.term1_end_date], [item.term2_start_date, item.term2_end_date])
     ) {
       const terms: ITerm[] = [];
-      const termPattern = /term(\d+)StartDate/;
 
       Object.keys(values).forEach((key) => {
-        const match = key.match(termPattern);
+        const match = key.match(TERM_PATTERN);
         if (match) {
           const termNumber = match[1];
           const termName = `term${termNumber}`;

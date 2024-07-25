@@ -1,9 +1,13 @@
 import React from "react";
+
 import { AntdFlex, AntdForm, Typography, AntdCheckbox, AntdCol, AntdRow } from "@/core/AntdWrappers";
+
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
+import TermDurationSection from "@/features/Settings/TermDuration/components/TermDurationSection";
+
 import translator from "@/i18n/translator";
+
 import { ITermDurationEditModal } from "@/features/Settings/TermDuration/termDuration";
-import TermDurationSection from "./TermDurationSection";
 
 const { Text } = Typography;
 

@@ -49,3 +49,13 @@ export const ADDITIONAL_MANDATORY_INTERNSHIP_DURATIONS_CONSTANTS = "additional_m
 export const CLASS_DURATIONS_CONSTANTS = "class_durations";
 export const FINAL_EXAM_CONDUCTIONS_CONSTANTS = "final_exam_conductions";
 export const CUSTOM_ACADEMIC_EXAM_PATTERN_CONSTANTS = "custom_academic_exam_pattern";
+
+//Term Duration constants
+export const TERM_DURATION_LIST = "termDurationList";
+export const TERM_PATTERN = /term(\d+)StartDate/;
+export const ACADEMIC_PATTERN = `academic_pattern`;
+export const ACADEMIC_YEAR = `academicYear`;
+export const EDUCATION_LEVEL = `educationLevel`;
+export const TERM_TYPE = `termType`;
+export const SEMESTER = "semester";
+export const REGULAR = "regular";

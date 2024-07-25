@@ -5,6 +5,7 @@ import axiosBaseQuery from "@/axiosconfig/baseQuery";
 import { GET, PUT } from "@/utils/constants/apiConstants";
 
 import { SYSTEM_CONSTANTS, TERM_DURATION_URL } from "@/utils/constants/urlConstant";
+import { TERM_DURATION_LIST } from "@/features/Settings/constants";
 
 import {
   IEditApiResponse,
@@ -22,7 +23,7 @@ const { FETCH_ACADEMIC_YEARS, FETCH_TERM_DETAILS, UPDATE_ACADEMIC_PATTERN } = TE
 const termDurationApi = createApi({
   reducerPath: "termDurationApi",
   baseQuery: axiosBaseQuery(),
-  tagTypes: ["termDurationList"],
+  tagTypes: [TERM_DURATION_LIST],
   endpoints: (builder) => ({
     fetchTermList: builder.query<IFetchTermDurationResponseNew, IFetchTermDurationRequest>({
       query: (data) => ({
@@ -30,7 +31,7 @@ const termDurationApi = createApi({
         method: GET,
         data,
       }),
-      providesTags: ["termDurationList"],
+      providesTags: [TERM_DURATION_LIST],
     }),
     fetchAcademicYears: builder.query<IFetchAcademicYearsResponse, IFetchAcademicYearsRequest>({
       query: (data) => ({
@@ -54,7 +55,7 @@ const termDurationApi = createApi({
         data,
         showSuccesNotification: true,
       }),
-      invalidatesTags: ["termDurationList"],
+      invalidatesTags: [TERM_DURATION_LIST],
     }),
   }),
 });
