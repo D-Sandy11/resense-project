@@ -1,0 +1,44 @@
+import translator from "@/i18n/translator";
+import { ICourseCategoryData, ICourseCategoryType } from "../course_master";
+import CourseCategoryActionPopOver from "./containers/CourseCategoryActionPopOver";
+import { DELETE, EDIT } from "../../constants";
+
+export const updatedInitialValues = (courseCategoryData: ICourseCategoryType) => ({
+  name: courseCategoryData?.name,
+  subfaculty_key: courseCategoryData?.subfaculty_key,
+});
+
+export const categoryColumns = () => [
+  {
+    title: translator("courseMaster.category.course_category"),
+    dataIndex: ["attributes", "name"],
+    key: "course_category",
+  },
+  {
+    title: translator("courseMaster.action"),
+    dataIndex: "action",
+    key: "action",
+    render: (_: string, record: ICourseCategoryData) =>
+      record.attributes.is_deletable ? <CourseCategoryActionPopOver item={record} /> : "",
+    // TODO: Action Column to be right aligned
+    // align: "right" as AlignType,
+  },
+];
+
+export const initialValue: ICourseCategoryType = {
+  name: "",
+  subfaculty_key: "",
+};
+
+export const programActionList = () => [
+  {
+    key: EDIT,
+    value: "modal.edit",
+    modalTitle: "courseMaster.category.editModalTitle",
+  },
+  {
+    key: DELETE,
+    value: "modal.delete",
+    modalTitle: "courseMaster.category.deleteModalTitle",
+  },
+];

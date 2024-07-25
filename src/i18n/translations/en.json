@@ -801,5 +801,27 @@
   "filter": {
     "active": "Active",
     "inactive": "Inactive"
+  },
+
+  "courseMaster": {
+    "title": "Course Masters",
+    "action": "Action",
+    "createButton": "Create",
+    "cancelButton": "Cancel",
+    "category": {
+      "sub_faculty": "Sub-Faculty of Study",
+      "course_category": "Course Category",
+      "title": "Course Categories",
+      "addButton": "Create Course Categories",
+      "createTitle": "Create Course Categories",
+      "addPlacholder": "Enter Course Category",
+      "editModalTitle": "Edit Course Category",
+      "deleteModalTitle": "Delete Course Category",
+      "selectSubFaculty": "Please select sub faculty",
+
+      "validation": {
+        "name": "Please enter Name"
+      }
+    }
   }
 }

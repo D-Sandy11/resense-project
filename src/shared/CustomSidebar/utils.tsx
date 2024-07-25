@@ -10,7 +10,14 @@ import {
   RightCircleOutlined,
 } from "@/core/AntdIconsWrappers";
 
-import { ADMISSION, ATTENDANCE, DASHBOARD, EMPLOYEE, VISIONANDMISSION } from "@/shared/CustomSidebar/constants";
+import {
+  ACADEMICS,
+  ADMISSION,
+  ATTENDANCE,
+  DASHBOARD,
+  EMPLOYEE,
+  VISIONANDMISSION,
+} from "@/shared/CustomSidebar/constants";
 import translator from "@/i18n/translator";
 import { AntdTooltip } from "@/core/AntdWrappers";
 
@@ -107,6 +114,13 @@ export const vissionAndMissionMenu: MenuItem[] = [
     label: "Department",
   },
 ];
+export const academics = (): MenuItem[] => [
+  {
+    key: "courseManagement",
+    label: "Course Management",
+    children: [{ key: "courseMasters", label: "Masters" }],
+  },
+];
 export const tabItems: TabsProps["items"] = [
   {
     key: DASHBOARD,
@@ -155,5 +169,10 @@ export const tabItems: TabsProps["items"] = [
       </AntdTooltip>
     ),
     icon: <RightCircleOutlined />,
+  },
+  {
+    key: ACADEMICS,
+    label: "Academics",
+    icon: <CheckOutlined />,
   },
 ];
