@@ -53,7 +53,9 @@ const LandingPageContainer: React.FC = () => {
       if (isSuccess) {
         const { attributes } = data.data;
 
-        const encodedEmail = btoa(attributes?.admin?.data?.attributes?.email || "");
+        const encodedEmail = btoa(
+          attributes?.admin?.data?.attributes?.email || attributes?.employee?.data?.attributes?.personal_email || "",
+        );
 
         window.location.replace(
           `${LOGIN_WITH_USER_PLATFORM}?appName=${ORG_APP_NAME}&action=invitation&userUuid=${userUuid}&email=${encodedEmail}`,

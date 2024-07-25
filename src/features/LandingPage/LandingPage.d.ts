@@ -100,6 +100,35 @@ export interface IValidateInvitationResponse {
           };
         };
       };
+      employee: {
+        data: {
+          id: string;
+          type: string;
+          attributes: {
+            uid: string;
+            employee_number: string;
+            first_name: string;
+            middle_name: string;
+            last_name: string;
+            display_name: string;
+            gender: string;
+            personal_email: string;
+            official_email: string;
+            mobile: string;
+            alternate_mobile: string;
+            appointment_date: string;
+            joining_date: string;
+            employee_type: string;
+            appointment_type: string;
+            appointment_subtype: string;
+            employment_status: string;
+            mother_name: string;
+            educational_name: string;
+            designation: string;
+            department: string;
+          };
+        };
+      };
     };
   };
 }
