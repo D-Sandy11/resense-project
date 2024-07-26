@@ -1,9 +1,6 @@
 import React from "react";
-
 import { AntdTypography, AntdFlex, AntdForm, AntdSelect, AntdCol, AntdRow } from "@/core/AntdWrappers";
-
 import translator from "@/i18n/translator";
-
 import { IAcademicYearAddFormProps } from "@/features/Settings/AcademicYear/academicYear";
 import AcademicYearSection from "./AcademicYearSection";
 
@@ -15,7 +12,7 @@ const AddAcademicYearEditModel: React.FC<IAcademicYearAddFormProps> = ({
   setFieldValue,
   dropDown,
   onAcademicYearChange,
-  autoFetchDates,
+  autoFetchDates = [],
 }) => {
   return (
     <AntdForm layout="vertical">
@@ -42,14 +39,22 @@ const AddAcademicYearEditModel: React.FC<IAcademicYearAddFormProps> = ({
         </AntdRow>
 
         {values.academicYear &&
-          autoFetchDates?.map(({ edu_level }) => (
-            <AcademicYearSection
-              key={edu_level}
-              level={edu_level}
-              values={values}
-              errors={errors}
-              setFieldValue={setFieldValue}
-            />
+          (autoFetchDates.length > 0 ? (
+            autoFetchDates.map(({ edu_level }) => (
+              <AcademicYearSection
+                key={edu_level}
+                level={edu_level}
+                values={values}
+                errors={errors}
+                setFieldValue={setFieldValue}
+              />
+            ))
+          ) : (
+            <AntdRow>
+              <AntdCol span={24}>
+                <Text type="warning">{translator("settings.academicYear.noEducationLevels")}</Text>
+              </AntdCol>
+            </AntdRow>
           ))}
       </AntdFlex>
     </AntdForm>
