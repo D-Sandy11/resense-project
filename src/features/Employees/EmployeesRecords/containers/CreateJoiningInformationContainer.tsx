@@ -1,4 +1,4 @@
-import React, { ChangeEvent, useState } from "react";
+import React, { ChangeEvent, useEffect, useState } from "react";
 
 import JoiningInformationCreateModalBody from "@/features/Employees/EmployeesRecords/components/CreateJoiningInformationModalBody";
 
@@ -64,7 +64,6 @@ const CreateJoiningInformationContainer: React.FC<ICreateJoiningInformationConta
 
   // list all the departments based on the selected educational unit
   const [departments, setDepartments] = useState<IDropdownValues[] | undefined>([]);
-  const [selectedEducationalUnit, setSelectedEducationalUnit] = useState<string | null>(null);
 
   // Handler for educational unit change
   const handleEducationalUnitChange = (value: string) => {
@@ -72,11 +71,17 @@ const CreateJoiningInformationContainer: React.FC<ICreateJoiningInformationConta
       (unit: IDropdownValues) => unit.value === value,
     );
     setDepartments(selectedUnit ? selectedUnit.list_of_departments : []);
-    setSelectedEducationalUnit(value);
 
     // Reset the department field
     form.resetFields(["department_uid"]);
   };
+
+  useEffect(() => {
+    const selectedUnit = employeeDropdownList?.educational_unit_list.find(
+      (unit: IDropdownValues) => unit.value === form.getFieldValue("edu_unit_uid"),
+    );
+    setDepartments(selectedUnit ? selectedUnit.list_of_departments : []);
+  }, [form.getFieldValue("edu_unit_uid")]);
 
   // if selected department type is non-academic then in employee type show only non-teaching
   const [selectedDepartmentType, setSelectedDepartmentType] = useState("");
@@ -116,7 +121,6 @@ const CreateJoiningInformationContainer: React.FC<ICreateJoiningInformationConta
 
   return (
     <JoiningInformationCreateModalBody
-      selectedEducationalUnit={selectedEducationalUnit}
       orgType={orgType}
       employeeDropdownList={employeeDropdownList}
       form={form}
