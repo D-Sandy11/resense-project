@@ -1,7 +1,9 @@
 import { useState } from "react";
 
-import TermDurationComponent from "@/features/Settings/TermDuration/components/TermDurationComponent";
 import { useFormik } from "formik";
+
+import TermDurationComponent from "@/features/Settings/TermDuration/components/TermDurationComponent";
+
 import { termDurationEditValidationSchema, termDurationInitialValues } from "@/features/Settings/TermDuration/utils";
 
 const TermDuration = () => {
