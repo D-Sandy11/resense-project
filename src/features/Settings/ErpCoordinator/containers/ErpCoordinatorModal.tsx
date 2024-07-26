@@ -45,39 +45,44 @@ const ErpCoordinatorModal: React.FC<IErpCoordinatorModal> = ({ formik, erpCoordi
   const maxSizeBytes = maxSizeMB * 1024 * 1024;
 
   const onFileChange = (info: UploadChangeParam<UploadFile<File>>) => {
-    // const fileList: UploadedFile[] = info.fileList
-    //   .filter((file) => {
-    //     if (file.originFileObj && file.originFileObj.size > maxSizeBytes) {
-    //       return false; // Exclude files that exceed the size limit
-    //     }
-    //     return true;
-    //   })
-    //   .map((file) => {
-    //     console.log(file.status);
-    //     return {
-    //       uid: file.uid,
-    //       name: file.name,
-    //       status: file.status ?? "done",
-    //       originFileObj: file.originFileObj as File,
-    //     };
-    //   });
+    const fileList: UploadedFile[] = info.fileList
+      // .filter((file) => {
+      //   if (file.originFileObj && file.originFileObj.size > maxSizeBytes) {
+      //     return false; // Exclude files that exceed the size limit
+      //   }
+      //   return true;
+      // })
+      .map((file) => {
+        console.log(file.status);
+        return {
+          uid: file.uid,
+          name: file.name,
+          status: file.status ?? "done",
+          originFileObj: file.originFileObj as File,
+        };
+      });
 
     const uploadedDocList: any = formik?.values.documents?.map((file) => file) || [];
 
-    // fileList.forEach((file) => {
-    //   uploadedDocList.push(file.originFileObj);
-    // });
+    // Create a set of existing UIDs for quick lookup
+    const existingUIDs = new Set(uploadedDocList.map((file: any) => file.uid));
 
-    const { file } = info;
+    fileList.forEach((file) => {
+      if (!existingUIDs.has(file.uid)) {
+        uploadedDocList.push(file.originFileObj);
+      }
+    });
 
-    const newlyUploadedFile = {
-      uid: file.uid,
-      name: file.name,
-      status: file.status ?? "done",
-      originFileObj: file.originFileObj as File,
-    };
+    // const { file } = info;
 
-    uploadedDocList?.push(newlyUploadedFile);
+    // const newlyUploadedFile = {
+    //   uid: file.uid,
+    //   name: file.name,
+    //   status: file.status ?? "done",
+    //   originFileObj: file,
+    // };
+
+    // uploadedDocList?.push(newlyUploadedFile);
 
     formik.setFieldValue(
       "documents",
