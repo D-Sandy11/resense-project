@@ -29,7 +29,6 @@ const { Title } = AntdTypography;
 const { Item } = AntdForm;
 
 const JoiningInformationCreateModalBody: React.FC<ICreateJoiningInformationModalBody> = ({
-  selectedEducationalUnit,
   orgType,
   employeeDropdownList,
   form,
@@ -134,7 +133,7 @@ const JoiningInformationCreateModalBody: React.FC<ICreateJoiningInformationModal
                   placeholder={translator("employee.employeeRecord.modal.departmentPlaceholder")}
                   options={orgType != UNIVERSITY ? employeeDropdownList?.list_of_departments : departments}
                   onChange={handleDepartmentChange}
-                  disabled={orgType === UNIVERSITY ? !selectedEducationalUnit : false}
+                  disabled={orgType === UNIVERSITY ? !form.getFieldValue("edu_unit_uid") : false}
                   showSearch
                   filterOption={(input, option) =>
                     typeof option?.label === "string" && option.label.toLowerCase().includes(input.toLowerCase())

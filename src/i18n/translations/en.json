@@ -670,7 +670,7 @@
 
         "validation": {
           "firstNameRequired": "Enter First Name",
-          "middlenameRequired": "Enter Middle Name",
+          "middleNameRequired": "Enter Middle Name",
           "lastNameRequired": "Enter Last Name",
           "motherNameRequired": "Enter Mother's Name",
           "displayNameRequired": "Select Display Name",
