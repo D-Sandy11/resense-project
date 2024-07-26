@@ -822,6 +822,21 @@
       "validation": {
         "name": "Please enter Name"
       }
+    },
+    "elective_specialization": {
+      "sub_faculty": "Sub-Faculty of Study",
+      "elective_specialization": "Elective Specialization",
+      "title": "Elective Specializations",
+      "addButton": "Create Elective Specializations",
+      "createTitle": "Create Elective Specialization",
+      "addPlacholder": "Enter Elective Specialization",
+      "editModalTitle": "Edit Elective Specialization",
+      "deleteModalTitle": "Delete Elective Specialization",
+      "selectSubFaculty": "Please select sub faculty",
+
+      "validation": {
+        "name": "Please enter Name"
+      }
     }
   }
 }

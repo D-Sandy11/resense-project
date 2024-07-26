@@ -1,0 +1,75 @@
+import { createApi } from "@reduxjs/toolkit/query/react";
+import { ELECTIVE_SPECIALIZATION_URL } from "@/utils/constants/urlConstant";
+import { GET, POST, PUT, DELETE } from "@/utils/constants/apiConstants";
+
+import axiosBaseQuery from "@/axiosconfig/baseQuery";
+import {
+  ApiElectiveSpecializationResponse,
+  IElectiveSpecialization,
+  IElectiveSpecializationResponse,
+  IFetchCourseMasterRequest,
+  IFetchSubFacultyRequest,
+  IShowElectiveSpecializationResponse,
+} from "../course_master";
+
+const electiveSpecializationApi = createApi({
+  reducerPath: "electiveSpecializationApi",
+  baseQuery: axiosBaseQuery(),
+  tagTypes: ["electiveSpecialization"],
+  endpoints: (builder) => ({
+    addElectiveSpecialization: builder.mutation<ApiElectiveSpecializationResponse, IElectiveSpecialization>({
+      query: (data) => ({
+        url: ELECTIVE_SPECIALIZATION_URL,
+        method: POST,
+        data,
+        showSuccesNotification: true,
+      }),
+      invalidatesTags: ["electiveSpecialization"],
+    }),
+    updateElectiveSpecialization: builder.mutation<
+      ApiElectiveSpecializationResponse,
+      { id: string; data: IElectiveSpecialization }
+    >({
+      query: ({ id, data }) => ({
+        url: `${ELECTIVE_SPECIALIZATION_URL}/${id}`,
+        method: PUT,
+        data,
+        showSuccesNotification: true,
+      }),
+      invalidatesTags: ["electiveSpecialization"],
+    }),
+    listElectiveSpecialization: builder.query<IElectiveSpecializationResponse, IFetchSubFacultyRequest>({
+      query: (data) => ({
+        url: `${ELECTIVE_SPECIALIZATION_URL}`,
+        method: GET,
+        data,
+      }),
+      providesTags: ["electiveSpecialization"],
+    }),
+    showElectiveSpecialization: builder.query<IShowElectiveSpecializationResponse, IFetchCourseMasterRequest>({
+      query: ({ uid }) => ({
+        url: `${ELECTIVE_SPECIALIZATION_URL}/${uid}`,
+        method: GET,
+      }),
+    }),
+    deleteElectiveSpecialization: builder.mutation<ApiElectiveSpecializationResponse, string>({
+      query: (id) => ({
+        url: `${ELECTIVE_SPECIALIZATION_URL}/${id}`,
+        method: DELETE,
+        showSuccesNotification: true,
+      }),
+      invalidatesTags: ["electiveSpecialization"],
+    }),
+  }),
+  refetchOnFocus: true,
+});
+
+export const {
+  useAddElectiveSpecializationMutation,
+  useUpdateElectiveSpecializationMutation,
+  useListElectiveSpecializationQuery,
+  useShowElectiveSpecializationQuery,
+  useDeleteElectiveSpecializationMutation,
+} = electiveSpecializationApi;
+
+export default electiveSpecializationApi;

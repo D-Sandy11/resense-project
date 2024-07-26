@@ -8,15 +8,21 @@ import translator from "@/i18n/translator";
 
 import { ACADEMICS_ROUTES } from "@/utils/constants/routeConstants";
 import CourseCatgoriesContainer from "./CourseCategory/containers";
+import ElectiveSpecializationContainer from "./ElectiveSpecialization/containers";
 
-const { COURSE_CATEGORY } = ACADEMICS_ROUTES;
+const { COURSE_CATEGORY, ELECTIVE_SPECIALIZATION } = ACADEMICS_ROUTES;
 
 const CourseMaster: React.FC = () => {
   const items = [
     {
       key: COURSE_CATEGORY,
-      label: "Course Category",
+      label: "Course Categories",
       children: <CourseCatgoriesContainer />,
+    },
+    {
+      key: ELECTIVE_SPECIALIZATION,
+      label: "Elective Specializations",
+      children: <ElectiveSpecializationContainer />,
     },
   ];
 

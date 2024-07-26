@@ -25,6 +25,7 @@ import academicYearApi from "@/features/Settings/AcademicYear/api";
 import employeeApi from "@/features/Employees/EmployeesRecords/api";
 import erpCoordinatorsApi from "@/features/Settings/ErpCoordinator/api";
 import courseCategoryApi from "@/features/Academics/CourseManagement;/CourseMasters/CourseCategory/api";
+import electiveSpecializationApi from "@/features/Academics/CourseManagement;/CourseMasters/ElectiveSpecialization/api";
 
 const rootReducer = combineReducers({
   login: loginReducer,
@@ -51,6 +52,7 @@ const rootReducer = combineReducers({
   [employeeApi.reducerPath]: employeeApi.reducer,
   [erpCoordinatorsApi.reducerPath]: erpCoordinatorsApi.reducer,
   [courseCategoryApi.reducerPath]: courseCategoryApi.reducer,
+  [electiveSpecializationApi.reducerPath]: electiveSpecializationApi.reducer,
 });
 
 export default rootReducer;

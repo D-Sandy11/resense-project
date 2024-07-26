@@ -43,12 +43,6 @@ export interface IActionPopoverContainerCourseCategoryProps {
   item: ICourseCategoryData;
 }
 
-export interface IErrorResponse {
-  success: false;
-  error: unknown;
-  message: string;
-}
-
 export type ApiCourseCategoryResponse = ICourseCategoryResponse;
 
 export interface ISubFaculty {
@@ -59,3 +53,45 @@ export interface ISubFaculty {
 export interface IFetchSubFacultyRequest {
   subfaculty_key?: item.subfaculty_key;
 }
+export interface IElectiveSpecializationType {
+  name: string;
+  subfaculty_key: string;
+  uid?: string;
+  is_deletable?: boolean;
+}
+
+export interface IElectiveSpecialization {
+  elective_specialization: IElectiveSpecializationType;
+}
+
+export interface IElectiveSpecializationAttributes {
+  name: string;
+  uid: string;
+  subfaculty_key: string;
+  is_deletable: boolean;
+}
+
+export interface IElectiveSpecializationData {
+  id: string;
+  type: string;
+  attributes: IElectiveSpecializationAttributes;
+}
+
+export interface IElectiveSpecializationResponse {
+  success: boolean;
+  data: IElectiveSpecializationData[];
+  sub_faculties: ISubFaculty[];
+  message: string;
+}
+
+export interface IShowElectiveSpecializationResponse {
+  success: boolean;
+  data: IElectiveSpecializationData;
+  message: string;
+}
+
+export interface IActionPopoverContainerElectiveSpecializationProps {
+  item: IElectiveSpecializationData;
+}
+
+export type ApiElectiveSpecializationResponse = IElectiveSpecializationResponse;
