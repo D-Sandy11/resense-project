@@ -57,7 +57,7 @@ const DepartmentsComponent: React.FC<IDepartmentComponent> = ({
       <CustomTable
         isPagination={false}
         dataSource={closedDepatList}
-        columns={departmentColumns(organisationType)}
+        columns={departmentColumns(organisationType, true)}
         className="wp100"
       />
     );

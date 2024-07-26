@@ -40,23 +40,26 @@ const CreateAcademicDeptModal: React.FC<ICreateAcademicModal> = ({
             <>
               <AntdFlex vertical gap="small" align="flex-start">
                 <Text className="fs-5 fw-medium">{translator("settings.departments.eduUnit")}</Text>
-                <AntdForm.Item
-                  wrapperCol={{ span: 7 }}
-                  className="wp100"
-                  label={translator("settings.departments.eduUnit")}
-                  validateStatus={touched.eduUnit && errors.eduUnit ? "error" : ""}
-                  help={touched.eduUnit && errors.eduUnit ? translator(errors.eduUnit) : ""}
-                >
-                  <Select
-                    placeholder={translator("settings.selectHere")}
-                    onChange={(value, option) => {
-                      setFieldValue("eduUnit", value);
-                      onEduUnitChanged((option as DefaultOptionType).label);
-                    }}
-                    value={values.eduUnit || undefined}
-                    options={educationalUnitData}
-                  />
-                </AntdForm.Item>
+
+                <AntdRow className="wp100" gutter={40}>
+                  <AntdCol span={8}>
+                    <CustomAsteriskMark value={translator("settings.departments.eduUnit")} />
+                    <AntdForm.Item
+                      validateStatus={touched.eduUnit && errors.eduUnit ? "error" : ""}
+                      help={touched.eduUnit && errors.eduUnit ? translator(errors.eduUnit) : ""}
+                    >
+                      <Select
+                        placeholder={translator("settings.selectHere")}
+                        onChange={(value, option) => {
+                          setFieldValue("eduUnit", value);
+                          onEduUnitChanged((option as DefaultOptionType).label);
+                        }}
+                        value={values.eduUnit || undefined}
+                        options={educationalUnitData}
+                      />
+                    </AntdForm.Item>
+                  </AntdCol>
+                </AntdRow>
               </AntdFlex>
               <AntdDivider />
             </>

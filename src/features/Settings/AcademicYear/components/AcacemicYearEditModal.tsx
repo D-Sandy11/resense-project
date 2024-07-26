@@ -27,7 +27,7 @@ const AcademicYearEditForm: React.FC<IAcademicYearEditFormProps> = ({
           <Text className="fs-4">{values.academicYear}</Text>
         </AntdFlex>
 
-        <Text className="fs-3 fw-bold">{translator("settings.academicYear.diploma")}</Text>
+        <Text className="fs-3 fw-bold">{values.academicType}</Text>
 
         <AntdFlex justify="space-between">
           <AntdFlex vertical gap="small">
@@ -41,6 +41,11 @@ const AcademicYearEditForm: React.FC<IAcademicYearEditFormProps> = ({
                 format={DATE_FORMAT_YYYY_MM_DD}
                 onChange={(date) => setFieldValue("startDate", date ? date.format(DATE_FORMAT_YYYY_MM_DD) : undefined)}
                 className="wp100"
+                placement="bottomLeft"
+                disabledDate={(current) => {
+                  const academicYearStart = dayjs(values.academicYear.split("-")[0]);
+                  return current && current < academicYearStart;
+                }}
               />
             </AntdForm.Item>
           </AntdFlex>
@@ -55,6 +60,11 @@ const AcademicYearEditForm: React.FC<IAcademicYearEditFormProps> = ({
                 format={DATE_FORMAT_YYYY_MM_DD}
                 onChange={(date) => setFieldValue("endDate", date ? date.format(DATE_FORMAT_YYYY_MM_DD) : undefined)}
                 className="wp100"
+                placement="bottomLeft"
+                disabledDate={(current) => {
+                  const academicYearStart = dayjs(values.academicYear.split("-")[0]);
+                  return current && current < academicYearStart;
+                }}
               />
             </AntdForm.Item>
           </AntdFlex>

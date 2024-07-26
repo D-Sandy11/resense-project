@@ -8,12 +8,13 @@ import { AntdFlex, AntdList, AntdTypography, AntdInput } from "@/core/AntdWrappe
 import UniOrInstiDetails from "@/features/Settings/UniversityOrInstitute";
 import Admins from "@/features/Settings/Admins/containers";
 import AcademicYear from "@/features/Settings/AcademicYear/containers";
-import TermDuration from "@/features/Settings/TermDuration/containers";
+//import TermDuration from "@/features/Settings/TermDuration/containers";
 import Departments from "@/features/Settings/Departments/containers";
 import BankAccounts from "./BankAccounts/containers";
 import AcademicMasters from "@/features/Settings/AcademicMasters";
 import EducationalUnit from "@/features/Settings/EducationalUnit/containers";
 import ErpCoordinators from "./ErpCoordinator/containers";
+import UnderDevelopmentPage from "@/shared/UnderDevelopmentPage";
 
 import { settingsMenuOptions, universitySettingsMenuOptions } from "@/features/Settings/utils";
 import translator from "@/i18n/translator";
@@ -103,7 +104,7 @@ const Settings = () => {
           <Route path={ACADEMIC_YEARS_DETAILS} element={<AcademicYear />} />
           <Route path={ADMINS} element={<Admins />} />
           <Route path={ACADEMIC_MASTERS_DETAILS} element={<AcademicMasters />} />
-          <Route path={TERM_DURATION} element={<TermDuration />} />
+          <Route path={TERM_DURATION} element={<UnderDevelopmentPage />} />
           <Route path={DEPARTMENTS} element={<Departments />} />
           {orgType === UNIVERSITY && <Route path={EDUCATIONAL_UNIT} element={<EducationalUnit />} />}
           <Route path={BANK_ACCOUNTS} element={<BankAccounts />} />
