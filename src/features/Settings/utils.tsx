@@ -6,7 +6,7 @@ import translator from "@/i18n/translator";
 
 import { IsubFacultyData } from "@/features/Settings/settings";
 
-const { NOT_FOUND } = ROUTES;
+const { UNDER_DEVELOPMENT_PAGE } = ROUTES;
 const {
   UNI_INSTITUTE_DETAILS,
   ACADEMIC_YEARS_DETAILS,
@@ -49,19 +49,19 @@ export const settingsMenuOptions = (orgType?: string) => [
   },
   {
     title: translator("settings.menuOptions.programs"),
-    path: NOT_FOUND,
+    path: UNDER_DEVELOPMENT_PAGE,
   },
   {
     title: translator("settings.menuOptions.accessRightsUserType"),
-    path: NOT_FOUND,
+    path: UNDER_DEVELOPMENT_PAGE,
   },
   {
     title: translator("settings.menuOptions.accessRightsPositions"),
-    path: NOT_FOUND,
+    path: UNDER_DEVELOPMENT_PAGE,
   },
   {
     title: translator("settings.menuOptions.accessRightsApprovalProcess"),
-    path: NOT_FOUND,
+    path: UNDER_DEVELOPMENT_PAGE,
   },
   {
     title: translator("settings.menuOptions.academicMastersDetails"),

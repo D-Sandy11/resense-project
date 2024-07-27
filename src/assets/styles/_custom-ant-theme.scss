@@ -61,6 +61,15 @@
   }
 }
 
+//Sidebar SubMenu
+.ant-menu {
+  &.sidebar-sub-menu {
+    .ant-menu-title-content {
+      font-size: 0.75rem;
+    }
+  }
+}
+
 //Custom Tabs
 .rs-tabs {
   .ant-tabs-nav {
