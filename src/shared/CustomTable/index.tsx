@@ -7,7 +7,7 @@ import CustomSpinner from "@/shared/CustomSpinner";
 
 import { IsubFacultyData } from "@/features/Settings/settings";
 import { IAdminColumn, IAdminItem } from "@/features/Settings/Admins/admins";
-import { ItermDuration } from "@/features/Settings/TermDuration/termDuration";
+import { ITermDataTransformed, ItermDuration } from "@/features/Settings/TermDuration/termDuration";
 import {
   IDepartmentColumn,
   INonAcaDemicDepartmentColumn,
@@ -68,6 +68,7 @@ type ICommonType =
   | IAppointmentData
   | ITableData
   | IClassDetailData
+  | ITermDataTransformed
   | IEmployeeColumns
   | ITermTypeData
   | IErpCoordinatorData;

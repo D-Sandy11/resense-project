@@ -1,5 +1,4 @@
 import React, { useState, useMemo } from "react";
-
 import { AntdMenu, AntdDivider, AntdInput, AntdFlex, Typography } from "@/core/AntdWrappers";
 import { SearchOutlined } from "@/core/AntdIconsWrappers";
 
@@ -26,7 +25,11 @@ const CustomListWithSearch: React.FC<AcademicYearListProps> = ({ year, title, on
     [year],
   );
 
-  const [searchTerm] = useState<string>("");
+  const [searchTerm, setSearchTerm] = useState<string>("");
+
+  const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setSearchTerm(e.target.value);
+  };
 
   const handleYearClick = (id: string) => {
     onYearClick(id);
@@ -40,7 +43,13 @@ const CustomListWithSearch: React.FC<AcademicYearListProps> = ({ year, title, on
     <AntdFlex vertical className="rs-org-custom-search">
       <AntdFlex vertical={true} className="">
         <AntdFlex className="rs-org-custom-search-head flex-column">
-          <AntdInput placeholder="Search" className="custom-serach-box" addonBefore={<SearchOutlined />} />
+          <AntdInput
+            placeholder="Search"
+            className="custom-serach-box"
+            addonBefore={<SearchOutlined />}
+            value={searchTerm}
+            onChange={handleSearchChange}
+          />
           <AntdFlex className="custom-menu-list-head py-0.25">
             <Text className="fs-3 m-0 wp100 text-center" style={{ color: themeConfig.token.secondaryGrey }}>
               {title}

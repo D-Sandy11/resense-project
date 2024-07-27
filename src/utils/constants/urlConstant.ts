@@ -63,6 +63,13 @@ export const UNI_INST_API = {
   ESTABLISHMENT_YEARS_URL: "academic_years",
   EDU_LEVEL_UPDATE_URL: "edu_levels/:uid",
 };
+
+//Term duration
+export const TERM_DURATION_URL = {
+  FETCH_TERM_DETAILS: "term_durations",
+  FETCH_ACADEMIC_YEARS: "org_academic_years/added_unadded_years", //"academic_year",
+  UPDATE_ACADEMIC_PATTERN: "term_durations/update_academic_pattern",
+};
 // FormFields APIs
 export const FORMFIELDS = "employee_form_fields";
 
