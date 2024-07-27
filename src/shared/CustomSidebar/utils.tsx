@@ -111,7 +111,7 @@ export const tabItems: TabsProps["items"] = [
   {
     key: DASHBOARD,
     label: (
-      <AntdTooltip title={translator("underDevelopment")}>
+      <AntdTooltip title="This page is currently under development !">
         <span>My Dashboard</span>
       </AntdTooltip>
     ),
@@ -130,7 +130,7 @@ export const tabItems: TabsProps["items"] = [
   {
     key: ADMISSION,
     label: (
-      <AntdTooltip title={translator("underDevelopment")}>
+      <AntdTooltip title="This page is currently under development !">
         <span>Admission</span>
       </AntdTooltip>
     ),
@@ -140,7 +140,7 @@ export const tabItems: TabsProps["items"] = [
   {
     key: ATTENDANCE,
     label: (
-      <AntdTooltip title={translator("underDevelopment")}>
+      <AntdTooltip title="This page is currently under development !">
         <span>Attendance</span>
       </AntdTooltip>
     ),
@@ -150,7 +150,7 @@ export const tabItems: TabsProps["items"] = [
   {
     key: VISIONANDMISSION,
     label: (
-      <AntdTooltip title={translator("underDevelopment")}>
+      <AntdTooltip title="This page is currently under development !">
         <span>VissionAndMission</span>
       </AntdTooltip>
     ),

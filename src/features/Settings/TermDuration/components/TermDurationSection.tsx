@@ -25,7 +25,7 @@ const TermDurationSection: React.FC<ITermDurationSection> = ({ term, values, err
             <AntdCol span={12}>
               <AntdForm.Item
                 validateStatus={errors[startDateField] ? "error" : ""}
-                help={errors[startDateField] ? translator(errors[startDateField]) : ""}
+                help={errors[startDateField] ? translator(errors[startDateField] ?? "") : ""}
               >
                 <CustomAsteriskMark value={translator("settings.termDuration.startDate")} />
                 <AntdDatePicker
@@ -45,7 +45,7 @@ const TermDurationSection: React.FC<ITermDurationSection> = ({ term, values, err
             <AntdCol span={12}>
               <AntdForm.Item
                 validateStatus={errors[endDateField] ? "error" : ""}
-                help={errors[endDateField] ? translator(errors[endDateField]) : ""}
+                help={errors[endDateField] ? translator(errors[endDateField] ?? "") : ""}
               >
                 <CustomAsteriskMark value={translator("settings.termDuration.endDate")} />
                 <AntdDatePicker
