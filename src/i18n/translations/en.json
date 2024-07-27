@@ -155,7 +155,8 @@
       "a_diploma": "Diploma",
       "b_ug": "UG",
       "c_pg": "PG",
-      "d_phd": "PHD"
+      "d_phd": "PHD",
+      "noEducationLevels": "Education levels are not present for selected academic year"
     },
     "academicMasters": {
       "title": "Academic Masters",
@@ -346,7 +347,7 @@
       "subFacultyRequired": "Sub Faculty of Study is required",
       "commencementYearRequired": "Commencement Year is required",
       "eduUnitRequired": "Education Unit is required",
-      "educationUnit": "Education Unit",
+      "educationUnit": "Educational Unit",
       "action": "Action",
       "activeDepartments": "Active Departments",
       "closedDepartments": "Closed Departments",
@@ -676,7 +677,7 @@
 
         "validation": {
           "firstNameRequired": "Enter First Name",
-          "middlenameRequired": "Enter Middle Name",
+          "middleNameRequired": "Enter Middle Name",
           "lastNameRequired": "Enter Last Name",
           "motherNameRequired": "Enter Mother's Name",
           "displayNameRequired": "Select Display Name",

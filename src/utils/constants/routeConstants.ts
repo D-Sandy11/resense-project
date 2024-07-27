@@ -1,6 +1,7 @@
 export const ROUTES = {
   LANDING_PAGE: "/login",
   NOT_FOUND: "/not-found",
+  UNDER_DEVELOPMENT_PAGE: "/under-development-page",
   ACCESS_LIST: "/access-list",
   INVALID_INVITATION: "/invalid-invitation",
   DASHBOARD: "/dashboard",

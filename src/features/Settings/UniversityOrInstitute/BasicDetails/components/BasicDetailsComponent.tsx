@@ -15,6 +15,7 @@ import translator from "@/i18n/translator";
 import { IBasicDetailsComponentProps } from "@/features/Settings/UniversityOrInstitute/universityOrInstitute";
 
 import { EDIT } from "@/assets/all-svg";
+import { UNIVERSITY } from "@/features/Settings/constants";
 
 const { Text } = Typography;
 
@@ -27,6 +28,7 @@ const BasicDetailsComponent: React.FC<IBasicDetailsComponentProps> = ({
   stateOptions,
   onCountryChange,
   basicDetailsInitialValues,
+  organisation_type,
 }) => {
   return (
     <AntdFlex vertical className="flex-1 ovf-y">
@@ -50,7 +52,13 @@ const BasicDetailsComponent: React.FC<IBasicDetailsComponentProps> = ({
           </AntdFlex>
           <AntdFlex vertical gap={20}>
             <AntdFlex vertical>
-              <CustomAsteriskMark value={translator("settings.uniInstDetails.uniInstName")} />
+              <CustomAsteriskMark
+                value={
+                  organisation_type == UNIVERSITY
+                    ? translator("settings.uniInstDetails.universityTitle")
+                    : translator("settings.uniInstDetails.instituteTitle")
+                }
+              />
               <Text className="fs-4 form-text">{basicDetailsInitialValues.uniInstName}</Text>
             </AntdFlex>
             <AntdFlex vertical>

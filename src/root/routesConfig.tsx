@@ -12,9 +12,19 @@ import { ROUTES } from "@/utils/constants/routeConstants";
 import Settings from "@/features/Settings";
 import Employees from "@/features/Employees";
 import VisionAndMission from "@/features/VisionAndMission";
+import UnderDevelopmentPage from "@/shared/UnderDevelopmentPage";
 
-const { NOT_FOUND, LANDING_PAGE, ACCESS_LIST, INVALID_INVITATION, DASHBOARD, SETTINGS, EMPLOYEES, VISION_AND_MISSION } =
-  ROUTES;
+const {
+  NOT_FOUND,
+  UNDER_DEVELOPMENT_PAGE,
+  LANDING_PAGE,
+  ACCESS_LIST,
+  INVALID_INVITATION,
+  DASHBOARD,
+  SETTINGS,
+  EMPLOYEES,
+  VISION_AND_MISSION,
+} = ROUTES;
 
 export interface IRoutesConfig {
   key: string;
@@ -32,6 +42,15 @@ const routesConfig: Array<IRoutesConfig> = [
     path: NOT_FOUND,
     element: <NotFound />,
     isProtected: false,
+    isClient: true,
+    isHeader: false,
+    isSidebar: false,
+  },
+  {
+    key: "underDevelopmentPage",
+    path: UNDER_DEVELOPMENT_PAGE,
+    element: <UnderDevelopmentPage />,
+    isProtected: true,
     isClient: true,
     isHeader: false,
     isSidebar: false,

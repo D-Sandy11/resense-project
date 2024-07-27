@@ -51,7 +51,7 @@ const EmployeeRecords: React.FC = () => {
 
   // Pagination States
   const [currentPage, setCurrentPage] = useState<number>(1);
-  const [pageSize, setPageSize] = useState<number>(2);
+  const [pageSize, setPageSize] = useState<number>(10);
 
   // Create new employee modal state and toggle function
   const [isModalOpen, setIsModalOpen] = useState(false);

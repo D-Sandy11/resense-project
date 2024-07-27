@@ -124,6 +124,7 @@ const BasicDetailContainer: React.FC<IBasicDetailContainerProps> = ({ organisati
           stateOptions={formattedStateOptions || []}
           onCountryChange={handleCountryChange}
           basicDetailsInitialValues={basicDetailsInitialValues}
+          organisation_type={attributes.organisation_type}
         />
       )}
     </>

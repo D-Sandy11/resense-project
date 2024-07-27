@@ -70,6 +70,7 @@ const AcademicYearsComponent: React.FC<IAcademicProps> = ({
             width={700}
             primaryButtonText="Add"
             cancelText="Cancel"
+            isPrimaryButtonDisabled={!(addFormik.isValid && addFormik.dirty)}
             handlePrimaryButtonClick={() => addFormik.handleSubmit()}
             handleOnCancel={handleButtonClick}
             className="rs-org-modal rs-org-modal-md"

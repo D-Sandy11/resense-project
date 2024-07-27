@@ -122,7 +122,6 @@ export interface ICreateJoiningInformationContainer {
 }
 
 export interface ICreateJoiningInformationModalBody {
-  selectedEducationalUnit: string | null;
   orgType: string;
   employeeDropdownList: IEmployeesDropdownApiResponseData | undefined;
   form: FormInstance;

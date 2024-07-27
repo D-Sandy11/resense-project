@@ -31,6 +31,11 @@ const AcademicYearSection: React.FC<IAcademicYearSection> = ({ level, values, er
               format={DATE_FORMAT_YYYY_MM_DD}
               onChange={(date) => setFieldValue(startDateField, date ? date.format(DATE_FORMAT_YYYY_MM_DD) : undefined)}
               className="wp100"
+              placement="bottomLeft"
+              disabledDate={(current) => {
+                const academicYearStart = dayjs(values.academicYear.split("-")[0]);
+                return current && current < academicYearStart;
+              }}
             />
           </AntdForm.Item>
         </AntdFlex>
@@ -46,6 +51,11 @@ const AcademicYearSection: React.FC<IAcademicYearSection> = ({ level, values, er
               format={DATE_FORMAT_YYYY_MM_DD}
               onChange={(date) => setFieldValue(endDateField, date ? date.format(DATE_FORMAT_YYYY_MM_DD) : undefined)}
               className="wp100"
+              placement="bottomLeft"
+              disabledDate={(current) => {
+                const academicYearStart = dayjs(values.academicYear.split("-")[0]);
+                return current && current < academicYearStart;
+              }}
             />
           </AntdForm.Item>
         </AntdFlex>

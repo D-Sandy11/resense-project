@@ -12,7 +12,7 @@ import { EDIT, DELETE, CLOSE_PROGRAM, ACADEMIC, CLOSED_DEPARMENTS } from "@/feat
 import translator from "@/i18n/translator";
 import { departmentCodeRegex } from "@/utils/constants/validateConstant";
 
-export const departmentColumns = (organisationType: string) => {
+export const departmentColumns = (organisationType: string, isClosedDepartment: boolean = false) => {
   const columns = [
     {
       title: translator("settings.departments.departmentName"),
@@ -58,7 +58,15 @@ export const departmentColumns = (organisationType: string) => {
     },
   ];
 
-  if (organisationType !== orgType.UNIVERSITY) {
+  if (isClosedDepartment) {
+    columns.splice(7, 0, {
+      title: translator("settings.departments.closureYear"),
+      dataIndex: ["attributes", "closure_year"],
+      key: "closureYear",
+    });
+  }
+
+  if (organisationType !== orgType.UNIVERSITY && organisationType !== orgType.COLLEGE) {
     return columns.filter((column) => column.key !== "eduLevel");
   }
 
@@ -88,7 +96,7 @@ export const nonAcaDepartmentColumns = (organisationType: string) => {
       render: (item: IDepartment) => <ActionPopoverContainer item={item} />,
     },
   ];
-  if (organisationType !== orgType.UNIVERSITY) {
+  if (organisationType !== orgType.UNIVERSITY && organisationType !== orgType.COLLEGE) {
     return columns.filter((column) => column.key !== "eduLevel");
   }
 
@@ -243,4 +251,5 @@ export const closureYearArray: { value: string; label: string }[] = [
 
 export const orgType = {
   UNIVERSITY: "University",
+  COLLEGE: "College",
 };

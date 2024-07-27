@@ -84,6 +84,7 @@ export interface IBasicDetailsComponentProps {
   stateOptions: IOption[];
   onCountryChange: (selectedCountry: string) => void;
   basicDetailsInitialValues: IBasicDetailsOrganizationValues;
+  organisation_type: string;
 }
 
 export interface IBluNodeDetailsProps {

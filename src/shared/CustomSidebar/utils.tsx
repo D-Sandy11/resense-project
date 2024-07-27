@@ -12,6 +12,7 @@ import {
 
 import { ADMISSION, ATTENDANCE, DASHBOARD, EMPLOYEE, VISIONANDMISSION } from "@/shared/CustomSidebar/constants";
 import translator from "@/i18n/translator";
+import { AntdTooltip } from "@/core/AntdWrappers";
 
 export type MenuItem = Required<MenuProps>["items"][number];
 
@@ -109,27 +110,51 @@ export const vissionAndMissionMenu: MenuItem[] = [
 export const tabItems: TabsProps["items"] = [
   {
     key: DASHBOARD,
-    label: "My Dashboard",
+    label: (
+      <AntdTooltip title="This page is curretly under development">
+        <span>My Dashboard</span>
+      </AntdTooltip>
+    ),
     icon: <AppstoreOutlined />,
+    disabled: true,
   },
   {
     key: EMPLOYEE,
-    label: "Employee",
+    label: (
+      <AntdTooltip title="Employee">
+        <span>Employee</span>
+      </AntdTooltip>
+    ),
     icon: <UserOutlined />,
   },
   {
     key: ADMISSION,
-    label: "Admission",
+    label: (
+      <AntdTooltip title="This page is curretly under development">
+        <span>Admission</span>
+      </AntdTooltip>
+    ),
     icon: <AuditOutlined />,
+    disabled: true,
   },
   {
     key: ATTENDANCE,
-    label: "Attendance",
+    label: (
+      <AntdTooltip title="This page is curretly under development">
+        <span>Attendance</span>
+      </AntdTooltip>
+    ),
     icon: <CheckOutlined />,
+    disabled: true,
   },
   {
     key: VISIONANDMISSION,
-    label: "VisionAndMission",
+    label: (
+      <AntdTooltip title="This page is curretly under development">
+        <span>VissionAndMission</span>
+      </AntdTooltip>
+    ),
     icon: <RightCircleOutlined />,
+    disabled: true,
   },
 ];

@@ -78,19 +78,20 @@ const ErpCoordinatorActionPopoverContainer: React.FC<IErpCoordinatorActionPopove
   //   }
   // };
 
-  // const deleteAllDocumentsForErpCoordinatorFromDigitalOcean = async (erpCoordinatorUid: string) => {
-  //   try {
-  //     const filePath = `${s3ClientSingleton.bucketName}/${org_uid}/${SCHEMA_NAMES.ERP_COORDINATOR}/${erpCoordinatorUid}`;
+  const deleteAllDocumentsForErpCoordinatorFromDigitalOcean = async (erpCoordinatorUid: string) => {
+    try {
+      const filePath = `${s3ClientSingleton.bucketName}/${org_uid}/${SCHEMA_NAMES.ERP_COORDINATOR}/${erpCoordinatorUid}`;
 
-  //     const deleteFromDigitalOceanResponse = await s3ClientSingleton.deleteFile(filePath);
+      const deleteFromDigitalOceanResponse = await s3ClientSingleton.deleteFile(filePath);
 
-  //     if (deleteFromDigitalOceanResponse && formik?.values?.documents) {
-  //       deleteAllDocumentsFromDB(formik.values.documents);
-  //     }
-  //   } catch (error) {
-  //     console.log("Documents delete failed", error);
-  //   }
-  // };
+      // if (deleteFromDigitalOceanResponse && formik?.values?.documents) {
+      //   deleteAllDocumentsFromDB(formik.values.documents);
+      // }
+      console.log("All files related to this ERP coordinator deleted successfully", deleteFromDigitalOceanResponse);
+    } catch (error) {
+      console.log("Documents delete failed", error);
+    }
+  };
 
   // -------------------------------------------------------------------------------------------------------------
 
@@ -263,7 +264,10 @@ const ErpCoordinatorActionPopoverContainer: React.FC<IErpCoordinatorActionPopove
         // Delete api call
         const response = await deleteErpCoordinator(rowData?.attributes?.uid);
 
+        // TODO: delete all doc of this erp coordinator
+
         if (response?.data?.success) {
+          deleteAllDocumentsForErpCoordinatorFromDigitalOcean(response?.data?.data?.attributes?.uid ?? "");
           setIsModalOpen(!isModalOpen);
           formik.resetForm();
           setSelectedAction("");

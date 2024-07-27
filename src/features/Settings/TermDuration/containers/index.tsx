@@ -21,9 +21,9 @@ import {
   useFetchTermListQuery,
 } from "@/features/Settings/TermDuration/api";
 
-import { IOption, ITabChildrenProps } from "@/features/Settings/TermDuration/termDuration";
-
 import { termDurationColumns } from "@/features/Settings/TermDuration/utils";
+
+import { IOption, ITabChildrenProps } from "@/features/Settings/TermDuration/termDuration";
 
 interface ITerm1 {
   academic_pattern?: string;
