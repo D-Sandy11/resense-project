@@ -14,6 +14,7 @@ import translator from "@/i18n/translator";
 import { IEduLevelItem, IBluNodeDetailsProps } from "@/features/Settings/UniversityOrInstitute/universityOrInstitute";
 
 import { themeConfig } from "@/ThemeConfig";
+import { UNIVERSITY } from "@/features/Settings/constants";
 
 const { Text } = Typography;
 
@@ -27,18 +28,29 @@ const BluNodeDetailsComponent: React.FC<IBluNodeDetailsProps> = ({
   academicYearsData,
   handleEditClick,
   selectedItem,
+  organisation_type,
 }) => {
   return (
     <AntdFlex vertical>
       <AntdFlex vertical justify="flex-start" className="py-1.5">
         <AntdFlex vertical gap={12} className="px-2">
           <AntdFlex>
-            <Text className="fs-5 fw-medium">{translator("settings.uniInstDetails.orgAndYear")}</Text>
+            <Text className="fs-5 fw-medium">
+              {organisation_type == UNIVERSITY
+                ? translator("settings.uniInstDetails.uniAndYear")
+                : translator("settings.uniInstDetails.instAndYear")}
+            </Text>
           </AntdFlex>
           <AntdRow gutter={[20, 20]}>
             <AntdCol span={8}>
               <AntdFlex vertical gap="small">
-                <CustomAsteriskMark value={translator("settings.uniInstDetails.orgId")} />
+                <CustomAsteriskMark
+                  value={
+                    organisation_type == UNIVERSITY
+                      ? translator("settings.uniInstDetails.uniId")
+                      : translator("settings.uniInstDetails.instId")
+                  }
+                />
                 <Text className="fs-4 form-text">{bluNodeDetailsInitialValues.orgId}</Text>
               </AntdFlex>
             </AntdCol>
