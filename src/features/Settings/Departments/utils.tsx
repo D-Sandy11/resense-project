@@ -66,7 +66,7 @@ export const departmentColumns = (organisationType: string, isClosedDepartment: 
     });
   }
 
-  if (organisationType !== orgType.UNIVERSITY) {
+  if (organisationType !== orgType.UNIVERSITY && organisationType !== orgType.COLLEGE) {
     return columns.filter((column) => column.key !== "eduLevel");
   }
 
@@ -96,7 +96,7 @@ export const nonAcaDepartmentColumns = (organisationType: string) => {
       render: (item: IDepartment) => <ActionPopoverContainer item={item} />,
     },
   ];
-  if (organisationType !== orgType.UNIVERSITY) {
+  if (organisationType !== orgType.UNIVERSITY && organisationType !== orgType.COLLEGE) {
     return columns.filter((column) => column.key !== "eduLevel");
   }
 
@@ -251,4 +251,5 @@ export const closureYearArray: { value: string; label: string }[] = [
 
 export const orgType = {
   UNIVERSITY: "University",
+  COLLEGE: "College",
 };
