@@ -74,4 +74,5 @@ export const ACADEMICS_ROUTES = {
   MASTER: "masters" + "/*",
   COURSE_CATEGORY: "course-category",
   ELECTIVE_SPECIALIZATION: "elective-specialization",
+  FINAL_RESULT_TOOL_TYPE: "result-tool-type",
 };

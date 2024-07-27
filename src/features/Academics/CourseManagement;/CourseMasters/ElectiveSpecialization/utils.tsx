@@ -3,7 +3,7 @@ import { DELETE, EDIT } from "../../constants";
 import translator from "@/i18n/translator";
 import ElectiveSpecializationActionPopOver from "./containers/ElectiveSpecializationActionPopOver";
 
-export const updatedInitialValues = (electiveSpecializationData: IElectiveSpecializationType) => ({
+export const updatedInitialValues = (electiveSpecializationData: IElectiveSpecializationType | undefined) => ({
   name: electiveSpecializationData?.name,
   subfaculty_key: electiveSpecializationData?.subfaculty_key,
 });

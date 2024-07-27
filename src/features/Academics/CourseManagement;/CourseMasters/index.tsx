@@ -9,8 +9,9 @@ import translator from "@/i18n/translator";
 import { ACADEMICS_ROUTES } from "@/utils/constants/routeConstants";
 import CourseCatgoriesContainer from "./CourseCategory/containers";
 import ElectiveSpecializationContainer from "./ElectiveSpecialization/containers";
+import FinalResultToolTypeContainer from "./FinalResultToolType/containers";
 
-const { COURSE_CATEGORY, ELECTIVE_SPECIALIZATION } = ACADEMICS_ROUTES;
+const { COURSE_CATEGORY, ELECTIVE_SPECIALIZATION, FINAL_RESULT_TOOL_TYPE } = ACADEMICS_ROUTES;
 
 const CourseMaster: React.FC = () => {
   const items = [
@@ -23,6 +24,11 @@ const CourseMaster: React.FC = () => {
       key: ELECTIVE_SPECIALIZATION,
       label: "Elective Specializations",
       children: <ElectiveSpecializationContainer />,
+    },
+    {
+      key: FINAL_RESULT_TOOL_TYPE,
+      label: "Final Result Tool Types",
+      children: <FinalResultToolTypeContainer />,
     },
   ];
 

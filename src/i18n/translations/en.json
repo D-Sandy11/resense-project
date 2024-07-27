@@ -837,6 +837,19 @@
       "validation": {
         "name": "Please enter Name"
       }
+    },
+    "result_tool_type": {
+      "result_tool_type": "Final Result Tool Type",
+      "title": "Final Result Tool Types",
+      "addButton": "Create Final Result Tool Types",
+      "createTitle": "Create Final Result Tool Type",
+      "addPlacholder": "Enter Final Result Tool Type",
+      "editModalTitle": "Edit Final Result Tool Type",
+      "deleteModalTitle": "Delete Final Result Tool Type",
+
+      "validation": {
+        "name": "Please enter Name"
+      }
     }
   }
 }

@@ -1,16 +1,16 @@
 export interface IFetchCourseMasterRequest {
-  uid: string;
+  uid: string | undefined;
 }
 
 export interface ICourseCategoryType {
-  name: string;
-  subfaculty_key: string;
+  name: string | undefined;
+  subfaculty_key: string | undefined;
   uid?: string;
   is_deletable?: boolean;
 }
 
 export interface ICourseCategory {
-  course_category: ICourseCategoryType;
+  course_category: ICourseCategoryType | undefined;
 }
 
 export interface ICourseCategoryAttributes {
@@ -54,8 +54,8 @@ export interface IFetchSubFacultyRequest {
   subfaculty_key?: item.subfaculty_key;
 }
 export interface IElectiveSpecializationType {
-  name: string;
-  subfaculty_key: string;
+  name: string | undefined;
+  subfaculty_key: string | undefined;
   uid?: string;
   is_deletable?: boolean;
 }
@@ -95,3 +95,42 @@ export interface IActionPopoverContainerElectiveSpecializationProps {
 }
 
 export type ApiElectiveSpecializationResponse = IElectiveSpecializationResponse;
+export interface IResultToolTypeType {
+  name: string | undefined;
+  uid?: string | undefined;
+  is_deletable?: boolean;
+}
+
+export interface IResultToolType {
+  tool_types: IResultToolTypeType;
+}
+
+export interface IResultToolTypeAttributes {
+  name: string;
+  uid: string;
+  is_deletable: boolean;
+}
+
+export interface IResultToolTypeData {
+  id: string;
+  type: string;
+  attributes: IResultToolTypeType;
+}
+
+export interface IResultToolTypeResponse {
+  success: boolean;
+  data: IResultToolTypeData[];
+  message: string;
+}
+
+export interface IShowResultToolTypeResponse {
+  success: boolean;
+  data: IResultToolTypeData;
+  message: string;
+}
+
+export interface IActionPopoverContainerResultToolTypeProps {
+  item: IResultToolTypeData;
+}
+
+export type ApiResultToolTypeResponse = IResultToolTypeResponse;

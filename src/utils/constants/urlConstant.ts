@@ -82,3 +82,4 @@ export const ORG_SETTING_URL = "org_settings";
 //Course Master
 export const COURSE_CATEGORY_URL = "course_categories";
 export const ELECTIVE_SPECIALIZATION_URL = "elective_specializations";
+export const RESULT_TOOL_TYPE_URL = "final_result_tool_types";

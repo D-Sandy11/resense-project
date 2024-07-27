@@ -1,0 +1,97 @@
+import React, { useEffect, useState } from "react";
+import { skipToken } from "@reduxjs/toolkit/query";
+import { AntdForm } from "@/core/AntdWrappers";
+import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
+import { initialValue, programActionList, updatedInitialValues } from "../utils";
+import { DELETE } from "@/utils/constants/apiConstants";
+import { IActionPopoverContainerResultToolTypeProps, IResultToolTypeType, IResultToolType } from "../../course_master";
+import { useUpdateResultToolTypeMutation, useDeleteResultToolTypeMutation, useShowResultToolTypeQuery } from "../api";
+import ResultToolTypeModalBody from "../components/ResultToolTypeModalBody";
+
+const ResultToolTypeActionPopOver: React.FC<IActionPopoverContainerResultToolTypeProps> = ({ item }) => {
+  const [isOpen, setIsOpen] = useState(false);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [selectedAction, setSelectedAction] = useState("");
+  const [initialValues, setInitialValues] = useState<IResultToolTypeType>(initialValue);
+
+  const isDeleteAction = selectedAction === DELETE;
+
+  const [updateResultToolTypeMutation] = useUpdateResultToolTypeMutation();
+  const [deleteResultToolTypeMutation] = useDeleteResultToolTypeMutation();
+
+  const { data, refetch } = useShowResultToolTypeQuery(isModalOpen ? { uid: item.attributes.uid } : skipToken);
+
+  const showResultToolType = data?.data?.attributes;
+
+  const [form] = AntdForm.useForm();
+
+  useEffect(() => {
+    if (isModalOpen) {
+      refetch();
+    }
+  }, [isModalOpen, refetch]);
+
+  useEffect(() => {
+    const newInitialValues = updatedInitialValues(showResultToolType);
+    setInitialValues(newInitialValues);
+
+    form.setFieldsValue(newInitialValues);
+  }, [showResultToolType, form]);
+
+  const handleOnUpdate = async (values: IResultToolTypeType) => {
+    const resultToolTypeData: IResultToolType = {
+      tool_types: {
+        name: values.name,
+      },
+    };
+    const response = await updateResultToolTypeMutation({
+      id: item.attributes.uid,
+      data: resultToolTypeData,
+    });
+    const { data } = response;
+
+    if (data?.success) {
+      toggleModal();
+      form.resetFields();
+    }
+  };
+
+  const handleOnDelete = async () => {
+    const response = await deleteResultToolTypeMutation(item.attributes.uid);
+    const { data } = response;
+
+    if (data?.success) {
+      toggleModal();
+    }
+  };
+
+  const togglePopoverOpen = () => setIsOpen(!isOpen);
+  const toggleModal = () => setIsModalOpen(!isModalOpen);
+  const formName = isDeleteAction ? "deleteResultToolType" : "updateResultToolType";
+
+  return (
+    <NewCustomActionPopoverComponent
+      formName={formName}
+      form={form}
+      actionListArray={programActionList()}
+      isOpen={isOpen}
+      selectedAction={selectedAction}
+      togglePopoverOpen={togglePopoverOpen}
+      setSelectedAction={setSelectedAction}
+      width={700}
+      isModalOpen={isModalOpen}
+      toggleModal={toggleModal}
+      className={!isDeleteAction ? "rs-org-modal rs-org-modal-md" : "rs-org-modal rs-org-modal-sm"}
+    >
+      <ResultToolTypeModalBody
+        formName={formName}
+        form={form}
+        handleFormSubmit={isDeleteAction ? handleOnDelete : handleOnUpdate}
+        initialValues={initialValues}
+        isDeleteAction={isDeleteAction}
+      />
+    </NewCustomActionPopoverComponent>
+  );
+};
+
+export default ResultToolTypeActionPopOver;

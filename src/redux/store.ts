@@ -24,6 +24,7 @@ import visionMissionuniversityApi from "@/features/VisionAndMission/UniversityIn
 import visionMissionDepartmentApi from "@/features/VisionAndMission/DepartmentLevel/api";
 import courseCategoryApi from "@/features/Academics/CourseManagement;/CourseMasters/CourseCategory/api";
 import electiveSpecializationApi from "@/features/Academics/CourseManagement;/CourseMasters/ElectiveSpecialization/api";
+import resultToolTypeApi from "@/features/Academics/CourseManagement;/CourseMasters/FinalResultToolType/api";
 
 import employeeApi from "@/features/Employees/EmployeesRecords/api";
 import erpCoordinatorsApi from "@/features/Settings/ErpCoordinator/api";
@@ -64,6 +65,7 @@ const store = configureStore({
       erpCoordinatorsApi.middleware,
       courseCategoryApi.middleware,
       electiveSpecializationApi.middleware,
+      resultToolTypeApi.middleware,
     ]),
   devTools: true,
 });

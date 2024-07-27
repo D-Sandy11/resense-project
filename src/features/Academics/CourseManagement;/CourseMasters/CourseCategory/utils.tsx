@@ -3,7 +3,7 @@ import { ICourseCategoryData, ICourseCategoryType } from "../course_master";
 import CourseCategoryActionPopOver from "./containers/CourseCategoryActionPopOver";
 import { DELETE, EDIT } from "../../constants";
 
-export const updatedInitialValues = (courseCategoryData: ICourseCategoryType) => ({
+export const updatedInitialValues = (courseCategoryData: ICourseCategoryType | undefined) => ({
   name: courseCategoryData?.name,
   subfaculty_key: courseCategoryData?.subfaculty_key,
 });
