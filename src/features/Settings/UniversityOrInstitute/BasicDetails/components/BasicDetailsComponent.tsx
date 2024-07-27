@@ -55,8 +55,8 @@ const BasicDetailsComponent: React.FC<IBasicDetailsComponentProps> = ({
               <CustomAsteriskMark
                 value={
                   organisation_type == UNIVERSITY
-                    ? translator("settings.uniInstDetails.universityTitle")
-                    : translator("settings.uniInstDetails.instituteTitle")
+                    ? translator("settings.uniInstDetails.universityName")
+                    : translator("settings.uniInstDetails.instituteName")
                 }
               />
               <Text className="fs-4 form-text">{basicDetailsInitialValues.uniInstName}</Text>

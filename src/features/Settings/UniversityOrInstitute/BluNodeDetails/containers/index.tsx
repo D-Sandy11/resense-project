@@ -172,6 +172,7 @@ const BluNodeDetailContainer: React.FC<IBluNodeDetailContainerProps> = ({ organi
       academicYearsData={academicYearsData}
       handleEditClick={handleEditClick}
       selectedItem={selectedItem}
+      organisation_type={attributes.organisation_type}
     />
   );
 };

@@ -107,7 +107,13 @@
       "startingYearRequired": "Please select Starting Year.",
       "update": "Update",
       "cancel": "cancel",
-      "startingYearHelpText": "Academic Year from which you want to save/view the data. It can be changed anytime depending upon your requirements and the data being filled in the BluNode"
+      "startingYearHelpText": "Academic Year from which you want to save/view the data. It can be changed anytime depending upon your requirements and the data being filled in the BluNode",
+      "universityName": "University Name",
+      "instituteName": "Institute Name",
+      "uniAndYear": "University and Year",
+      "uniId": "University ID",
+      "instAndYear": "Institute and Year",
+      "instId": "Institute ID"
     },
     "academicYear": {
       "title": "Academic Years",

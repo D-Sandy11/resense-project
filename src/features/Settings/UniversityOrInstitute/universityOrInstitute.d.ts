@@ -97,7 +97,8 @@ export interface IBluNodeDetailsProps {
   bluNodeDetailsInitialValues: IBluNodeDetailsInitialValuesi;
   academicYearsData: IUpdateUniInstAcademicResponsei;
   handleEditClick: (item: TItemType, modifier: string) => void;
-  selectedItem: IEduLevelItem | IValuesStartingYear | null; //SelectedItem;
+  selectedItem: IEduLevelItem | IValuesStartingYear | null;
+  organisation_type: string;
 }
 
 interface IAdmin {
