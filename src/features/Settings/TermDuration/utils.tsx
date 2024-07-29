@@ -149,7 +149,7 @@ export const termDurationEditValidationSchema = () =>
     term2StartDate: Yup.date().required("settings.termDuration.startDateRequired"),
     term2EndDate: Yup.date()
       .required("settings.termDuration.endDateRequired")
-      .min(Yup.ref("term2StartDate"), "settings.termDuration.dateRangeValidation--"),
+      .min(Yup.ref("term2StartDate"), "settings.termDuration.dateRangeValidation"),
   });
 
 export const programActionList = () => [

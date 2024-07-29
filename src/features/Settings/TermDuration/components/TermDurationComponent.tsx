@@ -16,6 +16,7 @@ const TermDuration: React.FC<ITermDurationProps> = ({
   academicYears,
   termDataList,
   tabItems,
+  selectedAcademicYearFromList,
   //onTermTypeChange, TODO : Need to implement in future
 }) => {
   return (
@@ -50,6 +51,9 @@ const TermDuration: React.FC<ITermDurationProps> = ({
                   />
                 </AntdFlex> */}
                 <AntdFlex vertical gap="middle" className="rs-tabs">
+                  <Title level={5} className="table-with-heading m-1">
+                    {selectedAcademicYearFromList}
+                  </Title>
                   {tabItems.length > 0 && <CustomTab items={tabItems} />}
                 </AntdFlex>
               </AntdFlex>

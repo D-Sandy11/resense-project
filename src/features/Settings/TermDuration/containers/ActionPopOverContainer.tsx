@@ -5,7 +5,7 @@ import { useFormik } from "formik";
 import TermDurationEditForm from "@/features/Settings/TermDuration/components/TermDurationEditModal";
 import CustomActionPopoverComponent from "@/shared/CustomActionPopover";
 
-import { useEditTermDurationMutation } from "@/features/Settings/TermDuration/api";
+import { useEditTermDurationMutation, useFetchListKeyValueDataQuery } from "@/features/Settings/TermDuration/api";
 import { programActionList, termDurationEditValidationSchema } from "@/features/Settings/TermDuration/utils";
 import { TERM_PATTERN } from "@/features/Settings/constants";
 
@@ -16,14 +16,21 @@ import {
   ITermDurationDataRequest,
   ITermDurationRequest,
 } from "@/features/Settings/TermDuration/termDuration";
+import { mapSingleValueWithLabels } from "@/utils/mapKeyWithLabels";
 
 const ActionPopOverContainer: React.FC<IActionPopOverContainerprops> = ({ item }) => {
+  console.log("item==>" + JSON.stringify(item));
+
   const [editTermDuration] = useEditTermDurationMutation();
   const [isOpen, setIsOpen] = useState(false);
   const togglePopoverOpen = () => setIsOpen(!isOpen);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const toggleEditModal = () => setIsModalOpen(!isModalOpen);
   const [selectedAction, setSelectedAction] = useState("");
+
+  const { data: listKeyValueData } = useFetchListKeyValueDataQuery({
+    value: ["edu_levels"],
+  });
 
   const handleOnUpdate = async (values: ITermDurationEdit) => {
     const isTermDatesUndefined = (...terms: [string | boolean, string | boolean][]) => {
@@ -102,7 +109,7 @@ const ActionPopOverContainer: React.FC<IActionPopOverContainerprops> = ({ item }
     term3EndDate: item.term3_end_date,
     applyToAll: false,
     academicYear: item.academicYear,
-    educationLevel: item.educationLevel,
+    educationLevel: mapSingleValueWithLabels(item.educationLevel, listKeyValueData?.data?.edu_levels),
     termType: item.termType,
     academicPattern: item.academic_pattern,
     term1Uid: item.term1_uid,

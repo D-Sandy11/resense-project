@@ -53,6 +53,7 @@ export interface ITermDurationProps {
   termDataList: { [key: string]: ITerm1[] } | undefined;
   tabItems: ITabItem[];
   onTermTypeChange: (selectedTermType: string) => void;
+  selectedAcademicYearFromList: string;
 }
 
 interface ITabItem {

@@ -35,6 +35,10 @@ const TermDurationSection: React.FC<ITermDurationSection> = ({ term, values, err
                     setFieldValue(startDateField, date ? date.format(DATE_FORMAT_YYYY_MM_DD) : undefined)
                   }
                   className="wp100"
+                  disabledDate={(current) => {
+                    const academicYearStart = dayjs(values.academicYear.split("-")[0]);
+                    return current && current < academicYearStart;
+                  }}
                 />
               </AntdForm.Item>
             </AntdCol>
@@ -55,6 +59,10 @@ const TermDurationSection: React.FC<ITermDurationSection> = ({ term, values, err
                     setFieldValue(endDateField, date ? date.format(DATE_FORMAT_YYYY_MM_DD) : undefined)
                   }
                   className="wp100"
+                  disabledDate={(current) => {
+                    const academicYearStart = dayjs(values.academicYear.split("-")[0]);
+                    return current && current < academicYearStart;
+                  }}
                 />
               </AntdForm.Item>
             </AntdCol>

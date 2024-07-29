@@ -149,6 +149,7 @@ const TermDuration = () => {
           termDataList={termDataList}
           tabItems={tabItems || []}
           onTermTypeChange={onTermTypeChange}
+          selectedAcademicYearFromList={selectedAcademicYearFromList}
         />
       )}
     </>
