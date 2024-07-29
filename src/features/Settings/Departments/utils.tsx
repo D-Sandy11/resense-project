@@ -24,11 +24,7 @@ export const departmentColumns = (organisationType: string, isClosedDepartment: 
       dataIndex: ["attributes", "code"],
       key: "departmentCode",
     },
-    {
-      title: translator("settings.departments.educationUnit"),
-      dataIndex: ["attributes", "edu_unit_name"],
-      key: "eduLevel",
-    },
+
     {
       title: translator("settings.departments.eduLevel"),
       dataIndex: ["attributes", "edu_levels"],
@@ -66,6 +62,14 @@ export const departmentColumns = (organisationType: string, isClosedDepartment: 
     });
   }
 
+  if (organisationType == orgType.UNIVERSITY) {
+    columns.splice(2, 0, {
+      title: translator("settings.departments.educationUnit"),
+      dataIndex: ["attributes", "edu_unit_name"],
+      key: "eduLevel",
+    });
+  }
+
   if (organisationType !== orgType.UNIVERSITY && organisationType !== orgType.COLLEGE) {
     return columns.filter((column) => column.key !== "eduLevel");
   }
@@ -86,16 +90,19 @@ export const nonAcaDepartmentColumns = (organisationType: string) => {
       key: "departmentCode",
     },
     {
-      title: translator("settings.departments.educationUnit"),
-      dataIndex: ["attributes", "edu_unit_name"],
-      key: "eduLevel",
-    },
-    {
       title: translator("settings.departments.action"),
       key: "action",
       render: (item: IDepartment) => <ActionPopoverContainer item={item} />,
     },
   ];
+
+  if (organisationType == orgType.UNIVERSITY) {
+    columns.splice(2, 0, {
+      title: translator("settings.departments.educationUnit"),
+      dataIndex: ["attributes", "edu_unit_name"],
+      key: "eduLevel",
+    });
+  }
   if (organisationType !== orgType.UNIVERSITY && organisationType !== orgType.COLLEGE) {
     return columns.filter((column) => column.key !== "eduLevel");
   }
