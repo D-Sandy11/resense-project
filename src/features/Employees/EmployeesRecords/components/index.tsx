@@ -160,9 +160,9 @@ const EmployeeComponent: React.FC<IEmployeeComponent> = ({
       </AntdRow>
 
       {/* Employees Table Section */}
-      <AntdFlex>
+      <AntdFlex className="flex-1 ovf-auto">
         <CustomTable
-          scroll={{ x: true }}
+          scroll={{ x: true, y: "true" }}
           rowSelection={{ selectedRowKeys, onChange: onSelectChange }}
           isPagination={{
             showQuickJumper: true,
@@ -178,6 +178,7 @@ const EmployeeComponent: React.FC<IEmployeeComponent> = ({
           columns={filteredColumns}
           isLoading={isLoading}
           onChange={handleTableChange}
+          className="rs-org-scroll-table"
         />
       </AntdFlex>
 
