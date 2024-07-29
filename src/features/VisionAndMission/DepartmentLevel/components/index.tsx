@@ -1,19 +1,36 @@
-import React from "react";
+/* eslint-disable @typescript-eslint/no-explicit-any */
+
+import React, { useState } from "react";
 
 import DepartmentComponentModal from "@/features/VisionAndMission/DepartmentLevel/components/DepartmentComponentModal";
 import DepartmentActionPopOver from "@/features/VisionAndMission/DepartmentLevel/containers/ActionPopOverContainer";
 import DownloadReportModal from "@/features/VisionAndMission/DepartmentLevel/components/DownloadReportModal";
 
-import { AntdButton, AntdCol, AntdCollapse, AntdList, AntdRow, AntdSelect, AntdTypography } from "@/core/AntdWrappers";
-import { FileOutlined } from "@/core/AntdIconsWrappers";
+import {
+  AntdButton,
+  AntdCol,
+  AntdCollapse,
+  AntdList,
+  AntdRow,
+  AntdSelect,
+  AntdSpace,
+  AntdTypography,
+} from "@/core/AntdWrappers";
+import { DeleteOutlined, DownloadOutlined, EyeOutlined, FileOutlined } from "@/core/AntdIconsWrappers";
+
+import { RootState } from "@/redux/store";
+import { useAppSelector } from "@/redux/reduxHooks";
+
 import CustomModal from "@/shared/CustomModal";
 import translator from "@/i18n/translator";
 
-import { DOWNLOAD } from "@/features/VisionAndMission/contants";
+import { DOWNLOAD, UNIVERSITY } from "@/features/VisionAndMission/contants";
 import {
   IDeaprtmentComponentProps,
   IDepartmentListProps,
   IEducationalProps,
+  IDocument,
+  IUploadedFile,
 } from "@/features/VisionAndMission/DepartmentLevel/department";
 
 const { Panel } = AntdCollapse;
@@ -44,26 +61,72 @@ const DepartmentComponent: React.FC<IDeaprtmentComponentProps> = ({
   handleDownloadReport,
   handleCreateModal,
   concatenatedYears,
+  handleDeleteFile,
+  handleDownloadFile,
+  handleViewFileClick,
+  handleUploadFile,
+  filesListArray,
+  beforeUpload,
+  onFileChange,
+  canCreate,
 }) => {
+  const {
+    data: {
+      attributes: { organisation_type },
+    },
+  } = useAppSelector((state: RootState) => state.login);
+
+  const [isDeleteDocModalOpen, setIsDeleteDocModalOpen] = useState(false);
+  const [currentItem, setCurrentItem] = useState<any>();
+
+  const handleCancelDocModalClick = () => {
+    setIsDeleteDocModalOpen(!isDeleteDocModalOpen);
+  };
+
+  const toggleDeleteDocModal = () => {
+    setIsDeleteDocModalOpen(!isDeleteDocModalOpen);
+  };
+
+  const onConfirmDocumentDeleteClick = () => {
+    if (currentItem) {
+      handleDeleteFile(currentItem?.attributes?.url, currentItem?.attributes?.uid);
+      toggleDeleteDocModal();
+    }
+  };
+
+  const handleRemoveFile = (file: any) => {
+    if (file.name) {
+      formik.setFieldValue(
+        "documents",
+        formik.values.documents.filter((doc: IUploadedFile) => doc.uid != file.uid),
+      );
+    } else {
+      setCurrentItem(file);
+      toggleDeleteDocModal();
+    }
+  };
+
   return (
     <>
       <AntdRow>
         <Title level={4}>{translator("visiosnAndMission.department.title")}</Title>
       </AntdRow>
       <AntdRow gutter={16}>
-        <AntdCol span={6}>
-          <AntdSelect
-            onChange={(value, option) => handleEduUnitChange(value, option as IEducationalProps)}
-            value={selectedEducationalist ? selectedEducationalist : educationalist[0]?.value}
-            options={educationalist.map((unit) => ({
-              value: unit.value,
-              label: unit.label,
-            }))}
-            onBlur={formik.handleBlur}
-            className="wp100"
-            placeholder={translator("visiosnAndMission.universityOrInstitue.selectEducationaList")}
-          />
-        </AntdCol>
+        {organisation_type === UNIVERSITY && (
+          <AntdCol span={6}>
+            <AntdSelect
+              onChange={(value, option) => handleEduUnitChange(value, option as IEducationalProps)}
+              value={selectedEducationalist ? selectedEducationalist : educationalist[0]?.value}
+              options={educationalist.map((unit) => ({
+                value: unit.value,
+                label: unit.label,
+              }))}
+              onBlur={formik.handleBlur}
+              className="wp100"
+              placeholder={translator("visiosnAndMission.universityOrInstitue.selectEducationaList")}
+            />
+          </AntdCol>
+        )}
         <AntdCol span={6}>
           <AntdSelect
             onChange={(value, option) => handleDepartmentChange(value, option as IDepartmentListProps)}
@@ -75,7 +138,6 @@ const DepartmentComponent: React.FC<IDeaprtmentComponentProps> = ({
             onBlur={formik.handleBlur}
             className="wp100"
             placeholder={translator("visiosnAndMission.department.selectDepartmentList")}
-            disabled={!selectedEducationalist}
           />
         </AntdCol>
       </AntdRow>
@@ -86,9 +148,15 @@ const DepartmentComponent: React.FC<IDeaprtmentComponentProps> = ({
           </AntdButton>
         </AntdCol>
         <AntdCol>
-          <AntdButton type="primary" onClick={handleCreateModal}>
-            {translator("visiosnAndMission.universityOrInstitue.createButton")}
-          </AntdButton>
+          {canCreate === true ? (
+            <AntdButton type="primary" onClick={handleCreateModal}>
+              {translator("visiosnAndMission.universityOrInstitue.createButton")}
+            </AntdButton>
+          ) : (
+            <AntdButton type="primary" onClick={handleCreateModal} disabled>
+              {translator("visiosnAndMission.universityOrInstitue.createButton")}
+            </AntdButton>
+          )}
         </AntdCol>
       </AntdRow>
       <AntdCollapse accordion>
@@ -139,10 +207,54 @@ const DepartmentComponent: React.FC<IDeaprtmentComponentProps> = ({
                 </AntdList>
               </AntdCol>
             </AntdRow>
+            <AntdRow>
+              <ul>
+                {Object.entries(filesListArray)?.map(([f_uid, files]) => {
+                  const documents = files as IDocument[];
+
+                  return documents.map((fileUrl: IDocument) => {
+                    if (f_uid !== item.attributes.uid) return null;
+
+                    return (
+                      <li key={fileUrl.attributes.url}>
+                        <AntdSpace>
+                          {fileUrl.attributes.file_name}
+                          <AntdButton
+                            icon={<EyeOutlined />}
+                            onClick={() => handleViewFileClick(fileUrl.attributes.url)}
+                          />
+                          <AntdButton
+                            icon={<DownloadOutlined />}
+                            onClick={() => handleDownloadFile(fileUrl.attributes.url)}
+                          />
+                          <DeleteOutlined onClick={() => handleRemoveFile(fileUrl)} />
+                        </AntdSpace>
+                      </li>
+                    );
+                  });
+                })}
+              </ul>
+            </AntdRow>
           </Panel>
         ))}
       </AntdCollapse>
-
+      {isDeleteDocModalOpen && (
+        <CustomModal
+          title={translator("documents.deleteModalTitle")}
+          isOpen={isDeleteDocModalOpen}
+          closable={false}
+          footer={null}
+          width={700}
+          primaryButtonText={translator("documents.delete")}
+          cancelText={translator("documents.cancel")}
+          handlePrimaryButtonClick={onConfirmDocumentDeleteClick}
+          handleOnCancel={handleCancelDocModalClick}
+          isDanger={true}
+          className="rs-org-modal rs-org-modal-sm"
+        >
+          {translator("documents.deleteModalContent")}
+        </CustomModal>
+      )}
       {selectedAction === DOWNLOAD ? (
         <CustomModal
           title={translator("visiosnAndMission.department.downloadModalTitle")}
@@ -192,6 +304,13 @@ const DepartmentComponent: React.FC<IDeaprtmentComponentProps> = ({
             selectedDepartmentValue={selectedDepartmentValue}
             selectedDepartmentLabel={selectedDepartmentLabel}
             handleEducationalistChange={handleEducationalistChange}
+            handleDeleteFile={handleDeleteFile}
+            handleDownloadFile={handleDownloadFile}
+            handleViewFileClick={handleViewFileClick}
+            handleUploadFile={handleUploadFile}
+            beforeUpload={beforeUpload}
+            filesListArray={filesListArray}
+            onFileChange={onFileChange}
           />
         </CustomModal>
       )}

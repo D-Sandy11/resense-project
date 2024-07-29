@@ -30,6 +30,7 @@ import {
   ProfileFilled,
   InboxOutlined,
   EyeOutlined,
+  DownloadOutlined,
 } from "@ant-design/icons";
 
 export {
@@ -64,4 +65,5 @@ export {
   ProfileFilled,
   InboxOutlined,
   EyeOutlined,
+  DownloadOutlined,
 };

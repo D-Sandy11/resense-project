@@ -13,9 +13,6 @@ import {
 } from "@/shared/CustomSidebar/utils";
 
 import { ADMISSION, ATTENDANCE, DASHBOARD, EMPLOYEE, VISIONANDMISSION } from "@/shared/CustomSidebar/constants";
-import { ROUTES } from "@/utils/constants/routeConstants";
-
-const { UNDER_DEVELOPMENT_PAGE } = ROUTES;
 
 interface IMenuComponents {
   activeKey: string;
@@ -44,7 +41,7 @@ const MenuComponents: React.FC<IMenuComponents> = ({ activeKey }) => {
         navigate("/vision-and-mission/univeristy-institute");
         break;
       case "department":
-        navigate(UNDER_DEVELOPMENT_PAGE);
+        navigate("/vision-and-mission/department");
         break;
       default:
         navigate("/dashboard");

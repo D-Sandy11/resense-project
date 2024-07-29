@@ -545,6 +545,10 @@
     "pleaseInput": "Please enter"
   },
 
+  "visionAndMissionMenu": {
+    "visionAndMission": "Vision and Mission"
+  },
+
   "visiosnAndMission": {
     "universityOrInstitue": {
       "title": "University/Institute Vision & Mission",

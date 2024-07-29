@@ -38,6 +38,7 @@ export const createInitialValues = {
     },
   ],
   academicYears: [] as string[],
+  documents: [],
 };
 
 export const validationSchema = Yup.object().shape({
@@ -78,6 +79,7 @@ export const downloadInitalValues = {
   from_year: "",
   to_year: "",
   academicYears: [] as string[],
+  documents: [],
 };
 
 export const downloadValidationSchema = Yup.object().shape({
@@ -102,7 +104,7 @@ export const departmentActionList = (permissions: IPermissions) =>
       key: UNFREEZE,
       value: "modal.unfreeze",
       modalTitle: "visiosnAndMission.department.unfreezeModalTitle",
-      visible: permissions.can_freeze,
+      visible: permissions.can_unfreeze,
     },
     {
       key: DELETE,

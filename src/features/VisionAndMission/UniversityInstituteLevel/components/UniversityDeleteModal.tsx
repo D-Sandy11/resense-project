@@ -1,15 +1,32 @@
 import React from "react";
 
-import { AntdCard, AntdCol, AntdDivider, AntdRow, AntdTag, AntdTypography } from "@/core/AntdWrappers";
+import {
+  AntdButton,
+  AntdCard,
+  AntdCol,
+  AntdDivider,
+  AntdRow,
+  AntdSpace,
+  AntdTag,
+  AntdTypography,
+} from "@/core/AntdWrappers";
 
 import translator from "@/i18n/translator";
 
-import { IUniversityDeleteProps } from "@/features/VisionAndMission/UniversityInstituteLevel/univerisity";
+import { IDocument, IUniversityDeleteProps } from "@/features/VisionAndMission/UniversityInstituteLevel/univerisity";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
+import { DownloadOutlined, EyeOutlined } from "@/core/AntdIconsWrappers";
 
 const { Text, Paragraph, Title } = AntdTypography;
 
-const UniversityDeleteModal: React.FC<IUniversityDeleteProps> = ({ item, components, selectedEducationalistLabel }) => {
+const UniversityDeleteModal: React.FC<IUniversityDeleteProps> = ({
+  item,
+  components,
+  selectedEducationalistLabel,
+  filesListArray,
+  handleDownloadFile,
+  handleViewFileClick,
+}) => {
   return (
     <AntdCard>
       <AntdRow gutter={16}>
@@ -55,6 +72,30 @@ const UniversityDeleteModal: React.FC<IUniversityDeleteProps> = ({ item, compone
       <AntdDivider />
       <Title level={5}>{translator("visiosnAndMission.universityOrInstitue.documentForReference")}:</Title>
       <Text>{translator("visiosnAndMission.universityOrInstitue.noDocumentUploaded")}:</Text>
+      <AntdRow>
+        <ul>
+          {Object.entries(filesListArray)?.map(([f_uid, files]) => {
+            const documents = files as IDocument[];
+
+            return documents.map((fileUrl: IDocument) => {
+              if (f_uid !== item.attributes.uid) return null;
+
+              return (
+                <li key={fileUrl.attributes.url}>
+                  <AntdSpace>
+                    {fileUrl.attributes.file_name}
+                    <AntdButton icon={<EyeOutlined />} onClick={() => handleViewFileClick(fileUrl.attributes.url)} />
+                    <AntdButton
+                      icon={<DownloadOutlined />}
+                      onClick={() => handleDownloadFile(fileUrl.attributes.url)}
+                    />
+                  </AntdSpace>
+                </li>
+              );
+            });
+          })}
+        </ul>
+      </AntdRow>
     </AntdCard>
   );
 };

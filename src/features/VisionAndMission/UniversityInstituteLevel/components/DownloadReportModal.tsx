@@ -43,7 +43,7 @@ const DownloadReportModal: React.FC<IDownloadReportProps> = ({
               mode="multiple"
               onBlur={formik.handleBlur}
               value={formik.values.academicYears}
-              options={concatenatedYears.map((year) => ({ value: year.value, label: year.label }))}
+              options={concatenatedYears?.map((year) => ({ value: year.value, label: year.label }))}
             />
           </AntdForm.Item>
         </AntdCol>
