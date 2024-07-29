@@ -149,8 +149,8 @@
   }
 
   &.rs-org-scroll-table {
-    .ant-table-header {
-      height: auto;
+    .ant-table-body {
+      flex: 1;
     }
   }
 }
