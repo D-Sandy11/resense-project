@@ -67,7 +67,7 @@ const CreateJoiningInformationContainer: React.FC<ICreateJoiningInformationConta
 
   // Handler for educational unit change
   const handleEducationalUnitChange = (value: string) => {
-    const selectedUnit = employeeDropdownList?.educational_unit_list.find(
+    const selectedUnit = employeeDropdownList?.educational_unit_list?.find(
       (unit: IDropdownValues) => unit.value === value,
     );
     setDepartments(selectedUnit ? selectedUnit.list_of_departments : []);
@@ -77,7 +77,7 @@ const CreateJoiningInformationContainer: React.FC<ICreateJoiningInformationConta
   };
 
   useEffect(() => {
-    const selectedUnit = employeeDropdownList?.educational_unit_list.find(
+    const selectedUnit = employeeDropdownList?.educational_unit_list?.find(
       (unit: IDropdownValues) => unit.value === form.getFieldValue("edu_unit_uid"),
     );
     setDepartments(selectedUnit ? selectedUnit.list_of_departments : []);
@@ -89,8 +89,8 @@ const CreateJoiningInformationContainer: React.FC<ICreateJoiningInformationConta
   // Handler for department selection
   const handleDepartmentChange = (value: string) => {
     const selectedDepartment = employeeDropdownList?.educational_unit_list
-      .flatMap((eduUnit: IEducationalDropdownValues) => eduUnit.list_of_departments)
-      .find((department: IDropdownValues | undefined) => department?.value === value);
+      ?.flatMap((eduUnit: IEducationalDropdownValues) => eduUnit.list_of_departments)
+      ?.find((department: IDropdownValues | undefined) => department?.value === value);
 
     setSelectedDepartmentType(selectedDepartment?.type || "");
 
@@ -108,7 +108,7 @@ const CreateJoiningInformationContainer: React.FC<ICreateJoiningInformationConta
 
   // Handler for designation selection
   const handleDesignationChange = (value: string) => {
-    const selected = employeeDropdownList?.designation_list.find(
+    const selected = employeeDropdownList?.designation_list?.find(
       (designation: IDropdownValues) => designation.value === value,
     );
     setSelectedDesignation(selected);
