@@ -30,7 +30,7 @@ import {
   IErpCoordinatorActionPopoverContainer,
 } from "@/features/Settings/ErpCoordinator/ErpCoordinator";
 import { IDocumentsPathArray } from "@/features/Settings/ErpCoordinator/containers/ErpCoordinatorListing";
-import { validationSchema } from "@/features/Settings/ErpCoordinator/validtions";
+import { validationSchema } from "@/features/Settings/ErpCoordinator/validations";
 import { SUCCESS } from "@/utils/constants/appConstants";
 
 const ErpCoordinatorActionPopoverContainer: React.FC<IErpCoordinatorActionPopoverContainer> = ({ rowData }) => {

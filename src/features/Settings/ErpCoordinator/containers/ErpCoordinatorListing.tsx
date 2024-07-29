@@ -21,7 +21,7 @@ import { setNotification } from "@/shared/Notification/slice";
 import translator from "@/i18n/translator";
 
 import { addErpCoordinatorInitialValues, erpCoordinatorTypesForGetListApi } from "../utils";
-import { validationSchema } from "../validtions";
+import { validationSchema } from "../validations";
 
 import { ERP_COORDINATOR_RESOURCEABLE_TYPE } from "../constants";
 import { SCHEMA_NAMES } from "@/shared/DigitalOceanDocsUtils/constants";

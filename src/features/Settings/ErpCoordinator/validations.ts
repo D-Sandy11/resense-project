@@ -7,7 +7,7 @@ yesterday.setDate(today.getDate() - 1);
 export const validationSchema = Yup.object().shape({
   name: Yup.string().required("erpCoordinator.errors.nameRequired"),
   from: Yup.date()
-    .required("erpCoordinator.errors.nameRequired")
+    .required("erpCoordinator.errors.fromDateRequired")
     .min(yesterday, "erpCoordinator.errors.fromDateGreaterThanToday"),
   to: Yup.date()
     .nullable()

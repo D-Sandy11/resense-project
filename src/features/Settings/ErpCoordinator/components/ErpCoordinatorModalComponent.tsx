@@ -180,6 +180,10 @@ const ErpCoordinatorModalComponent: React.FC<IErpCoordinatorComponent> = ({
                     }}
                     onBlur={handleBlur}
                     value={values.from ? dayjs(values.from) : null}
+                    disabledDate={(current) => {
+                      const today = dayjs().startOf("day");
+                      return current && current < today;
+                    }}
                   />
                 </AntdForm.Item>
               </AntdCol>
@@ -199,6 +203,10 @@ const ErpCoordinatorModalComponent: React.FC<IErpCoordinatorComponent> = ({
                     }}
                     onBlur={handleBlur}
                     value={values.to ? dayjs(values.to) : null}
+                    disabledDate={(current) => {
+                      const today = dayjs().startOf("day");
+                      return current && current < today;
+                    }}
                   />
                 </AntdForm.Item>
               </AntdCol>

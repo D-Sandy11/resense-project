@@ -762,6 +762,7 @@
       "nameRequired": "Name is required",
       "fromDateRequired": "From date is required",
       "fromDateGreaterThanToday": "From date should be greater than Today's date",
+      "toDateGreaterThanToday": "To date should be greater than Today's date",
       "toDateGreaterThanFromDate": "To date should be greater than From date"
     },
     "name": "Name",
