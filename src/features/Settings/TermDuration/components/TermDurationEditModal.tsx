@@ -37,7 +37,7 @@ const TermDurationEditForm: React.FC<ITermDurationEditModal> = ({ setFieldValue,
         <AntdCol span={12}>
           <AntdFlex vertical>
             <CustomAsteriskMark value={translator("settings.termDuration.educationLevels")} />
-            <Text className="form-text fs-4">{values.educationLevel}</Text>
+            <Text className="form-text fs-4">{values.educationLevelLabel}</Text>
           </AntdFlex>
         </AntdCol>
         <AntdCol span={12}>
