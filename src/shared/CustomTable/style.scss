@@ -46,7 +46,7 @@
       position: sticky;
       top: 0;
       background: var(--grey98Shade);
-      z-index: 2;
+      z-index: 9;
 
       .ant-table-cell {
         font-size: 0.75rem;
@@ -145,6 +145,12 @@
       .table-footer-btn-text {
         color: var(--slate-gray);
       }
+    }
+  }
+
+  &.rs-org-scroll-table {
+    .ant-table-body {
+      flex: 1;
     }
   }
 }
