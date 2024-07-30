@@ -18,7 +18,7 @@ import {
   ITermDurationDataRequest,
 } from "@/features/Settings/TermDuration/termDuration";
 
-const { FETCH_ACADEMIC_YEARS, FETCH_TERM_DETAILS, UPDATE_ACADEMIC_PATTERN, ADD_ACADEMIC_PATTERN } = TERM_DURATION_URL;
+const { FETCH_ACADEMIC_YEARS, FETCH_TERM_DETAILS, ADD_UPDATE_ACADEMIC_PATTERN } = TERM_DURATION_URL;
 
 const termDurationApi = createApi({
   reducerPath: "termDurationApi",
@@ -50,7 +50,7 @@ const termDurationApi = createApi({
     }),
     editTermDuration: builder.mutation<IEditApiResponse, ITermDurationDataRequest>({
       query: (data) => ({
-        url: UPDATE_ACADEMIC_PATTERN,
+        url: ADD_UPDATE_ACADEMIC_PATTERN,
         method: PUT,
         data,
         showSuccesNotification: true,
@@ -59,7 +59,7 @@ const termDurationApi = createApi({
     }),
     addTermDuration: builder.mutation<IEditApiResponse, ITermDurationDataRequest>({
       query: (data) => ({
-        url: ADD_ACADEMIC_PATTERN,
+        url: ADD_UPDATE_ACADEMIC_PATTERN,
         method: POST,
         data,
         showSuccesNotification: true,
