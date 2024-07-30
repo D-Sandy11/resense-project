@@ -2,7 +2,7 @@ import { createApi } from "@reduxjs/toolkit/query/react";
 
 import axiosBaseQuery from "@/axiosconfig/baseQuery";
 
-import { GET, PUT } from "@/utils/constants/apiConstants";
+import { GET, POST, PUT } from "@/utils/constants/apiConstants";
 
 import { SYSTEM_CONSTANTS, TERM_DURATION_URL } from "@/utils/constants/urlConstant";
 import { TERM_DURATION_LIST } from "@/features/Settings/constants";
@@ -18,7 +18,7 @@ import {
   ITermDurationDataRequest,
 } from "@/features/Settings/TermDuration/termDuration";
 
-const { FETCH_ACADEMIC_YEARS, FETCH_TERM_DETAILS, UPDATE_ACADEMIC_PATTERN } = TERM_DURATION_URL;
+const { FETCH_ACADEMIC_YEARS, FETCH_TERM_DETAILS, UPDATE_ACADEMIC_PATTERN, ADD_ACADEMIC_PATTERN } = TERM_DURATION_URL;
 
 const termDurationApi = createApi({
   reducerPath: "termDurationApi",
@@ -57,6 +57,15 @@ const termDurationApi = createApi({
       }),
       invalidatesTags: [TERM_DURATION_LIST],
     }),
+    addTermDuration: builder.mutation<IEditApiResponse, ITermDurationDataRequest>({
+      query: (data) => ({
+        url: ADD_ACADEMIC_PATTERN,
+        method: POST,
+        data,
+        showSuccesNotification: true,
+      }),
+      invalidatesTags: [TERM_DURATION_LIST],
+    }),
   }),
 });
 
@@ -65,6 +74,7 @@ export const {
   useFetchAcademicYearsQuery,
   useFetchListKeyValueDataQuery,
   useEditTermDurationMutation,
+  useAddTermDurationMutation,
 } = termDurationApi;
 
 export default termDurationApi;
