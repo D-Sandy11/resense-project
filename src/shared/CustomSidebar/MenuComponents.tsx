@@ -13,7 +13,14 @@ import {
   academics,
 } from "@/shared/CustomSidebar/utils";
 
-import { ADMISSION, ATTENDANCE, DASHBOARD, EMPLOYEE, VISIONANDMISSION,ACADEMICS } from "@/shared/CustomSidebar/constants";
+import {
+  ADMISSION,
+  ATTENDANCE,
+  DASHBOARD,
+  EMPLOYEE,
+  VISIONANDMISSION,
+  ACADEMICS,
+} from "@/shared/CustomSidebar/constants";
 
 interface IMenuComponents {
   activeKey: string;

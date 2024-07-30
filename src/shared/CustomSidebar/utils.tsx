@@ -8,6 +8,7 @@ import {
   SettingOutlined,
   MailOutlined,
   RightCircleOutlined,
+  ReadOutlined,
 } from "@/core/AntdIconsWrappers";
 
 import {
@@ -173,6 +174,6 @@ export const tabItems: TabsProps["items"] = [
   {
     key: ACADEMICS,
     label: "Academics",
-    icon: <CheckOutlined />,
+    icon: <ReadOutlined />,
   },
 ];

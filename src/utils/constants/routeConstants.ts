@@ -68,8 +68,10 @@ export const ERP_COORDINATOR_ROUTES = {
   OFFICE: "office",
 };
 
-export const ACADEMICS_ROUTES = {
+export const ACADEMIC_ROUTES = {
   COORDINATOR_TYPE: "coordinator-type",
+};
+export const ACADEMICS_ROUTES = {
   COURSE_MANAGEMENT: "course-management" + "/*",
   MASTER: "masters" + "/*",
   COURSE_CATEGORY: "course-category",
