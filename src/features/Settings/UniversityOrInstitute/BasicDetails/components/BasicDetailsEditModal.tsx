@@ -17,6 +17,8 @@ import translator from "@/i18n/translator";
 import { IbasicDetailsEditModal } from "@/features/Settings/UniversityOrInstitute/universityOrInstitute";
 
 import orgIcon from "@/assets/images/logo.png";
+import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
+import { UNIVERSITY } from "@/features/Settings/constants";
 
 const { Text, Title } = Typography;
 
@@ -29,6 +31,7 @@ const BasicDetailsEditModal: React.FC<IbasicDetailsEditModal> = ({
   countryOptions,
   stateOptions,
   onCountryChange,
+  organisation_type,
 }) => {
   return (
     <AntdForm layout="vertical">
@@ -39,10 +42,15 @@ const BasicDetailsEditModal: React.FC<IbasicDetailsEditModal> = ({
               <Text className="fw-medium">{translator("settings.uniInstDetails.name")}</Text>
             </AntdFlex>
             <AntdFlex vertical>
+              <CustomAsteriskMark
+                value={
+                  organisation_type == UNIVERSITY
+                    ? translator("settings.uniInstDetails.universityName")
+                    : translator("settings.uniInstDetails.instituteName")
+                }
+              />
               <AntdForm.Item
                 wrapperCol={{ span: 15 }}
-                labelCol={{ span: 15 }}
-                label={translator("settings.uniInstDetails.uniInstName")}
                 validateStatus={touched.uniInstName && errors.uniInstName ? "error" : ""}
                 help={touched.uniInstName && errors.uniInstName ? translator(errors.uniInstName) : ""}
               >
@@ -64,7 +72,8 @@ const BasicDetailsEditModal: React.FC<IbasicDetailsEditModal> = ({
             </AntdFlex>
             <AntdRow gutter={160}>
               <AntdCol span={8}>
-                <AntdForm.Item label={translator("settings.uniInstDetails.address")} className="mb-0">
+                <CustomAsteriskMark value={translator("settings.uniInstDetails.address")} />
+                <AntdForm.Item className="mb-0">
                   <AntdForm.Item
                     validateStatus={touched.addressLine1 && errors.addressLine1 ? "error" : ""}
                     help={touched.addressLine1 && errors.addressLine1 ? translator(errors.addressLine1) : ""}
@@ -90,8 +99,8 @@ const BasicDetailsEditModal: React.FC<IbasicDetailsEditModal> = ({
                 </AntdForm.Item>
               </AntdCol>
               <AntdCol span={8}>
+                <CustomAsteriskMark value={translator("settings.uniInstDetails.city")} />
                 <AntdForm.Item
-                  label={translator("settings.uniInstDetails.city")}
                   validateStatus={touched.city && errors.city ? "error" : ""}
                   help={touched.city && errors.city ? translator(errors.city) : ""}
                 >
@@ -104,8 +113,8 @@ const BasicDetailsEditModal: React.FC<IbasicDetailsEditModal> = ({
                 </AntdForm.Item>
               </AntdCol>
               <AntdCol span={8}>
+                <CustomAsteriskMark value={translator("settings.uniInstDetails.pincode")} />
                 <AntdForm.Item
-                  label={translator("settings.uniInstDetails.pincode")}
                   validateStatus={touched.pincode && errors.pincode ? "error" : ""}
                   help={touched.pincode && errors.pincode ? translator(errors.pincode) : ""}
                 >
@@ -122,8 +131,8 @@ const BasicDetailsEditModal: React.FC<IbasicDetailsEditModal> = ({
             <AntdRow gutter={160}>
               <AntdCol span={8}>
                 {/* To do  : We will implement using useForm()  */}
+                <CustomAsteriskMark value={translator("settings.uniInstDetails.country")} />
                 <AntdForm.Item
-                  label={translator("settings.uniInstDetails.country")}
                   validateStatus={touched.country && errors.country ? "error" : ""}
                   help={touched.country && errors.country ? translator(errors.country) : ""}
                 >
@@ -140,8 +149,8 @@ const BasicDetailsEditModal: React.FC<IbasicDetailsEditModal> = ({
                 </AntdForm.Item>
               </AntdCol>
               <AntdCol span={8}>
+                <CustomAsteriskMark value={translator("settings.uniInstDetails.state")} />
                 <AntdForm.Item
-                  label={translator("settings.uniInstDetails.state")}
                   validateStatus={touched.state && errors.state ? "error" : ""}
                   help={touched.state && errors.state ? translator(errors.state) : ""}
                 >
@@ -164,8 +173,8 @@ const BasicDetailsEditModal: React.FC<IbasicDetailsEditModal> = ({
             </AntdFlex>
             <AntdRow gutter={160}>
               <AntdCol span={8}>
+                <CustomAsteriskMark value={translator("settings.uniInstDetails.emailId")} />
                 <AntdForm.Item
-                  label={translator("settings.uniInstDetails.emailId")}
                   validateStatus={touched.emailId && errors.emailId ? "error" : ""}
                   help={touched.emailId && errors.emailId ? translator(errors.emailId) : ""}
                 >
@@ -178,8 +187,8 @@ const BasicDetailsEditModal: React.FC<IbasicDetailsEditModal> = ({
                 </AntdForm.Item>
               </AntdCol>
               <AntdCol span={8}>
+                <CustomAsteriskMark value={translator("settings.uniInstDetails.contactNumber")} />
                 <AntdForm.Item
-                  label={translator("settings.uniInstDetails.contactNumber")}
                   validateStatus={touched.contactNumber && errors.contactNumber ? "error" : ""}
                   help={touched.contactNumber && errors.contactNumber ? translator(errors.contactNumber) : ""}
                 >

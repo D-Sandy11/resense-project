@@ -164,7 +164,7 @@ body {
   .ant-list {
     .ant-list-item {
       &.sub-sidebar-menu-list {
-        padding: 0.5rem;
+        padding: 0;
         border-block-end: 1px solid var(--grey86);
       }
     }
@@ -173,8 +173,11 @@ body {
   .sub-sidebar-menu-list-item {
     font-size: 0.75rem;
 
-    &.active {
-      background-color: var(--pattens-blue);
+    &:hover,
+    &:focus,
+    &.active,
+    &:active {
+      background: var(--pattens-blue);
     }
   }
 
