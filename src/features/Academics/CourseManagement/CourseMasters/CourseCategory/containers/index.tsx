@@ -1,28 +1,31 @@
 import React, { useEffect, useState, useRef } from "react";
+import {
+  useListCourseCategoriesQuery,
+  useAddCourseCategoryMutation,
+} from "@/features/Academics/CourseManagement/CourseMasters/CourseCategory/api";
 import { AntdForm } from "@/core/AntdWrappers";
-import CourseCategoriesComponent from "../components";
-import { IElectiveSpecializationType, ISubFaculty } from "../../course_master"; // Ensure this is correctly imported
-import { useAddElectiveSpecializationMutation, useListElectiveSpecializationQuery } from "../api";
+import CourseCategoriesComponent from "@/features/Academics/CourseManagement/CourseMasters/CourseCategory/components/index";
+import { ICourseCategoryType, ISubFaculty } from "@/features/Academics/CourseManagement/CourseMasters/course_master";
 
-const ElectiveSpecializationContainer: React.FC = () => {
+const CourseCategoriesContainer: React.FC = () => {
   const [selectedSubFacultyLabel, setSelectedSubFacultyLabel] = useState<string>("");
   const [selectedSubFacultyValue, setSelectedSubFacultyValue] = useState<string>("");
 
-  const { data: fetchElectiveSpecializationData } = useListElectiveSpecializationQuery(
+  const { data: fetchCourseCategoryData } = useListCourseCategoriesQuery(
     selectedSubFacultyValue ? { subfaculty_key: selectedSubFacultyValue } : {},
   );
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [form] = AntdForm.useForm();
-  const [addElectiveSpecializationMutation] = useAddElectiveSpecializationMutation();
+  const [addCourseCategoryMutation] = useAddCourseCategoryMutation();
 
   const initialFetchHandled = useRef(false);
 
   const toggleModalOpen = () => setIsModalOpen(!isModalOpen);
 
-  const handleOnSubmit = async (values: IElectiveSpecializationType) => {
-    const response = await addElectiveSpecializationMutation({
-      elective_specialization: {
+  const handleOnSubmit = async (values: ICourseCategoryType) => {
+    const response = await addCourseCategoryMutation({
+      course_category: {
         name: values.name,
         subfaculty_key: selectedSubFacultyValue,
       },
@@ -52,23 +55,23 @@ const ElectiveSpecializationContainer: React.FC = () => {
 
   useEffect(() => {
     if (
-      fetchElectiveSpecializationData?.sub_faculties &&
+      fetchCourseCategoryData?.sub_faculties &&
       !initialFetchHandled.current &&
-      fetchElectiveSpecializationData?.sub_faculties?.length > 0
+      fetchCourseCategoryData?.sub_faculties?.length > 0
     ) {
-      const firstSubFaculty = fetchElectiveSpecializationData.sub_faculties[0];
+      const firstSubFaculty = fetchCourseCategoryData.sub_faculties[0];
       setSelectedSubFacultyLabel(firstSubFaculty.label);
       setSelectedSubFacultyValue(firstSubFaculty.value);
       initialFetchHandled.current = true;
     }
-  }, [fetchElectiveSpecializationData]);
+  }, [fetchCourseCategoryData]);
 
   return (
     <CourseCategoriesComponent
       form={form}
       isModalOpen={isModalOpen}
-      sub_faculties={fetchElectiveSpecializationData?.sub_faculties || []}
-      dataSource={fetchElectiveSpecializationData?.data || []}
+      sub_faculties={fetchCourseCategoryData?.sub_faculties || []}
+      dataSource={fetchCourseCategoryData?.data || []}
       toggleModalOpen={toggleModalOpen}
       handleFormSubmit={handleFormSubmit}
       handleOnCancel={handleOnCancel}
@@ -79,4 +82,4 @@ const ElectiveSpecializationContainer: React.FC = () => {
   );
 };
 
-export default ElectiveSpecializationContainer;
+export default CourseCategoriesContainer;

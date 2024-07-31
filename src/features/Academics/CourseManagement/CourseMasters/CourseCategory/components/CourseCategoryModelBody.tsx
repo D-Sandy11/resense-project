@@ -11,23 +11,12 @@ import {
 } from "@/core/AntdWrappers";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import translator from "@/i18n/translator";
-import { IElectiveSpecializationType } from "../../course_master";
+import { ICourseCategoryModalBody } from "@/features/Academics/CourseManagement/CourseMasters/course_master";
 import { humanizeText } from "@/utils/textUtils";
-import { FormInstance } from "antd";
-import { VALIDATE_ALPHA_NUMERIC, VALIDATE_START_WITH_NUMBER } from "../../../constants";
+import { VALIDATE_ALPHA_NUMERIC, VALIDATE_START_WITH_NUMBER } from "@/features/Academics/CourseManagement/constants";
 const { Text } = Typography;
 
-interface IElectiveSpecializationModalBody {
-  formName: string;
-  isDeleteAction: boolean;
-  form: FormInstance;
-  handleFormSubmit: (values: IElectiveSpecializationType) => void;
-  selectedSubFacultyValue?: string;
-  selectedSubFacultyLabel?: string;
-  initialValues: IElectiveSpecializationType | undefined;
-}
-
-const ElectiveSpecializationModalBody: React.FC<IElectiveSpecializationModalBody> = ({
+const CourseCategoryModalBody: React.FC<ICourseCategoryModalBody> = ({
   formName,
   form,
   selectedSubFacultyValue,
@@ -51,7 +40,9 @@ const ElectiveSpecializationModalBody: React.FC<IElectiveSpecializationModalBody
               <AntdTypography.Title level={5}>{translator("courseMaster.basicInfo")}</AntdTypography.Title>
               <AntdRow gutter={50}>
                 <AntdCol span={8}>
-                  <CustomAsteriskMark value={translator("courseMaster.elective_specialization.sub_faculty")} />
+                  <AntdFlex vertical gap="small">
+                    <Text className="fs-3 form-label-text">{translator("courseMaster.category.sub_faculty")}</Text>
+                  </AntdFlex>
                   <AntdForm.Item name="subfaculty_key" hidden initialValue={selectedSubFacultyValue}>
                     <AntdInput type="hidden" />
                   </AntdForm.Item>
@@ -67,18 +58,14 @@ const ElectiveSpecializationModalBody: React.FC<IElectiveSpecializationModalBody
             </AntdFlex>
             <AntdDivider />
             <AntdFlex vertical={true} gap={12}>
-              <AntdTypography.Title level={5}>
-                {translator("courseMaster.elective_specialization.title")}{" "}
-              </AntdTypography.Title>
+              <AntdTypography.Title level={5}>{translator("courseMaster.category.title")} </AntdTypography.Title>
               <AntdRow gutter={50}>
                 <AntdCol span={8}>
-                  <CustomAsteriskMark
-                    value={translator("courseMaster.elective_specialization.elective_specialization")}
-                  />
+                  <CustomAsteriskMark value={translator("courseMaster.category.course_category")} />
                   <AntdForm.Item
                     name="name"
                     rules={[
-                      { required: true, message: translator("courseMaster.elective_specialization.validation.name") },
+                      { required: true, message: translator("courseMaster.category.validation.name") },
                       {
                         validator: (_, value) => {
                           if (!value) {
@@ -95,7 +82,7 @@ const ElectiveSpecializationModalBody: React.FC<IElectiveSpecializationModalBody
                       },
                     ]}
                   >
-                    <AntdInput placeholder={translator("courseMaster.elective_specialization.addPlacholder")} />
+                    <AntdInput placeholder={translator("courseMaster.category.addPlacholder")} />
                   </AntdForm.Item>
                 </AntdCol>
               </AntdRow>
@@ -107,4 +94,4 @@ const ElectiveSpecializationModalBody: React.FC<IElectiveSpecializationModalBody
   );
 };
 
-export default ElectiveSpecializationModalBody;
+export default CourseCategoryModalBody;

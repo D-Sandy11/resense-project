@@ -2,11 +2,23 @@ import React, { useEffect, useState } from "react";
 import { skipToken } from "@reduxjs/toolkit/query";
 import { AntdForm } from "@/core/AntdWrappers";
 import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
-import CourseCategoryModalBody from "../components/CourseCategoryModelBody";
-import { DELETE } from "@/features/Employees/EmployeesSettings/constants";
-import { useUpdateCourseCategoryMutation, useDeleteCourseCategoryMutation, useShowCourseCategoryQuery } from "../api";
-import { IActionPopoverContainerCourseCategoryProps, ICourseCategory, ICourseCategoryType } from "../../course_master";
-import { initialValue, programActionList, updatedInitialValues } from "../utils";
+import CourseCategoryModalBody from "@/features/Academics/CourseManagement/CourseMasters/CourseCategory/components/CourseCategoryModelBody";
+import {
+  useUpdateCourseCategoryMutation,
+  useDeleteCourseCategoryMutation,
+  useShowCourseCategoryQuery,
+} from "@/features/Academics/CourseManagement/CourseMasters/CourseCategory/api";
+import {
+  IActionPopoverContainerCourseCategoryProps,
+  ICourseCategory,
+  ICourseCategoryType,
+} from "@/features/Academics/CourseManagement/CourseMasters/course_master";
+import {
+  initialValue,
+  programActionList,
+  updatedInitialValues,
+} from "@/features/Academics/CourseManagement/CourseMasters/CourseCategory/utils";
+import { DELETE } from "@/features/Academics/CourseManagement/constants";
 
 const CourseCategoryActionPopOver: React.FC<IActionPopoverContainerCourseCategoryProps> = ({ item }) => {
   const [isOpen, setIsOpen] = useState(false);

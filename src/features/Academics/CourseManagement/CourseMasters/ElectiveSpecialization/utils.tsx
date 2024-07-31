@@ -1,7 +1,10 @@
-import { IElectiveSpecializationType, IElectiveSpecializationData } from "../course_master";
-import { DELETE, EDIT } from "../../constants";
+import {
+  IElectiveSpecializationType,
+  IElectiveSpecializationData,
+} from "@/features/Academics/CourseManagement/CourseMasters/course_master";
+import { DELETE, EDIT } from "@/features/Academics/CourseManagement/constants";
 import translator from "@/i18n/translator";
-import ElectiveSpecializationActionPopOver from "./containers/ElectiveSpecializationActionPopOver";
+import ElectiveSpecializationActionPopOver from "@/features/Academics/CourseManagement/CourseMasters/ElectiveSpecialization/containers/ElectiveSpecializationActionPopOver";
 
 export const updatedInitialValues = (electiveSpecializationData: IElectiveSpecializationType | undefined) => ({
   name: electiveSpecializationData?.name,

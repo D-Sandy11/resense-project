@@ -1,8 +1,11 @@
 import React, { useState } from "react";
 import { AntdForm } from "@/core/AntdWrappers";
-import { useListResultToolTypeQuery, useAddResultToolTypeMutation } from "../api";
-import ResultToolTypeComponent from "../components";
-import { IResultToolTypeType } from "../../course_master";
+import {
+  useListResultToolTypeQuery,
+  useAddResultToolTypeMutation,
+} from "@/features/Academics/CourseManagement/CourseMasters/FinalResultToolType/api";
+import ResultToolTypeComponent from "@/features/Academics/CourseManagement/CourseMasters/FinalResultToolType/components/index";
+import { IResultToolTypeType } from "@/features/Academics/CourseManagement/CourseMasters/course_master";
 
 const FinalResultToolTypeContainer: React.FC = () => {
   const { data: fetchResultToolTypeData } = useListResultToolTypeQuery();

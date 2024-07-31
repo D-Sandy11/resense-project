@@ -2,11 +2,23 @@ import React, { useEffect, useState } from "react";
 import { skipToken } from "@reduxjs/toolkit/query";
 import { AntdForm } from "@/core/AntdWrappers";
 import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
-import { initialValue, programActionList, updatedInitialValues } from "../utils";
+import {
+  initialValue,
+  programActionList,
+  updatedInitialValues,
+} from "@/features/Academics/CourseManagement/CourseMasters/FinalResultToolType/utils";
 import { DELETE } from "@/utils/constants/apiConstants";
-import { IActionPopoverContainerResultToolTypeProps, IResultToolTypeType, IResultToolType } from "../../course_master";
-import { useUpdateResultToolTypeMutation, useDeleteResultToolTypeMutation, useShowResultToolTypeQuery } from "../api";
-import ResultToolTypeModalBody from "../components/ResultToolTypeModalBody";
+import {
+  IActionPopoverContainerResultToolTypeProps,
+  IResultToolTypeType,
+  IResultToolType,
+} from "@/features/Academics/CourseManagement/CourseMasters/course_master";
+import {
+  useUpdateResultToolTypeMutation,
+  useDeleteResultToolTypeMutation,
+  useShowResultToolTypeQuery,
+} from "@/features/Academics/CourseManagement/CourseMasters/FinalResultToolType/api";
+import ResultToolTypeModalBody from "@/features/Academics/CourseManagement/CourseMasters/FinalResultToolType/components/ResultToolTypeModalBody";
 
 const ResultToolTypeActionPopOver: React.FC<IActionPopoverContainerResultToolTypeProps> = ({ item }) => {
   const [isOpen, setIsOpen] = useState(false);

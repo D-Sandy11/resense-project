@@ -1,28 +1,20 @@
 import React from "react";
-import { Row, Col, FormInstance } from "antd";
-import { AntdButton, AntdFlex, AntdSelect, AntdTypography } from "@/core/AntdWrappers";
+import { AntdButton, AntdCol, AntdFlex, AntdRow, AntdSelect, AntdTypography } from "@/core/AntdWrappers";
 import { CustomTable } from "@/shared/CustomTable";
 import translator from "@/i18n/translator";
-import { categoryColumns, initialValue } from "../utils";
-import CourseCategoryModalBody from "./CourseCategoryModelBody";
-import { ICourseCategoryData, ISubFaculty } from "../../course_master";
+import {
+  electiveSpecializationColumns,
+  initialValue,
+} from "@/features/Academics/CourseManagement/CourseMasters/ElectiveSpecialization/utils";
+import {
+  IElectiveSpecializationComponentProps,
+  ISubFaculty,
+} from "@/features/Academics/CourseManagement/CourseMasters/course_master";
 import NewCustomModal from "@/shared/NewCustomModal";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
+import ElectiveSpecializationModalBody from "@/features/Academics/CourseManagement/CourseMasters/ElectiveSpecialization/components/ElectiveSpecializationModalBody";
 
-interface CourseCatgoriesComponentProps {
-  form: FormInstance;
-  isModalOpen: boolean;
-  sub_faculties: ISubFaculty[];
-  dataSource: ICourseCategoryData[];
-  toggleModalOpen: () => void;
-  handleFormSubmit: () => void;
-  handleOnCancel: () => void;
-  handleSubfacultyChange: (value: string, option: ISubFaculty) => void;
-  selectedSubFacultyLabel: string;
-  selectedSubFacultyValue: string;
-}
-
-const CourseCatgoriesComponent: React.FC<CourseCatgoriesComponentProps> = ({
+const CourseCatgoriesComponent: React.FC<IElectiveSpecializationComponentProps> = ({
   form,
   isModalOpen,
   sub_faculties,
@@ -34,22 +26,24 @@ const CourseCatgoriesComponent: React.FC<CourseCatgoriesComponentProps> = ({
   selectedSubFacultyLabel,
   selectedSubFacultyValue,
 }) => {
-  const formName = "courseCategory";
+  const formName = "electiveSpecialization";
   return (
     <>
       <AntdFlex vertical gap="large" className="flex-1 ovf-y px-1 py-1.5">
         <AntdFlex justify="space-between">
-          <AntdTypography.Title level={4}>{translator("courseMaster.category.title")}</AntdTypography.Title>
+          <AntdTypography.Title level={4}>
+            {translator("courseMaster.elective_specialization.title")}
+          </AntdTypography.Title>
           <AntdButton onClick={toggleModalOpen} type="primary">
-            {translator("courseMaster.category.addButton")}
+            {translator("courseMaster.elective_specialization.addButton")}
           </AntdButton>
         </AntdFlex>
 
-        <Row gutter={16}>
-          <Col span={6}>
-            <CustomAsteriskMark value={translator("courseMaster.category.sub_faculty")} />
+        <AntdRow gutter={16}>
+          <AntdCol span={6}>
+            <CustomAsteriskMark value={translator("courseMaster.elective_specialization.sub_faculty")} />
             <AntdSelect
-              placeholder={translator("courseMaster.category.selectSubFaculty")}
+              placeholder={translator("courseMaster.elective_specialization.selectSubFaculty")}
               onChange={(value, option) => handleSubfacultyChange(value, option as ISubFaculty)}
               options={sub_faculties.map((unit) => ({
                 value: unit.value,
@@ -58,17 +52,22 @@ const CourseCatgoriesComponent: React.FC<CourseCatgoriesComponentProps> = ({
               className="wp100"
               value={selectedSubFacultyLabel}
             />
-          </Col>
-        </Row>
+          </AntdCol>
+        </AntdRow>
 
         <AntdFlex className="flex-1 ovf-y">
-          <CustomTable dataSource={dataSource} columns={categoryColumns()} isPagination={false} className="wp100" />
+          <CustomTable
+            dataSource={dataSource}
+            columns={electiveSpecializationColumns()}
+            isPagination={false}
+            className="wp100"
+          />
         </AntdFlex>
 
         <NewCustomModal
           form={form}
           formName={formName}
-          title={translator("courseMaster.category.addButton")}
+          title={translator("courseMaster.elective_specialization.addButton")}
           isOpen={isModalOpen}
           closable={false}
           footer={null}
@@ -78,7 +77,7 @@ const CourseCatgoriesComponent: React.FC<CourseCatgoriesComponentProps> = ({
           handleOnCancel={handleOnCancel}
           className="rs-org-modal rs-org-modal-md"
         >
-          <CourseCategoryModalBody
+          <ElectiveSpecializationModalBody
             formName={formName}
             isDeleteAction={false}
             form={form}

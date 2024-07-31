@@ -4,20 +4,20 @@ import { GET, POST, PUT, DELETE } from "@/utils/constants/apiConstants";
 
 import axiosBaseQuery from "@/axiosconfig/baseQuery";
 import {
-  ApiElectiveSpecializationResponse,
+  IApiElectiveSpecializationResponse,
   IElectiveSpecialization,
   IElectiveSpecializationResponse,
   IFetchCourseMasterRequest,
   IFetchSubFacultyRequest,
   IShowElectiveSpecializationResponse,
-} from "../course_master";
+} from "@/features/Academics/CourseManagement/CourseMasters/course_master";
 
 const electiveSpecializationApi = createApi({
   reducerPath: "electiveSpecializationApi",
   baseQuery: axiosBaseQuery(),
   tagTypes: ["electiveSpecialization"],
   endpoints: (builder) => ({
-    addElectiveSpecialization: builder.mutation<ApiElectiveSpecializationResponse, IElectiveSpecialization>({
+    addElectiveSpecialization: builder.mutation<IApiElectiveSpecializationResponse, IElectiveSpecialization>({
       query: (data) => ({
         url: ELECTIVE_SPECIALIZATION_URL,
         method: POST,
@@ -27,7 +27,7 @@ const electiveSpecializationApi = createApi({
       invalidatesTags: ["electiveSpecialization"],
     }),
     updateElectiveSpecialization: builder.mutation<
-      ApiElectiveSpecializationResponse,
+      IApiElectiveSpecializationResponse,
       { id: string; data: IElectiveSpecialization }
     >({
       query: ({ id, data }) => ({
@@ -52,7 +52,7 @@ const electiveSpecializationApi = createApi({
         method: GET,
       }),
     }),
-    deleteElectiveSpecialization: builder.mutation<ApiElectiveSpecializationResponse, string>({
+    deleteElectiveSpecialization: builder.mutation<IApiElectiveSpecializationResponse, string>({
       query: (id) => ({
         url: `${ELECTIVE_SPECIALIZATION_URL}/${id}`,
         method: DELETE,

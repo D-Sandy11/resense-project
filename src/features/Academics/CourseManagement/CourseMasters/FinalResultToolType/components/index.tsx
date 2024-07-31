@@ -1,23 +1,16 @@
 import React from "react";
-import { FormInstance } from "antd";
 import { AntdButton, AntdFlex, AntdTypography } from "@/core/AntdWrappers";
 import { CustomTable } from "@/shared/CustomTable";
 import translator from "@/i18n/translator";
-import { categoryColumns, initialValue } from "../utils";
-import { IResultToolTypeData } from "../../course_master";
+import {
+  categoryColumns,
+  initialValue,
+} from "@/features/Academics/CourseManagement/CourseMasters/FinalResultToolType/utils";
 import NewCustomModal from "@/shared/NewCustomModal";
-import ResultToolTypeModalBody from "./ResultToolTypeModalBody";
+import ResultToolTypeModalBody from "@/features/Academics/CourseManagement/CourseMasters/FinalResultToolType/components/ResultToolTypeModalBody";
+import { IResultToolTypeComponentProps } from "@/features/Academics/CourseManagement/CourseMasters/course_master";
 
-interface CourseCatgoriesComponentProps {
-  form: FormInstance;
-  isModalOpen: boolean;
-  dataSource: IResultToolTypeData[];
-  toggleModalOpen: () => void;
-  handleFormSubmit: () => void;
-  handleOnCancel: () => void;
-}
-
-const ResultToolTypeComponent: React.FC<CourseCatgoriesComponentProps> = ({
+const ResultToolTypeComponent: React.FC<IResultToolTypeComponentProps> = ({
   form,
   isModalOpen,
   dataSource,

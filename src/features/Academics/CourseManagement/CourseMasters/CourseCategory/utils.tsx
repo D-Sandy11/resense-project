@@ -1,7 +1,10 @@
 import translator from "@/i18n/translator";
-import { ICourseCategoryData, ICourseCategoryType } from "../course_master";
-import CourseCategoryActionPopOver from "./containers/CourseCategoryActionPopOver";
-import { DELETE, EDIT } from "../../constants";
+import {
+  ICourseCategoryData,
+  ICourseCategoryType,
+} from "@/features/Academics/CourseManagement/CourseMasters/course_master";
+import CourseCategoryActionPopOver from "@/features/Academics/CourseManagement/CourseMasters/CourseCategory/containers/CourseCategoryActionPopOver";
+import { DELETE, EDIT } from "@/features/Academics/CourseManagement/constants";
 
 export const updatedInitialValues = (courseCategoryData: ICourseCategoryType | undefined) => ({
   name: courseCategoryData?.name,
@@ -20,8 +23,6 @@ export const categoryColumns = () => [
     key: "action",
     render: (_: string, record: ICourseCategoryData) =>
       record.attributes.is_deletable ? <CourseCategoryActionPopOver item={record} /> : "",
-    // TODO: Action Column to be right aligned
-    // align: "right" as AlignType,
   },
 ];
 

@@ -2,19 +2,10 @@ import React from "react";
 import { AntdCol, AntdForm, AntdInput, AntdRow, AntdFlex, Typography, AntdTypography } from "@/core/AntdWrappers";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import translator from "@/i18n/translator";
-import { IResultToolTypeType } from "../../course_master";
+import { IResultToolTypeModalBody } from "@/features/Academics/CourseManagement/CourseMasters/course_master";
 import { humanizeText } from "@/utils/textUtils";
-import { FormInstance } from "antd";
-import { VALIDATE_ALPHA_NUMERIC, VALIDATE_START_WITH_NUMBER } from "../../../constants";
+import { VALIDATE_ALPHA_NUMERIC, VALIDATE_START_WITH_NUMBER } from "@/features/Academics/CourseManagement/constants";
 const { Text } = Typography;
-
-interface IResultToolTypeModalBody {
-  formName: string;
-  isDeleteAction: boolean;
-  form: FormInstance;
-  handleFormSubmit: (values: IResultToolTypeType) => void;
-  initialValues: IResultToolTypeType;
-}
 
 const ResultToolTypeModalBody: React.FC<IResultToolTypeModalBody> = ({
   formName,

@@ -3,18 +3,22 @@ import { skipToken } from "@reduxjs/toolkit/query";
 import { AntdForm } from "@/core/AntdWrappers";
 import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
 import { DELETE } from "@/features/Employees/EmployeesSettings/constants";
-import { initialValue, programActionList, updatedInitialValues } from "../utils";
+import {
+  initialValue,
+  programActionList,
+  updatedInitialValues,
+} from "@/features/Academics/CourseManagement/CourseMasters/ElectiveSpecialization/utils";
 import {
   useDeleteElectiveSpecializationMutation,
   useShowElectiveSpecializationQuery,
   useUpdateElectiveSpecializationMutation,
-} from "../api";
+} from "@/features/Academics/CourseManagement/CourseMasters/ElectiveSpecialization/api";
 import {
   IActionPopoverContainerElectiveSpecializationProps,
   IElectiveSpecializationType,
   IElectiveSpecialization,
-} from "../../course_master";
-import ElectiveSpecializationModalBody from "../components/ElectiveSpecializationModalBody";
+} from "@/features/Academics/CourseManagement/CourseMasters/course_master";
+import ElectiveSpecializationModalBody from "@/features/Academics/CourseManagement/CourseMasters/ElectiveSpecialization/components/ElectiveSpecializationModalBody";
 
 const ElectiveSpecializationActionPopOver: React.FC<IActionPopoverContainerElectiveSpecializationProps> = ({
   item,

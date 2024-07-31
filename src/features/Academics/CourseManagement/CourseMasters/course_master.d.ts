@@ -1,3 +1,5 @@
+import { FormInstance } from "antd";
+
 export interface IFetchCourseMasterRequest {
   uid: string | undefined;
 }
@@ -43,7 +45,7 @@ export interface IActionPopoverContainerCourseCategoryProps {
   item: ICourseCategoryData;
 }
 
-export type ApiCourseCategoryResponse = ICourseCategoryResponse;
+export type IApiCourseCategoryResponse = ICourseCategoryResponse;
 
 export interface ISubFaculty {
   value: string;
@@ -53,6 +55,30 @@ export interface ISubFaculty {
 export interface IFetchSubFacultyRequest {
   subfaculty_key?: item.subfaculty_key;
 }
+
+interface ICourseCategoryModalBody {
+  formName: string;
+  isDeleteAction: boolean;
+  form: FormInstance;
+  handleFormSubmit: (values: ICourseCategoryType) => void;
+  selectedSubFacultyValue?: string;
+  selectedSubFacultyLabel?: string;
+  initialValues: ICourseCategoryType | undefined;
+}
+
+interface ICourseCatgoriesComponentProps {
+  form: FormInstance;
+  isModalOpen: boolean;
+  sub_faculties: ISubFaculty[];
+  dataSource: ICourseCategoryData[];
+  toggleModalOpen: () => void;
+  handleFormSubmit: () => void;
+  handleOnCancel: () => void;
+  handleSubfacultyChange: (value: string, option: ISubFaculty) => void;
+  selectedSubFacultyLabel: string;
+  selectedSubFacultyValue: string;
+}
+
 export interface IElectiveSpecializationType {
   name: string | undefined;
   subfaculty_key: string | undefined;
@@ -94,11 +120,34 @@ export interface IActionPopoverContainerElectiveSpecializationProps {
   item: IElectiveSpecializationData;
 }
 
-export type ApiElectiveSpecializationResponse = IElectiveSpecializationResponse;
+export type IApiElectiveSpecializationResponse = IElectiveSpecializationResponse;
 export interface IResultToolTypeType {
   name: string | undefined;
   uid?: string | undefined;
   is_deletable?: boolean;
+}
+
+export interface IElectiveSpecializationModalBody {
+  formName: string;
+  isDeleteAction: boolean;
+  form: FormInstance;
+  handleFormSubmit: (values: IElectiveSpecializationType) => void;
+  selectedSubFacultyValue?: string;
+  selectedSubFacultyLabel?: string;
+  initialValues: IElectiveSpecializationType | undefined;
+}
+
+export interface IElectiveSpecializationComponentProps {
+  form: FormInstance;
+  isModalOpen: boolean;
+  sub_faculties: ISubFaculty[];
+  dataSource: ICourseCategoryData[];
+  toggleModalOpen: () => void;
+  handleFormSubmit: () => void;
+  handleOnCancel: () => void;
+  handleSubfacultyChange: (value: string, option: ISubFaculty) => void;
+  selectedSubFacultyLabel: string;
+  selectedSubFacultyValue: string;
 }
 
 export interface IResultToolType {
@@ -133,4 +182,20 @@ export interface IActionPopoverContainerResultToolTypeProps {
   item: IResultToolTypeData;
 }
 
-export type ApiResultToolTypeResponse = IResultToolTypeResponse;
+export type IApiResultToolTypeResponse = IResultToolTypeResponse;
+export interface IResultToolTypeModalBody {
+  formName: string;
+  isDeleteAction: boolean;
+  form: FormInstance;
+  handleFormSubmit: (values: IResultToolTypeType) => void;
+  initialValues: IResultToolTypeType;
+}
+
+export interface IResultToolTypeComponentProps {
+  form: FormInstance;
+  isModalOpen: boolean;
+  dataSource: IResultToolTypeData[];
+  toggleModalOpen: () => void;
+  handleFormSubmit: () => void;
+  handleOnCancel: () => void;
+}

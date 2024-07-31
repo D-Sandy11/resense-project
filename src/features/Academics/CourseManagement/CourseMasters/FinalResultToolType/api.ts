@@ -4,19 +4,19 @@ import { RESULT_TOOL_TYPE_URL } from "@/utils/constants/urlConstant";
 
 import axiosBaseQuery from "@/axiosconfig/baseQuery";
 import {
-  ApiResultToolTypeResponse,
+  IApiResultToolTypeResponse,
   IResultToolType,
   IResultToolTypeResponse,
   IShowResultToolTypeResponse,
   IFetchCourseMasterRequest,
-} from "../course_master";
+} from "@/features/Academics/CourseManagement/CourseMasters/course_master";
 
 const resultToolTypeApi = createApi({
   reducerPath: "resultToolTypeApi",
   baseQuery: axiosBaseQuery(),
   tagTypes: ["resultToolType"],
   endpoints: (builder) => ({
-    addResultToolType: builder.mutation<ApiResultToolTypeResponse, IResultToolType>({
+    addResultToolType: builder.mutation<IApiResultToolTypeResponse, IResultToolType>({
       query: (data) => ({
         url: RESULT_TOOL_TYPE_URL,
         method: POST,
@@ -26,7 +26,7 @@ const resultToolTypeApi = createApi({
       invalidatesTags: ["resultToolType"],
     }),
     updateResultToolType: builder.mutation<
-      ApiResultToolTypeResponse,
+      IApiResultToolTypeResponse,
       { id: string | undefined; data: IResultToolType }
     >({
       query: ({ id, data }) => ({
@@ -50,7 +50,7 @@ const resultToolTypeApi = createApi({
         method: GET,
       }),
     }),
-    deleteResultToolType: builder.mutation<ApiResultToolTypeResponse, string | undefined>({
+    deleteResultToolType: builder.mutation<IApiResultToolTypeResponse, string | undefined>({
       query: (id) => ({
         url: `${RESULT_TOOL_TYPE_URL}/${id}`,
         method: DELETE,
