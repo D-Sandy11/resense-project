@@ -6,7 +6,7 @@ import { AntdFlex, Typography, AntdDivider, AntdButton, AntdRow, AntdCol } from 
 
 import CustomModal from "@/shared/CustomModal";
 import BasicDetailsEditModal from "@/features/Settings/UniversityOrInstitute/BasicDetails/components/BasicDetailsEditModal";
-import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
+
 //TO DO We are goign to use this in future
 //import orgIcon from "@/assets/images/logo.png";
 //import { basicDetailsInitialValues } from "@/features/Settings/UniversityOrInstitute/utils";
@@ -52,17 +52,18 @@ const BasicDetailsComponent: React.FC<IBasicDetailsComponentProps> = ({
           </AntdFlex>
           <AntdFlex vertical gap={20}>
             <AntdFlex vertical>
-              <CustomAsteriskMark
-                value={
-                  organisation_type == UNIVERSITY
-                    ? translator("settings.uniInstDetails.universityName")
-                    : translator("settings.uniInstDetails.instituteName")
-                }
-              />
+              <Text className="fs-3 form-label-text d-block mb-0.5">
+                {organisation_type == UNIVERSITY
+                  ? translator("settings.uniInstDetails.universityName")
+                  : translator("settings.uniInstDetails.instituteName")}
+              </Text>
+
               <Text className="fs-4 form-text">{basicDetailsInitialValues.uniInstName}</Text>
             </AntdFlex>
             <AntdFlex vertical>
-              <CustomAsteriskMark value={translator("settings.uniInstDetails.displayName")} />
+              <Text className="fs-3 form-label-text d-block mb-0.5">
+                {translator("settings.uniInstDetails.displayName")}
+              </Text>
               <Text className="fs-4 form-text">{basicDetailsInitialValues.displayName}</Text>
             </AntdFlex>
           </AntdFlex>
@@ -77,7 +78,9 @@ const BasicDetailsComponent: React.FC<IBasicDetailsComponentProps> = ({
 
           <AntdRow gutter={[20, 20]}>
             <AntdCol span={8}>
-              <CustomAsteriskMark value={translator("settings.uniInstDetails.address")} />
+              <Text className="fs-3 form-label-text d-block mb-0.5">
+                {translator("settings.uniInstDetails.address")}
+              </Text>
               <AntdFlex vertical gap="small">
                 <Text className="fs-4 form-text">{basicDetailsInitialValues.addressLine1}</Text>
                 <Text className="fs-4 form-text">{basicDetailsInitialValues.addressLine2}</Text>
@@ -85,20 +88,24 @@ const BasicDetailsComponent: React.FC<IBasicDetailsComponentProps> = ({
             </AntdCol>
 
             <AntdCol span={8}>
-              <CustomAsteriskMark value={translator("settings.uniInstDetails.city")} />
+              <Text className="fs-3 form-label-text d-block mb-0.5">{translator("settings.uniInstDetails.city")}</Text>
               <Text className="fs-4 form-text">{basicDetailsInitialValues.city}</Text>
             </AntdCol>
 
             <AntdCol span={8}>
-              <CustomAsteriskMark value={translator("settings.uniInstDetails.pincode")} />
+              <Text className="fs-3 form-label-text d-block mb-0.5">
+                {translator("settings.uniInstDetails.pincode")}
+              </Text>
               <Text className="fs-4 form-text">{basicDetailsInitialValues.pincode}</Text>
             </AntdCol>
             <AntdCol span={8}>
-              <CustomAsteriskMark value={translator("settings.uniInstDetails.country")} />
+              <Text className="fs-3 form-label-text d-block mb-0.5">
+                {translator("settings.uniInstDetails.country")}
+              </Text>
               <Text className="fs-4 form-text">{basicDetailsInitialValues.country}</Text>
             </AntdCol>
             <AntdCol span={8}>
-              <CustomAsteriskMark value={translator("settings.uniInstDetails.state")} />
+              <Text className="fs-3 form-label-text d-block mb-0.5">{translator("settings.uniInstDetails.state")}</Text>
               <Text className="fs-4 form-text">{basicDetailsInitialValues.state}</Text>
             </AntdCol>
           </AntdRow>
@@ -152,7 +159,11 @@ const BasicDetailsComponent: React.FC<IBasicDetailsComponentProps> = ({
       </AntdFlex>
       {isBasicDetailsModalOpen && (
         <CustomModal
-          title={translator("settings.uniInstDetails.editUniInstDetails")}
+          title={
+            organisation_type == UNIVERSITY
+              ? translator("settings.uniInstDetails.editUniDetails")
+              : translator("settings.uniInstDetails.editInstDetails")
+          }
           isOpen={isBasicDetailsModalOpen}
           closable={false}
           footer={null}
@@ -171,6 +182,7 @@ const BasicDetailsComponent: React.FC<IBasicDetailsComponentProps> = ({
             countryOptions={countryOptions}
             stateOptions={stateOptions}
             onCountryChange={onCountryChange}
+            organisation_type={organisation_type}
           />
         </CustomModal>
       )}

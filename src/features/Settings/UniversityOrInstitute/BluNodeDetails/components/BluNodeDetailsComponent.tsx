@@ -6,7 +6,6 @@ import { EditOutlined, InfoCircleOutlined } from "@/core/AntdIconsWrappers";
 import BluNodeDetailsEditPage from "@/features/Settings/UniversityOrInstitute/BluNodeDetails/components/BluNodeDetailsEditPage";
 import CustomModal from "@/shared/CustomModal";
 import { CustomTable } from "@/shared/CustomTable";
-import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 
 import { subFacultyColumns, bluNodeDetailsModifier } from "@/features/Settings/UniversityOrInstitute/utils";
 import translator from "@/i18n/translator";
@@ -44,19 +43,17 @@ const BluNodeDetailsComponent: React.FC<IBluNodeDetailsProps> = ({
           <AntdRow gutter={[20, 20]}>
             <AntdCol span={8}>
               <AntdFlex vertical gap="small">
-                <CustomAsteriskMark
-                  value={
-                    organisation_type == UNIVERSITY
-                      ? translator("settings.uniInstDetails.uniId")
-                      : translator("settings.uniInstDetails.instId")
-                  }
-                />
+                <Text className="fs-3 form-label-text">
+                  {organisation_type == UNIVERSITY
+                    ? translator("settings.uniInstDetails.uniId")
+                    : translator("settings.uniInstDetails.instId")}
+                </Text>
                 <Text className="fs-4 form-text">{bluNodeDetailsInitialValues.orgId}</Text>
               </AntdFlex>
             </AntdCol>
             <AntdCol span={8}>
               <AntdFlex vertical gap="small">
-                <CustomAsteriskMark value={translator("settings.uniInstDetails.startingYear")} />
+                <Text className="fs-3 form-label-text">{translator("settings.uniInstDetails.startingYear")}</Text>
                 <AntdFlex gap="small">
                   <Text className="fs-4 form-text">{bluNodeDetailsInitialValues.startingYear}</Text>
                   <AntdButton
@@ -82,13 +79,13 @@ const BluNodeDetailsComponent: React.FC<IBluNodeDetailsProps> = ({
               <AntdRow gutter={[20, 20]} key={index}>
                 <AntdCol span={8}>
                   <AntdFlex vertical gap="small">
-                    <CustomAsteriskMark value={translator("settings.uniInstDetails.eduLevelOffer")} />
+                    <Text className="fs-3 form-label-text">{translator("settings.uniInstDetails.eduLevelOffer")}</Text>
                     <Text className="fs-4 form-text">{data.attributes.label}</Text>
                   </AntdFlex>
                 </AntdCol>
                 <AntdCol span={8}>
                   <AntdFlex vertical gap="small">
-                    <CustomAsteriskMark value={translator("settings.uniInstDetails.activeFrom")} />
+                    <Text className="fs-3 form-label-text">{translator("settings.uniInstDetails.activeFrom")}</Text>
                     <AntdFlex gap="small">
                       <Text className="fs-4 form-text">{data.attributes.active_from}</Text>
                       <AntdButton

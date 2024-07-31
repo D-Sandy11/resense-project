@@ -49,6 +49,7 @@ const Settings = () => {
   const menuData = orgType === UNIVERSITY ? universitySettingsMenuOptions(orgType) : settingsMenuOptions(orgType);
 
   const [menuOptions, setMenuOptions] = useState(menuData);
+  const [activeMenuItem, setActiveMenuItem] = useState(UNI_INSTITUTE_DETAILS);
 
   //handle filter menu options
   const handleOnSearch = (value: string) => {
@@ -86,9 +87,18 @@ const Settings = () => {
               bordered={false}
               dataSource={menuOptions}
               renderItem={(item) => (
-                <AntdList.Item className="sub-sidebar-menu-list p-0.5">
-                  <Link to={item.path}>
-                    <AntdTypography.Text className="sub-sidebar-menu-list-item">{item.title}</AntdTypography.Text>
+                <AntdList.Item
+                  className="sub-sidebar-menu-list"
+                  onClick={() => {
+                    setActiveMenuItem(item.path);
+                  }}
+                >
+                  <Link to={item.path} className="d-flex wp100">
+                    <AntdTypography.Text
+                      className={`sub-sidebar-menu-list-item p-0.5 wp100 ${item.path === activeMenuItem ? "active" : ""}`}
+                    >
+                      {item.title}
+                    </AntdTypography.Text>
                   </Link>
                 </AntdList.Item>
               )}

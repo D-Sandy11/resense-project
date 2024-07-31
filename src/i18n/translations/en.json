@@ -101,6 +101,8 @@
       "contactInvalidRequired": "Please enter valid connect number",
       "contactRequired": "Please enter connect number.",
       "editUniInstDetails": "Edit University / Institute Details",
+      "editUniDetails": "Edit University Details",
+      "editInstDetails": "Edit Institute Details",
       "selectHere": "Select here",
       "appAffiliationType": "Applicable Affiliation Type",
       "eduLevelOfferRequired": "Please select Education level.",

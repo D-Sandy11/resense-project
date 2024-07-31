@@ -38,6 +38,7 @@ export interface IbasicDetailsEditModal {
   countryOptions: IOption[];
   stateOptions: IOption[];
   onCountryChange: (selectedCountry: string) => void;
+  organisation_type: string;
 }
 
 export interface IEduLevelItem {

@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import { AntdMenu, AntdDivider, AntdInput, AntdFlex, Typography } from "@/core/AntdWrappers";
 import { SearchOutlined } from "@/core/AntdIconsWrappers";
 
@@ -26,12 +26,21 @@ const CustomListWithSearch: React.FC<AcademicYearListProps> = ({ year, title, on
   );
 
   const [searchTerm, setSearchTerm] = useState<string>("");
+  const [selectedYear, setSelectedYear] = useState<string>("");
+
+  useEffect(() => {
+    if (academicYearsData.length > 0 && !selectedYear) {
+      setSelectedYear(academicYearsData[0].key);
+      onYearClick(academicYearsData[0].key);
+    }
+  }, [academicYearsData, onYearClick, selectedYear]);
 
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSearchTerm(e.target.value);
   };
 
   const handleYearClick = (id: string) => {
+    setSelectedYear(id);
     onYearClick(id);
   };
 
@@ -56,7 +65,12 @@ const CustomListWithSearch: React.FC<AcademicYearListProps> = ({ year, title, on
             </Text>
           </AntdFlex>
         </AntdFlex>
-        <AntdMenu mode="inline" style={{ borderRight: 0 }} className="rs-org-custom-menu-list h-100 ovf-y">
+        <AntdMenu
+          mode="inline"
+          style={{ borderRight: 0 }}
+          className="rs-org-custom-menu-list h-100 ovf-y"
+          selectedKeys={[selectedYear]}
+        >
           {filteredAcademicYears.map((yr, index) => (
             <React.Fragment key={yr.key}>
               <AntdMenu.Item

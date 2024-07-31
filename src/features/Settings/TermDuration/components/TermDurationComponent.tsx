@@ -50,7 +50,7 @@ const TermDuration: React.FC<ITermDurationProps> = ({
                     }}
                   />
                 </AntdFlex> */}
-                <AntdFlex vertical gap="middle" className="rs-tabs">
+                <AntdFlex vertical gap="middle" className="rs-tabs ">
                   <Title level={5} className="table-with-heading m-1">
                     {selectedAcademicYearFromList}
                   </Title>
