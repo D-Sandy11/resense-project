@@ -69,10 +69,12 @@
     }
     .ant-table-tbody {
       .ant-table-cell {
-        background-color: #fff;
+        background-color: var(--light);
         font-size: 0.813rem;
         color: var(--ebony-clay);
         padding: 0.5rem 1rem;
+        min-width: 6.125rem;
+        width: fit-content;
       }
 
       tr {
