@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from "react";
 
+import { AntdFlex } from "@/core/AntdWrappers";
+
 import { useAppSelector } from "@/redux/reduxHooks";
 import { RootState } from "@/redux/store";
 import { skipToken } from "@reduxjs/toolkit/query";
@@ -115,12 +117,14 @@ const TermDuration = () => {
   const TabChildren: React.FC<ITabChildrenProps> = ({ eduLevel }) => {
     const transformedTermData = termDataList ? transformTermData(eduLevel) : [];
     return (
-      <CustomTable
-        isPagination={false}
-        dataSource={transformedTermData}
-        columns={termDurationColumns()}
-        className="wp100"
-      />
+      <AntdFlex className="flex-1 ovf-y px-1 pb-1">
+        <CustomTable
+          isPagination={false}
+          dataSource={transformedTermData}
+          columns={termDurationColumns()}
+          className="wp100"
+        />
+      </AntdFlex>
     );
   };
 
