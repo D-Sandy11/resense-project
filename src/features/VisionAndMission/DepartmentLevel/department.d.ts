@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+
 interface IMissionComponent {
   uid?: string;
   label: string;
@@ -31,6 +33,7 @@ interface IVisionAndMissionData {
 interface IVisionAndMissionResponse {
   success: boolean;
   data: VisionAndMissionData;
+  can_create: boolean;
   message: string;
 }
 
@@ -66,7 +69,15 @@ interface IDeaprtmentProps {
   handleRemoveComponent: (lebel: string) => void;
   handleComponentChange: (label: string, event: React.ChangeEvent<HTMLInputElement>) => void;
   handleEducationalistChange: (value: string, option: ISelctListProps) => void;
+  handleUploadFile?: (info: UploadChangeParamvoid<UploadFile<File>>, visionMissionUid: string) => void;
   handleDepartmentChange?: (value: string, option: IDepartmentListProps) => void;
+  handleDeleteFile: (filePath: string, documentUid: string) => void;
+  handleDownloadFile: (filePath: string) => void;
+  handleViewFileClick: (doc: string) => void;
+  beforeUpload?: (file: File) => void;
+  onFileChange: any; // TODO
+  uid?: string;
+  filesListArray?: any; // TODO
 }
 
 interface IDeaprtmentComponentProps {
@@ -95,6 +106,14 @@ interface IDeaprtmentComponentProps {
   handleDownloadReport: () => void;
   handleCreateModal: () => void;
   concatenatedYears: IConcatenateProps[];
+  beforeUpload: (file: File) => void;
+  handleUploadFile: (info: UploadChangeParamvoid<UploadFile<File>>, visionMissionUid: string) => void;
+  handleDeleteFile: (filePath: string, documentUid: string) => void;
+  handleDownloadFile: (filePath: string) => void;
+  filesListArray: any; // TODO
+  onFileChange: any; // TODO
+  handleViewFileClick: (doc: string) => void;
+  canCreate?: boolean;
 }
 
 export interface ISelctListProps {
@@ -150,6 +169,9 @@ export interface IDepartmentDeleteProps {
   components: IMissionComponent[];
   selectedEducationalistLabel?: string;
   selectedDepartmentLabel?: string;
+  handleDownloadFile: (filePath: string) => void;
+  filesListArray?: any; // TODO
+  handleViewFileClick: (doc: string) => void;
 }
 
 export interface IAcademicYearResponse {
@@ -209,4 +231,42 @@ interface IDownloadReportResponse {
   message: string;
   file_path: string;
   file_name: string;
+}
+
+interface IDocument {
+  id: string;
+  type: string;
+  attributes: {
+    created_at: string;
+    file_name: string;
+    org_uid: string;
+    resourceable_id: string;
+    resourceable_type: string;
+    uid: string;
+    updated_at: string;
+    url: string;
+  };
+}
+
+interface IDocumentFiles {
+  [key: string]: IDocumentAttributes[];
+}
+interface IDocumentAttributes {
+  attributes: {
+    url: string;
+    file_name: string;
+    uid: string;
+  };
+}
+
+interface IUploadedFile {
+  uid: string;
+  name: string;
+  status: string | undefined;
+  originFileObj: File;
+}
+
+interface IDocumentsPathArray {
+  documentName: string;
+  documentPath: string;
 }

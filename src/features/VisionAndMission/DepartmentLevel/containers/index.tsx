@@ -1,19 +1,31 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+
 import { useEffect, useState } from "react";
 import { useFormik } from "formik";
 
-import { skipToken } from "@reduxjs/toolkit/query";
-import { useAppSelector } from "@/redux/reduxHooks";
-import { RootState } from "@/redux/store";
-
 import DepartmentComponent from "@/features/VisionAndMission/DepartmentLevel/components/index";
 
-import {
+import { skipToken } from "@reduxjs/toolkit/query";
+import { useAppDispatch, useAppSelector } from "@/redux/reduxHooks";
+import { RootState } from "@/redux/store";
+
+import { AntdUpload, UploadChangeParam, UploadFile } from "@/core/AntdWrappers";
+import { setNotification } from "@/shared/Notification/slice";
+import { IFileElement } from "@/shared/DigitalOceanDocsUtils/Components/FilesList";
+import { s3ClientSingleton } from "@/shared/DigitalOceanDocsUtils/Containers/S3Client";
+
+import visionMissionDepartmentApi, {
   useAcademicListQuery,
   useAddDepartmentMutation,
   useDownloadReportQuery,
   useEducationaUnitListQuery,
   useListDepartmentQuery,
 } from "@/features/VisionAndMission/DepartmentLevel/api";
+import {
+  useDeleteDocumentsMutation,
+  useLazyListDocumentsQuery,
+  useUploadDocumentMutation,
+} from "@/shared/DigitalOceanDocsUtils/api";
 
 import {
   createInitialValues,
@@ -21,9 +33,15 @@ import {
   downloadInitalValues,
   downloadValidationSchema,
 } from "@/features/VisionAndMission/DepartmentLevel/utils";
+import translator from "@/i18n/translator";
 
 import { API_URL } from "@/utils/constants/apiConstants";
-import { DOWNLOAD } from "@/features/VisionAndMission/contants";
+import { DOWNLOAD, UNIVERSITY, VISION_AND_MISSION_TYPE } from "@/features/VisionAndMission/contants";
+import { SCHEMA_NAMES } from "@/shared/DigitalOceanDocsUtils/constants";
+import { SUCCESS } from "@/utils/constants/appConstants";
+
+import { IDocumentsPathArray, UploadedFile } from "@/features/VisionAndMission/UniversityInstituteLevel/univerisity";
+
 import {
   IDepartmentListProps,
   IDownloadRequest,
@@ -35,14 +53,15 @@ import {
 
 const Department = () => {
   const {
-    data: { attributes },
+    data: {
+      attributes: { organisation_type, org_uid },
+    },
   } = useAppSelector((state: RootState) => state.login);
 
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
   const toggleModalOpen = () => setIsModalOpen(!isModalOpen);
   const [components, setComponents] = useState([{ label: "1", description: "" }]);
 
-  const { data: educationaListData } = useEducationaUnitListQuery();
   const [selectedEducationalist, setSelectedEducationalist] = useState<string>("");
   const [selectedEducationalistLabel, setSelectedEducationalistLabel] = useState<string>("");
 
@@ -52,11 +71,26 @@ const Department = () => {
   const [concatenatedYears, setConcatenatedYears] = useState<{ value: string; label: string; uid: string }[]>([]);
 
   const [toYearList, setToYearList] = useState<ISelctListProps[]>([]);
+  const [uploadDocument] = useUploadDocumentMutation();
+
+  const [shouldFetchEduData, setShouldFetchEduData] = useState(false);
+
+  useEffect(() => {
+    if (organisation_type === UNIVERSITY) {
+      setShouldFetchEduData(true);
+    } else {
+      setShouldFetchEduData(false);
+    }
+  }, [organisation_type]);
+
+  const { data: educationaListData, refetch: refetchEduData } = useEducationaUnitListQuery(undefined, {
+    skip: !shouldFetchEduData,
+  });
 
   const { data: fetchUniversityData } = useListDepartmentQuery(
     selectedEducationalist && selectedDepartmentValue
       ? { edu_unit_uid: selectedEducationalist, dept_uid: selectedDepartmentValue }
-      : selectedEducationalist === attributes.org_uid
+      : organisation_type !== UNIVERSITY
         ? {}
         : selectedEducationalist
           ? { edu_unit_uid: selectedEducationalist }
@@ -67,11 +101,17 @@ const Department = () => {
     isModalOpen
       ? selectedEducationalist && selectedDepartmentValue
         ? { edu_unit_uid: selectedEducationalist, dept_uid: selectedDepartmentValue }
-        : selectedEducationalist !== attributes.org_uid
+        : organisation_type === UNIVERSITY
           ? { edu_unit_uid: selectedEducationalist }
           : {}
       : skipToken,
   );
+
+  useEffect(() => {
+    if (shouldFetchEduData) {
+      refetchEduData();
+    }
+  }, [org_uid, shouldFetchEduData]);
 
   useEffect(() => {
     if (educationaListData?.edu_unit_list && educationaListData.edu_unit_list.length > 0) {
@@ -120,9 +160,10 @@ const Department = () => {
   };
 
   const handleOnCreate = async (values: IVisionAndMissionRequest) => {
+    const edu_unit_uid = values.edu_unit_uid === org_uid ? "" : values.edu_unit_uid;
     const response = await addUniveristyMuatation({
       vision_and_mission: {
-        edu_unit_uid: values.edu_unit_uid,
+        edu_unit_uid,
         dept_uid: values.dept_uid,
         from_year: values.from_year,
         to_year: values.to_year,
@@ -137,6 +178,7 @@ const Department = () => {
     const { data } = response;
 
     if (data?.success) {
+      await uploadDocumentToDigitalOcean(response?.data?.data?.attributes?.uid);
       toggleModalOpen();
       formik.resetForm();
       useEffect(() => {
@@ -153,7 +195,7 @@ const Department = () => {
       .map((year) => year.uid);
 
     const downloadParams = {
-      edu_unit_uid: selectedEducationalist !== attributes.org_uid ? selectedEducationalist : undefined,
+      edu_unit_uid: selectedEducationalist !== org_uid ? selectedEducationalist : undefined,
       dept_uid: selectedDepartmentValue !== "" ? selectedDepartmentValue : undefined,
       vision_and_mission_uids: visionAndMissionUids,
     };
@@ -249,6 +291,221 @@ const Department = () => {
     setConcatenatedYears(years);
   }, [fetchUniversityData?.data]);
 
+  const uploadDocumentToDigitalOcean = async (visionMissionUid: string, filesArray: File[] = []) => {
+    const documentsPathArray: IDocumentsPathArray[] = [];
+    let results: boolean[];
+
+    const filesArrayToIterate = filesArray.length > 0 ? filesArray : formik.values.documents;
+
+    try {
+      const uploadPromises = filesArrayToIterate?.map(async (file: File) => {
+        const filePath = `${s3ClientSingleton.bucketName}/${org_uid}/${SCHEMA_NAMES.VISION_AND_MISSION}/${visionMissionUid}/${file.name}`;
+        documentsPathArray.push({ documentName: file.name, documentPath: filePath });
+        const result = await s3ClientSingleton.uploadFile(filePath, file);
+        return result;
+      });
+
+      results = await Promise.all(uploadPromises);
+
+      const allUploadsSuccessful = results.every((result) => result === true);
+
+      if (allUploadsSuccessful) {
+        uploadFileApiCall(documentsPathArray, visionMissionUid);
+      }
+    } catch (error) {
+      console.error("One or more file uploads failed:", error);
+    }
+  };
+
+  const uploadFileApiCall = async (documentsArray: IDocumentsPathArray[], erpCoordinatorUid: string) => {
+    try {
+      const documentsRequestArray = documentsArray?.map((doc) => ({
+        file_name: doc.documentName,
+        url: doc.documentPath,
+        resourceable_id: erpCoordinatorUid,
+        resourceable_type: VISION_AND_MISSION_TYPE,
+        org_uid,
+      }));
+
+      const saveDocUrlsToBackendRequestParams = {
+        documents: documentsRequestArray,
+      };
+
+      const response = await uploadDocument(saveDocUrlsToBackendRequestParams);
+
+      if (response?.data) {
+        dispatch(visionMissionDepartmentApi.util.invalidateTags(["department"]));
+        dispatch(setNotification({ type: SUCCESS, message: translator("documents.documentsUploadSuccess") }));
+      }
+
+      console.log("Upload files to backend api response", response);
+    } catch (error) {
+      // TODO: add console.error everywhere
+      console.log("Error while multiple files api call", error);
+    }
+  };
+
+  const maxSizeMB = 5;
+  const maxSizeBytes = maxSizeMB * 1024 * 1024;
+
+  const onFileChange = (info: UploadChangeParam<UploadFile<File>>) => {
+    const fileList: UploadedFile[] = info.fileList.map((file) => {
+      return {
+        uid: file.uid,
+        name: file.name,
+        status: file.status ?? "done",
+        originFileObj: file.originFileObj as File,
+      };
+    });
+
+    const uploadedDocList: any = formik?.values.documents?.map((file) => file) || [];
+
+    // Create a set of existing UIDs for quick lookup
+    const existingUIDs = new Set(uploadedDocList.map((file: any) => file.uid));
+
+    fileList.forEach((file) => {
+      if (!existingUIDs.has(file.uid)) {
+        uploadedDocList.push(file.originFileObj);
+      }
+    });
+
+    formik.setFieldValue("documents", uploadedDocList);
+  };
+
+  const dispatch = useAppDispatch();
+
+  const beforeUpload = (file: File) => {
+    if (file.size > maxSizeBytes) {
+      dispatch(
+        setNotification({
+          type: SUCCESS,
+          message: `${file.name} ${translator("erpCoordinator.beforeUploadMsg")} ${maxSizeMB} MB.`,
+        }),
+      );
+      return AntdUpload.LIST_IGNORE;
+    }
+    return false;
+  };
+
+  const uploadSingleDocumentToDigitalOcean = async (visionMissionUid: string, file: any) => {
+    const documentsPathArray = [];
+    const filePath = `${s3ClientSingleton.bucketName}/${org_uid}/${SCHEMA_NAMES.VISION_AND_MISSION}/${visionMissionUid}/${file.name}`;
+    documentsPathArray.push({ documentName: file.name, documentPath: filePath });
+
+    const response = await s3ClientSingleton.uploadFile(filePath, file);
+    if (response) {
+      uploadFileApiCall(documentsPathArray, visionMissionUid);
+    }
+  };
+
+  const handleUploadFile = (file: UploadFile<File>, visionMissionUid: string) => {
+    const fileObj = {
+      uid: file.uid,
+      name: file.name,
+      status: file.status ?? "done",
+      originFileObj: file.originFileObj as File,
+    };
+    uploadSingleDocumentToDigitalOcean(visionMissionUid, fileObj);
+  };
+
+  const handleDownloadFile = async (filePath: string) => {
+    try {
+      await s3ClientSingleton.downloadFile(filePath);
+    } catch (error) {
+      console.log("File download fail");
+    }
+  };
+
+  const [deleteDocuments] = useDeleteDocumentsMutation();
+
+  const [filesListMap, setFilesListMap] = useState<Record<string, IFileElement[]>>({});
+
+  const [trigger] = useLazyListDocumentsQuery();
+
+  useEffect(() => {
+    const fetchData = async () => {
+      if (!fetchUniversityData?.data) return;
+
+      const map: Record<string, IFileElement[]> = {};
+
+      const fetchDocumentsForUid = async (uid: string) => {
+        const response = await trigger({
+          org_uid: org_uid,
+          resourceable_type: VISION_AND_MISSION_TYPE,
+          resourceable_id: uid,
+        });
+        if (response?.data?.success) {
+          map[uid] = response.data.data;
+        }
+      };
+
+      const fetchAllDocuments = async () => {
+        for (const item of fetchUniversityData.data) {
+          const uid = item.attributes.uid;
+          if (item.attributes.number_of_documents > 0) await fetchDocumentsForUid(uid);
+        }
+      };
+
+      await fetchAllDocuments();
+      setFilesListMap(map);
+    };
+
+    fetchData();
+  }, [org_uid, fetchUniversityData?.data, trigger]);
+
+  const deleteSingleDocumentFromDB = async (documentUid: string) => {
+    try {
+      const deleteApiCallResponse = await deleteDocuments(documentUid);
+      if (deleteApiCallResponse) {
+        dispatch(visionMissionDepartmentApi.util.invalidateTags(["department"]));
+      }
+    } catch (error) {
+      console.log("Document delete failed", error);
+    }
+  };
+
+  const deleteDocumentFromDigitalOcean = async (filePath: string) => {
+    const deleteFromDigitalOceanResponse = await s3ClientSingleton.deleteFile(filePath);
+    return deleteFromDigitalOceanResponse;
+  };
+
+  // CODE FOR REFERENCE
+
+  // const handleDeleteFile = async (filePath: string, documentUid: string) => {
+  //   const userConfirmed = window.confirm("Are you sure you want to delete this file? This action cannot be undone.");
+
+  //   if (userConfirmed) {
+  //     try {
+  //       const deleteFromDigitalOceanResponse = await deleteDocumentFromDigitalOcean(filePath);
+  //       if (deleteFromDigitalOceanResponse) {
+  //         await deleteSingleDocumentFromDB(documentUid);
+
+  //         // Update the state to remove the deleted file
+  //         setFilesListMap((prevFilesListMap) => {
+  //           const newFilesListMap = { ...prevFilesListMap };
+  //           for (const key in newFilesListMap) {
+  //             newFilesListMap[key] = newFilesListMap[key].filter((file) => file.attributes.uid !== documentUid);
+  //           }
+  //           return newFilesListMap;
+  //         });
+  //       }
+  //     } catch (error) {
+  //       alert("An error occurred while deleting the file.");
+  //     }
+  //   }
+  // };
+
+  const handleDeleteFile = async (filePath: string, documentUid: string) => {
+    const deleteFromDigitalOceanResponse = await deleteDocumentFromDigitalOcean(filePath);
+    if (deleteFromDigitalOceanResponse) {
+      await deleteSingleDocumentFromDB(documentUid);
+    }
+  };
+
+  const handleViewFileClick = (doc: string) => {
+    s3ClientSingleton.viewFile(doc);
+  };
+
   return (
     <DepartmentComponent
       formik={formik}
@@ -276,6 +533,14 @@ const Department = () => {
       handleDownloadReport={handleDownloadReport}
       handleCreateModal={handleCreateModal}
       concatenatedYears={concatenatedYears}
+      beforeUpload={beforeUpload}
+      handleDeleteFile={handleDeleteFile}
+      handleDownloadFile={handleDownloadFile}
+      handleUploadFile={handleUploadFile}
+      onFileChange={onFileChange}
+      handleViewFileClick={handleViewFileClick}
+      filesListArray={filesListMap}
+      canCreate={fetchUniversityData?.can_create}
     />
   );
 };

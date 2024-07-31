@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+
 interface IMissionComponent {
   uid?: string;
   label: string;
@@ -18,7 +20,9 @@ interface IVisionAndMissionAttributes {
   can_freeze: boolean;
   can_unfreeze: boolean;
   can_delete: boolean;
+  number_of_documents: number;
   mission_components: IMissionComponent[];
+  // documents?: []; if needed it should be used
 }
 
 interface IVisionAndMissionData {
@@ -30,6 +34,7 @@ interface IVisionAndMissionData {
 interface IVisionAndMissionResponse {
   success: boolean;
   data: VisionAndMissionData;
+  can_create: boolean;
   message: string;
 }
 
@@ -42,10 +47,19 @@ interface IVisionAndMissionRequest {
   mission: string;
   mission_approved_in?: string;
   mission_components?: IMissionComponent[];
+  documents?: [];
 }
 
 interface IVisionAndMission {
   vision_and_mission: IVisionAndMissionRequest;
+}
+
+interface IFileElement {
+  uid: string;
+  file_name: string;
+  url: string;
+  created_at: string;
+  updated_at: string;
 }
 
 interface IUniversityComponentProps {
@@ -60,6 +74,14 @@ interface IUniversityComponentProps {
   handleRemoveComponent: (lebel: string) => void;
   handleComponentChange: (label: string, event: React.ChangeEvent<HTMLInputElement>) => void;
   handleEducationalistChange: (value: string, option: ISelctListProps) => void;
+  beforeUpload?: (file: File) => void;
+  handleUploadFile?: (info: UploadChangeParamvoid<UploadFile<File>>, visionMissionUid: string) => void;
+  handleDeleteFile: (filePath: string, documentUid: string) => void;
+  handleDownloadFile: (filePath: string) => void;
+  filesListArray?: any;
+  onFileChange: any;
+  handleViewFileClick: (doc: string) => void;
+  uid?: string;
 }
 
 interface IUniverSityInstituteComponentProps {
@@ -83,6 +105,14 @@ interface IUniverSityInstituteComponentProps {
   handleDownloadReport: () => void;
   handleCreateModal: () => void;
   concatenatedYears: IConcatenateProps[];
+  beforeUpload: (file: File) => void;
+  handleUploadFile: (info: UploadChangeParamvoid<UploadFile<File>>, visionMissionUid: string) => void;
+  handleDeleteFile: (filePath: string, documentUid: string) => void;
+  handleDownloadFile: (filePath: string) => void;
+  filesListArray: any;
+  onFileChange: any;
+  canCreate?: boolean;
+  handleViewFileClick: (doc: string) => void;
 }
 
 export interface ISelctListProps {
@@ -107,7 +137,7 @@ export interface IFetchUniversityRequest {
 }
 
 export interface IFetchEducational {
-  edu_unit_uid: item.uid;
+  edu_unit_uid?: item.uid;
 }
 
 export interface IFetchAcademic {
@@ -124,6 +154,9 @@ export interface IUniversityDeleteProps {
   item: IVisionAndMissionData;
   components: IMissionComponent[];
   selectedEducationalistLabel?: string;
+  handleDownloadFile: (filePath: string) => void;
+  filesListArray?: any;
+  handleViewFileClick: (doc: string) => void;
 }
 
 export interface IAcademicYearResponse {
@@ -174,4 +207,37 @@ interface IDownloadReportResponse {
   message: string;
   file_path: string;
   file_name: string;
+}
+
+interface IDocument {
+  id: string;
+  type: string;
+  attributes: {
+    file_name: string;
+    org_uid: string;
+    resourceable_id: string;
+    resourceable_type: string;
+    uid: string;
+    url: string;
+  };
+}
+
+interface IDocumentAttributes {
+  attributes: {
+    url: string;
+    file_name: string;
+    uid: string;
+  };
+}
+
+interface UploadedFile {
+  uid: string;
+  name: string;
+  status: string | undefined;
+  originFileObj: File;
+}
+
+interface IDocumentsPathArray {
+  documentName: string;
+  documentPath: string;
 }

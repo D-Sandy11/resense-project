@@ -9,6 +9,7 @@ import {
   LIST_ACADEMIC_YEAR,
   VISION_AND_MISSION,
 } from "@/utils/constants/urlConstant";
+
 import {
   IDownloadReportResponse,
   IAcademicYearResponse,
@@ -100,7 +101,6 @@ const visionMissionuniversityApi = createApi({
       }),
     }),
   }),
-  refetchOnFocus: true,
 });
 
 export const {

@@ -150,11 +150,10 @@ export const tabItems: TabsProps["items"] = [
   {
     key: VISIONANDMISSION,
     label: (
-      <AntdTooltip title="This page is currently under development !">
-        <span>VissionAndMission</span>
+      <AntdTooltip title={translator("visionAndMissionMenu.visionAndMission")}>
+        <span>VisionAndMission</span>
       </AntdTooltip>
     ),
     icon: <RightCircleOutlined />,
-    disabled: true,
   },
 ];

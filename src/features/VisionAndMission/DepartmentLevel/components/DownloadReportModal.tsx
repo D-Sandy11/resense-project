@@ -2,8 +2,9 @@ import React from "react";
 
 import { AntdCol, AntdForm, AntdInput, AntdRow, AntdSelect } from "@/core/AntdWrappers";
 
-import { IDownloadReportProps } from "@/features/VisionAndMission/DepartmentLevel/department";
 import translator from "@/i18n/translator";
+
+import { IDownloadReportProps } from "@/features/VisionAndMission/DepartmentLevel/department";
 
 const DownloadReportModal: React.FC<IDownloadReportProps> = ({
   formik,
@@ -57,7 +58,7 @@ const DownloadReportModal: React.FC<IDownloadReportProps> = ({
               mode="multiple"
               onBlur={formik.handleBlur}
               value={formik.values.academicYears}
-              options={concatenatedYears.map((year) => ({ value: year.value, label: year.label }))}
+              options={concatenatedYears?.map((year) => ({ value: year.value, label: year.label }))}
             />
           </AntdForm.Item>
         </AntdCol>
