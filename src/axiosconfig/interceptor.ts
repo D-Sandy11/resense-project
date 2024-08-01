@@ -6,7 +6,7 @@ import store from "@/redux/store";
 
 import { setNotification } from "@/shared/Notification/slice";
 import axiosInstance from "@/axiosconfig/axiosInstance";
-import session from "@/utils/helpers/session";
+import local from "@/utils/helpers/local";
 
 import { ERROR, LOGGED_IN_USER } from "@/utils/constants/appConstants";
 import { ACCESS_LIST, VALIDATE_INVITATION } from "@/utils/constants/urlConstant";
@@ -21,7 +21,7 @@ export interface IError {
 
 axiosInstance.interceptors.request.use(
   (config: InternalAxiosRequestConfig) => {
-    const { parentToken, clientToken }: ILoginState = session.getItem(LOGGED_IN_USER);
+    const { parentToken, clientToken }: ILoginState = local.getItem(LOGGED_IN_USER);
 
     if (config?.url === ACCESS_LIST) {
       config.headers.Authorization = parentToken && parentToken;
@@ -39,7 +39,7 @@ axiosInstance.interceptors.response.use(
   (response: AxiosResponse) => response,
   (error: IError) => {
     if (error?.response?.status === 401) {
-      session.clear();
+      local.clear();
       store.dispatch(setNotification({ type: ERROR, message: error?.response?.data?.errors[0]?.details }));
     } else if (error?.response?.status === 422) {
       // TODO: We ahve added this for UAT, need to handle errors field-wise
@@ -48,7 +48,7 @@ axiosInstance.interceptors.response.use(
       const keys = Object.keys(error?.response?.data?.errors);
       const firstValueArray = error?.response?.data?.errors[keys[0]];
 
-      session.clear();
+      local.clear();
       store.dispatch(setNotification({ type: ERROR, message: firstValueArray[0] }));
     } else {
       if (!error?.config?.url.includes(VALIDATE_INVITATION)) {
