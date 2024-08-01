@@ -38,7 +38,6 @@ const termDurationApi = createApi({
         url: FETCH_ACADEMIC_YEARS,
         method: GET,
         data,
-        showFailureNotification: true,
       }),
     }),
     fetchListKeyValueData: builder.query<IListKeyValueDataResponse, ISystemConstApiRequest>({

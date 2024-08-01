@@ -1,7 +1,8 @@
 import * as Yup from "yup";
 
 import { IsubFacultyData } from "@/features/Settings/settings";
-import { phoneRegExp, pinRegExp } from "@/utils/constants/validateConstant";
+import { mobileRegExp, phoneRegExp, pinRegExp } from "@/utils/constants/validateConstant";
+import { UNIVERSITY } from "@/features/Settings/constants";
 
 import { IModifiedEduLevel } from "@/features/Settings/UniversityOrInstitute/universityOrInstitute";
 
@@ -49,24 +50,30 @@ export const basicDetailsInitialValues = {
   contactNumber: "9545553888",
 };
 
-export const validationSchemas = Yup.object().shape({
-  uniInstName: Yup.string().required("settings.uniInstDetails.universityNameRequired"),
-  displayName: Yup.string().required("settings.uniInstDetails.displayNameRequired"),
-  addressLine1: Yup.string().required("settings.uniInstDetails.addressLine1Required"),
-  addressLine2: Yup.string().required("settings.uniInstDetails.addressLine2Required"),
-  city: Yup.string().required("settings.uniInstDetails.cityRequired"),
-  pincode: Yup.string()
-    .matches(pinRegExp, "settings.uniInstDetails.pincodeRequired")
-    .required("settings.uniInstDetails.pincodeRequired"),
-  state: Yup.string().required("settings.uniInstDetails.stateRequired"),
-  country: Yup.string().required("settings.uniInstDetails.countryRequired"),
-  emailId: Yup.string()
-    .email("settings.uniInstDetails.emailValidRequired")
-    .required("settings.uniInstDetails.universityEmailRequired"),
-  contactNumber: Yup.string()
-    .matches(phoneRegExp, "settings.uniInstDetails.contactInvalidRequired")
-    .required("settings.uniInstDetails.universityContactRequired"),
-});
+export const validationSchemas = (organisation_type: string) =>
+  Yup.object().shape({
+    uniInstName: Yup.string().required(
+      organisation_type == UNIVERSITY
+        ? "settings.uniInstDetails.universityNameRequired"
+        : "settings.uniInstDetails.instNameRequired",
+    ),
+    displayName: Yup.string().required("settings.uniInstDetails.displayNameRequired"),
+    addressLine1: Yup.string().required("settings.uniInstDetails.addressLine1Required"),
+    addressLine2: Yup.string().required("settings.uniInstDetails.addressLine2Required"),
+    city: Yup.string().required("settings.uniInstDetails.cityRequired"),
+    pincode: Yup.string()
+      .matches(pinRegExp, "settings.uniInstDetails.pincodeRequired")
+      .required("settings.uniInstDetails.pincodeRequired"),
+    state: Yup.string().required("settings.uniInstDetails.stateRequired"),
+    country: Yup.string().required("settings.uniInstDetails.countryRequired"),
+    emailId: Yup.string()
+      .email("settings.uniInstDetails.emailValidRequired")
+      .required("settings.uniInstDetails.emailRequired"),
+    contactNumber: Yup.string()
+      .matches(phoneRegExp, "settings.uniInstDetails.contactInvalidRequired")
+      .matches(mobileRegExp, "settings.admins.modal.contactError")
+      .required("settings.uniInstDetails.contactRequired"),
+  });
 
 export const startingYearValidationSchemas = Yup.object().shape({
   startingYear: Yup.string().required("settings.uniInstDetails.startingYearRequired"),

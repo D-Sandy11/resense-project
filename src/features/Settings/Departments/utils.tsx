@@ -39,7 +39,7 @@ export const departmentColumns = (organisationType: string, isClosedDepartment: 
     {
       title: translator("settings.departments.subFacultyOfStudy"),
       dataIndex: ["attributes", "subfaculty_of_study"],
-      key: "facultyOfStudy",
+      key: "subfacultyOfStudy",
       render: (item: string[]) => item.map((item: string, index: number) => <AntdTag key={index}>{item}</AntdTag>),
     },
     {

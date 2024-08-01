@@ -2,7 +2,7 @@ import * as Yup from "yup";
 
 import ActionPopOverContainer from "@/features/Settings/TermDuration/containers/ActionPopOverContainer";
 
-import { convertToDateStr } from "@/utils/helpers/dateConverterHelper";
+import { convertToStandardFormat } from "@/utils/helpers/dateConverterHelper";
 
 import translator from "@/i18n/translator";
 import { EDIT } from "@/features/Settings/constants";
@@ -23,13 +23,13 @@ export const termDurationColumns = () => [
         title: translator("settings.termDuration.startDate"),
         dataIndex: "term1_start_date",
         key: "term1StartDate",
-        render: (item: string) => (item !== undefined ? convertToDateStr(item) : "-"),
+        render: (item: string) => (item !== undefined ? convertToStandardFormat(item) : "-"),
       },
       {
         title: translator("settings.termDuration.endDate"),
         dataIndex: "term1_end_date",
         key: "term1EndDate",
-        render: (item: string) => (item !== undefined ? convertToDateStr(item) : "-"),
+        render: (item: string) => (item !== undefined ? convertToStandardFormat(item) : "-"),
       },
     ],
     onHeaderCell,
@@ -42,13 +42,13 @@ export const termDurationColumns = () => [
         title: translator("settings.termDuration.startDate"),
         dataIndex: "term2_start_date",
         key: "term2StartDate",
-        render: (item: string) => (item !== undefined ? convertToDateStr(item) : "-"),
+        render: (item: string) => (item !== undefined ? convertToStandardFormat(item) : "-"),
       },
       {
         title: translator("settings.termDuration.endDate"),
         dataIndex: "term2_end_date",
         key: "term2EndDate",
-        render: (item: string) => (item !== undefined ? convertToDateStr(item) : "-"),
+        render: (item: string) => (item !== undefined ? convertToStandardFormat(item) : "-"),
       },
     ],
     onHeaderCell,
@@ -61,13 +61,13 @@ export const termDurationColumns = () => [
         title: translator("settings.termDuration.startDate"),
         dataIndex: "term3_start_date",
         key: "term3StartDate",
-        render: (item: string) => (item !== undefined ? convertToDateStr(item) : "-"),
+        render: (item: string) => (item !== undefined ? convertToStandardFormat(item) : "-"),
       },
       {
         title: translator("settings.termDuration.endDate"),
         dataIndex: "term3_end_date",
         key: "term3EndDate",
-        render: (item: string) => (item !== undefined ? convertToDateStr(item) : "-"),
+        render: (item: string) => (item !== undefined ? convertToStandardFormat(item) : "-"),
       },
     ],
     onHeaderCell,

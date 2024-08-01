@@ -7,3 +7,13 @@ export function convertToDateStr(dateStr: string): string {
 
   return `${day}/${month}/${year}`;
 }
+
+export function convertToStandardFormat(dateStr: string): string {
+  // ==> DD/MM/YYYY
+  const date = new Date(dateStr);
+  const day = String(date.getDate()).padStart(2, "0");
+  const month = String(date.getMonth() + 1).padStart(2, "0"); // getMonth() is zero-based
+  const year = String(date.getFullYear());
+
+  return `${day}-${month}-${year}`;
+}

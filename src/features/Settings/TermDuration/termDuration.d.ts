@@ -298,3 +298,11 @@ interface IListKeyValueData {
 export interface ISystemConstApiRequest {
   value: string[];
 }
+
+interface ITermNew {
+  academic_pattern?: string;
+  start_date: string | undefined | boolean;
+  end_date: string | undefined | boolean;
+  uid?: string | undefined;
+  term_name: string | undefined;
+}

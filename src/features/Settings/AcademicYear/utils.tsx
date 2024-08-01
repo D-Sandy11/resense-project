@@ -11,6 +11,7 @@ import translator from "@/i18n/translator";
 
 import { IAcademicYearColumn } from "@/features/Settings/AcademicYear/academicYear";
 import { AntdTag } from "@/core/AntdWrappers";
+import { convertToStandardFormat } from "@/utils/helpers/dateConverterHelper";
 
 export const programActionList = (): IAction[] => [
   {
@@ -44,11 +45,13 @@ export const columns = (): ColumnsType<IAcademicYearColumn> => [
     title: translator("settings.academicYear.startDateCol"),
     dataIndex: "start_date",
     key: "start_date",
+    render: (item: string) => convertToStandardFormat(item),
   },
   {
     title: translator("settings.academicYear.endDateCol"),
     dataIndex: "end_date",
     key: "end_date",
+    render: (item: string) => convertToStandardFormat(item),
   },
   {
     title: translator("settings.academicYear.action"),

@@ -4,7 +4,7 @@ import dayjs from "dayjs";
 import { AntdForm, Typography, AntdCol, AntdRow, AntdDatePicker, AntdFlex } from "@/core/AntdWrappers";
 
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
-import { DATE_FORMAT_YYYY_MM_DD } from "@/utils/constants/dateConstants";
+import { STANDARD_DATE_FORMAT } from "@/utils/constants/dateConstants";
 
 import translator from "@/i18n/translator";
 
@@ -29,11 +29,13 @@ const TermDurationSection: React.FC<ITermDurationSection> = ({ term, values, err
               >
                 <CustomAsteriskMark value={translator("settings.termDuration.startDate")} />
                 <AntdDatePicker
-                  value={values[startDateField] ? dayjs(values[startDateField], DATE_FORMAT_YYYY_MM_DD) : null}
-                  format={DATE_FORMAT_YYYY_MM_DD}
-                  onChange={(date) =>
-                    setFieldValue(startDateField, date ? date.format(DATE_FORMAT_YYYY_MM_DD) : undefined)
-                  }
+                  value={values[startDateField] ? dayjs(values[startDateField]) : null}
+                  format={STANDARD_DATE_FORMAT}
+                  onChange={(date) => {
+                    if (date && date.isValid()) {
+                      setFieldValue(startDateField, date.format("YYYY/MM/DD"));
+                    }
+                  }}
                   className="wp100"
                   disabledDate={(current) => {
                     const academicYearStart = dayjs(values.academicYear.split("-")[0]);
@@ -53,11 +55,13 @@ const TermDurationSection: React.FC<ITermDurationSection> = ({ term, values, err
               >
                 <CustomAsteriskMark value={translator("settings.termDuration.endDate")} />
                 <AntdDatePicker
-                  value={values[endDateField] ? dayjs(values[endDateField], DATE_FORMAT_YYYY_MM_DD) : null}
-                  format={DATE_FORMAT_YYYY_MM_DD}
-                  onChange={(date) =>
-                    setFieldValue(endDateField, date ? date.format(DATE_FORMAT_YYYY_MM_DD) : undefined)
-                  }
+                  value={values[endDateField] ? dayjs(values[endDateField]) : null}
+                  format={STANDARD_DATE_FORMAT}
+                  onChange={(date) => {
+                    if (date && date.isValid()) {
+                      setFieldValue(endDateField, date.format("YYYY/MM/DD"));
+                    }
+                  }}
                   className="wp100"
                   disabledDate={(current) => {
                     const academicYearStart = dayjs(values.academicYear.split("-")[0]);

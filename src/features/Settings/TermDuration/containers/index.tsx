@@ -25,22 +25,14 @@ import {
 
 import { termDurationColumns } from "@/features/Settings/TermDuration/utils";
 
-import { IOption, ITabChildrenProps } from "@/features/Settings/TermDuration/termDuration";
-
-interface ITerm1 {
-  academic_pattern?: string;
-  start_date: string | undefined | boolean;
-  end_date: string | undefined | boolean;
-  uid?: string | undefined;
-  term_name: string | undefined;
-}
+import { IOption, ITabChildrenProps, ITermNew } from "@/features/Settings/TermDuration/termDuration";
 
 const TermDuration = () => {
   const {
     data: { attributes },
   } = useAppSelector((state: RootState) => state.login);
 
-  const [termDataList, setTermDataList] = useState<{ [key: string]: ITerm1[] } | undefined>(undefined);
+  const [termDataList, setTermDataList] = useState<{ [key: string]: ITermNew[] } | undefined>(undefined);
 
   const [academicYears, setAcademicYear] = useState<IOption[]>([]);
   const [selectedAcademicYearFromList, setSelectedAcademicYearFromList] = useState("");

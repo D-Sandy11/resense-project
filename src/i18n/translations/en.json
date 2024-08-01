@@ -90,6 +90,7 @@
       "addressLine1": "Address Line 1",
       "addressLine2": "Address Line 2",
       "universityNameRequired": "Please enter university name.",
+      "instNameRequired": "Please enter institute name.",
       "displayNameRequired": "Please enter display name.",
       "addressLine1Required": "Please enter Address line 1.",
       "addressLine2Required": "Please enter Address line 2.",
@@ -164,7 +165,7 @@
       "b_ug": "UG",
       "c_pg": "PG",
       "d_phd": "PHD",
-      "noEducationLevels": "Education levels are not present for selected academic year"
+      "noEducationLevels": "Education levels are not present for the selected academic year"
     },
     "academicMasters": {
       "title": "Academic Masters",

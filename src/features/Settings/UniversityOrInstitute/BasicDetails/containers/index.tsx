@@ -68,8 +68,9 @@ const BasicDetailContainer: React.FC<IBasicDetailContainerProps> = ({ organisati
   };
 
   const formik = useFormik({
+    enableReinitialize: true,
     initialValues: basicDetailsInitialValues,
-    validationSchema: validationSchemas,
+    validationSchema: validationSchemas(attributes.organisation_type),
     onSubmit: (values, { setSubmitting }) => {
       handleUpdateOrganizationData(values);
       setSubmitting(false);
