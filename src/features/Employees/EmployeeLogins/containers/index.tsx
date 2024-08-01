@@ -1,11 +1,30 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 
-import { IFilterValues } from "@/features/Employees/EmployeesRecords/employeeRecord";
-import { ASC, ASCEND, DESC } from "@/features/Employees/EmployeesRecords/constants";
+import { IEmployeeApiResponseData, IFilterValues } from "@/features/Employees/EmployeesRecords/employeeRecord";
+
+import { ASC, ASCEND, DESC, EDUCATIONAL_UNIT_UID, FREEZE } from "@/features/Employees/EmployeesRecords/constants";
+import { UNIVERSITY } from "@/features/Settings/constants";
+
+import { useAppSelector } from "@/redux/reduxHooks";
+import { RootState } from "@/redux/store";
+
 import EmployeeLoginsComponent from "../components";
-import { employeeLoginsColumns, employeeLoginsData } from "../utils";
+import {
+  useFetchEmployeeListQuery,
+  useFetchEmployeeDropdownListQuery,
+} from "@/features/Employees/EmployeesRecords/api";
+
+import { employeeLoginsColumns, filterData, INVITATION_EXPIRED, INVITED } from "../utils";
+import { IDropdownValues, IEmployeeLoginColumns } from "../EmployeeLogins";
+import { useSendInvitationsMutation } from "../api";
 
 const EmployeeLogins: React.FC = () => {
+  // use to fetch the organisation type
+  const {
+    data: { attributes },
+  } = useAppSelector((state: RootState) => state.login);
+  const orgType = attributes.organisation_type;
+
   // Search Filter
   const [searchValue, setSearchValue] = useState<string>("");
   const handleOnSearch = (value: string) => {
@@ -14,30 +33,69 @@ const EmployeeLogins: React.FC = () => {
 
   // Pagination States
   const [currentPage, setCurrentPage] = useState<number>(1);
-  const [pageSize, setPageSize] = useState<number>(2);
+  const [pageSize, setPageSize] = useState<number>(10);
 
   // state to manage the selected rows
   const [selectedRowKeys, setSelectedRowKeys] = useState<React.Key[]>([]);
+  const [isButtonEnabled, setIsButtonEnabled] = useState<boolean>(false);
+
+  // const set columns based on organisation type
+  const tableColumns: IEmployeeLoginColumns[] = employeeLoginsColumns(orgType);
+
+  // state to manage the checked list for column selector
+  const [checkedList, setCheckedList] = useState<string[]>(
+    tableColumns.filter((col) => col.checked).map((item) => item.key!),
+  );
 
   // state to manage the filter values
   const [filterValues, setFilterValues] = useState<IFilterValues[]>([]);
   const [filterString, setFilterString] = useState<string>("");
 
-  //   // state to manage the sort orders
+  // state to manage the sort orders
   const [sortOrders, setSortOrders] = useState<{ column: string; order: string }>();
   const [sortString, setSortString] = useState<string>("");
 
-  //   // Query to fetch Employees list
-  //   const { data: employeesList, isLoading } = useFetchEmployeeListQuery({
-  //     searchValue,
-  //     currentPage,
-  //     pageSize,
-  //     filterString,
-  //     sortString,
-  //   });
+  // Query to fetch Employees list
+  const { data: employeesList, isLoading } = useFetchEmployeeListQuery({
+    searchValue,
+    currentPage,
+    pageSize,
+    filterString,
+    sortString,
+  });
 
   //Query to fetch dropdown list
-  //   const { data: employeeDropdownList } = useFetchEmployeeDropdownListQuery();
+  const { data: employeeDropdownList } = useFetchEmployeeDropdownListQuery();
+
+  // Mutation hook for sending invitations
+  const [sendInvitations] = useSendInvitationsMutation();
+
+  const onSelectChange = (newSelectedRowKeys: React.Key[]) => {
+    setSelectedRowKeys(newSelectedRowKeys);
+
+    const selectedRows = employeesList?.data.filter((row: IEmployeeApiResponseData) => {
+      return newSelectedRowKeys.includes(row.attributes.user_org_uid);
+    });
+
+    const allEligible =
+      selectedRows?.length !== 0 &&
+      selectedRows?.every((row: IEmployeeApiResponseData) =>
+        [INVITED, INVITATION_EXPIRED].includes(row.attributes.login_status),
+      );
+
+    setIsButtonEnabled(allEligible ?? false);
+  };
+
+  // function to handle send invitation click
+  const handleSendInvitationClick = () => {
+    const employee_user_org_uids = selectedRowKeys as string[];
+
+    sendInvitations({
+      employee: {
+        employee_user_org_uids,
+      },
+    });
+  };
 
   // function to handle when filter is applied
   const handleOnApply = (keys: string[], column: string) => {
@@ -90,21 +148,70 @@ const EmployeeLogins: React.FC = () => {
     // }
   };
 
-  // function to handle the selected rows
-  const onSelectChange = (newSelectedRowKeys: React.Key[]) => {
-    setSelectedRowKeys(newSelectedRowKeys);
-  };
+  // function to handle the filtered columns for the table
+  const filteredColumns = tableColumns
+    .map((col) => {
+      const filterInfo: { key: string; title: string; items?: string } | undefined = filterData().find(
+        (filter) => filter.key === col.key,
+      );
+      const formFieldConfig = employeesList?.employee_form_fields?.[col.key];
+      if (formFieldConfig?.is_include || col?.key == EDUCATIONAL_UNIT_UID) {
+        return {
+          ...col,
+          filters:
+            (formFieldConfig?.is_filter || col?.key == EDUCATIONAL_UNIT_UID) &&
+            filterInfo?.items &&
+            employeeDropdownList?.data?.[filterInfo?.items]?.map((item: IDropdownValues) => ({
+              text: item.label,
+              value: item.value,
+            })),
+          sorter: formFieldConfig?.is_sortable,
+        };
+      }
+      return col;
+    })
+    .filter((col) => col.visibility === FREEZE || checkedList.includes(col.key));
+
+  useEffect(() => {
+    const filterString = filterValues?.reduce((acc, { column, value }) => {
+      const columnFilters = value?.map((val) => `filter[${column}][]=${val}`).join("&");
+      return acc ? `${acc}&${columnFilters}` : columnFilters;
+    }, "");
+
+    const sortString = sortOrders ? `${sortOrders?.column}:${sortOrders?.order}` : "";
+    setSortString(`sort_by=${sortString}`);
+
+    setFilterString(filterString);
+  }, [filterValues, sortOrders, filteredColumns]);
+
+  // filter columns which are not present in the table
+  const tableColumnKeys = filteredColumns.map((col) => col.key);
+  const availableFilterColumns = filterData().filter((data) => {
+    const formFieldConfig = employeesList?.employee_form_fields?.[data.key];
+    return (
+      !tableColumnKeys.includes(data.key) &&
+      ((formFieldConfig?.is_include && formFieldConfig?.is_filter) ||
+        (orgType === UNIVERSITY && data?.key == EDUCATIONAL_UNIT_UID))
+    );
+  });
 
   return (
     <EmployeeLoginsComponent
-      employeesList={employeeLoginsData}
-      employeeCount={{}}
-      isLoading={false}
+      employeesList={employeesList}
+      employeeCount={employeesList?.count}
+      isLoading={isLoading}
       handleOnSearch={handleOnSearch}
       handleTableChange={handleTableChange}
       selectedRowKeys={selectedRowKeys}
       onSelectChange={onSelectChange}
-      filteredColumns={employeeLoginsColumns()}
+      isButtonEnabled={isButtonEnabled}
+      handleSendInvitationClick={handleSendInvitationClick}
+      filteredColumns={filteredColumns}
+      tableColumns={tableColumns}
+      availableFilterColumns={availableFilterColumns}
+      handleOnApply={handleOnApply}
+      checkedList={checkedList}
+      setCheckedList={setCheckedList}
       setCurrentPage={setCurrentPage}
       pageSize={pageSize}
       setPageSize={setPageSize}

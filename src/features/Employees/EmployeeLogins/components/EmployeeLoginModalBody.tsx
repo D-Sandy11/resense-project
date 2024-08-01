@@ -1,14 +1,42 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import React from "react";
+import { AntdFlex, AntdForm, AntdInput } from "@/core/AntdWrappers";
+import translator from "@/i18n/translator";
+import { EmployeeLoginModalBodyProps } from "@/features/Employees/EmployeeLogins/EmployeeLogins";
+import { emailRegExp } from "@/utils/constants/validateConstant";
 
-import { AntdFlex, AntdForm, AntdTypography } from "@/core/AntdWrappers";
-
-const EmployeeLoginModalBody: React.FC<any> = ({ formName, form, initialValues, handleOnSubmit }) => {
+const EmployeeLoginModalBody: React.FC<EmployeeLoginModalBodyProps> = ({
+  formName,
+  form,
+  handleOnSubmit,
+  emailValue,
+}) => {
   return (
-    <AntdForm layout="vertical" initialValues={initialValues} form={form} name={formName} onFinish={handleOnSubmit}>
+    <AntdForm
+      layout="vertical"
+      form={form}
+      name={formName}
+      onFinish={(values) => {
+        handleOnSubmit(values);
+      }}
+    >
       <AntdFlex vertical={true}>
         <AntdFlex vertical={true} gap={12}>
-          <AntdTypography.Text className="fs-5 fw-medium">Edit email stuff</AntdTypography.Text>
+          {/* Display the read-only email */}
+          <AntdForm.Item label={translator("employee.employeeLogin.nonEditableEmail")}>
+            <AntdInput value={emailValue} disabled />
+          </AntdForm.Item>
+
+          {/* Editable email field */}
+          <AntdForm.Item
+            label={translator("employee.employeeLogin.editableEmail")}
+            name="editableEmail"
+            rules={[
+              { required: true, message: translator("employee.employeeLogin.placeholder.msg") },
+              { pattern: emailRegExp, message: translator("employee.employeeLogin.invalidEmail") },
+            ]}
+          >
+            <AntdInput placeholder={translator("employee.employeeLogin.placeholder.mail")} />
+          </AntdForm.Item>
         </AntdFlex>
       </AntdFlex>
     </AntdForm>

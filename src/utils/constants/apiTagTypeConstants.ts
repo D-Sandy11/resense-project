@@ -7,4 +7,5 @@ export const API_TAG_TYPES = {
   COURSE_CATEGORY: "courseCategory",
   ElectiveSpecialization: "electiveSpecialization",
   ResultToolType: "resultToolType",
+  EMPLOYEE_LOGINS_API: "employeeLoginsApi",
 };

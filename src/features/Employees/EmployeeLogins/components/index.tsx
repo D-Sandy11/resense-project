@@ -1,21 +1,38 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import React from "react";
 
-import { AntdButton, AntdCol, AntdFlex, AntdInput, AntdRow, AntdSpace, Typography } from "@/core/AntdWrappers";
+import {
+  AntdButton,
+  AntdCard,
+  AntdCol,
+  AntdDivider,
+  AntdFlex,
+  AntdInput,
+  AntdRow,
+  AntdSpace,
+  Typography,
+} from "@/core/AntdWrappers";
 import { CaretDownOutlined, ProfileFilled } from "@/core/AntdIconsWrappers";
 import { CustomTable } from "@/shared/CustomTable";
+import CustomFilterSelector from "@/shared/CustomFilterSelector";
 import translator from "@/i18n/translator";
+import { filterData } from "../utils";
+import { IEmployeeApiResponseData } from "../../EmployeesRecords/employeeRecord";
 
 const { Title, Text } = Typography;
 
 const { Search } = AntdInput;
 
 const EmployeeLoginsComponent: React.FC<any> = ({
+  availableFilterColumns,
   employeesList,
   employeeCount,
   isLoading,
   handleOnSearch,
   handleTableChange,
+  handleOnApply,
+  handleSendInvitationClick,
+  isButtonEnabled,
   selectedRowKeys,
   onSelectChange,
   filteredColumns,
@@ -28,7 +45,7 @@ const EmployeeLoginsComponent: React.FC<any> = ({
       {/* Header Section */}
       <AntdFlex justify="space-between">
         <AntdFlex gap="small">
-          <Title level={4}>{translator("employee.employeeRecord.title")}</Title>
+          <Title level={4}>{translator("employee.employeeLogin.title")}</Title>
         </AntdFlex>
       </AntdFlex>
 
@@ -45,15 +62,47 @@ const EmployeeLoginsComponent: React.FC<any> = ({
         </Text>
       </AntdFlex>
 
+      {/* Filters Section */}
+      {availableFilterColumns.length > 0 && (
+        <AntdCard style={{ padding: "1px" }}>
+          <AntdRow gutter={16}>
+            {availableFilterColumns.map((data: { key: string; title: string; items: string }, index: number) => {
+              return (
+                <AntdRow key={index}>
+                  <AntdCol>
+                    <CustomFilterSelector
+                      column={data.key}
+                      title={data?.title}
+                      items={employeesList?.[data.items]}
+                      onApply={handleOnApply}
+                    />
+                  </AntdCol>
+                  {index < filterData.length - 1 && (
+                    <AntdCol>
+                      <AntdDivider type="vertical" style={{ height: "100%" }} />
+                    </AntdCol>
+                  )}
+                </AntdRow>
+              );
+            })}
+          </AntdRow>
+        </AntdCard>
+      )}
+
       {/* Search and Actions Section */}
       <AntdRow gutter={50}>
         <AntdCol span={7}>
           <Search
-            className="rs-search-box"
-            placeholder={"Search by Name or Employee No."}
+            className="rs-search-box  rs-search-box-clear"
+            placeholder={translator("employee.employeeLogin.placeholder.search")}
             onSearch={(value) => handleOnSearch(value)}
+            allowClear
           />
         </AntdCol>
+
+        {/* <AntdCol span={4} offset={3}>
+          <CustomColumnSelector columns={tableColumns} checkedList={checkedList} setCheckedList={setCheckedList} />
+        </AntdCol> */}
 
         <AntdCol span={4}>
           <AntdButton
@@ -71,8 +120,8 @@ const EmployeeLoginsComponent: React.FC<any> = ({
         </AntdCol>
 
         <AntdCol span={4}>
-          <AntdButton type="link">
-            <AntdSpace>{"Send Invitation"}</AntdSpace>
+          <AntdButton type="link" disabled={!isButtonEnabled} onClick={handleSendInvitationClick}>
+            <AntdSpace>{translator("employee.employeeLogin.invitation")}</AntdSpace>
           </AntdButton>
         </AntdCol>
       </AntdRow>
@@ -92,7 +141,10 @@ const EmployeeLoginsComponent: React.FC<any> = ({
               setPageSize(pageSize);
             },
           }}
-          dataSource={employeesList.map((item: any) => ({ ...item, key: item.id }))}
+          dataSource={employeesList?.data?.map((item: IEmployeeApiResponseData) => ({
+            ...item,
+            key: item.attributes.user_org_uid,
+          }))}
           columns={filteredColumns}
           isLoading={isLoading}
           onChange={handleTableChange}
