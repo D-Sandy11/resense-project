@@ -9,7 +9,7 @@ import { useGenerateTokenMutation, useGetAccessListQuery } from "@/features/Land
 import { IGenerateTokenResponse, IUser } from "@/features/LandingPage/LandingPage";
 import { useAppDispatch } from "@/redux/reduxHooks";
 import translator from "@/i18n/translator";
-import session from "@/utils/helpers/session";
+import local from "@/utils/helpers/local";
 import { resetLoginReducer, setClientToken, setLoggedInUserDetails } from "@/features/LandingPage/slice";
 import { accessListColumns } from "@/features/LandingPage/utils";
 
@@ -30,7 +30,7 @@ const AccessList: React.FC = () => {
 
   const handleLogout = () => {
     dispatch(resetLoginReducer());
-    session.clear();
+    local.clear();
     navigate(LANDING_PAGE);
   };
 
@@ -45,7 +45,7 @@ const AccessList: React.FC = () => {
       // Save the data in the reducer
       dispatch(setLoggedInUserDetails({ loggedInUser: loggedInUser?.user }));
 
-      // Save the client data in the session storage
+      // Save the client data in the local storage
       dispatch(setClientToken({ clientToken: loggedInUser?.token || "" }));
 
       navigate(DASHBOARD);

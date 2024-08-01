@@ -139,7 +139,7 @@ const LandingPageContainer: React.FC = () => {
           // Save the data in the reducer
           dispatch(setLoggedInUserDetails({ loggedInUser: userData?.logged_in_account?.user }));
 
-          // Save the Parent token and client token in the session storage
+          // Save the Parent token and client token in the local storage
           dispatch(setParentToken({ parentToken: userData?.accesses?.token || "" }));
           dispatch(setClientToken({ clientToken: userData?.logged_in_account?.token || "" }));
 

@@ -3,7 +3,7 @@ import { Navigate, useNavigate } from "react-router-dom";
 
 import appLayout from "@/shared/HOC/appLayout";
 
-import session from "@/utils/helpers/session";
+import local from "@/utils/helpers/local";
 import { removeClientToken, resetLoginReducer } from "@/features/LandingPage/slice";
 import { useAppDispatch, useAppSelector } from "@/redux/reduxHooks";
 import { RootState } from "@/redux/store";
@@ -35,7 +35,7 @@ const PrivateRoute: React.FC<IPrivateRoute> = ({ route }) => {
     }
     if (!parentToken) {
       dispatch(resetLoginReducer());
-      session.clear();
+      local.clear();
       navigate(LANDING_PAGE);
     }
   }, [clientToken, parentToken]);

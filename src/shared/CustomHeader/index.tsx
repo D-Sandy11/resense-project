@@ -5,7 +5,7 @@ import HTMLReactParser from "html-react-parser/lib/index";
 import { AntdButton, AntdFlex, AntdPopver, AntdTypography } from "@/core/AntdWrappers";
 import { LogoutOutlined, MenuOutlined, UserSwitchOutlined } from "@/core/AntdIconsWrappers";
 
-import session from "@/utils/helpers/session";
+import local from "@/utils/helpers/local";
 import translator from "@/i18n/translator";
 import { useAppDispatch, useAppSelector } from "@/redux/reduxHooks";
 import { setMenuCollapsed } from "@/shared/CustomSidebar/slice";
@@ -45,7 +45,7 @@ const CustomHeader: React.FC = () => {
 
   const handleLogout = () => {
     dispatch(resetLoginReducer());
-    session.clear();
+    local.clear();
     navigate(LANDING_PAGE);
   };
 

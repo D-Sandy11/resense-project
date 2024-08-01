@@ -25,13 +25,13 @@ import visionMissionDepartmentApi from "@/features/VisionAndMission/DepartmentLe
 
 import employeeApi from "@/features/Employees/EmployeesRecords/api";
 import erpCoordinatorsApi from "@/features/Settings/ErpCoordinator/api";
-import session from "@/utils/helpers/session";
+import local from "@/utils/helpers/local";
 import { initialState } from "@/features/LandingPage/slice";
 
 import { LOGGED_IN_USER } from "@/utils/constants/appConstants";
 
 const preloadedState = {
-  login: session.getItem(LOGGED_IN_USER) || initialState,
+  login: local.getItem(LOGGED_IN_USER) || initialState,
 };
 
 const store = configureStore({
@@ -65,7 +65,7 @@ const store = configureStore({
 });
 
 store.subscribe(() => {
-  session.setItem(LOGGED_IN_USER, store.getState().login);
+  local.setItem(LOGGED_IN_USER, store.getState().login);
 });
 
 setupListeners(store.dispatch);
