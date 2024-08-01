@@ -1,7 +1,7 @@
 import {
   IElectiveSpecializationType,
   IElectiveSpecializationData,
-} from "@/features/Academics/CourseManagement/CourseMasters/course_master";
+} from "@/features/Academics/CourseManagement/CourseMasters/courseMaster";
 import { DELETE, EDIT } from "@/features/Academics/CourseManagement/constants";
 import translator from "@/i18n/translator";
 import ElectiveSpecializationActionPopOver from "@/features/Academics/CourseManagement/CourseMasters/ElectiveSpecialization/containers/ElectiveSpecializationActionPopOver";

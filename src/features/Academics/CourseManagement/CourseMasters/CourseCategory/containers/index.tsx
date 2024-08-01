@@ -6,7 +6,7 @@ import {
 } from "@/features/Academics/CourseManagement/CourseMasters/CourseCategory/api";
 import { AntdForm } from "@/core/AntdWrappers";
 import CourseCategoriesComponent from "@/features/Academics/CourseManagement/CourseMasters/CourseCategory/components/index";
-import { ICourseCategoryType, ISubFaculty } from "@/features/Academics/CourseManagement/CourseMasters/course_master";
+import { ICourseCategoryType, ISubFaculty } from "@/features/Academics/CourseManagement/CourseMasters/courseMaster";
 import { API_URL } from "@/utils/constants/apiConstants";
 import { skipToken } from "@reduxjs/toolkit/query";
 
@@ -44,6 +44,7 @@ const CourseCategoriesContainer: React.FC = () => {
       form.resetFields();
     }
   };
+
   const handleOnDownload = async () => {
     if (downloadReportData?.success) {
       const fileUrl = `${API_URL}/${downloadReportData.file_path}`;

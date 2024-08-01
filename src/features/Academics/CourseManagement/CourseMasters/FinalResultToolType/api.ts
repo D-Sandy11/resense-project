@@ -10,12 +10,15 @@ import {
   IShowResultToolTypeResponse,
   IFetchCourseMasterRequest,
   IDownloadReportResponse,
-} from "@/features/Academics/CourseManagement/CourseMasters/course_master";
+  IResultToolTypeRequest,
+} from "@/features/Academics/CourseManagement/CourseMasters/courseMaster";
+import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
 
+const { ResultToolType } = API_TAG_TYPES;
 const resultToolTypeApi = createApi({
   reducerPath: "resultToolTypeApi",
   baseQuery: axiosBaseQuery(),
-  tagTypes: ["resultToolType"],
+  tagTypes: [ResultToolType],
   endpoints: (builder) => ({
     addResultToolType: builder.mutation<IApiResultToolTypeResponse, IResultToolType>({
       query: (data) => ({
@@ -24,26 +27,23 @@ const resultToolTypeApi = createApi({
         data,
         showSuccesNotification: true,
       }),
-      invalidatesTags: ["resultToolType"],
+      invalidatesTags: [ResultToolType],
     }),
-    updateResultToolType: builder.mutation<
-      IApiResultToolTypeResponse,
-      { id: string | undefined; data: IResultToolType }
-    >({
+    updateResultToolType: builder.mutation<IApiResultToolTypeResponse, IResultToolTypeRequest>({
       query: ({ id, data }) => ({
         url: `${RESULT_TOOL_TYPE_URL}/${id}`,
         method: PUT,
         data,
         showSuccesNotification: true,
       }),
-      invalidatesTags: ["resultToolType"],
+      invalidatesTags: [ResultToolType],
     }),
     listResultToolType: builder.query<IResultToolTypeResponse, void>({
       query: () => ({
         url: `${RESULT_TOOL_TYPE_URL}`,
         method: GET,
       }),
-      providesTags: ["resultToolType"],
+      providesTags: [ResultToolType],
     }),
     showResultToolType: builder.query<IShowResultToolTypeResponse, IFetchCourseMasterRequest>({
       query: ({ uid }) => ({
@@ -57,7 +57,7 @@ const resultToolTypeApi = createApi({
         method: DELETE,
         showSuccesNotification: true,
       }),
-      invalidatesTags: ["resultToolType"],
+      invalidatesTags: [ResultToolType],
     }),
     downloadReport: builder.query<IDownloadReportResponse, void>({
       query: () => ({

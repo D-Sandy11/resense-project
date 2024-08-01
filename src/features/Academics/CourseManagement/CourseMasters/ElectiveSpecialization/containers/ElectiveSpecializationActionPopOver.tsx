@@ -17,8 +17,12 @@ import {
   IActionPopoverContainerElectiveSpecializationProps,
   IElectiveSpecializationType,
   IElectiveSpecialization,
-} from "@/features/Academics/CourseManagement/CourseMasters/course_master";
+} from "@/features/Academics/CourseManagement/CourseMasters/courseMaster";
 import ElectiveSpecializationModalBody from "@/features/Academics/CourseManagement/CourseMasters/ElectiveSpecialization/components/ElectiveSpecializationModalBody";
+import {
+  DELETE_FORM,
+  UPDATE_FORM,
+} from "@/features/Academics/CourseManagement/CourseMasters/ElectiveSpecialization/constant";
 
 const ElectiveSpecializationActionPopOver: React.FC<IActionPopoverContainerElectiveSpecializationProps> = ({
   item,
@@ -29,6 +33,7 @@ const ElectiveSpecializationActionPopOver: React.FC<IActionPopoverContainerElect
   const [initialValues, setInitialValues] = useState<IElectiveSpecializationType | undefined>(initialValue);
 
   const isDeleteAction = selectedAction === DELETE;
+  const formName = isDeleteAction ? DELETE_FORM : UPDATE_FORM;
 
   const [updateElectiveSpecializationMutation] = useUpdateElectiveSpecializationMutation();
   const [deleteElectiveSpecializationMutation] = useDeleteElectiveSpecializationMutation();
@@ -59,10 +64,12 @@ const ElectiveSpecializationActionPopOver: React.FC<IActionPopoverContainerElect
         subfaculty_key: values.subfaculty_key,
       },
     };
+
     const response = await updateElectiveSpecializationMutation({
       id: item.attributes.uid,
       data: electiveSpecializationData,
     });
+
     const { data } = response;
 
     if (data?.success) {
@@ -82,7 +89,6 @@ const ElectiveSpecializationActionPopOver: React.FC<IActionPopoverContainerElect
 
   const togglePopoverOpen = () => setIsOpen(!isOpen);
   const toggleModal = () => setIsModalOpen(!isModalOpen);
-  const formName = isDeleteAction ? "deleteElectiveSpecialization" : "updateElectiveSpecialization";
 
   return (
     <NewCustomActionPopoverComponent

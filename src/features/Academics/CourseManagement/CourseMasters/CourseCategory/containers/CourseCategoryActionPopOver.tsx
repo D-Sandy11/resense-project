@@ -12,13 +12,14 @@ import {
   IActionPopoverContainerCourseCategoryProps,
   ICourseCategory,
   ICourseCategoryType,
-} from "@/features/Academics/CourseManagement/CourseMasters/course_master";
+} from "@/features/Academics/CourseManagement/CourseMasters/courseMaster";
 import {
   initialValue,
   programActionList,
   updatedInitialValues,
 } from "@/features/Academics/CourseManagement/CourseMasters/CourseCategory/utils";
 import { DELETE } from "@/features/Academics/CourseManagement/constants";
+import { DELETE_FORM, UPDATE_FORM } from "@/features/Academics/CourseManagement/CourseMasters/CourseCategory/constant";
 
 const CourseCategoryActionPopOver: React.FC<IActionPopoverContainerCourseCategoryProps> = ({ item }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -27,6 +28,7 @@ const CourseCategoryActionPopOver: React.FC<IActionPopoverContainerCourseCategor
   const [initialValues, setInitialValues] = useState<ICourseCategoryType | undefined>(initialValue);
 
   const isDeleteAction = selectedAction === DELETE;
+  const formName = isDeleteAction ? DELETE_FORM : UPDATE_FORM;
 
   const [updateCourseCategoryMutation] = useUpdateCourseCategoryMutation();
   const [deleteCourseCategoryMutation] = useDeleteCourseCategoryMutation();
@@ -57,6 +59,7 @@ const CourseCategoryActionPopOver: React.FC<IActionPopoverContainerCourseCategor
         subfaculty_key: values.subfaculty_key,
       },
     };
+
     const response = await updateCourseCategoryMutation({
       id: item.attributes.uid,
       data: courseCategoryData,
@@ -80,7 +83,6 @@ const CourseCategoryActionPopOver: React.FC<IActionPopoverContainerCourseCategor
 
   const togglePopoverOpen = () => setIsOpen(!isOpen);
   const toggleModal = () => setIsModalOpen(!isModalOpen);
-  const formName = isDeleteAction ? "deleteCourseCategory" : "updateCourseCategory";
 
   return (
     <NewCustomActionPopoverComponent

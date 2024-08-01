@@ -11,10 +11,11 @@ import {
 } from "@/core/AntdWrappers";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import translator from "@/i18n/translator";
-import { ICourseCategoryModalBody } from "@/features/Academics/CourseManagement/CourseMasters/course_master";
+import { ICourseCategoryModalBody } from "@/features/Academics/CourseManagement/CourseMasters/courseMaster";
 import { humanizeText } from "@/utils/textUtils";
 import { VALIDATE_START_WITH_NUMBER } from "@/features/Academics/CourseManagement/constants";
 const { Text } = Typography;
+const { Item } = AntdForm;
 
 const CourseCategoryModalBody: React.FC<ICourseCategoryModalBody> = ({
   formName,
@@ -43,16 +44,16 @@ const CourseCategoryModalBody: React.FC<ICourseCategoryModalBody> = ({
                   <AntdFlex vertical gap="small">
                     <Text className="fs-3 form-label-text">{translator("courseMaster.category.sub_faculty")}</Text>
                   </AntdFlex>
-                  <AntdForm.Item name="subfaculty_key" hidden initialValue={selectedSubFacultyValue}>
+                  <Item name="subfaculty_key" hidden initialValue={selectedSubFacultyValue}>
                     <AntdInput type="hidden" />
-                  </AntdForm.Item>
-                  <AntdForm.Item>
+                  </Item>
+                  <Item>
                     <AntdInput
                       readOnly
                       value={selectedSubFacultyLabel ? selectedSubFacultyLabel : initialValues?.subfaculty_key}
                       disabled
                     />
-                  </AntdForm.Item>
+                  </Item>
                 </AntdCol>
               </AntdRow>
             </AntdFlex>
@@ -62,7 +63,7 @@ const CourseCategoryModalBody: React.FC<ICourseCategoryModalBody> = ({
               <AntdRow gutter={50}>
                 <AntdCol span={8}>
                   <CustomAsteriskMark value={translator("courseMaster.category.course_category")} />
-                  <AntdForm.Item
+                  <Item
                     name="name"
                     rules={[
                       { required: true, message: translator("courseMaster.category.validation.name") },
@@ -81,7 +82,7 @@ const CourseCategoryModalBody: React.FC<ICourseCategoryModalBody> = ({
                     ]}
                   >
                     <AntdInput placeholder={translator("courseMaster.category.addPlacholder")} />
-                  </AntdForm.Item>
+                  </Item>
                 </AntdCol>
               </AntdRow>
             </AntdFlex>

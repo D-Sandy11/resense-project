@@ -8,8 +8,11 @@ import {
 } from "@/features/Academics/CourseManagement/CourseMasters/FinalResultToolType/utils";
 import NewCustomModal from "@/shared/NewCustomModal";
 import ResultToolTypeModalBody from "@/features/Academics/CourseManagement/CourseMasters/FinalResultToolType/components/ResultToolTypeModalBody";
-import { IResultToolTypeComponentProps } from "@/features/Academics/CourseManagement/CourseMasters/course_master";
+import { IResultToolTypeComponentProps } from "@/features/Academics/CourseManagement/CourseMasters/courseMaster";
 import { ImportOutlined, DiffOutlined, DownloadOutlined } from "@/core/AntdIconsWrappers";
+import { CREATE_FORM } from "@/features/Academics/CourseManagement/CourseMasters/FinalResultToolType/constant";
+const formName = CREATE_FORM;
+const { Text } = AntdTypography;
 
 const ResultToolTypeComponent: React.FC<IResultToolTypeComponentProps> = ({
   form,
@@ -20,7 +23,6 @@ const ResultToolTypeComponent: React.FC<IResultToolTypeComponentProps> = ({
   handleOnCancel,
   handleOnDownload,
 }) => {
-  const formName = "ResultToolType";
   return (
     <>
       <AntdFlex vertical gap="large" className="flex-1 ovf-y px-1 py-1.5">
@@ -35,11 +37,11 @@ const ResultToolTypeComponent: React.FC<IResultToolTypeComponentProps> = ({
             <AntdFlex gap="large" className="flex-1 ovf-y px-0">
               <AntdFlex gap="small">
                 <ImportOutlined disabled />
-                <AntdTypography.Text className="fs-3 form-label-text">Import Data</AntdTypography.Text>
+                <Text className="fs-3 form-label-text">Import Data</Text>
               </AntdFlex>
               <AntdFlex gap="small">
                 <DiffOutlined disabled />
-                <AntdTypography.Text className="fs-3 form-label-text">Bulk Edit</AntdTypography.Text>
+                <Text className="fs-3 form-label-text">Bulk Edit</Text>
               </AntdFlex>
               <AntdFlex gap="small">
                 <DownloadOutlined
@@ -47,7 +49,7 @@ const ResultToolTypeComponent: React.FC<IResultToolTypeComponentProps> = ({
                   onClick={handleOnDownload}
                   style={{ cursor: "pointer" }}
                 />
-                <AntdTypography.Text className="fs-3 form-label-text">Download</AntdTypography.Text>
+                <Text className="fs-3 form-label-text">Download</Text>
               </AntdFlex>
             </AntdFlex>
           </AntdCol>

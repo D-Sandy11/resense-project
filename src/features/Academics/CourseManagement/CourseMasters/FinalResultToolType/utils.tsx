@@ -4,7 +4,7 @@ import { DELETE, EDIT } from "@/features/Academics/CourseManagement/constants";
 import {
   IResultToolTypeType,
   IResultToolTypeData,
-} from "@/features/Academics/CourseManagement/CourseMasters/course_master";
+} from "@/features/Academics/CourseManagement/CourseMasters/courseMaster";
 import ResultToolTypeActionPopOver from "@/features/Academics/CourseManagement/CourseMasters/FinalResultToolType/containers/ResultToolTypeActionPopOver";
 
 export const updatedInitialValues = (resultToolTypeData: IResultToolTypeType | undefined) => ({
@@ -23,8 +23,6 @@ export const categoryColumns = () => [
     key: "action",
     render: (_: string, record: IResultToolTypeData) =>
       record.attributes.is_deletable ? <ResultToolTypeActionPopOver item={record} /> : "",
-    // TODO: Action Column to be right aligned
-    // align: "right" as AlignType,
   },
 ];
 

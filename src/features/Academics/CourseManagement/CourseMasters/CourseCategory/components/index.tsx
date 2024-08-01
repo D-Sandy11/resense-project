@@ -10,10 +10,13 @@ import CourseCategoryModalBody from "@/features/Academics/CourseManagement/Cours
 import {
   ICourseCatgoriesComponentProps,
   ISubFaculty,
-} from "@/features/Academics/CourseManagement/CourseMasters/course_master";
+} from "@/features/Academics/CourseManagement/CourseMasters/courseMaster";
 import NewCustomModal from "@/shared/NewCustomModal";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import { ImportOutlined, DiffOutlined, DownloadOutlined } from "@/core/AntdIconsWrappers";
+import { CREATE_FORM } from "@/features/Academics/CourseManagement/CourseMasters/CourseCategory/constant";
+const { Text } = AntdTypography;
+const formName = CREATE_FORM;
 
 const CourseCatgoriesComponent: React.FC<ICourseCatgoriesComponentProps> = ({
   form,
@@ -28,7 +31,6 @@ const CourseCatgoriesComponent: React.FC<ICourseCatgoriesComponentProps> = ({
   selectedSubFacultyValue,
   handleOnDownload,
 }) => {
-  const formName = "courseCategory";
   return (
     <>
       <AntdFlex vertical gap="large" className="flex-1 ovf-y px-1 py-1.5">
@@ -57,11 +59,11 @@ const CourseCatgoriesComponent: React.FC<ICourseCatgoriesComponentProps> = ({
             <AntdFlex gap="large" className="flex-1 ovf-y px-0">
               <AntdFlex gap="small">
                 <ImportOutlined disabled />
-                <AntdTypography.Text className="fs-3 form-label-text">Import Data</AntdTypography.Text>
+                <Text className="fs-3 form-label-text">Import Data</Text>
               </AntdFlex>
               <AntdFlex gap="small">
                 <DiffOutlined disabled />
-                <AntdTypography.Text className="fs-3 form-label-text">Bulk Edit</AntdTypography.Text>
+                <Text className="fs-3 form-label-text">Bulk Edit</Text>
               </AntdFlex>
               <AntdFlex gap="small">
                 <DownloadOutlined
@@ -69,7 +71,7 @@ const CourseCatgoriesComponent: React.FC<ICourseCatgoriesComponentProps> = ({
                   onClick={handleOnDownload}
                   style={{ cursor: "pointer" }}
                 />
-                <AntdTypography.Text className="fs-3 form-label-text">Download</AntdTypography.Text>
+                <Text className="fs-3 form-label-text">Download</Text>
               </AntdFlex>
             </AntdFlex>
           </AntdCol>

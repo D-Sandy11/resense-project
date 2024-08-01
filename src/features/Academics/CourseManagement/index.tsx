@@ -3,7 +3,7 @@ import { Navigate, Outlet, Route, Routes } from "react-router-dom";
 import { AntdFlex } from "@/core/AntdWrappers";
 
 import { ACADEMICS_ROUTES } from "@/utils/constants/routeConstants";
-import CourseMaster from "./CourseMasters";
+import CourseMaster from "@/features/Academics/CourseManagement/CourseMasters/index";
 
 const { MASTER } = ACADEMICS_ROUTES;
 

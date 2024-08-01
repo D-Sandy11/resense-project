@@ -7,9 +7,9 @@ import { AntdFlex, AntdTypography } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
 
 import { ACADEMICS_ROUTES } from "@/utils/constants/routeConstants";
-import CourseCatgoriesContainer from "./CourseCategory/containers";
-import ElectiveSpecializationContainer from "./ElectiveSpecialization/containers";
-import FinalResultToolTypeContainer from "./FinalResultToolType/containers";
+import CourseCatgoriesContainer from "@/features/Academics/CourseManagement/CourseMasters/CourseCategory/containers/index";
+import ElectiveSpecializationContainer from "@/features/Academics/CourseManagement/CourseMasters/ElectiveSpecialization/containers/index";
+import FinalResultToolTypeContainer from "@/features/Academics/CourseManagement/CourseMasters/FinalResultToolType/containers/index";
 
 const { COURSE_CATEGORY, ELECTIVE_SPECIALIZATION, FINAL_RESULT_TOOL_TYPE } = ACADEMICS_ROUTES;
 

@@ -3,7 +3,7 @@ import { AntdForm } from "@/core/AntdWrappers";
 import {
   IElectiveSpecializationType,
   ISubFaculty,
-} from "@/features/Academics/CourseManagement/CourseMasters/course_master";
+} from "@/features/Academics/CourseManagement/CourseMasters/courseMaster";
 import {
   useAddElectiveSpecializationMutation,
   useDownloadReportQuery,
@@ -34,6 +34,7 @@ const ElectiveSpecializationContainer: React.FC = () => {
   const initialFetchHandled = useRef(false);
 
   const toggleModalOpen = () => setIsModalOpen(!isModalOpen);
+
   const handleOnDownload = async () => {
     if (downloadReportData?.success) {
       const fileUrl = `${API_URL}/${downloadReportData.file_path}`;

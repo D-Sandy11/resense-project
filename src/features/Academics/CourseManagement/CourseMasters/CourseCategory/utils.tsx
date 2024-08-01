@@ -2,7 +2,7 @@ import translator from "@/i18n/translator";
 import {
   ICourseCategoryData,
   ICourseCategoryType,
-} from "@/features/Academics/CourseManagement/CourseMasters/course_master";
+} from "@/features/Academics/CourseManagement/CourseMasters/courseMaster";
 import CourseCategoryActionPopOver from "@/features/Academics/CourseManagement/CourseMasters/CourseCategory/containers/CourseCategoryActionPopOver";
 import { DELETE, EDIT } from "@/features/Academics/CourseManagement/constants";
 

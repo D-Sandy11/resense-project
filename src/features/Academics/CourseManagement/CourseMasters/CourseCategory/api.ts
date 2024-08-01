@@ -11,13 +11,17 @@ import {
   ICourseCategoryResponse,
   IDownloadReportResponse,
   IDownloadRequest,
-} from "@/features/Academics/CourseManagement/CourseMasters/course_master";
+  ICourseCategoryRequest,
+} from "@/features/Academics/CourseManagement/CourseMasters/courseMaster";
 import axiosBaseQuery from "@/axiosconfig/baseQuery";
+import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
+
+const { COURSE_CATEGORY } = API_TAG_TYPES;
 
 const courseCategoryApi = createApi({
   reducerPath: "courseCategoryApi",
   baseQuery: axiosBaseQuery(),
-  tagTypes: ["courseCategory"],
+  tagTypes: [COURSE_CATEGORY],
   endpoints: (builder) => ({
     addCourseCategory: builder.mutation<IApiCourseCategoryResponse, ICourseCategory>({
       query: (data) => ({
@@ -26,16 +30,16 @@ const courseCategoryApi = createApi({
         data,
         showSuccesNotification: true,
       }),
-      invalidatesTags: ["courseCategory"],
+      invalidatesTags: [COURSE_CATEGORY],
     }),
-    updateCourseCategory: builder.mutation<IApiCourseCategoryResponse, { id: string; data: ICourseCategory }>({
+    updateCourseCategory: builder.mutation<IApiCourseCategoryResponse, ICourseCategoryRequest>({
       query: ({ id, data }) => ({
         url: `${COURSE_CATEGORY_URL}/${id}`,
         method: PUT,
         data,
         showSuccesNotification: true,
       }),
-      invalidatesTags: ["courseCategory"],
+      invalidatesTags: [COURSE_CATEGORY],
     }),
     listCourseCategories: builder.query<ICourseCategoryResponse, IFetchSubFacultyRequest>({
       query: (data) => ({
@@ -43,7 +47,7 @@ const courseCategoryApi = createApi({
         method: GET,
         data,
       }),
-      providesTags: ["courseCategory"],
+      providesTags: [COURSE_CATEGORY],
     }),
     showCourseCategory: builder.query<IShowCourseCategoryResponse, IFetchCourseMasterRequest>({
       query: ({ uid }) => ({
@@ -57,7 +61,7 @@ const courseCategoryApi = createApi({
         method: DELETE,
         showSuccesNotification: true,
       }),
-      invalidatesTags: ["courseCategory"],
+      invalidatesTags: [COURSE_CATEGORY],
     }),
     downloadReport: builder.query<IDownloadReportResponse, IDownloadRequest>({
       query: (data) => ({

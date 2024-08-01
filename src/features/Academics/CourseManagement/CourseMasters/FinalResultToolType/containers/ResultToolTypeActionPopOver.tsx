@@ -12,13 +12,17 @@ import {
   IActionPopoverContainerResultToolTypeProps,
   IResultToolTypeType,
   IResultToolType,
-} from "@/features/Academics/CourseManagement/CourseMasters/course_master";
+} from "@/features/Academics/CourseManagement/CourseMasters/courseMaster";
 import {
   useUpdateResultToolTypeMutation,
   useDeleteResultToolTypeMutation,
   useShowResultToolTypeQuery,
 } from "@/features/Academics/CourseManagement/CourseMasters/FinalResultToolType/api";
 import ResultToolTypeModalBody from "@/features/Academics/CourseManagement/CourseMasters/FinalResultToolType/components/ResultToolTypeModalBody";
+import {
+  DELETE_FORM,
+  UPDATE_FORM,
+} from "@/features/Academics/CourseManagement/CourseMasters/FinalResultToolType/constant";
 
 const ResultToolTypeActionPopOver: React.FC<IActionPopoverContainerResultToolTypeProps> = ({ item }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -27,6 +31,7 @@ const ResultToolTypeActionPopOver: React.FC<IActionPopoverContainerResultToolTyp
   const [initialValues, setInitialValues] = useState<IResultToolTypeType>(initialValue);
 
   const isDeleteAction = selectedAction === DELETE;
+  const formName = isDeleteAction ? DELETE_FORM : UPDATE_FORM;
 
   const [updateResultToolTypeMutation] = useUpdateResultToolTypeMutation();
   const [deleteResultToolTypeMutation] = useDeleteResultToolTypeMutation();
@@ -56,10 +61,12 @@ const ResultToolTypeActionPopOver: React.FC<IActionPopoverContainerResultToolTyp
         name: values.name,
       },
     };
+
     const response = await updateResultToolTypeMutation({
       id: item.attributes.uid,
       data: resultToolTypeData,
     });
+
     const { data } = response;
 
     if (data?.success) {
@@ -79,7 +86,6 @@ const ResultToolTypeActionPopOver: React.FC<IActionPopoverContainerResultToolTyp
 
   const togglePopoverOpen = () => setIsOpen(!isOpen);
   const toggleModal = () => setIsModalOpen(!isModalOpen);
-  const formName = isDeleteAction ? "deleteResultToolType" : "updateResultToolType";
 
   return (
     <NewCustomActionPopoverComponent

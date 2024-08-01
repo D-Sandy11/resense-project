@@ -80,6 +80,11 @@ interface ICourseCatgoriesComponentProps {
   handleOnDownload: () => void;
 }
 
+export interface ICourseCategoryRequest {
+  id: string;
+  data: ICourseCategory;
+}
+
 export interface IElectiveSpecializationType {
   name: string | undefined;
   subfaculty_key: string | undefined;
@@ -122,6 +127,7 @@ export interface IActionPopoverContainerElectiveSpecializationProps {
 }
 
 export type IApiElectiveSpecializationResponse = IElectiveSpecializationResponse;
+
 export interface IResultToolTypeType {
   name: string | undefined;
   uid?: string | undefined;
@@ -150,6 +156,11 @@ export interface IElectiveSpecializationComponentProps {
   selectedSubFacultyLabel: string;
   selectedSubFacultyValue: string;
   handleOnDownload: () => void;
+}
+
+export interface IElectiveSpecializationRequest {
+  id: string;
+  data: ElectiveSpecialization;
 }
 
 export interface IResultToolType {
@@ -185,6 +196,7 @@ export interface IActionPopoverContainerResultToolTypeProps {
 }
 
 export type IApiResultToolTypeResponse = IResultToolTypeResponse;
+
 export interface IResultToolTypeModalBody {
   formName: string;
   isDeleteAction: boolean;
@@ -201,6 +213,11 @@ export interface IResultToolTypeComponentProps {
   handleFormSubmit: () => void;
   handleOnCancel: () => void;
   handleOnDownload: () => void;
+}
+
+export interface IResultToolTypeRequest {
+  id: string | undefined;
+  data: ResultToolType;
 }
 
 export interface IDownloadRequest {

@@ -6,7 +6,7 @@ import {
   useDownloadReportQuery,
 } from "@/features/Academics/CourseManagement/CourseMasters/FinalResultToolType/api";
 import ResultToolTypeComponent from "@/features/Academics/CourseManagement/CourseMasters/FinalResultToolType/components/index";
-import { IResultToolTypeType } from "@/features/Academics/CourseManagement/CourseMasters/course_master";
+import { IResultToolTypeType } from "@/features/Academics/CourseManagement/CourseMasters/courseMaster";
 import { API_URL } from "@/utils/constants/apiConstants";
 import { skipToken } from "@reduxjs/toolkit/query";
 

@@ -8,16 +8,19 @@ import {
   IDownloadReportResponse,
   IDownloadRequest,
   IElectiveSpecialization,
+  IElectiveSpecializationRequest,
   IElectiveSpecializationResponse,
   IFetchCourseMasterRequest,
   IFetchSubFacultyRequest,
   IShowElectiveSpecializationResponse,
-} from "@/features/Academics/CourseManagement/CourseMasters/course_master";
+} from "@/features/Academics/CourseManagement/CourseMasters/courseMaster";
+import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
 
+const { ElectiveSpecialization } = API_TAG_TYPES;
 const electiveSpecializationApi = createApi({
   reducerPath: "electiveSpecializationApi",
   baseQuery: axiosBaseQuery(),
-  tagTypes: ["electiveSpecialization"],
+  tagTypes: [ElectiveSpecialization],
   endpoints: (builder) => ({
     addElectiveSpecialization: builder.mutation<IApiElectiveSpecializationResponse, IElectiveSpecialization>({
       query: (data) => ({
@@ -26,19 +29,16 @@ const electiveSpecializationApi = createApi({
         data,
         showSuccesNotification: true,
       }),
-      invalidatesTags: ["electiveSpecialization"],
+      invalidatesTags: [ElectiveSpecialization],
     }),
-    updateElectiveSpecialization: builder.mutation<
-      IApiElectiveSpecializationResponse,
-      { id: string; data: IElectiveSpecialization }
-    >({
+    updateElectiveSpecialization: builder.mutation<IApiElectiveSpecializationResponse, IElectiveSpecializationRequest>({
       query: ({ id, data }) => ({
         url: `${ELECTIVE_SPECIALIZATION_URL}/${id}`,
         method: PUT,
         data,
         showSuccesNotification: true,
       }),
-      invalidatesTags: ["electiveSpecialization"],
+      invalidatesTags: [ElectiveSpecialization],
     }),
     listElectiveSpecialization: builder.query<IElectiveSpecializationResponse, IFetchSubFacultyRequest>({
       query: (data) => ({
@@ -46,7 +46,7 @@ const electiveSpecializationApi = createApi({
         method: GET,
         data,
       }),
-      providesTags: ["electiveSpecialization"],
+      providesTags: [ElectiveSpecialization],
     }),
     showElectiveSpecialization: builder.query<IShowElectiveSpecializationResponse, IFetchCourseMasterRequest>({
       query: ({ uid }) => ({
@@ -60,7 +60,7 @@ const electiveSpecializationApi = createApi({
         method: DELETE,
         showSuccesNotification: true,
       }),
-      invalidatesTags: ["electiveSpecialization"],
+      invalidatesTags: [ElectiveSpecialization],
     }),
     downloadReport: builder.query<IDownloadReportResponse, IDownloadRequest>({
       query: (data) => ({
