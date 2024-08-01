@@ -11,7 +11,7 @@ const { UNIVERSITY_INSTITUTE, DEPARTMENT } = VISION_AND_MISSION_ROUTES;
 
 const VisionAndMission = () => {
   return (
-    <AntdFlex className="flex-1 ovf-y pt-1 px-0.5" gap={12}>
+    <AntdFlex className="flex-1 ovf-y py-1 px-0.5" gap={12}>
       <AntdFlex vertical className="flex-1 ovf-y">
         <Routes>
           <Route index element={<Navigate to={UNIVERSITY_INSTITUTE} replace />} />

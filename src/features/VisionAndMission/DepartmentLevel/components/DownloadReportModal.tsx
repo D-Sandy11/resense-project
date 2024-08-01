@@ -2,8 +2,11 @@ import React from "react";
 
 import { AntdCol, AntdForm, AntdInput, AntdRow, AntdSelect } from "@/core/AntdWrappers";
 
+import { useAppSelector } from "@/redux/reduxHooks";
+import { RootState } from "@/redux/store";
 import translator from "@/i18n/translator";
 
+import { UNIVERSITY } from "@/features/VisionAndMission/contants";
 import { IDownloadReportProps } from "@/features/VisionAndMission/DepartmentLevel/department";
 
 const DownloadReportModal: React.FC<IDownloadReportProps> = ({
@@ -14,22 +17,30 @@ const DownloadReportModal: React.FC<IDownloadReportProps> = ({
   selectedEducationalistLabel,
   concatenatedYears,
 }) => {
+  const {
+    data: {
+      attributes: { organisation_type },
+    },
+  } = useAppSelector((state: RootState) => state.login);
+
   return (
     <AntdForm layout="vertical">
-      <AntdRow gutter={24}>
-        <AntdCol span={12}>
-          <AntdForm.Item
-            label={translator("visiosnAndMission.universityOrInstitue.educationalUnit")}
-            required
-            validateStatus={formik.touched.edu_unit_uid && formik.errors.edu_unit_uid ? "error" : ""}
-            help={
-              formik.touched.edu_unit_uid && formik.errors.edu_unit_uid ? translator(formik.errors.edu_unit_uid) : ""
-            }
-          >
-            <AntdInput name="educationalist" type="hidden" value={selectedEducationalist} />
-            <AntdInput readOnly value={selectedEducationalistLabel} />
-          </AntdForm.Item>
-        </AntdCol>
+      <AntdRow gutter={60}>
+        {organisation_type === UNIVERSITY && (
+          <AntdCol span={12}>
+            <AntdForm.Item
+              label={translator("visiosnAndMission.universityOrInstitue.educationalUnit")}
+              required
+              validateStatus={formik.touched.edu_unit_uid && formik.errors.edu_unit_uid ? "error" : ""}
+              help={
+                formik.touched.edu_unit_uid && formik.errors.edu_unit_uid ? translator(formik.errors.edu_unit_uid) : ""
+              }
+            >
+              <AntdInput name="educationalist" type="hidden" value={selectedEducationalist} />
+              <AntdInput readOnly value={selectedEducationalistLabel} />
+            </AntdForm.Item>
+          </AntdCol>
+        )}
         <AntdCol span={12}>
           <AntdForm.Item
             label={translator("visiosnAndMission.department.departmentList")}
@@ -42,7 +53,7 @@ const DownloadReportModal: React.FC<IDownloadReportProps> = ({
           </AntdForm.Item>
         </AntdCol>
       </AntdRow>
-      <AntdRow>
+      <AntdRow gutter={60}>
         <AntdCol span={12}>
           <AntdForm.Item
             label={translator("visiosnAndMission.universityOrInstitue.academicYear")}

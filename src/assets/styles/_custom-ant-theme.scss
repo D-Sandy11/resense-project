@@ -313,3 +313,27 @@
     }
   }
 }
+
+//Collapse Component
+.ant-collapse {
+  &.rs-org-collapse {
+    .ant-collapse-item {
+      &.ant-collapse-item-active {
+        .ant-collapse-header {
+          .ant-collapse-header-text {
+            .rs-org-collapse-head {
+              .anticon {
+                &.anticon-more {
+                  color: var(--primary);
+                }
+              }
+            }
+            .rs-org-collapse-head-text {
+              color: var(--primary);
+            }
+          }
+        }
+      }
+    }
+  }
+}

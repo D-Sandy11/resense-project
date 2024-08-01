@@ -1,6 +1,9 @@
 import * as Yup from "yup";
 
-import { DELETE, EDIT, FREEZE, UNFREEZE } from "@/features/VisionAndMission/contants";
+import { useAppSelector } from "@/redux/reduxHooks";
+import { RootState } from "@/redux/store";
+
+import { DELETE, EDIT, FREEZE, UNFREEZE, UNIVERSITY } from "@/features/VisionAndMission/contants";
 import { IPermissions } from "@/features/VisionAndMission/UniversityInstituteLevel/univerisity";
 
 export const initialValues = {
@@ -88,30 +91,45 @@ export const createValidationSchema = Yup.object().shape({
   ),
 });
 
-export const universityActionList = (permissions: IPermissions) =>
-  [
+export const universityActionList = (permissions: IPermissions) => {
+  const organisation_type = useAppSelector((state: RootState) => state.login.data?.attributes?.organisation_type);
+
+  return [
     {
       key: EDIT,
       value: "modal.edit",
-      modalTitle: "visiosnAndMission.universityOrInstitue.updateModalTitle",
+      modalTitle:
+        organisation_type === UNIVERSITY
+          ? "visiosnAndMission.universityOrInstitue.updateModalTitle"
+          : "visiosnAndMission.universityOrInstitue.updateInstituteModalTitle",
       visible: permissions.can_update,
     },
     {
       key: FREEZE,
       value: "modal.freeze",
-      modalTitle: "visiosnAndMission.universityOrInstitue.freezeModalTitle",
+      modalTitle:
+        organisation_type === UNIVERSITY
+          ? "visiosnAndMission.universityOrInstitue.freezeModalTitle"
+          : "visiosnAndMission.universityOrInstitue.freezeInstituteModalTitle",
       visible: permissions.can_freeze,
     },
     {
       key: UNFREEZE,
       value: "modal.unfreeze",
-      modalTitle: "visiosnAndMission.universityOrInstitue.unfreezeModalTitle",
+      modalTitle:
+        organisation_type === UNIVERSITY
+          ? "visiosnAndMission.universityOrInstitue.unfreezeModalTitle"
+          : "visiosnAndMission.universityOrInstitue.unfreezeInstituteModalTitle",
       visible: permissions.can_unfreeze,
     },
     {
       key: DELETE,
       value: "modal.delete",
-      modalTitle: "visiosnAndMission.universityOrInstitue.deleteModalTitle",
+      modalTitle:
+        organisation_type === UNIVERSITY
+          ? "visiosnAndMission.universityOrInstitue.deleteModalTitle"
+          : "visiosnAndMission.universityOrInstitue.deleteInstituteModalTitle",
       visible: permissions.can_delete,
     },
   ].filter((action) => action.visible);
+};

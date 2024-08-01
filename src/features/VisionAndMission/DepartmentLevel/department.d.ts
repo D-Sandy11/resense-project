@@ -21,6 +21,7 @@ interface IVisionAndMissionAttributes {
   can_freeze: boolean;
   can_unfreeze: boolean;
   can_delete: boolean;
+  number_of_documents: number;
   mission_components: IMissionComponent[];
 }
 

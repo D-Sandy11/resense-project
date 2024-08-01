@@ -10,6 +10,7 @@ import {
   AntdButton,
   AntdCol,
   AntdCollapse,
+  AntdFlex,
   AntdList,
   AntdRow,
   AntdSelect,
@@ -34,7 +35,7 @@ import {
 } from "@/features/VisionAndMission/DepartmentLevel/department";
 
 const { Panel } = AntdCollapse;
-const { Title } = AntdTypography;
+const { Text, Title } = AntdTypography;
 
 const DepartmentComponent: React.FC<IDeaprtmentComponentProps> = ({
   formik,
@@ -108,46 +109,45 @@ const DepartmentComponent: React.FC<IDeaprtmentComponentProps> = ({
 
   return (
     <>
-      <AntdRow>
-        <Title level={4}>{translator("visiosnAndMission.department.title")}</Title>
-      </AntdRow>
-      <AntdRow gutter={16}>
-        {organisation_type === UNIVERSITY && (
+      <AntdFlex vertical className="flex-1 ovf-y px-0.5 py-0.25" gap={20}>
+        <Title level={5} className="fw-bold">
+          {translator("visiosnAndMission.department.title")}
+        </Title>
+        <AntdRow gutter={16}>
+          {organisation_type === UNIVERSITY && (
+            <AntdCol span={6}>
+              <AntdSelect
+                onChange={(value, option) => handleEduUnitChange(value, option as IEducationalProps)}
+                value={selectedEducationalist ? selectedEducationalist : educationalist[0]?.value}
+                options={educationalist.map((unit) => ({
+                  value: unit.value,
+                  label: unit.label,
+                }))}
+                onBlur={formik.handleBlur}
+                className="wp100"
+                placeholder={translator("visiosnAndMission.universityOrInstitue.selectEducationaList")}
+              />
+            </AntdCol>
+          )}
           <AntdCol span={6}>
             <AntdSelect
-              onChange={(value, option) => handleEduUnitChange(value, option as IEducationalProps)}
-              value={selectedEducationalist ? selectedEducationalist : educationalist[0]?.value}
-              options={educationalist.map((unit) => ({
-                value: unit.value,
-                label: unit.label,
+              onChange={(value, option) => handleDepartmentChange(value, option as IDepartmentListProps)}
+              value={selectedDepartmentValue}
+              options={departments?.map((dept) => ({
+                value: dept.value,
+                label: dept.label,
               }))}
               onBlur={formik.handleBlur}
               className="wp100"
-              placeholder={translator("visiosnAndMission.universityOrInstitue.selectEducationaList")}
+              placeholder={translator("visiosnAndMission.department.selectDepartmentList")}
             />
           </AntdCol>
-        )}
-        <AntdCol span={6}>
-          <AntdSelect
-            onChange={(value, option) => handleDepartmentChange(value, option as IDepartmentListProps)}
-            value={selectedDepartmentValue}
-            options={departments?.map((dept) => ({
-              value: dept.value,
-              label: dept.label,
-            }))}
-            onBlur={formik.handleBlur}
-            className="wp100"
-            placeholder={translator("visiosnAndMission.department.selectDepartmentList")}
-          />
-        </AntdCol>
-      </AntdRow>
-      <AntdRow justify="end">
-        <AntdCol>
-          <AntdButton icon={<FileOutlined />} onClick={handleDownloadReport}>
+        </AntdRow>
+        <AntdFlex justify="end" gap={20}>
+          <AntdButton className="rs-org-btn-icon" type="link" icon={<FileOutlined />} onClick={handleDownloadReport}>
             {translator("visiosnAndMission.universityOrInstitue.downloadReport")}
           </AntdButton>
-        </AntdCol>
-        <AntdCol>
+
           {canCreate === true ? (
             <AntdButton type="primary" onClick={handleCreateModal}>
               {translator("visiosnAndMission.universityOrInstitue.createButton")}
@@ -157,163 +157,168 @@ const DepartmentComponent: React.FC<IDeaprtmentComponentProps> = ({
               {translator("visiosnAndMission.universityOrInstitue.createButton")}
             </AntdButton>
           )}
-        </AntdCol>
-      </AntdRow>
-      <AntdCollapse accordion>
-        {data.map((item, index) => (
-          <Panel
-            header={
-              <AntdRow justify="space-between" align="middle">
-                <AntdCol>
-                  <AntdTypography.Text>{`${item.attributes.from_year} to ${item.attributes.to_year}`}</AntdTypography.Text>
-                </AntdCol>
-                <AntdCol>
-                  <DepartmentActionPopOver item={item} />
-                </AntdCol>
-              </AntdRow>
-            }
-            key={index}
+        </AntdFlex>
+        <AntdFlex vertical className="flex-1 ovf-y">
+          <AntdCollapse accordion className="rs-org-collapse vission-mission-collapse">
+            {data.map((item, index) => (
+              <Panel
+                header={
+                  <AntdFlex className="rs-org-collapse-head" justify="space-between" align="middle" gap={20}>
+                    <AntdSpace size={30} className="flex-1">
+                      <Text className="rs-org-collapse-head-text fs-4 fw-medium">{`${item.attributes.from_year}`}</Text>
+                      <Text className="rs-org-collapse-head-text fs-4 fw-medium">to</Text>
+                      <Text className="rs-org-collapse-head-text fs-4 fw-medium">{`${item.attributes.to_year}`}</Text>
+                    </AntdSpace>
+                    <DepartmentActionPopOver item={item} />
+                  </AntdFlex>
+                }
+                key={index}
+              >
+                <AntdFlex vertical className="collapse-card-list">
+                  <AntdFlex className="collapse-card-head" justify="space-between">
+                    <Text className="fs-5 fw-bold">{translator("visiosnAndMission.universityOrInstitue.vision")}</Text>
+                    <Text type="success" className="fs-4 fw-bold">
+                      {translator("visiosnAndMission.universityOrInstitue.approvedBy")}:
+                      {item.attributes.vision_approved_in}
+                    </Text>
+                  </AntdFlex>
+                  <AntdFlex vertical className="collapse-card-body">
+                    <Text className="fs-4">{item.attributes.vision}</Text>
+                  </AntdFlex>
+                </AntdFlex>
+                <AntdFlex vertical className="collapse-card-list">
+                  <AntdFlex className="collapse-card-head" justify="space-between">
+                    <Text className="fs-5 fw-bold">{translator("visiosnAndMission.universityOrInstitue.mission")}</Text>
+                    <Text type="success" className="fs-4 fw-bold">
+                      {translator("visiosnAndMission.universityOrInstitue.approvedBy")}:
+                      {item.attributes.mission_approved_in}
+                    </Text>
+                  </AntdFlex>
+                  <AntdFlex vertical className="collapse-card-body">
+                    <Text className="fs-4"> {item.attributes.mission}</Text>
+                  </AntdFlex>
+                </AntdFlex>
+                <AntdFlex vertical className="collapse-card-list">
+                  <AntdFlex className="collapse-card-head" justify="space-between">
+                    <Text className="fs-5 fw-bold">
+                      {translator("visiosnAndMission.universityOrInstitue.mission_components")}
+                    </Text>
+                  </AntdFlex>
+                  <AntdFlex vertical className="collapse-card-body">
+                    <AntdList>
+                      {item.attributes.mission_components.map((component, idx) => (
+                        <AntdList key={idx}>{component.description}</AntdList>
+                      ))}
+                    </AntdList>
+                    <ul>
+                      {Object.entries(filesListArray)?.map(([f_uid, files]) => {
+                        const documents = files as IDocument[];
+
+                        return documents.map((fileUrl: IDocument) => {
+                          if (f_uid !== item.attributes.uid) return null;
+
+                          return (
+                            <li key={fileUrl.attributes.url}>
+                              <AntdSpace>
+                                {fileUrl.attributes.file_name}
+                                <AntdButton
+                                  icon={<EyeOutlined />}
+                                  onClick={() => handleViewFileClick(fileUrl.attributes.url)}
+                                />
+                                <AntdButton
+                                  icon={<DownloadOutlined />}
+                                  onClick={() => handleDownloadFile(fileUrl.attributes.url)}
+                                />
+                                <DeleteOutlined onClick={() => handleRemoveFile(fileUrl)} />
+                              </AntdSpace>
+                            </li>
+                          );
+                        });
+                      })}
+                    </ul>
+                  </AntdFlex>
+                </AntdFlex>
+              </Panel>
+            ))}
+          </AntdCollapse>
+        </AntdFlex>
+        {isDeleteDocModalOpen && (
+          <CustomModal
+            title={translator("documents.deleteModalTitle")}
+            isOpen={isDeleteDocModalOpen}
+            closable={false}
+            footer={null}
+            width={700}
+            primaryButtonText={translator("documents.delete")}
+            cancelText={translator("documents.cancel")}
+            handlePrimaryButtonClick={onConfirmDocumentDeleteClick}
+            handleOnCancel={handleCancelDocModalClick}
+            isDanger={true}
+            className="rs-org-modal rs-org-modal-sm"
           >
-            <AntdRow gutter={16}>
-              <AntdCol span={16}>
-                <Title level={5}>{translator("visiosnAndMission.universityOrInstitue.vision")}</Title>
-                <AntdTypography.Text>{item.attributes.vision}</AntdTypography.Text>
-              </AntdCol>
-              <AntdCol span={8}>
-                <AntdTypography.Text color="green">
-                  {translator("visiosnAndMission.universityOrInstitue.approvedBy")}:{item.attributes.vision_approved_in}
-                </AntdTypography.Text>
-              </AntdCol>
-            </AntdRow>
-            <AntdRow gutter={16}>
-              <AntdCol span={16}>
-                <Title level={5}>{translator("visiosnAndMission.universityOrInstitue.mission")}</Title>
-                {item.attributes.mission}
-              </AntdCol>
-              <AntdCol span={8}>
-                <AntdTypography.Text color="green">
-                  {translator("visiosnAndMission.universityOrInstitue.approvedBy")}:
-                  {item.attributes.mission_approved_in}
-                </AntdTypography.Text>
-              </AntdCol>
-            </AntdRow>
-            <AntdRow gutter={16}>
-              <AntdCol span={24}>
-                <Title level={5}>{translator("visiosnAndMission.universityOrInstitue.mission_components")}</Title>
-                <AntdList>
-                  {item.attributes.mission_components.map((component, idx) => (
-                    <AntdList key={idx}>{component.description}</AntdList>
-                  ))}
-                </AntdList>
-              </AntdCol>
-            </AntdRow>
-            <AntdRow>
-              <ul>
-                {Object.entries(filesListArray)?.map(([f_uid, files]) => {
-                  const documents = files as IDocument[];
-
-                  return documents.map((fileUrl: IDocument) => {
-                    if (f_uid !== item.attributes.uid) return null;
-
-                    return (
-                      <li key={fileUrl.attributes.url}>
-                        <AntdSpace>
-                          {fileUrl.attributes.file_name}
-                          <AntdButton
-                            icon={<EyeOutlined />}
-                            onClick={() => handleViewFileClick(fileUrl.attributes.url)}
-                          />
-                          <AntdButton
-                            icon={<DownloadOutlined />}
-                            onClick={() => handleDownloadFile(fileUrl.attributes.url)}
-                          />
-                          <DeleteOutlined onClick={() => handleRemoveFile(fileUrl)} />
-                        </AntdSpace>
-                      </li>
-                    );
-                  });
-                })}
-              </ul>
-            </AntdRow>
-          </Panel>
-        ))}
-      </AntdCollapse>
-      {isDeleteDocModalOpen && (
-        <CustomModal
-          title={translator("documents.deleteModalTitle")}
-          isOpen={isDeleteDocModalOpen}
-          closable={false}
-          footer={null}
-          width={700}
-          primaryButtonText={translator("documents.delete")}
-          cancelText={translator("documents.cancel")}
-          handlePrimaryButtonClick={onConfirmDocumentDeleteClick}
-          handleOnCancel={handleCancelDocModalClick}
-          isDanger={true}
-          className="rs-org-modal rs-org-modal-sm"
-        >
-          {translator("documents.deleteModalContent")}
-        </CustomModal>
-      )}
-      {selectedAction === DOWNLOAD ? (
-        <CustomModal
-          title={translator("visiosnAndMission.department.downloadModalTitle")}
-          isOpen={isModalOpen}
-          closable={false}
-          footer={null}
-          primaryButtonText={translator("modal.download")}
-          cancelText={translator("employeeMasters.cancelButton")}
-          handlePrimaryButtonClick={handleFormSubmit}
-          handleOnCancel={handleOnCancel}
-          isPrimaryButtonDisabled={!(formik.isValid && formik.dirty)}
-          className="rs-org-modal rs-org-modal-md"
-        >
-          <DownloadReportModal
-            formik={formik}
-            selectedEducationalist={selectedEducationalist}
-            selectedEducationalistLabel={selectedEducationalistLabel}
-            selectedDepartmentLabel={selectedDepartmentLabel}
-            selectedDepartmentValue={selectedDepartmentValue}
-            concatenatedYears={concatenatedYears}
-          />
-        </CustomModal>
-      ) : (
-        <CustomModal
-          title={translator("visiosnAndMission.department.createModalTitle")}
-          isOpen={isModalOpen}
-          closable={false}
-          footer={null}
-          primaryButtonText={translator("employeeMasters.createButton")}
-          cancelText={translator("employeeMasters.cancelButton")}
-          handlePrimaryButtonClick={handleFormSubmit}
-          handleOnCancel={handleOnCancel}
-          isPrimaryButtonDisabled={!(formik.isValid && formik.dirty)}
-          className="full-screen-modal"
-        >
-          <DepartmentComponentModal
-            formik={formik}
-            fromYearList={fromYearList}
-            toYearList={toYearList}
-            components={components}
-            handleAddComponent={handleAddComponent}
-            handleRemoveComponent={handleRemoveComponent}
-            handleComponentChange={handleComponentChange}
-            selectedEducationalist={selectedEducationalist}
-            selectedEducationalistLabel={selectedEducationalistLabel}
-            departments={departments}
-            selectedDepartmentValue={selectedDepartmentValue}
-            selectedDepartmentLabel={selectedDepartmentLabel}
-            handleEducationalistChange={handleEducationalistChange}
-            handleDeleteFile={handleDeleteFile}
-            handleDownloadFile={handleDownloadFile}
-            handleViewFileClick={handleViewFileClick}
-            handleUploadFile={handleUploadFile}
-            beforeUpload={beforeUpload}
-            filesListArray={filesListArray}
-            onFileChange={onFileChange}
-          />
-        </CustomModal>
-      )}
+            {translator("documents.deleteModalContent")}
+          </CustomModal>
+        )}
+        {selectedAction === DOWNLOAD ? (
+          <CustomModal
+            title={translator("visiosnAndMission.department.downloadModalTitle")}
+            isOpen={isModalOpen}
+            closable={false}
+            footer={null}
+            primaryButtonText={translator("modal.download")}
+            cancelText={translator("employeeMasters.cancelButton")}
+            handlePrimaryButtonClick={handleFormSubmit}
+            handleOnCancel={handleOnCancel}
+            isPrimaryButtonDisabled={!(formik.isValid && formik.dirty)}
+            className="rs-org-modal rs-org-modal-md"
+          >
+            <DownloadReportModal
+              formik={formik}
+              selectedEducationalist={selectedEducationalist}
+              selectedEducationalistLabel={selectedEducationalistLabel}
+              selectedDepartmentLabel={selectedDepartmentLabel}
+              selectedDepartmentValue={selectedDepartmentValue}
+              concatenatedYears={concatenatedYears}
+            />
+          </CustomModal>
+        ) : (
+          <CustomModal
+            title={translator("visiosnAndMission.department.createModalTitle")}
+            isOpen={isModalOpen}
+            closable={false}
+            footer={null}
+            primaryButtonText={translator("employeeMasters.createButton")}
+            cancelText={translator("employeeMasters.cancelButton")}
+            handlePrimaryButtonClick={handleFormSubmit}
+            handleOnCancel={handleOnCancel}
+            isPrimaryButtonDisabled={!(formik.isValid && formik.dirty)}
+            className="full-screen-modal"
+          >
+            <DepartmentComponentModal
+              formik={formik}
+              fromYearList={fromYearList}
+              toYearList={toYearList}
+              components={components}
+              handleAddComponent={handleAddComponent}
+              handleRemoveComponent={handleRemoveComponent}
+              handleComponentChange={handleComponentChange}
+              selectedEducationalist={selectedEducationalist}
+              selectedEducationalistLabel={selectedEducationalistLabel}
+              departments={departments}
+              selectedDepartmentValue={selectedDepartmentValue}
+              selectedDepartmentLabel={selectedDepartmentLabel}
+              handleEducationalistChange={handleEducationalistChange}
+              handleDeleteFile={handleDeleteFile}
+              handleDownloadFile={handleDownloadFile}
+              handleViewFileClick={handleViewFileClick}
+              handleUploadFile={handleUploadFile}
+              beforeUpload={beforeUpload}
+              filesListArray={filesListArray}
+              onFileChange={onFileChange}
+            />
+          </CustomModal>
+        )}
+      </AntdFlex>
     </>
   );
 };

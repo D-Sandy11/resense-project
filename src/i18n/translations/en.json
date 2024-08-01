@@ -553,7 +553,8 @@
 
   "visiosnAndMission": {
     "universityOrInstitue": {
-      "title": "University/Institute Vision & Mission",
+      "title": "University Vision & Mission",
+      "instituteTitle": "Institute Vision & Mission",
       "downloadReport": "Download Report",
       "createButton": "Create Vision & Mission",
       "vision": "Vision",
@@ -576,12 +577,19 @@
       "enterVision": "Enter Vision",
       "enterMission": "Enter Mission",
       "sampleText": "Sample Text",
-      "createModalTitle": "Create University/Institute Vision & Mission",
+      "createModalTitle": "Create University Vision & Mission",
+      "createInstituteTitle": "Create Institute Vision & Mission",
       "updateModalTitle": "Update Univeristy Vision & Mission",
       "freezeModalTitle": "Freeze Univeristy Vision & Mission",
       "unfreezeModalTitle": "UnFreeze Univeristy Vision & Mission",
       "deleteModalTitle": "Delete Univeristy Vision & Mission",
-      "downloadModalTitle": "University/Institute Vision & Mission - Download Report"
+      "updateInstituteModalTitle": "Update Institute Vision & Mission",
+      "freezeInstituteModalTitle": "Freeze Institute Vision & Mission",
+      "unfreezeInstituteModalTitle": "UnFreeze Institute Vision & Mission",
+      "deleteInstituteModalTitle": "Delete Institute Vision & Mission",
+      "downloadModalTitle": "University Vision & Mission - Download Report",
+      "downloadInstituteModalTitle": "Institute Vision & Mission - Download Report",
+      "academicDetails": "Academic Details"
     },
     "department": {
       "title": "Department Vision & Mission",

@@ -79,5 +79,10 @@ export const themeConfig = {
       colorText: "rgba(15, 23, 42, 0.851)",
       fontSize: 13,
     },
+    Collapse: {
+      headerBg: "var(--light)",
+      colorBorder: "var(--grey86)",
+      borderRadiusLG: 6,
+    },
   },
 };

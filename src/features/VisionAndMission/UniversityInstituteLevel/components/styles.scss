@@ -1,0 +1,22 @@
+.ant-collapse {
+  &.vission-mission-collapse {
+    .ant-collapse-content-box {
+      padding: 0;
+
+      .collapse-card-list {
+        .collapse-card-head {
+          background-color: var(--alice-blue);
+        }
+
+        .collapse-card-head,
+        .collapse-card-body {
+          padding: 0.75rem 3.25rem;
+        }
+
+        &:not(:first-child) {
+          border-top: 1px solid var(--grey86);
+        }
+      }
+    }
+  }
+}

@@ -70,7 +70,7 @@ const CustomActionPopoverComponent: React.FC<ICustomActionPopoverComponent> = ({
         onOpenChange={togglePopoverOpen}
         overlayClassName="rs-popover"
       >
-        <MoreOutlined />
+        <MoreOutlined className="fs-6" />
       </AntdPopver>
       {isModalOpen && (
         <CustomModal
