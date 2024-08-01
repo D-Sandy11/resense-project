@@ -13,8 +13,9 @@ import {
 import NewCustomModal from "@/shared/NewCustomModal";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import ElectiveSpecializationModalBody from "@/features/Academics/CourseManagement/CourseMasters/ElectiveSpecialization/components/ElectiveSpecializationModalBody";
+import { ImportOutlined, DiffOutlined, DownloadOutlined } from "@/core/AntdIconsWrappers";
 
-const CourseCatgoriesComponent: React.FC<IElectiveSpecializationComponentProps> = ({
+const ElectiveSpecializationComponent: React.FC<IElectiveSpecializationComponentProps> = ({
   form,
   isModalOpen,
   sub_faculties,
@@ -25,6 +26,7 @@ const CourseCatgoriesComponent: React.FC<IElectiveSpecializationComponentProps> 
   handleSubfacultyChange,
   selectedSubFacultyLabel,
   selectedSubFacultyValue,
+  handleOnDownload,
 }) => {
   const formName = "electiveSpecialization";
   return (
@@ -52,6 +54,26 @@ const CourseCatgoriesComponent: React.FC<IElectiveSpecializationComponentProps> 
               className="wp100"
               value={selectedSubFacultyLabel}
             />
+          </AntdCol>
+          <AntdCol span={10} offset={16}>
+            <AntdFlex gap="large" className="flex-1 ovf-y px-0">
+              <AntdFlex gap="small">
+                <ImportOutlined disabled />
+                <AntdTypography.Text className="fs-3 form-label-text">Import Data</AntdTypography.Text>
+              </AntdFlex>
+              <AntdFlex gap="small">
+                <DiffOutlined disabled />
+                <AntdTypography.Text className="fs-3 form-label-text">Bulk Edit</AntdTypography.Text>
+              </AntdFlex>
+              <AntdFlex gap="small">
+                <DownloadOutlined
+                  disabled={!dataSource.length}
+                  onClick={handleOnDownload}
+                  style={{ cursor: "pointer" }}
+                />
+                <AntdTypography.Text className="fs-3 form-label-text">Download</AntdTypography.Text>
+              </AntdFlex>
+            </AntdFlex>
           </AntdCol>
         </AntdRow>
 
@@ -92,4 +114,4 @@ const CourseCatgoriesComponent: React.FC<IElectiveSpecializationComponentProps> 
   );
 };
 
-export default CourseCatgoriesComponent;
+export default ElectiveSpecializationComponent;

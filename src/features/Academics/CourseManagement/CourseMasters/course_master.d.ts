@@ -77,6 +77,7 @@ interface ICourseCatgoriesComponentProps {
   handleSubfacultyChange: (value: string, option: ISubFaculty) => void;
   selectedSubFacultyLabel: string;
   selectedSubFacultyValue: string;
+  handleOnDownload: () => void;
 }
 
 export interface IElectiveSpecializationType {
@@ -148,6 +149,7 @@ export interface IElectiveSpecializationComponentProps {
   handleSubfacultyChange: (value: string, option: ISubFaculty) => void;
   selectedSubFacultyLabel: string;
   selectedSubFacultyValue: string;
+  handleOnDownload: () => void;
 }
 
 export interface IResultToolType {
@@ -198,4 +200,17 @@ export interface IResultToolTypeComponentProps {
   toggleModalOpen: () => void;
   handleFormSubmit: () => void;
   handleOnCancel: () => void;
+  handleOnDownload: () => void;
+}
+
+export interface IDownloadRequest {
+  subfaculty_key: string;
+}
+
+interface IDownloadReportResponse {
+  success: boolean;
+  data: [];
+  message?: string;
+  file_path: string;
+  file_name: string;
 }

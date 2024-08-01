@@ -1,14 +1,17 @@
 import React, { useEffect, useState, useRef } from "react";
 import { AntdForm } from "@/core/AntdWrappers";
-import CourseCategoriesComponent from "@/features/Academics/CourseManagement/CourseMasters/ElectiveSpecialization/components/index";
 import {
   IElectiveSpecializationType,
   ISubFaculty,
 } from "@/features/Academics/CourseManagement/CourseMasters/course_master";
 import {
   useAddElectiveSpecializationMutation,
+  useDownloadReportQuery,
   useListElectiveSpecializationQuery,
 } from "@/features/Academics/CourseManagement/CourseMasters/ElectiveSpecialization/api";
+import { skipToken } from "@reduxjs/toolkit/query";
+import { API_URL } from "@/utils/constants/apiConstants";
+import ElectiveSpecializationComponent from "@/features/Academics/CourseManagement/CourseMasters/ElectiveSpecialization/components/index";
 
 const ElectiveSpecializationContainer: React.FC = () => {
   const [selectedSubFacultyLabel, setSelectedSubFacultyLabel] = useState<string>("");
@@ -18,6 +21,12 @@ const ElectiveSpecializationContainer: React.FC = () => {
     selectedSubFacultyValue ? { subfaculty_key: selectedSubFacultyValue } : {},
   );
 
+  const { data: downloadReportData } = useDownloadReportQuery(
+    fetchElectiveSpecializationData?.data.length && selectedSubFacultyValue
+      ? { subfaculty_key: selectedSubFacultyValue }
+      : skipToken,
+  );
+
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [form] = AntdForm.useForm();
   const [addElectiveSpecializationMutation] = useAddElectiveSpecializationMutation();
@@ -25,6 +34,29 @@ const ElectiveSpecializationContainer: React.FC = () => {
   const initialFetchHandled = useRef(false);
 
   const toggleModalOpen = () => setIsModalOpen(!isModalOpen);
+  const handleOnDownload = async () => {
+    if (downloadReportData?.success) {
+      const fileUrl = `${API_URL}/${downloadReportData.file_path}`;
+      const fileName = downloadReportData.file_name;
+
+      try {
+        const response = await fetch(fileUrl);
+        const blob = await response.blob();
+
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = fileName;
+
+        document.body.appendChild(link);
+        link.click();
+
+        link.remove();
+        URL.revokeObjectURL(link.href);
+      } catch (error) {
+        console.error("Error downloading file:", error);
+      }
+    }
+  };
 
   const handleOnSubmit = async (values: IElectiveSpecializationType) => {
     const response = await addElectiveSpecializationMutation({
@@ -70,7 +102,7 @@ const ElectiveSpecializationContainer: React.FC = () => {
   }, [fetchElectiveSpecializationData]);
 
   return (
-    <CourseCategoriesComponent
+    <ElectiveSpecializationComponent
       form={form}
       isModalOpen={isModalOpen}
       sub_faculties={fetchElectiveSpecializationData?.sub_faculties || []}
@@ -81,6 +113,7 @@ const ElectiveSpecializationContainer: React.FC = () => {
       handleSubfacultyChange={handleSubfacultyChange}
       selectedSubFacultyLabel={selectedSubFacultyLabel}
       selectedSubFacultyValue={selectedSubFacultyValue}
+      handleOnDownload={handleOnDownload}
     />
   );
 };

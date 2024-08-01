@@ -3,13 +3,18 @@ import { AntdForm } from "@/core/AntdWrappers";
 import {
   useListResultToolTypeQuery,
   useAddResultToolTypeMutation,
+  useDownloadReportQuery,
 } from "@/features/Academics/CourseManagement/CourseMasters/FinalResultToolType/api";
 import ResultToolTypeComponent from "@/features/Academics/CourseManagement/CourseMasters/FinalResultToolType/components/index";
 import { IResultToolTypeType } from "@/features/Academics/CourseManagement/CourseMasters/course_master";
+import { API_URL } from "@/utils/constants/apiConstants";
+import { skipToken } from "@reduxjs/toolkit/query";
 
 const FinalResultToolTypeContainer: React.FC = () => {
   const { data: fetchResultToolTypeData } = useListResultToolTypeQuery();
-
+  const { data: downloadReportData } = useDownloadReportQuery(
+    fetchResultToolTypeData?.data.length ? undefined : skipToken,
+  );
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [form] = AntdForm.useForm();
   const [addResultToolTypeMutation] = useAddResultToolTypeMutation();
@@ -24,6 +29,30 @@ const FinalResultToolTypeContainer: React.FC = () => {
     if (response.data?.success) {
       toggleModalOpen();
       form.resetFields();
+    }
+  };
+
+  const handleOnDownload = async () => {
+    if (downloadReportData?.success) {
+      const fileUrl = `${API_URL}/${downloadReportData.file_path}`;
+      const fileName = downloadReportData.file_name;
+
+      try {
+        const response = await fetch(fileUrl);
+        const blob = await response.blob();
+
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = fileName;
+
+        document.body.appendChild(link);
+        link.click();
+
+        link.remove();
+        URL.revokeObjectURL(link.href);
+      } catch (error) {
+        console.error("Error downloading file:", error);
+      }
     }
   };
 
@@ -46,6 +75,7 @@ const FinalResultToolTypeContainer: React.FC = () => {
       toggleModalOpen={toggleModalOpen}
       handleFormSubmit={handleFormSubmit}
       handleOnCancel={handleOnCancel}
+      handleOnDownload={handleOnDownload}
     />
   );
 };

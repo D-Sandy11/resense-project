@@ -32,6 +32,9 @@ import {
   EyeOutlined,
   DownloadOutlined,
   ReadOutlined,
+  ImportOutlined,
+  DiffOutlined,
+  DownloadOutlined,
 } from "@ant-design/icons";
 
 export {
@@ -68,4 +71,7 @@ export {
   EyeOutlined,
   DownloadOutlined,
   ReadOutlined,
+  ImportOutlined,
+  DiffOutlined,
+  DownloadOutlined,
 };

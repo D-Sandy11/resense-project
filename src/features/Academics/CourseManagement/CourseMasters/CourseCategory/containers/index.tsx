@@ -2,10 +2,13 @@ import React, { useEffect, useState, useRef } from "react";
 import {
   useListCourseCategoriesQuery,
   useAddCourseCategoryMutation,
+  useDownloadReportQuery,
 } from "@/features/Academics/CourseManagement/CourseMasters/CourseCategory/api";
 import { AntdForm } from "@/core/AntdWrappers";
 import CourseCategoriesComponent from "@/features/Academics/CourseManagement/CourseMasters/CourseCategory/components/index";
 import { ICourseCategoryType, ISubFaculty } from "@/features/Academics/CourseManagement/CourseMasters/course_master";
+import { API_URL } from "@/utils/constants/apiConstants";
+import { skipToken } from "@reduxjs/toolkit/query";
 
 const CourseCategoriesContainer: React.FC = () => {
   const [selectedSubFacultyLabel, setSelectedSubFacultyLabel] = useState<string>("");
@@ -13,6 +16,12 @@ const CourseCategoriesContainer: React.FC = () => {
 
   const { data: fetchCourseCategoryData } = useListCourseCategoriesQuery(
     selectedSubFacultyValue ? { subfaculty_key: selectedSubFacultyValue } : {},
+  );
+
+  const { data: downloadReportData } = useDownloadReportQuery(
+    fetchCourseCategoryData?.data.length && selectedSubFacultyValue
+      ? { subfaculty_key: selectedSubFacultyValue }
+      : skipToken,
   );
 
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -33,6 +42,29 @@ const CourseCategoriesContainer: React.FC = () => {
     if (response.data?.success) {
       toggleModalOpen();
       form.resetFields();
+    }
+  };
+  const handleOnDownload = async () => {
+    if (downloadReportData?.success) {
+      const fileUrl = `${API_URL}/${downloadReportData.file_path}`;
+      const fileName = downloadReportData.file_name;
+
+      try {
+        const response = await fetch(fileUrl);
+        const blob = await response.blob();
+
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = fileName;
+
+        document.body.appendChild(link);
+        link.click();
+
+        link.remove();
+        URL.revokeObjectURL(link.href);
+      } catch (error) {
+        console.error("Error downloading file:", error);
+      }
     }
   };
 
@@ -78,6 +110,7 @@ const CourseCategoriesContainer: React.FC = () => {
       handleSubfacultyChange={handleSubfacultyChange}
       selectedSubFacultyLabel={selectedSubFacultyLabel}
       selectedSubFacultyValue={selectedSubFacultyValue}
+      handleOnDownload={handleOnDownload}
     />
   );
 };

@@ -1,10 +1,12 @@
 import { createApi } from "@reduxjs/toolkit/query/react";
-import { ELECTIVE_SPECIALIZATION_URL } from "@/utils/constants/urlConstant";
+import { DOWNLOAD_ELECTIVE_SPECIALIZATION_REPORT, ELECTIVE_SPECIALIZATION_URL } from "@/utils/constants/urlConstant";
 import { GET, POST, PUT, DELETE } from "@/utils/constants/apiConstants";
 
 import axiosBaseQuery from "@/axiosconfig/baseQuery";
 import {
   IApiElectiveSpecializationResponse,
+  IDownloadReportResponse,
+  IDownloadRequest,
   IElectiveSpecialization,
   IElectiveSpecializationResponse,
   IFetchCourseMasterRequest,
@@ -60,6 +62,13 @@ const electiveSpecializationApi = createApi({
       }),
       invalidatesTags: ["electiveSpecialization"],
     }),
+    downloadReport: builder.query<IDownloadReportResponse, IDownloadRequest>({
+      query: (data) => ({
+        url: DOWNLOAD_ELECTIVE_SPECIALIZATION_REPORT,
+        method: GET,
+        data,
+      }),
+    }),
   }),
   refetchOnFocus: true,
 });
@@ -70,6 +79,7 @@ export const {
   useListElectiveSpecializationQuery,
   useShowElectiveSpecializationQuery,
   useDeleteElectiveSpecializationMutation,
+  useDownloadReportQuery,
 } = electiveSpecializationApi;
 
 export default electiveSpecializationApi;

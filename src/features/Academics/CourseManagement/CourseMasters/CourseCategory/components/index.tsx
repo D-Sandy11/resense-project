@@ -13,6 +13,7 @@ import {
 } from "@/features/Academics/CourseManagement/CourseMasters/course_master";
 import NewCustomModal from "@/shared/NewCustomModal";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
+import { ImportOutlined, DiffOutlined, DownloadOutlined } from "@/core/AntdIconsWrappers";
 
 const CourseCatgoriesComponent: React.FC<ICourseCatgoriesComponentProps> = ({
   form,
@@ -25,6 +26,7 @@ const CourseCatgoriesComponent: React.FC<ICourseCatgoriesComponentProps> = ({
   handleSubfacultyChange,
   selectedSubFacultyLabel,
   selectedSubFacultyValue,
+  handleOnDownload,
 }) => {
   const formName = "courseCategory";
   return (
@@ -50,6 +52,26 @@ const CourseCatgoriesComponent: React.FC<ICourseCatgoriesComponentProps> = ({
               className="wp100"
               value={selectedSubFacultyLabel}
             />
+          </AntdCol>
+          <AntdCol span={10} offset={16}>
+            <AntdFlex gap="large" className="flex-1 ovf-y px-0">
+              <AntdFlex gap="small">
+                <ImportOutlined disabled />
+                <AntdTypography.Text className="fs-3 form-label-text">Import Data</AntdTypography.Text>
+              </AntdFlex>
+              <AntdFlex gap="small">
+                <DiffOutlined disabled />
+                <AntdTypography.Text className="fs-3 form-label-text">Bulk Edit</AntdTypography.Text>
+              </AntdFlex>
+              <AntdFlex gap="small">
+                <DownloadOutlined
+                  disabled={!dataSource.length}
+                  onClick={handleOnDownload}
+                  style={{ cursor: "pointer" }}
+                />
+                <AntdTypography.Text className="fs-3 form-label-text">Download</AntdTypography.Text>
+              </AntdFlex>
+            </AntdFlex>
           </AntdCol>
         </AntdRow>
 

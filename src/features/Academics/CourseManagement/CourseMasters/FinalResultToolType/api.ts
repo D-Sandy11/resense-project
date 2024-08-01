@@ -1,6 +1,6 @@
 import { createApi } from "@reduxjs/toolkit/query/react";
 import { GET, POST, PUT, DELETE } from "@/utils/constants/apiConstants";
-import { RESULT_TOOL_TYPE_URL } from "@/utils/constants/urlConstant";
+import { DOWNLOAD_RESULT_TOOL_TYPE_REPORT, RESULT_TOOL_TYPE_URL } from "@/utils/constants/urlConstant";
 
 import axiosBaseQuery from "@/axiosconfig/baseQuery";
 import {
@@ -9,6 +9,7 @@ import {
   IResultToolTypeResponse,
   IShowResultToolTypeResponse,
   IFetchCourseMasterRequest,
+  IDownloadReportResponse,
 } from "@/features/Academics/CourseManagement/CourseMasters/course_master";
 
 const resultToolTypeApi = createApi({
@@ -58,6 +59,12 @@ const resultToolTypeApi = createApi({
       }),
       invalidatesTags: ["resultToolType"],
     }),
+    downloadReport: builder.query<IDownloadReportResponse, void>({
+      query: () => ({
+        url: DOWNLOAD_RESULT_TOOL_TYPE_REPORT,
+        method: GET,
+      }),
+    }),
   }),
   refetchOnFocus: true,
 });
@@ -68,6 +75,7 @@ export const {
   useListResultToolTypeQuery,
   useShowResultToolTypeQuery,
   useDeleteResultToolTypeMutation,
+  useDownloadReportQuery,
 } = resultToolTypeApi;
 
 export default resultToolTypeApi;
