@@ -1,9 +1,10 @@
 import { Navigate, Outlet, Route, Routes } from "react-router-dom";
 
+import CourseManagement from "@/features/Academics/CourseManagement/index";
+
 import { AntdFlex } from "@/core/AntdWrappers";
 
 import { ACADEMICS_ROUTES } from "@/utils/constants/routeConstants";
-import CourseManagement from "@/features/Academics/CourseManagement/index";
 
 const { COURSE_MANAGEMENT } = ACADEMICS_ROUTES;
 

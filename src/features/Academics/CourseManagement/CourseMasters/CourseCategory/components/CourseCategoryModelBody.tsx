@@ -1,4 +1,5 @@
 import React from "react";
+
 import {
   AntdCol,
   AntdForm,
@@ -10,10 +11,14 @@ import {
   AntdTypography,
 } from "@/core/AntdWrappers";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
+
 import translator from "@/i18n/translator";
-import { ICourseCategoryModalBody } from "@/features/Academics/CourseManagement/CourseMasters/courseMaster";
+
 import { humanizeText } from "@/utils/textUtils";
 import { VALIDATE_START_WITH_NUMBER } from "@/features/Academics/CourseManagement/constants";
+
+import { ICourseCategoryModalBody } from "@/features/Academics/CourseManagement/CourseMasters/courseMaster";
+
 const { Text } = Typography;
 const { Item } = AntdForm;
 

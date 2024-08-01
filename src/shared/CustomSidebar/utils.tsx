@@ -118,8 +118,8 @@ export const vissionAndMissionMenu: MenuItem[] = [
 export const academics = (): MenuItem[] => [
   {
     key: "courseManagement",
-    label: "Course Management",
-    children: [{ key: "courseMasters", label: "Masters" }],
+    label: translator("courseMaster.courseManagment"),
+    children: [{ key: "courseMasters", label: translator("courseMaster.masters") }],
   },
 ];
 export const tabItems: TabsProps["items"] = [

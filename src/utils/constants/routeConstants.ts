@@ -72,6 +72,7 @@ export const ACADEMIC_ROUTES = {
   COORDINATOR_TYPE: "coordinator-type",
 };
 export const ACADEMICS_ROUTES = {
+  COURSE_MASTER: "/academics/course-management/masters",
   COURSE_MANAGEMENT: "course-management" + "/*",
   MASTER: "masters" + "/*",
   COURSE_CATEGORY: "course-category",

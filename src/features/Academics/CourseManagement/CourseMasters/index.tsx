@@ -1,15 +1,16 @@
 import React from "react";
 
-import CustomTabs from "@/shared/CustomTab";
+import CourseCatgoriesContainer from "@/features/Academics/CourseManagement/CourseMasters/CourseCategory/containers/index";
+import ElectiveSpecializationContainer from "@/features/Academics/CourseManagement/CourseMasters/ElectiveSpecialization/containers/index";
+import FinalResultToolTypeContainer from "@/features/Academics/CourseManagement/CourseMasters/FinalResultToolType/containers/index";
 
 import { AntdFlex, AntdTypography } from "@/core/AntdWrappers";
+
+import CustomTabs from "@/shared/CustomTab";
 
 import translator from "@/i18n/translator";
 
 import { ACADEMICS_ROUTES } from "@/utils/constants/routeConstants";
-import CourseCatgoriesContainer from "@/features/Academics/CourseManagement/CourseMasters/CourseCategory/containers/index";
-import ElectiveSpecializationContainer from "@/features/Academics/CourseManagement/CourseMasters/ElectiveSpecialization/containers/index";
-import FinalResultToolTypeContainer from "@/features/Academics/CourseManagement/CourseMasters/FinalResultToolType/containers/index";
 
 const { COURSE_CATEGORY, ELECTIVE_SPECIALIZATION, FINAL_RESULT_TOOL_TYPE } = ACADEMICS_ROUTES;
 
@@ -17,17 +18,17 @@ const CourseMaster: React.FC = () => {
   const items = [
     {
       key: COURSE_CATEGORY,
-      label: "Course Categories",
+      label: translator("courseMaster.category.title"),
       children: <CourseCatgoriesContainer />,
     },
     {
       key: ELECTIVE_SPECIALIZATION,
-      label: "Elective Specializations",
+      label: translator("courseMaster.elective_specialization.title"),
       children: <ElectiveSpecializationContainer />,
     },
     {
       key: FINAL_RESULT_TOOL_TYPE,
-      label: "Final Result Tool Types",
+      label: translator("courseMaster.result_tool_type.title"),
       children: <FinalResultToolTypeContainer />,
     },
   ];

@@ -1,18 +1,20 @@
 import React, { useEffect, useState, useRef } from "react";
+
+import ElectiveSpecializationComponent from "@/features/Academics/CourseManagement/CourseMasters/ElectiveSpecialization/components/index";
+
 import { AntdForm } from "@/core/AntdWrappers";
-import {
-  IElectiveSpecializationType,
-  ISubFaculty,
-} from "@/features/Academics/CourseManagement/CourseMasters/courseMaster";
+import { skipToken } from "@reduxjs/toolkit/query";
 import {
   useAddElectiveSpecializationMutation,
   useDownloadReportQuery,
   useListElectiveSpecializationQuery,
 } from "@/features/Academics/CourseManagement/CourseMasters/ElectiveSpecialization/api";
-import { skipToken } from "@reduxjs/toolkit/query";
 import { API_URL } from "@/utils/constants/apiConstants";
-import ElectiveSpecializationComponent from "@/features/Academics/CourseManagement/CourseMasters/ElectiveSpecialization/components/index";
 
+import {
+  IElectiveSpecializationType,
+  ISubFaculty,
+} from "@/features/Academics/CourseManagement/CourseMasters/courseMaster";
 const ElectiveSpecializationContainer: React.FC = () => {
   const [selectedSubFacultyLabel, setSelectedSubFacultyLabel] = useState<string>("");
   const [selectedSubFacultyValue, setSelectedSubFacultyValue] = useState<string>("");

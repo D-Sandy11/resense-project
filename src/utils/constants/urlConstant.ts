@@ -79,6 +79,7 @@ export const EMPLOYEES_DROPDOWN_URL = "employees/employees_list";
 
 //OrgSettings APIs
 export const ORG_SETTING_URL = "org_settings";
+
 //Course Master
 export const COURSE_CATEGORY_URL = "course_categories";
 export const ELECTIVE_SPECIALIZATION_URL = "elective_specializations";

@@ -804,16 +804,21 @@
   },
 
   "courseMaster": {
+    "download": "Download",
+    "bulkEdit": " Bulk Edit",
+    "importData": " Import Data",
+    "masters": "Masters",
+    "courseManagment": "Course Management",
     "title": "Course Masters",
     "action": "Action",
     "createButton": "Create",
     "cancelButton": "Cancel",
     "basicInfo": "Basic Info.",
     "category": {
-      "sub_faculty": "Sub-Faculty of Study",
+      "sub_faculty": "Sub-faculty of Study",
       "course_category": "Course Category",
       "title": "Course Categories",
-      "addButton": "Create Course Categories",
+      "addButton": "+ Create Course Categories",
       "createTitle": "Create Course Categories",
       "addPlacholder": "Enter Course Category",
       "editModalTitle": "Edit Course Category",
@@ -825,10 +830,10 @@
       }
     },
     "elective_specialization": {
-      "sub_faculty": "Sub-Faculty of Study",
+      "sub_faculty": "Sub-faculty of Study",
       "elective_specialization": "Elective Specialization",
       "title": "Elective Specializations",
-      "addButton": "Create Elective Specializations",
+      "addButton": "+ Create Elective Specializations",
       "createTitle": "Create Elective Specialization",
       "addPlacholder": "Enter Elective Specialization",
       "editModalTitle": "Edit Elective Specialization",
@@ -842,7 +847,7 @@
     "result_tool_type": {
       "result_tool_type": "Final Result Tool Type",
       "title": "Final Result Tool Types",
-      "addButton": "Create Final Result Tool Types",
+      "addButton": "+ Create Final Result Tool Types",
       "createTitle": "Create Final Result Tool Type",
       "addPlacholder": "Enter Final Result Tool Type",
       "editModalTitle": "Edit Final Result Tool Type",

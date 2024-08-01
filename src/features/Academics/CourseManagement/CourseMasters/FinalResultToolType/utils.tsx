@@ -1,11 +1,13 @@
 import translator from "@/i18n/translator";
 
+import ResultToolTypeActionPopOver from "@/features/Academics/CourseManagement/CourseMasters/FinalResultToolType/containers/ResultToolTypeActionPopOver";
+
 import { DELETE, EDIT } from "@/features/Academics/CourseManagement/constants";
+
 import {
   IResultToolTypeType,
   IResultToolTypeData,
 } from "@/features/Academics/CourseManagement/CourseMasters/courseMaster";
-import ResultToolTypeActionPopOver from "@/features/Academics/CourseManagement/CourseMasters/FinalResultToolType/containers/ResultToolTypeActionPopOver";
 
 export const updatedInitialValues = (resultToolTypeData: IResultToolTypeType | undefined) => ({
   name: resultToolTypeData?.name,

@@ -1,18 +1,21 @@
 import React from "react";
-import { AntdButton, AntdCol, AntdFlex, AntdRow, AntdTypography } from "@/core/AntdWrappers";
+
+import ResultToolTypeModalBody from "@/features/Academics/CourseManagement/CourseMasters/FinalResultToolType/components/ResultToolTypeModalBody";
+
+import { AntdButton, AntdCol, AntdFlex, AntdRow, AntdSpace, AntdTypography } from "@/core/AntdWrappers";
+import { ImportOutlined, DiffOutlined, DownloadOutlined } from "@/core/AntdIconsWrappers";
 import { CustomTable } from "@/shared/CustomTable";
+import NewCustomModal from "@/shared/NewCustomModal";
 import translator from "@/i18n/translator";
+
+import { IResultToolTypeComponentProps } from "@/features/Academics/CourseManagement/CourseMasters/courseMaster";
 import {
   categoryColumns,
   initialValue,
 } from "@/features/Academics/CourseManagement/CourseMasters/FinalResultToolType/utils";
-import NewCustomModal from "@/shared/NewCustomModal";
-import ResultToolTypeModalBody from "@/features/Academics/CourseManagement/CourseMasters/FinalResultToolType/components/ResultToolTypeModalBody";
-import { IResultToolTypeComponentProps } from "@/features/Academics/CourseManagement/CourseMasters/courseMaster";
-import { ImportOutlined, DiffOutlined, DownloadOutlined } from "@/core/AntdIconsWrappers";
 import { CREATE_FORM } from "@/features/Academics/CourseManagement/CourseMasters/FinalResultToolType/constant";
+
 const formName = CREATE_FORM;
-const { Text } = AntdTypography;
 
 const ResultToolTypeComponent: React.FC<IResultToolTypeComponentProps> = ({
   form,
@@ -33,25 +36,46 @@ const ResultToolTypeComponent: React.FC<IResultToolTypeComponentProps> = ({
           </AntdButton>
         </AntdFlex>
         <AntdRow>
-          <AntdCol span={8} offset={16}>
-            <AntdFlex gap="large" className="flex-1 ovf-y px-0">
-              <AntdFlex gap="small">
-                <ImportOutlined disabled />
-                <Text className="fs-3 form-label-text">Import Data</Text>
-              </AntdFlex>
-              <AntdFlex gap="small">
-                <DiffOutlined disabled />
-                <Text className="fs-3 form-label-text">Bulk Edit</Text>
-              </AntdFlex>
-              <AntdFlex gap="small">
-                <DownloadOutlined
-                  disabled={!dataSource.length}
-                  onClick={handleOnDownload}
-                  style={{ cursor: "pointer" }}
-                />
-                <Text className="fs-3 form-label-text">Download</Text>
-              </AntdFlex>
-            </AntdFlex>
+          <AntdCol span={10} offset={15}>
+            <AntdButton
+              type="link"
+              disabled
+              onClick={(e) => {
+                e.preventDefault();
+              }}
+            >
+              <AntdSpace>
+                <ImportOutlined />
+                {translator("courseMaster.importData")}
+              </AntdSpace>
+            </AntdButton>
+
+            <AntdButton
+              type="link"
+              disabled
+              onClick={(e) => {
+                e.preventDefault();
+              }}
+            >
+              <AntdSpace>
+                <DiffOutlined />
+                {translator("courseMaster.bulkEdit")}
+              </AntdSpace>
+            </AntdButton>
+
+            <AntdButton
+              type="link"
+              disabled={!dataSource.length}
+              onClick={(e) => {
+                handleOnDownload;
+                e.preventDefault();
+              }}
+            >
+              <AntdSpace>
+                <DownloadOutlined />
+                {translator("courseMaster.download")}
+              </AntdSpace>
+            </AntdButton>
           </AntdCol>
         </AntdRow>
 
@@ -62,11 +86,10 @@ const ResultToolTypeComponent: React.FC<IResultToolTypeComponentProps> = ({
         <NewCustomModal
           form={form}
           formName={formName}
-          title={translator("courseMaster.result_tool_type.addButton")}
+          title={translator("courseMaster.result_tool_type.createTitle")}
           isOpen={isModalOpen}
           closable={false}
           footer={null}
-          width={700}
           primaryButtonText={translator("courseMaster.createButton")}
           cancelText={translator("courseMaster.cancelButton")}
           handleOnCancel={handleOnCancel}

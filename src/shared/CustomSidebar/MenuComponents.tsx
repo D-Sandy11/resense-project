@@ -21,6 +21,9 @@ import {
   VISIONANDMISSION,
   ACADEMICS,
 } from "@/shared/CustomSidebar/constants";
+import { ACADEMICS_ROUTES } from "@/utils/constants/routeConstants";
+
+const { COURSE_MASTER } = ACADEMICS_ROUTES;
 
 interface IMenuComponents {
   activeKey: string;
@@ -52,7 +55,7 @@ const MenuComponents: React.FC<IMenuComponents> = ({ activeKey }) => {
         navigate("/vision-and-mission/department");
         break;
       case "courseMasters":
-        navigate("/academics/course-management/masters");
+        navigate(COURSE_MASTER);
         break;
       default:
         navigate("/dashboard");

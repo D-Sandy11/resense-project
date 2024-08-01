@@ -1,10 +1,12 @@
+import CourseCategoryActionPopOver from "@/features/Academics/CourseManagement/CourseMasters/CourseCategory/containers/CourseCategoryActionPopOver";
+
 import translator from "@/i18n/translator";
+
+import { DELETE, EDIT } from "@/features/Academics/CourseManagement/constants";
 import {
   ICourseCategoryData,
   ICourseCategoryType,
 } from "@/features/Academics/CourseManagement/CourseMasters/courseMaster";
-import CourseCategoryActionPopOver from "@/features/Academics/CourseManagement/CourseMasters/CourseCategory/containers/CourseCategoryActionPopOver";
-import { DELETE, EDIT } from "@/features/Academics/CourseManagement/constants";
 
 export const updatedInitialValues = (courseCategoryData: ICourseCategoryType | undefined) => ({
   name: courseCategoryData?.name,

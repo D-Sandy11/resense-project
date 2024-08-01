@@ -1,14 +1,17 @@
 import React, { useState } from "react";
+
+import ResultToolTypeComponent from "@/features/Academics/CourseManagement/CourseMasters/FinalResultToolType/components/index";
+
 import { AntdForm } from "@/core/AntdWrappers";
 import {
   useListResultToolTypeQuery,
   useAddResultToolTypeMutation,
   useDownloadReportQuery,
 } from "@/features/Academics/CourseManagement/CourseMasters/FinalResultToolType/api";
-import ResultToolTypeComponent from "@/features/Academics/CourseManagement/CourseMasters/FinalResultToolType/components/index";
+import { skipToken } from "@reduxjs/toolkit/query";
+
 import { IResultToolTypeType } from "@/features/Academics/CourseManagement/CourseMasters/courseMaster";
 import { API_URL } from "@/utils/constants/apiConstants";
-import { skipToken } from "@reduxjs/toolkit/query";
 
 const FinalResultToolTypeContainer: React.FC = () => {
   const { data: fetchResultToolTypeData } = useListResultToolTypeQuery();

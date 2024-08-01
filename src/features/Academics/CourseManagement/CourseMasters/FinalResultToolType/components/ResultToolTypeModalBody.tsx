@@ -1,10 +1,14 @@
 import React from "react";
+
 import { AntdCol, AntdForm, AntdInput, AntdRow, AntdFlex, Typography, AntdTypography } from "@/core/AntdWrappers";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import translator from "@/i18n/translator";
-import { IResultToolTypeModalBody } from "@/features/Academics/CourseManagement/CourseMasters/courseMaster";
+
 import { humanizeText } from "@/utils/textUtils";
 import { VALIDATE_START_WITH_NUMBER } from "@/features/Academics/CourseManagement/constants";
+
+import { IResultToolTypeModalBody } from "@/features/Academics/CourseManagement/CourseMasters/courseMaster";
+
 const { Text } = Typography;
 
 const ResultToolTypeModalBody: React.FC<IResultToolTypeModalBody> = ({

@@ -176,7 +176,7 @@ export interface IResultToolTypeAttributes {
 export interface IResultToolTypeData {
   id: string;
   type: string;
-  attributes: IResultToolTypeType;
+  attributes: IResultToolTypeAttributes;
 }
 
 export interface IResultToolTypeResponse {

@@ -1,21 +1,26 @@
 import React from "react";
-import { AntdButton, AntdCol, AntdFlex, AntdRow, AntdSelect, AntdTypography } from "@/core/AntdWrappers";
+
+import CourseCategoryModalBody from "@/features/Academics/CourseManagement/CourseMasters/CourseCategory/components/CourseCategoryModelBody";
+
+import { AntdButton, AntdCol, AntdFlex, AntdRow, AntdSelect, AntdSpace, AntdTypography } from "@/core/AntdWrappers";
 import { CustomTable } from "@/shared/CustomTable";
+import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
+import NewCustomModal from "@/shared/NewCustomModal";
+import { ImportOutlined, DiffOutlined, DownloadOutlined } from "@/core/AntdIconsWrappers";
+
 import translator from "@/i18n/translator";
+
 import {
   categoryColumns,
   initialValue,
 } from "@/features/Academics/CourseManagement/CourseMasters/CourseCategory/utils";
-import CourseCategoryModalBody from "@/features/Academics/CourseManagement/CourseMasters/CourseCategory/components/CourseCategoryModelBody";
+
 import {
   ICourseCatgoriesComponentProps,
   ISubFaculty,
 } from "@/features/Academics/CourseManagement/CourseMasters/courseMaster";
-import NewCustomModal from "@/shared/NewCustomModal";
-import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
-import { ImportOutlined, DiffOutlined, DownloadOutlined } from "@/core/AntdIconsWrappers";
 import { CREATE_FORM } from "@/features/Academics/CourseManagement/CourseMasters/CourseCategory/constant";
-const { Text } = AntdTypography;
+
 const formName = CREATE_FORM;
 
 const CourseCatgoriesComponent: React.FC<ICourseCatgoriesComponentProps> = ({
@@ -33,7 +38,7 @@ const CourseCatgoriesComponent: React.FC<ICourseCatgoriesComponentProps> = ({
 }) => {
   return (
     <>
-      <AntdFlex vertical gap="large" className="flex-1 ovf-y px-1 py-1.5">
+      <AntdFlex vertical gap="middle" className="flex-1 ovf-y px-1 py-1.5">
         <AntdFlex justify="space-between">
           <AntdTypography.Title level={4}>{translator("courseMaster.category.title")}</AntdTypography.Title>
           <AntdButton onClick={toggleModalOpen} type="primary">
@@ -55,25 +60,46 @@ const CourseCatgoriesComponent: React.FC<ICourseCatgoriesComponentProps> = ({
               value={selectedSubFacultyLabel}
             />
           </AntdCol>
-          <AntdCol span={10} offset={16}>
-            <AntdFlex gap="large" className="flex-1 ovf-y px-0">
-              <AntdFlex gap="small">
-                <ImportOutlined disabled />
-                <Text className="fs-3 form-label-text">Import Data</Text>
-              </AntdFlex>
-              <AntdFlex gap="small">
-                <DiffOutlined disabled />
-                <Text className="fs-3 form-label-text">Bulk Edit</Text>
-              </AntdFlex>
-              <AntdFlex gap="small">
-                <DownloadOutlined
-                  disabled={!dataSource.length}
-                  onClick={handleOnDownload}
-                  style={{ cursor: "pointer" }}
-                />
-                <Text className="fs-3 form-label-text">Download</Text>
-              </AntdFlex>
-            </AntdFlex>
+          <AntdCol span={10} offset={15}>
+            <AntdButton
+              type="link"
+              disabled
+              onClick={(e) => {
+                e.preventDefault();
+              }}
+            >
+              <AntdSpace>
+                <ImportOutlined />
+                {translator("courseMaster.importData")}
+              </AntdSpace>
+            </AntdButton>
+
+            <AntdButton
+              type="link"
+              disabled
+              onClick={(e) => {
+                e.preventDefault();
+              }}
+            >
+              <AntdSpace>
+                <DiffOutlined />
+                {translator("courseMaster.bulkEdit")}
+              </AntdSpace>
+            </AntdButton>
+
+            <AntdButton
+              type="link"
+              disabled={!dataSource.length}
+              onClick={(e) => {
+                handleOnDownload;
+                e.preventDefault();
+              }}
+            >
+              <AntdSpace>
+                <DownloadOutlined />
+                {translator("courseMaster.download")}
+              </AntdSpace>
+            </AntdButton>
           </AntdCol>
         </AntdRow>
 
@@ -84,11 +110,10 @@ const CourseCatgoriesComponent: React.FC<ICourseCatgoriesComponentProps> = ({
         <NewCustomModal
           form={form}
           formName={formName}
-          title={translator("courseMaster.category.addButton")}
+          title={translator("courseMaster.category.createTitle")}
           isOpen={isModalOpen}
           closable={false}
           footer={null}
-          width={700}
           primaryButtonText={translator("courseMaster.createButton")}
           cancelText={translator("courseMaster.cancelButton")}
           handleOnCancel={handleOnCancel}

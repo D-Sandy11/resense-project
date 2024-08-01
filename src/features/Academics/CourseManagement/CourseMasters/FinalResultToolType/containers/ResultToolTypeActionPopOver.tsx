@@ -1,7 +1,17 @@
 import React, { useEffect, useState } from "react";
-import { skipToken } from "@reduxjs/toolkit/query";
+
+import ResultToolTypeModalBody from "@/features/Academics/CourseManagement/CourseMasters/FinalResultToolType/components/ResultToolTypeModalBody";
+
 import { AntdForm } from "@/core/AntdWrappers";
 import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
+
+import { skipToken } from "@reduxjs/toolkit/query";
+import {
+  useUpdateResultToolTypeMutation,
+  useDeleteResultToolTypeMutation,
+  useShowResultToolTypeQuery,
+} from "@/features/Academics/CourseManagement/CourseMasters/FinalResultToolType/api";
+
 import {
   initialValue,
   programActionList,
@@ -9,20 +19,15 @@ import {
 } from "@/features/Academics/CourseManagement/CourseMasters/FinalResultToolType/utils";
 import { DELETE } from "@/utils/constants/apiConstants";
 import {
+  DELETE_FORM,
+  UPDATE_FORM,
+} from "@/features/Academics/CourseManagement/CourseMasters/FinalResultToolType/constant";
+
+import {
   IActionPopoverContainerResultToolTypeProps,
   IResultToolTypeType,
   IResultToolType,
 } from "@/features/Academics/CourseManagement/CourseMasters/courseMaster";
-import {
-  useUpdateResultToolTypeMutation,
-  useDeleteResultToolTypeMutation,
-  useShowResultToolTypeQuery,
-} from "@/features/Academics/CourseManagement/CourseMasters/FinalResultToolType/api";
-import ResultToolTypeModalBody from "@/features/Academics/CourseManagement/CourseMasters/FinalResultToolType/components/ResultToolTypeModalBody";
-import {
-  DELETE_FORM,
-  UPDATE_FORM,
-} from "@/features/Academics/CourseManagement/CourseMasters/FinalResultToolType/constant";
 
 const ResultToolTypeActionPopOver: React.FC<IActionPopoverContainerResultToolTypeProps> = ({ item }) => {
   const [isOpen, setIsOpen] = useState(false);
