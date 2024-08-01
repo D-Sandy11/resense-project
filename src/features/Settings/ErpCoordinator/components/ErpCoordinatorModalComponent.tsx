@@ -67,7 +67,6 @@ const ErpCoordinatorModalComponent: React.FC<IErpCoordinatorComponent> = ({
   const [currentItem, setCurrentItem] = useState<any>();
 
   const onConfirmDocumentDeleteClick = () => {
-    console.log(currentItem);
     if (currentItem) {
       handleDeleteFile(currentItem?.attributes?.url, currentItem?.attributes?.uid);
       toggleDeleteDocModal();
@@ -135,9 +134,13 @@ const ErpCoordinatorModalComponent: React.FC<IErpCoordinatorComponent> = ({
                     showSearch
                     placeholder={translator("erpCoordinator.placeholder.name")}
                     disabled={selectedAction === EDIT}
-                    value={formik.values.name || undefined}
+                    value={values.name || undefined}
                     onChange={(value: { value: string; label: string }) => setFieldValue("name", value)}
                     options={usersList?.data?.employee_details || []}
+                    filterOption={(input, option) => {
+                      const label = option?.label as string;
+                      return label.toLowerCase().includes(input.toLowerCase());
+                    }}
                   />
                 </AntdForm.Item>
               </AntdCol>
@@ -181,8 +184,11 @@ const ErpCoordinatorModalComponent: React.FC<IErpCoordinatorComponent> = ({
                     onBlur={handleBlur}
                     value={values.from ? dayjs(values.from) : null}
                     disabledDate={(current) => {
-                      const today = dayjs().startOf("day");
-                      return current && current < today;
+                      const joiningDate = values.joiningDate ? dayjs(values.joiningDate).startOf("day") : null;
+                      if (joiningDate) {
+                        return current.isBefore(joiningDate) || false;
+                      }
+                      return false;
                     }}
                   />
                 </AntdForm.Item>
@@ -203,9 +209,16 @@ const ErpCoordinatorModalComponent: React.FC<IErpCoordinatorComponent> = ({
                     }}
                     onBlur={handleBlur}
                     value={values.to ? dayjs(values.to) : null}
+                    disabled={!values.from}
                     disabledDate={(current) => {
+                      const from = values.from ? dayjs(values.from).startOf("day") : null;
                       const today = dayjs().startOf("day");
-                      return current && current < today;
+                      if (!from) {
+                        // If 'from' date is not set, disable all dates in 'to' date picker
+                        return true;
+                      }
+                      // Disable dates less than or equal to 'from' date
+                      return current && (current <= from || current < today);
                     }}
                   />
                 </AntdForm.Item>

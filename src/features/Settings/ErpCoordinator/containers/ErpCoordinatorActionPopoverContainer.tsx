@@ -303,6 +303,7 @@ const ErpCoordinatorActionPopoverContainer: React.FC<IErpCoordinatorActionPopove
           to_date,
           number_of_documents,
           academic_coordinator_type,
+          employee_joining_date,
         } = erpCoordinatorRecord.data.data.attributes;
 
         formik.setValues({
@@ -313,6 +314,7 @@ const ErpCoordinatorActionPopoverContainer: React.FC<IErpCoordinatorActionPopove
           to: to_date,
           employeeUid: employee_uid,
           numberOfDocuments: number_of_documents,
+          joiningDate: employee_joining_date,
         });
 
         const { number_of_documents: numberOfDocInListApiRes } = erpCoordinatorRecord.data.data.attributes;
