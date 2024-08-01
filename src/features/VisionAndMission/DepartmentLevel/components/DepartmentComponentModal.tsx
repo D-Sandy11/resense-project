@@ -125,33 +125,29 @@ const DepartmentComponentModal: React.FC<IDeaprtmentProps> = ({
   return (
     <>
       <AntdForm layout="vertical">
-        <AntdRow gutter={45}>
-          {organisation_type === UNIVERSITY && (
-            <AntdFlex vertical gap="middle">
-              <Text className="fs-5 fw-medium">
-                {translator("visiosnAndMission.universityOrInstitue.primaryInformation")}
-              </Text>
-              <AntdRow gutter={16}>
-                <AntdCol span={8}>
-                  <AntdForm.Item
-                    label={translator("visiosnAndMission.universityOrInstitue.educationalUnit")}
-                    required
-                    validateStatus={formik.touched.edu_unit_uid && formik.errors.edu_unit_uid ? "error" : ""}
-                    help={
-                      formik.touched.edu_unit_uid && formik.errors.edu_unit_uid
-                        ? translator(formik.errors.edu_unit_uid)
-                        : ""
-                    }
-                  >
-                    <AntdInput name="edu_unit_uid" type="hidden" value={selectedEducationalist} />
-                    <AntdInput readOnly value={selectedEducationalistLabel} disabled />
-                  </AntdForm.Item>
-                </AntdCol>
-              </AntdRow>
-            </AntdFlex>
-          )}
-          <AntdRow gutter={16}>
-            <AntdCol span={8}>
+        <AntdFlex vertical gap={22}>
+          <Text className="fs-5 fw-medium">
+            {translator("visiosnAndMission.universityOrInstitue.primaryInformation")}
+          </Text>
+          <AntdRow gutter={24} className="px-0.5">
+            {organisation_type === UNIVERSITY && (
+              <AntdCol span={10}>
+                <AntdForm.Item
+                  label={translator("visiosnAndMission.universityOrInstitue.educationalUnit")}
+                  required
+                  validateStatus={formik.touched.edu_unit_uid && formik.errors.edu_unit_uid ? "error" : ""}
+                  help={
+                    formik.touched.edu_unit_uid && formik.errors.edu_unit_uid
+                      ? translator(formik.errors.edu_unit_uid)
+                      : ""
+                  }
+                >
+                  <AntdInput name="edu_unit_uid" type="hidden" value={selectedEducationalist} />
+                  <AntdInput readOnly value={selectedEducationalistLabel} disabled />
+                </AntdForm.Item>
+              </AntdCol>
+            )}
+            <AntdCol span={10}>
               <AntdForm.Item
                 label={translator("visiosnAndMission.department.departmentList")}
                 required
@@ -163,13 +159,14 @@ const DepartmentComponentModal: React.FC<IDeaprtmentProps> = ({
               </AntdForm.Item>
             </AntdCol>
           </AntdRow>
-        </AntdRow>
+        </AntdFlex>
+
         <AntdFlex vertical gap="middle">
           <Text className="fs-5 fw-medium">
             {translator("visiosnAndMission.universityOrInstitue.additionalInformation")}
           </Text>
           {selectedAction !== EDIT ? (
-            <AntdRow gutter={16}>
+            <AntdRow gutter={16} className="px-0.5">
               <AntdCol span={4}>
                 <AntdForm.Item
                   label={translator("visiosnAndMission.universityOrInstitue.fromYear")}
@@ -181,8 +178,11 @@ const DepartmentComponentModal: React.FC<IDeaprtmentProps> = ({
                     placeholder={translator("visiosnAndMission.universityOrInstitue.selectFromYear")}
                     onChange={(value) => formik.setFieldValue("from_year", value)}
                     onBlur={formik.handleBlur}
-                    value={formik.values.from_year}
-                    options={fromYearList?.map((year) => ({ value: year.value, label: year.label }))}
+                    value={formik.values.from_year || undefined}
+                    options={fromYearList?.map((year) => ({
+                      value: year.value,
+                      label: year.label,
+                    }))}
                   />
                 </AntdForm.Item>
               </AntdCol>
@@ -197,14 +197,17 @@ const DepartmentComponentModal: React.FC<IDeaprtmentProps> = ({
                     placeholder={translator("visiosnAndMission.universityOrInstitue.selectToYear")}
                     onChange={(value) => formik.setFieldValue("to_year", value)}
                     onBlur={formik.handleBlur}
-                    value={formik.values.to_year}
-                    options={toYearList?.map((year) => ({ value: year.value, label: year.label }))}
+                    value={formik.values.to_year || undefined}
+                    options={toYearList?.map((year) => ({
+                      value: year.value,
+                      label: year.label,
+                    }))}
                   />
                 </AntdForm.Item>
               </AntdCol>
             </AntdRow>
           ) : (
-            <AntdRow gutter={16}>
+            <AntdRow gutter={16} className="px-0.5">
               <AntdCol span={4}>
                 <AntdForm.Item
                   label={translator("visiosnAndMission.universityOrInstitue.fromYear")}
@@ -243,9 +246,9 @@ const DepartmentComponentModal: React.FC<IDeaprtmentProps> = ({
           )}
         </AntdFlex>
         <AntdDivider />
-        <AntdFlex vertical gap="middle">
+        <AntdFlex vertical gap={22}>
           <Text className="fs-5 fw-medium">{translator("visiosnAndMission.universityOrInstitue.vision")}</Text>
-          <AntdRow gutter={160}>
+          <AntdRow gutter={160} className="px-0.5">
             <AntdCol span={16}>
               <AntdForm.Item
                 label={translator("visiosnAndMission.universityOrInstitue.vision")}
@@ -276,7 +279,7 @@ const DepartmentComponentModal: React.FC<IDeaprtmentProps> = ({
               >
                 <AntdInput
                   name="vision_approved_in"
-                  placeholder={translator("visiosnAndMission.universityOrInstitue.sampleText")}
+                  placeholder={translator("visiosnAndMission.universityOrInstitue.enterApprovedBy")}
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
                   value={formik.values.vision_approved_in}
@@ -285,9 +288,9 @@ const DepartmentComponentModal: React.FC<IDeaprtmentProps> = ({
             </AntdCol>
           </AntdRow>
         </AntdFlex>
-        <AntdFlex vertical gap="middle">
+        <AntdFlex vertical gap={22}>
           <Text className="fs-5 fw-medium">{translator("visiosnAndMission.universityOrInstitue.mission")}</Text>
-          <AntdRow gutter={160}>
+          <AntdRow gutter={160} className="px-0.5">
             <AntdCol span={16}>
               <AntdForm.Item
                 label={translator("visiosnAndMission.universityOrInstitue.mission")}
@@ -318,7 +321,7 @@ const DepartmentComponentModal: React.FC<IDeaprtmentProps> = ({
               >
                 <AntdInput
                   name="mission_approved_in"
-                  placeholder={translator("visiosnAndMission.universityOrInstitue.sampleText")}
+                  placeholder={translator("visiosnAndMission.universityOrInstitue.enterApprovedBy")}
                   onChange={formik.handleChange}
                   onBlur={formik.handleBlur}
                   value={formik.values.mission_approved_in}
@@ -327,12 +330,12 @@ const DepartmentComponentModal: React.FC<IDeaprtmentProps> = ({
             </AntdCol>
           </AntdRow>
         </AntdFlex>
-        <AntdFlex vertical gap="middle">
+        <AntdFlex vertical gap={22}>
           <Text className="fs-5 fw-medium">
             {translator("visiosnAndMission.universityOrInstitue.mission_components")}
           </Text>
-          <AntdFlex vertical gap="middle">
-            <AntdRow>
+          <AntdFlex vertical gap={22}>
+            <AntdRow className="px-0.5">
               <AntdCol span={8}>
                 <AntdCard
                   className="rs-ord-add-card"
@@ -359,7 +362,7 @@ const DepartmentComponentModal: React.FC<IDeaprtmentProps> = ({
                             }
                           >
                             <AntdInput
-                              placeholder={translator("visiosnAndMission.universityOrInstitue.sampleText")}
+                              placeholder={translator("visiosnAndMission.universityOrInstitue.enterMissionComponents")}
                               name={`mission_components[${index}].description`}
                               value={formik.values.mission_components[index]?.description}
                               onChange={(e) => handleComponentChange(component.label, e)}
@@ -395,11 +398,11 @@ const DepartmentComponentModal: React.FC<IDeaprtmentProps> = ({
           </AntdFlex>
         </AntdFlex>
         <AntdDivider />
-        <AntdRow>
+        <AntdRow className="px-0.5">
           <Text>{translator("visiosnAndMission.universityOrInstitue.documentForReference")}</Text>
         </AntdRow>
-        <AntdRow>
-          <AntdForm.Item label={translator("erpCoordinator.documents")}>
+        <AntdRow className="px-0.5">
+          <AntdForm.Item label={translator("erpCoordinator.documents")} required>
             <Dragger
               beforeUpload={beforeUpload}
               accept=".pdf,.doc,.docx,.txt,"

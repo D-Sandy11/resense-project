@@ -22,11 +22,14 @@ import {
   IVisionAndMission,
   IVisionAndMissionResponse,
 } from "@/features/VisionAndMission/UniversityInstituteLevel/univerisity";
+import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
+
+const { UNIVERSITY } = API_TAG_TYPES;
 
 const visionMissionuniversityApi = createApi({
   reducerPath: "universityApi",
   baseQuery: axiosBaseQuery(),
-  tagTypes: ["university"],
+  tagTypes: [UNIVERSITY],
   endpoints: (builder) => ({
     addUniversityOrInstitute: builder.mutation<IVisionAndMissionResponse, IVisionAndMission>({
       query: (data) => ({
@@ -35,7 +38,7 @@ const visionMissionuniversityApi = createApi({
         data,
         showSuccesNotification: true,
       }),
-      invalidatesTags: ["university"],
+      invalidatesTags: [UNIVERSITY],
     }),
     updateUniversityOrInstitute: builder.mutation<IVisionAndMissionResponse, { id: string; data: IVisionAndMission }>({
       query: ({ id, data }) => ({
@@ -44,7 +47,7 @@ const visionMissionuniversityApi = createApi({
         data,
         showSuccesNotification: true,
       }),
-      invalidatesTags: ["university"],
+      invalidatesTags: [UNIVERSITY],
     }),
     freezeUniversityOrInstitute: builder.mutation<IVisionAndMissionResponse, { id: string; data: IFreezeRequest }>({
       query: ({ id, data }) => ({
@@ -53,7 +56,7 @@ const visionMissionuniversityApi = createApi({
         data,
         showSuccesNotification: true,
       }),
-      invalidatesTags: ["university"],
+      invalidatesTags: [UNIVERSITY],
     }),
 
     listuniversityOrInstitute: builder.query<IVisionAndMissionResponse, IFetchEducationalRequest>({
@@ -62,7 +65,7 @@ const visionMissionuniversityApi = createApi({
         method: GET,
         data,
       }),
-      providesTags: ["university"],
+      providesTags: [UNIVERSITY],
     }),
     showUniversityOrInstitute: builder.query<IVisionAndMissionResponse, IFetchUniversityRequest>({
       query: (data) => ({
@@ -77,7 +80,7 @@ const visionMissionuniversityApi = createApi({
         method: DELETE,
         showSuccesNotification: true,
       }),
-      invalidatesTags: ["university"],
+      invalidatesTags: [UNIVERSITY],
     }),
     academicList: builder.query<IAcademicYearResponse, IFetchAcademicRequest>({
       query: (data) => ({

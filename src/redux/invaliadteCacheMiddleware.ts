@@ -18,6 +18,7 @@ import visionMissionDepartmentApi from "@/features/VisionAndMission/DepartmentLe
 import visionMissionuniversityApi from "@/features/VisionAndMission/UniversityInstituteLevel/api";
 import documentsApi from "@/shared/DigitalOceanDocsUtils/api";
 import termDurationApi from "@/features/Settings/TermDuration/api";
+import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
 
 // TODO: just mismatching single type, if anyone can fix this just do it or we'll fix this after UAT deployment
 
@@ -30,6 +31,8 @@ import termDurationApi from "@/features/Settings/TermDuration/api";
 //   (action: Action<string>) => {
 
 // Middleware to watch for changes and invalidate cache
+
+const { DEPARTMENT, UNIVERSITY } = API_TAG_TYPES;
 const invalidateCacheMiddleware = (storeAPI: any) => (next: any) => (action: any) => {
   const result = next(action);
 
@@ -51,8 +54,8 @@ const invalidateCacheMiddleware = (storeAPI: any) => (next: any) => (action: any
     storeAPI.dispatch(adminApi.util.invalidateTags(["adminList"]));
     storeAPI.dispatch(departmentsApi.util.invalidateTags(["departmentList"]));
     storeAPI.dispatch(universitesInstituteApi.util.invalidateTags(["organisationList"]));
-    storeAPI.dispatch(visionMissionDepartmentApi.util.invalidateTags(["department"]));
-    storeAPI.dispatch(visionMissionuniversityApi.util.invalidateTags(["university"]));
+    storeAPI.dispatch(visionMissionDepartmentApi.util.invalidateTags([DEPARTMENT]));
+    storeAPI.dispatch(visionMissionuniversityApi.util.invalidateTags([UNIVERSITY]));
     storeAPI.dispatch(departmentsApi.util.invalidateTags(["deparmentDropdownList"]));
     storeAPI.dispatch(termDurationApi.util.invalidateTags(["termDurationList"]));
   }

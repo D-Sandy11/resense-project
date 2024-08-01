@@ -162,31 +162,34 @@ const UniversityInstitute = () => {
   };
 
   const handleOnCreate = async (values: IVisionAndMissionRequest) => {
-    const edu_unit_uid = organisation_type !== UNIVERSITY ? "" : values.edu_unit_uid;
-    const response = await addUniveristyMuatation({
-      vision_and_mission: {
-        edu_unit_uid,
-        from_year: values.from_year,
-        to_year: values.to_year,
-        vision: values.vision,
-        vision_approved_in: values.vision_approved_in,
-        mission: values.mission,
-        mission_approved_in: values.mission_approved_in,
-        mission_components: components,
-      },
-    });
+    const edu_unit_uid = organisation_type === UNIVERSITY ? values.edu_unit_uid : "";
+    if (formik.values.documents && formik.values.documents.length > 0) {
+      const response = await addUniveristyMuatation({
+        vision_and_mission: {
+          edu_unit_uid,
+          from_year: values.from_year,
+          to_year: values.to_year,
+          vision: values.vision,
+          vision_approved_in: values.vision_approved_in,
+          mission: values.mission,
+          mission_approved_in: values.mission_approved_in,
+          mission_components: components,
+        },
+      });
+      const { data } = response;
 
-    const { data } = response;
-
-    if (data?.success) {
-      await uploadDocumentToDigitalOcean(response?.data?.data?.attributes?.uid);
-      toggleModalOpen();
-      formik.resetForm();
-      useEffect(() => {
-        if (data.success && data.data.attributes.mission_components) {
-          setComponents(data.data.attributes.mission_components);
-        }
-      }, [data]);
+      if (data?.success) {
+        await uploadDocumentToDigitalOcean(response?.data?.data?.attributes?.uid);
+        toggleModalOpen();
+        formik.resetForm();
+        useEffect(() => {
+          if (data.success && data.data.attributes.mission_components) {
+            setComponents(data.data.attributes.mission_components);
+          }
+        }, [data]);
+      }
+    } else {
+      formik.errors.documents = translator("visiosnAndMission.validations.documentsRequired");
     }
   };
 
@@ -219,6 +222,7 @@ const UniversityInstitute = () => {
       if (newTab) {
         newTab.focus();
       }
+      toggleModalOpen();
     }
   };
 

@@ -576,6 +576,8 @@
       "selectAcademicYear": "Select Academic Yaer",
       "enterVision": "Enter Vision",
       "enterMission": "Enter Mission",
+      "enterApprovedBy": "Enter Approved by",
+      "enterMissionComponents": "Enter Mission components",
       "sampleText": "Sample Text",
       "createModalTitle": "Create University Vision & Mission",
       "createInstituteTitle": "Create Institute Vision & Mission",
@@ -610,7 +612,8 @@
       "missionIsReuired": "Please enter Mission",
       "visionCharacterLimit": "Vision must be at most 500 characters",
       "missionCharacterLimit": "Mission must be at most 800 characters",
-      "descrptionIsRequired": "Please enter Description"
+      "descrptionIsRequired": "Please enter Description",
+      "documentsRequired": "Please upload Document"
     },
     "routes": {
       "university": "Univeristy Institute",
