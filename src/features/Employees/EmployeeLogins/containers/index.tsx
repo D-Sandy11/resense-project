@@ -8,13 +8,13 @@ import { UNIVERSITY } from "@/features/Settings/constants";
 import { useAppSelector } from "@/redux/reduxHooks";
 import { RootState } from "@/redux/store";
 
-import EmployeeLoginsComponent from "../components";
+import EmployeeLoginsComponent from "@/features/Employees/EmployeeLogins/components/index";
 import {
   useFetchEmployeeListQuery,
   useFetchEmployeeDropdownListQuery,
 } from "@/features/Employees/EmployeesRecords/api";
 
-import { employeeLoginsColumns, filterData, INVITATION_EXPIRED, INVITED } from "../utils";
+import { ACTIVE, employeeLoginsColumns, filterData, REGISTERED } from "../utils";
 import { IDropdownValues, IEmployeeLoginColumns } from "../EmployeeLogins";
 import { useSendInvitationsMutation } from "../api";
 
@@ -73,16 +73,18 @@ const EmployeeLogins: React.FC = () => {
   const onSelectChange = (newSelectedRowKeys: React.Key[]) => {
     setSelectedRowKeys(newSelectedRowKeys);
 
+    // Filter the selected rows based on new criteria
     const selectedRows = employeesList?.data.filter((row: IEmployeeApiResponseData) => {
       return newSelectedRowKeys.includes(row.attributes.user_org_uid);
     });
 
+    // New criteria: Exclude rows with login_status as active/registered and employment_status as active
     const allEligible =
       selectedRows?.length !== 0 &&
-      selectedRows?.every((row: IEmployeeApiResponseData) =>
-        [INVITED, INVITATION_EXPIRED].includes(row.attributes.login_status),
-      );
-
+      selectedRows?.every((row: IEmployeeApiResponseData) => {
+        const { login_status, employment_status } = row.attributes;
+        return ![ACTIVE, REGISTERED].includes(login_status) && employment_status === ACTIVE;
+      });
     setIsButtonEnabled(allEligible ?? false);
   };
 
@@ -154,23 +156,23 @@ const EmployeeLogins: React.FC = () => {
       const filterInfo: { key: string; title: string; items?: string } | undefined = filterData().find(
         (filter) => filter.key === col.key,
       );
-      const formFieldConfig = employeesList?.employee_form_fields?.[col.key];
-      if (formFieldConfig?.is_include || col?.key == EDUCATIONAL_UNIT_UID) {
+      // console.log(filterInfo, " this is finfo");
+      if (filterInfo || col?.key == EDUCATIONAL_UNIT_UID) {
         return {
           ...col,
           filters:
-            (formFieldConfig?.is_filter || col?.key == EDUCATIONAL_UNIT_UID) &&
             filterInfo?.items &&
             employeeDropdownList?.data?.[filterInfo?.items]?.map((item: IDropdownValues) => ({
               text: item.label,
               value: item.value,
             })),
-          sorter: formFieldConfig?.is_sortable,
         };
       }
       return col;
     })
     .filter((col) => col.visibility === FREEZE || checkedList.includes(col.key));
+  console.log("filterData:", filterData());
+  console.log("this is filter cll", filteredColumns);
 
   useEffect(() => {
     const filterString = filterValues?.reduce((acc, { column, value }) => {

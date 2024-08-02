@@ -17,6 +17,12 @@ export interface IEmployeeApiResponseData {
   attributes: IEmployeeApiResponseAttributes;
 }
 
+export interface ISendInvitationsResponse {
+  success: boolean;
+  data: IEmployeeData[];
+  message: string;
+}
+
 export interface IEmployeeLoginColumns {
   key: string;
   title: string;
@@ -110,6 +116,6 @@ interface IEmployeeLoginsComponentProps {
 export interface EmployeeLoginModalBodyProps {
   formName: string;
   form: AntdFormInstance;
-  handleOnSubmit: (values: { editableEmail: string }) => void;
+  handleOnSubmit?: (values: { editableEmail: string }) => void;
   emailValue: string;
 }

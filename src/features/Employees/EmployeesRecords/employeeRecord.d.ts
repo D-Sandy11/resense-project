@@ -221,7 +221,7 @@ export interface IEmployeeApiResponseAttributes {
   appointment_type: string | null;
   appointment_subtype: string | null;
   employee_number: string;
-  employment_status: null;
+  employment_status: string;
   educational_name: string;
   department: string;
 }

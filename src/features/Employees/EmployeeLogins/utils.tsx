@@ -1,11 +1,11 @@
 import translator from "@/i18n/translator";
 
-import ActionPopoverContainer from "./containers/ActionPopoverContainer";
 import { EDIT } from "@/features/Settings/constants";
 import { IAction } from "@/shared/NewCustomActionPopover/newCustomActionPopover";
 import { IEmployeeApiResponseData, IEmployeeLoginColumns } from "./EmployeeLogins";
 
 import { LEFT, RIGHT, UNIVERSITY } from "@/features/Employees/EmployeesRecords/constants";
+import ActionPopoverContainer from "@/features/Employees/EmployeeLogins/containers/ActionPopoverContainer";
 
 //Action list configuration
 export const employeeLofinsActionList: Array<IAction> = [
@@ -18,6 +18,8 @@ export const employeeLofinsActionList: Array<IAction> = [
 
 export const INVITED = "invited";
 export const INVITATION_EXPIRED = "invitation_expired";
+export const ACTIVE = "active";
+export const REGISTERED = "registered";
 
 export const employeeLoginsColumns: (orgType: string) => IEmployeeLoginColumns[] = (orgType) => {
   const baseColumns: IEmployeeLoginColumns[] = [
@@ -57,8 +59,15 @@ export const employeeLoginsColumns: (orgType: string) => IEmployeeLoginColumns[]
       title: translator("employee.employeeLogin.columnTitle.loginStatus"),
       dataIndex: ["attributes", "login_status"],
       key: "login_status",
-      checked: true,
       width: 150,
+      checked: true,
+      filters: [
+        { text: "Active", value: ACTIVE },
+        { text: "Registered", value: REGISTERED },
+        { text: "Invited", value: INVITED },
+        { text: "Invitation Expired", value: INVITATION_EXPIRED },
+      ],
+      // onFilter: (value, record) => record.attributes.status === value,
     },
     {
       title: translator("employee.employeeRecord.columnTitle.employmentStatus"),
@@ -75,9 +84,7 @@ export const employeeLoginsColumns: (orgType: string) => IEmployeeLoginColumns[]
       checked: true,
       render: (item: IEmployeeApiResponseData) => {
         return (
-          (item.attributes.login_status === INVITED || item.attributes.login_status === INVITATION_EXPIRED) && (
-            <ActionPopoverContainer item={item} />
-          )
+          ![ACTIVE, REGISTERED].includes(item.attributes.login_status || "") && <ActionPopoverContainer item={item} />
         );
       },
     },
@@ -113,31 +120,14 @@ export const filterData = () => [
     items: "employment_status",
   },
   {
-    key: "department_status",
+    key: "department_type",
     title: translator("employee.employeeLogin.columnTitle.depType"),
     items: "department_type",
   },
-];
-
-export const loginStatusForActions = () => [
   {
-    value: "not_invited",
-    label: "Not Invited",
-  },
-
-  {
-    value: "invitation_sent",
-    label: "Invited",
-  },
-
-  {
-    value: "active",
-    label: "Registered",
-  },
-
-  {
-    value: "invitation_expired",
-    label: "Invitation Expired",
+    key: "login_status",
+    title: translator("employee.employeeLogin.columnTitle.loginStatus"),
+    items: "login_status",
   },
 ];
 

@@ -11,14 +11,7 @@ const EmployeeLoginModalBody: React.FC<EmployeeLoginModalBodyProps> = ({
   emailValue,
 }) => {
   return (
-    <AntdForm
-      layout="vertical"
-      form={form}
-      name={formName}
-      onFinish={(values) => {
-        handleOnSubmit(values);
-      }}
-    >
+    <AntdForm layout="vertical" form={form} name={formName} onFinish={handleOnSubmit}>
       <AntdFlex vertical={true}>
         <AntdFlex vertical={true} gap={12}>
           {/* Display the read-only email */}

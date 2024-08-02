@@ -1,12 +1,12 @@
 import React, { useState } from "react";
 import { AntdForm } from "@/core/AntdWrappers";
 import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
-import EmployeeLoginModalBody from "../components/EmployeeLoginModalBody";
-import { employeeLofinsActionList } from "../utils";
+import EmployeeLoginModalBody from "@/features/Employees/EmployeeLogins/components/EmployeeLoginModalBody";
+import { employeeLofinsActionList } from "@/features/Employees/EmployeeLogins/utils";
 import { useAppDispatch } from "@/redux/reduxHooks";
 import employeeApi from "@/features/Employees/EmployeesRecords/api";
-import { useUpdateEmployeeLoginMutation } from "../api";
-import { IEmployeeApiResponseData } from "../EmployeeLogins";
+import { useUpdateEmployeeLoginMutation } from "@/features/Employees/EmployeeLogins/api";
+import { IEmployeeApiResponseData } from "@/features/Employees/EmployeeLogins/EmployeeLogins";
 
 interface IActionPopoverContainer {
   item: IEmployeeApiResponseData;

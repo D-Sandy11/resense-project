@@ -28,8 +28,6 @@ interface IActionPopoverContainer {
 }
 
 const ActionPopover: React.FC<IActionPopoverContainer> = ({ item }) => {
-  console.log(item);
-
   const [isOpen, setIsOpen] = useState(false);
   const togglePopoverOpen = () => setIsOpen(!isOpen);
 

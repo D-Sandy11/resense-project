@@ -18,10 +18,12 @@ import visionMissionDepartmentApi from "@/features/VisionAndMission/DepartmentLe
 import visionMissionuniversityApi from "@/features/VisionAndMission/UniversityInstituteLevel/api";
 import documentsApi from "@/shared/DigitalOceanDocsUtils/api";
 import termDurationApi from "@/features/Settings/TermDuration/api";
-import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
 import courseCategoryApi from "@/features/Academics/CourseManagement/CourseMasters/CourseCategory/api";
 import electiveSpecializationApi from "@/features/Academics/CourseManagement/CourseMasters/ElectiveSpecialization/api";
 import resultToolTypeApi from "@/features/Academics/CourseManagement/CourseMasters/FinalResultToolType/api";
+import employeeLoginsApi from "@/features/Employees/EmployeeLogins/api";
+
+import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
 
 // TODO: just mismatching single type, if anyone can fix this just do it or we'll fix this after UAT deployment
 
@@ -32,6 +34,8 @@ import resultToolTypeApi from "@/features/Academics/CourseManagement/CourseMaste
 //   (storeAPI: MiddlewareAPI<Dispatch<Action<string>>, RootState>) =>
 //   (next: Dispatch<Action<string>>) =>
 //   (action: Action<string>) => {
+
+const { EMPLOYEE_LOGINS_API } = API_TAG_TYPES;
 
 // Middleware to watch for changes and invalidate cache
 
@@ -64,6 +68,7 @@ const invalidateCacheMiddleware = (storeAPI: any) => (next: any) => (action: any
     storeAPI.dispatch(courseCategoryApi.util.invalidateTags(["courseCategory"]));
     storeAPI.dispatch(electiveSpecializationApi.util.invalidateTags(["electiveSpecialization"]));
     storeAPI.dispatch(resultToolTypeApi.util.invalidateTags(["resultToolType"]));
+    storeAPI.dispatch(employeeLoginsApi.util.invalidateTags([EMPLOYEE_LOGINS_API]));
   }
 
   return result;

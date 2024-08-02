@@ -47,6 +47,10 @@ const NewCustomModal: React.FC<CustomModalProps> = ({
       .catch(() => setSubmittable(false));
   }, [form, values]);
 
+  const handleOnSubmit = () => {
+    form.submit();
+  };
+
   return (
     <AntdModal
       title={
@@ -60,7 +64,14 @@ const NewCustomModal: React.FC<CustomModalProps> = ({
       footer={
         <AntdFlex justify="end" className="d-flex align-center gap-7 rs-action-footer px-2 py-1">
           <AntdFlex justify="end" className="modal-header-action-btn">
-            <AntdButton form={formName} disabled={!submittable} danger={isDanger} type="primary" htmlType="submit">
+            <AntdButton
+              form={formName}
+              disabled={!submittable}
+              onClick={handleOnSubmit}
+              danger={isDanger}
+              type="primary"
+              htmlType="submit"
+            >
               {primaryButtonText}
             </AntdButton>
             <AntdButton onClick={handleOnCancel}>{cancelText}</AntdButton>

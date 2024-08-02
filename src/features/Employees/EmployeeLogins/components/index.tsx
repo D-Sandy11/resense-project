@@ -16,8 +16,8 @@ import { CaretDownOutlined, ProfileFilled } from "@/core/AntdIconsWrappers";
 import { CustomTable } from "@/shared/CustomTable";
 import CustomFilterSelector from "@/shared/CustomFilterSelector";
 import translator from "@/i18n/translator";
-import { filterData } from "../utils";
-import { IEmployeeApiResponseData } from "../../EmployeesRecords/employeeRecord";
+import { filterData } from "@/features/Employees/EmployeeLogins/utils";
+import { IEmployeeApiResponseData } from "@/features/Employees/EmployeesRecords/employeeRecord";
 
 const { Title, Text } = Typography;
 
