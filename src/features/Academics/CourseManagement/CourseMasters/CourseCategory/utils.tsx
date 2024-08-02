@@ -23,8 +23,7 @@ export const categoryColumns = () => [
     title: translator("courseMaster.action"),
     dataIndex: "action",
     key: "action",
-    render: (_: string, record: ICourseCategoryData) =>
-      record.attributes.is_deletable ? <CourseCategoryActionPopOver item={record} /> : "",
+    render: (_: string, record: ICourseCategoryData) => <CourseCategoryActionPopOver item={record} />,
   },
 ];
 

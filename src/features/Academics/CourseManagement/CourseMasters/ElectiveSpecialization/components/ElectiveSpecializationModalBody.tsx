@@ -41,30 +41,35 @@ const ElectiveSpecializationModalBody: React.FC<IElectiveSpecializationModalBody
         <>
           <AntdFlex vertical={true}>
             <AntdFlex vertical={true} gap={12}>
-              <AntdTypography.Title level={5}>{translator("courseMaster.basicInfo")}</AntdTypography.Title>
-              <AntdRow gutter={50}>
+              <AntdTypography.Text className="fs-5 fw-medium">
+                {translator("courseMaster.basicInfo")}
+              </AntdTypography.Text>
+              <AntdRow gutter={152}>
                 <AntdCol span={8}>
-                  <AntdFlex vertical gap="small">
-                    <Text className="fs-3 form-label-text">{translator("courseMaster.category.sub_faculty")}</Text>
-                  </AntdFlex>{" "}
-                  <Item name="subfaculty_key" hidden initialValue={selectedSubFacultyValue}>
-                    <AntdInput type="hidden" />
-                  </Item>
-                  <Item>
-                    <AntdInput
-                      readOnly
-                      value={selectedSubFacultyLabel ? selectedSubFacultyLabel : initialValues?.subfaculty_key}
-                      disabled
-                    />
-                  </Item>
+                  <AntdFlex vertical>
+                    <Text className="fs-3 form-label-text d-block mb-0.5">
+                      {translator("courseMaster.category.sub_faculty")}
+                    </Text>
+
+                    <Item name="subfaculty_key" hidden initialValue={selectedSubFacultyValue}>
+                      <AntdInput type="hidden" />
+                    </Item>
+                    <Item>
+                      <AntdInput
+                        readOnly
+                        value={selectedSubFacultyLabel ? selectedSubFacultyLabel : initialValues?.subfaculty_key}
+                        disabled
+                      />
+                    </Item>
+                  </AntdFlex>
                 </AntdCol>
               </AntdRow>
             </AntdFlex>
             <AntdDivider />
             <AntdFlex vertical={true} gap={12}>
-              <AntdTypography.Title level={5}>
+              <AntdTypography.Text className="fs-5 fw-medium">
                 {translator("courseMaster.elective_specialization.title")}{" "}
-              </AntdTypography.Title>
+              </AntdTypography.Text>
               <AntdRow gutter={50}>
                 <AntdCol span={8}>
                   <CustomAsteriskMark

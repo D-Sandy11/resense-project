@@ -148,7 +148,7 @@ export interface IElectiveSpecializationComponentProps {
   form: FormInstance;
   isModalOpen: boolean;
   sub_faculties: ISubFaculty[];
-  dataSource: ICourseCategoryData[];
+  dataSource: IElectiveSpecializationData[];
   toggleModalOpen: () => void;
   handleFormSubmit: () => void;
   handleOnCancel: () => void;

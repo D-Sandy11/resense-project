@@ -2,7 +2,7 @@ import React from "react";
 
 import CourseCategoryModalBody from "@/features/Academics/CourseManagement/CourseMasters/CourseCategory/components/CourseCategoryModelBody";
 
-import { AntdButton, AntdCol, AntdFlex, AntdRow, AntdSelect, AntdSpace, AntdTypography } from "@/core/AntdWrappers";
+import { AntdButton, AntdCol, AntdFlex, AntdRow, AntdSelect, Typography } from "@/core/AntdWrappers";
 import { CustomTable } from "@/shared/CustomTable";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import NewCustomModal from "@/shared/NewCustomModal";
@@ -21,6 +21,7 @@ import {
 import { CREATE_FORM } from "@/features/Academics/CourseManagement/CourseMasters/CourseCategory/constant";
 
 const formName = CREATE_FORM;
+const { Text } = Typography;
 
 const CourseCatgoriesComponent: React.FC<ICourseCatgoriesComponentProps> = ({
   form,
@@ -37,9 +38,9 @@ const CourseCatgoriesComponent: React.FC<ICourseCatgoriesComponentProps> = ({
 }) => {
   return (
     <>
-      <AntdFlex vertical gap="middle" className="flex-1 ovf-y px-1 py-1.5">
-        <AntdFlex justify="space-between">
-          <AntdTypography.Title level={4}>{translator("courseMaster.category.title")}</AntdTypography.Title>
+      <AntdFlex vertical gap="middle" className="flex-1 ovf-y p-1">
+        <AntdFlex justify="space-between" align="center">
+          <Text className="fs-5 fw-bold">{translator("courseMaster.category.title")}</Text>
           <AntdButton onClick={toggleModalOpen} type="primary">
             {translator("courseMaster.category.addButton")}
           </AntdButton>
@@ -58,37 +59,23 @@ const CourseCatgoriesComponent: React.FC<ICourseCatgoriesComponentProps> = ({
             />
           </AntdCol>
           <AntdCol span={10} offset={15}>
-            <AntdButton
-              type="link"
-              disabled
-              onClick={(e) => {
-                e.preventDefault();
-              }}
-            >
-              <AntdSpace>
-                <ImportOutlined />
-                {translator("courseMaster.importData")}
-              </AntdSpace>
+            <AntdButton type="link" disabled icon={<ImportOutlined />}>
+              {translator("courseMaster.importData")}
+            </AntdButton>
+
+            <AntdButton type="link" disabled icon={<DiffOutlined />}>
+              {translator("courseMaster.bulkEdit")}
             </AntdButton>
 
             <AntdButton
+              className="rs-org-btn-icon"
               type="link"
-              disabled
-              onClick={(e) => {
-                e.preventDefault();
-              }}
+              disabled={!dataSource.length}
+              icon={<DownloadOutlined />}
+              onClick={handleOnDownload}
             >
-              <AntdSpace>
-                <DiffOutlined />
-                {translator("courseMaster.bulkEdit")}
-              </AntdSpace>
-            </AntdButton>
-
-            <AntdButton type="link" disabled={!dataSource.length} onClick={handleOnDownload}>
-              <AntdSpace>
-                <DownloadOutlined />
-                {translator("courseMaster.download")}
-              </AntdSpace>
+              {" "}
+              {translator("courseMaster.download")}
             </AntdButton>
           </AntdCol>
         </AntdRow>
