@@ -757,6 +757,29 @@
         "loginStatus": "Login Status",
         "depType": "Department Type"
       },
+      "text": {
+        "Registered": "Registered",
+        "Invited": "Invited",
+        "Not-Invited": "Not Invited"
+      },
+      "value": {
+        "active": "active",
+        "inactive": "inactive",
+        "not_invited": "not_invited",
+        "invited": "invitation_sent",
+        "academic": "academic",
+        "non-academic": "non-academic"
+      },
+      "constants": {
+        "inactive": "Inactive",
+        "active": "Active",
+        "pending": "Pending",
+        "rejected": "Rejected"
+      },
+      "labels": {
+        "Academic": "Academic",
+        "Non-Academic": "Non-Academic"
+      },
       "invalidEmail": "This email is invalid",
       "placeholder": {
         "search": "Search by Name or Employee No.",

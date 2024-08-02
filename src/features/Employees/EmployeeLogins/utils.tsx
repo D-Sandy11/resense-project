@@ -22,6 +22,32 @@ export const ACTIVE = "active";
 export const REGISTERED = "registered";
 export const NOT_INVITED = "not_invited";
 
+const loginStatusFilters = () => [
+  {
+    text: translator("employee.employeeLogin.text.Registered"),
+    value: translator("employee.employeeLogin.value.active"),
+  },
+  {
+    text: translator("employee.employeeLogin.text.Invited"),
+    value: translator("employee.employeeLogin.value.invited"),
+  },
+  {
+    text: translator("employee.employeeLogin.text.Not-Invited"),
+    value: translator("employee.employeeLogin.value.not_invited"),
+  },
+];
+
+export const DEPARTMENT_TYPE_OPTIONS = () => [
+  {
+    value: translator("employee.employeeLogin.value.academic"),
+    label: translator("employee.employeeLogin.labels.Academic"),
+  },
+  {
+    value: translator("employee.employeeLogin.value.non-academic"),
+    label: translator("employee.employeeLogin.labels.Non-Academic"),
+  },
+];
+
 export const employeeLoginsColumns: (orgType: string) => IEmployeeLoginColumns[] = (orgType) => {
   const baseColumns: IEmployeeLoginColumns[] = [
     {
@@ -62,11 +88,7 @@ export const employeeLoginsColumns: (orgType: string) => IEmployeeLoginColumns[]
       key: "login_status",
       width: 150,
       checked: true,
-      filters: [
-        { text: "Registered", value: ACTIVE },
-        { text: "Invited", value: INVITED },
-        { text: "Not Invited", value: NOT_INVITED },
-      ],
+      filters: loginStatusFilters(),
     },
     {
       title: translator("employee.employeeRecord.columnTitle.employmentStatus"),
@@ -129,5 +151,3 @@ export const filterData = () => [
     items: "login_status",
   },
 ];
-
-export const filterDept = () => [];

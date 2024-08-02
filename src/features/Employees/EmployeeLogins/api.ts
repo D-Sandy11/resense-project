@@ -3,12 +3,14 @@ import axiosBaseQuery from "@/axiosconfig/baseQuery";
 
 import { PUT, POST } from "@/utils/constants/apiConstants";
 import { EMPLOYEES_URL } from "@/utils/constants/urlConstant";
+
 import {
   IEmployeeApiResponseData,
   ISendInvitationsRequest,
   ISendInvitationsResponse,
   IUpdateEmployeeLoginEmailRequest,
 } from "./EmployeeLogins";
+
 import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
 
 const { EMPLOYEE_LOGINS_API } = API_TAG_TYPES;

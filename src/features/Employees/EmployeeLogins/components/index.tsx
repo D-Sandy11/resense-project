@@ -19,6 +19,8 @@ import CustomFilterSelector from "@/shared/CustomFilterSelector";
 import { CustomTable } from "@/shared/CustomTable";
 import translator from "@/i18n/translator";
 
+import { DEPARTMENT_TYPE_OPTIONS } from "@/features/Employees/EmployeeLogins/utils";
+
 const { Title, Text } = Typography;
 
 const { Search } = AntdInput;
@@ -69,10 +71,7 @@ const EmployeeLoginsComponent: React.FC<any> = ({
               <CustomFilterSelector
                 column="department_type"
                 title="Department Type"
-                items={[
-                  { value: "academic", label: "Academic" },
-                  { value: "non-academic", label: "Non-Academic" },
-                ]}
+                items={DEPARTMENT_TYPE_OPTIONS()}
                 onApply={handleOnApply}
               />
             </AntdCol>
