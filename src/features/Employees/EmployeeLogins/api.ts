@@ -2,7 +2,7 @@ import { createApi } from "@reduxjs/toolkit/query/react";
 import axiosBaseQuery from "@/axiosconfig/baseQuery";
 
 import { PUT, POST } from "@/utils/constants/apiConstants";
-import { EMPLOYEES_URL } from "@/utils/constants/urlConstant";
+import { EMPLOYEES_URL, SEND_INVITATION_URL } from "@/utils/constants/urlConstant";
 
 import {
   IEmployeeApiResponseData,
@@ -32,7 +32,7 @@ const employeeLoginsApi = createApi({
 
     sendInvitations: builder.mutation<ISendInvitationsResponse, ISendInvitationsRequest>({
       query: (body) => ({
-        url: `${EMPLOYEES_URL}/send_invitations`,
+        url: `${SEND_INVITATION_URL}`,
         method: POST,
         data: body,
         showSuccesNotification: true,

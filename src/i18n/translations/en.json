@@ -748,6 +748,7 @@
     },
     "employeeLogin": {
       "title": "Employee - Logins",
+      "label": "Employee Logins",
       "nonEditableEmail": "Email",
       "editableEmail": "Email Id",
       "invitation": "Send Invitation",
@@ -842,7 +843,6 @@
     "active": "Active",
     "inactive": "Inactive"
   },
-
   "courseMaster": {
     "download": "Download",
     "bulkEdit": " Bulk Edit",
@@ -864,7 +864,6 @@
       "editModalTitle": "Edit Course Category",
       "deleteModalTitle": "Delete Course Category",
       "selectSubFaculty": "Please select sub faculty",
-
       "validation": {
         "name": "Please enter Course Category"
       }
@@ -879,7 +878,6 @@
       "editModalTitle": "Edit Elective Specialization",
       "deleteModalTitle": "Delete Elective Specialization",
       "selectSubFaculty": "Please select sub faculty",
-
       "validation": {
         "name": "Please enter Elective Specialization"
       }
@@ -892,7 +890,6 @@
       "addPlacholder": "Enter Final Result Tool Type",
       "editModalTitle": "Edit Final Result Tool Type",
       "deleteModalTitle": "Delete Final Result Tool Type",
-
       "validation": {
         "name": "Please enter Final Result Tool Type"
       }
