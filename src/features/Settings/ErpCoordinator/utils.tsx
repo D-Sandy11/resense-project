@@ -53,6 +53,7 @@ export const editDeleteErpCoordinatorInitialValues = {
   to: null,
   employeeUid: "",
   numberOfDocuments: 0,
+  joiningDate: null,
 };
 
 // actions listing array

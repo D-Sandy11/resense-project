@@ -10,6 +10,7 @@ export interface IEditDeleteErpCoordinatorFormValues {
   to?: string | null;
   employeeUid: string;
   numberOfDocuments: number;
+  joiningDate: string | null;
 }
 
 // TODO: use proper function types instead of any
@@ -38,6 +39,7 @@ interface IErpCoordinatorData {
     org_id: string;
     number_of_documents: number;
     academic_coordinator_type?: string;
+    employee_joining_date: string;
   };
 }
 
