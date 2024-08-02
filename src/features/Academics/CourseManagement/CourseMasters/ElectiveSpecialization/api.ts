@@ -1,8 +1,6 @@
 import { createApi } from "@reduxjs/toolkit/query/react";
-import { DOWNLOAD_ELECTIVE_SPECIALIZATION_REPORT, ELECTIVE_SPECIALIZATION_URL } from "@/utils/constants/urlConstant";
-import { GET, POST, PUT, DELETE } from "@/utils/constants/apiConstants";
-
 import axiosBaseQuery from "@/axiosconfig/baseQuery";
+
 import {
   IApiElectiveSpecializationResponse,
   IDownloadReportResponse,
@@ -15,6 +13,8 @@ import {
   IShowElectiveSpecializationResponse,
 } from "@/features/Academics/CourseManagement/CourseMasters/courseMaster";
 import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
+import { DOWNLOAD_ELECTIVE_SPECIALIZATION_REPORT, ELECTIVE_SPECIALIZATION_URL } from "@/utils/constants/urlConstant";
+import { GET, POST, PUT, DELETE } from "@/utils/constants/apiConstants";
 
 const { ElectiveSpecialization } = API_TAG_TYPES;
 const electiveSpecializationApi = createApi({

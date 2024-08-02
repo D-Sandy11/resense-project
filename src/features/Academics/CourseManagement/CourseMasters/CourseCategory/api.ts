@@ -1,9 +1,7 @@
 import { createApi } from "@reduxjs/toolkit/query/react";
-
 import axiosBaseQuery from "@/axiosconfig/baseQuery";
 
 import { GET, POST, PUT, DELETE } from "@/utils/constants/apiConstants";
-
 import { COURSE_CATEGORY_URL, DOWNLOAD_CATEGORY_REPORT } from "@/utils/constants/urlConstant";
 import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
 

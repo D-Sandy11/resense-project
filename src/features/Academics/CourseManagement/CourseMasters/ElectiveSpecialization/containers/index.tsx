@@ -9,12 +9,13 @@ import {
   useDownloadReportQuery,
   useListElectiveSpecializationQuery,
 } from "@/features/Academics/CourseManagement/CourseMasters/ElectiveSpecialization/api";
-import { API_URL } from "@/utils/constants/apiConstants";
 
+import { API_URL } from "@/utils/constants/apiConstants";
 import {
   IElectiveSpecializationType,
   ISubFaculty,
 } from "@/features/Academics/CourseManagement/CourseMasters/courseMaster";
+
 const ElectiveSpecializationContainer: React.FC = () => {
   const [selectedSubFacultyLabel, setSelectedSubFacultyLabel] = useState<string>("");
   const [selectedSubFacultyValue, setSelectedSubFacultyValue] = useState<string>("");

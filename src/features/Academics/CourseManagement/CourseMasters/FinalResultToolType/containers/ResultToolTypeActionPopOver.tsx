@@ -4,7 +4,6 @@ import ResultToolTypeModalBody from "@/features/Academics/CourseManagement/Cours
 
 import { AntdForm } from "@/core/AntdWrappers";
 import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
-
 import { skipToken } from "@reduxjs/toolkit/query";
 import {
   useUpdateResultToolTypeMutation,
@@ -17,6 +16,7 @@ import {
   programActionList,
   updatedInitialValues,
 } from "@/features/Academics/CourseManagement/CourseMasters/FinalResultToolType/utils";
+
 import { DELETE } from "@/utils/constants/apiConstants";
 import {
   DELETE_FORM,

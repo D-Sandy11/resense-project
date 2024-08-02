@@ -8,11 +8,12 @@ import { CustomTable } from "@/shared/CustomTable";
 import NewCustomModal from "@/shared/NewCustomModal";
 import translator from "@/i18n/translator";
 
-import { IResultToolTypeComponentProps } from "@/features/Academics/CourseManagement/CourseMasters/courseMaster";
 import {
   categoryColumns,
   initialValue,
 } from "@/features/Academics/CourseManagement/CourseMasters/FinalResultToolType/utils";
+
+import { IResultToolTypeComponentProps } from "@/features/Academics/CourseManagement/CourseMasters/courseMaster";
 import { CREATE_FORM } from "@/features/Academics/CourseManagement/CourseMasters/FinalResultToolType/constant";
 
 const formName = CREATE_FORM;

@@ -22,7 +22,6 @@ import {
   ICourseCategory,
   ICourseCategoryType,
 } from "@/features/Academics/CourseManagement/CourseMasters/courseMaster";
-
 import { DELETE } from "@/features/Academics/CourseManagement/constants";
 import { DELETE_FORM, UPDATE_FORM } from "@/features/Academics/CourseManagement/CourseMasters/CourseCategory/constant";
 
@@ -108,8 +107,6 @@ const CourseCategoryActionPopOver: React.FC<IActionPopoverContainerCourseCategor
         form={form}
         handleFormSubmit={isDeleteAction ? handleOnDelete : handleOnUpdate}
         initialValues={initialValues}
-        selectedSubFacultyValue=""
-        selectedSubFacultyLabel=""
         isDeleteAction={isDeleteAction}
       />
     </NewCustomActionPopoverComponent>

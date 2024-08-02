@@ -1,8 +1,4 @@
 import { createApi } from "@reduxjs/toolkit/query/react";
-
-import { GET, POST, PUT, DELETE } from "@/utils/constants/apiConstants";
-import { DOWNLOAD_RESULT_TOOL_TYPE_REPORT, RESULT_TOOL_TYPE_URL } from "@/utils/constants/urlConstant";
-
 import axiosBaseQuery from "@/axiosconfig/baseQuery";
 
 import {
@@ -14,8 +10,9 @@ import {
   IDownloadReportResponse,
   IResultToolTypeRequest,
 } from "@/features/Academics/CourseManagement/CourseMasters/courseMaster";
-
 import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
+import { GET, POST, PUT, DELETE } from "@/utils/constants/apiConstants";
+import { DOWNLOAD_RESULT_TOOL_TYPE_REPORT, RESULT_TOOL_TYPE_URL } from "@/utils/constants/urlConstant";
 
 const { ResultToolType } = API_TAG_TYPES;
 const resultToolTypeApi = createApi({
@@ -54,7 +51,7 @@ const resultToolTypeApi = createApi({
         method: GET,
       }),
     }),
-    deleteResultToolType: builder.mutation<IApiResultToolTypeResponse, string>({
+    deleteResultToolType: builder.mutation<IApiResultToolTypeResponse, string | undefined>({
       query: (id) => ({
         url: `${RESULT_TOOL_TYPE_URL}/${id}`,
         method: DELETE,

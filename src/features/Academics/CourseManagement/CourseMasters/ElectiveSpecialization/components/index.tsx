@@ -10,13 +10,14 @@ import { ImportOutlined, DiffOutlined, DownloadOutlined } from "@/core/AntdIcons
 import translator from "@/i18n/translator";
 
 import {
-  IElectiveSpecializationComponentProps,
-  ISubFaculty,
-} from "@/features/Academics/CourseManagement/CourseMasters/courseMaster";
-import {
   electiveSpecializationColumns,
   initialValue,
 } from "@/features/Academics/CourseManagement/CourseMasters/ElectiveSpecialization/utils";
+
+import {
+  IElectiveSpecializationComponentProps,
+  ISubFaculty,
+} from "@/features/Academics/CourseManagement/CourseMasters/courseMaster";
 import { CREATE_FORM } from "@/features/Academics/CourseManagement/CourseMasters/ElectiveSpecialization/constant";
 
 const formName = CREATE_FORM;
@@ -52,10 +53,7 @@ const ElectiveSpecializationComponent: React.FC<IElectiveSpecializationComponent
             <AntdSelect
               placeholder={translator("courseMaster.elective_specialization.selectSubFaculty")}
               onChange={(value, option) => handleSubfacultyChange(value, option as ISubFaculty)}
-              options={sub_faculties.map((unit) => ({
-                value: unit.value,
-                label: unit.label,
-              }))}
+              options={sub_faculties}
               className="wp100"
               value={selectedSubFacultyLabel}
             />

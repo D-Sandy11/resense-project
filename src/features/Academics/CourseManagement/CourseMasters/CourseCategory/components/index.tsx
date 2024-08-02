@@ -7,7 +7,6 @@ import { CustomTable } from "@/shared/CustomTable";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import NewCustomModal from "@/shared/NewCustomModal";
 import { ImportOutlined, DiffOutlined, DownloadOutlined } from "@/core/AntdIconsWrappers";
-
 import translator from "@/i18n/translator";
 
 import {
@@ -51,11 +50,9 @@ const CourseCatgoriesComponent: React.FC<ICourseCatgoriesComponentProps> = ({
             <CustomAsteriskMark value={translator("courseMaster.category.sub_faculty")} />
             <AntdSelect
               placeholder={translator("courseMaster.category.selectSubFaculty")}
+              //TODO Saniya: do this later Onchange
               onChange={(value, option) => handleSubfacultyChange(value, option as ISubFaculty)}
-              options={sub_faculties.map((unit) => ({
-                value: unit.value,
-                label: unit.label,
-              }))}
+              options={sub_faculties}
               className="wp100"
               value={selectedSubFacultyLabel}
             />

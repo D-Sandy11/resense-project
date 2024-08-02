@@ -5,9 +5,7 @@ import ElectiveSpecializationContainer from "@/features/Academics/CourseManageme
 import FinalResultToolTypeContainer from "@/features/Academics/CourseManagement/CourseMasters/FinalResultToolType/containers/index";
 
 import { AntdFlex, AntdTypography } from "@/core/AntdWrappers";
-
 import CustomTabs from "@/shared/CustomTab";
-
 import translator from "@/i18n/translator";
 
 import { ACADEMICS_ROUTES } from "@/utils/constants/routeConstants";
