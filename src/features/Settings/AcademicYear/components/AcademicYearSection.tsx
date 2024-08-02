@@ -14,6 +14,7 @@ const { Title } = AntdTypography;
 const AcademicYearSection: React.FC<IAcademicYearSection> = ({ level, values, errors, setFieldValue }) => {
   const startDateField = `${level}StartDate`;
   const endDateField = `${level}EndDate`;
+  const academicYearStart = dayjs(values.academicYear.split("-")[0]);
 
   return (
     <>
@@ -39,9 +40,9 @@ const AcademicYearSection: React.FC<IAcademicYearSection> = ({ level, values, er
                   className="wp100"
                   placement="bottomLeft"
                   disabledDate={(current) => {
-                    const academicYearStart = dayjs(values.academicYear.split("-")[0]);
                     return current && current < academicYearStart;
                   }}
+                  defaultPickerValue={values[startDateField] ? dayjs(values[startDateField]) : academicYearStart}
                 />
               </AntdForm.Item>
             </AntdCol>
@@ -70,6 +71,7 @@ const AcademicYearSection: React.FC<IAcademicYearSection> = ({ level, values, er
                     const academicYearStart = dayjs(values.academicYear.split("-")[0]);
                     return current && current < academicYearStart;
                   }}
+                  defaultPickerValue={values[endDateField] ? dayjs(values[endDateField]) : academicYearStart}
                 />
               </AntdForm.Item>
             </AntdCol>

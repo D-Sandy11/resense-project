@@ -45,7 +45,7 @@ const ErpCoordinatorModalComponent: React.FC<IErpCoordinatorComponent> = ({
 }) => {
   // const { onFileChange } = useContext(FileListContext);
 
-  const { touched, errors, values, handleBlur, setFieldValue } = formik;
+  const { touched, errors, values, setFieldValue } = formik;
 
   const { data: usersList } = useGetErpCoordinatorsUsersListQuery();
 
@@ -167,8 +167,8 @@ const ErpCoordinatorModalComponent: React.FC<IErpCoordinatorComponent> = ({
                   {translator("erpCoordinator.from")} <Text className="error-message">*</Text>
                 </Text>
                 <AntdForm.Item
-                  validateStatus={touched.from && errors.from ? "error" : ""}
-                  help={touched.from && errors.from ? translator(errors.from) : ""}
+                  validateStatus={errors.from ? "error" : ""}
+                  help={errors.from ? translator(errors.from) : ""}
                 >
                   <AntdDatePicker
                     name="from"
@@ -178,7 +178,6 @@ const ErpCoordinatorModalComponent: React.FC<IErpCoordinatorComponent> = ({
                         setFieldValue("from", date.format("YYYY/MM/DD"));
                       }
                     }}
-                    onBlur={handleBlur}
                     value={values.from ? dayjs(values.from) : null}
                     disabledDate={(current) => {
                       const today = dayjs().startOf("day");
@@ -190,8 +189,8 @@ const ErpCoordinatorModalComponent: React.FC<IErpCoordinatorComponent> = ({
               <AntdCol span={12}>
                 <AntdForm.Item
                   label={translator("erpCoordinator.to")}
-                  validateStatus={touched.to && errors.to ? "error" : ""}
-                  help={touched.to && errors.to ? translator(errors.to) : ""}
+                  validateStatus={errors.to ? "error" : ""}
+                  help={errors.to ? translator(errors.to) : ""}
                 >
                   <AntdDatePicker
                     name="to"
@@ -201,7 +200,6 @@ const ErpCoordinatorModalComponent: React.FC<IErpCoordinatorComponent> = ({
                         setFieldValue("to", date.format("YYYY/MM/DD"));
                       }
                     }}
-                    onBlur={handleBlur}
                     value={values.to ? dayjs(values.to) : null}
                     disabledDate={(current) => {
                       const today = dayjs().startOf("day");

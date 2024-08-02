@@ -58,7 +58,7 @@ export interface IAcademicYearEditFormProps {
   values: IAddAcademicYearProps;
   errors: FormikErrors<IAddAcademicYearProps>;
   setFieldValue: (field: string, value: string | string[] | number | undefined) => void;
-  touched: FormikTouched<IEditAcademicYear>;
+  touched?: FormikTouched<IEditAcademicYear>;
   editFormik: FormikProps<FormData>;
 }
 

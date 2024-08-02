@@ -116,7 +116,8 @@
       "uniAndYear": "University and Year",
       "uniId": "University ID",
       "instAndYear": "Institute and Year",
-      "instId": "Institute ID"
+      "instId": "Institute ID",
+      "emailValidRequired": "Please enter the valid email"
     },
     "academicYear": {
       "title": "Academic Years",

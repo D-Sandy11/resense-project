@@ -16,6 +16,8 @@ const TermDurationSection: React.FC<ITermDurationSection> = ({ term, values, err
   const startDateField = `${term}StartDate`;
   const endDateField = `${term}EndDate`;
 
+  const academicYearStart = dayjs(values.academicYear.split("-")[0]);
+
   return (
     <AntdFlex vertical gap="small">
       <Text className="fs-3 fw-bold">{translator(`settings.termDuration.${term}`)}</Text>
@@ -38,9 +40,9 @@ const TermDurationSection: React.FC<ITermDurationSection> = ({ term, values, err
                   }}
                   className="wp100"
                   disabledDate={(current) => {
-                    const academicYearStart = dayjs(values.academicYear.split("-")[0]);
                     return current && current < academicYearStart;
                   }}
+                  defaultPickerValue={values[startDateField] ? dayjs(values[startDateField]) : academicYearStart}
                 />
               </AntdForm.Item>
             </AntdCol>
@@ -64,9 +66,9 @@ const TermDurationSection: React.FC<ITermDurationSection> = ({ term, values, err
                   }}
                   className="wp100"
                   disabledDate={(current) => {
-                    const academicYearStart = dayjs(values.academicYear.split("-")[0]);
                     return current && current < academicYearStart;
                   }}
+                  defaultPickerValue={values[endDateField] ? dayjs(values[endDateField]) : academicYearStart}
                 />
               </AntdForm.Item>
             </AntdCol>
