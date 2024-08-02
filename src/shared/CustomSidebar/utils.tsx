@@ -65,6 +65,10 @@ export const employeeMenu = (): MenuItem[] => [
     key: "employee-record",
     label: translator("employeeMenu.employeeRecord"),
   },
+  {
+    key: "employee-logins",
+    label: translator("employee.employeeLogin.label"),
+  },
 ];
 
 export const admissionMenu: MenuItem[] = [

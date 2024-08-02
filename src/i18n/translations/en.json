@@ -172,7 +172,6 @@
       "title": "Academic Masters",
       "createButton": "Create",
       "cancel": "Cancel",
-
       "facultyOfStudy": {
         "title": "Faculties of Study",
         "createTitle": "Create Faculty of Study",
@@ -438,7 +437,6 @@
       }
     }
   },
-
   "modal": {
     "add": "Add",
     "edit": "Edit",
@@ -548,11 +546,9 @@
     "no": "No",
     "pleaseInput": "Please enter"
   },
-
   "visionAndMissionMenu": {
     "visionAndMission": "Vision and Mission"
   },
-
   "visiosnAndMission": {
     "univeristy": "University",
     "institute": "Institute",
@@ -638,7 +634,6 @@
       "bulkOperations": "Bulk Operations ",
       "accessRecordText": "Access Record",
       "employmentStatusTooltip": "For statuses other than active or inactive, their more related details can be added in the individual employee record",
-
       "modal": {
         "createTitle": "Create Employee",
         "accessRecordTitle": "Employee Details",
@@ -703,7 +698,6 @@
         "mobileNumberPlaceholder": "Enter Mobile Number",
         "alternativeMobileNumberField": "Alternative Mobile Number",
         "alternativeMobileNumberPlaceholder": "Enter Alternative Mobile Number",
-
         "validation": {
           "firstNameRequired": "Enter First Name",
           "middleNameRequired": "Enter Middle Name",
@@ -750,6 +744,48 @@
         "appointmentType": "Appointment Type",
         "appointmentSubType": "Appointment Sub-Type",
         "action": "Action"
+      }
+    },
+    "employeeLogin": {
+      "title": "Employee - Logins",
+      "label": "Employee Logins",
+      "nonEditableEmail": "Email",
+      "editableEmail": "Email Id",
+      "invitation": "Send Invitation",
+      "forgotPasswordLink": "Forgot Password?",
+      "loginButton": "Login",
+      "columnTitle": {
+        "loginStatus": "Login Status",
+        "depType": "Department Type"
+      },
+      "text": {
+        "Registered": "Registered",
+        "Invited": "Invited",
+        "Not-Invited": "Not Invited"
+      },
+      "value": {
+        "active": "active",
+        "inactive": "inactive",
+        "not_invited": "not_invited",
+        "invited": "invitation_sent",
+        "academic": "academic",
+        "non-academic": "non-academic"
+      },
+      "constants": {
+        "inactive": "Inactive",
+        "active": "Active",
+        "pending": "Pending",
+        "rejected": "Rejected"
+      },
+      "labels": {
+        "Academic": "Academic",
+        "Non-Academic": "Non-Academic"
+      },
+      "invalidEmail": "This email is invalid",
+      "placeholder": {
+        "search": "Search by Name or Employee No.",
+        "mail": "Enter new Email Id",
+        "msg": "This field is required"
       }
     }
   },
@@ -807,7 +843,6 @@
     "active": "Active",
     "inactive": "Inactive"
   },
-
   "courseMaster": {
     "download": "Download",
     "bulkEdit": " Bulk Edit",
@@ -829,7 +864,6 @@
       "editModalTitle": "Edit Course Category",
       "deleteModalTitle": "Delete Course Category",
       "selectSubFaculty": "Please select sub faculty",
-
       "validation": {
         "name": "Please enter Course Category"
       }
@@ -844,7 +878,6 @@
       "editModalTitle": "Edit Elective Specialization",
       "deleteModalTitle": "Delete Elective Specialization",
       "selectSubFaculty": "Please select sub faculty",
-
       "validation": {
         "name": "Please enter Elective Specialization"
       }
@@ -857,7 +890,6 @@
       "addPlacholder": "Enter Final Result Tool Type",
       "editModalTitle": "Edit Final Result Tool Type",
       "deleteModalTitle": "Delete Final Result Tool Type",
-
       "validation": {
         "name": "Please enter Final Result Tool Type"
       }

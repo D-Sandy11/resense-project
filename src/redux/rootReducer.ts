@@ -27,6 +27,7 @@ import erpCoordinatorsApi from "@/features/Settings/ErpCoordinator/api";
 import courseCategoryApi from "@/features/Academics/CourseManagement/CourseMasters/CourseCategory/api";
 import electiveSpecializationApi from "@/features/Academics/CourseManagement/CourseMasters/ElectiveSpecialization/api";
 import resultToolTypeApi from "@/features/Academics/CourseManagement/CourseMasters/FinalResultToolType/api";
+import employeeLoginsApi from "@/features/Employees/EmployeeLogins/api";
 
 const rootReducer = combineReducers({
   login: loginReducer,
@@ -55,6 +56,7 @@ const rootReducer = combineReducers({
   [courseCategoryApi.reducerPath]: courseCategoryApi.reducer,
   [electiveSpecializationApi.reducerPath]: electiveSpecializationApi.reducer,
   [resultToolTypeApi.reducerPath]: resultToolTypeApi.reducer,
+  [employeeLoginsApi.reducerPath]: employeeLoginsApi.reducer,
 });
 
 export default rootReducer;

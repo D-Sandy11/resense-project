@@ -202,6 +202,8 @@ export interface IEmployeeFormFieldsResponse {
 
 export interface IEmployeeApiResponseAttributes {
   uid: string;
+  user_org_uid: string;
+  login_status: string;
   first_name: string;
   middle_name: string | null;
   last_name: string;
@@ -219,7 +221,7 @@ export interface IEmployeeApiResponseAttributes {
   appointment_type: string | null;
   appointment_subtype: string | null;
   employee_number: string;
-  employment_status: null;
+  employment_status: string;
   educational_name: string;
   department: string;
 }

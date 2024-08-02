@@ -28,6 +28,7 @@ import {
 import { ACADEMICS_ROUTES } from "@/utils/constants/routeConstants";
 
 const { COURSE_MASTER } = ACADEMICS_ROUTES;
+import { EMPLOYEES_ROUTES, ROUTES } from "@/utils/constants/routeConstants";
 
 interface IMenuComponents {
   activeKey: string;
@@ -42,9 +43,6 @@ const MenuComponents: React.FC<IMenuComponents> = ({ activeKey }) => {
 
   const onClick: MenuProps["onClick"] = (e) => {
     switch (e.key) {
-      case "sub1":
-        navigate("/settings");
-        break;
       case "formFields":
         navigate("/employees/employee-settings/form-fields");
         break;
@@ -62,6 +60,9 @@ const MenuComponents: React.FC<IMenuComponents> = ({ activeKey }) => {
         break;
       case "courseMasters":
         navigate(COURSE_MASTER);
+        break;
+      case "employee-logins":
+        navigate(`${ROUTES.EMPLOYEES}/${EMPLOYEES_ROUTES.EMPLOYEE_LOGINS}`);
         break;
       default:
         navigate("/dashboard");

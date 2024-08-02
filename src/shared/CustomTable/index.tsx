@@ -38,6 +38,7 @@ import { IEmployeeColumns } from "@/features/Employees/EmployeesRecords/employee
 import "./style.scss";
 import { IErpCoordinatorData } from "@/features/Settings/ErpCoordinator/ErpCoordinator";
 import { ICourseCategoryData } from "@/features/Academics/CourseManagement/CourseMasters/courseMaster";
+import { IEmployeeLoginColumns } from "@/features/Employees/EmployeeLogins/EmployeeLogins";
 
 type ICommonType =
   | IsubFacultyData
@@ -73,7 +74,8 @@ type ICommonType =
   | IEmployeeColumns
   | ITermTypeData
   | IErpCoordinatorData
-  | ICourseCategoryData;
+  | ICourseCategoryData
+  | IEmployeeLoginColumns;
 
 interface ISortTableProps<T extends ICommonType> {
   isLoading?: boolean;

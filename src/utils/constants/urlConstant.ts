@@ -77,6 +77,7 @@ export const FORMFIELDS = "employee_form_fields";
 // Employees Record APIs
 export const EMPLOYEES_URL = "employees";
 export const EMPLOYEES_DROPDOWN_URL = "employees/employees_list";
+export const SEND_INVITATION_URL = "employees/send_invitations";
 
 //OrgSettings APIs
 export const ORG_SETTING_URL = "org_settings";
