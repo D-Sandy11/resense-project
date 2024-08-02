@@ -55,6 +55,7 @@ export const EDU_UNIT_URL = "vision_and_missions/listing_edu_unit";
 export const LIST_ACADEMIC_YEAR = "vision_and_missions/listing_academic_year";
 export const FREEZE_URL = "vision_and_missions/freeze";
 export const DOWNLOAD_REPORT = "vision_and_missions/report";
+export const DEPARTMENT_LIST = "departments/listing_academic_department";
 
 // Universites/institute APIs
 export const UNI_INST_API = {

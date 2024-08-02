@@ -17,6 +17,7 @@ import { s3ClientSingleton } from "@/shared/DigitalOceanDocsUtils/Containers/S3C
 import visionMissionDepartmentApi, {
   useAcademicListQuery,
   useAddDepartmentMutation,
+  useDepartmentListQuery,
   useDownloadReportQuery,
   useEducationaUnitListQuery,
   useListDepartmentQuery,
@@ -90,11 +91,26 @@ const Department = () => {
     skip: !shouldFetchEduData,
   });
 
+  const { data: departmentListData } = useDepartmentListQuery();
+
+  useEffect(() => {
+    if (educationaListData?.edu_unit_list && educationaListData.edu_unit_list.length > 0) {
+      const firstUnit = educationaListData.edu_unit_list[0];
+      setSelectedEducationalist(firstUnit.value);
+      setSelectedEducationalistLabel(firstUnit.label);
+      if (firstUnit.departments && firstUnit.departments.length > 0) {
+        setSelectedDepartmentValue(firstUnit.departments[0].value);
+        setSelectedDepartmentLabel(firstUnit.departments[0].label);
+        setDepartments(firstUnit.departments);
+      }
+    }
+  }, [educationaListData]);
+
   const { data: fetchUniversityData } = useListDepartmentQuery(
     selectedEducationalist && selectedDepartmentValue
       ? { edu_unit_uid: selectedEducationalist, dept_uid: selectedDepartmentValue }
-      : organisation_type !== UNIVERSITY
-        ? {}
+      : organisation_type !== UNIVERSITY && selectedDepartmentValue
+        ? { dept_uid: selectedDepartmentValue }
         : selectedEducationalist
           ? { edu_unit_uid: selectedEducationalist }
           : skipToken,
@@ -117,13 +133,6 @@ const Department = () => {
   }, [org_uid, shouldFetchEduData]);
 
   useEffect(() => {
-    if (educationaListData?.edu_unit_list && educationaListData.edu_unit_list.length > 0) {
-      setSelectedEducationalist(educationaListData.edu_unit_list[0].value);
-      setSelectedEducationalistLabel(educationaListData.edu_unit_list[0].label);
-    }
-  }, [educationaListData]);
-
-  useEffect(() => {
     if (selectedEducationalist) {
       fetchUniversityData;
     }
@@ -132,10 +141,14 @@ const Department = () => {
   useEffect(() => {
     if (fetchUniversityData?.data) {
       const selectedUnit = educationaListData?.edu_unit_list.find((unit) => unit.value === selectedEducationalist);
-      setDepartments(selectedUnit ? selectedUnit?.departments : []);
-      handleDepartmentChange("", { value: "", label: "", type: "" });
+      if (selectedUnit) {
+        setDepartments(selectedUnit.departments);
+        if (selectedUnit.departments.length > 0) {
+          handleDepartmentChange(selectedUnit.departments[0].value, selectedUnit.departments[0]);
+        }
+      }
     }
-  }, [fetchUniversityData, selectedEducationalist, educationaListData]);
+  }, [selectedEducationalist, educationaListData]);
 
   const [addUniveristyMuatation] = useAddDepartmentMutation();
   const [departments, setDepartments] = useState<IDepartmentListProps[]>([]);
@@ -154,8 +167,12 @@ const Department = () => {
   const handleEduUnitChange = (value: string, option: IEducationalProps) => {
     handleEducationalistChange(value, option);
     const selectedUnit = educationaListData?.edu_unit_list.find((unit) => unit.value === value);
-    setDepartments(selectedUnit ? selectedUnit?.departments : []);
-    handleDepartmentChange("", { value: "", label: "", type: "" });
+    setDepartments(selectedUnit ? selectedUnit.departments : []);
+    if (selectedUnit && selectedUnit.departments.length > 0) {
+      handleDepartmentChange(selectedUnit.departments[0].value, selectedUnit.departments[0]);
+    } else {
+      handleDepartmentChange("", { value: "", label: "", type: "" });
+    }
   };
 
   const handleDepartmentChange = (value: string, option: IDepartmentListProps) => {
@@ -214,19 +231,22 @@ const Department = () => {
       dept_uid: selectedDepartmentValue !== "" ? selectedDepartmentValue : undefined,
       vision_and_mission_uids: visionAndMissionUids,
     };
+
     setShouldFetch(true);
     setDownloadParams(downloadParams);
+  };
 
-    if (downloadReportData?.success) {
+  useEffect(() => {
+    if (shouldFetch && downloadReportData?.success) {
       const fileUrl = `${API_URL}/${downloadReportData.file_path}`;
-
       const newTab = window.open(fileUrl, "_blank");
       if (newTab) {
         newTab.focus();
       }
       toggleModalOpen();
+      setShouldFetch(false); // Reset the fetch flag
     }
-  };
+  }, [shouldFetch, downloadReportData]);
 
   const handleOnSubmit = (values: IVisionAndMissionRequest) => {
     switch (selectedAction) {
@@ -557,6 +577,7 @@ const Department = () => {
       handleViewFileClick={handleViewFileClick}
       filesListArray={filesListMap}
       canCreate={fetchUniversityData?.can_create}
+      departmentList={departmentListData?.data?.department_list || []}
     />
   );
 };

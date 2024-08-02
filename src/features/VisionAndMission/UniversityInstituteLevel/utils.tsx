@@ -55,8 +55,11 @@ export const downloadInitalValues = {
   academicYears: [] as string[],
   documents: [],
 };
+
 export const downloadValidationSchema = Yup.object().shape({
-  academicYears: Yup.array().required("Please select Academic year"),
+  academicYears: Yup.array()
+    .min(1, "visiosnAndMission.validations.academicRequired")
+    .required("visiosnAndMission.validations.academicRequired"),
 });
 
 export const validationSchema = Yup.object().shape({

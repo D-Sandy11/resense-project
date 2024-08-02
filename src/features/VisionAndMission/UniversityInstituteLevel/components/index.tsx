@@ -285,7 +285,7 @@ const UniverSityInstituteComponent: React.FC<IUniverSityInstituteComponentProps>
             cancelText={translator("employeeMasters.cancelButton")}
             handlePrimaryButtonClick={handleFormSubmit}
             handleOnCancel={handleOnCancel}
-            isPrimaryButtonDisabled={!(formik.isValid && formik.dirty)}
+            isPrimaryButtonDisabled={!(formik.isValid && formik.dirty && formik.values.documents.length > 0)}
             className="full-screen-modal"
           >
             <UniversityComponentModal

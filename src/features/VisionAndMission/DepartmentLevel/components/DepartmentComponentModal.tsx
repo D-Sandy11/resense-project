@@ -415,6 +415,7 @@ const DepartmentComponentModal: React.FC<IDeaprtmentProps> = ({
               </p>
               <p className="ant-upload-text">{translator("erpCoordinator.dragDocumentsMessage")}</p>
             </Dragger>
+            <Text>{translator("visiosnAndMission.universityOrInstitue.maximunupload")}</Text>
           </AntdForm.Item>
         </AntdRow>
         <AntdRow>

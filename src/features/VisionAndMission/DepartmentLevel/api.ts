@@ -3,6 +3,7 @@ import axiosBaseQuery from "@/axiosconfig/baseQuery";
 
 import { GET, POST, PUT, DELETE, PATCH } from "@/utils/constants/apiConstants";
 import {
+  DEPARTMENT_LIST,
   DOWNLOAD_REPORT,
   EDU_UNIT_URL,
   FREEZE_URL,
@@ -12,6 +13,7 @@ import {
 
 import {
   IAcademicYearResponse,
+  IDepartmentResponse,
   IDownloadReportResponse,
   IDownloadRequest,
   IEducationalUnitResponse,
@@ -96,6 +98,13 @@ const visionMissionDepartmentApi = createApi({
         data,
       }),
     }),
+    departmentList: builder.query<IDepartmentResponse, void>({
+      query: (data) => ({
+        url: DEPARTMENT_LIST,
+        method: GET,
+        data,
+      }),
+    }),
     downloadReport: builder.query<IDownloadReportResponse, IDownloadRequest>({
       query: (data) => ({
         url: DOWNLOAD_REPORT,
@@ -115,6 +124,7 @@ export const {
   useListDepartmentQuery,
   useAcademicListQuery,
   useEducationaUnitListQuery,
+  useDepartmentListQuery,
   useDownloadReportQuery,
 } = visionMissionDepartmentApi;
 
