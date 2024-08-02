@@ -4,4 +4,7 @@ export const API_TAG_TYPES = {
   ERP_COORDINATOR_SHOW: "erpCoordinatorShow",
   DEPARTMENT: "department",
   UNIVERSITY: "university",
+  COURSE_CATEGORY: "courseCategory",
+  ElectiveSpecialization: "electiveSpecialization",
+  ResultToolType: "resultToolType",
 };

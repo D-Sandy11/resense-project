@@ -8,6 +8,7 @@ export const ROUTES = {
   SETTINGS: "/settings",
   EMPLOYEES: "/employees",
   VISION_AND_MISSION: "/vision-and-mission",
+  ACADEMICS: "/academics",
 };
 
 export const SETTINGS_ROUTES = {
@@ -69,4 +70,12 @@ export const ERP_COORDINATOR_ROUTES = {
 
 export const ACADEMIC_ROUTES = {
   COORDINATOR_TYPE: "coordinator-type",
+};
+export const ACADEMICS_ROUTES = {
+  COURSE_MASTER: "/academics/course-management/masters",
+  COURSE_MANAGEMENT: "course-management" + "/*",
+  MASTER: "masters" + "/*",
+  COURSE_CATEGORY: "course-category",
+  ELECTIVE_SPECIALIZATION: "elective-specialization",
+  FINAL_RESULT_TOOL_TYPE: "result-tool-type",
 };

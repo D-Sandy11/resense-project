@@ -24,6 +24,9 @@ import visionMissionDepartmentApi from "@/features/VisionAndMission/DepartmentLe
 import academicYearApi from "@/features/Settings/AcademicYear/api";
 import employeeApi from "@/features/Employees/EmployeesRecords/api";
 import erpCoordinatorsApi from "@/features/Settings/ErpCoordinator/api";
+import courseCategoryApi from "@/features/Academics/CourseManagement/CourseMasters/CourseCategory/api";
+import electiveSpecializationApi from "@/features/Academics/CourseManagement/CourseMasters/ElectiveSpecialization/api";
+import resultToolTypeApi from "@/features/Academics/CourseManagement/CourseMasters/FinalResultToolType/api";
 
 const rootReducer = combineReducers({
   login: loginReducer,
@@ -49,6 +52,9 @@ const rootReducer = combineReducers({
   [visionMissionDepartmentApi.reducerPath]: visionMissionDepartmentApi.reducer,
   [employeeApi.reducerPath]: employeeApi.reducer,
   [erpCoordinatorsApi.reducerPath]: erpCoordinatorsApi.reducer,
+  [courseCategoryApi.reducerPath]: courseCategoryApi.reducer,
+  [electiveSpecializationApi.reducerPath]: electiveSpecializationApi.reducer,
+  [resultToolTypeApi.reducerPath]: resultToolTypeApi.reducer,
 });
 
 export default rootReducer;

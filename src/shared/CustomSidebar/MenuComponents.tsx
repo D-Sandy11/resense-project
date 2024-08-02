@@ -10,9 +10,20 @@ import {
   dashboardMenu,
   employeeMenu,
   vissionAndMissionMenu,
+  academics,
 } from "@/shared/CustomSidebar/utils";
 
-import { ADMISSION, ATTENDANCE, DASHBOARD, EMPLOYEE, VISIONANDMISSION } from "@/shared/CustomSidebar/constants";
+import {
+  ADMISSION,
+  ATTENDANCE,
+  DASHBOARD,
+  EMPLOYEE,
+  VISIONANDMISSION,
+  ACADEMICS,
+} from "@/shared/CustomSidebar/constants";
+import { ACADEMICS_ROUTES } from "@/utils/constants/routeConstants";
+
+const { COURSE_MASTER } = ACADEMICS_ROUTES;
 
 interface IMenuComponents {
   activeKey: string;
@@ -43,6 +54,9 @@ const MenuComponents: React.FC<IMenuComponents> = ({ activeKey }) => {
       case "department":
         navigate("/vision-and-mission/department");
         break;
+      case "courseMasters":
+        navigate(COURSE_MASTER);
+        break;
       default:
         navigate("/dashboard");
         break;
@@ -65,6 +79,9 @@ const MenuComponents: React.FC<IMenuComponents> = ({ activeKey }) => {
         break;
       case VISIONANDMISSION:
         setMenu(vissionAndMissionMenu);
+        break;
+      case ACADEMICS:
+        setMenu(academics());
         break;
       default:
         break;

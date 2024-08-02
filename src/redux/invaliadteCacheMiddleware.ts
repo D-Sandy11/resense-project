@@ -19,6 +19,9 @@ import visionMissionuniversityApi from "@/features/VisionAndMission/UniversityIn
 import documentsApi from "@/shared/DigitalOceanDocsUtils/api";
 import termDurationApi from "@/features/Settings/TermDuration/api";
 import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
+import courseCategoryApi from "@/features/Academics/CourseManagement/CourseMasters/CourseCategory/api";
+import electiveSpecializationApi from "@/features/Academics/CourseManagement/CourseMasters/ElectiveSpecialization/api";
+import resultToolTypeApi from "@/features/Academics/CourseManagement/CourseMasters/FinalResultToolType/api";
 
 // TODO: just mismatching single type, if anyone can fix this just do it or we'll fix this after UAT deployment
 
@@ -58,6 +61,9 @@ const invalidateCacheMiddleware = (storeAPI: any) => (next: any) => (action: any
     storeAPI.dispatch(visionMissionuniversityApi.util.invalidateTags([UNIVERSITY]));
     storeAPI.dispatch(departmentsApi.util.invalidateTags(["deparmentDropdownList"]));
     storeAPI.dispatch(termDurationApi.util.invalidateTags(["termDurationList"]));
+    storeAPI.dispatch(courseCategoryApi.util.invalidateTags(["courseCategory"]));
+    storeAPI.dispatch(electiveSpecializationApi.util.invalidateTags(["electiveSpecialization"]));
+    storeAPI.dispatch(resultToolTypeApi.util.invalidateTags(["resultToolType"]));
   }
 
   return result;

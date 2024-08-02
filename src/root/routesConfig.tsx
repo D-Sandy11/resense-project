@@ -13,6 +13,7 @@ import Settings from "@/features/Settings";
 import Employees from "@/features/Employees";
 import VisionAndMission from "@/features/VisionAndMission";
 import UnderDevelopmentPage from "@/shared/UnderDevelopmentPage";
+import Academics from "@/features/Academics";
 
 const {
   NOT_FOUND,
@@ -24,6 +25,7 @@ const {
   SETTINGS,
   EMPLOYEES,
   VISION_AND_MISSION,
+  ACADEMICS,
 } = ROUTES;
 
 export interface IRoutesConfig {
@@ -113,6 +115,15 @@ const routesConfig: Array<IRoutesConfig> = [
     key: "vissionAndMission",
     path: VISION_AND_MISSION + "/*",
     element: <VisionAndMission />,
+    isProtected: true,
+    isClient: true,
+    isHeader: true,
+    isSidebar: true,
+  },
+  {
+    key: "academics",
+    path: ACADEMICS + "/*",
+    element: <Academics />,
     isProtected: true,
     isClient: true,
     isHeader: true,
