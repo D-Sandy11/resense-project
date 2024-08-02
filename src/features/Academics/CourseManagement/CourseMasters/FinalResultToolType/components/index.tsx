@@ -63,14 +63,7 @@ const ResultToolTypeComponent: React.FC<IResultToolTypeComponentProps> = ({
               </AntdSpace>
             </AntdButton>
 
-            <AntdButton
-              type="link"
-              disabled={!dataSource.length}
-              onClick={(e) => {
-                handleOnDownload;
-                e.preventDefault();
-              }}
-            >
+            <AntdButton type="link" disabled={!dataSource.length} onClick={handleOnDownload}>
               <AntdSpace>
                 <DownloadOutlined />
                 {translator("courseMaster.download")}

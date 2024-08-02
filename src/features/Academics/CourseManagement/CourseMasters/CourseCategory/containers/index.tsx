@@ -51,23 +51,10 @@ const CourseCategoriesContainer: React.FC = () => {
   const handleOnDownload = async () => {
     if (downloadReportData?.success) {
       const fileUrl = `${API_URL}/${downloadReportData.file_path}`;
-      const fileName = downloadReportData.file_name;
 
-      try {
-        const response = await fetch(fileUrl);
-        const blob = await response.blob();
-
-        const link = document.createElement("a");
-        link.href = URL.createObjectURL(blob);
-        link.download = fileName;
-
-        document.body.appendChild(link);
-        link.click();
-
-        link.remove();
-        URL.revokeObjectURL(link.href);
-      } catch (error) {
-        console.error("Error downloading file:", error);
+      const newTab = window.open(fileUrl, "_blank");
+      if (newTab) {
+        newTab.focus();
       }
     }
   };
