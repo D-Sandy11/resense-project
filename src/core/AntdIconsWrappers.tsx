@@ -34,7 +34,6 @@ import {
   ReadOutlined,
   ImportOutlined,
   DiffOutlined,
-  DownloadOutlined,
 } from "@ant-design/icons";
 
 export {
@@ -73,5 +72,4 @@ export {
   ReadOutlined,
   ImportOutlined,
   DiffOutlined,
-  DownloadOutlined,
 };
