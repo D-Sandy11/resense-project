@@ -109,7 +109,7 @@ const TermDuration = () => {
   const TabChildren: React.FC<ITabChildrenProps> = ({ eduLevel }) => {
     const transformedTermData = termDataList ? transformTermData(eduLevel) : [];
     return (
-      <AntdFlex className="flex-1 ovf-y px-1 pb-1">
+      <AntdFlex className="flex-1 ovf-y pt-1">
         <CustomTable
           isPagination={false}
           dataSource={transformedTermData}

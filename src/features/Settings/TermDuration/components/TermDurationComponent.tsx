@@ -2,14 +2,14 @@ import React from "react";
 
 import { AntdFlex, Typography } from "@/core/AntdWrappers";
 
-import CustomTab from "@/shared/CustomTab";
+import CustomTabs from "@/shared/CustomTab";
 import CustomListWithSearch from "@/shared/CustomListWithSearch";
 
 import translator from "@/i18n/translator";
 
 import { ITermDurationProps } from "@/features/Settings/TermDuration/termDuration";
 
-const { Title } = Typography;
+const { Title, Text } = Typography;
 
 const TermDuration: React.FC<ITermDurationProps> = ({
   handleYearClick,
@@ -50,11 +50,9 @@ const TermDuration: React.FC<ITermDurationProps> = ({
                     }}
                   />
                 </AntdFlex> */}
-                <AntdFlex vertical gap="middle" className="rs-tabs ">
-                  <Title level={5} className="table-with-heading m-1">
-                    {selectedAcademicYearFromList}
-                  </Title>
-                  {tabItems.length > 0 && <CustomTab items={tabItems} />}
+                <AntdFlex vertical gap={4} className="rs-tabs p-1">
+                  <Text className="fs-5 fw-bold">{selectedAcademicYearFromList}</Text>
+                  {tabItems.length > 0 && <CustomTabs items={tabItems} />}
                 </AntdFlex>
               </AntdFlex>
             </AntdFlex>

@@ -27,7 +27,7 @@ import { ACADEMIC } from "../constants";
 
 // ---------------------------------------------------------------------------------------------------------------
 
-const { Title } = AntdTypography;
+const { Text } = AntdTypography;
 
 // TODO: will be use after merging access rights feature
 // const { COORDINATOR_TYPE } = ACADEMIC_ROUTES;
@@ -91,12 +91,10 @@ const ErpCoordinatorsListingComponent: React.FC<IErpCoordinatorsListingComponent
 
   return (
     <AntdFlex vertical gap="middle" className="flex-1 ovf-y p-1">
-      <AntdFlex justify="space-between" gap="middle" className="">
-        <AntdFlex>
-          <Title level={5} className="fw-bold">
-            {translator(`${currentErpCoordinatorDisplayValue}`)} {translator("erpCoordinator.coordinators")}
-          </Title>
-        </AntdFlex>
+      <AntdFlex justify="space-between" gap="middle" align="center">
+        <Text className="fs-5 fw-bold">
+          {translator(`${currentErpCoordinatorDisplayValue}`)} {translator("erpCoordinator.coordinators")}
+        </Text>
         <AntdFlex>
           <AntdFlex gap={10}>
             {currentPath !== ACADEMIC && (
