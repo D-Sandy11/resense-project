@@ -22,11 +22,14 @@ import {
   IVisionAndMission,
   IVisionAndMissionResponse,
 } from "@/features/VisionAndMission/DepartmentLevel/department";
+import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
+
+const { DEPARTMENT } = API_TAG_TYPES;
 
 const visionMissionDepartmentApi = createApi({
   reducerPath: "departmentApi",
   baseQuery: axiosBaseQuery(),
-  tagTypes: ["department"],
+  tagTypes: [DEPARTMENT],
   endpoints: (builder) => ({
     addDepartment: builder.mutation<IVisionAndMissionResponse, IVisionAndMission>({
       query: (data) => ({
@@ -35,7 +38,7 @@ const visionMissionDepartmentApi = createApi({
         data,
         showSuccesNotification: true,
       }),
-      invalidatesTags: ["department"],
+      invalidatesTags: [DEPARTMENT],
     }),
     updateDepartment: builder.mutation<IVisionAndMissionResponse, { id: string; data: IVisionAndMission }>({
       query: ({ id, data }) => ({
@@ -44,7 +47,7 @@ const visionMissionDepartmentApi = createApi({
         data,
         showSuccesNotification: true,
       }),
-      invalidatesTags: ["department"],
+      invalidatesTags: [DEPARTMENT],
     }),
     freezeDepartment: builder.mutation<IVisionAndMissionResponse, { id: string; data: IFreezeRequest }>({
       query: ({ id, data }) => ({
@@ -53,7 +56,7 @@ const visionMissionDepartmentApi = createApi({
         data,
         showSuccesNotification: true,
       }),
-      invalidatesTags: ["department"],
+      invalidatesTags: [DEPARTMENT],
     }),
 
     listDepartment: builder.query<IVisionAndMissionResponse, IFetchEducationalRequest>({
@@ -62,7 +65,7 @@ const visionMissionDepartmentApi = createApi({
         method: GET,
         data,
       }),
-      providesTags: ["department"],
+      providesTags: [DEPARTMENT],
     }),
     showDepartment: builder.query<IVisionAndMissionResponse, IFetchUniversityRequest>({
       query: (data) => ({
@@ -77,7 +80,7 @@ const visionMissionDepartmentApi = createApi({
         method: DELETE,
         showSuccesNotification: true,
       }),
-      invalidatesTags: ["department"],
+      invalidatesTags: [DEPARTMENT],
     }),
     academicList: builder.query<IAcademicYearResponse, IFetchAcademicRequest>({
       query: (data) => ({

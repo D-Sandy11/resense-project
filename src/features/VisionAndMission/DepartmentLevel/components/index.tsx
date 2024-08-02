@@ -132,7 +132,7 @@ const DepartmentComponent: React.FC<IDeaprtmentComponentProps> = ({
           <AntdCol span={6}>
             <AntdSelect
               onChange={(value, option) => handleDepartmentChange(value, option as IDepartmentListProps)}
-              value={selectedDepartmentValue}
+              value={selectedDepartmentValue || undefined} // Ensuring undefined if no value is selected
               options={departments?.map((dept) => ({
                 value: dept.value,
                 label: dept.label,

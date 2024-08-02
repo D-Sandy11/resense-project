@@ -50,6 +50,9 @@ import {
   IVisionAndMissionData,
   IVisionAndMissionRequest,
 } from "@/features/VisionAndMission/DepartmentLevel/department";
+import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
+
+const { DEPARTMENT } = API_TAG_TYPES;
 
 const Department = () => {
   const {
@@ -126,6 +129,14 @@ const Department = () => {
     }
   }, [selectedEducationalist]);
 
+  useEffect(() => {
+    if (fetchUniversityData?.data) {
+      const selectedUnit = educationaListData?.edu_unit_list.find((unit) => unit.value === selectedEducationalist);
+      setDepartments(selectedUnit ? selectedUnit?.departments : []);
+      handleDepartmentChange("", { value: "", label: "", type: "" });
+    }
+  }, [fetchUniversityData, selectedEducationalist, educationaListData]);
+
   const [addUniveristyMuatation] = useAddDepartmentMutation();
   const [departments, setDepartments] = useState<IDepartmentListProps[]>([]);
   const [shouldFetch, setShouldFetch] = useState(false);
@@ -161,31 +172,35 @@ const Department = () => {
 
   const handleOnCreate = async (values: IVisionAndMissionRequest) => {
     const edu_unit_uid = values.edu_unit_uid === org_uid ? "" : values.edu_unit_uid;
-    const response = await addUniveristyMuatation({
-      vision_and_mission: {
-        edu_unit_uid,
-        dept_uid: values.dept_uid,
-        from_year: values.from_year,
-        to_year: values.to_year,
-        vision: values.vision,
-        vision_approved_in: values.vision_approved_in,
-        mission: values.mission,
-        mission_approved_in: values.mission_approved_in,
-        mission_components: components,
-      },
-    });
+    if (formik.values.documents && formik.values.documents.length > 0) {
+      const response = await addUniveristyMuatation({
+        vision_and_mission: {
+          edu_unit_uid,
+          dept_uid: values.dept_uid,
+          from_year: values.from_year,
+          to_year: values.to_year,
+          vision: values.vision,
+          vision_approved_in: values.vision_approved_in,
+          mission: values.mission,
+          mission_approved_in: values.mission_approved_in,
+          mission_components: components,
+        },
+      });
 
-    const { data } = response;
+      const { data } = response;
 
-    if (data?.success) {
-      await uploadDocumentToDigitalOcean(response?.data?.data?.attributes?.uid);
-      toggleModalOpen();
-      formik.resetForm();
-      useEffect(() => {
-        if (data.success && data.data.attributes.mission_components) {
-          setComponents(data.data.attributes.mission_components);
-        }
-      }, [data]);
+      if (data?.success) {
+        await uploadDocumentToDigitalOcean(response?.data?.data?.attributes?.uid);
+        toggleModalOpen();
+        formik.resetForm();
+        useEffect(() => {
+          if (data.success && data.data.attributes.mission_components) {
+            setComponents(data.data.attributes.mission_components);
+          }
+        }, [data]);
+      }
+    } else {
+      formik.errors.documents = translator("visiosnAndMission.validations.documentsRequired");
     }
   };
 
@@ -209,6 +224,7 @@ const Department = () => {
       if (newTab) {
         newTab.focus();
       }
+      toggleModalOpen();
     }
   };
 
@@ -334,7 +350,7 @@ const Department = () => {
       const response = await uploadDocument(saveDocUrlsToBackendRequestParams);
 
       if (response?.data) {
-        dispatch(visionMissionDepartmentApi.util.invalidateTags(["department"]));
+        dispatch(visionMissionDepartmentApi.util.invalidateTags([DEPARTMENT]));
         dispatch(setNotification({ type: SUCCESS, message: translator("documents.documentsUploadSuccess") }));
       }
 
@@ -457,7 +473,7 @@ const Department = () => {
     try {
       const deleteApiCallResponse = await deleteDocuments(documentUid);
       if (deleteApiCallResponse) {
-        dispatch(visionMissionDepartmentApi.util.invalidateTags(["department"]));
+        dispatch(visionMissionDepartmentApi.util.invalidateTags([DEPARTMENT]));
       }
     } catch (error) {
       console.log("Document delete failed", error);

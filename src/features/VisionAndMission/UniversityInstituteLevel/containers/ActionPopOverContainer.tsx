@@ -135,18 +135,22 @@ const UniversityActionPopOver: React.FC<IActionPopoverContainerUniversityProps> 
       },
     };
 
-    const response = await updateUniversity({
-      id: item.attributes.uid,
-      data: universityData,
-    });
+    if (formik.values.documents && formik.values.documents.length > 0) {
+      const response = await updateUniversity({
+        id: item.attributes.uid,
+        data: universityData,
+      });
 
-    const { data } = response;
+      const { data } = response;
 
-    if (data?.success) {
-      handleOnEditDocuments(response?.data?.data?.attributes?.uid, formik?.values?.documents);
-      toggleModal();
-      formik.resetForm();
-      setSelectedAction("");
+      if (data?.success) {
+        handleOnEditDocuments(response?.data?.data?.attributes?.uid, formik?.values?.documents);
+        toggleModal();
+        formik.resetForm();
+        setSelectedAction("");
+      }
+    } else {
+      formik.errors.documents = translator("visiosnAndMission.validations.documentsRequired");
     }
   };
 
@@ -448,6 +452,13 @@ const UniversityActionPopOver: React.FC<IActionPopoverContainerUniversityProps> 
       const deleteApiCallResponse = await deleteDocuments(documentUid);
       if (deleteApiCallResponse) {
         dispatch(visionMissionuniversityApi.util.invalidateTags(["university"]));
+
+        // formik.values set doc in formik after delete
+        formik.setFieldValue(
+          "documents",
+          formik?.values?.documents?.filter((doc: any) => doc?.attributes?.uid != documentUid),
+        );
+        dispatch(visionMissionuniversityApi.util.invalidateTags(["university"]));
       }
     } catch (error) {
       console.log("Document delete failed", error);
@@ -462,28 +473,6 @@ const UniversityActionPopOver: React.FC<IActionPopoverContainerUniversityProps> 
       await deleteSingleDocumentFromDB(documentUid);
     }
   };
-
-  // const handleDeleteFile = async (filePath: string, documentUid: string) => {
-  //   try {
-  //     // Delete from DigitalOcean
-  //     const deleteFromDigitalOceanResponse = await deleteDocumentFromDigitalOcean(filePath);
-
-  //     if (deleteFromDigitalOceanResponse) {
-  //       // Delete from the database
-  //       await deleteSingleDocumentFromDB(documentUid);
-
-  //       // Update Formik's state to remove the deleted file
-  //       formik.setFieldValue(
-  //         "documents",
-  //         formik.values.documents.filter((doc: IUploadedFile) => doc.uid !== documentUid),
-  //       );
-  //       fetchDocuments(item.attributes.uid);
-  //     }
-  //   } catch (error) {
-  //     console.error("Error deleting file:", error);
-  //     // Optionally, you can show an error notification or message here
-  //   }
-  // };
 
   const deleteDocumentFromDigitalOcean = async (filePath: string) => {
     const deleteFromDigitalOceanResponse = await s3ClientSingleton.deleteFile(filePath);
@@ -528,52 +517,56 @@ const UniversityActionPopOver: React.FC<IActionPopoverContainerUniversityProps> 
   }, [isModalOpen]);
 
   return (
-    <CustomActionPopoverComponent
-      formik={formik}
-      actionListArray={actionListArray}
-      isOpen={isOpen}
-      selectedAction={selectedAction}
-      togglePopoverOpen={togglePopoverOpen}
-      setSelectedAction={setSelectedAction}
-      width={700}
-      isModalOpen={isModalOpen}
-      isPrimaryButtonDisabled={
-        !isDeleteAction && !isFreezeAction && !isunFreezeAction && !(formik.isValid && formik.dirty)
-      }
-      toggleModal={toggleModal}
-      className="full-screen-modal"
-    >
-      {selectedAction === EDIT ? (
-        <UniversityComponentModal
+    <>
+      {actionListArray.length > 0 && (
+        <CustomActionPopoverComponent
           formik={formik}
-          components={components}
-          fromYearList={academicYearData?.data?.from_year || []}
+          actionListArray={actionListArray}
+          isOpen={isOpen}
           selectedAction={selectedAction}
-          handleAddComponent={handleAddComponent}
-          handleRemoveComponent={handleRemoveComponent}
-          handleComponentChange={handleComponentChange}
-          handleEducationalistChange={handleEducationalistChange}
-          selectedEducationalist={selectedEducationalist}
-          selectedEducationalistLabel={selectedEducationalistLabel}
-          handleDeleteFile={handleDeleteFile}
-          handleDownloadFile={handleDownloadFile}
-          handleViewFileClick={handleViewFileClick}
-          beforeUpload={beforeUpload}
-          onFileChange={onFileChange}
-          filesListArray={filesListMap}
-          uid={item.attributes.uid}
-        />
-      ) : (
-        <UniversityDeleteModal
-          item={item}
-          components={components}
-          selectedEducationalistLabel={selectedEducationalistLabel}
-          handleDownloadFile={handleDownloadFile}
-          handleViewFileClick={handleViewFileClick}
-          filesListArray={filesListMap}
-        />
+          togglePopoverOpen={togglePopoverOpen}
+          setSelectedAction={setSelectedAction}
+          width={700}
+          isModalOpen={isModalOpen}
+          isPrimaryButtonDisabled={
+            !isDeleteAction && !isFreezeAction && !isunFreezeAction && !(formik.isValid && formik.dirty)
+          }
+          toggleModal={toggleModal}
+          className="full-screen-modal"
+        >
+          {selectedAction === EDIT ? (
+            <UniversityComponentModal
+              formik={formik}
+              components={components}
+              fromYearList={academicYearData?.data?.from_year || []}
+              selectedAction={selectedAction}
+              handleAddComponent={handleAddComponent}
+              handleRemoveComponent={handleRemoveComponent}
+              handleComponentChange={handleComponentChange}
+              handleEducationalistChange={handleEducationalistChange}
+              selectedEducationalist={selectedEducationalist}
+              selectedEducationalistLabel={selectedEducationalistLabel}
+              handleDeleteFile={handleDeleteFile}
+              handleDownloadFile={handleDownloadFile}
+              handleViewFileClick={handleViewFileClick}
+              beforeUpload={beforeUpload}
+              onFileChange={onFileChange}
+              filesListArray={filesListMap}
+              uid={item.attributes.uid}
+            />
+          ) : (
+            <UniversityDeleteModal
+              item={item}
+              components={components}
+              selectedEducationalistLabel={selectedEducationalistLabel}
+              handleDownloadFile={handleDownloadFile}
+              handleViewFileClick={handleViewFileClick}
+              filesListArray={filesListMap}
+            />
+          )}
+        </CustomActionPopoverComponent>
       )}
-    </CustomActionPopoverComponent>
+    </>
   );
 };
 

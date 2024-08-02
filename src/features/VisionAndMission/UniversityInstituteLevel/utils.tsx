@@ -22,6 +22,7 @@ export const initialValues = {
       is_removable: false,
     },
   ],
+  documents: [],
 };
 
 export const createInitialValues = {
@@ -54,7 +55,6 @@ export const downloadInitalValues = {
   academicYears: [] as string[],
   documents: [],
 };
-
 export const downloadValidationSchema = Yup.object().shape({
   academicYears: Yup.array().required("Please select Academic year"),
 });

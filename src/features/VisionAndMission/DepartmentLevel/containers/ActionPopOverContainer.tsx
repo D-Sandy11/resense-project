@@ -60,6 +60,9 @@ import {
 } from "@/features/VisionAndMission/DepartmentLevel/department";
 import { setNotification } from "@/shared/Notification/slice";
 import { SUCCESS } from "@/utils/constants/appConstants";
+import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
+
+const { DEPARTMENT } = API_TAG_TYPES;
 
 const DepartmentActionPopOver: React.FC<IActionPopoverContainerDepartmentProps> = ({ item }) => {
   const {
@@ -209,18 +212,22 @@ const DepartmentActionPopOver: React.FC<IActionPopoverContainerDepartmentProps> 
       },
     };
 
-    const response = await updateDepartment({
-      id: item.attributes.uid,
-      data: universityData,
-    });
+    if (formik.values.documents && formik.values.documents.length > 0) {
+      const response = await updateDepartment({
+        id: item.attributes.uid,
+        data: universityData,
+      });
 
-    const { data } = response;
+      const { data } = response;
 
-    if (data?.success) {
-      handleOnEditDocuments(response?.data?.data?.attributes?.uid, formik?.values?.documents);
-      toggleModal();
-      formik.resetForm();
-      setSelectedAction("");
+      if (data?.success) {
+        handleOnEditDocuments(response?.data?.data?.attributes?.uid, formik?.values?.documents);
+        toggleModal();
+        formik.resetForm();
+        setSelectedAction("");
+      }
+    } else {
+      formik.errors.documents = translator("visiosnAndMission.validations.documentsRequired");
     }
   };
 
@@ -466,7 +473,7 @@ const DepartmentActionPopOver: React.FC<IActionPopoverContainerDepartmentProps> 
       // if (allUploadsSuccessful) {
       // refetchErpCoordinatorsListApi();
       if (response?.data) {
-        dispatch(visionMissionDepartmentApi.util.invalidateTags(["department"]));
+        dispatch(visionMissionDepartmentApi.util.invalidateTags([DEPARTMENT]));
         // }
         dispatch(setNotification({ type: SUCCESS, message: translator("documents.documentsUploadSuccess") }));
       }
@@ -482,7 +489,15 @@ const DepartmentActionPopOver: React.FC<IActionPopoverContainerDepartmentProps> 
     try {
       const deleteApiCallResponse = await deleteDocuments(documentUid);
       if (deleteApiCallResponse) {
-        dispatch(visionMissionDepartmentApi.util.invalidateTags(["department"]));
+        dispatch(visionMissionDepartmentApi.util.invalidateTags([DEPARTMENT]));
+
+        // formik.values set doc in formik after delete
+        formik.setFieldValue(
+          "documents",
+          formik?.values?.documents?.filter((doc: any) => doc?.attributes?.uid != documentUid),
+        );
+
+        dispatch(visionMissionDepartmentApi.util.invalidateTags([DEPARTMENT]));
       }
     } catch (error) {
       console.log("Document delete failed", error);
@@ -578,58 +593,62 @@ const DepartmentActionPopOver: React.FC<IActionPopoverContainerDepartmentProps> 
   }, [isModalOpen]);
 
   return (
-    <CustomActionPopoverComponent
-      formik={formik}
-      actionListArray={actionListArray}
-      isOpen={isOpen}
-      selectedAction={selectedAction}
-      togglePopoverOpen={togglePopoverOpen}
-      setSelectedAction={setSelectedAction}
-      width={700}
-      isModalOpen={isModalOpen}
-      isPrimaryButtonDisabled={
-        !isDeleteAction && !isFreezeAction && !isunFreezeAction && !(formik.isValid && formik.dirty)
-      }
-      toggleModal={toggleModal}
-      className="full-screen-modal"
-    >
-      {selectedAction === EDIT ? (
-        <DepartmentComponentModal
+    <>
+      {actionListArray.length > 0 && (
+        <CustomActionPopoverComponent
           formik={formik}
-          components={components}
-          fromYearList={academicYearData?.data?.from_year || []}
+          actionListArray={actionListArray}
+          isOpen={isOpen}
           selectedAction={selectedAction}
-          handleAddComponent={handleAddComponent}
-          handleRemoveComponent={handleRemoveComponent}
-          handleComponentChange={handleComponentChange}
-          handleEducationalistChange={handleEducationalistChange}
-          selectedEducationalist={selectedEducationalist}
-          selectedEducationalistLabel={selectedEducationalistLabel}
-          departments={departments}
-          selectedDepartmentLabel={selectedDepartmentLabel}
-          selectedDepartmentValue={selectedDepartmentValue}
-          handleEduUnitChange={handleEduUnitChange}
-          handleDepartmentChange={handleDepartmentChange}
-          handleDeleteFile={handleDeleteFile}
-          handleDownloadFile={handleDownloadFile}
-          beforeUpload={beforeUpload}
-          handleViewFileClick={handleViewFileClick}
-          filesListArray={filesListMap}
-          onFileChange={onFileChange}
-          uid={item.attributes.uid}
-        />
-      ) : (
-        <DepartmentDeleteModal
-          item={item}
-          components={components}
-          selectedEducationalistLabel={selectedEducationalistLabel}
-          selectedDepartmentLabel={selectedDepartmentLabel}
-          handleDownloadFile={handleDownloadFile}
-          handleViewFileClick={handleViewFileClick}
-          filesListArray={filesListMap}
-        />
+          togglePopoverOpen={togglePopoverOpen}
+          setSelectedAction={setSelectedAction}
+          width={700}
+          isModalOpen={isModalOpen}
+          isPrimaryButtonDisabled={
+            !isDeleteAction && !isFreezeAction && !isunFreezeAction && !(formik.isValid && formik.dirty)
+          }
+          toggleModal={toggleModal}
+          className="full-screen-modal"
+        >
+          {selectedAction === EDIT ? (
+            <DepartmentComponentModal
+              formik={formik}
+              components={components}
+              fromYearList={academicYearData?.data?.from_year || []}
+              selectedAction={selectedAction}
+              handleAddComponent={handleAddComponent}
+              handleRemoveComponent={handleRemoveComponent}
+              handleComponentChange={handleComponentChange}
+              handleEducationalistChange={handleEducationalistChange}
+              selectedEducationalist={selectedEducationalist}
+              selectedEducationalistLabel={selectedEducationalistLabel}
+              departments={departments}
+              selectedDepartmentLabel={selectedDepartmentLabel}
+              selectedDepartmentValue={selectedDepartmentValue}
+              handleEduUnitChange={handleEduUnitChange}
+              handleDepartmentChange={handleDepartmentChange}
+              handleDeleteFile={handleDeleteFile}
+              handleDownloadFile={handleDownloadFile}
+              beforeUpload={beforeUpload}
+              handleViewFileClick={handleViewFileClick}
+              filesListArray={filesListMap}
+              onFileChange={onFileChange}
+              uid={item.attributes.uid}
+            />
+          ) : (
+            <DepartmentDeleteModal
+              item={item}
+              components={components}
+              selectedEducationalistLabel={selectedEducationalistLabel}
+              selectedDepartmentLabel={selectedDepartmentLabel}
+              handleDownloadFile={handleDownloadFile}
+              handleViewFileClick={handleViewFileClick}
+              filesListArray={filesListMap}
+            />
+          )}
+        </CustomActionPopoverComponent>
       )}
-    </CustomActionPopoverComponent>
+    </>
   );
 };
 
