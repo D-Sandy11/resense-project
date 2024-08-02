@@ -115,6 +115,7 @@ interface IDeaprtmentComponentProps {
   onFileChange: any; // TODO
   handleViewFileClick: (doc: string) => void;
   canCreate?: boolean;
+  departmentList: ISelctListProps[];
 }
 
 export interface ISelctListProps {
@@ -146,6 +147,14 @@ export interface IEducationalUnitResponse {
   message: string;
 }
 
+interface IDepartmentResponseProps {
+  department_list: ISelctListProps[];
+}
+export interface IDepartmentResponse {
+  success: boolean;
+  data: IDepartmentResponseProps;
+  message: string;
+}
 export interface IFetchUniversityRequest {
   uid: item.uid;
   dept_uid: item.dept_uid;
@@ -158,7 +167,7 @@ export interface IFetchEducationalRequest {
 
 export interface IFetchAcademicRequest {
   edu_unit_uid?: item.uid;
-  dept_uid?: ItemRender.dept_uid;
+  dept_uid?: item.dept_uid;
 }
 
 export interface IActionPopoverContainerDepartmentProps {

@@ -21,6 +21,7 @@ import {
 } from "@/shared/CustomSidebar/constants";
 import translator from "@/i18n/translator";
 import { AntdTooltip } from "@/core/AntdWrappers";
+import { UNIVERSITY } from "@/features/VisionAndMission/contants";
 
 export type MenuItem = Required<MenuProps>["items"][number];
 
@@ -105,10 +106,13 @@ export const attendanceMenu: MenuItem[] = [
   },
 ];
 
-export const vissionAndMissionMenu: MenuItem[] = [
+export const vissionAndMissionMenu = (organisation_type: string): MenuItem[] => [
   {
     key: "univeristyInstitute",
-    label: "University/Institute",
+    label:
+      organisation_type === UNIVERSITY
+        ? translator("visiosnAndMission.univeristy")
+        : translator("visiosnAndMission.institute"),
   },
   {
     key: "department",

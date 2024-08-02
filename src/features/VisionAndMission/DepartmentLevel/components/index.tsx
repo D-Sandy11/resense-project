@@ -70,6 +70,7 @@ const DepartmentComponent: React.FC<IDeaprtmentComponentProps> = ({
   beforeUpload,
   onFileChange,
   canCreate,
+  departmentList,
 }) => {
   const {
     data: {
@@ -79,7 +80,6 @@ const DepartmentComponent: React.FC<IDeaprtmentComponentProps> = ({
 
   const [isDeleteDocModalOpen, setIsDeleteDocModalOpen] = useState(false);
   const [currentItem, setCurrentItem] = useState<any>();
-
   const handleCancelDocModalClick = () => {
     setIsDeleteDocModalOpen(!isDeleteDocModalOpen);
   };
@@ -113,36 +113,44 @@ const DepartmentComponent: React.FC<IDeaprtmentComponentProps> = ({
         <Title level={5} className="fw-bold">
           {translator("visiosnAndMission.department.title")}
         </Title>
-        <AntdRow gutter={16}>
-          {organisation_type === UNIVERSITY && (
+
+        {organisation_type === UNIVERSITY ? (
+          <AntdRow gutter={16}>
             <AntdCol span={6}>
               <AntdSelect
                 onChange={(value, option) => handleEduUnitChange(value, option as IEducationalProps)}
                 value={selectedEducationalist ? selectedEducationalist : educationalist[0]?.value}
-                options={educationalist.map((unit) => ({
-                  value: unit.value,
-                  label: unit.label,
-                }))}
+                options={educationalist}
                 onBlur={formik.handleBlur}
                 className="wp100"
                 placeholder={translator("visiosnAndMission.universityOrInstitue.selectEducationaList")}
               />
             </AntdCol>
-          )}
-          <AntdCol span={6}>
-            <AntdSelect
-              onChange={(value, option) => handleDepartmentChange(value, option as IDepartmentListProps)}
-              value={selectedDepartmentValue || undefined} // Ensuring undefined if no value is selected
-              options={departments?.map((dept) => ({
-                value: dept.value,
-                label: dept.label,
-              }))}
-              onBlur={formik.handleBlur}
-              className="wp100"
-              placeholder={translator("visiosnAndMission.department.selectDepartmentList")}
-            />
-          </AntdCol>
-        </AntdRow>
+            <AntdCol span={6}>
+              <AntdSelect
+                onChange={(value, option) => handleDepartmentChange(value, option as IDepartmentListProps)}
+                value={selectedDepartmentValue}
+                options={departments}
+                onBlur={formik.handleBlur}
+                className="wp100"
+                placeholder={translator("visiosnAndMission.department.selectDepartmentList")}
+              />
+            </AntdCol>
+          </AntdRow>
+        ) : (
+          <AntdRow gutter={16}>
+            <AntdCol span={6}>
+              <AntdSelect
+                onChange={(value, option) => handleDepartmentChange(value, option as IDepartmentListProps)}
+                value={selectedDepartmentValue}
+                options={departmentList}
+                onBlur={formik.handleBlur}
+                className="wp100"
+                placeholder={translator("visiosnAndMission.department.selectDepartmentList")}
+              />
+            </AntdCol>
+          </AntdRow>
+        )}
         <AntdFlex justify="end" gap={20}>
           <AntdButton className="rs-org-btn-icon" type="link" icon={<FileOutlined />} onClick={handleDownloadReport}>
             {translator("visiosnAndMission.universityOrInstitue.downloadReport")}
@@ -291,7 +299,7 @@ const DepartmentComponent: React.FC<IDeaprtmentComponentProps> = ({
             cancelText={translator("employeeMasters.cancelButton")}
             handlePrimaryButtonClick={handleFormSubmit}
             handleOnCancel={handleOnCancel}
-            isPrimaryButtonDisabled={!(formik.isValid && formik.dirty)}
+            isPrimaryButtonDisabled={!(formik.isValid && formik.dirty && formik.values.documents.length > 0)}
             className="full-screen-modal"
           >
             <DepartmentComponentModal

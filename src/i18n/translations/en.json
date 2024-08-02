@@ -554,6 +554,8 @@
   },
 
   "visiosnAndMission": {
+    "univeristy": "University",
+    "institute": "Institute",
     "universityOrInstitue": {
       "title": "University Vision & Mission",
       "instituteTitle": "Institute Vision & Mission",
@@ -575,7 +577,7 @@
       "selectEducationaList": "Select Educational Unit",
       "selectFromYear": "Select From Year",
       "selectToYear": "Select To Year",
-      "selectAcademicYear": "Select Academic Yaer",
+      "selectAcademicYear": "Select Academic Year",
       "enterVision": "Enter Vision",
       "enterMission": "Enter Mission",
       "enterApprovedBy": "Enter Approved by",
@@ -593,6 +595,7 @@
       "deleteInstituteModalTitle": "Delete Institute Vision & Mission",
       "downloadModalTitle": "University Vision & Mission - Download Report",
       "downloadInstituteModalTitle": "Institute Vision & Mission - Download Report",
+      "maximunupload": "Maximum upload file size: 5 MB",
       "academicDetails": "Academic Details"
     },
     "department": {
@@ -612,6 +615,7 @@
       "toYearIsRequired": "Please select To Year",
       "visionIsRequired": "Please enter Vision",
       "missionIsReuired": "Please enter Mission",
+      "academicRequired": "Plaese select Academic Year",
       "visionCharacterLimit": "Vision must be at most 500 characters",
       "missionCharacterLimit": "Mission must be at most 800 characters",
       "descrptionIsRequired": "Please enter Description",

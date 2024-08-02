@@ -3,6 +3,10 @@ import { useNavigate } from "react-router-dom";
 
 import { MenuProps } from "antd";
 import { AntdMenu } from "@/core/AntdWrappers";
+
+import { useAppSelector } from "@/redux/reduxHooks";
+import { RootState } from "@/redux/store";
+
 import {
   MenuItem,
   admissionMenu,
@@ -30,6 +34,8 @@ interface IMenuComponents {
 }
 
 const MenuComponents: React.FC<IMenuComponents> = ({ activeKey }) => {
+  const organisation_type = useAppSelector((state: RootState) => state.login.data?.attributes?.organisation_type);
+
   const [menu, setMenu] = useState<MenuItem[]>(dashboardMenu);
 
   const navigate = useNavigate();
@@ -78,7 +84,7 @@ const MenuComponents: React.FC<IMenuComponents> = ({ activeKey }) => {
         setMenu(attendanceMenu);
         break;
       case VISIONANDMISSION:
-        setMenu(vissionAndMissionMenu);
+        setMenu(vissionAndMissionMenu(organisation_type));
         break;
       case ACADEMICS:
         setMenu(academics());

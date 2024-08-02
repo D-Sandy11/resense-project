@@ -50,7 +50,7 @@ const DownloadReportModal: React.FC<IDownloadReportProps> = ({
             }
           >
             <AntdSelect
-              placeholder={translator("visiosnAndMission.universityOrInstitue.selectFromYear")}
+              placeholder={translator("visiosnAndMission.universityOrInstitue.selectAcademicYear")}
               onChange={(value) => formik.setFieldValue("academicYears", value)}
               mode="multiple"
               onBlur={formik.handleBlur}

@@ -81,6 +81,13 @@ const UniversityInstitute = () => {
     skip: !shouldFetchEduData,
   });
 
+  useEffect(() => {
+    if (educationaListData?.edu_unit_list && educationaListData.edu_unit_list.length > 0) {
+      setSelectedEducationalist(educationaListData.edu_unit_list[0].value);
+      setSelectedEducationalistLabel(educationaListData.edu_unit_list[0].label);
+    }
+  }, [educationaListData]);
+
   const { data: fetchUniversityData, refetch: refetchData } = useListuniversityOrInstituteQuery(
     organisation_type === UNIVERSITY ? { edu_unit_uid: selectedEducationalist } : "",
   );
@@ -106,13 +113,6 @@ const UniversityInstitute = () => {
       refetchEduData();
     }
   }, [org_uid, shouldFetchEduData]);
-
-  useEffect(() => {
-    if (educationaListData?.edu_unit_list && educationaListData.edu_unit_list.length > 0) {
-      setSelectedEducationalist(educationaListData.edu_unit_list[0].value);
-      setSelectedEducationalistLabel(educationaListData.edu_unit_list[0].label);
-    }
-  }, [educationaListData]);
 
   useEffect(() => {
     if (selectedEducationalist) {
@@ -214,17 +214,19 @@ const UniversityInstitute = () => {
 
     setShouldFetch(true);
     setDownloadParams(downloadParams);
+  };
 
-    if (downloadReportData?.success) {
+  useEffect(() => {
+    if (shouldFetch && downloadReportData?.success) {
       const fileUrl = `${API_URL}/${downloadReportData.file_path}`;
-
       const newTab = window.open(fileUrl, "_blank");
       if (newTab) {
         newTab.focus();
       }
       toggleModalOpen();
+      setShouldFetch(false); // Reset the fetch flag
     }
-  };
+  }, [shouldFetch, downloadReportData]);
 
   const handleFormSubmit = () => {
     formik.handleSubmit();
