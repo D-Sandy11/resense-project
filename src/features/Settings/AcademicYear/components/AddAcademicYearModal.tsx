@@ -19,22 +19,24 @@ const AddAcademicYearEditModel: React.FC<IAcademicYearAddFormProps> = ({
       <AntdFlex vertical gap="small">
         <AntdRow>
           <AntdCol span={8}>
-            <Text className="mb-0.5">{translator("settings.academicYear.selectAcademicYear")}</Text>
-            <AntdForm.Item
-              validateStatus={errors.academicYear ? "error" : ""}
-              help={errors.academicYear ? translator(errors.academicYear) : ""}
-              required
-            >
-              <AntdSelect
-                value={values.academicYear || undefined}
-                onChange={(value) => {
-                  onAcademicYearChange(value);
-                  setFieldValue("academicYear", value);
-                }}
-                placeholder={translator("settings.academicYear.selectAcademicYear")}
-                options={dropDown}
-              />
-            </AntdForm.Item>
+            <AntdFlex vertical gap="small">
+              <Text className="fs-3 form-label-text">{translator("settings.academicYear.selectAcademicYear")}</Text>
+              <AntdForm.Item
+                validateStatus={errors.academicYear ? "error" : ""}
+                help={errors.academicYear ? translator(errors.academicYear) : ""}
+                required
+              >
+                <AntdSelect
+                  value={values.academicYear || undefined}
+                  onChange={(value) => {
+                    onAcademicYearChange(value);
+                    setFieldValue("academicYear", value);
+                  }}
+                  placeholder={translator("settings.academicYear.selectAcademicYear")}
+                  options={dropDown}
+                />
+              </AntdForm.Item>
+            </AntdFlex>
           </AntdCol>
         </AntdRow>
 

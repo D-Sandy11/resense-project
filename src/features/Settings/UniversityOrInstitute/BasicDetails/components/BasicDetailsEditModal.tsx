@@ -37,11 +37,11 @@ const BasicDetailsEditModal: React.FC<IbasicDetailsEditModal> = ({
     <AntdForm layout="vertical">
       <AntdRow>
         <AntdCol span={20}>
-          <AntdFlex vertical gap={12}>
+          <AntdFlex vertical gap={22}>
             <AntdFlex>
               <Text className="fw-medium">{translator("settings.uniInstDetails.name")}</Text>
             </AntdFlex>
-            <AntdFlex vertical>
+            <AntdFlex vertical className="px-0.5">
               <CustomAsteriskMark
                 value={
                   organisation_type == UNIVERSITY
@@ -64,146 +64,149 @@ const BasicDetailsEditModal: React.FC<IbasicDetailsEditModal> = ({
             </AntdFlex>
           </AntdFlex>
 
-          <AntdDivider />
+          <AntdDivider className="m-0" />
 
-          <AntdFlex vertical gap={12} className="pt-1">
+          <AntdFlex vertical gap={22} className="pt-1">
             <AntdFlex>
               <Text className="fw-medium">{translator("settings.uniInstDetails.address")}</Text>
             </AntdFlex>
-            <AntdRow gutter={160}>
-              <AntdCol span={8}>
-                <CustomAsteriskMark value={translator("settings.uniInstDetails.address")} />
-                <AntdForm.Item className="mb-0">
+            <AntdFlex vertical className="px-0.5">
+              <AntdRow gutter={152}>
+                <AntdCol span={8}>
+                  <AntdForm.Item label={translator("settings.uniInstDetails.address")} className="mb-0">
+                    <AntdForm.Item
+                      validateStatus={touched.addressLine1 && errors.addressLine1 ? "error" : ""}
+                      help={touched.addressLine1 && errors.addressLine1 ? translator(errors.addressLine1) : ""}
+                    >
+                      <AntdInput
+                        name="addressLine1"
+                        placeholder={translator("settings.uniInstDetails.addressLine1")}
+                        value={values.addressLine1}
+                        onChange={handleChange}
+                      />
+                    </AntdForm.Item>
+                    <AntdForm.Item
+                      validateStatus={touched.addressLine2 && errors.addressLine2 ? "error" : ""}
+                      help={touched.addressLine2 && errors.addressLine2 ? translator(errors.addressLine2) : ""}
+                    >
+                      <AntdInput
+                        name="addressLine2"
+                        placeholder={translator("settings.uniInstDetails.addressLine2")}
+                        value={values.addressLine2}
+                        onChange={handleChange}
+                      />
+                    </AntdForm.Item>
+                  </AntdForm.Item>
+                </AntdCol>
+                <AntdCol span={8}>
                   <AntdForm.Item
-                    validateStatus={touched.addressLine1 && errors.addressLine1 ? "error" : ""}
-                    help={touched.addressLine1 && errors.addressLine1 ? translator(errors.addressLine1) : ""}
+                    label={translator("settings.uniInstDetails.city")}
+                    validateStatus={touched.city && errors.city ? "error" : ""}
+                    help={touched.city && errors.city ? translator(errors.city) : ""}
                   >
                     <AntdInput
-                      name="addressLine1"
-                      placeholder={translator("settings.uniInstDetails.addressLine1")}
-                      value={values.addressLine1}
+                      name="city"
+                      placeholder={translator("settings.uniInstDetails.city")}
+                      value={values.city}
                       onChange={handleChange}
                     />
                   </AntdForm.Item>
+                </AntdCol>
+                <AntdCol span={8}>
                   <AntdForm.Item
-                    validateStatus={touched.addressLine2 && errors.addressLine2 ? "error" : ""}
-                    help={touched.addressLine2 && errors.addressLine2 ? translator(errors.addressLine2) : ""}
+                    label={translator("settings.uniInstDetails.pincode")}
+                    validateStatus={touched.pincode && errors.pincode ? "error" : ""}
+                    help={touched.pincode && errors.pincode ? translator(errors.pincode) : ""}
                   >
                     <AntdInput
-                      name="addressLine2"
-                      placeholder={translator("settings.uniInstDetails.addressLine2")}
-                      value={values.addressLine2}
+                      name="pincode"
+                      placeholder={translator("settings.uniInstDetails.pincode")}
+                      value={values.pincode}
                       onChange={handleChange}
                     />
                   </AntdForm.Item>
-                </AntdForm.Item>
-              </AntdCol>
-              <AntdCol span={8}>
-                <CustomAsteriskMark value={translator("settings.uniInstDetails.city")} />
-                <AntdForm.Item
-                  validateStatus={touched.city && errors.city ? "error" : ""}
-                  help={touched.city && errors.city ? translator(errors.city) : ""}
-                >
-                  <AntdInput
-                    name="city"
-                    placeholder={translator("settings.uniInstDetails.city")}
-                    value={values.city}
-                    onChange={handleChange}
-                  />
-                </AntdForm.Item>
-              </AntdCol>
-              <AntdCol span={8}>
-                <CustomAsteriskMark value={translator("settings.uniInstDetails.pincode")} />
-                <AntdForm.Item
-                  validateStatus={touched.pincode && errors.pincode ? "error" : ""}
-                  help={touched.pincode && errors.pincode ? translator(errors.pincode) : ""}
-                >
-                  <AntdInput
-                    name="pincode"
-                    placeholder={translator("settings.uniInstDetails.pincode")}
-                    value={values.pincode}
-                    onChange={handleChange}
-                  />
-                </AntdForm.Item>
-              </AntdCol>
-            </AntdRow>
+                </AntdCol>
+              </AntdRow>
 
-            <AntdRow gutter={160}>
-              <AntdCol span={8}>
-                {/* To do  : We will implement using useForm()  */}
-                <CustomAsteriskMark value={translator("settings.uniInstDetails.country")} />
-                <AntdForm.Item
-                  validateStatus={touched.country && errors.country ? "error" : ""}
-                  help={touched.country && errors.country ? translator(errors.country) : ""}
-                >
-                  <AntdSelect
-                    className="rs-org-select"
-                    placeholder={translator("settings.selectHere")}
-                    onChange={(value) => {
-                      setFieldValue("country", value);
-                      onCountryChange(value);
-                    }}
-                    value={values.country}
-                    options={countryOptions}
-                  />
-                </AntdForm.Item>
-              </AntdCol>
-              <AntdCol span={8}>
-                <CustomAsteriskMark value={translator("settings.uniInstDetails.state")} />
-                <AntdForm.Item
-                  validateStatus={touched.state && errors.state ? "error" : ""}
-                  help={touched.state && errors.state ? translator(errors.state) : ""}
-                >
-                  <AntdSelect
-                    placeholder={translator("settings.selectHere")}
-                    onChange={(value) => setFieldValue("state", value)}
-                    value={values.state}
-                    options={stateOptions}
-                  />
-                </AntdForm.Item>
-              </AntdCol>
-            </AntdRow>
+              <AntdRow gutter={152}>
+                <AntdCol span={8}>
+                  {/* To do  : We will implement using useForm()  */}
+                  <AntdForm.Item
+                    label={translator("settings.uniInstDetails.country")}
+                    validateStatus={touched.country && errors.country ? "error" : ""}
+                    help={touched.country && errors.country ? translator(errors.country) : ""}
+                  >
+                    <AntdSelect
+                      className="rs-org-select"
+                      placeholder={translator("settings.selectHere")}
+                      onChange={(value) => {
+                        setFieldValue("country", value);
+                        onCountryChange(value);
+                      }}
+                      value={values.country}
+                      options={countryOptions}
+                    />
+                  </AntdForm.Item>
+                </AntdCol>
+                <AntdCol span={8}>
+                  <AntdForm.Item
+                    label={translator("settings.uniInstDetails.state")}
+                    validateStatus={touched.state && errors.state ? "error" : ""}
+                    help={touched.state && errors.state ? translator(errors.state) : ""}
+                  >
+                    <AntdSelect
+                      placeholder={translator("settings.selectHere")}
+                      onChange={(value) => setFieldValue("state", value)}
+                      value={values.state}
+                      options={stateOptions}
+                    />
+                  </AntdForm.Item>
+                </AntdCol>
+              </AntdRow>
+            </AntdFlex>
           </AntdFlex>
 
-          <AntdDivider />
+          <AntdDivider className="m-0" />
 
-          <AntdFlex vertical className="pt-1">
+          <AntdFlex vertical className="pt-1" gap={22}>
             <AntdFlex>
               <Text className="fw-medium">{translator("settings.uniInstDetails.contact")}</Text>
             </AntdFlex>
-            <AntdRow gutter={160}>
-              <AntdCol span={8}>
-                <CustomAsteriskMark value={translator("settings.uniInstDetails.emailId")} />
-                <AntdForm.Item
-                  validateStatus={touched.emailId && errors.emailId ? "error" : ""}
-                  help={touched.emailId && errors.emailId ? translator(errors.emailId) : ""}
-                >
-                  <AntdInput
-                    name="emailId"
-                    placeholder={translator("settings.uniInstDetails.emailId")}
-                    value={values.emailId}
-                    onChange={handleChange}
-                  />
-                </AntdForm.Item>
-              </AntdCol>
-              <AntdCol span={8}>
-                <CustomAsteriskMark value={translator("settings.uniInstDetails.contactNumber")} />
-                <AntdForm.Item
-                  validateStatus={touched.contactNumber && errors.contactNumber ? "error" : ""}
-                  help={touched.contactNumber && errors.contactNumber ? translator(errors.contactNumber) : ""}
-                >
-                  <AntdInput
-                    name="contactNumber"
-                    placeholder={translator("settings.uniInstDetails.contactNumber")}
-                    value={values.contactNumber}
-                    onChange={handleChange}
-                  />
-                </AntdForm.Item>
-              </AntdCol>
-            </AntdRow>
+            <AntdFlex vertical className="px-0.5">
+              <AntdRow gutter={152}>
+                <AntdCol span={8}>
+                  <AntdForm.Item
+                    label={translator("settings.uniInstDetails.emailId")}
+                    validateStatus={touched.emailId && errors.emailId ? "error" : ""}
+                    help={touched.emailId && errors.emailId ? translator(errors.emailId) : ""}
+                  >
+                    <AntdInput
+                      name="emailId"
+                      placeholder={translator("settings.uniInstDetails.emailId")}
+                      value={values.emailId}
+                      onChange={handleChange}
+                    />
+                  </AntdForm.Item>
+                </AntdCol>
+                <AntdCol span={8}>
+                  <AntdForm.Item
+                    label={translator("settings.uniInstDetails.contactNumber")}
+                    validateStatus={touched.contactNumber && errors.contactNumber ? "error" : ""}
+                    help={touched.contactNumber && errors.contactNumber ? translator(errors.contactNumber) : ""}
+                  >
+                    <AntdInput
+                      name="contactNumber"
+                      placeholder={translator("settings.uniInstDetails.contactNumber")}
+                      value={values.contactNumber}
+                      onChange={handleChange}
+                    />
+                  </AntdForm.Item>
+                </AntdCol>
+              </AntdRow>
+            </AntdFlex>
           </AntdFlex>
-          <AntdDivider />
-          <AntdFlex vertical className="py-1">
+          <AntdDivider className="mt-0" />
+          <AntdFlex vertical gap={22}>
             <AntdFlex>
               <Text className="fw-medium">{translator("settings.uniInstDetails.establishment")}</Text>
             </AntdFlex>
@@ -217,7 +220,7 @@ const BasicDetailsEditModal: React.FC<IbasicDetailsEditModal> = ({
 
           <AntdDivider />
 
-          <AntdFlex vertical className="py-1">
+          <AntdFlex vertical className="pb-1">
             <AntdFlex>
               <Title level={5}>{translator("settings.uniInstDetails.orgLogo")}</Title>
             </AntdFlex>

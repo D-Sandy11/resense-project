@@ -24,7 +24,6 @@ interface CustomModalProps {
 const CustomModal: React.FC<CustomModalProps> = ({
   title,
   isOpen,
-  footer,
   width,
   closable = false,
   children,
@@ -43,6 +42,11 @@ const CustomModal: React.FC<CustomModalProps> = ({
           <Title level={5} className="fw-bold">
             {title}
           </Title>
+        </AntdFlex>
+      }
+      open={isOpen}
+      footer={
+        <AntdFlex justify="end" className="d-flex align-center rs-action-footer">
           <AntdFlex justify="end" className="modal-header-action-btn">
             <AntdButton
               disabled={isPrimaryButtonDisabled}
@@ -57,8 +61,6 @@ const CustomModal: React.FC<CustomModalProps> = ({
           </AntdFlex>
         </AntdFlex>
       }
-      open={isOpen}
-      footer={footer}
       width={width}
       closable={closable}
       className={className}

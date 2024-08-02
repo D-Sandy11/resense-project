@@ -28,7 +28,6 @@ const NewCustomModal: React.FC<CustomModalProps> = ({
   formName,
   title,
   isOpen,
-  footer,
   width,
   closable = false,
   children,
@@ -55,6 +54,11 @@ const NewCustomModal: React.FC<CustomModalProps> = ({
           <Title level={5} className="fw-bold">
             {title}
           </Title>
+        </AntdFlex>
+      }
+      open={isOpen}
+      footer={
+        <AntdFlex justify="end" className="d-flex align-center gap-7 rs-action-footer px-2 py-1">
           <AntdFlex justify="end" className="modal-header-action-btn">
             <AntdButton form={formName} disabled={!submittable} danger={isDanger} type="primary" htmlType="submit">
               {primaryButtonText}
@@ -63,8 +67,6 @@ const NewCustomModal: React.FC<CustomModalProps> = ({
           </AntdFlex>
         </AntdFlex>
       }
-      open={isOpen}
-      footer={footer}
       width={width}
       closable={closable}
       className={className}

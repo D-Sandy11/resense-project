@@ -116,6 +116,18 @@
   top: unset;
   padding-bottom: 0;
 
+  .ant-modal-footer {
+    position: fixed;
+    bottom: 0;
+    background-color: var(--light);
+    width: 100%;
+    left: 0;
+    box-shadow: 0px -2px 4px 0px rgba(0, 0, 0, 0.102);
+    z-index: 999;
+    padding: 0.5rem 2.5rem;
+    margin-top: 0;
+  }
+
   .ant-modal-header {
     padding: 1rem 1.875rem;
   }
@@ -131,7 +143,7 @@
     right: 0;
     left: 0;
     background: var(--alice-blue);
-    padding: 20px 24px;
+    padding: 1.125rem 2.5rem;
     z-index: 9999;
     border-radius: 0;
   }
@@ -141,7 +153,7 @@
   }
 
   .ant-modal-body {
-    padding: 80px 24px 20px;
+    padding: 5.25rem 2.5rem 2.5rem;
     margin-bottom: 0;
     overflow: hidden auto;
     height: 100%;
@@ -209,27 +221,35 @@
     padding: 0;
   }
 
+  .ant-modal-footer {
+    box-shadow: 0px -2px 4px 0px rgba(0, 0, 0, 0.102);
+  }
+
   &.rs-org-modal-sm {
     width: 27.5rem !important;
 
     .ant-modal-header {
-      padding: 0.875rem 1.25rem;
+      padding: 1.125rem 1.25rem;
     }
 
     .ant-modal-body {
-      padding: 1.25rem 1.25rem 1.875rem;
+      padding: 1.25rem;
     }
 
     .modal-header-action-btn {
       grid-gap: 0.625rem;
     }
+
+    .ant-modal-footer {
+      padding: 0.5rem 1.25rem;
+    }
   }
 
   &.rs-org-modal-md {
-    width: 47.5rem !important;
+    width: 54.625rem !important;
 
     .ant-modal-header {
-      padding: 0.875rem 1.875rem;
+      padding: 1.125rem 1.875rem;
     }
 
     .ant-modal-body {
@@ -238,6 +258,10 @@
 
     .modal-header-action-btn {
       grid-gap: 0.938rem;
+    }
+
+    .ant-modal-footer {
+      padding: 0.5rem 1.875rem;
     }
   }
 }
