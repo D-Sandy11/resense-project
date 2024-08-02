@@ -1,13 +1,13 @@
 import React from "react";
 
-import { EmployeeLoginModalBodyProps } from "@/features/Employees/EmployeeLogins/EmployeeLogins";
+import { IEmployeeLoginModalBodyProps } from "@/features/Employees/EmployeeLogins/EmployeeLogins";
 
 import { AntdFlex, AntdForm, AntdInput } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
 
 import { emailRegExp } from "@/utils/constants/validateConstant";
 
-const EmployeeLoginModalBody: React.FC<EmployeeLoginModalBodyProps> = ({
+const EmployeeLoginModalBody: React.FC<IEmployeeLoginModalBodyProps> = ({
   formName,
   form,
   handleOnSubmit,

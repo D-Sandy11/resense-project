@@ -11,12 +11,6 @@ export interface IEmployeeApiResponseAttributes {
   login_status?: string;
 }
 
-export interface IEmployeeApiResponseData {
-  id: string;
-  type: string;
-  attributes: IEmployeeApiResponseAttributes;
-}
-
 export interface ISendInvitationsResponse {
   success: boolean;
   data: IEmployeeData[];
@@ -88,13 +82,15 @@ interface ISendInvitationsRequest {
   };
 }
 
-interface IEmployeeLoginsComponentProps {
-  availableFilterColumns: IFilterColumns[];
-  employeesList?: {
-    data: IEmployeeApiResponseData[];
-    count?: IEmployeeCount;
-  };
-  employeeCount?: IEmployeeCount;
+export interface IEmployeeApiResponseData {
+  id: string;
+  type: string;
+  attributes: IEmployeeApiResponseAttributes;
+}
+
+export interface IEmployeeLoginsComponentProps {
+  employeesList: IEmployeeApiResponseData[] | [];
+  employeeCount: IEmployeeCount | undefined;
   isLoading: boolean;
   handleOnSearch: (value: string) => void;
   handleTableChange: (
@@ -113,7 +109,7 @@ interface IEmployeeLoginsComponentProps {
   pageSize: number;
 }
 
-export interface EmployeeLoginModalBodyProps {
+export interface IEmployeeLoginModalBodyProps {
   formName: string;
   form: AntdFormInstance;
   handleOnSubmit?: (values: { editableEmail: string }) => void;

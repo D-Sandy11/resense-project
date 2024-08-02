@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import React from "react";
 
-import { IEmployeeApiResponseData } from "@/features/Employees/EmployeesRecords/employeeRecord";
+import { IEmployeeApiResponseData } from "@/features/Employees/EmployeeLogins/EmployeeLogins";
 
 import {
   AntdButton,
