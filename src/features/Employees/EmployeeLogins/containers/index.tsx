@@ -153,26 +153,23 @@ const EmployeeLogins: React.FC = () => {
   // function to handle the filtered columns for the table
   const filteredColumns = tableColumns
     .map((col) => {
-      const filterInfo: { key: string; title: string; items?: string } | undefined = filterData().find(
-        (filter) => filter.key === col.key,
-      );
-      // console.log(filterInfo, " this is finfo");
-      if (filterInfo || col?.key == EDUCATIONAL_UNIT_UID) {
-        return {
-          ...col,
-          filters:
-            filterInfo?.items &&
-            employeeDropdownList?.data?.[filterInfo?.items]?.map((item: IDropdownValues) => ({
-              text: item.label,
-              value: item.value,
-            })),
-        };
-      }
-      return col;
+      const filterInfo = filterData().find((filter) => filter.key === col.key);
+
+      // Only add filters if filterInfo exists
+      const filters =
+        filterInfo?.items &&
+        employeeDropdownList?.data?.[filterInfo.items]?.map((item: IDropdownValues) => ({
+          text: item.label,
+          value: item.value,
+        }));
+
+      // Handle columns with or without filters
+      return {
+        ...col,
+        filters: filters || col.filters,
+      };
     })
     .filter((col) => col.visibility === FREEZE || checkedList.includes(col.key));
-  console.log("filterData:", filterData());
-  console.log("this is filter cll", filteredColumns);
 
   useEffect(() => {
     const filterString = filterValues?.reduce((acc, { column, value }) => {

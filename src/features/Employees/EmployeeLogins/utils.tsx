@@ -20,6 +20,7 @@ export const INVITED = "invited";
 export const INVITATION_EXPIRED = "invitation_expired";
 export const ACTIVE = "active";
 export const REGISTERED = "registered";
+export const NOT_INVITED = "not_invited";
 
 export const employeeLoginsColumns: (orgType: string) => IEmployeeLoginColumns[] = (orgType) => {
   const baseColumns: IEmployeeLoginColumns[] = [
@@ -62,12 +63,10 @@ export const employeeLoginsColumns: (orgType: string) => IEmployeeLoginColumns[]
       width: 150,
       checked: true,
       filters: [
-        { text: "Active", value: ACTIVE },
-        { text: "Registered", value: REGISTERED },
+        { text: "Registered", value: ACTIVE },
         { text: "Invited", value: INVITED },
-        { text: "Invitation Expired", value: INVITATION_EXPIRED },
+        { text: "Not Invited", value: NOT_INVITED },
       ],
-      // onFilter: (value, record) => record.attributes.status === value,
     },
     {
       title: translator("employee.employeeRecord.columnTitle.employmentStatus"),
@@ -128,27 +127,5 @@ export const filterData = () => [
     key: "login_status",
     title: translator("employee.employeeLogin.columnTitle.loginStatus"),
     items: "login_status",
-  },
-];
-
-export const loginStatusForDropdown = () => [
-  {
-    value: "not_invited",
-    label: "Not Invited",
-  },
-
-  {
-    value: "invitation_sent",
-    label: "Invited",
-  },
-
-  {
-    value: "active",
-    label: "Registered",
-  },
-
-  {
-    value: "invitation_expired",
-    label: "Invitation Expired",
   },
 ];

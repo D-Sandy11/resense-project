@@ -1,6 +1,9 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import React from "react";
 
+import { IEmployeeApiResponseData } from "@/features/Employees/EmployeesRecords/employeeRecord";
+import { filterData } from "@/features/Employees/EmployeeLogins/utils";
+
 import {
   AntdButton,
   AntdCard,
@@ -13,11 +16,9 @@ import {
   Typography,
 } from "@/core/AntdWrappers";
 import { CaretDownOutlined, ProfileFilled } from "@/core/AntdIconsWrappers";
-import { CustomTable } from "@/shared/CustomTable";
 import CustomFilterSelector from "@/shared/CustomFilterSelector";
+import { CustomTable } from "@/shared/CustomTable";
 import translator from "@/i18n/translator";
-import { filterData } from "@/features/Employees/EmployeeLogins/utils";
-import { IEmployeeApiResponseData } from "@/features/Employees/EmployeesRecords/employeeRecord";
 
 const { Title, Text } = Typography;
 

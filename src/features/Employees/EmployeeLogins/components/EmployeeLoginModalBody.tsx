@@ -1,7 +1,10 @@
 import React from "react";
+
+import { EmployeeLoginModalBodyProps } from "@/features/Employees/EmployeeLogins/EmployeeLogins";
+
 import { AntdFlex, AntdForm, AntdInput } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
-import { EmployeeLoginModalBodyProps } from "@/features/Employees/EmployeeLogins/EmployeeLogins";
+
 import { emailRegExp } from "@/utils/constants/validateConstant";
 
 const EmployeeLoginModalBody: React.FC<EmployeeLoginModalBodyProps> = ({
