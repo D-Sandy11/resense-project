@@ -2,7 +2,6 @@
 import React from "react";
 
 import { IEmployeeApiResponseData } from "@/features/Employees/EmployeesRecords/employeeRecord";
-import { filterData } from "@/features/Employees/EmployeeLogins/utils";
 
 import {
   AntdButton,
@@ -25,7 +24,6 @@ const { Title, Text } = Typography;
 const { Search } = AntdInput;
 
 const EmployeeLoginsComponent: React.FC<any> = ({
-  availableFilterColumns,
   employeesList,
   employeeCount,
   isLoading,
@@ -64,31 +62,27 @@ const EmployeeLoginsComponent: React.FC<any> = ({
       </AntdFlex>
 
       {/* Filters Section */}
-      {availableFilterColumns.length > 0 && (
-        <AntdCard style={{ padding: "1px" }}>
-          <AntdRow gutter={16}>
-            {availableFilterColumns.map((data: { key: string; title: string; items: string }, index: number) => {
-              return (
-                <AntdRow key={index}>
-                  <AntdCol>
-                    <CustomFilterSelector
-                      column={data.key}
-                      title={data?.title}
-                      items={employeesList?.[data.items]}
-                      onApply={handleOnApply}
-                    />
-                  </AntdCol>
-                  {index < filterData.length - 1 && (
-                    <AntdCol>
-                      <AntdDivider type="vertical" style={{ height: "100%" }} />
-                    </AntdCol>
-                  )}
-                </AntdRow>
-              );
-            })}
+      <AntdCard style={{ padding: "1px" }}>
+        <AntdRow gutter={16}>
+          <AntdRow>
+            <AntdCol>
+              <CustomFilterSelector
+                column="department_type"
+                title="Department Type"
+                items={[
+                  { value: "academic", label: "Academic" },
+                  { value: "non-academic", label: "Non-Academic" },
+                ]}
+                onApply={handleOnApply}
+              />
+            </AntdCol>
+
+            <AntdCol>
+              <AntdDivider type="vertical" style={{ height: "100%" }} />
+            </AntdCol>
           </AntdRow>
-        </AntdCard>
-      )}
+        </AntdRow>
+      </AntdCard>
 
       {/* Search and Actions Section */}
       <AntdRow gutter={50}>
@@ -100,10 +94,6 @@ const EmployeeLoginsComponent: React.FC<any> = ({
             allowClear
           />
         </AntdCol>
-
-        {/* <AntdCol span={4} offset={3}>
-          <CustomColumnSelector columns={tableColumns} checkedList={checkedList} setCheckedList={setCheckedList} />
-        </AntdCol> */}
 
         <AntdCol span={4}>
           <AntdButton

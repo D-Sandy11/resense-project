@@ -129,3 +129,5 @@ export const filterData = () => [
     items: "login_status",
   },
 ];
+
+export const filterDept = () => [];
