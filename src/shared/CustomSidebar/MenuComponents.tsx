@@ -43,6 +43,9 @@ const MenuComponents: React.FC<IMenuComponents> = ({ activeKey }) => {
 
   const onClick: MenuProps["onClick"] = (e) => {
     switch (e.key) {
+      case "sub1":
+        navigate("/settings");
+        break;
       case "formFields":
         navigate("/employees/employee-settings/form-fields");
         break;
@@ -94,8 +97,6 @@ const MenuComponents: React.FC<IMenuComponents> = ({ activeKey }) => {
         break;
     }
   }, [activeKey]);
-
-  console.log(dashboardMenu);
 
   return (
     <AntdMenu

@@ -1,11 +1,13 @@
 import { createApi } from "@reduxjs/toolkit/query/react";
 import axiosBaseQuery from "@/axiosconfig/baseQuery";
 
-import { PUT, POST } from "@/utils/constants/apiConstants";
+import { PUT, POST, GET } from "@/utils/constants/apiConstants";
 import { EMPLOYEES_URL, SEND_INVITATION_URL } from "@/utils/constants/urlConstant";
 
 import {
+  IEmployeeApiResponse,
   IEmployeeApiResponseData,
+  IParamsData,
   ISendInvitationsRequest,
   ISendInvitationsResponse,
   IUpdateEmployeeLoginEmailRequest,
@@ -39,9 +41,18 @@ const employeeLoginsApi = createApi({
       }),
       invalidatesTags: [EMPLOYEE_LOGINS_API],
     }),
+
+    fetchEmployeeList: builder.query<IEmployeeApiResponse, IParamsData>({
+      query: ({ searchValue, currentPage, pageSize, filterString, sortString }) => ({
+        url: `${EMPLOYEES_URL}?page=${currentPage}&per_page=${pageSize}&${filterString}&${sortString}&search=${searchValue}`,
+        method: GET,
+      }),
+      providesTags: ["employeeList"],
+    }),
   }),
 });
 
-export const { useUpdateEmployeeLoginMutation, useSendInvitationsMutation } = employeeLoginsApi;
+export const { useUpdateEmployeeLoginMutation, useSendInvitationsMutation, useFetchEmployeeListQuery } =
+  employeeLoginsApi;
 
 export default employeeLoginsApi;
