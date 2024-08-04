@@ -75,7 +75,7 @@ const UniversityDeleteModal: React.FC<IUniversityDeleteProps> = ({
               {translator("visiosnAndMission.universityOrInstitue.approvedBy")}
             </Text>
             <Paragraph style={{ margin: 0 }} className="fs-4">
-              S{item.attributes.vision_approved_in}
+              {item.attributes.vision_approved_in}
             </Paragraph>
           </AntdCol>
         </AntdRow>

@@ -163,7 +163,7 @@ const UniversityComponentModal: React.FC<IUniversityComponentProps> = ({
                     placeholder={translator("visiosnAndMission.universityOrInstitue.selectFromYear")}
                     onChange={(value) => formik.setFieldValue("from_year", value)}
                     onBlur={formik.handleBlur}
-                    value={formik.values.from_year || undefined} // Ensure undefined if no value is selected
+                    value={formik.values.from_year || undefined}
                     options={fromYearList?.map((year) => ({
                       value: year.value,
                       label: year.label,
@@ -182,7 +182,7 @@ const UniversityComponentModal: React.FC<IUniversityComponentProps> = ({
                     placeholder={translator("visiosnAndMission.universityOrInstitue.selectToYear")}
                     onChange={(value) => formik.setFieldValue("to_year", value)}
                     onBlur={formik.handleBlur}
-                    value={formik.values.to_year || undefined} // Ensure undefined if no value is selected
+                    value={formik.values.to_year || undefined}
                     options={toYearList?.map((year) => ({
                       value: year.value,
                       label: year.label,

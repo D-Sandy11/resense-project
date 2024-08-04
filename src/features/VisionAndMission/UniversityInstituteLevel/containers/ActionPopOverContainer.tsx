@@ -11,7 +11,6 @@ import { AntdUpload, UploadChangeParam, UploadFile } from "@/core/AntdWrappers";
 import CustomActionPopoverComponent from "@/shared/CustomActionPopover";
 import { setNotification } from "@/shared/Notification/slice";
 import { s3ClientSingleton } from "@/shared/DigitalOceanDocsUtils/Containers/S3Client";
-import { IFileElement } from "@/shared/DigitalOceanDocsUtils/Components/FilesList";
 import { useAppDispatch, useAppSelector } from "@/redux/reduxHooks";
 import { RootState } from "@/redux/store";
 import translator from "@/i18n/translator";
@@ -158,9 +157,8 @@ const UniversityActionPopOver: React.FC<IActionPopoverContainerUniversityProps> 
     const response = await deleteUniversity(item.attributes.uid);
     const { data } = response;
     if (data?.success) {
-      if (data?.data?.attributes.number_of_documents)
-        await deleteAllDocumentsForErpCoordinatorFromDigitalOcean(item?.attributes?.uid);
-
+      if (data?.data?.attributes.number_of_documents > 0)
+        deleteAllDocumentsForErpCoordinatorFromDigitalOcean(response?.data?.data?.attributes?.uid ?? "");
       setIsModalOpen(!isModalOpen);
       formik.resetForm();
     }
@@ -286,30 +284,13 @@ const UniversityActionPopOver: React.FC<IActionPopoverContainerUniversityProps> 
 
   const [deleteDocuments] = useDeleteDocumentsMutation();
 
-  const deleteAllDocumentsFromDB = async (documents: IFileElement[]) => {
-    try {
-      const response = documents?.map(async (doc: IFileElement) => {
-        const deleteApiCallResponse = await deleteDocuments(doc?.attributes?.uid);
-        return deleteApiCallResponse;
-      });
-
-      console.log("All documents deleted successfully", response);
-    } catch (error) {
-      console.log("Error while deleting documents", error);
-    }
-  };
-
   const deleteAllDocumentsForErpCoordinatorFromDigitalOcean = async (erpCoordinatorUid: string) => {
     try {
       const filePath = `${s3ClientSingleton.bucketName}/${org_uid}/${SCHEMA_NAMES.VISION_AND_MISSION}/${erpCoordinatorUid}`;
 
-      const deleteFromDigitalOceanResponse = await s3ClientSingleton.deleteFile(filePath);
-
-      if (deleteFromDigitalOceanResponse && formik?.values?.documents) {
-        deleteAllDocumentsFromDB(formik.values.documents);
-      }
+      await s3ClientSingleton.deleteFile(filePath);
     } catch (error) {
-      console.log("Documents delete failed", error);
+      console.error("Documents delete failed", error);
     }
   };
 
@@ -330,7 +311,6 @@ const UniversityActionPopOver: React.FC<IActionPopoverContainerUniversityProps> 
 
     const uploadedDocList: any = formik?.values.documents?.map((file: File) => file) || [];
 
-    // Create a set of existing UIDs for quick lookup
     const existingUIDs = new Set(uploadedDocList.map((file: any) => file.uid));
 
     fileList.forEach((file) => {
@@ -339,11 +319,7 @@ const UniversityActionPopOver: React.FC<IActionPopoverContainerUniversityProps> 
       }
     });
 
-    formik.setFieldValue(
-      "documents",
-      // fileList.map((file) => file.originFileObj),
-      uploadedDocList,
-    );
+    formik.setFieldValue("documents", uploadedDocList);
   };
 
   const dispatch = useAppDispatch();
@@ -356,7 +332,7 @@ const UniversityActionPopOver: React.FC<IActionPopoverContainerUniversityProps> 
           message: `${file.name} ${translator("erpCoordinator.beforeUploadMsg")} ${maxSizeMB} MB.`,
         }),
       );
-      return AntdUpload.LIST_IGNORE; // This will prevent the file from being added to the list
+      return AntdUpload.LIST_IGNORE;
     }
     return false;
   };
@@ -376,10 +352,7 @@ const UniversityActionPopOver: React.FC<IActionPopoverContainerUniversityProps> 
 
       results = await Promise.all(uploadPromises);
 
-      console.log("All files uploaded to digital ocean successfully:", results);
-
       const allUploadsSuccessful = results.every((result) => result === true);
-      console.log("All uploads successful:", allUploadsSuccessful);
 
       if (allUploadsSuccessful) {
         uploadFileApiCall(documentsPathArray, visionMissionUid);
@@ -405,21 +378,12 @@ const UniversityActionPopOver: React.FC<IActionPopoverContainerUniversityProps> 
 
       const response = await uploadDocument(saveDocUrlsToBackendRequestParams);
 
-      // TODO:
-      // const allUploadsSuccessful = response?.data?.data.every((response) => result === true);
-
-      // if (allUploadsSuccessful) {
-      // refetchErpCoordinatorsListApi();
       if (response?.data) {
         dispatch(visionMissionuniversityApi.util.invalidateTags(["university"]));
-        // }
         dispatch(setNotification({ type: SUCCESS, message: translator("documents.documentsUploadSuccess") }));
       }
-
-      console.log("Upload files to backend api response", response);
     } catch (error) {
-      // TODO: add console.error everywhere
-      console.log("Error while multiple files api call", error);
+      console.error("Error while multiple files api call", error);
     }
   };
 
@@ -430,7 +394,7 @@ const UniversityActionPopOver: React.FC<IActionPopoverContainerUniversityProps> 
       const fileList: any = newlyUploadedFiles
         .filter((file: any) => {
           if (file.originFileObj && file.originFileObj.size > maxSizeBytes && file.status === "uploading") {
-            return false; // Exclude files that exceed the size limit
+            return false;
           }
           return true;
         })
@@ -453,7 +417,6 @@ const UniversityActionPopOver: React.FC<IActionPopoverContainerUniversityProps> 
       if (deleteApiCallResponse) {
         dispatch(visionMissionuniversityApi.util.invalidateTags(["university"]));
 
-        // formik.values set doc in formik after delete
         formik.setFieldValue(
           "documents",
           formik?.values?.documents?.filter((doc: any) => doc?.attributes?.uid != documentUid),
@@ -461,11 +424,9 @@ const UniversityActionPopOver: React.FC<IActionPopoverContainerUniversityProps> 
         dispatch(visionMissionuniversityApi.util.invalidateTags(["university"]));
       }
     } catch (error) {
-      console.log("Document delete failed", error);
+      console.error("Document delete failed", error);
     }
   };
-
-  // CODE FOR REFERENCE
 
   const handleDeleteFile = async (filePath: string, documentUid: string) => {
     const deleteFromDigitalOceanResponse = await deleteDocumentFromDigitalOcean(filePath);
@@ -483,7 +444,7 @@ const UniversityActionPopOver: React.FC<IActionPopoverContainerUniversityProps> 
     try {
       await s3ClientSingleton.downloadFile(filePath);
     } catch (error) {
-      console.log("File download fail");
+      console.error("File download fail");
     }
   };
 
@@ -502,7 +463,16 @@ const UniversityActionPopOver: React.FC<IActionPopoverContainerUniversityProps> 
         resourceable_type: SCHEMA_NAMES.VISION_AND_MISSION,
       }).unwrap();
 
-      formik.setFieldValue("documents", response?.data);
+      // Update Formik documents field only if the action is EDIT
+      if (selectedAction === EDIT) {
+        formik.setFieldValue("documents", response?.data);
+      }
+
+      // Update filesListMap with fetched documents
+      setFilesListMap((prevMap) => ({
+        ...prevMap,
+        [uid]: response?.data,
+      }));
     } catch (error) {
       console.error("Error fetching documents:", error);
     }
@@ -557,6 +527,7 @@ const UniversityActionPopOver: React.FC<IActionPopoverContainerUniversityProps> 
           ) : (
             <UniversityDeleteModal
               item={item}
+              formik={formik}
               components={components}
               selectedEducationalistLabel={selectedEducationalistLabel}
               handleDownloadFile={handleDownloadFile}
