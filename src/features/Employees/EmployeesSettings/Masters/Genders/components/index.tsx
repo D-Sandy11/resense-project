@@ -22,10 +22,12 @@ const GenderComponent: React.FC<IGenderProps> = ({
   handleOnCancel,
 }) => {
   return (
-    <AntdFlex vertical gap="large" className="flex-1 ovf-y px-1 py-1.5">
+    <AntdFlex vertical gap="middle" className="flex-1 ovf-y p-1">
       <AntdFlex justify="space-between">
-        <AntdFlex gap="small">
-          <AntdTypography.Title level={4}> {translator("employeeMasters.gender.title")}</AntdTypography.Title>
+        <AntdFlex gap="small" align="center">
+          <AntdTypography.Text className="fs-5 fw-bold">
+            {translator("employeeMasters.gender.title")}
+          </AntdTypography.Text>
           <AntdTooltip placement="right" title={translator("employeeMasters.gender.tooltip")}>
             <InfoCircleOutlined style={{ color: themeConfig.token.secondaryGrey }} />
           </AntdTooltip>

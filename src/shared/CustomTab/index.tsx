@@ -13,9 +13,10 @@ interface TabsComponentProps {
   items: TabItem[];
   primaryButtonText?: string;
   handlePrimaryButtonClick?: () => void;
+  className?: string;
 }
 
-const Tabs: React.FC<TabsComponentProps> = ({ items, primaryButtonText, handlePrimaryButtonClick }) => {
+const Tabs: React.FC<TabsComponentProps> = ({ items, primaryButtonText, handlePrimaryButtonClick, className }) => {
   const location = useLocation();
   const [activeKey, setActiveKey] = useState<string>(items[0].key);
 
@@ -41,7 +42,7 @@ const Tabs: React.FC<TabsComponentProps> = ({ items, primaryButtonText, handlePr
   };
 
   return (
-    <>
+    <AntdFlex vertical className={`rs-tab-wrap flex-1 ovf-y ${className}`}>
       <AntdFlex vertical gap="middle" className="rs-tabs">
         <AntdTabs
           activeKey={activeKey}
@@ -51,7 +52,7 @@ const Tabs: React.FC<TabsComponentProps> = ({ items, primaryButtonText, handlePr
           {items.map((item) => (
             <AntdTabs.TabPane
               tab={
-                <Link style={{ padding: 20 }} to={item.key}>
+                <Link className="fs-3" to={item.key}>
                   {item.label}
                 </Link>
               }
@@ -61,7 +62,7 @@ const Tabs: React.FC<TabsComponentProps> = ({ items, primaryButtonText, handlePr
           ))}
         </AntdTabs>
       </AntdFlex>
-      <AntdFlex vertical gap="middle" className="flex-1 ovf-y">
+      <AntdFlex vertical gap="middle" className="rs-tab-body flex-1 ovf-y">
         <Routes>
           <Route index element={<Navigate to={activeKey} replace />} />
           {items.map((item) => (
@@ -71,7 +72,7 @@ const Tabs: React.FC<TabsComponentProps> = ({ items, primaryButtonText, handlePr
         </Routes>
         <Outlet />
       </AntdFlex>
-    </>
+    </AntdFlex>
   );
 };
 

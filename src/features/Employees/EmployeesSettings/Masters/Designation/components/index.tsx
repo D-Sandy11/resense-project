@@ -27,11 +27,11 @@ const DesignationComponent: React.FC<IDesignationProps> = ({
   handleOnCancel,
 }) => {
   return (
-    <AntdFlex vertical gap="large" className="flex-1 ovf-y px-1 py-1.5">
+    <AntdFlex vertical gap="middle" className="flex-1 ovf-y px-1 py-1.5">
       <AntdFlex justify="space-between">
-        <AntdFlex gap="small">
-          <AntdTypography.Title level={4}>{translator("employeeMasters.designation.title")}</AntdTypography.Title>
-        </AntdFlex>
+        <AntdTypography.Text className="fs-5 fw-bold">
+          {translator("employeeMasters.designation.title")}
+        </AntdTypography.Text>
         <AntdFlex gap="middle">
           {!isReordering ? (
             <>

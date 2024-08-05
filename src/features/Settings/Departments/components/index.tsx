@@ -47,7 +47,7 @@ const DepartmentsComponent: React.FC<IDepartmentComponent> = ({
         isPagination={false}
         dataSource={activeDepatList}
         columns={departmentColumns(organisationType)}
-        className="wp100"
+        className="wp100 pt-1"
       />
     );
   };
@@ -58,7 +58,7 @@ const DepartmentsComponent: React.FC<IDepartmentComponent> = ({
         isPagination={false}
         dataSource={closedDepatList}
         columns={departmentColumns(organisationType, true)}
-        className="wp100"
+        className="wp100 pt-1"
       />
     );
   };
@@ -75,7 +75,7 @@ const DepartmentsComponent: React.FC<IDepartmentComponent> = ({
     switch (activeView) {
       case ACADEMIC:
         return (
-          <AntdFlex vertical gap="large" className="p-0.75">
+          <AntdFlex vertical gap="large" className="p-1 flex-1 ovf-y">
             <CustomTabs
               items={items}
               primaryButtonText={translator("settings.departments.createDepartment")}
@@ -85,7 +85,7 @@ const DepartmentsComponent: React.FC<IDepartmentComponent> = ({
         );
       case NONACADEMIC:
         return (
-          <AntdFlex vertical gap="small" className="p-0.75">
+          <AntdFlex vertical gap="small" className="p-1 flex-1 ovf-y">
             <AntdFlex justify="flex-end">
               <AntdButton type="primary" onClick={toggleCreateAcademicDept}>
                 {translator("settings.departments.createNonDepartment")}
