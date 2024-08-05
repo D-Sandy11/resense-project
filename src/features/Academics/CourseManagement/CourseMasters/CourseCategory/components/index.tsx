@@ -2,7 +2,7 @@ import React from "react";
 
 import CourseCategoryModalBody from "@/features/Academics/CourseManagement/CourseMasters/CourseCategory/components/CourseCategoryModelBody";
 
-import { AntdButton, AntdCol, AntdFlex, AntdRow, AntdSelect, Typography } from "@/core/AntdWrappers";
+import { AntdButton, AntdCol, AntdFlex, AntdRow, AntdSelect, AntdTypography } from "@/core/AntdWrappers";
 import { CustomTable } from "@/shared/CustomTable";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import NewCustomModal from "@/shared/NewCustomModal";
@@ -21,7 +21,7 @@ import {
 import { CREATE_FORM } from "@/features/Academics/CourseManagement/CourseMasters/CourseCategory/constant";
 
 const formName = CREATE_FORM;
-const { Text } = Typography;
+const { Text } = AntdTypography;
 
 const CourseCatgoriesComponent: React.FC<ICourseCatgoriesComponentProps> = ({
   form,
@@ -51,34 +51,31 @@ const CourseCatgoriesComponent: React.FC<ICourseCatgoriesComponentProps> = ({
             <CustomAsteriskMark value={translator("courseMaster.category.sub_faculty")} />
             <AntdSelect
               placeholder={translator("courseMaster.category.selectSubFaculty")}
-              //TODO Saniya: do this later Onchange
               onChange={(value, option) => handleSubfacultyChange(value, option as ISubFaculty)}
               options={sub_faculties}
               className="wp100"
               value={selectedSubFacultyLabel}
             />
           </AntdCol>
-          <AntdCol span={10} offset={15}>
-            <AntdButton type="link" disabled icon={<ImportOutlined />}>
-              {translator("courseMaster.importData")}
-            </AntdButton>
-
-            <AntdButton type="link" disabled icon={<DiffOutlined />}>
-              {translator("courseMaster.bulkEdit")}
-            </AntdButton>
-
-            <AntdButton
-              className="rs-org-btn-icon"
-              type="link"
-              disabled={!dataSource.length}
-              icon={<DownloadOutlined />}
-              onClick={handleOnDownload}
-            >
-              {" "}
-              {translator("courseMaster.download")}
-            </AntdButton>
-          </AntdCol>
         </AntdRow>
+
+        <AntdFlex justify="flex-end">
+          <AntdButton type="link" disabled icon={<ImportOutlined />}>
+            {translator("courseMaster.importData")}
+          </AntdButton>
+          <AntdButton type="link" disabled icon={<DiffOutlined />}>
+            {translator("courseMaster.bulkEdit")}
+          </AntdButton>
+          <AntdButton
+            className="rs-org-btn-icon"
+            type="link"
+            disabled={!dataSource.length}
+            icon={<DownloadOutlined />}
+            onClick={handleOnDownload}
+          >
+            {translator("courseMaster.download")}
+          </AntdButton>
+        </AntdFlex>
 
         <AntdFlex className="flex-1 ovf-y">
           <CustomTable dataSource={dataSource} columns={categoryColumns()} isPagination={false} className="wp100" />

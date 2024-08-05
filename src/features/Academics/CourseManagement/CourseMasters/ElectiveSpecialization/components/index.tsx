@@ -2,7 +2,7 @@ import React from "react";
 
 import ElectiveSpecializationModalBody from "@/features/Academics/CourseManagement/CourseMasters/ElectiveSpecialization/components/ElectiveSpecializationModalBody";
 
-import { AntdButton, AntdCol, AntdFlex, AntdRow, AntdSelect, Typography } from "@/core/AntdWrappers";
+import { AntdButton, AntdCol, AntdFlex, AntdRow, AntdSelect, AntdTypography } from "@/core/AntdWrappers";
 import { CustomTable } from "@/shared/CustomTable";
 import NewCustomModal from "@/shared/NewCustomModal";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
@@ -21,7 +21,7 @@ import {
 import { CREATE_FORM } from "@/features/Academics/CourseManagement/CourseMasters/ElectiveSpecialization/constant";
 
 const formName = CREATE_FORM;
-const { Text } = Typography;
+const { Text } = AntdTypography;
 
 const ElectiveSpecializationComponent: React.FC<IElectiveSpecializationComponentProps> = ({
   form,
@@ -57,27 +57,24 @@ const ElectiveSpecializationComponent: React.FC<IElectiveSpecializationComponent
               value={selectedSubFacultyLabel}
             />
           </AntdCol>
-          <AntdCol span={10} offset={15}>
-            <AntdButton type="link" disabled icon={<ImportOutlined />}>
-              {translator("courseMaster.importData")}
-            </AntdButton>
-
-            <AntdButton type="link" disabled icon={<DiffOutlined />}>
-              {translator("courseMaster.bulkEdit")}
-            </AntdButton>
-
-            <AntdButton
-              className="rs-org-btn-icon"
-              type="link"
-              disabled={!dataSource.length}
-              icon={<DownloadOutlined />}
-              onClick={handleOnDownload}
-            >
-              {" "}
-              {translator("courseMaster.download")}
-            </AntdButton>
-          </AntdCol>
         </AntdRow>
+        <AntdFlex justify="flex-end">
+          <AntdButton type="link" disabled icon={<ImportOutlined />}>
+            {translator("courseMaster.importData")}
+          </AntdButton>
+          <AntdButton type="link" disabled icon={<DiffOutlined />}>
+            {translator("courseMaster.bulkEdit")}
+          </AntdButton>
+          <AntdButton
+            className="rs-org-btn-icon"
+            type="link"
+            disabled={!dataSource.length}
+            icon={<DownloadOutlined />}
+            onClick={handleOnDownload}
+          >
+            {translator("courseMaster.download")}
+          </AntdButton>
+        </AntdFlex>
 
         <AntdFlex className="flex-1 ovf-y">
           <CustomTable

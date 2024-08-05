@@ -1,6 +1,6 @@
 import React from "react";
 
-import { AntdCol, AntdForm, AntdInput, AntdRow, AntdFlex, Typography, AntdTypography } from "@/core/AntdWrappers";
+import { AntdCol, AntdForm, AntdInput, AntdRow, AntdFlex, AntdTypography } from "@/core/AntdWrappers";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import translator from "@/i18n/translator";
 import { humanizeText } from "@/utils/textUtils";
@@ -8,7 +8,7 @@ import { humanizeText } from "@/utils/textUtils";
 import { VALIDATE_START_WITH_NUMBER } from "@/features/Academics/CourseManagement/constants";
 import { IResultToolTypeModalBody } from "@/features/Academics/CourseManagement/CourseMasters/courseMaster";
 
-const { Text } = Typography;
+const { Text } = AntdTypography;
 
 const ResultToolTypeModalBody: React.FC<IResultToolTypeModalBody> = ({
   formName,
@@ -27,12 +27,10 @@ const ResultToolTypeModalBody: React.FC<IResultToolTypeModalBody> = ({
         </AntdFlex>
       ) : (
         <>
-          <AntdFlex vertical={true} gap={12}>
-            <AntdTypography.Text className="fs-5 fw-medium">
-              {translator("courseMaster.result_tool_type.title")}{" "}
-            </AntdTypography.Text>
-            <AntdRow gutter={152}>
-              <AntdCol span={8}>
+          <AntdFlex vertical={true} gap={22}>
+            <Text className="fs-5 fw-medium">{translator("courseMaster.result_tool_type.title")} </Text>
+            <AntdRow gutter={152} className="px-0.5">
+              <AntdCol span={9}>
                 <CustomAsteriskMark value={translator("courseMaster.result_tool_type.result_tool_type")} />
                 <AntdForm.Item
                   name="name"

@@ -2,7 +2,7 @@ import React from "react";
 
 import ResultToolTypeModalBody from "@/features/Academics/CourseManagement/CourseMasters/FinalResultToolType/components/ResultToolTypeModalBody";
 
-import { AntdButton, AntdCol, AntdFlex, AntdRow, Typography } from "@/core/AntdWrappers";
+import { AntdButton, AntdFlex, AntdTypography } from "@/core/AntdWrappers";
 import { ImportOutlined, DiffOutlined, DownloadOutlined } from "@/core/AntdIconsWrappers";
 import { CustomTable } from "@/shared/CustomTable";
 import NewCustomModal from "@/shared/NewCustomModal";
@@ -17,7 +17,7 @@ import { IResultToolTypeComponentProps } from "@/features/Academics/CourseManage
 import { CREATE_FORM } from "@/features/Academics/CourseManagement/CourseMasters/FinalResultToolType/constant";
 
 const formName = CREATE_FORM;
-const { Text } = Typography;
+const { Text } = AntdTypography;
 
 const ResultToolTypeComponent: React.FC<IResultToolTypeComponentProps> = ({
   form,
@@ -37,28 +37,24 @@ const ResultToolTypeComponent: React.FC<IResultToolTypeComponentProps> = ({
             {translator("courseMaster.result_tool_type.addButton")}
           </AntdButton>
         </AntdFlex>
-        <AntdRow>
-          <AntdCol span={10} offset={15}>
-            <AntdButton type="link" disabled icon={<ImportOutlined />}>
-              {translator("courseMaster.importData")}
-            </AntdButton>
 
-            <AntdButton type="link" disabled icon={<DiffOutlined />}>
-              {translator("courseMaster.bulkEdit")}
-            </AntdButton>
-
-            <AntdButton
-              className="rs-org-btn-icon"
-              type="link"
-              disabled={!dataSource.length}
-              icon={<DownloadOutlined />}
-              onClick={handleOnDownload}
-            >
-              {" "}
-              {translator("courseMaster.download")}
-            </AntdButton>
-          </AntdCol>
-        </AntdRow>
+        <AntdFlex justify="flex-end">
+          <AntdButton type="link" disabled icon={<ImportOutlined />}>
+            {translator("courseMaster.importData")}
+          </AntdButton>
+          <AntdButton type="link" disabled icon={<DiffOutlined />}>
+            {translator("courseMaster.bulkEdit")}
+          </AntdButton>
+          <AntdButton
+            className="rs-org-btn-icon"
+            type="link"
+            disabled={!dataSource.length}
+            icon={<DownloadOutlined />}
+            onClick={handleOnDownload}
+          >
+            {translator("courseMaster.download")}
+          </AntdButton>
+        </AntdFlex>
 
         <AntdFlex className="flex-1 ovf-y">
           <CustomTable dataSource={dataSource} columns={categoryColumns()} isPagination={false} className="wp100" />
