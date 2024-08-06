@@ -10,6 +10,8 @@ import { IDownloadReportProps } from "@/features/VisionAndMission/UniversityInst
 
 import { UNIVERSITY } from "@/features/VisionAndMission/contants";
 
+import "./styles.scss";
+
 const DownloadReportModal: React.FC<IDownloadReportProps> = ({
   formik,
   selectedEducationalist,
@@ -42,6 +44,7 @@ const DownloadReportModal: React.FC<IDownloadReportProps> = ({
         )}
         <AntdCol span={12}>
           <AntdForm.Item
+            className="academic-year"
             label={translator("visiosnAndMission.universityOrInstitue.academicYear")}
             required
             validateStatus={formik.touched.academicYears && formik.errors.academicYears ? "error" : ""}

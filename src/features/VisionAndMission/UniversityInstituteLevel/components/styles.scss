@@ -20,3 +20,13 @@
     }
   }
 }
+
+.academic-year {
+  .rs-org-select {
+    .ant-select-selector {
+      &:hover {
+        cursor: pointer;
+      }
+    }
+  }
+}

@@ -152,6 +152,7 @@ export interface IActionPopoverContainerUniversityProps {
 
 export interface IUniversityDeleteProps {
   item: IVisionAndMissionData;
+  formik: FormikProps<FormValues>;
   components: IMissionComponent[];
   selectedEducationalistLabel?: string;
   handleDownloadFile: (filePath: string) => void;

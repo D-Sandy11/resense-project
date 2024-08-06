@@ -139,6 +139,7 @@ export interface IEducationalProps {
   value: string;
   label: string;
   departments: IDepartmentListProps[];
+  is_department_exist: boolean;
 }
 
 export interface IEducationalUnitResponse {

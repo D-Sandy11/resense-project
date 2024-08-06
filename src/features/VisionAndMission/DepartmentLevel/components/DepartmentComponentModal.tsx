@@ -335,8 +335,8 @@ const DepartmentComponentModal: React.FC<IDeaprtmentProps> = ({
             {translator("visiosnAndMission.universityOrInstitue.mission_components")}
           </Text>
           <AntdFlex vertical gap={22}>
-            <AntdRow className="px-0.5">
-              <AntdCol span={8}>
+            <AntdRow className="px-0.5" gutter={160}>
+              <AntdCol span={16}>
                 <AntdCard
                   className="rs-ord-add-card"
                   title={translator("visiosnAndMission.universityOrInstitue.mission_components")}

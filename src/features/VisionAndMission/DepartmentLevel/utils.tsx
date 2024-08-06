@@ -78,6 +78,7 @@ export const downloadInitalValues = {
   dept_uid: "",
   from_year: "",
   to_year: "",
+  mission_components: [],
   academicYears: [] as string[],
   documents: [],
 };

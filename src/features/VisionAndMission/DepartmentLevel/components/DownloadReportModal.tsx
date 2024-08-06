@@ -9,6 +9,8 @@ import translator from "@/i18n/translator";
 import { UNIVERSITY } from "@/features/VisionAndMission/contants";
 import { IDownloadReportProps } from "@/features/VisionAndMission/DepartmentLevel/department";
 
+import "@/features/VisionAndMission/UniversityInstituteLevel/components/styles.scss";
+
 const DownloadReportModal: React.FC<IDownloadReportProps> = ({
   formik,
   selectedEducationalist,
@@ -56,6 +58,7 @@ const DownloadReportModal: React.FC<IDownloadReportProps> = ({
       <AntdRow gutter={60}>
         <AntdCol span={12}>
           <AntdForm.Item
+            className="academic-year"
             label={translator("visiosnAndMission.universityOrInstitue.academicYear")}
             required
             validateStatus={formik.touched.academicYears && formik.errors.academicYears ? "error" : ""}
