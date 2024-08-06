@@ -199,13 +199,17 @@ const UniversityInstitute = () => {
   const handleOnSubmit = (values: IVisionAndMissionRequest) => {
     switch (selectedAction) {
       case DOWNLOAD:
-        return handleOnDownload();
+        refetchData().then(() => {
+          handleOnDownload();
+        });
+        break;
       default:
         return handleOnCreate(values as IVisionAndMissionRequest);
     }
   };
 
-  const handleOnDownload = () => {
+  const handleOnDownload = async () => {
+    dispatch(visionMissionuniversityApi.util.invalidateTags([UNIVERSITY]));
     const visionAndMissionUids = concatenatedYears
       .filter((year) => formik.values.academicYears.includes(year.value))
       .map((year) => year.uid);
@@ -228,6 +232,7 @@ const UniversityInstitute = () => {
       }
       toggleModalOpen();
       setShouldFetch(false);
+      formik.resetForm();
     }
   }, [shouldFetch, downloadReportData]);
 
