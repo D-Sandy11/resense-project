@@ -125,7 +125,7 @@ const EmployeeLoginsComponent: React.FC<IEmployeeLoginsComponentProps> = ({
       {/* Employees Table Section */}
       <AntdFlex className="flex-1 ovf-auto">
         <CustomTable
-          scroll={{ x: true }}
+          scroll={{ x: true, y: "true" }}
           rowSelection={{ selectedRowKeys, onChange: onSelectChange }}
           isPagination={{
             showQuickJumper: false,
