@@ -1,11 +1,6 @@
 import React from "react";
 
 import {
-  IEmployeeLoginsComponentProps,
-  IEmployeeApiResponseData,
-} from "@/features/Employees/EmployeeLogins/EmployeeLogins";
-
-import {
   AntdButton,
   AntdCard,
   AntdCol,
@@ -16,6 +11,11 @@ import {
   AntdSpace,
   Typography,
 } from "@/core/AntdWrappers";
+
+import {
+  IEmployeeLoginsComponentProps,
+  IEmployeeApiResponseData,
+} from "@/features/Employees/EmployeeLogins/EmployeeLogins";
 
 import { CaretDownOutlined, ProfileFilled } from "@/core/AntdIconsWrappers";
 import CustomFilterSelector from "@/shared/CustomFilterSelector";
