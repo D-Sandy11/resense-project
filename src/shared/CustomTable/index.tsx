@@ -22,6 +22,7 @@ import { IEducationalUnitResponse } from "@/features/Settings/EducationalUnit/ed
 import {
   IClassDetailData,
   IComponents,
+  IProgramColumns,
   IProgramStructureItem,
   ITermTypeData,
 } from "@/features/Settings/AcademicMasters/ProgramStructures/programStructure";
@@ -62,6 +63,7 @@ type ICommonType =
   | IFacultyData
   | IProgramRequirement
   | IProgramStructureItem
+  | IProgramColumns
   | IEducationalUnitResponse
   | IDepartment
   | IDepartmentAttributes

@@ -1,4 +1,4 @@
-import React, { useContext, useEffect } from "react";
+import React, { useContext } from "react";
 
 import { AntdForm, AntdSelect } from "@/core/AntdWrappers";
 
@@ -95,12 +95,18 @@ const EditableCell: React.FC<React.PropsWithChildren<IEditableCell>> = ({
   };
 
   //To save row data
-  const save = async () => {
+  const handleOnChange = async (value: string) => {
     try {
-      const values = await rowForm.validateFields();
-      rowForm.setFieldsValue({ [dataIndex]: record[dataIndex] });
+      if (isFinalExamApplicable && value === NO) {
+        rowForm.setFieldsValue({ FINAL_EXAM_CONDUCTIONS: NA });
+        const values = await rowForm.validateFields();
+        handleSave({ ...record, ...values });
+      } else {
+        rowForm.setFieldsValue({ [dataIndex]: value });
 
-      handleSave({ ...record, ...values });
+        const values = await rowForm.validateFields();
+        handleSave({ ...record, ...values });
+      }
     } catch (errInfo) {
       console.log("Save failed:", errInfo);
     }
@@ -122,13 +128,6 @@ const EditableCell: React.FC<React.PropsWithChildren<IEditableCell>> = ({
     }
   };
 
-  // UseEffect to set the field value to "NA" when finalExamApplicable is "no"
-  useEffect(() => {
-    if (finalExamApplicable && finalExamApplicable === NO && isFinalExamConductions) {
-      rowForm.setFieldsValue({ [dataIndex]: NA });
-    }
-  }, [finalExamApplicable, isFinalExamConductions, dataIndex, rowForm]);
-
   //Render cell compoennet
   if (finalExamApplicable === NO && isFinalExamConductions) {
     childNode = <span>{NA}</span>;
@@ -136,13 +135,13 @@ const EditableCell: React.FC<React.PropsWithChildren<IEditableCell>> = ({
     childNode = (
       <AntdForm.Item
         required
-        key={dataIndex}
+        key={`${record.uid}-${dataIndex}`}
         name={dataIndex}
         rules={[{ required: true, message: `${translator(title?.props?.value)} is required` }]}
         validateTrigger={["onChange"]}
         initialValue={getInitialValue()}
       >
-        <AntdSelect disabled={isFieldDisabled} options={getOptions(dataIndex)} onSelect={save} onChange={save} />
+        <AntdSelect disabled={isFieldDisabled} options={getOptions(dataIndex)} onChange={handleOnChange} />
       </AntdForm.Item>
     );
   }

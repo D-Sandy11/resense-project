@@ -250,6 +250,9 @@
         "termTypeTooltip": "Add only if there are parallel odd batch(es)",
         "addTermType": "Add Term Type",
         "programStructureNameRequired": "Please Enter Name",
+        "programStructureNameAlphabetOnly": "Please enter a valid name with only letters and spaces.",
+        "nameErrorMin": "Name should be greater than 2 characters",
+        "nameErrorMax": "Name should be less than 20 characters",
         "programDurationRequired": "Please Enter Duration",
         "noOfClassesRequired": "Please Enter No. Of Classes",
         "academicPatternRequired": "Please Enter Academic Pattern",
@@ -257,7 +260,7 @@
         "additionalMandatoryInternshipRequired": "Please Enter Additional Mandatory Internship",
         "internshipDurationRequired": "Please Enter Internship Duration",
         "noOfCreditsReuired": "Please Enter No. Of Credits",
-        "noOfCreditsMinMax": "No. Of Credits(if any) Must Be Between 0-99",
+        "noOfCreditsMinMax": "No. Of Credits(if any) Must Be Between 0-999",
         "promotionAlgorithmnRequired": "Please Enter Promotion Algorithm"
       }
     },

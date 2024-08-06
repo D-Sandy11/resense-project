@@ -7,7 +7,6 @@ import ProgramStructureModalBody from "@/features/Settings/AcademicMasters/Progr
 import NewCustomModal from "@/shared/NewCustomModal";
 
 import {
-  IClassDetailData,
   IComponents,
   IProgramColumns,
   IProgramStructure,
@@ -32,12 +31,16 @@ export interface IProgramStructuresComponent {
   handleOnSubmit: (values: IProgramStructure) => void;
   noOfClasses: string;
   components: IComponents;
-  dataSource: IClassDetailData[];
   columns: IProgramColumns[];
   handleOnAddTermType: () => void;
   handleOnDeleteTermType: () => void;
   termTypeDataSource: ITermTypeData[];
   isPromotionAlgoNo: boolean;
+  handleOnNoClassesChange?: (value: number) => void;
+  handleOnAcademicPatternChange?: (value: string) => void;
+  handleOnAcademicAndExamPatternChange?: (value: string) => void;
+  handleOnAdditionalMandatoryInternship?: (value: string) => void;
+  isPromotionAlgoDisabled: boolean;
 }
 
 const ProgramStructuresComponent: React.FC<IProgramStructuresComponent> = ({
@@ -52,12 +55,16 @@ const ProgramStructuresComponent: React.FC<IProgramStructuresComponent> = ({
   handleOnSubmit,
   noOfClasses,
   components,
-  dataSource,
   columns,
   handleOnAddTermType,
   handleOnDeleteTermType,
   termTypeDataSource,
   isPromotionAlgoNo,
+  handleOnNoClassesChange,
+  handleOnAcademicPatternChange,
+  handleOnAcademicAndExamPatternChange,
+  handleOnAdditionalMandatoryInternship,
+  isPromotionAlgoDisabled,
 }) => {
   const formName = "programStructures";
 
@@ -75,6 +82,7 @@ const ProgramStructuresComponent: React.FC<IProgramStructuresComponent> = ({
           isPagination={false}
           dataSource={programStructureList || []}
           columns={programColumns()}
+          scroll={{ x: true }}
         />
       </AntdFlex>
 
@@ -100,13 +108,17 @@ const ProgramStructuresComponent: React.FC<IProgramStructuresComponent> = ({
           handleOnSubmit={handleOnSubmit}
           noOfClasses={noOfClasses}
           components={components}
-          dataSource={dataSource}
           columns={columns}
           initialValues={initialValues}
           handleOnAddTermType={handleOnAddTermType}
           handleOnDeleteTermType={handleOnDeleteTermType}
           termTypeDataSource={termTypeDataSource}
           isPromotionAlgoNo={isPromotionAlgoNo}
+          handleOnNoClassesChange={handleOnNoClassesChange}
+          handleOnAcademicPatternChange={handleOnAcademicPatternChange}
+          handleOnAcademicAndExamPatternChange={handleOnAcademicAndExamPatternChange}
+          handleOnAdditionalMandatoryInternship={handleOnAdditionalMandatoryInternship}
+          isPromotionAlgoDisabled={isPromotionAlgoDisabled}
         />
       </NewCustomModal>
     </AntdFlex>

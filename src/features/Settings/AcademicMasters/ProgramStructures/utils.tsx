@@ -30,6 +30,7 @@ export const updatedInitialValues = (programStructureData: IProgramStructure | u
   additional_internship_duration: programStructureData?.additional_internship_duration,
   apply_promotion_algo: programStructureData?.apply_promotion_algo,
   internship_no_of_credits: programStructureData?.internship_no_of_credits,
+  class_details: programStructureData?.ae_pattern,
 });
 
 //Initial values of create Form
@@ -43,6 +44,24 @@ export const initialValues: IProgramStructure = {
   additional_internship_duration: "",
   apply_promotion_algo: "",
   internship_no_of_credits: "",
+  class_details: [],
+};
+
+//Validate Class details
+export const validateClassDetails = (_: unknown, value: IClassDetailData[]) => {
+  return new Promise<void>((resolve, reject) => {
+    if (!value || !Array.isArray(value)) {
+      return reject(new Error("Class details must be an array."));
+    }
+
+    const isEveryItemFilled = value.every((item) => item && Object.values(item).every(Boolean));
+
+    if (isEveryItemFilled) {
+      return resolve();
+    }
+
+    return reject(new Error("All class details must be filled."));
+  });
 };
 
 //Action list configuration
@@ -224,6 +243,7 @@ const programColumns = (): IProgramColumns[] => [
   {
     title: translator("settings.academicMasters.programStructure.columns.action"),
     key: "action",
+    fixed: "right",
     render: (value: { attributes: IProgramStructure }) => <ActionPopoverContainer item={value.attributes} />,
   },
 ];

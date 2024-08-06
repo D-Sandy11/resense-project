@@ -21,7 +21,16 @@ import {
   ITermTypeData,
 } from "@/features/Settings/AcademicMasters/ProgramStructures/programStructure";
 import { AntdForm } from "@/core/AntdWrappers";
-import { FORM_KEYS, NO } from "@/features/Settings/AcademicMasters/ProgramStructures/constants";
+import {
+  ACADEMIC_PATTERN_CONSTANTS,
+  DIFFERENT,
+  FORM_KEYS,
+  NA,
+  NO,
+  SAME,
+  TERM_WISE,
+  YES,
+} from "@/features/Settings/AcademicMasters/ProgramStructures/constants";
 import {
   PROGRAM_DURATIONS_CONSTANTS,
   NO_OF_CLASSES_CONSTANTS,
@@ -33,6 +42,7 @@ import {
   CUSTOM_ACADEMIC_EXAM_PATTERN_CONSTANTS,
 } from "@/features/Settings/constants";
 import { IErrorResponse, ISelectOption } from "@/features/Settings/settings";
+const { ANNUAL } = ACADEMIC_PATTERN_CONSTANTS;
 
 const ProgramStructures: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -41,11 +51,11 @@ const ProgramStructures: React.FC = () => {
   //Set modified program structure list data
   const [modifiedProgramStructureList, setModifiedProgramStructureList] = useState<IProgramStructureItem[]>([]);
 
-  // Class details table data
-  const [dataSource, setDatasource] = useState<IClassDetailData[]>([]);
-
   // Term Type table data
   const [termTypeDataSource, setTermTypeDataSource] = useState<ITermTypeData[]>([]);
+
+  //Promotional algorithm disable state
+  const [isPromotionAlgoDisabled, setPromotionAlgoDisabled] = useState<boolean>(false);
 
   // Update faculty of study mutation
   const [createProgramStructureMutation] = useCreateNewProgramStructureMutation();
@@ -81,6 +91,7 @@ const ProgramStructures: React.FC = () => {
   const academicAndExamPattern = AntdForm.useWatch(FORM_KEYS.ACADEMIC_EXAM_PATTERN, form);
   const academicPattern = AntdForm.useWatch(FORM_KEYS.ACADEMIC_PATTERN, form);
   const promotionAlgo = AntdForm.useWatch(FORM_KEYS.APPLY_PROMOTION_ALGO, form);
+  const classDetails = AntdForm.useWatch(FORM_KEYS.CLASS_DETAILS, form);
 
   const isPromotionAlgoNo = promotionAlgo === NO;
 
@@ -88,6 +99,13 @@ const ProgramStructures: React.FC = () => {
   const EditableRow: React.FC<IEditableRow> = ({ index, ...props }) => {
     // Table's form instance
     const [rowForm] = AntdForm.useForm();
+
+    //to validate fields if any field is empty
+    useEffect(() => {
+      if (academicAndExamPattern || academicPattern) {
+        rowForm.validateFields();
+      }
+    }, [academicAndExamPattern, academicPattern]);
 
     return (
       <AntdForm key={index} form={rowForm} component={false}>
@@ -129,28 +147,37 @@ const ProgramStructures: React.FC = () => {
 
   // Handle on save of of cell update in the table
   const handleSave = (row: IClassDetailData) => {
-    const newData = [...dataSource];
-    const index = newData.findIndex((item) => row.key === item.key);
+    const formValues = form.getFieldsValue();
+
+    const newData = [...formValues.class_details];
+    const index = newData.findIndex((item) => row.uid === item.uid);
 
     const item = newData[index];
+
+    if (row.final_exam_applicable === NO) {
+      row.final_exam_conduction = NA;
+    }
 
     newData.splice(index, 1, {
       ...item,
       ...row,
     });
 
-    setDatasource(newData);
+    form.setFieldValue(FORM_KEYS.CLASS_DETAILS, newData);
   };
 
   // Handle on name submit
   const handleOnNameSubmit = async () => {
+    const nameValue = form.getFieldValue(FORM_KEYS.NAME);
     const response = await validateNameMutation({
       program_structure: {
-        name: form.getFieldValue(FORM_KEYS.NAME),
+        name: nameValue,
       },
     });
 
-    if ("error" in response) {
+    if (response?.data?.success) {
+      form.setFieldValue(FORM_KEYS.NAME, nameValue);
+    } else {
       const error = response.error as IErrorResponse;
       form.setFields([
         {
@@ -176,7 +203,7 @@ const ProgramStructures: React.FC = () => {
         internship_no_of_credits: values.internship_no_of_credits,
         term_type: termTypeDataSource,
       },
-      academic_exam_pattern: dataSource,
+      academic_exam_pattern: values.class_details,
     };
 
     const response = await createProgramStructureMutation(programstructureData);
@@ -203,6 +230,63 @@ const ProgramStructures: React.FC = () => {
   //Handle on delete term type
   const handleOnDeleteTermType = () => {
     setTermTypeDataSource(termTypesData?.slice(0, -1));
+  };
+
+  //Handle on no of classes change
+  const handleOnNoClassesChange = (value: number) => {
+    const formValues = form.getFieldsValue();
+
+    const selectedClassData = classData(value, formValues.class_details);
+    form.setFieldValue(FORM_KEYS.CLASS_DETAILS, selectedClassData);
+  };
+
+  //Handle on Academic Pattern change
+  const handleOnAcademicPatternChange = (value: string) => {
+    const formValues = form.getFieldsValue();
+
+    const isAcademicPatternAnnual = value === ANNUAL;
+
+    // Initialize or update the dataSource based on the academicPattern or academicAndExamPattern
+    const updatedDataSource: IClassDetailData[] = formValues.class_details?.map((record: IClassDetailData) => {
+      return {
+        ...record,
+        class_duration: isAcademicPatternAnnual ? "1" : "",
+        no_of_academic_terms: isAcademicPatternAnnual ? 1 : "",
+      };
+    });
+    form.setFieldValue(FORM_KEYS.CLASS_DETAILS, updatedDataSource);
+  };
+
+  //Handle on no of classes change
+  const handleOnAcademicAndExamPatternChange = (value: string) => {
+    const formValues = form.getFieldsValue();
+
+    const isAcademicExamPatternSame = value === SAME;
+
+    // Initialize or update the dataSource based on the academicPattern or academicAndExamPattern
+    const updatedDataSource: IClassDetailData[] = formValues.class_details?.map((record: IClassDetailData) => {
+      return {
+        ...record,
+        final_exam_applicable: isAcademicExamPatternSame ? YES : "",
+        final_exam_conduction: isAcademicExamPatternSame ? TERM_WISE : "",
+      };
+    });
+
+    form.setFieldValue(FORM_KEYS.CLASS_DETAILS, updatedDataSource);
+
+    if (isAcademicExamPatternSame) {
+      form.setFieldValue(FORM_KEYS.APPLY_PROMOTION_ALGO, "");
+    }
+  };
+
+  //Handle on additional mandatory internship
+  const handleOnAdditionalMandatoryInternship = (value: string) => {
+    if (value === NO) {
+      form.setFieldsValue({
+        [FORM_KEYS.INTERNSHIP_NO_OF_CREDITS]: "",
+        [FORM_KEYS.ADDITIONAL_INTERNSHIP_DURATION]: "",
+      });
+    }
   };
 
   //As per the discussion, Adding label of selected action to show it in the column of the table
@@ -245,11 +329,23 @@ const ProgramStructures: React.FC = () => {
     }
   }, [isPromotionAlgoNo]);
 
-  //Set number of class details columns according to the value selected
+  //This useEffect set or resets the value of promotion algorithm as per the following conditions
   useEffect(() => {
-    const selectedClassData = classData(noOfClasses, dataSource);
-    setDatasource(selectedClassData);
-  }, [noOfClasses]);
+    const hasLongDurationClass = classDetails?.some(
+      (classItem: IClassDetailData) => Number(classItem.class_duration) > 1,
+    );
+
+    const isPromotionAlgoDisabled =
+      academicAndExamPattern === DIFFERENT || (academicAndExamPattern === SAME && hasLongDurationClass);
+
+    setPromotionAlgoDisabled(isPromotionAlgoDisabled);
+
+    if (isPromotionAlgoDisabled) {
+      form.setFieldValue(FORM_KEYS.APPLY_PROMOTION_ALGO, NO);
+    } else {
+      form.setFieldValue(FORM_KEYS.APPLY_PROMOTION_ALGO, "");
+    }
+  }, [form, academicAndExamPattern, classDetails]);
 
   return (
     <ProgramStructuresComponent
@@ -264,12 +360,16 @@ const ProgramStructures: React.FC = () => {
       handleOnSubmit={handleOnSubmit}
       noOfClasses={noOfClasses}
       components={components}
-      dataSource={dataSource}
       columns={columns}
       handleOnAddTermType={handleOnAddTermType}
       handleOnDeleteTermType={handleOnDeleteTermType}
       termTypeDataSource={termTypeDataSource}
       isPromotionAlgoNo={isPromotionAlgoNo}
+      handleOnNoClassesChange={handleOnNoClassesChange}
+      handleOnAcademicPatternChange={handleOnAcademicPatternChange}
+      handleOnAcademicAndExamPatternChange={handleOnAcademicAndExamPatternChange}
+      handleOnAdditionalMandatoryInternship={handleOnAdditionalMandatoryInternship}
+      isPromotionAlgoDisabled={isPromotionAlgoDisabled}
     />
   );
 };

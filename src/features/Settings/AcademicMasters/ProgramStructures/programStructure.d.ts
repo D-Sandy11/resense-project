@@ -15,6 +15,7 @@ export interface IProgramStructure {
   internship_no_of_credits: string;
   term_type?: ITermTypeData[];
   ae_pattern?: IClassDetailData[];
+  class_details?: IClassDetailData[] | undefined;
 }
 
 export interface IProgramStructureItem {
@@ -26,7 +27,7 @@ interface IEditableCell {
   editable: boolean;
   dataIndex: string;
   record: Item;
-  handleSave: (record: Item) => void;
+  handleSave: (record: Item, finalExamConductionNA?: boolean) => void;
   selectOptions: any;
   academicAndExamPattern: string;
   academicPattern: string;
@@ -50,8 +51,8 @@ interface IClassDetailData {
   key?: string | number | undefined;
   uid: string | number;
   class_name: string;
-  class_duration: string;
-  no_of_academic_terms: string;
+  class_duration: string | number;
+  no_of_academic_terms: string | number;
   final_exam_applicable: string;
   final_exam_conduction: string;
 }
@@ -73,6 +74,7 @@ interface IProgramColumns {
   dataIndex?: string | Array<string>;
   key: string;
   render?: any;
+  fixed?: FixedType | undefined;
 }
 
 //-----------------------------------------------API Request and responses-----------------------------------
@@ -80,7 +82,7 @@ interface IProgramColumns {
 //create program structure
 interface ICreateProgramStructureRequest {
   program_structure: IProgramStructure;
-  academic_exam_pattern: IClassDetailData[];
+  academic_exam_pattern: IClassDetailData[] | undefined;
 }
 interface ICreateProgramStructureResponse {
   success: boolean;
@@ -94,7 +96,7 @@ interface IUpdateProgramStructureRequest {
   uid: string | undefined;
   params: {
     program_structure: IProgramStructure;
-    academic_exam_pattern: IClassDetailData[];
+    academic_exam_pattern: IClassDetailData[] | undefined;
   };
 }
 interface IUpdatesProgramStructureResponse {

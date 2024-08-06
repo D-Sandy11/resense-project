@@ -18,6 +18,7 @@ export const FORM_KEYS = {
   ADDITIONAL_INTERNSHIP_DURATION: "additional_internship_duration",
   APPLY_PROMOTION_ALGO: "apply_promotion_algo",
   INTERNSHIP_NO_OF_CREDITS: "internship_no_of_credits",
+  CLASS_DETAILS: "class_details",
 };
 
 //Form item keys for class detail row form
