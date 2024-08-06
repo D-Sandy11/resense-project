@@ -140,7 +140,7 @@ const Department = () => {
   }, [educationaListData]);
 
   useEffect(() => {
-    if (organisation_type !== "UNIVERSITY" && departmentListData?.data?.department_list) {
+    if (organisation_type !== UNIVERSITY && departmentListData?.data?.department_list) {
       const firstDepartment = departmentListData.data.department_list[0];
       if (firstDepartment) {
         setSelectedDepartmentValue(firstDepartment.value);
@@ -334,10 +334,6 @@ const Department = () => {
     setComponents(newComponents);
     formik.setFieldValue("mission_components", newComponents);
   };
-
-  useEffect(() => {
-    setComponents(formik.values.mission_components);
-  }, [formik.values.mission_components]);
 
   const handleDownloadReport = () => {
     setSelectedAction(DOWNLOAD);
