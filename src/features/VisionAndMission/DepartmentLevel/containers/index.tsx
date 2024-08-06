@@ -335,10 +335,6 @@ const Department = () => {
     formik.setFieldValue("mission_components", newComponents);
   };
 
-  useEffect(() => {
-    setComponents(formik.values.mission_components);
-  }, [formik.values.mission_components]);
-
   const handleDownloadReport = () => {
     setSelectedAction(DOWNLOAD);
     toggleModalOpen();
