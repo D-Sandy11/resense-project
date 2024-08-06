@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Link, Navigate, Outlet, Route, Routes } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { Link, Navigate, Outlet, Route, Routes, useLocation } from "react-router-dom";
 import HTMLReactParser from "html-react-parser/lib/index";
 
 import { useAppSelector } from "@/redux/reduxHooks";
@@ -45,19 +45,39 @@ const Settings = () => {
   } = useAppSelector((state: RootState) => state.login);
   const orgType = attributes.organisation_type;
 
+  const location = useLocation();
+
   // menu options based on org type
   const menuData = orgType === UNIVERSITY ? universitySettingsMenuOptions(orgType) : settingsMenuOptions(orgType);
 
   const [menuOptions, setMenuOptions] = useState(menuData);
   const [activeMenuItem, setActiveMenuItem] = useState(UNI_INSTITUTE_DETAILS);
 
+  useEffect(() => {
+    // We are spliting location pathname by "/" and then taking 2nd element using that to find match.
+
+    const parts = location.pathname.split("/");
+    const currentPath = parts[2];
+
+    const matchingMenuItem = menuData.find((item) => item.path.includes(currentPath));
+
+    if (matchingMenuItem) {
+      setActiveMenuItem(matchingMenuItem.path);
+    }
+  }, [location, menuData]);
+
   //handle filter menu options
   const handleOnSearch = (value: string) => {
-    const filteredOptions = settingsMenuOptions(orgType).filter((option: { title: string }) =>
+    const filteredOptions = menuData.filter((option: { title: string }) =>
       option.title.toLowerCase().includes(value.toLowerCase()),
     );
 
     setMenuOptions(filteredOptions);
+
+    // Ensure the active menu item is still selected if it's in the filtered results
+    if (!filteredOptions.some((option) => option.path === activeMenuItem)) {
+      setActiveMenuItem(filteredOptions[0]?.path || UNI_INSTITUTE_DETAILS);
+    }
   };
 
   return (
