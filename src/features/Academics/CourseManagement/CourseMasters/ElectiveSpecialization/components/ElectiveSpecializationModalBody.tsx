@@ -1,15 +1,6 @@
 import React from "react";
 
-import {
-  AntdCol,
-  AntdForm,
-  AntdInput,
-  AntdRow,
-  AntdFlex,
-  Typography,
-  AntdDivider,
-  AntdTypography,
-} from "@/core/AntdWrappers";
+import { AntdCol, AntdForm, AntdInput, AntdRow, AntdFlex, AntdDivider, AntdTypography } from "@/core/AntdWrappers";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import translator from "@/i18n/translator";
 import { humanizeText } from "@/utils/textUtils";
@@ -17,7 +8,7 @@ import { humanizeText } from "@/utils/textUtils";
 import { VALIDATE_START_WITH_NUMBER } from "@/features/Academics/CourseManagement/constants";
 import { IElectiveSpecializationModalBody } from "@/features/Academics/CourseManagement/CourseMasters/courseMaster";
 
-const { Text } = Typography;
+const { Text } = AntdTypography;
 const { Item } = AntdForm;
 
 const ElectiveSpecializationModalBody: React.FC<IElectiveSpecializationModalBody> = ({
@@ -40,33 +31,34 @@ const ElectiveSpecializationModalBody: React.FC<IElectiveSpecializationModalBody
       ) : (
         <>
           <AntdFlex vertical={true}>
-            <AntdFlex vertical={true} gap={12}>
-              <AntdTypography.Title level={5}>{translator("courseMaster.basicInfo")}</AntdTypography.Title>
-              <AntdRow gutter={50}>
-                <AntdCol span={8}>
-                  <AntdFlex vertical gap="small">
-                    <Text className="fs-3 form-label-text">{translator("courseMaster.category.sub_faculty")}</Text>
-                  </AntdFlex>{" "}
-                  <Item name="subfaculty_key" hidden initialValue={selectedSubFacultyValue}>
-                    <AntdInput type="hidden" />
-                  </Item>
-                  <Item>
-                    <AntdInput
-                      readOnly
-                      value={selectedSubFacultyLabel ? selectedSubFacultyLabel : initialValues?.subfaculty_key}
-                      disabled
-                    />
-                  </Item>
+            <AntdFlex vertical={true} gap={22}>
+              <Text className="fs-5 fw-medium">{translator("courseMaster.basicInfo")}</Text>
+              <AntdRow gutter={152} className="px-0.5">
+                <AntdCol span={9}>
+                  <AntdFlex vertical>
+                    <Text className="fs-3 form-label-text d-block mb-0.5">
+                      {translator("courseMaster.category.sub_faculty")}
+                    </Text>
+
+                    <Item name="subfaculty_key" hidden initialValue={selectedSubFacultyValue}>
+                      <AntdInput type="hidden" />
+                    </Item>
+                    <Item>
+                      <AntdInput
+                        readOnly
+                        value={selectedSubFacultyLabel ? selectedSubFacultyLabel : initialValues?.subfaculty_key}
+                        disabled
+                      />
+                    </Item>
+                  </AntdFlex>
                 </AntdCol>
               </AntdRow>
             </AntdFlex>
             <AntdDivider />
-            <AntdFlex vertical={true} gap={12}>
-              <AntdTypography.Title level={5}>
-                {translator("courseMaster.elective_specialization.title")}{" "}
-              </AntdTypography.Title>
-              <AntdRow gutter={50}>
-                <AntdCol span={8}>
+            <AntdFlex vertical={true} gap={22}>
+              <Text className="fs-5 fw-medium">{translator("courseMaster.elective_specialization.title")} </Text>
+              <AntdRow gutter={152} className="px-0.5">
+                <AntdCol span={9}>
                   <CustomAsteriskMark
                     value={translator("courseMaster.elective_specialization.elective_specialization")}
                   />

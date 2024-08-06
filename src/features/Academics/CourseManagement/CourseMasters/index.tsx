@@ -32,7 +32,7 @@ const CourseMaster: React.FC = () => {
   ];
 
   return (
-    <AntdFlex vertical gap={20} className="flex-1 ovf-y p-1.5">
+    <AntdFlex vertical gap={20} className="flex-1 ovf-y">
       <AntdFlex justify="space-between" align="center">
         <AntdTypography.Title level={5} className="fw-bold">
           {translator("courseMaster.title")}

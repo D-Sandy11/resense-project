@@ -23,8 +23,7 @@ export const electiveSpecializationColumns = () => [
     title: translator("courseMaster.action"),
     dataIndex: "action",
     key: "action",
-    render: (_: string, record: IElectiveSpecializationData) =>
-      record.attributes.is_deletable ? <ElectiveSpecializationActionPopOver item={record} /> : "",
+    render: (_: string, record: IElectiveSpecializationData) => <ElectiveSpecializationActionPopOver item={record} />,
   },
 ];
 
