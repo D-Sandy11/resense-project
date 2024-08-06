@@ -47,7 +47,7 @@ const employeeLoginsApi = createApi({
         url: `${EMPLOYEES_URL}?page=${currentPage}&per_page=${pageSize}&${filterString}&${sortString}&search=${searchValue}`,
         method: GET,
       }),
-      providesTags: ["employeeList"],
+      providesTags: [EMPLOYEE_LOGINS_API],
     }),
   }),
 });

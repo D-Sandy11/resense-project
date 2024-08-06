@@ -35,6 +35,10 @@ const loginStatusFilters = () => [
     text: translator("employee.employeeLogin.text.Not-Invited"),
     value: translator("employee.employeeLogin.value.not_invited"),
   },
+  {
+    text: translator("employee.employeeLogin.text.Invitation-Expired"),
+    value: translator("employee.employeeLogin.value.invitation_expired"),
+  },
 ];
 
 export const DEPARTMENT_TYPE_OPTIONS = () => [

@@ -129,6 +129,7 @@ export interface IEmployeeLoginsComponentProps {
 export interface IEmployeeLoginModalBodyProps {
   formName: string;
   form: AntdFormInstance;
+  itemAttributes: IEmployeeApiResponseAttributes;
   handleOnSubmit?: (values: { editableEmail: string }) => void;
   emailValue: string;
 }
