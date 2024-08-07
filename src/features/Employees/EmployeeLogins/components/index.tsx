@@ -123,7 +123,7 @@ const EmployeeLoginsComponent: React.FC<IEmployeeLoginsComponentProps> = ({
       </AntdRow>
 
       {/* Employees Table Section */}
-      <AntdFlex className="flex-1 ovf-auto">
+      <AntdFlex>
         <CustomTable
           scroll={{ x: true, y: "true" }}
           rowSelection={{ selectedRowKeys, onChange: onSelectChange }}
