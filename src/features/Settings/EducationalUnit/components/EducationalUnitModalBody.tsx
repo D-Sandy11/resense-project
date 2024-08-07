@@ -49,7 +49,7 @@ const EducationalUnitModalBody: React.FC<IEducationalUnitModal> = ({
               },
               {
                 pattern: educationalUnitCodeRegex,
-                message: translator("settings.educationalUnit.modal.codeRequired"),
+                message: translator("settings.educationalUnit.modal.codeInvalid"),
               },
             ]}
           >

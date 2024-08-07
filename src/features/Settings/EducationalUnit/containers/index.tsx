@@ -15,7 +15,7 @@ import {
 
 import { IEducationalData, IEducationalUnitResponseData } from "@/features/Settings/EducationalUnit/educational";
 import { IErrorResponse } from "@/features/Settings/settings";
-import { initialValues } from "@/containersfeatures/Settings/EducationalUnit/utils";
+import { initialValues } from "@/features/Settings/EducationalUnit/utils";
 
 const EducationalUnit: React.FC = () => {
   const dispatch = useAppDispatch();
