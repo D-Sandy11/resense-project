@@ -270,6 +270,7 @@ const Department = () => {
       }
       toggleModalOpen();
       setShouldFetch(false);
+      formik.resetForm();
     }
   }, [shouldFetch, downloadReportData]);
 

@@ -50,6 +50,7 @@ import {
   IDocumentsPathArray,
   IDocumentAttributes,
 } from "@/features/VisionAndMission/UniversityInstituteLevel/univerisity";
+import { UNIVERSITY } from "@/features/Settings/constants";
 
 const UniversityActionPopOver: React.FC<IActionPopoverContainerUniversityProps> = ({ item }) => {
   const {
@@ -147,6 +148,7 @@ const UniversityActionPopOver: React.FC<IActionPopoverContainerUniversityProps> 
         toggleModal();
         formik.resetForm();
         setSelectedAction("");
+        dispatch(visionMissionuniversityApi.util.invalidateTags([UNIVERSITY]));
       }
     } else {
       formik.errors.documents = translator("visiosnAndMission.validations.documentsRequired");
