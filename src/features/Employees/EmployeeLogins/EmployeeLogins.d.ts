@@ -1,14 +1,14 @@
 export interface IEmployeeApiResponseAttributes {
   id: string;
-  uid?: string;
-  user_org_uid?: string;
-  display_name?: string;
-  employee_number?: string;
-  educational_name?: string;
-  department?: string;
-  personal_email?: string;
-  employment_status?: null;
-  login_status?: string;
+  uid: string;
+  user_org_uid: string;
+  display_name: string;
+  employee_number: string;
+  educational_name: string;
+  department: string;
+  personal_email: string;
+  employment_status: null;
+  login_status: string;
 }
 
 export interface ISendInvitationsResponse {
@@ -88,6 +88,19 @@ export interface IEmployeeApiResponseData {
   attributes: IEmployeeApiResponseAttributes;
 }
 
+export interface IEmployeeApiResponse {
+  success: true;
+  data: IEmployeeApiResponseData[];
+  count?: {
+    total_active_employees: number;
+    active_teaching_staff: number;
+    active_non_teaching_staff: number;
+    total_employees: number;
+  };
+  employee_form_fields?: IEmployeeFormFieldsResponse;
+  message: string;
+}
+
 export interface IEmployeeLoginsComponentProps {
   employeesList: IEmployeeApiResponseData[] | [];
   employeeCount: IEmployeeCount | undefined;
@@ -103,7 +116,11 @@ export interface IEmployeeLoginsComponentProps {
   isButtonEnabled: boolean;
   selectedRowKeys: React.Key[];
   onSelectChange: (newSelectedRowKeys: React.Key[]) => void;
-  filteredColumns: IEmployeeLoginColumns[];
+  filteredColumns: IColumn[];
+  availableFilterColumns?: IFilterColumns[];
+  checkedList?: string[];
+  setCheckedList?: (values: string[]) => void;
+  tableColumns: IEmployeeLoginColumns[];
   setCurrentPage: (page: number) => void;
   setPageSize: (size: number) => void;
   pageSize: number;
@@ -112,6 +129,7 @@ export interface IEmployeeLoginsComponentProps {
 export interface IEmployeeLoginModalBodyProps {
   formName: string;
   form: AntdFormInstance;
+  itemAttributes: IEmployeeApiResponseAttributes;
   handleOnSubmit?: (values: { editableEmail: string }) => void;
   emailValue: string;
 }

@@ -69,6 +69,7 @@ const invalidateCacheMiddleware = (storeAPI: any) => (next: any) => (action: any
     storeAPI.dispatch(electiveSpecializationApi.util.invalidateTags(["electiveSpecialization"]));
     storeAPI.dispatch(resultToolTypeApi.util.invalidateTags(["resultToolType"]));
     storeAPI.dispatch(employeeLoginsApi.util.invalidateTags([EMPLOYEE_LOGINS_API]));
+    storeAPI.dispatch(employeeLoginsApi.util.invalidateTags(["employeeList"]));
   }
 
   return result;

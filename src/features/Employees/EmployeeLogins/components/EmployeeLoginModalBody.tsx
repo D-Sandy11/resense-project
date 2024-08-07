@@ -11,20 +11,33 @@ const EmployeeLoginModalBody: React.FC<IEmployeeLoginModalBodyProps> = ({
   formName,
   form,
   handleOnSubmit,
-  emailValue,
+  itemAttributes,
 }) => {
   return (
     <AntdForm layout="vertical" form={form} name={formName} onFinish={handleOnSubmit}>
       <AntdFlex vertical={true}>
         <AntdFlex vertical={true} gap={12}>
-          {/* Display the read-only email */}
-          <AntdForm.Item label={translator("employee.employeeLogin.nonEditableEmail")}>
-            <AntdInput value={emailValue} disabled />
+          {/* Display the employee name */}
+          <AntdForm.Item label={translator("employee.employeeLogin.employeeName")}>
+            <AntdInput value={itemAttributes.display_name} disabled />
           </AntdForm.Item>
+
+          {/* Display the employee number */}
+          <AntdForm.Item label={translator("employee.employeeLogin.employeeNumber")}>
+            <AntdInput value={itemAttributes.employee_number} disabled />
+          </AntdForm.Item>
+
+          {/* Display the educational unit if applicable */}
+          {itemAttributes.educational_name && (
+            <AntdForm.Item label={translator("employee.employeeLogin.educationalUnit")}>
+              <AntdInput value={itemAttributes.educational_name} disabled />
+            </AntdForm.Item>
+          )}
 
           {/* Editable email field */}
           <AntdForm.Item
             label={translator("employee.employeeLogin.editableEmail")}
+            initialValue={itemAttributes.personal_email}
             name="editableEmail"
             rules={[
               { required: true, message: translator("employee.employeeLogin.placeholder.msg") },

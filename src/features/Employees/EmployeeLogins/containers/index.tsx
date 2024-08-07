@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 
-import { IEmployeeApiResponseData, IFilterValues } from "@/features/Employees/EmployeesRecords/employeeRecord";
+import { IFilterValues } from "@/features/Employees/EmployeesRecords/employeeRecord";
+import { IEmployeeApiResponseData } from "@/features/Employees/EmployeeLogins/EmployeeLogins";
 
 import { ASC, ASCEND, DESC, EDUCATIONAL_UNIT_UID, FREEZE } from "@/features/Employees/EmployeesRecords/constants";
 import { UNIVERSITY } from "@/features/Settings/constants";
@@ -9,14 +10,12 @@ import { useAppSelector } from "@/redux/reduxHooks";
 import { RootState } from "@/redux/store";
 
 import EmployeeLoginsComponent from "@/features/Employees/EmployeeLogins/components/index";
-import {
-  useFetchEmployeeListQuery,
-  useFetchEmployeeDropdownListQuery,
-} from "@/features/Employees/EmployeesRecords/api";
+import { useFetchEmployeeDropdownListQuery } from "@/features/Employees/EmployeesRecords/api";
+
+import { useFetchEmployeeListQuery, useSendInvitationsMutation } from "@/features/Employees/EmployeeLogins/api";
 
 import { ACTIVE, employeeLoginsColumns, filterData, REGISTERED } from "../utils";
 import { IDropdownValues, IEmployeeLoginColumns } from "../EmployeeLogins";
-import { useSendInvitationsMutation } from "../api";
 
 const EmployeeLogins: React.FC = () => {
   // use to fetch the organisation type
@@ -89,13 +88,15 @@ const EmployeeLogins: React.FC = () => {
   };
 
   // function to handle send invitation click
-  const handleSendInvitationClick = () => {
+  const handleSendInvitationClick = async () => {
     const employee_user_org_uids = selectedRowKeys as string[];
 
-    sendInvitations({
+    await sendInvitations({
       employee: {
         employee_user_org_uids,
       },
+    }).catch((error) => {
+      console.error("Failed to send invitations:", error);
     });
   };
 
@@ -196,7 +197,7 @@ const EmployeeLogins: React.FC = () => {
 
   return (
     <EmployeeLoginsComponent
-      employeesList={employeesList}
+      employeesList={employeesList ? employeesList.data : []}
       employeeCount={employeesList?.count}
       isLoading={isLoading}
       handleOnSearch={handleOnSearch}
@@ -207,13 +208,13 @@ const EmployeeLogins: React.FC = () => {
       handleSendInvitationClick={handleSendInvitationClick}
       filteredColumns={filteredColumns}
       tableColumns={tableColumns}
-      availableFilterColumns={availableFilterColumns}
       handleOnApply={handleOnApply}
-      checkedList={checkedList}
-      setCheckedList={setCheckedList}
       setCurrentPage={setCurrentPage}
       pageSize={pageSize}
       setPageSize={setPageSize}
+      checkedList={checkedList}
+      setCheckedList={setCheckedList}
+      availableFilterColumns={availableFilterColumns}
     />
   );
 };

@@ -38,11 +38,15 @@ const MenuComponents: React.FC<IMenuComponents> = ({ activeKey }) => {
   const organisation_type = useAppSelector((state: RootState) => state.login.data?.attributes?.organisation_type);
 
   const [menu, setMenu] = useState<MenuItem[]>(dashboardMenu);
+  const { SETTINGS } = ROUTES;
 
   const navigate = useNavigate();
 
   const onClick: MenuProps["onClick"] = (e) => {
     switch (e.key) {
+      case "sub1":
+        navigate(SETTINGS);
+        break;
       case "formFields":
         navigate("/employees/employee-settings/form-fields");
         break;
@@ -94,8 +98,6 @@ const MenuComponents: React.FC<IMenuComponents> = ({ activeKey }) => {
         break;
     }
   }, [activeKey]);
-
-  console.log(dashboardMenu);
 
   return (
     <AntdMenu

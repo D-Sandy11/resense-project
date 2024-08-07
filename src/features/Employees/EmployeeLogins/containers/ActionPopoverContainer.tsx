@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useCallback, useState } from "react";
 
 import { AntdForm } from "@/core/AntdWrappers";
 import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
@@ -32,18 +32,22 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
   const [updateEmployeeLogin] = useUpdateEmployeeLoginMutation();
 
   // to handle on submit function for action pop over container.
-  const handleOnSubmit = async (values: { editableEmail: string }) => {
-    const response = await updateEmployeeLogin({
-      uid: item.attributes.uid || "",
-      personal_email: values.editableEmail,
-    });
+  const handleOnSubmit = useCallback(
+    async (values: { editableEmail: string }) => {
+      const response = await updateEmployeeLogin({
+        uid: item.attributes.uid || "",
+        personal_email: values.editableEmail,
+      }).catch((error) => {
+        console.error("Failed to submit form:", error);
+      });
 
-    if (response?.data) {
-      toggleModal();
-      form.resetFields();
-      dispatch(employeeApi.util.invalidateTags(["employeeList"]));
-    }
-  };
+      if (response?.data) {
+        toggleModal();
+        dispatch(employeeApi.util.invalidateTags(["employeeList"]));
+      }
+    },
+    [dispatch, updateEmployeeLogin, form, toggleModal],
+  );
 
   return (
     <NewCustomActionPopoverComponent
@@ -60,6 +64,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
     >
       <EmployeeLoginModalBody
         emailValue={item.attributes.personal_email || ""}
+        itemAttributes={item.attributes}
         formName={formName}
         form={form}
         handleOnSubmit={handleOnSubmit}

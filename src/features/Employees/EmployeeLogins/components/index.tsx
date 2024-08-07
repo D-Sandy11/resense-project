@@ -1,7 +1,4 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import React from "react";
-
-import { IEmployeeApiResponseData } from "@/features/Employees/EmployeeLogins/EmployeeLogins";
 
 import {
   AntdButton,
@@ -14,6 +11,12 @@ import {
   AntdSpace,
   Typography,
 } from "@/core/AntdWrappers";
+
+import {
+  IEmployeeLoginsComponentProps,
+  IEmployeeApiResponseData,
+} from "@/features/Employees/EmployeeLogins/EmployeeLogins";
+
 import { CaretDownOutlined, ProfileFilled } from "@/core/AntdIconsWrappers";
 import CustomFilterSelector from "@/shared/CustomFilterSelector";
 import { CustomTable } from "@/shared/CustomTable";
@@ -25,7 +28,7 @@ const { Title, Text } = Typography;
 
 const { Search } = AntdInput;
 
-const EmployeeLoginsComponent: React.FC<any> = ({
+const EmployeeLoginsComponent: React.FC<IEmployeeLoginsComponentProps> = ({
   employeesList,
   employeeCount,
   isLoading,
@@ -42,24 +45,27 @@ const EmployeeLoginsComponent: React.FC<any> = ({
   pageSize,
 }) => {
   return (
-    <AntdFlex vertical gap="middle" className="wp100">
+    <AntdFlex vertical gap={20} className="flex-1 ovf-y pt-0.25 px-0.75">
       {/* Header Section */}
-      <AntdFlex justify="space-between">
+      <AntdFlex justify="space-between" align="center" className="mb-0.25">
         <AntdFlex gap="small">
           <Title level={4}>{translator("employee.employeeLogin.title")}</Title>
         </AntdFlex>
       </AntdFlex>
 
       {/* Employee Counts Section */}
-      <AntdFlex gap="large">
-        <Text className="fs-3">
-          {translator("employee.employeeRecord.activeStaff")} - {employeeCount?.total_active_employees}
+      <AntdFlex gap="small">
+        <Text>
+          {translator("employee.employeeRecord.activeStaff")} -{" "}
+          <Text className="fw-semibold">{employeeCount?.total_active_employees}</Text>,
         </Text>
-        <Text className="fs-3">
-          {translator("employee.employeeRecord.teachingStaff")} - {employeeCount?.active_teaching_staff}
+        <Text>
+          {translator("employee.employeeRecord.teachingStaff")} -{" "}
+          <Text className="fw-semibold">{employeeCount?.active_teaching_staff}</Text>,
         </Text>
-        <Text className="fs-3">
-          {translator("employee.employeeRecord.nonTeachingStaff")} - {employeeCount?.active_non_teaching_staff}
+        <Text>
+          {translator("employee.employeeRecord.nonTeachingStaff")} -{" "}
+          <Text className="fw-semibold">{employeeCount?.active_non_teaching_staff}</Text>
         </Text>
       </AntdFlex>
 
@@ -117,9 +123,9 @@ const EmployeeLoginsComponent: React.FC<any> = ({
       </AntdRow>
 
       {/* Employees Table Section */}
-      <AntdFlex>
+      <AntdFlex className="flex-1 ovf-auto">
         <CustomTable
-          scroll={{ x: true }}
+          scroll={{ x: true, y: "true" }}
           rowSelection={{ selectedRowKeys, onChange: onSelectChange }}
           isPagination={{
             showQuickJumper: false,
@@ -131,7 +137,7 @@ const EmployeeLoginsComponent: React.FC<any> = ({
               setPageSize(pageSize);
             },
           }}
-          dataSource={employeesList?.data?.map((item: IEmployeeApiResponseData) => ({
+          dataSource={employeesList?.map((item: IEmployeeApiResponseData) => ({
             ...item,
             key: item.attributes.user_org_uid,
           }))}

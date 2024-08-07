@@ -755,6 +755,9 @@
       "nonEditableEmail": "Email",
       "editableEmail": "Email Id",
       "invitation": "Send Invitation",
+      "employeeName": "Employee Name",
+      "employeeNumber": "Employee Number",
+      "educationalUnit": "Educational Unit",
       "forgotPasswordLink": "Forgot Password?",
       "loginButton": "Login",
       "columnTitle": {
@@ -764,7 +767,8 @@
       "text": {
         "Registered": "Registered",
         "Invited": "Invited",
-        "Not-Invited": "Not Invited"
+        "Not-Invited": "Not Invited",
+        "Invitation-Expired": "Invitation Expired"
       },
       "value": {
         "active": "active",
@@ -772,7 +776,8 @@
         "not_invited": "not_invited",
         "invited": "invitation_sent",
         "academic": "academic",
-        "non-academic": "non-academic"
+        "non-academic": "non-academic",
+        "invitation_expired": "invitation_expired"
       },
       "constants": {
         "inactive": "Inactive",
