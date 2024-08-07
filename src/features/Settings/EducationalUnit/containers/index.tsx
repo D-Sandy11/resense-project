@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
-import { useFormik } from "formik";
 
+import { AntdForm } from "@/core/AntdWrappers";
 import EducationalUnitComponent from "@/features/Settings/EducationalUnit/components";
 
 import { RootState } from "@/redux/store";
@@ -13,9 +13,9 @@ import {
   useFetchEducationalUnitListQuery,
 } from "@/features/Settings/EducationalUnit/api";
 
-import { initialValues, validationSchema } from "@/features/Settings/EducationalUnit/utils";
-
 import { IEducationalData, IEducationalUnitResponseData } from "@/features/Settings/EducationalUnit/educational";
+import { IErrorResponse } from "@/features/Settings/settings";
+import { initialValues } from "@/containersfeatures/Settings/EducationalUnit/utils";
 
 const EducationalUnit: React.FC = () => {
   const dispatch = useAppDispatch();
@@ -36,16 +36,12 @@ const EducationalUnit: React.FC = () => {
   // Mutation to create new admin
   const [createEducationalUnitMutation] = useCreateEducationalUnitMutation();
 
+  // Create a form instance
+  const [form] = AntdForm.useForm();
+
   useEffect(() => {
     refetchEduUnitList();
   }, [org_uid]);
-
-  //formik configs
-  const formik = useFormik({
-    initialValues: initialValues,
-    validationSchema: validationSchema,
-    onSubmit: (values) => handleOnSubmit(values),
-  });
 
   //On click of create new Educational unit button
   const handleOnSubmit = async (values: IEducationalData) => {
@@ -55,30 +51,40 @@ const EducationalUnit: React.FC = () => {
         code: values.code,
       },
     });
-    const { data } = response;
-    if (data?.success) {
+
+    if (response?.data?.success) {
       toggleModal();
-      formik.resetForm();
+      form.resetFields();
       dispatch(bankAccountApi.util.invalidateTags(["educationalList"]));
       dispatch(employeeApi.util.invalidateTags(["employeeDropdownList"]));
       dispatch(departmentsApi.util.invalidateTags(["deparmentDropdownList"]));
+    } else {
+      const error = response.error as IErrorResponse;
+
+      const fieldErrors = Object.entries(error.data).map(([field, errorMessages]) => ({
+        name: field,
+        errors: Array.isArray(errorMessages) ? errorMessages : [errorMessages as string],
+      }));
+      form.setFields(fieldErrors);
     }
   };
 
   //On click of cancel button
   const handleOnCancel = () => {
     toggleModal();
-    formik.resetForm();
+    form.resetFields();
   };
 
   return (
     <EducationalUnitComponent
       isModalOpen={isModalOpen}
       handleCreateClick={toggleModal}
-      formik={formik}
       handleOnCancel={handleOnCancel}
       educationalUnitList={educationalUnitList?.data || []}
       isLoading={isLoading}
+      form={form}
+      handleOnSubmit={handleOnSubmit}
+      initialValues={initialValues}
     />
   );
 };

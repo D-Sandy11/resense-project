@@ -1,3 +1,5 @@
+import { FormInstance } from "antd";
+
 export interface IEducationalData {
   name: string;
   code: string;
@@ -7,13 +9,20 @@ export interface IEducationalUnitComponent {
   isModalOpen: boolean;
   handleCreateClick: () => void;
   handleOnCancel: () => void;
-  formik: FormikProps<FormData>;
+  formik?: FormikProps<FormData>;
   educationalUnitList: IEducationalUnitResponse[];
   isLoading: boolean;
+  form: FormInstance;
+  handleOnSubmit: (values: ICourseCategoryType) => void;
+  initialValues: { name: string; code: string };
 }
 
 export interface IEducationalUnitModal {
-  formik: FormikProps<FormData>;
+  formik?: FormikProps<FormData>;
+  form: FormInstance;
+  formName: string;
+  handleOnSubmit: (values: ICourseCategoryType) => void;
+  initialValues: { name: string; code: string };
 }
 
 export interface IEducationalUnitActionPopOverContainer {
