@@ -2,24 +2,37 @@ import React from "react";
 
 import { AntdCol, AntdForm, AntdInput, AntdRow } from "@/core/AntdWrappers";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
+
 import translator from "@/i18n/translator";
 
 import { IEducationalUnitModal } from "@/features/Settings/EducationalUnit/educational";
+import { FORM_KEYS } from "@/features/Settings/EducationalUnit/constants";
+import { educationalUnitCodeRegex } from "@/utils/constants/validateConstant";
 
-const EducationalUnitModalBody: React.FC<IEducationalUnitModal> = ({ formik }) => {
-  const { touched, errors, values, handleBlur, handleChange } = formik;
+const { NAME, CODE } = FORM_KEYS;
 
+const EducationalUnitModalBody: React.FC<IEducationalUnitModal> = ({
+  form,
+  formName,
+  handleOnSubmit,
+  initialValues,
+}) => {
   return (
-    <AntdForm layout="vertical">
+    <AntdForm layout="vertical" initialValues={initialValues} form={form} name={formName} onFinish={handleOnSubmit}>
       <AntdRow>
         <AntdCol span={12}>
           <CustomAsteriskMark value={translator("settings.educationalUnit.modal.nameLabel")} />
           <AntdForm.Item
             required
-            validateStatus={touched.name && errors.name ? "error" : ""}
-            help={touched.name && errors.name ? translator(errors.name) : ""}
+            name={NAME}
+            rules={[
+              {
+                required: true,
+                message: translator("settings.educationalUnit.modal.nameRequired"),
+              },
+            ]}
           >
-            <AntdInput name="name" type="text" value={values.name} onBlur={handleBlur} onChange={handleChange} />
+            <AntdInput placeholder={translator("settings.academicMasters.programStructure.programStructureName")} />
           </AntdForm.Item>
         </AntdCol>
       </AntdRow>
@@ -28,10 +41,19 @@ const EducationalUnitModalBody: React.FC<IEducationalUnitModal> = ({ formik }) =
           <CustomAsteriskMark value={translator("settings.educationalUnit.modal.codeLabel")} />
           <AntdForm.Item
             required
-            validateStatus={touched.code && errors.code ? "error" : ""}
-            help={touched.code && errors.code ? translator(errors.code) : ""}
+            name={CODE}
+            rules={[
+              {
+                required: true,
+                message: translator("settings.educationalUnit.modal.codeRequired"),
+              },
+              {
+                pattern: educationalUnitCodeRegex,
+                message: translator("settings.educationalUnit.modal.codeRequired"),
+              },
+            ]}
           >
-            <AntdInput name="code" type="text" value={values.code} onBlur={handleBlur} onChange={handleChange} />
+            <AntdInput placeholder={translator("settings.academicMasters.programStructure.programStructureName")} />
           </AntdForm.Item>
         </AntdCol>
       </AntdRow>

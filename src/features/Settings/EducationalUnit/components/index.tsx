@@ -2,8 +2,9 @@ import React from "react";
 
 import EducationalUnitModalBody from "@/features/Settings/EducationalUnit/components/EducationalUnitModalBody";
 
-import CustomModal from "@/shared/CustomModal";
+import NewCustomModal from "@/shared/NewCustomModal";
 import { CustomTable } from "@/shared/CustomTable";
+
 import translator from "@/i18n/translator";
 import { AntdButton, AntdFlex, Typography } from "@/core/AntdWrappers";
 
@@ -14,13 +15,17 @@ import { IEducationalUnitComponent } from "@/features/Settings/EducationalUnit/e
 const { Title } = Typography;
 
 const EducationalUnitComponent: React.FC<IEducationalUnitComponent> = ({
-  formik,
   isModalOpen,
   handleCreateClick,
   handleOnCancel,
   educationalUnitList,
   isLoading,
+  form,
+  handleOnSubmit,
+  initialValues,
 }) => {
+  const formName = "AddEduunitForm";
+
   return (
     <AntdFlex vertical gap={16} className="flex-1 ovf-y">
       <AntdFlex justify="space-between" className="rs-sub-page-head">
@@ -46,20 +51,26 @@ const EducationalUnitComponent: React.FC<IEducationalUnitComponent> = ({
         </AntdFlex>
       </AntdFlex>
 
-      <CustomModal
+      <NewCustomModal
+        form={form}
+        formName={formName}
         title={translator("settings.educationalUnit.modalTitle.create")}
         isOpen={isModalOpen}
         footer={null}
+        width={1000}
         closable={false}
         primaryButtonText={translator("settings.educationalUnit.modal.createButton")}
         cancelText={translator("settings.educationalUnit.modal.cancelButton")}
-        handlePrimaryButtonClick={formik.handleSubmit}
-        isPrimaryButtonDisabled={!(formik.isValid && formik.dirty)}
         handleOnCancel={handleOnCancel}
         className="rs-org-modal rs-org-modal-md"
       >
-        <EducationalUnitModalBody formik={formik} />
-      </CustomModal>
+        <EducationalUnitModalBody
+          form={form}
+          formName={formName}
+          handleOnSubmit={handleOnSubmit}
+          initialValues={initialValues}
+        />
+      </NewCustomModal>
     </AntdFlex>
   );
 };
