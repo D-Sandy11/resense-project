@@ -4,34 +4,13 @@ import CustomTabs from "@/shared/CustomTab";
 
 import { AntdButton, AntdFlex } from "@/core/AntdWrappers";
 import Title from "antd/es/typography/Title";
-import { SETTINGS_ROUTES } from "@/utils/constants/routeConstants";
-import ProgramsListContainer from "./ProgramsListContainer";
 import translator from "@/i18n/translator";
 import ProgramInfoContainer from "./ProgramInfoContainer";
 import NewCustomModal from "@/shared/NewCustomModal";
 import { Form } from "antd";
-
-const { ACTIVE_PROGRAMS, DRAFT_PROGRAMS, CLOSED_PROGRAMS } = SETTINGS_ROUTES;
+import { tabItems } from "../../utils";
 
 const DepartmentLevel: React.FC = () => {
-  const items = [
-    {
-      key: ACTIVE_PROGRAMS,
-      label: "Active Programs",
-      children: <ProgramsListContainer type={ACTIVE_PROGRAMS} />,
-    },
-    {
-      key: DRAFT_PROGRAMS,
-      label: "Draft Programs",
-      children: <ProgramsListContainer type={DRAFT_PROGRAMS} />,
-    },
-    {
-      key: CLOSED_PROGRAMS,
-      label: "Closed Programs",
-      children: <ProgramsListContainer type={CLOSED_PROGRAMS} />,
-    },
-  ];
-
   const [isModalOpen, setIsModalOpen] = useState(false);
   const toggleModal = () => setIsModalOpen(!isModalOpen);
 
@@ -69,7 +48,7 @@ const DepartmentLevel: React.FC = () => {
 
       <AntdFlex className="rs-page-content flex-1 ovf-y flex-column">
         <AntdFlex className="rs-card flex-column bg-light p-rel mh100 ovf-y">
-          <CustomTabs items={items} />
+          <CustomTabs items={tabItems} />
         </AntdFlex>
       </AntdFlex>
     </AntdFlex>

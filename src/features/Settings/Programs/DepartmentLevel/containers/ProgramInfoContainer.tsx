@@ -1,8 +1,8 @@
 import { useState } from "react";
-import ProgramOnboard from "@/features/Settings/Programs/FormComponents/index";
 import { Form, RadioChangeEvent } from "antd";
 import { cbcElectiveSystem } from "@/features/Settings/Programs/utils";
 import { alphaNumeric } from "@/utils/constants/validateConstant";
+import ProgramOnboard from "../../SharedComponents";
 
 const ProgramInfoContainer = () => {
   const [cbcSelected, setCbcSelected] = useState(false);

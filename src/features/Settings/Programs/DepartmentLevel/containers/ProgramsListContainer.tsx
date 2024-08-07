@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import React from "react";
-import ProgramListComponent from "../components/ProgramListComponent";
+import ProgramListComponent from "../../SharedComponents/ProgramListComponent";
 import { useFetchProgramListQuery } from "../../api";
 import { fetchSelectedProgramType } from "../../utils";
 

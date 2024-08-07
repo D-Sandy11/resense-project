@@ -3,6 +3,7 @@ import ActionPopoverContainer from "./DepartmentLevel/containers/ActionPopoverCo
 import { DELETE, EDIT, CLOSE_PROGRAM } from "../constants";
 import { SETTINGS_ROUTES } from "@/utils/constants/routeConstants";
 import { PROGRAM_STATUS } from "./constants";
+import ProgramsListContainer from "./DepartmentLevel/containers/ProgramsListContainer";
 const { ACTIVE_PROGRAMS, DRAFT_PROGRAMS, CLOSED_PROGRAMS } = SETTINGS_ROUTES;
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -10,6 +11,25 @@ export const cbcElectiveSystem = {
   YES: "yes",
   NO: "no",
 };
+
+//Keeping this in utils because its reusable
+export const tabItems = [
+  {
+    key: ACTIVE_PROGRAMS,
+    label: "Active Programs",
+    children: <ProgramsListContainer type={ACTIVE_PROGRAMS} />,
+  },
+  {
+    key: DRAFT_PROGRAMS,
+    label: "Draft Programs",
+    children: <ProgramsListContainer type={DRAFT_PROGRAMS} />,
+  },
+  {
+    key: CLOSED_PROGRAMS,
+    label: "Closed Programs",
+    children: <ProgramsListContainer type={CLOSED_PROGRAMS} />,
+  },
+];
 
 export const fetchSelectedProgramType = (type: string) => {
   switch (type) {
