@@ -35,6 +35,7 @@ export const departmentColumns = (organisationType: string, isClosedDepartment: 
       title: translator("settings.departments.facultyOfStudy"),
       dataIndex: ["attributes", "faculty_of_study"],
       key: "facultyOfStudy",
+      render: (item: string) => (item == null ? "-" : item),
     },
     {
       title: translator("settings.departments.subFacultyOfStudy"),
@@ -46,6 +47,7 @@ export const departmentColumns = (organisationType: string, isClosedDepartment: 
       title: translator("settings.departments.commencementYear"),
       dataIndex: ["attributes", "commencement_year"],
       key: "commencementYear",
+      render: (item: string) => (item == null ? "-" : item),
     },
     {
       title: translator("settings.departments.action"),
@@ -67,6 +69,7 @@ export const departmentColumns = (organisationType: string, isClosedDepartment: 
       title: translator("settings.departments.educationUnit"),
       dataIndex: ["attributes", "edu_unit_name"],
       key: "eduLevel",
+      render: (item: string) => (item == null ? "-" : item),
     });
   }
 
@@ -103,6 +106,7 @@ export const nonAcaDepartmentColumns = (organisationType: string) => {
       key: "eduLevel",
     });
   }
+
   if (organisationType !== orgType.UNIVERSITY && organisationType !== orgType.COLLEGE) {
     return columns.filter((column) => column.key !== "eduLevel");
   }

@@ -165,7 +165,7 @@
       "a_diploma": "Diploma",
       "b_ug": "UG",
       "c_pg": "PG",
-      "d_phd": "PHD",
+      "d_phd": "PhD",
       "noEducationLevels": "Education levels are not present for the selected academic year"
     },
     "academicMasters": {
