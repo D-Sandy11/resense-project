@@ -43,6 +43,9 @@ export const SETTINGS_ROUTES = {
 
   //erp coordinator
   ERP_COORDINATOR: "erp-coordinator/*",
+
+  //board of studies
+  BOARD_OF_STUDIES: "board-of-studies",
 };
 
 export const EMPLOYEES_ROUTES = {

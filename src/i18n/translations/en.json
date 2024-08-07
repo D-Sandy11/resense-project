@@ -48,7 +48,8 @@
       "accessRightsApprovalProcess": "Access Rights - Approval Process",
       "academicMastersDetails": "Academic Master",
       "bankDetails": "Bank Accounts",
-      "educationalUnits": "Educational Units"
+      "educationalUnits": "Educational Units",
+      "boardOfStudies": "Board of Studies"
     },
     "uniInstDetails": {
       "title": "University/Institute Details",
@@ -437,6 +438,19 @@
         "accountNumberTooLong": "Account number is too long (should be between 11 to 16 characters",
         "accountNumberNumericOnly": "Account number should contain only numeric values",
         "Please tick the checkbox": "Please tick the checkbox"
+      }
+    },
+    "boardOfStudies": {
+      "title": "Board Of Studies",
+      "name": "BOS Name",
+      "code": "BOS Code",
+      "facultyOfStudy": "Faculty of Study",
+      "subFacultyOfStudy": "Sub-faculty of Study",
+      "nameAndcode": "BOS Name And Code",
+      "modalTitle": {
+        "create": "Create Board Of Studies",
+        "edit": "Edit Board Of Studies",
+        "delete": "Delete Board Of Studies"
       }
     }
   },

@@ -23,6 +23,7 @@ import { themeConfig } from "@/ThemeConfig";
 import { ROUTES, SETTINGS_ROUTES } from "@/utils/constants/routeConstants";
 
 import { LEFT_ARROW } from "@/assets/all-svg";
+import BoardOfStudies from "./BoardOfStudies/containers";
 
 const {
   UNI_INSTITUTE_DETAILS,
@@ -34,6 +35,7 @@ const {
   BANK_ACCOUNTS,
   DEPARTMENTS,
   ERP_COORDINATOR,
+  BOARD_OF_STUDIES,
 } = SETTINGS_ROUTES;
 
 const { Search } = AntdInput;
@@ -118,6 +120,7 @@ const Settings = () => {
           {orgType === UNIVERSITY && <Route path={EDUCATIONAL_UNIT} element={<EducationalUnit />} />}
           <Route path={BANK_ACCOUNTS} element={<BankAccounts />} />
           <Route path={ERP_COORDINATOR} element={<ErpCoordinators />} />
+          <Route path={BOARD_OF_STUDIES} element={<BoardOfStudies />} />
           <Route path="*" element={<Navigate to={UNI_INSTITUTE_DETAILS} replace />} />
         </Routes>
         <Outlet />
