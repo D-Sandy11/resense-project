@@ -1,16 +1,20 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import React from "react";
 import { AntdFlex } from "@/core/AntdWrappers";
 import { CustomTable } from "@/shared/CustomTable";
-import { departmentLevelProgramColumns, departmentLevelProgramData } from "../../utils";
+import { departmentLevelProgramColumns } from "../../utils";
 
-const ProgramListComponent: React.FC = () => {
+const ProgramListComponent: React.FC<any> = ({ programList }) => {
+  console.log(programList);
+
   return (
     <AntdFlex className="flex-1 ovf-y">
       <CustomTable
         isLoading={false}
         isPagination={false}
-        dataSource={departmentLevelProgramData || []}
+        dataSource={programList?.data}
         columns={departmentLevelProgramColumns()}
+        scroll={{ x: true }}
       />
     </AntdFlex>
   );

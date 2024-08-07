@@ -30,6 +30,7 @@ import resultToolTypeApi from "@/features/Academics/CourseManagement/CourseMaste
 import employeeLoginsApi from "@/features/Employees/EmployeeLogins/api";
 import boardOfStudyApi from "@/features/Settings/BoardOfStudies/BoardOfStudy/api";
 import approvalApi from "@/features/Settings/ApprovalBasedModule/api";
+import programApi from "@/features/Settings/Programs/api";
 
 const rootReducer = combineReducers({
   login: loginReducer,
@@ -61,6 +62,7 @@ const rootReducer = combineReducers({
   [employeeLoginsApi.reducerPath]: employeeLoginsApi.reducer,
   [boardOfStudyApi.reducerPath]: boardOfStudyApi.reducer,
   [approvalApi.reducerPath]: approvalApi.reducer,
+  [programApi.reducerPath]: programApi.reducer,
 });
 
 export default rootReducer;

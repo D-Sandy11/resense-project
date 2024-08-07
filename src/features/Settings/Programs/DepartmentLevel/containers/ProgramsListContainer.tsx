@@ -1,11 +1,19 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import React from "react";
 import ProgramListComponent from "../components/ProgramListComponent";
+import { useFetchProgramListQuery } from "../../api";
+import { fetchSelectedProgramType } from "../../utils";
 
 const ProgramsListContainer: React.FC<any> = ({ type }) => {
-  console.log(type);
+  // Query to fetch program list
+  const { data } = useFetchProgramListQuery({
+    filter: {
+      status: fetchSelectedProgramType(type),
+    },
+  });
+
   //TODO: Fetch data from backend according to type and pass it on to the list component
-  return <ProgramListComponent />;
+  return <ProgramListComponent programList={data} />;
 };
 
 export default ProgramsListContainer;

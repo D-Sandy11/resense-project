@@ -1,0 +1,65 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import { createApi } from "@reduxjs/toolkit/query/react";
+import axiosBaseQuery from "@/axiosconfig/baseQuery";
+
+import { DELETE, GET, POST, PUT } from "@/utils/constants/apiConstants";
+import { PROGRAMS } from "@/utils/constants/urlConstant";
+
+const programApi = createApi({
+  reducerPath: "programApi",
+  baseQuery: axiosBaseQuery(),
+  tagTypes: ["programList"],
+  endpoints: (builder) => ({
+    fetchProgramList: builder.query<any, any>({
+      query: (data) => ({
+        url: PROGRAMS,
+        method: GET,
+        data,
+      }),
+      providesTags: ["programList"],
+    }),
+    fetchProgram: builder.query<any, any>({
+      query: ({ programId, data }) => ({
+        url: `${PROGRAMS}/${programId}`,
+        method: GET,
+        data,
+      }),
+    }),
+    createProgram: builder.mutation<void, any>({
+      query: (data) => ({
+        url: PROGRAMS,
+        method: POST,
+        data,
+        showSuccesNotification: true,
+      }),
+      invalidatesTags: ["programList"],
+    }),
+    updateProgram: builder.mutation<void, { programId: string; data: any }>({
+      query: ({ programId, data }) => ({
+        url: `${PROGRAMS}/${programId}`,
+        method: PUT,
+        data,
+        showSuccesNotification: true,
+      }),
+      invalidatesTags: ["programList"],
+    }),
+    deleteProgram: builder.mutation<void, string>({
+      query: (programId) => ({
+        url: `${PROGRAMS}/${programId}`,
+        method: DELETE,
+        showSuccesNotification: true,
+      }),
+      invalidatesTags: ["programList"],
+    }),
+  }),
+});
+
+export const {
+  useFetchProgramListQuery,
+  useCreateProgramMutation,
+  useUpdateProgramMutation,
+  useDeleteProgramMutation,
+  useFetchProgramQuery,
+} = programApi;
+
+export default programApi;

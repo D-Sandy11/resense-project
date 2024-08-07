@@ -73,6 +73,10 @@ export const TERM_DURATION_URL = {
   FETCH_ACADEMIC_YEARS: "org_academic_years/added_unadded_years",
   ADD_UPDATE_ACADEMIC_PATTERN: "term_durations",
 };
+
+//programs
+export const PROGRAMS = "programs";
+
 // FormFields APIs
 export const FORMFIELDS = "employee_form_fields";
 

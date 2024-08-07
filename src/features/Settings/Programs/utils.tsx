@@ -1,11 +1,27 @@
 import { IAction } from "@/shared/NewCustomActionPopover/newCustomActionPopover";
 import ActionPopoverContainer from "./DepartmentLevel/containers/ActionPopoverContainer";
 import { DELETE, EDIT, CLOSE_PROGRAM } from "../constants";
+import { SETTINGS_ROUTES } from "@/utils/constants/routeConstants";
+import { PROGRAM_STATUS } from "./constants";
+const { ACTIVE_PROGRAMS, DRAFT_PROGRAMS, CLOSED_PROGRAMS } = SETTINGS_ROUTES;
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 export const cbcElectiveSystem = {
   YES: "yes",
   NO: "no",
+};
+
+export const fetchSelectedProgramType = (type: string) => {
+  switch (type) {
+    case ACTIVE_PROGRAMS:
+      return PROGRAM_STATUS.ACTIVE;
+    case DRAFT_PROGRAMS:
+      return PROGRAM_STATUS.DRAFT;
+    case CLOSED_PROGRAMS:
+      return PROGRAM_STATUS.CLOSED;
+    default:
+      return PROGRAM_STATUS.ACTIVE;
+  }
 };
 
 //Action list configuration
@@ -59,32 +75,33 @@ export const departmentLevelProgramData = [
 export const departmentLevelProgramColumns = () => [
   {
     title: "Program Name",
-    dataIndex: ["programName"],
-    key: "programName",
+    dataIndex: ["attributes", "name"],
+    key: "name",
   },
   {
     title: "Program Code",
-    dataIndex: ["programCode"],
-    key: "programCode",
+    dataIndex: ["attributes", "blunode_program_code"],
+    key: "blunode_program_code",
   },
   {
     title: "Education Level",
-    dataIndex: ["educationLevel"],
-    key: "educationLevel",
+    dataIndex: ["attributes", "edu_level"],
+    key: "edu_level",
   },
   {
     title: "Basic Qualification Title",
-    dataIndex: ["basicQualificationTitle"],
+    dataIndex: ["attributes", "name"],
     key: "basicQualificationTitle",
   },
   {
     title: "Program Type",
-    dataIndex: ["programType"],
-    key: "programType",
+    dataIndex: ["attributes", "program_type"],
+    key: "program_type",
   },
   {
     title: "Action",
     key: "action",
+    fixed: "right",
     render: (value: { attributes: any }) => <ActionPopoverContainer item={value.attributes} />,
   },
 ];
