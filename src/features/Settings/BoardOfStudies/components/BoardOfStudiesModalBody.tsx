@@ -1,5 +1,7 @@
 import React from "react";
 
+import { IBoardOfStudiesModalBody } from "@/features/Settings/BoardOfStudies/BoardOfStudies";
+
 import {
   AntdCol,
   AntdForm,
@@ -14,17 +16,27 @@ import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import translator from "@/i18n/translator";
 import { humanizeText } from "@/utils/textUtils";
 
-import { IBoardOfStudiesModalBody } from "../BoardOfStudies";
+import { CODE_PATTERN } from "@/features/Settings/BoardOfStudies/constant";
 
 const { Text } = AntdTypography;
+const { Item } = AntdForm;
 
-const BoardOfStudiesModalBody: React.FC<IBoardOfStudiesModalBody> = ({ formName, form, isDeleteAction }) => {
+const BoardOfStudiesModalBody: React.FC<IBoardOfStudiesModalBody> = ({
+  formName,
+  form,
+  isDeleteAction,
+  facultyData,
+  subFacultyData,
+  handleFacultyChange,
+  handleFormSubmit,
+  initialValues,
+}) => {
   return (
-    <AntdForm form={form} layout="vertical" name={formName}>
+    <AntdForm form={form} layout="vertical" name={formName} initialValues={initialValues} onFinish={handleFormSubmit}>
       {isDeleteAction ? (
         <AntdFlex>
           <Text>
-            {translator("deleteConfirmationModalMsg")} {humanizeText("xyz")} ?
+            {translator("deleteConfirmationModalMsg")} {humanizeText(initialValues?.name || "")} ?
           </Text>
         </AntdFlex>
       ) : (
@@ -34,17 +46,27 @@ const BoardOfStudiesModalBody: React.FC<IBoardOfStudiesModalBody> = ({ formName,
             <AntdRow className="wp100" gutter={40}>
               <AntdCol span={8}>
                 <CustomAsteriskMark value={translator("settings.boardOfStudies.name")} />
-                <AntdForm.Item>
-                  <AntdInput name="bosName" placeholder={translator("settings.boardOfStudies.name")} />
-                </AntdForm.Item>
+                <Item
+                  name="name"
+                  rules={[{ required: true, message: translator("settings.boardOfStudies.validations.name") }]}
+                >
+                  <AntdInput placeholder={translator("settings.boardOfStudies.name")} />
+                </Item>
               </AntdCol>
               <AntdCol span={8}>
                 <CustomAsteriskMark value={translator("settings.boardOfStudies.code")} />
-                <AntdForm.Item>
-                  <AntdFlex>
-                    <AntdInput name="bosCode" placeholder={translator("settings.boardOfStudies.code")} />
-                  </AntdFlex>
-                </AntdForm.Item>
+                <Item
+                  name="code"
+                  rules={[
+                    { required: true, message: translator("settings.boardOfStudies.validations.code") },
+                    {
+                      pattern: CODE_PATTERN,
+                      message: translator("settings.boardOfStudies.validations.codePattern"),
+                    },
+                  ]}
+                >
+                  <AntdInput placeholder={translator("settings.boardOfStudies.code")} />
+                </Item>
               </AntdCol>
             </AntdRow>
           </AntdFlex>
@@ -53,19 +75,22 @@ const BoardOfStudiesModalBody: React.FC<IBoardOfStudiesModalBody> = ({ formName,
 
           <AntdFlex vertical gap="small" align="flex-start">
             <Text className="fs-5 fw-medium">{translator("settings.boardOfStudies.facultyOfStudy")}</Text>
-
             <AntdRow className="wp100" gutter={40}>
               <AntdCol span={8}>
                 <CustomAsteriskMark value={translator("settings.boardOfStudies.facultyOfStudy")} />
-                <AntdForm.Item>
-                  <Select placeholder={translator("settings.selectHere")} />
-                </AntdForm.Item>
+                <Item name="faculty_of_study_uid">
+                  <Select
+                    placeholder={translator("settings.selectHere")}
+                    onChange={handleFacultyChange}
+                    options={facultyData}
+                  />
+                </Item>
               </AntdCol>
               <AntdCol span={8}>
                 <CustomAsteriskMark value={translator("settings.boardOfStudies.subFacultyOfStudy")} />
-                <AntdForm.Item>
-                  <Select mode="multiple" placeholder={translator("settings.selectHere")} disabled />
-                </AntdForm.Item>
+                <Item name="subfaculty_of_study">
+                  <Select mode="multiple" placeholder={translator("settings.selectHere")} options={subFacultyData} />
+                </Item>
               </AntdCol>
             </AntdRow>
           </AntdFlex>

@@ -72,14 +72,14 @@ export const settingsMenuOptions = (orgType?: string) => [
     title: translator("settings.menuOptions.bankDetails"),
     path: BANK_ACCOUNTS,
   },
-  {
-    title: translator("settings.menuOptions.boardOfStudies"),
-    path: BOARD_OF_STUDIES,
-  },
 ];
 
 export const universitySettingsMenuOptions = (orgType: string) => [
   ...settingsMenuOptions(orgType),
+  {
+    title: translator("settings.menuOptions.boardOfStudies"),
+    path: BOARD_OF_STUDIES,
+  },
   {
     title: translator("settings.menuOptions.educationalUnits"),
     path: EDUCATIONAL_UNIT,

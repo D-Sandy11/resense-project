@@ -7,32 +7,69 @@ export interface IBoardOfStudies {
     uid: string;
     name: string;
     code: string;
+    faculty_of_study_uid: string;
     faculty_of_study: string;
-
-    sub_faculty_of_study: {
-      data: ISubFacultyAttributes[];
-    };
-    is_deletable: boolean;
+    subfaculty_of_study: string[];
     is_editable: boolean;
+    is_deletable: boolean;
   };
 }
-
-export interface ISubFacultyAttributesData {
-  subfaculty_key: string;
-  is_disable?: boolean;
-  label?: string;
+export interface IBoardOfStudyType {
+  name: string | undefined;
+  code: string | undefined;
+  faculty_of_study_uid: string | undefined;
+  subfaculty_of_study: string[] | undefined;
 }
 
-export interface ISubFacultyAttributes {
+export interface IBoardOfStudy {
+  board_of_study: IBoardOfStudyType;
+}
+
+export interface IBoardOfStudyRequest {
   id: string;
-  type: string;
-  attributes: ISubFacultyAttributesData;
+  data: IBoardOfStudy;
 }
 
+export interface IBoardOfStudyResponse {
+  success: boolean;
+  data: IBoardOfStudies[];
+  message: string;
+}
+
+export interface IShowBoardOfStudyResponse {
+  success: boolean;
+  data: IBoardOfStudies;
+  message: string;
+}
+
+export interface IFetchBoardOfStudyRequest {
+  uid: string;
+}
+
+export interface IDropdownDataResponse {
+  data: {
+    faculty: IFaculty[];
+  };
+}
+export interface IFaculty {
+  value: string;
+  label: string;
+  sub_faculty: { value: string; label: string }[];
+}
+
+export interface IOption {
+  value: string;
+  label: string;
+}
 export interface IBoardOfStudiesModalBody {
   formName: string;
   form: FormInstance;
   isDeleteAction: boolean;
+  facultyData: IOption[];
+  subFacultyData: IOption[];
+  handleFacultyChange: (faculty: string) => void;
+  handleFormSubmit: (values: IBoardOfStudyType) => void;
+  initialValues: IBoardOfStudyType | undefined;
 }
 
 export interface IBoardOfStudiesComponentProps {
@@ -40,6 +77,13 @@ export interface IBoardOfStudiesComponentProps {
   isModalOpen: boolean;
   dataSource: IBoardOfStudies[];
   toggleModalOpen: () => void;
-  handleFormSubmit: () => void;
+  handleFormSubmit: (values: IBoardOfStudyType) => void;
   handleOnCancel: () => void;
+  facultyData: IOption[];
+  subFacultyData: IOption[];
+  handleFacultyChange: (faculty: string) => void;
+}
+
+interface IActionPopoverContainer {
+  item: IBoardOfStudies;
 }

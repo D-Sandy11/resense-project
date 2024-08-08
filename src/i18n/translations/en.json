@@ -451,6 +451,11 @@
         "create": "Create Board Of Studies",
         "edit": "Edit Board Of Studies",
         "delete": "Delete Board Of Studies"
+      },
+      "validations": {
+        "name": "Please enter Name",
+        "code": "Please enter Code",
+        "codePattern": "Code must be alphanumeric up-to 4 characters."
       }
     }
   },

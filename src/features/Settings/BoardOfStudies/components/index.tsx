@@ -1,13 +1,16 @@
+import React from "react";
+
+import BoardOfStudiesModalBody from "@/features/Settings/BoardOfStudies/components/BoardOfStudiesModalBody";
+
 import { AntdButton, AntdFlex, Typography } from "@/core/AntdWrappers";
 import { CustomTable } from "@/shared/CustomTable";
 import translator from "@/i18n/translator";
-
-import { boardOfStudiesColumns } from "../utils";
-import React from "react";
-import { IBoardOfStudiesComponentProps } from "../BoardOfStudies";
 import NewCustomModal from "@/shared/NewCustomModal";
-import { CREATE_FORM } from "../constant";
-import BoardOfStudiesModalBody from "./BoardOfStudiesModalBody";
+
+import { boardOfStudiesColumns, initialValue } from "@/features/Settings/BoardOfStudies/utils";
+
+import { IBoardOfStudiesComponentProps } from "@/features/Settings/BoardOfStudies/BoardOfStudies";
+import { CREATE_FORM } from "@/features/Settings/BoardOfStudies/constant";
 
 const { Title } = Typography;
 const formName = CREATE_FORM;
@@ -18,6 +21,10 @@ const BoardOfStudiesComponent: React.FC<IBoardOfStudiesComponentProps> = ({
   dataSource,
   toggleModalOpen,
   handleOnCancel,
+  facultyData,
+  subFacultyData,
+  handleFacultyChange,
+  handleFormSubmit,
 }) => {
   return (
     <AntdFlex vertical gap={16} className="flex-1 ovf-y">
@@ -31,6 +38,7 @@ const BoardOfStudiesComponent: React.FC<IBoardOfStudiesComponentProps> = ({
           </AntdButton>
         </AntdFlex>
       </AntdFlex>
+
       <AntdFlex justify="space-between">
         <CustomTable className="wp100" isPagination={false} dataSource={dataSource} columns={boardOfStudiesColumns()} />
       </AntdFlex>
@@ -47,7 +55,16 @@ const BoardOfStudiesComponent: React.FC<IBoardOfStudiesComponentProps> = ({
         handleOnCancel={handleOnCancel}
         className="rs-org-modal rs-org-modal-md"
       >
-        <BoardOfStudiesModalBody formName={formName} form={form} isDeleteAction={false} />
+        <BoardOfStudiesModalBody
+          formName={formName}
+          form={form}
+          isDeleteAction={false}
+          facultyData={facultyData}
+          subFacultyData={subFacultyData}
+          handleFacultyChange={handleFacultyChange}
+          handleFormSubmit={handleFormSubmit}
+          initialValues={initialValue}
+        />
       </NewCustomModal>
     </AntdFlex>
   );

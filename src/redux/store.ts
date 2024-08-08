@@ -33,6 +33,7 @@ import local from "@/utils/helpers/local";
 import { initialState } from "@/features/LandingPage/slice";
 
 import { LOGGED_IN_USER } from "@/utils/constants/appConstants";
+import boardOfStudyApi from "@/features/Settings/BoardOfStudies/api";
 
 const preloadedState = {
   login: local.getItem(LOGGED_IN_USER) || initialState,
@@ -68,6 +69,7 @@ const store = configureStore({
       electiveSpecializationApi.middleware,
       resultToolTypeApi.middleware,
       employeeLoginsApi.middleware,
+      boardOfStudyApi.middleware,
     ]),
   devTools: true,
 });

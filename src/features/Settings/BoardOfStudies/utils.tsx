@@ -1,43 +1,22 @@
-import translator from "@/i18n/translator";
-import { IBoardOfStudies } from "./BoardOfStudies";
-import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
-import { DELETE, EDIT } from "../constants";
-import ActionPopover from "./containers/ActionPopOverContainer";
+import ActionPopover from "@/features/Settings/BoardOfStudies/containers/ActionPopOverContainer";
 
-export const mock_data = [
-  {
-    id: "62",
-    type: "xyz",
-    attributes: {
-      uid: "21672438-e5d6-4008-925b-d0635579e8e3",
-      name: "BOS 1",
-      code: "UN",
-      faculty_of_study: "faculty_of_study",
-      sub_faculty_of_study: {
-        data: [
-          {
-            id: "1",
-            type: "sub_faculty",
-            attributes: {
-              subfaculty_key: "management",
-              is_disable: true,
-            },
-          },
-          {
-            id: "2",
-            type: "sub_faculty",
-            attributes: {
-              subfaculty_key: "commerce",
-              is_disable: true,
-            },
-          },
-        ],
-      },
-      is_editable: true,
-      is_deletable: true,
-    },
-  },
-];
+import translator from "@/i18n/translator";
+import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
+
+import {
+  IBoardOfStudies,
+  IBoardOfStudyType,
+  IDropdownDataResponse,
+  IFaculty,
+} from "@/features/Settings/BoardOfStudies/BoardOfStudies";
+import { DELETE, EDIT } from "@/features/Settings/BoardOfStudies/constant";
+
+export const updatedInitialValues = (boardOfStudyData: IBoardOfStudyType | undefined) => ({
+  name: boardOfStudyData?.name,
+  code: boardOfStudyData?.code,
+  faculty_of_study_uid: boardOfStudyData?.faculty_of_study_uid,
+  subfaculty_of_study: boardOfStudyData?.subfaculty_of_study,
+});
 
 export const boardOfStudiesColumns = () => [
   {
@@ -52,13 +31,13 @@ export const boardOfStudiesColumns = () => [
   },
   {
     title: translator("settings.boardOfStudies.facultyOfStudy"),
-    dataIndex: ["attributes", "facultyOfStudy"],
-    key: "facultyOfStudy",
+    dataIndex: ["attributes", "faculty_of_study"],
+    key: "faculty_of_study",
   },
   {
     title: translator("settings.boardOfStudies.subFacultyOfStudy"),
-    dataIndex: ["attributes", "subFacultyOfStudy"],
-    key: "subFacultyOfStudy",
+    dataIndex: ["attributes", "subfaculty_of_study"],
+    key: "subfaculty_of_study",
   },
 
   {
@@ -88,4 +67,20 @@ export const boardOfStudiesActionList = (is_editable: boolean, is_deletable: boo
     });
   }
   return actions;
+};
+
+export const mapFaculty = (dropdownData: IDropdownDataResponse): Array<{ value: string; label: string }> => {
+  return (
+    dropdownData?.data?.faculty?.map((level: IFaculty) => ({
+      value: level.value,
+      label: level.label,
+    })) || []
+  );
+};
+
+export const initialValue: IBoardOfStudyType = {
+  name: "",
+  code: "",
+  faculty_of_study_uid: "",
+  subfaculty_of_study: [],
 };
