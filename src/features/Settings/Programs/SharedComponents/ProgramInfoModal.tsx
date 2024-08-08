@@ -1,399 +1,334 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import React from "react";
 
 import {
   AntdForm,
   AntdRow,
   AntdCol,
-  AntdButton,
   AntdDivider,
   AntdRadio,
   AntdInput,
   AntdTypography,
   AntdSelect,
   AntdUpload,
-  AntdTooltip,
+  AntdFlex,
 } from "@/core/AntdWrappers";
 import { UploadOutlined } from "@ant-design/icons";
 
 import translator from "@/i18n/translator";
-import { IProgramInfoModalProps } from "@/features/Settings/Programs/program";
-import { InfoCircleOutlined } from "@/core/AntdIconsWrappers";
-import { themeConfig } from "@/ThemeConfig";
+import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
+import { nameRegx } from "@/utils/constants/validateConstant";
+import { FORM_KEYS } from "../constants";
 
-const { Option } = AntdSelect;
+const { Dragger } = AntdUpload;
 
-const ProgramInfoModal: React.FC<IProgramInfoModalProps> = ({
-  form,
-  cbcSelected,
-  handleCbcChange,
-  handleFinish,
-  handleRadioChange,
-  selectedOption,
-  inputValue,
-  handleInputChange,
-}) => {
+const {
+  PROGRAM_NAME,
+  PROGRAM_TYPE,
+  EDUCATION_LEVEL,
+  DEPARTMENT,
+  MAP_TO_PARENT_PROGRAM,
+  FACULTY_OF_STUDY,
+  SUB_FACULTY_OF_STUDY,
+  INSTITUTE_PROGRAM_CODE,
+  BLUNODE_PROGRAM_CODE,
+  MANUAL_PROGRAM_CODE,
+  FY_ACADEMICS_APPLICABLE,
+  BRANCH_TRANSFER_APPLICABLE,
+  COMMENCEMENT_YEAR,
+  LABEL_STUDENYT_ENROLL_NO,
+  CBCS_OR_ELECTIVE_COURSE,
+  YEAR_OF_IMPLEMENTATION,
+  LINK_TO_THE_DOCUMENT,
+  DOCUMENT,
+} = FORM_KEYS;
+const ProgramInfoModal: React.FC<any> = ({ form, initialValues, formName, handleOnSubmit, handleOnNameSubmit }) => {
   return (
-    <>
-      {/* programPrimary */}
-      <AntdTypography.Title level={5} className="left-align-title">
-        {translator("settings.program.programInfo.programPrimary")}
-      </AntdTypography.Title>
-
-      <AntdForm form={form} layout="vertical" onFinish={handleFinish}>
-        <AntdRow gutter={16}>
-          {/* Program Name */}
-          <AntdCol span={8}>
-            <AntdForm.Item
-              label={translator("settings.program.programInfo.label.programName")}
-              rules={[{ required: true, message: translator("settings.program.programInfo.message.programName") }]}
-            >
-              <AntdInput
-                name="programName"
-                placeholder={translator("settings.program.programInfo.placeholder.programName")}
-              />
-            </AntdForm.Item>
-          </AntdCol>
-
-          {/* Program Type */}
-          <AntdCol span={8}>
-            <AntdForm.Item
-              label={translator("settings.program.programInfo.label.programType")}
-              name="programType"
-              rules={[{ required: true, message: translator("settings.program.programInfo.message.programType") }]}
-            >
-              <AntdSelect>
-                <Option value="ug">Undergraduate</Option>
-                <Option value="pg">Postgraduate</Option>
-                <Option value="diploma">Diploma</Option>
-              </AntdSelect>
-            </AntdForm.Item>
-          </AntdCol>
-
-          {/* Educational Unit (conditional based on client type) */}
-          {form.getFieldValue("clientType") === "university" && (
+    <AntdForm layout="vertical" initialValues={initialValues} form={form} name={formName} onFinish={handleOnSubmit}>
+      <AntdFlex vertical={true}>
+        {/* Program primary details */}
+        <AntdFlex vertical={true} gap={12}>
+          <AntdTypography.Text className="fs-5 fw-medium">Program Primary Details</AntdTypography.Text>
+          <AntdRow gutter={152}>
             <AntdCol span={8}>
+              <CustomAsteriskMark value={"Program Name"} />
               <AntdForm.Item
-                label={translator("settings.program.programInfo.label.educationalUnit")}
+                required
+                name={PROGRAM_NAME}
                 rules={[
-                  { required: true, message: translator("settings.program.programInfo.message.educationalUnit") },
+                  {
+                    required: true,
+                    message: "Required Field",
+                  },
+                  {
+                    pattern: nameRegx,
+                    message: translator("settings.academicMasters.programStructure.programStructureNameAlphabetOnly"),
+                  },
+                  {
+                    min: 2,
+                    message: translator("settings.academicMasters.programStructure.nameErrorMin"),
+                  },
+                  {
+                    max: 20,
+                    message: translator("settings.academicMasters.programStructure.nameErrorMax"),
+                  },
                 ]}
+                validateTrigger={["onBlur", "onChange"]}
               >
-                <AntdInput
-                  name="educationalUnit"
-                  placeholder={translator("settings.program.programInfo.placeholder.educationalUnit")}
-                />
+                <AntdInput placeholder={"Enter Program Name"} onBlur={handleOnNameSubmit} />
               </AntdForm.Item>
             </AntdCol>
-          )}
-        </AntdRow>
-
-        <AntdRow gutter={16}>
-          {/* Education Level */}
-          <AntdCol span={8}>
-            <AntdForm.Item
-              label={translator("settings.program.programInfo.label.educationLevel")}
-              name="educationLevel"
-              rules={[{ required: true, message: translator("settings.program.programInfo.message.educationLevel") }]}
-            >
-              <AntdSelect>
-                <Option value="ug">Undergraduate</Option>
-                <Option value="pg">Postgraduate</Option>
-                <Option value="diploma">Diploma</Option>
-              </AntdSelect>
-            </AntdForm.Item>
-          </AntdCol>
-
-          {/* Department */}
-          <AntdCol span={8}>
-            <AntdForm.Item
-              label={translator("settings.program.programInfo.label.department")}
-              name="department"
-              rules={[{ required: true, message: translator("settings.program.programInfo.message.department") }]}
-            >
-              <AntdSelect>
-                <Option value="dept1">Department 1</Option>
-                <Option value="dept2">Department 2</Option>
-                <Option value="dept3">Department 3</Option>
-              </AntdSelect>
-            </AntdForm.Item>
-          </AntdCol>
-
-          {/* Commencement Year */}
-          <AntdCol span={8}>
-            <AntdForm.Item
-              label={translator("settings.program.programInfo.label.commencementYear")}
-              name="commencementYear"
-              rules={[{ required: true, message: translator("settings.program.programInfo.message.commencementYear") }]}
-            >
-              <AntdSelect>
-                <Option value="2022">2022</Option>
-                <Option value="2023">2023</Option>
-                <Option value="2024">2024</Option>
-              </AntdSelect>
-            </AntdForm.Item>
-          </AntdCol>
-        </AntdRow>
-        <AntdRow gutter={16}>
-          <AntdCol span={8}>
-            <AntdForm.Item
-              label={
-                <span>
-                  {translator("settings.program.programInfo.label.EnrollmentNumber")}
-                  <AntdTooltip title={translator("settings.program.programInfo.enrollmentNumber")}>
-                    <InfoCircleOutlined style={{ marginLeft: 8, color: themeConfig.token.secondaryGrey }} />
-                  </AntdTooltip>
-                </span>
-              }
-              rules={[{ required: true, message: translator("settings.program.programInfo.message.EnrollmentNumber") }]}
-            >
-              <AntdInput
-                name="EnrollmentNumber"
-                placeholder={translator("settings.program.programInfo.placeholder.EnrollmentNumber")}
-              />
-            </AntdForm.Item>
-          </AntdCol>
-        </AntdRow>
-        <AntdDivider />
-
-        <AntdTypography.Title level={5}>
-          {translator("settings.program.programInfo.ParentProgramfacultyTitle")}
-        </AntdTypography.Title>
-
-        <AntdRow gutter={16}>
-          {/* Map to Parent Program */}
-          <AntdCol span={8}>
-            <AntdForm.Item
-              label={
-                <span>
-                  {translator("settings.program.programInfo.label.parentProgram")}
-                  <AntdTooltip title={translator("settings.program.programInfo.parentProgram")}>
-                    <InfoCircleOutlined style={{ marginLeft: 8, color: themeConfig.token.secondaryGrey }} />
-                  </AntdTooltip>
-                </span>
-              }
-              name="parentProgram"
-              rules={[{ required: true, message: translator("settings.program.programInfo.message.parentProgram") }]}
-            >
-              <AntdSelect>
-                <Option value="parent1">Parent Program 1</Option>
-                <Option value="parent2">Parent Program 2</Option>
-                <Option value="parent3">Parent Program 3</Option>
-              </AntdSelect>
-            </AntdForm.Item>
-          </AntdCol>
-
-          {/* Faculty of Study */}
-          <AntdCol span={8}>
-            <AntdForm.Item
-              label={translator("settings.program.programInfo.label.facultyOfStudy")}
-              name="facultyOfStudy"
-              rules={[{ required: true, message: translator("settings.program.programInfo.message.facultyOfStudy") }]}
-            >
-              <AntdSelect>
-                <Option value="faculty1">Faculty 1</Option>
-                <Option value="faculty2">Faculty 2</Option>
-                <Option value="faculty3">Faculty 3</Option>
-              </AntdSelect>
-            </AntdForm.Item>
-          </AntdCol>
-
-          {/* Sub-faculty of Study */}
-          <AntdCol span={8}>
-            <AntdForm.Item
-              label={translator("settings.program.programInfo.label.subFacultyOfStudy")}
-              name="subFacultyOfStudy"
-              rules={[
-                { required: true, message: translator("settings.program.programInfo.message.subFacultyOfStudy") },
-              ]}
-            >
-              <AntdSelect>
-                <Option value="subfaculty1">Sub-faculty 1</Option>
-                <Option value="subfaculty2">Sub-faculty 2</Option>
-                <Option value="subfaculty3">Sub-faculty 3</Option>
-              </AntdSelect>
-            </AntdForm.Item>
-          </AntdCol>
-        </AntdRow>
-
-        <AntdRow gutter={16}>
-          {/* Institute Program Code */}
-          <AntdCol span={8}>
-            <AntdForm.Item
-              label={
-                <span>
-                  {translator("settings.program.programInfo.label.instituteProgramCode")}
-                  <AntdTooltip title={translator("settings.program.programInfo.instituteProgramCode")}>
-                    <InfoCircleOutlined style={{ marginLeft: 8, color: themeConfig.token.secondaryGrey }} />
-                  </AntdTooltip>
-                </span>
-              }
-              rules={[
-                { required: false, message: translator("settings.program.programInfo.message.instituteProgramCode") },
-              ]}
-            >
-              <AntdInput
-                name="instituteProgramCode"
-                value={inputValue}
-                onChange={handleInputChange}
-                placeholder={translator("settings.program.programInfo.placeholder.instituteProgramCode")}
-              />
-            </AntdForm.Item>
-          </AntdCol>
-
-          {/* BluNode Program Code */}
-          <AntdCol span={8}>
-            <AntdForm.Item
-              label={translator("settings.program.programInfo.label.blunodeProgramCode")}
-              name="blunodeProgramCode"
-              rules={[
-                { required: true, message: translator("settings.program.programInfo.message.blunodeProgramCode") },
-              ]}
-            >
-              <AntdRadio.Group onChange={handleRadioChange}>
-                <AntdRadio value={translator("settings.program.programInfo.radioValue.systemGenerated")}>
-                  {translator("settings.program.programInfo.newSystemGenerated")}
-                </AntdRadio>
-                <AntdRadio value={translator("settings.program.programInfo.radioValue.enterManually")}>
-                  {translator("settings.program.programInfo.newEnterManually")}
-                </AntdRadio>
-              </AntdRadio.Group>
-            </AntdForm.Item>
-          </AntdCol>
-          {selectedOption === translator("settings.program.programInfo.radioValue.enterManually") && (
             <AntdCol span={8}>
+              <CustomAsteriskMark value={"Program Type"} />
               <AntdForm.Item
-                label={translator("settings.program.programInfo.label.programCode")}
-                rules={[{ required: true, message: translator("settings.program.programInfo.message.promoCode") }]}
+                required
+                name={PROGRAM_TYPE}
+                rules={[
+                  {
+                    required: true,
+                    message: "Required Field",
+                  },
+                ]}
+                validateTrigger={["onBlur", "onChange"]}
+              >
+                <AntdSelect options={[]} />
+              </AntdForm.Item>
+            </AntdCol>
+            <AntdCol span={8}>
+              <CustomAsteriskMark value={"Education Level"} />
+              <AntdForm.Item
+                required
+                name={EDUCATION_LEVEL}
+                rules={[
+                  {
+                    required: true,
+                    message: "Required Field",
+                  },
+                ]}
+                validateTrigger={["onBlur", "onChange"]}
+              >
+                <AntdSelect options={[]} />
+              </AntdForm.Item>
+            </AntdCol>
+            <AntdCol span={8}>
+              <CustomAsteriskMark value={"Department"} />
+              <AntdForm.Item
+                required
+                name={DEPARTMENT}
+                rules={[
+                  {
+                    required: true,
+                    message: "Required Field",
+                  },
+                ]}
+                validateTrigger={["onBlur", "onChange"]}
+              >
+                <AntdSelect options={[]} />
+              </AntdForm.Item>
+            </AntdCol>
+            <AntdCol span={8}>
+              <CustomAsteriskMark value={"Commencement Year"} />
+              <AntdForm.Item
+                required
+                name={COMMENCEMENT_YEAR}
+                rules={[
+                  {
+                    required: true,
+                    message: "Required Field",
+                  },
+                ]}
+                validateTrigger={["onBlur", "onChange"]}
+              >
+                <AntdSelect options={[]} />
+              </AntdForm.Item>
+            </AntdCol>
+            <AntdCol span={8}>
+              <CustomAsteriskMark value={"Label for Student Enrollment No."} isTooltip={true} toolipText="HEHE" />
+              <AntdForm.Item
+                required
+                name={LABEL_STUDENYT_ENROLL_NO}
+                rules={[]}
+                validateTrigger={["onBlur", "onChange"]}
               >
                 <AntdInput
-                  name="promoCode"
-                  placeholder={translator("settings.program.programInfo.placeholder.promoCode")}
+                  placeholder={translator("settings.academicMasters.programStructure.programStructureName")}
+                  onBlur={handleOnNameSubmit}
                 />
               </AntdForm.Item>
             </AntdCol>
-          )}
-        </AntdRow>
+          </AntdRow>
+        </AntdFlex>
         <AntdDivider />
 
-        <AntdTypography.Title level={5}>
-          {translator("settings.program.programInfo.applicabilitydetails")}
-        </AntdTypography.Title>
+        {/* Parent program, Faculty and code details */}
+        <AntdFlex vertical={true} gap={12}>
+          <AntdTypography.Text className="fs-5 fw-medium">
+            Parent Program, Faculty and Code Details{" "}
+          </AntdTypography.Text>
+          <AntdRow gutter={152}>
+            <AntdCol span={8}>
+              <CustomAsteriskMark value={"Map to Parent Program"} isTooltip={true} toolipText="HEHE" />
+              <AntdForm.Item
+                required
+                name={MAP_TO_PARENT_PROGRAM}
+                rules={[
+                  {
+                    required: true,
+                    message: "Required Field",
+                  },
+                ]}
+                validateTrigger={["onBlur", "onChange"]}
+              >
+                <AntdSelect options={[]} />
+              </AntdForm.Item>
+            </AntdCol>
+            <AntdCol span={8}>
+              <CustomAsteriskMark value={"Faculty of Study"} />
+              <AntdForm.Item
+                required
+                name={FACULTY_OF_STUDY}
+                rules={[
+                  {
+                    required: true,
+                    message: "Required Field",
+                  },
+                ]}
+                validateTrigger={["onBlur", "onChange"]}
+              >
+                <AntdSelect options={[]} />
+              </AntdForm.Item>
+            </AntdCol>
+            <AntdCol span={8}>
+              <CustomAsteriskMark value={"Sub-faculty of Study"} />
+              <AntdForm.Item
+                required
+                name={SUB_FACULTY_OF_STUDY}
+                rules={[
+                  {
+                    required: true,
+                    message: "Required Field",
+                  },
+                ]}
+                validateTrigger={["onBlur", "onChange"]}
+              >
+                <AntdSelect options={[]} />
+              </AntdForm.Item>
+            </AntdCol>
+            <AntdCol span={8}>
+              <CustomAsteriskMark
+                value={"Institute Program Code (if applicable)"}
+                isTooltip={true}
+                toolipText="hihihi"
+              />
+              <AntdForm.Item name={INSTITUTE_PROGRAM_CODE} rules={[]} validateTrigger={["onBlur", "onChange"]}>
+                <AntdInput placeholder={"Institute Program Code"} />
+              </AntdForm.Item>
+            </AntdCol>
+            <AntdCol span={8}>
+              <CustomAsteriskMark value={"Blunode Program Code"} />
+              <AntdForm.Item name={BLUNODE_PROGRAM_CODE} rules={[]}>
+                <AntdRadio.Group>
+                  <AntdRadio value={"system_generated"}>{"New - System Generated"}</AntdRadio>
+                  <AntdRadio value={"manual"}>{"New - Enter Manually"}</AntdRadio>
+                </AntdRadio.Group>
+              </AntdForm.Item>
+            </AntdCol>
 
-        <AntdRow gutter={14}>
-          {/* First-Year Department Applicable */}
+            <AntdCol span={8}>
+              <AntdForm.Item name={MANUAL_PROGRAM_CODE} rules={[]} validateTrigger={["onBlur", "onChange"]}>
+                <AntdInput placeholder={"Enter Program Code"} />
+              </AntdForm.Item>
+            </AntdCol>
+          </AntdRow>
+        </AntdFlex>
+        <AntdDivider />
+
+        {/* Applicability Details */}
+        <AntdFlex vertical={true} gap={12}>
+          <AntdTypography.Text className="fs-5 fw-medium">Applicability Details </AntdTypography.Text>
+        </AntdFlex>
+        <AntdRow gutter={152}>
           <AntdCol span={8}>
-            <AntdForm.Item
-              label={translator("settings.program.programInfo.label.firstYearDepartmentApplicable")}
-              name="firstYearDepartmentApplicable"
-              rules={[
-                {
-                  required: true,
-                  message: translator("settings.program.programInfo.message.firstYearDepartmentApplicable"),
-                },
-              ]}
-            >
+            <CustomAsteriskMark value={"First Year Department Applicable"} />
+            <AntdForm.Item name={FY_ACADEMICS_APPLICABLE} rules={[]}>
               <AntdRadio.Group>
-                <AntdRadio value="yes">Yes</AntdRadio>
-                <AntdRadio value="no">No</AntdRadio>
+                <AntdRadio value={"yes"}>{"Yes"}</AntdRadio>
+                <AntdRadio value={"no"}>{"No"}</AntdRadio>
               </AntdRadio.Group>
             </AntdForm.Item>
           </AntdCol>
-
-          {/* Branch Transfer Applicable */}
           <AntdCol span={8}>
-            <AntdForm.Item
-              label={translator("settings.program.programInfo.label.branchTransferApplicable")}
-              name="branchTransferApplicable"
-              rules={[
-                {
-                  required: true,
-                  message: translator("settings.program.programInfo.message.branchTransferApplicable"),
-                },
-              ]}
-            >
+            <CustomAsteriskMark value={"Branch Transfer Applicable"} />
+            <AntdForm.Item name={BRANCH_TRANSFER_APPLICABLE} rules={[]}>
               <AntdRadio.Group>
-                <AntdRadio value="yes">Yes</AntdRadio>
-                <AntdRadio value="no">No</AntdRadio>
+                <AntdRadio value={"yes"}>{"Yes"}</AntdRadio>
+                <AntdRadio value={"no"}>{"No"}</AntdRadio>
               </AntdRadio.Group>
             </AntdForm.Item>
           </AntdCol>
         </AntdRow>
-        <AntdDivider />
+      </AntdFlex>
 
-        <AntdTypography.Title level={5}>
-          {translator("settings.program.programInfo.cbcElectiveSystem")}
-        </AntdTypography.Title>
-
-        <AntdRow gutter={14}>
-          <AntdForm.Item
-            label={translator("settings.program.programInfo.label.cbcElectiveSystem")}
-            name="cbcElectiveSystem"
-            rules={[{ required: true, message: translator("settings.program.programInfo.message.cbcElectiveSystem") }]}
-          >
-            <AntdRadio.Group onChange={handleCbcChange}>
-              <AntdRadio value="yes">Yes</AntdRadio>
-              <AntdRadio value="no">No</AntdRadio>
+      {/* Implementation of CBCS/ Elective Course Details */}
+      <AntdFlex vertical={true} gap={12}>
+        <AntdTypography.Text className="fs-5 fw-medium">
+          Implementation of CBCS / Elective Course System
+        </AntdTypography.Text>
+      </AntdFlex>
+      <AntdRow gutter={152}>
+        <AntdCol span={8}>
+          <CustomAsteriskMark value={"Implementation of CBCS / Elective Course System"} />
+          <AntdForm.Item name={CBCS_OR_ELECTIVE_COURSE} rules={[]}>
+            <AntdRadio.Group>
+              <AntdRadio value={"yes"}>{"Yes"}</AntdRadio>
+              <AntdRadio value={"no"}>{"No"}</AntdRadio>
             </AntdRadio.Group>
           </AntdForm.Item>
-        </AntdRow>
-
-        {/* Conditionally Render Additional Fields */}
-
-        {cbcSelected && (
-          <AntdRow gutter={14}>
-            {/* Year of Implementation */}
-            <AntdCol span={8}>
-              <AntdForm.Item
-                label={translator("settings.program.programInfo.label.yearOfImplementation")}
-                name="yearOfImplementation"
-                rules={[
-                  { required: true, message: translator("settings.program.programInfo.message.yearOfImplementation") },
-                ]}
-              >
-                <AntdSelect placeholder={translator("settings.program.programInfo.placeholder.selectYear")}>
-                  <Option value="2023">2023</Option>
-                  <Option value="2024">2024</Option>
-                  <Option value="2025">2025</Option>
-                  <Option value="2026">2026</Option>
-                </AntdSelect>
-              </AntdForm.Item>
-            </AntdCol>
-
-            {/* Link to Document */}
-            <AntdCol span={8}>
-              <AntdForm.Item
-                label={translator("settings.program.programInfo.label.linkToDocument")}
-                rules={[
-                  { required: false, message: translator("settings.program.programInfo.message.linkToDocument") },
-                ]}
-              >
-                <AntdInput
-                  name="linkToDocument"
-                  placeholder={translator("settings.program.programInfo.placeholder.linkToDocument")}
-                />
-              </AntdForm.Item>
-            </AntdCol>
-
-            {/* Document Upload */}
-            <AntdForm.Item
-              label={translator("settings.program.programInfo.label.documentUpload")}
-              name="documentUpload"
-              valuePropName="fileList"
-              getValueFromEvent={(e) => (Array.isArray(e) ? e : e && [e.file])}
-              rules={[{ required: false, message: translator("settings.program.programInfo.message.documentUpload") }]}
+        </AntdCol>
+        <AntdCol span={8}>
+          <CustomAsteriskMark value={"Year of Implementation"} />
+          <AntdForm.Item
+            required
+            name={YEAR_OF_IMPLEMENTATION}
+            rules={[
+              {
+                required: true,
+                message: "Required Field",
+              },
+            ]}
+            validateTrigger={["onBlur", "onChange"]}
+          >
+            <AntdSelect options={[]} />
+          </AntdForm.Item>
+        </AntdCol>
+        <AntdCol span={8}>
+          <AntdForm.Item
+            label={"Link to the document"}
+            name={LINK_TO_THE_DOCUMENT}
+            rules={[]}
+            validateTrigger={["onBlur", "onChange"]}
+          >
+            <AntdInput placeholder={translator("settings.academicMasters.programStructure.noOfCreditsPlaceholder")} />
+          </AntdForm.Item>
+        </AntdCol>
+        <AntdCol span={8}>
+          <AntdForm.Item name={DOCUMENT} label={"Document"} required>
+            <Dragger
+              beforeUpload={() => {}}
+              accept=".pdf,.doc,.docx,.txt,"
+              onChange={() => {}}
+              multiple
+              itemRender={() => null}
             >
-              <AntdUpload
-                name="file"
-                action="/upload.do"
-                showUploadList={false} // Hide the uploaded file list
-              >
-                <AntdButton icon={<UploadOutlined />}>{translator("settings.program.button.upload")}</AntdButton>
-              </AntdUpload>
-            </AntdForm.Item>
-          </AntdRow>
-        )}
-      </AntdForm>
-    </>
+              <p className="ant-upload-drag-icon">
+                <UploadOutlined />
+              </p>
+              <p className="ant-upload-text">Upload</p>
+            </Dragger>
+          </AntdForm.Item>
+        </AntdCol>
+      </AntdRow>
+    </AntdForm>
   );
 };
 

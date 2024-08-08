@@ -9,13 +9,25 @@ import ProgramInfoContainer from "./ProgramInfoContainer";
 import NewCustomModal from "@/shared/NewCustomModal";
 import { Form } from "antd";
 import { tabItems } from "../../utils";
+import { useFetchProgramListQuery } from "../../api";
+import { useAppSelector } from "@/redux/reduxHooks";
+import { RootState } from "@/redux/store";
 
 const DepartmentLevel: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const toggleModal = () => setIsModalOpen(!isModalOpen);
 
+  const {
+    data: { attributes },
+  } = useAppSelector((state: RootState) => state.login);
+
+  const organisationType = attributes?.organisation_type;
+
   // Create a form instance
   const [form] = Form.useForm();
+
+  // Query to fetch program list
+  const { data: programList } = useFetchProgramListQuery({});
 
   return (
     <AntdFlex vertical gap={16} className="flex-1 ovf-y">
@@ -48,7 +60,7 @@ const DepartmentLevel: React.FC = () => {
 
       <AntdFlex className="rs-page-content flex-1 ovf-y flex-column">
         <AntdFlex className="rs-card flex-column bg-light p-rel mh100 ovf-y">
-          <CustomTabs items={tabItems} />
+          <CustomTabs items={tabItems(programList?.data, organisationType)} />
         </AntdFlex>
       </AntdFlex>
     </AntdFlex>

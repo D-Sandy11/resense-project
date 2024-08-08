@@ -3,3 +3,24 @@ export const PROGRAM_STATUS = {
   DRAFT: "draft",
   CLOSED: "inactive",
 };
+
+export const FORM_KEYS = {
+  PROGRAM_NAME: "program_name",
+  PROGRAM_TYPE: "program_type",
+  EDUCATION_LEVEL: "edu_level",
+  DEPARTMENT: "department",
+  MAP_TO_PARENT_PROGRAM: "map_to_parent_program",
+  FACULTY_OF_STUDY: "faculty_of_study",
+  SUB_FACULTY_OF_STUDY: "sub_faculty_of_study",
+  INSTITUTE_PROGRAM_CODE: "nstitute_program_code",
+  BLUNODE_PROGRAM_CODE: "blunode_program_code",
+  MANUAL_PROGRAM_CODE: "manual_program_code",
+  FY_ACADEMICS_APPLICABLE: "fy_academics_applicable",
+  BRANCH_TRANSFER_APPLICABLE: "branch_transfer_applicable",
+  COMMENCEMENT_YEAR: "commencement_year",
+  LABEL_STUDENYT_ENROLL_NO: "label_student_enroll_no",
+  CBCS_OR_ELECTIVE_COURSE: "cbcs_or_elective_course",
+  YEAR_OF_IMPLEMENTATION: "year_of_implementation",
+  LINK_TO_THE_DOCUMENT: "link_to_the_document",
+  DOCUMENT: "document",
+};

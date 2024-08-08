@@ -1,44 +1,27 @@
 import React from "react";
 import { Form } from "antd";
 import CustomStepper from "@/shared/CustomStepper";
-import ProgramInfoModal from "./ProgramInfoModal";
 import BatchWiseInfoModal from "./BatchWiseInfoModal";
 import ProgramStructureModal from "./ProgramStructureModal";
 import QualificationModal from "./QualificationModal";
 import translator from "@/i18n/translator";
 import { AntdButton } from "@/core/AntdWrappers";
 import { IProgramOnboard } from "@/features/Settings/Programs/program";
+import ProgramInfoContainer from "../DepartmentLevel/containers/ProgramInfoContainer";
 
 const ProgramOnboard: React.FC<IProgramOnboard> = ({
-  cbcSelected,
-  handleCbcChange,
   next,
   prev,
   handleFinish,
   handleSecondaryButtonClick,
   form,
   current,
-  handleRadioChange,
-  selectedOption,
-  inputValue,
-  handleInputChange,
 }) => {
   const steps = [
     {
       key: "1",
       label: translator("settings.program.stepper.label.ProgramInfo"),
-      content: (
-        <ProgramInfoModal
-          form={form}
-          cbcSelected={cbcSelected}
-          handleCbcChange={handleCbcChange}
-          handleFinish={handleFinish}
-          handleRadioChange={handleRadioChange}
-          selectedOption={selectedOption}
-          inputValue={inputValue}
-          handleInputChange={handleInputChange}
-        />
-      ),
+      content: <ProgramInfoContainer />,
     },
     {
       key: "2",

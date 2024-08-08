@@ -4,14 +4,13 @@ import { AntdFlex } from "@/core/AntdWrappers";
 import { CustomTable } from "@/shared/CustomTable";
 import { departmentLevelProgramColumns } from "../utils";
 
-const ProgramListComponent: React.FC<any> = ({ programList }) => {
+const ProgramListComponent: React.FC<any> = ({ type, programList, organisationType }) => {
   return (
     <AntdFlex className="flex-1 ovf-y">
       <CustomTable
         isLoading={false}
-        isPagination={false}
-        dataSource={programList?.data}
-        columns={departmentLevelProgramColumns()}
+        dataSource={programList}
+        columns={departmentLevelProgramColumns(type, organisationType)}
         scroll={{ x: true }}
       />
     </AntdFlex>
