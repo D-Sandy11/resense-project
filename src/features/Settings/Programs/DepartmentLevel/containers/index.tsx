@@ -12,11 +12,20 @@ import { tabItems } from "../../utils";
 import { useFetchProgramListQuery } from "../../api";
 import { useAppSelector } from "@/redux/reduxHooks";
 import { RootState } from "@/redux/store";
+import CustomStepper from "@/shared/CustomStepper";
 
 const DepartmentLevel: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const toggleModal = () => setIsModalOpen(!isModalOpen);
+  const [current, setCurrent] = useState(0);
 
+  const next = () => {
+    setCurrent(current + 1);
+  };
+
+  const prev = () => {
+    setCurrent(current - 1);
+  };
   const {
     data: { attributes },
   } = useAppSelector((state: RootState) => state.login);
@@ -28,6 +37,29 @@ const DepartmentLevel: React.FC = () => {
 
   // Query to fetch program list
   const { data: programList } = useFetchProgramListQuery({});
+
+  const steps = [
+    {
+      key: "1",
+      label: translator("settings.program.stepper.label.ProgramInfo"),
+      content: <ProgramInfoContainer next={next} />,
+    },
+    {
+      key: "2",
+      label: translator("settings.program.stepper.label.ProgramStructure"),
+      content: <></>,
+    },
+    {
+      key: "3",
+      label: translator("settings.program.stepper.label.QualificationTitle"),
+      content: <></>,
+    },
+    {
+      key: "4",
+      label: translator("settings.program.stepper.label.BatchWiseInfo"),
+      content: <></>,
+    },
+  ];
 
   return (
     <AntdFlex vertical gap={16} className="flex-1 ovf-y">
@@ -43,18 +75,17 @@ const DepartmentLevel: React.FC = () => {
         <NewCustomModal
           form={form}
           formName={"createProgram"}
-          title={translator("settings.academicMasters.programStructure.createTitle")}
+          title={"Create Department-Level Program"}
           isOpen={isModalOpen}
           footer={null}
           width={1000}
           closable={false}
-          primaryButtonText={translator("settings.academicMasters.createButton")}
-          cancelText={translator("settings.academicMasters.cancel")}
+          primaryButtonText={"Continue"}
+          cancelText={"Cancel"}
           handleOnCancel={toggleModal}
           className="full-screen-modal"
         >
-          {/* TODO: Need to fix implementation of form */}
-          <ProgramInfoContainer />
+          <CustomStepper steps={steps} current={current} next={next} prev={prev} />
         </NewCustomModal>
       </AntdFlex>
 

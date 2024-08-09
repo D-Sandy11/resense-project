@@ -35,13 +35,14 @@ const CustomStepper: React.FC<IStepComponentProps> = ({ steps, current, prev }) 
   const stepsStyle: React.CSSProperties = {
     flex: 1,
   };
+
   return (
     <>
       <div style={headerStyle}>
         {current > 0 && <LeftOutlined style={iconStyle} onClick={prev} />}
 
         <div style={stepsStyle}>
-          <Steps current={current} items={items} />
+          <Steps size="small" current={current} items={items} />
         </div>
       </div>
       <div style={contentStyle}>{steps[current].content}</div>

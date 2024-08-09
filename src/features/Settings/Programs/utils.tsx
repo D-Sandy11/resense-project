@@ -13,23 +13,35 @@ const { ACTIVE_PROGRAMS, DRAFT_PROGRAMS, CLOSED_PROGRAMS } = SETTINGS_ROUTES;
 export const tabItems = (programList: any, organisationType: string) => [
   {
     key: ACTIVE_PROGRAMS,
-    label: `Active Programs (${programList?.length})`,
+    label: `Active Programs (${programList?.active?.length})`,
     children: (
-      <ProgramsListContainer type={ACTIVE_PROGRAMS} programList={programList} organisationType={organisationType} />
+      <ProgramsListContainer
+        type={ACTIVE_PROGRAMS}
+        programList={programList?.active}
+        organisationType={organisationType}
+      />
     ),
   },
   {
     key: DRAFT_PROGRAMS,
-    label: `Draft Programs (${programList?.length})`,
+    label: `Draft Programs (${programList?.draft?.length})`,
     children: (
-      <ProgramsListContainer type={DRAFT_PROGRAMS} programList={programList} organisationType={organisationType} />
+      <ProgramsListContainer
+        type={DRAFT_PROGRAMS}
+        programList={programList?.draft}
+        organisationType={organisationType}
+      />
     ),
   },
   {
     key: CLOSED_PROGRAMS,
-    label: `Closed Programs (${programList?.length})`,
+    label: `Closed Programs (${programList?.inactive?.length})`,
     children: (
-      <ProgramsListContainer type={CLOSED_PROGRAMS} programList={programList} organisationType={organisationType} />
+      <ProgramsListContainer
+        type={CLOSED_PROGRAMS}
+        programList={programList?.inactive}
+        organisationType={organisationType}
+      />
     ),
   },
 ];
