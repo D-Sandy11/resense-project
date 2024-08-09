@@ -1,15 +1,15 @@
 import { FormInstance } from "antd";
 
 export interface IBoardOfStudies {
-  id: string;
-  type: string;
+  id?: string;
+  type?: string;
   attributes: {
     uid: string;
-    name: string;
-    code: string;
-    faculty_of_study_uid: string;
-    faculty_of_study: string;
-    subfaculty_of_study: string[];
+    name: string | undefined;
+    code: string | undefined;
+    faculty_of_study_uid: string | undefined;
+    faculty_of_study?: string;
+    subfaculty_of_study: string[] | undefined;
     is_editable: boolean;
     is_deletable: boolean;
   };

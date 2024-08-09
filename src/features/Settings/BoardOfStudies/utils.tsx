@@ -1,5 +1,6 @@
 import ActionPopover from "@/features/Settings/BoardOfStudies/containers/ActionPopOverContainer";
 
+import { AntdFlex, AntdTag } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
 import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
 
@@ -38,6 +39,15 @@ export const boardOfStudiesColumns = () => [
     title: translator("settings.boardOfStudies.subFacultyOfStudy"),
     dataIndex: ["attributes", "subfaculty_of_study"],
     key: "subfaculty_of_study",
+    render: (subfaculty_of_study: string[]) => (
+      <AntdFlex wrap gap="small">
+        {subfaculty_of_study.map((subFaculty, index) => (
+          <AntdTag key={index} className="m-0">
+            {subFaculty}
+          </AntdTag>
+        ))}
+      </AntdFlex>
+    ),
   },
 
   {

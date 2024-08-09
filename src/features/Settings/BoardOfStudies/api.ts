@@ -2,7 +2,7 @@ import { createApi } from "@reduxjs/toolkit/query/react";
 import axiosBaseQuery from "@/axiosconfig/baseQuery";
 
 import { GET, POST, PUT, DELETE } from "@/utils/constants/apiConstants";
-import { BOARD_OF_STUDY_ENDPOINTS } from "@/utils/constants/urlConstant";
+import { BOARD_OF_STUDY_ENDPOINTS, SYSTEM_CONSTANTS } from "@/utils/constants/urlConstant";
 import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
 import {
   IBoardOfStudy,
@@ -12,6 +12,7 @@ import {
   IFetchBoardOfStudyRequest,
   IShowBoardOfStudyResponse,
 } from "@/features/Settings/BoardOfStudies/BoardOfStudies";
+import { ISubFacultyListRequest, ISubFacultyListResponse } from "../Departments/department";
 
 const { BOARD_OF_STUDY } = API_TAG_TYPES;
 const { FETCH_BOARD_OF_STUDY_URL, FETCH_FACULTY_OF_STUDY_URL } = BOARD_OF_STUDY_ENDPOINTS;
@@ -66,8 +67,14 @@ const boardOfStudyApi = createApi({
         method: GET,
       }),
     }),
+    fetchSubFacultyList: builder.query<ISubFacultyListResponse, ISubFacultyListRequest>({
+      query: (data) => ({
+        url: SYSTEM_CONSTANTS,
+        method: GET,
+        data,
+      }),
+    }),
   }),
-  refetchOnFocus: true,
 });
 
 export const {
@@ -77,6 +84,7 @@ export const {
   useShowBoardOfStudyQuery,
   useDeleteBoardOfStudyMutation,
   useFetchFacultyOfStudyQuery,
+  useFetchSubFacultyListQuery,
 } = boardOfStudyApi;
 
 export default boardOfStudyApi;

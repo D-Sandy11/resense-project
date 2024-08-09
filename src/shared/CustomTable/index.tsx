@@ -44,6 +44,7 @@ import {
   IElectiveSpecializationData,
   IResultToolTypeData,
 } from "@/features/Academics/CourseManagement/CourseMasters/courseMaster";
+import { IBoardOfStudies } from "@/features/Settings/BoardOfStudies/BoardOfStudies";
 
 type ICommonType =
   | IsubFacultyData
@@ -83,7 +84,8 @@ type ICommonType =
   | ICourseCategoryData
   | IEmployeeLoginColumns
   | IElectiveSpecializationData
-  | IResultToolTypeData;
+  | IResultToolTypeData
+  | IBoardOfStudies;
 
 interface ISortTableProps<T extends ICommonType> {
   isLoading?: boolean;

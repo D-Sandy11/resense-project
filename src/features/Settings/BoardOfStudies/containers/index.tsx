@@ -1,27 +1,31 @@
 import { useEffect, useState } from "react";
 
 import BoardOfStudiesComponent from "@/features/Settings/BoardOfStudies/components/index";
-
 import { AntdForm } from "@/core/AntdWrappers";
 import {
   useAddBoardOfStudyMutation,
   useFetchFacultyOfStudyQuery,
+  useFetchSubFacultyListQuery,
   useListBoardOfStudyQuery,
 } from "@/features/Settings/BoardOfStudies/api";
-
 import { mapFaculty } from "@/features/Settings/BoardOfStudies/utils";
+import { mapValuesWithLabels } from "@/utils/mapKeyWithLabels";
 
-import { IBoardOfStudyType, IFaculty } from "@/features/Settings/BoardOfStudies/BoardOfStudies";
+import { IBoardOfStudies, IBoardOfStudyType, IFaculty } from "@/features/Settings/BoardOfStudies/BoardOfStudies";
 
 const BoardOfStudies = () => {
-  const [isModalOpen, setIsModalOpen] = useState(false);
   const [form] = AntdForm.useForm();
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const [addBoardOfStudyMutation] = useAddBoardOfStudyMutation();
   const { data: fetchBoardOfStudyData } = useListBoardOfStudyQuery();
   const { data: dropdownData, isSuccess: isDropdownDataSucess } = useFetchFacultyOfStudyQuery();
+  const { data: listData } = useFetchSubFacultyListQuery({ value: ["sub_faculties", "edu_levels"] });
+
+  const subFacultyOptions = listData?.data?.sub_faculties;
 
   const [facultyData, setFacultyData] = useState<Array<{ value: string; label: string }>>([]);
   const [subFacultyData, setSubFacultyData] = useState<Array<{ value: string; label: string }>>([]);
+  const [modifiedFacultyList, setModifiedFacultyList] = useState<IBoardOfStudies[]>([]);
 
   useEffect(() => {
     if (isDropdownDataSucess) {
@@ -64,11 +68,29 @@ const BoardOfStudies = () => {
     }
   };
 
+  useEffect(() => {
+    const modifiedFacultyListData = fetchBoardOfStudyData?.data.map((data: IBoardOfStudies) => {
+      const subfacultyData = data?.attributes?.subfaculty_of_study?.map((subFaculty: string) => {
+        const labels = mapValuesWithLabels([subFaculty], subFacultyOptions);
+        return labels[0];
+      });
+
+      return {
+        ...data,
+        attributes: {
+          ...data.attributes,
+          subfaculty_of_study: subfacultyData,
+        },
+      };
+    });
+    setModifiedFacultyList(modifiedFacultyListData || []);
+  }, [subFacultyOptions, fetchBoardOfStudyData]);
+
   return (
     <BoardOfStudiesComponent
       form={form}
       isModalOpen={isModalOpen}
-      dataSource={fetchBoardOfStudyData?.data || []}
+      dataSource={modifiedFacultyList || []}
       toggleModalOpen={toggleModalOpen}
       handleFormSubmit={handleFormSubmit}
       handleOnCancel={handleOnCancel}
