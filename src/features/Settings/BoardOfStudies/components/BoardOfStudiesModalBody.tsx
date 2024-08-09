@@ -41,58 +41,67 @@ const BoardOfStudiesModalBody: React.FC<IBoardOfStudiesModalBody> = ({
         </AntdFlex>
       ) : (
         <>
-          <AntdFlex vertical gap="small">
-            <Text className="fs-5 fw-medium">{translator("settings.boardOfStudies.nameAndcode")}</Text>
-            <AntdRow className="wp100" gutter={40}>
-              <AntdCol span={8}>
-                <CustomAsteriskMark value={translator("settings.boardOfStudies.name")} />
-                <Item
-                  name="name"
-                  rules={[{ required: true, message: translator("settings.boardOfStudies.validations.name") }]}
-                >
-                  <AntdInput placeholder={translator("settings.boardOfStudies.name")} />
-                </Item>
-              </AntdCol>
-              <AntdCol span={8}>
-                <CustomAsteriskMark value={translator("settings.boardOfStudies.code")} />
-                <Item
-                  name="code"
-                  rules={[
-                    { required: true, message: translator("settings.boardOfStudies.validations.code") },
-                    {
-                      pattern: CODE_PATTERN,
-                      message: translator("settings.boardOfStudies.validations.codePattern"),
-                    },
-                  ]}
-                >
-                  <AntdInput placeholder={translator("settings.boardOfStudies.code")} />
-                </Item>
-              </AntdCol>
-            </AntdRow>
-          </AntdFlex>
+          <AntdFlex vertical={true}>
+            <AntdFlex vertical={true} gap={22}>
+              <AntdFlex vertical gap="small">
+                <Text className="fs-5 fw-medium">{translator("settings.boardOfStudies.basicInfo")}</Text>
+                <AntdRow gutter={40} className="px-0.5">
+                  <AntdCol span={8}>
+                    <CustomAsteriskMark value={translator("settings.boardOfStudies.name")} />
+                    <Item
+                      name="name"
+                      rules={[{ required: true, message: translator("settings.boardOfStudies.validations.name") }]}
+                    >
+                      <AntdInput placeholder={translator("settings.boardOfStudies.name")} />
+                    </Item>
+                  </AntdCol>
+                  <AntdCol span={8}>
+                    <CustomAsteriskMark value={translator("settings.boardOfStudies.code")} />
+                    <Item
+                      name="code"
+                      rules={[
+                        { required: true, message: translator("settings.boardOfStudies.validations.code") },
+                        {
+                          pattern: CODE_PATTERN,
+                          message: translator("settings.boardOfStudies.validations.codePattern"),
+                        },
+                      ]}
+                    >
+                      <AntdInput placeholder={translator("settings.boardOfStudies.code")} />
+                    </Item>
+                  </AntdCol>
+                </AntdRow>
+              </AntdFlex>
+            </AntdFlex>
 
-          <AntdDivider />
-
-          <AntdFlex vertical gap="small" align="flex-start">
-            <Text className="fs-5 fw-medium">{translator("settings.boardOfStudies.facultyOfStudy")}</Text>
-            <AntdRow className="wp100" gutter={40}>
-              <AntdCol span={8}>
-                <CustomAsteriskMark value={translator("settings.boardOfStudies.facultyOfStudy")} />
-                <Item name="faculty_of_study_uid">
-                  <Select
-                    placeholder={translator("settings.selectHere")}
-                    onChange={handleFacultyChange}
-                    options={facultyData}
-                  />
-                </Item>
-              </AntdCol>
-              <AntdCol span={8}>
-                <CustomAsteriskMark value={translator("settings.boardOfStudies.subFacultyOfStudy")} />
-                <Item name="subfaculty_of_study">
-                  <Select mode="multiple" placeholder={translator("settings.selectHere")} options={subFacultyData} />
-                </Item>
-              </AntdCol>
-            </AntdRow>
+            <AntdDivider />
+            <AntdFlex vertical={true} gap={22}>
+              <AntdFlex vertical gap="small" align="flex-start">
+                <Text className="fs-5 fw-medium">{translator("settings.boardOfStudies.facultyDetail")}</Text>
+                <AntdRow className="wp100 px-0.5" gutter={40}>
+                  <AntdCol span={8}>
+                    <CustomAsteriskMark value={translator("settings.boardOfStudies.facultyOfStudy")} />
+                    <Item name="faculty_of_study_uid">
+                      <Select
+                        placeholder={translator("settings.selectHere")}
+                        onChange={handleFacultyChange}
+                        options={facultyData}
+                      />
+                    </Item>
+                  </AntdCol>
+                  <AntdCol span={8}>
+                    <CustomAsteriskMark value={translator("settings.boardOfStudies.subFacultyOfStudy")} />
+                    <Item name="subfaculty_of_study">
+                      <Select
+                        mode="multiple"
+                        placeholder={translator("settings.selectHere")}
+                        options={subFacultyData}
+                      />
+                    </Item>
+                  </AntdCol>
+                </AntdRow>
+              </AntdFlex>
+            </AntdFlex>
           </AntdFlex>
         </>
       )}

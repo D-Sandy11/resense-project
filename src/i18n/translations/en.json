@@ -446,11 +446,15 @@
       "code": "BOS Code",
       "facultyOfStudy": "Faculty of Study",
       "subFacultyOfStudy": "Sub-faculty of Study",
-      "nameAndcode": "BOS Name And Code",
+      "basicInfo": "Basic Info.",
+      "action": "Action",
+      "createButton": "Create",
+      "cancelButton": "Cancel",
+      "facultyDetail": "Faculty Of Study Details",
       "modalTitle": {
-        "create": "Create Board Of Studies",
-        "edit": "Edit Board Of Studies",
-        "delete": "Delete Board Of Studies"
+        "create": "Create BOS",
+        "edit": "Edit BOS",
+        "delete": "Delete BOS"
       },
       "validations": {
         "name": "Please enter Name",

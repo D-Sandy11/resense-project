@@ -19,7 +19,7 @@ const BoardOfStudies = () => {
   const [addBoardOfStudyMutation] = useAddBoardOfStudyMutation();
   const { data: fetchBoardOfStudyData } = useListBoardOfStudyQuery();
   const { data: dropdownData, isSuccess: isDropdownDataSucess } = useFetchFacultyOfStudyQuery();
-  const { data: listData } = useFetchSubFacultyListQuery({ value: ["sub_faculties", "edu_levels"] });
+  const { data: listData } = useFetchSubFacultyListQuery({ value: ["sub_faculties"] });
 
   const subFacultyOptions = listData?.data?.sub_faculties;
 

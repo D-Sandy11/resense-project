@@ -11,8 +11,9 @@ import {
   IDropdownDataResponse,
   IFetchBoardOfStudyRequest,
   IShowBoardOfStudyResponse,
+  ISubFacultyListRequest,
+  ISubFacultyListResponse,
 } from "@/features/Settings/BoardOfStudies/BoardOfStudies";
-import { ISubFacultyListRequest, ISubFacultyListResponse } from "../Departments/department";
 
 const { BOARD_OF_STUDY } = API_TAG_TYPES;
 const { FETCH_BOARD_OF_STUDY_URL, FETCH_FACULTY_OF_STUDY_URL } = BOARD_OF_STUDY_ENDPOINTS;

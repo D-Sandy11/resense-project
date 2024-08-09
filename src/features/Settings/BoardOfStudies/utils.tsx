@@ -51,7 +51,7 @@ export const boardOfStudiesColumns = () => [
   },
 
   {
-    title: translator("employeeMasters.action"),
+    title: translator("settings.boardOfStudies.action"),
     dataIndex: "action",
     key: "action",
     render: (_: string, record: IBoardOfStudies) => {

@@ -46,12 +46,12 @@ const BoardOfStudiesComponent: React.FC<IBoardOfStudiesComponentProps> = ({
       <NewCustomModal
         form={form}
         formName={formName}
-        title={translator("courseMaster.category.createTitle")}
+        title={translator("settings.boardOfStudies.modalTitle.create")}
         isOpen={isModalOpen}
         closable={false}
         footer={null}
-        primaryButtonText={translator("courseMaster.createButton")}
-        cancelText={translator("courseMaster.cancelButton")}
+        primaryButtonText={translator("settings.boardOfStudies.createButton")}
+        cancelText={translator("settings.boardOfStudies.cancelButton")}
         handleOnCancel={handleOnCancel}
         className="rs-org-modal rs-org-modal-md"
       >

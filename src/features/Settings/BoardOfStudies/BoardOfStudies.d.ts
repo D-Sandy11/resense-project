@@ -87,3 +87,13 @@ export interface IBoardOfStudiesComponentProps {
 interface IActionPopoverContainer {
   item: IBoardOfStudies;
 }
+
+export interface ISubFacultyListResponse {
+  success: boolean;
+  data: { sub_faculties: IOption[] };
+  message: string;
+}
+
+export interface ISubFacultyListRequest {
+  value: string[];
+}
