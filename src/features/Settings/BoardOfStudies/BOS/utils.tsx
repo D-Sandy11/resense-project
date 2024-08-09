@@ -1,4 +1,4 @@
-import ActionPopover from "@/features/Settings/BoardOfStudies/containers/ActionPopOverContainer";
+import ActionPopover from "@/features/Settings/BoardOfStudies/BOS/containers/ActionPopOverContainer";
 
 import { AntdFlex, AntdTag } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
@@ -10,7 +10,7 @@ import {
   IDropdownDataResponse,
   IFaculty,
 } from "@/features/Settings/BoardOfStudies/BoardOfStudies";
-import { DELETE, EDIT } from "@/features/Settings/BoardOfStudies/constant";
+import { DELETE, EDIT } from "@/features/Settings/BoardOfStudies/BOS/constant";
 
 export const updatedInitialValues = (boardOfStudyData: IBoardOfStudyType | undefined) => ({
   name: boardOfStudyData?.name,

@@ -16,7 +16,7 @@ import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import translator from "@/i18n/translator";
 import { humanizeText } from "@/utils/textUtils";
 
-import { CODE_PATTERN } from "@/features/Settings/BoardOfStudies/constant";
+import { CODE_PATTERN } from "@/features/Settings/BoardOfStudies/BOS/constant";
 
 const { Text } = AntdTypography;
 const { Item } = AntdForm;

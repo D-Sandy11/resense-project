@@ -33,7 +33,7 @@ import local from "@/utils/helpers/local";
 import { initialState } from "@/features/LandingPage/slice";
 
 import { LOGGED_IN_USER } from "@/utils/constants/appConstants";
-import boardOfStudyApi from "@/features/Settings/BoardOfStudies/api";
+import boardOfStudyApi from "@/features/Settings/BoardOfStudies/BOS/api";
 
 const preloadedState = {
   login: local.getItem(LOGGED_IN_USER) || initialState,

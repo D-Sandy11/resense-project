@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 
-import BoardOfStudiesModalBody from "@/features/Settings/BoardOfStudies/components/BoardOfStudiesModalBody";
+import BoardOfStudiesModalBody from "@/features/Settings/BoardOfStudies/BOS/components/BoardOfStudiesModalBody";
 
 import { AntdForm } from "@/core/AntdWrappers";
 import { skipToken } from "@reduxjs/toolkit/query";
@@ -10,14 +10,14 @@ import {
   useFetchFacultyOfStudyQuery,
   useShowBoardOfStudyQuery,
   useUpdateBoardOfStudyMutation,
-} from "@/features/Settings/BoardOfStudies/api";
+} from "@/features/Settings/BoardOfStudies/BOS/api";
 
 import {
   boardOfStudiesActionList,
   initialValue,
   mapFaculty,
   updatedInitialValues,
-} from "@/features/Settings/BoardOfStudies/utils";
+} from "@/features/Settings/BoardOfStudies/BOS/utils";
 
 import {
   IActionPopoverContainer,
@@ -25,7 +25,7 @@ import {
   IBoardOfStudyType,
   IFaculty,
 } from "@/features/Settings/BoardOfStudies/BoardOfStudies";
-import { DELETE_FORM, UPDATE_FORM } from "@/features/Settings/BoardOfStudies/constant";
+import { DELETE_FORM, UPDATE_FORM } from "@/features/Settings/BoardOfStudies/BOS/constant";
 import { DELETE } from "@/utils/constants/apiConstants";
 
 const ActionPopover: React.FC<IActionPopoverContainer> = ({ item }) => {

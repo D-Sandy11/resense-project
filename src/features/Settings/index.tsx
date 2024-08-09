@@ -23,7 +23,7 @@ import { themeConfig } from "@/ThemeConfig";
 import { ROUTES, SETTINGS_ROUTES } from "@/utils/constants/routeConstants";
 
 import { LEFT_ARROW } from "@/assets/all-svg";
-import BoardOfStudies from "./BoardOfStudies/containers";
+import BoardOfStudies from "@/features/Settings/BoardOfStudies";
 
 const {
   UNI_INSTITUTE_DETAILS,

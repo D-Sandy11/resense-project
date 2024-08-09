@@ -442,6 +442,7 @@
     },
     "boardOfStudies": {
       "title": "Board Of Studies",
+      "bos": "BOS",
       "name": "BOS Name",
       "code": "BOS Code",
       "facultyOfStudy": "Faculty of Study",

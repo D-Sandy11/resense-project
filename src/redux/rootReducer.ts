@@ -28,7 +28,7 @@ import courseCategoryApi from "@/features/Academics/CourseManagement/CourseMaste
 import electiveSpecializationApi from "@/features/Academics/CourseManagement/CourseMasters/ElectiveSpecialization/api";
 import resultToolTypeApi from "@/features/Academics/CourseManagement/CourseMasters/FinalResultToolType/api";
 import employeeLoginsApi from "@/features/Employees/EmployeeLogins/api";
-import boardOfStudyApi from "@/features/Settings/BoardOfStudies/api";
+import boardOfStudyApi from "@/features/Settings/BoardOfStudies/BOS/api";
 
 const rootReducer = combineReducers({
   login: loginReducer,

@@ -24,7 +24,7 @@ import resultToolTypeApi from "@/features/Academics/CourseManagement/CourseMaste
 import employeeLoginsApi from "@/features/Employees/EmployeeLogins/api";
 
 import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
-import boardOfStudyApi from "@/features/Settings/BoardOfStudies/api";
+import boardOfStudyApi from "@/features/Settings/BoardOfStudies/BOS/api";
 
 // TODO: just mismatching single type, if anyone can fix this just do it or we'll fix this after UAT deployment
 
