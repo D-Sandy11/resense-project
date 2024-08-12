@@ -90,6 +90,8 @@ const UniverSityInstituteComponent: React.FC<IUniverSityInstituteComponentProps>
     }
   };
 
+  const shouldShowDeleteButton = false;
+
   const handleRemoveFile = (file: any) => {
     if (file.name) {
       formik.setFieldValue(
@@ -217,7 +219,7 @@ const UniverSityInstituteComponent: React.FC<IUniverSityInstituteComponentProps>
                                   icon={<DownloadOutlined />}
                                   onClick={() => handleDownloadFile(fileUrl.attributes.url)}
                                 />
-                                <DeleteOutlined onClick={() => handleRemoveFile(fileUrl)} />
+                                {shouldShowDeleteButton && <DeleteOutlined onClick={() => handleRemoveFile(fileUrl)} />}
                               </AntdSpace>
                             </li>
                           );

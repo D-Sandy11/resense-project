@@ -95,6 +95,8 @@ const DepartmentComponent: React.FC<IDeaprtmentComponentProps> = ({
     }
   };
 
+  const shouldShowDeleteButton = false;
+
   const handleRemoveFile = (file: any) => {
     if (file.name) {
       formik.setFieldValue(
@@ -237,7 +239,7 @@ const DepartmentComponent: React.FC<IDeaprtmentComponentProps> = ({
                                   icon={<DownloadOutlined />}
                                   onClick={() => handleDownloadFile(fileUrl.attributes.url)}
                                 />
-                                <DeleteOutlined onClick={() => handleRemoveFile(fileUrl)} />
+                                {shouldShowDeleteButton && <DeleteOutlined onClick={() => handleRemoveFile(fileUrl)} />}
                               </AntdSpace>
                             </li>
                           );
