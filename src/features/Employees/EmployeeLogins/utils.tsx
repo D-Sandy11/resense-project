@@ -2,7 +2,7 @@ import translator from "@/i18n/translator";
 
 import { EDIT } from "@/features/Settings/constants";
 import { IAction } from "@/shared/NewCustomActionPopover/newCustomActionPopover";
-import { IEmployeeApiResponseData, IEmployeeLoginColumns } from "./EmployeeLogins";
+import { IEmployeeApiResponseData, IEmployeeLoginColumns } from "@/features/Employees/EmployeeLogins/EmployeeLogins";
 
 import { LEFT, RIGHT, UNIVERSITY } from "@/features/Employees/EmployeesRecords/constants";
 import ActionPopoverContainer from "@/features/Employees/EmployeeLogins/containers/ActionPopoverContainer";
@@ -18,8 +18,9 @@ export const employeeLofinsActionList: Array<IAction> = [
 
 export const INVITED = "invited";
 export const INVITATION_EXPIRED = "invitation_expired";
-export const ACTIVE = "active";
-export const REGISTERED = "registered";
+export const ACTIVE = "Active";
+export const ACTIVE_EMP = "active";
+export const REGISTERED = "Registered";
 export const NOT_INVITED = "not_invited";
 
 const loginStatusFilters = () => [
@@ -52,6 +53,14 @@ export const DEPARTMENT_TYPE_OPTIONS = () => [
   },
 ];
 
+const onCellStyle = {
+  onCell: () => ({
+    style: {
+      minWidth: 150,
+    },
+  }),
+};
+
 export const employeeLoginsColumns: (orgType: string) => IEmployeeLoginColumns[] = (orgType) => {
   const baseColumns: IEmployeeLoginColumns[] = [
     {
@@ -60,6 +69,7 @@ export const employeeLoginsColumns: (orgType: string) => IEmployeeLoginColumns[]
       key: "display_name",
       fixed: LEFT,
       width: 150,
+      ...onCellStyle,
       checked: true,
       sorter: true,
     },
@@ -69,6 +79,7 @@ export const employeeLoginsColumns: (orgType: string) => IEmployeeLoginColumns[]
       key: "employee_number",
       fixed: LEFT,
       width: 150,
+      ...onCellStyle,
       checked: true,
       sorter: true,
     },
@@ -78,6 +89,7 @@ export const employeeLoginsColumns: (orgType: string) => IEmployeeLoginColumns[]
       key: "department_uid",
       checked: true,
       width: 150,
+      ...onCellStyle,
     },
     {
       title: translator("employee.employeeRecord.columnTitle.personalEmail"),
@@ -85,12 +97,14 @@ export const employeeLoginsColumns: (orgType: string) => IEmployeeLoginColumns[]
       key: "personal_email",
       checked: true,
       width: 150,
+      ...onCellStyle,
     },
     {
       title: translator("employee.employeeLogin.columnTitle.loginStatus"),
       dataIndex: ["attributes", "login_status"],
       key: "login_status",
       width: 150,
+      ...onCellStyle,
       checked: true,
       filters: loginStatusFilters(),
     },
@@ -100,11 +114,13 @@ export const employeeLoginsColumns: (orgType: string) => IEmployeeLoginColumns[]
       key: "employment_status",
       checked: true,
       width: 150,
+      ...onCellStyle,
     },
     {
       title: translator("employee.employeeRecord.columnTitle.action"),
       key: "operation",
       fixed: RIGHT,
+      ...onCellStyle,
       width: 150,
       checked: true,
       render: (item: IEmployeeApiResponseData) => {
@@ -121,6 +137,7 @@ export const employeeLoginsColumns: (orgType: string) => IEmployeeLoginColumns[]
       dataIndex: ["attributes", "educational_name"],
       key: "edu_unit_uid",
       checked: true,
+      ...onCellStyle,
       width: 150,
     });
   }

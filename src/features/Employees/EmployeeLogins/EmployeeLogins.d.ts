@@ -23,6 +23,11 @@ export interface IEmployeeLoginColumns {
   dataIndex?: string[] | string;
   fixed?: "left" | "right" | boolean;
   sorter?: boolean;
+  onCell: () => {
+    style: {
+      minWidth: number;
+    };
+  };
   width?: number;
   checked?: boolean;
   filters?: { text: string; value: string }[];

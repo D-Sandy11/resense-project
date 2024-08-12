@@ -21,6 +21,7 @@ const employeeLoginsApi = createApi({
   reducerPath: "employeeLoginsApi",
   baseQuery: axiosBaseQuery(),
   tagTypes: [EMPLOYEE_LOGINS_API],
+  refetchOnFocus: true,
   endpoints: (builder) => ({
     updateEmployeeLogin: builder.mutation<IEmployeeApiResponseData, IUpdateEmployeeLoginEmailRequest>({
       query: ({ uid, personal_email }) => ({
@@ -31,7 +32,6 @@ const employeeLoginsApi = createApi({
       }),
       invalidatesTags: [EMPLOYEE_LOGINS_API],
     }),
-
     sendInvitations: builder.mutation<ISendInvitationsResponse, ISendInvitationsRequest>({
       query: (body) => ({
         url: `${SEND_INVITATION_URL}`,
@@ -41,7 +41,6 @@ const employeeLoginsApi = createApi({
       }),
       invalidatesTags: [EMPLOYEE_LOGINS_API],
     }),
-
     fetchEmployeeList: builder.query<IEmployeeApiResponse, IParamsData>({
       query: ({ searchValue, currentPage, pageSize, filterString, sortString }) => ({
         url: `${EMPLOYEES_URL}?page=${currentPage}&per_page=${pageSize}&${filterString}&${sortString}&search=${searchValue}`,

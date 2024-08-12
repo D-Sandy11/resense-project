@@ -14,7 +14,13 @@ import { useFetchEmployeeDropdownListQuery } from "@/features/Employees/Employee
 
 import { useFetchEmployeeListQuery, useSendInvitationsMutation } from "@/features/Employees/EmployeeLogins/api";
 
-import { ACTIVE, employeeLoginsColumns, filterData, REGISTERED } from "../utils";
+import {
+  ACTIVE,
+  ACTIVE_EMP,
+  employeeLoginsColumns,
+  filterData,
+  REGISTERED,
+} from "@/features/Employees/EmployeeLogins/utils";
 import { IDropdownValues, IEmployeeLoginColumns } from "../EmployeeLogins";
 
 const EmployeeLogins: React.FC = () => {
@@ -82,7 +88,7 @@ const EmployeeLogins: React.FC = () => {
       selectedRows?.length !== 0 &&
       selectedRows?.every((row: IEmployeeApiResponseData) => {
         const { login_status, employment_status } = row.attributes;
-        return ![ACTIVE, REGISTERED].includes(login_status) && employment_status === ACTIVE;
+        return ![ACTIVE, REGISTERED].includes(login_status) && employment_status === ACTIVE_EMP;
       });
     setIsButtonEnabled(allEligible ?? false);
   };
@@ -98,6 +104,9 @@ const EmployeeLogins: React.FC = () => {
     }).catch((error) => {
       console.error("Failed to send invitations:", error);
     });
+
+    // Reset the selected rows and button enable state
+    setSelectedRowKeys([]);
   };
 
   // function to handle when filter is applied
