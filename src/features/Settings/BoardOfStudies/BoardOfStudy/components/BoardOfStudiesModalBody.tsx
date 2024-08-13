@@ -15,8 +15,7 @@ import {
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import translator from "@/i18n/translator";
 import { humanizeText } from "@/utils/textUtils";
-
-import { CODE_PATTERN } from "@/features/Settings/BoardOfStudies/BOS/constant";
+import { bosCodeRegex } from "@/utils/constants/validateConstant";
 
 const { Text } = AntdTypography;
 const { Item } = AntdForm;
@@ -45,8 +44,8 @@ const BoardOfStudiesModalBody: React.FC<IBoardOfStudiesModalBody> = ({
             <AntdFlex vertical={true} gap={22}>
               <AntdFlex vertical gap="small">
                 <Text className="fs-5 fw-medium">{translator("settings.boardOfStudies.basicInfo")}</Text>
-                <AntdRow gutter={40} className="px-0.5">
-                  <AntdCol span={8}>
+                <AntdRow gutter={40} className="wp100 px-0.5">
+                  <AntdCol span={12}>
                     <CustomAsteriskMark value={translator("settings.boardOfStudies.name")} />
                     <Item
                       name="name"
@@ -55,14 +54,14 @@ const BoardOfStudiesModalBody: React.FC<IBoardOfStudiesModalBody> = ({
                       <AntdInput placeholder={translator("settings.boardOfStudies.name")} />
                     </Item>
                   </AntdCol>
-                  <AntdCol span={8}>
+                  <AntdCol span={12}>
                     <CustomAsteriskMark value={translator("settings.boardOfStudies.code")} />
                     <Item
                       name="code"
                       rules={[
                         { required: true, message: translator("settings.boardOfStudies.validations.code") },
                         {
-                          pattern: CODE_PATTERN,
+                          pattern: bosCodeRegex,
                           message: translator("settings.boardOfStudies.validations.codePattern"),
                         },
                       ]}
@@ -79,7 +78,7 @@ const BoardOfStudiesModalBody: React.FC<IBoardOfStudiesModalBody> = ({
               <AntdFlex vertical gap="small" align="flex-start">
                 <Text className="fs-5 fw-medium">{translator("settings.boardOfStudies.facultyDetail")}</Text>
                 <AntdRow className="wp100 px-0.5" gutter={40}>
-                  <AntdCol span={8}>
+                  <AntdCol span={12}>
                     <CustomAsteriskMark value={translator("settings.boardOfStudies.facultyOfStudy")} />
                     <Item name="faculty_of_study_uid">
                       <Select
@@ -89,7 +88,7 @@ const BoardOfStudiesModalBody: React.FC<IBoardOfStudiesModalBody> = ({
                       />
                     </Item>
                   </AntdCol>
-                  <AntdCol span={8}>
+                  <AntdCol span={12}>
                     <CustomAsteriskMark value={translator("settings.boardOfStudies.subFacultyOfStudy")} />
                     <Item name="subfaculty_of_study">
                       <Select

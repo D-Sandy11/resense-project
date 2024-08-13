@@ -1,16 +1,16 @@
 import React from "react";
 
-import BoardOfStudiesModalBody from "@/features/Settings/BoardOfStudies/BOS/components/BoardOfStudiesModalBody";
+import BoardOfStudiesModalBody from "@/features/Settings/BoardOfStudies/BoardOfStudy/components/BoardOfStudiesModalBody";
 
 import { AntdButton, AntdFlex, Typography } from "@/core/AntdWrappers";
 import { CustomTable } from "@/shared/CustomTable";
 import translator from "@/i18n/translator";
 import NewCustomModal from "@/shared/NewCustomModal";
 
-import { boardOfStudiesColumns, initialValue } from "@/features/Settings/BoardOfStudies/BOS/utils";
+import { boardOfStudiesColumns, initialValue } from "@/features/Settings/BoardOfStudies/BoardOfStudy/utils";
 
 import { IBoardOfStudiesComponentProps } from "@/features/Settings/BoardOfStudies/BoardOfStudies";
-import { CREATE_FORM } from "@/features/Settings/BoardOfStudies/BOS/constant";
+import { CREATE_FORM } from "@/features/Settings/BoardOfStudies/BoardOfStudy/constant";
 
 const { Text } = Typography;
 const formName = CREATE_FORM;

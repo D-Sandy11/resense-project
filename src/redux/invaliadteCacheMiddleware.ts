@@ -22,9 +22,9 @@ import courseCategoryApi from "@/features/Academics/CourseManagement/CourseMaste
 import electiveSpecializationApi from "@/features/Academics/CourseManagement/CourseMasters/ElectiveSpecialization/api";
 import resultToolTypeApi from "@/features/Academics/CourseManagement/CourseMasters/FinalResultToolType/api";
 import employeeLoginsApi from "@/features/Employees/EmployeeLogins/api";
+import boardOfStudyApi from "@/features/Settings/BoardOfStudies/BoardOfStudy/api";
 
 import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
-import boardOfStudyApi from "@/features/Settings/BoardOfStudies/BOS/api";
 
 // TODO: just mismatching single type, if anyone can fix this just do it or we'll fix this after UAT deployment
 

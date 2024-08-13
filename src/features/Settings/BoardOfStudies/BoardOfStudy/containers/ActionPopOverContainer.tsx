@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 
-import BoardOfStudiesModalBody from "@/features/Settings/BoardOfStudies/BOS/components/BoardOfStudiesModalBody";
+import BoardOfStudiesModalBody from "@/features/Settings/BoardOfStudies/BoardOfStudy/components/BoardOfStudiesModalBody";
 
 import { AntdForm } from "@/core/AntdWrappers";
 import { skipToken } from "@reduxjs/toolkit/query";
@@ -10,14 +10,14 @@ import {
   useFetchFacultyOfStudyQuery,
   useShowBoardOfStudyQuery,
   useUpdateBoardOfStudyMutation,
-} from "@/features/Settings/BoardOfStudies/BOS/api";
+} from "@/features/Settings/BoardOfStudies/BoardOfStudy/api";
 
 import {
   boardOfStudiesActionList,
   initialValue,
   mapFaculty,
   updatedInitialValues,
-} from "@/features/Settings/BoardOfStudies/BOS/utils";
+} from "@/features/Settings/BoardOfStudies/BoardOfStudy/utils";
 
 import {
   IActionPopoverContainer,
@@ -25,7 +25,7 @@ import {
   IBoardOfStudyType,
   IFaculty,
 } from "@/features/Settings/BoardOfStudies/BoardOfStudies";
-import { DELETE_FORM, UPDATE_FORM } from "@/features/Settings/BoardOfStudies/BOS/constant";
+import { DELETE_FORM, UPDATE_FORM } from "@/features/Settings/BoardOfStudies/BoardOfStudy/constant";
 import { DELETE } from "@/utils/constants/apiConstants";
 
 const ActionPopover: React.FC<IActionPopoverContainer> = ({ item }) => {
@@ -132,7 +132,6 @@ const ActionPopover: React.FC<IActionPopoverContainer> = ({ item }) => {
       selectedAction={selectedAction}
       togglePopoverOpen={togglePopoverOpen}
       setSelectedAction={setSelectedAction}
-      width={700}
       isModalOpen={isModalOpen}
       toggleModal={toggleModal}
       className={!isDeleteAction ? "rs-org-modal rs-org-modal-md" : "rs-org-modal rs-org-modal-sm"}

@@ -1,4 +1,4 @@
-import ActionPopover from "@/features/Settings/BoardOfStudies/BOS/containers/ActionPopOverContainer";
+import ActionPopover from "@/features/Settings/BoardOfStudies/BoardOfStudy/containers/ActionPopOverContainer";
 
 import { AntdFlex, AntdTag } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
@@ -10,7 +10,7 @@ import {
   IDropdownDataResponse,
   IFaculty,
 } from "@/features/Settings/BoardOfStudies/BoardOfStudies";
-import { DELETE, EDIT } from "@/features/Settings/BoardOfStudies/BOS/constant";
+import { DELETE, EDIT } from "@/features/Settings/BoardOfStudies/BoardOfStudy/constant";
 
 export const updatedInitialValues = (boardOfStudyData: IBoardOfStudyType | undefined) => ({
   name: boardOfStudyData?.name,
@@ -62,6 +62,7 @@ export const boardOfStudiesColumns = () => [
 
 export const boardOfStudiesActionList = (is_editable: boolean, is_deletable: boolean): IAction[] => {
   const actions = [];
+
   if (is_editable) {
     actions.push({
       key: EDIT,
@@ -69,6 +70,7 @@ export const boardOfStudiesActionList = (is_editable: boolean, is_deletable: boo
       modalTitle: "settings.boardOfStudies.modalTitle.edit",
     });
   }
+
   if (is_deletable) {
     actions.push({
       key: DELETE,

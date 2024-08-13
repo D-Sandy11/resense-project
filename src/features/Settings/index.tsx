@@ -14,6 +14,7 @@ import BankAccounts from "./BankAccounts/containers";
 import AcademicMasters from "@/features/Settings/AcademicMasters";
 import EducationalUnit from "@/features/Settings/EducationalUnit/containers";
 import ErpCoordinators from "./ErpCoordinator/containers";
+import BoardOfStudies from "@/features/Settings/BoardOfStudies";
 
 import { settingsMenuOptions, universitySettingsMenuOptions } from "@/features/Settings/utils";
 import translator from "@/i18n/translator";
@@ -23,7 +24,6 @@ import { themeConfig } from "@/ThemeConfig";
 import { ROUTES, SETTINGS_ROUTES } from "@/utils/constants/routeConstants";
 
 import { LEFT_ARROW } from "@/assets/all-svg";
-import BoardOfStudies from "@/features/Settings/BoardOfStudies";
 
 const {
   UNI_INSTITUTE_DETAILS,

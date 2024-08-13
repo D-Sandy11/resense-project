@@ -1,19 +1,20 @@
 import { useEffect, useState } from "react";
 
-import BoardOfStudiesComponent from "@/features/Settings/BoardOfStudies/BOS/components/index";
+import BoardOfStudiesComponent from "@/features/Settings/BoardOfStudies/BoardOfStudy/components/index";
+
 import { AntdForm } from "@/core/AntdWrappers";
 import {
   useAddBoardOfStudyMutation,
   useFetchFacultyOfStudyQuery,
   useFetchSubFacultyListQuery,
   useListBoardOfStudyQuery,
-} from "@/features/Settings/BoardOfStudies/BOS/api";
-import { mapFaculty } from "@/features/Settings/BoardOfStudies/BOS/utils";
+} from "@/features/Settings/BoardOfStudies/BoardOfStudy/api";
+import { mapFaculty } from "@/features/Settings/BoardOfStudies/BoardOfStudy/utils";
 import { mapValuesWithLabels } from "@/utils/mapKeyWithLabels";
 
 import { IBoardOfStudies, IBoardOfStudyType, IFaculty } from "@/features/Settings/BoardOfStudies/BoardOfStudies";
 
-const Bos = () => {
+const BoardOfStudy: React.FC = () => {
   const [form] = AntdForm.useForm();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [addBoardOfStudyMutation] = useAddBoardOfStudyMutation();
@@ -100,4 +101,5 @@ const Bos = () => {
     />
   );
 };
-export default Bos;
+
+export default BoardOfStudy;
