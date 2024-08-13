@@ -4,16 +4,21 @@ import EmployeeComponent from "@/features/Employees/EmployeesRecords/components/
 
 import { useAppSelector } from "@/redux/reduxHooks";
 import { RootState } from "@/redux/store";
-import { AntdForm, AntdFormProps } from "@/core/AntdWrappers";
+import { AntdForm, AntdFormProps, AntdMenu, UploadChangeParam, UploadFile } from "@/core/AntdWrappers";
 import {
   useFetchEmployeeListQuery,
   useFetchEmployeeDropdownListQuery,
   useCreateEmployeeMutation,
+  useUploadBulkEmployeeDataMutation,
+  useImportBulkEmployeeDataMutation,
+  useLazyDownloadBulkCreateTemplateQuery,
 } from "@/features/Employees/EmployeesRecords/api";
 
 import { columns, filterData, initialValues } from "@/features/Employees/EmployeesRecords/utils";
 
 import {
+  IBulkImportResponse,
+  IBulkUploadResponse,
   IDropdownValues,
   IEmployeeColumns,
   IEmployeeFormFields,
@@ -54,12 +59,19 @@ const EmployeeRecords: React.FC = () => {
   const [pageSize, setPageSize] = useState<number>(10);
 
   // Create new employee modal state and toggle function
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const toggleModal = () => setIsModalOpen(!isModalOpen);
+  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
+  const toggleCreateModal = () => setIsCreateModalOpen(!isCreateModalOpen);
+
+  // Create new employee modal state and toggle function
+  const [isBulkCreateModalOpen, setIsBulkCreateModalOpen] = useState(false);
+  const toggleBulkCreateModal = () => setIsBulkCreateModalOpen(!isBulkCreateModalOpen);
 
   // State to manage Step
   const [isStep1, setIsStep1] = useState(true);
   const handleSelectedStep = () => setIsStep1(!isStep1);
+
+  const [isBulkCreateStep1, setIsBulkCreateStep1] = useState(true);
+  const handleBulkCreateSelectedStep = () => setIsBulkCreateStep1(!isBulkCreateStep1);
 
   // const set columns based on organisation type
   const tableColumns: IEmployeeColumns[] = columns(orgType);
@@ -79,6 +91,9 @@ const EmployeeRecords: React.FC = () => {
   const [sortOrders, setSortOrders] = useState<{ column: string; order: string }>();
   const [sortString, setSortString] = useState<string>("");
 
+  // state to manage the bulk employee response data
+  const [bulkEmployeeResponse, setBulkEmployeeResponse] = useState<IBulkUploadResponse | null>(null);
+
   // Query to fetch Employees list
   const { data: employeesList, isLoading } = useFetchEmployeeListQuery({
     searchValue,
@@ -92,6 +107,18 @@ const EmployeeRecords: React.FC = () => {
 
   // Mutation to create new employee
   const [createEmployeeMutation] = useCreateEmployeeMutation();
+
+  // api to download the excel file template
+  const [triggerDownload] = useLazyDownloadBulkCreateTemplateQuery();
+
+  // state to manage the file formData
+  const [formData, setFormData] = useState<FormData | null>(null);
+
+  // Mutation to import bulk employees data
+  const [importBulkEmployeesMutation] = useImportBulkEmployeeDataMutation();
+
+  // Mutation to upload file
+  const [uploadFileMutation] = useUploadBulkEmployeeDataMutation();
 
   // function to handle when filter is applied
   const handleOnApply = (keys: string[], column: string) => {
@@ -233,7 +260,7 @@ const EmployeeRecords: React.FC = () => {
     });
     const { data } = response;
     if (data?.success) {
-      toggleModal();
+      toggleCreateModal();
       setIsStep1(true);
       form.resetFields();
     }
@@ -241,29 +268,94 @@ const EmployeeRecords: React.FC = () => {
 
   //On click of cancel button
   const handleOnCancel = () => {
-    toggleModal();
+    toggleCreateModal();
     setIsStep1(true);
     form.resetFields();
+  };
+
+  const handleBulkCreateCancel = () => {
+    toggleBulkCreateModal();
+    setIsBulkCreateStep1(true);
+  };
+
+  //Bulk Operations Menu Data
+  const menuData = (
+    <AntdMenu>
+      <AntdMenu.Item key="1" onClick={toggleBulkCreateModal}>
+        Bulk Create Employees
+      </AntdMenu.Item>
+      <AntdMenu.Item key="2">Bulk Update Employees</AntdMenu.Item>
+    </AntdMenu>
+  );
+
+  const handleOnDownload = async () => {
+    const response = await triggerDownload().unwrap();
+
+    // Create a Blob URL and download the file
+    const url = window.URL.createObjectURL(new Blob([response]));
+    const link = document.createElement("a");
+    link.href = url;
+    link.setAttribute("download", "employees_bulk_template.xlsx");
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    window.URL.revokeObjectURL(url);
+  };
+
+  // handle on file upload
+  const handleUpload = async (info: UploadChangeParam<UploadFile<File>>) => {
+    const file = info.fileList[0]?.originFileObj;
+    if (file) {
+      setIsBulkCreateStep1(false);
+      const formDataObj = new FormData();
+      formDataObj?.append("file", file);
+      setFormData(formDataObj);
+
+      const response: { data?: IBulkUploadResponse | void; error?: unknown } = await uploadFileMutation(formDataObj);
+      if (response?.data?.success) {
+        setBulkEmployeeResponse(response?.data);
+      }
+    }
+  };
+
+  // handle on import bulk employees
+  const handleOnImportSubmit = async () => {
+    if (formData) {
+      const response: { data?: IBulkImportResponse | void; error?: unknown } =
+        await importBulkEmployeesMutation(formData);
+      if (response?.data?.success) {
+        toggleBulkCreateModal();
+      }
+    }
   };
 
   return (
     <EmployeeComponent
       orgType={attributes.organisation_type}
-      isModalOpen={isModalOpen}
-      handleCreateClick={toggleModal}
+      isCreateModalOpen={isCreateModalOpen}
+      handleCreateClick={toggleCreateModal}
+      isBulkCreateModalOpen={isBulkCreateModalOpen}
       handleOnCancel={handleOnCancel}
+      handleBulkCreateCancel={handleBulkCreateCancel}
       isStep1={isStep1}
+      isBulkCreateStep1={isBulkCreateStep1}
       employeesList={employeesList?.data || []}
+      bulkEmployeeResponse={bulkEmployeeResponse}
       employeeCount={employeesList?.count}
       employeesFormFields={employeesList?.employee_form_fields}
       isLoading={isLoading}
       employeeDropdownList={employeeDropdownList?.data}
       handleOnSubmitForm2={handleOnSubmitForm2}
       handleOnSubmitForm1={handleOnSubmitForm1}
+      handleOnImportSubmit={handleOnImportSubmit}
+      menuData={menuData}
       handleOnSearch={handleOnSearch}
       handleSelectedStep={handleSelectedStep}
+      handleBulkCreateSelectedStep={handleBulkCreateSelectedStep}
       handleOnApply={handleOnApply}
+      handleOnDownload={handleOnDownload}
       handleTableChange={handleTableChange}
+      handleFileUpload={handleUpload}
       checkedList={checkedList}
       setCheckedList={setCheckedList}
       selectedRowKeys={selectedRowKeys}

@@ -26,8 +26,8 @@ const CreateJoiningInformationContainer: React.FC<ICreateJoiningInformationConta
   const [numberPreferenceForm] = AntdForm.useForm();
 
   // state to manage toggle number preference form
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const toggleModal = () => setIsModalOpen(!isModalOpen);
+  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
+  const toggleCreateModal = () => setIsCreateModalOpen(!isCreateModalOpen);
 
   // state to manage radio button
   const [radioValue, setRadioValue] = useState<string>(MANUAL);
@@ -58,7 +58,7 @@ const CreateJoiningInformationContainer: React.FC<ICreateJoiningInformationConta
     });
     const { data } = response;
     if (data?.success) {
-      toggleModal();
+      toggleCreateModal();
     }
   };
 
@@ -136,8 +136,8 @@ const CreateJoiningInformationContainer: React.FC<ICreateJoiningInformationConta
       filteredEmployeeTypes={filteredEmployeeTypes}
       handleEducationalUnitChange={handleEducationalUnitChange}
       handleRadioChange={handleRadioChange}
-      isModalOpen={isModalOpen}
-      toggleModal={toggleModal}
+      isCreateModalOpen={isCreateModalOpen}
+      toggleCreateModal={toggleCreateModal}
       radioValue={radioValue}
       numberPreferenceForm={numberPreferenceForm}
     />

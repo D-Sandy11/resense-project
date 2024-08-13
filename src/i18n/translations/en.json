@@ -641,12 +641,26 @@
       "employmentStatusTooltip": "For statuses other than active or inactive, their more related details can be added in the individual employee record",
       "modal": {
         "createTitle": "Create Employee",
+        "createBulkEmployeesTitle": "Create Bulk Employees",
         "accessRecordTitle": "Employee Details",
         "createButton": "Create",
         "nextButton": "Next",
         "cancelButton": "Cancel",
+        "importButton": "Import",
         "employeeInformationStep": "Employee Information",
         "joiningInformationStep": "Joining Information",
+        "downloadAndUploadStep": "Download the Template & Upload Excel",
+        "previewAndImportStep": "Preview and Import Data",
+        "instructionsList1": "Do not edit/remove any column or shuffle the columns",
+        "instructionsList2": "Fill data for all the mandatory columns (marked with * are mandatory)",
+        "uploadDataListText1": "Download the",
+        "uploadDataListText2": "Read the upload instructions on the right before uploading",
+        "uploadDataListText3": "Fill the information in excel template",
+        "uploadDataListText4": "Upload the Excel Sheet",
+        "excelTemplateText": "Excel Template",
+        "uploadExcelText": "Upload Excel File",
+        "uploadDataTitle": "Upload Data",
+        "instructionsTitle": "Instructions",
         "preferenceTitle": "Select Preference",
         "prefixField": "Prefix",
         "prefixPlaceholder": "Enter Prefix",
@@ -748,7 +762,8 @@
         "gender": "Gender",
         "appointmentType": "Appointment Type",
         "appointmentSubType": "Appointment Sub-Type",
-        "action": "Action"
+        "action": "Action",
+        "remark": "Remark"
       }
     },
     "employeeLogin": {
@@ -792,6 +807,12 @@
         "mail": "Enter new Email Id",
         "msg": "This field is required"
       }
+    }
+  },
+  "customPreviewAndImport": {
+    "modal": {
+      "reUploadButton": "Re-upload Excel File",
+      "errorText": "*This file has errors, please fix the errors and Re-upload the document."
     }
   },
   "customColumnFilters": {

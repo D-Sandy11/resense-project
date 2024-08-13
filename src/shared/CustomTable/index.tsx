@@ -34,7 +34,7 @@ import {
 import { ICustomTableComponents, ITableData } from "@/features/Employees/EmployeesSettings/FormFields/formfields";
 import { IAcademicYear } from "@/features/Settings/AcademicYear/utils";
 import { IAcademicDetails } from "@/features/Settings/AcademicYear/academicYear";
-import { IEmployeeColumns } from "@/features/Employees/EmployeesRecords/employeeRecord";
+import { IBulkUploadEmployeeData, IEmployeeColumns } from "@/features/Employees/EmployeesRecords/employeeRecord";
 
 import "./style.scss";
 import { IErpCoordinatorData } from "@/features/Settings/ErpCoordinator/ErpCoordinator";
@@ -83,12 +83,13 @@ type ICommonType =
   | ICourseCategoryData
   | IEmployeeLoginColumns
   | IElectiveSpecializationData
-  | IResultToolTypeData;
+  | IResultToolTypeData
+  | IBulkUploadEmployeeData;
 
 interface ISortTableProps<T extends ICommonType> {
   isLoading?: boolean;
   components?: IComponents | ICustomTableComponents;
-  rowClassName?: () => string;
+  rowClassName?: (record: T) => string;
   dataSource: T[];
   columns: ColumnsType<T>;
   scroll?: { y?: number | string; x?: number | true | string };

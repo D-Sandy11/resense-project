@@ -35,6 +35,7 @@ import {
   Dropdown,
   Collapse,
   Upload,
+  Badge,
 } from "antd";
 
 import {
@@ -114,7 +115,7 @@ export { Dropdown as AntdDropdown };
 export { Collapse as AntdCollapse };
 export { Upload as AntdUpload };
 export { Upload };
-
+export { Badge as AntdBadge };
 export { ColumnsType };
 export type { UploadChangeParam };
 export type { UploadFile };

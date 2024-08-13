@@ -2,26 +2,27 @@ import React from "react";
 
 import CreateJoiningInformationContainer from "@/features/Employees/EmployeesRecords/containers/CreateJoiningInformationContainer";
 import CreateEmployeeInformationModalBody from "@/features/Employees/EmployeesRecords/components/CreateEmployeeInformationModalBody";
+import BulkCreateUploadAndInstructionsModal from "@/features/Employees/EmployeesRecords/components/BulkCreateUploadAndInstructionsModal";
+import BulkCreatePreviewAndImportDataModal from "@/features/Employees/EmployeesRecords/components/BulkCreatePreviewAndImportDataModal";
 
 import {
   AntdButton,
   AntdCard,
   AntdCol,
-  AntdDivider,
+  AntdDropdown,
   AntdFlex,
   AntdInput,
   AntdRow,
+  AntdSpace,
   AntdTypography,
   Typography,
 } from "@/core/AntdWrappers";
-import { CaretDownOutlined, DownloadOutlined, ProfileFilled, SearchOutlined } from "@/core/AntdIconsWrappers";
+import { CaretDownOutlined, ProfileFilled, SearchOutlined } from "@/core/AntdIconsWrappers";
 import { CustomTable } from "@/shared/CustomTable";
 import CustomModal from "@/shared/CustomModal";
 import CustomFilterSelector from "@/shared/CustomFilterSelector";
 import CustomColumnSelector from "@/shared/CustomColumnSelector/index";
 import translator from "@/i18n/translator";
-
-import { filterData } from "@/features/Employees/EmployeesRecords/utils";
 
 import { IEmployeeComponent } from "@/features/Employees/EmployeesRecords/employeeRecord";
 import { themeConfig } from "@/ThemeConfig";
@@ -30,21 +31,30 @@ const { Text } = Typography;
 
 const EmployeeComponent: React.FC<IEmployeeComponent> = ({
   orgType,
-  isModalOpen,
+  isCreateModalOpen,
   handleCreateClick,
+  isBulkCreateModalOpen,
+  menuData,
   handleOnCancel,
+  handleBulkCreateCancel,
   isStep1,
+  isBulkCreateStep1,
   employeesList,
+  bulkEmployeeResponse,
   employeeCount,
   employeesFormFields,
   isLoading,
   employeeDropdownList,
   handleOnSubmitForm2,
   handleOnSubmitForm1,
+  handleOnImportSubmit,
   handleOnSearch,
   handleSelectedStep,
+  handleBulkCreateSelectedStep,
   handleTableChange,
   handleOnApply,
+  handleOnDownload,
+  handleFileUpload,
   checkedList,
   setCheckedList,
   selectedRowKeys,
@@ -101,59 +111,55 @@ const EmployeeComponent: React.FC<IEmployeeComponent> = ({
                         onApply={handleOnApply}
                       />
                     </AntdCol>
-                    {index < filterData.length - 1 && (
-                      <AntdCol>
-                        <AntdDivider type="vertical" style={{ height: "100%" }} />
-                      </AntdCol>
-                    )}
                   </AntdRow>
                 );
               })}
+              ;
             </AntdRow>
           </AntdCard>
         )}
 
         {/* Search and Actions Section */}
-      <AntdFlex justify="space-between">
-        <AntdInput
-          className="rs-search-box fs-2 py-0.5 rs-search-box-clear"
-          placeholder={translator("employee.employeeRecord.searchEmployeePlaceholder")}
-          prefix={<SearchOutlined style={{ color: themeConfig.token.secondaryGrey }} />}
-          onChange={(e) => handleOnSearch(e.target.value)}
-          allowClear
-        />
-          <AntdFlex>
+        <AntdRow gutter={50}>
+          <AntdCol span={7}>
+            <AntdInput
+              className="rs-search-box fs-2 py-0.5 rs-search-box-clear"
+              placeholder={translator("employee.employeeRecord.searchEmployeePlaceholder")}
+              prefix={<SearchOutlined style={{ color: themeConfig.token.secondaryGrey }} />}
+              onChange={(e) => handleOnSearch(e.target.value)}
+              allowClear
+            />
+          </AntdCol>
+
+          <AntdCol span={4} offset={3}>
             <CustomColumnSelector columns={tableColumns} checkedList={checkedList} setCheckedList={setCheckedList} />
+          </AntdCol>
+
+          <AntdCol span={4}>
             <AntdButton
               type="link"
               disabled
-              className="rs-org-btn-grey px-0.5"
-              icon={<DownloadOutlined />}
               onClick={(e) => {
                 e.preventDefault();
               }}
             >
-              <AntdTypography.Text className="rs-org-btn-grey-text fs-0.75 fw-medium">
-                {translator("employee.employeeRecord.downloadReports")}{" "}
-              </AntdTypography.Text>
-              <CaretDownOutlined className="rs-org-btn-grey-right-icon" />
+              <AntdSpace>
+                <ProfileFilled />
+                {translator("employee.employeeRecord.downloadReports")} <CaretDownOutlined />
+              </AntdSpace>
             </AntdButton>
-            <AntdButton
-              type="link"
-              disabled
-              className="rs-org-btn-grey px-0.5"
-              onClick={(e) => {
-                e.preventDefault();
-              }}
-              icon={<ProfileFilled />}
-            >
-              <AntdTypography.Text className="rs-org-btn-grey-text fs-0.75 fw-medium">
-                {translator("employee.employeeRecord.bulkOperations")}
-              </AntdTypography.Text>
-              <CaretDownOutlined className="rs-org-btn-grey-right-icon" />
-            </AntdButton>
-          </AntdFlex>
-        </AntdFlex>
+          </AntdCol>
+
+          <AntdCol span={4}>
+            <AntdDropdown overlay={menuData} trigger={["click"]}>
+              <AntdButton type="link">
+                <AntdSpace>
+                  <ProfileFilled /> {translator("employee.employeeRecord.bulkOperations")} <CaretDownOutlined />
+                </AntdSpace>
+              </AntdButton>
+            </AntdDropdown>
+          </AntdCol>
+        </AntdRow>
 
         {/* Employees Table Section */}
         <AntdFlex className="flex-1 ovf-auto">
@@ -179,11 +185,11 @@ const EmployeeComponent: React.FC<IEmployeeComponent> = ({
         </AntdFlex>
 
         {/* Modal for Creating Employee */}
-        {isModalOpen && (
+        {isCreateModalOpen && (
           <CustomModal
             className="full-screen-modal"
             title={translator("employee.employeeRecord.modal.createTitle")}
-            isOpen={isModalOpen}
+            isOpen={isCreateModalOpen}
             footer={null}
             closable={false}
             primaryButtonText={
@@ -210,6 +216,38 @@ const EmployeeComponent: React.FC<IEmployeeComponent> = ({
                 handleOnSubmit={handleOnSubmitForm2}
                 handleSelectedStep={handleSelectedStep}
                 employeesFormFields={employeesFormFields}
+              />
+            )}
+          </CustomModal>
+        )}
+
+        {/* Modal for Employee Bulk Create*/}
+        {isBulkCreateModalOpen && (
+          <CustomModal
+            className="full-screen-modal"
+            title={translator("employee.employeeRecord.modal.createBulkEmployeesTitle")}
+            isOpen={isBulkCreateModalOpen}
+            footer={null}
+            closable={true}
+            primaryButtonText={translator("employee.employeeRecord.modal.importButton")}
+            cancelText={translator("employee.employeeRecord.modal.cancelButton")}
+            handlePrimaryButtonClick={handleOnImportSubmit}
+            isPrimaryButtonDisabled={!bulkEmployeeResponse?.can_import}
+            handleOnCancel={handleBulkCreateCancel}
+          >
+            {isBulkCreateStep1 ? (
+              <BulkCreateUploadAndInstructionsModal
+                handleBulkCreateSelectedStep={handleBulkCreateSelectedStep}
+                handleOnDownload={handleOnDownload}
+                handleFileUpload={handleFileUpload}
+              />
+            ) : (
+              <BulkCreatePreviewAndImportDataModal
+                tableColumns={tableColumns}
+                handleFileUpload={handleFileUpload}
+                bulkEmployeeResponse={bulkEmployeeResponse}
+                employeesFormFields={employeesFormFields}
+                handleBulkCreateSelectedStep={handleBulkCreateSelectedStep}
               />
             )}
           </CustomModal>

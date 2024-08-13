@@ -2,7 +2,14 @@ import { createApi } from "@reduxjs/toolkit/query/react";
 import axiosBaseQuery from "@/axiosconfig/baseQuery";
 
 import { GET, POST } from "@/utils/constants/apiConstants";
-import { EMPLOYEES_DROPDOWN_URL, EMPLOYEES_URL, ORG_SETTING_URL } from "@/utils/constants/urlConstant";
+import {
+  DOWNLOAD_BULK_CREATE_TEMPLATE_URL,
+  EMPLOYEES_DROPDOWN_URL,
+  EMPLOYEES_URL,
+  IMPORT_BULK_CREATE_URL,
+  ORG_SETTING_URL,
+  UPLOAD_BULK_CREATE_URL,
+} from "@/utils/constants/urlConstant";
 import {
   IEmployeeApiResponse,
   IEmployeeNumberApiRequestData,
@@ -49,6 +56,29 @@ const employeeApi = createApi({
       }),
       invalidatesTags: ["employeeDropdownList"],
     }),
+    downloadBulkCreateTemplate: builder.query<Blob, void>({
+      query: () => ({
+        url: DOWNLOAD_BULK_CREATE_TEMPLATE_URL,
+        method: GET,
+        responseType: "blob",
+      }),
+    }),
+    uploadBulkEmployeeData: builder.mutation<void, FormData>({
+      query: (formData) => ({
+        url: UPLOAD_BULK_CREATE_URL,
+        method: POST,
+        data: formData,
+        showSuccessNotification: true,
+      }),
+    }),
+    importBulkEmployeeData: builder.mutation<void, FormData>({
+      query: (formData) => ({
+        url: IMPORT_BULK_CREATE_URL,
+        method: POST,
+        data: formData,
+        showSuccessNotification: true,
+      }),
+    }),
   }),
 });
 
@@ -57,6 +87,9 @@ export const {
   useFetchEmployeeDropdownListQuery,
   useCreateEmployeeMutation,
   useCreateOrgSettingMutation,
+  useLazyDownloadBulkCreateTemplateQuery,
+  useUploadBulkEmployeeDataMutation,
+  useImportBulkEmployeeDataMutation,
 } = employeeApi;
 
 export default employeeApi;

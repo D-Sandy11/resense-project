@@ -4,7 +4,7 @@ import { BaseQueryFn } from "@reduxjs/toolkit/query";
 import store from "@/redux/store";
 
 import { setNotification } from "@/shared/Notification/slice";
-import axiosInstance, { baseHeaders } from "@/axiosconfig/axiosInstance";
+import axiosInstance from "@/axiosconfig/axiosInstance";
 import "@/axiosconfig/interceptor";
 
 import { ERROR, SUCCESS } from "@/utils/constants/appConstants";
@@ -25,16 +25,11 @@ const axiosBaseQuery =
     unknown,
     unknown
   > =>
-  async ({ url, method, data, headers, showSuccesNotification = false, showFailureNotification = false }) => {
+  async ({ url, method, data, showSuccesNotification = false, showFailureNotification = false }) => {
     try {
-      const customHeaders = { ...headers, ...baseHeaders };
-
       //Axios configuration object
 
-      const requestConfig: AxiosRequestConfig =
-        method === GET
-          ? { url, method, params: data, headers: customHeaders }
-          : { url, method, data, headers: customHeaders };
+      const requestConfig: AxiosRequestConfig = method === GET ? { url, method, params: data } : { url, method, data };
 
       //Axios request using config
       const result: AxiosResponse = await axiosInstance(requestConfig);

@@ -39,20 +39,29 @@ export interface IParamsData {
 
 export interface IEmployeeComponent {
   orgType: string;
-  isModalOpen: boolean;
+  isCreateModalOpen: boolean;
   handleCreateClick: () => void;
+  isBulkCreateModalOpen: boolean;
   handleOnCancel: () => void;
+  handleBulkCreateCancel: () => void;
   isStep1: boolean;
+  isBulkCreateStep1: boolean;
   employeesList: IEmployeeApiResponseData[] | [];
+  bulkEmployeeResponse: IBulkEmployeeResponse | undefined;
   employeeCount: IEmployeeCount | undefined;
   employeesFormFields: IEmployeeFormFieldsResponse | undefined;
   isLoading: boolean;
   employeeDropdownList: any | undefined; // TODO: type
   handleOnSubmitForm2: (values: IEmployeeFormFields) => void;
   handleOnSubmitForm1: (values: IEmployeeFormFields) => void;
+  handleOnImportSubmit: () => void;
+  menuData: MenuProps;
   handleOnSearch: (values: string) => void;
   handleSelectedStep: () => void;
+  handleBulkCreateSelectedStep: () => void;
   handleOnApply: (keys: string[], column: string) => void;
+  handleOnDownload: () => void;
+  handleFileUpload: (file: UploadChangeParam<UploadFile<File>>) => void;
   checkedList: string[];
   setCheckedList: (values: string[]) => void;
   selectedRowKeys: React.Key[];
@@ -77,12 +86,64 @@ export interface IEmployeeCount {
   total_employees: number;
 }
 
+export interface IBulkCreatePreviewAndImportDataModal {
+  tableColumns: IColumn[];
+  employeesFormFields: IEmployeeFormFieldsResponse | undefined;
+  handleBulkCreateSelectedStep: () => void;
+  bulkEmployeeResponse: IBulkEmployeeResponse | undefined;
+  handleFileUpload: (file: UploadChangeParam<UploadFile<File>>) => void;
+}
+
+export interface IBulkCreateUploadAndInstructionsModal {
+  handleBulkCreateSelectedStep: () => void;
+  handleOnDownload: () => void;
+  handleFileUpload: (file: UploadChangeParam<UploadFile<File>>) => void;
+}
+
+export interface IDownloadTemplateResponse {
+  success: boolean;
+  data: [];
+  message?: string;
+  file_path: string;
+  file_name: string;
+}
 export interface IfilterColumns {
   key: string;
   title: string;
   items: string;
 }
 
+export interface IBulkUploadEmployeeData {
+  gender_uid: string;
+  appointment_type_uid: string;
+  designation_uid: string;
+  department_uid: string;
+  employee_type: string;
+  employment_status: string;
+  appointment_subtype: string;
+  first_name: string;
+  last_name: string;
+  personal_email: string;
+  mobile: number;
+  appointment_date: string;
+  joining_date: string;
+  employee_number: string;
+  remark: string;
+  is_remarked: boolean;
+}
+
+export interface IBulkUploadResponse {
+  success: boolean;
+  data: BulkUploadEmployeeData[];
+  can_import: boolean;
+  message: string;
+}
+
+export interface IBulkImportResponse {
+  success: boolean;
+  data: [];
+  message: string;
+}
 export interface IEmployeeFormFields {
   first_name: string;
   middle_name: string;
@@ -137,8 +198,8 @@ export interface ICreateJoiningInformationModalBody {
   filteredEmployeeTypes: IDropdownValues[] | undefined;
   handleEducationalUnitChange: (value: string) => void;
   handleRadioChange: (e: ChangeEvent<HTMLInputElement>) => void;
-  isModalOpen: boolean;
-  toggleModal: () => void;
+  isCreateModalOpen: boolean;
+  toggleCreateModal: () => void;
   radioValue: string;
   numberPreferenceForm: FormInstance;
 }
@@ -153,8 +214,8 @@ export interface IEmployeeInformationCreateModalBody {
 export interface IAccessRecordComponent {
   orgType: string;
   item: IEmployeeApiResponseAttributes;
-  isModalOpen: boolean;
-  toggleModal: () => void;
+  isCreateModalOpen: boolean;
+  toggleCreateModal: () => void;
   isStep1: boolean;
   handleSelectedStep: () => void;
   employeesFormFields: IEmployeeFormFieldsResponse | undefined;
