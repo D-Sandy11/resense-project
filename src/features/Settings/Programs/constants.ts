@@ -5,6 +5,7 @@ export const PROGRAM_STATUS = {
 };
 
 export const FORM_KEYS = {
+  //step 1
   PROGRAM_NAME: "program_name",
   PROGRAM_TYPE: "program_type",
   EDUCATION_LEVEL: "edu_level",
@@ -23,4 +24,8 @@ export const FORM_KEYS = {
   YEAR_OF_IMPLEMENTATION: "year_of_implementation",
   LINK_TO_THE_DOCUMENT: "link_to_the_document",
   DOCUMENT: "document",
+
+  // step 2
+  PROGRAM_STRUCTURE: "program_structure",
+  TERM_DISPLAY_PREFERENCE: "term_display_pref",
 };

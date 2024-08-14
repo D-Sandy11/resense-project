@@ -12,9 +12,9 @@ import { useFetchProgramListQuery } from "../../api";
 import { useAppSelector } from "@/redux/reduxHooks";
 import { RootState } from "@/redux/store";
 import CustomStepperModal from "@/shared/CustomStepperModal";
-import ProgramStructureModal from "../../SharedComponents/ProgramStructureModal";
 import QualificationModal from "../../SharedComponents/QualificationModal";
 import BatchWiseInfoModal from "../../SharedComponents/BatchWiseInfoModal";
+import ProgramStructureContainer from "./ProgramStructureContainer";
 
 const DepartmentLevel: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -38,7 +38,7 @@ const DepartmentLevel: React.FC = () => {
     {
       key: "2",
       label: translator("settings.program.stepper.label.ProgramStructure"),
-      content: <ProgramStructureModal form={form} current={current} />,
+      content: <ProgramStructureContainer form={form} current={current} />,
     },
     {
       key: "3",

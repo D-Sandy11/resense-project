@@ -1,20 +1,176 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import React from "react";
-import { Form, Input } from "antd";
 import { FORM_KEYS } from "../constants";
-const { PROGRAM_NAME } = FORM_KEYS;
+import {
+  AntdCol,
+  AntdDivider,
+  AntdFlex,
+  AntdForm,
+  AntdRow,
+  AntdSelect,
+  AntdTypography,
+  Typography,
+} from "@/core/AntdWrappers";
+import translator from "@/i18n/translator";
+import { CustomTable } from "@/shared/CustomTable";
+import { examPatterColumn, termTypesColumns } from "../utils";
 
-const ProgramStructureModal: React.FC<any> = ({ form }) => {
-  console.log("myvalue", form.getFieldValue(PROGRAM_NAME));
+const { Text } = Typography;
+const { PROGRAM_STRUCTURE, TERM_DISPLAY_PREFERENCE } = FORM_KEYS;
 
+const ProgramStructureModal: React.FC<any> = ({
+  programStructureData,
+  programStructureOptions,
+  handleOnProgramStructure,
+}) => {
   return (
-    <Form.Item
-      label="Program Structure"
-      name="programStructure"
-      rules={[{ required: true, message: "Please enter program structure" }]}
-    >
-      <Input />
-    </Form.Item>
+    <>
+      <AntdTypography.Title level={5} className="left-align-title">
+        {translator("settings.program.programStructure.heading")}
+      </AntdTypography.Title>
+      <AntdRow gutter={16}>
+        <AntdCol span={8}>
+          <AntdForm.Item
+            label={"Program Structure Name"}
+            name={PROGRAM_STRUCTURE}
+            rules={[{ required: true, message: translator("settings.program.programInfo.message.programType") }]}
+          >
+            <AntdSelect options={programStructureOptions} onChange={handleOnProgramStructure} />
+          </AntdForm.Item>
+        </AntdCol>
+        <AntdCol span={8}>
+          <AntdForm.Item
+            label={"Term Display Preference"}
+            name={TERM_DISPLAY_PREFERENCE}
+            rules={[{ required: true, message: translator("settings.program.programInfo.message.programType") }]}
+          >
+            <AntdSelect options={[]} />
+          </AntdForm.Item>
+        </AntdCol>
+      </AntdRow>
+      <AntdDivider />
+      <AntdFlex vertical={true}>
+        {/* Primary information */}
+        <AntdFlex vertical={true} gap={12}>
+          <AntdTypography.Text className="fs-5 fw-medium">
+            {translator("settings.academicMasters.programStructure.primaryInformation")}
+          </AntdTypography.Text>
+          <AntdRow gutter={152}>
+            <AntdCol span={8}>
+              <Text className="fs-3 form-label-text d-block mb-0.5">
+                {translator("settings.academicMasters.programStructure.programStructureName")}
+              </Text>
+
+              <Text className="fs-4 form-text">{programStructureData?.name}</Text>
+            </AntdCol>
+            <AntdCol span={8}>
+              <Text className="fs-3 form-label-text d-block mb-0.5">
+                {translator("settings.academicMasters.programStructure.programDuration")}
+              </Text>
+
+              <Text className="fs-4 form-text">{programStructureData?.duration}</Text>
+            </AntdCol>
+            <AntdCol span={8}>
+              <Text className="fs-3 form-label-text d-block mb-0.5">
+                {translator("settings.academicMasters.programStructure.noOfClasses")}
+              </Text>
+
+              <Text className="fs-4 form-text">{programStructureData?.no_of_classes}</Text>
+            </AntdCol>
+            <AntdCol span={8}>
+              <Text className="fs-3 form-label-text d-block mb-0.5">
+                {translator("settings.academicMasters.programStructure.academicPattern")}
+              </Text>
+
+              <Text className="fs-4 form-text">{programStructureData?.academic_pattern}</Text>
+            </AntdCol>
+            <AntdCol span={8}>
+              <Text className="fs-3 form-label-text d-block mb-0.5">
+                {translator("settings.academicMasters.programStructure.academicAndExamPattern")}
+              </Text>
+
+              <Text className="fs-4 form-text">{programStructureData?.academic_exam_pattern}</Text>
+            </AntdCol>
+          </AntdRow>
+        </AntdFlex>
+        <AntdDivider />
+
+        {/* Class Details */}
+        <AntdFlex vertical={true} gap={20}>
+          <AntdTypography.Text className="fs-5 fw-medium">
+            {translator("settings.academicMasters.programStructure.classDetails")}
+          </AntdTypography.Text>
+          <AntdRow>
+            <CustomTable
+              dataSource={programStructureData?.ae_pattern}
+              columns={examPatterColumn()}
+              isPagination={false}
+              className="table-with-footer class-details-table"
+            />
+          </AntdRow>
+        </AntdFlex>
+        <AntdDivider />
+
+        {/* Internship Details */}
+        <AntdFlex vertical={true} gap={12}>
+          <AntdTypography.Text className="fs-5 fw-medium">
+            {translator("settings.academicMasters.programStructure.internshipDetails")}
+          </AntdTypography.Text>
+          <AntdRow gutter={152}>
+            <AntdCol span={8}>
+              <Text className="fs-3 form-label-text d-block mb-0.5">
+                {translator("settings.academicMasters.programStructure.additionalMandatoryInternship")}{" "}
+              </Text>
+
+              <Text className="fs-4 form-text">{programStructureData?.additional_internship_required}</Text>
+            </AntdCol>
+            <>
+              <AntdCol span={8}>
+                <Text className="fs-3 form-label-text d-block mb-0.5">
+                  {translator("settings.academicMasters.programStructure.internshipDuration")}{" "}
+                </Text>
+
+                <Text className="fs-4 form-text">{programStructureData?.additional_internship_duration}</Text>
+              </AntdCol>
+              <AntdCol span={8}>
+                <Text className="fs-3 form-label-text d-block mb-0.5">
+                  {translator("settings.academicMasters.programStructure.noOfCredits")}{" "}
+                </Text>
+
+                <Text className="fs-4 form-text">{programStructureData?.internship_no_of_credits}</Text>
+              </AntdCol>
+            </>
+          </AntdRow>
+        </AntdFlex>
+        <AntdDivider />
+
+        {/* Promotion Algorithm and Term Types */}
+        <AntdFlex vertical={true} gap={12}>
+          <AntdTypography.Text className="fs-5 fw-medium">
+            {translator("settings.academicMasters.programStructure.promotionAlgorithmAndTermTypes")}
+          </AntdTypography.Text>
+        </AntdFlex>
+        <AntdRow gutter={152}>
+          <AntdCol span={8}>
+            <Text className="fs-3 form-label-text d-block mb-0.5">
+              {translator("settings.academicMasters.programStructure.promotionAlgorithmn")}{" "}
+            </Text>
+
+            <Text className="fs-4 form-text">{programStructureData?.apply_promotion_algo}</Text>
+          </AntdCol>
+        </AntdRow>
+        <AntdRow gutter={152}>
+          <AntdCol span={8}>
+            <CustomTable
+              dataSource={programStructureData?.term_type}
+              columns={termTypesColumns()}
+              isPagination={false}
+              className="rs-org-table-with-footer class-details-table"
+            />
+          </AntdCol>
+        </AntdRow>
+      </AntdFlex>
+    </>
   );
 };
 

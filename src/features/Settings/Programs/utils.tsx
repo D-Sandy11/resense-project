@@ -156,3 +156,39 @@ export const departmentLevelProgramColumns = (type: string, organisationType: st
     render: (value: { attributes: any }) => <ActionPopoverContainer item={value.attributes} />,
   },
 ];
+
+export const examPatterColumn = () => [
+  {
+    title: "Class Name",
+    dataIndex: "class_name",
+    key: "class",
+  },
+  {
+    title: "Class Duration",
+    dataIndex: "class_duration",
+    key: "classDuration",
+  },
+  {
+    title: "No. of Academic Patterns",
+    dataIndex: "no_of_academic_terms",
+    key: "noOfAcademic",
+  },
+  {
+    title: "Final Exam Applicable",
+    dataIndex: "final_exam_applicable",
+    key: "finalExamPattern",
+  },
+  {
+    title: "Final Exam Conduction",
+    dataIndex: "final_exam_conduction",
+    key: "finalExamPattern",
+  },
+];
+
+export const termTypesColumns = () => [
+  {
+    title: "Term Type(s)",
+    dataIndex: "term_item",
+    key: "term_item",
+  },
+];

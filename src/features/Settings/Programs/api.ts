@@ -3,7 +3,11 @@ import { createApi } from "@reduxjs/toolkit/query/react";
 import axiosBaseQuery from "@/axiosconfig/baseQuery";
 
 import { DELETE, GET, POST, PUT } from "@/utils/constants/apiConstants";
-import { PROGRAMS } from "@/utils/constants/urlConstant";
+import { PROGRAM_STRUCTURE_URL, PROGRAMS } from "@/utils/constants/urlConstant";
+import {
+  IFetchProgramStructurRequest,
+  IFetchProgramStructurResponse,
+} from "../AcademicMasters/ProgramStructures/programStructure";
 
 const programApi = createApi({
   reducerPath: "programApi",
@@ -51,6 +55,20 @@ const programApi = createApi({
       }),
       invalidatesTags: ["programList"],
     }),
+    fetchProgramStructureOptions: builder.query<any, any>({
+      query: (data) => ({
+        url: `${PROGRAM_STRUCTURE_URL}?type=f`,
+        method: GET,
+        data,
+      }),
+    }),
+    fetchProgramStructure: builder.query<IFetchProgramStructurResponse, IFetchProgramStructurRequest>({
+      query: (data) => ({
+        url: `${PROGRAM_STRUCTURE_URL}/${data.uid}`,
+        method: GET,
+        data,
+      }),
+    }),
   }),
 });
 
@@ -60,6 +78,8 @@ export const {
   useUpdateProgramMutation,
   useDeleteProgramMutation,
   useFetchProgramQuery,
+  useFetchProgramStructureQuery,
+  useFetchProgramStructureOptionsQuery,
 } = programApi;
 
 export default programApi;
