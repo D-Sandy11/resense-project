@@ -107,6 +107,7 @@ const EmployeeLogins: React.FC = () => {
 
     // Reset the selected rows and button enable state
     setSelectedRowKeys([]);
+    setIsButtonEnabled(false);
   };
 
   // function to handle when filter is applied
