@@ -9,6 +9,7 @@ import {
   useFetchSubFacultyListQuery,
   useListBoardOfStudyQuery,
 } from "@/features/Settings/BoardOfStudies/BoardOfStudy/api";
+
 import { mapFaculty } from "@/features/Settings/BoardOfStudies/BoardOfStudy/utils";
 import { mapValuesWithLabels } from "@/utils/mapKeyWithLabels";
 

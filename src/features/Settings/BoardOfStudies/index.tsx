@@ -3,21 +3,18 @@ import React from "react";
 import BoardOfStudy from "@/features/Settings/BoardOfStudies/BoardOfStudy/containers/index";
 
 import CustomTabs from "@/shared/CustomTab";
-
 import { AntdFlex, Typography } from "@/core/AntdWrappers";
-
 import translator from "@/i18n/translator";
 
 import { SETTINGS_ROUTES } from "@/utils/constants/routeConstants";
 
-const { BOARD_OF_STUDIES } = SETTINGS_ROUTES;
-
+const { BOS } = SETTINGS_ROUTES;
 const { Title } = Typography;
 
 const BoardOfStudies: React.FC = () => {
   const items = [
     {
-      key: BOARD_OF_STUDIES,
+      key: BOS,
       label: translator("settings.boardOfStudies.bos"),
       children: <BoardOfStudy />,
     },

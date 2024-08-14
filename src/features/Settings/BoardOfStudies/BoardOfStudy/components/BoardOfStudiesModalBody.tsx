@@ -14,7 +14,9 @@ import {
 } from "@/core/AntdWrappers";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import translator from "@/i18n/translator";
+
 import { humanizeText } from "@/utils/textUtils";
+
 import { bosCodeRegex } from "@/utils/constants/validateConstant";
 
 const { Text } = AntdTypography;

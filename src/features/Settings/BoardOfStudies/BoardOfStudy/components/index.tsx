@@ -4,8 +4,8 @@ import BoardOfStudiesModalBody from "@/features/Settings/BoardOfStudies/BoardOfS
 
 import { AntdButton, AntdFlex, Typography } from "@/core/AntdWrappers";
 import { CustomTable } from "@/shared/CustomTable";
-import translator from "@/i18n/translator";
 import NewCustomModal from "@/shared/NewCustomModal";
+import translator from "@/i18n/translator";
 
 import { boardOfStudiesColumns, initialValue } from "@/features/Settings/BoardOfStudies/BoardOfStudy/utils";
 
@@ -46,7 +46,6 @@ const BoardOfStudiesComponent: React.FC<IBoardOfStudiesComponentProps> = ({
         title={translator("settings.boardOfStudies.modalTitle.create")}
         isOpen={isModalOpen}
         closable={false}
-        footer={null}
         primaryButtonText={translator("settings.boardOfStudies.createButton")}
         cancelText={translator("settings.boardOfStudies.cancelButton")}
         handleOnCancel={handleOnCancel}
