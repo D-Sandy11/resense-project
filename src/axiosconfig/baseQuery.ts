@@ -1,4 +1,4 @@
-import { AxiosRequestConfig, AxiosResponse } from "axios";
+import { AxiosRequestConfig, AxiosResponse, ResponseType } from "axios";
 import { BaseQueryFn } from "@reduxjs/toolkit/query";
 
 import store from "@/redux/store";
@@ -21,15 +21,21 @@ const axiosBaseQuery =
       headers?: AxiosRequestConfig["headers"];
       showSuccesNotification?: boolean;
       showFailureNotification?: boolean;
+      responseType?: ResponseType;
     },
     unknown,
     unknown
   > =>
-  async ({ url, method, data, showSuccesNotification = false, showFailureNotification = false }) => {
+  async ({ url, method, data, showSuccesNotification = false, showFailureNotification = false, responseType }) => {
     try {
       //Axios configuration object
 
       const requestConfig: AxiosRequestConfig = method === GET ? { url, method, params: data } : { url, method, data };
+
+      // if responseType is present then add to requestConfig
+      if (responseType) {
+        requestConfig.responseType = responseType;
+      }
 
       //Axios request using config
       const result: AxiosResponse = await axiosInstance(requestConfig);
