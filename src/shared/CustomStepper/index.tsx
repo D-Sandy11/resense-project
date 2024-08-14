@@ -1,6 +1,5 @@
 import React from "react";
 import { Steps } from "antd";
-import { LeftOutlined } from "@ant-design/icons";
 
 interface IStepItem {
   key: string;
@@ -12,11 +11,9 @@ interface IStepItem {
 interface IStepComponentProps {
   steps: IStepItem[];
   current: number;
-  next: () => void;
-  prev: () => void;
 }
 
-const CustomStepper: React.FC<IStepComponentProps> = ({ steps, current, prev }) => {
+const CustomStepper: React.FC<IStepComponentProps> = ({ steps, current }) => {
   const items = steps.map((item) => ({ key: item.key, title: item.label }));
 
   const headerStyle: React.CSSProperties = {
@@ -28,10 +25,7 @@ const CustomStepper: React.FC<IStepComponentProps> = ({ steps, current, prev }) 
     padding: "24px",
     marginTop: 16,
   };
-  const iconStyle: React.CSSProperties = {
-    cursor: "pointer",
-    marginRight: 16,
-  };
+
   const stepsStyle: React.CSSProperties = {
     flex: 1,
   };
@@ -39,8 +33,6 @@ const CustomStepper: React.FC<IStepComponentProps> = ({ steps, current, prev }) 
   return (
     <>
       <div style={headerStyle}>
-        {current > 0 && <LeftOutlined style={iconStyle} onClick={prev} />}
-
         <div style={stepsStyle}>
           <Steps size="small" current={current} items={items} />
         </div>

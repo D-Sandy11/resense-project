@@ -43,9 +43,10 @@ const {
   DOCUMENT,
 } = FORM_KEYS;
 
-const ProgramInfoModal: React.FC<any> = ({ form, initialValues, formName, handleOnSubmit, handleOnNameSubmit }) => {
+const ProgramInfoModal: React.FC<any> = ({ handleOnNameSubmit }) => {
   return (
-    <AntdForm layout="vertical" initialValues={initialValues} form={form} name={formName} onFinish={handleOnSubmit}>
+    <>
+      {/* // <AntdForm layout="vertical" initialValues={initialValues} form={form} name={formName} onFinish={handleOnSubmit}> */}
       <AntdFlex vertical={true}>
         {/* Program primary details */}
         <AntdFlex vertical={true} gap={12}>
@@ -58,7 +59,7 @@ const ProgramInfoModal: React.FC<any> = ({ form, initialValues, formName, handle
                 name={PROGRAM_NAME}
                 rules={[
                   {
-                    required: true,
+                    required: false,
                     message: "Required Field",
                   },
                   {
@@ -86,7 +87,7 @@ const ProgramInfoModal: React.FC<any> = ({ form, initialValues, formName, handle
                 name={PROGRAM_TYPE}
                 rules={[
                   {
-                    required: true,
+                    required: false,
                     message: "Required Field",
                   },
                 ]}
@@ -102,7 +103,7 @@ const ProgramInfoModal: React.FC<any> = ({ form, initialValues, formName, handle
                 name={EDUCATION_LEVEL}
                 rules={[
                   {
-                    required: true,
+                    required: false,
                     message: "Required Field",
                   },
                 ]}
@@ -118,7 +119,7 @@ const ProgramInfoModal: React.FC<any> = ({ form, initialValues, formName, handle
                 name={DEPARTMENT}
                 rules={[
                   {
-                    required: true,
+                    required: false,
                     message: "Required Field",
                   },
                 ]}
@@ -134,7 +135,7 @@ const ProgramInfoModal: React.FC<any> = ({ form, initialValues, formName, handle
                 name={COMMENCEMENT_YEAR}
                 rules={[
                   {
-                    required: true,
+                    required: false,
                     message: "Required Field",
                   },
                 ]}
@@ -174,7 +175,7 @@ const ProgramInfoModal: React.FC<any> = ({ form, initialValues, formName, handle
                 name={MAP_TO_PARENT_PROGRAM}
                 rules={[
                   {
-                    required: true,
+                    required: false,
                     message: "Required Field",
                   },
                 ]}
@@ -190,7 +191,7 @@ const ProgramInfoModal: React.FC<any> = ({ form, initialValues, formName, handle
                 name={FACULTY_OF_STUDY}
                 rules={[
                   {
-                    required: true,
+                    required: false,
                     message: "Required Field",
                   },
                 ]}
@@ -206,7 +207,7 @@ const ProgramInfoModal: React.FC<any> = ({ form, initialValues, formName, handle
                 name={SUB_FACULTY_OF_STUDY}
                 rules={[
                   {
-                    required: true,
+                    required: false,
                     message: "Required Field",
                   },
                 ]}
@@ -293,7 +294,7 @@ const ProgramInfoModal: React.FC<any> = ({ form, initialValues, formName, handle
             name={YEAR_OF_IMPLEMENTATION}
             rules={[
               {
-                required: true,
+                required: false,
                 message: "Required Field",
               },
             ]}
@@ -329,7 +330,8 @@ const ProgramInfoModal: React.FC<any> = ({ form, initialValues, formName, handle
           </AntdForm.Item>
         </AntdCol>
       </AntdRow>
-    </AntdForm>
+    </>
+    // </AntdForm>
   );
 };
 

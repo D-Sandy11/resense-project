@@ -1,17 +1,14 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import React from "react";
 import { Form, Input } from "antd";
-import { IBatchWiseInfoModalProps } from "@/features/Settings/Programs/program";
 
-const BatchWiseInfoModal: React.FC<IBatchWiseInfoModalProps> = ({ form }) => {
+const BatchWiseInfoModal: React.FC<any> = ({ form }) => {
+  console.log(form);
+
   return (
-    //I have not handled transalation here as once i start working thise step i will have to
-    // remove these fileds as this is written just to test the stepper
-    <Form form={form} layout="vertical">
-      <Form.Item label="Batch Info" name="batchInfo" rules={[{ required: true, message: "Please enter batch info" }]}>
-        <Input />
-      </Form.Item>
-      {/* Add more Form.Item components for other fields */}
-    </Form>
+    <Form.Item label="Batch Info" name="batchInfo" rules={[{ required: true, message: "Please enter batch info" }]}>
+      <Input />
+    </Form.Item>
   );
 };
 
