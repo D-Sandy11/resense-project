@@ -1,0 +1,25 @@
+@import "@/assets/styles/core";
+@import "@/assets/styles/utilities";
+@import "@/assets/styles/custom-ant-theme";
+
+.ant-dropdown {
+  .ant-dropdown-menu {
+    .ant-dropdown-menu-item {
+      &.rs-org-dropdown-search,
+      &.rs-org-dropdown-action-btn {
+        position: sticky;
+        z-index: 9;
+        padding: 0.5rem;
+      }
+
+      &.rs-org-dropdown-search {
+        top: 0;
+        margin-top: -2px;
+      }
+
+      &.rs-org-dropdown-action-btn {
+        bottom: 0;
+      }
+    }
+  }
+}

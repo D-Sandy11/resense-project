@@ -84,5 +84,10 @@ export const themeConfig = {
       colorBorder: "var(--grey86)",
       borderRadiusLG: 6,
     },
+    Tooltip: {
+      colorBgSpotlight: "var(--light-slate-gray)",
+      colorText: "var(--light)",
+      fontSize: 10,
+    },
   },
 };

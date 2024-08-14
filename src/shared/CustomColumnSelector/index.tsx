@@ -1,9 +1,20 @@
 import React, { useState, useEffect } from "react";
 
-import { AntdMenu, AntdButton, AntdInput, AntdSpace, AntdCheckbox, AntdDropdown } from "@/core/AntdWrappers";
+import {
+  AntdMenu,
+  AntdButton,
+  AntdInput,
+  AntdSpace,
+  AntdCheckbox,
+  AntdDropdown,
+  AntdTypography,
+  AntdFlex,
+} from "@/core/AntdWrappers";
 import { CaretDownOutlined } from "@/core/AntdIconsWrappers";
 
 import { DEFAULT, FREEZE } from "@/shared/CustomColumnSelector/constants";
+
+import "./style.scss";
 
 interface IColumn {
   key: string;
@@ -62,8 +73,11 @@ const CustomColumnSelector: React.FC<ICustomColumnSelector> = ({ columns, checke
 
   // Menu items to be displayed in the dropdown menu
   const menuItems = (
-    <AntdMenu style={{ maxHeight: 300, overflowY: "auto" }}>
-      <AntdMenu.Item>
+    <AntdMenu style={{ maxHeight: 300, padding: 0 }} className="ovf-y mt-0.5">
+      <AntdMenu.Item className="rs-org-dropdown-search bg-light">
+        <AntdTypography.Text className="d-block fs-2 mb-0.25" style={{ color: "var(--grey75)" }}>
+          Choose Columns
+        </AntdTypography.Text>
         <Search
           className="rs-search-box"
           placeholder="Search columns"
@@ -89,13 +103,15 @@ const CustomColumnSelector: React.FC<ICustomColumnSelector> = ({ columns, checke
           ),
       )}
       <AntdMenu.Divider />
-      <AntdMenu.Item>
-        <AntdButton type="link" onClick={resetColumns}>
-          Reset
-        </AntdButton>
-        <AntdButton type="primary" onClick={applyColumns}>
-          Apply
-        </AntdButton>
+      <AntdMenu.Item className="rs-org-dropdown-action-btn bg-light">
+        <AntdFlex gap="small">
+          <AntdButton type="default" onClick={resetColumns} className="flex-1">
+            Reset
+          </AntdButton>
+          <AntdButton type="primary" onClick={applyColumns} className="flex-1">
+            Apply
+          </AntdButton>
+        </AntdFlex>
       </AntdMenu.Item>
     </AntdMenu>
   );

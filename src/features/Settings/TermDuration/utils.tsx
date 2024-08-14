@@ -24,15 +24,16 @@ export const termDurationColumns = () => [
         dataIndex: "term1_start_date",
         key: "term1StartDate",
         render: (item: string) => (item !== undefined ? convertToStandardFormat(item) : "-"),
+        align: "center",
       },
       {
         title: translator("settings.termDuration.endDate"),
         dataIndex: "term1_end_date",
         key: "term1EndDate",
         render: (item: string) => (item !== undefined ? convertToStandardFormat(item) : "-"),
+        align: "center",
       },
     ],
-    onHeaderCell,
   },
 
   {
@@ -43,15 +44,16 @@ export const termDurationColumns = () => [
         dataIndex: "term2_start_date",
         key: "term2StartDate",
         render: (item: string) => (item !== undefined ? convertToStandardFormat(item) : "-"),
+        align: "center",
       },
       {
         title: translator("settings.termDuration.endDate"),
         dataIndex: "term2_end_date",
         key: "term2EndDate",
         render: (item: string) => (item !== undefined ? convertToStandardFormat(item) : "-"),
+        align: "center",
       },
     ],
-    onHeaderCell,
   },
 
   {
@@ -62,15 +64,16 @@ export const termDurationColumns = () => [
         dataIndex: "term3_start_date",
         key: "term3StartDate",
         render: (item: string) => (item !== undefined ? convertToStandardFormat(item) : "-"),
+        align: "center",
       },
       {
         title: translator("settings.termDuration.endDate"),
         dataIndex: "term3_end_date",
         key: "term3EndDate",
         render: (item: string) => (item !== undefined ? convertToStandardFormat(item) : "-"),
+        align: "center",
       },
     ],
-    onHeaderCell,
   },
 
   {
@@ -79,12 +82,6 @@ export const termDurationColumns = () => [
     render: (item: IActionPopOverItem) => <ActionPopOverContainer item={item} />,
   },
 ];
-
-const onHeaderCell = () => ({
-  style: {
-    backgroundColor: "#E9F4FE",
-  },
-});
 
 export const termDurationInitialValues: ITermDurationEdit = {
   term1StartDate: "",

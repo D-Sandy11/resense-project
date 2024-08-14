@@ -132,7 +132,7 @@ const BluNodeDetailsComponent: React.FC<IBluNodeDetailsProps> = ({
           </AntdFlex>
           <AntdFlex>
             <AntdRow gutter={[20, 20]} className="wp100">
-              <AntdCol span={8}>
+              <AntdCol span={12}>
                 <CustomTable
                   className="rs-org-table rs-org-small-table"
                   isPagination={false}

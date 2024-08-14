@@ -115,6 +115,8 @@ const TermDuration = () => {
           dataSource={transformedTermData}
           columns={termDurationColumns()}
           className="wp100"
+          bordered
+          scroll={{ x: true }}
         />
       </AntdFlex>
     );

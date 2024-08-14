@@ -48,6 +48,7 @@ const CustomModal: React.FC<CustomModalProps> = ({
       footer={
         <AntdFlex justify="end" className="d-flex align-center rs-action-footer">
           <AntdFlex justify="end" className="modal-header-action-btn">
+            <AntdButton onClick={handleOnCancel}>{cancelText}</AntdButton>
             <AntdButton
               disabled={isPrimaryButtonDisabled}
               danger={isDanger}
@@ -57,7 +58,6 @@ const CustomModal: React.FC<CustomModalProps> = ({
             >
               {primaryButtonText}
             </AntdButton>
-            <AntdButton onClick={handleOnCancel}>{cancelText}</AntdButton>
           </AntdFlex>
         </AntdFlex>
       }

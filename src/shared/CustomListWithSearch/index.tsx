@@ -54,15 +54,13 @@ const CustomListWithSearch: React.FC<AcademicYearListProps> = ({ year, title, on
         <AntdFlex className="rs-org-custom-search-head flex-column">
           <AntdInput
             placeholder="Search"
-            className="custom-serach-box"
-            addonBefore={<SearchOutlined />}
+            className="custom-serach-box fs-5 px-0.5 py-0.75"
+            addonBefore={<SearchOutlined style={{ color: themeConfig.token.secondaryGrey }} className="p-0 mr-0.5" />}
             value={searchTerm}
             onChange={handleSearchChange}
           />
-          <AntdFlex className="custom-menu-list-head py-0.25">
-            <Text className="fs-3 m-0 wp100 text-center" style={{ color: themeConfig.token.secondaryGrey }}>
-              {title}
-            </Text>
+          <AntdFlex className="custom-menu-list-head py-0.25 px-0.75">
+            <Text className="custom-menu-head fs-2 fw-semibold m-0 wp100">{title}</Text>
           </AntdFlex>
         </AntdFlex>
         <AntdMenu
@@ -76,7 +74,7 @@ const CustomListWithSearch: React.FC<AcademicYearListProps> = ({ year, title, on
               <AntdMenu.Item
                 key={yr.key}
                 onClick={() => handleYearClick(yr.key)}
-                className="rs-org-custom-menu-list-menu fs-3 text-center"
+                className="rs-org-custom-menu-list-menu fs-3"
               >
                 {yr.academicYear}
               </AntdMenu.Item>
