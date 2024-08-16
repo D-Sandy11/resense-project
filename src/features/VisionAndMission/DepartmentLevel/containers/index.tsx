@@ -102,7 +102,11 @@ const Department = () => {
     }
   }, [educationaListData]);
 
-  const { data: departmentListData } = useDepartmentListQuery();
+  const { data: departmentListData, refetch } = useDepartmentListQuery();
+
+  useEffect(() => {
+    refetch();
+  }, [departmentListData]);
 
   const { data: fetchUniversityData } = useListDepartmentQuery(
     selectedEducationalist && selectedDepartmentValue
@@ -118,9 +122,11 @@ const Department = () => {
     isModalOpen
       ? selectedEducationalist && selectedDepartmentValue
         ? { edu_unit_uid: selectedEducationalist, dept_uid: selectedDepartmentValue }
-        : organisation_type === UNIVERSITY
-          ? { edu_unit_uid: selectedEducationalist }
-          : {}
+        : selectedDepartmentValue
+          ? { dept_uid: selectedDepartmentValue }
+          : organisation_type === UNIVERSITY
+            ? { edu_unit_uid: selectedEducationalist }
+            : {}
       : skipToken,
   );
 
