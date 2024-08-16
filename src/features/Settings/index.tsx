@@ -5,6 +5,7 @@ import HTMLReactParser from "html-react-parser/lib/index";
 import { useAppSelector } from "@/redux/reduxHooks";
 import { RootState } from "@/redux/store";
 import { AntdFlex, AntdList, AntdTypography, AntdInput } from "@/core/AntdWrappers";
+import { SearchOutlined } from "@/core/AntdIconsWrappers";
 import UniOrInstiDetails from "@/features/Settings/UniversityOrInstitute";
 import Admins from "@/features/Settings/Admins/containers";
 import AcademicYear from "@/features/Settings/AcademicYear/containers";
@@ -35,8 +36,6 @@ const {
   DEPARTMENTS,
   ERP_COORDINATOR,
 } = SETTINGS_ROUTES;
-
-const { Search } = AntdInput;
 
 const Settings = () => {
   // fetch organisation type
@@ -81,12 +80,13 @@ const Settings = () => {
               >
                 {translator("settings.settingsSidebarTitle")}
               </AntdTypography.Title>
-              <Search
-                className="rs-search-box"
+              <AntdInput
+                className="rs-search-box rs-search-box-sm fs-2 py-0.5 rs-search-box-clear"
                 placeholder={translator("settings.searchInputText")}
-                onSearch={handleOnSearch}
+                prefix={<SearchOutlined style={{ color: themeConfig.token.secondaryGrey }} />}
                 onBlur={(event) => handleOnSearch(event.target.value)}
                 onChange={(event) => handleOnSearch(event.target.value)}
+                allowClear
               />
             </AntdFlex>
             <AntdList

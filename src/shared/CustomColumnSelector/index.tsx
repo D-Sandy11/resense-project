@@ -9,11 +9,12 @@ import {
   AntdTypography,
   AntdFlex,
 } from "@/core/AntdWrappers";
-import { CaretDownOutlined, InsertRowRightOutlined } from "@/core/AntdIconsWrappers";
+import { CaretDownOutlined, InsertRowRightOutlined, SearchOutlined } from "@/core/AntdIconsWrappers";
 
 import { DEFAULT, FREEZE } from "@/shared/CustomColumnSelector/constants";
 
 import "./style.scss";
+import { themeConfig } from "@/ThemeConfig";
 
 interface IColumn {
   key: string;
@@ -32,8 +33,6 @@ interface ICustomColumnSelector {
   checkedList: string[];
   setCheckedList: (values: string[]) => void;
 }
-
-const { Search } = AntdInput;
 
 const CustomColumnSelector: React.FC<ICustomColumnSelector> = ({ columns, checkedList, setCheckedList }) => {
   // State for temporarily storing the selected columns
@@ -77,11 +76,13 @@ const CustomColumnSelector: React.FC<ICustomColumnSelector> = ({ columns, checke
         <AntdTypography.Text className="d-block fs-2 mb-0.25" style={{ color: "var(--grey75)" }}>
           Choose Columns
         </AntdTypography.Text>
-        <Search
-          className="rs-search-box"
+        <AntdInput
+          className="rs-search-box fs-2 py-0.5 rs-search-box-clear"
           placeholder="Search columns"
           value={searchValue}
+          prefix={<SearchOutlined style={{ color: themeConfig.token.secondaryGrey }} />}
           onChange={(e) => setSearchValue(e.target.value)}
+          allowClear
         />
       </AntdMenu.Item>
       {filteredColumns.map(
