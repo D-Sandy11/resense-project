@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import HTMLReactParser from "html-react-parser/lib/index";
 
 import { AntdButton, AntdFlex, AntdPopver, AntdTypography } from "@/core/AntdWrappers";
-import { LogoutOutlined, MenuOutlined, UserSwitchOutlined } from "@/core/AntdIconsWrappers";
+import { LogoutOutlined, UserSwitchOutlined } from "@/core/AntdIconsWrappers";
 
 import local from "@/utils/helpers/local";
 import translator from "@/i18n/translator";
@@ -13,6 +13,7 @@ import { RootState } from "@/redux/store";
 import { removeClientToken, removeDataAndAccessCount, resetLoginReducer } from "@/features/LandingPage/slice";
 import logo from "@/assets/images/blunoode-logo.svg";
 import orgLogo from "@/assets/images/org-icon.svg";
+import toggleMenu from "@/assets/images/toggle-menu-icon.svg";
 import { ROUTES } from "@/utils/constants/routeConstants";
 import { ALERT, HELP, NOTIFICATION, SETTING } from "@/assets/all-svg";
 
@@ -69,38 +70,42 @@ const CustomHeader: React.FC = () => {
   );
 
   return (
-    <AntdFlex align="center" justify="space-between" gap="middle">
-      <AntdFlex>
+    <AntdFlex align="center" justify="space-between">
+      <AntdFlex align="center" justify="center" className="mx-1">
         {!isSettingsPage && (
-          <AntdButton className="mr-2.5" type="text" icon={<MenuOutlined />} onClick={handleOnCollapse} />
+          <AntdButton type="text" onClick={handleOnCollapse}>
+            <img src={toggleMenu} alt="toggle" />
+          </AntdButton>
         )}
+      </AntdFlex>
+      <AntdFlex justify="space-between" align="center" flex="1" className="py-0.5 px-1">
         <AntdButton type="link" className="p-0">
           <img src={logo} alt="Site logo" height={32} width="100%" />
         </AntdButton>
-      </AntdFlex>
-      <AntdFlex gap={20} align="center">
-        <AntdTypography.Text className="organization-name">{attributes?.organisation_name}</AntdTypography.Text>
-        <AntdButton className="header-btn" type="text">
-          {HTMLReactParser(ALERT)}
-        </AntdButton>
-        <AntdButton className="header-btn" type="text">
-          {HTMLReactParser(HELP)}
-        </AntdButton>
-        <AntdButton className="header-btn" type="text">
-          {HTMLReactParser(NOTIFICATION)}
-        </AntdButton>
-        <AntdButton className={`header-btn ${isSettingsPage && "active"}`} type="text" onClick={handleSettings}>
-          {HTMLReactParser(SETTING)}
-        </AntdButton>
-        <AntdFlex className="org-profile-box" align="center">
-          <AntdFlex className="org-profile-wrap">
-            <img src={orgLogo} alt="Organization logo" height={26} width="100%" />
-          </AntdFlex>
-          <AntdPopver content={content} trigger="click">
-            <AntdFlex className="profile-wrap">
-              <img height={24} width={24} src={`https://api.dicebear.com/7.x/miniavs/svg?seed=1`} alt="profile" />
+        <AntdFlex gap={20} align="center">
+          <AntdTypography.Text className="organization-name">{attributes?.organisation_name}</AntdTypography.Text>
+          <AntdButton className="header-btn" type="text">
+            {HTMLReactParser(ALERT)}
+          </AntdButton>
+          <AntdButton className="header-btn" type="text">
+            {HTMLReactParser(HELP)}
+          </AntdButton>
+          <AntdButton className="header-btn" type="text">
+            {HTMLReactParser(NOTIFICATION)}
+          </AntdButton>
+          <AntdButton className={`header-btn ${isSettingsPage && "active"}`} type="text" onClick={handleSettings}>
+            {HTMLReactParser(SETTING)}
+          </AntdButton>
+          <AntdFlex className="org-profile-box" align="center">
+            <AntdFlex className="org-profile-wrap">
+              <img src={orgLogo} alt="Organization logo" height={26} width="100%" />
             </AntdFlex>
-          </AntdPopver>
+            <AntdPopver content={content} trigger="click">
+              <AntdFlex className="profile-wrap">
+                <img height={24} width={24} src={`https://api.dicebear.com/7.x/miniavs/svg?seed=1`} alt="profile" />
+              </AntdFlex>
+            </AntdPopver>
+          </AntdFlex>
         </AntdFlex>
       </AntdFlex>
     </AntdFlex>

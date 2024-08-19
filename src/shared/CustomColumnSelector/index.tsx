@@ -4,13 +4,12 @@ import {
   AntdMenu,
   AntdButton,
   AntdInput,
-  AntdSpace,
   AntdCheckbox,
   AntdDropdown,
   AntdTypography,
   AntdFlex,
 } from "@/core/AntdWrappers";
-import { CaretDownOutlined } from "@/core/AntdIconsWrappers";
+import { CaretDownOutlined, InsertRowRightOutlined } from "@/core/AntdIconsWrappers";
 
 import { DEFAULT, FREEZE } from "@/shared/CustomColumnSelector/constants";
 
@@ -123,10 +122,14 @@ const CustomColumnSelector: React.FC<ICustomColumnSelector> = ({ columns, checke
       visible={dropdownVisible}
       onVisibleChange={setDropdownVisible}
     >
-      <AntdButton type="link" onClick={(e) => e.preventDefault()}>
-        <AntdSpace>
-          Select Columns <CaretDownOutlined />
-        </AntdSpace>
+      <AntdButton
+        type="link"
+        className="rs-org-btn-grey px-0.5"
+        onClick={(e) => e.preventDefault()}
+        icon={<InsertRowRightOutlined />}
+      >
+        <AntdTypography.Text className="rs-org-btn-grey-text fs-0.75 fw-medium">Select Columns</AntdTypography.Text>
+        <CaretDownOutlined className="rs-org-btn-grey-right-icon" />
       </AntdButton>
     </AntdDropdown>
   );

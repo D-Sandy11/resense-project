@@ -22,6 +22,7 @@ import {
 import translator from "@/i18n/translator";
 import { AntdTooltip } from "@/core/AntdWrappers";
 import { UNIVERSITY } from "@/features/VisionAndMission/contants";
+import { DASHBOARDICON } from "@/assets/all-svg";
 
 export type MenuItem = Required<MenuProps>["items"][number];
 
@@ -138,7 +139,7 @@ export const tabItems: TabsProps["items"] = [
         <span>My Dashboard</span>
       </AntdTooltip>
     ),
-    icon: <AppstoreOutlined />,
+    icon: <DASHBOARDICON />,
     disabled: true,
   },
   {
@@ -174,7 +175,7 @@ export const tabItems: TabsProps["items"] = [
     key: VISIONANDMISSION,
     label: (
       <AntdTooltip title={translator("visionAndMissionMenu.visionAndMission")}>
-        <span>VisionAndMission</span>
+        <span>Vision & Mission</span>
       </AntdTooltip>
     ),
     icon: <RightCircleOutlined />,

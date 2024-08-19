@@ -16,7 +16,7 @@ const appLayout = (wrappedComponent: React.ReactNode, isHeader: boolean, isSideb
     <>
       <div className="d-flex flex-column flex-1 ovf-y">
         {isHeader && (
-          <Header className="site-header py-0.5 px-1">
+          <Header className="site-header p-0">
             <CustomHeader />
           </Header>
         )}
