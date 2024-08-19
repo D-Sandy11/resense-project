@@ -17,7 +17,7 @@ import { IBulkCreateUploadAndInstructionsModal } from "@/features/Employees/Empl
 
 import "./style.scss";
 
-const { Text, Title } = AntdTypography;
+const { Text } = AntdTypography;
 
 const BulkCreateUploadAndInstructionsModal: React.FC<IBulkCreateUploadAndInstructionsModal> = ({
   handleOnDownload,
@@ -44,88 +44,104 @@ const BulkCreateUploadAndInstructionsModal: React.FC<IBulkCreateUploadAndInstruc
         <AntdCol span={12}>
           <AntdCard className="upload-card">
             <AntdRow>
-              <Title>{translator("employee.employeeRecord.modal.uploadDataTitle")}</Title>
-            </AntdRow>
-            <AntdRow>
-              <Text>
-                <AntdBadge
-                  count={1}
-                  style={{
-                    backgroundColor: "#ffffff",
-                    color: "#0F63BD",
-                    border: "2px solid #0F63BD",
-                  }}
-                  showZero
-                />
-                {translator("employee.employeeRecord.modal.uploadDataListText1")}
-                <AntdButton type="link" onClick={handleOnDownload}>
-                  {translator("employee.employeeRecord.modal.excelTemplateText")}
-                </AntdButton>
+              <Text className="fw-bold upload-title">
+                {translator("employee.employeeRecord.modal.uploadDataTitle")}
               </Text>
             </AntdRow>
-            <AntdRow>
-              <AntdBadge
-                count={2}
-                style={{
-                  backgroundColor: "#ffffff",
-                  color: "#0F63BD",
-                  border: "2px solid #0F63BD",
-                }}
-                showZero
-              />
-              <Text>{translator("employee.employeeRecord.modal.uploadDataListText2")}</Text>
-            </AntdRow>
-            <AntdRow>
-              <AntdBadge
-                count={3}
-                style={{
-                  backgroundColor: "#ffffff",
-                  color: "#0F63BD",
-                  border: "2px solid #0F63BD",
-                }}
-                showZero
-              />
-              <Text>{translator("employee.employeeRecord.modal.uploadDataListText3")}</Text>
-            </AntdRow>
-            <AntdRow>
-              <AntdBadge
-                count={4}
-                style={{
-                  backgroundColor: "#ffffff",
-                  color: "#0F63BD",
-                  border: "2px solid #0F63BD",
-                }}
-                showZero
-              />
-              <Text>
-                {translator("employee.employeeRecord.modal.uploadDataListText4")}
-                <AntdUpload accept=".xlsx,.xls" beforeUpload={() => false} onChange={handleFileUpload} maxCount={1}>
-                  <AntdButton type="primary">{translator("employee.employeeRecord.modal.uploadExcelText")}</AntdButton>
-                </AntdUpload>
-              </Text>
-            </AntdRow>
+            <AntdFlex vertical gap={12}>
+              <AntdRow>
+                <AntdFlex gap={8}>
+                  <AntdBadge
+                    count={1}
+                    style={{
+                      backgroundColor: "#ffffff",
+                      color: "#0F63BD",
+                      border: "1px solid #0F63BD",
+                    }}
+                    showZero
+                  />
+                  <Text className="text-upload">
+                    {translator("employee.employeeRecord.modal.uploadDataListText1")}
+                    <AntdButton className="template" type="link" onClick={handleOnDownload}>
+                      {translator("employee.employeeRecord.modal.excelTemplateText")}
+                    </AntdButton>
+                  </Text>
+                </AntdFlex>
+              </AntdRow>
+              <AntdRow>
+                <AntdFlex gap={8}>
+                  <AntdBadge
+                    count={2}
+                    style={{
+                      backgroundColor: "#ffffff",
+                      color: "#0F63BD",
+                      border: "1px solid #0F63BD",
+                    }}
+                    showZero
+                  />
+                  <Text className="text-upload">{translator("employee.employeeRecord.modal.uploadDataListText2")}</Text>
+                </AntdFlex>
+              </AntdRow>
+              <AntdRow>
+                <AntdFlex gap={8}>
+                  <AntdBadge
+                    count={3}
+                    style={{
+                      backgroundColor: "#ffffff",
+                      color: "#0F63BD",
+                      border: "1px solid #0F63BD",
+                    }}
+                    showZero
+                  />
+                  <Text className="text-upload">{translator("employee.employeeRecord.modal.uploadDataListText3")}</Text>
+                </AntdFlex>
+              </AntdRow>
+              <AntdRow>
+                <AntdFlex gap={8}>
+                  <AntdBadge
+                    count={4}
+                    style={{
+                      backgroundColor: "#ffffff",
+                      color: "#0F63BD",
+                      border: "1px solid #0F63BD",
+                    }}
+                    showZero
+                  />
+                  <Text className="text-upload">{translator("employee.employeeRecord.modal.uploadDataListText4")}</Text>
+                  <AntdUpload accept=".xlsx,.xls" beforeUpload={() => false} onChange={handleFileUpload} maxCount={1}>
+                    <AntdButton className="upload-button" type="primary">
+                      {translator("employee.employeeRecord.modal.uploadExcelText")}
+                    </AntdButton>
+                  </AntdUpload>
+                </AntdFlex>
+              </AntdRow>
+            </AntdFlex>
           </AntdCard>
         </AntdCol>
         <AntdCol span={12}>
           <AntdCard className="upload-card">
             <AntdRow>
-              <Title>{translator("employee.employeeRecord.modal.instructionsTitle")}</Title>
+              <Text className="fw-bold upload-title">
+                {translator("employee.employeeRecord.modal.instructionsTitle")}
+              </Text>
             </AntdRow>
-            {instructionsList.map((text, index) => (
-              <AntdRow key={index}>
-                <AntdCol span={1} key={index}>
-                  <AntdBadge
-                    count={index + 1}
-                    style={{
-                      backgroundColor: "#ffffff",
-                      color: "#0F63BD",
-                      border: "2px solid #0F63BD",
-                    }}
-                  />
-                </AntdCol>
-                <Text>{text}</Text>
-              </AntdRow>
-            ))}
+            <AntdFlex vertical gap={12}>
+              {instructionsList.map((text, index) => (
+                <AntdRow key={index}>
+                  <AntdFlex gap={8}>
+                    <AntdBadge
+                      count={index + 1}
+                      style={{
+                        backgroundColor: "#ffffff",
+                        color: "#0F63BD",
+                        border: "1px solid #0F63BD",
+                      }}
+                    />
+                    <Text className="text-upload">{text}</Text>
+                  </AntdFlex>
+                </AntdRow>
+              ))}
+            </AntdFlex>
           </AntdCard>
         </AntdCol>
       </AntdFlex>

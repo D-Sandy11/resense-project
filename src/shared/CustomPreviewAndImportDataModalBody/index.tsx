@@ -39,11 +39,17 @@ const CustomPreviewAndImportDataModalBody: React.FC<ICustomPreviewAndImportDataM
   return (
     <AntdFlex vertical gap={20} className="flex-1 ovf-y pt-0.25 px-0.75">
       {!data?.can_import && (
-        <AntdFlex className="mb-0.25">
-          <AntdTypography.Text style={{ backgroundColor: "#F5D0D1" }}>
+        <AntdFlex className="mb-0.25" gap={12}>
+          <AntdTypography.Text className="p-0.5" style={{ backgroundColor: "#F5D0D1" }}>
             {translator("customPreviewAndImport.modal.errorText")}
           </AntdTypography.Text>
-          <AntdUpload accept=".xlsx,.xls" beforeUpload={() => false} onChange={handleFileUpload} maxCount={1}>
+          <AntdUpload
+            className="mt-0.25"
+            accept=".xlsx,.xls"
+            beforeUpload={() => false}
+            onChange={handleFileUpload}
+            maxCount={1}
+          >
             <AntdButton type="primary">{translator("customPreviewAndImport.modal.reUploadButton")}</AntdButton>
           </AntdUpload>
         </AntdFlex>
