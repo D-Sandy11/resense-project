@@ -28,6 +28,7 @@ import courseCategoryApi from "@/features/Academics/CourseManagement/CourseMaste
 import electiveSpecializationApi from "@/features/Academics/CourseManagement/CourseMasters/ElectiveSpecialization/api";
 import resultToolTypeApi from "@/features/Academics/CourseManagement/CourseMasters/FinalResultToolType/api";
 import employeeLoginsApi from "@/features/Employees/EmployeeLogins/api";
+import toolsApi from "@/features/Academics/EvaluationTools/Tools/api";
 
 const rootReducer = combineReducers({
   login: loginReducer,
@@ -57,6 +58,7 @@ const rootReducer = combineReducers({
   [electiveSpecializationApi.reducerPath]: electiveSpecializationApi.reducer,
   [resultToolTypeApi.reducerPath]: resultToolTypeApi.reducer,
   [employeeLoginsApi.reducerPath]: employeeLoginsApi.reducer,
+  [toolsApi.reducerPath]: toolsApi.reducer,
 });
 
 export default rootReducer;

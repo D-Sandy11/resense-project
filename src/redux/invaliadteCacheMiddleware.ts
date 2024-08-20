@@ -24,6 +24,8 @@ import resultToolTypeApi from "@/features/Academics/CourseManagement/CourseMaste
 import employeeLoginsApi from "@/features/Employees/EmployeeLogins/api";
 
 import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
+import toolsApi from "@/features/Academics/EvaluationTools/Tools/api";
+import { TOOLS } from "@/utils/constants/urlConstant";
 
 // TODO: just mismatching single type, if anyone can fix this just do it or we'll fix this after UAT deployment
 
@@ -69,6 +71,7 @@ const invalidateCacheMiddleware = (storeAPI: any) => (next: any) => (action: any
     storeAPI.dispatch(electiveSpecializationApi.util.invalidateTags(["electiveSpecialization"]));
     storeAPI.dispatch(resultToolTypeApi.util.invalidateTags(["resultToolType"]));
     storeAPI.dispatch(employeeLoginsApi.util.invalidateTags([EMPLOYEE_LOGINS_API]));
+    storeAPI.dispatch(toolsApi.util.invalidateTags([TOOLS]));
   }
 
   return result;

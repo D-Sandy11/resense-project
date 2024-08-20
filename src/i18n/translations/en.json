@@ -903,5 +903,34 @@
       "startWithNumber": "The input must start with an alphabet.",
       "alphaNumeric": "The input must be alphanumeric and cannot contain special characters."
     }
+  },
+  "evaluationTools": {
+    "title": "Evaluation Tools",
+    "childTitle1": "Tools",
+    "childTitle2": "Attainment Levels",
+    "active": "Active",
+    "inactive": "Inactive",
+    "searchPlaceholder": "Search by Tool Name",
+    "newTool": "+ Create Tool",
+    "import": "Import Independent Tools",
+    "columnTitle": {
+      "toolName": "Tool Name",
+      "toolDependency": "Tool Dependency",
+      "assessmentLevel": "Assessment Level",
+      "coAttaintApplicability": "CO Attainment Applicability",
+      "publish": "Publish",
+      "endExamTool": "End Exam Tool",
+      "toolAssessmentMethod": "Tool Assessment Method",
+      "chooseMethods": "Choose Methods",
+      "dependentTools": "Dependent Tools"
+    },
+    "text": {
+      "dependent": "Dependent",
+      "independent": "Independent"
+    },
+    "value": {
+      "independent": "independent",
+      "dependent": "dependent"
+    }
   }
 }

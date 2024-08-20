@@ -64,6 +64,10 @@ const MenuComponents: React.FC<IMenuComponents> = ({ activeKey }) => {
       case "employee-logins":
         navigate(`${ROUTES.EMPLOYEES}/${EMPLOYEES_ROUTES.EMPLOYEE_LOGINS}`);
         break;
+      case "tools":
+        navigate("/academics/evaluation-tools/tools");
+        break;
+      case "sub2":
       default:
         navigate("/dashboard");
         break;

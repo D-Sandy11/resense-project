@@ -1,0 +1,94 @@
+import React from "react";
+
+import { AntdCol, AntdForm, AntdInput, AntdRow, AntdFlex, AntdDivider, AntdTypography } from "@/core/AntdWrappers";
+import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
+import translator from "@/i18n/translator";
+import { humanizeText } from "@/utils/textUtils";
+
+import { VALIDATE_START_WITH_NUMBER } from "@/features/Academics/CourseManagement/constants";
+
+import { ICourseCategoryModalBody } from "@/features/Academics/CourseManagement/CourseMasters/courseMaster";
+
+const { Text } = AntdTypography;
+const { Item } = AntdForm;
+
+const ToolsModalBody: React.FC<ICourseCategoryModalBody> = ({
+  formName,
+  form,
+  selectedSubFacultyValue,
+  selectedSubFacultyLabel,
+  initialValues,
+  isDeleteAction,
+  handleFormSubmit,
+}) => {
+  return (
+    <AntdForm form={form} layout="vertical" initialValues={initialValues} name={formName} onFinish={handleFormSubmit}>
+      {isDeleteAction ? (
+        <AntdFlex>
+          <Text>
+            {translator("deleteConfirmationModalMsg")} {humanizeText(initialValues?.name || "")} ?
+          </Text>
+        </AntdFlex>
+      ) : (
+        <>
+          <AntdFlex vertical={true}>
+            <AntdFlex vertical={true} gap={22}>
+              <Text className="fs-5 fw-medium">{translator("courseMaster.basicInfo")}</Text>
+              <AntdRow gutter={152} className="px-0.5">
+                <AntdCol span={9}>
+                  <AntdFlex vertical>
+                    <Text className="fs-3 form-label-text d-block mb-0.5">
+                      {translator("courseMaster.category.sub_faculty")}
+                    </Text>
+
+                    <Item name="subfaculty_key" hidden initialValue={selectedSubFacultyValue}>
+                      <AntdInput type="hidden" />
+                    </Item>
+                    <Item>
+                      <AntdInput
+                        readOnly
+                        value={selectedSubFacultyLabel ? selectedSubFacultyLabel : initialValues?.subfaculty_key}
+                        disabled
+                      />
+                    </Item>
+                  </AntdFlex>
+                </AntdCol>
+              </AntdRow>
+            </AntdFlex>
+            <AntdDivider />
+            <AntdFlex vertical={true} gap={22}>
+              <Text className="fs-5 fw-medium">{translator("courseMaster.category.title")}</Text>
+              <AntdRow gutter={152} className="px-0.5">
+                <AntdCol span={9}>
+                  <CustomAsteriskMark value={translator("courseMaster.category.course_category")} />
+                  <Item
+                    name="name"
+                    rules={[
+                      { required: true, message: translator("courseMaster.category.validation.name") },
+                      {
+                        validator: (_, value) => {
+                          if (!value) {
+                            return Promise.resolve();
+                          }
+                          if (VALIDATE_START_WITH_NUMBER.test(value)) {
+                            return Promise.reject(translator("courseMaster.validations.startWithNumber"));
+                          }
+
+                          return Promise.resolve();
+                        },
+                      },
+                    ]}
+                  >
+                    <AntdInput placeholder={translator("courseMaster.category.addPlacholder")} />
+                  </Item>
+                </AntdCol>
+              </AntdRow>
+            </AntdFlex>
+          </AntdFlex>
+        </>
+      )}
+    </AntdForm>
+  );
+};
+
+export default ToolsModalBody;

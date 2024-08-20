@@ -81,4 +81,6 @@ export const ACADEMICS_ROUTES = {
   COURSE_CATEGORY: "course-category",
   ELECTIVE_SPECIALIZATION: "elective-specialization",
   FINAL_RESULT_TOOL_TYPE: "result-tool-type",
+  EVALUATION_TOOLS: "evaluation-tools" + "/*",
+  TOOLS: "tools" + "/*",
 };
