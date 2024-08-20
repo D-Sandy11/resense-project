@@ -3,9 +3,13 @@ import React, { useState } from "react";
 import { useFetchProgramStructureOptionsQuery, useFetchProgramStructureQuery } from "../../api";
 import ProgramStructureModal from "../../SharedComponents/ProgramStructureModal";
 import { skipToken } from "@reduxjs/toolkit/query";
+import { FORM_KEYS } from "../../constants";
 
+const { PROGRAM_STRUCTURE } = FORM_KEYS;
 const ProgramStructureContainer: React.FC<any> = ({ form }) => {
-  const [selectedProgramStructure, setSelectedProgramStructure] = useState<string | null>(null);
+  const [selectedProgramStructure, setSelectedProgramStructure] = useState<string | null>(
+    form.getFieldValue(PROGRAM_STRUCTURE) || null,
+  );
   //Query to fetch selected program structure data
   const { data, refetch } = useFetchProgramStructureQuery(
     selectedProgramStructure
@@ -22,6 +26,7 @@ const ProgramStructureContainer: React.FC<any> = ({ form }) => {
 
   const handleOnProgramStructure = (value: string) => {
     setSelectedProgramStructure(value);
+    form.setFieldValue(FORM_KEYS.PROGRAM_STRUCTURE, value);
     refetch();
   };
 
@@ -31,6 +36,7 @@ const ProgramStructureContainer: React.FC<any> = ({ form }) => {
       programStructureData={programStructureData}
       programStructureOptions={programStructureOptionsList}
       handleOnProgramStructure={handleOnProgramStructure}
+      selectedProgramStructure={selectedProgramStructure}
     />
   );
 };

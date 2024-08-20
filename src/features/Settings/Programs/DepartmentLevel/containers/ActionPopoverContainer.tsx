@@ -4,8 +4,11 @@ import { Form } from "antd";
 
 import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
 
-import ProgramInfoContainer from "./ProgramInfoContainer";
-import { programActionList } from "../../utils";
+import { programActionList, steps } from "../../utils";
+import CloseProgramComponent from "../../SharedComponents/CloseProgram/CloseProgramComponent";
+import { DELETE, EDIT } from "@/features/Settings/constants";
+import CustomStepperModal from "@/shared/CustomStepperModal";
+import CustomConfirmDeleteModal from "@/shared/CustomConfirmDeleteModal";
 
 interface IActionPopoverContainer {
   item: any;
@@ -40,7 +43,28 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
   //     }
   //   }, [selectedAction]);
 
-  return (
+  const isEdit = selectedAction === EDIT;
+  const isDelete = selectedAction === DELETE;
+
+  const handleOnSubmit = (values: any, currentStep: any) => {
+    console.log("hehe", values, currentStep);
+  };
+
+  return isEdit ? (
+    <CustomStepperModal
+      className="full-screen-modal"
+      title={"Edit Department-Level Program"}
+      isOpen={isModalOpen}
+      footer={null}
+      width={1000}
+      closable={false}
+      primaryButtonText={"Continue"}
+      cancelText={"Cancel"}
+      handleOnCancel={toggleModal}
+      handleOnSubmit={handleOnSubmit}
+      steps={steps}
+    />
+  ) : (
     <NewCustomActionPopoverComponent
       formName={"editProgram"}
       actionListArray={programActionList}
@@ -51,9 +75,9 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
       toggleModal={toggleModal}
       selectedAction={selectedAction || ""}
       setSelectedAction={setSelectedAction}
-      className={"full-screen-modal"}
+      className={isDelete ? "rs-org-modal rs-org-modal-sm" : "rs-org-modal rs-org-modal-md"}
     >
-      <ProgramInfoContainer />
+      {isDelete ? <CustomConfirmDeleteModal value={item.name} /> : <CloseProgramComponent />}
     </NewCustomActionPopoverComponent>
   );
 };

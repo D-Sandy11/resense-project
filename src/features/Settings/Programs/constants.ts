@@ -15,6 +15,7 @@ export const FORM_KEYS = {
   SUB_FACULTY_OF_STUDY: "sub_faculty_of_study",
   INSTITUTE_PROGRAM_CODE: "nstitute_program_code",
   BLUNODE_PROGRAM_CODE: "blunode_program_code",
+  BLUNODE_PROGRAM_CODE_VALUE: "blunode_program_code_value",
   MANUAL_PROGRAM_CODE: "manual_program_code",
   FY_ACADEMICS_APPLICABLE: "fy_academics_applicable",
   BRANCH_TRANSFER_APPLICABLE: "branch_transfer_applicable",
@@ -24,6 +25,7 @@ export const FORM_KEYS = {
   YEAR_OF_IMPLEMENTATION: "year_of_implementation",
   LINK_TO_THE_DOCUMENT: "link_to_the_document",
   DOCUMENT: "document",
+  CLOSURE_YEAR: "closure_year",
 
   // step 2
   PROGRAM_STRUCTURE: "program_structure",

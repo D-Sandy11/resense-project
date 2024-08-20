@@ -6,6 +6,11 @@ import { SETTINGS_ROUTES } from "@/utils/constants/routeConstants";
 import { PROGRAM_STATUS } from "./constants";
 import ProgramsListContainer from "./DepartmentLevel/containers/ProgramsListContainer";
 import getColumnSearchProps from "@/utils/helpers/columnHelper";
+import translator from "@/i18n/translator";
+import ProgramInfoContainer from "./DepartmentLevel/containers/ProgramInfoContainer";
+import ProgramStructureContainer from "./DepartmentLevel/containers/ProgramStructureContainer";
+import QualificationModal from "./SharedComponents/QualificationModal";
+import BatchWiseInfoModal from "./SharedComponents/BatchWiseInfoModal";
 
 const { ACTIVE_PROGRAMS, DRAFT_PROGRAMS, CLOSED_PROGRAMS } = SETTINGS_ROUTES;
 
@@ -190,5 +195,30 @@ export const termTypesColumns = () => [
     title: "Term Type(s)",
     dataIndex: "term_item",
     key: "term_item",
+  },
+];
+
+//Steps
+
+export const steps = (form: any, current: any) => [
+  {
+    key: "1",
+    label: translator("settings.program.stepper.label.ProgramInfo"),
+    content: <ProgramInfoContainer form={form} current={current} />,
+  },
+  {
+    key: "2",
+    label: translator("settings.program.stepper.label.ProgramStructure"),
+    content: <ProgramStructureContainer form={form} current={current} />,
+  },
+  {
+    key: "3",
+    label: translator("settings.program.stepper.label.QualificationTitle"),
+    content: <QualificationModal form={form} current={current} />,
+  },
+  {
+    key: "4",
+    label: translator("settings.program.stepper.label.BatchWiseInfo"),
+    content: <BatchWiseInfoModal form={form} current={current} />,
   },
 ];

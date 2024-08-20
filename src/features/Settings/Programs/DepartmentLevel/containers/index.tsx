@@ -6,15 +6,11 @@ import CustomTabs from "@/shared/CustomTab";
 import { AntdButton, AntdFlex } from "@/core/AntdWrappers";
 import Title from "antd/es/typography/Title";
 import translator from "@/i18n/translator";
-import ProgramInfoContainer from "./ProgramInfoContainer";
-import { tabItems } from "../../utils";
+import { steps, tabItems } from "../../utils";
 import { useFetchProgramListQuery } from "../../api";
 import { useAppSelector } from "@/redux/reduxHooks";
 import { RootState } from "@/redux/store";
 import CustomStepperModal from "@/shared/CustomStepperModal";
-import QualificationModal from "../../SharedComponents/QualificationModal";
-import BatchWiseInfoModal from "../../SharedComponents/BatchWiseInfoModal";
-import ProgramStructureContainer from "./ProgramStructureContainer";
 
 const DepartmentLevel: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -28,29 +24,6 @@ const DepartmentLevel: React.FC = () => {
 
   // Query to fetch program list
   const { data: programList } = useFetchProgramListQuery({});
-
-  const steps = (form: any, current: any) => [
-    {
-      key: "1",
-      label: translator("settings.program.stepper.label.ProgramInfo"),
-      content: <ProgramInfoContainer form={form} current={current} />,
-    },
-    {
-      key: "2",
-      label: translator("settings.program.stepper.label.ProgramStructure"),
-      content: <ProgramStructureContainer form={form} current={current} />,
-    },
-    {
-      key: "3",
-      label: translator("settings.program.stepper.label.QualificationTitle"),
-      content: <QualificationModal form={form} current={current} />,
-    },
-    {
-      key: "4",
-      label: translator("settings.program.stepper.label.BatchWiseInfo"),
-      content: <BatchWiseInfoModal form={form} current={current} />,
-    },
-  ];
 
   const handleOnSubmit = (values: any, currentStep: any) => {
     console.log("hehe", values, currentStep);

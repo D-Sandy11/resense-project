@@ -76,6 +76,7 @@ export const TERM_DURATION_URL = {
 
 //programs
 export const PROGRAMS = "programs";
+export const VALIDATE_NAME_OF_PROGRAM = "programs/validate_name";
 
 // FormFields APIs
 export const FORMFIELDS = "employee_form_fields";

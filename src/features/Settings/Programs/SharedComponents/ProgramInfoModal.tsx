@@ -43,10 +43,9 @@ const {
   DOCUMENT,
 } = FORM_KEYS;
 
-const ProgramInfoModal: React.FC<any> = ({ handleOnNameSubmit }) => {
+const ProgramInfoModal: React.FC<any> = ({ programTypesOptions, handleOnProgramName }) => {
   return (
     <>
-      {/* // <AntdForm layout="vertical" initialValues={initialValues} form={form} name={formName} onFinish={handleOnSubmit}> */}
       <AntdFlex vertical={true}>
         {/* Program primary details */}
         <AntdFlex vertical={true} gap={12}>
@@ -77,7 +76,7 @@ const ProgramInfoModal: React.FC<any> = ({ handleOnNameSubmit }) => {
                 ]}
                 validateTrigger={["onBlur", "onChange"]}
               >
-                <AntdInput placeholder={"Enter Program Name"} onBlur={handleOnNameSubmit} />
+                <AntdInput placeholder={"Enter Program Name"} onBlur={handleOnProgramName} />
               </AntdForm.Item>
             </AntdCol>
             <AntdCol span={8}>
@@ -93,7 +92,7 @@ const ProgramInfoModal: React.FC<any> = ({ handleOnNameSubmit }) => {
                 ]}
                 validateTrigger={["onBlur", "onChange"]}
               >
-                <AntdSelect options={[]} />
+                <AntdSelect options={programTypesOptions} />
               </AntdForm.Item>
             </AntdCol>
             <AntdCol span={8}>
@@ -152,10 +151,7 @@ const ProgramInfoModal: React.FC<any> = ({ handleOnNameSubmit }) => {
                 rules={[]}
                 validateTrigger={["onBlur", "onChange"]}
               >
-                <AntdInput
-                  placeholder={translator("settings.academicMasters.programStructure.programStructureName")}
-                  onBlur={handleOnNameSubmit}
-                />
+                <AntdInput placeholder={translator("settings.academicMasters.programStructure.programStructureName")} />
               </AntdForm.Item>
             </AntdCol>
           </AntdRow>
@@ -331,7 +327,6 @@ const ProgramInfoModal: React.FC<any> = ({ handleOnNameSubmit }) => {
         </AntdCol>
       </AntdRow>
     </>
-    // </AntdForm>
   );
 };
 

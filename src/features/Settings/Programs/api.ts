@@ -3,7 +3,7 @@ import { createApi } from "@reduxjs/toolkit/query/react";
 import axiosBaseQuery from "@/axiosconfig/baseQuery";
 
 import { DELETE, GET, POST, PUT } from "@/utils/constants/apiConstants";
-import { PROGRAM_STRUCTURE_URL, PROGRAMS } from "@/utils/constants/urlConstant";
+import { PROGRAM_STRUCTURE_URL, PROGRAMS, VALIDATE_NAME_OF_PROGRAM } from "@/utils/constants/urlConstant";
 import {
   IFetchProgramStructurRequest,
   IFetchProgramStructurResponse,
@@ -27,6 +27,13 @@ const programApi = createApi({
         url: `${PROGRAMS}/${programId}`,
         method: GET,
         data,
+      }),
+    }),
+    validateProgramName: builder.mutation<any, any>({
+      query: (data) => ({
+        url: VALIDATE_NAME_OF_PROGRAM,
+        method: POST,
+        data: data,
       }),
     }),
     createProgram: builder.mutation<void, any>({
@@ -80,6 +87,7 @@ export const {
   useFetchProgramQuery,
   useFetchProgramStructureQuery,
   useFetchProgramStructureOptionsQuery,
+  useValidateProgramNameMutation,
 } = programApi;
 
 export default programApi;
