@@ -13,7 +13,7 @@ import {
   AntdFlex,
   AntdList,
   AntdRow,
-  AntdSelect,
+  AntdCard,
   AntdSpace,
   AntdTypography,
 } from "@/core/AntdWrappers";
@@ -30,7 +30,8 @@ import {
   IUniverSityInstituteComponentProps,
 } from "@/features/VisionAndMission/UniversityInstituteLevel/univerisity";
 import { UNIVERSITY } from "@/features/Settings/constants";
-import { IUploadedFile } from "../../DepartmentLevel/department";
+import { IUploadedFile } from "@/features/VisionAndMission/DepartmentLevel/department";
+import NewCustomDropdown from "@/shared/NewCustomDropDown";
 
 const { Panel } = AntdCollapse;
 const { Text, Title } = AntdTypography;
@@ -90,6 +91,8 @@ const UniverSityInstituteComponent: React.FC<IUniverSityInstituteComponentProps>
     }
   };
 
+  const shouldShowDeleteButton = false;
+
   const handleRemoveFile = (file: any) => {
     if (file.name) {
       formik.setFieldValue(
@@ -116,21 +119,19 @@ const UniverSityInstituteComponent: React.FC<IUniverSityInstituteComponentProps>
         )}
 
         {organisation_type === UNIVERSITY && (
-          <AntdRow gutter={16}>
-            <AntdCol span={6}>
-              <AntdSelect
-                onChange={(value, option) => handleEducationalistChange(value, option as ISelctListProps)}
-                value={selectedEducationalist ? selectedEducationalist : educationalist[0]?.value}
-                options={educationalist.map((unit) => ({
-                  value: unit.value,
-                  label: unit.label,
-                }))}
-                onBlur={formik.handleBlur}
-                className="wp100"
-                placeholder={translator("visiosnAndMission.universityOrInstitue.selectEducationaList")}
-              />
-            </AntdCol>
-          </AntdRow>
+          <AntdCard>
+            <AntdRow>
+              <AntdCol span={6}>
+                <NewCustomDropdown
+                  title={translator("visiosnAndMission.universityOrInstitue.educationalUnit")}
+                  mandatory
+                  options={educationalist}
+                  defaultValue={selectedEducationalist ? selectedEducationalist : educationalist[0]?.value}
+                  onChange={(value, option) => handleEducationalistChange(value, option as ISelctListProps)}
+                />
+              </AntdCol>
+            </AntdRow>
+          </AntdCard>
         )}
         <AntdFlex justify="end" gap={20}>
           <AntdButton className="rs-org-btn-icon" type="link" icon={<FileOutlined />} onClick={handleDownloadReport}>
@@ -217,7 +218,7 @@ const UniverSityInstituteComponent: React.FC<IUniverSityInstituteComponentProps>
                                   icon={<DownloadOutlined />}
                                   onClick={() => handleDownloadFile(fileUrl.attributes.url)}
                                 />
-                                <DeleteOutlined onClick={() => handleRemoveFile(fileUrl)} />
+                                {shouldShowDeleteButton && <DeleteOutlined onClick={() => handleRemoveFile(fileUrl)} />}
                               </AntdSpace>
                             </li>
                           );

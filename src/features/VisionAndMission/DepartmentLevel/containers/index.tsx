@@ -91,20 +91,22 @@ const Department = () => {
     skip: !shouldFetchEduData,
   });
 
-  const { data: departmentListData } = useDepartmentListQuery();
+  const [filteredEducationList, setFilteredEducationList] = useState<IEducationalProps[]>([]);
 
   useEffect(() => {
-    if (educationaListData?.edu_unit_list && educationaListData.edu_unit_list.length > 0) {
-      const firstUnit = educationaListData.edu_unit_list[0];
-      setSelectedEducationalist(firstUnit.value);
-      setSelectedEducationalistLabel(firstUnit.label);
-      if (firstUnit.departments && firstUnit.departments.length > 0) {
-        setSelectedDepartmentValue(firstUnit.departments[0].value);
-        setSelectedDepartmentLabel(firstUnit.departments[0].label);
-        setDepartments(firstUnit.departments);
-      }
+    if (educationaListData) {
+      const filteredList = educationaListData?.edu_unit_list.filter(
+        (eduUnit) => eduUnit.is_department_exist && eduUnit.departments.length > 0,
+      );
+      setFilteredEducationList(filteredList);
     }
   }, [educationaListData]);
+
+  const { data: departmentListData, refetch } = useDepartmentListQuery();
+
+  useEffect(() => {
+    refetch();
+  }, [departmentListData]);
 
   const { data: fetchUniversityData } = useListDepartmentQuery(
     selectedEducationalist && selectedDepartmentValue
@@ -116,15 +118,42 @@ const Department = () => {
           : skipToken,
   );
 
-  const { data: academicYearData } = useAcademicListQuery(
+  const { data: academicYearData, refetch: refectchAcademicYear } = useAcademicListQuery(
     isModalOpen
       ? selectedEducationalist && selectedDepartmentValue
         ? { edu_unit_uid: selectedEducationalist, dept_uid: selectedDepartmentValue }
-        : organisation_type === UNIVERSITY
-          ? { edu_unit_uid: selectedEducationalist }
-          : {}
+        : selectedDepartmentValue
+          ? { dept_uid: selectedDepartmentValue }
+          : organisation_type === UNIVERSITY
+            ? { edu_unit_uid: selectedEducationalist }
+            : {}
       : skipToken,
   );
+
+  useEffect(() => {
+    if (organisation_type === UNIVERSITY) {
+      if (educationaListData?.edu_unit_list && educationaListData.edu_unit_list.length > 0) {
+        const firstUnit = educationaListData.edu_unit_list[0];
+        setSelectedEducationalist(firstUnit.value);
+        setSelectedEducationalistLabel(firstUnit.label);
+        if (firstUnit.departments && firstUnit.departments.length > 0) {
+          setSelectedDepartmentValue(firstUnit.departments[0].value);
+          setSelectedDepartmentLabel(firstUnit.departments[0].label);
+          setDepartments(firstUnit.departments);
+        }
+      }
+    }
+  }, [educationaListData]);
+
+  useEffect(() => {
+    if (organisation_type !== UNIVERSITY && departmentListData?.data?.department_list) {
+      const firstDepartment = departmentListData.data.department_list[0];
+      if (firstDepartment) {
+        setSelectedDepartmentValue(firstDepartment.value);
+        setSelectedDepartmentLabel(firstDepartment.label);
+      }
+    }
+  }, [organisation_type, departmentListData]);
 
   useEffect(() => {
     if (shouldFetchEduData) {
@@ -137,6 +166,12 @@ const Department = () => {
       fetchUniversityData;
     }
   }, [selectedEducationalist]);
+
+  useEffect(() => {
+    if (isModalOpen) {
+      refectchAcademicYear();
+    }
+  }, [isModalOpen, refectchAcademicYear]);
 
   useEffect(() => {
     if (fetchUniversityData?.data) {
@@ -177,23 +212,23 @@ const Department = () => {
 
   const handleDepartmentChange = (value: string, option: IDepartmentListProps) => {
     formik.setFieldValue("department", value);
-    setSelectedDepartmentLabel(option.label);
+    setSelectedDepartmentLabel(option?.label);
     setSelectedDepartmentValue(value);
   };
 
   const handleEducationalistChange = async (value: string, option: ISelctListProps) => {
     formik.setFieldValue("educationalist", value);
     setSelectedEducationalist(value);
-    setSelectedEducationalistLabel(option.label);
+    setSelectedEducationalistLabel(option?.label);
   };
 
   const handleOnCreate = async (values: IVisionAndMissionRequest) => {
-    const edu_unit_uid = values.edu_unit_uid === org_uid ? "" : values.edu_unit_uid;
+    const edu_unit_uid = values.edu_unit_uid === org_uid ? "" : selectedEducationalist;
     if (formik.values.documents && formik.values.documents.length > 0) {
       const response = await addUniveristyMuatation({
         vision_and_mission: {
           edu_unit_uid,
-          dept_uid: values.dept_uid,
+          dept_uid: selectedDepartmentValue,
           from_year: values.from_year,
           to_year: values.to_year,
           vision: values.vision,
@@ -210,11 +245,7 @@ const Department = () => {
         await uploadDocumentToDigitalOcean(response?.data?.data?.attributes?.uid);
         toggleModalOpen();
         formik.resetForm();
-        useEffect(() => {
-          if (data.success && data.data.attributes.mission_components) {
-            setComponents(data.data.attributes.mission_components);
-          }
-        }, [data]);
+        setComponents([{ label: "1", description: "" }]);
       }
     } else {
       formik.errors.documents = translator("visiosnAndMission.validations.documentsRequired");
@@ -227,7 +258,7 @@ const Department = () => {
       .map((year) => year.uid);
 
     const downloadParams = {
-      edu_unit_uid: selectedEducationalist !== org_uid ? selectedEducationalist : undefined,
+      edu_unit_uid: organisation_type === UNIVERSITY ? selectedEducationalist : undefined,
       dept_uid: selectedDepartmentValue !== "" ? selectedDepartmentValue : undefined,
       vision_and_mission_uids: visionAndMissionUids,
     };
@@ -244,7 +275,8 @@ const Department = () => {
         newTab.focus();
       }
       toggleModalOpen();
-      setShouldFetch(false); // Reset the fetch flag
+      setShouldFetch(false);
+      formik.resetForm();
     }
   }, [shouldFetch, downloadReportData]);
 
@@ -274,7 +306,9 @@ const Department = () => {
 
   useEffect(() => {
     const selectedFromYear = formik.values.from_year;
-    const fromYearData = academicYearData?.data?.from_year.find((year) => year.value === selectedFromYear);
+    const fromYearData = academicYearData?.data?.from_year.find(
+      (year: ISelctListProps) => year.value === selectedFromYear,
+    );
     if (fromYearData && fromYearData.to_year) {
       setToYearList(fromYearData.to_year);
     } else {
@@ -319,7 +353,7 @@ const Department = () => {
   };
 
   useEffect(() => {
-    const years = fetchUniversityData?.data.map((item: IVisionAndMissionData) => ({
+    const years = fetchUniversityData?.data?.map((item: IVisionAndMissionData) => ({
       value: `${item.attributes.from_year} to ${item.attributes.to_year}`,
       label: `${item.attributes.from_year} to ${item.attributes.to_year}`,
       uid: item.attributes.uid,
@@ -373,11 +407,8 @@ const Department = () => {
         dispatch(visionMissionDepartmentApi.util.invalidateTags([DEPARTMENT]));
         dispatch(setNotification({ type: SUCCESS, message: translator("documents.documentsUploadSuccess") }));
       }
-
-      console.log("Upload files to backend api response", response);
     } catch (error) {
-      // TODO: add console.error everywhere
-      console.log("Error while multiple files api call", error);
+      console.error("Error while multiple files api call", error);
     }
   };
 
@@ -396,7 +427,6 @@ const Department = () => {
 
     const uploadedDocList: any = formik?.values.documents?.map((file) => file) || [];
 
-    // Create a set of existing UIDs for quick lookup
     const existingUIDs = new Set(uploadedDocList.map((file: any) => file.uid));
 
     fileList.forEach((file) => {
@@ -448,7 +478,7 @@ const Department = () => {
     try {
       await s3ClientSingleton.downloadFile(filePath);
     } catch (error) {
-      console.log("File download fail");
+      console.error("File download fail");
     }
   };
 
@@ -496,7 +526,7 @@ const Department = () => {
         dispatch(visionMissionDepartmentApi.util.invalidateTags([DEPARTMENT]));
       }
     } catch (error) {
-      console.log("Document delete failed", error);
+      console.error("Document delete failed", error);
     }
   };
 
@@ -504,32 +534,6 @@ const Department = () => {
     const deleteFromDigitalOceanResponse = await s3ClientSingleton.deleteFile(filePath);
     return deleteFromDigitalOceanResponse;
   };
-
-  // CODE FOR REFERENCE
-
-  // const handleDeleteFile = async (filePath: string, documentUid: string) => {
-  //   const userConfirmed = window.confirm("Are you sure you want to delete this file? This action cannot be undone.");
-
-  //   if (userConfirmed) {
-  //     try {
-  //       const deleteFromDigitalOceanResponse = await deleteDocumentFromDigitalOcean(filePath);
-  //       if (deleteFromDigitalOceanResponse) {
-  //         await deleteSingleDocumentFromDB(documentUid);
-
-  //         // Update the state to remove the deleted file
-  //         setFilesListMap((prevFilesListMap) => {
-  //           const newFilesListMap = { ...prevFilesListMap };
-  //           for (const key in newFilesListMap) {
-  //             newFilesListMap[key] = newFilesListMap[key].filter((file) => file.attributes.uid !== documentUid);
-  //           }
-  //           return newFilesListMap;
-  //         });
-  //       }
-  //     } catch (error) {
-  //       alert("An error occurred while deleting the file.");
-  //     }
-  //   }
-  // };
 
   const handleDeleteFile = async (filePath: string, documentUid: string) => {
     const deleteFromDigitalOceanResponse = await deleteDocumentFromDigitalOcean(filePath);
@@ -546,7 +550,7 @@ const Department = () => {
     <DepartmentComponent
       formik={formik}
       data={fetchUniversityData?.data || []}
-      educationalist={educationaListData?.edu_unit_list || []}
+      educationalist={filteredEducationList || []}
       fromYearList={academicYearData?.data?.from_year || []}
       toYearList={toYearList}
       isModalOpen={isModalOpen}

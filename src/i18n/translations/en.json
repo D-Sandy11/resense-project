@@ -602,6 +602,7 @@
     "department": {
       "title": "Department Vision & Mission",
       "departmentList": "Department",
+      "departments": "Departments",
       "deptName": "Department Name",
       "selectDepartmentList": "Select Department",
       "createModalTitle": "Create Department Vision & Mission",

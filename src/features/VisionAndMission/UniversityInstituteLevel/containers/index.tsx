@@ -81,19 +81,20 @@ const UniversityInstitute = () => {
     skip: !shouldFetchEduData,
   });
 
-  useEffect(() => {
-    if (educationaListData?.edu_unit_list && educationaListData.edu_unit_list.length > 0) {
-      setSelectedEducationalist(educationaListData.edu_unit_list[0].value);
-      setSelectedEducationalistLabel(educationaListData.edu_unit_list[0].label);
-    }
-  }, [educationaListData]);
-
   const { data: fetchUniversityData, refetch: refetchData } = useListuniversityOrInstituteQuery(
     organisation_type === UNIVERSITY ? { edu_unit_uid: selectedEducationalist } : "",
   );
-  const { data: academicYearData } = useAcademicListQuery(
+  const { data: academicYearData, refetch: refectchAcademicYear } = useAcademicListQuery(
     isModalOpen ? (organisation_type === UNIVERSITY ? { edu_unit_uid: selectedEducationalist } : "") : skipToken,
   );
+
+  useEffect(() => {
+    if (educationaListData?.edu_unit_list && educationaListData.edu_unit_list.length > 0) {
+      const firstUnit = educationaListData.edu_unit_list[0];
+      setSelectedEducationalist(firstUnit.value);
+      setSelectedEducationalistLabel(firstUnit.label);
+    }
+  }, [educationaListData]);
 
   const [addUniveristyMuatation] = useAddUniversityOrInstituteMutation();
   const [uploadDocument] = useUploadDocumentMutation();
@@ -119,6 +120,12 @@ const UniversityInstitute = () => {
       fetchUniversityData;
     }
   }, [selectedEducationalist]);
+
+  useEffect(() => {
+    if (isModalOpen) {
+      refectchAcademicYear();
+    }
+  }, [isModalOpen, refectchAcademicYear]);
 
   const [filesListMap, setFilesListMap] = useState<Record<string, IFileElement[]>>({});
 
@@ -158,11 +165,11 @@ const UniversityInstitute = () => {
   const handleEducationalistChange = async (value: string, option: ISelctListProps) => {
     formik.setFieldValue("educationalist", value);
     setSelectedEducationalist(value);
-    setSelectedEducationalistLabel(option.label);
+    setSelectedEducationalistLabel(option?.label);
   };
 
   const handleOnCreate = async (values: IVisionAndMissionRequest) => {
-    const edu_unit_uid = organisation_type === UNIVERSITY ? values.edu_unit_uid : "";
+    const edu_unit_uid = organisation_type === UNIVERSITY ? selectedEducationalist : "";
     if (formik.values.documents && formik.values.documents.length > 0) {
       const response = await addUniveristyMuatation({
         vision_and_mission: {
@@ -182,11 +189,7 @@ const UniversityInstitute = () => {
         await uploadDocumentToDigitalOcean(response?.data?.data?.attributes?.uid);
         toggleModalOpen();
         formik.resetForm();
-        useEffect(() => {
-          if (data.success && data.data.attributes.mission_components) {
-            setComponents(data.data.attributes.mission_components);
-          }
-        }, [data]);
+        setComponents([{ label: "1", description: "" }]);
       }
     } else {
       formik.errors.documents = translator("visiosnAndMission.validations.documentsRequired");
@@ -196,19 +199,23 @@ const UniversityInstitute = () => {
   const handleOnSubmit = (values: IVisionAndMissionRequest) => {
     switch (selectedAction) {
       case DOWNLOAD:
-        return handleOnDownload();
+        refetchData().then(() => {
+          handleOnDownload();
+        });
+        break;
       default:
         return handleOnCreate(values as IVisionAndMissionRequest);
     }
   };
 
-  const handleOnDownload = () => {
+  const handleOnDownload = async () => {
+    dispatch(visionMissionuniversityApi.util.invalidateTags([UNIVERSITY]));
     const visionAndMissionUids = concatenatedYears
       .filter((year) => formik.values.academicYears.includes(year.value))
       .map((year) => year.uid);
 
     const downloadParams = {
-      edu_unit_uid: selectedEducationalist !== org_uid ? selectedEducationalist : undefined,
+      edu_unit_uid: organisation_type === UNIVERSITY ? selectedEducationalist : undefined,
       vision_and_mission_uids: visionAndMissionUids,
     };
 
@@ -224,7 +231,8 @@ const UniversityInstitute = () => {
         newTab.focus();
       }
       toggleModalOpen();
-      setShouldFetch(false); // Reset the fetch flag
+      setShouldFetch(false);
+      formik.resetForm();
     }
   }, [shouldFetch, downloadReportData]);
 
@@ -241,6 +249,7 @@ const UniversityInstitute = () => {
     initialValues: selectedAction === DOWNLOAD ? downloadInitalValues : createInitialValues,
     validationSchema: selectedAction === DOWNLOAD ? downloadValidationSchema : createValidationSchema,
     onSubmit: (values) => handleOnSubmit(values as unknown as IVisionAndMissionAttributes),
+    enableReinitialize: true,
   });
 
   useEffect(() => {
@@ -345,11 +354,8 @@ const UniversityInstitute = () => {
         dispatch(visionMissionuniversityApi.util.invalidateTags(["university"]));
         dispatch(setNotification({ type: SUCCESS, message: translator("documents.documentsUploadSuccess") }));
       }
-
-      console.log("Upload files to backend api response", response);
     } catch (error) {
-      // TODO: add console.error everywhere
-      console.log("Error while multiple files api call", error);
+      console.error("Error while multiple files api call", error);
     }
   };
 
@@ -358,7 +364,6 @@ const UniversityInstitute = () => {
 
   const onFileChange = (info: UploadChangeParam<UploadFile<File>>) => {
     const fileList: UploadedFile[] = info.fileList.map((file) => {
-      console.log(file.status);
       return {
         uid: file.uid,
         name: file.name,
@@ -421,7 +426,7 @@ const UniversityInstitute = () => {
     try {
       await s3ClientSingleton.downloadFile(filePath);
     } catch (error) {
-      console.log("File download fail");
+      console.error("File download fail");
     }
   };
 
@@ -434,7 +439,7 @@ const UniversityInstitute = () => {
         dispatch(visionMissionuniversityApi.util.invalidateTags(["university"]));
       }
     } catch (error) {
-      console.log("Document delete failed", error);
+      console.error("Document delete failed", error);
     }
   };
 
@@ -442,8 +447,6 @@ const UniversityInstitute = () => {
     const deleteFromDigitalOceanResponse = await s3ClientSingleton.deleteFile(filePath);
     return deleteFromDigitalOceanResponse;
   };
-
-  // CODE FOR REFERENCE
 
   const handleDeleteFile = async (filePath: string, documentUid: string) => {
     const deleteFromDigitalOceanResponse = await deleteDocumentFromDigitalOcean(filePath);
