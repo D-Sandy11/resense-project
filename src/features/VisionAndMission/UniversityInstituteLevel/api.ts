@@ -11,7 +11,6 @@ import {
 } from "@/utils/constants/urlConstant";
 
 import {
-  IDownloadReportResponse,
   IAcademicYearResponse,
   IDownloadRequest,
   IEducationalUnitResponse,
@@ -96,11 +95,12 @@ const visionMissionuniversityApi = createApi({
         data,
       }),
     }),
-    downloadReport: builder.query<IDownloadReportResponse, IDownloadRequest>({
+    downloadReport: builder.mutation<Blob, IDownloadRequest>({
       query: (data) => ({
         url: DOWNLOAD_REPORT,
         method: GET,
         data,
+        responseType: "blob",
       }),
     }),
   }),
@@ -115,7 +115,7 @@ export const {
   useDeleteUniversityOrInstituteMutation,
   useAcademicListQuery,
   useEducationaUnitListQuery,
-  useDownloadReportQuery,
+  useDownloadReportMutation,
 } = visionMissionuniversityApi;
 
 export default visionMissionuniversityApi;

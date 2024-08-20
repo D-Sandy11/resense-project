@@ -18,7 +18,7 @@ import visionMissionDepartmentApi, {
   useAcademicListQuery,
   useAddDepartmentMutation,
   useDepartmentListQuery,
-  useDownloadReportQuery,
+  useDownloadReportMutation,
   useEducationaUnitListQuery,
   useListDepartmentQuery,
 } from "@/features/VisionAndMission/DepartmentLevel/api";
@@ -36,7 +36,6 @@ import {
 } from "@/features/VisionAndMission/DepartmentLevel/utils";
 import translator from "@/i18n/translator";
 
-import { API_URL } from "@/utils/constants/apiConstants";
 import { DOWNLOAD, UNIVERSITY, VISION_AND_MISSION_TYPE } from "@/features/VisionAndMission/contants";
 import { SCHEMA_NAMES } from "@/shared/DigitalOceanDocsUtils/constants";
 import { SUCCESS } from "@/utils/constants/appConstants";
@@ -45,7 +44,6 @@ import { IDocumentsPathArray, UploadedFile } from "@/features/VisionAndMission/U
 
 import {
   IDepartmentListProps,
-  IDownloadRequest,
   IEducationalProps,
   ISelctListProps,
   IVisionAndMissionData,
@@ -150,19 +148,11 @@ const Department = () => {
     }
   }, [selectedEducationalist, educationaListData]);
 
-  const [addUniveristyMuatation] = useAddDepartmentMutation();
   const [departments, setDepartments] = useState<IDepartmentListProps[]>([]);
-  const [shouldFetch, setShouldFetch] = useState(false);
+  const [addUniveristyMuatation] = useAddDepartmentMutation();
 
-  const [downloadParams, setDownloadParams] = useState<IDownloadRequest>({
-    edu_unit_uid: "",
-    dept_uid: "",
-    vision_and_mission_uids: [""],
-  });
-
-  const { data: downloadReportData } = useDownloadReportQuery(
-    shouldFetch ? downloadParams || { edu_unit_uid: "", dept_uid: "", vision_and_mission: [] } : skipToken,
-  );
+  // Download report mutation extracting the downloadreposrt and isSuccess
+  const [downloadReport, { data: downloadReportData, isSuccess: isDownloadSuccess }] = useDownloadReportMutation();
 
   const handleEduUnitChange = (value: string, option: IEducationalProps) => {
     handleEducationalistChange(value, option);
@@ -188,12 +178,16 @@ const Department = () => {
   };
 
   const handleOnCreate = async (values: IVisionAndMissionRequest) => {
-    const edu_unit_uid = values.edu_unit_uid === org_uid ? "" : values.edu_unit_uid;
+    // Determine whether to include edu_unit_uid based on organization type
+    let edu_unit_uid;
+    if (organisation_type === UNIVERSITY) {
+      edu_unit_uid = values.edu_unit_uid === org_uid ? "" : selectedEducationalist;
+    }
+
     if (formik.values.documents && formik.values.documents.length > 0) {
-      const response = await addUniveristyMuatation({
+      const visionAndMissionRequest = {
         vision_and_mission: {
-          edu_unit_uid,
-          dept_uid: values.dept_uid,
+          dept_uid: selectedDepartmentValue,
           from_year: values.from_year,
           to_year: values.to_year,
           vision: values.vision,
@@ -201,27 +195,26 @@ const Department = () => {
           mission: values.mission,
           mission_approved_in: values.mission_approved_in,
           mission_components: components,
+          ...(edu_unit_uid !== undefined && { edu_unit_uid }),
         },
-      });
+      };
+
+      const response = await addUniveristyMuatation(visionAndMissionRequest);
 
       const { data } = response;
 
       if (data?.success) {
         await uploadDocumentToDigitalOcean(response?.data?.data?.attributes?.uid);
-        toggleModalOpen();
-        formik.resetForm();
-        useEffect(() => {
-          if (data.success && data.data.attributes.mission_components) {
-            setComponents(data.data.attributes.mission_components);
-          }
-        }, [data]);
       }
     } else {
       formik.errors.documents = translator("visiosnAndMission.validations.documentsRequired");
     }
+    formik.resetForm(); //resetting the form
+    toggleModalOpen(); // clode the modal
+    setComponents([{ label: "1", description: "" }]); // Resetting components to its original state
   };
 
-  const handleOnDownload = () => {
+  const handleOnDownload = async () => {
     const visionAndMissionUids = concatenatedYears
       .filter((year) => formik.values.academicYears.includes(year.value))
       .map((year) => year.uid);
@@ -232,21 +225,34 @@ const Department = () => {
       vision_and_mission_uids: visionAndMissionUids,
     };
 
-    setShouldFetch(true);
-    setDownloadParams(downloadParams);
+    try {
+      await downloadReport(downloadParams).unwrap();
+    } catch (error) {
+      console.error("Download failed:", error);
+      // Handle error (e.g., show error message to user)
+    }
   };
 
   useEffect(() => {
-    if (shouldFetch && downloadReportData?.success) {
-      const fileUrl = `${API_URL}/${downloadReportData.file_path}`;
-      const newTab = window.open(fileUrl, "_blank");
-      if (newTab) {
-        newTab.focus();
-      }
+    if (isDownloadSuccess && downloadReportData) {
+      // Create a Blob URL and download the file
+      const blob = new Blob([downloadReportData], {
+        type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      });
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.setAttribute("download", "vision_and_mission.xlsx");
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      window.URL.revokeObjectURL(url);
+
+      // Close the modal or perform any other actions after successful download
+      formik.resetForm();
       toggleModalOpen();
-      setShouldFetch(false); // Reset the fetch flag
     }
-  }, [shouldFetch, downloadReportData]);
+  }, [isDownloadSuccess, downloadReportData]);
 
   const handleOnSubmit = (values: IVisionAndMissionRequest) => {
     switch (selectedAction) {
@@ -264,6 +270,7 @@ const Department = () => {
   const handleOnCancel = () => {
     toggleModalOpen();
     formik.resetForm();
+    setComponents([{ label: "1", description: "" }]);
   };
 
   const formik = useFormik({

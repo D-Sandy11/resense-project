@@ -596,7 +596,7 @@
       "deleteInstituteModalTitle": "Delete Institute Vision & Mission",
       "downloadModalTitle": "University Vision & Mission - Download Report",
       "downloadInstituteModalTitle": "Institute Vision & Mission - Download Report",
-      "maximunupload": "Maximum upload file size: 5 MB",
+      "maximunupload": "Maximum upload for each file size: 5 MB",
       "academicDetails": "Academic Details"
     },
     "department": {

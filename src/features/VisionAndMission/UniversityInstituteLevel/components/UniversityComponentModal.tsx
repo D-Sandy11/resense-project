@@ -25,6 +25,7 @@ import { EDIT, UNIVERSITY } from "@/features/VisionAndMission/contants";
 import { IUniversityComponentProps } from "@/features/VisionAndMission/UniversityInstituteLevel/univerisity";
 import { IUploadedFile } from "../../DepartmentLevel/department";
 import CustomModal from "@/shared/CustomModal";
+import { ACCEPTED_FILE_TYPES } from "@/utils/constants/fileTypeConstants";
 
 const { Text } = AntdTypography;
 
@@ -75,6 +76,7 @@ const UniversityComponentModal: React.FC<IUniversityComponentProps> = ({
       toggleDeleteDocModal();
     }
   };
+
   const handleRemoveFile = (file: IUploadedFile) => {
     if (file.name) {
       formik.setFieldValue(
@@ -395,7 +397,7 @@ const UniversityComponentModal: React.FC<IUniversityComponentProps> = ({
           >
             <Dragger
               beforeUpload={beforeUpload}
-              accept=".pdf,.doc,.docx,.txt,"
+              accept={ACCEPTED_FILE_TYPES}
               onChange={onFileChange}
               multiple
               itemRender={() => null}
