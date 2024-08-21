@@ -58,10 +58,10 @@ const NewCustomModal: React.FC<CustomModalProps> = ({
       }
       open={isOpen}
       footer={
-        <AntdFlex justify="end" className="d-flex align-center gap-7 rs-action-footer px-2 py-1">
+        <AntdFlex justify="end" className="d-flex align-center rs-action-footer">
           <AntdFlex justify="end" className="modal-header-action-btn">
             <AntdButton onClick={handleOnCancel}>{cancelText}</AntdButton>
-            <AntdButton form={formName} disabled={!submittable} danger={isDanger} type="primary" htmlType="submit">
+            <AntdButton form={formName} disabled={!submittable} onClick={form.submit} danger={isDanger} type="primary">
               {primaryButtonText}
             </AntdButton>
           </AntdFlex>
