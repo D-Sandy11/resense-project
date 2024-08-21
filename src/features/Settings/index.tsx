@@ -92,17 +92,23 @@ const Settings = () => {
               </AntdFlex>
             </Link>
           </AntdFlex>
-          <AntdFlex className="sub-sidebar-menu-wrap flex-column flex-1 ovf-y px-0.5 py-1 bg-light" gap={12}>
-            <AntdTypography.Title level={5} className="fw-bold" style={{ color: themeConfig.token.secondaryGrey }}>
-              {translator("settings.settingsSidebarTitle")}
-            </AntdTypography.Title>
-            <Search
-              className="rs-search-box"
-              placeholder={translator("settings.searchInputText")}
-              onSearch={handleOnSearch}
-              onBlur={(event) => handleOnSearch(event.target.value)}
-              onChange={(event) => handleOnSearch(event.target.value)}
-            />
+          <AntdFlex className="sub-sidebar-menu-wrap flex-column flex-1 ovf-y py-1 bg-light" gap={12}>
+            <AntdFlex vertical className="px-0.5">
+              <AntdTypography.Title
+                level={5}
+                className="fw-bold pb-0.5"
+                style={{ color: themeConfig.token.secondaryGrey }}
+              >
+                {translator("settings.settingsSidebarTitle")}
+              </AntdTypography.Title>
+              <Search
+                className="rs-search-box"
+                placeholder={translator("settings.searchInputText")}
+                onSearch={handleOnSearch}
+                onBlur={(event) => handleOnSearch(event.target.value)}
+                onChange={(event) => handleOnSearch(event.target.value)}
+              />
+            </AntdFlex>
             <AntdList
               bordered={false}
               dataSource={menuOptions}

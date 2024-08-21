@@ -48,6 +48,7 @@ const DepartmentsComponent: React.FC<IDepartmentComponent> = ({
         dataSource={activeDepatList}
         columns={departmentColumns(organisationType)}
         className="wp100 pt-1"
+        scroll={{ x: true }}
       />
     );
   };
@@ -59,6 +60,7 @@ const DepartmentsComponent: React.FC<IDepartmentComponent> = ({
         dataSource={closedDepatList}
         columns={departmentColumns(organisationType, true)}
         className="wp100 pt-1"
+        scroll={{ x: true }}
       />
     );
   };
@@ -96,6 +98,7 @@ const DepartmentsComponent: React.FC<IDepartmentComponent> = ({
               dataSource={nonAcademicDeptList}
               columns={nonAcaDepartmentColumns(organisationType)}
               className="wp100"
+              scroll={{ x: true }}
             />
           </AntdFlex>
         );

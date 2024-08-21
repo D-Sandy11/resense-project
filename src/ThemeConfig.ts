@@ -8,7 +8,6 @@ export const themeConfig = {
     linkIconColor: "#7286A2", // TODO: @sangeeta use colour constants here
     grey86: "var(--grey86)",
     colorPrimary: "#205cd1",
-    chambrayGrey: "var(--chambray-grey)",
     colorError: "#ff4949",
   },
   components: {
@@ -59,14 +58,14 @@ export const themeConfig = {
     Input: {
       colorTextPlaceholder: "var(--grey70)",
       colorText: "rgba(15, 23, 42, 0.851)",
-      colorBorder: "var(--grey85)",
+      colorBorder: "var(--grey86)",
       inputFontSize: 13,
       paddingInline: 12,
       paddingBlock: 6,
       lineHeight: 1,
     },
     Select: {
-      colorBorder: "var(--grey85)",
+      colorBorder: "var(--grey86)",
       colorTextPlaceholder: "var(--grey70)",
       colorText: "rgba(15, 23, 42, 0.851)",
       fontSize: 13,
@@ -83,6 +82,11 @@ export const themeConfig = {
       headerBg: "var(--light)",
       colorBorder: "var(--grey86)",
       borderRadiusLG: 6,
+    },
+    Tooltip: {
+      colorBgSpotlight: "var(--light-slate-gray)",
+      colorText: "var(--light)",
+      fontSize: 10,
     },
   },
 };

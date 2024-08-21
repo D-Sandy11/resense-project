@@ -15,3 +15,17 @@ export const LEFT_ARROW = `<svg width="24" height="24" viewBox="0 0 24 24" fill=
 export const RIGHT_DOUBLE_ARROW = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 17L11 12L6 7M13 17L18 12L13 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
 export const LEFT_DOUBLE_ARROW = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M18 17L13 12L18 7M11 17L6 12L11 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+export const RIGHT_ANGLE_ARROW = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 18L15 12L9 6" stroke=currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+export const LEFT_ANGLE_ARROW = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+export const DASHBOARDICON: React.FC = () => (
+  <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path
+      d="M0.75 1.14741C0.75 0.927927 0.927927 0.75 1.14741 0.75H7.02789C7.24737 0.75 7.4253 0.927927 7.4253 1.14741V4.73307C7.4253 4.95255 7.24737 5.13048 7.02789 5.13048H1.14741C0.927927 5.13048 0.75 4.95255 0.75 4.73307V1.14741ZM10.5747 13.2669C10.5747 13.0474 10.7526 12.8695 10.9721 12.8695H16.8526C17.0721 12.8695 17.25 13.0474 17.25 13.2669V16.8526C17.25 17.0721 17.0721 17.25 16.8526 17.25H10.9721C10.7526 17.25 10.5747 17.0721 10.5747 16.8526V13.2669ZM16.8526 0.75C17.0721 0.75 17.25 0.927928 17.25 1.14741V9.251C17.25 9.47048 17.0721 9.64841 16.8526 9.64841H10.9721C10.7526 9.64841 10.5747 9.47048 10.5747 9.251V1.14741C10.5747 0.927927 10.7526 0.75 10.9721 0.75L16.8526 0.75ZM7.02789 8.35159C7.24737 8.35159 7.4253 8.52952 7.4253 8.749V16.8526C7.4253 17.0721 7.24737 17.25 7.02789 17.25H1.14741C0.927927 17.25 0.75 17.0721 0.75 16.8526L0.75 8.749C0.75 8.52952 0.927928 8.35159 1.14741 8.35159H7.02789Z"
+      stroke="currentColor"
+      strokeWidth="1.5"
+    />
+  </svg>
+);

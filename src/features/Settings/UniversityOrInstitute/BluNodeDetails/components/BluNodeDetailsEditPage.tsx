@@ -62,7 +62,7 @@ const BasicDetailsEditModal: React.FC<IbluNodeDetailsEditModal> = ({
 
       {modalIdentifier === bluNodeDetailsModifier.EduLevelOffer && (
         <AntdForm layout="vertical">
-          <AntdFlex gap="large" justify="space-between">
+          <AntdFlex vertical gap="large" justify="space-between">
             <AntdFlex vertical className="flex-1">
               <Text className="fs-3 form-label-text mb-0.5">{contentTitle}</Text>
               <Text>{selectedEduLevel}</Text>

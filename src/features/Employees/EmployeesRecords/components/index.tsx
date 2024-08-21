@@ -11,11 +11,10 @@ import {
   AntdFlex,
   AntdInput,
   AntdRow,
-  AntdSpace,
   AntdTypography,
   Typography,
 } from "@/core/AntdWrappers";
-import { CaretDownOutlined, ProfileFilled } from "@/core/AntdIconsWrappers";
+import { CaretDownOutlined, DownloadOutlined, ProfileFilled } from "@/core/AntdIconsWrappers";
 import { CustomTable } from "@/shared/CustomTable";
 import CustomModal from "@/shared/CustomModal";
 import CustomFilterSelector from "@/shared/CustomFilterSelector";
@@ -25,6 +24,7 @@ import translator from "@/i18n/translator";
 import { filterData } from "@/features/Employees/EmployeesRecords/utils";
 
 import { IEmployeeComponent } from "@/features/Employees/EmployeesRecords/employeeRecord";
+import { themeConfig } from "@/ThemeConfig";
 
 const { Text } = Typography;
 
@@ -60,9 +60,9 @@ const EmployeeComponent: React.FC<IEmployeeComponent> = ({
   form,
 }) => {
   return (
-    <AntdFlex vertical gap={20} className="flex-1 ovf-y pt-0.25 px-0.75">
+    <AntdFlex vertical gap={12} className="flex-1 ovf-y">
       {/* Header Section */}
-      <AntdFlex justify="space-between" align="center" className="mb-0.25">
+      <AntdFlex justify="space-between" align="center">
         <AntdTypography.Title level={5} className="fw-bold">
           {translator("employee.employeeRecord.title")}
         </AntdTypography.Title>
@@ -71,153 +71,152 @@ const EmployeeComponent: React.FC<IEmployeeComponent> = ({
         </AntdButton>
       </AntdFlex>
 
-      {/* Employee Counts Section */}
-      <AntdFlex gap="small">
-        <Text>
-          {translator("employee.employeeRecord.activeStaff")} -{" "}
-          <Text className="fw-semibold">{employeeCount?.total_active_employees}</Text>,
-        </Text>
-        <Text>
-          {translator("employee.employeeRecord.teachingStaff")} -{" "}
-          <Text className="fw-semibold">{employeeCount?.active_teaching_staff}</Text>,
-        </Text>
-        <Text>
-          {translator("employee.employeeRecord.nonTeachingStaff")} -{" "}
-          <Text className="fw-semibold">{employeeCount?.active_non_teaching_staff}</Text>
-        </Text>
-      </AntdFlex>
+      <AntdFlex vertical gap="middle" className="rs-card bg-light flex-1 ovf-y px-1 pt-1">
+        {/* Employee Counts Section */}
+        <AntdFlex gap="small">
+          <Text className="fs-2" style={{ color: themeConfig.token.secondaryGrey }}>
+            {translator("employee.employeeRecord.activeStaff")} -{" "}
+            <Text className="fs-2 fw-semibold">{employeeCount?.total_active_employees}</Text>,
+          </Text>
+          <Text className="fs-2" style={{ color: themeConfig.token.secondaryGrey }}>
+            {translator("employee.employeeRecord.teachingStaff")} -{" "}
+            <Text className="fs-2 fw-semibold">{employeeCount?.active_teaching_staff}</Text>,
+          </Text>
+          <Text className="fs-2" style={{ color: themeConfig.token.secondaryGrey }}>
+            {translator("employee.employeeRecord.nonTeachingStaff")} -{" "}
+            <Text className="fs-2 fw-semibold">{employeeCount?.active_non_teaching_staff}</Text>
+          </Text>
+        </AntdFlex>
 
-      {/* Filters Section */}
-      {availableFilterColumns.length > 0 && (
-        <AntdCard style={{ padding: "1px" }}>
-          <AntdRow gutter={16}>
-            {availableFilterColumns.map((data: { key: string; title: string; items: string }, index) => {
-              return (
-                <AntdRow key={index}>
-                  <AntdCol>
-                    <CustomFilterSelector
-                      column={data.key}
-                      title={data?.title}
-                      items={employeeDropdownList?.[data.items]}
-                      onApply={handleOnApply}
-                    />
-                  </AntdCol>
-                  {index < filterData.length - 1 && (
+        {/* Filters Section */}
+        {availableFilterColumns.length > 0 && (
+          <AntdCard style={{ padding: "1px" }}>
+            <AntdRow gutter={16}>
+              {availableFilterColumns.map((data: { key: string; title: string; items: string }, index) => {
+                return (
+                  <AntdRow key={index}>
                     <AntdCol>
-                      <AntdDivider type="vertical" style={{ height: "100%" }} />
+                      <CustomFilterSelector
+                        column={data.key}
+                        title={data?.title}
+                        items={employeeDropdownList?.[data.items]}
+                        onApply={handleOnApply}
+                      />
                     </AntdCol>
-                  )}
-                </AntdRow>
-              );
-            })}
-          </AntdRow>
-        </AntdCard>
-      )}
+                    {index < filterData.length - 1 && (
+                      <AntdCol>
+                        <AntdDivider type="vertical" style={{ height: "100%" }} />
+                      </AntdCol>
+                    )}
+                  </AntdRow>
+                );
+              })}
+            </AntdRow>
+          </AntdCard>
+        )}
 
-      {/* Search and Actions Section */}
-      <AntdRow gutter={50}>
-        <AntdCol span={7}>
+        {/* Search and Actions Section */}
+        <AntdFlex justify="space-between">
           <Search
             className="rs-search-box rs-search-box-clear"
             placeholder={translator("employee.employeeRecord.searchEmployeePlaceholder")}
             onSearch={(value) => handleOnSearch(value)}
             allowClear
+            style={{ width: "178px" }}
           />
-        </AntdCol>
+          <AntdFlex>
+            <CustomColumnSelector columns={tableColumns} checkedList={checkedList} setCheckedList={setCheckedList} />
+            <AntdButton
+              type="link"
+              disabled
+              className="rs-org-btn-grey px-0.5"
+              icon={<DownloadOutlined />}
+              onClick={(e) => {
+                e.preventDefault();
+              }}
+            >
+              <AntdTypography.Text className="rs-org-btn-grey-text fs-0.75 fw-medium">
+                {translator("employee.employeeRecord.downloadReports")}{" "}
+              </AntdTypography.Text>
+              <CaretDownOutlined className="rs-org-btn-grey-right-icon" />
+            </AntdButton>
+            <AntdButton
+              type="link"
+              disabled
+              className="rs-org-btn-grey px-0.5"
+              onClick={(e) => {
+                e.preventDefault();
+              }}
+              icon={<ProfileFilled />}
+            >
+              <AntdTypography.Text className="rs-org-btn-grey-text fs-0.75 fw-medium">
+                {translator("employee.employeeRecord.bulkOperations")}
+              </AntdTypography.Text>
+              <CaretDownOutlined className="rs-org-btn-grey-right-icon" />
+            </AntdButton>
+          </AntdFlex>
+        </AntdFlex>
 
-        <AntdCol span={4} offset={3}>
-          <CustomColumnSelector columns={tableColumns} checkedList={checkedList} setCheckedList={setCheckedList} />
-        </AntdCol>
-
-        <AntdCol span={4}>
-          <AntdButton
-            type="link"
-            disabled
-            onClick={(e) => {
-              e.preventDefault();
+        {/* Employees Table Section */}
+        <AntdFlex className="flex-1 ovf-auto">
+          <CustomTable
+            scroll={{ x: true, y: "true" }}
+            rowSelection={{ selectedRowKeys, onChange: onSelectChange }}
+            isPagination={{
+              showQuickJumper: true,
+              pageSize: pageSize,
+              total: employeeCount?.total_employees,
+              showSizeChanger: true,
+              onChange: (page, pageSize) => {
+                setCurrentPage(page);
+                setPageSize(pageSize);
+              },
             }}
-          >
-            <AntdSpace>
-              <ProfileFilled />
-              {translator("employee.employeeRecord.downloadReports")} <CaretDownOutlined />
-            </AntdSpace>
-          </AntdButton>
-        </AntdCol>
+            dataSource={employeesList.map((item) => ({ ...item, key: item.id }))}
+            columns={filteredColumns}
+            isLoading={isLoading}
+            onChange={handleTableChange}
+            className="rs-org-scroll-table"
+          />
+        </AntdFlex>
 
-        <AntdCol span={4}>
-          <AntdButton
-            type="link"
-            disabled
-            onClick={(e) => {
-              e.preventDefault();
-            }}
+        {/* Modal for Creating Employee */}
+        {isModalOpen && (
+          <CustomModal
+            className="full-screen-modal"
+            title={translator("employee.employeeRecord.modal.createTitle")}
+            isOpen={isModalOpen}
+            footer={null}
+            closable={false}
+            primaryButtonText={
+              isStep1
+                ? translator("employee.employeeRecord.modal.nextButton")
+                : translator("employee.employeeRecord.modal.createButton")
+            }
+            cancelText={translator("employee.employeeRecord.modal.cancelButton")}
+            handlePrimaryButtonClick={form.submit}
+            handleOnCancel={handleOnCancel}
           >
-            <AntdSpace>
-              <ProfileFilled /> {translator("employee.employeeRecord.bulkOperations")} <CaretDownOutlined />
-            </AntdSpace>
-          </AntdButton>
-        </AntdCol>
-      </AntdRow>
-
-      {/* Employees Table Section */}
-      <AntdFlex className="flex-1 ovf-auto">
-        <CustomTable
-          scroll={{ x: true, y: "true" }}
-          rowSelection={{ selectedRowKeys, onChange: onSelectChange }}
-          isPagination={{
-            showQuickJumper: true,
-            pageSize: pageSize,
-            total: employeeCount?.total_employees,
-            showSizeChanger: true,
-            onChange: (page, pageSize) => {
-              setCurrentPage(page);
-              setPageSize(pageSize);
-            },
-          }}
-          dataSource={employeesList.map((item) => ({ ...item, key: item.id }))}
-          columns={filteredColumns}
-          isLoading={isLoading}
-          onChange={handleTableChange}
-          className="rs-org-scroll-table"
-        />
+            {isStep1 ? (
+              <CreateEmployeeInformationModalBody
+                employeeDropdownList={employeeDropdownList}
+                form={form}
+                handleOnSubmit={handleOnSubmitForm1}
+                employeesFormFields={employeesFormFields}
+              />
+            ) : (
+              <CreateJoiningInformationContainer
+                orgType={orgType}
+                employeeDropdownList={employeeDropdownList}
+                form={form}
+                handleOnSubmit={handleOnSubmitForm2}
+                handleSelectedStep={handleSelectedStep}
+                employeesFormFields={employeesFormFields}
+              />
+            )}
+          </CustomModal>
+        )}
       </AntdFlex>
-
-      {/* Modal for Creating Employee */}
-      {isModalOpen && (
-        <CustomModal
-          className="full-screen-modal"
-          title={translator("employee.employeeRecord.modal.createTitle")}
-          isOpen={isModalOpen}
-          footer={null}
-          closable={false}
-          primaryButtonText={
-            isStep1
-              ? translator("employee.employeeRecord.modal.nextButton")
-              : translator("employee.employeeRecord.modal.createButton")
-          }
-          cancelText={translator("employee.employeeRecord.modal.cancelButton")}
-          handlePrimaryButtonClick={form.submit}
-          handleOnCancel={handleOnCancel}
-        >
-          {isStep1 ? (
-            <CreateEmployeeInformationModalBody
-              employeeDropdownList={employeeDropdownList}
-              form={form}
-              handleOnSubmit={handleOnSubmitForm1}
-              employeesFormFields={employeesFormFields}
-            />
-          ) : (
-            <CreateJoiningInformationContainer
-              orgType={orgType}
-              employeeDropdownList={employeeDropdownList}
-              form={form}
-              handleOnSubmit={handleOnSubmitForm2}
-              handleSelectedStep={handleSelectedStep}
-              employeesFormFields={employeesFormFields}
-            />
-          )}
-        </CustomModal>
-      )}
     </AntdFlex>
   );
 };

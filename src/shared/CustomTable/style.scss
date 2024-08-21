@@ -155,4 +155,10 @@
       flex: 1;
     }
   }
+
+  &.ant-table-wrapper {
+    .ant-table-pagination {
+      margin: 0.625rem 0;
+    }
+  }
 }

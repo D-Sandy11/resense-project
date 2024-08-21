@@ -97,6 +97,7 @@ interface ISortTableProps<T extends ICommonType> {
   className?: string;
   isPagination?: false | TablePaginationConfig | undefined;
   tableTitle?: string;
+  bordered?: boolean;
   rowSelection?: any; // TODO: type
   onChange?: any; // TODO: type
 }
@@ -115,6 +116,7 @@ export const CustomTable = <T extends ICommonType>({
   tableTitle,
   rowSelection,
   onChange,
+  bordered,
   ...otherProps
 }: ISortTableProps<T>) => {
   return (
@@ -132,6 +134,7 @@ export const CustomTable = <T extends ICommonType>({
       dataSource={dataSource}
       columns={columns}
       onRow={onRow}
+      bordered={bordered}
       {...otherProps}
     />
   );

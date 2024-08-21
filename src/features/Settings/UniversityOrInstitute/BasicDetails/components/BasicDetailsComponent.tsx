@@ -79,14 +79,20 @@ const BasicDetailsComponent: React.FC<IBasicDetailsComponentProps> = ({
           <AntdRow gutter={[20, 20]}>
             <AntdCol span={8}>
               <Text className="fs-3 form-label-text d-block mb-0.5">
-                {translator("settings.uniInstDetails.address")}
+                {translator("settings.uniInstDetails.address1")}
               </Text>
               <AntdFlex vertical gap="small">
                 <Text className="fs-4 form-text">{basicDetailsInitialValues.addressLine1}</Text>
+              </AntdFlex>
+            </AntdCol>
+            <AntdCol span={8}>
+              <Text className="fs-3 form-label-text d-block mb-0.5">
+                {translator("settings.uniInstDetails.address2")}
+              </Text>
+              <AntdFlex vertical gap="small">
                 <Text className="fs-4 form-text">{basicDetailsInitialValues.addressLine2}</Text>
               </AntdFlex>
             </AntdCol>
-
             <AntdCol span={8}>
               <Text className="fs-3 form-label-text d-block mb-0.5">{translator("settings.uniInstDetails.city")}</Text>
               <Text className="fs-4 form-text">{basicDetailsInitialValues.city}</Text>

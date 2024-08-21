@@ -36,7 +36,7 @@ const BasicDetailsEditModal: React.FC<IbasicDetailsEditModal> = ({
   return (
     <AntdForm layout="vertical">
       <AntdRow>
-        <AntdCol span={20}>
+        <AntdCol span={24}>
           <AntdFlex vertical gap={22}>
             <AntdFlex>
               <Text className="fw-medium">{translator("settings.uniInstDetails.name")}</Text>
@@ -73,7 +73,7 @@ const BasicDetailsEditModal: React.FC<IbasicDetailsEditModal> = ({
             <AntdFlex vertical className="px-0.5">
               <AntdRow gutter={152}>
                 <AntdCol span={8}>
-                  <AntdForm.Item label={translator("settings.uniInstDetails.address")} className="mb-0">
+                  <AntdForm.Item label={translator("settings.uniInstDetails.address1")} className="mb-0">
                     <AntdForm.Item
                       validateStatus={touched.addressLine1 && errors.addressLine1 ? "error" : ""}
                       help={touched.addressLine1 && errors.addressLine1 ? translator(errors.addressLine1) : ""}
@@ -85,6 +85,10 @@ const BasicDetailsEditModal: React.FC<IbasicDetailsEditModal> = ({
                         onChange={handleChange}
                       />
                     </AntdForm.Item>
+                  </AntdForm.Item>
+                </AntdCol>
+                <AntdCol span={8}>
+                  <AntdForm.Item label={translator("settings.uniInstDetails.address2")} className="mb-0">
                     <AntdForm.Item
                       validateStatus={touched.addressLine2 && errors.addressLine2 ? "error" : ""}
                       help={touched.addressLine2 && errors.addressLine2 ? translator(errors.addressLine2) : ""}
@@ -126,9 +130,6 @@ const BasicDetailsEditModal: React.FC<IbasicDetailsEditModal> = ({
                     />
                   </AntdForm.Item>
                 </AntdCol>
-              </AntdRow>
-
-              <AntdRow gutter={152}>
                 <AntdCol span={8}>
                   {/* To do  : We will implement using useForm()  */}
                   <AntdForm.Item
@@ -220,7 +221,7 @@ const BasicDetailsEditModal: React.FC<IbasicDetailsEditModal> = ({
 
           <AntdDivider />
 
-          <AntdFlex vertical className="pb-1">
+          <AntdFlex vertical className="pb-1" gap={22}>
             <AntdFlex>
               <Title level={5}>{translator("settings.uniInstDetails.orgLogo")}</Title>
             </AntdFlex>
