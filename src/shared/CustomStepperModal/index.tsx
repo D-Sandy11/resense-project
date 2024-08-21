@@ -52,7 +52,7 @@ const CustomStepperModal: React.FC<any> = ({
       }
       open={isOpen}
       footer={
-        <AntdFlex justify="end" className="d-flex align-center gap-7 rs-action-footer px-2 py-1">
+        <AntdFlex justify="end" className="d-flex align-center rs-action-footer ">
           <AntdFlex justify="end" className="modal-header-action-btn">
             {currentStep > 0 && (
               <AntdButton onClick={prevStep} type="primary">
