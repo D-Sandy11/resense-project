@@ -101,3 +101,7 @@ export const BOARD_OF_STUDY_ENDPOINTS = {
   FETCH_BOARD_OF_STUDY_URL: "board_of_studies",
   FETCH_FACULTY_OF_STUDY_URL: "board_of_studies/fetch_dropdown_data",
 };
+//approval Based Module
+export const APPROVAL_LIST = "approval_based_modules";
+export const EMPLOYEE_LIST_DROPDOWN = "erp_coordinators/employee_details";
+export const POSITION_LIST_DROPDOWN = "positions?type=f";

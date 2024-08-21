@@ -18,6 +18,7 @@ const {
   DEPARTMENTS,
   ERP_COORDINATOR,
   BOARD_OF_STUDIES,
+  APPROVAL_BASED_MODULE,
 } = SETTINGS_ROUTES;
 
 export const settingsMenuOptions = (orgType?: string) => [
@@ -71,6 +72,10 @@ export const settingsMenuOptions = (orgType?: string) => [
   {
     title: translator("settings.menuOptions.academicMastersDetails"),
     path: ACADEMIC_MASTERS_DETAILS,
+  },
+  {
+    title: translator("settings.menuOptions.approvalBasedModule"),
+    path: APPROVAL_BASED_MODULE,
   },
 ];
 

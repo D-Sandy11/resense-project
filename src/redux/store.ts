@@ -27,6 +27,8 @@ import electiveSpecializationApi from "@/features/Academics/CourseManagement/Cou
 import resultToolTypeApi from "@/features/Academics/CourseManagement/CourseMasters/FinalResultToolType/api";
 import employeeLoginsApi from "@/features/Employees/EmployeeLogins/api";
 import boardOfStudyApi from "@/features/Settings/BoardOfStudies/BoardOfStudy/api";
+import approvalApi from "@/features/Settings/ApprovalBasedModule/api";
+
 import employeeApi from "@/features/Employees/EmployeesRecords/api";
 import erpCoordinatorsApi from "@/features/Settings/ErpCoordinator/api";
 import local from "@/utils/helpers/local";
@@ -69,6 +71,7 @@ const store = configureStore({
       resultToolTypeApi.middleware,
       employeeLoginsApi.middleware,
       boardOfStudyApi.middleware,
+      approvalApi.middleware,
     ]),
   devTools: true,
 });

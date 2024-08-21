@@ -23,6 +23,7 @@ import electiveSpecializationApi from "@/features/Academics/CourseManagement/Cou
 import resultToolTypeApi from "@/features/Academics/CourseManagement/CourseMasters/FinalResultToolType/api";
 import employeeLoginsApi from "@/features/Employees/EmployeeLogins/api";
 import boardOfStudyApi from "@/features/Settings/BoardOfStudies/BoardOfStudy/api";
+import approvalApi from "@/features/Settings/ApprovalBasedModule/api";
 
 import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
 
@@ -72,6 +73,7 @@ const invalidateCacheMiddleware = (storeAPI: any) => (next: any) => (action: any
     storeAPI.dispatch(employeeLoginsApi.util.invalidateTags([EMPLOYEE_LOGINS_API]));
     storeAPI.dispatch(employeeLoginsApi.util.invalidateTags(["employeeList"]));
     storeAPI.dispatch(boardOfStudyApi.util.invalidateTags(["boardOfStudyApi"]));
+    storeAPI.dispatch(approvalApi.util.invalidateTags(["approvalList"]));
   }
 
   return result;

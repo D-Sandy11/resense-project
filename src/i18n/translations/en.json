@@ -50,7 +50,8 @@
       "academicMastersDetails": "Academic Masters",
       "bankDetails": "Bank Accounts",
       "educationalUnits": "Educational Units",
-      "boardOfStudies": "Board of Studies"
+      "boardOfStudies": "Board of Studies",
+      "approvalBasedModule": "Approval Based Module"
     },
     "uniInstDetails": {
       "title": "University/Institute Details",

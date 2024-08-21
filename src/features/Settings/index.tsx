@@ -16,6 +16,7 @@ import AcademicMasters from "@/features/Settings/AcademicMasters";
 import EducationalUnit from "@/features/Settings/EducationalUnit/containers";
 import ErpCoordinators from "./ErpCoordinator/containers";
 import BoardOfStudies from "@/features/Settings/BoardOfStudies";
+import ApprovalBasedModule from "@/features/Settings/ApprovalBasedModule/containers";
 
 import { settingsMenuOptions, universitySettingsMenuOptions } from "@/features/Settings/utils";
 import translator from "@/i18n/translator";
@@ -37,6 +38,7 @@ const {
   DEPARTMENTS,
   ERP_COORDINATOR,
   BOARD_OF_STUDIES,
+  APPROVAL_BASED_MODULE,
 } = SETTINGS_ROUTES;
 
 const Settings = () => {
@@ -147,6 +149,7 @@ const Settings = () => {
           <Route path={BANK_ACCOUNTS} element={<BankAccounts />} />
           <Route path={ERP_COORDINATOR} element={<ErpCoordinators />} />
           <Route path={BOARD_OF_STUDIES} element={<BoardOfStudies />} />
+          <Route path={APPROVAL_BASED_MODULE} element={<ApprovalBasedModule />} />
           <Route path="*" element={<Navigate to={UNI_INSTITUTE_DETAILS} replace />} />
         </Routes>
         <Outlet />
