@@ -1,9 +1,75 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import React from "react";
-import CloseProgramComponent from "./CloseProgramComponent";
+import { FORM_KEYS } from "../../constants";
+import { AntdCol, AntdFlex, AntdForm, AntdInput, AntdRow, AntdSelect, AntdTypography } from "@/core/AntdWrappers";
 
-const CloseProgram: React.FC<any> = () => {
-  return <CloseProgramComponent />;
+import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
+import { PROGRAM_TYPES } from "@/features/Settings/constants";
+
+const {
+  PROGRAM_NAME,
+  PROGRAM_TYPE,
+  EDUCATION_LEVEL,
+  DEPARTMENT,
+  COMMENCEMENT_YEAR,
+  BLUNODE_PROGRAM_CODE_VALUE,
+  CLOSURE_YEAR,
+} = FORM_KEYS;
+
+const CloseProgram: React.FC<any> = ({ isDepartment, systemConstantsData }) => {
+  return (
+    <AntdFlex vertical={true}>
+      <AntdFlex vertical={true} gap={12}>
+        <AntdTypography.Text className="fs-5 fw-medium">Program Primary Details</AntdTypography.Text>
+        <AntdRow gutter={152}>
+          <AntdCol span={8}>
+            <CustomAsteriskMark value={"Program Name"} />
+            <AntdForm.Item required name={PROGRAM_NAME}>
+              <AntdInput disabled placeholder={"Enter Program Name"} />
+            </AntdForm.Item>
+          </AntdCol>
+          <AntdCol span={8}>
+            <CustomAsteriskMark value={"Program Type"} />
+            <AntdForm.Item required name={PROGRAM_TYPE}>
+              <AntdSelect disabled options={systemConstantsData?.[PROGRAM_TYPES]} />
+            </AntdForm.Item>
+          </AntdCol>
+          <AntdCol span={8}>
+            <CustomAsteriskMark value={"Education Level"} />
+            <AntdForm.Item required name={EDUCATION_LEVEL}>
+              <AntdSelect disabled options={[]} />
+            </AntdForm.Item>
+          </AntdCol>
+          {isDepartment && (
+            <AntdCol span={8}>
+              <CustomAsteriskMark value={"Department"} />
+              <AntdForm.Item required name={DEPARTMENT}>
+                <AntdSelect disabled options={[]} />
+              </AntdForm.Item>
+            </AntdCol>
+          )}
+          <AntdCol span={8}>
+            <CustomAsteriskMark value={"Commencement Year"} />
+            <AntdForm.Item required name={COMMENCEMENT_YEAR}>
+              <AntdSelect disabled options={[]} />
+            </AntdForm.Item>
+          </AntdCol>
+          <AntdCol span={8}>
+            <CustomAsteriskMark value={"Blunode Program Code"} />
+            <AntdForm.Item name={BLUNODE_PROGRAM_CODE_VALUE} rules={[]}>
+              <AntdInput disabled placeholder={"Enter Program Name"} />
+            </AntdForm.Item>
+          </AntdCol>
+          <AntdCol span={8}>
+            <CustomAsteriskMark value={"Closure Year"} />
+            <AntdForm.Item required name={CLOSURE_YEAR}>
+              <AntdSelect options={[]} />
+            </AntdForm.Item>
+          </AntdCol>
+        </AntdRow>
+      </AntdFlex>
+    </AntdFlex>
+  );
 };
 
 export default CloseProgram;

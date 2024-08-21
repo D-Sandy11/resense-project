@@ -3,7 +3,7 @@ import { IAction } from "@/shared/NewCustomActionPopover/newCustomActionPopover"
 import ActionPopoverContainer from "./DepartmentLevel/containers/ActionPopoverContainer";
 import { DELETE, EDIT, CLOSE_PROGRAM } from "../constants";
 import { SETTINGS_ROUTES } from "@/utils/constants/routeConstants";
-import { PROGRAM_STATUS } from "./constants";
+import { FORM_KEYS, PROGRAM_STATUS } from "./constants";
 import ProgramsListContainer from "./DepartmentLevel/containers/ProgramsListContainer";
 import getColumnSearchProps from "@/utils/helpers/columnHelper";
 import translator from "@/i18n/translator";
@@ -14,6 +14,15 @@ import BatchWiseInfoModal from "./SharedComponents/BatchWiseInfoModal";
 
 const { ACTIVE_PROGRAMS, DRAFT_PROGRAMS, CLOSED_PROGRAMS } = SETTINGS_ROUTES;
 
+const {
+  PROGRAM_NAME,
+  PROGRAM_TYPE,
+  EDUCATION_LEVEL,
+  DEPARTMENT,
+  COMMENCEMENT_YEAR,
+  BLUNODE_PROGRAM_CODE_VALUE,
+  CLOSURE_YEAR,
+} = FORM_KEYS;
 //Keeping this in utils because its reusable
 export const tabItems = (programList: any, organisationType: string) => [
   {
@@ -222,3 +231,14 @@ export const steps = (form: any, current: any) => [
     content: <BatchWiseInfoModal form={form} current={current} />,
   },
 ];
+
+//Initial values of close program Form
+export const updatedInitialValues = (programData: any | undefined) => ({
+  [PROGRAM_NAME]: programData?.[PROGRAM_NAME],
+  [PROGRAM_TYPE]: programData?.[PROGRAM_TYPE],
+  [EDUCATION_LEVEL]: programData?.[EDUCATION_LEVEL],
+  [DEPARTMENT]: programData?.[DEPARTMENT],
+  [BLUNODE_PROGRAM_CODE_VALUE]: programData?.[BLUNODE_PROGRAM_CODE_VALUE],
+  [COMMENCEMENT_YEAR]: programData?.[COMMENCEMENT_YEAR],
+  [CLOSURE_YEAR]: programData?.[CLOSURE_YEAR],
+});

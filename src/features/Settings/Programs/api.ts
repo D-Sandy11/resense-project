@@ -23,10 +23,9 @@ const programApi = createApi({
       providesTags: ["programList"],
     }),
     fetchProgram: builder.query<any, any>({
-      query: ({ programId, data }) => ({
-        url: `${PROGRAMS}/${programId}`,
+      query: (data) => ({
+        url: `${PROGRAMS}/${data.uid}`,
         method: GET,
-        data,
       }),
     }),
     validateProgramName: builder.mutation<any, any>({
@@ -54,7 +53,7 @@ const programApi = createApi({
       }),
       invalidatesTags: ["programList"],
     }),
-    deleteProgram: builder.mutation<void, string>({
+    deleteProgram: builder.mutation<any, string>({
       query: (programId) => ({
         url: `${PROGRAMS}/${programId}`,
         method: DELETE,
