@@ -48,7 +48,8 @@
       "accessRightsApprovalProcess": "Access Rights - Approval Process",
       "academicMastersDetails": "Academic Master",
       "bankDetails": "Bank Accounts",
-      "educationalUnits": "Educational Units"
+      "educationalUnits": "Educational Units",
+      "approvalBasedModule": "Approval Based Module"
     },
     "uniInstDetails": {
       "title": "University/Institute Details",

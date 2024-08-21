@@ -43,6 +43,9 @@ export const SETTINGS_ROUTES = {
 
   //erp coordinator
   ERP_COORDINATOR: "erp-coordinator/*",
+
+  // approval based module
+  APPROVAL_BASED_MODULE: "approval",
 };
 
 export const EMPLOYEES_ROUTES = {

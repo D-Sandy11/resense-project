@@ -89,3 +89,8 @@ export const RESULT_TOOL_TYPE_URL = "final_result_tool_types";
 export const DOWNLOAD_CATEGORY_REPORT = "course_categories/report";
 export const DOWNLOAD_ELECTIVE_SPECIALIZATION_REPORT = "elective_specializations/report";
 export const DOWNLOAD_RESULT_TOOL_TYPE_REPORT = "final_result_tool_types/report";
+
+//approval Based Module
+export const APPROVAL_LIST = "approval_based_modules";
+export const EMPLOYEE_LIST_DROPDOWN = "erp_coordinators/employee_details";
+export const POSITION_LIST_DROPDOWN = "positions?type=f";

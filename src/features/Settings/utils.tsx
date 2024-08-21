@@ -17,6 +17,7 @@ const {
   BANK_ACCOUNTS,
   DEPARTMENTS,
   ERP_COORDINATOR,
+  APPROVAL_BASED_MODULE,
 } = SETTINGS_ROUTES;
 
 export const settingsMenuOptions = (orgType?: string) => [
@@ -70,6 +71,10 @@ export const settingsMenuOptions = (orgType?: string) => [
   {
     title: translator("settings.menuOptions.bankDetails"),
     path: BANK_ACCOUNTS,
+  },
+  {
+    title: translator("settings.menuOptions.approvalBasedModule"),
+    path: APPROVAL_BASED_MODULE,
   },
 ];
 
