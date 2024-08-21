@@ -72,6 +72,7 @@ interface IProgramStructureModalBody {
   handleOnAdditionalMandatoryInternship?: (value: string) => void;
   isPromotionAlgoDisabled: boolean;
 }
+
 const ProgramStructureModalBody: React.FC<IProgramStructureModalBody> = ({
   item,
   formName,

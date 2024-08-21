@@ -521,13 +521,6 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
     form.setFieldsValue(newInitialValues);
   }, [programStructureData, form]);
 
-  //set dynamic initial values of the form, because form does not re-render even if initial values changed
-  useEffect(() => {
-    const newInitialValues = updatedInitialValues(programStructureData);
-    setInitialValues(newInitialValues);
-    form.setFieldsValue(newInitialValues);
-  }, [programStructureData, form]);
-
   return (
     <>
       <NewCustomActionPopoverComponent
