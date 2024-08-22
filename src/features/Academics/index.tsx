@@ -5,8 +5,9 @@ import CourseManagement from "@/features/Academics/CourseManagement/index";
 import { AntdFlex } from "@/core/AntdWrappers";
 
 import { ACADEMICS_ROUTES } from "@/utils/constants/routeConstants";
+import QuestionBank from "./QuestionBank/containers";
 
-const { COURSE_MANAGEMENT } = ACADEMICS_ROUTES;
+const { COURSE_MANAGEMENT, QUESTION_BANK } = ACADEMICS_ROUTES;
 
 const Academics = () => {
   return (
@@ -15,6 +16,7 @@ const Academics = () => {
         <Routes>
           <Route path={COURSE_MANAGEMENT} element={<CourseManagement />} />
           <Route path="*" element={<Navigate to={COURSE_MANAGEMENT} replace />} />
+          <Route path={QUESTION_BANK} element={<QuestionBank />} />
         </Routes>
         <Outlet />
       </AntdFlex>

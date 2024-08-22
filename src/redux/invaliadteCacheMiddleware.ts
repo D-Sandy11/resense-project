@@ -22,6 +22,7 @@ import courseCategoryApi from "@/features/Academics/CourseManagement/CourseMaste
 import electiveSpecializationApi from "@/features/Academics/CourseManagement/CourseMasters/ElectiveSpecialization/api";
 import resultToolTypeApi from "@/features/Academics/CourseManagement/CourseMasters/FinalResultToolType/api";
 import employeeLoginsApi from "@/features/Employees/EmployeeLogins/api";
+import questionBankApi from "@/features/Academics/QuestionBank/api";
 
 import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
 
@@ -35,7 +36,7 @@ import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
 //   (next: Dispatch<Action<string>>) =>
 //   (action: Action<string>) => {
 
-const { EMPLOYEE_LOGINS_API } = API_TAG_TYPES;
+const { EMPLOYEE_LOGINS_API, QUESTION_BANK_LIST } = API_TAG_TYPES;
 
 // Middleware to watch for changes and invalidate cache
 
@@ -69,6 +70,7 @@ const invalidateCacheMiddleware = (storeAPI: any) => (next: any) => (action: any
     storeAPI.dispatch(electiveSpecializationApi.util.invalidateTags(["electiveSpecialization"]));
     storeAPI.dispatch(resultToolTypeApi.util.invalidateTags(["resultToolType"]));
     storeAPI.dispatch(employeeLoginsApi.util.invalidateTags([EMPLOYEE_LOGINS_API]));
+    storeAPI.dispatch(questionBankApi.util.invalidateTags([QUESTION_BANK_LIST]));
   }
 
   return result;

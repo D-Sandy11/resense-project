@@ -1,0 +1,6 @@
+export const ADD = "Add";
+export const EDIT = "edit";
+export const DELETE = "delete";
+export const FORM = "questionBank";
+export const DELETE_FORM = "deleteQuestionBank";
+export const UPDATE_FORM = "updateQuestionBank";

@@ -89,3 +89,7 @@ export const RESULT_TOOL_TYPE_URL = "final_result_tool_types";
 export const DOWNLOAD_CATEGORY_REPORT = "course_categories/report";
 export const DOWNLOAD_ELECTIVE_SPECIALIZATION_REPORT = "elective_specializations/report";
 export const DOWNLOAD_RESULT_TOOL_TYPE_REPORT = "final_result_tool_types/report";
+
+//Question Bank
+export const QUESTION_BANK_URL = "question_banks";
+export const QUESTION_BANK_DROPDOWN_URL = "question_banks/fetch_dropdown_data";

@@ -29,6 +29,7 @@ import employeeLoginsApi from "@/features/Employees/EmployeeLogins/api";
 
 import employeeApi from "@/features/Employees/EmployeesRecords/api";
 import erpCoordinatorsApi from "@/features/Settings/ErpCoordinator/api";
+import questionBankApi from "@/features/Academics/QuestionBank/api";
 import local from "@/utils/helpers/local";
 import { initialState } from "@/features/LandingPage/slice";
 
@@ -68,6 +69,7 @@ const store = configureStore({
       electiveSpecializationApi.middleware,
       resultToolTypeApi.middleware,
       employeeLoginsApi.middleware,
+      questionBankApi.middleware,
     ]),
   devTools: true,
 });

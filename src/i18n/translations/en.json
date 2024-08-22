@@ -903,5 +903,34 @@
       "startWithNumber": "The input must start with an alphabet.",
       "alphaNumeric": "The input must be alphanumeric and cannot contain special characters."
     }
+  },
+  "questionBank": {
+    "title": "Question Bank",
+    "program": "Program",
+    "course": "Course",
+    "createButton": "+ New Question",
+    "selectProgram": "Please select Program",
+    "selectCourse": "Please select Course",
+    "questionType": "Question Type",
+    "selectQuestionType": "Please select Question Type",
+    "save": "Save",
+    "titleName": "Title",
+    "author": "Author",
+    "difficultyLevel": "Difficulty Level",
+    "editModalTitle": "Edit Question Bank",
+    "deleteModalTitle": "Delete Question Bank",
+    "selectDifficultyLevel": "Please select Difficulty level",
+    "question": "Question",
+    "option": "Option",
+    "addNewOption": "Add new Option",
+    "answerOption": "Answer Option",
+    "rightAnswer": "Right Answer",
+    "refernceAnswer": "Reference Answer",
+    "modal": {
+      "createTitle": "New Question",
+      "nextButton": "Next",
+      "createButton": "Create",
+      "cancelButton": "Cancel"
+    }
   }
 }
