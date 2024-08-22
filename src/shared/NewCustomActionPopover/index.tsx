@@ -10,6 +10,8 @@ import translator from "@/i18n/translator";
 import { modalConfig } from "@/shared/NewCustomActionPopover/util";
 
 import "./style.scss";
+import CustomStepperModal from "../CustomStepperModal";
+import { steps } from "@/features/Settings/Programs/utils";
 
 const NewCustomActionPopoverComponent: React.FC<INewCustomActionPopoverComponent> = ({
   formName,
@@ -24,6 +26,8 @@ const NewCustomActionPopoverComponent: React.FC<INewCustomActionPopoverComponent
   width,
   children,
   className,
+  handleOnEditSubmit,
+  isEdit,
 }) => {
   //Find item from action list
   const findActionFromActionList = (item: string) => actionListArray.find((action: IAction) => action.key === item);
@@ -69,22 +73,39 @@ const NewCustomActionPopoverComponent: React.FC<INewCustomActionPopoverComponent
       >
         <MoreOutlined />
       </AntdPopver>
-      <NewCustomModal
-        form={form}
-        formName={formName}
-        title={translator(findActionFromActionList(selectedAction)?.modalTitle || "")}
-        isOpen={isModalOpen}
-        closable={false}
-        footer={null}
-        width={width}
-        primaryButtonText={translator(modalConfig[selectedAction]?.primaryButtonText) || ""}
-        isDanger={modalConfig[selectedAction]?.primaryButtonType === "danger" || false}
-        cancelText={translator("modal.cancelButtonText")}
-        handleOnCancel={handleOnCancel}
-        className={className}
-      >
-        {children}
-      </NewCustomModal>
+      {/* Added this conditional rendering in case of custom stepper modal form */}
+      {isEdit ? (
+        <CustomStepperModal
+          className="full-screen-modal"
+          title={"Edit Department-Level Program"}
+          isOpen={isModalOpen}
+          footer={null}
+          width={1000}
+          closable={false}
+          primaryButtonText={"Continue"}
+          cancelText={"Cancel"}
+          handleOnCancel={toggleModal}
+          handleOnSubmit={handleOnEditSubmit}
+          steps={steps}
+        />
+      ) : (
+        <NewCustomModal
+          form={form}
+          formName={formName}
+          title={translator(findActionFromActionList(selectedAction)?.modalTitle || "")}
+          isOpen={isModalOpen}
+          closable={false}
+          footer={null}
+          width={width}
+          primaryButtonText={translator(modalConfig[selectedAction]?.primaryButtonText) || ""}
+          isDanger={modalConfig[selectedAction]?.primaryButtonType === "danger" || false}
+          cancelText={translator("modal.cancelButtonText")}
+          handleOnCancel={handleOnCancel}
+          className={className}
+        >
+          {children}
+        </NewCustomModal>
+      )}
     </>
   );
 };

@@ -39,7 +39,6 @@ const {
   LABEL_STUDENYT_ENROLL_NO,
   CBCS_OR_ELECTIVE_COURSE,
   YEAR_OF_IMPLEMENTATION,
-  LINK_TO_THE_DOCUMENT,
   DOCUMENT,
 } = FORM_KEYS;
 
@@ -297,16 +296,6 @@ const ProgramInfoModal: React.FC<any> = ({ programTypesOptions, handleOnProgramN
             validateTrigger={["onBlur", "onChange"]}
           >
             <AntdSelect options={[]} />
-          </AntdForm.Item>
-        </AntdCol>
-        <AntdCol span={8}>
-          <AntdForm.Item
-            label={"Link to the document"}
-            name={LINK_TO_THE_DOCUMENT}
-            rules={[]}
-            validateTrigger={["onBlur", "onChange"]}
-          >
-            <AntdInput placeholder={translator("settings.academicMasters.programStructure.noOfCreditsPlaceholder")} />
           </AntdForm.Item>
         </AntdCol>
         <AntdCol span={8}>

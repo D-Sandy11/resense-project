@@ -4,9 +4,8 @@ import { Form } from "antd";
 
 import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
 
-import { programActionList, steps, updatedInitialValues } from "../../utils";
+import { programActionList, updatedInitialValues } from "../../utils";
 import { CLOSE_PROGRAM, DELETE, EDIT, PROGRAM_TYPES } from "@/features/Settings/constants";
-import CustomStepperModal from "@/shared/CustomStepperModal";
 import CustomConfirmDeleteModal from "@/shared/CustomConfirmDeleteModal";
 import CloseProgram from "../../SharedComponents/CloseProgram";
 import { AntdForm } from "@/core/AntdWrappers";
@@ -96,23 +95,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
     form.setFieldsValue(newInitialValues);
   }, [programData, form]);
 
-  return isEdit ? (
-    <>
-      <CustomStepperModal
-        className="full-screen-modal"
-        title={"Edit Department-Level Program"}
-        isOpen={isModalOpen}
-        footer={null}
-        width={1000}
-        closable={false}
-        primaryButtonText={"Continue"}
-        cancelText={"Cancel"}
-        handleOnCancel={toggleModal}
-        handleOnSubmit={handleOnEditSubmit}
-        steps={steps}
-      />
-    </>
-  ) : (
+  return (
     <NewCustomActionPopoverComponent
       formName={formName}
       actionListArray={programActionList}
@@ -123,6 +106,8 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
       toggleModal={toggleModal}
       selectedAction={selectedAction || ""}
       setSelectedAction={setSelectedAction}
+      handleOnEditSubmit={handleOnEditSubmit}
+      isEdit={isEdit}
       className={isDelete ? "rs-org-modal rs-org-modal-sm" : "rs-org-modal rs-org-modal-md"}
     >
       <AntdForm

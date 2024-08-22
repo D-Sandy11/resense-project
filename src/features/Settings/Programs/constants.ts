@@ -23,7 +23,6 @@ export const FORM_KEYS = {
   LABEL_STUDENYT_ENROLL_NO: "label_student_enroll_no",
   CBCS_OR_ELECTIVE_COURSE: "cbcs_or_elective_course",
   YEAR_OF_IMPLEMENTATION: "year_of_implementation",
-  LINK_TO_THE_DOCUMENT: "link_to_the_document",
   DOCUMENT: "document",
   CLOSURE_YEAR: "closure_year",
 
