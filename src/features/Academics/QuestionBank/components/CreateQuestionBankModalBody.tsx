@@ -1,5 +1,4 @@
-/* eslint-disable react/prop-types */
-/* eslint-disable react/jsx-key */
+import React from "react";
 
 import {
   ClassicEditor,
@@ -48,6 +47,7 @@ import {
   AntdRow,
   AntdSelect,
   AntdTypography,
+  Steps,
 } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
@@ -55,6 +55,7 @@ import { IQuestionBankModalBody } from "../QuestionBank";
 import Group from "antd/es/checkbox/Group";
 import Checkbox from "antd/es/checkbox/Checkbox";
 import { humanizeText } from "@/utils/textUtils";
+import { SettingOutlined } from "@/core/AntdIconsWrappers";
 const { Text } = AntdTypography;
 const { Item } = AntdForm;
 
@@ -71,6 +72,7 @@ const QuestionBankModalBody: React.FC<IQuestionBankModalBody> = ({
   initialValues,
   handleAddOptions,
   handleOptionChange,
+  OpenDifficultyModel,
 }) => {
   return (
     <AntdForm form={form} layout="vertical" initialValues={initialValues} name={formName} onFinish={handleOnSubmitForm}>
@@ -82,13 +84,24 @@ const QuestionBankModalBody: React.FC<IQuestionBankModalBody> = ({
         </AntdFlex>
       ) : (
         <>
-          <Item name="question" initialValue={initialValues.question}>
+          <AntdFlex className="rs-org-steps-wrap py-1">
+            <Steps
+              className="rs-org-steps align-center jst-center"
+              size="small"
+              current={0}
+              items={[
+                { title: translator("questionBank.modal.selectQuestionType") },
+                { title: translator("questionBank.modal.addQuestionContent") },
+              ]}
+            />
+          </AntdFlex>
+          <Item name="question" initialValue={initialValues?.question}>
             <CKEditorContext context={Context} contextWatchdog={ContextWatchdog}>
               <CustomAsteriskMark value={translator("questionBank.question")} />
 
               <CKEditor
                 editor={ClassicEditor}
-                data={initialValues.question}
+                data={initialValues?.question}
                 config={{
                   plugins: [
                     Autoformat,
@@ -147,19 +160,31 @@ const QuestionBankModalBody: React.FC<IQuestionBankModalBody> = ({
                 onChange={(event, editor) => {
                   const data = editor.getData();
                   form.setFieldsValue({ question: data });
+                  console.log(event);
                 }}
               />
             </CKEditorContext>
           </Item>
-
-          <CustomAsteriskMark value={translator("questionBank.difficultyLevel")} />
-          <Item name="difficulty_level_uid">
-            <AntdSelect
-              placeholder={translator("questionBank.selectDifficultyLevel")}
-              options={difficultyLevel}
-              className="wp100"
-            />
-          </Item>
+          <AntdRow>
+            <AntdCol>
+              <CustomAsteriskMark value={translator("questionBank.difficultyLevel")} />
+              <Item name="difficulty_level_uid">
+                <AntdSelect
+                  placeholder={translator("questionBank.selectDifficultyLevel")}
+                  options={difficultyLevel}
+                  className="wp100"
+                />
+              </Item>
+            </AntdCol>
+            <AntdCol>
+              <AntdButton
+                className="rs-org-btn-icon"
+                type="link"
+                icon={<SettingOutlined />}
+                onClick={OpenDifficultyModel}
+              />
+            </AntdCol>
+          </AntdRow>
 
           {(questionType === "multiple_choice" ||
             questionType === "true_false" ||
@@ -167,7 +192,7 @@ const QuestionBankModalBody: React.FC<IQuestionBankModalBody> = ({
             <AntdFlex vertical gap={22}>
               <CustomAsteriskMark value={translator("questionBank.answerOption")} />
 
-              {Object.entries(options).map(([key]) => (
+              {Object.entries(options ?? {}).map(([key]) => (
                 <AntdRow gutter={20} className="px-0.5" key={key}>
                   <AntdCol>
                     <Text className="fs-5 fw-medium">{`${translator("questionBank.option")} ${key.toUpperCase()}`}</Text>{" "}
@@ -177,7 +202,7 @@ const QuestionBankModalBody: React.FC<IQuestionBankModalBody> = ({
                       <AntdInput.TextArea
                         rows={4}
                         maxLength={500}
-                        onChange={(e) => handleOptionChange(key, e.target.value)}
+                        onChange={(e) => handleOptionChange?.(key, e.target.value)}
                       />
                     </Item>
                   </AntdCol>
@@ -195,9 +220,9 @@ const QuestionBankModalBody: React.FC<IQuestionBankModalBody> = ({
               <AntdRow>
                 <CustomAsteriskMark value={translator("questionBank.rightAnswer")} />
                 {questionType === "multiple_choice" || questionType === "true_false" ? (
-                  <Item name="correct_answer" initialValue={initialValues.correct_answer}>
-                    <AntdRadio.Group onChange={handleRadioChange} value={initialValues.correct_answer}>
-                      {Object.keys(options).map((key) => (
+                  <Item name="correct_answer" initialValue={initialValues?.correct_answer?.at(0)}>
+                    <AntdRadio.Group onChange={handleRadioChange} value={initialValues?.correct_answer?.at(0)}>
+                      {Object.keys(options ?? {}).map((key) => (
                         <AntdRadio value={key} key={key}>
                           {`${translator("questionBank.option")} ${key.toUpperCase()}`}
                         </AntdRadio>
@@ -205,9 +230,9 @@ const QuestionBankModalBody: React.FC<IQuestionBankModalBody> = ({
                     </AntdRadio.Group>
                   </Item>
                 ) : (
-                  <Item name="correct_answer" initialValue={initialValues.correct_answer}>
-                    <Group onChange={handleCheckBoxChange} value={initialValues.correct_answer}>
-                      {Object.keys(options).map((key) => (
+                  <Item name="correct_answer" initialValue={initialValues?.correct_answer}>
+                    <Group onChange={handleCheckBoxChange} value={initialValues?.correct_answer}>
+                      {Object.keys(options ?? {}).map((key) => (
                         <Checkbox value={key} key={key}>
                           {`${translator("questionBank.option")} ${key.toUpperCase()}`}
                         </Checkbox>
@@ -222,13 +247,13 @@ const QuestionBankModalBody: React.FC<IQuestionBankModalBody> = ({
           {questionType === "essay" && (
             <AntdFlex vertical gap={22}>
               <CustomAsteriskMark value={translator("questionBank.refernceAnswer")} />
-              {Object.entries(options).map(([key]) => (
-                <Item name={["options", key]}>
+              {Object.entries(options ?? {}).map(([key]) => (
+                <Item name={["options", key]} key={key}>
                   <AntdInput.TextArea
                     rows={4}
                     maxLength={500}
                     // value={value}
-                    onChange={(e) => handleOptionChange("a", e.target.value)}
+                    onChange={(e) => handleOptionChange?.("a", e.target.value)}
                   />
                 </Item>
               ))}

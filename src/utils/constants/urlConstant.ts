@@ -93,3 +93,6 @@ export const DOWNLOAD_RESULT_TOOL_TYPE_REPORT = "final_result_tool_types/report"
 //Question Bank
 export const QUESTION_BANK_URL = "question_banks";
 export const QUESTION_BANK_DROPDOWN_URL = "question_banks/fetch_dropdown_data";
+
+//Difficulty Level
+export const DIFFICULTY_LEVEL_URL = "difficulty_levels";

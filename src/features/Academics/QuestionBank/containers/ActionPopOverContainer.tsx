@@ -1,6 +1,5 @@
-/* eslint-disable react/prop-types */
-/* eslint-disable @typescript-eslint/no-unused-vars */
-/* eslint-disable @typescript-eslint/no-explicit-any */
+import React from "react";
+
 import { AntdForm } from "@/core/AntdWrappers";
 
 import {
@@ -8,7 +7,6 @@ import {
   IQuestionBankApiResponseAttributes,
   IQuestionBankApiResponseData,
 } from "../QuestionBank";
-import { useAppDispatch } from "@/redux/reduxHooks";
 import { useEffect, useState } from "react";
 import {
   useDeleteQuestionBankMutation,
@@ -50,18 +48,18 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
 
   const { data: questionBankDropdownList } = useFetchQuestionBankDropdownListQuery();
 
-  const handleOnSubmitForm = async (values) => {
+  const handleOnSubmitForm = async (values: IQuestionBankApiResponseAttributes) => {
     const questionBankData: IQuestionBankApiRequestData = {
       question_bank: {
         difficulty_level_uid: values.difficulty_level_uid,
-        question_type: values.questionType,
-        correct_answer: values.correct_answer,
+        question_type: values.question_type,
+        correct_answer: answer,
         options: values.options,
         question: values.question,
       },
     };
     const response = await updateQuestionBank({
-      id: item.attributes.uid,
+      id: item.attributes.uid ?? "",
       data: questionBankData,
     });
     const { data } = response;
@@ -87,8 +85,8 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
     form.setFieldsValue(newInitialValues);
   }, [showCourseCategory, form]);
 
-  const [options, setOptions] = useState({ a: "" });
-  const [answer, setAnswer] = useState<any>([]);
+  const [options, setOptions] = useState<{ [key: string]: string } | undefined>({ a: "" });
+  const [answer, setAnswer] = useState<string[]>();
 
   const handleRadioChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const selectedKey = e.target.value;
@@ -125,9 +123,8 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
         handleOnSubmitForm={isDeleteAction ? handleOnDelete : handleOnSubmitForm}
         difficultyLevel={questionBankDropdownList?.data?.difficulty_level}
         options={options}
-        answer={answer}
         handleRadioChange={handleRadioChange}
-        questionType={showCourseCategory?.question_type}
+        questionType={showCourseCategory?.question_type ?? ""}
         handleCheckBoxChange={handleCheckBoxChange}
         isDeleteAction={isDeleteAction}
         initialValues={initialValues}

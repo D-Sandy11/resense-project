@@ -1,9 +1,16 @@
 import translator from "@/i18n/translator";
 import { FREEZE, LEFT, RIGHT, SELECTABLE } from "@/shared/CustomColumnSelector/constants";
 import { DELETE, EDIT } from "./constant";
-import { IQuestionBankApiResponseAttributes, IQuestionBankApiResponseData, IQuestionBankColumns } from "./QuestionBank";
+import {
+  IDifficultyLevelApiResponseAttributes,
+  IDifficultyLevelApiResponseData,
+  IQuestionBankApiResponseAttributes,
+  IQuestionBankApiResponseData,
+  IQuestionBankColumns,
+} from "./QuestionBank";
 import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
 import ActionPopoverContainer from "./containers/ActionPopOverContainer";
+import DifficultyLevelActionPopOver from "./DifficultyLevel/containers/DifficultyLevelActionPopOver";
 
 export const updatedInitialValues = (questionBankData: IQuestionBankApiResponseAttributes | undefined) => ({
   difficulty_level: questionBankData?.difficulty_level,
@@ -23,7 +30,7 @@ export const questionBankColumns: () => IQuestionBankColumns[] = () => [
     width: 150,
     checked: true,
     visibility: SELECTABLE,
-    render: (text: string) => text || "_",
+    render: (text: string) => <div dangerouslySetInnerHTML={{ __html: text || "_" }} />,
   },
   {
     title: translator("questionBank.course"),
@@ -109,4 +116,34 @@ export const initialValue: IQuestionBankApiResponseAttributes = {
   difficulty_level: "",
   question: "",
   author: "",
+  difficulty_level_uid: undefined,
+  correct_answer: undefined,
+  options: undefined,
+};
+
+export const difficultyLevelColumns = () => [
+  {
+    title: translator("questionBank.difficultyLevels.name"),
+    dataIndex: ["attributes", "name"],
+    key: "name",
+  },
+  {
+    title: translator("questionBank.difficultyLevels.action"),
+    dataIndex: "action",
+    key: "action",
+    render: (_: string, record: IDifficultyLevelApiResponseData) => <DifficultyLevelActionPopOver item={record} />,
+  },
+];
+
+export const difficultyLevelActionList = () => [
+  {
+    key: DELETE,
+    value: "modal.delete",
+    modalTitle: "questionBank.modal.deleteModalTitle",
+  },
+];
+
+export const difficultyLevelnitialValue: IDifficultyLevelApiResponseAttributes = {
+  uid: "",
+  name: "",
 };

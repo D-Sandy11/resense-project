@@ -927,10 +927,26 @@
     "rightAnswer": "Right Answer",
     "refernceAnswer": "Reference Answer",
     "modal": {
+      "selectQuestionType": "Select Question Type",
+      "addQuestionContent": "Add Question Content",
       "createTitle": "New Question",
       "nextButton": "Next",
       "createButton": "Create",
-      "cancelButton": "Cancel"
+      "cancelButton": "Cancel",
+      "editModalTitle": "Edit",
+      "deleteModalTitle": "Delete"
+    },
+    "difficultyLevels": {
+      "title": "Configure Difficulty Level",
+      "name": "Name",
+      "action": "Action",
+      "add": "Add New",
+      "addDifficultyLevel": "Difficulty Level",
+      "createTitle": "Create Difficulty Level",
+      "addPlaceholder": "Enter Difficulty Level",
+      "validation": {
+        "name": "Please enter Difficulty Level"
+      }
     }
   }
 }

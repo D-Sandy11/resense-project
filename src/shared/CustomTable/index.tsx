@@ -44,7 +44,10 @@ import {
   IElectiveSpecializationData,
   IResultToolTypeData,
 } from "@/features/Academics/CourseManagement/CourseMasters/courseMaster";
-import { IQuestionBankApiResponseData } from "@/features/Academics/QuestionBank/QuestionBank";
+import {
+  IDifficultyLevelApiResponseData,
+  IQuestionBankApiResponseData,
+} from "@/features/Academics/QuestionBank/QuestionBank";
 
 type ICommonType =
   | IsubFacultyData
@@ -85,7 +88,8 @@ type ICommonType =
   | IEmployeeLoginColumns
   | IElectiveSpecializationData
   | IResultToolTypeData
-  | IQuestionBankApiResponseData;
+  | IQuestionBankApiResponseData
+  | IDifficultyLevelApiResponseData;
 
 interface ISortTableProps<T extends ICommonType> {
   isLoading?: boolean;

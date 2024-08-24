@@ -1,4 +1,4 @@
-/* eslint-disable react/prop-types */
+import React from "react";
 
 import { AntdButton, AntdCol, AntdFlex, AntdInput, AntdRow, AntdSelect, AntdTypography } from "@/core/AntdWrappers";
 import { CustomTable } from "@/shared/CustomTable";
@@ -34,6 +34,7 @@ const QuestionBankComponent: React.FC<IQuestionBankComponent> = ({
   isStep1,
   questionBankList,
   questionBankDropdownList,
+  questionBankCount,
   form,
   options,
   handleRadioChange,
@@ -41,6 +42,7 @@ const QuestionBankComponent: React.FC<IQuestionBankComponent> = ({
   handleCheckBoxChange,
   handleAddOptions,
   handleOptionChange,
+  OpenDifficultyModel,
 }) => {
   return (
     <AntdFlex vertical gap={20} className="flex-1 ovf-y pt-0.25 px-0.75">
@@ -83,9 +85,9 @@ const QuestionBankComponent: React.FC<IQuestionBankComponent> = ({
           scroll={{ x: true, y: "true" }}
           rowSelection={{ selectedRowKeys, onChange: onSelectChange }}
           isPagination={{
-            showQuickJumper: true,
+            showQuickJumper: false,
             pageSize: pageSize,
-            total: 15,
+            total: questionBankCount,
             showSizeChanger: true,
             onChange: (page, pageSize) => {
               setCurrentPage(page);
@@ -135,6 +137,7 @@ const QuestionBankComponent: React.FC<IQuestionBankComponent> = ({
               handleAddOptions={handleAddOptions}
               handleOptionChange={handleOptionChange}
               isDeleteAction={false}
+              OpenDifficultyModel={OpenDifficultyModel}
             />
           )}
         </CustomModal>

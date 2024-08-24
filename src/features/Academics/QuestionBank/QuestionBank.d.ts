@@ -1,5 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-
 import { FormInstance } from "antd";
 export interface IDropdownValues {
   value: string;
@@ -9,6 +7,7 @@ export interface IDropdownValues {
 export interface IQuestionBankApiResponse {
   success: true;
   data: IQuestionBankApiResponseData[];
+  count: number;
   message: string;
 }
 
@@ -22,16 +21,17 @@ export interface IQuestionBankApiResponseData {
   type: string;
   attributes: IQuestionBankApiResponseAttributes;
 }
+
 export interface IQuestionBankApiResponseAttributes {
-  id: string;
-  uid: string;
-  question_type?: string;
-  difficulty_level?: string;
-  difficulty_level_uid?: string;
-  question?: string;
-  author?: string;
-  correct_answer?: string[];
-  options?: { [key: string]: string };
+  id?: string;
+  uid?: string;
+  question_type: string | undefined;
+  difficulty_level: string | undefined;
+  difficulty_level_uid: string | undefined;
+  question: string | undefined;
+  author?: string | undefined;
+  correct_answer: string[] | undefined;
+  options: { [key: string]: string } | undefined;
 }
 
 export interface IFetchQuestionBankRequest {
@@ -56,11 +56,11 @@ export interface IQuestionBankApiEditRequest {
 }
 export interface IQuestionBankApiRequestData {
   question_bank: {
-    difficulty_level_uid: string;
-    question_type: string;
-    correct_answer: string[];
-    question: string;
-    options: { [key: string]: string };
+    difficulty_level_uid: string | undefined;
+    question_type: string | undefined;
+    correct_answer: string[] | undefined;
+    question: string | undefined;
+    options: { [key: string]: string } | undefined;
   };
 }
 
@@ -78,7 +78,7 @@ export interface IQuestionBankApiCreateResponse {
   question_type: string;
   correct_answer: string[];
   question: string;
-  options: { [key: string]: string };
+  options: { [key: string]: string } | undefined;
 }
 
 export interface IQuestionBankComponent {
@@ -88,6 +88,7 @@ export interface IQuestionBankComponent {
   isStep1: boolean;
   questionBankList: IQuestionBankApiResponseData[] | [];
   questionBankDropdownList: IQuestionBankDropdownApiResponse.data;
+  questionBankCount: number;
   onDropdownChange: (string) => void;
   handleSelectChange: () => void;
   form: FormInstance;
@@ -105,17 +106,22 @@ export interface IQuestionBankComponent {
   selectedRowKeys: React.Key[];
   onSelectChange: (keys: React.Key[]) => void;
   pageSize: number;
-  options: Record<string, string>;
+  options: { [key: string]: string } | undefined;
+
   handleRadioChange: (e: RadioChangeEvent) => void;
   questionType: string;
   handleCheckBoxChange: (selectedKey: string[]) => void;
   handleAddOptions: () => void;
   handleOptionChange: (key: string, value: string) => void;
+  OpenDifficultyModel: () => void;
 }
 
 export interface IQuestionBankDropdownApiResponse {
   success: true;
-  data: any; //IEmployeesDropdownApiResponseData; //TODO: doing afterwards
+  data: {
+    difficulty_level: IDropdownValues[];
+    question_types: IDropdownValues[];
+  };
   message: string;
 }
 
@@ -128,16 +134,18 @@ export interface IQuestionTypeModalBody {
 export interface IQuestionBankModalBody {
   form: FormInstance;
   formName: string;
-  difficultyLevel: IDropdownValues[];
+  difficultyLevel: IDropdownValues[] | undefined;
   handleOnSubmitForm: (IQuestionBankApiCreateResponse) => void;
-  options: Record<string, string>;
+  options: { [key: string]: string } | undefined;
+
   handleRadioChange: (e: RadioChangeEvent) => void;
   questionType: string;
   handleCheckBoxChange: (selectedKey: string[]) => void;
-  handleAddOptions: () => void;
-  handleOptionChange: (key: string, value: string) => void;
+  handleAddOptions?: () => void;
+  handleOptionChange?: (key: string, value: string) => void;
   isDeleteAction: boolean;
-  initialValues: IQuestionBankApiResponseAttributes;
+  initialValues: IQuestionBankApiResponseAttributes | undefined;
+  OpenDifficultyModel?: () => void;
 }
 
 export interface IQuestionBankColumns {
@@ -151,4 +159,51 @@ export interface IQuestionBankColumns {
   filters?: { text: string; value: string }[];
   render?: unknown;
   visibility?: "default" | "freeze" | "selectable";
+}
+
+export interface IDifficultyLevelApiResponse {
+  success: true;
+  data: IDifficultyLevelApiResponseData[];
+  message: string;
+}
+
+export interface IDifficultyLevelApiResponseData {
+  id: string;
+  type: string;
+  attributes: IDifficultyLevelApiResponseAttributes;
+}
+
+export interface IDifficultyLevelApiResponseAttributes {
+  uid: string;
+  name: string;
+}
+
+export interface IDifficultyLevelComponenet {
+  form: FormInstance;
+  isModalOpen: boolean;
+  dataSource: IDifficultyLevelApiResponseData[] | undefined;
+  isLoading: boolean;
+  toggleModalOpen: () => void;
+  handleOnSubmit: (values: IDifficultyLevelApiResponseAttributes) => void;
+  handleOnCancel: () => void;
+}
+
+export interface IDifficultyLevelModalBody {
+  formName: string;
+  isDeleteAction: boolean;
+  form: FormInstance;
+  handleOnSubmit: (values: IDifficultyLevelApiResponseAttributes) => void;
+  initialValues: IDifficultyLevelApiResponseAttributes;
+}
+
+export interface IDifficultyLevelApiRequestData {
+  difficulty_level: {
+    name: string;
+  };
+}
+
+export interface ICreateDifficultyLevelApiResponse {
+  success: true;
+  data: IDifficultyLevelApiResponseData;
+  message: string;
 }

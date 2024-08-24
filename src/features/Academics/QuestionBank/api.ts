@@ -2,9 +2,12 @@ import { createApi } from "@reduxjs/toolkit/query/react";
 import axiosBaseQuery from "@/axiosconfig/baseQuery";
 
 import { GET, POST, PUT } from "@/utils/constants/apiConstants";
-import { QUESTION_BANK_DROPDOWN_URL, QUESTION_BANK_URL } from "@/utils/constants/urlConstant";
+import { DIFFICULTY_LEVEL_URL, QUESTION_BANK_DROPDOWN_URL, QUESTION_BANK_URL } from "@/utils/constants/urlConstant";
 import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
 import {
+  ICreateDifficultyLevelApiResponse,
+  IDifficultyLevelApiRequestData,
+  IDifficultyLevelApiResponse,
   IFetchQuestionBankRequest,
   IParamsData,
   IQuestionBankApiEditRequest,
@@ -15,12 +18,12 @@ import {
 } from "./QuestionBank";
 import { DELETE } from "./constant";
 
-const { QUESTION_BANK_LIST, QUESTION_BANK_DROPDOWN } = API_TAG_TYPES;
+const { QUESTION_BANK_LIST, QUESTION_BANK_DROPDOWN, DIFFICULTY_LEVEL } = API_TAG_TYPES;
 
 const questionBankApi = createApi({
   reducerPath: "questionBankApi",
   baseQuery: axiosBaseQuery(),
-  tagTypes: [QUESTION_BANK_LIST, QUESTION_BANK_DROPDOWN],
+  tagTypes: [QUESTION_BANK_LIST, QUESTION_BANK_DROPDOWN, DIFFICULTY_LEVEL],
   endpoints: (builder) => ({
     fetchQuestionBankList: builder.query<IQuestionBankApiResponse, IParamsData>({
       query: ({ searchValue, currentPage, pageSize, filterString }) => ({
@@ -70,6 +73,31 @@ const questionBankApi = createApi({
       }),
       invalidatesTags: [QUESTION_BANK_LIST, QUESTION_BANK_DROPDOWN],
     }),
+    fetchDifficultyLevelList: builder.query<IDifficultyLevelApiResponse, void>({
+      query: (data) => ({
+        url: `${DIFFICULTY_LEVEL_URL}`,
+        method: GET,
+        data,
+      }),
+      providesTags: [DIFFICULTY_LEVEL],
+    }),
+    addDifficultyLevel: builder.mutation<ICreateDifficultyLevelApiResponse, IDifficultyLevelApiRequestData>({
+      query: (data) => ({
+        url: `${DIFFICULTY_LEVEL_URL}`,
+        method: POST,
+        data,
+        showSuccesNotification: true,
+      }),
+      invalidatesTags: [DIFFICULTY_LEVEL],
+    }),
+    deleteDifficultyLevel: builder.mutation<ICreateDifficultyLevelApiResponse, string | undefined>({
+      query: (id) => ({
+        url: `${DIFFICULTY_LEVEL_URL}/${id}`,
+        method: DELETE,
+        showSuccesNotification: true,
+      }),
+      invalidatesTags: [DIFFICULTY_LEVEL],
+    }),
   }),
 });
 
@@ -80,6 +108,9 @@ export const {
   useUpdateQuestionBankMutation,
   useDeleteQuestionBankMutation,
   useShowQuestionBankQuery,
+  useFetchDifficultyLevelListQuery,
+  useAddDifficultyLevelMutation,
+  useDeleteDifficultyLevelMutation,
 } = questionBankApi;
 
 export default questionBankApi;

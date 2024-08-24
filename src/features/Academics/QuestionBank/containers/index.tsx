@@ -1,3 +1,5 @@
+import React from "react";
+
 import { useEffect, useState } from "react";
 import {
   useCreateQuestionBankMutation,
@@ -13,6 +15,7 @@ import {
 } from "../QuestionBank";
 import { filterData, questionBankColumns } from "../utils";
 import { AntdForm, AntdFormProps } from "@/core/AntdWrappers";
+import DifficultyLevelContainer from "../DifficultyLevel/containers";
 
 const QuestionBank = () => {
   const [options, setOptions] = useState({});
@@ -22,6 +25,8 @@ const QuestionBank = () => {
   const toggleModal = () => setIsModalOpen(!isModalOpen);
   const [isStep1, setIsStep1] = useState(true);
   const handleSelectedStep = () => setIsStep1(!isStep1);
+
+  const [showDifficultyLevel, setShowDifficultyLevel] = useState(false);
 
   // Search Filter
   const [searchValue, setSearchValue] = useState<string>("");
@@ -43,6 +48,7 @@ const QuestionBank = () => {
   const [form] = AntdForm.useForm();
 
   const { data: questionBankDropdownList } = useFetchQuestionBankDropdownListQuery();
+
   const [createQuestionBankMutation] = useCreateQuestionBankMutation();
 
   const { data: questionBankList, isLoading } = useFetchQuestionBankListQuery({
@@ -201,34 +207,47 @@ const QuestionBank = () => {
     setOptions(updatedOptions);
   };
 
+  const OpenDifficultyModel = () => {
+    toggleModal();
+    setShowDifficultyLevel(true);
+  };
+
   return (
-    <QuestionBankComponent
-      isModalOpen={isModalOpen}
-      handleCreateClick={toggleModal}
-      handleOnCancel={handleOnCancel}
-      isStep1={isStep1}
-      questionBankList={questionBankList?.data || []}
-      questionBankDropdownList={questionBankDropdownList?.data}
-      onDropdownChange={onDropdownChange}
-      handleOnSubmitForm={handleOnSubmitForm}
-      isLoading={isLoading}
-      handleOnSearch={handleOnSearch}
-      handleTableChange={handleTableChange}
-      selectedRowKeys={selectedRowKeys}
-      onSelectChange={onSelectChange}
-      filteredColumns={filteredColumns}
-      setCurrentPage={setCurrentPage}
-      pageSize={pageSize}
-      setPageSize={setPageSize}
-      form={form}
-      options={options}
-      handleRadioChange={handleRadioChange}
-      questionType={questionType}
-      handleCheckBoxChange={handleCheckBoxChange}
-      handleAddOptions={handleAddOptions}
-      handleOptionChange={handleOptionChange}
-      handleSelectChange={handleSelectChange}
-    />
+    <>
+      {showDifficultyLevel ? (
+        <DifficultyLevelContainer />
+      ) : (
+        <QuestionBankComponent
+          isModalOpen={isModalOpen}
+          handleCreateClick={toggleModal}
+          handleOnCancel={handleOnCancel}
+          isStep1={isStep1}
+          questionBankList={questionBankList?.data || []}
+          questionBankDropdownList={questionBankDropdownList?.data}
+          questionBankCount={questionBankList?.count ?? 0}
+          onDropdownChange={onDropdownChange}
+          handleOnSubmitForm={handleOnSubmitForm}
+          isLoading={isLoading}
+          handleOnSearch={handleOnSearch}
+          handleTableChange={handleTableChange}
+          selectedRowKeys={selectedRowKeys}
+          onSelectChange={onSelectChange}
+          filteredColumns={filteredColumns}
+          setCurrentPage={setCurrentPage}
+          pageSize={pageSize}
+          setPageSize={setPageSize}
+          form={form}
+          options={options}
+          handleRadioChange={handleRadioChange}
+          questionType={questionType}
+          handleCheckBoxChange={handleCheckBoxChange}
+          handleAddOptions={handleAddOptions}
+          handleOptionChange={handleOptionChange}
+          handleSelectChange={handleSelectChange}
+          OpenDifficultyModel={OpenDifficultyModel}
+        />
+      )}
+    </>
   );
 };
 export default QuestionBank;
