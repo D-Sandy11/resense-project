@@ -1,20 +1,158 @@
-// import React, { useEffect, useState } from "react";
-
-import React from "react";
+import React, { useEffect, useState, useCallback, useRef } from "react";
 import ToolsComponent from "@/features/Academics/EvaluationTools/Tools/components";
-import { useFetchToolListQuery } from "@/features/Academics/EvaluationTools/Tools/api";
+import {
+  useAddToolMutation,
+  useFetchDropdownDataQuery,
+  useFetchEduLevelsQuery,
+  useFetchToolListQuery,
+} from "@/features/Academics/EvaluationTools/Tools/api";
+import { AntdForm } from "@/core/AntdWrappers";
+import { IDropdownOption, IFetchToolsListResponse, IToolFormValues, IToolsCreateValues, IValueLabel } from "../Tools";
 
 const Tools: React.FC = () => {
-  // const { data: toolsList } = useFetchToolListQuery({ is_active, edu_level });
-  const is_active = true;
+  // State for controlling modal visibility
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [form] = AntdForm.useForm();
 
-  // const [is_active, setIsActive] = useState<boolean>(true);
-  // const [eduLevel, setEduLevel] = useState<string>("");
+  // Toggle modal visibility
+  const toggleModalOpen = () => setIsModalOpen(!isModalOpen);
 
-  const { data: activeToolsList } = useFetchToolListQuery({ is_active });
-  const { data: inactiveToolsList } = useFetchToolListQuery({ is_active });
+  // Handle modal cancel action
+  const handleOnCancel = () => {
+    toggleModalOpen();
+  };
 
-  return <ToolsComponent activeData={activeToolsList} inactiveData={inactiveToolsList} />;
+  // Fetching education levels
+  const { data: allEduLevels, isFetching: isEduLevelsFetching } = useFetchEduLevelsQuery();
+
+  // State to manage the selected education level
+  const [selectedEduLevel, setSelectedEduLevel] = useState<string>();
+  const [selectedEduLevelLabel, setSelectedEduLevelLabel] = useState<string>();
+
+  // Fetching active tools based on the selected education level
+  const { data: activeToolsList, isLoading: activeToolsIsLoading } = useFetchToolListQuery({
+    edu_level: selectedEduLevel || "",
+    is_active: true,
+  });
+
+  // Fetching inactive tools based on the selected education level
+  const { data: inactiveToolsList, isLoading: inactiveToolsIsLoading } = useFetchToolListQuery({
+    edu_level: selectedEduLevel || "",
+    is_active: false,
+  });
+
+  const lengthOfActiveToolsList = inactiveToolsList?.data.length;
+  const lengthOfInActiveToolsList = activeToolsList?.data.length;
+
+  // Mutation for adding a new tool
+  const [addTool] = useAddToolMutation();
+
+  // Fetching dropdown data for tool form (e.g., choose method values)
+  const { data: toolsDropdownData } = useFetchDropdownDataQuery({
+    edu_level: selectedEduLevel || "",
+    is_active: true,
+  });
+
+  // Ref to handle the initial fetch logic
+  const initialFetchHandled = useRef(false);
+
+  // Set initial selected education level when the data is available
+  useEffect(() => {
+    if (!isEduLevelsFetching && allEduLevels?.data.edu_levels_list.length && !initialFetchHandled.current) {
+      const firstEduLevel = allEduLevels.data.edu_levels_list[0];
+
+      // Set the first education level as the default selected value
+      setSelectedEduLevel(firstEduLevel.value);
+      setSelectedEduLevelLabel(firstEduLevel.label);
+
+      // Mark initial fetch as handled to avoid resetting
+      initialFetchHandled.current = true;
+    }
+  }, [isEduLevelsFetching, allEduLevels]);
+
+  // Handle select change
+  const handleEduLevelChange = (value: string, label: IValueLabel) => {
+    form.setFieldValue("edu_level", value);
+    setSelectedEduLevel(label.value);
+    setSelectedEduLevelLabel(label.label);
+  };
+
+  // Data transformation function
+  // Corrected data transformation function
+  const transformToolData = (values: IToolFormValues, chooseMethodValues: IFetchToolsListResponse) => {
+    const transformedChooseMethods = Array.isArray(values.choose_methods)
+      ? values.choose_methods.reduce((acc: Record<string, string>, method: string) => {
+          const methodLabel = chooseMethodValues?.data?.tool_assessment_method_list?.find(
+            (item: IDropdownOption) => item.value === method,
+          )?.label;
+          if (methodLabel) {
+            acc[method] = methodLabel;
+          }
+          return acc;
+        }, {})
+      : {};
+
+    const transformedDependentTools = Array.isArray(values.dependent_tools)
+      ? values.dependent_tools.reduce((acc: Record<string, string>, tool: string) => {
+          if (typeof tool === "string") {
+            acc[tool] = tool;
+          }
+          return acc;
+        }, {})
+      : {};
+
+    return {
+      tool_name: values.tool_name,
+      edu_level: values.edu_level,
+      tool_dependency: values.tool_dependency,
+      assessment_level: values.assessment_level,
+      publish: values.publish,
+      co_attaint_applicability: values.co_attaint_applicability,
+      end_exam_tool: values.end_exam_tool,
+      tool_assessment_method: values.tool_assessment_method,
+      choose_methods: transformedChooseMethods,
+      dependent_tools: transformedDependentTools,
+    };
+  };
+
+  // Handle create form submit
+  const handleOnSubmit = useCallback(
+    async (values: IToolsCreateValues) => {
+      try {
+        const response = await addTool(values).unwrap();
+        if (response.success) {
+          toggleModalOpen();
+          form.resetFields();
+        }
+      } catch (error) {
+        console.error("Error adding tool:", error);
+      }
+    },
+    [addTool, toggleModalOpen, form],
+  );
+
+  return (
+    <ToolsComponent
+      activeData={activeToolsList}
+      inactiveData={inactiveToolsList}
+      eduLevels={allEduLevels}
+      selectedEduLevel={selectedEduLevel || ""}
+      setSelectedEduLevel={setSelectedEduLevel}
+      selectedEduLevelLabel={selectedEduLevelLabel || ""}
+      handleEduLevelChange={handleEduLevelChange}
+      form={form}
+      isModalOpen={isModalOpen}
+      toggleModalOpen={toggleModalOpen}
+      handleOnCancel={handleOnCancel}
+      chooseMethodValues={toolsDropdownData}
+      handleFormSubmit={handleOnSubmit}
+      lengthOfActiveToolsList={lengthOfActiveToolsList}
+      lengthOfInActiveToolsList={lengthOfInActiveToolsList}
+      activeToolsIsLoading={activeToolsIsLoading}
+      inactiveToolsIsLoading={inactiveToolsIsLoading}
+      transformToolData={transformToolData}
+    />
+  );
 };
 
 export default Tools;

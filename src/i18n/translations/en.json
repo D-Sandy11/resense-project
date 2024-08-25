@@ -926,11 +926,36 @@
     },
     "text": {
       "dependent": "Dependent",
-      "independent": "Independent"
+      "independent": "Independent",
+      "internal": "Internal",
+      "external": "External"
     },
     "value": {
       "independent": "independent",
       "dependent": "dependent"
-    }
+    },
+    "radioOptions": {
+      "yes": "Yes",
+      "no": "No",
+      "defineHere": "Define Here",
+      "facultyToChoose": "Faculty to Choose"
+    },
+    "createTitle": "Create Tools",
+    "basicInfo": "Basic Info",
+    "eduLevel": "Education Level",
+    "toolName": "Enter Tool Name",
+    "toolDetails": "Tool Details",
+    "validations": {
+      "toolName": "Please enter Tool Name",
+      "dependency": "Tool Dependency is required"
+    },
+    "dependency": "Tool Dependency",
+    "selectTools": "Select Tools",
+    "assessmentLevel": "Assessment Level",
+    "coAttainmentApplicability": "CO Attainment Applicability",
+    "endExamTool": "End Exam Tool",
+    "toolAssessmentMethod": "Tool Assessment Method",
+    "chooseMethod": "Choose Method",
+    "selectEduLevel": "Select Education Level"
   }
 }

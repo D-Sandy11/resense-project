@@ -1,96 +1,112 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 
 import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
 
 import { skipToken } from "@reduxjs/toolkit/query";
 import { AntdForm } from "@/core/AntdWrappers";
-import {
-  useUpdateCourseCategoryMutation,
-  useDeleteCourseCategoryMutation,
-  useShowCourseCategoryQuery,
-} from "@/features/Academics/CourseManagement/CourseMasters/CourseCategory/api";
 
 import {
   initialValue,
   updatedInitialValues,
-} from "@/features/Academics/CourseManagement/CourseMasters/CourseCategory/utils";
+  DELETE_FORM,
+  UPDATE_FORM,
+} from "@/features/Academics/EvaluationTools/Tools/utils";
 
-import { toolsActionList } from "../utils";
-
-import { ICourseCategory, ICourseCategoryType } from "@/features/Academics/CourseManagement/CourseMasters/courseMaster";
 import { DELETE } from "@/features/Academics/CourseManagement/constants";
-import { DELETE_FORM, UPDATE_FORM } from "@/features/Academics/CourseManagement/CourseMasters/CourseCategory/constant";
 import ToolsModalBody from "../components/ToolsModalBody";
-import { IToolsActionPopoverContainer } from "../Tools";
+import {
+  IToolFormValues,
+  IToolsActionPopoverContainer,
+  IToolsCreateValues,
+} from "@/features/Academics/EvaluationTools/Tools/Tools";
+import {
+  useDeleteToolMutation,
+  useFetchDropdownDataQuery,
+  useFetchEduLevelsQuery,
+  useFetchToolDetailsQuery,
+  useUpdateToolMutation,
+} from "@/features/Academics/EvaluationTools/Tools/api";
+// import { ACTIVATE, DEACTIVATE } from "@/features/Settings/constants";
 
-const ToolsActionPopoverContainer: React.FC<IToolsActionPopoverContainer> = ({ item }) => {
+const ToolsActionPopoverContainer: React.FC<IToolsActionPopoverContainer> = ({ item, actionList }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedAction, setSelectedAction] = useState("");
-  const [initialValues, setInitialValues] = useState<ICourseCategoryType | undefined>(initialValue);
+  const [initialValues, setInitialValues] = useState<IToolFormValues | undefined>(initialValue);
+
+  const { data: toolsDropdownData } = useFetchDropdownDataQuery({
+    edu_level: item.attributes.edu_level || "",
+    is_active: true,
+  });
 
   const isDeleteAction = selectedAction === DELETE;
+  // TODO: to implement the activate and deactivate the tools
+  // const isActivateAction = selectedAction === ACTIVATE;
+  // const isDeactivateAction = selectedAction === DEACTIVATE;
+
   const formName = isDeleteAction ? DELETE_FORM : UPDATE_FORM;
 
-  const [updateCourseCategoryMutation] = useUpdateCourseCategoryMutation();
-  const [deleteCourseCategoryMutation] = useDeleteCourseCategoryMutation();
+  const [deleteTool] = useDeleteToolMutation();
+  const [updateTool] = useUpdateToolMutation();
 
-  const { data, refetch } = useShowCourseCategoryQuery(isModalOpen ? { uid: item.attributes.uid } : skipToken);
+  const { data } = useFetchToolDetailsQuery(isModalOpen && !isDeleteAction ? { uid: item.attributes.uid } : skipToken);
 
-  const showCourseCategory = data?.data?.attributes;
+  const { data: allEduLevels } = useFetchEduLevelsQuery();
 
+  const showTools = data?.data?.attributes;
   const [form] = AntdForm.useForm();
 
   useEffect(() => {
-    if (isModalOpen) {
-      refetch();
+    if (showTools) {
+      const newInitialValues = updatedInitialValues(showTools);
+      setInitialValues(newInitialValues);
+      form.setFieldsValue(newInitialValues);
     }
-  }, [isModalOpen, refetch]);
+  }, [showTools, form]);
 
-  useEffect(() => {
-    const newInitialValues = updatedInitialValues(showCourseCategory);
-    setInitialValues(newInitialValues);
-
-    form.setFieldsValue(newInitialValues);
-  }, [showCourseCategory, form]);
-
-  const handleOnUpdate = async (values: ICourseCategoryType) => {
-    const courseCategoryData: ICourseCategory = {
-      course_category: {
-        name: values.name,
-        subfaculty_key: values.subfaculty_key,
-      },
-    };
-
-    const response = await updateCourseCategoryMutation({
-      id: item.attributes.uid,
-      data: courseCategoryData,
-    });
-    const { data } = response;
-
-    if (data?.success) {
-      toggleModal();
-      form.resetFields();
-    }
-  };
-
-  const handleOnDelete = async () => {
-    const response = await deleteCourseCategoryMutation(item.attributes.uid);
-    const { data } = response;
-
-    if (data?.success) {
-      toggleModal();
-    }
-  };
+  // to pass it in the edit field
+  const matchedEduLevel = allEduLevels?.data.edu_levels_list.find(
+    (eduLevel) => eduLevel.value === showTools?.edu_level,
+  )?.label;
 
   const togglePopoverOpen = () => setIsOpen(!isOpen);
   const toggleModal = () => setIsModalOpen(!isModalOpen);
+
+  // handle update function for Edit Tool
+  const handleOnUpdate = useCallback(
+    async (values: IToolsCreateValues) => {
+      try {
+        const response = await updateTool({
+          uid: showTools?.uid || "",
+          tool: values,
+        });
+        if (response?.data?.success) {
+          toggleModal();
+        }
+      } catch (error) {
+        console.error(error);
+      }
+    },
+    [showTools, toggleModal, updateTool],
+  );
+
+  const handleOnDelete = async () => {
+    try {
+      const response = await deleteTool(item.attributes.uid || "");
+
+      if (response.data?.success) {
+        toggleModal();
+      }
+    } catch (error) {
+      console.error("Error during tool deletion:", error);
+    }
+  };
 
   return (
     <NewCustomActionPopoverComponent
       formName={formName}
       form={form}
-      actionListArray={toolsActionList}
+      actionListArray={actionList}
       isOpen={isOpen}
       selectedAction={selectedAction}
       togglePopoverOpen={togglePopoverOpen}
@@ -106,6 +122,9 @@ const ToolsActionPopoverContainer: React.FC<IToolsActionPopoverContainer> = ({ i
         handleFormSubmit={isDeleteAction ? handleOnDelete : handleOnUpdate}
         initialValues={initialValues}
         isDeleteAction={isDeleteAction}
+        toolName={item.attributes.tool_name}
+        chooseMethodValues={toolsDropdownData}
+        eduLevelOnEdit={matchedEduLevel}
       />
     </NewCustomActionPopoverComponent>
   );

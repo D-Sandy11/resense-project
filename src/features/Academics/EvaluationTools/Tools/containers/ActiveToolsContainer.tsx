@@ -1,15 +1,67 @@
-import React from "react";
+import React, { useState } from "react";
 import ActiveToolsComponent from "../components/ActiveToolsComponent";
-import { useFetchToolListQuery } from "@/features/Academics/EvaluationTools/Tools/api";
+import { IActiveToolsContainer, IToolResponse } from "../Tools";
 
-const ActiveToolsContainer: React.FC = () => {
-  const is_active = true;
-  //   const [is_active, setIsActive] = useState<boolean>(true);
-  // const [eduLevel, setEduLevel] = useState<string>("");
+const ActiveToolsContainer: React.FC<IActiveToolsContainer> = ({
+  data,
+  title,
+  chooseMethodValues,
+  handleFormSubmit,
+  isModalOpen,
+  toggleModalOpen,
+  handleOnCancel,
+  selectedEduLevel,
+  selectedEduLevelLabel,
+  length,
+  form,
+  isLoading,
+  transformToolData,
+}) => {
+  // Pagination States
+  const [currentPage, setCurrentPage] = useState<number>(1);
+  const [pageSize, setPageSize] = useState<number>(2);
 
-  const { data: toolsList, isLoading } = useFetchToolListQuery({ is_active });
+  // Search state
+  const [searchTerm, setSearchTerm] = useState<string>("");
 
-  return <ActiveToolsComponent data={toolsList?.data} isLoading={isLoading} />;
+  const handleTableChange = () => {
+    setCurrentPage(currentPage);
+    setPageSize(pageSize);
+  };
+
+  // Handle search input change
+  const handleOnSearch = (value: string) => {
+    setSearchTerm(value.toLowerCase());
+  };
+
+  // Filter the data based on the search term
+  const filteredData = data?.data?.filter((item: IToolResponse) =>
+    item.attributes.tool_name.toLowerCase().includes(searchTerm),
+  );
+
+  return (
+    <ActiveToolsComponent
+      data={filteredData}
+      title={title}
+      chooseMethodValues={chooseMethodValues}
+      isLoading={isLoading}
+      form={form}
+      isModalOpen={isModalOpen}
+      toggleModalOpen={toggleModalOpen}
+      handleOnCancel={handleOnCancel}
+      handleFormSubmit={handleFormSubmit}
+      selectedEduLevel={selectedEduLevel}
+      selectedEduLevelLabel={selectedEduLevelLabel}
+      length={length}
+      currentPage={currentPage}
+      setCurrentPage={setCurrentPage}
+      pageSize={pageSize}
+      setPageSize={setPageSize}
+      handleTableChange={handleTableChange}
+      handleOnSearch={handleOnSearch}
+      transformToolData={transformToolData}
+    />
+  );
 };
 
 export default ActiveToolsContainer;

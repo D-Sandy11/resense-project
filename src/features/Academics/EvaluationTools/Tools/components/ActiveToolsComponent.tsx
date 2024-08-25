@@ -3,22 +3,45 @@ import { IActiveToolsComponent } from "../Tools";
 import { AntdButton, AntdCol, AntdFlex, AntdRow, AntdInput, AntdTypography } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
 import { CustomTable } from "@/shared/CustomTable";
-import { toolsColumns } from "../utils";
+import { CREATE_FORM, initialValue, toolsColumns } from "../utils";
+import NewCustomModal from "@/shared/NewCustomModal";
+import ToolsModalBody from "./ToolsModalBody";
 
 const { Search } = AntdInput;
+const formName = CREATE_FORM;
 
-const ActiveToolsComponent: React.FC<IActiveToolsComponent> = ({ data, isLoading }) => {
+const ActiveToolsComponent: React.FC<IActiveToolsComponent> = ({
+  data,
+  isLoading,
+  form,
+  isModalOpen,
+  chooseMethodValues,
+  handleOnCancel,
+  toggleModalOpen,
+  title,
+  handleFormSubmit,
+  selectedEduLevel,
+  selectedEduLevelLabel,
+  length,
+  pageSize,
+  setPageSize,
+  setCurrentPage,
+  handleOnSearch,
+  transformToolData,
+}) => {
   return (
     <AntdFlex vertical>
       {/* Title Section */}
       <AntdFlex justify="space-between" align="center" style={{ padding: "20px 20px" }} className="mb-0.25">
         <AntdTypography.Title level={5} className="fw-bold">
-          {translator("evaluationTools.active")}
+          {title}
+          {/* {translator("evaluationTools.active")} */}
         </AntdTypography.Title>
 
+        {/* Create A new Tool */}
         <AntdFlex>
           <AntdButton type="default">{translator("evaluationTools.import")}</AntdButton>
-          <AntdButton style={{ marginLeft: "10px" }} type="primary">
+          <AntdButton onClick={toggleModalOpen} style={{ marginLeft: "10px" }} type="primary">
             {translator("evaluationTools.newTool")}
           </AntdButton>
         </AntdFlex>
@@ -31,6 +54,7 @@ const ActiveToolsComponent: React.FC<IActiveToolsComponent> = ({ data, isLoading
             className="rs-search-box rs-search-box-clear"
             placeholder={translator("evaluationTools.searchPlaceholder")}
             allowClear
+            onSearch={handleOnSearch}
           />
         </AntdCol>
       </AntdRow>
@@ -39,13 +63,48 @@ const ActiveToolsComponent: React.FC<IActiveToolsComponent> = ({ data, isLoading
       <AntdFlex className="flex-1 ovf-y">
         <CustomTable
           scroll={{ x: true, y: "true" }}
-          dataSource={data || []}
+          dataSource={data}
           columns={toolsColumns()}
           isLoading={isLoading}
-          isPagination={false}
+          isPagination={{
+            showQuickJumper: true,
+            showSizeChanger: true,
+            pageSize: pageSize,
+            total: length,
+            onChange: (page, pageSize) => {
+              setCurrentPage(page);
+              setPageSize(pageSize);
+            },
+          }}
           className="rs-org-scroll-table"
         />
       </AntdFlex>
+
+      <NewCustomModal
+        form={form}
+        formName={formName}
+        title={translator("evaluationTools.createTitle")}
+        isOpen={isModalOpen}
+        closable={false}
+        footer={null}
+        primaryButtonText={translator("courseMaster.createButton")}
+        cancelText={translator("courseMaster.cancelButton")}
+        handleOnCancel={handleOnCancel}
+        className="rs-org-modal rs-org-modal-md"
+      >
+        <ToolsModalBody
+          formName={formName}
+          isDeleteAction={false}
+          form={form}
+          title={translator("evaluationTools.createTitle")}
+          initialValues={initialValue}
+          chooseMethodValues={chooseMethodValues}
+          handleFormSubmit={handleFormSubmit}
+          selectedEduLevel={selectedEduLevel}
+          selectedEduLevelLabel={selectedEduLevelLabel}
+          transformToolData={transformToolData}
+        />
+      </NewCustomModal>
     </AntdFlex>
   );
 };

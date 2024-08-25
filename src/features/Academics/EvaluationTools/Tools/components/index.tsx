@@ -3,14 +3,73 @@ import React from "react";
 import { AntdFlex, AntdTypography, AntdSelect } from "@/core/AntdWrappers";
 import CustomTabs from "@/shared/CustomTab";
 import translator from "@/i18n/translator";
-import { IToolsComponent } from "../Tools";
-import InactiveToolsContainer from "../containers/InactiveToolsContainer";
+import { IToolsComponent, IValueLabel } from "../Tools";
 import ActiveToolsContainer from "../containers/ActiveToolsContainer";
 
-const ToolsComponent: React.FC<IToolsComponent> = () => {
+const ToolsComponent: React.FC<IToolsComponent> = ({
+  inactiveData,
+  activeData,
+  eduLevels,
+  selectedEduLevel,
+  selectedEduLevelLabel,
+  chooseMethodValues,
+  handleEduLevelChange,
+  handleFormSubmit,
+  toggleModalOpen,
+  handleOnCancel,
+  isModalOpen,
+  form,
+  lengthOfActiveToolsList,
+  lengthOfInActiveToolsList,
+  activeToolsIsLoading,
+  inactiveToolsIsLoading,
+  transformToolData,
+}) => {
   const items = [
-    { key: "active", label: "Active", children: <ActiveToolsContainer /> },
-    { key: "inactive", label: "Inactive", children: <InactiveToolsContainer /> },
+    {
+      key: "active",
+      label: "Active",
+      children: (
+        <ActiveToolsContainer
+          data={activeData}
+          title={translator("evaluationTools.active")}
+          chooseMethodValues={chooseMethodValues}
+          handleFormSubmit={handleFormSubmit}
+          toggleModalOpen={toggleModalOpen}
+          isModalOpen={isModalOpen}
+          handleOnCancel={handleOnCancel}
+          handleEduLevelChange={handleEduLevelChange}
+          selectedEduLevel={selectedEduLevel}
+          selectedEduLevelLabel={selectedEduLevelLabel}
+          length={lengthOfActiveToolsList}
+          form={form}
+          isLoading={activeToolsIsLoading}
+          transformToolData={transformToolData}
+        />
+      ),
+    },
+    {
+      key: "inactive",
+      label: "Inactive",
+      children: (
+        <ActiveToolsContainer
+          data={inactiveData}
+          title={translator("evaluationTools.inactive")}
+          chooseMethodValues={chooseMethodValues}
+          handleFormSubmit={handleFormSubmit}
+          toggleModalOpen={toggleModalOpen}
+          isModalOpen={isModalOpen}
+          handleOnCancel={handleOnCancel}
+          handleEduLevelChange={handleEduLevelChange}
+          selectedEduLevel={selectedEduLevel}
+          selectedEduLevelLabel={selectedEduLevelLabel}
+          length={lengthOfInActiveToolsList}
+          form={form}
+          isLoading={inactiveToolsIsLoading}
+          transformToolData={transformToolData}
+        />
+      ),
+    },
   ];
 
   return (
@@ -18,7 +77,12 @@ const ToolsComponent: React.FC<IToolsComponent> = () => {
       {/* Select Edu level section */}
       <AntdFlex>
         <AntdFlex className="flex-1 ovf-y" justify="flex-end" style={{ padding: "6px 20px" }}>
-          <AntdSelect placeholder="Select Education Level" />
+          <AntdSelect
+            placeholder={translator("evaluationTools.selectEduLevel")}
+            options={eduLevels?.data.edu_levels_list}
+            value={selectedEduLevel}
+            onChange={(value, label) => handleEduLevelChange(value, label as IValueLabel)}
+          />
         </AntdFlex>
       </AntdFlex>
 

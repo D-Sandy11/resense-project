@@ -4,33 +4,38 @@ import { DELETE, EDIT, ACTIVATE, DEACTIVATE } from "@/features/Settings/constant
 import translator from "@/i18n/translator";
 import { IAction } from "@/shared/NewCustomActionPopover/newCustomActionPopover";
 import { LEFT, RIGHT } from "@/features/Employees/EmployeesRecords/constants";
-import { IToolColumns, IToolResponse } from "./Tools";
-// import { ColumnsType } from "@/core/AntdWrappers";
+import { IToolAttributes, IToolColumns, IToolResponse } from "./Tools";
 import ToolsActionPopoverContainer from "./containers/ToolsActionPopoverContainer";
-//Action list configuration
-export const toolsActionList: Array<IAction> = [
-  {
-    key: EDIT,
-    value: "modal.edit",
-    modalTitle: "Edit Tool",
-  },
-  {
-    key: DELETE,
-    value: "modal.delete",
-    modalTitle: "Delete Tool",
-  },
-  {
-    key: ACTIVATE,
-    value: "modal.activate",
-    modalTitle: "Activate Tool",
-  },
-  {
-    key: DEACTIVATE,
-    value: "modal.deactivate",
-    modalTitle: "Deactivate Tool",
-  },
-];
 
+// My constants
+export const CREATE_FORM = "createTools";
+export const DELETE_FORM = "deleteTools";
+export const UPDATE_FORM = "updateTools";
+export const ACTIVATE_FORM = "activateTools";
+export const DEACTIVATE_FORM = "deactivateTools";
+export const FETCH_TOOLS_LIST = "fetch_tools_list";
+export const EDU_LEVEL_LIST = "edu_level_list";
+
+//Action list configuration
+export const getToolsActionList = (isActive: boolean): Array<IAction> => {
+  return [
+    {
+      key: EDIT,
+      value: "modal.edit",
+      modalTitle: "Edit Tool",
+    },
+    {
+      key: DELETE,
+      value: "modal.delete",
+      modalTitle: "Delete Tool",
+    },
+    {
+      key: isActive ? DEACTIVATE : ACTIVATE,
+      value: isActive ? "modal.deactivate" : "modal.activate",
+      modalTitle: isActive ? "Deactivate Tool" : "Activate Tool",
+    },
+  ];
+};
 const onCellStyle = {
   onCell: () => ({
     style: {
@@ -51,7 +56,6 @@ export const toolDependencyFilters = () => [
 ];
 
 export const toolsColumns: () => IToolColumns[] = () => {
-  // debugger;
   const baseColumns: IToolColumns[] = [
     {
       title: translator("evaluationTools.columnTitle.toolName"),
@@ -98,23 +102,20 @@ export const toolsColumns: () => IToolColumns[] = () => {
     },
     {
       title: translator("evaluationTools.columnTitle.toolAssessmentMethod"),
-      dataIndex: ["attributes", "choose_methods", "tool"],
-      // dataIndex: ["attributes", "tool_assessment_method"],
+      // TODO: to ask whether choose_methods / tool assessment
+      // dataIndex: ["attributes", "choose_methods", "tool"],
+      dataIndex: ["attributes", "tool_assessment_method"],
       key: "choose_methods_tool",
       ...onCellStyle,
     },
-    // {
-    //   title: translator("evaluationTools.columnTitle.chooseMethods"),
-    //   dataIndex: ["attributes", "choose_methods", "tool"],
-    //   key: "choose_methods_tool",
-    //   ...onCellStyle,
-    // },
     {
       title: translator("employee.employeeRecord.columnTitle.action"),
       key: "operation",
       fixed: RIGHT,
       ...onCellStyle,
-      render: (item: IToolResponse) => <ToolsActionPopoverContainer item={item} />,
+      render: (item: IToolResponse) => (
+        <ToolsActionPopoverContainer item={item} actionList={getToolsActionList(item?.attributes?.is_active || true)} />
+      ),
     },
   ];
 
@@ -134,3 +135,43 @@ export const filterDataTools = () => [
     items: "tool",
   },
 ];
+
+export const yesOrNoOptions = () => [
+  { value: "yes", label: translator("evaluationTools.radioOptions.yes") },
+  { value: "no", label: translator("evaluationTools.radioOptions.no") },
+];
+
+export const dependencyOptions = () => [
+  { label: translator("evaluationTools.text.independent"), value: "independent" },
+  { label: translator("evaluationTools.text.dependent"), value: "dependent" },
+];
+
+export const assessmentLevelOptions = () => [
+  { label: translator("evaluationTools.text.internal"), value: "internal" },
+  { label: translator("evaluationTools.text.external"), value: "external" },
+];
+
+export const initialValue = {
+  tool_name: "",
+  tool_dependency: "",
+  assessment_level: "",
+  co_attaint_applicability: "",
+  publish: "",
+  end_exam_tool: "",
+  tool_assessment_method: "",
+  choose_methods: {},
+  dependent_tools: {},
+};
+
+export const updatedInitialValues = (values: IToolAttributes | undefined) => ({
+  tool_name: values?.tool_name,
+  tool_dependency: values?.tool_dependency,
+  edu_level: values?.edu_level,
+  assessment_level: values?.assessment_level,
+  co_attaint_applicability: values?.co_attaint_applicability,
+  publish: values?.publish,
+  end_exam_tool: values?.end_exam_tool,
+  tool_assessment_method: values?.tool_assessment_method,
+  choose_methods: values?.choose_methods,
+  dependent_tools: values?.dependent_tools,
+});
