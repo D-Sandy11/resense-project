@@ -31,7 +31,13 @@ const EducationalUnitModalBody: React.FC<IEducationalUnitModal> = ({ formik }) =
             validateStatus={touched.code && errors.code ? "error" : ""}
             help={touched.code && errors.code ? translator(errors.code) : ""}
           >
-            <AntdInput name="code" type="text" value={values.code} onBlur={handleBlur} onChange={handleChange} />
+            <AntdInput
+              name="code"
+              type="text"
+              value={values.code.toUpperCase()}
+              onBlur={handleBlur}
+              onChange={handleChange}
+            />
           </AntdForm.Item>
         </AntdCol>
       </AntdRow>
