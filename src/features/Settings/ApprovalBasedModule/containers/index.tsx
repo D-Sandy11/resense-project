@@ -1,15 +1,11 @@
 import React, { useState, useEffect } from "react";
-import ApprovalBasedModuleComponent from "@/features/Settings/ApprovalBasedModule/components";
-import {
-  useFetchApprovalListQuery,
-  useFetchApprovalDataQuery,
-  useFetchEmployeesListQuery,
-  useFetchPostionListQuery,
-  useUpdateApprovalBasedModuleMutation,
-} from "@/features/Settings/ApprovalBasedModule/api";
-import { IModuleData } from "@/features/Settings/ApprovalBasedModule/utils";
+
 import { AntdForm } from "@/core/AntdWrappers";
+
+import ApprovalBasedModuleComponent from "@/features/Settings/ApprovalBasedModule/components";
+
 import {
+  IApproverOrIssuerRole,
   IRequesterRole,
   IRole,
   ITransformedValues,
@@ -17,11 +13,15 @@ import {
   RequesterItem,
 } from "@/features/Settings/ApprovalBasedModule/ApprovalBasedModule";
 
-interface IApproverOrIssuerRole {
-  roleable_type: string;
-  roleable_id: string;
-  order?: string;
-}
+import {
+  useFetchApprovalListQuery,
+  useFetchApprovalDataQuery,
+  useFetchEmployeesListQuery,
+  useFetchPostionListQuery,
+  useUpdateApprovalBasedModuleMutation,
+} from "@/features/Settings/ApprovalBasedModule/api";
+
+import { IModuleData } from "@/features/Settings/ApprovalBasedModule/utils";
 
 const ApprovalBasedModuleContainer: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -106,7 +106,6 @@ const ApprovalBasedModuleContainer: React.FC = () => {
 
     console.log("ExistingRolesDelete", existingRoles);
 
-    // Determine which roleable_ids are no longer present in new values
     // Determine which roleable_ids are no longer present in new values
     const to_delete = existingRoles
       .filter((item) => {
