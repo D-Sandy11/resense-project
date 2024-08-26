@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 
 import { AntdRow, AntdCol, AntdSelect, AntdFlex, AntdButton, Steps } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
@@ -10,6 +10,13 @@ const QuestionTypeModalBody: React.FC<IQuestionTypeModalBody> = ({
   handleSelectChange,
   onDropdownChange,
 }) => {
+  const [selectedQuestionType, setSelectedQuestionType] = useState<string | undefined>(undefined);
+
+  const handleSelect = (value: string) => {
+    setSelectedQuestionType(value);
+    onDropdownChange(value);
+  };
+
   return (
     <AntdFlex vertical gap={20} className="flex-1 ovf-y pt-0.25 px-0.75">
       <AntdFlex className="rs-org-steps-wrap py-1">
@@ -30,16 +37,21 @@ const QuestionTypeModalBody: React.FC<IQuestionTypeModalBody> = ({
             placeholder={translator("questionBank.selectQuestionType")}
             className="wp100"
             options={questionTypes}
-            onChange={onDropdownChange}
+            onChange={handleSelect}
           />
         </AntdCol>
       </AntdRow>
       <AntdFlex>
-        <AntdButton type="primary" onClick={handleSelectChange}>
+        <AntdButton
+          type="primary"
+          onClick={handleSelectChange}
+          disabled={!selectedQuestionType} // Disable button if no option is selected
+        >
           {translator("questionBank.save")}
         </AntdButton>
       </AntdFlex>
     </AntdFlex>
   );
 };
+
 export default QuestionTypeModalBody;

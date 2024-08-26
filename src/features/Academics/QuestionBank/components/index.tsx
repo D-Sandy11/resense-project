@@ -10,8 +10,9 @@ import { initialValue } from "../utils";
 import { IQuestionBankComponent } from "../QuestionBank";
 import CustomModal from "@/shared/CustomModal";
 import QuestionTypeModalBody from "./QuestionTypeModalBody";
-import QuestionBankModalBody from "./CreateQuestionBankModalBody";
+import QuestionBankModalBody from "./QuestionBankModalBody";
 import { FORM } from "../constant";
+import ComprehensiveQuestionModalBody from "./ComprehensiveQuestionModalBody";
 
 const { Search } = AntdInput;
 
@@ -43,6 +44,18 @@ const QuestionBankComponent: React.FC<IQuestionBankComponent> = ({
   handleAddOptions,
   handleOptionChange,
   OpenDifficultyModel,
+  handleOnCancelSubModal,
+  toggleSubModal,
+  isSubModalOpen,
+  handleAddSubQuestion,
+  handleEditSubQuestion,
+  handleSubModalSubmit,
+  subQuestions,
+  editingIndex,
+  comprehensive_question_form,
+  handleSubQuestionType,
+  subQuestionType,
+  subOptions,
 }) => {
   return (
     <AntdFlex vertical gap={20} className="flex-1 ovf-y pt-0.25 px-0.75">
@@ -114,7 +127,7 @@ const QuestionBankComponent: React.FC<IQuestionBankComponent> = ({
             isStep1 ? translator("questionBank.modal.nextButton") : translator("questionBank.modal.createButton")
           }
           cancelText={translator("questionBank.modal.cancelButton")}
-          handlePrimaryButtonClick={form.submit}
+          handlePrimaryButtonClick={questionType === "comprehension" ? comprehensive_question_form.submit : form.submit}
           handleOnCancel={handleOnCancel}
         >
           {isStep1 ? (
@@ -122,6 +135,33 @@ const QuestionBankComponent: React.FC<IQuestionBankComponent> = ({
               questionTypes={questionBankDropdownList?.question_types}
               onDropdownChange={onDropdownChange}
               handleSelectChange={handleSelectChange}
+            />
+          ) : questionType === "comprehension" ? (
+            <ComprehensiveQuestionModalBody
+              form={form}
+              comprehensive_question_form={comprehensive_question_form}
+              formName={FORM}
+              handleOnSubmitForm={handleOnSubmitForm}
+              difficultyLevel={questionBankDropdownList?.difficulty_level}
+              handleRadioChange={handleRadioChange}
+              questionTypes={questionBankDropdownList?.question_types}
+              handleCheckBoxChange={handleCheckBoxChange}
+              initialValues={initialValue}
+              handleAddOptions={handleAddOptions}
+              handleOptionChange={handleOptionChange}
+              OpenDifficultyModel={OpenDifficultyModel}
+              isDeleteAction={false}
+              handleOnCancelSubModal={handleOnCancelSubModal}
+              toggleSubModal={toggleSubModal}
+              isSubModalOpen={isSubModalOpen}
+              handleAddSubQuestion={handleAddSubQuestion}
+              handleEditSubQuestion={handleEditSubQuestion}
+              handleSubModalSubmit={handleSubModalSubmit}
+              subQuestions={subQuestions}
+              editingIndex={editingIndex}
+              handleSubQuestionType={handleSubQuestionType}
+              subQuestionType={subQuestionType}
+              subOptions={subOptions}
             />
           ) : (
             <QuestionBankModalBody
@@ -138,6 +178,7 @@ const QuestionBankComponent: React.FC<IQuestionBankComponent> = ({
               handleOptionChange={handleOptionChange}
               isDeleteAction={false}
               OpenDifficultyModel={OpenDifficultyModel}
+              IsStepsHeaderVisible={true}
             />
           )}
         </CustomModal>

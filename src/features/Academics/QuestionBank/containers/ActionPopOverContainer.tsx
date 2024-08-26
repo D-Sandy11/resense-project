@@ -3,6 +3,7 @@ import React from "react";
 import { AntdForm } from "@/core/AntdWrappers";
 
 import {
+  IQuestionBankApiCreateResponse,
   IQuestionBankApiRequestData,
   IQuestionBankApiResponseAttributes,
   IQuestionBankApiResponseData,
@@ -16,12 +17,13 @@ import {
 } from "../api";
 import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
 import { initialValue, programActionList, updatedInitialValues } from "../utils";
-import QuestionBankModalBody from "../components/CreateQuestionBankModalBody";
+import QuestionBankModalBody from "../components/QuestionBankModalBody";
 import { DELETE, DELETE_FORM, UPDATE_FORM } from "../constant";
 import { skipToken } from "@reduxjs/toolkit/query";
+// import ComprehensiveQuestionModalBody from "../components/ComprehensiveQuestionModalBody";
 
 interface IActionPopoverContainer {
-  item: IQuestionBankApiResponseData;
+  item?: IQuestionBankApiResponseData;
 }
 
 const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => {
@@ -32,7 +34,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
   const isDeleteAction = selectedAction === DELETE;
   const formName = isDeleteAction ? DELETE_FORM : UPDATE_FORM;
 
-  const [initialValues, setInitialValues] = useState<IQuestionBankApiResponseAttributes | undefined>(initialValue);
+  const [initialValues, setInitialValues] = useState<IQuestionBankApiCreateResponse>(initialValue);
 
   const [isOpen, setIsOpen] = useState(false);
   const togglePopoverOpen = () => setIsOpen(!isOpen);
@@ -42,7 +44,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
 
   const [updateQuestionBank] = useUpdateQuestionBankMutation();
   const [deleteQuestionBankMutation] = useDeleteQuestionBankMutation();
-  const { data } = useShowQuestionBankQuery(isModalOpen ? { uid: item.attributes.uid } : skipToken);
+  const { data } = useShowQuestionBankQuery(isModalOpen ? { uid: item?.attributes.uid } : skipToken);
 
   const showCourseCategory = data?.data?.attributes;
 
@@ -59,7 +61,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
       },
     };
     const response = await updateQuestionBank({
-      id: item.attributes.uid ?? "",
+      id: item?.attributes.uid ?? "",
       data: questionBankData,
     });
     const { data } = response;
@@ -70,7 +72,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
   };
 
   const handleOnDelete = async () => {
-    const response = await deleteQuestionBankMutation(item.attributes.uid);
+    const response = await deleteQuestionBankMutation(item?.attributes.uid);
     const { data } = response;
 
     if (data?.success) {
@@ -117,18 +119,49 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
       setSelectedAction={setSelectedAction}
       className={!isDeleteAction ? "rs-org-modal rs-org-modal-md" : "rs-org-modal rs-org-modal-sm"}
     >
-      <QuestionBankModalBody
-        form={form}
-        formName={formName}
-        handleOnSubmitForm={isDeleteAction ? handleOnDelete : handleOnSubmitForm}
-        difficultyLevel={questionBankDropdownList?.data?.difficulty_level}
-        options={options}
-        handleRadioChange={handleRadioChange}
-        questionType={showCourseCategory?.question_type ?? ""}
-        handleCheckBoxChange={handleCheckBoxChange}
-        isDeleteAction={isDeleteAction}
-        initialValues={initialValues}
-      />
+      {item?.attributes.question_type === "comprehension" ? (
+        <></>
+      ) : (
+        // <ComprehensiveQuestionModalBody
+        //   form={form}
+        //   comprehensive_question_form={comprehensive_question_form}
+        //   formName={FORM}
+        //   handleOnSubmitForm={handleOnSubmitForm}
+        //   difficultyLevel={questionBankDropdownList?.difficulty_level}
+        //   handleRadioChange={handleRadioChange}
+        //   questionTypes={questionBankDropdownList?.question_types}
+        //   handleCheckBoxChange={handleCheckBoxChange}
+        //   initialValues={initialValues}
+        //   handleAddOptions={handleAddOptions}
+        //   handleOptionChange={handleOptionChange}
+        //   OpenDifficultyModel={OpenDifficultyModel}
+        //   isDeleteAction={false}
+        //   handleOnCancelSubModal={handleOnCancelSubModal}
+        //   toggleSubModal={toggleSubModal}
+        //   isSubModalOpen={isSubModalOpen}
+        //   handleAddSubQuestion={handleAddSubQuestion}
+        //   handleEditSubQuestion={handleEditSubQuestion}
+        //   handleSubModalSubmit={handleSubModalSubmit}
+        //   subQuestions={subQuestions}
+        //   editingIndex={editingIndex}
+        //   handleSubQuestionType={handleSubQuestionType}
+        //   subQuestionType={subQuestionType}
+        //   subOptions={subOptions}
+        // />
+        <QuestionBankModalBody
+          form={form}
+          formName={formName}
+          handleOnSubmitForm={isDeleteAction ? handleOnDelete : handleOnSubmitForm}
+          difficultyLevel={questionBankDropdownList?.data?.difficulty_level}
+          options={options}
+          handleRadioChange={handleRadioChange}
+          questionType={showCourseCategory?.question_type ?? ""}
+          handleCheckBoxChange={handleCheckBoxChange}
+          isDeleteAction={isDeleteAction}
+          initialValues={initialValues}
+          IsStepsHeaderVisible={false}
+        />
+      )}
     </NewCustomActionPopoverComponent>
   );
 };

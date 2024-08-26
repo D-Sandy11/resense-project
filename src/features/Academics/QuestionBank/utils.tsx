@@ -4,7 +4,7 @@ import { DELETE, EDIT } from "./constant";
 import {
   IDifficultyLevelApiResponseAttributes,
   IDifficultyLevelApiResponseData,
-  IQuestionBankApiResponseAttributes,
+  IQuestionBankApiCreateResponse,
   IQuestionBankApiResponseData,
   IQuestionBankColumns,
 } from "./QuestionBank";
@@ -12,7 +12,7 @@ import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
 import ActionPopoverContainer from "./containers/ActionPopOverContainer";
 import DifficultyLevelActionPopOver from "./DifficultyLevel/containers/DifficultyLevelActionPopOver";
 
-export const updatedInitialValues = (questionBankData: IQuestionBankApiResponseAttributes | undefined) => ({
+export const updatedInitialValues = (questionBankData: IQuestionBankApiCreateResponse | undefined) => ({
   difficulty_level: questionBankData?.difficulty_level,
   question_type: questionBankData?.question_type,
   correct_answer: questionBankData?.correct_answer,
@@ -20,6 +20,20 @@ export const updatedInitialValues = (questionBankData: IQuestionBankApiResponseA
   options: questionBankData?.options,
   difficulty_level_uid: questionBankData?.difficulty_level_uid,
 });
+
+export const getOptionsByType = (type: string) => {
+  switch (type) {
+    case "multiple_choice":
+    case "multiple_response":
+      return { a: "", b: "", c: "", d: "" };
+    case "true_false":
+      return { a: "", b: "" };
+    case "essay":
+      return { a: "" };
+    default:
+      return {};
+  }
+};
 
 export const questionBankColumns: () => IQuestionBankColumns[] = () => [
   {
@@ -109,16 +123,12 @@ export const filterData = () => [
   },
 ];
 
-export const initialValue: IQuestionBankApiResponseAttributes = {
-  id: "",
-  uid: "",
+export const initialValue: IQuestionBankApiCreateResponse = {
   question_type: "",
-  difficulty_level: "",
+  difficulty_level_uid: "",
   question: "",
-  author: "",
-  difficulty_level_uid: undefined,
-  correct_answer: undefined,
-  options: undefined,
+  options: {},
+  correct_answer: [],
 };
 
 export const difficultyLevelColumns = () => [

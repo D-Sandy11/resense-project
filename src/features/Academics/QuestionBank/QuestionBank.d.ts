@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+
 import { FormInstance } from "antd";
 export interface IDropdownValues {
   value: string;
@@ -19,7 +21,7 @@ export interface IQuestionBankShowApiResponse {
 export interface IQuestionBankApiResponseData {
   id: string;
   type: string;
-  attributes: IQuestionBankApiResponseAttributes;
+  attributes: IQuestionBankApiCreateResponse;
 }
 
 export interface IQuestionBankApiResponseAttributes {
@@ -56,12 +58,21 @@ export interface IQuestionBankApiEditRequest {
 }
 export interface IQuestionBankApiRequestData {
   question_bank: {
-    difficulty_level_uid: string | undefined;
+    difficulty_level_uid?: string | undefined;
     question_type: string | undefined;
-    correct_answer: string[] | undefined;
+    correct_answer?: string[] | undefined;
     question: string | undefined;
-    options: { [key: string]: string } | undefined;
+    options?: { [key: string]: string } | undefined;
+    sub_questions?: any;
   };
+}
+
+export interface ISubQuestion {
+  difficulty_level_uid?: string | undefined;
+  question_type: string | undefined;
+  correct_answer?: string[] | undefined;
+  question: string | undefined;
+  options?: { [key: string]: string } | undefined;
 }
 
 export interface IQuestionBankMutationResponse {
@@ -74,10 +85,12 @@ export interface IQuestionBankMutationResponse {
 }
 
 export interface IQuestionBankApiCreateResponse {
-  difficulty_level_uid: string;
-  question_type: string;
-  correct_answer: string[];
-  question: string;
+  uid?: string;
+  difficulty_level?: string;
+  difficulty_level_uid: string | undefined;
+  question_type: string | undefined;
+  correct_answer: string[] | undefined;
+  question: string | undefined;
   options: { [key: string]: string } | undefined;
 }
 
@@ -114,14 +127,23 @@ export interface IQuestionBankComponent {
   handleAddOptions: () => void;
   handleOptionChange: (key: string, value: string) => void;
   OpenDifficultyModel: () => void;
+  isSubModalOpen: boolean;
+  handleOnCancelSubModal: () => void;
+  toggleSubModal: () => void;
+  handleAddSubQuestion: () => void;
+  handleEditSubQuestion: (index: number) => void;
+  handleSubModalSubmit: (subQuestionData: IQuestionBankApiCreateResponse) => void;
+  subQuestions: IQuestionBankApiCreateResponse[];
+  editingIndex: number | null;
+  comprehensive_question_form: FormInstance;
+  handleSubQuestionType: (values: string) => void;
+  subQuestionType: string;
+  subOptions: { [key: string]: string };
 }
 
 export interface IQuestionBankDropdownApiResponse {
   success: true;
-  data: {
-    difficulty_level: IDropdownValues[];
-    question_types: IDropdownValues[];
-  };
+  data: any;
   message: string;
 }
 
@@ -144,8 +166,39 @@ export interface IQuestionBankModalBody {
   handleAddOptions?: () => void;
   handleOptionChange?: (key: string, value: string) => void;
   isDeleteAction: boolean;
-  initialValues: IQuestionBankApiResponseAttributes | undefined;
+  initialValues: IQuestionBankApiCreateResponse;
   OpenDifficultyModel?: () => void;
+  isSubModalOpen?: boolean;
+  toggleSubModal?: () => void;
+  handleOnCancelSubModal?: () => void;
+  IsStepsHeaderVisible: boolean;
+}
+
+export interface IComprehensiveQuestionModalBody {
+  form: FormInstance;
+  formName: string;
+  difficultyLevel: IDropdownValues[] | undefined;
+  handleOnSubmitForm: (IQuestionBankApiCreateResponse) => void;
+  handleRadioChange: (e: RadioChangeEvent) => void;
+  handleCheckBoxChange: (selectedKey: string[]) => void;
+  handleAddOptions?: () => void;
+  handleOptionChange?: (key: string, value: string) => void;
+  isDeleteAction: boolean;
+  initialValues: IQuestionBankApiCreateResponse;
+  OpenDifficultyModel?: () => void;
+  questionTypes: IDropdownValues[];
+  isSubModalOpen: boolean;
+  handleOnCancelSubModal: () => void;
+  toggleSubModal: () => void;
+  handleAddSubQuestion: () => void;
+  handleEditSubQuestion: (index: number) => void;
+  handleSubModalSubmit: (subQuestionData: IQuestionBankApiCreateResponse) => void;
+  subQuestions: IQuestionBankApiCreateResponse[];
+  editingIndex: number | null;
+  comprehensive_question_form: FormInstance;
+  handleSubQuestionType: (values: string) => void;
+  subQuestionType: string;
+  subOptions: { [key: string]: string };
 }
 
 export interface IQuestionBankColumns {

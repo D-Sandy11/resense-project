@@ -13,18 +13,17 @@ import {
   IQuestionBankApiCreateResponse,
   IQuestionBankMutationResponse,
 } from "../QuestionBank";
-import { filterData, questionBankColumns } from "../utils";
+import { filterData, getOptionsByType, questionBankColumns } from "../utils";
 import { AntdForm, AntdFormProps } from "@/core/AntdWrappers";
 import DifficultyLevelContainer from "../DifficultyLevel/containers";
 
 const QuestionBank = () => {
   const [options, setOptions] = useState({});
   const [answer, setAnswer] = useState<string[]>([]);
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [questionType, setQuestionType] = useState("");
+  const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
+  const [questionType, setQuestionType] = useState<string>("");
   const toggleModal = () => setIsModalOpen(!isModalOpen);
   const [isStep1, setIsStep1] = useState(true);
-  const handleSelectedStep = () => setIsStep1(!isStep1);
 
   const [showDifficultyLevel, setShowDifficultyLevel] = useState(false);
 
@@ -45,7 +44,17 @@ const QuestionBank = () => {
   const [filterValues, setFilterValues] = useState<IFilterValues[]>([]);
   const [filterString, setFilterString] = useState<string>("");
 
+  const [subQuestions, setSubQuestions] = useState<IQuestionBankApiCreateResponse[]>([]);
+  const [editingIndex, setEditingIndex] = useState<number | null>(null);
+
+  const [subQuestionType, setSubQuestionType] = useState<string>("");
+  const [subOptions, setSubOptions] = useState({});
+
+  const [isSubModalOpen, seIsSubModalOpen] = useState(false);
+  const toggleSubModal = () => seIsSubModalOpen(!isSubModalOpen);
+
   const [form] = AntdForm.useForm();
+  const [comprehensive_question_form] = AntdForm.useForm();
 
   const { data: questionBankDropdownList } = useFetchQuestionBankDropdownListQuery();
 
@@ -58,44 +67,7 @@ const QuestionBank = () => {
     filterString,
   });
 
-  const getOptionsByType = (type: string) => {
-    switch (type) {
-      case "multiple_choice":
-      case "multiple_response":
-        return { a: "", b: "", c: "", d: "" };
-      case "true_false":
-        return { a: "", b: "" };
-      case "essay":
-        return { a: "" };
-      default:
-        return {};
-    }
-  };
-
-  useEffect(() => {
-    setOptions(getOptionsByType(questionType));
-  }, [questionType]);
-
-  const handleOnSubmitForm: AntdFormProps<IQuestionBankApiCreateResponse>["onFinish"] = async (values) => {
-    console.log(values);
-    form.validateFields();
-
-    const response: IQuestionBankMutationResponse = await createQuestionBankMutation({
-      question_bank: {
-        difficulty_level_uid: values.difficulty_level_uid,
-        question_type: questionType,
-        correct_answer: answer,
-        options: options,
-        question: values.question,
-      },
-    });
-    const { data } = response;
-    if (data?.success) {
-      toggleModal();
-      setIsStep1(true);
-      form.resetFields();
-    }
-  };
+  const handleSelectedStep = () => setIsStep1(!isStep1);
 
   // function to handle when filter is applied
   const handleOnApply = (keys: string[], column: string) => {
@@ -163,20 +135,6 @@ const QuestionBank = () => {
     return col;
   });
 
-  useEffect(() => {
-    const filterString = filterValues?.reduce((acc, { column, value }) => {
-      const columnFilters = value?.map((val) => `filter[${column}][]=${val}`).join("&");
-      return acc ? `${acc}&${columnFilters}` : columnFilters;
-    }, "");
-
-    setFilterString(filterString);
-  }, [filterValues, filteredColumns]);
-
-  const handleOnCancel = () => {
-    toggleModal();
-    setIsStep1(true);
-    form.resetFields();
-  };
   const handleSelectChange = () => {
     handleSelectedStep();
   };
@@ -212,6 +170,104 @@ const QuestionBank = () => {
     setShowDifficultyLevel(true);
   };
 
+  const handleAddSubQuestion = () => {
+    setEditingIndex(null);
+    toggleSubModal();
+  };
+
+  const handleEditSubQuestion = (index: number) => {
+    setEditingIndex(index);
+    setQuestionType(subQuestions[index].question_type ?? "");
+    toggleSubModal();
+  };
+
+  useEffect(() => {
+    setOptions(getOptionsByType(questionType));
+  }, [questionType]);
+
+  useEffect(() => {
+    const filterString = filterValues?.reduce((acc, { column, value }) => {
+      const columnFilters = value?.map((val) => `filter[${column}][]=${val}`).join("&");
+      return acc ? `${acc}&${columnFilters}` : columnFilters;
+    }, "");
+
+    setFilterString(filterString);
+  }, [filterValues, filteredColumns]);
+
+  useEffect(() => {
+    setSubOptions(getOptionsByType(subQuestionType));
+  }, [subQuestionType]);
+
+  const handleOnSubmitForm: AntdFormProps<IQuestionBankApiCreateResponse>["onFinish"] = async (values) => {
+    const payload =
+      questionType === "comprehension"
+        ? {
+            question_bank: {
+              question_type: questionType,
+              question: values.question,
+              sub_questions: subQuestions.map((subQuestion) => ({
+                question_type: subQuestion.question_type,
+                question: subQuestion.question,
+                difficulty_level_uid: subQuestion.difficulty_level_uid,
+                options: subQuestion.options,
+                correct_answer: subQuestion.correct_answer,
+              })),
+            },
+          }
+        : {
+            question_bank: {
+              difficulty_level_uid: values.difficulty_level_uid,
+              question_type: questionType,
+              correct_answer: answer,
+              options: options,
+              question: values.question,
+            },
+          };
+
+    const response: IQuestionBankMutationResponse = await createQuestionBankMutation(payload);
+    const { data } = response;
+
+    if (data?.success) {
+      toggleModal();
+      setIsStep1(true);
+      questionType === "comprehension" ? comprehensive_question_form.resetFields : form.resetFields();
+      setSubQuestions([]);
+    }
+  };
+
+  const handleOnCancel = () => {
+    toggleModal();
+    setIsStep1(true);
+    questionType === "comprehension" ? comprehensive_question_form.resetFields : form.resetFields();
+  };
+
+  const handleOnCancelSubModal = () => {
+    toggleSubModal();
+  };
+
+  const handleSubModalSubmit = (subQuestionData: IQuestionBankApiCreateResponse) => {
+    // Add the subQuestionType to the subQuestionData
+    const updatedSubQuestionData = {
+      ...subQuestionData,
+      question_type: subQuestionType, // Ensure the question_type is correctly set
+    };
+
+    if (editingIndex !== null) {
+      // If editing, replace the existing sub-question with the new data
+      const updatedSubQuestions = [...subQuestions];
+      updatedSubQuestions[editingIndex] = updatedSubQuestionData;
+      setSubQuestions(updatedSubQuestions);
+    } else {
+      // If adding a new sub-question, append it to the array
+      setSubQuestions([...subQuestions, updatedSubQuestionData]);
+    }
+    handleOnCancelSubModal(); // Close the sub-modal after adding/editing
+  };
+
+  const handleSubQuestionType = (value: string) => {
+    setSubQuestionType(value);
+  };
+
   return (
     <>
       {showDifficultyLevel ? (
@@ -245,6 +301,18 @@ const QuestionBank = () => {
           handleOptionChange={handleOptionChange}
           handleSelectChange={handleSelectChange}
           OpenDifficultyModel={OpenDifficultyModel}
+          handleOnCancelSubModal={handleOnCancelSubModal}
+          toggleSubModal={toggleSubModal}
+          isSubModalOpen={isSubModalOpen}
+          handleAddSubQuestion={handleAddSubQuestion}
+          handleEditSubQuestion={handleEditSubQuestion}
+          handleSubModalSubmit={handleSubModalSubmit}
+          subQuestions={subQuestions}
+          editingIndex={editingIndex}
+          comprehensive_question_form={comprehensive_question_form}
+          handleSubQuestionType={handleSubQuestionType}
+          subQuestionType={subQuestionType}
+          subOptions={subOptions}
         />
       )}
     </>

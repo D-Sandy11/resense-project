@@ -926,6 +926,15 @@
     "answerOption": "Answer Option",
     "rightAnswer": "Right Answer",
     "refernceAnswer": "Reference Answer",
+    "addSubQuestion": "Add Sub Question",
+    "validations": {
+      "refrence_answer": "Please Enter Refrence Answer",
+      "correct_answer": "Correct Answer must be selected",
+      "options": "Please Enter Options",
+      "question": "please Enter Question",
+      "questionType": "Please Enter Question Type",
+      "difficultyLevel": "Please Enter Difficulty Level"
+    },
     "modal": {
       "selectQuestionType": "Select Question Type",
       "addQuestionContent": "Add Question Content",
