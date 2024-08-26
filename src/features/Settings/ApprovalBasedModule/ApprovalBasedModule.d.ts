@@ -230,3 +230,9 @@ export interface ITransformedValues {
   };
   // Add other properties as needed
 }
+
+export interface IApproverOrIssuerRole {
+  roleable_type: string;
+  roleable_id: string;
+  order?: string;
+}

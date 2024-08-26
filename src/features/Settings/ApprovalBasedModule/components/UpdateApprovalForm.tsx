@@ -1,13 +1,15 @@
 import React, { useState, useEffect } from "react";
-import { Form, Button, Select, Radio, Typography, Space, Divider } from "antd";
+
+import { AntdForm, AntdButton, Select, AntdRadio, Typography, Space, AntdDivider } from "@/core/AntdWrappers";
 import { PlusOutlined, DeleteOutlined } from "@ant-design/icons";
-import { AntdButton } from "@/core/AntdWrappers";
+import { RadioChangeEvent } from "antd/lib";
+
 import {
   ApproverData,
   IApprovalProcessFormProps,
   RequesterData,
 } from "@/features/Settings/ApprovalBasedModule/ApprovalBasedModule";
-import { RadioChangeEvent } from "antd/lib";
+import translator from "@/i18n/translator";
 
 const { Title, Text } = Typography;
 const { Option } = Select;
@@ -34,9 +36,9 @@ const ApprovalProcessForm: React.FC<IApprovalProcessFormProps> = ({
     issuerPosition?: string[];
     issuerEmployee?: string[];
   }>({
-    requester: "student",
-    approver: "no",
-    issuer: "no",
+    requester: translator("settings.approvalBasedModule.requesterName"),
+    approver: translator("settings.approvalBasedModule.noLabel"),
+    issuer: translator("settings.approvalBasedModule.noLabel"),
   });
 
   const employeeData = employeeDetails?.data?.employee_details || [];
@@ -50,29 +52,40 @@ const ApprovalProcessForm: React.FC<IApprovalProcessFormProps> = ({
       // Set initial values
       setInitialValues({
         requester: "student",
-        approver: approver && approver.data && approver.data.length > 0 ? "yes" : "no",
-        issuer: is_issuer_required ? "yes" : "no",
+        approver:
+          approver && approver.data && approver.data.length > 0
+            ? translator("settings.approvalBasedModule.yesLabel")
+            : translator("settings.approvalBasedModule.noLabel"),
+        issuer: is_issuer_required
+          ? translator("settings.approvalBasedModule.yesLabel")
+          : translator("settings.approvalBasedModule.noLabel"),
       });
 
-      setApproverEnabled(initialValues.approver === "yes");
+      setApproverEnabled(initialValues.approver === translator("settings.approvalBasedModule.yesLabel"));
       setIsIssuerRequired(is_issuer_required);
 
       // Handle requester data
       if (requester && requester.data && requester.data.length > 0) {
         const firstRequester = requester.data[0].attributes;
-        const userType = firstRequester.user_type || "position-employee";
+        const userType = firstRequester.user_type || translator("settings.approvalBasedModule.positionEmployeeLabel");
         setInitialValues((prevInitialValues) => ({
           ...prevInitialValues,
           requester: userType.toLowerCase(),
         }));
         setRequesterType(userType.toLowerCase());
 
-        if (userType.toLowerCase() === "position-employee") {
+        if (userType.toLowerCase() === translator("settings.approvalBasedModule.positionEmployeeLabel")) {
           const selectedPositions = requester.data
-            .filter((req: RequesterData) => req.attributes.roleable_type === "Position")
+            .filter(
+              (req: RequesterData) =>
+                req.attributes.roleable_type === translator("settings.approvalBasedModule.PositionName"),
+            )
             .map((req: RequesterData) => req.attributes.roleable_id);
           const selectedEmployees = requester.data
-            .filter((req: RequesterData) => req.attributes.roleable_type === "Employee")
+            .filter(
+              (req: RequesterData) =>
+                req.attributes.roleable_type === translator("settings.approvalBasedModule.EmployeeName"),
+            )
             .map((req: RequesterData) => req.attributes.roleable_id);
           setInitialValues((prevInitialValues) => ({
             ...prevInitialValues,
@@ -95,9 +108,9 @@ const ApprovalProcessForm: React.FC<IApprovalProcessFormProps> = ({
           const id = String(a.attributes.roleable_id); // Convert to string
           const type = a.attributes.roleable_type;
 
-          if (type === "Position") {
+          if (type === translator("settings.approvalBasedModule.PositionName")) {
             positionsByLevel[level] = [...(positionsByLevel[level] || []), id];
-          } else if (type === "Employee") {
+          } else if (type === translator("settings.approvalBasedModule.EmployeeName")) {
             employeesByLevel[level] = [...(employeesByLevel[level] || []), id];
           }
         });
@@ -114,10 +127,16 @@ const ApprovalProcessForm: React.FC<IApprovalProcessFormProps> = ({
       // Handle issuer data
       if (issuer && issuer.data && issuer.data.length > 0) {
         const selectedPositions = issuer.data
-          .filter((iss: RequesterData) => iss.attributes.roleable_type === "Position")
+          .filter(
+            (iss: RequesterData) =>
+              iss.attributes.roleable_type === translator("settings.approvalBasedModule.PositionName"),
+          )
           .map((iss: RequesterData) => iss.attributes.roleable_id);
         const selectedEmployees = issuer.data
-          .filter((iss: RequesterData) => iss.attributes.roleable_type === "Employee")
+          .filter(
+            (iss: RequesterData) =>
+              iss.attributes.roleable_type === translator("settings.approvalBasedModule.EmployeeName"),
+          )
           .map((iss: RequesterData) => iss.attributes.roleable_id);
         setInitialValues((prevInitialValues) => ({
           ...prevInitialValues,
@@ -140,7 +159,7 @@ const ApprovalProcessForm: React.FC<IApprovalProcessFormProps> = ({
   };
 
   const handleApproverChange = (e: RadioChangeEvent) => {
-    setApproverEnabled(e.target.value === "yes");
+    setApproverEnabled(e.target.value === translator("settings.approvalBasedModule.yesLabel"));
     setInitialValues((prevInitialValues) => ({
       ...prevInitialValues,
       approver: e.target.value,
@@ -155,87 +174,111 @@ const ApprovalProcessForm: React.FC<IApprovalProcessFormProps> = ({
     }));
   };
   return (
-    <Form form={form} layout="vertical" onFinish={handleSubmit}>
+    <AntdForm form={form} layout="vertical" onFinish={handleSubmit}>
       {/* Requester Section */}
       <Title level={5}>Requester</Title>
-      <Form.Item name="requester" label="Select Requester" rules={[{ required: true }]}>
-        <Radio.Group onChange={handleRequesterChange}>
-          <Radio value="student">Student</Radio>
-          <Radio value="employee">Employee</Radio>
-          <Radio value="position-employee">Position/Employee</Radio>
-        </Radio.Group>
-      </Form.Item>
-      {requesterType === "position-employee" && (
-        <Form.Item label="You must select at least one value under any of Position or Employee fields">
+      <AntdForm.Item
+        name={translator("settings.approvalBasedModule.requesterNameForm")}
+        label={translator("settings.approvalBasedModule.selectRequester")}
+        rules={[{ required: true }]}
+      >
+        <AntdRadio.Group onChange={handleRequesterChange}>
+          <AntdRadio value={translator("settings.approvalBasedModule.requesterName")}>Student</AntdRadio>
+          <AntdRadio value={translator("settings.approvalBasedModule.EmployeeName")}>Employee</AntdRadio>
+          <AntdRadio value={translator("settings.approvalBasedModule.positionEmployeeLabel")}>
+            Position/Employee
+          </AntdRadio>
+        </AntdRadio.Group>
+      </AntdForm.Item>
+      {requesterType === translator("settings.approvalBasedModule.positionEmployeeLabel") && (
+        <AntdForm.Item label={translator("settings.approvalBasedModule.requesterFormItemLabel")}>
           <Space size="large">
-            <Form.Item
-              name="requesterPosition"
+            <AntdForm.Item
+              name={translator("settings.approvalBasedModule.requesterPositionName")}
               noStyle
-              rules={[{ required: true, message: "Please select at least one Position or Employee" }]}
+              rules={[{ required: true, message: translator("settings.approvalBasedModule.requesterErrorMessage") }]}
             >
-              <Select mode="multiple" placeholder="Select Position(s)" style={{ width: 200 }}>
+              <Select
+                mode="multiple"
+                placeholder={translator("settings.approvalBasedModule.requesterPlaceHolder")}
+                style={{ width: 200 }}
+              >
                 {positionData.map((position) => (
                   <Option key={position.value} value={position.value}>
                     {position.label}
                   </Option>
                 ))}
               </Select>
-            </Form.Item>
-            <Form.Item
-              name="requesterEmployee"
+            </AntdForm.Item>
+            <AntdForm.Item
+              name={translator("settings.approvalBasedModule.requesterEmployeeName")}
               noStyle
-              rules={[{ required: true, message: "Please select at least one Position or Employee" }]}
+              rules={[{ required: true, message: translator("settings.approvalBasedModule.employeeErrorMessage") }]}
             >
-              <Select mode="multiple" placeholder="Select Employee(s)" style={{ width: 200 }}>
+              <Select
+                mode="multiple"
+                placeholder={translator("settings.approvalBasedModule.employeePlaceHolder")}
+                style={{ width: 200 }}
+              >
                 {employeeData.map((employee) => (
                   <Option key={employee.value} value={employee.value}>
                     {employee.label}
                   </Option>
                 ))}
               </Select>
-            </Form.Item>
+            </AntdForm.Item>
           </Space>
-        </Form.Item>
+        </AntdForm.Item>
       )}
 
       {/* Approver Section */}
-      <Divider />
+      <AntdDivider />
       <Title level={5}>Approver</Title>
-      <Form.Item name="approver" label="Select Approver" rules={[{ required: true }]}>
-        <Radio.Group onChange={handleApproverChange}>
-          <Radio value="yes">Yes</Radio>
-          <Radio value="no">No</Radio>
-        </Radio.Group>
-      </Form.Item>
+      <AntdForm.Item
+        name={translator("settings.approvalBasedModule.approvername")}
+        label={translator("settings.approvalBasedModule.approverLabel")}
+        rules={[{ required: true }]}
+      >
+        <AntdRadio.Group onChange={handleApproverChange}>
+          <AntdRadio value={translator("settings.approvalBasedModule.yesLabel")}>Yes</AntdRadio>
+          <AntdRadio value={translator("settings.approvalBasedModule.noLabel")}>No</AntdRadio>
+        </AntdRadio.Group>
+      </AntdForm.Item>
       {approverEnabled && (
         <>
-          <Text type="secondary">
-            For each Approval Level, you must select at least one value under any of Position or Employee columns.
-          </Text>
+          <Text type="secondary">{translator("settings.approvalBasedModule.approverMessage")}</Text>
           {approverLevels.map((level) => (
             <Space key={level} align="baseline">
-              <Form.Item label={`Level ${level}`} style={{ marginBottom: 0 }}>
+              <AntdForm.Item label={`Level ${level}`} style={{ marginBottom: 0 }}>
                 <Space size="large">
-                  <Form.Item name={`approverPosition${level}`} noStyle>
-                    <Select mode="multiple" placeholder="Select Position(s)" style={{ width: 200 }}>
+                  <AntdForm.Item name={`approverPosition${level}`} noStyle>
+                    <Select
+                      mode="multiple"
+                      placeholder={translator("settings.approvalBasedModule.requesterPlaceHolder")}
+                      style={{ width: 200 }}
+                    >
                       {positionData.map((position) => (
                         <Option key={position.value} value={position.value}>
                           {position.label}
                         </Option>
                       ))}
                     </Select>
-                  </Form.Item>
-                  <Form.Item name={`approverEmployee${level}`} noStyle>
-                    <Select mode="multiple" placeholder="Select Employee(s)" style={{ width: 200 }}>
+                  </AntdForm.Item>
+                  <AntdForm.Item name={`approverEmployee${level}`} noStyle>
+                    <Select
+                      mode="multiple"
+                      placeholder={translator("settings.approvalBasedModule.employeePlaceHolder")}
+                      style={{ width: 200 }}
+                    >
                       {employeeData.map((employee) => (
                         <Option key={employee.value} value={employee.value}>
                           {employee.label}
                         </Option>
                       ))}
                     </Select>
-                  </Form.Item>
+                  </AntdForm.Item>
                 </Space>
-              </Form.Item>
+              </AntdForm.Item>
               {approverLevels.length > 1 && (
                 <AntdButton
                   icon={<DeleteOutlined />}
@@ -246,42 +289,50 @@ const ApprovalProcessForm: React.FC<IApprovalProcessFormProps> = ({
               )}
             </Space>
           ))}
-          <Button type="dashed" onClick={addApproverLevel} style={{ width: "60%" }}>
-            <PlusOutlined /> Add Approver Level
-          </Button>
+          <AntdButton type="dashed" onClick={addApproverLevel} style={{ width: "60%" }}>
+            <PlusOutlined /> {translator("settings.approvalBasedModule.addApproverLabel")}
+          </AntdButton>
         </>
       )}
 
       {/* Issuer Section */}
       {isIssuerRequired && (
         <>
-          <Divider />
-          <Title level={5}>Issuer</Title>
-          <Form.Item label="You must select at least one value under any of Position or Employee fields">
+          <AntdDivider />
+          <Title level={5}>{translator("settings.approvalBasedModule.IssuerTittle")}</Title>
+          <AntdForm.Item label={translator("settings.approvalBasedModule.IssuerLabel")}>
             <Space size="large">
-              <Form.Item name="issuerPosition" noStyle>
-                <Select mode="multiple" placeholder="Select Position(s)" style={{ width: 200 }}>
+              <AntdForm.Item name="issuerPosition" noStyle>
+                <Select
+                  mode="multiple"
+                  placeholder={translator("settings.approvalBasedModule.requesterPlaceHolder")}
+                  style={{ width: 200 }}
+                >
                   {positionData.map((position) => (
                     <Option key={position.value} value={position.value}>
                       {position.label}
                     </Option>
                   ))}
                 </Select>
-              </Form.Item>
-              <Form.Item name="issuerEmployee" noStyle>
-                <Select mode="multiple" placeholder="Select Employee(s)" style={{ width: 200 }}>
+              </AntdForm.Item>
+              <AntdForm.Item name="issuerEmployee" noStyle>
+                <Select
+                  mode="multiple"
+                  placeholder={translator("settings.approvalBasedModule.employeePlaceHolder")}
+                  style={{ width: 200 }}
+                >
                   {employeeData.map((employee) => (
                     <Option key={employee.value} value={employee.value}>
                       {employee.label}
                     </Option>
                   ))}
                 </Select>
-              </Form.Item>
+              </AntdForm.Item>
             </Space>
-          </Form.Item>
+          </AntdForm.Item>
         </>
       )}
-    </Form>
+    </AntdForm>
   );
 };
 

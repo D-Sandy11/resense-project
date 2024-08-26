@@ -20,7 +20,6 @@ const ApprovalBasedModuleComponent: React.FC<IApprovalList> = ({
   handleSave,
   handleCancel,
 }) => {
-  // console.log("approvalListData", approvalListData)
   return (
     <AntdFlex vertical gap={16} className="flex-1 ovf-y">
       <AntdFlex justify="space-between" className="rs-sub-page-head">

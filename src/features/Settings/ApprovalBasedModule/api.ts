@@ -4,13 +4,13 @@ import axiosBaseQuery from "@/axiosconfig/baseQuery";
 
 import { GET, PUT } from "@/utils/constants/apiConstants";
 
-import { APPROVAL_LIST, EMPLOYEE_LIST_DROPDOWN, POSITION_LIST_DROPDOWN } from "@/utils/constants/urlConstant";
-
 import {
   IApprovalBasedModuleResponse,
   IEmployeeDetailsResponse,
   IPositionListResponse,
 } from "@/features/Settings/ApprovalBasedModule/ApprovalBasedModule";
+
+import { APPROVAL_LIST, EMPLOYEE_LIST_DROPDOWN, POSITION_LIST_DROPDOWN } from "@/utils/constants/urlConstant";
 
 const approvalApi = createApi({
   reducerPath: "approvalApi",
