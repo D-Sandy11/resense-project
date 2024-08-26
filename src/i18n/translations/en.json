@@ -643,6 +643,7 @@
         "createTitle": "Create Employee",
         "createBulkEmployeesTitle": "Create Bulk Employees",
         "accessRecordTitle": "Employee Details",
+        "selectionTitle": "Selections",
         "createButton": "Create",
         "nextButton": "Next",
         "cancelButton": "Cancel",

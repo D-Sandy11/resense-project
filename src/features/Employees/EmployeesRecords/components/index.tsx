@@ -55,6 +55,7 @@ const EmployeeComponent: React.FC<IEmployeeComponent> = ({
   handleOnApply,
   handleOnDownload,
   handleFileUpload,
+  handleEducationalUnitChange,
   checkedList,
   setCheckedList,
   selectedRowKeys,
@@ -237,9 +238,12 @@ const EmployeeComponent: React.FC<IEmployeeComponent> = ({
           >
             {isBulkCreateStep1 ? (
               <BulkCreateUploadAndInstructionsModal
+                orgType={orgType}
+                employeeDropdownList={employeeDropdownList}
                 handleBulkCreateSelectedStep={handleBulkCreateSelectedStep}
                 handleOnDownload={handleOnDownload}
                 handleFileUpload={handleFileUpload}
+                handleEducationalUnitChange={handleEducationalUnitChange}
               />
             ) : (
               <BulkCreatePreviewAndImportDataModal

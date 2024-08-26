@@ -56,28 +56,29 @@ const employeeApi = createApi({
       }),
       invalidatesTags: ["employeeDropdownList"],
     }),
-    downloadBulkCreateTemplate: builder.query<Blob, void>({
-      query: () => ({
-        url: DOWNLOAD_BULK_CREATE_TEMPLATE_URL,
+    downloadBulkCreateTemplate: builder.query<Blob, { edu_unit: string }>({
+      query: ({ edu_unit }) => ({
+        url: `${DOWNLOAD_BULK_CREATE_TEMPLATE_URL}?${edu_unit}`,
         method: GET,
         responseType: "blob",
       }),
     }),
-    uploadBulkEmployeeData: builder.mutation<void, FormData>({
-      query: (formData) => ({
-        url: UPLOAD_BULK_CREATE_URL,
+    uploadBulkEmployeeData: builder.mutation<void, { formDataObj: FormData; edu_unit: string }>({
+      query: ({ formDataObj, edu_unit }) => ({
+        url: `${UPLOAD_BULK_CREATE_URL}?${edu_unit}`,
         method: POST,
-        data: formData,
+        data: formDataObj,
         showSuccessNotification: true,
       }),
     }),
-    importBulkEmployeeData: builder.mutation<void, FormData>({
-      query: (formData) => ({
-        url: IMPORT_BULK_CREATE_URL,
+    importBulkEmployeeData: builder.mutation<void, { formData: FormData; edu_unit: string }>({
+      query: ({ formData, edu_unit }) => ({
+        url: `${IMPORT_BULK_CREATE_URL}?${edu_unit}`,
         method: POST,
         data: formData,
         showSuccessNotification: true,
       }),
+      invalidatesTags: ["employeeList"],
     }),
   }),
 });

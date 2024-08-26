@@ -5,22 +5,33 @@ import {
   AntdButton,
   AntdCard,
   AntdCol,
+  AntdDivider,
   AntdFlex,
+  AntdForm,
   AntdRow,
+  AntdSelect,
   AntdTypography,
   AntdUpload,
   Steps,
 } from "@/core/AntdWrappers";
+import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import translator from "@/i18n/translator";
 
 import { IBulkCreateUploadAndInstructionsModal } from "@/features/Employees/EmployeesRecords/employeeRecord";
+import { validationSchema } from "@/features/Employees/EmployeesRecords/utils";
+
+import { UNIVERSITY } from "@/features/Employees/EmployeesRecords/constants";
 
 import "./style.scss";
 
 const { Text } = AntdTypography;
+const { Item } = AntdForm;
 
 const BulkCreateUploadAndInstructionsModal: React.FC<IBulkCreateUploadAndInstructionsModal> = ({
+  orgType,
+  employeeDropdownList,
   handleOnDownload,
+  handleEducationalUnitChange,
   handleFileUpload,
 }) => {
   const instructionsList = [
@@ -40,6 +51,27 @@ const BulkCreateUploadAndInstructionsModal: React.FC<IBulkCreateUploadAndInstruc
           ]}
         />
       </AntdFlex>
+      {orgType === UNIVERSITY && (
+        <React.Fragment>
+          <AntdTypography.Title level={5}>
+            {translator("employee.employeeRecord.modal.selectionTitle")}
+          </AntdTypography.Title>
+          <AntdFlex>
+            <AntdCol span={8} className="edu-field">
+              <CustomAsteriskMark value={translator("employee.employeeRecord.modal.educationalUnitField")} />
+              <Item name="edu_unit_uid" rules={validationSchema().educational_unit}>
+                <AntdSelect
+                  className="wp100"
+                  placeholder={translator("employee.employeeRecord.modal.educationalUnitPlaceholder")}
+                  options={employeeDropdownList?.educational_unit_list}
+                  onChange={(value: string) => handleEducationalUnitChange(value)}
+                />
+              </Item>
+            </AntdCol>
+          </AntdFlex>
+          <AntdDivider />
+        </React.Fragment>
+      )}
       <AntdFlex gap={25}>
         <AntdCol span={12}>
           <AntdCard className="upload-card">

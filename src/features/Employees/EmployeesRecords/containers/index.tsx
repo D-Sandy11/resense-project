@@ -73,6 +73,10 @@ const EmployeeRecords: React.FC = () => {
   const [isBulkCreateStep1, setIsBulkCreateStep1] = useState(true);
   const handleBulkCreateSelectedStep = () => setIsBulkCreateStep1(!isBulkCreateStep1);
 
+  // state to manage bulk create educational unit
+  const [educationalUnit, setEducationalUnit] = useState<string>("");
+  const handleEducationalUnitChange = (value: string) => setEducationalUnit(value);
+
   // const set columns based on organisation type
   const tableColumns: IEmployeeColumns[] = columns(orgType);
 
@@ -275,6 +279,7 @@ const EmployeeRecords: React.FC = () => {
 
   const handleBulkCreateCancel = () => {
     toggleBulkCreateModal();
+    handleEducationalUnitChange("");
     setIsBulkCreateStep1(true);
   };
 
@@ -289,7 +294,8 @@ const EmployeeRecords: React.FC = () => {
   );
 
   const handleOnDownload = async () => {
-    const response = await triggerDownload().unwrap();
+    const edu_unit = educationalUnit ? `edu_unit=${educationalUnit}` : "";
+    const response = await triggerDownload({ edu_unit }).unwrap();
 
     // Create a Blob URL and download the file
     const url = window.URL.createObjectURL(new Blob([response]));
@@ -310,8 +316,11 @@ const EmployeeRecords: React.FC = () => {
       const formDataObj = new FormData();
       formDataObj?.append("file", file);
       setFormData(formDataObj);
-
-      const response: { data?: IBulkUploadResponse | void; error?: unknown } = await uploadFileMutation(formDataObj);
+      const edu_unit = educationalUnit ? `edu_unit=${educationalUnit}` : "";
+      const response: { data?: IBulkUploadResponse | void; error?: unknown } = await uploadFileMutation({
+        formDataObj,
+        edu_unit,
+      });
       if (response?.data?.success) {
         setBulkEmployeeResponse(response?.data);
       }
@@ -321,10 +330,15 @@ const EmployeeRecords: React.FC = () => {
   // handle on import bulk employees
   const handleOnImportSubmit = async () => {
     if (formData) {
-      const response: { data?: IBulkImportResponse | void; error?: unknown } =
-        await importBulkEmployeesMutation(formData);
+      // const edu_unit = `edu_unit=${educationalUnit}`;
+      const edu_unit = educationalUnit ? `edu_unit=${educationalUnit}` : "";
+      const response: { data?: IBulkImportResponse | void; error?: unknown } = await importBulkEmployeesMutation({
+        formData,
+        edu_unit,
+      });
       if (response?.data?.success) {
         toggleBulkCreateModal();
+        handleEducationalUnitChange("");
       }
     }
   };
@@ -356,6 +370,7 @@ const EmployeeRecords: React.FC = () => {
       handleOnDownload={handleOnDownload}
       handleTableChange={handleTableChange}
       handleFileUpload={handleUpload}
+      handleEducationalUnitChange={handleEducationalUnitChange}
       checkedList={checkedList}
       setCheckedList={setCheckedList}
       selectedRowKeys={selectedRowKeys}

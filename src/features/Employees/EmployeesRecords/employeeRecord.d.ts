@@ -62,6 +62,7 @@ export interface IEmployeeComponent {
   handleOnApply: (keys: string[], column: string) => void;
   handleOnDownload: () => void;
   handleFileUpload: (file: UploadChangeParam<UploadFile<File>>) => void;
+  handleEducationalUnitChange: (value: string) => void;
   checkedList: string[];
   setCheckedList: (values: string[]) => void;
   selectedRowKeys: React.Key[];
@@ -95,7 +96,10 @@ export interface IBulkCreatePreviewAndImportDataModal {
 }
 
 export interface IBulkCreateUploadAndInstructionsModal {
+  orgType: string;
+  employeeDropdownList: IEmployeesDropdownApiResponseData | undefined;
   handleBulkCreateSelectedStep: () => void;
+  handleEducationalUnitChange: (value: string) => void;
   handleOnDownload: () => void;
   handleFileUpload: (file: UploadChangeParam<UploadFile<File>>) => void;
 }
