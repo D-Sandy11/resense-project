@@ -6,6 +6,7 @@ export const PROGRAM_STATUS = {
 
 export const FORM_KEYS = {
   //step 1
+  EDUCATIONAL_UNIT: "edu_unit",
   PROGRAM_NAME: "name",
   PROGRAM_TYPE: "program_type",
   EDUCATION_LEVEL: "edu_level",
@@ -13,10 +14,9 @@ export const FORM_KEYS = {
   MAP_TO_PARENT_PROGRAM: "map_to_parent_program",
   FACULTY_OF_STUDY: "faculty_of_study",
   SUB_FACULTY_OF_STUDY: "sub_faculty_of_study",
-  INSTITUTE_PROGRAM_CODE: "nstitute_program_code",
-  BLUNODE_PROGRAM_CODE: "blunode_program",
-  BLUNODE_PROGRAM_CODE_VALUE: "blunode_program_code",
-  MANUAL_PROGRAM_CODE: "manual_program_code",
+  INSTITUTE_PROGRAM_CODE: "institute_program_code",
+  BLUNODE_PROGRAM_CODE: "blunode_program_code",
+  IS_BLUNODE_PROGRAM_CODE: "system_generated_blunode_program_code",
   FY_ACADEMICS_APPLICABLE: "fy_academics_applicable",
   BRANCH_TRANSFER_APPLICABLE: "branch_transfer_applicable",
   COMMENCEMENT_YEAR: "commencement_year",

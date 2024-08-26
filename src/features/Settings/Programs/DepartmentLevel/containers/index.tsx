@@ -7,7 +7,7 @@ import { AntdButton, AntdFlex } from "@/core/AntdWrappers";
 import Title from "antd/es/typography/Title";
 import translator from "@/i18n/translator";
 import { steps, tabItems } from "../../utils";
-import { useFetchProgramListQuery } from "../../api";
+import { useCreateProgramMutation, useFetchProgramListQuery } from "../../api";
 import { useAppSelector } from "@/redux/reduxHooks";
 import { RootState } from "@/redux/store";
 import CustomStepperModal from "@/shared/CustomStepperModal";
@@ -25,8 +25,22 @@ const DepartmentLevel: React.FC = () => {
   // Query to fetch program list
   const { data: programList } = useFetchProgramListQuery({});
 
-  const handleOnSubmit = (values: any, currentStep: any) => {
-    console.log("hehe", values, currentStep);
+  // Create program  mutation
+  const [createProgramStructure] = useCreateProgramMutation();
+
+  const handleOnSubmit = async (values: any, currentStep: any, isLastStep: any, nextStep: any) => {
+    console.log("here", values);
+
+    const response: any = await createProgramStructure({
+      data: values,
+      currentStep: currentStep,
+    });
+
+    const { data } = response;
+
+    if (data?.success && isLastStep) {
+      nextStep();
+    }
   };
 
   return (

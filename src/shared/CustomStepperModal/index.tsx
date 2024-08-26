@@ -21,18 +21,18 @@ const CustomStepperModal: React.FC<any> = ({
   className,
 }) => {
   const [currentStep, setCurrentStep] = useState(0);
+  const [submittable, setSubmittable] = React.useState<boolean>(false);
+
   const [form] = AntdForm.useForm();
+  const values = AntdForm.useWatch([], form);
 
   const nextStep = () => setCurrentStep((prev) => prev + 1);
   const prevStep = () => setCurrentStep((prev) => prev - 1);
 
   const handleFinish = (values: any) => {
+    const isLastStep = currentStep !== steps(form, currentStep).length - 1;
     console.log("here", values);
-    handleOnSubmit(values, currentStep);
-
-    if (currentStep !== steps(form, currentStep).length - 1) {
-      nextStep();
-    }
+    handleOnSubmit(values, currentStep, isLastStep, nextStep);
   };
 
   const handleCancel = () => {
@@ -40,6 +40,13 @@ const CustomStepperModal: React.FC<any> = ({
     form.resetFields();
     setCurrentStep(0);
   };
+
+  React.useEffect(() => {
+    form
+      .validateFields({ validateOnly: true })
+      .then(() => setSubmittable(true))
+      .catch(() => setSubmittable(false));
+  }, [form, values]);
 
   return (
     <AntdModal
@@ -59,7 +66,7 @@ const CustomStepperModal: React.FC<any> = ({
                 Back
               </AntdButton>
             )}
-            <AntdButton form="wizardForm" danger={isDanger} type="primary" htmlType="submit">
+            <AntdButton form="wizardForm" disabled={!submittable} danger={isDanger} type="primary" htmlType="submit">
               {currentStep === steps(form, currentStep).length - 1 ? "Done" : primaryButtonText}
             </AntdButton>
             <AntdButton onClick={handleCancel}>{cancelText}</AntdButton>

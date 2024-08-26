@@ -28,6 +28,7 @@ const NewCustomActionPopoverComponent: React.FC<INewCustomActionPopoverComponent
   className,
   handleOnEditSubmit,
   isEdit,
+  initialValues,
 }) => {
   //Find item from action list
   const findActionFromActionList = (item: string) => actionListArray.find((action: IAction) => action.key === item);
@@ -87,6 +88,7 @@ const NewCustomActionPopoverComponent: React.FC<INewCustomActionPopoverComponent
           handleOnCancel={toggleModal}
           handleOnSubmit={handleOnEditSubmit}
           steps={steps}
+          initialValues={initialValues}
         />
       ) : (
         <NewCustomModal

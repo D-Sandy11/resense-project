@@ -33,4 +33,5 @@ export interface INewCustomActionPopoverComponent {
   className?: string;
   isEdit?: boolean;
   handleOnEditSubmit?: any;
+  initialValues?: any;
 }

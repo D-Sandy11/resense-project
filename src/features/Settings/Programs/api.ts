@@ -3,7 +3,14 @@ import { createApi } from "@reduxjs/toolkit/query/react";
 import axiosBaseQuery from "@/axiosconfig/baseQuery";
 
 import { DELETE, GET, POST, PUT } from "@/utils/constants/apiConstants";
-import { PROGRAM_STRUCTURE_URL, PROGRAMS, VALIDATE_NAME_OF_PROGRAM } from "@/utils/constants/urlConstant";
+import {
+  DEPARTMENTS_ENDPOINTS,
+  FETCH_COMMENCEMENT_YRS,
+  FETCH_DEPARTMENT_OPTIONS,
+  PROGRAM_STRUCTURE_URL,
+  PROGRAMS,
+  VALIDATE_NAME_OF_PROGRAM,
+} from "@/utils/constants/urlConstant";
 import {
   IFetchProgramStructurRequest,
   IFetchProgramStructurResponse,
@@ -37,9 +44,9 @@ const programApi = createApi({
     }),
     createProgram: builder.mutation<void, any>({
       query: (data) => ({
-        url: PROGRAMS,
+        url: `${PROGRAMS}/step/${data.currentStep + 1}`,
         method: POST,
-        data,
+        data: { draft: true, ...data.data },
         showSuccesNotification: true,
       }),
       invalidatesTags: ["programList"],
@@ -68,6 +75,33 @@ const programApi = createApi({
         data,
       }),
     }),
+    fetchParentProgramOptions: builder.query<any, any>({
+      query: (data) => ({
+        url: `${PROGRAMS}?type=parent`,
+        method: GET,
+        data,
+      }),
+    }),
+    fetchDepartmentsOptions: builder.query<any, any>({
+      query: (data) => ({
+        url: FETCH_DEPARTMENT_OPTIONS,
+        method: GET,
+        data: data,
+      }),
+    }),
+    fetchEduLevelFacultyCommYearOptions: builder.query<any, any>({
+      query: () => ({
+        url: DEPARTMENTS_ENDPOINTS.FETCH_EDU_FACULTY_COMMENCEMENT_YEAR_URL,
+        method: GET,
+      }),
+    }),
+    fetchCommYearOptions: builder.query<any, any>({
+      query: (data) => ({
+        url: FETCH_COMMENCEMENT_YRS,
+        data: data,
+        method: GET,
+      }),
+    }),
     fetchProgramStructure: builder.query<IFetchProgramStructurResponse, IFetchProgramStructurRequest>({
       query: (data) => ({
         url: `${PROGRAM_STRUCTURE_URL}/${data.uid}`,
@@ -86,6 +120,10 @@ export const {
   useFetchProgramQuery,
   useFetchProgramStructureQuery,
   useFetchProgramStructureOptionsQuery,
+  useFetchParentProgramOptionsQuery,
+  useFetchEduLevelFacultyCommYearOptionsQuery,
+  useFetchDepartmentsOptionsQuery,
+  useFetchCommYearOptionsQuery,
   useValidateProgramNameMutation,
 } = programApi;
 

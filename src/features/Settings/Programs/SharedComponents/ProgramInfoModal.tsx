@@ -19,10 +19,12 @@ import translator from "@/i18n/translator";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import { nameRegx } from "@/utils/constants/validateConstant";
 import { FORM_KEYS } from "../constants";
+import { UNIVERSITY } from "../../constants";
 
 const { Dragger } = AntdUpload;
 
 const {
+  EDUCATIONAL_UNIT,
   PROGRAM_NAME,
   PROGRAM_TYPE,
   EDUCATION_LEVEL,
@@ -32,7 +34,7 @@ const {
   SUB_FACULTY_OF_STUDY,
   INSTITUTE_PROGRAM_CODE,
   BLUNODE_PROGRAM_CODE,
-  MANUAL_PROGRAM_CODE,
+  IS_BLUNODE_PROGRAM_CODE,
   FY_ACADEMICS_APPLICABLE,
   BRANCH_TRANSFER_APPLICABLE,
   COMMENCEMENT_YEAR,
@@ -42,7 +44,30 @@ const {
   DOCUMENT,
 } = FORM_KEYS;
 
-const ProgramInfoModal: React.FC<any> = ({ programTypesOptions, handleOnProgramName }) => {
+const ProgramInfoModal: React.FC<any> = ({
+  programTypesOptions,
+  eduLevelOptions,
+  departmentOptions,
+  facultiesOptions,
+  subFacultiesOptions,
+  commencementYearOptions,
+  parentProgramOptions,
+  handleOnProgramName,
+  handleOnDepartmentChange,
+  handleFacultyChange,
+  facultyDisabled,
+  subFacultyDisabled,
+  selectedBlunodeProgramCode,
+  selectedEducationLevel,
+  selectedSubFacultyOfStudy,
+  orgType,
+}) => {
+  const isFyAcademicsApplicable = selectedEducationLevel === "b_ug" && selectedSubFacultyOfStudy === "engineering";
+  const isBranchTransferApplicable =
+    (selectedEducationLevel === "b_ug" || selectedEducationLevel === "a_diploma") &&
+    selectedSubFacultyOfStudy === "engineering";
+
+  const isEducationalUnit = orgType === UNIVERSITY;
   return (
     <>
       <AntdFlex vertical={true}>
@@ -50,6 +75,23 @@ const ProgramInfoModal: React.FC<any> = ({ programTypesOptions, handleOnProgramN
         <AntdFlex vertical={true} gap={12}>
           <AntdTypography.Text className="fs-5 fw-medium">Program Primary Details</AntdTypography.Text>
           <AntdRow gutter={152}>
+            <AntdCol span={8} style={{ display: isEducationalUnit ? "block" : "none" }}>
+              <CustomAsteriskMark value={"Educational Unit"} hidden={!isEducationalUnit} />
+              <AntdForm.Item
+                hidden={!isEducationalUnit}
+                required
+                name={EDUCATIONAL_UNIT}
+                rules={[
+                  {
+                    required: isEducationalUnit,
+                    message: "Required Field",
+                  },
+                ]}
+                validateTrigger={["onBlur", "onChange"]}
+              >
+                <AntdSelect options={[]} />
+              </AntdForm.Item>
+            </AntdCol>
             <AntdCol span={8}>
               <CustomAsteriskMark value={"Program Name"} />
               <AntdForm.Item
@@ -57,7 +99,7 @@ const ProgramInfoModal: React.FC<any> = ({ programTypesOptions, handleOnProgramN
                 name={PROGRAM_NAME}
                 rules={[
                   {
-                    required: false,
+                    required: true,
                     message: "Required Field",
                   },
                   {
@@ -85,7 +127,7 @@ const ProgramInfoModal: React.FC<any> = ({ programTypesOptions, handleOnProgramN
                 name={PROGRAM_TYPE}
                 rules={[
                   {
-                    required: false,
+                    required: true,
                     message: "Required Field",
                   },
                 ]}
@@ -101,13 +143,13 @@ const ProgramInfoModal: React.FC<any> = ({ programTypesOptions, handleOnProgramN
                 name={EDUCATION_LEVEL}
                 rules={[
                   {
-                    required: false,
+                    required: true,
                     message: "Required Field",
                   },
                 ]}
                 validateTrigger={["onBlur", "onChange"]}
               >
-                <AntdSelect options={[]} />
+                <AntdSelect options={eduLevelOptions} />
               </AntdForm.Item>
             </AntdCol>
             <AntdCol span={8}>
@@ -117,13 +159,13 @@ const ProgramInfoModal: React.FC<any> = ({ programTypesOptions, handleOnProgramN
                 name={DEPARTMENT}
                 rules={[
                   {
-                    required: false,
+                    required: true,
                     message: "Required Field",
                   },
                 ]}
                 validateTrigger={["onBlur", "onChange"]}
               >
-                <AntdSelect options={[]} />
+                <AntdSelect options={departmentOptions} onChange={handleOnDepartmentChange} />
               </AntdForm.Item>
             </AntdCol>
             <AntdCol span={8}>
@@ -133,13 +175,13 @@ const ProgramInfoModal: React.FC<any> = ({ programTypesOptions, handleOnProgramN
                 name={COMMENCEMENT_YEAR}
                 rules={[
                   {
-                    required: false,
+                    required: true,
                     message: "Required Field",
                   },
                 ]}
                 validateTrigger={["onBlur", "onChange"]}
               >
-                <AntdSelect options={[]} />
+                <AntdSelect options={commencementYearOptions} />
               </AntdForm.Item>
             </AntdCol>
             <AntdCol span={8}>
@@ -147,7 +189,12 @@ const ProgramInfoModal: React.FC<any> = ({ programTypesOptions, handleOnProgramN
               <AntdForm.Item
                 required
                 name={LABEL_STUDENYT_ENROLL_NO}
-                rules={[]}
+                rules={[
+                  {
+                    required: true,
+                    message: "Required Field",
+                  },
+                ]}
                 validateTrigger={["onBlur", "onChange"]}
               >
                 <AntdInput placeholder={translator("settings.academicMasters.programStructure.programStructureName")} />
@@ -164,19 +211,23 @@ const ProgramInfoModal: React.FC<any> = ({ programTypesOptions, handleOnProgramN
           </AntdTypography.Text>
           <AntdRow gutter={152}>
             <AntdCol span={8}>
-              <CustomAsteriskMark value={"Map to Parent Program"} isTooltip={true} toolipText="HEHE" />
+              <CustomAsteriskMark
+                value={"Map to Parent Program"}
+                isTooltip={true}
+                toolipText="To be chosen only when you are creating a new program in order to accommodate some structural changes which cannot be made in its parent."
+              />
               <AntdForm.Item
                 required
                 name={MAP_TO_PARENT_PROGRAM}
                 rules={[
                   {
-                    required: false,
+                    required: true,
                     message: "Required Field",
                   },
                 ]}
                 validateTrigger={["onBlur", "onChange"]}
               >
-                <AntdSelect options={[]} />
+                <AntdSelect options={parentProgramOptions} />
               </AntdForm.Item>
             </AntdCol>
             <AntdCol span={8}>
@@ -186,13 +237,13 @@ const ProgramInfoModal: React.FC<any> = ({ programTypesOptions, handleOnProgramN
                 name={FACULTY_OF_STUDY}
                 rules={[
                   {
-                    required: false,
+                    required: true,
                     message: "Required Field",
                   },
                 ]}
                 validateTrigger={["onBlur", "onChange"]}
               >
-                <AntdSelect options={[]} />
+                <AntdSelect disabled={facultyDisabled} options={facultiesOptions} onChange={handleFacultyChange} />
               </AntdForm.Item>
             </AntdCol>
             <AntdCol span={8}>
@@ -202,13 +253,13 @@ const ProgramInfoModal: React.FC<any> = ({ programTypesOptions, handleOnProgramN
                 name={SUB_FACULTY_OF_STUDY}
                 rules={[
                   {
-                    required: false,
+                    required: true,
                     message: "Required Field",
                   },
                 ]}
                 validateTrigger={["onBlur", "onChange"]}
               >
-                <AntdSelect options={[]} />
+                <AntdSelect disabled={subFacultyDisabled} options={subFacultiesOptions} />
               </AntdForm.Item>
             </AntdCol>
             <AntdCol span={8}>
@@ -217,22 +268,49 @@ const ProgramInfoModal: React.FC<any> = ({ programTypesOptions, handleOnProgramN
                 isTooltip={true}
                 toolipText="hihihi"
               />
-              <AntdForm.Item name={INSTITUTE_PROGRAM_CODE} rules={[]} validateTrigger={["onBlur", "onChange"]}>
+              <AntdForm.Item
+                name={INSTITUTE_PROGRAM_CODE}
+                rules={[
+                  {
+                    required: true,
+                    message: "Required Field",
+                  },
+                ]}
+                validateTrigger={["onBlur", "onChange"]}
+              >
                 <AntdInput placeholder={"Institute Program Code"} />
               </AntdForm.Item>
             </AntdCol>
             <AntdCol span={8}>
               <CustomAsteriskMark value={"Blunode Program Code"} />
-              <AntdForm.Item name={BLUNODE_PROGRAM_CODE} rules={[]}>
+              <AntdForm.Item
+                name={IS_BLUNODE_PROGRAM_CODE}
+                rules={[
+                  {
+                    required: true,
+                    message: "Required Field",
+                  },
+                ]}
+              >
                 <AntdRadio.Group>
-                  <AntdRadio value={"system_generated"}>{"New - System Generated"}</AntdRadio>
-                  <AntdRadio value={"manual"}>{"New - Enter Manually"}</AntdRadio>
+                  <AntdRadio value={true}>{"New - System Generated"}</AntdRadio>
+                  <AntdRadio value={false}>{"New - Enter Manually"}</AntdRadio>
                 </AntdRadio.Group>
               </AntdForm.Item>
             </AntdCol>
 
             <AntdCol span={8}>
-              <AntdForm.Item name={MANUAL_PROGRAM_CODE} rules={[]} validateTrigger={["onBlur", "onChange"]}>
+              <AntdForm.Item
+                hidden={selectedBlunodeProgramCode !== false}
+                name={BLUNODE_PROGRAM_CODE}
+                rules={[
+                  {
+                    required: isEducationalUnit,
+                    message: "Required Field",
+                  },
+                ]}
+                validateTrigger={["onBlur", "onChange"]}
+              >
                 <AntdInput placeholder={"Enter Program Code"} />
               </AntdForm.Item>
             </AntdCol>
@@ -241,25 +319,47 @@ const ProgramInfoModal: React.FC<any> = ({ programTypesOptions, handleOnProgramN
         <AntdDivider />
 
         {/* Applicability Details */}
-        <AntdFlex vertical={true} gap={12}>
+        <AntdFlex
+          vertical={true}
+          gap={12}
+          style={{ display: isFyAcademicsApplicable || isBranchTransferApplicable ? "block" : "none" }}
+        >
           <AntdTypography.Text className="fs-5 fw-medium">Applicability Details </AntdTypography.Text>
         </AntdFlex>
         <AntdRow gutter={152}>
-          <AntdCol span={8}>
-            <CustomAsteriskMark value={"First Year Department Applicable"} />
-            <AntdForm.Item name={FY_ACADEMICS_APPLICABLE} rules={[]}>
+          <AntdCol span={8} style={{ display: isFyAcademicsApplicable ? "block" : "none" }}>
+            <CustomAsteriskMark value={"First Year Department Applicable"} hidden={!isFyAcademicsApplicable} />
+            <AntdForm.Item
+              hidden={!isFyAcademicsApplicable}
+              name={FY_ACADEMICS_APPLICABLE}
+              rules={[
+                {
+                  required: isEducationalUnit,
+                  message: "Required Field",
+                },
+              ]}
+            >
               <AntdRadio.Group>
-                <AntdRadio value={"yes"}>{"Yes"}</AntdRadio>
-                <AntdRadio value={"no"}>{"No"}</AntdRadio>
+                <AntdRadio value={true}>{"Yes"}</AntdRadio>
+                <AntdRadio value={false}>{"No"}</AntdRadio>
               </AntdRadio.Group>
             </AntdForm.Item>
           </AntdCol>
-          <AntdCol span={8}>
-            <CustomAsteriskMark value={"Branch Transfer Applicable"} />
-            <AntdForm.Item name={BRANCH_TRANSFER_APPLICABLE} rules={[]}>
+          <AntdCol span={8} style={{ display: isBranchTransferApplicable ? "block" : "none" }}>
+            <CustomAsteriskMark value={"Branch Transfer Applicable"} hidden={!isBranchTransferApplicable} />
+            <AntdForm.Item
+              hidden={!isBranchTransferApplicable}
+              name={BRANCH_TRANSFER_APPLICABLE}
+              rules={[
+                {
+                  required: isEducationalUnit,
+                  message: "Required Field",
+                },
+              ]}
+            >
               <AntdRadio.Group>
-                <AntdRadio value={"yes"}>{"Yes"}</AntdRadio>
-                <AntdRadio value={"no"}>{"No"}</AntdRadio>
+                <AntdRadio value={true}>{"Yes"}</AntdRadio>
+                <AntdRadio value={false}>{"No"}</AntdRadio>
               </AntdRadio.Group>
             </AntdForm.Item>
           </AntdCol>
@@ -275,10 +375,18 @@ const ProgramInfoModal: React.FC<any> = ({ programTypesOptions, handleOnProgramN
       <AntdRow gutter={152}>
         <AntdCol span={8}>
           <CustomAsteriskMark value={"Implementation of CBCS / Elective Course System"} />
-          <AntdForm.Item name={CBCS_OR_ELECTIVE_COURSE} rules={[]}>
+          <AntdForm.Item
+            name={CBCS_OR_ELECTIVE_COURSE}
+            rules={[
+              {
+                required: true,
+                message: "Required Field",
+              },
+            ]}
+          >
             <AntdRadio.Group>
-              <AntdRadio value={"yes"}>{"Yes"}</AntdRadio>
-              <AntdRadio value={"no"}>{"No"}</AntdRadio>
+              <AntdRadio value={true}>{"Yes"}</AntdRadio>
+              <AntdRadio value={false}>{"No"}</AntdRadio>
             </AntdRadio.Group>
           </AntdForm.Item>
         </AntdCol>
@@ -289,17 +397,17 @@ const ProgramInfoModal: React.FC<any> = ({ programTypesOptions, handleOnProgramN
             name={YEAR_OF_IMPLEMENTATION}
             rules={[
               {
-                required: false,
+                required: true,
                 message: "Required Field",
               },
             ]}
             validateTrigger={["onBlur", "onChange"]}
           >
-            <AntdSelect options={[]} />
+            <AntdSelect options={commencementYearOptions} />
           </AntdForm.Item>
         </AntdCol>
         <AntdCol span={8}>
-          <AntdForm.Item name={DOCUMENT} label={"Document"} required>
+          <AntdForm.Item name={DOCUMENT} label={"Document"}>
             <Dragger
               beforeUpload={() => {}}
               accept=".pdf,.doc,.docx,.txt,"

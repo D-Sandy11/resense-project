@@ -109,6 +109,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
       handleOnEditSubmit={handleOnEditSubmit}
       isEdit={isEdit}
       className={isDelete ? "rs-org-modal rs-org-modal-sm" : "rs-org-modal rs-org-modal-md"}
+      initialValues={initialValues}
     >
       <AntdForm
         layout="vertical"

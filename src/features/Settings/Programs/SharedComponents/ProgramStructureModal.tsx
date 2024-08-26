@@ -43,7 +43,7 @@ const ProgramStructureModal: React.FC<any> = ({
           <AntdForm.Item
             label={"Term Display Preference"}
             name={TERM_DISPLAY_PREFERENCE}
-            rules={[{ required: true, message: translator("settings.program.programInfo.message.programType") }]}
+            rules={[{ required: false, message: translator("settings.program.programInfo.message.programType") }]}
           >
             <AntdSelect options={[]} />
           </AntdForm.Item>

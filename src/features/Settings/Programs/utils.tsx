@@ -20,7 +20,7 @@ const {
   EDUCATION_LEVEL,
   DEPARTMENT,
   COMMENCEMENT_YEAR,
-  BLUNODE_PROGRAM_CODE_VALUE,
+  BLUNODE_PROGRAM_CODE,
   CLOSURE_YEAR,
 } = FORM_KEYS;
 //Keeping this in utils because its reusable
@@ -238,7 +238,7 @@ export const updatedInitialValues = (programData: any | undefined) => ({
   [PROGRAM_TYPE]: programData?.[PROGRAM_TYPE],
   [EDUCATION_LEVEL]: programData?.[EDUCATION_LEVEL],
   [DEPARTMENT]: programData?.[DEPARTMENT],
-  [BLUNODE_PROGRAM_CODE_VALUE]: programData?.[BLUNODE_PROGRAM_CODE_VALUE],
+  [BLUNODE_PROGRAM_CODE]: programData?.[BLUNODE_PROGRAM_CODE],
   [COMMENCEMENT_YEAR]: programData?.[COMMENCEMENT_YEAR],
   [CLOSURE_YEAR]: programData?.[CLOSURE_YEAR],
 });
