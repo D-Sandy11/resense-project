@@ -1,11 +1,10 @@
 import React, { useState, useEffect } from "react";
 
 import { AntdButton, AntdCheckbox, AntdDropdown, AntdInput, AntdMenu, AntdSpace, AntdTag } from "@/core/AntdWrappers";
-import { CaretDownOutlined, CloseOutlined } from "@/core/AntdIconsWrappers";
+import { CaretDownOutlined, CloseOutlined, SearchOutlined } from "@/core/AntdIconsWrappers";
 import translator from "@/i18n/translator";
 
-const { Search } = AntdInput;
-
+import { themeConfig } from "@/ThemeConfig";
 interface IFilterItem {
   value: string;
   label: string;
@@ -54,11 +53,13 @@ const CustomFilterSelector: React.FC<ICustomFilterSelector> = ({ column, title, 
   const menu = (
     <AntdMenu>
       <AntdMenu.Item>
-        <Search
-          className="rs-search-box"
+        <AntdInput
+          className="rs-search-box fs-2 py-0.5 rs-search-box-clear"
           placeholder={translator("customColumnFilters.searchPlaceholder")}
           value={searchValue}
+          prefix={<SearchOutlined style={{ color: themeConfig.token.secondaryGrey }} />}
           onChange={(e) => setSearchValue(e.target.value)}
+          allowClear
         />
       </AntdMenu.Item>
       {filteredItems.map((item) => (

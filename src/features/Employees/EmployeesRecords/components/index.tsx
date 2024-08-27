@@ -14,7 +14,7 @@ import {
   AntdTypography,
   Typography,
 } from "@/core/AntdWrappers";
-import { CaretDownOutlined, DownloadOutlined, ProfileFilled } from "@/core/AntdIconsWrappers";
+import { CaretDownOutlined, DownloadOutlined, ProfileFilled, SearchOutlined } from "@/core/AntdIconsWrappers";
 import { CustomTable } from "@/shared/CustomTable";
 import CustomModal from "@/shared/CustomModal";
 import CustomFilterSelector from "@/shared/CustomFilterSelector";
@@ -27,8 +27,6 @@ import { IEmployeeComponent } from "@/features/Employees/EmployeesRecords/employ
 import { themeConfig } from "@/ThemeConfig";
 
 const { Text } = Typography;
-
-const { Search } = AntdInput;
 
 const EmployeeComponent: React.FC<IEmployeeComponent> = ({
   orgType,
@@ -117,10 +115,11 @@ const EmployeeComponent: React.FC<IEmployeeComponent> = ({
 
         {/* Search and Actions Section */}
         <AntdFlex justify="space-between">
-          <Search
-            className="rs-search-box rs-search-box-clear"
+          <AntdInput
+            className="rs-search-box fs-2 py-0.5 rs-search-box-clear"
             placeholder={translator("employee.employeeRecord.searchEmployeePlaceholder")}
-            onSearch={(value) => handleOnSearch(value)}
+            prefix={<SearchOutlined style={{ color: themeConfig.token.secondaryGrey }} />}
+            onChange={(e) => handleOnSearch(e.target.value)}
             allowClear
             style={{ width: "178px" }}
           />

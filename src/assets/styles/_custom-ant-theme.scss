@@ -286,11 +286,16 @@
 
 //Custom Search Box
 .rs-search-box {
-  border: 1px solid var(--grey76);
+  border: 1px solid var(--grey86);
   border-radius: 0.5rem;
+  max-width: 17.5rem;
+
+  &.rs-search-box-sm {
+    max-width: 11.125rem;
+  }
   &:hover,
   &:focus {
-    border-color: var(--dogger-blue);
+    border-color: var(--gull-gray);
   }
 
   .ant-input {

@@ -18,16 +18,15 @@ import {
   IEmployeeApiResponseData,
 } from "@/features/Employees/EmployeeLogins/EmployeeLogins";
 
-import { CaretDownOutlined, ProfileFilled } from "@/core/AntdIconsWrappers";
+import { CaretDownOutlined, ProfileFilled, SearchOutlined } from "@/core/AntdIconsWrappers";
 import CustomFilterSelector from "@/shared/CustomFilterSelector";
 import { CustomTable } from "@/shared/CustomTable";
 import translator from "@/i18n/translator";
 
 import { DEPARTMENT_TYPE_OPTIONS } from "@/features/Employees/EmployeeLogins/utils";
+import { themeConfig } from "@/ThemeConfig";
 
 const { Text } = Typography;
-
-const { Search } = AntdInput;
 
 const EmployeeLoginsComponent: React.FC<IEmployeeLoginsComponentProps> = ({
   employeesList,
@@ -94,10 +93,11 @@ const EmployeeLoginsComponent: React.FC<IEmployeeLoginsComponentProps> = ({
         {/* Search and Actions Section */}
         <AntdRow gutter={50}>
           <AntdCol span={7}>
-            <Search
-              className="rs-search-box  rs-search-box-clear"
+            <AntdInput
+              className="rs-search-box fs-2 py-0.5 rs-search-box-clear"
               placeholder={translator("employee.employeeLogin.placeholder.search")}
-              onSearch={(value) => handleOnSearch(value)}
+              prefix={<SearchOutlined style={{ color: themeConfig.token.secondaryGrey }} />}
+              onChange={(e) => handleOnSearch(e.target.value)}
               allowClear
             />
           </AntdCol>
