@@ -157,7 +157,7 @@ const UniversityInstitute = () => {
   const handleEducationalistChange = async (value: string, option: ISelctListProps) => {
     formik.setFieldValue("educationalist", value);
     setSelectedEducationalist(value);
-    setSelectedEducationalistLabel(option.label);
+    setSelectedEducationalistLabel(option?.label);
   };
 
   const handleOnCreate = async (values: IVisionAndMissionRequest) => {

@@ -85,7 +85,7 @@ interface IDeaprtmentComponentProps {
   formik: FormikProps<FormValues>;
   data: IVisionAndMissionData[];
   educationalist: IEducationalProps[];
-  departments?: IDepartmentListProps[];
+  departments: IDepartmentListProps[];
   fromYearList: IFromYeaProps[];
   toYearList?: ISelctListProps[];
   isModalOpen: boolean;
@@ -126,7 +126,7 @@ export interface ISelctListProps {
 export interface IDepartmentListProps {
   value: string;
   label: string;
-  type: string;
+  type?: string;
 }
 
 export interface IFromYeaProps {

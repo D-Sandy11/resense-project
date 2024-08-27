@@ -202,14 +202,14 @@ const Department = () => {
 
   const handleDepartmentChange = (value: string, option: IDepartmentListProps) => {
     formik.setFieldValue("department", value);
-    setSelectedDepartmentLabel(option.label);
+    setSelectedDepartmentLabel(option?.label);
     setSelectedDepartmentValue(value);
   };
 
   const handleEducationalistChange = async (value: string, option: ISelctListProps) => {
     formik.setFieldValue("educationalist", value);
     setSelectedEducationalist(value);
-    setSelectedEducationalistLabel(option.label);
+    setSelectedEducationalistLabel(option?.label);
   };
 
   const handleOnCreate = async (values: IVisionAndMissionRequest) => {
@@ -363,7 +363,7 @@ const Department = () => {
   };
 
   useEffect(() => {
-    const years = fetchUniversityData?.data.map((item: IVisionAndMissionData) => ({
+    const years = fetchUniversityData?.data?.map((item: IVisionAndMissionData) => ({
       value: `${item.attributes.from_year} to ${item.attributes.to_year}`,
       label: `${item.attributes.from_year} to ${item.attributes.to_year}`,
       uid: item.attributes.uid,

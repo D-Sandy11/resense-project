@@ -13,9 +13,9 @@ import {
   AntdFlex,
   AntdList,
   AntdRow,
-  AntdSelect,
   AntdSpace,
   AntdTypography,
+  AntdCard,
 } from "@/core/AntdWrappers";
 import { DeleteOutlined, DownloadOutlined, EyeOutlined, FileOutlined } from "@/core/AntdIconsWrappers";
 
@@ -33,6 +33,7 @@ import {
   IDocument,
   IUploadedFile,
 } from "@/features/VisionAndMission/DepartmentLevel/department";
+import NewCustomDropdown from "@/shared/NewCustomDropDown";
 
 const { Panel } = AntdCollapse;
 const { Text, Title } = AntdTypography;
@@ -117,40 +118,41 @@ const DepartmentComponent: React.FC<IDeaprtmentComponentProps> = ({
         </Title>
 
         {organisation_type === UNIVERSITY ? (
-          <AntdRow gutter={16}>
-            <AntdCol span={6}>
-              <AntdSelect
-                onChange={(value, option) => handleEduUnitChange(value, option as IEducationalProps)}
-                value={selectedEducationalist ? selectedEducationalist : educationalist[0]?.value}
-                options={educationalist}
-                onBlur={formik.handleBlur}
-                className="wp100"
-                placeholder={translator("visiosnAndMission.universityOrInstitue.selectEducationaList")}
-              />
-            </AntdCol>
-            <AntdCol span={6}>
-              <AntdSelect
-                onChange={(value, option) => handleDepartmentChange(value, option as IDepartmentListProps)}
-                value={selectedDepartmentValue}
-                options={departments}
-                onBlur={formik.handleBlur}
-                className="wp100"
-                placeholder={translator("visiosnAndMission.department.selectDepartmentList")}
-              />
-            </AntdCol>
-          </AntdRow>
+          <AntdCard>
+            <AntdRow>
+              <AntdCol span={6}>
+                <NewCustomDropdown
+                  title={translator("visiosnAndMission.universityOrInstitue.educationalUnit")}
+                  mandatory
+                  options={educationalist}
+                  defaultValue={selectedEducationalist ? selectedEducationalist : educationalist[0]?.value}
+                  onChange={(value, option) => handleEduUnitChange(value, option as IEducationalProps)}
+                />
+              </AntdCol>
+              <AntdCol span={6}>
+                <NewCustomDropdown
+                  title={translator("visiosnAndMission.department.departments")}
+                  mandatory
+                  options={departments}
+                  defaultValue={selectedDepartmentValue}
+                  onChange={(value, option) => handleDepartmentChange(value, option as IDepartmentListProps)}
+                />
+              </AntdCol>
+            </AntdRow>
+          </AntdCard>
         ) : (
           <AntdRow gutter={16}>
-            <AntdCol span={6}>
-              <AntdSelect
-                onChange={(value, option) => handleDepartmentChange(value, option as IDepartmentListProps)}
-                value={selectedDepartmentValue}
-                options={departmentList}
-                onBlur={formik.handleBlur}
-                className="wp100"
-                placeholder={translator("visiosnAndMission.department.selectDepartmentList")}
-              />
-            </AntdCol>
+            <AntdCard>
+              <AntdCol span={6}>
+                <NewCustomDropdown
+                  title={translator("visiosnAndMission.department.departments")}
+                  mandatory
+                  options={departmentList}
+                  defaultValue={selectedDepartmentValue}
+                  onChange={(value, option) => handleDepartmentChange(value, option as IDepartmentListProps)}
+                />
+              </AntdCol>
+            </AntdCard>
           </AntdRow>
         )}
         <AntdFlex justify="end" gap={20}>

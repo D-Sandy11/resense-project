@@ -17,7 +17,6 @@ import {
 import { CaretDownOutlined, DownloadOutlined, ProfileFilled, SearchOutlined } from "@/core/AntdIconsWrappers";
 import { CustomTable } from "@/shared/CustomTable";
 import CustomModal from "@/shared/CustomModal";
-import CustomFilterSelector from "@/shared/CustomFilterSelector";
 import CustomColumnSelector from "@/shared/CustomColumnSelector/index";
 import translator from "@/i18n/translator";
 
@@ -25,6 +24,7 @@ import { filterData } from "@/features/Employees/EmployeesRecords/utils";
 
 import { IEmployeeComponent } from "@/features/Employees/EmployeesRecords/employeeRecord";
 import { themeConfig } from "@/ThemeConfig";
+import NewCustomDropdown from "@/shared/NewCustomDropDown";
 
 const { Text } = Typography;
 
@@ -94,7 +94,8 @@ const EmployeeComponent: React.FC<IEmployeeComponent> = ({
                 return (
                   <AntdRow key={index}>
                     <AntdCol>
-                      <CustomFilterSelector
+                      {/* In place of CustomFilterSelector we ued NewCustomeDropdown it is checked by the dinesh and me working properly  if any changes reuired need to change*/}
+                      <NewCustomDropdown
                         column={data.key}
                         title={data?.title}
                         items={employeeDropdownList?.[data.items]}
