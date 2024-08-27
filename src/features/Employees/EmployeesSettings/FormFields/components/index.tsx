@@ -6,8 +6,8 @@ import translator from "@/i18n/translator";
 import { editableCell } from "@/features/Employees/EmployeesSettings/FormFields/utils";
 import { IFormFieldProps } from "@/features/Employees/EmployeesSettings/FormFields/formfields";
 import { themeConfig } from "@/ThemeConfig";
+import { SearchOutlined } from "@/core/AntdIconsWrappers";
 
-const { Search } = AntdInput;
 const { Text } = AntdTypography;
 
 const FormFieldComponent: React.FC<IFormFieldProps> = ({
@@ -40,11 +40,13 @@ const FormFieldComponent: React.FC<IFormFieldProps> = ({
         </Text>
         <AntdRow>
           <AntdCol span={4}>
-            <Search
-              className="rs-search-box"
+            <AntdInput
+              className="rs-search-box fs-2 py-0.5 rs-search-box-clear"
               value={searchText}
               placeholder={translator("employeeFormFields.searchInput")}
+              prefix={<SearchOutlined style={{ color: themeConfig.token.secondaryGrey }} />}
               onChange={(e) => onSearch(e.target.value)}
+              allowClear
             />
           </AntdCol>
         </AntdRow>
