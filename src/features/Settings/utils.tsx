@@ -64,22 +64,31 @@ export const settingsMenuOptions = (orgType?: string) => [
     path: UNDER_DEVELOPMENT_PAGE,
   },
   {
-    title: translator("settings.menuOptions.academicMastersDetails"),
-    path: ACADEMIC_MASTERS_DETAILS,
-  },
-  {
     title: translator("settings.menuOptions.bankDetails"),
     path: BANK_ACCOUNTS,
   },
-];
-
-export const universitySettingsMenuOptions = (orgType: string) => [
-  ...settingsMenuOptions(orgType),
   {
-    title: translator("settings.menuOptions.educationalUnits"),
-    path: EDUCATIONAL_UNIT,
+    title: translator("settings.menuOptions.academicMastersDetails"),
+    path: ACADEMIC_MASTERS_DETAILS,
   },
 ];
+
+export const universitySettingsMenuOptions = (orgType: string) => {
+  const menuOptions = settingsMenuOptions(orgType);
+
+  if (orgType === UNIVERSITY) {
+    // Find the index of the ERP_COORDINATOR item
+    const erpCoordinatorIndex = menuOptions.findIndex((option) => option.path === ERP_COORDINATOR);
+
+    // Insert EDUCATIONAL_UNIT after ERP_COORDINATOR
+    menuOptions.splice(erpCoordinatorIndex + 1, 0, {
+      title: translator("settings.menuOptions.educationalUnits"),
+      path: EDUCATIONAL_UNIT,
+    });
+  }
+
+  return menuOptions;
+};
 
 export const subFacultyData: IsubFacultyData[] = [
   { srNo: "1", subFacultyOfStudy: "Engieering and Technology" },

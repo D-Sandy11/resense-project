@@ -33,6 +33,8 @@ const BasicDetailsEditModal: React.FC<IbasicDetailsEditModal> = ({
   onCountryChange,
   organisation_type,
 }) => {
+  console.log(values, "itha kay kay yetaat values?");
+
   return (
     <AntdForm layout="vertical">
       <AntdRow>
@@ -58,6 +60,22 @@ const BasicDetailsEditModal: React.FC<IbasicDetailsEditModal> = ({
                   name="uniInstName"
                   placeholder={translator("settings.uniInstDetails.uniInstName")}
                   value={values.uniInstName}
+                  onChange={handleChange}
+                />
+              </AntdForm.Item>
+            </AntdFlex>
+
+            <AntdFlex vertical className="px-0.5">
+              <CustomAsteriskMark value={translator("settings.uniInstDetails.displayName")} />
+              <AntdForm.Item
+                wrapperCol={{ span: 15 }}
+                validateStatus={touched.displayName && errors.displayName ? "error" : ""}
+                help={touched.displayName && errors.displayName ? translator(errors.displayName) : ""}
+              >
+                <AntdInput
+                  name="displayName"
+                  placeholder={translator("settings.uniInstDetails.displayName")}
+                  value={values.displayName}
                   onChange={handleChange}
                 />
               </AntdForm.Item>
