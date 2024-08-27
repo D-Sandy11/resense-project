@@ -471,6 +471,8 @@
     }
   },
   "deleteConfirmationModalMsg": "Are you sure you want to delete ",
+  "activateConfirmationModalMsg": "Are you sure you want to activate ",
+  "deactivateConfirmationModalMsg": "Are you sure you want to deactivate ",
   "yes": "Yes",
   "no": "No",
   "documents": {
@@ -956,6 +958,12 @@
     "endExamTool": "End Exam Tool",
     "toolAssessmentMethod": "Tool Assessment Method",
     "chooseMethod": "Choose Method",
-    "selectEduLevel": "Select Education Level"
+    "selectEduLevel": "Select Education Level",
+    "actionList": {
+      "edit": "Edit Tool",
+      "delete": "Delete Tool",
+      "activate": "Activate Tool",
+      "deactivate": "Deactivate Tool"
+    }
   }
 }

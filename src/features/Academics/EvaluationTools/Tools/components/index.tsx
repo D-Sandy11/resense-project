@@ -1,10 +1,12 @@
 import React from "react";
 
+import ActiveToolsContainer from "@/features/Academics/EvaluationTools/Tools/containers/ActiveToolsContainer";
+
 import { AntdFlex, AntdTypography, AntdSelect } from "@/core/AntdWrappers";
 import CustomTabs from "@/shared/CustomTab";
 import translator from "@/i18n/translator";
-import { IToolsComponent, IValueLabel } from "../Tools";
-import ActiveToolsContainer from "../containers/ActiveToolsContainer";
+
+import { IToolsComponent, IValueLabel } from "@/features/Academics/EvaluationTools/Tools/Tools";
 
 const ToolsComponent: React.FC<IToolsComponent> = ({
   inactiveData,
@@ -28,7 +30,7 @@ const ToolsComponent: React.FC<IToolsComponent> = ({
   const items = [
     {
       key: "active",
-      label: "Active",
+      label: translator("evaluationTools.active"),
       children: (
         <ActiveToolsContainer
           data={activeData}
@@ -41,7 +43,7 @@ const ToolsComponent: React.FC<IToolsComponent> = ({
           handleEduLevelChange={handleEduLevelChange}
           selectedEduLevel={selectedEduLevel}
           selectedEduLevelLabel={selectedEduLevelLabel}
-          length={lengthOfActiveToolsList}
+          length={lengthOfInActiveToolsList}
           form={form}
           isLoading={activeToolsIsLoading}
           transformToolData={transformToolData}
@@ -50,7 +52,7 @@ const ToolsComponent: React.FC<IToolsComponent> = ({
     },
     {
       key: "inactive",
-      label: "Inactive",
+      label: translator("evaluationTools.inactive"),
       children: (
         <ActiveToolsContainer
           data={inactiveData}
@@ -63,7 +65,7 @@ const ToolsComponent: React.FC<IToolsComponent> = ({
           handleEduLevelChange={handleEduLevelChange}
           selectedEduLevel={selectedEduLevel}
           selectedEduLevelLabel={selectedEduLevelLabel}
-          length={lengthOfInActiveToolsList}
+          length={lengthOfActiveToolsList}
           form={form}
           isLoading={inactiveToolsIsLoading}
           transformToolData={transformToolData}

@@ -14,6 +14,7 @@ export interface IToolAttributes {
     tool: string;
   };
   dependent_tools?: object;
+  is_active?: boolean;
 }
 
 export interface IApiToolResponse {
@@ -66,7 +67,7 @@ export interface IToolsActionPopoverContainer {
 
 export interface IParamsData {
   edu_level: string;
-  is_active: boolean;
+  is_active?: boolean;
 }
 
 export interface IToolsComponent {
@@ -152,6 +153,8 @@ export interface ItoolsModalBody {
   toolName?: string;
   eduLevelOnEdit?: string;
   transformToolData?: function;
+  isActivateAction?: boolean;
+  isDeactivateAction?: boolean;
 }
 
 interface IDropdownOption {
@@ -229,6 +232,7 @@ export interface IToolsCreateValues {
     tool_assessment_method: string;
     choose_methods: object;
     dependent_tools: object;
+    is_active?: boolean;
   };
 }
 

@@ -83,4 +83,5 @@ export const ACADEMICS_ROUTES = {
   FINAL_RESULT_TOOL_TYPE: "result-tool-type",
   EVALUATION_TOOLS: "evaluation-tools" + "/*",
   TOOLS: "tools" + "/*",
+  TOOLS_ROUTES: "/academics/evaluation-tools/tools",
 };

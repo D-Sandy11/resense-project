@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import Radio from "antd/es/radio/radio";
 
 import {
   AntdCol,
@@ -13,13 +14,12 @@ import {
 } from "@/core/AntdWrappers";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import translator from "@/i18n/translator";
+
 import { humanizeText } from "@/utils/textUtils";
 
 import { VALIDATE_START_WITH_NUMBER } from "@/features/Academics/CourseManagement/constants";
-
-import { ItoolsModalBody } from "../Tools";
-import { dependencyOptions, yesOrNoOptions } from "../utils";
-import Radio from "antd/es/radio/radio";
+import { ItoolsModalBody } from "@/features/Academics/EvaluationTools/Tools/Tools";
+import { dependencyOptions, yesOrNoOptions } from "@/features/Academics/EvaluationTools/Tools/utils";
 
 const { Text } = AntdTypography;
 const { Item } = AntdForm;
@@ -31,6 +31,8 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
   initialValues,
   chooseMethodValues,
   isDeleteAction,
+  isDeactivateAction,
+  isActivateAction,
   handleFormSubmit,
   selectedEduLevel,
   selectedEduLevelLabel,
@@ -56,6 +58,10 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
       setToolAssessmentMethod(initialValues.tool_assessment_method);
     }
   }, [initialValues, form]);
+
+  useEffect(() => {
+    setDependencyType(form.getFieldValue("tool_dependency"));
+  }, [form.getFieldValue("tool_dependency")]);
 
   const handleDependencyChange = (value: string) => {
     setDependencyType(value);
@@ -119,10 +125,14 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
         }
       }}
     >
-      {isDeleteAction ? (
+      {isDeleteAction || isActivateAction || isDeactivateAction ? (
         <AntdFlex>
           <Text>
-            {translator("deleteConfirmationModalMsg")} {humanizeText(toolName || "")}
+            {isDeleteAction
+              ? `${translator("deleteConfirmationModalMsg")} ${humanizeText(toolName || "")} ?`
+              : isActivateAction
+                ? `${translator("activateConfirmationModalMsg")} ${humanizeText(toolName || "")} ?`
+                : `${translator("deactivateConfirmationModalMsg")} ${humanizeText(toolName || "")} ?`}
           </Text>
         </AntdFlex>
       ) : (
@@ -216,10 +226,7 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
                 </AntdCol>
               </AntdRow>
 
-              {/* Conditionally Render Fields Based on Tool Dependency */}
-              {dependencyType === "" ? (
-                <> </>
-              ) : dependencyType === "independent" ? (
+              {dependencyType === "independent" && (
                 <>
                   <AntdRow gutter={152} className="px-0.5">
                     {/* Assessment Level */}
@@ -286,7 +293,9 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
                     </AntdCol>
                   </AntdRow>
                 </>
-              ) : (
+              )}
+
+              {dependencyType === "dependent" && (
                 <>
                   <AntdRow gutter={152} className="px-0.5">
                     <AntdCol span={9}>

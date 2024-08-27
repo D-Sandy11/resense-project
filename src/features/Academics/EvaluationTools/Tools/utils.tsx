@@ -22,17 +22,19 @@ export const getToolsActionList = (isActive: boolean): Array<IAction> => {
     {
       key: EDIT,
       value: "modal.edit",
-      modalTitle: "Edit Tool",
+      modalTitle: translator("evaluationTools.actionList.edit"),
     },
     {
       key: DELETE,
       value: "modal.delete",
-      modalTitle: "Delete Tool",
+      modalTitle: translator("evaluationTools.actionList.delete"),
     },
     {
       key: isActive ? DEACTIVATE : ACTIVATE,
       value: isActive ? "modal.deactivate" : "modal.activate",
-      modalTitle: isActive ? "Deactivate Tool" : "Activate Tool",
+      modalTitle: isActive
+        ? translator("evaluationTools.actionList.deactivate")
+        : translator("evaluationTools.actionList.activate"),
     },
   ];
 };
@@ -86,7 +88,7 @@ export const toolsColumns: () => IToolColumns[] = () => {
       key: "co_attaint_applicability",
       ...onCellStyle,
       sorter: (a: IToolResponse, b: IToolResponse) =>
-        (a.attributes.co_attaint_applicability || "") > (b.attributes.co_attaint_applicability || ""),
+        (a?.attributes?.co_attaint_applicability || "") > (b?.attributes?.co_attaint_applicability || ""),
     },
     {
       title: translator("evaluationTools.columnTitle.publish"),
@@ -113,9 +115,12 @@ export const toolsColumns: () => IToolColumns[] = () => {
       key: "operation",
       fixed: RIGHT,
       ...onCellStyle,
-      render: (item: IToolResponse) => (
-        <ToolsActionPopoverContainer item={item} actionList={getToolsActionList(item?.attributes?.is_active || true)} />
-      ),
+      render: (item: IToolResponse) => {
+        const isActive = item?.attributes?.is_active;
+        const actionList = getToolsActionList(isActive ?? false);
+
+        return <ToolsActionPopoverContainer item={item} actionList={actionList} />;
+      },
     },
   ];
 
@@ -159,8 +164,8 @@ export const initialValue = {
   publish: "",
   end_exam_tool: "",
   tool_assessment_method: "",
-  choose_methods: {},
-  dependent_tools: {},
+  choose_methods: [],
+  dependent_tools: [],
 };
 
 export const updatedInitialValues = (values: IToolAttributes | undefined) => ({

@@ -1,13 +1,23 @@
 import React, { useEffect, useState, useCallback, useRef } from "react";
+
 import ToolsComponent from "@/features/Academics/EvaluationTools/Tools/components";
+
+import { AntdForm } from "@/core/AntdWrappers";
+
 import {
   useAddToolMutation,
   useFetchDropdownDataQuery,
   useFetchEduLevelsQuery,
   useFetchToolListQuery,
 } from "@/features/Academics/EvaluationTools/Tools/api";
-import { AntdForm } from "@/core/AntdWrappers";
-import { IDropdownOption, IFetchToolsListResponse, IToolFormValues, IToolsCreateValues, IValueLabel } from "../Tools";
+
+import {
+  IDropdownOption,
+  IFetchToolsListResponse,
+  IToolFormValues,
+  IToolsCreateValues,
+  IValueLabel,
+} from "@/features/Academics/EvaluationTools/Tools/Tools";
 
 const Tools: React.FC = () => {
   // State for controlling modal visibility
@@ -19,6 +29,7 @@ const Tools: React.FC = () => {
 
   // Handle modal cancel action
   const handleOnCancel = () => {
+    form.resetFields();
     toggleModalOpen();
   };
 

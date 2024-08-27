@@ -1,32 +1,35 @@
 import React, { useCallback, useEffect, useState } from "react";
+import { skipToken } from "@reduxjs/toolkit/query";
+
+import ToolsModalBody from "../components/ToolsModalBody";
 
 import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
-
-import { skipToken } from "@reduxjs/toolkit/query";
 import { AntdForm } from "@/core/AntdWrappers";
+import {
+  useDeleteToolMutation,
+  useFetchDropdownDataQuery,
+  useFetchEduLevelsQuery,
+  useFetchToolDetailsQuery,
+  useToggleToolMutation,
+  useUpdateToolMutation,
+} from "@/features/Academics/EvaluationTools/Tools/api";
 
 import {
   initialValue,
   updatedInitialValues,
   DELETE_FORM,
   UPDATE_FORM,
+  ACTIVATE_FORM,
+  DEACTIVATE_FORM,
 } from "@/features/Academics/EvaluationTools/Tools/utils";
 
 import { DELETE } from "@/features/Academics/CourseManagement/constants";
-import ToolsModalBody from "../components/ToolsModalBody";
+import { ACTIVATE, DEACTIVATE } from "@/features/Settings/constants";
 import {
   IToolFormValues,
   IToolsActionPopoverContainer,
   IToolsCreateValues,
 } from "@/features/Academics/EvaluationTools/Tools/Tools";
-import {
-  useDeleteToolMutation,
-  useFetchDropdownDataQuery,
-  useFetchEduLevelsQuery,
-  useFetchToolDetailsQuery,
-  useUpdateToolMutation,
-} from "@/features/Academics/EvaluationTools/Tools/api";
-// import { ACTIVATE, DEACTIVATE } from "@/features/Settings/constants";
 
 const ToolsActionPopoverContainer: React.FC<IToolsActionPopoverContainer> = ({ item, actionList }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -40,14 +43,22 @@ const ToolsActionPopoverContainer: React.FC<IToolsActionPopoverContainer> = ({ i
   });
 
   const isDeleteAction = selectedAction === DELETE;
-  // TODO: to implement the activate and deactivate the tools
-  // const isActivateAction = selectedAction === ACTIVATE;
-  // const isDeactivateAction = selectedAction === DEACTIVATE;
 
-  const formName = isDeleteAction ? DELETE_FORM : UPDATE_FORM;
+  const isActivateAction = selectedAction === ACTIVATE;
+  const isDeactivateAction = selectedAction === DEACTIVATE;
+
+  const formName = isDeleteAction
+    ? DELETE_FORM
+    : isActivateAction
+      ? ACTIVATE_FORM
+      : isDeactivateAction
+        ? DEACTIVATE_FORM
+        : UPDATE_FORM;
 
   const [deleteTool] = useDeleteToolMutation();
   const [updateTool] = useUpdateToolMutation();
+  const [toggleTool] = useToggleToolMutation();
+  // const [deactivateTool] = useDeactivateToolMutation();
 
   const { data } = useFetchToolDetailsQuery(isModalOpen && !isDeleteAction ? { uid: item.attributes.uid } : skipToken);
 
@@ -102,6 +113,33 @@ const ToolsActionPopoverContainer: React.FC<IToolsActionPopoverContainer> = ({ i
     }
   };
 
+  const handleOnActivate = async () => {
+    try {
+      const response = await toggleTool({ uid: item.attributes.uid, is_active: true }).unwrap();
+
+      if (response?.success) {
+        toggleModal();
+      }
+      // Show success message or trigger a re-fetch of data
+    } catch (error) {
+      console.error("Failed to activate tool:", error);
+      // Handle error, perhaps show a notification
+    }
+  };
+
+  const handleOnDeactivate = async () => {
+    try {
+      const response = await toggleTool({ uid: item.attributes.uid, is_active: false }).unwrap();
+      // Show success message or trigger a re-fetch of data
+      if (response?.success) {
+        toggleModal();
+      }
+    } catch (error) {
+      console.error("Failed to deactivate tool:", error);
+      // Handle error, perhaps show a notification
+    }
+  };
+
   return (
     <NewCustomActionPopoverComponent
       formName={formName}
@@ -119,9 +157,19 @@ const ToolsActionPopoverContainer: React.FC<IToolsActionPopoverContainer> = ({ i
       <ToolsModalBody
         formName={formName}
         form={form}
-        handleFormSubmit={isDeleteAction ? handleOnDelete : handleOnUpdate}
+        handleFormSubmit={
+          isDeleteAction
+            ? handleOnDelete
+            : isActivateAction
+              ? handleOnActivate
+              : isDeactivateAction
+                ? handleOnDeactivate
+                : handleOnUpdate
+        }
         initialValues={initialValues}
         isDeleteAction={isDeleteAction}
+        isActivateAction={isActivateAction}
+        isDeactivateAction={isDeactivateAction}
         toolName={item.attributes.tool_name}
         chooseMethodValues={toolsDropdownData}
         eduLevelOnEdit={matchedEduLevel}

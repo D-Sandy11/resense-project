@@ -1,11 +1,14 @@
 import React from "react";
-import { IActiveToolsComponent } from "../Tools";
+
+import { IActiveToolsComponent } from "@/features/Academics/EvaluationTools/Tools/Tools";
+import ToolsModalBody from "@/features/Academics/EvaluationTools/Tools/components/ToolsModalBody";
+
 import { AntdButton, AntdCol, AntdFlex, AntdRow, AntdInput, AntdTypography } from "@/core/AntdWrappers";
-import translator from "@/i18n/translator";
 import { CustomTable } from "@/shared/CustomTable";
-import { CREATE_FORM, initialValue, toolsColumns } from "../utils";
 import NewCustomModal from "@/shared/NewCustomModal";
-import ToolsModalBody from "./ToolsModalBody";
+import translator from "@/i18n/translator";
+
+import { CREATE_FORM, initialValue, toolsColumns } from "@/features/Academics/EvaluationTools/Tools/utils";
 
 const { Search } = AntdInput;
 const formName = CREATE_FORM;
@@ -30,9 +33,9 @@ const ActiveToolsComponent: React.FC<IActiveToolsComponent> = ({
   transformToolData,
 }) => {
   return (
-    <AntdFlex vertical>
+    <AntdFlex vertical className="ovf-y">
       {/* Title Section */}
-      <AntdFlex justify="space-between" align="center" style={{ padding: "20px 20px" }} className="mb-0.25">
+      <AntdFlex justify="space-between" align="center" className="mb-0.25 px-2 py-2">
         <AntdTypography.Title level={5} className="fw-bold">
           {title}
           {/* {translator("evaluationTools.active")} */}
@@ -41,7 +44,7 @@ const ActiveToolsComponent: React.FC<IActiveToolsComponent> = ({
         {/* Create A new Tool */}
         <AntdFlex>
           <AntdButton type="default">{translator("evaluationTools.import")}</AntdButton>
-          <AntdButton onClick={toggleModalOpen} style={{ marginLeft: "10px" }} type="primary">
+          <AntdButton onClick={toggleModalOpen} className="ml-1" type="primary">
             {translator("evaluationTools.newTool")}
           </AntdButton>
         </AntdFlex>
@@ -49,7 +52,7 @@ const ActiveToolsComponent: React.FC<IActiveToolsComponent> = ({
 
       {/* Search Section */}
       <AntdRow gutter={50}>
-        <AntdCol span={7} className="px-3" style={{ paddingLeft: "40px" }}>
+        <AntdCol span={7} className="px-3 pl-4">
           <Search
             className="rs-search-box rs-search-box-clear"
             placeholder={translator("evaluationTools.searchPlaceholder")}

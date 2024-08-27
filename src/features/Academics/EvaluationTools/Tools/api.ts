@@ -4,6 +4,7 @@ import axiosBaseQuery from "@/axiosconfig/baseQuery";
 import { PUT, POST, GET, DELETE } from "@/utils/constants/apiConstants";
 import { TOOLS } from "@/utils/constants/urlConstant";
 import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
+
 import {
   IApiToolResponse,
   IDeleteToolResponse,
@@ -12,7 +13,8 @@ import {
   IParamsData,
   IToolsCreateValues,
 } from "@/features/Academics/EvaluationTools/Tools/Tools";
-import { EDU_LEVEL_LIST, FETCH_TOOLS_LIST } from "./utils";
+
+import { EDU_LEVEL_LIST, FETCH_TOOLS_LIST } from "@/features/Academics/EvaluationTools/Tools/utils";
 
 const { TOOLS_API } = API_TAG_TYPES;
 
@@ -79,6 +81,16 @@ const toolsApi = createApi({
       }),
       providesTags: [TOOLS_API],
     }),
+    toggleTool: builder.mutation<IGetTool, { uid: string; is_active: boolean }>({
+      query: ({ uid, is_active }) => ({
+        url: `${TOOLS}/${uid}`,
+        method: PUT,
+        data: {
+          tool: { is_active: is_active },
+        },
+        showSuccesNotification: true,
+      }),
+    }),
   }),
 });
 
@@ -91,6 +103,7 @@ export const {
   useFetchDropdownDataQuery,
   useFetchEduLevelsQuery,
   useLazyFetchEduLevelsQuery,
+  useToggleToolMutation,
 } = toolsApi;
 
 export default toolsApi;

@@ -27,7 +27,7 @@ import {
 } from "@/shared/CustomSidebar/constants";
 import { ACADEMICS_ROUTES } from "@/utils/constants/routeConstants";
 
-const { COURSE_MASTER } = ACADEMICS_ROUTES;
+const { COURSE_MASTER, TOOLS_ROUTES } = ACADEMICS_ROUTES;
 import { EMPLOYEES_ROUTES, ROUTES } from "@/utils/constants/routeConstants";
 
 interface IMenuComponents {
@@ -65,7 +65,7 @@ const MenuComponents: React.FC<IMenuComponents> = ({ activeKey }) => {
         navigate(`${ROUTES.EMPLOYEES}/${EMPLOYEES_ROUTES.EMPLOYEE_LOGINS}`);
         break;
       case "tools":
-        navigate("/academics/evaluation-tools/tools");
+        navigate(TOOLS_ROUTES);
         break;
       case "sub2":
       default:

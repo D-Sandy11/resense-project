@@ -1,5 +1,7 @@
 import React, { useState } from "react";
+
 import ActiveToolsComponent from "../components/ActiveToolsComponent";
+
 import { IActiveToolsContainer, IToolResponse } from "../Tools";
 
 const ActiveToolsContainer: React.FC<IActiveToolsContainer> = ({
@@ -19,7 +21,7 @@ const ActiveToolsContainer: React.FC<IActiveToolsContainer> = ({
 }) => {
   // Pagination States
   const [currentPage, setCurrentPage] = useState<number>(1);
-  const [pageSize, setPageSize] = useState<number>(2);
+  const [pageSize, setPageSize] = useState<number>(10);
 
   // Search state
   const [searchTerm, setSearchTerm] = useState<string>("");
