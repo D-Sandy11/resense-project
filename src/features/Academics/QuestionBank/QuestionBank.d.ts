@@ -54,8 +54,22 @@ export interface IFilterValues {
 
 export interface IQuestionBankApiEditRequest {
   id: string;
-  data: IQuestionBankApiRequestData;
+  data: IQuestionBankEditApiRequestData;
 }
+export interface IQuestionBankEditApiRequestData {
+  question_bank: {
+    parent_question?: {
+      question?: string | undefined;
+    };
+    difficulty_level_uid?: string | undefined;
+    question_type?: string | undefined;
+    correct_answer?: string[] | undefined;
+    question?: string | undefined;
+    options?: { [key: string]: string } | undefined;
+    sub_questions?: ISubQuestion[];
+  };
+}
+
 export interface IQuestionBankApiRequestData {
   question_bank: {
     difficulty_level_uid?: string | undefined;
@@ -63,13 +77,14 @@ export interface IQuestionBankApiRequestData {
     correct_answer?: string[] | undefined;
     question: string | undefined;
     options?: { [key: string]: string } | undefined;
-    sub_questions?: any;
+    sub_questions?: ISubQuestion[];
   };
 }
 
 export interface ISubQuestion {
+  uid?: string;
   difficulty_level_uid?: string | undefined;
-  question_type: string | undefined;
+  question_type: string;
   correct_answer?: string[] | undefined;
   question: string | undefined;
   options?: { [key: string]: string } | undefined;
@@ -92,6 +107,7 @@ export interface IQuestionBankApiCreateResponse {
   correct_answer: string[] | undefined;
   question: string | undefined;
   options: { [key: string]: string } | undefined;
+  sub_questions?: ISubQuestion[];
 }
 
 export interface IQuestionBankComponent {
@@ -133,12 +149,13 @@ export interface IQuestionBankComponent {
   handleAddSubQuestion: () => void;
   handleEditSubQuestion: (index: number) => void;
   handleSubModalSubmit: (subQuestionData: IQuestionBankApiCreateResponse) => void;
-  subQuestions: IQuestionBankApiCreateResponse[];
+  subQuestions: ISubQuestion[];
   editingIndex: number | null;
   comprehensive_question_form: FormInstance;
   handleSubQuestionType: (values: string) => void;
   subQuestionType: string;
   subOptions: { [key: string]: string };
+  handleDeleteSubQuestion: (indexToDelete: number) => void;
 }
 
 export interface IQuestionBankDropdownApiResponse {
@@ -159,14 +176,13 @@ export interface IQuestionBankModalBody {
   difficultyLevel: IDropdownValues[] | undefined;
   handleOnSubmitForm: (IQuestionBankApiCreateResponse) => void;
   options: { [key: string]: string } | undefined;
-
   handleRadioChange: (e: RadioChangeEvent) => void;
   questionType: string;
   handleCheckBoxChange: (selectedKey: string[]) => void;
   handleAddOptions?: () => void;
   handleOptionChange?: (key: string, value: string) => void;
   isDeleteAction: boolean;
-  initialValues: IQuestionBankApiCreateResponse;
+  initialValues: IQuestionBankApiCreateResponse | ISubQuestion;
   OpenDifficultyModel?: () => void;
   isSubModalOpen?: boolean;
   toggleSubModal?: () => void;
@@ -193,12 +209,13 @@ export interface IComprehensiveQuestionModalBody {
   handleAddSubQuestion: () => void;
   handleEditSubQuestion: (index: number) => void;
   handleSubModalSubmit: (subQuestionData: IQuestionBankApiCreateResponse) => void;
-  subQuestions: IQuestionBankApiCreateResponse[];
+  subQuestions: ISubQuestion[];
   editingIndex: number | null;
   comprehensive_question_form: FormInstance;
   handleSubQuestionType: (values: string) => void;
   subQuestionType: string;
   subOptions: { [key: string]: string };
+  handleDeleteSubQuestion: (indexToDelete: number) => void;
 }
 
 export interface IQuestionBankColumns {

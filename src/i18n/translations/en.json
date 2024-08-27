@@ -905,12 +905,11 @@
     }
   },
   "questionBank": {
+    "subQuestion": "Add Sub Question",
     "title": "Question Bank",
     "program": "Program",
     "course": "Course",
     "createButton": "+ New Question",
-    "selectProgram": "Please select Program",
-    "selectCourse": "Please select Course",
     "questionType": "Question Type",
     "selectQuestionType": "Please select Question Type",
     "save": "Save",
@@ -926,7 +925,9 @@
     "answerOption": "Answer Option",
     "rightAnswer": "Right Answer",
     "refernceAnswer": "Reference Answer",
-    "addSubQuestion": "Add Sub Question",
+    "bulkEdit": " Bulk Edit",
+    "importQuestion": "Import Question",
+    "assignToCourse": "Assign To Course",
     "validations": {
       "refrence_answer": "Please Enter Refrence Answer",
       "correct_answer": "Correct Answer must be selected",

@@ -11,7 +11,7 @@ const { COURSE_MANAGEMENT, QUESTION_BANK } = ACADEMICS_ROUTES;
 
 const Academics = () => {
   return (
-    <AntdFlex className="flex-1 ovf-y pt-1 px-0.5" gap={12}>
+    <AntdFlex className="flex-1 ovf-y p-1" gap={12}>
       <AntdFlex className="flex-1 ovf-y">
         <Routes>
           <Route path={COURSE_MANAGEMENT} element={<CourseManagement />} />

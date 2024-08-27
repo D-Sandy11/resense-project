@@ -18,10 +18,10 @@ const QuestionTypeModalBody: React.FC<IQuestionTypeModalBody> = ({
   };
 
   return (
-    <AntdFlex vertical gap={20} className="flex-1 ovf-y pt-0.25 px-0.75">
-      <AntdFlex className="rs-org-steps-wrap py-1">
+    <AntdFlex vertical={true} gap={"middle"}>
+      <AntdFlex className="rs-org-steps-wrap rs-org-fixed-steps bg-light">
         <Steps
-          className="rs-org-steps align-center jst-center"
+          className="rs-org-steps align-center"
           size="small"
           current={0}
           items={[
@@ -30,25 +30,27 @@ const QuestionTypeModalBody: React.FC<IQuestionTypeModalBody> = ({
           ]}
         />
       </AntdFlex>
-      <AntdRow gutter={16}>
-        <AntdCol span={6}>
-          <CustomAsteriskMark value={translator("questionBank.questionType")} />
-          <AntdSelect
-            placeholder={translator("questionBank.selectQuestionType")}
-            className="wp100"
-            options={questionTypes}
-            onChange={handleSelect}
-          />
-        </AntdCol>
-      </AntdRow>
-      <AntdFlex>
-        <AntdButton
-          type="primary"
-          onClick={handleSelectChange}
-          disabled={!selectedQuestionType} // Disable button if no option is selected
-        >
-          {translator("questionBank.save")}
-        </AntdButton>
+      <AntdFlex vertical className="pt-3.5">
+        <AntdRow gutter={50}>
+          <AntdCol span={6}>
+            <CustomAsteriskMark value={translator("questionBank.questionType")} />
+            <AntdSelect
+              placeholder={translator("questionBank.selectQuestionType")}
+              className="wp100"
+              options={questionTypes}
+              onChange={handleSelect}
+            />
+          </AntdCol>
+        </AntdRow>
+        <AntdFlex>
+          <AntdButton
+            type="primary"
+            onClick={handleSelectChange}
+            disabled={!selectedQuestionType} // Disable button if no option is selected
+          >
+            {translator("questionBank.save")}
+          </AntdButton>
+        </AntdFlex>
       </AntdFlex>
     </AntdFlex>
   );

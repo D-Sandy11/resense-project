@@ -11,7 +11,9 @@ import {
   IDropdownValues,
   IFilterValues,
   IQuestionBankApiCreateResponse,
+  IQuestionBankApiRequestData,
   IQuestionBankMutationResponse,
+  ISubQuestion,
 } from "../QuestionBank";
 import { filterData, getOptionsByType, questionBankColumns } from "../utils";
 import { AntdForm, AntdFormProps } from "@/core/AntdWrappers";
@@ -44,7 +46,7 @@ const QuestionBank = () => {
   const [filterValues, setFilterValues] = useState<IFilterValues[]>([]);
   const [filterString, setFilterString] = useState<string>("");
 
-  const [subQuestions, setSubQuestions] = useState<IQuestionBankApiCreateResponse[]>([]);
+  const [subQuestions, setSubQuestions] = useState<ISubQuestion[]>([]);
   const [editingIndex, setEditingIndex] = useState<number | null>(null);
 
   const [subQuestionType, setSubQuestionType] = useState<string>("");
@@ -199,7 +201,7 @@ const QuestionBank = () => {
   }, [subQuestionType]);
 
   const handleOnSubmitForm: AntdFormProps<IQuestionBankApiCreateResponse>["onFinish"] = async (values) => {
-    const payload =
+    const payload: IQuestionBankApiRequestData =
       questionType === "comprehension"
         ? {
             question_bank: {
@@ -268,6 +270,11 @@ const QuestionBank = () => {
     setSubQuestionType(value);
   };
 
+  const handleDeleteSubQuestion = (indexToDelete: number) => {
+    const updatedSubQuestions = subQuestions.filter((_, index) => index !== indexToDelete);
+    setSubQuestions(updatedSubQuestions);
+  };
+
   return (
     <>
       {showDifficultyLevel ? (
@@ -313,6 +320,7 @@ const QuestionBank = () => {
           handleSubQuestionType={handleSubQuestionType}
           subQuestionType={subQuestionType}
           subOptions={subOptions}
+          handleDeleteSubQuestion={handleDeleteSubQuestion}
         />
       )}
     </>
