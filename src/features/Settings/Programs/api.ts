@@ -2,7 +2,7 @@
 import { createApi } from "@reduxjs/toolkit/query/react";
 import axiosBaseQuery from "@/axiosconfig/baseQuery";
 
-import { DELETE, GET, POST, PUT } from "@/utils/constants/apiConstants";
+import { DELETE, GET, PATCH, POST, PUT } from "@/utils/constants/apiConstants";
 import {
   DEPARTMENTS_ENDPOINTS,
   EDUCATIONAL_UNIT_URL,
@@ -61,6 +61,15 @@ const programApi = createApi({
       }),
       invalidatesTags: ["programList"],
     }),
+    closeProgram: builder.mutation<any, any>({
+      query: ({ data, programId }) => ({
+        url: `${PROGRAMS}/close_program/${programId}`,
+        method: PATCH,
+        data,
+        showSuccesNotification: true,
+      }),
+      invalidatesTags: ["programList"],
+    }),
     deleteProgram: builder.mutation<any, string>({
       query: (programId) => ({
         url: `${PROGRAMS}/${programId}`,
@@ -69,6 +78,7 @@ const programApi = createApi({
       }),
       invalidatesTags: ["programList"],
     }),
+
     fetchProgramStructureOptions: builder.query<any, any>({
       query: (data) => ({
         url: `${PROGRAM_STRUCTURE_URL}?type=f`,
@@ -132,6 +142,7 @@ export const {
   useCreateProgramMutation,
   useUpdateProgramMutation,
   useDeleteProgramMutation,
+  useCloseProgramMutation,
   useFetchProgramQuery,
   useFetchProgramStructureQuery,
   useFetchProgramStructureOptionsQuery,

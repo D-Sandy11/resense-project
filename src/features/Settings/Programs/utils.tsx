@@ -22,7 +22,20 @@ const {
   COMMENCEMENT_YEAR,
   BLUNODE_PROGRAM_CODE,
   CLOSURE_YEAR,
+  EDUCATIONAL_UNIT,
+  MAP_TO_PARENT_PROGRAM,
+  FACULTY_OF_STUDY,
+  SUB_FACULTY_OF_STUDY,
+  INSTITUTE_PROGRAM_CODE,
+  IS_BLUNODE_PROGRAM_CODE,
+  FY_ACADEMICS_APPLICABLE,
+  BRANCH_TRANSFER_APPLICABLE,
+  LABEL_STUDENYT_ENROLL_NO,
+  CBCS_OR_ELECTIVE_COURSE,
+  YEAR_OF_IMPLEMENTATION,
+  DOCUMENT,
 } = FORM_KEYS;
+
 //Keeping this in utils because its reusable
 export const tabItems = (programList: any, organisationType: string) => [
   {
@@ -113,8 +126,8 @@ export const departmentLevelProgramColumns = (type: string, organisationType: st
   },
   {
     title: "Education Unit",
-    dataIndex: ["attributes", "edu_unit"],
-    key: "edu_unit",
+    dataIndex: ["attributes", "edu_unit_uid_name"],
+    key: "edu_unit_uid_name",
     hidden: organisationType !== "University",
   },
   {
@@ -136,21 +149,21 @@ export const departmentLevelProgramColumns = (type: string, organisationType: st
   },
   {
     title: "Department",
-    dataIndex: ["attributes", "department"],
+    dataIndex: ["attributes", "dept_uid_name"],
     //TODO: Need to add filters from department list api
     filters: [{ text: "Dept 1", value: "dept_1" }],
     onFilter: (value: string, record: { attributes: any }) => record.attributes.department === value,
-    key: "department",
+    key: "dept_uid_name",
   },
   {
     title: "Program Duration",
-    dataIndex: ["attributes", "department"],
-    key: "department",
+    dataIndex: ["attributes", "program_duration"],
+    key: "program_duration",
   },
   {
     title: "Current Intake",
-    dataIndex: ["attributes", "department"],
-    key: "department",
+    dataIndex: ["attributes", "current_intake"],
+    key: "current_intake",
   },
   {
     title: "Commencement Year",
@@ -232,8 +245,31 @@ export const steps = (form: any, current: any) => [
   },
 ];
 
-//Initial values of close program Form
+//Initial values of program Form
 export const updatedInitialValues = (programData: any | undefined) => ({
+  [PROGRAM_NAME]: programData?.[PROGRAM_NAME],
+  [PROGRAM_TYPE]: programData?.[PROGRAM_TYPE],
+  [EDUCATION_LEVEL]: programData?.[EDUCATION_LEVEL],
+  [DEPARTMENT]: programData?.[DEPARTMENT],
+  [BLUNODE_PROGRAM_CODE]: programData?.[BLUNODE_PROGRAM_CODE],
+  [COMMENCEMENT_YEAR]: programData?.[COMMENCEMENT_YEAR],
+  [CLOSURE_YEAR]: programData?.[CLOSURE_YEAR],
+  [EDUCATIONAL_UNIT]: programData?.[EDUCATIONAL_UNIT],
+  [MAP_TO_PARENT_PROGRAM]: programData?.[MAP_TO_PARENT_PROGRAM],
+  [FACULTY_OF_STUDY]: programData?.[FACULTY_OF_STUDY],
+  [SUB_FACULTY_OF_STUDY]: programData?.[SUB_FACULTY_OF_STUDY],
+  [INSTITUTE_PROGRAM_CODE]: programData?.[INSTITUTE_PROGRAM_CODE],
+  [IS_BLUNODE_PROGRAM_CODE]: programData?.[IS_BLUNODE_PROGRAM_CODE],
+  [FY_ACADEMICS_APPLICABLE]: programData?.[FY_ACADEMICS_APPLICABLE],
+  [BRANCH_TRANSFER_APPLICABLE]: programData?.[BRANCH_TRANSFER_APPLICABLE],
+  [LABEL_STUDENYT_ENROLL_NO]: programData?.[LABEL_STUDENYT_ENROLL_NO],
+  [CBCS_OR_ELECTIVE_COURSE]: programData?.[CBCS_OR_ELECTIVE_COURSE],
+  [YEAR_OF_IMPLEMENTATION]: programData?.[YEAR_OF_IMPLEMENTATION],
+  [DOCUMENT]: programData?.[DOCUMENT],
+});
+
+//Initial values of close program Form
+export const updatedCloseProgramInitialValues = (programData: any | undefined) => ({
   [PROGRAM_NAME]: programData?.[PROGRAM_NAME],
   [PROGRAM_TYPE]: programData?.[PROGRAM_TYPE],
   [EDUCATION_LEVEL]: programData?.[EDUCATION_LEVEL],

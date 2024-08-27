@@ -12,11 +12,18 @@ const {
   EDUCATION_LEVEL,
   DEPARTMENT,
   COMMENCEMENT_YEAR,
-  BLUNODE_PROGRAM_CODE_VALUE,
+  BLUNODE_PROGRAM_CODE,
   CLOSURE_YEAR,
 } = FORM_KEYS;
 
-const CloseProgram: React.FC<any> = ({ isDepartment, systemConstantsData }) => {
+const CloseProgram: React.FC<any> = ({
+  isDepartment,
+  systemConstantsData,
+  departmentOptions,
+  eduLevelOptions,
+  commencementYearOptions,
+  yearOfImplementationOptions,
+}) => {
   return (
     <AntdFlex vertical={true}>
       <AntdFlex vertical={true} gap={12}>
@@ -24,46 +31,108 @@ const CloseProgram: React.FC<any> = ({ isDepartment, systemConstantsData }) => {
         <AntdRow gutter={152}>
           <AntdCol span={8}>
             <CustomAsteriskMark value={"Program Name"} />
-            <AntdForm.Item required name={PROGRAM_NAME}>
+            <AntdForm.Item
+              required
+              name={PROGRAM_NAME}
+              rules={[
+                {
+                  required: true,
+                  message: "Required Field",
+                },
+              ]}
+            >
               <AntdInput disabled placeholder={"Enter Program Name"} />
             </AntdForm.Item>
           </AntdCol>
           <AntdCol span={8}>
             <CustomAsteriskMark value={"Program Type"} />
-            <AntdForm.Item required name={PROGRAM_TYPE}>
+            <AntdForm.Item
+              required
+              name={PROGRAM_TYPE}
+              rules={[
+                {
+                  required: true,
+                  message: "Required Field",
+                },
+              ]}
+            >
               <AntdSelect disabled options={systemConstantsData?.[PROGRAM_TYPES]} />
             </AntdForm.Item>
           </AntdCol>
           <AntdCol span={8}>
             <CustomAsteriskMark value={"Education Level"} />
-            <AntdForm.Item required name={EDUCATION_LEVEL}>
-              <AntdSelect disabled options={[]} />
+            <AntdForm.Item
+              required
+              name={EDUCATION_LEVEL}
+              rules={[
+                {
+                  required: true,
+                  message: "Required Field",
+                },
+              ]}
+            >
+              <AntdSelect disabled options={eduLevelOptions} />
             </AntdForm.Item>
           </AntdCol>
           {isDepartment && (
             <AntdCol span={8}>
               <CustomAsteriskMark value={"Department"} />
-              <AntdForm.Item required name={DEPARTMENT}>
-                <AntdSelect disabled options={[]} />
+              <AntdForm.Item
+                required
+                name={DEPARTMENT}
+                rules={[
+                  {
+                    required: true,
+                    message: "Required Field",
+                  },
+                ]}
+              >
+                <AntdSelect disabled options={departmentOptions} />
               </AntdForm.Item>
             </AntdCol>
           )}
           <AntdCol span={8}>
             <CustomAsteriskMark value={"Commencement Year"} />
-            <AntdForm.Item required name={COMMENCEMENT_YEAR}>
-              <AntdSelect disabled options={[]} />
+            <AntdForm.Item
+              required
+              name={COMMENCEMENT_YEAR}
+              rules={[
+                {
+                  required: true,
+                  message: "Required Field",
+                },
+              ]}
+            >
+              <AntdSelect disabled options={commencementYearOptions} />
             </AntdForm.Item>
           </AntdCol>
           <AntdCol span={8}>
             <CustomAsteriskMark value={"Blunode Program Code"} />
-            <AntdForm.Item name={BLUNODE_PROGRAM_CODE_VALUE} rules={[]}>
+            <AntdForm.Item
+              name={BLUNODE_PROGRAM_CODE}
+              rules={[
+                {
+                  required: true,
+                  message: "Required Field",
+                },
+              ]}
+            >
               <AntdInput disabled placeholder={"Enter Program Name"} />
             </AntdForm.Item>
           </AntdCol>
           <AntdCol span={8}>
             <CustomAsteriskMark value={"Closure Year"} />
-            <AntdForm.Item required name={CLOSURE_YEAR}>
-              <AntdSelect options={[]} />
+            <AntdForm.Item
+              required
+              name={CLOSURE_YEAR}
+              rules={[
+                {
+                  required: true,
+                  message: "Required Field",
+                },
+              ]}
+            >
+              <AntdSelect options={yearOfImplementationOptions} />
             </AntdForm.Item>
           </AntdCol>
         </AntdRow>
