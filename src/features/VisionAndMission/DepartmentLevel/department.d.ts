@@ -39,7 +39,7 @@ interface IVisionAndMissionResponse {
 }
 
 interface IVisionAndMissionRequest {
-  edu_unit_uid: string;
+  edu_unit_uid?: string;
   dept_uid: string;
   from_year: string;
   to_year: string;

@@ -14,7 +14,6 @@ import {
 import {
   IAcademicYearResponse,
   IDepartmentResponse,
-  IDownloadReportResponse,
   IDownloadRequest,
   IEducationalUnitResponse,
   IFetchAcademicRequest,
@@ -105,11 +104,12 @@ const visionMissionDepartmentApi = createApi({
         data,
       }),
     }),
-    downloadReport: builder.query<IDownloadReportResponse, IDownloadRequest>({
+    downloadReport: builder.mutation<Blob, IDownloadRequest>({
       query: (data) => ({
         url: DOWNLOAD_REPORT,
         method: GET,
         data,
+        responseType: "blob",
       }),
     }),
   }),
@@ -125,7 +125,7 @@ export const {
   useAcademicListQuery,
   useEducationaUnitListQuery,
   useDepartmentListQuery,
-  useDownloadReportQuery,
+  useDownloadReportMutation,
 } = visionMissionDepartmentApi;
 
 export default visionMissionDepartmentApi;

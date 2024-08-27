@@ -576,7 +576,10 @@ const DepartmentActionPopOver: React.FC<IActionPopoverContainerDepartmentProps> 
           width={700}
           isModalOpen={isModalOpen}
           isPrimaryButtonDisabled={
-            !isDeleteAction && !isFreezeAction && !isunFreezeAction && !(formik.isValid && formik.dirty)
+            !isDeleteAction &&
+            !isFreezeAction &&
+            !isunFreezeAction &&
+            !(formik.isValid && formik.dirty && formik.values.documents.length > 0)
           }
           toggleModal={toggleModal}
           className="full-screen-modal"

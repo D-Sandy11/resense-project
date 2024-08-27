@@ -2,6 +2,8 @@
 
 import React, { useEffect, useState } from "react";
 
+import CustomModal from "@/shared/CustomModal";
+
 import {
   AntdForm,
   AntdInput,
@@ -20,9 +22,10 @@ import translator from "@/i18n/translator";
 import { RootState } from "@/redux/store";
 import { useAppSelector } from "@/redux/reduxHooks";
 
+import { ACCEPTED_FILE_TYPES } from "@/utils/constants/fileTypeConstants";
+
 import { EDIT, UNIVERSITY } from "@/features/VisionAndMission/contants";
 import { IDeaprtmentProps, IUploadedFile } from "@/features/VisionAndMission/DepartmentLevel/department";
-import CustomModal from "@/shared/CustomModal";
 
 const { Text } = AntdTypography;
 const { Dragger } = AntdUpload;
@@ -405,7 +408,7 @@ const DepartmentComponentModal: React.FC<IDeaprtmentProps> = ({
           <AntdForm.Item label={translator("erpCoordinator.documents")} required>
             <Dragger
               beforeUpload={beforeUpload}
-              accept=".pdf,.doc,.docx,.txt,"
+              accept={ACCEPTED_FILE_TYPES}
               onChange={onFileChange}
               multiple
               itemRender={() => null}

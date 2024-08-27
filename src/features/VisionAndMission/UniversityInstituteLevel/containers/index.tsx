@@ -7,7 +7,7 @@ import UniverSityInstituteComponent from "@/features/VisionAndMission/University
 import visionMissionuniversityApi, {
   useAcademicListQuery,
   useAddUniversityOrInstituteMutation,
-  useDownloadReportQuery,
+  useDownloadReportMutation,
   useEducationaUnitListQuery,
   useListuniversityOrInstituteQuery,
 } from "@/features/VisionAndMission/UniversityInstituteLevel/api";
@@ -37,7 +37,6 @@ import {
 import { SUCCESS } from "@/utils/constants/appConstants";
 import { DOWNLOAD, UNIVERSITY, VISION_AND_MISSION_TYPE } from "@/features/VisionAndMission/contants";
 import { SCHEMA_NAMES } from "@/shared/DigitalOceanDocsUtils/constants";
-import { API_URL } from "@/utils/constants/apiConstants";
 
 import {
   IVisionAndMissionAttributes,
@@ -64,7 +63,6 @@ const UniversityInstitute = () => {
   const [selectedEducationalistLabel, setSelectedEducationalistLabel] = useState<string>("");
   const [selectedAction, setSelectedAction] = useState<string>("");
   const [toYearList, setToYearList] = useState<ISelctListProps[]>([]);
-  const [shouldFetch, setShouldFetch] = useState<boolean>(false);
   const [concatenatedYears, setConcatenatedYears] = useState<{ value: string; label: string; uid: string }[]>([]);
 
   const [shouldFetchEduData, setShouldFetchEduData] = useState(false);
@@ -99,14 +97,8 @@ const UniversityInstitute = () => {
   const [addUniveristyMuatation] = useAddUniversityOrInstituteMutation();
   const [uploadDocument] = useUploadDocumentMutation();
 
-  const [downloadParams, setDownloadParams] = useState<{
-    edu_unit_uid: string | undefined;
-    vision_and_mission_uids: string[];
-  }>({ edu_unit_uid: "", vision_and_mission_uids: [""] });
-
-  const { data: downloadReportData } = useDownloadReportQuery(
-    shouldFetch ? downloadParams || { edu_unit_uid: "", vision_and_mission: [] } : skipToken,
-  );
+  // Download report mutation extracting the downloadreposrt and isSuccess
+  const [downloadReport, { data: downloadReportData, isSuccess: isDownloadSuccess }] = useDownloadReportMutation();
 
   useEffect(() => {
     refetchData();
@@ -187,13 +179,13 @@ const UniversityInstitute = () => {
 
       if (data?.success) {
         await uploadDocumentToDigitalOcean(response?.data?.data?.attributes?.uid);
-        toggleModalOpen();
-        formik.resetForm();
-        setComponents([{ label: "1", description: "" }]);
       }
     } else {
       formik.errors.documents = translator("visiosnAndMission.validations.documentsRequired");
     }
+    formik.resetForm(); //resetting the form
+    toggleModalOpen(); // clode the modal
+    setComponents([{ label: "1", description: "" }]); // Resetting components to its original state
   };
 
   const handleOnSubmit = (values: IVisionAndMissionRequest) => {
@@ -208,33 +200,79 @@ const UniversityInstitute = () => {
     }
   };
 
+  // TODO - NEED this code for reference
+  // const handleOnDownload = async () => {
+  //   dispatch(visionMissionuniversityApi.util.invalidateTags([UNIVERSITY]));
+  //   const visionAndMissionUids = concatenatedYears
+  //     .filter((year) => formik.values.academicYears.includes(year.value))
+  //     .map((year) => year.uid);
+
+  //   const downloadParams = {
+  //     edu_unit_uid: organisation_type === UNIVERSITY ? selectedEducationalist : undefined,
+  //     vision_and_mission_uids: visionAndMissionUids,
+  //   };
+
+  //   setShouldFetch(true);
+  //   setDownloadParams(downloadParams);
+  // };
+
+  // Download the Report for acdemic years
+
   const handleOnDownload = async () => {
-    dispatch(visionMissionuniversityApi.util.invalidateTags([UNIVERSITY]));
+    // Filter `concatenatedYears` to include only the years that are selected in the form (formik.values.academicYears).
+    // Then, map the filtered years to extract their `uid` values.
     const visionAndMissionUids = concatenatedYears
       .filter((year) => formik.values.academicYears.includes(year.value))
       .map((year) => year.uid);
 
+    // - `edu_unit_uid`: If the organization type is 'UNIVERSITY', use the `selectedEducationalist`; otherwise, set it to undefined.
+    // - `vision_and_mission_uids`: The UIDs of the selected academic years.
     const downloadParams = {
       edu_unit_uid: organisation_type === UNIVERSITY ? selectedEducationalist : undefined,
       vision_and_mission_uids: visionAndMissionUids,
     };
 
-    setShouldFetch(true);
-    setDownloadParams(downloadParams);
+    try {
+      await downloadReport(downloadParams).unwrap();
+    } catch (error) {
+      console.error("Download failed:", error);
+      // Handle error (e.g., show error message to user)
+    }
   };
 
   useEffect(() => {
-    if (shouldFetch && downloadReportData?.success) {
-      const fileUrl = `${API_URL}/${downloadReportData.file_path}`;
-      const newTab = window.open(fileUrl, "_blank");
-      if (newTab) {
-        newTab.focus();
-      }
-      toggleModalOpen();
-      setShouldFetch(false);
+    // Check if the download was successful and if there is data available for the report
+
+    if (isDownloadSuccess && downloadReportData) {
+      // Create a Blob URL and download the file
+      const blob = new Blob([downloadReportData], {
+        type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      });
+
+      // Create a Blob URL from the Blob object for downloading the file.
+      const url = window.URL.createObjectURL(blob);
+
+      // Create a temporary `<a>` element and set its `href` attribute to the Blob URL.
+      // Set the `download` attribute to specify the filename for the downloaded file.
+      const link = document.createElement("a");
+      link.href = url;
+      link.setAttribute("download", "vision_and_mission.xlsx");
+
+      // Append the link to the document body and trigger a click event to start the download.
+      document.body.appendChild(link);
+      link.click();
+
+      // After triggering the download, remove the temporary link from the document.
+      document.body.removeChild(link);
+
+      // Revoke the Blob URL to release memory.
+      window.URL.revokeObjectURL(url);
+
+      // Close the modal and reset other actions after successful download
       formik.resetForm();
+      toggleModalOpen();
     }
-  }, [shouldFetch, downloadReportData]);
+  }, [isDownloadSuccess, downloadReportData]);
 
   const handleFormSubmit = () => {
     formik.handleSubmit();
@@ -243,6 +281,7 @@ const UniversityInstitute = () => {
   const handleOnCancel = () => {
     toggleModalOpen();
     formik.resetForm();
+    setComponents([{ label: "1", description: "" }]);
   };
 
   const formik = useFormik({
