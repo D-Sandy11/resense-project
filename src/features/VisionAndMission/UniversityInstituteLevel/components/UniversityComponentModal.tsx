@@ -21,11 +21,12 @@ import { useAppSelector } from "@/redux/reduxHooks";
 import { RootState } from "@/redux/store";
 import translator from "@/i18n/translator";
 
+import { ACCEPTED_FILE_TYPES } from "@/utils/constants/fileTypeConstants";
+
 import { EDIT, UNIVERSITY } from "@/features/VisionAndMission/contants";
 import { IUniversityComponentProps } from "@/features/VisionAndMission/UniversityInstituteLevel/univerisity";
-import { IUploadedFile } from "../../DepartmentLevel/department";
+import { IUploadedFile } from "@/features/VisionAndMission/DepartmentLevel/department";
 import CustomModal from "@/shared/CustomModal";
-import { ACCEPTED_FILE_TYPES } from "@/utils/constants/fileTypeConstants";
 
 const { Text } = AntdTypography;
 
