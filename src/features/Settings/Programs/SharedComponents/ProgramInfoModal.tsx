@@ -51,16 +51,20 @@ const ProgramInfoModal: React.FC<any> = ({
   facultiesOptions,
   subFacultiesOptions,
   commencementYearOptions,
+  educationalUnitOptions,
   parentProgramOptions,
+  yearOfImplementationOptions,
   handleOnProgramName,
   handleOnDepartmentChange,
   handleFacultyChange,
+  handleOnCommencementYearChange,
   facultyDisabled,
   subFacultyDisabled,
   selectedBlunodeProgramCode,
   selectedEducationLevel,
   selectedSubFacultyOfStudy,
   orgType,
+  // isCreate,
 }) => {
   const isFyAcademicsApplicable = selectedEducationLevel === "b_ug" && selectedSubFacultyOfStudy === "engineering";
   const isBranchTransferApplicable =
@@ -89,7 +93,7 @@ const ProgramInfoModal: React.FC<any> = ({
                 ]}
                 validateTrigger={["onBlur", "onChange"]}
               >
-                <AntdSelect options={[]} />
+                <AntdSelect options={educationalUnitOptions} />
               </AntdForm.Item>
             </AntdCol>
             <AntdCol span={8}>
@@ -181,7 +185,7 @@ const ProgramInfoModal: React.FC<any> = ({
                 ]}
                 validateTrigger={["onBlur", "onChange"]}
               >
-                <AntdSelect options={commencementYearOptions} />
+                <AntdSelect options={commencementYearOptions} onChange={handleOnCommencementYearChange} />
               </AntdForm.Item>
             </AntdCol>
             <AntdCol span={8}>
@@ -218,6 +222,7 @@ const ProgramInfoModal: React.FC<any> = ({
               />
               <AntdForm.Item
                 required
+                // initialValue={isCreate? 'NA': initialValues[MAP_TO_PARENT_PROGRAM]}
                 name={MAP_TO_PARENT_PROGRAM}
                 rules={[
                   {
@@ -334,7 +339,7 @@ const ProgramInfoModal: React.FC<any> = ({
               name={FY_ACADEMICS_APPLICABLE}
               rules={[
                 {
-                  required: isEducationalUnit,
+                  required: isFyAcademicsApplicable,
                   message: "Required Field",
                 },
               ]}
@@ -352,7 +357,7 @@ const ProgramInfoModal: React.FC<any> = ({
               name={BRANCH_TRANSFER_APPLICABLE}
               rules={[
                 {
-                  required: isEducationalUnit,
+                  required: isBranchTransferApplicable,
                   message: "Required Field",
                 },
               ]}
@@ -397,13 +402,13 @@ const ProgramInfoModal: React.FC<any> = ({
             name={YEAR_OF_IMPLEMENTATION}
             rules={[
               {
-                required: true,
+                required: false,
                 message: "Required Field",
               },
             ]}
             validateTrigger={["onBlur", "onChange"]}
           >
-            <AntdSelect options={commencementYearOptions} />
+            <AntdSelect options={yearOfImplementationOptions} />
           </AntdForm.Item>
         </AntdCol>
         <AntdCol span={8}>

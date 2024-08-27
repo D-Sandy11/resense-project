@@ -6,8 +6,10 @@ import React, { useState } from "react";
 import {
   useFetchCommYearOptionsQuery,
   useFetchDepartmentsOptionsQuery,
+  useFetchEducationalUnitOptionsQuery,
   useFetchEduLevelFacultyCommYearOptionsQuery,
   useFetchParentProgramOptionsQuery,
+  useFetchYearOfImplementationOptionsQuery,
   useValidateProgramNameMutation,
 } from "../../api";
 import { FORM_KEYS } from "../../constants";
@@ -15,8 +17,16 @@ import { IErrorResponse } from "@/features/Settings/settings";
 import { RootState } from "@/redux/store";
 import { useAppSelector } from "@/redux/reduxHooks";
 import { AntdForm } from "@/core/AntdWrappers";
+import { skipToken } from "@reduxjs/toolkit/query";
 
-const { SUB_FACULTY_OF_STUDY, FACULTY_OF_STUDY, BLUNODE_PROGRAM_CODE, EDUCATION_LEVEL } = FORM_KEYS;
+const {
+  SUB_FACULTY_OF_STUDY,
+  FACULTY_OF_STUDY,
+  IS_BLUNODE_PROGRAM_CODE,
+  EDUCATION_LEVEL,
+  COMMENCEMENT_YEAR,
+  YEAR_OF_IMPLEMENTATION,
+} = FORM_KEYS;
 
 const ProgramInfoContainer: React.FC<any> = ({ form }) => {
   const [facultyOptions, setFacultyOptions] = useState<any>([]);
@@ -24,11 +34,20 @@ const ProgramInfoContainer: React.FC<any> = ({ form }) => {
   const [facultyDisabled, setFacultyDisabled] = useState(true);
   const [subFacultyDisabled, setSubFacultyDisabled] = useState(true);
 
+  //blunode Program code value
+  const selectedBlunodeProgramCode = AntdForm.useWatch(IS_BLUNODE_PROGRAM_CODE, form);
+  const selectedEducationLevel = AntdForm.useWatch(EDUCATION_LEVEL, form);
+  const selectedSubFacultyOfStudy = AntdForm.useWatch(SUB_FACULTY_OF_STUDY, form);
+  const selectedCommencementYear = AntdForm.useWatch(COMMENCEMENT_YEAR, form);
+
   const {
     data: {
       attributes: { org_uid, organisation_type },
     },
   } = useAppSelector((state: RootState) => state.login);
+
+  // Query to fetch Educational Units data
+  const { data: educationalUnits } = useFetchEducationalUnitOptionsQuery({ type: "f" });
 
   // Query to fetch system constants
   const { data: systemConstantsData } = useFetchProgramStructureConstantsQuery({
@@ -47,17 +66,21 @@ const ProgramInfoContainer: React.FC<any> = ({ form }) => {
   // Query to fetch Departments data
   const { data: parentProgramData } = useFetchParentProgramOptionsQuery({});
 
+  // Query to fetch Year of implementation data
+  const { data: yearOfImplementationData } = useFetchYearOfImplementationOptionsQuery(
+    selectedCommencementYear
+      ? {
+          year: selectedCommencementYear,
+        }
+      : skipToken,
+  );
+
   const programTypesOptions = systemConstantsData?.data?.[PROGRAM_TYPES];
 
   //parent program options with NA value
   const parentProgramOptions = parentProgramData?.data?.program_list
     ? [{ value: "NA", label: "NA" }, ...parentProgramData.data.program_list]
     : [{ value: "NA", label: "NA" }];
-
-  //blunode Program code value
-  const selectedBlunodeProgramCode = AntdForm.useWatch(BLUNODE_PROGRAM_CODE, form);
-  const selectedEducationLevel = AntdForm.useWatch(EDUCATION_LEVEL, form);
-  const selectedSubFacultyOfStudy = AntdForm.useWatch(SUB_FACULTY_OF_STUDY, form);
 
   // validate program name
   const [validateProgramNameMutation] = useValidateProgramNameMutation();
@@ -141,6 +164,10 @@ const ProgramInfoContainer: React.FC<any> = ({ form }) => {
     }
   };
 
+  const handleOnCommencementYearChange = () => {
+    form.setFieldsValue({ [YEAR_OF_IMPLEMENTATION]: null });
+  };
+
   return (
     <ProgramInfoModal
       programTypesOptions={programTypesOptions}
@@ -150,16 +177,19 @@ const ProgramInfoContainer: React.FC<any> = ({ form }) => {
       subFacultiesOptions={subFacultyOptions}
       commencementYearOptions={commencementYearData?.data?.academic_years_dropdown}
       parentProgramOptions={parentProgramOptions}
+      educationalUnitOptions={educationalUnits?.data?.educational_unit_list}
+      yearOfImplementationOptions={yearOfImplementationData?.data?.academic_years_dropdown}
       handleOnProgramName={handleOnProgramName}
       handleOnDepartmentChange={handleOnDepartmentChange}
       handleFacultyChange={handleFacultyChange}
+      handleOnCommencementYearChange={handleOnCommencementYearChange}
       facultyDisabled={facultyDisabled}
       subFacultyDisabled={subFacultyDisabled}
       orgType={organisation_type}
       selectedBlunodeProgramCode={selectedBlunodeProgramCode}
       selectedEducationLevel={selectedEducationLevel}
       selectedSubFacultyOfStudy={selectedSubFacultyOfStudy}
-      isEdit={false}
+      isCreate={true}
     />
   );
 };

@@ -5,6 +5,7 @@ import axiosBaseQuery from "@/axiosconfig/baseQuery";
 import { DELETE, GET, POST, PUT } from "@/utils/constants/apiConstants";
 import {
   DEPARTMENTS_ENDPOINTS,
+  EDUCATIONAL_UNIT_URL,
   FETCH_COMMENCEMENT_YRS,
   FETCH_DEPARTMENT_OPTIONS,
   PROGRAM_STRUCTURE_URL,
@@ -39,7 +40,7 @@ const programApi = createApi({
       query: (data) => ({
         url: VALIDATE_NAME_OF_PROGRAM,
         method: POST,
-        data: data,
+        data,
       }),
     }),
     createProgram: builder.mutation<void, any>({
@@ -51,11 +52,11 @@ const programApi = createApi({
       }),
       invalidatesTags: ["programList"],
     }),
-    updateProgram: builder.mutation<void, { programId: string; data: any }>({
-      query: ({ programId, data }) => ({
-        url: `${PROGRAMS}/${programId}`,
+    updateProgram: builder.mutation<void, any>({
+      query: (data) => ({
+        url: `${PROGRAMS}/${data.programId}/step/${data.currentStep + 1}`,
         method: PUT,
-        data,
+        data: { draft: true, ...data.data },
         showSuccesNotification: true,
       }),
       invalidatesTags: ["programList"],
@@ -86,7 +87,7 @@ const programApi = createApi({
       query: (data) => ({
         url: FETCH_DEPARTMENT_OPTIONS,
         method: GET,
-        data: data,
+        data,
       }),
     }),
     fetchEduLevelFacultyCommYearOptions: builder.query<any, any>({
@@ -95,10 +96,24 @@ const programApi = createApi({
         method: GET,
       }),
     }),
+    fetchEducationalUnitOptions: builder.query<any, any>({
+      query: (data) => ({
+        url: EDUCATIONAL_UNIT_URL,
+        data,
+        method: GET,
+      }),
+    }),
     fetchCommYearOptions: builder.query<any, any>({
       query: (data) => ({
         url: FETCH_COMMENCEMENT_YRS,
-        data: data,
+        data,
+        method: GET,
+      }),
+    }),
+    fetchYearOfImplementationOptions: builder.query<any, any>({
+      query: (data) => ({
+        url: FETCH_COMMENCEMENT_YRS,
+        data,
         method: GET,
       }),
     }),
@@ -124,6 +139,8 @@ export const {
   useFetchEduLevelFacultyCommYearOptionsQuery,
   useFetchDepartmentsOptionsQuery,
   useFetchCommYearOptionsQuery,
+  useFetchEducationalUnitOptionsQuery,
+  useFetchYearOfImplementationOptionsQuery,
   useValidateProgramNameMutation,
 } = programApi;
 
