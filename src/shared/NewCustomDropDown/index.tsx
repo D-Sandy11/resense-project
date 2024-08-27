@@ -1,6 +1,15 @@
 import React, { useState, useEffect } from "react";
 
-import { AntdButton, AntdCheckbox, AntdDropdown, AntdInput, AntdMenu, AntdSpace, AntdTag } from "@/core/AntdWrappers";
+import {
+  AntdButton,
+  AntdCheckbox,
+  AntdDropdown,
+  AntdInput,
+  AntdMenu,
+  AntdSpace,
+  AntdTag,
+  AntdTypography,
+} from "@/core/AntdWrappers";
 import { CaretDownOutlined, CloseOutlined } from "@/core/AntdIconsWrappers";
 import translator from "@/i18n/translator";
 
@@ -88,7 +97,7 @@ const CustomDropdown: React.FC<ICustomFilterSelector> = ({
     onApply?.([], column || "");
   };
 
-  const menu = (
+  const Menu = (
     <AntdMenu>
       <AntdMenu.Item>
         <Search
@@ -120,7 +129,7 @@ const CustomDropdown: React.FC<ICustomFilterSelector> = ({
             </AntdCheckbox>
           ) : (
             <AntdSpace>
-              <span>{item.label}</span>
+              <AntdTypography.Text>{item.label}</AntdTypography.Text>
               {selectedKey === item.value && <CaretDownOutlined />}
             </AntdSpace>
           )}
@@ -141,7 +150,7 @@ const CustomDropdown: React.FC<ICustomFilterSelector> = ({
   );
 
   return (
-    <AntdDropdown overlay={menu} trigger={["click"]} visible={dropdownVisible} onVisibleChange={setDropdownVisible}>
+    <AntdDropdown overlay={Menu} trigger={["click"]} visible={dropdownVisible} onVisibleChange={setDropdownVisible}>
       <AntdButton
         type="link"
         style={{ color: "grey", textDecoration: "none" }}
@@ -178,9 +187,8 @@ const CustomDropdown: React.FC<ICustomFilterSelector> = ({
               </AntdTag>
             )}
           </AntdSpace>
-          <div>
-            <CaretDownOutlined />
-          </div>
+
+          <CaretDownOutlined />
         </AntdSpace>
       </AntdButton>
     </AntdDropdown>
