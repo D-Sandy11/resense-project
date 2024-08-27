@@ -63,17 +63,17 @@ const employeeApi = createApi({
         responseType: "blob",
       }),
     }),
-    uploadBulkEmployeeData: builder.mutation<void, { formDataObj: FormData; edu_unit: string }>({
-      query: ({ formDataObj, edu_unit }) => ({
-        url: `${UPLOAD_BULK_CREATE_URL}?${edu_unit}`,
+    uploadBulkEmployeeData: builder.mutation<void, FormData>({
+      query: (formDataObj) => ({
+        url: UPLOAD_BULK_CREATE_URL,
         method: POST,
         data: formDataObj,
         showSuccessNotification: true,
       }),
     }),
-    importBulkEmployeeData: builder.mutation<void, { formData: FormData; edu_unit: string }>({
-      query: ({ formData, edu_unit }) => ({
-        url: `${IMPORT_BULK_CREATE_URL}?${edu_unit}`,
+    importBulkEmployeeData: builder.mutation<void, FormData>({
+      query: (formData) => ({
+        url: IMPORT_BULK_CREATE_URL,
         method: POST,
         data: formData,
         showSuccessNotification: true,

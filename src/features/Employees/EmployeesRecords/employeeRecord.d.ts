@@ -79,6 +79,7 @@ export interface IEmployeeComponent {
   setPageSize: (values: number) => void;
   pageSize: number;
   form: FormInstance;
+  bulkCreateForm: FormInstance;
 }
 export interface IEmployeeCount {
   total_active_employees: number;
@@ -102,6 +103,7 @@ export interface IBulkCreateUploadAndInstructionsModal {
   handleEducationalUnitChange: (value: string) => void;
   handleOnDownload: () => void;
   handleFileUpload: (file: UploadChangeParam<UploadFile<File>>) => void;
+  bulkCreateForm: FormInstance;
 }
 
 export interface IDownloadTemplateResponse {

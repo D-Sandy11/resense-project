@@ -67,6 +67,7 @@ const EmployeeComponent: React.FC<IEmployeeComponent> = ({
   setPageSize,
   pageSize,
   form,
+  bulkCreateForm,
 }) => {
   return (
     <AntdFlex vertical gap={12} className="flex-1 ovf-y">
@@ -244,6 +245,7 @@ const EmployeeComponent: React.FC<IEmployeeComponent> = ({
                 handleOnDownload={handleOnDownload}
                 handleFileUpload={handleFileUpload}
                 handleEducationalUnitChange={handleEducationalUnitChange}
+                bulkCreateForm={bulkCreateForm}
               />
             ) : (
               <BulkCreatePreviewAndImportDataModal

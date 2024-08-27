@@ -42,8 +42,11 @@ const EmployeeRecords: React.FC = () => {
   } = useAppSelector((state: RootState) => state.login);
   const orgType = attributes.organisation_type;
 
-  //form instance
+  //form instance to create employee
   const [form] = AntdForm.useForm();
+
+  //form instance to bulk create employee
+  const [bulkCreateForm] = AntdForm.useForm();
 
   // state to manage form1 (employee information) Values
   const [employeeInformationValues, setEmployeeInformationValues] = useState<IEmployeeFormFields>(initialValues);
@@ -294,6 +297,8 @@ const EmployeeRecords: React.FC = () => {
   );
 
   const handleOnDownload = async () => {
+    await bulkCreateForm.validateFields(["edu_unit_uid"]);
+
     const edu_unit = educationalUnit ? `edu_unit=${educationalUnit}` : "";
     const response = await triggerDownload({ edu_unit }).unwrap();
 
@@ -316,11 +321,7 @@ const EmployeeRecords: React.FC = () => {
       const formDataObj = new FormData();
       formDataObj?.append("file", file);
       setFormData(formDataObj);
-      const edu_unit = educationalUnit ? `edu_unit=${educationalUnit}` : "";
-      const response: { data?: IBulkUploadResponse | void; error?: unknown } = await uploadFileMutation({
-        formDataObj,
-        edu_unit,
-      });
+      const response: { data?: IBulkUploadResponse | void; error?: unknown } = await uploadFileMutation(formDataObj);
       if (response?.data?.success) {
         setBulkEmployeeResponse(response?.data);
       }
@@ -330,12 +331,8 @@ const EmployeeRecords: React.FC = () => {
   // handle on import bulk employees
   const handleOnImportSubmit = async () => {
     if (formData) {
-      // const edu_unit = `edu_unit=${educationalUnit}`;
-      const edu_unit = educationalUnit ? `edu_unit=${educationalUnit}` : "";
-      const response: { data?: IBulkImportResponse | void; error?: unknown } = await importBulkEmployeesMutation({
-        formData,
-        edu_unit,
-      });
+      const response: { data?: IBulkImportResponse | void; error?: unknown } =
+        await importBulkEmployeesMutation(formData);
       if (response?.data?.success) {
         toggleBulkCreateModal();
         handleEducationalUnitChange("");
@@ -382,6 +379,7 @@ const EmployeeRecords: React.FC = () => {
       pageSize={pageSize}
       setPageSize={setPageSize}
       form={form}
+      bulkCreateForm={bulkCreateForm}
     />
   );
 };

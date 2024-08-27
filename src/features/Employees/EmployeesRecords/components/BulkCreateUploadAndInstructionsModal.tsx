@@ -33,6 +33,7 @@ const BulkCreateUploadAndInstructionsModal: React.FC<IBulkCreateUploadAndInstruc
   handleOnDownload,
   handleEducationalUnitChange,
   handleFileUpload,
+  bulkCreateForm,
 }) => {
   const instructionsList = [
     translator("employee.employeeRecord.modal.instructionsList1"),
@@ -57,17 +58,19 @@ const BulkCreateUploadAndInstructionsModal: React.FC<IBulkCreateUploadAndInstruc
             {translator("employee.employeeRecord.modal.selectionTitle")}
           </AntdTypography.Title>
           <AntdFlex>
-            <AntdCol span={8} className="edu-field">
-              <CustomAsteriskMark value={translator("employee.employeeRecord.modal.educationalUnitField")} />
-              <Item name="edu_unit_uid" rules={validationSchema().educational_unit}>
-                <AntdSelect
-                  className="wp100"
-                  placeholder={translator("employee.employeeRecord.modal.educationalUnitPlaceholder")}
-                  options={employeeDropdownList?.educational_unit_list}
-                  onChange={(value: string) => handleEducationalUnitChange(value)}
-                />
-              </Item>
-            </AntdCol>
+            <AntdForm className="wp100" form={bulkCreateForm}>
+              <AntdCol span={8} className="edu-field">
+                <CustomAsteriskMark value={translator("employee.employeeRecord.modal.educationalUnitField")} />
+                <Item name="edu_unit_uid" rules={validationSchema().educational_unit}>
+                  <AntdSelect
+                    className="wp100"
+                    placeholder={translator("employee.employeeRecord.modal.educationalUnitPlaceholder")}
+                    options={employeeDropdownList?.educational_unit_list}
+                    onChange={(value: string) => handleEducationalUnitChange(value)}
+                  />
+                </Item>
+              </AntdCol>
+            </AntdForm>
           </AntdFlex>
           <AntdDivider />
         </React.Fragment>
