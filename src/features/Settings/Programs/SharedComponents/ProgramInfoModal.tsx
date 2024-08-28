@@ -55,11 +55,10 @@ const ProgramInfoModal: React.FC<any> = ({
   parentProgramOptions,
   yearOfImplementationOptions,
   handleOnProgramName,
+  handleOnEducationlevelChange,
   handleOnDepartmentChange,
-  handleFacultyChange,
   handleOnCommencementYearChange,
   facultyDisabled,
-  subFacultyDisabled,
   selectedBlunodeProgramCode,
   selectedEducationLevel,
   selectedSubFacultyOfStudy,
@@ -153,7 +152,7 @@ const ProgramInfoModal: React.FC<any> = ({
                 ]}
                 validateTrigger={["onBlur", "onChange"]}
               >
-                <AntdSelect options={eduLevelOptions} />
+                <AntdSelect options={eduLevelOptions} onChange={handleOnEducationlevelChange} />
               </AntdForm.Item>
             </AntdCol>
             <AntdCol span={8}>
@@ -248,7 +247,7 @@ const ProgramInfoModal: React.FC<any> = ({
                 ]}
                 validateTrigger={["onBlur", "onChange"]}
               >
-                <AntdSelect disabled={facultyDisabled} options={facultiesOptions} onChange={handleFacultyChange} />
+                <AntdSelect disabled={facultyDisabled} options={facultiesOptions} />
               </AntdForm.Item>
             </AntdCol>
             <AntdCol span={8}>
@@ -264,7 +263,7 @@ const ProgramInfoModal: React.FC<any> = ({
                 ]}
                 validateTrigger={["onBlur", "onChange"]}
               >
-                <AntdSelect disabled={subFacultyDisabled} options={subFacultiesOptions} />
+                <AntdSelect options={subFacultiesOptions} />
               </AntdForm.Item>
             </AntdCol>
             <AntdCol span={8}>

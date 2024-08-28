@@ -8,6 +8,7 @@ import {
   EDUCATIONAL_UNIT_URL,
   FETCH_COMMENCEMENT_YRS,
   FETCH_DEPARTMENT_OPTIONS,
+  FETCH_FACULTY_SUBFACULTY_OPTIONS,
   PROGRAM_STRUCTURE_URL,
   PROGRAMS,
   VALIDATE_NAME_OF_PROGRAM,
@@ -78,7 +79,6 @@ const programApi = createApi({
       }),
       invalidatesTags: ["programList"],
     }),
-
     fetchProgramStructureOptions: builder.query<any, any>({
       query: (data) => ({
         url: `${PROGRAM_STRUCTURE_URL}?type=f`,
@@ -96,6 +96,13 @@ const programApi = createApi({
     fetchDepartmentsOptions: builder.query<any, any>({
       query: (data) => ({
         url: FETCH_DEPARTMENT_OPTIONS,
+        method: GET,
+        data,
+      }),
+    }),
+    fetchFacultySubFacultyOptions: builder.query<any, any>({
+      query: (data) => ({
+        url: FETCH_FACULTY_SUBFACULTY_OPTIONS,
         method: GET,
         data,
       }),
@@ -149,6 +156,7 @@ export const {
   useFetchParentProgramOptionsQuery,
   useFetchEduLevelFacultyCommYearOptionsQuery,
   useFetchDepartmentsOptionsQuery,
+  useFetchFacultySubFacultyOptionsQuery,
   useFetchCommYearOptionsQuery,
   useFetchEducationalUnitOptionsQuery,
   useFetchYearOfImplementationOptionsQuery,

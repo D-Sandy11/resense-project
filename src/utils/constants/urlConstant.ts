@@ -77,8 +77,9 @@ export const TERM_DURATION_URL = {
 //programs
 export const PROGRAMS = "programs";
 export const VALIDATE_NAME_OF_PROGRAM = "programs/validate_name";
-export const FETCH_DEPARTMENT_OPTIONS = "departments?type=list_for_programs";
+export const FETCH_DEPARTMENT_OPTIONS = "programs/list_of_departments";
 export const FETCH_COMMENCEMENT_YRS = "academic_years";
+export const FETCH_FACULTY_SUBFACULTY_OPTIONS = "programs/list_of_faculty_sub_faculty";
 
 // FormFields APIs
 export const FORMFIELDS = "employee_form_fields";

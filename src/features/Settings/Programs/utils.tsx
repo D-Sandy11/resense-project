@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { IAction } from "@/shared/NewCustomActionPopover/newCustomActionPopover";
+// import { IAction } from "@/shared/NewCustomActionPopover/newCustomActionPopover";
 import ActionPopoverContainer from "./DepartmentLevel/containers/ActionPopoverContainer";
 import { DELETE, EDIT, CLOSE_PROGRAM } from "../constants";
 import { SETTINGS_ROUTES } from "@/utils/constants/routeConstants";
@@ -88,7 +88,7 @@ export const fetchSelectedProgramType = (type: string) => {
 };
 
 //Action list configuration
-export const programActionList: Array<IAction> = [
+export const programActionList = (status: string) => [
   {
     key: EDIT,
     value: "modal.edit",
@@ -102,7 +102,7 @@ export const programActionList: Array<IAction> = [
   {
     key: CLOSE_PROGRAM,
     value: "modal.closeProgram",
-    modalTitle: "Close Program",
+    modalTitle: status === "inactive" ? "Edit Closed Program" : "Close Program",
   },
 ];
 

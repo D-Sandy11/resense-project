@@ -154,7 +154,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
   return (
     <NewCustomActionPopoverComponent
       formName={formName}
-      actionListArray={programActionList}
+      actionListArray={programActionList(programData?.status)}
       form={form}
       isOpen={isOpen}
       togglePopoverOpen={togglePopoverOpen}

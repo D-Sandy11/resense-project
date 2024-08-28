@@ -2,12 +2,13 @@
 import { PROGRAM_TYPES } from "@/features/Settings/constants";
 import ProgramInfoModal from "../../SharedComponents/ProgramInfoModal";
 import { useFetchProgramStructureConstantsQuery } from "@/features/Settings/AcademicMasters/ProgramStructures/api";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   useFetchCommYearOptionsQuery,
   useFetchDepartmentsOptionsQuery,
   useFetchEducationalUnitOptionsQuery,
   useFetchEduLevelFacultyCommYearOptionsQuery,
+  useFetchFacultySubFacultyOptionsQuery,
   useFetchParentProgramOptionsQuery,
   useFetchYearOfImplementationOptionsQuery,
   useValidateProgramNameMutation,
@@ -26,17 +27,16 @@ const {
   EDUCATION_LEVEL,
   COMMENCEMENT_YEAR,
   YEAR_OF_IMPLEMENTATION,
+  DEPARTMENT,
 } = FORM_KEYS;
 
 const ProgramInfoContainer: React.FC<any> = ({ form }) => {
-  const [facultyOptions, setFacultyOptions] = useState<any>([]);
-  const [subFacultyOptions, setSubFacultyOptions] = useState<any>([]);
-  const [facultyDisabled, setFacultyDisabled] = useState(true);
-  const [subFacultyDisabled, setSubFacultyDisabled] = useState(true);
+  const [facultyDisabled, setFacultyDisabled] = useState(false);
 
   //blunode Program code value
   const selectedBlunodeProgramCode = AntdForm.useWatch(IS_BLUNODE_PROGRAM_CODE, form);
   const selectedEducationLevel = AntdForm.useWatch(EDUCATION_LEVEL, form);
+  const selectedDepartment = AntdForm.useWatch(DEPARTMENT, form);
   const selectedSubFacultyOfStudy = AntdForm.useWatch(SUB_FACULTY_OF_STUDY, form);
   const selectedCommencementYear = AntdForm.useWatch(COMMENCEMENT_YEAR, form);
 
@@ -54,17 +54,24 @@ const ProgramInfoContainer: React.FC<any> = ({ form }) => {
     value: [PROGRAM_TYPES],
   });
 
-  // Query to fetch Departments data
-  const { data: departmentsData } = useFetchDepartmentsOptionsQuery({});
-
   // Query to fetch Education level data
   const { data: educationLevelAndCommencementYear } = useFetchEduLevelFacultyCommYearOptionsQuery({});
+
+  // Query to fetch Departments data
+  const { data: departmentsData } = useFetchDepartmentsOptionsQuery(
+    selectedEducationLevel ? { edu_level: selectedEducationLevel } : skipToken,
+  );
 
   // Query to fetch Commencement year  data
   const { data: commencementYearData } = useFetchCommYearOptionsQuery({ org_uid: org_uid });
 
   // Query to fetch Departments data
   const { data: parentProgramData } = useFetchParentProgramOptionsQuery({});
+
+  // Query to fetch faculty subfaculty data
+  const { data: facultySubFacultyData, isFetching } = useFetchFacultySubFacultyOptionsQuery(
+    selectedDepartment ? { dept_uid: selectedDepartment } : skipToken,
+  );
 
   // Query to fetch Year of implementation data
   const { data: yearOfImplementationData } = useFetchYearOfImplementationOptionsQuery(
@@ -76,6 +83,7 @@ const ProgramInfoContainer: React.FC<any> = ({ form }) => {
   );
 
   const programTypesOptions = systemConstantsData?.data?.[PROGRAM_TYPES];
+  const facultyData = facultySubFacultyData?.data || [];
 
   //parent program options with NA value
   const parentProgramOptions = parentProgramData?.data?.program_list
@@ -107,60 +115,39 @@ const ProgramInfoContainer: React.FC<any> = ({ form }) => {
     }
   };
 
-  //Handle on Department change
-  const handleOnDepartmentChange = (value: any) => {
-    const selectedDepartment = departmentsData?.data?.find((dept: any) => dept.value === value);
-    const faculties = selectedDepartment?.faculties || [];
-
-    if (faculties.length > 0 && faculties[0].value) {
-      setFacultyOptions(faculties.map((fac: any) => ({ value: fac.value, label: fac.label })));
-      setFacultyDisabled(true);
-
-      // Handle sub-faculties based on the first faculty
-      const subFaculties = faculties[0].sub_faculties;
-      setSubFacultyOptions(subFaculties);
-
-      if (subFaculties.length === 1) {
-        form.setFieldsValue({ [SUB_FACULTY_OF_STUDY]: subFaculties[0].value });
-        setSubFacultyDisabled(true);
-      } else {
-        setSubFacultyDisabled(false);
-      }
-    } else {
-      setFacultyOptions([]);
-      setSubFacultyOptions([]);
-      setFacultyDisabled(false);
-      setSubFacultyDisabled(false);
-      form.setFields([
-        {
-          name: FACULTY_OF_STUDY,
-          errors: ["Required Field"],
-        },
-        {
-          name: SUB_FACULTY_OF_STUDY,
-          errors: ["Required Field"],
-        },
-      ]);
-    }
-
-    // Reset faculty and sub-faculty fields if department has no faculty
+  //Handle on Education level change
+  const handleOnEducationlevelChange = () => {
     form.setFieldsValue({
-      [FACULTY_OF_STUDY]: faculties[0]?.value || null,
-      [SUB_FACULTY_OF_STUDY]: faculties[0]?.sub_faculties[0]?.value || null,
+      [DEPARTMENT]: undefined,
+      [FACULTY_OF_STUDY]: undefined,
+      [SUB_FACULTY_OF_STUDY]: undefined,
     });
+    setFacultyDisabled(false);
   };
 
-  const handleFacultyChange = (value: any) => {
-    const selectedFaculty = facultyOptions.find((fac: any) => fac.value === value);
-    const subFaculties: any = selectedFaculty?.sub_faculties || [];
+  //Handle on Department change
+  const handleOnDepartmentChange = () => {
+    form.setFieldsValue({
+      [FACULTY_OF_STUDY]: undefined,
+      [SUB_FACULTY_OF_STUDY]: undefined,
+    });
 
-    setSubFacultyOptions(subFaculties);
+    if (facultyData && facultyData?.length > 0) {
+      updateFacultyAndSubFaculty(facultyData);
+    }
+  };
 
-    if (subFaculties.length === 1) {
-      form.setFieldsValue({ [SUB_FACULTY_OF_STUDY]: subFaculties[0].value });
-      setSubFacultyDisabled(true);
-    } else {
-      setSubFacultyDisabled(false);
+  const updateFacultyAndSubFaculty = (facultyData: any) => {
+    form.setFieldsValue({
+      [FACULTY_OF_STUDY]: facultyData[0]?.value,
+    });
+    setFacultyDisabled(true);
+
+    // Check if there's only one sub-faculty and set it as default
+    if (facultyData[0]?.sub_faculties?.length === 1) {
+      form.setFieldsValue({
+        [SUB_FACULTY_OF_STUDY]: facultyData[0]?.sub_faculties[0]?.value,
+      });
     }
   };
 
@@ -168,23 +155,29 @@ const ProgramInfoContainer: React.FC<any> = ({ form }) => {
     form.setFieldsValue({ [YEAR_OF_IMPLEMENTATION]: null });
   };
 
+  // Effect to update form fields when data is fetched
+  useEffect(() => {
+    if (facultyData && !isFetching) {
+      updateFacultyAndSubFaculty(facultyData);
+    }
+  }, [facultyData, isFetching]);
+
   return (
     <ProgramInfoModal
       programTypesOptions={programTypesOptions}
       departmentOptions={departmentsData?.data}
       eduLevelOptions={educationLevelAndCommencementYear?.data?.edu_level}
-      facultiesOptions={facultyOptions}
-      subFacultiesOptions={subFacultyOptions}
+      facultiesOptions={facultyData}
+      subFacultiesOptions={facultyData[0]?.sub_faculties}
       commencementYearOptions={commencementYearData?.data?.academic_years_dropdown}
       parentProgramOptions={parentProgramOptions}
       educationalUnitOptions={educationalUnits?.data?.educational_unit_list}
       yearOfImplementationOptions={yearOfImplementationData?.data?.academic_years_dropdown}
       handleOnProgramName={handleOnProgramName}
+      handleOnEducationlevelChange={handleOnEducationlevelChange}
       handleOnDepartmentChange={handleOnDepartmentChange}
-      handleFacultyChange={handleFacultyChange}
       handleOnCommencementYearChange={handleOnCommencementYearChange}
       facultyDisabled={facultyDisabled}
-      subFacultyDisabled={subFacultyDisabled}
       orgType={organisation_type}
       selectedBlunodeProgramCode={selectedBlunodeProgramCode}
       selectedEducationLevel={selectedEducationLevel}
