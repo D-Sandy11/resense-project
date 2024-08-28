@@ -13,6 +13,7 @@ export interface IProgramStructure {
   additional_internship_duration: string;
   apply_promotion_algo: string | boolean;
   internship_no_of_credits: string;
+  ay_wise_placement_of_terms?: string;
   term_type?: ITermTypeData[];
   ae_pattern?: IClassDetailData[];
   class_details?: IClassDetailData[] | undefined;
@@ -140,4 +141,108 @@ interface IFetchProgramStructurResponse {
 
 interface IFetchProgramStructurConstantRequest {
   value: string[];
+}
+
+// AY wise placement Interface
+
+interface ITermDetail {
+  term_name: string;
+  term_ay: number;
+  terms?: string[][];
+  uid: string;
+}
+
+interface IAyWisePlacement {
+  ae_pattern_uid?: string | number;
+  term_details: TermDetail[];
+}
+
+interface IAYProgramStructure {
+  program_structure_uid?: string;
+  ay_wise_placements?: IAyWisePlacement[];
+}
+
+interface IPlacementProps {
+  handleOnSubmit: any;
+  form: any;
+  formName: string;
+  placementData: IPlacementData[];
+  onTermDataChange: any;
+  name?: string;
+  aePattern: number;
+  selctedAction: string | null;
+}
+
+interface IPlacementData {
+  ay_wise_placement?: ITermDetail[];
+  key?: number;
+  uid?: string;
+  class_name: string;
+  class_duration: number | string;
+  no_of_academic_terms: number | string;
+  count?: number;
+}
+
+interface AYWisePlacement {
+  uid: string;
+  term_name: string;
+  term_ay: number;
+}
+
+interface ClassPattern {
+  class_name: string;
+  class_duration: number;
+  no_of_academic_terms: number;
+  ay_wise_placement: AYWisePlacement[];
+}
+
+interface ProgramAttributes {
+  uid: string;
+  name: string;
+  ae_pattern: ClassPattern[];
+}
+
+interface ProgramData {
+  id: string;
+  type: string;
+  attributes: ProgramAttributes;
+}
+
+interface IAYProgramStructureResponse {
+  success: boolean;
+  data: ProgramData;
+}
+
+interface IAcademicAttrivutes {
+  uid: string;
+  name: string;
+  ae_pattern: [
+    {
+      class_name: string;
+      class_duration: number;
+      no_of_academic_terms: number;
+      ay_wise_placement: [
+        {
+          uid: string;
+          term_name: string;
+          term_ay: number;
+        },
+        {
+          uid: string;
+          term_name: string;
+          term_ay: number;
+        },
+      ];
+    },
+  ];
+}
+
+interface IFetchAcademicYearRequest {
+  program_structure_uid: string | undefined;
+}
+
+interface IFetchAcademicYearResponse {
+  success: boolean;
+  data: { attributes: IAcademicAttrivutes };
+  message: string;
 }

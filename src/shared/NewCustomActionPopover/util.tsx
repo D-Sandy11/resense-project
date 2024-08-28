@@ -14,6 +14,14 @@ export const modalConfig: IModalConfig = {
     primaryButtonText: "modal.buttons.activate",
     primaryButtonType: "Primary",
   },
+  set: {
+    primaryButtonText: "modal.buttons.set",
+    primaryButtonType: "Primary",
+  },
+  view: {
+    primaryButtonText: "modal.buttons.done",
+    primaryButtonType: "Primary",
+  },
   deactivate: {
     primaryButtonText: "modal.buttons.deactivate",
     primaryButtonType: "danger",
@@ -25,5 +33,9 @@ export const modalConfig: IModalConfig = {
   cancelInvitation: {
     primaryButtonText: "modal.buttons.cancelInvitation",
     primaryButtonType: "danger",
+  },
+  editTerm: {
+    primaryButtonText: "modal.buttons.edit",
+    primaryButtonType: "Primary",
   },
 };

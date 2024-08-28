@@ -56,6 +56,8 @@ import type { FormProps as AntdFormProps } from "antd/es/form";
 
 import { UploadChangeParam, UploadFile } from "antd/es/upload";
 
+const { Option } = AntdSelect;
+
 // Exporting Ant Design components as a wrapper
 // const Layout: React.FC<LayoutProps> = (props) => <AntdLayout {...props} />;
 const Row: React.FC<RowProps> = (props) => <AntdRow {...props} />;
@@ -88,6 +90,7 @@ export { Tooltip as AntdTooltip };
 export { Divider as AntdDivider };
 export { Table as AntdTable };
 export { Select as AntdSelect };
+export { Option as AntdOption };
 export { Layout as AntdLayout };
 export { List as AntdList };
 export { Avatar as AntdAvatar };

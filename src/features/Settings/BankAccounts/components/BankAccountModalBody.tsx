@@ -97,6 +97,7 @@ const BankAccountModalBody: React.FC<IBankAccountModalBodyProps> = ({
                     help={formik.touched.name && formik.errors.name ? translator(formik.errors.name) : ""}
                   >
                     <AntdSelect
+                      showSearch
                       placeholder={translator("settings.bankaccounts.selectbankAccountPlaceholder")}
                       onChange={(value) => formik.setFieldValue("name", value)}
                       onBlur={() => formik.setFieldTouched("name", true)}

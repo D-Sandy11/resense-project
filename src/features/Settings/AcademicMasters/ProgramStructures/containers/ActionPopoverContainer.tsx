@@ -1,7 +1,8 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { skipToken } from "@reduxjs/toolkit/query";
 
 import { AntdForm } from "@/core/AntdWrappers";
+
 import ProgramStructureModalBody from "@/features/Settings/AcademicMasters/ProgramStructures/components/ProgramStructureModalBody";
 import EditableCell, {
   EditableContext,
@@ -9,10 +10,13 @@ import EditableCell, {
 import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
 
 import {
+  IAyWisePlacement,
   IClassColumns,
   IClassDetailData,
   IEditableRow,
+  IPlacementData,
   IProgramStructure,
+  ITermDetail,
   ITermTypeData,
 } from "@/features/Settings/AcademicMasters/ProgramStructures/programStructure";
 import {
@@ -23,9 +27,12 @@ import {
   updatedInitialValues,
 } from "@/features/Settings/AcademicMasters/ProgramStructures/utils";
 import {
+  useCreateAcademicTermMutation,
   useDeleteProgramStructureMutation,
+  useFetchAYAcademicTermQuery,
   useFetchProgramStructureConstantsQuery,
   useFetchProgramStructureQuery,
+  useUpdateAYAcademicTermMutation,
   useUpdateProgramStructureMutation,
   useValidateProgramNameMutation,
 } from "@/features/Settings/AcademicMasters/ProgramStructures/api";
@@ -37,6 +44,7 @@ import {
   NA,
   NO,
   SAME,
+  TERM1,
   TERM_WISE,
   YES,
 } from "@/features/Settings/AcademicMasters/ProgramStructures/constants";
@@ -51,8 +59,13 @@ import {
   CUSTOM_ACADEMIC_EXAM_PATTERN_CONSTANTS,
   EDIT,
   DELETE,
+  SET,
+  VIEW,
+  EDIT_TERM,
 } from "@/features/Settings/constants";
 import { IErrorResponse } from "@/features/Settings/settings";
+import Placement from "../Placement.tsx/components";
+
 const { ANNUAL } = ACADEMIC_PATTERN_CONSTANTS;
 
 interface IActionPopoverContainer {
@@ -102,9 +115,16 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
   // Delete faculty of study mutation
   const [deleteProgramStructure] = useDeleteProgramStructureMutation();
 
+  // Declaring variables for constants
+  const isDeleteSelected = selectedAction === DELETE;
+  const isEditSelected = selectedAction === EDIT;
+  const isSetAction = selectedAction === SET;
+  const isEditTermAction = selectedAction === EDIT_TERM;
+  const isViewSelected = selectedAction === VIEW;
+
   //Query to fetch selected program structure data
   const { data, refetch } = useFetchProgramStructureQuery(
-    selectedAction === EDIT && isModalOpen
+    isEditSelected || isSetAction || isEditTermAction
       ? {
           uid: item.uid,
         }
@@ -112,8 +132,130 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
   );
 
   const programStructureData = data?.data?.attributes;
-  const isDeleteSelected = selectedAction === DELETE;
   const termTypeData = programStructureData?.term_type;
+  const aePatternUids = data?.data?.attributes?.ae_pattern?.map((pattern) => pattern.uid);
+
+  // AY wise placement details
+
+  // Api call for Fetching data for AY Wise Academic Yerm
+  const { data: fetchAcademicTermData } = useFetchAYAcademicTermQuery(
+    isViewSelected || isEditTermAction ? { program_structure_uid: item?.uid } : skipToken,
+  );
+
+  // Api calls for create Academic term
+  const [addAcademicTerm] = useCreateAcademicTermMutation();
+
+  // Api calls for update Academic term
+  const [updateAcademicTerm] = useUpdateAYAcademicTermMutation();
+
+  const [termData, setTermData] = useState<ITermDetail[]>();
+
+  // Store the data to display on the UI
+  const [placementData, setPlacementData] = useState<IPlacementData[]>([]);
+
+  // UseEfffect for useFetchProgramStructureQuery call during set API call
+  useEffect(() => {
+    if (!isDeleteSelected && !isEditSelected && isModalOpen) {
+      const extractedData = data?.data?.attributes?.ae_pattern?.map((item) => ({
+        class_name: item.class_name,
+        class_duration: item.class_duration,
+        no_of_academic_terms: item.no_of_academic_terms,
+      }));
+
+      // Set the extracted data to state
+      setPlacementData(extractedData || []);
+    }
+  }, [isModalOpen, data]);
+
+  // UseEfffect for fetchAcademicTermData call during view and edit-term API call
+  useEffect(() => {
+    if (fetchAcademicTermData && isModalOpen && (isEditTermAction || isViewSelected)) {
+      // Process the fetched academic term data when available and the modal is open
+
+      const requiredData = fetchAcademicTermData?.data?.attributes?.ae_pattern?.map((item) => ({
+        class_name: item.class_name,
+        class_duration: item.class_duration,
+        no_of_academic_terms: item.no_of_academic_terms,
+        ay_wise_placement: item.ay_wise_placement,
+      }));
+      setPlacementData(requiredData || []);
+    }
+  }, [fetchAcademicTermData, isModalOpen]);
+
+  // Functionalities for AY wise Placement
+  // Function set the Academic terms
+
+  const handleOnSet = async () => {
+    // Group the terms by "Term-1" and organize them into termDataGroups
+    const termDataGroups = termData?.reduce((acc: IAyWisePlacement[], current: ITermDetail) => {
+      // Check if the term name starts with "Term-1"
+      if (current.term_name.startsWith(TERM1)) {
+        // If true, create a new group with the current term and a unique ae_pattern_uid
+        acc.push({
+          ae_pattern_uid: aePatternUids?.shift(), // Get the next ae_pattern_uid from the list
+          term_details: [current], // Start a new group with the current term
+        });
+      } else {
+        // If the term name doesn't start with "Term-1", add it to the latest group in acc
+        acc[acc.length - 1].term_details.push(current);
+      }
+
+      return acc; // Return the accumulated groups
+    }, []);
+
+    // Prepare the data to be sent in the API call to add academic terms
+    const response = await addAcademicTerm({
+      program_structure_uid: item?.uid, // The UID of the program structure
+      ay_wise_placements: termDataGroups, // The grouped term data
+    });
+
+    // Destructure the data from the API response
+    const { data } = response;
+
+    // Check if the API call was successful
+    if (data?.success) {
+      toggleModal(); // Close the modal
+      setTermData([]); // Clear the term data
+    }
+  };
+
+  const handleOnAywiseUpdate = async () => {
+    const termDataGroups = termData?.reduce((acc: IAyWisePlacement[], current: ITermDetail) => {
+      if (current.term_name.startsWith(TERM1)) {
+        acc.push({
+          ae_pattern_uid: aePatternUids?.shift(),
+          term_details: [current], // Start a new group with the current term
+        });
+      } else {
+        acc[acc.length - 1].term_details.push(current);
+      }
+
+      return acc; // Return the accumulated groups
+    }, []);
+
+    // Prepare the data to be sent in the API call to add academic terms
+    const response = await updateAcademicTerm({
+      program_structure_uid: item?.uid, // The UID of the program structure
+      ay_wise_placements: termDataGroups, // The grouped term data
+    });
+
+    // Destructure the data from the API response
+    const { data } = response;
+
+    if (data?.success) {
+      toggleModal();
+      setTermData([]);
+    }
+  };
+
+  // Callback function to update termData
+  const handleTermDataChange = useCallback(
+    (newTermData: ITermDetail[]) => {
+      setTermData(newTermData);
+      // remove termdata from dependency if not needed
+    },
+    [termData],
+  );
 
   // Update faculty of study mutation
   const [validateNameMutation] = useValidateProgramNameMutation();
@@ -365,6 +507,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
   }, [form, academicAndExamPattern, classDetails]);
 
   //Refetch data only if modal opened
+
   useEffect(() => {
     if (selectedAction === EDIT && isModalOpen) {
       refetch();
@@ -379,41 +522,62 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
   }, [programStructureData, form]);
 
   return (
-    <NewCustomActionPopoverComponent
-      formName={formName}
-      actionListArray={programStructureActionList}
-      form={form}
-      isOpen={isOpen}
-      togglePopoverOpen={togglePopoverOpen}
-      isModalOpen={isModalOpen}
-      toggleModal={toggleModal}
-      selectedAction={selectedAction || ""}
-      setSelectedAction={setSelectedAction}
-      className={!isDeleteSelected ? "full-screen-modal" : "rs-org-modal rs-org-modal-sm"}
-    >
-      <ProgramStructureModalBody
-        item={item}
+    <>
+      <NewCustomActionPopoverComponent
         formName={formName}
-        isDeleteSelected={isDeleteSelected}
+        actionListArray={programStructureActionList(item?.ay_wise_placement_of_terms)}
         form={form}
-        handleOnNameSubmit={handleOnNameSubmit}
-        selectOptions={systemConstantsData?.data}
-        handleOnSubmit={isDeleteSelected ? handleOnDelete : handleOnSubmit}
-        noOfClasses={noOfClasses}
-        components={components}
-        columns={columns}
-        initialValues={isDeleteSelected ? {} : initialValues}
-        handleOnAddTermType={handleOnAddTermType}
-        handleOnDeleteTermType={handleOnDeleteTermType}
-        termTypeDataSource={termTypeDataSource}
-        isPromotionAlgoNo={isPromotionAlgoNo}
-        handleOnNoClassesChange={handleOnNoClassesChange}
-        handleOnAcademicPatternChange={handleOnAcademicPatternChange}
-        handleOnAcademicAndExamPatternChange={handleOnAcademicAndExamPatternChange}
-        handleOnAdditionalMandatoryInternship={handleOnAdditionalMandatoryInternship}
-        isPromotionAlgoDisabled={isPromotionAlgoDisabled}
-      />
-    </NewCustomActionPopoverComponent>
+        isOpen={isOpen}
+        togglePopoverOpen={togglePopoverOpen}
+        isModalOpen={isModalOpen}
+        toggleModal={toggleModal}
+        selectedAction={selectedAction || ""}
+        setSelectedAction={setSelectedAction}
+        className={
+          isEditSelected
+            ? "full-screen-modal"
+            : isDeleteSelected
+              ? "rs-org-modal rs-org-modal-sm"
+              : "rs-org-modal rs-org-modal-md"
+        }
+      >
+        {selectedAction === EDIT || selectedAction === DELETE ? (
+          <ProgramStructureModalBody
+            item={item}
+            formName={formName}
+            isDeleteSelected={isDeleteSelected}
+            form={form}
+            handleOnNameSubmit={handleOnNameSubmit}
+            selectOptions={systemConstantsData?.data}
+            handleOnSubmit={isDeleteSelected ? handleOnDelete : handleOnSubmit}
+            noOfClasses={noOfClasses}
+            components={components}
+            columns={columns}
+            initialValues={isDeleteSelected ? {} : initialValues}
+            handleOnAddTermType={handleOnAddTermType}
+            handleOnDeleteTermType={handleOnDeleteTermType}
+            termTypeDataSource={termTypeDataSource}
+            isPromotionAlgoNo={isPromotionAlgoNo}
+            handleOnNoClassesChange={handleOnNoClassesChange}
+            handleOnAcademicPatternChange={handleOnAcademicPatternChange}
+            handleOnAcademicAndExamPatternChange={handleOnAcademicAndExamPatternChange}
+            handleOnAdditionalMandatoryInternship={handleOnAdditionalMandatoryInternship}
+            isPromotionAlgoDisabled={isPromotionAlgoDisabled}
+          />
+        ) : (
+          <Placement
+            handleOnSubmit={isEditTermAction ? handleOnAywiseUpdate : isSetAction ? handleOnSet : toggleModal}
+            form={form}
+            formName={formName}
+            placementData={placementData}
+            onTermDataChange={handleTermDataChange}
+            name={data?.data?.attributes?.name}
+            aePattern={data?.data?.attributes?.ae_pattern?.length || 0}
+            selctedAction={selectedAction}
+          />
+        )}
+      </NewCustomActionPopoverComponent>
+    </>
   );
 };
 

@@ -8,4 +8,6 @@ export const API_TAG_TYPES = {
   ElectiveSpecialization: "electiveSpecialization",
   ResultToolType: "resultToolType",
   EMPLOYEE_LOGINS_API: "employeeLoginsApi",
+  PROGRAM_STRUCTURE_LIST: "programStructureList",
+  PROGRAM_STRUCTURE: "programStructure",
 };
