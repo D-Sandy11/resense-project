@@ -26,6 +26,7 @@ const facultyOfStudyApi = createApi({
     fetchSubFacultyList: builder.query<ISubFacultyListResponse, object>({
       query: (data) => ({
         url: SYSTEM_CONSTANTS,
+        // url: `${FACULTY_OF_STUDY_URL}/fetch_sub_faculties_data`,
         method: GET,
         data,
       }),
@@ -63,6 +64,13 @@ const facultyOfStudyApi = createApi({
       }),
       providesTags: ["particularFacultyOfStudy"],
     }),
+
+    fetchOrgSpecificSubFacultyList: builder.query<ISubFacultyListResponse, void>({
+      query: () => ({
+        url: `${FACULTY_OF_STUDY_URL}/fetch_sub_faculties_data`,
+        method: GET,
+      }),
+    }),
   }),
 });
 
@@ -73,6 +81,7 @@ export const {
   useUpdateFacultyOfStudyMutation,
   useDeleteFacultyOfStudyMutation,
   useFetchParticularFacultyQuery,
+  useFetchOrgSpecificSubFacultyListQuery,
 } = facultyOfStudyApi;
 
 export default facultyOfStudyApi;

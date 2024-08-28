@@ -10,8 +10,8 @@ import CustomSpinner from "@/shared/CustomSpinner";
 
 import {
   useDeleteFacultyOfStudyMutation,
+  useFetchOrgSpecificSubFacultyListQuery,
   useFetchParticularFacultyQuery,
-  useFetchSubFacultyListQuery,
   useUpdateFacultyOfStudyMutation,
 } from "@/features/Settings/AcademicMasters/FacultyOfStudy/api";
 import departmentsApi from "@/features/Settings/Departments/api";
@@ -47,9 +47,7 @@ const ActionPopover: React.FC<IActionPopoverContainer> = ({ item }) => {
   const toggleModal = () => setIsModalOpen(!isModalOpen);
 
   // Query to fetch sub-faculty list
-  const { data: subFacultyListData } = useFetchSubFacultyListQuery(
-    isModalOpen ? { value: ["sub_faculties"] } : skipToken,
-  );
+  const { data: subFacultyListData } = useFetchOrgSpecificSubFacultyListQuery();
 
   // Update faculty of study mutation
   const [updateFacultyOfStudyMutation] = useUpdateFacultyOfStudyMutation();

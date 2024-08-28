@@ -101,28 +101,34 @@ const BluNodeDetailsComponent: React.FC<IBluNodeDetailsProps> = ({
           </AntdFlex>
         </AntdFlex>
         <AntdDivider />
-        <AntdFlex vertical gap={12} className="px-2">
-          <AntdFlex gap={12}>
-            <Text className="fs-5 fw-medium">{translator("settings.uniInstDetails.affiliationType")}</Text>
-            <AntdTooltip title={translator("settings.uniInstDetails.toolTip")}>
-              <InfoCircleOutlined style={{ color: themeConfig.token.secondaryGrey }} />
-            </AntdTooltip>
-          </AntdFlex>
 
-          {bluNodeDetailsInitialValues?.affiliation_types?.map((affiliationType: string, index: number) => (
-            <AntdRow gutter={[20, 20]} key={index}>
-              <AntdCol span={8}>
-                <AntdFlex vertical gap="small">
-                  <Text className="fs-3 form-label-text">
-                    {translator("settings.uniInstDetails.appAffiliationType")} {index + 1}
-                  </Text>
-                  <Text className="fs-4 form-text">{affiliationType}</Text>
-                </AntdFlex>
-              </AntdCol>
-            </AntdRow>
-          ))}
-        </AntdFlex>
-        <AntdDivider />
+        {organisation_type !== UNIVERSITY && (
+          <>
+            <AntdFlex vertical gap={12} className="px-2">
+              <AntdFlex gap={12}>
+                <Text className="fs-5 fw-medium">{translator("settings.uniInstDetails.affiliationType")}</Text>
+                <AntdTooltip title={translator("settings.uniInstDetails.toolTip")}>
+                  <InfoCircleOutlined style={{ color: themeConfig.token.secondaryGrey }} />
+                </AntdTooltip>
+              </AntdFlex>
+
+              {bluNodeDetailsInitialValues?.affiliation_types?.map((affiliationType: string, index: number) => (
+                <AntdRow gutter={[20, 20]} key={index}>
+                  <AntdCol span={8}>
+                    <AntdFlex vertical gap="small">
+                      <Text className="fs-3 form-label-text">
+                        {translator("settings.uniInstDetails.appAffiliationType")} {index + 1}
+                      </Text>
+                      <Text className="fs-4 form-text">{affiliationType}</Text>
+                    </AntdFlex>
+                  </AntdCol>
+                </AntdRow>
+              ))}
+            </AntdFlex>
+            <AntdDivider />
+          </>
+        )}
+
         <AntdFlex vertical gap={12} className="px-2">
           <AntdFlex gap={12}>
             <Text className="fs-5 fw-medium">{translator("settings.uniInstDetails.subFaculty")}</Text>
