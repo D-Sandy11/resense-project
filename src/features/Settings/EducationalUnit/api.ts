@@ -3,7 +3,11 @@ import axiosBaseQuery from "@/axiosconfig/baseQuery";
 
 import { DELETE, GET, POST, PUT } from "@/utils/constants/apiConstants";
 import { EDUCATIONAL_UNIT_URL } from "@/utils/constants/urlConstant";
-import { IEducationalRequestData, IEducationalUnitApiResponse } from "@/features/Settings/EducationalUnit/educational";
+import {
+  IEducationalRequestData,
+  IEducationalUnitApiResponse,
+  IEducationalUnitShowResponse,
+} from "@/features/Settings/EducationalUnit/educational";
 
 const educationalUnitApi = createApi({
   reducerPath: "educationalUnitApi",
@@ -36,6 +40,14 @@ const educationalUnitApi = createApi({
       }),
       invalidatesTags: ["educationalUnitList"],
     }),
+    showEducationalUnit: builder.query<IEducationalUnitShowResponse, { uid: string | undefined }>({
+      query: ({ uid }) => ({
+        url: `${EDUCATIONAL_UNIT_URL}/${uid}`,
+        method: GET,
+        showSuccesNotification: false,
+      }),
+      providesTags: ["educationalUnitList"],
+    }),
     deleteEducationalUnit: builder.mutation<void, string>({
       query: (educationalId) => ({
         url: `${EDUCATIONAL_UNIT_URL}/${educationalId}`,
@@ -52,6 +64,7 @@ export const {
   useCreateEducationalUnitMutation,
   useUpdateEducationalUnitMutation,
   useDeleteEducationalUnitMutation,
+  useShowEducationalUnitQuery,
 } = educationalUnitApi;
 
 export default educationalUnitApi;

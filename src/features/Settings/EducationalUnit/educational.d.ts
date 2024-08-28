@@ -23,6 +23,7 @@ export interface IEducationalUnitModal {
   formName: string;
   handleOnSubmit: (values: ICourseCategoryType) => void;
   initialValues: { name: string; code: string };
+  isDeleteAction?: boolean;
 }
 
 export interface IEducationalUnitActionPopOverContainer {
@@ -51,6 +52,12 @@ export interface IEducationalUnitResponse {
 export interface IEducationalUnitApiResponse {
   success: boolean;
   data: IEducationalUnitResponse[];
+  message: string;
+}
+
+export interface IEducationalUnitShowResponse {
+  success: boolean;
+  data: IEducationalUnitResponse;
   message: string;
 }
 

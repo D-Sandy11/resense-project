@@ -48,7 +48,7 @@ const EducationalUnit: React.FC = () => {
     const response: IEducationalUnitResponseData = await createEducationalUnitMutation({
       educational_unit: {
         name: values.name,
-        code: values.code,
+        code: values.code.toUpperCase(),
       },
     });
 

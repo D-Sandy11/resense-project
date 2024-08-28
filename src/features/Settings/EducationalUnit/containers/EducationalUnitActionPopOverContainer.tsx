@@ -1,16 +1,16 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 
 import { AntdForm } from "@/core/AntdWrappers";
 
 import { useAppDispatch } from "@/redux/reduxHooks";
 import EducationalUnitModalBody from "@/features/Settings/EducationalUnit/components/EducationalUnitModalBody";
 import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
-import CustomConfirmDeleteModal from "@/shared/CustomConfirmDeleteModal";
 import bankAccountApi from "@/features/Settings/BankAccounts/api";
 import employeeApi from "@/features/Employees/EmployeesRecords/api";
 import departmentsApi from "@/features/Settings/Departments/api";
 import {
   useDeleteEducationalUnitMutation,
+  useShowEducationalUnitQuery,
   useUpdateEducationalUnitMutation,
 } from "@/features/Settings/EducationalUnit/api";
 
@@ -22,8 +22,9 @@ import {
   IEducationalRequestData,
   IEducationalUnitResponseData,
 } from "@/features/Settings/EducationalUnit/educational";
-import { DELETE, EDIT } from "@/features/Settings/constants";
+import { DELETE } from "@/features/Settings/constants";
 import { IErrorResponse } from "@/features/Settings/settings";
+import { skipToken } from "@reduxjs/toolkit/query";
 
 const EducationalUnitActionPopOverContainer: React.FC<IEducationalUnitActionPopOverContainer> = ({ item }) => {
   const dispatch = useAppDispatch();
@@ -45,11 +46,23 @@ const EducationalUnitActionPopOverContainer: React.FC<IEducationalUnitActionPopO
   // Delete faculty of study mutation
   const [deleteEducationalUnitMutation] = useDeleteEducationalUnitMutation();
 
+  //fetch particular Educational Unit data
+  const { data: educationalUnit } = useShowEducationalUnitQuery(isModalOpen ? { uid: item.attributes.uid } : skipToken);
+
   // Create a form For Edit instance
   const [form] = AntdForm.useForm();
   const formName = "EditEducationalUnitForm";
 
   const isDeleteAction = selectedAction === DELETE;
+
+  useEffect(() => {
+    if (educationalUnit) {
+      form.setFieldsValue({
+        name: educationalUnit.data.attributes.name,
+        code: educationalUnit.data.attributes.code,
+      });
+    }
+  }, [educationalUnit, form]);
 
   //On Update Button Click Event
   const handleOnUpdate = async (values: IEducationalData) => {
@@ -95,18 +108,6 @@ const EducationalUnitActionPopOverContainer: React.FC<IEducationalUnitActionPopO
     }
   };
 
-  //On form submit
-  const handleOnSubmit = (values: IEducationalData) => {
-    switch (selectedAction) {
-      case EDIT:
-        return handleOnUpdate(values);
-      case DELETE:
-        return handleOnDelete();
-      default:
-        break;
-    }
-  };
-
   return (
     <NewCustomActionPopoverComponent
       formName={formName}
@@ -121,16 +122,13 @@ const EducationalUnitActionPopOverContainer: React.FC<IEducationalUnitActionPopO
       toggleModal={toggleModal}
       className="rs-org-modal rs-org-modal-md"
     >
-      {isDeleteAction ? (
-        <CustomConfirmDeleteModal value={item.attributes.name} />
-      ) : (
-        <EducationalUnitModalBody
-          form={form}
-          formName={formName}
-          handleOnSubmit={handleOnSubmit}
-          initialValues={item ? { name: item.attributes.name, code: item.attributes.code } : initialValues}
-        />
-      )}
+      <EducationalUnitModalBody
+        form={form}
+        formName={formName}
+        handleOnSubmit={isDeleteAction ? handleOnDelete : handleOnUpdate}
+        initialValues={initialValues}
+        isDeleteAction={isDeleteAction}
+      />
     </NewCustomActionPopoverComponent>
   );
 };

@@ -55,12 +55,8 @@ export const dashboardMenu: MenuItem[] = [
 
 export const employeeMenu = (): MenuItem[] => [
   {
-    key: "employeeSettings",
-    label: translator("employeeMenu.employeeSettings"),
-    children: [
-      { key: "formFields", label: translator("employeeMenu.formFields") },
-      { key: "masters", label: translator("employeeMenu.masters") },
-    ],
+    key: "employee-dashboard",
+    label: translator("employeeMenu.employeeDashboard"),
   },
   {
     key: "employee-record",
@@ -69,6 +65,14 @@ export const employeeMenu = (): MenuItem[] => [
   {
     key: "employee-logins",
     label: translator("employee.employeeLogin.label"),
+  },
+  {
+    key: "employeeSettings",
+    label: translator("employeeMenu.employeeSettings"),
+    children: [
+      { key: "formFields", label: translator("employeeMenu.formFields") },
+      { key: "masters", label: translator("employeeMenu.masters") },
+    ],
   },
 ];
 

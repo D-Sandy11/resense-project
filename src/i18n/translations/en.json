@@ -28,7 +28,8 @@
     "formFields": "Form Fields",
     "masters": "Masters",
     "employeeSettings": "Employee Settings",
-    "employeeRecord": "Employee Record"
+    "employeeRecord": "Employee Record",
+    "employeeDashboard": "Dashboard"
   },
   "settings": {
     "backToApplication": "Back To Application",
@@ -379,9 +380,11 @@
       "modal": {
         "nameRequired": "Educational unit name is required",
         "codeRequired": "Educational unit code is required",
-        "codeInvalid": "Please enter a 2-character code starting with a letter, followed by a number or letter",
+        "codeInvalid": "Educational unit code should be 2-digit alphanumeric characters",
         "nameLabel": "Educational Unit Name",
         "codeLabel": "Educational Unit Code",
+        "namePlaceholder": "Enter Educational Unit Name",
+        "codePlaceholder": "Enter Educational Unit Code",
         "createButton": "Create",
         "cancelButton": "Cancel",
         "closeProgram": "Close Program"
@@ -657,7 +660,7 @@
         "manualGenerateText": "Enter Employee Numbers Manually",
         "appointmentDateField": "Date of Appointment",
         "appointmentDatePlaceholder": "Select Date of Appointment",
-        "joiningDateField": "Date of Joining/Contract Start Date(in case of non-employees)",
+        "joiningDateField": "Date of Joining / Contract Start Date (in case of non-employees)",
         "joiningDatePlaceholder": "Select Date of Joining",
         "educationalUnitField": "Educational Unit",
         "educationalUnitPlaceholder": "Select Educational Unit",
@@ -671,8 +674,8 @@
         "additionalDesignationPlaceholder": "Select Additional Designation",
         "appointmentTypeField": "Appointment Type",
         "appointmentTypePlaceholder": "Select Appointment Type",
-        "appointmentSubTypeField": "Appointment Sub-Type",
-        "appointmentSubTypePlaceholder": "Select Appointment Sub-Type",
+        "appointmentSubTypeField": "Appointment Sub-type",
+        "appointmentSubTypePlaceholder": "Select Appointment Sub-type",
         "employeeNumberField": "Employee Number",
         "employeeNumberPlaceholder": "Enter Employee Number",
         "employmentStatusField": "Current Employment Status",
@@ -748,7 +751,7 @@
         "appointmentDate": "Appointment Date",
         "gender": "Gender",
         "appointmentType": "Appointment Type",
-        "appointmentSubType": "Appointment Sub-Type",
+        "appointmentSubType": "Appointment Sub-type",
         "action": "Action"
       }
     },
