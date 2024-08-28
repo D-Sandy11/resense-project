@@ -31,7 +31,6 @@ const CustomStepperModal: React.FC<any> = ({
 
   const handleFinish = (values: any) => {
     const isLastStep = currentStep !== steps(form, currentStep).length - 1;
-    console.log("here", values);
     handleOnSubmit(values, currentStep, isLastStep, nextStep);
   };
 

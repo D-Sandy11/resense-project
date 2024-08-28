@@ -46,18 +46,18 @@ const programApi = createApi({
     }),
     createProgram: builder.mutation<void, any>({
       query: (data) => ({
-        url: `${PROGRAMS}/step/${data.currentStep + 1}`,
+        url: `${PROGRAMS}/step/${data?.currentStep + 1}`,
         method: POST,
-        data: { draft: true, ...data.data },
+        data: data?.data,
         showSuccesNotification: true,
       }),
       invalidatesTags: ["programList"],
     }),
     updateProgram: builder.mutation<void, any>({
       query: (data) => ({
-        url: `${PROGRAMS}/${data.programId}/step/${data.currentStep + 1}`,
+        url: `${PROGRAMS}/step/${data?.currentStep + 1}/${data?.programId}`,
         method: PUT,
-        data: { draft: true, ...data.data },
+        data: data?.data,
         showSuccesNotification: true,
       }),
       invalidatesTags: ["programList"],
