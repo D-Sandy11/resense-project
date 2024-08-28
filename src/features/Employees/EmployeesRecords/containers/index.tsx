@@ -273,6 +273,14 @@ const EmployeeRecords: React.FC = () => {
     }
   };
 
+  useEffect(() => {
+    if (educationalUnit) {
+      bulkCreateForm.setFieldsValue({
+        edu_unit_uid: educationalUnit,
+      });
+    }
+  }, [educationalUnit]);
+
   //On click of cancel button
   const handleOnCancel = () => {
     toggleCreateModal();
@@ -284,6 +292,7 @@ const EmployeeRecords: React.FC = () => {
     toggleBulkCreateModal();
     handleEducationalUnitChange("");
     setIsBulkCreateStep1(true);
+    setBulkEmployeeResponse(null);
   };
 
   //Bulk Operations Menu Data
@@ -334,8 +343,10 @@ const EmployeeRecords: React.FC = () => {
       const response: { data?: IBulkImportResponse | void; error?: unknown } =
         await importBulkEmployeesMutation(formData);
       if (response?.data?.success) {
+        setIsBulkCreateStep1(true);
         toggleBulkCreateModal();
         handleEducationalUnitChange("");
+        setBulkEmployeeResponse(null);
       }
     }
   };
