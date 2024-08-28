@@ -1,18 +1,15 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import React, { useContext, useState } from "react";
+import React, { useState } from "react";
 import { useFetchProgramStructureOptionsQuery, useFetchProgramStructureQuery } from "../../api";
 import ProgramStructureModal from "../../SharedComponents/ProgramStructureModal";
 import { skipToken } from "@reduxjs/toolkit/query";
 import { FORM_KEYS } from "../../constants";
-import { APIContext } from ".";
+import { useFetchProgramStructureConstantsQuery } from "@/features/Settings/AcademicMasters/ProgramStructures/api";
+import { TERM_DISPLAY_PREFERENCE } from "@/features/Settings/constants";
 
 const { PROGRAM_STRUCTURE } = FORM_KEYS;
 
 const ProgramStructureContainer: React.FC<any> = ({ form }) => {
-  //TODO: remove if not necessary
-  const apiData = useContext(APIContext);
-  console.log("step 2", apiData);
-
   const [selectedProgramStructure, setSelectedProgramStructure] = useState<string | null>(
     form.getFieldValue(PROGRAM_STRUCTURE) || null,
   );
@@ -26,10 +23,16 @@ const ProgramStructureContainer: React.FC<any> = ({ form }) => {
       : skipToken,
   );
 
+  // Query to fetch system constants
+  const { data: systemConstantsData } = useFetchProgramStructureConstantsQuery({
+    value: [TERM_DISPLAY_PREFERENCE],
+  });
+
   const { data: programStructureOption } = useFetchProgramStructureOptionsQuery({});
 
   const programStructureData = data?.data?.attributes;
   const programStructureOptionsList = programStructureOption?.data?.program_structure_list;
+  const termDisplayPreferenceOptions = systemConstantsData?.data?.term_display_pref;
 
   const handleOnProgramStructure = (value: string) => {
     setSelectedProgramStructure(value);
@@ -44,6 +47,7 @@ const ProgramStructureContainer: React.FC<any> = ({ form }) => {
       programStructureOptions={programStructureOptionsList}
       handleOnProgramStructure={handleOnProgramStructure}
       selectedProgramStructure={selectedProgramStructure}
+      termDisplayPreferenceOptions={termDisplayPreferenceOptions}
     />
   );
 };

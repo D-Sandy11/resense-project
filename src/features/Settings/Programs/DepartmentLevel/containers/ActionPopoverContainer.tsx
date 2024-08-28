@@ -24,7 +24,7 @@ import { FORM_KEYS } from "../../constants";
 import { useAppSelector } from "@/redux/reduxHooks";
 import { RootState } from "@/redux/store";
 
-const { COMMENCEMENT_YEAR, CLOSURE_YEAR } = FORM_KEYS;
+const { COMMENCEMENT_YEAR, CLOSURE_YEAR, EDUCATION_LEVEL } = FORM_KEYS;
 interface IActionPopoverContainer {
   item: any;
 }
@@ -51,6 +51,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
   const isDelete = selectedAction === DELETE;
 
   const selectedCommencementYear = AntdForm.useWatch(COMMENCEMENT_YEAR, form);
+  const selectedEducationLevel = AntdForm.useWatch(EDUCATION_LEVEL, form);
 
   const {
     data: {
@@ -64,7 +65,9 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
   });
 
   // Query to fetch Departments data
-  const { data: departmentsData } = useFetchDepartmentsOptionsQuery({});
+  const { data: departmentsData } = useFetchDepartmentsOptionsQuery(
+    selectedEducationLevel ? { edu_level: selectedEducationLevel } : skipToken,
+  );
 
   // Query to fetch Education level data
   const { data: educationLevelAndCommencementYear } = useFetchEduLevelFacultyCommYearOptionsQuery({});

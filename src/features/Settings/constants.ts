@@ -56,6 +56,7 @@ export const CLASS_DURATIONS_CONSTANTS = "class_durations";
 export const FINAL_EXAM_CONDUCTIONS_CONSTANTS = "final_exam_conductions";
 export const CUSTOM_ACADEMIC_EXAM_PATTERN_CONSTANTS = "custom_academic_exam_pattern";
 export const PROGRAM_TYPES = "program_types";
+export const TERM_DISPLAY_PREFERENCE = "term_display_pref";
 
 //Term Duration constants
 export const TERM_DURATION_LIST = "termDurationList";

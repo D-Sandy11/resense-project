@@ -14,8 +14,11 @@ import {
 import translator from "@/i18n/translator";
 import { CustomTable } from "@/shared/CustomTable";
 import { examPatterColumn, termTypesColumns } from "../utils";
+import { ACADEMIC_PATTERN_CONSTANTS } from "../../AcademicMasters/ProgramStructures/constants";
 
 const { Text } = Typography;
+
+const { SEMESTER, TRIMESTER } = ACADEMIC_PATTERN_CONSTANTS;
 const { PROGRAM_STRUCTURE, TERM_DISPLAY_PREFERENCE } = FORM_KEYS;
 
 const ProgramStructureModal: React.FC<any> = ({
@@ -23,7 +26,11 @@ const ProgramStructureModal: React.FC<any> = ({
   programStructureOptions,
   handleOnProgramStructure,
   selectedProgramStructure,
+  termDisplayPreferenceOptions,
 }) => {
+  const isTermDisplayPreference =
+    programStructureData?.academic_pattern === SEMESTER || programStructureData?.academic_pattern === TRIMESTER;
+
   return (
     <>
       <AntdTypography.Title level={5} className="left-align-title">
@@ -39,15 +46,17 @@ const ProgramStructureModal: React.FC<any> = ({
             <AntdSelect options={programStructureOptions} onChange={handleOnProgramStructure} />
           </AntdForm.Item>
         </AntdCol>
-        <AntdCol span={8}>
-          <AntdForm.Item
-            label={"Term Display Preference"}
-            name={TERM_DISPLAY_PREFERENCE}
-            rules={[{ required: false, message: translator("settings.program.programInfo.message.programType") }]}
-          >
-            <AntdSelect options={[]} />
-          </AntdForm.Item>
-        </AntdCol>
+        {isTermDisplayPreference && (
+          <AntdCol span={8}>
+            <AntdForm.Item
+              label={"Term Display Preference"}
+              name={TERM_DISPLAY_PREFERENCE}
+              rules={[{ required: false, message: translator("settings.program.programInfo.message.programType") }]}
+            >
+              <AntdSelect options={termDisplayPreferenceOptions} />
+            </AntdForm.Item>
+          </AntdCol>
+        )}
       </AntdRow>
       <AntdDivider />
       {selectedProgramStructure !== null && (
@@ -126,22 +135,26 @@ const ProgramStructureModal: React.FC<any> = ({
 
                 <Text className="fs-4 form-text">{programStructureData?.additional_internship_required}</Text>
               </AntdCol>
-              <>
-                <AntdCol span={8}>
-                  <Text className="fs-3 form-label-text d-block mb-0.5">
-                    {translator("settings.academicMasters.programStructure.internshipDuration")}{" "}
-                  </Text>
+              {programStructureData?.additional_internship_required === "yes" && (
+                <>
+                  <AntdCol span={8}>
+                    <Text className="fs-3 form-label-text d-block mb-0.5">
+                      {translator("settings.academicMasters.programStructure.internshipDuration")}{" "}
+                    </Text>
 
-                  <Text className="fs-4 form-text">{programStructureData?.additional_internship_duration}</Text>
-                </AntdCol>
-                <AntdCol span={8}>
-                  <Text className="fs-3 form-label-text d-block mb-0.5">
-                    {translator("settings.academicMasters.programStructure.noOfCredits")}{" "}
-                  </Text>
+                    <Text className="fs-4 form-text">{programStructureData?.additional_internship_duration}</Text>
+                  </AntdCol>
+                  {programStructureData?.internship_no_of_credits && (
+                    <AntdCol span={8}>
+                      <Text className="fs-3 form-label-text d-block mb-0.5">
+                        {translator("settings.academicMasters.programStructure.noOfCredits")}{" "}
+                      </Text>
 
-                  <Text className="fs-4 form-text">{programStructureData?.internship_no_of_credits}</Text>
-                </AntdCol>
-              </>
+                      <Text className="fs-4 form-text">{programStructureData?.internship_no_of_credits}</Text>
+                    </AntdCol>
+                  )}
+                </>
+              )}
             </AntdRow>
           </AntdFlex>
           <AntdDivider />
