@@ -6,8 +6,9 @@ import { AntdFlex } from "@/core/AntdWrappers";
 
 import { ACADEMICS_ROUTES } from "@/utils/constants/routeConstants";
 import QuestionBank from "./QuestionBank/containers";
+import DifficultyLevelContainer from "./QuestionBank/DifficultyLevel/containers";
 
-const { COURSE_MANAGEMENT, QUESTION_BANK } = ACADEMICS_ROUTES;
+const { COURSE_MANAGEMENT, QUESTION_BANK, DIFFICULTY_LEVEL } = ACADEMICS_ROUTES;
 
 const Academics = () => {
   return (
@@ -17,6 +18,7 @@ const Academics = () => {
           <Route path={COURSE_MANAGEMENT} element={<CourseManagement />} />
           <Route path="*" element={<Navigate to={COURSE_MANAGEMENT} replace />} />
           <Route path={QUESTION_BANK} element={<QuestionBank />} />
+          <Route path={DIFFICULTY_LEVEL} element={<DifficultyLevelContainer />} />
         </Routes>
         <Outlet />
       </AntdFlex>

@@ -30,7 +30,7 @@ const DifficultyLevelContainer = () => {
 
   return (
     <DifficultyLevelComponenet
-      dataSource={fetchDifficultyLevelList?.data}
+      dataSource={fetchDifficultyLevelList?.data || []}
       isModalOpen={isModalOpen}
       toggleModalOpen={toggleModalOpen}
       handleOnCancel={handleOnCancel}

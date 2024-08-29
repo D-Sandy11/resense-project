@@ -85,6 +85,7 @@ const ComprehensiveQuestionModalBody: React.FC<IComprehensiveQuestionModalBody> 
   subQuestionType,
   subOptions,
   handleDeleteSubQuestion,
+  handleButtonClick,
 }) => {
   console.log(difficultyLevel);
   const [isQuestionTypeSelected, setIsQuestionTypeSelected] = useState(false);
@@ -310,6 +311,7 @@ const ComprehensiveQuestionModalBody: React.FC<IComprehensiveQuestionModalBody> 
                   toggleSubModal={toggleSubModal}
                   handleOnCancelSubModal={handleOnCancelSubModal}
                   IsStepsHeaderVisible={false}
+                  handleButtonClick={handleButtonClick}
                 />
               </CustomModal>
             )}

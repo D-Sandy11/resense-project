@@ -6,3 +6,5 @@ export const DELETE_FORM = "deleteQuestionBank";
 export const UPDATE_FORM = "updateQuestionBank";
 export const DIFFICULTY_LEVEL_FORM = "difficultyLevel";
 export const DIFFICULTY_LEVEL_DELETE_FORM = "deleteDifficultyLevel";
+
+export const DIFFICULTY_LEVEL_ROUTE = "difficulty-level";

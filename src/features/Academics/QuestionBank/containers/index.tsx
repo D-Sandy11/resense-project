@@ -18,16 +18,23 @@ import {
 import { filterData, getOptionsByType, questionBankColumns } from "../utils";
 import { AntdForm, AntdFormProps } from "@/core/AntdWrappers";
 import DifficultyLevelContainer from "../DifficultyLevel/containers";
+import { useLocation, useNavigate } from "react-router-dom";
+import { DIFFICULTY_LEVEL_ROUTE } from "../constant";
+import { ACADEMICS_ROUTES } from "@/utils/constants/routeConstants";
 
 const QuestionBank = () => {
+  const { DIFFICULTY_LEVEL } = ACADEMICS_ROUTES;
+
+  const navigate = useNavigate();
+  const location = useLocation();
+  const currentPath: string = location.pathname.split("/").pop() ?? "";
+
   const [options, setOptions] = useState({});
   const [answer, setAnswer] = useState<string[]>([]);
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
   const [questionType, setQuestionType] = useState<string>("");
   const toggleModal = () => setIsModalOpen(!isModalOpen);
   const [isStep1, setIsStep1] = useState(true);
-
-  const [showDifficultyLevel, setShowDifficultyLevel] = useState(false);
 
   // Search Filter
   const [searchValue, setSearchValue] = useState<string>("");
@@ -150,8 +157,17 @@ const QuestionBank = () => {
     setAnswer([selectedKey]);
   };
 
-  const handleCheckBoxChange = (selectedKey: string[]) => {
-    setAnswer(selectedKey);
+  const handleCheckBoxChange = (selectedKey: string) => {
+    setAnswer((prevAnswers) => {
+      // Check if the selected key is already in the list
+      if (prevAnswers.includes(selectedKey)) {
+        // Remove the key if it already exists (uncheck)
+        return prevAnswers.filter((key) => key !== selectedKey);
+      } else {
+        // Append the key if it does not exist (check)
+        return [...prevAnswers, selectedKey];
+      }
+    });
   };
 
   const handleAddOptions = () => {
@@ -165,11 +181,6 @@ const QuestionBank = () => {
   const handleOptionChange = (key: string, value: string) => {
     const updatedOptions = { ...options, [key]: value };
     setOptions(updatedOptions);
-  };
-
-  const OpenDifficultyModel = () => {
-    toggleModal();
-    setShowDifficultyLevel(true);
   };
 
   const handleAddSubQuestion = () => {
@@ -275,9 +286,13 @@ const QuestionBank = () => {
     setSubQuestions(updatedSubQuestions);
   };
 
+  const handleButtonClick = () => {
+    navigate(DIFFICULTY_LEVEL); // Replace with your desired route
+  };
+
   return (
     <>
-      {showDifficultyLevel ? (
+      {currentPath === DIFFICULTY_LEVEL_ROUTE ? (
         <DifficultyLevelContainer />
       ) : (
         <QuestionBankComponent
@@ -307,7 +322,6 @@ const QuestionBank = () => {
           handleAddOptions={handleAddOptions}
           handleOptionChange={handleOptionChange}
           handleSelectChange={handleSelectChange}
-          OpenDifficultyModel={OpenDifficultyModel}
           handleOnCancelSubModal={handleOnCancelSubModal}
           toggleSubModal={toggleSubModal}
           isSubModalOpen={isSubModalOpen}
@@ -321,6 +335,7 @@ const QuestionBank = () => {
           subQuestionType={subQuestionType}
           subOptions={subOptions}
           handleDeleteSubQuestion={handleDeleteSubQuestion}
+          handleButtonClick={handleButtonClick}
         />
       )}
     </>

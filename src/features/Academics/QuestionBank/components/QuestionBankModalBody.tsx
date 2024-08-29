@@ -1,7 +1,6 @@
 import React from "react";
 
 import {
-  ClassicEditor,
   Context,
   Bold,
   Essentials,
@@ -33,12 +32,14 @@ import {
   TableToolbar,
   TextTransformation,
   Underline,
+  InlineEditor,
 } from "ckeditor5";
 import { CKEditor, CKEditorContext } from "@ckeditor/ckeditor5-react";
 
 import "ckeditor5/ckeditor5.css";
 import {
   AntdButton,
+  AntdCard,
   AntdCol,
   AntdFlex,
   AntdForm,
@@ -52,10 +53,9 @@ import {
 import translator from "@/i18n/translator";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import { IQuestionBankModalBody } from "../QuestionBank";
-import Group from "antd/es/checkbox/Group";
 import Checkbox from "antd/es/checkbox/Checkbox";
 import { humanizeText } from "@/utils/textUtils";
-import { SettingOutlined } from "@/core/AntdIconsWrappers";
+import { PlusOutlined, SettingOutlined } from "@/core/AntdIconsWrappers";
 const { Text } = AntdTypography;
 const { Item } = AntdForm;
 
@@ -72,8 +72,8 @@ const QuestionBankModalBody: React.FC<IQuestionBankModalBody> = ({
   initialValues,
   handleAddOptions,
   handleOptionChange,
-  OpenDifficultyModel,
   IsStepsHeaderVisible,
+  handleButtonClick,
 }) => {
   return (
     <AntdForm form={form} layout="vertical" initialValues={initialValues} name={formName} onFinish={handleOnSubmitForm}>
@@ -99,81 +99,66 @@ const QuestionBankModalBody: React.FC<IQuestionBankModalBody> = ({
             </AntdFlex>
           )}
           <AntdFlex vertical className="pt-3.5">
+            <CustomAsteriskMark value={translator("questionBank.question")} />
             <AntdRow gutter={50}>
-              <Item
-                name="question"
-                initialValue={initialValues?.question}
-                rules={[{ required: true, message: translator("questionBank.validations.question") }]}
+              <AntdCol
+                span={24}
+                style={{
+                  border: "0.5px solid #d9d9d9", // Adding a light gray border
+                }}
               >
-                <CKEditorContext context={Context} contextWatchdog={ContextWatchdog}>
-                  <CustomAsteriskMark value={translator("questionBank.question")} />
-
-                  <CKEditor
-                    editor={ClassicEditor}
-                    data={initialValues?.question}
-                    config={{
-                      plugins: [
-                        Autoformat,
-                        BlockQuote,
-                        Bold,
-                        CKFinder,
-                        CKFinderUploadAdapter,
-                        Essentials,
-                        Heading,
-                        Image, // Ensure Image plugin is loaded
-                        ImageCaption,
-                        ImageResize,
-                        ImageStyle,
-                        ImageToolbar,
-                        ImageUpload,
-                        Base64UploadAdapter,
-                        Indent,
-                        IndentBlock,
-                        Italic,
-                        Link,
-                        List,
-                        MediaEmbed,
-                        Mention,
-                        Paragraph,
-                        PasteFromOffice,
-                        PictureEditing,
-                        Table,
-                        TableColumnResize,
-                        TableToolbar,
-                        TextTransformation,
-                        Underline,
-                      ],
-                      toolbar: [
-                        "undo",
-                        "redo",
-                        "|",
-                        "heading",
-                        "|",
-                        "bold",
-                        "italic",
-                        "underline",
-                        "|",
-                        "link",
-                        "uploadImage",
-                        "insertTable",
-                        "blockQuote",
-                        "mediaEmbed",
-                        "|",
-                        "bulletedList",
-                        "numberedList",
-                        "|",
-                        "outdent",
-                        "indent",
-                      ],
-                    }}
-                    onChange={(event, editor) => {
-                      const data = editor.getData();
-                      form.setFieldsValue({ question: data });
-                      console.log(event);
-                    }}
-                  />
-                </CKEditorContext>
-              </Item>
+                <Item
+                  name="question"
+                  initialValue={initialValues?.question}
+                  rules={[{ required: true, message: translator("questionBank.validations.question") }]}
+                >
+                  <CKEditorContext context={Context} contextWatchdog={ContextWatchdog}>
+                    <CKEditor
+                      editor={InlineEditor}
+                      data={initialValues?.question}
+                      config={{
+                        plugins: [
+                          Autoformat,
+                          BlockQuote,
+                          Bold,
+                          CKFinder,
+                          CKFinderUploadAdapter,
+                          Essentials,
+                          Heading,
+                          Image, // Ensure Image plugin is loaded
+                          ImageCaption,
+                          ImageResize,
+                          ImageStyle,
+                          ImageToolbar,
+                          ImageUpload,
+                          Base64UploadAdapter,
+                          Indent,
+                          IndentBlock,
+                          Italic,
+                          Link,
+                          List,
+                          MediaEmbed,
+                          Mention,
+                          Paragraph,
+                          PasteFromOffice,
+                          PictureEditing,
+                          Table,
+                          TableColumnResize,
+                          TableToolbar,
+                          TextTransformation,
+                          Underline,
+                        ],
+                        toolbar: ["bold", "italic", "underline", "link"],
+                      }}
+                      onChange={(event, editor) => {
+                        const data = editor.getData();
+                        form.setFieldsValue({ question: data });
+                        console.log(event);
+                      }}
+                    />
+                  </CKEditorContext>
+                </Item>
+              </AntdCol>
             </AntdRow>
             <CustomAsteriskMark value={translator("questionBank.difficultyLevel")} />
             <AntdRow gutter={50}>
@@ -200,83 +185,66 @@ const QuestionBankModalBody: React.FC<IQuestionBankModalBody> = ({
                   className="rs-org-btn-icon"
                   type="link"
                   icon={<SettingOutlined />}
-                  onClick={OpenDifficultyModel}
+                  onClick={handleButtonClick}
                 />
               </AntdCol>
             </AntdRow>
 
             {(questionType === "multiple_choice" ||
               questionType === "true_false" ||
-              questionType == "multiple_response") && (
+              questionType === "multiple_response") && (
               <AntdFlex vertical gap={22}>
                 <CustomAsteriskMark value={translator("questionBank.answerOption")} />
+                <AntdCard
+                  className="rs-ord-add-card"
+                  title={translator("visiosnAndMission.universityOrInstitue.mission_components")}
+                >
+                  <AntdFlex vertical>
+                    <AntdRadio.Group onChange={handleRadioChange}>
+                      {Object.entries(options ?? {}).map(([key, value]) => (
+                        <AntdFlex key={key} className="rs-ord-add-card-list px-1 py-0.75" gap={12}>
+                          <AntdFlex gap={12} className="wp100 flex-1">
+                            <Item
+                              className="wp100 mb-0"
+                              name={["options", key]}
+                              rules={[{ required: true, message: translator("questionBank.validations.options") }]}
+                            >
+                              <AntdInput
+                                placeholder={`${translator("questionBank.option")} ${key.toUpperCase()}`}
+                                defaultValue={value}
+                                value={value}
+                                onChange={(e) => handleOptionChange?.(key, e.target.value)}
+                              />
+                            </Item>
+                          </AntdFlex>
+                          <AntdFlex align="center">
+                            {questionType === "multiple_choice" || questionType === "true_false" ? (
+                              <AntdRadio value={key} key={key} />
+                            ) : (
+                              <Checkbox
+                                value={key}
+                                onChange={() => handleCheckBoxChange(key)}
+                                checked={initialValues.correct_answer?.includes(key)}
+                              />
+                            )}
+                          </AntdFlex>
+                        </AntdFlex>
+                      ))}
+                    </AntdRadio.Group>
 
-                {Object.entries(options ?? {}).map(([key, value]) => (
-                  <AntdRow gutter={50} className="px-0.5" key={key}>
-                    <AntdCol>
-                      <Text className="fs-5 fw-medium">{`${translator("questionBank.option")} ${key.toUpperCase()}`}</Text>
-                    </AntdCol>
-                    <AntdCol span={8}>
-                      <Item
-                        name={["options", key]}
-                        rules={[{ required: true, message: translator("questionBank.validations.options") }]}
-                      >
-                        <AntdInput.TextArea
-                          rows={4}
-                          maxLength={500}
-                          defaultValue={value}
-                          value={value} // Ensure the value is displayed
-                          onChange={(e) => handleOptionChange?.(key, e.target.value)}
+                    {(questionType === "multiple_choice" || questionType === "multiple_response") && (
+                      <AntdFlex className="rs-ord-add-card-footer px-1 py-0.25">
+                        <AntdButton
+                          type="primary"
+                          className="footer-action-btn mr-0.5 text-light"
+                          icon={<PlusOutlined />}
+                          onClick={handleAddOptions}
                         />
-                      </Item>
-                    </AntdCol>
-                  </AntdRow>
-                ))}
-
-                {(questionType === "multiple_choice" || questionType === "multiple_response") && (
-                  <AntdRow gutter={50}>
-                    <AntdButton type="primary" onClick={handleAddOptions}>
-                      {translator("questionBank.addNewOption")}
-                    </AntdButton>
-                  </AntdRow>
-                )}
-
-                <AntdRow gutter={50}>
-                  <AntdCol>
-                    <CustomAsteriskMark value={translator("questionBank.rightAnswer")} />
-                  </AntdCol>
-                  <AntdCol>
-                    {questionType === "multiple_choice" || questionType === "true_false" ? (
-                      <Item
-                        name="correct_answer"
-                        initialValue={initialValues?.correct_answer?.at(0)}
-                        rules={[{ required: true, message: translator("questionBank.validations.correct_answer") }]}
-                      >
-                        <AntdRadio.Group onChange={handleRadioChange} value={initialValues?.correct_answer?.at(0)}>
-                          {Object.keys(options ?? {}).map((key) => (
-                            <AntdRadio value={key} key={key}>
-                              {`${translator("questionBank.option")} ${key.toUpperCase()}`}
-                            </AntdRadio>
-                          ))}
-                        </AntdRadio.Group>
-                      </Item>
-                    ) : (
-                      <Item
-                        name="correct_answer"
-                        initialValue={initialValues?.correct_answer}
-                        rules={[{ required: true, message: translator("questionBank.validations.correct_answer") }]}
-                      >
-                        <Group onChange={handleCheckBoxChange} value={initialValues?.correct_answer}>
-                          {Object.keys(options ?? {}).map((key) => (
-                            <Checkbox value={key} key={key}>
-                              {`${translator("questionBank.option")} ${key.toUpperCase()}`}
-                            </Checkbox>
-                          ))}
-                        </Group>
-                      </Item>
+                        <AntdTypography.Text className="fs-3 footer-text">Add</AntdTypography.Text>
+                      </AntdFlex>
                     )}
-                  </AntdCol>
-                </AntdRow>
+                  </AntdFlex>
+                </AntdCard>
               </AntdFlex>
             )}
 
