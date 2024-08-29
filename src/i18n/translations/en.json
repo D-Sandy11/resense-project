@@ -206,9 +206,13 @@
       },
       "programStructure": {
         "title": "Program Structures",
+        "name": "Program Structure Name",
         "createTitle": "Create Program Structure",
         "editTitle": "Edit Program Structure",
         "deleteTitle": "Delete Program Structure",
+        "setTitle": "Set AY wise placement for academic terms",
+        "editTermTitle": "Edit AY wise placement for academic terms",
+        "viewTitle": "AY wise placement for academic terms",
         "classYears": {
           "firstYear": "First Year",
           "secondYear": "Second Year",
@@ -222,7 +226,8 @@
           "classDuration": "Class Duration",
           "noOfAcademicTerms": "No. of Academic Terms",
           "finalExamApplicable": "Final Exam Applicable",
-          "finalExamConduction": "Final Exam Conduction"
+          "finalExamConduction": "Final Exam Conduction",
+          "ayWisePlacementOfAcademicTerms": "Ay-wise Placement of Academic Terms"
         },
         "columns": {
           "programStructureName": "Program Structure Name",
@@ -233,7 +238,8 @@
           "additionalMandatoryInternship": "Additional Mandatory Internship",
           "promotionalAlgorithmn": "Promotional Algorithm",
           "termTypes": "Term Type(s)",
-          "action": "Action"
+          "action": "Action",
+          "ayWisePlacementOfTerms": "Ay-wise Placement of Terms"
         },
         "primaryInformation": "Primary Information",
         "programStructureName": "Program Structure Name",
@@ -264,7 +270,9 @@
         "internshipDurationRequired": "Please Enter Internship Duration",
         "noOfCreditsReuired": "Please Enter No. Of Credits",
         "noOfCreditsMinMax": "No. Of Credits(if any) Must Be Between 0-999",
-        "promotionAlgorithmnRequired": "Please Enter Promotion Algorithm"
+        "promotionAlgorithmnRequired": "Please Enter Promotion Algorithm",
+        "term": "Term",
+        "selectOption": "Select Option"
       }
     },
     "termDuration": {
@@ -459,6 +467,9 @@
     "create": "Create",
     "closeProgram": "Close Department",
     "download": "Download Report",
+    "setAywisePlacement": "Set Terms AY-wise",
+    "editAywisePlacement": "Edit Terms AY-wise",
+    "viewAywisePlacement": "View Terms AY-wise",
     "buttons": {
       "add": "Add",
       "edit": "Update",
@@ -470,7 +481,9 @@
       "resendInvitation": "Resend",
       "cancelInvitation": "Cancel Invitation",
       "closeDepartment": "Close Department",
-      "create": "Create"
+      "create": "Create",
+      "set": "Set",
+      "done": "Done"
     }
   },
   "deleteConfirmationModalMsg": "Are you sure you want to delete ",

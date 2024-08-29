@@ -15,6 +15,8 @@ export const FACULTY_OF_STUDY_URL = "faculties";
 export const PROGRAM_ADDITIONAL_REQUIREMENT_URL = "program_requirements";
 export const PROGRAM_STRUCTURE_URL = "program_structures";
 export const VALIDATE_PROGRAM_NAME = "program_structures/validate_name";
+export const ACADEMIC_TERMS = "ay_wise_placements";
+export const ACADEMIC_TERMS_UPDATE = "ay_wise_placements/update";
 
 // API's for managing file operations of Digital Ocean
 export const DOCUMENTS_API_ENDPOINT = "documents";

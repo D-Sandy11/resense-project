@@ -37,3 +37,7 @@ export const ACADEMIC_PATTERN_CONSTANTS = {
   TRIMESTER: "c_trimester",
   CUSTOM: "d_custom",
 };
+
+export const STARTTERMNUMBER = 1;
+export const TERM1 = "Term-1";
+export const VIEW_SPACE = " ";

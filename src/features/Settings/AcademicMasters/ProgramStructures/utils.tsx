@@ -1,7 +1,6 @@
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import ActionPopoverContainer from "@/features/Settings/AcademicMasters/ProgramStructures/containers/ActionPopoverContainer";
 
-import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
 import {
   IClassColumns,
   IClassDetailData,
@@ -11,8 +10,8 @@ import {
 } from "@/features/Settings/AcademicMasters/ProgramStructures/programStructure";
 import translator from "@/i18n/translator";
 
-import { DELETE, EDIT } from "@/features/Settings/constants";
-import { NO, ODD, YES } from "@/features/Settings/AcademicMasters/ProgramStructures/constants";
+import { DELETE, EDIT, EDIT_TERM, SET, VIEW } from "@/features/Settings/constants";
+import { NO, ODD, VIEW_SPACE, YES } from "@/features/Settings/AcademicMasters/ProgramStructures/constants";
 import { DeleteOutlined, InfoCircleOutlined } from "@/core/AntdIconsWrappers";
 import { MouseEventHandler } from "react";
 import { AntdFlex, AntdTag, AntdTooltip } from "@/core/AntdWrappers";
@@ -64,19 +63,49 @@ export const validateClassDetails = (_: unknown, value: IClassDetailData[]) => {
   });
 };
 
-//Action list configuration
-export const programStructureActionList: Array<IAction> = [
-  {
-    key: EDIT,
-    value: "modal.edit",
-    modalTitle: "settings.academicMasters.programStructure.editTitle",
-  },
-  {
-    key: DELETE,
-    value: "modal.delete",
-    modalTitle: "settings.academicMasters.programStructure.deleteTitle",
-  },
-];
+export const programStructureActionList = (ayWisePlacement: string | undefined) => {
+  const actions = [
+    {
+      key: EDIT,
+      value: "modal.edit",
+      modalTitle: "settings.academicMasters.programStructure.editTitle",
+    },
+    {
+      key: DELETE,
+      value: "modal.delete",
+      modalTitle: "settings.academicMasters.programStructure.deleteTitle",
+    },
+  ];
+
+  if (ayWisePlacement === YES) {
+    actions.push(
+      {
+        key: EDIT_TERM,
+        value: "modal.editAywisePlacement",
+        modalTitle: "settings.academicMasters.programStructure.editTermTitle",
+      },
+      {
+        key: VIEW,
+        value: "modal.viewAywisePlacement",
+        modalTitle: "settings.academicMasters.programStructure.viewTitle",
+      },
+    );
+  } else if (ayWisePlacement === NO) {
+    actions.push({
+      key: SET,
+      value: "modal.setAywisePlacement",
+      modalTitle: "settings.academicMasters.programStructure.setTitle",
+    });
+  } else if (ayWisePlacement === VIEW_SPACE) {
+    actions.push({
+      key: VIEW,
+      value: "modal.viewAywisePlacement",
+      modalTitle: "settings.academicMasters.programStructure.viewTitle",
+    });
+  }
+
+  return actions;
+};
 
 //Select options of yes/no select fields
 export const yesOrNoSelectOptions = [
@@ -193,6 +222,12 @@ const programColumns = (): IProgramColumns[] => [
     title: translator("settings.academicMasters.programStructure.columns.programStructureName"),
     dataIndex: ["attributes", "name"],
     key: "programStructureName",
+  },
+  {
+    title: translator("settings.academicMasters.programStructure.columns.ayWisePlacementOfTerms"),
+    dataIndex: ["attributes", "ay_wise_placement_of_terms"],
+    key: "ayWisePlacementOfTerms",
+    render: (value: string) => (value === YES ? translator("yes") : value === NO ? translator("no") : "-"),
   },
   {
     title: translator("settings.academicMasters.programStructure.columns.programDuration"),

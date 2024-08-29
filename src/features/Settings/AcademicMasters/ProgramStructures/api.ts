@@ -3,13 +3,24 @@ import { createApi } from "@reduxjs/toolkit/query/react";
 
 import axiosBaseQuery from "@/axiosconfig/baseQuery";
 
-import { GET, POST, PUT, DELETE } from "@/utils/constants/apiConstants";
+import { GET, POST, PUT, DELETE, PATCH } from "@/utils/constants/apiConstants";
+import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
 
-import { PROGRAM_STRUCTURE_URL, SYSTEM_CONSTANTS, VALIDATE_PROGRAM_NAME } from "@/utils/constants/urlConstant";
 import {
+  ACADEMIC_TERMS,
+  ACADEMIC_TERMS_UPDATE,
+  PROGRAM_STRUCTURE_URL,
+  SYSTEM_CONSTANTS,
+  VALIDATE_PROGRAM_NAME,
+} from "@/utils/constants/urlConstant";
+import {
+  IAYProgramStructure,
+  IAYProgramStructureResponse,
   ICreateProgramStructureRequest,
   ICreateProgramStructureResponse,
   IDeleteProgramStructureResponse,
+  IFetchAcademicYearRequest,
+  IFetchAcademicYearResponse,
   IFetchProgramStructurConstantRequest,
   IFetchProgramStructurRequest,
   IFetchProgramStructurResponse,
@@ -20,11 +31,13 @@ import {
   IValidateProgramNameResponse,
 } from "./programStructure";
 
+const { PROGRAM_STRUCTURE_LIST, PROGRAM_STRUCTURE } = API_TAG_TYPES;
+
 //TODO: types of all request responses
 const programStructureApi = createApi({
   reducerPath: "programStructureApi",
   baseQuery: axiosBaseQuery(),
-  tagTypes: ["programStructureList", "programStructure"],
+  tagTypes: [PROGRAM_STRUCTURE_LIST, PROGRAM_STRUCTURE],
   endpoints: (builder) => ({
     fetchProgramStructureList: builder.query<{ data: IProgramStructureItem[] }, object>({
       query: (data) => ({
@@ -32,7 +45,7 @@ const programStructureApi = createApi({
         method: GET,
         data,
       }),
-      providesTags: ["programStructureList"],
+      providesTags: [PROGRAM_STRUCTURE_LIST],
     }),
     fetchProgramStructure: builder.query<IFetchProgramStructurResponse, IFetchProgramStructurRequest>({
       query: (data) => ({
@@ -40,7 +53,7 @@ const programStructureApi = createApi({
         method: GET,
         data,
       }),
-      providesTags: ["programStructure"],
+      providesTags: [PROGRAM_STRUCTURE],
     }),
     fetchProgramStructureConstants: builder.query<any, IFetchProgramStructurConstantRequest>({
       query: (data) => ({
@@ -63,7 +76,7 @@ const programStructureApi = createApi({
         data,
         showSuccesNotification: true,
       }),
-      invalidatesTags: ["programStructureList"],
+      invalidatesTags: [PROGRAM_STRUCTURE_LIST],
     }),
     updateProgramStructure: builder.mutation<IUpdatesProgramStructureResponse, IUpdateProgramStructureRequest>({
       query: (data) => ({
@@ -72,7 +85,7 @@ const programStructureApi = createApi({
         data: data?.params,
         showSuccesNotification: true,
       }),
-      invalidatesTags: ["programStructureList", "programStructure"],
+      invalidatesTags: [PROGRAM_STRUCTURE_LIST, PROGRAM_STRUCTURE],
     }),
     deleteProgramStructure: builder.mutation<IDeleteProgramStructureResponse, string | undefined>({
       query: (uid) => ({
@@ -80,7 +93,34 @@ const programStructureApi = createApi({
         method: DELETE,
         showSuccesNotification: true,
       }),
-      invalidatesTags: ["programStructureList"],
+      invalidatesTags: [PROGRAM_STRUCTURE_LIST],
+    }),
+    // for Ay wise Placement
+    createAcademicTerm: builder.mutation<IAYProgramStructureResponse, IAYProgramStructure>({
+      query: (data) => ({
+        url: ACADEMIC_TERMS,
+        method: POST,
+        data,
+        showSuccesNotification: true,
+      }),
+      invalidatesTags: [PROGRAM_STRUCTURE_LIST],
+    }),
+    fetchAYAcademicTerm: builder.query<IFetchAcademicYearResponse, IFetchAcademicYearRequest>({
+      query: (data) => ({
+        url: ACADEMIC_TERMS,
+        method: GET,
+        data,
+      }),
+      providesTags: [PROGRAM_STRUCTURE],
+    }),
+    updateAYAcademicTerm: builder.mutation<IAYProgramStructureResponse, IAYProgramStructure>({
+      query: (data) => ({
+        url: ACADEMIC_TERMS_UPDATE,
+        method: PATCH,
+        data,
+        showSuccesNotification: true,
+      }),
+      invalidatesTags: [PROGRAM_STRUCTURE],
     }),
   }),
 });
@@ -93,6 +133,9 @@ export const {
   useFetchProgramStructureConstantsQuery,
   useValidateProgramNameMutation,
   useDeleteProgramStructureMutation,
+  useCreateAcademicTermMutation,
+  useFetchAYAcademicTermQuery,
+  useUpdateAYAcademicTermMutation,
 } = programStructureApi;
 
 export default programStructureApi;

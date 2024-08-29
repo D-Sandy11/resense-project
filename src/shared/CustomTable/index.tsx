@@ -22,6 +22,7 @@ import { IEducationalUnitResponse } from "@/features/Settings/EducationalUnit/ed
 import {
   IClassDetailData,
   IComponents,
+  IPlacementData,
   IProgramColumns,
   IProgramStructureItem,
   ITermTypeData,
@@ -83,7 +84,8 @@ type ICommonType =
   | ICourseCategoryData
   | IEmployeeLoginColumns
   | IElectiveSpecializationData
-  | IResultToolTypeData;
+  | IResultToolTypeData
+  | IPlacementData;
 
 interface ISortTableProps<T extends ICommonType> {
   isLoading?: boolean;

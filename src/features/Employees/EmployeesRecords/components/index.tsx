@@ -122,7 +122,6 @@ const EmployeeComponent: React.FC<IEmployeeComponent> = ({
             prefix={<SearchOutlined style={{ color: themeConfig.token.secondaryGrey }} />}
             onChange={(e) => handleOnSearch(e.target.value)}
             allowClear
-            style={{ width: "178px" }}
           />
           <AntdFlex>
             <CustomColumnSelector columns={tableColumns} checkedList={checkedList} setCheckedList={setCheckedList} />
