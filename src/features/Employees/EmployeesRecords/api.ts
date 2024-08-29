@@ -68,7 +68,7 @@ const employeeApi = createApi({
         url: UPLOAD_BULK_CREATE_URL,
         method: POST,
         data: formDataObj,
-        showSuccessNotification: true,
+        showSuccesNotification: true,
       }),
     }),
     importBulkEmployeeData: builder.mutation<void, FormData>({
@@ -76,7 +76,7 @@ const employeeApi = createApi({
         url: IMPORT_BULK_CREATE_URL,
         method: POST,
         data: formData,
-        showSuccessNotification: true,
+        showSuccesNotification: true,
       }),
       invalidatesTags: ["employeeList"],
     }),

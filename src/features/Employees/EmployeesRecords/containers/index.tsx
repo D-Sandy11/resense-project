@@ -77,8 +77,8 @@ const EmployeeRecords: React.FC = () => {
   const handleBulkCreateSelectedStep = () => setIsBulkCreateStep1(!isBulkCreateStep1);
 
   // state to manage bulk create educational unit
-  const [educationalUnit, setEducationalUnit] = useState<string>("");
-  const handleEducationalUnitChange = (value: string) => setEducationalUnit(value);
+  const [educationalUnit, setEducationalUnit] = useState<string | null>(null);
+  const handleEducationalUnitChange = (value: string | null) => setEducationalUnit(value);
 
   // const set columns based on organisation type
   const tableColumns: IEmployeeColumns[] = columns(orgType);
@@ -274,11 +274,9 @@ const EmployeeRecords: React.FC = () => {
   };
 
   useEffect(() => {
-    if (educationalUnit) {
-      bulkCreateForm.setFieldsValue({
-        edu_unit_uid: educationalUnit,
-      });
-    }
+    bulkCreateForm.setFieldsValue({
+      edu_unit_uid: educationalUnit,
+    });
   }, [educationalUnit]);
 
   //On click of cancel button
@@ -290,7 +288,7 @@ const EmployeeRecords: React.FC = () => {
 
   const handleBulkCreateCancel = () => {
     toggleBulkCreateModal();
-    handleEducationalUnitChange("");
+    handleEducationalUnitChange(null);
     setIsBulkCreateStep1(true);
     setBulkEmployeeResponse(null);
   };
@@ -345,7 +343,7 @@ const EmployeeRecords: React.FC = () => {
       if (response?.data?.success) {
         setIsBulkCreateStep1(true);
         toggleBulkCreateModal();
-        handleEducationalUnitChange("");
+        handleEducationalUnitChange(null);
         setBulkEmployeeResponse(null);
       }
     }
