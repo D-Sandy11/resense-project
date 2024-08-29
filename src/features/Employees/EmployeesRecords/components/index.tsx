@@ -13,11 +13,10 @@ import {
   AntdFlex,
   AntdInput,
   AntdRow,
-  AntdSpace,
   AntdTypography,
   Typography,
 } from "@/core/AntdWrappers";
-import { CaretDownOutlined, ProfileFilled, SearchOutlined } from "@/core/AntdIconsWrappers";
+import { CaretDownOutlined, DownloadOutlined, ProfileFilled, SearchOutlined } from "@/core/AntdIconsWrappers";
 import { CustomTable } from "@/shared/CustomTable";
 import CustomModal from "@/shared/CustomModal";
 import CustomFilterSelector from "@/shared/CustomFilterSelector";
@@ -116,52 +115,45 @@ const EmployeeComponent: React.FC<IEmployeeComponent> = ({
                   </AntdRow>
                 );
               })}
-              ;
             </AntdRow>
           </AntdCard>
         )}
 
         {/* Search and Actions Section */}
-        <AntdRow gutter={50}>
-          <AntdCol span={7}>
-            <AntdInput
-              className="rs-search-box fs-2 py-0.5 rs-search-box-clear"
-              placeholder={translator("employee.employeeRecord.searchEmployeePlaceholder")}
-              prefix={<SearchOutlined style={{ color: themeConfig.token.secondaryGrey }} />}
-              onChange={(e) => handleOnSearch(e.target.value)}
-              allowClear
-            />
-          </AntdCol>
-
-          <AntdCol span={4} offset={3}>
+        <AntdFlex justify="space-between">
+          <AntdInput
+            className="rs-search-box fs-2 py-0.5 rs-search-box-clear"
+            placeholder={translator("employee.employeeRecord.searchEmployeePlaceholder")}
+            prefix={<SearchOutlined style={{ color: themeConfig.token.secondaryGrey }} />}
+            onChange={(e) => handleOnSearch(e.target.value)}
+            allowClear
+          />
+          <AntdFlex>
             <CustomColumnSelector columns={tableColumns} checkedList={checkedList} setCheckedList={setCheckedList} />
-          </AntdCol>
-
-          <AntdCol span={4}>
             <AntdButton
               type="link"
               disabled
+              className="rs-org-btn-grey px-0.5"
+              icon={<DownloadOutlined />}
               onClick={(e) => {
                 e.preventDefault();
               }}
             >
-              <AntdSpace>
-                <ProfileFilled />
-                {translator("employee.employeeRecord.downloadReports")} <CaretDownOutlined />
-              </AntdSpace>
+              <AntdTypography.Text className="rs-org-btn-grey-text fs-0.75 fw-medium">
+                {translator("employee.employeeRecord.downloadReports")}{" "}
+              </AntdTypography.Text>
+              <CaretDownOutlined className="rs-org-btn-grey-right-icon" />
             </AntdButton>
-          </AntdCol>
-
-          <AntdCol span={4}>
             <AntdDropdown overlay={menuData} trigger={["click"]}>
-              <AntdButton type="link">
-                <AntdSpace>
-                  <ProfileFilled /> {translator("employee.employeeRecord.bulkOperations")} <CaretDownOutlined />
-                </AntdSpace>
+              <AntdButton type="link" className="rs-org-btn-grey px-0.5" icon={<ProfileFilled />}>
+                <AntdTypography.Text className="rs-org-btn-grey-text fs-0.75 fw-medium">
+                  {translator("employee.employeeRecord.bulkOperations")}
+                </AntdTypography.Text>
+                <CaretDownOutlined className="rs-org-btn-grey-right-icon" />
               </AntdButton>
             </AntdDropdown>
-          </AntdCol>
-        </AntdRow>
+          </AntdFlex>
+        </AntdFlex>
 
         {/* Employees Table Section */}
         <AntdFlex className="flex-1 ovf-auto">
