@@ -33,8 +33,6 @@ const BasicDetailsEditModal: React.FC<IbasicDetailsEditModal> = ({
   onCountryChange,
   organisation_type,
 }) => {
-  console.log(values, "itha kay kay yetaat values?");
-
   return (
     <AntdForm layout="vertical">
       <AntdRow>

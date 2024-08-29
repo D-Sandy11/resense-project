@@ -26,7 +26,6 @@ const facultyOfStudyApi = createApi({
     fetchSubFacultyList: builder.query<ISubFacultyListResponse, object>({
       query: (data) => ({
         url: SYSTEM_CONSTANTS,
-        // url: `${FACULTY_OF_STUDY_URL}/fetch_sub_faculties_data`,
         method: GET,
         data,
       }),
