@@ -41,9 +41,9 @@ const BulkCreatePreviewAndImportDataModal: React.FC<IBulkCreatePreviewAndImportD
 
   return (
     <AntdFlex vertical={true} gap={"middle"}>
-      <AntdFlex className="rs-org-steps-wrap py-1">
+      <AntdFlex className="rs-org-steps-wrap rs-org-fixed-steps bg-light">
         <Steps
-          className="rs-org-steps align-center jst-center"
+          className="rs-org-steps align-center"
           size="small"
           current={1}
           items={[
@@ -52,7 +52,7 @@ const BulkCreatePreviewAndImportDataModal: React.FC<IBulkCreatePreviewAndImportD
           ]}
         />
       </AntdFlex>
-      <AntdFlex>
+      <AntdFlex className="pt-3.5">
         <CustomPreviewAndImportDataModalBody
           filteredColumns={filteredTableColumns}
           data={bulkEmployeeResponse}
