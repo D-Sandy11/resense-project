@@ -82,7 +82,12 @@ const BoardOfStudiesModalBody: React.FC<IBoardOfStudiesModalBody> = ({
                 <AntdRow className="wp100 px-0.5" gutter={40}>
                   <AntdCol span={12}>
                     <CustomAsteriskMark value={translator("settings.boardOfStudies.facultyOfStudy")} />
-                    <Item name="faculty_of_study_uid">
+                    <Item
+                      name="faculty_of_study_uid"
+                      rules={[
+                        { required: true, message: translator("settings.boardOfStudies.validations.facultyOfstudy") },
+                      ]}
+                    >
                       <Select
                         placeholder={translator("settings.selectHere")}
                         onChange={handleFacultyChange}
@@ -92,7 +97,15 @@ const BoardOfStudiesModalBody: React.FC<IBoardOfStudiesModalBody> = ({
                   </AntdCol>
                   <AntdCol span={12}>
                     <CustomAsteriskMark value={translator("settings.boardOfStudies.subFacultyOfStudy")} />
-                    <Item name="subfaculty_of_study">
+                    <Item
+                      name="subfaculty_of_study"
+                      rules={[
+                        {
+                          required: true,
+                          message: translator("settings.boardOfStudies.validations.subFacultyOfstudy"),
+                        },
+                      ]}
+                    >
                       <Select
                         mode="multiple"
                         placeholder={translator("settings.selectHere")}
