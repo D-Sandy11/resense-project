@@ -389,7 +389,7 @@
       "modal": {
         "nameRequired": "Educational unit name is required",
         "codeRequired": "Educational unit code is required",
-        "codeInvalid": "Educational unit code should be 2-digit alphanumeric characters",
+        "codeInvalid": "Educational unit code should be two alphanumeric characters",
         "nameLabel": "Educational Unit Name",
         "codeLabel": "Educational Unit Code",
         "namePlaceholder": "Enter Educational Unit Name",
