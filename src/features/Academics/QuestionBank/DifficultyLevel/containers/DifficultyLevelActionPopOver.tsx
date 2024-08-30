@@ -1,14 +1,15 @@
 import React, { useState } from "react";
 
-import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
+import DifficultyLevelModalBody from "@/features/Academics/QuestionBank/DifficultyLevel/components/DifficultyLevelModalBody.tsx";
 
+import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
 import { AntdForm } from "@/core/AntdWrappers";
 
-import DifficultyLevelModalBody from "../components/DifficultyLevelModalBody";
-import { DELETE, DIFFICULTY_LEVEL_DELETE_FORM } from "../../constant";
-import { IDifficultyLevelApiResponseData } from "../../QuestionBank";
-import { useDeleteDifficultyLevelMutation } from "../../api";
-import { difficultyLevelActionList } from "../../utils";
+import { useDeleteDifficultyLevelMutation } from "@/features/Academics/QuestionBank/api.ts";
+import { difficultyLevelActionList } from "@/features/Academics/QuestionBank/utils.tsx";
+
+import { DELETE, DIFFICULTY_LEVEL_DELETE_FORM } from "@/features/Academics/QuestionBank/constant.ts";
+import { IDifficultyLevelApiResponseData } from "@/features/Academics/QuestionBank/QuestionBank";
 
 export interface IActionPopoverContainerDifficultyLevelProps {
   item: IDifficultyLevelApiResponseData;

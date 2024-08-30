@@ -1,12 +1,20 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 
-import { useEffect, useState } from "react";
+import QuestionBankComponent from "@/features/Academics/QuestionBank/components/index.tsx";
+import DifficultyLevelContainer from "@/features/Academics/QuestionBank/DifficultyLevel/containers/index.tsx";
+
+import { AntdForm, AntdFormProps } from "@/core/AntdWrappers";
 import {
   useCreateQuestionBankMutation,
   useFetchQuestionBankDropdownListQuery,
   useFetchQuestionBankListQuery,
-} from "../api";
-import QuestionBankComponent from "../components";
+} from "@/features/Academics/QuestionBank/api.ts";
+
+import { filterData, getOptionsByType, questionBankColumns } from "@/features/Academics/QuestionBank/utils.tsx";
+
+import { DIFFICULTY_LEVEL_ROUTE } from "@/features/Academics/QuestionBank/constant.ts";
+import { ACADEMICS_ROUTES } from "@/utils/constants/routeConstants";
 import {
   IDropdownValues,
   IFilterValues,
@@ -14,16 +22,13 @@ import {
   IQuestionBankApiRequestData,
   IQuestionBankMutationResponse,
   ISubQuestion,
-} from "../QuestionBank";
-import { filterData, getOptionsByType, questionBankColumns } from "../utils";
-import { AntdForm, AntdFormProps } from "@/core/AntdWrappers";
-import DifficultyLevelContainer from "../DifficultyLevel/containers";
-import { useLocation, useNavigate } from "react-router-dom";
-import { DIFFICULTY_LEVEL_ROUTE } from "../constant";
-import { ACADEMICS_ROUTES } from "@/utils/constants/routeConstants";
+} from "@/features/Academics/QuestionBank/QuestionBank";
+
+const { DIFFICULTY_LEVEL } = ACADEMICS_ROUTES;
 
 const QuestionBank = () => {
-  const { DIFFICULTY_LEVEL } = ACADEMICS_ROUTES;
+  const [form] = AntdForm.useForm();
+  const [comprehensive_question_form] = AntdForm.useForm();
 
   const navigate = useNavigate();
   const location = useLocation();
@@ -34,7 +39,6 @@ const QuestionBank = () => {
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
   const [questionType, setQuestionType] = useState<string>("");
   const toggleModal = () => setIsModalOpen(!isModalOpen);
-  const [isStep1, setIsStep1] = useState(true);
 
   // Search Filter
   const [searchValue, setSearchValue] = useState<string>("");
@@ -62,9 +66,6 @@ const QuestionBank = () => {
   const [isSubModalOpen, seIsSubModalOpen] = useState(false);
   const toggleSubModal = () => seIsSubModalOpen(!isSubModalOpen);
 
-  const [form] = AntdForm.useForm();
-  const [comprehensive_question_form] = AntdForm.useForm();
-
   const { data: questionBankDropdownList } = useFetchQuestionBankDropdownListQuery();
 
   const [createQuestionBankMutation] = useCreateQuestionBankMutation();
@@ -75,8 +76,6 @@ const QuestionBank = () => {
     pageSize,
     filterString,
   });
-
-  const handleSelectedStep = () => setIsStep1(!isStep1);
 
   // function to handle when filter is applied
   const handleOnApply = (keys: string[], column: string) => {
@@ -144,10 +143,6 @@ const QuestionBank = () => {
     return col;
   });
 
-  const handleSelectChange = () => {
-    handleSelectedStep();
-  };
-
   const onDropdownChange = (value: string) => {
     setQuestionType(value);
   };
@@ -157,17 +152,8 @@ const QuestionBank = () => {
     setAnswer([selectedKey]);
   };
 
-  const handleCheckBoxChange = (selectedKey: string) => {
-    setAnswer((prevAnswers) => {
-      // Check if the selected key is already in the list
-      if (prevAnswers.includes(selectedKey)) {
-        // Remove the key if it already exists (uncheck)
-        return prevAnswers.filter((key) => key !== selectedKey);
-      } else {
-        // Append the key if it does not exist (check)
-        return [...prevAnswers, selectedKey];
-      }
-    });
+  const handleCheckBoxChange = (selectedKey: string[]) => {
+    setAnswer(selectedKey);
   };
 
   const handleAddOptions = () => {
@@ -211,6 +197,10 @@ const QuestionBank = () => {
     setSubOptions(getOptionsByType(subQuestionType));
   }, [subQuestionType]);
 
+  const handleSetOptions = (questionType: string) => {
+    setOptions(getOptionsByType(questionType));
+  };
+
   const handleOnSubmitForm: AntdFormProps<IQuestionBankApiCreateResponse>["onFinish"] = async (values) => {
     const payload: IQuestionBankApiRequestData =
       questionType === "comprehension"
@@ -242,7 +232,6 @@ const QuestionBank = () => {
 
     if (data?.success) {
       toggleModal();
-      setIsStep1(true);
       questionType === "comprehension" ? comprehensive_question_form.resetFields : form.resetFields();
       setSubQuestions([]);
     }
@@ -250,7 +239,6 @@ const QuestionBank = () => {
 
   const handleOnCancel = () => {
     toggleModal();
-    setIsStep1(true);
     questionType === "comprehension" ? comprehensive_question_form.resetFields : form.resetFields();
   };
 
@@ -258,23 +246,16 @@ const QuestionBank = () => {
     toggleSubModal();
   };
 
-  const handleSubModalSubmit = (subQuestionData: IQuestionBankApiCreateResponse) => {
-    // Add the subQuestionType to the subQuestionData
-    const updatedSubQuestionData = {
-      ...subQuestionData,
-      question_type: subQuestionType, // Ensure the question_type is correctly set
-    };
-
+  const handleSubModalSubmit = (subQuestionData: ISubQuestion) => {
+    const updatedSubQuestionData = { ...subQuestionData };
     if (editingIndex !== null) {
-      // If editing, replace the existing sub-question with the new data
       const updatedSubQuestions = [...subQuestions];
       updatedSubQuestions[editingIndex] = updatedSubQuestionData;
       setSubQuestions(updatedSubQuestions);
     } else {
-      // If adding a new sub-question, append it to the array
-      setSubQuestions([...subQuestions, updatedSubQuestionData]);
+      setSubQuestions((prevSubQuestions) => [...prevSubQuestions, updatedSubQuestionData]);
     }
-    handleOnCancelSubModal(); // Close the sub-modal after adding/editing
+    handleOnCancelSubModal();
   };
 
   const handleSubQuestionType = (value: string) => {
@@ -287,7 +268,13 @@ const QuestionBank = () => {
   };
 
   const handleButtonClick = () => {
-    navigate(DIFFICULTY_LEVEL); // Replace with your desired route
+    navigate(DIFFICULTY_LEVEL);
+  };
+
+  const handleRemoveOption = (key: string) => {
+    const updatedOptions: Record<string, string> = { ...options };
+    delete updatedOptions[key];
+    setOptions(updatedOptions);
   };
 
   return (
@@ -299,7 +286,6 @@ const QuestionBank = () => {
           isModalOpen={isModalOpen}
           handleCreateClick={toggleModal}
           handleOnCancel={handleOnCancel}
-          isStep1={isStep1}
           questionBankList={questionBankList?.data || []}
           questionBankDropdownList={questionBankDropdownList?.data}
           questionBankCount={questionBankList?.count ?? 0}
@@ -321,7 +307,6 @@ const QuestionBank = () => {
           handleCheckBoxChange={handleCheckBoxChange}
           handleAddOptions={handleAddOptions}
           handleOptionChange={handleOptionChange}
-          handleSelectChange={handleSelectChange}
           handleOnCancelSubModal={handleOnCancelSubModal}
           toggleSubModal={toggleSubModal}
           isSubModalOpen={isSubModalOpen}
@@ -336,6 +321,8 @@ const QuestionBank = () => {
           subOptions={subOptions}
           handleDeleteSubQuestion={handleDeleteSubQuestion}
           handleButtonClick={handleButtonClick}
+          handleRemoveOption={handleRemoveOption}
+          handleSetOptions={handleSetOptions}
         />
       )}
     </>

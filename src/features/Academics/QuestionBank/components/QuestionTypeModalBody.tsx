@@ -1,13 +1,16 @@
 import React, { useState } from "react";
 
-import { AntdRow, AntdCol, AntdSelect, AntdFlex, Steps } from "@/core/AntdWrappers";
+import QuestionBankModalBody from "@/features/Academics/QuestionBank/components/QuestionBankModalBody";
+import ComprehensiveQuestionModalBody from "@/features/Academics/QuestionBank/components/ComprehensiveQuestionModalBody";
+
+import { AntdRow, AntdCol, AntdSelect, AntdFlex, AntdDivider, AntdTypography } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
-import { IQuestionTypeModalBody } from "../QuestionBank";
-import QuestionBankModalBody from "./QuestionBankModalBody";
-import { initialValue } from "../utils";
-import { FORM } from "../constant";
-import ComprehensiveQuestionModalBody from "./ComprehensiveQuestionModalBody";
+
+import { initialValue } from "@/features/Academics/QuestionBank/utils";
+
+import { IQuestionTypeModalBody } from "@/features/Academics/QuestionBank/QuestionBank";
+import { FORM } from "@/features/Academics/QuestionBank/constant";
 
 const QuestionTypeModalBody: React.FC<IQuestionTypeModalBody> = ({
   questionTypes,
@@ -20,7 +23,6 @@ const QuestionTypeModalBody: React.FC<IQuestionTypeModalBody> = ({
   handleCheckBoxChange,
   handleAddOptions,
   handleOptionChange,
-  IsStepsHeaderVisible,
   questionBankDropdownList,
   handleButtonClick,
   handleOnCancelSubModal,
@@ -36,47 +38,48 @@ const QuestionTypeModalBody: React.FC<IQuestionTypeModalBody> = ({
   subQuestionType,
   subOptions,
   handleDeleteSubQuestion,
+  handleRemoveOption,
+  handleSetOptions,
 }) => {
   const [selectedQuestionType, setSelectedQuestionType] = useState<string | undefined>(undefined);
 
   const handleSelect = (value: string) => {
     setSelectedQuestionType(value);
-    onDropdownChange(value); // Callback for parent state handling
+    onDropdownChange(value);
   };
 
   return (
-    <AntdFlex vertical={true} gap={"middle"}>
-      {IsStepsHeaderVisible && (
-        <AntdFlex className="rs-org-steps-wrap rs-org-fixed-steps bg-light">
-          <Steps
-            className="rs-org-steps align-center"
-            size="small"
-            current={0}
-            items={[
-              { title: translator("questionBank.modal.selectQuestionType") },
-              { title: translator("questionBank.modal.addQuestionContent") },
-            ]}
-          />
-        </AntdFlex>
-      )}
-
-      <AntdRow gutter={[32, 32]} style={{ marginTop: "20px" }}>
-        {/* Dropdown Section (30% width) */}
-        <AntdCol span={7}>
-          <AntdFlex vertical className="pt-3.5" style={{ paddingRight: "16px", borderRight: "1px solid #e8e8e8" }}>
+    <AntdFlex vertical={true}>
+      <AntdFlex vertical={true} gap={12}>
+        <AntdTypography.Text className="fs-5 fw-medium">
+          {translator("questionBank.selecttionAndAssignment")}
+        </AntdTypography.Text>
+        <AntdRow gutter={152}>
+          <AntdCol span={8}>
             <CustomAsteriskMark value={translator("questionBank.questionType")} />
             <AntdSelect
               placeholder={translator("questionBank.selectQuestionType")}
-              className="wp100 mt-2"
               options={questionTypes}
               onChange={handleSelect}
+              className="wp100"
             />
-          </AntdFlex>
-        </AntdCol>
+          </AntdCol>
+          <AntdCol span={8}>
+            <CustomAsteriskMark value={translator("questionBank.assignCourse")} />
+            <AntdSelect
+              placeholder={translator("questionBank.selectCourse")}
+              onChange={handleSelect}
+              className="wp100"
+              disabled
+            />
+          </AntdCol>
+        </AntdRow>
+      </AntdFlex>
+      <AntdDivider />
 
-        {/* Form Section (70% width) */}
-        <AntdCol span={17} style={{ paddingLeft: "16px" }}>
-          {selectedQuestionType && questionType === "comprehension" ? (
+      <AntdFlex vertical={true} gap={12}>
+        {selectedQuestionType &&
+          (questionType === "comprehension" ? (
             <ComprehensiveQuestionModalBody
               form={form}
               comprehensive_question_form={comprehensive_question_form}
@@ -103,6 +106,9 @@ const QuestionTypeModalBody: React.FC<IQuestionTypeModalBody> = ({
               subOptions={subOptions}
               handleDeleteSubQuestion={handleDeleteSubQuestion}
               handleButtonClick={handleButtonClick}
+              handleSetOptions={handleSetOptions}
+              options={options}
+              handleRemoveOption={handleRemoveOption}
             />
           ) : (
             <QuestionBankModalBody
@@ -118,12 +124,12 @@ const QuestionTypeModalBody: React.FC<IQuestionTypeModalBody> = ({
               handleAddOptions={handleAddOptions}
               handleOptionChange={handleOptionChange}
               isDeleteAction={false}
-              IsStepsHeaderVisible={true}
               handleButtonClick={handleButtonClick}
+              handleRemoveOption={handleRemoveOption}
+              isComprehensiveQuestion={false}
             />
-          )}
-        </AntdCol>
-      </AntdRow>
+          ))}
+      </AntdFlex>
     </AntdFlex>
   );
 };

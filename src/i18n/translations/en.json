@@ -909,6 +909,7 @@
     "title": "Question Bank",
     "program": "Program",
     "course": "Course",
+    "assignCourse": "Assign Course",
     "createButton": "+ New Question",
     "questionType": "Question Type",
     "selectQuestionType": "Please select Question Type",
@@ -928,6 +929,10 @@
     "bulkEdit": " Bulk Edit",
     "importQuestion": "Import Question",
     "assignToCourse": "Assign To Course",
+    "selecttionAndAssignment": "Selection And Assignment",
+    "selectCourse": "Please Select Course",
+    "detail": "Question Details",
+    "subQuestions": "Sub-questions",
     "validations": {
       "refrence_answer": "Please Enter Refrence Answer",
       "correct_answer": "Correct Answer must be selected",

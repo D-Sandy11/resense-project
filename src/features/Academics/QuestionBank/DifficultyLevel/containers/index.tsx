@@ -1,8 +1,14 @@
-import { AntdForm } from "@/core/AntdWrappers";
-import { useAddDifficultyLevelMutation, useFetchDifficultyLevelListQuery } from "../../api";
-import DifficultyLevelComponenet from "../components";
-import { IDifficultyLevelApiResponseAttributes } from "../../QuestionBank";
 import { useState } from "react";
+
+import DifficultyLevelComponenet from "@/features/Academics/QuestionBank/DifficultyLevel/components/index.tsx";
+
+import { AntdForm } from "@/core/AntdWrappers";
+
+import {
+  useAddDifficultyLevelMutation,
+  useFetchDifficultyLevelListQuery,
+} from "@/features/Academics/QuestionBank/api.ts";
+import { IDifficultyLevelApiResponseAttributes } from "@/features/Academics/QuestionBank/QuestionBank";
 
 const DifficultyLevelContainer = () => {
   const { data: fetchDifficultyLevelList, isLoading } = useFetchDifficultyLevelListQuery();

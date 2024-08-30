@@ -1,13 +1,16 @@
 import React from "react";
 
+import DifficultyLevelModalBody from "@/features/Academics/QuestionBank/DifficultyLevel/components/DifficultyLevelModalBody.tsx";
+
 import { AntdButton, AntdFlex, AntdTypography } from "@/core/AntdWrappers";
 import { CustomTable } from "@/shared/CustomTable";
-import { difficultyLevelColumns, difficultyLevelnitialValue } from "../../utils";
-import { IDifficultyLevelComponenet } from "../../QuestionBank";
-import translator from "@/i18n/translator";
 import NewCustomModal from "@/shared/NewCustomModal";
-import { DIFFICULTY_LEVEL_FORM } from "../../constant";
-import DifficultyLevelModalBody from "./DifficultyLevelModalBody";
+import translator from "@/i18n/translator";
+
+import { difficultyLevelColumns, difficultyLevelnitialValue } from "@/features/Academics/QuestionBank/utils.tsx";
+
+import { IDifficultyLevelComponenet } from "@/features/Academics/QuestionBank/QuestionBank";
+import { DIFFICULTY_LEVEL_FORM } from "@/features/Academics/QuestionBank/constant.ts";
 
 const { Text } = AntdTypography;
 

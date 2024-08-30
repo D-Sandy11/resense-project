@@ -1,6 +1,26 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 
+import QuestionBankModalBody from "@/features/Academics/QuestionBank/components/QuestionBankModalBody.tsx";
+import DifficultyLevelContainer from "@/features/Academics/QuestionBank/DifficultyLevel/containers/index";
+import ComprehensiveQuestionModalBody from "@/features/Academics/QuestionBank/components/ComprehensiveQuestionModalBody.tsx";
+
+import { useLocation, useNavigate } from "react-router-dom";
+import { skipToken } from "@reduxjs/toolkit/query";
 import { AntdForm } from "@/core/AntdWrappers";
+import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
+import {
+  useDeleteQuestionBankMutation,
+  useFetchQuestionBankDropdownListQuery,
+  useShowQuestionBankQuery,
+  useUpdateQuestionBankMutation,
+} from "@/features/Academics/QuestionBank/api";
+
+import {
+  getOptionsByType,
+  initialValue,
+  programActionList,
+  updatedInitialValues,
+} from "@/features/Academics/QuestionBank/utils";
 
 import {
   IQuestionBankApiCreateResponse,
@@ -8,39 +28,25 @@ import {
   IQuestionBankApiResponseData,
   IQuestionBankEditApiRequestData,
   ISubQuestion,
-} from "../QuestionBank";
-import { useEffect, useState } from "react";
-import {
-  useDeleteQuestionBankMutation,
-  useFetchQuestionBankDropdownListQuery,
-  useShowQuestionBankQuery,
-  useUpdateQuestionBankMutation,
-} from "../api";
-import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
-import { getOptionsByType, initialValue, programActionList, updatedInitialValues } from "../utils";
-import QuestionBankModalBody from "../components/QuestionBankModalBody";
-import { DELETE, DELETE_FORM, DIFFICULTY_LEVEL_ROUTE, UPDATE_FORM } from "../constant";
-import { skipToken } from "@reduxjs/toolkit/query";
-import ComprehensiveQuestionModalBody from "../components/ComprehensiveQuestionModalBody";
-import { useLocation, useNavigate } from "react-router-dom";
+} from "@/features/Academics/QuestionBank/QuestionBank";
+import { DELETE, DELETE_FORM, DIFFICULTY_LEVEL_ROUTE, UPDATE_FORM } from "@/features/Academics/QuestionBank/constant";
 import { ACADEMICS_ROUTES } from "@/utils/constants/routeConstants";
-import DifficultyLevelContainer from "../DifficultyLevel/containers";
-// import ComprehensiveQuestionModalBody from "../components/ComprehensiveQuestionModalBody";
 
 interface IActionPopoverContainer {
   item?: IQuestionBankApiResponseData;
 }
 
+const { DIFFICULTY_LEVEL } = ACADEMICS_ROUTES;
 const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => {
-  const { DIFFICULTY_LEVEL } = ACADEMICS_ROUTES;
-
   const navigate = useNavigate();
   const location = useLocation();
   const currentPath: string = location.pathname.split("/").pop() ?? "";
 
-  // Create form instance
   const [form] = AntdForm.useForm();
   const [comprehensive_question_form] = AntdForm.useForm();
+
+  const [options, setOptions] = useState<{ [key: string]: string } | undefined>({ a: "" });
+  const [answer, setAnswer] = useState<string[]>();
 
   const [selectedAction, setSelectedAction] = useState<string | null>(null);
   const [subQuestions, setSubQuestions] = useState<ISubQuestion[]>([]);
@@ -83,6 +89,8 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
                 uid: subQuestion.uid,
                 question_type: subQuestion.question_type,
                 question: subQuestion.question,
+                difficulty_level_uid: subQuestion.difficulty_level_uid,
+
                 options: subQuestion.options,
                 correct_answer: subQuestion.correct_answer,
               })),
@@ -118,44 +126,13 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
     }
   };
 
-  useEffect(() => {
-    if (showQuestionBank) {
-      setSubQuestions(showQuestionBank?.sub_questions || []);
-    }
-  }, [showQuestionBank]);
-
-  useEffect(() => {
-    const newInitialValues = updatedInitialValues(showQuestionBank);
-    setInitialValues(newInitialValues);
-
-    form.setFieldsValue(newInitialValues);
-  }, [showQuestionBank, form]);
-
-  const [options, setOptions] = useState<{ [key: string]: string } | undefined>({ a: "" });
-  const [answer, setAnswer] = useState<string[]>();
-
-  useEffect(() => {
-    if (showQuestionBank) {
-      setOptions(showQuestionBank?.options);
-      setAnswer(showQuestionBank.correct_answer);
-    }
-  }, [showQuestionBank]);
-
   const handleRadioChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const selectedKey = e.target.value;
     setAnswer([selectedKey]);
   };
-  const handleCheckBoxChange = (selectedKey: string) => {
-    setAnswer((prevAnswers) => {
-      // Check if the selected key is already in the list
-      if (prevAnswers?.includes(selectedKey)) {
-        // Remove the key if it already exists (uncheck)
-        return prevAnswers.filter((key) => key !== selectedKey);
-      } else {
-        // Append the key if it does not exist (check)
-        return [...(prevAnswers ?? ""), selectedKey];
-      }
-    });
+
+  const handleCheckBoxChange = (selectedKey: string[]) => {
+    setAnswer(selectedKey);
   };
 
   const handleAddOptions = () => {
@@ -169,11 +146,6 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
   const handleOptionChange = (key: string, value: string) => {
     const updatedOptions = { ...options, [key]: value };
     setOptions(updatedOptions);
-  };
-
-  const OpenDifficultyModel = () => {
-    toggleModal();
-    // setShowDifficultyLevel(true);
   };
 
   const handleAddSubQuestion = () => {
@@ -191,45 +163,66 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
     toggleSubModal();
   };
 
-  const handleSubModalSubmit = (subQuestionData: IQuestionBankApiCreateResponse) => {
-    // Add the subQuestionType to the subQuestionData and ensure `uid` is preserved or created
+  const handleSubModalSubmit = (subQuestionData: ISubQuestion) => {
     const updatedSubQuestionData = {
       ...subQuestionData,
-      question_type: subQuestionType, // Ensure the question_type is correctly set
+      question_type: subQuestionType,
       uid: editingIndex !== null ? subQuestions[editingIndex]?.uid : subQuestionData.uid || Math.random().toString(8), // Preserve or create `uid`
     };
 
     if (editingIndex !== null) {
-      // If editing, replace the existing sub-question with the new data
       const updatedSubQuestions = [...subQuestions];
       updatedSubQuestions[editingIndex] = updatedSubQuestionData;
       setSubQuestions(updatedSubQuestions);
     } else {
-      // If adding a new sub-question, append it to the array
       setSubQuestions([...subQuestions, updatedSubQuestionData]);
     }
 
-    handleOnCancelSubModal(); // Close the sub-modal after adding/editing
+    handleOnCancelSubModal();
   };
 
   const handleSubQuestionType = (value: string) => {
     setSubQuestionType(value);
   };
 
-  useEffect(() => {
-    setSubOptions(getOptionsByType(subQuestionType));
-  }, [subQuestionType]);
-
   const handleDeleteSubQuestion = (indexToDelete: number) => {
     const updatedSubQuestions = subQuestions.filter((_, index) => index !== indexToDelete);
     setSubQuestions(updatedSubQuestions);
   };
 
-  // Route path change effect
-
   const handleButtonClick = () => {
-    navigate(DIFFICULTY_LEVEL); // Replace with your desired route
+    navigate(DIFFICULTY_LEVEL);
   };
+
+  const handleRemoveOption = (key: string) => {
+    const updatedOptions: Record<string, string> = { ...options };
+    delete updatedOptions[key];
+    setOptions(updatedOptions);
+  };
+
+  useEffect(() => {
+    setSubOptions(getOptionsByType(subQuestionType));
+  }, [subQuestionType]);
+
+  useEffect(() => {
+    if (showQuestionBank) {
+      setSubQuestions(showQuestionBank?.sub_questions || []);
+    }
+  }, [showQuestionBank]);
+
+  useEffect(() => {
+    const newInitialValues = updatedInitialValues(showQuestionBank);
+    setInitialValues(newInitialValues);
+
+    form.setFieldsValue(newInitialValues);
+  }, [showQuestionBank, form]);
+
+  useEffect(() => {
+    if (showQuestionBank) {
+      setOptions(showQuestionBank?.options);
+      setAnswer(showQuestionBank.correct_answer);
+    }
+  }, [showQuestionBank]);
 
   return (
     <>
@@ -261,7 +254,6 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
               initialValues={initialValues}
               handleAddOptions={handleAddOptions}
               handleOptionChange={handleOptionChange}
-              OpenDifficultyModel={OpenDifficultyModel}
               isDeleteAction={false}
               handleOnCancelSubModal={handleOnCancelSubModal}
               toggleSubModal={toggleSubModal}
@@ -276,6 +268,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
               subOptions={subOptions}
               handleDeleteSubQuestion={handleDeleteSubQuestion}
               handleButtonClick={handleButtonClick}
+              handleRemoveOption={handleRemoveOption}
             />
           ) : (
             <QuestionBankModalBody
@@ -289,8 +282,9 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
               handleCheckBoxChange={handleCheckBoxChange}
               isDeleteAction={isDeleteAction}
               initialValues={initialValues}
-              IsStepsHeaderVisible={false}
               handleButtonClick={handleButtonClick}
+              isComprehensiveQuestion={false}
+              handleRemoveOption={handleRemoveOption}
             />
           )}
         </NewCustomActionPopoverComponent>

@@ -1,16 +1,19 @@
+import ActionPopoverContainer from "@/features/Academics/QuestionBank/containers/ActionPopOverContainer.tsx";
+import DifficultyLevelActionPopOver from "@/features/Academics/QuestionBank/DifficultyLevel/containers/DifficultyLevelActionPopOver.tsx";
+
 import translator from "@/i18n/translator";
 import { FREEZE, LEFT, RIGHT, SELECTABLE } from "@/shared/CustomColumnSelector/constants";
-import { DELETE, EDIT } from "./constant";
+import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
+
+import { DELETE, EDIT } from "@/features/Academics/QuestionBank/constant.ts";
+
 import {
   IDifficultyLevelApiResponseAttributes,
   IDifficultyLevelApiResponseData,
   IQuestionBankApiCreateResponse,
   IQuestionBankApiResponseData,
   IQuestionBankColumns,
-} from "./QuestionBank";
-import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
-import ActionPopoverContainer from "./containers/ActionPopOverContainer";
-import DifficultyLevelActionPopOver from "./DifficultyLevel/containers/DifficultyLevelActionPopOver";
+} from "@/features/Academics/QuestionBank/QuestionBank";
 
 export const updatedInitialValues = (questionBankData: IQuestionBankApiCreateResponse | undefined) => ({
   difficulty_level: questionBankData?.difficulty_level,
@@ -25,11 +28,11 @@ export const getOptionsByType = (type: string) => {
   switch (type) {
     case "multiple_choice":
     case "multiple_response":
-      return { a: "", b: "", c: "", d: "" };
+      return { 1: "", 2: "", 3: "", 4: "" };
     case "true_false":
       return { a: "", b: "" };
     case "essay":
-      return { a: "" };
+      return { r: "" };
     default:
       return {};
   }
@@ -156,4 +159,11 @@ export const difficultyLevelActionList = () => [
 export const difficultyLevelnitialValue: IDifficultyLevelApiResponseAttributes = {
   uid: "",
   name: "",
+};
+
+export const stripHtmlTags = (htmlString: string): string => {
+  if (!htmlString) return "";
+  const div = document.createElement("div");
+  div.innerHTML = htmlString;
+  return div.textContent || div.innerText || "";
 };

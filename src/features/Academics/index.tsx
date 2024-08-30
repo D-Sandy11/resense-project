@@ -1,12 +1,12 @@
 import { Navigate, Outlet, Route, Routes } from "react-router-dom";
 
 import CourseManagement from "@/features/Academics/CourseManagement/index";
+import QuestionBank from "@/features/Academics/QuestionBank/containers/index.tsx";
+import DifficultyLevelContainer from "@/features/Academics/QuestionBank/DifficultyLevel/containers/index.tsx";
 
 import { AntdFlex } from "@/core/AntdWrappers";
 
 import { ACADEMICS_ROUTES } from "@/utils/constants/routeConstants";
-import QuestionBank from "./QuestionBank/containers";
-import DifficultyLevelContainer from "./QuestionBank/DifficultyLevel/containers";
 
 const { COURSE_MANAGEMENT, QUESTION_BANK, DIFFICULTY_LEVEL } = ACADEMICS_ROUTES;
 

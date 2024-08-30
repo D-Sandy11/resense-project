@@ -5,7 +5,7 @@ import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import translator from "@/i18n/translator";
 import { humanizeText } from "@/utils/textUtils";
 
-import { IDifficultyLevelModalBody } from "../../QuestionBank";
+import { IDifficultyLevelModalBody } from "@/features/Academics/QuestionBank/QuestionBank";
 
 const { Text } = AntdTypography;
 const { Item } = AntdForm;

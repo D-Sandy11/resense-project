@@ -1,9 +1,11 @@
 import { createApi } from "@reduxjs/toolkit/query/react";
+
 import axiosBaseQuery from "@/axiosconfig/baseQuery";
 
 import { GET, POST, PUT } from "@/utils/constants/apiConstants";
 import { DIFFICULTY_LEVEL_URL, QUESTION_BANK_DROPDOWN_URL, QUESTION_BANK_URL } from "@/utils/constants/urlConstant";
 import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
+
 import {
   ICreateDifficultyLevelApiResponse,
   IDifficultyLevelApiRequestData,
@@ -15,8 +17,9 @@ import {
   IQuestionBankApiResponse,
   IQuestionBankDropdownApiResponse,
   IQuestionBankShowApiResponse,
-} from "./QuestionBank";
-import { DELETE } from "./constant";
+} from "@/features/Academics/QuestionBank/QuestionBank";
+
+import { DELETE } from "@/features/Academics/QuestionBank/constant.ts";
 
 const { QUESTION_BANK_LIST, QUESTION_BANK_DROPDOWN, DIFFICULTY_LEVEL } = API_TAG_TYPES;
 

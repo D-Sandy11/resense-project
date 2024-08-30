@@ -1,24 +1,24 @@
 import React from "react";
 
+import QuestionTypeModalBody from "@/features/Academics/QuestionBank/components/QuestionTypeModalBody.tsx";
+
 import { AntdButton, AntdCard, AntdCol, AntdFlex, AntdInput, AntdRow, AntdTypography } from "@/core/AntdWrappers";
 import { CustomTable } from "@/shared/CustomTable";
-
 import translator from "@/i18n/translator";
-
-import { IQuestionBankComponent } from "../QuestionBank";
 import CustomModal from "@/shared/CustomModal";
-import QuestionTypeModalBody from "./QuestionTypeModalBody";
 import CustomFilterSelector from "@/shared/CustomFilterSelector";
 import { CaretDownOutlined, ProfileFilled } from "@/core/AntdIconsWrappers";
 
+import { IQuestionBankComponent } from "@/features/Academics/QuestionBank/QuestionBank";
+
 const { Search } = AntdInput;
+const { Text } = AntdTypography;
 
 const QuestionBankComponent: React.FC<IQuestionBankComponent> = ({
   isModalOpen,
   handleCreateClick,
   handleOnCancel,
   onDropdownChange,
-  handleSelectChange,
   handleOnSubmitForm,
   isLoading,
   handleOnSearch,
@@ -29,7 +29,6 @@ const QuestionBankComponent: React.FC<IQuestionBankComponent> = ({
   setCurrentPage,
   setPageSize,
   pageSize,
-  isStep1,
   questionBankList,
   questionBankDropdownList,
   questionBankCount,
@@ -54,6 +53,8 @@ const QuestionBankComponent: React.FC<IQuestionBankComponent> = ({
   subOptions,
   handleDeleteSubQuestion,
   handleButtonClick,
+  handleRemoveOption,
+  handleSetOptions,
 }) => {
   return (
     <AntdFlex vertical gap={12} className="flex-1 ovf-y">
@@ -112,9 +113,7 @@ const QuestionBankComponent: React.FC<IQuestionBankComponent> = ({
               }}
               icon={<ProfileFilled />}
             >
-              <AntdTypography.Text className="rs-org-btn-grey-text fs-0.75 fw-medium">
-                {translator("questionBank.bulkEdit")}
-              </AntdTypography.Text>
+              <Text className="rs-org-btn-grey-text fs-0.75 fw-medium">{translator("questionBank.bulkEdit")}</Text>
               <CaretDownOutlined className="rs-org-btn-grey-right-icon" />
             </AntdButton>
 
@@ -126,9 +125,9 @@ const QuestionBankComponent: React.FC<IQuestionBankComponent> = ({
                 e.preventDefault();
               }}
             >
-              <AntdTypography.Text className="rs-org-btn-grey-text fs-0.75 fw-medium">
+              <Text className="rs-org-btn-grey-text fs-0.75 fw-medium">
                 {translator("questionBank.importQuestion")}
-              </AntdTypography.Text>
+              </Text>
             </AntdButton>
 
             <AntdButton
@@ -139,9 +138,9 @@ const QuestionBankComponent: React.FC<IQuestionBankComponent> = ({
                 e.preventDefault();
               }}
             >
-              <AntdTypography.Text className="rs-org-btn-grey-text fs-0.75 fw-medium">
+              <Text className="rs-org-btn-grey-text fs-0.75 fw-medium">
                 {translator("questionBank.assignToCourse")}
-              </AntdTypography.Text>
+              </Text>
             </AntdButton>
           </AntdFlex>
         </AntdFlex>
@@ -174,11 +173,8 @@ const QuestionBankComponent: React.FC<IQuestionBankComponent> = ({
             className="full-screen-modal"
             title={translator("questionBank.modal.createTitle")}
             isOpen={isModalOpen}
-            footer={null}
             closable={false}
-            primaryButtonText={
-              isStep1 ? translator("questionBank.modal.nextButton") : translator("questionBank.modal.createButton")
-            }
+            primaryButtonText={translator("questionBank.modal.createButton")}
             cancelText={translator("questionBank.modal.cancelButton")}
             handlePrimaryButtonClick={
               questionType === "comprehension" ? comprehensive_question_form.submit : form.submit
@@ -189,7 +185,6 @@ const QuestionBankComponent: React.FC<IQuestionBankComponent> = ({
               comprehensive_question_form={comprehensive_question_form}
               questionTypes={questionBankDropdownList?.question_types}
               onDropdownChange={onDropdownChange}
-              handleSelectChange={handleSelectChange}
               form={form}
               handleOnSubmitForm={handleOnSubmitForm}
               options={options}
@@ -199,7 +194,6 @@ const QuestionBankComponent: React.FC<IQuestionBankComponent> = ({
               handleAddOptions={handleAddOptions}
               handleOptionChange={handleOptionChange}
               isDeleteAction={false}
-              IsStepsHeaderVisible={true}
               questionBankDropdownList={questionBankDropdownList}
               handleButtonClick={handleButtonClick}
               handleOnCancelSubModal={handleOnCancelSubModal}
@@ -214,6 +208,8 @@ const QuestionBankComponent: React.FC<IQuestionBankComponent> = ({
               subQuestionType={subQuestionType}
               subOptions={subOptions}
               handleDeleteSubQuestion={handleDeleteSubQuestion}
+              handleRemoveOption={handleRemoveOption}
+              handleSetOptions={handleSetOptions}
             />
           </CustomModal>
         )}
