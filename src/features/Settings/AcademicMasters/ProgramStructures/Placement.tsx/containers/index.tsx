@@ -105,8 +105,9 @@ export const newColumns = (initialStartTermNumber: number, aePattern: number, se
 
         if (termData.length <= aePattern * 2) {
           terms.forEach((term, index) => {
-            const existingTerm = placementData.ay_wise_placement?.find((t) => t.term_name === `Term-${index + 1}`);
-
+            const existingTerm = placementData.ay_wise_placement?.find(
+              (t) => t.term_name === `Term-${index + 1}` || t.term_name === `Term ${index + 1}`,
+            );
             const uid = existingTerm?.uid ? existingTerm.uid : termData.length.toString();
 
             termData.push({
