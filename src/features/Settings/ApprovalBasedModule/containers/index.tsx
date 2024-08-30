@@ -7,12 +7,13 @@ import { AntdForm } from "@/core/AntdWrappers";
 import ApprovalBasedModuleComponent from "@/features/Settings/ApprovalBasedModule/components";
 
 import {
+  IApprovalBasedModule,
   IApproverOrIssuerRole,
   IRequesterRole,
-  // IRole,
   ITransformedValues,
   IValueResponse,
   RequesterItem,
+  RoleableId,
 } from "@/features/Settings/ApprovalBasedModule/ApprovalBasedModule";
 
 import {
@@ -29,7 +30,6 @@ const ApprovalBasedModuleContainer: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedRecord, setSelectedRecord] = useState<IModuleData | null | any>(null);
   const { data: approvalList } = useFetchApprovalListQuery();
-  // const { data: approvalListData } = useFetchApprovalDataQuery({ uid: selectedRecord?.key });
   const [fetchApprovalData, { data: approvalListData }] = useLazyFetchApprovalDataQuery();
 
   const isIssuerRequired = approvalListData?.data?.attributes?.is_issuer_required;
@@ -250,31 +250,22 @@ const ApprovalBasedModuleContainer: React.FC = () => {
     };
   };
 
-  // const approvalBasedData =
-  // //  approvalList?.data?.map((module) => ({
-  //     key: module.attributes.uid,
-  //     moduleName: module.attributes.name,
-  //     requester: module.attributes.requester?.data.map((role: IRole) => role.attributes.user_type) || [],
-  //     approver: module.attributes.approver?.data.map((role: IRole) => role.attributes.user_type) || [],
-  //     issuer: module.attributes.issuer?.data.map((role: IRole) => role.attributes.user_type) || [],
-  //   })) || [];
-
   const approvalBasedData =
-    approvalList?.data?.map((module) => ({
+    approvalList?.data?.map((module: IApprovalBasedModule) => ({
       key: module.attributes.uid,
       moduleName: module.attributes.name,
       requester:
         module.attributes.requester?.data
-          .filter((role: any) => role.attributes.roleable_name !== null)
-          .map((role: any) => role.attributes.roleable_name) || [],
+          .filter((role: RoleableId) => role.attributes.roleable_name !== null)
+          .map((role: RoleableId) => role.attributes.roleable_name) || [],
       approver:
         module.attributes.approver?.data
-          .filter((role: any) => role.attributes.roleable_name !== null)
-          .map((role: any) => role.attributes.roleable_name) || [],
+          .filter((role: RoleableId) => role.attributes.roleable_name !== null)
+          .map((role: RoleableId) => role.attributes.roleable_name) || [],
       issuer:
         module.attributes.issuer?.data
-          .filter((role: any) => role.attributes.roleable_name !== null)
-          .map((role: any) => role.attributes.roleable_name) || [],
+          .filter((role: RoleableId) => role.attributes.roleable_name !== null)
+          .map((role: RoleableId) => role.attributes.roleable_name) || [],
     })) || [];
 
   console.log("approvalBasedData", approvalBasedData);
@@ -291,6 +282,7 @@ const ApprovalBasedModuleContainer: React.FC = () => {
       handleSave={handleSave}
       handleCancel={handleCancel}
       form={form}
+      attributesData={approvalList}
     />
   );
 };

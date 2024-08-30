@@ -1,5 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-
 import React from "react";
 import { AntdFlex, Typography } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
@@ -11,7 +9,7 @@ import { IApprovalList } from "../ApprovalBasedModule";
 
 const { Title } = Typography;
 
-const ApprovalBasedModuleComponent: React.FC<IApprovalList | any> = ({
+const ApprovalBasedModuleComponent: React.FC<IApprovalList> = ({
   isModalOpen,
   approvalListData,
   approvalBasedData,
@@ -21,8 +19,9 @@ const ApprovalBasedModuleComponent: React.FC<IApprovalList | any> = ({
   handleEdit,
   handleSave,
   handleCancel,
+  attributesData,
 }) => {
-  const flag = approvalListData?.data?.attributes?.to_set;
+  const flag = attributesData?.to_set;
   console.log("approvalListData in component", approvalListData);
   return (
     <AntdFlex vertical gap={16} className="flex-1 ovf-y">
@@ -40,11 +39,7 @@ const ApprovalBasedModuleComponent: React.FC<IApprovalList | any> = ({
         />
       </AntdFlex>
       <CustomModal
-        title={
-          flag
-            ? "Set " + approvalListData?.data?.attributes?.name + " Process"
-            : "Edit " + approvalListData?.data?.attributes?.name + " Process"
-        }
+        title={flag ? "Set " + attributesData?.name + " Process" : "Edit " + attributesData?.name + " Process"}
         isOpen={isModalOpen}
         closable={false}
         footer={null}
@@ -61,6 +56,7 @@ const ApprovalBasedModuleComponent: React.FC<IApprovalList | any> = ({
           approvalListData={approvalListData}
           employeeDetails={employeeDetails}
           positionDetails={positionDetails}
+          attributesData={attributesData}
         />
       </CustomModal>
     </AntdFlex>

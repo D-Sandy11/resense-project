@@ -11,6 +11,7 @@ export interface IApprovalList {
   handleSave: (values: IValueResponse) => void;
   handleCancel: () => void;
   form: FormInstance;
+  attributesData: any;
 }
 
 export interface IApprovalBasedModuleComponentProps {
@@ -31,6 +32,7 @@ interface IApprovalRole {
     roleable_type: string | null;
     roleable_id: string | null;
     order: number | null;
+    roleable_name: string | null;
   };
 }
 
@@ -42,19 +44,21 @@ interface IModuleAttributes {
   is_approver_required: boolean;
   is_multi_request_allowed: boolean;
   requester: {
-    data: ApprovalRole[];
+    data: IApprovalRole[];
   };
   approver: {
-    data: ApprovalRole[] | null;
+    data: IApprovalRole[] | null;
   };
   issuer: {
-    data: ApprovalRole[] | null;
+    data: IApprovalRole[] | null;
   };
+  to_set: boolean;
+  no_of_pending_request: number;
 }
 
 interface IApprovalBasedModule {
-  id: string;
-  type: string;
+  id?: string;
+  type?: string;
   attributes: ModuleAttributes;
 }
 
@@ -64,12 +68,18 @@ export interface IApprovalBasedModuleResponse {
   message: string;
 }
 
+export interface IApprovalBasedModuleUpdateResponse {
+  success: boolean;
+  data: ApprovalBasedModule;
+  message: string;
+}
 export interface IApprovalProcessFormProps {
-  approvalListData: IApprovalBasedModuleResponse | undefined;
+  approvalListData: IApprovalBasedModuleUpdateResponse | undefined;
   employeeDetails: IEmployeeDetailsResponse | undefined;
   positionDetails: IPositionListResponse | undefined;
   form: FormInstance;
   handleSubmit: (values: IValueResponse) => void;
+  attributesData: any;
 }
 
 interface IEmployeeDetail {
@@ -184,10 +194,13 @@ export interface RequesterData {
 }
 
 export interface ApproverData {
+  id: string;
+  type: string;
   attributes: {
-    order: number;
-    roleable_id: string | number; // Adjust type as necessary
+    order: number; // Ensure this is typed as a number
+    roleable_name: string;
     roleable_type: string;
+    roleable_id: string;
   };
 }
 
@@ -209,7 +222,7 @@ interface ApprovalListDataAttributes {
   };
 }
 
-interface ApprovalListData {
+export interface ApprovalListData {
   data?: {
     attributes?: ApprovalListDataAttributes;
   };
@@ -235,4 +248,16 @@ export interface IApproverOrIssuerRole {
   roleable_type: string;
   roleable_id: string;
   order?: string;
+}
+
+export interface RoleableId {
+  attributes: {
+    roleable_name: string | null;
+  };
+}
+
+export interface IApproverDataOrder {
+  attributes: {
+    order: number;
+  };
 }
