@@ -1,7 +1,16 @@
 import React, { useEffect, useState } from "react";
 import { CKEditor, CKEditorContext } from "@ckeditor/ckeditor5-react";
-import { Context, Bold, Italic, ContextWatchdog, Link, Underline, InlineEditor } from "ckeditor5";
-
+import {
+  Context,
+  Bold,
+  Italic,
+  ContextWatchdog,
+  Heading,
+  Image, // Added Image plugin
+  Link,
+  Underline,
+  InlineEditor,
+} from "ckeditor5";
 import "ckeditor5/ckeditor5.css";
 
 import {
@@ -121,7 +130,7 @@ const QuestionBankModalBody: React.FC<IQuestionBankModalBody> = ({
                             editor={InlineEditor}
                             data={initialValues?.question}
                             config={{
-                              plugins: [Bold, Italic, Link, Underline],
+                              plugins: [Bold, Heading, Image, Italic, Link, Underline],
                               toolbar: ["bold", "italic", "underline", "link"],
                             }}
                             onChange={(event, editor) => {

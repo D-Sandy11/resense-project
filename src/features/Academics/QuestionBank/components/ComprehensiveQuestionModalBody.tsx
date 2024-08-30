@@ -1,5 +1,15 @@
 import React from "react";
-import { Context, ContextWatchdog, Bold, Italic, Link, Underline, InlineEditor } from "ckeditor5";
+import {
+  Context,
+  Bold,
+  Italic,
+  ContextWatchdog,
+  Heading,
+  Image, // Added Image plugin
+  Link,
+  Underline,
+  InlineEditor,
+} from "ckeditor5";
 import { CKEditor, CKEditorContext } from "@ckeditor/ckeditor5-react";
 import Group from "antd/es/checkbox/Group";
 import { Checkbox } from "antd";
@@ -92,12 +102,12 @@ const ComprehensiveQuestionModalBody: React.FC<IComprehensiveQuestionModalBody> 
                         editor={InlineEditor}
                         data={initialValues?.question}
                         config={{
-                          plugins: [Bold, Italic, Link, Underline],
+                          plugins: [Bold, Heading, Image, Italic, Link, Underline],
                           toolbar: ["bold", "italic", "underline", "link"],
                         }}
                         onChange={(event, editor) => {
                           const data = editor.getData();
-                          comprehensive_question_form.setFieldsValue({ question: data });
+                          form.setFieldsValue({ question: data });
                           console.log(event);
                         }}
                       />
