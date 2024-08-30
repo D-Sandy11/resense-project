@@ -104,12 +104,15 @@ export const newColumns = (initialStartTermNumber: number, aePattern: number, se
         count += placementData.class_duration as number;
 
         if (termData.length <= aePattern * 2) {
-          placementData?.ay_wise_placement?.forEach((placement, index) => {
-            // Create a new object for each term with the corresponding UID and AY information
+          terms.forEach((term, index) => {
+            const existingTerm = placementData.ay_wise_placement?.find((t) => t.term_name === `Term-${index + 1}`);
+
+            const uid = existingTerm?.uid ? existingTerm.uid : termData.length.toString();
+
             termData.push({
-              uid: placement.uid, // Assign the UID from the existing placement data
-              term_name: `Term-${index + 1}`, // Create the term name based on the index
-              term_ay: parseInt(terms[index]?.split("-")[1]), // Extract the AY number from the term
+              uid: uid,
+              term_name: `Term-${index + 1}`,
+              term_ay: parseInt(term.split("-")[1]), // Extract AY number
             });
           });
         }
