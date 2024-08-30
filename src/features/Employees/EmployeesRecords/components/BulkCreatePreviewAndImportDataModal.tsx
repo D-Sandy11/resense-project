@@ -26,6 +26,7 @@ const BulkCreatePreviewAndImportDataModal: React.FC<IBulkCreatePreviewAndImportD
       return text || "_";
     },
   };
+
   const filteredTableColumns = tableColumns
     .filter((col) => employeesFormFields?.[col.key]?.is_include)
     .map((col) => {

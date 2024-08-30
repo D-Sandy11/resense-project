@@ -13,6 +13,7 @@ import {
   useImportBulkEmployeeDataMutation,
   useLazyDownloadBulkCreateTemplateQuery,
 } from "@/features/Employees/EmployeesRecords/api";
+import translator from "@/i18n/translator";
 
 import { columns, filterData, initialValues } from "@/features/Employees/EmployeesRecords/utils";
 
@@ -297,9 +298,9 @@ const EmployeeRecords: React.FC = () => {
   const menuData = (
     <AntdMenu>
       <AntdMenu.Item key="1" onClick={toggleBulkCreateModal}>
-        Bulk Create Employees
+        {translator("employee.employeeRecord.bulkCreateEmployeeMenu")}
       </AntdMenu.Item>
-      <AntdMenu.Item key="2">Bulk Update Employees</AntdMenu.Item>
+      {/* TODO: Add Bulk Update Employees */}
     </AntdMenu>
   );
 

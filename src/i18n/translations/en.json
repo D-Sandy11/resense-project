@@ -639,6 +639,7 @@
       "bulkOperations": "Bulk Operations ",
       "accessRecordText": "Access Record",
       "employmentStatusTooltip": "For statuses other than active or inactive, their more related details can be added in the individual employee record",
+      "bulkCreateEmployeeMenu": "Bulk Create Employees",
       "modal": {
         "createTitle": "Create Employee",
         "createBulkEmployeesTitle": "Create Bulk Employees",

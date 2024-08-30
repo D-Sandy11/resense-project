@@ -40,7 +40,7 @@ const CustomPreviewAndImportDataModalBody: React.FC<ICustomPreviewAndImportDataM
     <AntdFlex vertical gap={20} className="flex-1 ovf-y pt-0.25 px-0.75">
       {!data?.can_import && (
         <AntdFlex className="mb-0.25" gap={12}>
-          <AntdTypography.Text className="p-0.5" style={{ backgroundColor: "#F5D0D1" }}>
+          <AntdTypography.Text className="p-0.5" style={{ backgroundColor: "var(--we-peep)" }}>
             {translator("customPreviewAndImport.modal.errorText")}
           </AntdTypography.Text>
           <AntdUpload
