@@ -49,6 +49,10 @@ export const settingsMenuOptions = (orgType?: string) => [
     path: DEPARTMENTS,
   },
   {
+    title: translator("settings.menuOptions.boardOfStudies"),
+    path: BOARD_OF_STUDIES,
+  },
+  {
     title: translator("settings.menuOptions.programs"),
     path: UNDER_DEVELOPMENT_PAGE,
   },
@@ -71,14 +75,6 @@ export const settingsMenuOptions = (orgType?: string) => [
   {
     title: translator("settings.menuOptions.academicMastersDetails"),
     path: ACADEMIC_MASTERS_DETAILS,
-  },
-  {
-    title: translator("settings.menuOptions.boardOfStudies"),
-    path: BOARD_OF_STUDIES,
-  },
-  {
-    title: translator("settings.menuOptions.educationalUnits"),
-    path: EDUCATIONAL_UNIT,
   },
 ];
 
