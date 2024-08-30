@@ -89,6 +89,7 @@ const BulkCreateUploadAndInstructionsModal: React.FC<IBulkCreateUploadAndInstruc
                   <AntdFlex gap={8}>
                     <AntdBadge
                       count={1}
+                      // TODO: Add styles in style.scss
                       style={{
                         backgroundColor: "#ffffff",
                         color: "#0F63BD",
@@ -173,6 +174,7 @@ const BulkCreateUploadAndInstructionsModal: React.FC<IBulkCreateUploadAndInstruc
                     <AntdFlex gap={8}>
                       <AntdBadge
                         count={index + 1}
+                        // TODO: Add styles in style.scss
                         style={{
                           backgroundColor: "#ffffff",
                           color: "#0F63BD",
