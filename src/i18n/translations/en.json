@@ -471,9 +471,11 @@
         "delete": "Delete BOS"
       },
       "validations": {
-        "name": "Please enter Name",
-        "code": "Please enter Code",
-        "codePattern": "Code must be alphanumeric up-to 4 characters."
+        "name": "Please Enter Name",
+        "code": "Please Enter Code",
+        "codePattern": "Code must be alphanumeric up-to 4 characters.",
+        "facultyOfstudy": "Please Select Faculty of Study",
+        "subFacultyOfstudy": "Please Select Sub-faculty of Study"
       }
     }
   },

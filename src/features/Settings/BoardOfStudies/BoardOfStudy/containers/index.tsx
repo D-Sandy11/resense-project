@@ -14,6 +14,7 @@ import { mapFaculty } from "@/features/Settings/BoardOfStudies/BoardOfStudy/util
 import { mapValuesWithLabels } from "@/utils/mapKeyWithLabels";
 
 import { IBoardOfStudies, IBoardOfStudyType, IFaculty } from "@/features/Settings/BoardOfStudies/BoardOfStudies";
+import { IErrorResponse } from "@/features/Settings/settings";
 
 const BoardOfStudy: React.FC = () => {
   const [form] = AntdForm.useForm();
@@ -53,6 +54,14 @@ const BoardOfStudy: React.FC = () => {
     if (response.data?.success) {
       toggleModalOpen();
       form.resetFields();
+    } else {
+      const error = response.error as IErrorResponse;
+
+      const fieldErrors = Object.entries(error.data).map(([field, errorMessages]) => ({
+        name: field,
+        errors: Array.isArray(errorMessages) ? errorMessages : [errorMessages as string],
+      }));
+      form.setFields(fieldErrors);
     }
   };
 
