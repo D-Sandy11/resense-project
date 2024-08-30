@@ -35,3 +35,6 @@ export const ifscExp = /^[A-Z]{4}0[A-Z0-9]{6}$/;
 
 // alphanumeric 4 char
 export const departmentCodeRegex = /^[a-zA-Z0-9]{2}$/;
+
+//alphanumeric up-to 4 characters.
+export const bosCodeRegex = /^[a-zA-Z0-9]{1,4}$/;

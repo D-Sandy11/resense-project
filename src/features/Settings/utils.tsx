@@ -17,6 +17,7 @@ const {
   BANK_ACCOUNTS,
   DEPARTMENTS,
   ERP_COORDINATOR,
+  BOARD_OF_STUDIES,
 } = SETTINGS_ROUTES;
 
 export const settingsMenuOptions = (orgType?: string) => [
@@ -70,6 +71,14 @@ export const settingsMenuOptions = (orgType?: string) => [
   {
     title: translator("settings.menuOptions.academicMastersDetails"),
     path: ACADEMIC_MASTERS_DETAILS,
+  },
+  {
+    title: translator("settings.menuOptions.boardOfStudies"),
+    path: BOARD_OF_STUDIES,
+  },
+  {
+    title: translator("settings.menuOptions.educationalUnits"),
+    path: EDUCATIONAL_UNIT,
   },
 ];
 

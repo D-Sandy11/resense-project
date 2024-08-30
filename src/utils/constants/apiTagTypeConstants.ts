@@ -10,4 +10,5 @@ export const API_TAG_TYPES = {
   EMPLOYEE_LOGINS_API: "employeeLoginsApi",
   PROGRAM_STRUCTURE_LIST: "programStructureList",
   PROGRAM_STRUCTURE: "programStructure",
+  BOARD_OF_STUDY: "boardOfStudy",
 };

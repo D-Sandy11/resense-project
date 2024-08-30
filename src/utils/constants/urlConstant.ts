@@ -96,3 +96,8 @@ export const DOWNLOAD_ELECTIVE_SPECIALIZATION_REPORT = "elective_specializations
 export const DOWNLOAD_RESULT_TOOL_TYPE_REPORT = "final_result_tool_types/report";
 
 export const SETTINGS = "/settings";
+//Board Of Studies
+export const BOARD_OF_STUDY_ENDPOINTS = {
+  FETCH_BOARD_OF_STUDY_URL: "board_of_studies",
+  FETCH_FACULTY_OF_STUDY_URL: "board_of_studies/fetch_dropdown_data",
+};

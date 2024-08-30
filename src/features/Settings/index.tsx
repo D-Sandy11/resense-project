@@ -15,6 +15,7 @@ import BankAccounts from "./BankAccounts/containers";
 import AcademicMasters from "@/features/Settings/AcademicMasters";
 import EducationalUnit from "@/features/Settings/EducationalUnit/containers";
 import ErpCoordinators from "./ErpCoordinator/containers";
+import BoardOfStudies from "@/features/Settings/BoardOfStudies";
 
 import { settingsMenuOptions, universitySettingsMenuOptions } from "@/features/Settings/utils";
 import translator from "@/i18n/translator";
@@ -35,6 +36,7 @@ const {
   BANK_ACCOUNTS,
   DEPARTMENTS,
   ERP_COORDINATOR,
+  BOARD_OF_STUDIES,
 } = SETTINGS_ROUTES;
 
 const Settings = () => {
@@ -144,6 +146,7 @@ const Settings = () => {
           {orgType === UNIVERSITY && <Route path={EDUCATIONAL_UNIT} element={<EducationalUnit />} />}
           <Route path={BANK_ACCOUNTS} element={<BankAccounts />} />
           <Route path={ERP_COORDINATOR} element={<ErpCoordinators />} />
+          <Route path={BOARD_OF_STUDIES} element={<BoardOfStudies />} />
           <Route path="*" element={<Navigate to={UNI_INSTITUTE_DETAILS} replace />} />
         </Routes>
         <Outlet />
