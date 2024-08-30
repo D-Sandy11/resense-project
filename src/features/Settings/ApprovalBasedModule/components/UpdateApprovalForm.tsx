@@ -1,5 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-
 import React, { useState, useEffect } from "react";
 
 import { AntdForm, AntdButton, Select, AntdRadio, Typography, Space, AntdDivider } from "@/core/AntdWrappers";
@@ -15,16 +13,16 @@ import translator from "@/i18n/translator";
 
 const { Title, Text } = Typography;
 
-const ApprovalProcessForm: React.FC<IApprovalProcessFormProps | any> = ({
+const ApprovalProcessForm: React.FC<IApprovalProcessFormProps> = ({
   approvalListData,
   employeeDetails,
   positionDetails,
   form,
   handleSubmit,
 }) => {
-  const [approverLevels, setApproverLevels] = useState<number[] | any>([]);
-  const [approverEnabled, setApproverEnabled] = useState<boolean | any>(false);
-  const [isIssuerRequired, setIsIssuerRequired] = useState<boolean | any>(false);
+  const [approverLevels, setApproverLevels] = useState<number[]>([]);
+  const [approverEnabled, setApproverEnabled] = useState<boolean>(false);
+  const [isIssuerRequired, setIsIssuerRequired] = useState<boolean>(false);
   const [requesterType, setRequesterType] = useState<string>("student");
   const [initialValues, setInitialValues] = useState<{
     requester: string;
@@ -48,6 +46,9 @@ const ApprovalProcessForm: React.FC<IApprovalProcessFormProps | any> = ({
   useEffect(() => {
     if (approvalListData && approvalListData.data) {
       const attributesData = approvalListData.data.attributes;
+
+      console.log("attributesDataInconsole", attributesData);
+
       const { is_issuer_required, requester, approver, issuer } = attributesData;
 
       const updatedInitialValues: typeof initialValues = {
@@ -89,7 +90,9 @@ const ApprovalProcessForm: React.FC<IApprovalProcessFormProps | any> = ({
       }
 
       if (approver && approver.data && approver.data.length > 0) {
-        const approverLevels = [...new Set(approver.data.map((a: any) => a.attributes.order))];
+        const approverLevels: number[] = [
+          ...new Set(approver.data.map((a: ApproverData) => a.attributes.order as number)),
+        ];
         setApproverLevels(approverLevels);
 
         const positionsByLevel: { [key: number]: string[] } = {};
@@ -107,7 +110,7 @@ const ApprovalProcessForm: React.FC<IApprovalProcessFormProps | any> = ({
           }
         });
 
-        approverLevels.forEach((level: any) => {
+        approverLevels.forEach((level: number) => {
           updatedInitialValues[`approverPosition${level}`] = positionsByLevel[level] || [];
           updatedInitialValues[`approverEmployee${level}`] = employeesByLevel[level] || [];
         });
@@ -140,7 +143,7 @@ const ApprovalProcessForm: React.FC<IApprovalProcessFormProps | any> = ({
   };
 
   const removeApproverLevel = (level: number) => {
-    const updatedLevels = approverLevels.filter((l: any) => l !== level);
+    const updatedLevels = approverLevels.filter((l: number) => l !== level);
     setApproverLevels(updatedLevels);
   };
 
@@ -239,7 +242,7 @@ const ApprovalProcessForm: React.FC<IApprovalProcessFormProps | any> = ({
       {approverEnabled && (
         <>
           <Text type="secondary">{translator("settings.approvalBasedModule.approverMessage")}</Text>
-          {approverLevels.map((level: any) => (
+          {approverLevels.map((level: number) => (
             <Space key={level} align="baseline">
               <AntdForm.Item label={`Level ${level}`} style={{ marginBottom: 0 }}>
                 <Space size="large">
