@@ -12,26 +12,52 @@ export interface IModuleData {
   issuer: string[];
 }
 
-// Example data
-export const demoDataArray: IModuleData[] = [
-  {
-    key: "1",
-    moduleName: "Example Module 1",
-    requester: ["John Doe", "Jane Doe", "Rohit Sinha"],
-    approver: ["Jane Smith", "Rohit Sinha"],
-    issuer: ["Alice Johnson", "Bob Lee", "Rohit Sinha"],
-  },
-  {
-    key: "2",
-    moduleName: "Example Module 2",
-    requester: ["Emily Brown", "Rohit Sinha"],
-    approver: ["Michael Davis", "David White", "Rohit Sinha"],
-    issuer: ["Robert Wilson", "Rohit Sinha"],
-  },
-];
-
 // Define the columns for the table
 type HandleEditClick = (record: IModuleData) => void;
+
+// export const approvalBasedColumns = (handleEditClick: HandleEditClick): ColumnsType<IModuleData> => [
+//   {
+//     title: "Module Name",
+//     dataIndex: "moduleName",
+//     key: "moduleName",
+//   },
+//   {
+//     title: "Requester",
+//     dataIndex: "requester",
+//     key: "requester",
+//     render: (names: string[] = []) => (
+//       <span>
+//         <AntdTag>{names[0]}</AntdTag>
+//         {names.length > 1 && (
+//           <Tooltip title={names.join(", ")} placement="topLeft">
+//             <AntdTag>{`+${names.length - 1}`}</AntdTag>
+//           </Tooltip>
+//         )}
+//       </span>
+//     ),
+//   },
+//   {
+//     title: "Approver",
+//     dataIndex: "approver",
+//     key: "approver",
+//     render: (names: string[] = []) => (
+//       <AntdTag>{names.length > 1 ? `${names[0]} +${names.length - 1}` : names[0]}</AntdTag>
+//     ),
+//   },
+//   {
+//     title: "Issuer",
+//     dataIndex: "issuer",
+//     key: "issuer",
+//     render: (names: string[] = []) => (
+//       <AntdTag>{names.length > 1 ? `${names[0]} +${names.length - 1}` : names[0]}</AntdTag>
+//     ),
+//   },
+//   {
+//     title: "Action",
+//     key: "action",
+//     render: (record: IModuleData) => <Button icon={<EditOutlined />} onClick={() => handleEditClick(record)} />,
+//   },
+// ];
 
 export const approvalBasedColumns = (handleEditClick: HandleEditClick): ColumnsType<IModuleData> => [
   {
@@ -59,7 +85,14 @@ export const approvalBasedColumns = (handleEditClick: HandleEditClick): ColumnsT
     dataIndex: "approver",
     key: "approver",
     render: (names: string[] = []) => (
-      <AntdTag>{names.length > 1 ? `${names[0]} +${names.length - 1}` : names[0]}</AntdTag>
+      <span>
+        <AntdTag>{names[0]}</AntdTag>
+        {names.length > 1 && (
+          <Tooltip title={names.join(", ")} placement="topLeft">
+            <AntdTag>{`+${names.length - 1}`}</AntdTag>
+          </Tooltip>
+        )}
+      </span>
     ),
   },
   {
@@ -67,7 +100,14 @@ export const approvalBasedColumns = (handleEditClick: HandleEditClick): ColumnsT
     dataIndex: "issuer",
     key: "issuer",
     render: (names: string[] = []) => (
-      <AntdTag>{names.length > 1 ? `${names[0]} +${names.length - 1}` : names[0]}</AntdTag>
+      <span>
+        <AntdTag>{names[0]}</AntdTag>
+        {names.length > 1 && (
+          <Tooltip title={names.join(", ")} placement="topLeft">
+            <AntdTag>{`+${names.length - 1}`}</AntdTag>
+          </Tooltip>
+        )}
+      </span>
     ),
   },
   {

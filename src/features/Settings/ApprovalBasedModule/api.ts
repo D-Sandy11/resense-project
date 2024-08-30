@@ -64,6 +64,7 @@ export const {
   useFetchEmployeesListQuery,
   useFetchPostionListQuery,
   useUpdateApprovalBasedModuleMutation,
+  useLazyFetchApprovalDataQuery,
 } = approvalApi;
 
 export default approvalApi;
