@@ -3,6 +3,7 @@ import EditableRow from "@/features/Settings/AcademicMasters/ProgramStructures/P
 import translator from "@/i18n/translator";
 
 import { IPlacementData } from "@/features/Settings/AcademicMasters/ProgramStructures/programStructure";
+import { VIEW } from "@/features/Settings/constants";
 
 export const ayInitialValues = {
   term_name: "",
@@ -13,6 +14,7 @@ export const newColumns = (initialStartTermNumber: number, aePattern: number, se
   let startTermNumber = initialStartTermNumber;
   let lastUsedTerm = 0;
   let count = 1.5;
+  let prevCount: number = 0;
   const termData: { uid: string; term_name: string; term_ay: number }[] = [];
 
   const columns = [
@@ -38,14 +40,17 @@ export const newColumns = (initialStartTermNumber: number, aePattern: number, se
       render: (_text: string, placementData: IPlacementData) => {
         const terms: string[] = [];
         let options: string[] = [];
+        const count1 = placementData.class_duration as number;
 
         switch (true) {
           // Case 1: Class duration is 1 year with 2 academic terms
           case placementData.class_duration === 1 && placementData.no_of_academic_terms === 2:
             // Add the first academic term as AY-{startTermNumber}
             terms.push(`AY-${startTermNumber}`);
+
+            // terms.push(`AY-${startTermNumber}`);
             // Add the second academic term; increment only if lastUsedTerm equals startTermNumber
-            terms.push(`AY-${lastUsedTerm === startTermNumber ? startTermNumber + 1 : startTermNumber}`);
+            terms.push(`AY-${prevCount % 1 === 0 ? startTermNumber : startTermNumber + 1}`);
             // Update lastUsedTerm to the current term
             lastUsedTerm = startTermNumber + 1;
             // Increment startTermNumber for the next class year
@@ -89,21 +94,35 @@ export const newColumns = (initialStartTermNumber: number, aePattern: number, se
             // Set the middle term default as the first option in the list
             terms.push(options[0]);
             // Add the third academic term as AY-{startTermNumber + 1}
-            terms.push(`AY-${startTermNumber + 1}`);
+            terms.push(`AY-${prevCount % 1 !== 0 ? startTermNumber + 1 : startTermNumber}`);
             // Update lastUsedTerm to the next term
             lastUsedTerm = startTermNumber + 1;
             // Increment startTermNumber by 2 to account for the third term in the next class year
             startTermNumber += 2;
             break;
         }
-
+        prevCount += count1;
         startTermNumber = lastUsedTerm;
-        if (count % 1 === 0) {
-          startTermNumber += 1;
+        if (prevCount == 3) {
+          if (count % 1 === 0) {
+            startTermNumber += 1;
+          }
         }
         count += placementData.class_duration as number;
 
-        if (termData.length <= aePattern * 2) {
+        // Populate termData based on selected action
+        if (selctedAction === VIEW) {
+          // If viewing, populate termData with existing placement data
+          termData.length = 0; // Clear previous data
+          placementData.ay_wise_placement?.forEach((t) => {
+            termData.push({
+              uid: t.uid,
+              term_name: t.term_name,
+              term_ay: t.term_ay,
+            });
+          });
+        } else if (termData.length <= aePattern * 2) {
+          // Populate termData with generated terms for other actions
           terms.forEach((term, index) => {
             const existingTerm = placementData.ay_wise_placement?.find(
               (t) => t.term_name === `Term-${index + 1}` || t.term_name === `Term ${index + 1}`,
