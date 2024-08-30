@@ -4,6 +4,8 @@ export const PROGRAM_STATUS = {
   CLOSED: "inactive",
 };
 
+export const PROGRAM_TYPE = "program";
+
 export const FORM_KEYS = {
   //step 1
   EDUCATIONAL_UNIT: "edu_unit_uid",
@@ -12,7 +14,7 @@ export const FORM_KEYS = {
   EDUCATION_LEVEL: "edu_level",
   DEPARTMENT: "dept_uid",
   MAP_TO_PARENT_PROGRAM: "parent_program_uid",
-  FACULTY_OF_STUDY: "faculty_of_study",
+  FACULTY_OF_STUDY: "faculty_of_study_uid",
   SUB_FACULTY_OF_STUDY: "sub_faculty_of_study",
   INSTITUTE_PROGRAM_CODE: "institute_program_code",
   BLUNODE_PROGRAM_CODE: "blunode_program_code",

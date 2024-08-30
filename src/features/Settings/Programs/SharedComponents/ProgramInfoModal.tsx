@@ -12,16 +12,15 @@ import {
   AntdSelect,
   AntdUpload,
   AntdFlex,
+  AntdButton,
 } from "@/core/AntdWrappers";
-import { UploadOutlined } from "@ant-design/icons";
+import { UploadOutlined } from "@/core/AntdIconsWrappers";
 
 import translator from "@/i18n/translator";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import { nameRegx } from "@/utils/constants/validateConstant";
 import { FORM_KEYS } from "../constants";
 import { UNIVERSITY } from "../../constants";
-
-const { Dragger } = AntdUpload;
 
 const {
   EDUCATIONAL_UNIT,
@@ -58,10 +57,14 @@ const ProgramInfoModal: React.FC<any> = ({
   handleOnEducationlevelChange,
   handleOnDepartmentChange,
   handleOnCommencementYearChange,
+  handleOnManualProgramCode,
+  beforeUpload,
+  onFileChange,
   facultyDisabled,
   selectedBlunodeProgramCode,
   selectedEducationLevel,
   selectedSubFacultyOfStudy,
+  customItemRender,
   orgType,
   // isCreate,
 }) => {
@@ -71,6 +74,7 @@ const ProgramInfoModal: React.FC<any> = ({
     selectedSubFacultyOfStudy === "engineering";
 
   const isEducationalUnit = orgType === UNIVERSITY;
+
   return (
     <>
       <AntdFlex vertical={true}>
@@ -221,7 +225,7 @@ const ProgramInfoModal: React.FC<any> = ({
               />
               <AntdForm.Item
                 required
-                // initialValue={isCreate? 'NA': initialValues[MAP_TO_PARENT_PROGRAM]}
+                initialValue="NA"
                 name={MAP_TO_PARENT_PROGRAM}
                 rules={[
                   {
@@ -315,7 +319,7 @@ const ProgramInfoModal: React.FC<any> = ({
                 ]}
                 validateTrigger={["onBlur", "onChange"]}
               >
-                <AntdInput placeholder={"Enter Program Code"} />
+                <AntdInput placeholder={"Enter Program Code"} onBlur={handleOnManualProgramCode} />
               </AntdForm.Item>
             </AntdCol>
           </AntdRow>
@@ -412,18 +416,19 @@ const ProgramInfoModal: React.FC<any> = ({
         </AntdCol>
         <AntdCol span={8}>
           <AntdForm.Item name={DOCUMENT} label={"Document"}>
-            <Dragger
-              beforeUpload={() => {}}
+            <AntdUpload
+              beforeUpload={beforeUpload}
               accept=".pdf,.doc,.docx,.txt,"
-              onChange={() => {}}
-              multiple
+              onChange={onFileChange}
+              maxCount={1}
               itemRender={() => null}
             >
-              <p className="ant-upload-drag-icon">
-                <UploadOutlined />
-              </p>
-              <p className="ant-upload-text">Upload</p>
-            </Dragger>
+              <AntdButton icon={<UploadOutlined />}>Click to Upload</AntdButton>
+            </AntdUpload>
+            <AntdTypography.Text type="secondary" className="fs-3">
+              Maximum upload file size: 5 MB
+            </AntdTypography.Text>
+            {customItemRender()}
           </AntdForm.Item>
         </AntdCol>
       </AntdRow>

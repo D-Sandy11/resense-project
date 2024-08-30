@@ -7,14 +7,23 @@ import { AntdButton, AntdFlex } from "@/core/AntdWrappers";
 import Title from "antd/es/typography/Title";
 import translator from "@/i18n/translator";
 import { steps, tabItems } from "../../utils";
-import { useCreateProgramMutation, useFetchProgramListQuery, useUpdateProgramMutation } from "../../api";
-import { useAppSelector } from "@/redux/reduxHooks";
+import programApi, { useCreateProgramMutation, useFetchProgramListQuery, useUpdateProgramMutation } from "../../api";
+import { useAppDispatch, useAppSelector } from "@/redux/reduxHooks";
 import { RootState } from "@/redux/store";
 import CustomStepperModal from "@/shared/CustomStepperModal";
+import { s3ClientSingleton } from "@/shared/DigitalOceanDocsUtils/Containers/S3Client";
+import { SCHEMA_NAMES } from "@/shared/DigitalOceanDocsUtils/constants";
+import { FORM_KEYS, PROGRAM_TYPE } from "../../constants";
+import { useUploadDocumentMutation } from "@/shared/DigitalOceanDocsUtils/api";
+import { setNotification } from "@/shared/Notification/slice";
+import { SUCCESS } from "@/utils/constants/appConstants";
+import { IDocumentsPathArray } from "@/features/Settings/ErpCoordinator/containers/ErpCoordinatorListing";
 
 export const APIContext = createContext<any>(null);
 
 const DepartmentLevel: React.FC = () => {
+  const dispatch = useAppDispatch();
+
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [apiContextValue, setApiContextValue] = useState<any>(null); // Dynamic context value
 
@@ -27,7 +36,7 @@ const DepartmentLevel: React.FC = () => {
   const organisationType = attributes?.organisation_type;
 
   // Query to fetch program list
-  const { data: programList } = useFetchProgramListQuery({});
+  const { data: programList } = useFetchProgramListQuery({ filter: { sub_type: "department" } });
 
   // Create program  mutation
   const [createProgram] = useCreateProgramMutation();
@@ -35,6 +44,10 @@ const DepartmentLevel: React.FC = () => {
   // Update program  mutation
   const [updateProgram] = useUpdateProgramMutation();
 
+  //Upload document mutation
+  const [uploadDocument] = useUploadDocumentMutation();
+
+  //To handle on submit
   const handleOnSubmit = async (values: any, currentStep: any, isLastStep: any, nextStep: any) => {
     //TODO:  make setApiContextValue(null) if program is saved in draft mode or steps finishes
 
@@ -47,6 +60,7 @@ const DepartmentLevel: React.FC = () => {
       const { data } = response;
 
       if (data?.success) {
+        await uploadSingleDocumentToDigitalOcean(data?.data?.attributes?.uid, values[FORM_KEYS.DOCUMENT]);
         setApiContextValue({ uid: data?.data?.attributes?.uid });
         nextStep();
       }
@@ -65,9 +79,51 @@ const DepartmentLevel: React.FC = () => {
     }
   };
 
+  //To handle on stepper cancel
   const handleonStepperCancel = () => {
     toggleModal();
     setApiContextValue(null);
+  };
+
+  //To handle the document upload to the digital ocean
+  const uploadSingleDocumentToDigitalOcean = async (programUid: string, file: any) => {
+    const documentsPathArray = [];
+    const filePath = `${s3ClientSingleton.bucketName}/${attributes?.org_uid}/${SCHEMA_NAMES.PROGRAM}/${programUid}/${file.name}`;
+    documentsPathArray.push({ documentName: file.name, documentPath: filePath });
+
+    const response = await s3ClientSingleton.uploadFile(filePath, file);
+    if (response) {
+      uploadFileApiCall(documentsPathArray, programUid);
+    }
+  };
+
+  //To upoload the document to the digital ocean
+  const uploadFileApiCall = async (documentsArray: IDocumentsPathArray[], programUid: string) => {
+    try {
+      const documentsRequestArray = documentsArray?.map((doc) => ({
+        file_name: doc.documentName,
+        url: doc.documentPath,
+        resourceable_id: programUid,
+        resourceable_type: PROGRAM_TYPE,
+        org_uid: attributes?.org_uid,
+      }));
+
+      const saveDocUrlsToBackendRequestParams = {
+        documents: documentsRequestArray,
+      };
+
+      const response = await uploadDocument(saveDocUrlsToBackendRequestParams);
+
+      if (response?.data) {
+        dispatch(programApi.util.invalidateTags(["programList"]));
+        dispatch(setNotification({ type: SUCCESS, message: translator("documents.documentsUploadSuccess") }));
+      }
+
+      console.log("Upload files to backend api response", response);
+    } catch (error) {
+      // TODO: add console.error everywhere
+      console.log("Error while multiple files api call", error);
+    }
   };
 
   return (
