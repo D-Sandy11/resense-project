@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+
 import React, { useState, useEffect } from "react";
 
 import { AntdForm } from "@/core/AntdWrappers";
@@ -7,7 +9,7 @@ import ApprovalBasedModuleComponent from "@/features/Settings/ApprovalBasedModul
 import {
   IApproverOrIssuerRole,
   IRequesterRole,
-  IRole,
+  // IRole,
   ITransformedValues,
   IValueResponse,
   RequesterItem,
@@ -25,7 +27,7 @@ import { IModuleData } from "@/features/Settings/ApprovalBasedModule/utils";
 
 const ApprovalBasedModuleContainer: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [selectedRecord, setSelectedRecord] = useState<IModuleData | null>(null);
+  const [selectedRecord, setSelectedRecord] = useState<IModuleData | null | any>(null);
   const { data: approvalList } = useFetchApprovalListQuery();
   // const { data: approvalListData } = useFetchApprovalDataQuery({ uid: selectedRecord?.key });
   const [fetchApprovalData, { data: approvalListData }] = useLazyFetchApprovalDataQuery();
@@ -226,7 +228,9 @@ const ApprovalBasedModuleContainer: React.FC = () => {
     }
 
     // Step 3: Determine newly added roleable_ids
-    const newRequester = requester.filter((item) => item.roleable_id && !existingRequesterIds.has(item.roleable_id));
+    const newRequester = requester.filter(
+      (item: any) => item.roleable_id && !existingRequesterIds.has(item.roleable_id),
+    );
 
     const newApprover = approver.filter((item) => item.roleable_id && !existingApproverIds.has(item.roleable_id));
 
@@ -261,16 +265,16 @@ const ApprovalBasedModuleContainer: React.FC = () => {
       moduleName: module.attributes.name,
       requester:
         module.attributes.requester?.data
-          .filter((role: IRole) => role.attributes.roleable_name !== null)
-          .map((role: IRole) => role.attributes.roleable_name) || [],
+          .filter((role: any) => role.attributes.roleable_name !== null)
+          .map((role: any) => role.attributes.roleable_name) || [],
       approver:
         module.attributes.approver?.data
-          .filter((role: IRole) => role.attributes.roleable_name !== null)
-          .map((role: IRole) => role.attributes.roleable_name) || [],
+          .filter((role: any) => role.attributes.roleable_name !== null)
+          .map((role: any) => role.attributes.roleable_name) || [],
       issuer:
         module.attributes.issuer?.data
-          .filter((role: IRole) => role.attributes.roleable_name !== null)
-          .map((role: IRole) => role.attributes.roleable_name) || [],
+          .filter((role: any) => role.attributes.roleable_name !== null)
+          .map((role: any) => role.attributes.roleable_name) || [],
     })) || [];
 
   console.log("approvalBasedData", approvalBasedData);

@@ -172,9 +172,9 @@ interface IRoleableTypeRole {
 
 type IRequesterRole = IUserTypeRole | IRoleableTypeRole;
 
-interface ITransformedValues {
-  requester: IRequesterRole[];
-}
+// interface ITransformedValues {
+//   requester: IRequesterRole[];
+// }
 
 export interface RequesterData {
   attributes: {
