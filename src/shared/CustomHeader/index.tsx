@@ -16,6 +16,7 @@ import orgLogo from "@/assets/images/org-icon.svg";
 import toggleMenu from "@/assets/images/toggle-menu-icon.svg";
 import { ROUTES } from "@/utils/constants/routeConstants";
 import { ALERT, HELP, NOTIFICATION, SETTING } from "@/assets/all-svg";
+import { useFetchOrganisationDetailsQuery } from "@/features/Settings/UniversityOrInstitute/api";
 
 const { ACCESS_LIST, LANDING_PAGE, SETTINGS } = ROUTES;
 
@@ -30,6 +31,7 @@ const CustomHeader: React.FC = () => {
 
   const { isMenuCollapsed } = useAppSelector((state: RootState) => state.sidebar);
   const { access_count: accessCount = 0 } = useAppSelector((state: RootState) => state.login);
+  const { data: organisationDetails } = useFetchOrganisationDetailsQuery(attributes?.org_uid);
 
   // Is settings page
   const isSettingsPage = pathname.includes("/settings");
@@ -83,7 +85,9 @@ const CustomHeader: React.FC = () => {
           <img src={logo} alt="Site logo" height={32} width="100%" />
         </AntdButton>
         <AntdFlex gap={20} align="center">
-          <AntdTypography.Text className="organization-name">{attributes?.organisation_name}</AntdTypography.Text>
+          <AntdTypography.Text className="organization-name">
+            {organisationDetails?.data?.attributes?.display_name}
+          </AntdTypography.Text>
           <AntdButton className="header-btn" type="text">
             {HTMLReactParser(ALERT)}
           </AntdButton>
