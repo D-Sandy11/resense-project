@@ -49,10 +49,6 @@ export const settingsMenuOptions = (orgType?: string) => [
     path: DEPARTMENTS,
   },
   {
-    title: translator("settings.menuOptions.boardOfStudies"),
-    path: BOARD_OF_STUDIES,
-  },
-  {
     title: translator("settings.menuOptions.programs"),
     path: UNDER_DEVELOPMENT_PAGE,
   },
@@ -89,6 +85,14 @@ export const universitySettingsMenuOptions = (orgType: string) => {
     menuOptions.splice(erpCoordinatorIndex + 1, 0, {
       title: translator("settings.menuOptions.educationalUnits"),
       path: EDUCATIONAL_UNIT,
+    });
+
+    const departmentIndex = menuOptions.findIndex((option) => option.path === DEPARTMENTS);
+
+    // Insert EDUCATIONAL_UNIT after ERP_COORDINATOR
+    menuOptions.splice(departmentIndex + 1, 0, {
+      title: translator("settings.menuOptions.boardOfStudies"),
+      path: BOARD_OF_STUDIES,
     });
   }
 
