@@ -69,6 +69,7 @@ const facultyOfStudyApi = createApi({
         url: `${FACULTY_OF_STUDY_URL}/fetch_sub_faculties_data`,
         method: GET,
       }),
+      providesTags: ["facultyOfStudyList"],
     }),
   }),
 });
