@@ -1038,6 +1038,7 @@
     "searchPlaceholder": "Search items"
   },
   "erpCoordinator": {
+    "erpCoordinator": "ERP Coordinator",
     "erpCoordinators": "ERP Coordinators",
     "tooltip": "Only BluNode Coordinators and Admins will be able to raise tickets",
     "coordinator": "Coordinator",
@@ -1309,7 +1310,9 @@
       "diploma": "Diploma",
       "dTeachingAll": "Teaching Staff - All Academic Departments",
       "dNonTeachingAll": "Non - Teaching Staff - All Academic Departments",
-      "ugPgPhd": "UG/PG/Ph.D.",
+      "ug": "UG",
+      "pg": "PG",
+      "phd": "Ph.D.",
       "ugTeachingFY": "Teaching Staff - First Year Department",
       "ugNonTeachingFY": "Non - Teaching Staff - First Year Department",
       "ugTeachingAll": "Teaching Staff - All Academic Departments Except First Year",
@@ -1322,8 +1325,8 @@
       "reorder": "Reorder",
       "position": "Position",
       "positionType": "Position Type",
-      "instituteLevel": "Institute-level",
-      "deptLevel": "Department-level",
+      "instituteLevel": "University/Institute-level",
+      "deptLevel": "Department-Level",
       "positionName": "Position Name"
     },
     "employees": {

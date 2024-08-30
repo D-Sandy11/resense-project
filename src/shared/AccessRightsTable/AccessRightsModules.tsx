@@ -3,7 +3,7 @@ import { IModuleData } from "./AccessRightsTable";
 // TODO: ignore translations for now. will be added once work on access rights feature is finalized
 export const initialAccessRightsData: IModuleData[] = [
   {
-    key: "0",
+    key: "m01",
     title: "General Settings",
     isParent: true,
     read: false,
@@ -16,7 +16,7 @@ export const initialAccessRightsData: IModuleData[] = [
     administrativeAccess: false,
     childModules: [
       {
-        key: "1",
+        key: "m01-",
         title: "Institute/University Details",
         isParent: false,
         read: false,
@@ -135,7 +135,7 @@ export const initialAccessRightsData: IModuleData[] = [
     ],
   },
   {
-    key: "10",
+    key: "m02",
     title: "Employee",
     isParent: true,
     read: false,
@@ -148,7 +148,7 @@ export const initialAccessRightsData: IModuleData[] = [
     administrativeAccess: false,
     childModules: [
       {
-        key: "11",
+        key: "m02-01",
         title: "Employee Records",
         isParent: false,
         read: false,
@@ -161,7 +161,7 @@ export const initialAccessRightsData: IModuleData[] = [
         administrativeAccess: false,
       },
       {
-        key: "12",
+        key: "m02-01",
         title: "Employee Logins",
         isParent: false,
         read: false,

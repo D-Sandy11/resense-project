@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 
 import { AntdButton, AntdFlex } from "@/core/AntdWrappers";
 
@@ -10,9 +10,12 @@ import translator from "@/i18n/translator";
 import { useGetUserTypesAccessRightsQuery, useUpdateUserTypesAccessRightsMutation } from "../api";
 import { useLocation } from "react-router-dom";
 import { userTypesList } from "../utils";
+import { transformAccessRightsData } from "@/shared/AccessRightsTable/FormatAccessRights";
 
 const StudentParentsAccessRights: React.FC = () => {
   const [editAccessRightsModal, setEditAccessRightsModal] = useState(false);
+
+  const [accessRightsData, setAccessRightsData] = useState();
 
   const toggleEditAccessRightsModal = () => {
     setEditAccessRightsModal(!editAccessRightsModal);
@@ -26,7 +29,18 @@ const StudentParentsAccessRights: React.FC = () => {
   const currentPath: string = location.pathname.split("/").pop() || "";
   console.log("location", location.pathname.split("/").pop());
 
-  const { data: userTypesAccessRights } = useGetUserTypesAccessRightsQuery({ userType: currentPath });
+  const { data: userTypesAccessRights } = useGetUserTypesAccessRightsQuery({
+    user_type: userTypesList[currentPath],
+  });
+  const [updateUserTypesAccessRights] = useUpdateUserTypesAccessRightsMutation();
+
+  let formattedAccessRights;
+  useEffect(() => {
+    if (userTypesAccessRights?.data) {
+      formattedAccessRights = transformAccessRightsData(userTypesAccessRights.data);
+      console.log("formatted access rights", formattedAccessRights);
+    }
+  }, [userTypesAccessRights]);
 
   console.log("userTypesAccessRights", userTypesAccessRights);
 
@@ -36,9 +50,16 @@ const StudentParentsAccessRights: React.FC = () => {
   // const userTypesAccessRights = {};
   const getAccessRightsData = (data) => {
     console.log("access rights data -------------------", data);
+    setAccessRightsData(data);
   };
 
-  const updateAccessRightsClick = () => {};
+  const updateAccessRightsClick = () => {
+    const response = updateUserTypesAccessRights(accessRightsData);
+
+    if (response?.data?.success) {
+      toggleEditAccessRightsModal();
+    }
+  };
 
   return (
     <AntdFlex vertical className="flex-1 ovf-y p-1" gap="small">
@@ -64,8 +85,7 @@ const StudentParentsAccessRights: React.FC = () => {
         </CustomModal>
       )}
       {/* show mode */}
-
-      <AccessRightsTable mode={"view"} accessRigthsData={userTypesAccessRights} />
+      <AccessRightsTable mode={"view"} accessRigthsData={formattedAccessRights} />
     </AntdFlex>
   );
 };

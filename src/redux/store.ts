@@ -35,6 +35,8 @@ import questionBankApi from "@/features/Academics/QuestionBank/api";
 import accessRightsUserTypesApi from "@/features/Settings/AccessRights/UserTypes/api";
 import accessRightsPositionsApi from "@/features/Settings/AccessRights/Positions/api";
 // import accessRightsEmployeeApi from "@/features/Settings/AccessRights/Employees/api";
+import accessRightsEmployeeApi from "@/features/Settings/AccessRights/Employees/api";
+
 import { initialState } from "@/features/LandingPage/slice";
 import local from "@/utils/helpers/local";
 
@@ -84,7 +86,7 @@ const store = configureStore({
       erpCoordinatorsApi.middleware,
       accessRightsUserTypesApi.middleware,
       accessRightsPositionsApi.middleware,
-      // accessRightsEmployeeApi.middleware,
+      accessRightsEmployeeApi.middleware,
     ]),
   devTools: true,
 });

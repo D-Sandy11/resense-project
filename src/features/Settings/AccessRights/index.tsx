@@ -4,7 +4,7 @@ import { AntdFlex, AntdTooltip, AntdTypography } from "@/core/AntdWrappers";
 import { InfoCircleOutlined } from "@/core/AntdIconsWrappers";
 
 import UserTypes from "./UserTypes/containers";
-import Positions from "./Positions/components";
+import Positions from "./Positions/containers";
 import Employees from "./Employees/containers";
 import CustomTabs from "@/shared/CustomTab";
 

@@ -122,6 +122,11 @@ export const TOOLS = "tools";
 export const ACCESS_RIGHTS_API_ENDPOINTS = {
   ACCESS_RIGHTS: "access_rights",
   USER_TYPES: "user_type",
-  POSITIONS: "",
-  EMPLOYEES: "",
+  POSITIONS: "positions",
+  REORDER: "reorder",
+  // POSITION_TYPES: "system_constant?type=f&value[]=position_types",
+  POSITION_TYPES: "position_type",
+  EMPLOYEES: "employees",
+  EMPLOYEES_LIST: "employees_list",
+  EMPLOYEES_DEPARTMENTS: "employees_deparments",
 };

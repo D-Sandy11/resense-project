@@ -37,6 +37,8 @@ const AccessRightsTable: React.FC<IAccessRightsTable> = ({
   accessRigthsData,
 }) => {
   const [data, setData] = useState<IModuleData[]>(initialAccessRightsData);
+  // const [data, setData] = useState<IModuleData[]>(accessRigthsData);
+  debugger;
   const [expandedKeys, setExpandedKeys] = useState<string[]>([]);
 
   console.log("access rights mode --------", mode);

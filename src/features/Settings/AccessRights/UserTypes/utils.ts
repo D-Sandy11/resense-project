@@ -1,4 +1,4 @@
 export const userTypesList = {
-  students: "Students",
-  parents: "Parents",
+  students: "Student",
+  parents: "Parent",
 };
