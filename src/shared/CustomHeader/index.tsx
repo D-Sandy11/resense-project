@@ -34,7 +34,7 @@ const CustomHeader: React.FC = () => {
   const { data: organisationDetails } = useFetchOrganisationDetailsQuery(attributes?.org_uid);
 
   // Is settings page
-  const isSettingsPage = pathname.includes("/settings");
+  const isSettingsPage = pathname.includes(SETTINGS);
 
   const handleSwitchLogin = () => {
     dispatch(removeClientToken());

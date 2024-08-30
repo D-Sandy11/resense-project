@@ -114,14 +114,14 @@ const EmployeeComponent: React.FC<IEmployeeComponent> = ({
         )}
 
         {/* Search and Actions Section */}
-      <AntdFlex justify="space-between">
-        <AntdInput
-          className="rs-search-box fs-2 py-0.5 rs-search-box-clear"
-          placeholder={translator("employee.employeeRecord.searchEmployeePlaceholder")}
-          prefix={<SearchOutlined style={{ color: themeConfig.token.secondaryGrey }} />}
-          onChange={(e) => handleOnSearch(e.target.value)}
-          allowClear
-        />
+        <AntdFlex justify="space-between">
+          <AntdInput
+            className="rs-search-box fs-2 py-0.5 rs-search-box-clear"
+            placeholder={translator("employee.employeeRecord.searchEmployeePlaceholder")}
+            prefix={<SearchOutlined style={{ color: themeConfig.token.secondaryGrey }} />}
+            onChange={(e) => handleOnSearch(e.target.value)}
+            allowClear
+          />
           <AntdFlex>
             <CustomColumnSelector columns={tableColumns} checkedList={checkedList} setCheckedList={setCheckedList} />
             <AntdButton
