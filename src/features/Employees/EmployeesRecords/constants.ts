@@ -13,9 +13,15 @@ export const NON_ACADEMIC = "non-academic";
 export const NON_TEACHING = "non_teaching";
 export const LEFT = "left";
 export const RIGHT = "right";
+export const ATTRIBUTES = "attributes";
 
 //employee regex
 export const alphabetReg = /^[A-Za-z]+$/;
 
 //date constant
 export const DATE_FORMAT = "DD-MM-YYYY";
+
+// API TAG constants
+export const EMPLOYEE_LIST = "employeeList";
+export const EMPLOYEE_DROPDOWN_LIST = "employeeDropdownList";
+export const BLOB = "blob";

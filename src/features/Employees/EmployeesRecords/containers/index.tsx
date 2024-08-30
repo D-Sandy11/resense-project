@@ -4,16 +4,22 @@ import EmployeeComponent from "@/features/Employees/EmployeesRecords/components/
 
 import { useAppSelector } from "@/redux/reduxHooks";
 import { RootState } from "@/redux/store";
-import { AntdForm, AntdFormProps } from "@/core/AntdWrappers";
+import { AntdForm, AntdFormProps, AntdMenu, UploadChangeParam, UploadFile } from "@/core/AntdWrappers";
 import {
   useFetchEmployeeListQuery,
   useFetchEmployeeDropdownListQuery,
   useCreateEmployeeMutation,
+  useUploadBulkEmployeeDataMutation,
+  useImportBulkEmployeeDataMutation,
+  useLazyDownloadBulkCreateTemplateQuery,
 } from "@/features/Employees/EmployeesRecords/api";
+import translator from "@/i18n/translator";
 
 import { columns, filterData, initialValues } from "@/features/Employees/EmployeesRecords/utils";
 
 import {
+  IBulkImportResponse,
+  IBulkUploadResponse,
   IDropdownValues,
   IEmployeeColumns,
   IEmployeeFormFields,
@@ -37,8 +43,11 @@ const EmployeeRecords: React.FC = () => {
   } = useAppSelector((state: RootState) => state.login);
   const orgType = attributes.organisation_type;
 
-  //form instance
+  //form instance to create employee
   const [form] = AntdForm.useForm();
+
+  //form instance to bulk create employee
+  const [bulkCreateForm] = AntdForm.useForm();
 
   // state to manage form1 (employee information) Values
   const [employeeInformationValues, setEmployeeInformationValues] = useState<IEmployeeFormFields>(initialValues);
@@ -54,12 +63,23 @@ const EmployeeRecords: React.FC = () => {
   const [pageSize, setPageSize] = useState<number>(10);
 
   // Create new employee modal state and toggle function
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const toggleModal = () => setIsModalOpen(!isModalOpen);
+  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
+  const toggleCreateModal = () => setIsCreateModalOpen(!isCreateModalOpen);
+
+  // Create new employee modal state and toggle function
+  const [isBulkCreateModalOpen, setIsBulkCreateModalOpen] = useState(false);
+  const toggleBulkCreateModal = () => setIsBulkCreateModalOpen(!isBulkCreateModalOpen);
 
   // State to manage Step
   const [isStep1, setIsStep1] = useState(true);
   const handleSelectedStep = () => setIsStep1(!isStep1);
+
+  const [isBulkCreateStep1, setIsBulkCreateStep1] = useState(true);
+  const handleBulkCreateSelectedStep = () => setIsBulkCreateStep1(!isBulkCreateStep1);
+
+  // state to manage bulk create educational unit
+  const [educationalUnit, setEducationalUnit] = useState<string | null>(null);
+  const handleEducationalUnitChange = (value: string | null) => setEducationalUnit(value);
 
   // const set columns based on organisation type
   const tableColumns: IEmployeeColumns[] = columns(orgType);
@@ -79,6 +99,9 @@ const EmployeeRecords: React.FC = () => {
   const [sortOrders, setSortOrders] = useState<{ column: string; order: string }>();
   const [sortString, setSortString] = useState<string>("");
 
+  // state to manage the bulk employee response data
+  const [bulkEmployeeResponse, setBulkEmployeeResponse] = useState<IBulkUploadResponse | null>(null);
+
   // Query to fetch Employees list
   const { data: employeesList, isLoading } = useFetchEmployeeListQuery({
     searchValue,
@@ -92,6 +115,18 @@ const EmployeeRecords: React.FC = () => {
 
   // Mutation to create new employee
   const [createEmployeeMutation] = useCreateEmployeeMutation();
+
+  // api to download the excel file template
+  const [triggerDownload] = useLazyDownloadBulkCreateTemplateQuery();
+
+  // state to manage the file formData
+  const [formData, setFormData] = useState<FormData | null>(null);
+
+  // Mutation to import bulk employees data
+  const [importBulkEmployeesMutation] = useImportBulkEmployeeDataMutation();
+
+  // Mutation to upload file
+  const [uploadFileMutation] = useUploadBulkEmployeeDataMutation();
 
   // function to handle when filter is applied
   const handleOnApply = (keys: string[], column: string) => {
@@ -233,37 +268,116 @@ const EmployeeRecords: React.FC = () => {
     });
     const { data } = response;
     if (data?.success) {
-      toggleModal();
+      toggleCreateModal();
       setIsStep1(true);
       form.resetFields();
     }
   };
 
+  useEffect(() => {
+    bulkCreateForm.setFieldsValue({
+      edu_unit_uid: educationalUnit,
+    });
+  }, [educationalUnit]);
+
   //On click of cancel button
   const handleOnCancel = () => {
-    toggleModal();
+    toggleCreateModal();
     setIsStep1(true);
     form.resetFields();
+  };
+
+  const handleBulkCreateCancel = () => {
+    toggleBulkCreateModal();
+    handleEducationalUnitChange(null);
+    setIsBulkCreateStep1(true);
+    setBulkEmployeeResponse(null);
+  };
+
+  //Bulk Operations Menu Data
+  const menuData = (
+    <AntdMenu>
+      <AntdMenu.Item key="1" onClick={toggleBulkCreateModal}>
+        {translator("employee.employeeRecord.bulkCreateEmployeeMenu")}
+      </AntdMenu.Item>
+      {/* TODO: Add Bulk Update Employees */}
+    </AntdMenu>
+  );
+
+  const handleOnDownload = async () => {
+    await bulkCreateForm.validateFields(["edu_unit_uid"]);
+
+    const edu_unit = educationalUnit ? `edu_unit=${educationalUnit}` : "";
+    const response = await triggerDownload({ edu_unit }).unwrap();
+
+    // Create a Blob URL and download the file
+    const url = window.URL.createObjectURL(new Blob([response]));
+    const link = document.createElement("a");
+    link.href = url;
+    link.setAttribute("download", "employees_bulk_template.xlsx");
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    window.URL.revokeObjectURL(url);
+  };
+
+  // handle on file upload
+  const handleUpload = async (info: UploadChangeParam<UploadFile<File>>) => {
+    const file = info.fileList[0]?.originFileObj;
+    if (file) {
+      setIsBulkCreateStep1(false);
+      const formDataObj = new FormData();
+      formDataObj?.append("file", file);
+      setFormData(formDataObj);
+      const response: { data?: IBulkUploadResponse | void; error?: unknown } = await uploadFileMutation(formDataObj);
+      if (response?.data?.success) {
+        setBulkEmployeeResponse(response?.data);
+      }
+    }
+  };
+
+  // handle on import bulk employees
+  const handleOnImportSubmit = async () => {
+    if (formData) {
+      const response: { data?: IBulkImportResponse | void; error?: unknown } =
+        await importBulkEmployeesMutation(formData);
+      if (response?.data?.success) {
+        setIsBulkCreateStep1(true);
+        toggleBulkCreateModal();
+        handleEducationalUnitChange(null);
+        setBulkEmployeeResponse(null);
+      }
+    }
   };
 
   return (
     <EmployeeComponent
       orgType={attributes.organisation_type}
-      isModalOpen={isModalOpen}
-      handleCreateClick={toggleModal}
+      isCreateModalOpen={isCreateModalOpen}
+      handleCreateClick={toggleCreateModal}
+      isBulkCreateModalOpen={isBulkCreateModalOpen}
       handleOnCancel={handleOnCancel}
+      handleBulkCreateCancel={handleBulkCreateCancel}
       isStep1={isStep1}
+      isBulkCreateStep1={isBulkCreateStep1}
       employeesList={employeesList?.data || []}
+      bulkEmployeeResponse={bulkEmployeeResponse}
       employeeCount={employeesList?.count}
       employeesFormFields={employeesList?.employee_form_fields}
       isLoading={isLoading}
       employeeDropdownList={employeeDropdownList?.data}
       handleOnSubmitForm2={handleOnSubmitForm2}
       handleOnSubmitForm1={handleOnSubmitForm1}
+      handleOnImportSubmit={handleOnImportSubmit}
+      menuData={menuData}
       handleOnSearch={handleOnSearch}
       handleSelectedStep={handleSelectedStep}
+      handleBulkCreateSelectedStep={handleBulkCreateSelectedStep}
       handleOnApply={handleOnApply}
+      handleOnDownload={handleOnDownload}
       handleTableChange={handleTableChange}
+      handleFileUpload={handleUpload}
+      handleEducationalUnitChange={handleEducationalUnitChange}
       checkedList={checkedList}
       setCheckedList={setCheckedList}
       selectedRowKeys={selectedRowKeys}
@@ -275,6 +389,7 @@ const EmployeeRecords: React.FC = () => {
       pageSize={pageSize}
       setPageSize={setPageSize}
       form={form}
+      bulkCreateForm={bulkCreateForm}
     />
   );
 };

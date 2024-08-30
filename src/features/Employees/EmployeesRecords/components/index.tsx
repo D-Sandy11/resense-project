@@ -2,12 +2,14 @@ import React from "react";
 
 import CreateJoiningInformationContainer from "@/features/Employees/EmployeesRecords/containers/CreateJoiningInformationContainer";
 import CreateEmployeeInformationModalBody from "@/features/Employees/EmployeesRecords/components/CreateEmployeeInformationModalBody";
+import BulkCreateUploadAndInstructionsModal from "@/features/Employees/EmployeesRecords/components/BulkCreateUploadAndInstructionsModal";
+import BulkCreatePreviewAndImportDataModal from "@/features/Employees/EmployeesRecords/components/BulkCreatePreviewAndImportDataModal";
 
 import {
   AntdButton,
   AntdCard,
   AntdCol,
-  AntdDivider,
+  AntdDropdown,
   AntdFlex,
   AntdInput,
   AntdRow,
@@ -20,8 +22,6 @@ import CustomModal from "@/shared/CustomModal";
 import CustomColumnSelector from "@/shared/CustomColumnSelector/index";
 import translator from "@/i18n/translator";
 
-import { filterData } from "@/features/Employees/EmployeesRecords/utils";
-
 import { IEmployeeComponent } from "@/features/Employees/EmployeesRecords/employeeRecord";
 import { themeConfig } from "@/ThemeConfig";
 import NewCustomDropdown from "@/shared/NewCustomDropDown";
@@ -30,21 +30,31 @@ const { Text } = Typography;
 
 const EmployeeComponent: React.FC<IEmployeeComponent> = ({
   orgType,
-  isModalOpen,
+  isCreateModalOpen,
   handleCreateClick,
+  isBulkCreateModalOpen,
+  menuData,
   handleOnCancel,
+  handleBulkCreateCancel,
   isStep1,
+  isBulkCreateStep1,
   employeesList,
+  bulkEmployeeResponse,
   employeeCount,
   employeesFormFields,
   isLoading,
   employeeDropdownList,
   handleOnSubmitForm2,
   handleOnSubmitForm1,
+  handleOnImportSubmit,
   handleOnSearch,
   handleSelectedStep,
+  handleBulkCreateSelectedStep,
   handleTableChange,
   handleOnApply,
+  handleOnDownload,
+  handleFileUpload,
+  handleEducationalUnitChange,
   checkedList,
   setCheckedList,
   selectedRowKeys,
@@ -56,6 +66,7 @@ const EmployeeComponent: React.FC<IEmployeeComponent> = ({
   setPageSize,
   pageSize,
   form,
+  bulkCreateForm,
 }) => {
   return (
     <AntdFlex vertical gap={12} className="flex-1 ovf-y">
@@ -102,11 +113,6 @@ const EmployeeComponent: React.FC<IEmployeeComponent> = ({
                         onApply={handleOnApply}
                       />
                     </AntdCol>
-                    {index < filterData.length - 1 && (
-                      <AntdCol>
-                        <AntdDivider type="vertical" style={{ height: "100%" }} />
-                      </AntdCol>
-                    )}
                   </AntdRow>
                 );
               })}
@@ -139,20 +145,14 @@ const EmployeeComponent: React.FC<IEmployeeComponent> = ({
               </AntdTypography.Text>
               <CaretDownOutlined className="rs-org-btn-grey-right-icon" />
             </AntdButton>
-            <AntdButton
-              type="link"
-              disabled
-              className="rs-org-btn-grey px-0.5"
-              onClick={(e) => {
-                e.preventDefault();
-              }}
-              icon={<ProfileFilled />}
-            >
-              <AntdTypography.Text className="rs-org-btn-grey-text fs-0.75 fw-medium">
-                {translator("employee.employeeRecord.bulkOperations")}
-              </AntdTypography.Text>
-              <CaretDownOutlined className="rs-org-btn-grey-right-icon" />
-            </AntdButton>
+            <AntdDropdown overlay={menuData} trigger={["click"]}>
+              <AntdButton type="link" className="rs-org-btn-grey px-0.5" icon={<ProfileFilled />}>
+                <AntdTypography.Text className="rs-org-btn-grey-text fs-0.75 fw-medium">
+                  {translator("employee.employeeRecord.bulkOperations")}
+                </AntdTypography.Text>
+                <CaretDownOutlined className="rs-org-btn-grey-right-icon" />
+              </AntdButton>
+            </AntdDropdown>
           </AntdFlex>
         </AntdFlex>
 
@@ -180,11 +180,11 @@ const EmployeeComponent: React.FC<IEmployeeComponent> = ({
         </AntdFlex>
 
         {/* Modal for Creating Employee */}
-        {isModalOpen && (
+        {isCreateModalOpen && (
           <CustomModal
             className="full-screen-modal"
             title={translator("employee.employeeRecord.modal.createTitle")}
-            isOpen={isModalOpen}
+            isOpen={isCreateModalOpen}
             footer={null}
             closable={false}
             primaryButtonText={
@@ -211,6 +211,42 @@ const EmployeeComponent: React.FC<IEmployeeComponent> = ({
                 handleOnSubmit={handleOnSubmitForm2}
                 handleSelectedStep={handleSelectedStep}
                 employeesFormFields={employeesFormFields}
+              />
+            )}
+          </CustomModal>
+        )}
+
+        {/* Modal for Employee Bulk Create*/}
+        {isBulkCreateModalOpen && (
+          <CustomModal
+            className="full-screen-modal"
+            title={translator("employee.employeeRecord.modal.createBulkEmployeesTitle")}
+            isOpen={isBulkCreateModalOpen}
+            footer={null}
+            closable={true}
+            primaryButtonText={translator("employee.employeeRecord.modal.importButton")}
+            cancelText={translator("employee.employeeRecord.modal.cancelButton")}
+            handlePrimaryButtonClick={handleOnImportSubmit}
+            isPrimaryButtonDisabled={!bulkEmployeeResponse?.can_import}
+            handleOnCancel={handleBulkCreateCancel}
+          >
+            {isBulkCreateStep1 ? (
+              <BulkCreateUploadAndInstructionsModal
+                orgType={orgType}
+                employeeDropdownList={employeeDropdownList}
+                handleBulkCreateSelectedStep={handleBulkCreateSelectedStep}
+                handleOnDownload={handleOnDownload}
+                handleFileUpload={handleFileUpload}
+                handleEducationalUnitChange={handleEducationalUnitChange}
+                bulkCreateForm={bulkCreateForm}
+              />
+            ) : (
+              <BulkCreatePreviewAndImportDataModal
+                tableColumns={tableColumns}
+                handleFileUpload={handleFileUpload}
+                bulkEmployeeResponse={bulkEmployeeResponse}
+                employeesFormFields={employeesFormFields}
+                handleBulkCreateSelectedStep={handleBulkCreateSelectedStep}
               />
             )}
           </CustomModal>

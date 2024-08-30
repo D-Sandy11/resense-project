@@ -4,7 +4,7 @@ import { BaseQueryFn } from "@reduxjs/toolkit/query";
 import store from "@/redux/store";
 
 import { setNotification } from "@/shared/Notification/slice";
-import axiosInstance, { baseHeaders } from "@/axiosconfig/axiosInstance";
+import axiosInstance from "@/axiosconfig/axiosInstance";
 import "@/axiosconfig/interceptor";
 
 import { ERROR, SUCCESS } from "@/utils/constants/appConstants";
@@ -26,24 +26,16 @@ const axiosBaseQuery =
     unknown,
     unknown
   > =>
-  async ({
-    url,
-    method,
-    data,
-    headers,
-    showSuccesNotification = false,
-    showFailureNotification = false,
-    responseType,
-  }) => {
+  async ({ url, method, data, showSuccesNotification = false, showFailureNotification = false, responseType }) => {
     try {
-      const customHeaders = { ...headers, ...baseHeaders };
-
       //Axios configuration object
 
-      const requestConfig: AxiosRequestConfig =
-        method === GET
-          ? { url, method, params: data, headers: customHeaders }
-          : { url, method, data, headers: customHeaders };
+      const requestConfig: AxiosRequestConfig = method === GET ? { url, method, params: data } : { url, method, data };
+
+      // if responseType is present then add to requestConfig
+      if (responseType) {
+        requestConfig.responseType = responseType;
+      }
 
       if (responseType) {
         requestConfig.responseType = responseType;

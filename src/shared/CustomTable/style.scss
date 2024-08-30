@@ -83,6 +83,12 @@
             border-bottom: 0;
           }
         }
+
+        &.selected-row {
+          .ant-table-cell {
+            background-color: var(--we-peep);
+          }
+        }
       }
     }
   }

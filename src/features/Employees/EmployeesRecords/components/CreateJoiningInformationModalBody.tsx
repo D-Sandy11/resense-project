@@ -47,8 +47,8 @@ const JoiningInformationCreateModalBody: React.FC<ICreateJoiningInformationModal
   filteredEmployeeTypes,
   handleEducationalUnitChange,
   handleRadioChange,
-  isModalOpen,
-  toggleModal,
+  isCreateModalOpen,
+  toggleCreateModal,
   radioValue,
   numberPreferenceForm,
 }) => {
@@ -250,7 +250,7 @@ const JoiningInformationCreateModalBody: React.FC<ICreateJoiningInformationModal
                 rules={validationSchema().employee_number}
               >
                 <AntdInput
-                  addonAfter={<SettingOutlined onClick={toggleModal} />}
+                  addonAfter={<SettingOutlined onClick={toggleCreateModal} />}
                   placeholder={translator("employee.employeeRecord.modal.employeeNumberPlaceholder")}
                   disabled={employeeDropdownList?.employee_number_logic?.auto_generate}
                 />
@@ -290,28 +290,28 @@ const JoiningInformationCreateModalBody: React.FC<ICreateJoiningInformationModal
               </AntdCol>
             )}
           </AntdRow>
-
-          {isModalOpen && (
-            <CustomModal
-              className="rs-org-modal rs-org-modal-md"
-              title={translator("employee.employeeRecord.modal.numberPreferenceTitle")}
-              isOpen={isModalOpen}
-              footer={null}
-              closable={false}
-              primaryButtonText={translator("employee.employeeRecord.modal.saveButtonText")}
-              cancelText={translator("employee.employeeRecord.modal.cancelButton")}
-              handlePrimaryButtonClick={numberPreferenceForm.submit}
-              handleOnCancel={toggleModal}
-            >
-              <EmployeeNumberPreferenceModalBody
-                form={numberPreferenceForm}
-                handleOnSubmit={handleOnNumberPreferenceSubmit}
-                handleRadioChange={handleRadioChange}
-                radioValue={radioValue}
-              />
-            </CustomModal>
-          )}
         </AntdFlex>
+
+        {isCreateModalOpen && (
+          <CustomModal
+            className="rs-org-modal rs-org-modal-md"
+            title={translator("employee.employeeRecord.modal.numberPreferenceTitle")}
+            isOpen={isCreateModalOpen}
+            footer={null}
+            closable={false}
+            primaryButtonText={translator("employee.employeeRecord.modal.saveButtonText")}
+            cancelText={translator("employee.employeeRecord.modal.cancelButton")}
+            handlePrimaryButtonClick={numberPreferenceForm.submit}
+            handleOnCancel={toggleCreateModal}
+          >
+            <EmployeeNumberPreferenceModalBody
+              form={numberPreferenceForm}
+              handleOnSubmit={handleOnNumberPreferenceSubmit}
+              handleRadioChange={handleRadioChange}
+              radioValue={radioValue}
+            />
+          </CustomModal>
+        )}
       </AntdFlex>
     </AntdForm>
   );

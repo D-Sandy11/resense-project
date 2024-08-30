@@ -18,8 +18,8 @@ const AccessRecordContainer: React.FC<IAccessRecordContainer> = ({ item }) => {
   } = useAppSelector((state: RootState) => state.login);
 
   // Create new employee modal state and toggle function
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const toggleModal = () => setIsModalOpen(!isModalOpen);
+  const [isCreateModalOpen, setIsModalOpen] = useState(false);
+  const toggleCreateModal = () => setIsModalOpen(!isCreateModalOpen);
 
   const [isStep1, setIsStep1] = useState(true);
   const handleSelectedStep = () => setIsStep1(!isStep1);
@@ -34,7 +34,7 @@ const AccessRecordContainer: React.FC<IAccessRecordContainer> = ({ item }) => {
   });
 
   const handleOnCancel = () => {
-    toggleModal();
+    toggleCreateModal();
     setIsStep1(true);
   };
 
@@ -42,8 +42,8 @@ const AccessRecordContainer: React.FC<IAccessRecordContainer> = ({ item }) => {
     <AccessRecordComponent
       orgType={attributes.organisation_type}
       item={item}
-      isModalOpen={isModalOpen}
-      toggleModal={toggleModal}
+      isCreateModalOpen={isCreateModalOpen}
+      toggleCreateModal={toggleCreateModal}
       isStep1={isStep1}
       handleSelectedStep={handleSelectedStep}
       employeesFormFields={employeesList?.employee_form_fields}

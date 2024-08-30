@@ -12,8 +12,8 @@ import { IAccessRecordComponent } from "@/features/Employees/EmployeesRecords/em
 const AccessRecordComponent: React.FC<IAccessRecordComponent> = ({
   orgType,
   item,
-  isModalOpen,
-  toggleModal,
+  isCreateModalOpen,
+  toggleCreateModal,
   isStep1,
   handleSelectedStep,
   employeesFormFields,
@@ -21,15 +21,15 @@ const AccessRecordComponent: React.FC<IAccessRecordComponent> = ({
 }) => {
   return (
     <AntdFlex>
-      <AntdButton type="link" onClick={toggleModal}>
+      <AntdButton type="link" onClick={toggleCreateModal}>
         {translator("employee.employeeRecord.accessRecordText")}
       </AntdButton>
 
-      {isModalOpen && (
+      {isCreateModalOpen && (
         <CustomModal
           className="full-screen-modal"
           title={translator("employee.employeeRecord.modal.accessRecordTitle")}
-          isOpen={isModalOpen}
+          isOpen={isCreateModalOpen}
           footer={null}
           closable={false}
           primaryButtonText={translator("employee.employeeRecord.modal.nextButton")}

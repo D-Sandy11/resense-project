@@ -90,7 +90,7 @@ type ICommonType =
 interface ISortTableProps<T extends ICommonType> {
   isLoading?: boolean;
   components?: IComponents | ICustomTableComponents;
-  rowClassName?: () => string;
+  rowClassName?: (record: T) => string;
   dataSource: T[];
   columns: ColumnsType<T>;
   scroll?: { y?: number | string; x?: number | true | string };

@@ -80,6 +80,9 @@ export const FORMFIELDS = "employee_form_fields";
 export const EMPLOYEES_URL = "employees";
 export const EMPLOYEES_DROPDOWN_URL = "employees/employees_list";
 export const SEND_INVITATION_URL = "employees/send_invitations";
+export const DOWNLOAD_BULK_CREATE_TEMPLATE_URL = "employees/bulk_template";
+export const UPLOAD_BULK_CREATE_URL = "employees/bulk_create/upload";
+export const IMPORT_BULK_CREATE_URL = "employees/bulk_create/import";
 
 //OrgSettings APIs
 export const ORG_SETTING_URL = "org_settings";
