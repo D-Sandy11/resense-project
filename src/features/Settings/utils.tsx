@@ -89,7 +89,7 @@ export const universitySettingsMenuOptions = (orgType: string) => {
 
     const departmentIndex = menuOptions.findIndex((option) => option.path === DEPARTMENTS);
 
-    // Insert EDUCATIONAL_UNIT after ERP_COORDINATOR
+    // Insert BOARD_OF_STUDIES after ERP_COORDINATOR
     menuOptions.splice(departmentIndex + 1, 0, {
       title: translator("settings.menuOptions.boardOfStudies"),
       path: BOARD_OF_STUDIES,
