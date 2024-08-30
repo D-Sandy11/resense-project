@@ -20,11 +20,13 @@ const ApprovalBasedModuleComponent: React.FC<IApprovalList> = ({
   handleSave,
   handleCancel,
 }) => {
+  console.log("approvalListData in component", approvalListData);
+  const flag = approvalListData?.data?.attributes?.to_set;
   return (
     <AntdFlex vertical gap={16} className="flex-1 ovf-y">
       <AntdFlex justify="space-between" className="rs-sub-page-head">
         <Title level={5} className="fw-bold">
-          {translator("settings.approvalBasedModule.title")}
+          {translator("settings.menuOptions.approvalBasedModule")}
         </Title>
       </AntdFlex>
       <AntdFlex vertical gap="middle" className="flex-1 ovf-y">
@@ -36,7 +38,11 @@ const ApprovalBasedModuleComponent: React.FC<IApprovalList> = ({
         />
       </AntdFlex>
       <CustomModal
-        title="Set/Edit Module Name Process"
+        title={
+          flag
+            ? "Set " + approvalListData?.data?.attributes?.name + " Process"
+            : "Edit " + approvalListData?.data?.attributes?.name + " Process"
+        }
         isOpen={isModalOpen}
         closable={false}
         footer={null}
