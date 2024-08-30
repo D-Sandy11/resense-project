@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+
 import React from "react";
 import { AntdFlex, Typography } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
@@ -9,7 +11,7 @@ import { IApprovalList } from "../ApprovalBasedModule";
 
 const { Title } = Typography;
 
-const ApprovalBasedModuleComponent: React.FC<IApprovalList> = ({
+const ApprovalBasedModuleComponent: React.FC<IApprovalList | any> = ({
   isModalOpen,
   approvalListData,
   approvalBasedData,
@@ -20,8 +22,8 @@ const ApprovalBasedModuleComponent: React.FC<IApprovalList> = ({
   handleSave,
   handleCancel,
 }) => {
-  console.log("approvalListData in component", approvalListData);
   const flag = approvalListData?.data?.attributes?.to_set;
+  console.log("approvalListData in component", approvalListData);
   return (
     <AntdFlex vertical gap={16} className="flex-1 ovf-y">
       <AntdFlex justify="space-between" className="rs-sub-page-head">

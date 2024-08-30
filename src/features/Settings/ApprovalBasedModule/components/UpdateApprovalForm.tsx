@@ -1,6 +1,8 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+
 import React, { useState, useEffect } from "react";
 
-import { AntdForm, AntdButton, Select, AntdRadio, Typography, Space, AntdDivider, AntdFlex } from "@/core/AntdWrappers";
+import { AntdForm, AntdButton, Select, AntdRadio, Typography, Space, AntdDivider } from "@/core/AntdWrappers";
 import { PlusOutlined, DeleteOutlined } from "@ant-design/icons";
 import { RadioChangeEvent } from "antd/lib";
 
@@ -13,16 +15,16 @@ import translator from "@/i18n/translator";
 
 const { Title, Text } = Typography;
 
-const ApprovalProcessForm: React.FC<IApprovalProcessFormProps> = ({
+const ApprovalProcessForm: React.FC<IApprovalProcessFormProps | any> = ({
   approvalListData,
   employeeDetails,
   positionDetails,
   form,
   handleSubmit,
 }) => {
-  const [approverLevels, setApproverLevels] = useState<number[]>([]);
-  const [approverEnabled, setApproverEnabled] = useState<boolean>(false);
-  const [isIssuerRequired, setIsIssuerRequired] = useState<boolean>(false);
+  const [approverLevels, setApproverLevels] = useState<number[] | any>([]);
+  const [approverEnabled, setApproverEnabled] = useState<boolean | any>(false);
+  const [isIssuerRequired, setIsIssuerRequired] = useState<boolean | any>(false);
   const [requesterType, setRequesterType] = useState<string>("student");
   const [initialValues, setInitialValues] = useState<{
     requester: string;
@@ -45,7 +47,7 @@ const ApprovalProcessForm: React.FC<IApprovalProcessFormProps> = ({
 
   useEffect(() => {
     if (approvalListData && approvalListData.data) {
-      const attributesData = approvalListData?.data?.attributes;
+      const attributesData = approvalListData.data.attributes;
       const { is_issuer_required, requester, approver, issuer } = attributesData;
 
       const updatedInitialValues: typeof initialValues = {
@@ -87,7 +89,7 @@ const ApprovalProcessForm: React.FC<IApprovalProcessFormProps> = ({
       }
 
       if (approver && approver.data && approver.data.length > 0) {
-        const approverLevels = [...new Set(approver.data.map((a) => a.attributes.order))];
+        const approverLevels = [...new Set(approver.data.map((a: any) => a.attributes.order))];
         setApproverLevels(approverLevels);
 
         const positionsByLevel: { [key: number]: string[] } = {};
@@ -105,7 +107,7 @@ const ApprovalProcessForm: React.FC<IApprovalProcessFormProps> = ({
           }
         });
 
-        approverLevels.forEach((level) => {
+        approverLevels.forEach((level: any) => {
           updatedInitialValues[`approverPosition${level}`] = positionsByLevel[level] || [];
           updatedInitialValues[`approverEmployee${level}`] = employeesByLevel[level] || [];
         });
@@ -138,7 +140,7 @@ const ApprovalProcessForm: React.FC<IApprovalProcessFormProps> = ({
   };
 
   const removeApproverLevel = (level: number) => {
-    const updatedLevels = approverLevels.filter((l) => l !== level);
+    const updatedLevels = approverLevels.filter((l: any) => l !== level);
     setApproverLevels(updatedLevels);
   };
 
@@ -237,7 +239,7 @@ const ApprovalProcessForm: React.FC<IApprovalProcessFormProps> = ({
       {approverEnabled && (
         <>
           <Text type="secondary">{translator("settings.approvalBasedModule.approverMessage")}</Text>
-          {approverLevels.map((level) => (
+          {approverLevels.map((level: any) => (
             <Space key={level} align="baseline">
               <AntdForm.Item label={`Level ${level}`} style={{ marginBottom: 0 }}>
                 <Space size="large">
@@ -280,11 +282,11 @@ const ApprovalProcessForm: React.FC<IApprovalProcessFormProps> = ({
           <AntdButton type="dashed" onClick={addApproverLevel} style={{ width: "60%" }}>
             <PlusOutlined /> {translator("settings.approvalBasedModule.addApproverLabel")}
           </AntdButton>
-          <AntdFlex>
+          {/* <AntdFlex>
             {"Note: By updating approver levels," +
               approvalListData?.data?.attributes?.no_of_pending_request +
               " all pending requests will go to the first approver"}
-          </AntdFlex>
+          </AntdFlex> */}
         </>
       )}
 

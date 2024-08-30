@@ -94,7 +94,7 @@ interface ISortTableProps<T extends ICommonType> {
   components?: IComponents | ICustomTableComponents;
   rowClassName?: (record: T) => string;
   dataSource: T[];
-  columns: ColumnsType<T>;
+  columns: ColumnsType<T> | any;
   scroll?: { y?: number | string; x?: number | true | string };
   onRow?: () => { onClick: () => void };
   footer?: () => ReactNode;
