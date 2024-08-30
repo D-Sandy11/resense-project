@@ -23,8 +23,9 @@ import { skipToken } from "@reduxjs/toolkit/query";
 import { setNotification } from "@/shared/Notification/slice";
 import { ERROR } from "@/utils/constants/appConstants";
 import translator from "@/i18n/translator";
-import { DeleteOutlined, EyeOutlined, PaperClipOutlined } from "@/core/AntdIconsWrappers";
-import { s3ClientSingleton } from "@/shared/DigitalOceanDocsUtils/Containers/S3Client";
+import { DeleteOutlined, PaperClipOutlined } from "@/core/AntdIconsWrappers";
+
+import { NA } from "@/features/Settings/AcademicMasters/ProgramStructures/constants";
 
 const {
   PROGRAM_NAME,
@@ -38,11 +39,12 @@ const {
   DEPARTMENT,
   DOCUMENT,
   MAP_TO_PARENT_PROGRAM,
+  INSTITUTE_PROGRAM_CODE,
+  CBCS_OR_ELECTIVE_COURSE,
 } = FORM_KEYS;
 
 const ProgramInfoContainer: React.FC<any> = ({ form }) => {
   const dispatch = useAppDispatch();
-
   const [facultyDisabled, setFacultyDisabled] = useState(true);
 
   const maxSizeMB = 5;
@@ -88,7 +90,7 @@ const ProgramInfoContainer: React.FC<any> = ({ form }) => {
   );
 
   // Query to fetch parent program data
-  const { data: parentProgramData } = useFetchProgramQuery(
+  const { data: parentProgramData, isFetching: isParentProgramFetching } = useFetchProgramQuery(
     selectedParentProgram && selectedParentProgram !== "NA"
       ? {
           uid: selectedParentProgram,
@@ -169,6 +171,7 @@ const ProgramInfoContainer: React.FC<any> = ({ form }) => {
       [DEPARTMENT]: undefined,
       [FACULTY_OF_STUDY]: undefined,
       [SUB_FACULTY_OF_STUDY]: undefined,
+      [MAP_TO_PARENT_PROGRAM]: NA,
     });
     setFacultyDisabled(false);
   };
@@ -178,6 +181,7 @@ const ProgramInfoContainer: React.FC<any> = ({ form }) => {
     form.setFieldsValue({
       [FACULTY_OF_STUDY]: undefined,
       [SUB_FACULTY_OF_STUDY]: undefined,
+      [MAP_TO_PARENT_PROGRAM]: NA,
     });
 
     if (facultyData && facultyData?.length > 0) {
@@ -185,6 +189,25 @@ const ProgramInfoContainer: React.FC<any> = ({ form }) => {
     }
   };
 
+  //Handle on map to parent change
+  const handleOnParentChange = (value: string) => {
+    if (value !== NA) {
+      form.setFieldsValue({
+        [FACULTY_OF_STUDY]: parentProgram[FACULTY_OF_STUDY],
+        [SUB_FACULTY_OF_STUDY]: parentProgram[SUB_FACULTY_OF_STUDY],
+        [INSTITUTE_PROGRAM_CODE]: parentProgram[INSTITUTE_PROGRAM_CODE],
+        [CBCS_OR_ELECTIVE_COURSE]: parentProgram[CBCS_OR_ELECTIVE_COURSE],
+      });
+    } else {
+      //update faculty and subfaculrt according to department
+      updateFacultyAndSubFaculty(facultyData);
+
+      //reset INSTITUTE_PROGRAM_CODE, CBCS_OR_ELECTIVE_COURSE
+      form.resetFields([INSTITUTE_PROGRAM_CODE, CBCS_OR_ELECTIVE_COURSE]);
+    }
+  };
+
+  //Update faculty and subfaculty once department changes
   const updateFacultyAndSubFaculty = (facultyData: any) => {
     form.setFieldsValue({
       [FACULTY_OF_STUDY]: facultyData[0]?.value,
@@ -199,21 +222,19 @@ const ProgramInfoContainer: React.FC<any> = ({ form }) => {
     }
   };
 
+  //handle on commencement year change
   const handleOnCommencementYearChange = () => {
     form.setFieldsValue({ [YEAR_OF_IMPLEMENTATION]: null });
   };
 
+  //handle on Remove file
   const handleRemoveFile = () => {
     form.setFieldsValue({
       [DOCUMENT]: null,
     });
   };
 
-  const handleViewFileClick = (file: any) => {
-    const filePath = file?.originFileObj ? file?.originFileObj?.attributes.url : file?.attributes.url;
-    s3ClientSingleton.viewFile(filePath);
-  };
-
+  //Handle on file change
   const onFileChange = (info: UploadChangeParam<UploadFile<File>>) => {
     const fileList: any = info.fileList;
 
@@ -227,6 +248,7 @@ const ProgramInfoContainer: React.FC<any> = ({ form }) => {
     });
   };
 
+  //File validations before file upload
   const beforeUpload = (file: File) => {
     if (file.size > maxSizeBytes) {
       dispatch(
@@ -240,6 +262,7 @@ const ProgramInfoContainer: React.FC<any> = ({ form }) => {
     return false;
   };
 
+  // Custom file list renderer for upload file field
   const customItemRender = () => {
     return (
       selectedDocument && (
@@ -260,7 +283,6 @@ const ProgramInfoContainer: React.FC<any> = ({ form }) => {
             </AntdFlex>
             <AntdFlex>
               <AntdFlex align="middle" gap="small">
-                {!selectedDocument.name && <EyeOutlined onClick={() => handleViewFileClick(selectedDocument)} />}
                 <DeleteOutlined onClick={() => handleRemoveFile()} />
               </AntdFlex>
             </AntdFlex>
@@ -270,12 +292,19 @@ const ProgramInfoContainer: React.FC<any> = ({ form }) => {
     );
   };
 
-  // Effect to update form fields when data is fetched
+  // Effect to update form fields when facultyData is fetched
   useEffect(() => {
     if (facultyData && !isFetching) {
       updateFacultyAndSubFaculty(facultyData);
     }
   }, [facultyData, isFetching]);
+
+  // Effect to update dependent fields when parentProgramData is fetched
+  useEffect(() => {
+    if (parentProgramData && !isParentProgramFetching && selectedParentProgram !== NA) {
+      handleOnParentChange(selectedParentProgram);
+    }
+  }, [parentProgramData, isParentProgramFetching, selectedParentProgram]);
 
   return (
     <ProgramInfoModal
@@ -293,6 +322,7 @@ const ProgramInfoContainer: React.FC<any> = ({ form }) => {
       handleOnDepartmentChange={handleOnDepartmentChange}
       handleOnCommencementYearChange={handleOnCommencementYearChange}
       handleOnManualProgramCode={handleOnManualProgramCode}
+      handleOnParentChange={handleOnParentChange}
       beforeUpload={beforeUpload}
       onFileChange={onFileChange}
       facultyDisabled={facultyDisabled}

@@ -57,6 +57,7 @@ const ProgramInfoModal: React.FC<any> = ({
   handleOnEducationlevelChange,
   handleOnDepartmentChange,
   handleOnCommencementYearChange,
+  handleOnParentChange,
   handleOnManualProgramCode,
   beforeUpload,
   onFileChange,
@@ -235,7 +236,7 @@ const ProgramInfoModal: React.FC<any> = ({
                 ]}
                 validateTrigger={["onBlur", "onChange"]}
               >
-                <AntdSelect options={parentProgramOptions} />
+                <AntdSelect options={parentProgramOptions} onChange={handleOnParentChange} />
               </AntdForm.Item>
             </AntdCol>
             <AntdCol span={8}>
