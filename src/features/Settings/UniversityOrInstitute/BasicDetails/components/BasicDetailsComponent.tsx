@@ -60,6 +60,7 @@ const BasicDetailsComponent: React.FC<IBasicDetailsComponentProps> = ({
 
               <Text className="fs-4 form-text">{basicDetailsInitialValues.uniInstName}</Text>
             </AntdFlex>
+
             <AntdFlex vertical>
               <Text className="fs-3 form-label-text d-block mb-0.5">
                 {translator("settings.uniInstDetails.displayName")}

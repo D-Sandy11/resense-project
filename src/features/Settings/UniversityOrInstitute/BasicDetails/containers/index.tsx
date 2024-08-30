@@ -84,6 +84,7 @@ const BasicDetailContainer: React.FC<IBasicDetailContainerProps> = ({ organisati
         email: values.emailId,
         phone: values.contactNumber,
         establishment_year: values.establishment_year,
+        display_name: values.displayName,
         address: {
           line1: values.addressLine1,
           line2: values.addressLine2,

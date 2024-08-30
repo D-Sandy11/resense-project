@@ -8,7 +8,7 @@ import FacultyOfStudyComponent from "@/features/Settings/AcademicMasters/Faculty
 import {
   useCreateNewFacultyOfStudyMutation,
   useFetchFacultyOfStudyListQuery,
-  useFetchSubFacultyListQuery,
+  useFetchOrgSpecificSubFacultyListQuery,
 } from "@/features/Settings/AcademicMasters/FacultyOfStudy/api";
 import departmentsApi from "@/features/Settings/Departments/api";
 
@@ -32,7 +32,7 @@ const FacultyOfStudy: React.FC = () => {
   const { data: facultyOfStudyList, isLoading } = useFetchFacultyOfStudyListQuery();
 
   // Query to fetch sub-faculty list
-  const { data: subFacultyListData } = useFetchSubFacultyListQuery({ value: ["sub_faculties"] });
+  const { data: subFacultyListData } = useFetchOrgSpecificSubFacultyListQuery();
 
   // Mutation to create new admin
   const [createNewFacultyOfStudyMutation] = useCreateNewFacultyOfStudyMutation();
