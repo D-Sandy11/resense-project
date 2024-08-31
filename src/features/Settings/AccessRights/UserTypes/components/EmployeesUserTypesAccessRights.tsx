@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 
 import { AntdCol, AntdRow, AntdFlex, AntdButton, AntdTypography } from "@/core/AntdWrappers";
 
@@ -9,7 +9,13 @@ import translator from "@/i18n/translator";
 
 import { themeConfig } from "@/ThemeConfig";
 import { USER_TYPES_EMPLOYEES } from "../constants";
-import { useGetEmployeesDataQuery, useUpdateUserTypesAccessRightsMutation } from "../api";
+import {
+  useGetEmployeesDataQuery,
+  useGetUserTypesAccessRightsQuery,
+  useUpdateUserTypesAccessRightsMutation,
+} from "../api";
+import { formatAccessRightsToApiData, transformAccessRightsData } from "@/shared/AccessRightsTable/FormatAccessRights";
+import { EMPLOYEE } from "../utils";
 
 const { Text } = AntdTypography;
 
@@ -19,6 +25,21 @@ const { D_TEACHING_ALL, D_NON_TEACHING_ALL, UG_TECHING_FY, UG_NON_TEACHING_FY, U
 const EmployeesUserTypesAccessRights: React.FC = () => {
   const [editAccessRightsModal, setEditAccessRightsModal] = useState(false);
   const [userType, setUserType] = useState("");
+
+  const [accessRightsData, setAccessRightsData] = useState();
+  const [formattedAccessRights, setFormattedAccessRights] = useState<any>();
+
+  const { data: userTypesAccessRights } = useGetUserTypesAccessRightsQuery({
+    user_type: EMPLOYEE,
+  });
+
+  useEffect(() => {
+    if (userTypesAccessRights?.data) {
+      // formattedAccessRights = transformAccessRightsData(userTypesAccessRights.data);
+      setFormattedAccessRights(transformAccessRightsData(userTypesAccessRights.data));
+      console.log("formatted access rights", formattedAccessRights);
+    }
+  }, [userTypesAccessRights]);
 
   const [updateUserTypesAccessRights] = useUpdateUserTypesAccessRightsMutation();
   const { data } = useGetEmployeesDataQuery();
@@ -39,20 +60,33 @@ const EmployeesUserTypesAccessRights: React.FC = () => {
   };
 
   // const userType = "user type";
-
   const getAccessRightsData = (data) => {
     console.log("access rights data -------------------", data);
+    setAccessRightsData(data);
   };
 
+  // const updateAccessRightsClick = () => {
+  //   // const updateData: {
+  //   //   id: ,
+  //   //   accessRightsData: ,
+  //   // }
+  //   // const response = updateUserTypesAccessRights();
+  //   // if (response?.data?.success) {
+  //   // }
+  // };
+
   const updateAccessRightsClick = () => {
-    // const updateData: {
-    //   id: ,
-    //   accessRightsData: ,
-    // }
-    // const response = updateUserTypesAccessRights();
-    // if (response?.data?.success) {
-    // }
+    debugger;
+    console.log("accessRightsData", accessRightsData);
+    const accessRightsApiData = formatAccessRightsToApiData(accessRightsData);
+
+    const response = updateUserTypesAccessRights(accessRightsApiData);
+
+    if (response?.data?.success) {
+      toggleEditAccessRightsModal();
+    }
   };
+
   const deptNames = ["a", "b", "c", "d", "e", "f", "g", "h", "i"];
   const rows = [];
   for (let i = 0; i < nonAcademicDepartments?.length; i += 4) {
@@ -182,7 +216,7 @@ const EmployeesUserTypesAccessRights: React.FC = () => {
                         </AntdButton>
                       </>
                     )}
-                    {(educationalLevels?.ug || educationalLevels?.pg || educationalLevels?.phd) && (
+                    {(educationalLevels?.b_ug || educationalLevels?.c_pg || educationalLevels?.d_phd) && (
                       <>
                         <AntdButton
                           onClick={() => {
@@ -224,7 +258,11 @@ const EmployeesUserTypesAccessRights: React.FC = () => {
             handleOnCancel={toggleEditAccessRightsModal}
             className="full-screen-modal"
           >
-            <UserTypesAccessRightsModal getAccessRightsData={getAccessRightsData} userType={userType} />
+            <UserTypesAccessRightsModal
+              getAccessRightsData={getAccessRightsData}
+              userType={userType}
+              accessRightsData={formattedAccessRights}
+            />
           </CustomModal>
         )}
       </AntdFlex>

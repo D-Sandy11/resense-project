@@ -10,7 +10,7 @@ import translator from "@/i18n/translator";
 import { useGetUserTypesAccessRightsQuery, useUpdateUserTypesAccessRightsMutation } from "../api";
 import { useLocation } from "react-router-dom";
 import { userTypesList } from "../utils";
-import { transformAccessRightsData } from "@/shared/AccessRightsTable/FormatAccessRights";
+import { formatAccessRightsToApiData, transformAccessRightsData } from "@/shared/AccessRightsTable/FormatAccessRights";
 
 const StudentParentsAccessRights: React.FC = () => {
   const [editAccessRightsModal, setEditAccessRightsModal] = useState(false);
@@ -27,34 +27,48 @@ const StudentParentsAccessRights: React.FC = () => {
 
   const location = useLocation();
   const currentPath: string = location.pathname.split("/").pop() || "";
-  console.log("location", location.pathname.split("/").pop());
 
   const { data: userTypesAccessRights } = useGetUserTypesAccessRightsQuery({
     user_type: userTypesList[currentPath],
   });
   const [updateUserTypesAccessRights] = useUpdateUserTypesAccessRightsMutation();
 
-  let formattedAccessRights;
+  const [formattedAccessRights, setFormattedAccessRights] = useState<any>();
+
+  // let formattedAccessRights;
   useEffect(() => {
     if (userTypesAccessRights?.data) {
-      formattedAccessRights = transformAccessRightsData(userTypesAccessRights.data);
+      // formattedAccessRights = transformAccessRightsData(userTypesAccessRights.data);
+      setFormattedAccessRights(transformAccessRightsData(userTypesAccessRights.data));
       console.log("formatted access rights", formattedAccessRights);
     }
   }, [userTypesAccessRights]);
 
-  console.log("userTypesAccessRights", userTypesAccessRights);
+  // let formattedAccessRights;
+  useEffect(() => {
+    if (formattedAccessRights) {
+      // debugger
+      const a = formatAccessRightsToApiData(formattedAccessRights);
+      // debugger
+      console.log("formatted access rights", a);
+    }
+  }, [formattedAccessRights]);
+
+  console.log("formattedAccessRights", typeof formattedAccessRights, formattedAccessRights);
 
   const userType = "user type";
 
-  // const
-  // const userTypesAccessRights = {};
   const getAccessRightsData = (data) => {
     console.log("access rights data -------------------", data);
     setAccessRightsData(data);
   };
 
   const updateAccessRightsClick = () => {
-    const response = updateUserTypesAccessRights(accessRightsData);
+    debugger
+    console.log("accessRightsData", accessRightsData);
+    const accessRightsApiData = formatAccessRightsToApiData(accessRightsData);
+
+    const response = updateUserTypesAccessRights(accessRightsApiData);
 
     if (response?.data?.success) {
       toggleEditAccessRightsModal();
@@ -81,11 +95,15 @@ const StudentParentsAccessRights: React.FC = () => {
           handleOnCancel={toggleEditAccessRightsModal}
           className="full-screen-modal"
         >
-          <UserTypesAccessRightsModal getAccessRightsData={getAccessRightsData} userType={userTypesList[currentPath]} />
+          <UserTypesAccessRightsModal
+            getAccessRightsData={getAccessRightsData}
+            userType={userTypesList[currentPath]}
+            accessRightsData={formattedAccessRights}
+          />
         </CustomModal>
       )}
       {/* show mode */}
-      <AccessRightsTable mode={"view"} accessRigthsData={formattedAccessRights} />
+      {formattedAccessRights && <AccessRightsTable mode={"view"} accessRigthsData={formattedAccessRights} />}
     </AntdFlex>
   );
 };

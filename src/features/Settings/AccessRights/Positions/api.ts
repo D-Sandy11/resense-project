@@ -4,6 +4,13 @@ import axiosBaseQuery from "@/axiosconfig/baseQuery";
 
 import { GET, POST, DELETE, PUT } from "@/utils/constants/apiConstants";
 import { ACCESS_RIGHTS_API_ENDPOINTS } from "@/utils/constants/urlConstant";
+import {
+  IPosition,
+  IPositionListResponse,
+  IPositionRequest,
+  IPositionResponse,
+  IPositionTypesListResponse,
+} from "./Positions";
 
 const { POSITIONS, POSITION_TYPES, REORDER } = ACCESS_RIGHTS_API_ENDPOINTS;
 
@@ -12,7 +19,7 @@ const accessRightsPositionsApi = createApi({
   baseQuery: axiosBaseQuery(),
   tagTypes: ["positionsList"],
   endpoints: (builder) => ({
-    getPositionsList: builder.query<IGetPositionsListResponse, void>({
+    getPositionsList: builder.query<IPositionListResponse, void>({
       query: (data) => ({
         url: POSITIONS,
         method: GET,
@@ -20,20 +27,20 @@ const accessRightsPositionsApi = createApi({
       }),
       providesTags: ["positionsList"],
     }),
-    getPosition: builder.query<IErpCoordinatorShowResponse, IErpCoordinatorShowRequest>({
+    getPosition: builder.query<IPositionResponse, void>({
       query: (data) => ({
         url: `${POSITIONS}/${data.uid}`,
         method: GET,
       }),
     }),
-    getPositionTypesList: builder.query<IErpCoordinatorsUsersListResponse, void>({
+    getPositionTypesList: builder.query<IPositionTypesListResponse, void>({
       query: (data) => ({
         url: `${POSITIONS}/${POSITION_TYPES}`,
         method: GET,
         data,
       }),
     }),
-    createPosition: builder.mutation<IAddErpCoordinatorResponse, IAddErpCoordinatorRequest>({
+    createPosition: builder.mutation<IPositionResponse, IPositionRequest>({
       query: (data) => ({
         url: POSITIONS,
         method: POST,
@@ -42,7 +49,7 @@ const accessRightsPositionsApi = createApi({
       }),
       invalidatesTags: ["positionsList"],
     }),
-    updatePosition: builder.mutation<IUpdateErpCoordinatorResponse, IUpdateErpCoordinatorRequest>({
+    updatePosition: builder.mutation<IPositionResponse, IPositionRequest>({
       query: (data) => ({
         url: `${POSITIONS}/${data.uid}`,
         method: PUT,
@@ -51,7 +58,7 @@ const accessRightsPositionsApi = createApi({
       }),
       invalidatesTags: ["positionsList"],
     }),
-    deletePosition: builder.mutation<IDeleteErpCoordinatorResponse, string>({
+    deletePosition: builder.mutation<IPositionResponse, string>({
       query: (uid) => ({
         url: `${POSITIONS}/${uid}`,
         method: DELETE,
@@ -59,7 +66,7 @@ const accessRightsPositionsApi = createApi({
       }),
       invalidatesTags: ["positionsList"],
     }),
-    reorderPositions: builder.mutation<any, any>({
+    reorderPositions: builder.mutation<IPositionResponse, IPosition>({
       query: (data) => ({
         url: `${POSITIONS}/${REORDER}`,
         method: PUT,

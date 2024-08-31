@@ -3,9 +3,25 @@ import { DELETE } from "@/features/Settings/constants";
 import translator from "@/i18n/translator";
 import AccessRightsTable from "@/shared/AccessRightsTable/AccessRightsTable";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
-import React from "react";
+import React, { useEffect, useState } from "react";
+import { useGetUserTypesAccessRightsQuery } from "../../UserTypes/api";
+import { EMPLOYEE } from "../../UserTypes/utils";
 
 const PositionsModalComponent: React.FC = ({ getAccessRightsData, positionTypes, formik, selectedAction }) => {
+  const { data: userTypesAccessRights } = useGetUserTypesAccessRightsQuery({
+    user_type: EMPLOYEE,
+  });
+
+  const [formattedAccessRights, setFormattedAccessRights] = useState<any>();
+
+  useEffect(() => {
+    if (userTypesAccessRights?.data) {
+      // formattedAccessRights = transformAccessRightsData(userTypesAccessRights.data);
+      setFormattedAccessRights(transformAccessRightsData(userTypesAccessRights.data));
+      console.log("formatted access rights", formattedAccessRights);
+    }
+  }, [userTypesAccessRights]);
+
   return (
     <>
       {selectedAction !== DELETE ? (

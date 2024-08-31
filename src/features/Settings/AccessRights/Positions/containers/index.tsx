@@ -45,7 +45,6 @@ const Positions: React.FC = () => {
   };
 
   const handleDoneButtonClick = async () => {
-    debugger;
     if (data) {
       const uids = data.map((item) => item.key);
       const response = await reorderPositions({

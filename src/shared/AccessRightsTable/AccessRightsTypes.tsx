@@ -1,132 +1,181 @@
 import { AlignType } from "rc-table/lib/interface";
 import { AntdCheckbox } from "@/core/AntdWrappers";
-import { IModuleData } from "./AccessRightsTable";
+import { IModuleData, VIEW, EDIT } from "./AccessRightsTable";
 
-// Enum for Access Rights
-enum AccessRight {
+// Enum definition for Access Rights
+export enum AccessRightEnum {
   Allowed = "allowed",
   NotAllowed = "not_allowed",
   Restricted = "restricted",
 }
 
-// TODO: ignore translations for now. will be added once work on access rights feature is finalized
+// Function to generate columns for the table
 export const accessRightsColumns = (
   handleCheckboxChange: (checked: boolean, key: string, column: keyof IModuleData) => void,
   expandedKeys: string[],
+  mode: typeof VIEW | typeof EDIT,
 ) => [
   {
     title: "Modules",
-    dataIndex: "title",
-    key: "title",
+    dataIndex: "menu_name",
+    key: "menu_name",
   },
   {
-    title: "Read",
-    dataIndex: "read",
-    key: "read",
-    render: (_: AccessRight, record: IModuleData) => (
+    title: "View",
+    dataIndex: "can_view",
+    key: "can_view",
+    render: (value: AccessRightEnum, record: IModuleData) => (
       <AntdCheckbox
-        checked={record.read === AccessRight.Allowed}
-        indeterminate={record.read === AccessRight.Restricted}
-        onChange={(e) => handleCheckboxChange(e.target.checked, record.key, "read")}
-        disabled={expandedKeys.includes(record.key) && record.isParent}
+        checked={value === AccessRightEnum.Allowed}
+        indeterminate={value === AccessRightEnum.Restricted}
+        onChange={
+          mode === EDIT && value !== AccessRightEnum.Restricted
+            ? (e) => handleCheckboxChange(e.target.checked, record.key, "can_view")
+            : undefined
+        }
+        style={{
+          cursor: "not-allowed",
+        }}
       />
     ),
     align: "center" as AlignType,
   },
   {
     title: "Create",
-    dataIndex: "create",
-    key: "create",
-    render: (_: AccessRight, record: IModuleData) => (
+    dataIndex: "can_create",
+    key: "can_create",
+    render: (value: AccessRightEnum, record: IModuleData) => (
       <AntdCheckbox
-        checked={record.create === AccessRight.Allowed}
-        indeterminate={record.create === AccessRight.Restricted}
-        onChange={(e) => handleCheckboxChange(e.target.checked, record.key, "create")}
-        disabled={expandedKeys.includes(record.key) && record.isParent}
+        checked={value === AccessRightEnum.Allowed}
+        indeterminate={value === AccessRightEnum.Restricted}
+        onChange={
+          mode === EDIT && value !== AccessRightEnum.Restricted
+            ? (e) => handleCheckboxChange(e.target.checked, record.key, "can_create")
+            : undefined
+        }
+        style={{
+          cursor: "not-allowed",
+        }}
       />
     ),
     align: "center" as AlignType,
   },
   {
-    title: "Edit",
-    dataIndex: "edit",
-    key: "edit",
-    render: (_: AccessRight, record: IModuleData) => (
+    title: "Update",
+    dataIndex: "can_update",
+    key: "can_update",
+    render: (value: AccessRightEnum, record: IModuleData) => (
       <AntdCheckbox
-        checked={record.edit === AccessRight.Allowed}
-        indeterminate={record.edit === AccessRight.Restricted}
-        onChange={(e) => handleCheckboxChange(e.target.checked, record.key, "edit")}
-        disabled={expandedKeys.includes(record.key) && record.isParent}
+        checked={value === AccessRightEnum.Allowed}
+        indeterminate={value === AccessRightEnum.Restricted}
+        onChange={
+          mode === EDIT && value !== AccessRightEnum.Restricted
+            ? (e) => handleCheckboxChange(e.target.checked, record.key, "can_update")
+            : undefined
+        }
+        style={{
+          cursor: "not-allowed",
+        }}
       />
     ),
     align: "center" as AlignType,
   },
   {
     title: "Delete",
-    dataIndex: "delete",
-    key: "delete",
-    render: (_: AccessRight, record: IModuleData) => (
+    dataIndex: "can_delete",
+    key: "can_delete",
+    render: (value: AccessRightEnum, record: IModuleData) => (
       <AntdCheckbox
-        checked={record.delete === AccessRight.Allowed}
-        indeterminate={record.delete === AccessRight.Restricted}
-        onChange={(e) => handleCheckboxChange(e.target.checked, record.key, "delete")}
-        disabled={expandedKeys.includes(record.key) && record.isParent}
+        checked={value === AccessRightEnum.Allowed}
+        indeterminate={value === AccessRightEnum.Restricted}
+        onChange={
+          mode === EDIT && value !== AccessRightEnum.Restricted
+            ? (e) => handleCheckboxChange(e.target.checked, record.key, "can_delete")
+            : undefined
+        }
+        style={{
+          cursor: "not-allowed",
+        }}
       />
     ),
     align: "center" as AlignType,
   },
   {
     title: "Verify",
-    dataIndex: "verify",
-    key: "verify",
-    render: (_: AccessRight, record: IModuleData) => (
+    dataIndex: "can_verify",
+    key: "can_verify",
+    render: (value: AccessRightEnum, record: IModuleData) => (
       <AntdCheckbox
-        checked={record.verify === AccessRight.Allowed}
-        indeterminate={record.verify === AccessRight.Restricted}
-        onChange={(e) => handleCheckboxChange(e.target.checked, record.key, "verify")}
-        disabled={expandedKeys.includes(record.key) && record.isParent}
+        checked={value === AccessRightEnum.Allowed}
+        indeterminate={value === AccessRightEnum.Restricted}
+        onChange={
+          mode === EDIT && value !== AccessRightEnum.Restricted
+            ? (e) => handleCheckboxChange(e.target.checked, record.key, "can_verify")
+            : undefined
+        }
+        style={{
+          cursor: "not-allowed",
+        }}
       />
     ),
     align: "center" as AlignType,
   },
   {
     title: "Freeze",
-    dataIndex: "freeze",
-    key: "freeze",
-    render: (_: AccessRight, record: IModuleData) => (
+    dataIndex: "can_freeze",
+    key: "can_freeze",
+    render: (value: AccessRightEnum, record: IModuleData) => (
       <AntdCheckbox
-        checked={record.freeze === AccessRight.Allowed}
-        indeterminate={record.freeze === AccessRight.Restricted}
-        onChange={(e) => handleCheckboxChange(e.target.checked, record.key, "freeze")}
-        disabled={expandedKeys.includes(record.key) && record.isParent}
+        checked={value === AccessRightEnum.Allowed}
+        indeterminate={value === AccessRightEnum.Restricted}
+        onChange={
+          mode === EDIT && value !== AccessRightEnum.Restricted
+            ? (e) => handleCheckboxChange(e.target.checked, record.key, "can_freeze")
+            : undefined
+        }
+        style={{
+          cursor: "not-allowed",
+        }}
       />
     ),
     align: "center" as AlignType,
   },
   {
     title: "Unfreeze",
-    dataIndex: "unfreeze",
-    key: "unfreeze",
-    render: (_: AccessRight, record: IModuleData) => (
+    dataIndex: "can_unfreeze",
+    key: "can_unfreeze",
+    render: (value: AccessRightEnum, record: IModuleData) => (
       <AntdCheckbox
-        checked={record.unfreeze === AccessRight.Allowed}
-        indeterminate={record.unfreeze === AccessRight.Restricted}
-        onChange={(e) => handleCheckboxChange(e.target.checked, record.key, "unfreeze")}
-        disabled={expandedKeys.includes(record.key) && record.isParent}
+        checked={value === AccessRightEnum.Allowed}
+        indeterminate={value === AccessRightEnum.Restricted}
+        onChange={
+          mode === EDIT && value !== AccessRightEnum.Restricted
+            ? (e) => handleCheckboxChange(e.target.checked, record.key, "can_unfreeze")
+            : undefined
+        }
+        style={{
+          cursor: "not-allowed",
+        }}
       />
     ),
     align: "center" as AlignType,
   },
   {
     title: "Administrative Access",
-    dataIndex: "administrativeAccess",
-    key: "administrativeAccess",
-    render: (_: AccessRight, record: IModuleData) => (
+    dataIndex: "can_administrative",
+    key: "can_administrative",
+    render: (value: AccessRightEnum, record: IModuleData) => (
       <AntdCheckbox
-        checked={record.administrativeAccess === AccessRight.Allowed}
-        indeterminate={record.administrativeAccess === AccessRight.Restricted}
-        onChange={(e) => handleCheckboxChange(e.target.checked, record.key, "administrativeAccess")}
-        disabled={expandedKeys.includes(record.key) && record.isParent}
+        checked={value === AccessRightEnum.Allowed}
+        indeterminate={value === AccessRightEnum.Restricted}
+        onChange={
+          mode === EDIT && value !== AccessRightEnum.Restricted
+            ? (e) => handleCheckboxChange(e.target.checked, record.key, "can_administrative")
+            : undefined
+        }
+        style={{
+          cursor: "not-allowed",
+        }}
       />
     ),
     align: "center" as AlignType,

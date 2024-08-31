@@ -4,11 +4,12 @@ import { useGetPositionTypesListQuery } from "../api";
 
 const PositionsModal: React.FC = ({ formik, selectedAction, getAccessRightsData }) => {
   const { data: positionTypes } = useGetPositionTypesListQuery();
-
+  // debugger
+  console.log("positionTypes", positionTypes);
   return (
     <PositionsModalComponent
       getAccessRightsData={getAccessRightsData}
-      positionTypes={positionTypes?.data}
+      positionTypes={positionTypes?.data?.position_type}
       formik={formik}
       selectedAction={selectedAction}
     />

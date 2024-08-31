@@ -26,7 +26,8 @@ const accessRightsUserTypesApi = createApi({
       IUpdateUserTypesAccessRightsRequest
     >({
       query: (data) => ({
-        url: `${ACCESS_RIGHTS}/${data.uid}`,
+        // url: `${ACCESS_RIGHTS}/${data.uid}`,
+        url: ACCESS_RIGHTS,
         method: PUT,
         data: data.accessRightsData,
         showSuccesNotification: true,
