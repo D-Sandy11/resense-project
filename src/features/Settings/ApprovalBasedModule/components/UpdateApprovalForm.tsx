@@ -1,15 +1,16 @@
 import React, { useState, useEffect } from "react";
 
-import { AntdForm, AntdButton, Select, AntdRadio, Typography, Space, AntdDivider } from "@/core/AntdWrappers";
-import { PlusOutlined, DeleteOutlined } from "@ant-design/icons";
+import { AntdForm, AntdButton, Select, AntdRadio, Typography, Space, AntdDivider, AntdFlex } from "@/core/AntdWrappers";
+import { PlusOutlined, DeleteOutlined } from "@/core/AntdIconsWrappers";
 import { RadioChangeEvent } from "antd/lib";
 
-import {
-  ApproverData,
-  IApprovalProcessFormProps,
-  RequesterData,
-} from "@/features/Settings/ApprovalBasedModule/ApprovalBasedModule";
 import translator from "@/i18n/translator";
+
+import {
+  IApproverData,
+  IApprovalProcessFormProps,
+  IRequesterData,
+} from "@/features/Settings/ApprovalBasedModule/ApprovalBasedModule";
 
 const { Title, Text } = Typography;
 
@@ -47,8 +48,6 @@ const ApprovalProcessForm: React.FC<IApprovalProcessFormProps> = ({
     if (approvalListData && approvalListData.data) {
       const attributesData = approvalListData.data.attributes;
 
-      console.log("attributesDataInconsole", attributesData);
-
       const { is_issuer_required, requester, approver, issuer } = attributesData;
 
       const updatedInitialValues: typeof initialValues = {
@@ -74,16 +73,16 @@ const ApprovalProcessForm: React.FC<IApprovalProcessFormProps> = ({
         if (userType.toLowerCase() === translator("settings.approvalBasedModule.positionEmployeeLabel")) {
           const selectedPositions = requester.data
             .filter(
-              (req: RequesterData) =>
+              (req: IRequesterData) =>
                 req.attributes.roleable_type === translator("settings.approvalBasedModule.PositionName"),
             )
-            .map((req: RequesterData) => req.attributes.roleable_id);
+            .map((req: IRequesterData) => req.attributes.roleable_id);
           const selectedEmployees = requester.data
             .filter(
-              (req: RequesterData) =>
+              (req: IRequesterData) =>
                 req.attributes.roleable_type === translator("settings.approvalBasedModule.EmployeeName"),
             )
-            .map((req: RequesterData) => req.attributes.roleable_id);
+            .map((req: IRequesterData) => req.attributes.roleable_id);
           updatedInitialValues.requesterPosition = selectedPositions;
           updatedInitialValues.requesterEmployee = selectedEmployees;
         }
@@ -91,14 +90,14 @@ const ApprovalProcessForm: React.FC<IApprovalProcessFormProps> = ({
 
       if (approver && approver.data && approver.data.length > 0) {
         const approverLevels: number[] = [
-          ...new Set(approver.data.map((a: ApproverData) => a.attributes.order as number)),
+          ...new Set(approver.data.map((a: IApproverData) => a.attributes.order as number)),
         ];
         setApproverLevels(approverLevels);
 
         const positionsByLevel: { [key: number]: string[] } = {};
         const employeesByLevel: { [key: number]: string[] } = {};
 
-        approver.data.forEach((a: ApproverData) => {
+        approver.data.forEach((a: IApproverData) => {
           const level = a.attributes.order;
           const id = String(a.attributes.roleable_id); // Convert to string
           const type = a.attributes.roleable_type;
@@ -119,16 +118,16 @@ const ApprovalProcessForm: React.FC<IApprovalProcessFormProps> = ({
       if (issuer && issuer.data && issuer.data.length > 0) {
         const selectedPositions = issuer.data
           .filter(
-            (iss: RequesterData) =>
+            (iss: IRequesterData) =>
               iss.attributes.roleable_type === translator("settings.approvalBasedModule.PositionName"),
           )
-          .map((iss: RequesterData) => iss.attributes.roleable_id);
+          .map((iss: IRequesterData) => iss.attributes.roleable_id);
         const selectedEmployees = issuer.data
           .filter(
-            (iss: RequesterData) =>
+            (iss: IRequesterData) =>
               iss.attributes.roleable_type === translator("settings.approvalBasedModule.EmployeeName"),
           )
-          .map((iss: RequesterData) => iss.attributes.roleable_id);
+          .map((iss: IRequesterData) => iss.attributes.roleable_id);
         updatedInitialValues.issuerPosition = selectedPositions;
         updatedInitialValues.issuerEmployee = selectedEmployees;
       }
@@ -186,14 +185,7 @@ const ApprovalProcessForm: React.FC<IApprovalProcessFormProps> = ({
             <AntdForm.Item
               name={translator("settings.approvalBasedModule.requesterPositionName")}
               noStyle
-              rules={[
-                ({ getFieldValue }) => ({
-                  required:
-                    getFieldValue("requesterEmployee")?.length === 0 &&
-                    getFieldValue("requesterPosition")?.length === 0,
-                  message: "This field is required",
-                }),
-              ]}
+              rules={[{ required: true, message: "This field is required field" }]}
             >
               <Select
                 mode="multiple"
@@ -202,24 +194,12 @@ const ApprovalProcessForm: React.FC<IApprovalProcessFormProps> = ({
                 options={positionData}
               ></Select>
             </AntdForm.Item>
-            <AntdForm.Item
-              name="requesterEmployee"
-              noStyle
-              rules={[
-                ({ getFieldValue }) => ({
-                  required:
-                    getFieldValue("requesterEmployee")?.length === 0 &&
-                    getFieldValue("requesterPosition")?.length === 0,
-                  message: "This field is required",
-                }),
-              ]}
-            >
+            <AntdForm.Item name="requesterEmployee" noStyle>
               <Select
                 mode="multiple"
                 placeholder={translator("settings.approvalBasedModule.employeePlaceHolder")}
                 style={{ width: 250 }}
                 options={employeeData}
-                onChange={(value) => console.log("Selected employee values:", value)}
               />
             </AntdForm.Item>
           </Space>
@@ -235,8 +215,12 @@ const ApprovalProcessForm: React.FC<IApprovalProcessFormProps> = ({
         rules={[{ required: true }]}
       >
         <AntdRadio.Group onChange={handleApproverChange}>
-          <AntdRadio value={translator("settings.approvalBasedModule.yesLabel")}>Yes</AntdRadio>
-          <AntdRadio value={translator("settings.approvalBasedModule.noLabel")}>No</AntdRadio>
+          <AntdRadio value={translator("settings.approvalBasedModule.yesLabel")}>
+            {translator("settings.approvalBasedModule.yesLabel")}
+          </AntdRadio>
+          <AntdRadio value={translator("settings.approvalBasedModule.noLabel")}>
+            {translator("settings.approvalBasedModule.noLabel")}
+          </AntdRadio>
         </AntdRadio.Group>
       </AntdForm.Item>
       {approverEnabled && (
@@ -258,11 +242,7 @@ const ApprovalProcessForm: React.FC<IApprovalProcessFormProps> = ({
                       options={positionData}
                     ></Select>
                   </AntdForm.Item>
-                  <AntdForm.Item
-                    name={`approverEmployee${level}`}
-                    noStyle
-                    rules={[{ required: true, message: "This field is required field" }]}
-                  >
+                  <AntdForm.Item name={`approverEmployee${level}`} noStyle>
                     <Select
                       mode="multiple"
                       placeholder={translator("settings.approvalBasedModule.employeePlaceHolder")}
@@ -285,11 +265,11 @@ const ApprovalProcessForm: React.FC<IApprovalProcessFormProps> = ({
           <AntdButton type="dashed" onClick={addApproverLevel} style={{ width: "60%" }}>
             <PlusOutlined /> {translator("settings.approvalBasedModule.addApproverLabel")}
           </AntdButton>
-          {/* <AntdFlex>
+          <AntdFlex>
             {"Note: By updating approver levels," +
               approvalListData?.data?.attributes?.no_of_pending_request +
               " all pending requests will go to the first approver"}
-          </AntdFlex> */}
+          </AntdFlex>
         </>
       )}
 
@@ -312,11 +292,7 @@ const ApprovalProcessForm: React.FC<IApprovalProcessFormProps> = ({
                   options={positionData}
                 ></Select>
               </AntdForm.Item>
-              <AntdForm.Item
-                name="issuerEmployee"
-                noStyle
-                rules={[{ required: true, message: "This field is required field" }]}
-              >
+              <AntdForm.Item name="issuerEmployee" noStyle>
                 <Select
                   mode="multiple"
                   placeholder={translator("settings.approvalBasedModule.employeePlaceHolder")}

@@ -1,10 +1,10 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-
 import React, { useState, useEffect } from "react";
 
 import { AntdForm } from "@/core/AntdWrappers";
 
 import ApprovalBasedModuleComponent from "@/features/Settings/ApprovalBasedModule/components";
+
+import translator from "@/i18n/translator";
 
 import {
   IApprovalBasedModule,
@@ -12,9 +12,12 @@ import {
   IRequesterRole,
   ITransformedValues,
   IValueResponse,
-  RequesterItem,
-  RoleableId,
+  IRequesterItem,
+  IRoleableId,
+  IRequester,
 } from "@/features/Settings/ApprovalBasedModule/ApprovalBasedModule";
+
+import { IModuleData } from "@/features/Settings/ApprovalBasedModule/ApprovalBasedModule";
 
 import {
   useFetchApprovalListQuery,
@@ -24,11 +27,9 @@ import {
   useLazyFetchApprovalDataQuery,
 } from "@/features/Settings/ApprovalBasedModule/api";
 
-import { IModuleData } from "@/features/Settings/ApprovalBasedModule/utils";
-
 const ApprovalBasedModuleContainer: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [selectedRecord, setSelectedRecord] = useState<IModuleData | null | any>(null);
+  const [selectedRecord, setSelectedRecord] = useState<IModuleData | null>(null);
   const { data: approvalList } = useFetchApprovalListQuery();
   const [fetchApprovalData, { data: approvalListData }] = useLazyFetchApprovalDataQuery();
 
@@ -44,9 +45,16 @@ const ApprovalBasedModuleContainer: React.FC = () => {
   useEffect(() => {
     if (selectedRecord) {
       form.setFieldsValue({
-        requester: selectedRecord.requester[0]?.user_type || "student",
-        approver: selectedRecord.approver.length > 0 ? "yes" : "no",
-        issuer: selectedRecord.issuer.length > 0 ? "yes" : "no",
+        requester:
+          selectedRecord?.requester?.[0]?.user_type || translator("settings.approvalBasedModule.requesterName"),
+        approver:
+          selectedRecord.approver.length > 0
+            ? translator("settings.approvalBasedModule.yesLabel")
+            : translator("settings.approvalBasedModule.noLabel"),
+        issuer:
+          selectedRecord.issuer.length > 0
+            ? translator("settings.approvalBasedModule.yesLabel")
+            : translator("settings.approvalBasedModule.noLabel"),
       });
     }
   }, [selectedRecord, form]);
@@ -58,11 +66,9 @@ const ApprovalBasedModuleContainer: React.FC = () => {
   };
 
   const handleSave = async (values: IValueResponse) => {
-    console.log("values", values);
     const payload = transformFormValuesToPayload(values, selectedRecord);
     try {
       await updateApprovalBasedModule({ uid: selectedRecord?.key, payload }).unwrap();
-      console.log("API Response:", payload);
       setIsModalOpen(false);
       setSelectedRecord(null);
     } catch (error) {
@@ -75,33 +81,25 @@ const ApprovalBasedModuleContainer: React.FC = () => {
     setSelectedRecord(null);
   };
 
+  //TODO make up N
   const approverLevels = ["1", "2", "3"];
   const getDeletedRoleableIds = (newValues: IValueResponse) => {
-    console.log("deleteableIds", newValues);
-
     // Extract roleable_id values from newValues based on categories
     const newRequesterIds = new Set(
-      newValues.requester === "Student" || newValues.requester === "Employee"
+      newValues.requester === translator("settings.approvalBasedModule.requesterName") ||
+      newValues.requester === translator("settings.approvalBasedModule.EmployeeName")
         ? [...(newValues.requesterPosition ?? []), ...(newValues.requesterEmployee ?? [])]
         : [],
     );
 
-    console.log("newRequesterIDs", newRequesterIds);
-
     const newApproverIds = new Set(
-      newValues.approver === "no"
+      newValues.approver === translator("settings.approvalBasedModule.noLabel")
         ? []
         : approverLevels.flatMap((level) => [
             ...(newValues[`approverPosition${level}`] ?? []),
             ...(newValues[`approverEmployee${level}`] ?? []),
           ]),
     );
-
-    console.log("newApprovaldeleteIds", newApproverIds);
-
-    const newIssuerIds = new Set([...(newValues.issuerPosition ?? []), ...(newValues.issuerEmployee ?? [])]);
-
-    console.log("newIssuerdeleteids", newIssuerIds);
 
     // Consolidate all existing roleable_ids from the approvalListData
     const existingRoles = [
@@ -110,18 +108,19 @@ const ApprovalBasedModuleContainer: React.FC = () => {
       ...(approvalListData?.data?.attributes?.issuer?.data ?? []),
     ];
 
-    console.log("ExistingRolesDelete", existingRoles);
-
     // Determine which roleable_ids are no longer present in new values
     const to_delete = existingRoles
       .filter((item) => {
         if (!item.attributes.roleable_id) return false;
 
         const isRequesterDeleted =
-          (newValues.requester === "Student" || newValues.requester === "Employee") &&
+          (newValues.requester === translator("settings.approvalBasedModule.requesterName") ||
+            newValues.requester === translator("settings.approvalBasedModule.EmployeeName")) &&
           !newRequesterIds.has(item.attributes.roleable_id);
 
-        const isApproverDeleted = newValues.approver === "no" || !newApproverIds.has(item.attributes.roleable_id);
+        const isApproverDeleted =
+          newValues.approver === translator("settings.approvalBasedModule.noLabel") ||
+          !newApproverIds.has(item.attributes.roleable_id);
 
         return isRequesterDeleted || isApproverDeleted;
       })
@@ -141,32 +140,29 @@ const ApprovalBasedModuleContainer: React.FC = () => {
     // Step 1: Extract existing roleable_ids categorized by type from approvalListData
     const existingRequesterIds = new Set(
       approvalListData?.data?.attributes?.requester?.data
-        .map((item: RequesterItem) => item.attributes.roleable_id)
+        .map((item: IRequesterItem) => item.attributes.roleable_id)
         .filter((id: string | number | null) => id !== null) ?? [],
     );
 
     const existingApproverIds = new Set(
       approvalListData?.data?.attributes?.approver?.data
-        .map((item: RequesterItem) => item.attributes.roleable_id)
+        .map((item: IRequesterItem) => item.attributes.roleable_id)
         .filter((id: string | number | null) => id !== null) ?? [],
     );
 
     const existingIssuerIds = new Set(
       approvalListData?.data?.attributes?.issuer?.data
-        .map((item: RequesterItem) => item.attributes.roleable_id)
+        .map((item: IRequesterItem) => item.attributes.roleable_id)
         .filter((id: string | number | null) => id !== null) ?? [],
     );
 
-    const existingData = [...existingRequesterIds, ...existingApproverIds, ...existingIssuerIds];
-    console.log("existingData", existingData);
-
     // Step 2: Extract new roleable_ids from form values and determine their type
     const requester: IRequesterRole[] = [];
-    if (values.requester === "position-employee") {
+    if (values.requester === translator("settings.approvalBasedModule.positionEmployeeLabel")) {
       if (values.requesterPosition) {
         requester.push(
           ...values.requesterPosition.map((id) => ({
-            roleable_type: "Position",
+            roleable_type: translator("settings.approvalBasedModule.PositionName"),
             roleable_id: id,
           })),
         );
@@ -174,7 +170,7 @@ const ApprovalBasedModuleContainer: React.FC = () => {
       if (values.requesterEmployee) {
         requester.push(
           ...values.requesterEmployee.map((id) => ({
-            roleable_type: "Employee",
+            roleable_type: translator("settings.approvalBasedModule.EmployeeName"),
             roleable_id: id,
           })),
         );
@@ -184,12 +180,12 @@ const ApprovalBasedModuleContainer: React.FC = () => {
     }
 
     const approver: IApproverOrIssuerRole[] = [];
-    if (values.approver === "yes") {
+    if (values.approver === translator("settings.approvalBasedModule.yesLabel")) {
       approverLevels.forEach((level) => {
         if (values[`approverPosition${level}`]) {
           approver.push(
             ...values[`approverPosition${level}`].map((id) => ({
-              roleable_type: "Position",
+              roleable_type: translator("settings.approvalBasedModule.PositionName"),
               roleable_id: id,
               order: level,
             })),
@@ -198,7 +194,7 @@ const ApprovalBasedModuleContainer: React.FC = () => {
         if (values[`approverEmployee${level}`]) {
           approver.push(
             ...values[`approverEmployee${level}`].map((id) => ({
-              roleable_type: "Employee",
+              roleable_type: translator("settings.approvalBasedModule.EmployeeName"),
               roleable_id: id,
               order: level,
             })),
@@ -212,7 +208,7 @@ const ApprovalBasedModuleContainer: React.FC = () => {
       if (values.issuerPosition) {
         issuer.push(
           ...values.issuerPosition.map((id) => ({
-            roleable_type: "Position",
+            roleable_type: translator("settings.approvalBasedModule.PositionName"),
             roleable_id: id,
           })),
         );
@@ -220,7 +216,7 @@ const ApprovalBasedModuleContainer: React.FC = () => {
       if (values.issuerEmployee) {
         issuer.push(
           ...values.issuerEmployee.map((id) => ({
-            roleable_type: "Employee",
+            roleable_type: translator("settings.approvalBasedModule.EmployeeName"),
             roleable_id: id,
           })),
         );
@@ -229,7 +225,7 @@ const ApprovalBasedModuleContainer: React.FC = () => {
 
     // Step 3: Determine newly added roleable_ids
     const newRequester = requester.filter(
-      (item: any) => item.roleable_id && !existingRequesterIds.has(item.roleable_id),
+      (item: IRequester) => item.roleable_id && !existingRequesterIds.has(item.roleable_id),
     );
 
     const newApprover = approver.filter((item) => item.roleable_id && !existingApproverIds.has(item.roleable_id));
@@ -256,19 +252,17 @@ const ApprovalBasedModuleContainer: React.FC = () => {
       moduleName: module.attributes.name,
       requester:
         module.attributes.requester?.data
-          .filter((role: RoleableId) => role.attributes.roleable_name !== null)
-          .map((role: RoleableId) => role.attributes.roleable_name) || [],
+          .filter((role: IRoleableId) => role.attributes.roleable_name !== null)
+          .map((role: IRoleableId) => role.attributes.roleable_name) || [],
       approver:
         module.attributes.approver?.data
-          .filter((role: RoleableId) => role.attributes.roleable_name !== null)
-          .map((role: RoleableId) => role.attributes.roleable_name) || [],
+          .filter((role: IRoleableId) => role.attributes.roleable_name !== null)
+          .map((role: IRoleableId) => role.attributes.roleable_name) || [],
       issuer:
         module.attributes.issuer?.data
-          .filter((role: RoleableId) => role.attributes.roleable_name !== null)
-          .map((role: RoleableId) => role.attributes.roleable_name) || [],
+          .filter((role: IRoleableId) => role.attributes.roleable_name !== null)
+          .map((role: IRoleableId) => role.attributes.roleable_name) || [],
     })) || [];
-
-  console.log("approvalBasedData", approvalBasedData);
 
   return (
     <ApprovalBasedModuleComponent

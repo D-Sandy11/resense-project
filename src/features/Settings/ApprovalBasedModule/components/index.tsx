@@ -1,11 +1,16 @@
 import React from "react";
+
 import { AntdFlex, Typography } from "@/core/AntdWrappers";
-import translator from "@/i18n/translator";
-import { CustomTable } from "@/shared/CustomTable";
-import { approvalBasedColumns } from "../utils";
-import CustomModal from "@/shared/CustomModal";
+
 import UpdateApprovalFormComponent from "./UpdateApprovalForm";
-import { IApprovalList } from "../ApprovalBasedModule";
+import CustomModal from "@/shared/CustomModal";
+import { CustomTable } from "@/shared/CustomTable";
+
+import translator from "@/i18n/translator";
+
+import { IApprovalList } from "@/features/Settings/ApprovalBasedModule/ApprovalBasedModule";
+
+import { approvalBasedColumns } from "@/features/Settings/ApprovalBasedModule/utils";
 
 const { Title } = Typography;
 
@@ -22,7 +27,6 @@ const ApprovalBasedModuleComponent: React.FC<IApprovalList> = ({
   attributesData,
 }) => {
   const flag = attributesData?.to_set;
-  console.log("approvalListData in component", approvalListData);
   return (
     <AntdFlex vertical gap={16} className="flex-1 ovf-y">
       <AntdFlex justify="space-between" className="rs-sub-page-head">
@@ -39,13 +43,21 @@ const ApprovalBasedModuleComponent: React.FC<IApprovalList> = ({
         />
       </AntdFlex>
       <CustomModal
-        title={flag ? "Set " + attributesData?.name + " Process" : "Edit " + attributesData?.name + " Process"}
+        title={
+          flag
+            ? translator("settings.approvalBasedModule.setText") +
+              attributesData?.name +
+              translator("settings.approvalBasedModule.processText")
+            : translator("settings.approvalBasedModule.editText") +
+              attributesData?.name +
+              translator("settings.approvalBasedModule.processText")
+        }
         isOpen={isModalOpen}
         closable={false}
         footer={null}
         width={700}
-        primaryButtonText="Save"
-        cancelText="Cancel"
+        primaryButtonText={translator("settings.approvalBasedModule.saveBtn")}
+        cancelText={translator("settings.approvalBasedModule.cancelBtn")}
         handleOnCancel={handleCancel}
         handlePrimaryButtonClick={form.submit}
         className="rs-org-modal rs-org-modal-md"
@@ -56,7 +68,6 @@ const ApprovalBasedModuleComponent: React.FC<IApprovalList> = ({
           approvalListData={approvalListData}
           employeeDetails={employeeDetails}
           positionDetails={positionDetails}
-          attributesData={attributesData}
         />
       </CustomModal>
     </AntdFlex>
