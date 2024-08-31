@@ -1,6 +1,6 @@
 import React from "react";
 
-import QuestionTypeModalBody from "@/features/Academics/QuestionBank/components/QuestionTypeModalBody.tsx";
+import QuestionTypeModalBody from "@/features/Academics/QuestionBank/components/QuestionTypeModalBodyComponent.tsx";
 
 import { AntdButton, AntdCard, AntdCol, AntdFlex, AntdInput, AntdRow, AntdTypography } from "@/core/AntdWrappers";
 import { CustomTable } from "@/shared/CustomTable";
