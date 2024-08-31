@@ -89,9 +89,7 @@ const ApprovalProcessForm: React.FC<IApprovalProcessFormProps> = ({
       }
 
       if (approver && approver.data && approver.data.length > 0) {
-        const approverLevels: number[] = [
-          ...new Set(approver.data.map((a: IApproverData) => a.attributes.order as number)),
-        ];
+        const approverLevels = [...new Set(approver.data.map((a: IApproverData) => a.attributes.order))] as number[];
         setApproverLevels(approverLevels);
 
         const positionsByLevel: { [key: number]: string[] } = {};

@@ -265,3 +265,5 @@ export interface IModuleData {
   approver: string[];
   issuer: string[];
 }
+
+export interface Inumber {}
