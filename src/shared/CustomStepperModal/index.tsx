@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { AntdButton, AntdFlex, AntdForm, AntdModal, Typography } from "@/core/AntdWrappers";
 import CustomStepper from "../CustomStepper";
+import CustomSpinner from "../CustomSpinner";
 
 const { Title } = Typography;
 
@@ -10,6 +11,7 @@ const CustomStepperModal: React.FC<any> = ({
   title,
   isOpen,
   width,
+  formName,
   closable = false,
   steps,
   primaryButtonText,
@@ -19,6 +21,8 @@ const CustomStepperModal: React.FC<any> = ({
   handleOnSubmit,
   initialValues,
   className,
+  isEdit = false,
+  isLoading = false,
 }) => {
   const [currentStep, setCurrentStep] = useState(0);
   const [submittable, setSubmittable] = React.useState<boolean>(false);
@@ -46,6 +50,10 @@ const CustomStepperModal: React.FC<any> = ({
       .then(() => setSubmittable(true))
       .catch(() => setSubmittable(false));
   }, [form, values]);
+
+  React.useEffect(() => {
+    form.setFieldsValue(initialValues);
+  }, [initialValues]);
 
   return (
     <AntdModal
@@ -76,9 +84,20 @@ const CustomStepperModal: React.FC<any> = ({
       closable={closable}
       className={className}
     >
-      <AntdForm form={form} onFinish={handleFinish} layout="vertical" initialValues={initialValues} id="wizardForm">
-        <CustomStepper steps={steps(form, currentStep)} current={currentStep} />
-      </AntdForm>
+      {isLoading ? (
+        <CustomSpinner />
+      ) : (
+        <AntdForm
+          form={form}
+          name={formName}
+          onFinish={handleFinish}
+          layout="vertical"
+          initialValues={initialValues}
+          id="wizardForm"
+        >
+          <CustomStepper steps={steps(form, currentStep, isEdit, initialValues)} current={currentStep} />
+        </AntdForm>
+      )}
     </AntdModal>
   );
 };

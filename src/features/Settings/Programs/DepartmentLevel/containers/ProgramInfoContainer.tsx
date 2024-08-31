@@ -43,7 +43,7 @@ const {
   CBCS_OR_ELECTIVE_COURSE,
 } = FORM_KEYS;
 
-const ProgramInfoContainer: React.FC<any> = ({ form }) => {
+const ProgramInfoContainer: React.FC<any> = ({ form, isEdit, initialValues }) => {
   const dispatch = useAppDispatch();
   const [facultyDisabled, setFacultyDisabled] = useState(true);
 
@@ -115,8 +115,6 @@ const ProgramInfoContainer: React.FC<any> = ({ form }) => {
   const programTypesOptions = systemConstantsData?.data?.[PROGRAM_TYPES];
   const facultyData = facultySubFacultyData?.data || [];
   const parentProgram = parentProgramData?.data?.attributes;
-
-  console.log(parentProgram);
 
   //parent program options with NA value
   const parentProgramOptions = parentProgramOptionData?.data?.program_list
@@ -203,7 +201,10 @@ const ProgramInfoContainer: React.FC<any> = ({ form }) => {
       updateFacultyAndSubFaculty(facultyData);
 
       //reset INSTITUTE_PROGRAM_CODE, CBCS_OR_ELECTIVE_COURSE
-      form.resetFields([INSTITUTE_PROGRAM_CODE, CBCS_OR_ELECTIVE_COURSE]);
+      form.setFieldsValue({
+        [INSTITUTE_PROGRAM_CODE]: null,
+        [CBCS_OR_ELECTIVE_COURSE]: undefined,
+      });
     }
   };
 
@@ -331,7 +332,8 @@ const ProgramInfoContainer: React.FC<any> = ({ form }) => {
       selectedEducationLevel={selectedEducationLevel}
       selectedSubFacultyOfStudy={selectedSubFacultyOfStudy}
       customItemRender={customItemRender}
-      isCreate={true}
+      isEdit={isEdit}
+      initialValues={initialValues}
     />
   );
 };

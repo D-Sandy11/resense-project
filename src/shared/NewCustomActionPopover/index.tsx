@@ -27,8 +27,9 @@ const NewCustomActionPopoverComponent: React.FC<INewCustomActionPopoverComponent
   children,
   className,
   handleOnEditSubmit,
-  isEdit,
+  isCustomStepperModal,
   initialValues,
+  isLoading = false,
 }) => {
   //Find item from action list
   const findActionFromActionList = (item: string) => actionListArray.find((action: IAction) => action.key === item);
@@ -75,12 +76,13 @@ const NewCustomActionPopoverComponent: React.FC<INewCustomActionPopoverComponent
         <MoreOutlined />
       </AntdPopver>
       {/* Added this conditional rendering in case of custom stepper modal form */}
-      {isEdit ? (
+      {isCustomStepperModal ? (
         <CustomStepperModal
           className="full-screen-modal"
           title={"Edit Department-Level Program"}
           isOpen={isModalOpen}
           footer={null}
+          formName={formName}
           width={1000}
           closable={false}
           primaryButtonText={"Continue"}
@@ -89,6 +91,8 @@ const NewCustomActionPopoverComponent: React.FC<INewCustomActionPopoverComponent
           handleOnSubmit={handleOnEditSubmit}
           steps={steps}
           initialValues={initialValues}
+          isEdit={true}
+          isLoading={isLoading}
         />
       ) : (
         <NewCustomModal

@@ -67,7 +67,6 @@ const ProgramInfoModal: React.FC<any> = ({
   selectedSubFacultyOfStudy,
   customItemRender,
   orgType,
-  // isCreate,
 }) => {
   const isFyAcademicsApplicable = selectedEducationLevel === "b_ug" && selectedSubFacultyOfStudy === "engineering";
   const isBranchTransferApplicable =
@@ -226,7 +225,6 @@ const ProgramInfoModal: React.FC<any> = ({
               />
               <AntdForm.Item
                 required
-                initialValue="NA"
                 name={MAP_TO_PARENT_PROGRAM}
                 rules={[
                   {

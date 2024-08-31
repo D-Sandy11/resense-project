@@ -6,7 +6,7 @@ import CustomTabs from "@/shared/CustomTab";
 import { AntdButton, AntdFlex } from "@/core/AntdWrappers";
 import Title from "antd/es/typography/Title";
 import translator from "@/i18n/translator";
-import { steps, tabItems } from "../../utils";
+import { initialValues, steps, tabItems } from "../../utils";
 import programApi, { useCreateProgramMutation, useFetchProgramListQuery, useUpdateProgramMutation } from "../../api";
 import { useAppDispatch, useAppSelector } from "@/redux/reduxHooks";
 import { RootState } from "@/redux/store";
@@ -145,12 +145,15 @@ const DepartmentLevel: React.FC = () => {
             isOpen={isModalOpen}
             footer={null}
             width={1000}
+            formName={"createProgram"}
             closable={false}
             primaryButtonText={"Continue"}
             cancelText={"Cancel"}
             handleOnCancel={handleonStepperCancel}
             handleOnSubmit={handleOnSubmit}
             steps={steps}
+            isEdit={false}
+            initialValues={initialValues}
           />
         </AntdFlex>
 

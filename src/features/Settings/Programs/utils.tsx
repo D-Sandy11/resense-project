@@ -36,6 +36,38 @@ const {
   DOCUMENT,
 } = FORM_KEYS;
 
+export const initialValues: any = {
+  [PROGRAM_NAME]: "",
+  [PROGRAM_TYPE]: "",
+  [EDUCATION_LEVEL]: "",
+  [DEPARTMENT]: "",
+  [BLUNODE_PROGRAM_CODE]: "",
+  [COMMENCEMENT_YEAR]: "",
+  [CLOSURE_YEAR]: "",
+  [EDUCATIONAL_UNIT]: "",
+  [MAP_TO_PARENT_PROGRAM]: "",
+  [FACULTY_OF_STUDY]: "",
+  [SUB_FACULTY_OF_STUDY]: "",
+  [INSTITUTE_PROGRAM_CODE]: "",
+  [IS_BLUNODE_PROGRAM_CODE]: "",
+  [FY_ACADEMICS_APPLICABLE]: "",
+  [BRANCH_TRANSFER_APPLICABLE]: "",
+  [LABEL_STUDENYT_ENROLL_NO]: "",
+  [CBCS_OR_ELECTIVE_COURSE]: "",
+  [YEAR_OF_IMPLEMENTATION]: "",
+  [DOCUMENT]: "",
+  // [HONORS]: [],
+  // [DOUBLE_MINOR]: [],
+  // [1]: [],
+  // [2]: [],
+  // [3]: [],
+  // [4]: [],
+  // [5]: [],
+  // [6]: [],
+  // [PROGRAM_AFFILIATION]: [],
+  // [PROGRAM_INTAKE]: [],
+};
+
 //Keeping this in utils because its reusable
 export const tabItems = (programList: any, organisationType: string) => [
   {
@@ -222,11 +254,11 @@ export const termTypesColumns = () => [
 
 //Steps
 
-export const steps = (form: any, current: any) => [
+export const steps = (form: any, current: any, isEdit: boolean, initialValues: any) => [
   {
     key: "1",
     label: translator("settings.program.stepper.label.ProgramInfo"),
-    content: <ProgramInfoContainer form={form} current={current} />,
+    content: <ProgramInfoContainer form={form} current={current} isEdit={isEdit} initialValues={initialValues} />,
   },
   {
     key: "2",
@@ -266,15 +298,5 @@ export const updatedInitialValues = (programData: any | undefined) => ({
   [CBCS_OR_ELECTIVE_COURSE]: programData?.[CBCS_OR_ELECTIVE_COURSE],
   [YEAR_OF_IMPLEMENTATION]: programData?.[YEAR_OF_IMPLEMENTATION],
   [DOCUMENT]: programData?.[DOCUMENT],
-});
-
-//Initial values of close program Form
-export const updatedCloseProgramInitialValues = (programData: any | undefined) => ({
-  [PROGRAM_NAME]: programData?.[PROGRAM_NAME],
-  [PROGRAM_TYPE]: programData?.[PROGRAM_TYPE],
-  [EDUCATION_LEVEL]: programData?.[EDUCATION_LEVEL],
-  [DEPARTMENT]: programData?.[DEPARTMENT],
-  [BLUNODE_PROGRAM_CODE]: programData?.[BLUNODE_PROGRAM_CODE],
-  [COMMENCEMENT_YEAR]: programData?.[COMMENCEMENT_YEAR],
   [CLOSURE_YEAR]: programData?.[CLOSURE_YEAR],
 });

@@ -4,7 +4,7 @@ import { Form } from "antd";
 
 import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
 
-import { programActionList, updatedCloseProgramInitialValues, updatedInitialValues } from "../../utils";
+import { programActionList, updatedInitialValues } from "../../utils";
 import { CLOSE_PROGRAM, DELETE, EDIT, PROGRAM_TYPES } from "@/features/Settings/constants";
 import CustomConfirmDeleteModal from "@/shared/CustomConfirmDeleteModal";
 import CloseProgram from "../../SharedComponents/CloseProgram";
@@ -23,6 +23,7 @@ import { useFetchProgramStructureConstantsQuery } from "@/features/Settings/Acad
 import { FORM_KEYS } from "../../constants";
 import { useAppSelector } from "@/redux/reduxHooks";
 import { RootState } from "@/redux/store";
+import CustomSpinner from "@/shared/CustomSpinner";
 
 const { COMMENCEMENT_YEAR, CLOSURE_YEAR, EDUCATION_LEVEL } = FORM_KEYS;
 interface IActionPopoverContainer {
@@ -38,10 +39,6 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
 
   // Maintaining the selected action name
   const [selectedAction, setSelectedAction] = useState<string | null>(null);
-
-  //initial values for update form
-  const [initialValues, setInitialValues] = useState<any | object>({});
-  const [closeProgramInitialValues, setCloseProgramInitialValues] = useState<any | object>({});
 
   //Create a form instance
   const [form] = Form.useForm();
@@ -91,7 +88,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
   const [closeProgram] = useCloseProgramMutation();
 
   //Query to fetch selected program  data
-  const { data, refetch } = useFetchProgramQuery(
+  const { data, refetch, isLoading } = useFetchProgramQuery(
     (isClose || isEdit) && isModalOpen
       ? {
           uid: item.uid,
@@ -101,7 +98,18 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
 
   const programData = data?.data?.attributes;
 
-  const formName = isDelete ? "deleteProgram" : "editProgram";
+  const formName = () => {
+    switch (selectedAction) {
+      case EDIT:
+        return "editProgram";
+      case CLOSE_PROGRAM:
+        return "closeProgram";
+      case DELETE:
+        return "deleteProgram";
+      default:
+        return "deleteProgram";
+    }
+  };
 
   const handleOnEditSubmit = (values: any, currentStep: any) => {
     console.log("hehe", values, currentStep);
@@ -142,21 +150,15 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
     }
   }, [refetch, isModalOpen, isEdit, isClose]);
 
+  //Update initialvalues of program
   useEffect(() => {
     const newInitialValues = updatedInitialValues(programData);
-    setInitialValues(newInitialValues);
-    form.setFieldsValue(newInitialValues);
-  }, [programData, form]);
-
-  useEffect(() => {
-    const newInitialValues = updatedCloseProgramInitialValues(programData);
-    setCloseProgramInitialValues(newInitialValues);
     form.setFieldsValue(newInitialValues);
   }, [programData, form]);
 
   return (
     <NewCustomActionPopoverComponent
-      formName={formName}
+      formName={formName()}
       actionListArray={programActionList(programData?.status)}
       form={form}
       isOpen={isOpen}
@@ -166,20 +168,21 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
       selectedAction={selectedAction || ""}
       setSelectedAction={setSelectedAction}
       handleOnEditSubmit={handleOnEditSubmit}
-      isEdit={isEdit}
+      isCustomStepperModal={isEdit}
       className={isDelete ? "rs-org-modal rs-org-modal-sm" : "rs-org-modal rs-org-modal-md"}
-      initialValues={initialValues}
+      initialValues={updatedInitialValues(programData)}
+      isLoading={isLoading}
     >
       <AntdForm
         layout="vertical"
-        initialValues={isDelete ? {} : closeProgramInitialValues}
+        initialValues={isDelete ? {} : updatedInitialValues(programData)}
         form={form}
-        name={formName}
+        name={formName()}
         onFinish={handleOnSubmit}
       >
         {isDelete ? (
           <CustomConfirmDeleteModal value={item.name} />
-        ) : (
+        ) : !isLoading ? (
           <CloseProgram
             isDepartment={true}
             systemConstantsData={systemConstantsData?.data}
@@ -188,6 +191,8 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
             commencementYearOptions={commencementYearData?.data?.academic_years_dropdown}
             yearOfImplementationOptions={yearOfImplementationData?.data?.academic_years_dropdown}
           />
+        ) : (
+          <CustomSpinner />
         )}
       </AntdForm>
     </NewCustomActionPopoverComponent>
