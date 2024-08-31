@@ -67,6 +67,7 @@ const ProgramInfoModal: React.FC<any> = ({
   selectedSubFacultyOfStudy,
   customItemRender,
   orgType,
+  isEdit,
 }) => {
   const isFyAcademicsApplicable = selectedEducationLevel === "b_ug" && selectedSubFacultyOfStudy === "engineering";
   const isBranchTransferApplicable =
@@ -140,7 +141,7 @@ const ProgramInfoModal: React.FC<any> = ({
                 ]}
                 validateTrigger={["onBlur", "onChange"]}
               >
-                <AntdSelect options={programTypesOptions} />
+                <AntdSelect disabled={isEdit} options={programTypesOptions} />
               </AntdForm.Item>
             </AntdCol>
             <AntdCol span={8}>
@@ -156,7 +157,7 @@ const ProgramInfoModal: React.FC<any> = ({
                 ]}
                 validateTrigger={["onBlur", "onChange"]}
               >
-                <AntdSelect options={eduLevelOptions} onChange={handleOnEducationlevelChange} />
+                <AntdSelect disabled={isEdit} options={eduLevelOptions} onChange={handleOnEducationlevelChange} />
               </AntdForm.Item>
             </AntdCol>
             <AntdCol span={8}>
@@ -172,7 +173,7 @@ const ProgramInfoModal: React.FC<any> = ({
                 ]}
                 validateTrigger={["onBlur", "onChange"]}
               >
-                <AntdSelect options={departmentOptions} onChange={handleOnDepartmentChange} />
+                <AntdSelect disabled={isEdit} options={departmentOptions} onChange={handleOnDepartmentChange} />
               </AntdForm.Item>
             </AntdCol>
             <AntdCol span={8}>
@@ -188,7 +189,11 @@ const ProgramInfoModal: React.FC<any> = ({
                 ]}
                 validateTrigger={["onBlur", "onChange"]}
               >
-                <AntdSelect options={commencementYearOptions} onChange={handleOnCommencementYearChange} />
+                <AntdSelect
+                  disabled={isEdit}
+                  options={commencementYearOptions}
+                  onChange={handleOnCommencementYearChange}
+                />
               </AntdForm.Item>
             </AntdCol>
             <AntdCol span={8}>
@@ -204,7 +209,10 @@ const ProgramInfoModal: React.FC<any> = ({
                 ]}
                 validateTrigger={["onBlur", "onChange"]}
               >
-                <AntdInput placeholder={translator("settings.academicMasters.programStructure.programStructureName")} />
+                <AntdInput
+                  disabled={isEdit}
+                  placeholder={translator("settings.academicMasters.programStructure.programStructureName")}
+                />
               </AntdForm.Item>
             </AntdCol>
           </AntdRow>
@@ -225,6 +233,7 @@ const ProgramInfoModal: React.FC<any> = ({
               />
               <AntdForm.Item
                 required
+                initialValue={"NA"}
                 name={MAP_TO_PARENT_PROGRAM}
                 rules={[
                   {
@@ -234,7 +243,7 @@ const ProgramInfoModal: React.FC<any> = ({
                 ]}
                 validateTrigger={["onBlur", "onChange"]}
               >
-                <AntdSelect options={parentProgramOptions} onChange={handleOnParentChange} />
+                <AntdSelect disabled={isEdit} options={parentProgramOptions} onChange={handleOnParentChange} />
               </AntdForm.Item>
             </AntdCol>
             <AntdCol span={8}>
@@ -250,7 +259,7 @@ const ProgramInfoModal: React.FC<any> = ({
                 ]}
                 validateTrigger={["onBlur", "onChange"]}
               >
-                <AntdSelect disabled={facultyDisabled} options={facultiesOptions} />
+                <AntdSelect disabled={facultyDisabled || isEdit} options={facultiesOptions} />
               </AntdForm.Item>
             </AntdCol>
             <AntdCol span={8}>
@@ -266,7 +275,7 @@ const ProgramInfoModal: React.FC<any> = ({
                 ]}
                 validateTrigger={["onBlur", "onChange"]}
               >
-                <AntdSelect options={subFacultiesOptions} />
+                <AntdSelect disabled={isEdit} options={subFacultiesOptions} />
               </AntdForm.Item>
             </AntdCol>
             <AntdCol span={8}>
@@ -299,7 +308,7 @@ const ProgramInfoModal: React.FC<any> = ({
                   },
                 ]}
               >
-                <AntdRadio.Group>
+                <AntdRadio.Group disabled={isEdit}>
                   <AntdRadio value={true}>{"New - System Generated"}</AntdRadio>
                   <AntdRadio value={false}>{"New - Enter Manually"}</AntdRadio>
                 </AntdRadio.Group>
@@ -318,7 +327,7 @@ const ProgramInfoModal: React.FC<any> = ({
                 ]}
                 validateTrigger={["onBlur", "onChange"]}
               >
-                <AntdInput placeholder={"Enter Program Code"} onBlur={handleOnManualProgramCode} />
+                <AntdInput disabled={isEdit} placeholder={"Enter Program Code"} onBlur={handleOnManualProgramCode} />
               </AntdForm.Item>
             </AntdCol>
           </AntdRow>
@@ -346,7 +355,7 @@ const ProgramInfoModal: React.FC<any> = ({
                 },
               ]}
             >
-              <AntdRadio.Group>
+              <AntdRadio.Group disabled={isEdit}>
                 <AntdRadio value={true}>{"Yes"}</AntdRadio>
                 <AntdRadio value={false}>{"No"}</AntdRadio>
               </AntdRadio.Group>
@@ -364,7 +373,7 @@ const ProgramInfoModal: React.FC<any> = ({
                 },
               ]}
             >
-              <AntdRadio.Group>
+              <AntdRadio.Group disabled={isEdit}>
                 <AntdRadio value={true}>{"Yes"}</AntdRadio>
                 <AntdRadio value={false}>{"No"}</AntdRadio>
               </AntdRadio.Group>
