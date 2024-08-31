@@ -1,18 +1,4 @@
 import React, { useEffect, useState } from "react";
-import { CKEditor, CKEditorContext } from "@ckeditor/ckeditor5-react";
-import {
-  Context,
-  Bold,
-  Italic,
-  ContextWatchdog,
-  Heading,
-  Image, // Added Image plugin
-  Link,
-  Underline,
-  InlineEditor,
-} from "ckeditor5";
-import "ckeditor5/ckeditor5.css";
-
 import {
   AntdButton,
   AntdCard,
@@ -30,15 +16,18 @@ import Checkbox from "antd/es/checkbox/Checkbox";
 import Group from "antd/es/checkbox/Group";
 import translator from "@/i18n/translator";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
+import CustomCkEditor from "@/shared/CustomCkEditor";
 
 import { humanizeText } from "@/utils/textUtils";
 
 import { IQuestionBankModalBody } from "@/features/Academics/QuestionBank/QuestionBank";
 
 import { themeConfig } from "@/ThemeConfig";
+import { QUESTION_TYPE } from "@/features/Academics/QuestionBank/constant";
 
 const { Text } = AntdTypography;
 const { Item } = AntdForm;
+const { ESSAY, TRUE_FALSE, MULTIPLE_CHOICE, MULTIPLE_RESPONSE } = QUESTION_TYPE;
 
 const QuestionBankModalBody: React.FC<IQuestionBankModalBody> = ({
   form,
@@ -125,21 +114,14 @@ const QuestionBankModalBody: React.FC<IQuestionBankModalBody> = ({
                         initialValue={initialValues?.question}
                         rules={[{ required: true, message: translator("questionBank.validations.question") }]}
                       >
-                        <CKEditorContext context={Context} contextWatchdog={ContextWatchdog}>
-                          <CKEditor
-                            editor={InlineEditor}
-                            data={initialValues?.question}
-                            config={{
-                              plugins: [Bold, Heading, Image, Italic, Link, Underline],
-                              toolbar: ["bold", "italic", "underline", "link"],
-                            }}
-                            onChange={(event, editor) => {
-                              const data = editor.getData();
-                              form.setFieldsValue({ question: data });
-                              console.log(event);
-                            }}
-                          />
-                        </CKEditorContext>
+                        <CustomCkEditor
+                          editorType={"Inline"}
+                          data={initialValues?.question}
+                          toolbar={["bold", "italic", "underline", "link"]}
+                          onChange={(content) => {
+                            form.setFieldsValue({ question: content });
+                          }}
+                        />
                       </Item>
                     </AntdCol>
                   </AntdRow>
@@ -184,12 +166,12 @@ const QuestionBankModalBody: React.FC<IQuestionBankModalBody> = ({
                   </AntdFlex>
                 )}
 
-                {(questionType === "multiple_choice" ||
-                  questionType === "true_false" ||
-                  questionType === "multiple_response" ||
-                  subQuestionType === "multiple_choice" ||
-                  subQuestionType === "true_false" ||
-                  subQuestionType === "multiple_response") && (
+                {(questionType === MULTIPLE_CHOICE ||
+                  questionType === TRUE_FALSE ||
+                  questionType === MULTIPLE_RESPONSE ||
+                  subQuestionType === MULTIPLE_CHOICE ||
+                  subQuestionType === TRUE_FALSE ||
+                  subQuestionType === MULTIPLE_RESPONSE) && (
                   <AntdCard className="rs-ord-add-card">
                     <AntdFlex vertical={true} gap={12} className="rs-ord-add-card-list px-1 py-0.75">
                       <CustomAsteriskMark value={translator("questionBank.answerOption")} />
@@ -225,10 +207,10 @@ const QuestionBankModalBody: React.FC<IQuestionBankModalBody> = ({
                           </AntdCol>
                         </AntdRow>
                       ))}
-                      {(questionType === "multiple_choice" ||
-                        questionType === "multiple_response" ||
-                        subQuestionType === "multiple_choice" ||
-                        subQuestionType === "multiple_response") && (
+                      {(questionType === MULTIPLE_CHOICE ||
+                        questionType === MULTIPLE_RESPONSE ||
+                        subQuestionType === MULTIPLE_CHOICE ||
+                        subQuestionType === MULTIPLE_RESPONSE) && (
                         <AntdRow>
                           <AntdButton
                             type="primary"
@@ -243,7 +225,7 @@ const QuestionBankModalBody: React.FC<IQuestionBankModalBody> = ({
                   </AntdCard>
                 )}
 
-                {(questionType === "essay" || subQuestionType === "essay") && (
+                {(questionType === ESSAY || subQuestionType === ESSAY) && (
                   <AntdFlex vertical gap={22}>
                     <CustomAsteriskMark value={translator("questionBank.refernceAnswer")} />
                     {Object.entries(options ?? {}).map(([key]) => (
@@ -262,15 +244,15 @@ const QuestionBankModalBody: React.FC<IQuestionBankModalBody> = ({
                     ))}
                   </AntdFlex>
                 )}
-                {questionType != "essay" && subQuestionType != "essay" && (
+                {questionType != ESSAY && subQuestionType != ESSAY && (
                   <AntdFlex vertical={true} gap={12}>
                     <CustomAsteriskMark value={translator("questionBank.rightAnswer")} />
                     <AntdRow gutter={150}>
                       <AntdCol>
-                        {questionType === "multiple_choice" ||
-                        questionType === "true_false" ||
-                        subQuestionType === "multiple_choice" ||
-                        subQuestionType === "true_false" ? (
+                        {questionType === MULTIPLE_CHOICE ||
+                        questionType === TRUE_FALSE ||
+                        subQuestionType === MULTIPLE_CHOICE ||
+                        subQuestionType === TRUE_FALSE ? (
                           <Item
                             name="correct_answer"
                             rules={[{ required: true, message: translator("questionBank.validations.correct_answer") }]}

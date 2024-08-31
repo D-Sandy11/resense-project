@@ -164,6 +164,10 @@ export interface IQuestionBankDropdownApiResponse {
   message: string;
 }
 
+export interface IFecthDropDown {
+  difficulty_level: IDropdownValues[];
+  question_types: IDropdownValues[];
+}
 export interface IQuestionTypeModalBody {
   questionBankDropdownList: IQuestionBankDropdownApiResponse.data;
   questionTypes: IDropdownValues[];

@@ -1,23 +1,10 @@
 import React from "react";
-import {
-  Context,
-  Bold,
-  Italic,
-  ContextWatchdog,
-  Heading,
-  Image, // Added Image plugin
-  Link,
-  Underline,
-  InlineEditor,
-} from "ckeditor5";
-import { CKEditor, CKEditorContext } from "@ckeditor/ckeditor5-react";
-import Group from "antd/es/checkbox/Group";
-import { Checkbox } from "antd";
 
 import QuestionBankModalBody from "@/features/Academics/QuestionBank/components/QuestionBankModalBody";
 
 import {
   AntdButton,
+  AntdCheckbox,
   AntdCol,
   AntdCollapse,
   AntdDivider,
@@ -28,17 +15,17 @@ import {
   AntdSpace,
   AntdTypography,
 } from "@/core/AntdWrappers";
+import Group from "antd/es/checkbox/Group";
 import translator from "@/i18n/translator";
 import CustomModal from "@/shared/CustomModal";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
+import CustomCkEditor from "@/shared/CustomCkEditor";
 
 import { initialValue, stripHtmlTags } from "@/features/Academics/QuestionBank/utils";
 import { humanizeText } from "@/utils/textUtils";
 
 import { FORM } from "@/features/Academics/QuestionBank/constant";
 import { IComprehensiveQuestionModalBody } from "@/features/Academics/QuestionBank/QuestionBank";
-
-import "ckeditor5/ckeditor5.css";
 
 const { Text } = AntdTypography;
 const { Item } = AntdForm;
@@ -89,7 +76,7 @@ const ComprehensiveQuestionModalBody: React.FC<IComprehensiveQuestionModalBody> 
         <>
           <AntdFlex vertical={true}>
             <AntdFlex vertical={true} gap={12}>
-              <AntdTypography.Text className="fs-5 fw-medium">{translator("questionBank.detail")}</AntdTypography.Text>
+              <Text className="fs-5 fw-medium">{translator("questionBank.detail")}</Text>
               <AntdRow gutter={152}>
                 <AntdCol span={24}>
                   <Item
@@ -97,21 +84,14 @@ const ComprehensiveQuestionModalBody: React.FC<IComprehensiveQuestionModalBody> 
                     initialValue={initialValues?.question}
                     rules={[{ required: true, message: translator("questionBank.validations.question") }]}
                   >
-                    <CKEditorContext context={Context} contextWatchdog={ContextWatchdog}>
-                      <CKEditor
-                        editor={InlineEditor}
-                        data={initialValues?.question}
-                        config={{
-                          plugins: [Bold, Heading, Image, Italic, Link, Underline],
-                          toolbar: ["bold", "italic", "underline", "link"],
-                        }}
-                        onChange={(event, editor) => {
-                          const data = editor.getData();
-                          form.setFieldsValue({ question: data });
-                          console.log(event);
-                        }}
-                      />
-                    </CKEditorContext>
+                    <CustomCkEditor
+                      editorType={"Inline"}
+                      data={initialValues?.question}
+                      toolbar={["bold", "italic", "underline", "link"]}
+                      onChange={(content) => {
+                        form.setFieldsValue({ question: content });
+                      }}
+                    />
                   </Item>
                 </AntdCol>
               </AntdRow>
@@ -189,9 +169,9 @@ const ComprehensiveQuestionModalBody: React.FC<IComprehensiveQuestionModalBody> 
                             >
                               <Group value={item?.correct_answer}>
                                 {Object.keys(item.options ?? {}).map((key) => (
-                                  <Checkbox value={key} key={key} checked={item.correct_answer?.includes(key)}>
+                                  <AntdCheckbox value={key} key={key} checked={item.correct_answer?.includes(key)}>
                                     {`${translator("questionBank.option")} ${key.toUpperCase()}`}
-                                  </Checkbox>
+                                  </AntdCheckbox>
                                 ))}
                               </Group>
                             </Item>

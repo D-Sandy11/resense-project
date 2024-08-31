@@ -10,7 +10,9 @@ import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import { initialValue } from "@/features/Academics/QuestionBank/utils";
 
 import { IQuestionTypeModalBody } from "@/features/Academics/QuestionBank/QuestionBank";
-import { FORM } from "@/features/Academics/QuestionBank/constant";
+import { FORM, QUESTION_TYPE } from "@/features/Academics/QuestionBank/constant";
+
+const { COMPREHENSION } = QUESTION_TYPE;
 
 const QuestionTypeModalBody: React.FC<IQuestionTypeModalBody> = ({
   questionTypes,
@@ -79,7 +81,7 @@ const QuestionTypeModalBody: React.FC<IQuestionTypeModalBody> = ({
 
       <AntdFlex vertical={true} gap={12}>
         {selectedQuestionType &&
-          (questionType === "comprehension" ? (
+          (questionType === COMPREHENSION ? (
             <ComprehensiveQuestionModalBody
               form={form}
               comprehensive_question_form={comprehensive_question_form}
