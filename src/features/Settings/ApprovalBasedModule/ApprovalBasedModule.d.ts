@@ -11,7 +11,7 @@ export interface IApprovalList {
   handleSave: (values: IValueResponse) => void;
   handleCancel: () => void;
   form: FormInstance;
-  attributesData: any;
+  attributesData: ApprovalListDataAttributes;
 }
 
 export interface IApprovalBasedModuleComponentProps {
@@ -79,7 +79,6 @@ export interface IApprovalProcessFormProps {
   positionDetails: IPositionListResponse | undefined;
   form: FormInstance;
   handleSubmit: (values: IValueResponse) => void;
-  attributesData: any;
 }
 
 interface IEmployeeDetail {
@@ -90,7 +89,7 @@ interface IEmployeeDetail {
 export interface IEmployeeDetailsResponse {
   success: boolean;
   data: {
-    employee_details: EmployeeDetail[];
+    employee_details: IEmployeeDetail[];
   };
   message: string;
 }
@@ -103,33 +102,33 @@ interface IPositionDetail {
 export interface IPositionListResponse {
   success: boolean;
   data: {
-    position_list: PositionDetail[];
+    position_list: IPositionDetail[];
   };
   message: string;
 }
 
 export interface IUpdateApprovalBasedModuleRequest {
   approval_based_module: {
-    requester: Requester[];
-    approver?: Approver[];
-    issuer?: Issuer[];
+    requester: IRequester[];
+    approver?: IApprover[];
+    issuer?: IIssuer[];
     to_delete?: string[];
   };
 }
 
-interface Requester {
+interface IRequester {
   user_type?: string;
   roleable_type?: string;
   roleable_id?: string;
 }
 
-interface Approver {
+interface IApprover {
   roleable_type: string;
   roleable_id: string;
   order: string;
 }
 
-interface Issuer {
+interface IIssuer {
   roleable_type: string;
   roleable_id: string;
 }
@@ -157,18 +156,18 @@ interface IModuleAttributes {
   uid: string;
   name: string;
   requester?: {
-    data: Role[];
+    data: IRole[];
   };
   approver?: {
-    data: Role[];
+    data: IRole[];
   };
   issuer?: {
-    data: Role[];
+    data: IRole[];
   };
 }
 
-interface Module {
-  attributes: ModuleAttributes;
+interface IModule {
+  attributes: IModuleAttributes;
 }
 
 export interface IUserTypeRole {
@@ -182,18 +181,14 @@ interface IRoleableTypeRole {
 
 type IRequesterRole = IUserTypeRole | IRoleableTypeRole;
 
-// interface ITransformedValues {
-//   requester: IRequesterRole[];
-// }
-
-export interface RequesterData {
+export interface IRequesterData {
   attributes: {
     roleable_type: string;
     roleable_id: string | number; // Adjust the type based on your data structure
   };
 }
 
-export interface ApproverData {
+export interface IApproverData {
   id: string;
   type: string;
   attributes: {
@@ -208,21 +203,21 @@ export interface IValueResponse {
   [key: string]: string[]; // Assuming values are arrays of strings
 }
 
-interface RequesterAttributes {
+interface IRequesterAttributes {
   roleable_id: string | number; // Adjust based on actual data
 }
 
-interface RequesterItem {
+export interface IRequesterItem {
   attributes: RequesterAttributes;
 }
 
-interface ApprovalListDataAttributes {
+interface IApprovalListDataAttributes {
   requester: {
     data: RequesterItem[];
   };
 }
 
-export interface ApprovalListData {
+export interface IApprovalListData {
   data?: {
     attributes?: ApprovalListDataAttributes;
   };
@@ -250,7 +245,7 @@ export interface IApproverOrIssuerRole {
   order?: string;
 }
 
-export interface RoleableId {
+export interface IRoleableId {
   attributes: {
     roleable_name: string | null;
   };
@@ -260,4 +255,13 @@ export interface IApproverDataOrder {
   attributes: {
     order: number;
   };
+}
+
+export interface IModuleData {
+  key?: string;
+  requester?: IRequester[];
+  moduleName: string;
+  requester: string[];
+  approver: string[];
+  issuer: string[];
 }

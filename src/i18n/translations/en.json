@@ -69,10 +69,15 @@
       "employeePlaceHolder": "Select Employee(s)",
       "approvername": "approver",
       "approverLabel": "Select Approver",
+      "saveBtn": "Save",
+      "cancelBtn": "Cancel",
       "approverMessage": "For each Approval Level, you must select at least one value under any of Position or Employee columns.",
       "addApproverLabel": "Add Approver Level",
       "IssuerTittle": "Issuer",
-      "IssuerLabel": "You must select at least one value under any of Position or Employee fields"
+      "IssuerLabel": "You must select at least one value under any of Position or Employee fields",
+      "setText": "Set ",
+      "processText": " Process",
+      "editText": "Edit "
     },
     "uniInstDetails": {
       "title": "University/Institute Details",

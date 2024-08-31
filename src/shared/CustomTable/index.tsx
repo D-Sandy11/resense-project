@@ -39,6 +39,7 @@ import { IEmployeeColumns } from "@/features/Employees/EmployeesRecords/employee
 import "./style.scss";
 import { IErpCoordinatorData } from "@/features/Settings/ErpCoordinator/ErpCoordinator";
 import { IEmployeeLoginColumns } from "@/features/Employees/EmployeeLogins/EmployeeLogins";
+import { IModuleData } from "@/features/Settings/ApprovalBasedModule/ApprovalBasedModule";
 import {
   ICourseCategoryData,
   IElectiveSpecializationData,
@@ -83,6 +84,7 @@ type ICommonType =
   | ICourseCategoryData
   | IEmployeeLoginColumns
   | IElectiveSpecializationData
+  | IModuleData
   | IResultToolTypeData;
 
 interface ISortTableProps<T extends ICommonType> {
@@ -90,7 +92,7 @@ interface ISortTableProps<T extends ICommonType> {
   components?: IComponents | ICustomTableComponents;
   rowClassName?: () => string;
   dataSource: T[];
-  columns: ColumnsType<T> | any;
+  columns: ColumnsType<T>;
   scroll?: { y?: number | string; x?: number | true | string };
   onRow?: () => { onClick: () => void };
   footer?: () => ReactNode;
