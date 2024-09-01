@@ -78,9 +78,10 @@ const ToolsComponent: React.FC<IToolsComponent> = ({
     <AntdFlex vertical className="flex-1 ovf-y">
       {/* Select Edu level section */}
       <AntdFlex>
-        <AntdFlex className="flex-1 ovf-y" justify="flex-end" style={{ padding: "6px 20px" }}>
+        <AntdFlex className="flex-1 ovf-y" justify="flex-end">
           <AntdSelect
             placeholder={translator("evaluationTools.selectEduLevel")}
+            style={{ width: "10vw" }}
             options={eduLevels?.data.edu_levels_list}
             value={selectedEduLevel}
             onChange={(value, label) => handleEduLevelChange(value, label as IValueLabel)}
@@ -90,7 +91,7 @@ const ToolsComponent: React.FC<IToolsComponent> = ({
 
       {/* Title Section */}
       <AntdFlex justify="space-between" align="center" style={{ padding: "6px 20px" }} className="mb-0.25">
-        <AntdTypography.Title level={5} className="fw-bold">
+        <AntdTypography.Title level={4} className="fw-bold">
           {translator("evaluationTools.childTitle1")}
         </AntdTypography.Title>
       </AntdFlex>

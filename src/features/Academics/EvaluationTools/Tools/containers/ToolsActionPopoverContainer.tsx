@@ -5,6 +5,7 @@ import ToolsModalBody from "../components/ToolsModalBody";
 
 import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
 import { AntdForm } from "@/core/AntdWrappers";
+
 import {
   useDeleteToolMutation,
   useFetchDropdownDataQuery,
@@ -25,6 +26,7 @@ import {
 
 import { DELETE } from "@/features/Academics/CourseManagement/constants";
 import { ACTIVATE, DEACTIVATE } from "@/features/Settings/constants";
+
 import {
   IToolFormValues,
   IToolsActionPopoverContainer,
@@ -58,7 +60,6 @@ const ToolsActionPopoverContainer: React.FC<IToolsActionPopoverContainer> = ({ i
   const [deleteTool] = useDeleteToolMutation();
   const [updateTool] = useUpdateToolMutation();
   const [toggleTool] = useToggleToolMutation();
-  // const [deactivateTool] = useDeactivateToolMutation();
 
   const { data } = useFetchToolDetailsQuery(isModalOpen && !isDeleteAction ? { uid: item.attributes.uid } : skipToken);
 
@@ -136,7 +137,6 @@ const ToolsActionPopoverContainer: React.FC<IToolsActionPopoverContainer> = ({ i
       }
     } catch (error) {
       console.error("Failed to deactivate tool:", error);
-      // Handle error, perhaps show a notification
     }
   };
 
@@ -167,6 +167,7 @@ const ToolsActionPopoverContainer: React.FC<IToolsActionPopoverContainer> = ({ i
                 : handleOnUpdate
         }
         initialValues={initialValues}
+        showTools={showTools}
         isDeleteAction={isDeleteAction}
         isActivateAction={isActivateAction}
         isDeactivateAction={isDeactivateAction}

@@ -930,7 +930,15 @@
       "dependent": "Dependent",
       "independent": "Independent",
       "internal": "Internal",
-      "external": "External"
+      "external": "External",
+      "assignmentAssessment": "Assignment Assessment",
+      "directAssessment": "Direct Assessment",
+      "experimentAssessment": "Experiment Assessment",
+      "labTestAssessment": "Lab Test Assessment",
+      "questionWiseAssessment": "Question-wise Assessment",
+      "rubricsBasedAssessmentProject": "Rubrics-based Assessment (Project-wise COs)",
+      "rubricsBasedAssessmentRubrics": "Rubrics-based Assessment (Rubrics-wise COs)",
+      "tutorialAssessment": "Tutorial Assessment"
     },
     "value": {
       "independent": "independent",
@@ -949,7 +957,9 @@
     "toolDetails": "Tool Details",
     "validations": {
       "toolName": "Please enter Tool Name",
-      "dependency": "Tool Dependency is required"
+      "dependency": "Tool Dependency is required",
+      "publish": "Publish is required",
+      "toolSelection": "Please select dependent tools"
     },
     "dependency": "Tool Dependency",
     "selectTools": "Select Tools",
@@ -964,6 +974,7 @@
       "delete": "Delete Tool",
       "activate": "Activate Tool",
       "deactivate": "Deactivate Tool"
-    }
+    },
+    "addTool": "Add Tool"
   }
 }

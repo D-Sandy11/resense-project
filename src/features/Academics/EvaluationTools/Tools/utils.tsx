@@ -1,11 +1,11 @@
-export const constant_file_path = "@/features/Academics/EvaluationTools/Tools";
+import { Key } from "react";
 
 import { DELETE, EDIT, ACTIVATE, DEACTIVATE } from "@/features/Settings/constants";
 import translator from "@/i18n/translator";
 import { IAction } from "@/shared/NewCustomActionPopover/newCustomActionPopover";
 import { LEFT, RIGHT } from "@/features/Employees/EmployeesRecords/constants";
-import { IToolAttributes, IToolColumns, IToolResponse } from "./Tools";
-import ToolsActionPopoverContainer from "./containers/ToolsActionPopoverContainer";
+import { IToolAttributes, IToolColumns, IToolResponse } from "@/features/Academics/EvaluationTools/Tools/Tools";
+import ToolsActionPopoverContainer from "@/features/Academics/EvaluationTools/Tools/containers/ToolsActionPopoverContainer";
 
 // My constants
 export const CREATE_FORM = "createTools";
@@ -16,19 +16,28 @@ export const DEACTIVATE_FORM = "deactivateTools";
 export const FETCH_TOOLS_LIST = "fetch_tools_list";
 export const EDU_LEVEL_LIST = "edu_level_list";
 
+export const INDEPENDENT = "Independent";
+export const DEPENDENT = "Dependent";
+
 //Action list configuration
-export const getToolsActionList = (isActive: boolean): Array<IAction> => {
-  return [
+export const getToolsActionList = (isActive: boolean, isDeleteable: boolean): Array<IAction> => {
+  const actionList: Array<IAction> = [
     {
       key: EDIT,
       value: "modal.edit",
       modalTitle: translator("evaluationTools.actionList.edit"),
     },
-    {
-      key: DELETE,
-      value: "modal.delete",
-      modalTitle: translator("evaluationTools.actionList.delete"),
-    },
+
+    // Conditionally include the delete action
+    ...(isDeleteable
+      ? [
+          {
+            key: DELETE,
+            value: "modal.delete",
+            modalTitle: translator("evaluationTools.actionList.delete"),
+          },
+        ]
+      : []),
     {
       key: isActive ? DEACTIVATE : ACTIVATE,
       value: isActive ? "modal.deactivate" : "modal.activate",
@@ -37,7 +46,10 @@ export const getToolsActionList = (isActive: boolean): Array<IAction> => {
         : translator("evaluationTools.actionList.activate"),
     },
   ];
+
+  return actionList;
 };
+
 const onCellStyle = {
   onCell: () => ({
     style: {
@@ -49,11 +61,11 @@ const onCellStyle = {
 export const toolDependencyFilters = () => [
   {
     text: translator("evaluationTools.text.dependent"),
-    value: translator("evaluationTools.value.independent"),
+    value: translator("evaluationTools.text.dependent"),
   },
   {
     text: translator("evaluationTools.text.independent"),
-    value: translator("evaluationTools.value.independent"),
+    value: translator("evaluationTools.text.independent"),
   },
 ];
 
@@ -75,6 +87,10 @@ export const toolsColumns: () => IToolColumns[] = () => {
       sorter: (a: IToolResponse, b: IToolResponse) =>
         a.attributes.tool_dependency.localeCompare(b.attributes.tool_dependency),
       filters: toolDependencyFilters(),
+      onFilter: (value: string | Key, record: IToolResponse) => {
+        const dependency = record.attributes.tool_dependency.toLowerCase();
+        return dependency === String(value).toLowerCase(); // Ensure both are strings for comparison
+      },
     },
     {
       title: translator("evaluationTools.columnTitle.assessmentLevel"),
@@ -88,7 +104,7 @@ export const toolsColumns: () => IToolColumns[] = () => {
       key: "co_attaint_applicability",
       ...onCellStyle,
       sorter: (a: IToolResponse, b: IToolResponse) =>
-        (a?.attributes?.co_attaint_applicability || "") > (b?.attributes?.co_attaint_applicability || ""),
+        (a?.attributes?.co_attaint_applicability || "").localeCompare(b?.attributes?.co_attaint_applicability || ""),
     },
     {
       title: translator("evaluationTools.columnTitle.publish"),
@@ -104,11 +120,14 @@ export const toolsColumns: () => IToolColumns[] = () => {
     },
     {
       title: translator("evaluationTools.columnTitle.toolAssessmentMethod"),
-      // TODO: to ask whether choose_methods / tool assessment
-      // dataIndex: ["attributes", "choose_methods", "tool"],
-      dataIndex: ["attributes", "tool_assessment_method"],
       key: "choose_methods_tool",
       ...onCellStyle,
+      render: (item: IToolResponse) => {
+        const chooseMethods = item?.attributes?.choose_methods;
+        const chooseMethodsValues = chooseMethods ? Object.values(chooseMethods).join(", ") : "";
+
+        return chooseMethodsValues;
+      },
     },
     {
       title: translator("employee.employeeRecord.columnTitle.action"),
@@ -117,7 +136,8 @@ export const toolsColumns: () => IToolColumns[] = () => {
       ...onCellStyle,
       render: (item: IToolResponse) => {
         const isActive = item?.attributes?.is_active;
-        const actionList = getToolsActionList(isActive ?? false);
+        const isDeleteable = item?.attributes?.is_deleteable; // Get the is_deleteable flag
+        const actionList = getToolsActionList(isActive ?? false, isDeleteable ?? false); // Pass the flag
 
         return <ToolsActionPopoverContainer item={item} actionList={actionList} />;
       },
@@ -147,8 +167,8 @@ export const yesOrNoOptions = () => [
 ];
 
 export const dependencyOptions = () => [
-  { label: translator("evaluationTools.text.independent"), value: "independent" },
-  { label: translator("evaluationTools.text.dependent"), value: "dependent" },
+  { label: translator("evaluationTools.text.independent"), value: "Independent" },
+  { label: translator("evaluationTools.text.dependent"), value: "Dependent" },
 ];
 
 export const assessmentLevelOptions = () => [
@@ -166,6 +186,8 @@ export const initialValue = {
   tool_assessment_method: "",
   choose_methods: [],
   dependent_tools: [],
+  is_co_attaint_applicability_editable: true,
+  is_assessment_level_editable: true,
 };
 
 export const updatedInitialValues = (values: IToolAttributes | undefined) => ({
@@ -180,3 +202,38 @@ export const updatedInitialValues = (values: IToolAttributes | undefined) => ({
   choose_methods: values?.choose_methods,
   dependent_tools: values?.dependent_tools,
 });
+
+export const chooseMethodFilters = () => [
+  {
+    text: translator("evaluationTools.text.assignmentAssessment"),
+    value: "assignment_assessment",
+  },
+  {
+    text: translator("evaluationTools.text.directAssessment"),
+    value: "direct_assessment",
+  },
+  {
+    text: translator("evaluationTools.text.experimentAssessment"),
+    value: "experiment_assessment",
+  },
+  {
+    text: translator("evaluationTools.text.labTestAssessment"),
+    value: "lab_test_assessment",
+  },
+  {
+    text: translator("evaluationTools.text.questionWiseAssessment"),
+    value: "question_wise_assessment",
+  },
+  {
+    text: translator("evaluationTools.text.rubricsBasedAssessmentProject"),
+    value: "rubrics_based_assessment_project",
+  },
+  {
+    text: translator("evaluationTools.text.rubricsBasedAssessmentRubrics"),
+    value: "rubrics_based_assessment_rubrics",
+  },
+  {
+    text: translator("evaluationTools.text.tutorialAssessment"),
+    value: "tutorial_assessment",
+  },
+];

@@ -45,9 +45,7 @@ const toolsApi = createApi({
       query: ({ uid, tool }) => ({
         url: `${TOOLS}/${uid}`,
         method: PUT,
-        data: {
-          tool: tool, // Pass the tool data in the data object
-        },
+        data: tool,
         showSuccesNotification: true,
       }),
       invalidatesTags: [TOOLS_API],
@@ -90,6 +88,7 @@ const toolsApi = createApi({
         },
         showSuccesNotification: true,
       }),
+      invalidatesTags: [TOOLS_API],
     }),
   }),
 });

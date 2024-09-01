@@ -15,6 +15,8 @@ export interface IToolAttributes {
   };
   dependent_tools?: object;
   is_active?: boolean;
+  is_co_attaint_applicability_editable?: boolean;
+  is_assessment_level_editable?: boolean;
 }
 
 export interface IApiToolResponse {
@@ -57,7 +59,8 @@ export interface IToolColumns {
   width?: number;
   checked?: boolean;
   filters?: { text: string; value: string }[];
-  render?: ((item: IToolResponse) => JSX.Element) | undefined;
+  render?: (item: IToolResponse) => JSX.Element | string | undefined;
+  onFilter?: (value: boolean | Key, record: IToolResponse) => boolean;
 }
 
 export interface IToolsActionPopoverContainer {
@@ -155,6 +158,7 @@ export interface ItoolsModalBody {
   transformToolData?: function;
   isActivateAction?: boolean;
   isDeactivateAction?: boolean;
+  showTools?: IToolAttributes;
 }
 
 interface IDropdownOption {
@@ -170,6 +174,11 @@ interface IFetchToolsListResponse {
     edu_levels_list: IDropdownOption[];
   };
   message: string;
+}
+interface IDependentToolComponent {
+  uid?: string;
+  label: string;
+  is_removable?: boolean;
 }
 
 interface IEduLevel {
@@ -211,7 +220,9 @@ export interface IToolFormValues {
   end_exam_tool?: string;
   tool_assessment_method?: string | string[];
   choose_methods?: object | string[]; // Adjusted to match the object structure in the request
-  dependent_tools?: object | string[];
+  dependent_tools?: object | string[] | { [key: string]: { name: string; is_removable: boolean } } | undefined;
+  is_co_attaint_applicability_editable?: boolean;
+  is_assessment_level_editable?: boolean;
 }
 
 export interface IToolAttributes extends IToolFormValues {

@@ -25,7 +25,6 @@ import employeeLoginsApi from "@/features/Employees/EmployeeLogins/api";
 
 import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
 import toolsApi from "@/features/Academics/EvaluationTools/Tools/api";
-import { TOOLS } from "@/utils/constants/urlConstant";
 
 // TODO: just mismatching single type, if anyone can fix this just do it or we'll fix this after UAT deployment
 
@@ -37,7 +36,7 @@ import { TOOLS } from "@/utils/constants/urlConstant";
 //   (next: Dispatch<Action<string>>) =>
 //   (action: Action<string>) => {
 
-const { EMPLOYEE_LOGINS_API } = API_TAG_TYPES;
+const { EMPLOYEE_LOGINS_API, TOOLS_API } = API_TAG_TYPES;
 
 // Middleware to watch for changes and invalidate cache
 
@@ -71,7 +70,7 @@ const invalidateCacheMiddleware = (storeAPI: any) => (next: any) => (action: any
     storeAPI.dispatch(electiveSpecializationApi.util.invalidateTags(["electiveSpecialization"]));
     storeAPI.dispatch(resultToolTypeApi.util.invalidateTags(["resultToolType"]));
     storeAPI.dispatch(employeeLoginsApi.util.invalidateTags([EMPLOYEE_LOGINS_API]));
-    storeAPI.dispatch(toolsApi.util.invalidateTags([TOOLS]));
+    storeAPI.dispatch(toolsApi.util.invalidateTags([TOOLS_API]));
   }
 
   return result;

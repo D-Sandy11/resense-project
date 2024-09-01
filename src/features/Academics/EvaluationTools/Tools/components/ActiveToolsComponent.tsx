@@ -38,12 +38,13 @@ const ActiveToolsComponent: React.FC<IActiveToolsComponent> = ({
       <AntdFlex justify="space-between" align="center" className="mb-0.25 px-2 py-2">
         <AntdTypography.Title level={5} className="fw-bold">
           {title}
-          {/* {translator("evaluationTools.active")} */}
         </AntdTypography.Title>
 
         {/* Create A new Tool */}
         <AntdFlex>
-          <AntdButton type="default">{translator("evaluationTools.import")}</AntdButton>
+          <AntdButton disabled type="default">
+            {translator("evaluationTools.import")}
+          </AntdButton>
           <AntdButton onClick={toggleModalOpen} className="ml-1" type="primary">
             {translator("evaluationTools.newTool")}
           </AntdButton>
@@ -52,7 +53,7 @@ const ActiveToolsComponent: React.FC<IActiveToolsComponent> = ({
 
       {/* Search Section */}
       <AntdRow gutter={50}>
-        <AntdCol span={7} className="px-3 pl-4">
+        <AntdCol span={7} className="px-3 pl-4 ml-1">
           <Search
             className="rs-search-box rs-search-box-clear"
             placeholder={translator("evaluationTools.searchPlaceholder")}
@@ -63,7 +64,7 @@ const ActiveToolsComponent: React.FC<IActiveToolsComponent> = ({
       </AntdRow>
 
       {/* Table Section */}
-      <AntdFlex className="flex-1 ovf-y">
+      <AntdFlex className="flex-1 ovf-y m-1">
         <CustomTable
           scroll={{ x: true, y: "true" }}
           dataSource={data}

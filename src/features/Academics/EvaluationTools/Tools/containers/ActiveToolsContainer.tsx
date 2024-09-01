@@ -2,7 +2,7 @@ import React, { useState } from "react";
 
 import ActiveToolsComponent from "../components/ActiveToolsComponent";
 
-import { IActiveToolsContainer, IToolResponse } from "../Tools";
+import { IActiveToolsContainer, IToolResponse } from "@/features/Academics/EvaluationTools/Tools/Tools";
 
 const ActiveToolsContainer: React.FC<IActiveToolsContainer> = ({
   data,
