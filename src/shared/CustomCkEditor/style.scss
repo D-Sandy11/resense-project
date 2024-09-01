@@ -1,0 +1,9 @@
+.inline-editor {
+  border: 0.2px solid #ccc;
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.default-editor {
+  border: none;
+}

@@ -13,7 +13,7 @@ import {
 
 import { filterData, getOptionsByType, questionBankColumns } from "@/features/Academics/QuestionBank/utils.tsx";
 
-import { DIFFICULTY_LEVEL_ROUTE } from "@/features/Academics/QuestionBank/constant.ts";
+import { DIFFICULTY_LEVEL_ROUTE, QUESTION_TYPE } from "@/features/Academics/QuestionBank/constant.ts";
 import { ACADEMICS_ROUTES } from "@/utils/constants/routeConstants";
 import {
   IDropdownValues,
@@ -25,6 +25,7 @@ import {
 } from "@/features/Academics/QuestionBank/QuestionBank";
 
 const { DIFFICULTY_LEVEL } = ACADEMICS_ROUTES;
+const { COMPREHENSION } = QUESTION_TYPE;
 
 const QuestionBank = () => {
   const [form] = AntdForm.useForm();
@@ -203,7 +204,7 @@ const QuestionBank = () => {
 
   const handleOnSubmitForm: AntdFormProps<IQuestionBankApiCreateResponse>["onFinish"] = async (values) => {
     const payload: IQuestionBankApiRequestData =
-      questionType === "comprehension"
+      questionType === COMPREHENSION
         ? {
             question_bank: {
               question_type: questionType,
@@ -232,14 +233,14 @@ const QuestionBank = () => {
 
     if (data?.success) {
       toggleModal();
-      questionType === "comprehension" ? comprehensive_question_form.resetFields : form.resetFields();
+      questionType === COMPREHENSION ? comprehensive_question_form.resetFields : form.resetFields();
       setSubQuestions([]);
     }
   };
 
   const handleOnCancel = () => {
     toggleModal();
-    questionType === "comprehension" ? comprehensive_question_form.resetFields : form.resetFields();
+    questionType === COMPREHENSION ? comprehensive_question_form.resetFields : form.resetFields();
   };
 
   const handleOnCancelSubModal = () => {

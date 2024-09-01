@@ -10,9 +10,11 @@ import CustomFilterSelector from "@/shared/CustomFilterSelector";
 import { CaretDownOutlined, ProfileFilled } from "@/core/AntdIconsWrappers";
 
 import { IQuestionBankComponent } from "@/features/Academics/QuestionBank/QuestionBank";
+import { QUESTION_TYPE } from "../constant";
 
 const { Search } = AntdInput;
 const { Text } = AntdTypography;
+const { COMPREHENSION } = QUESTION_TYPE;
 
 const QuestionBankComponent: React.FC<IQuestionBankComponent> = ({
   isModalOpen,
@@ -176,9 +178,7 @@ const QuestionBankComponent: React.FC<IQuestionBankComponent> = ({
             closable={false}
             primaryButtonText={translator("questionBank.modal.createButton")}
             cancelText={translator("questionBank.modal.cancelButton")}
-            handlePrimaryButtonClick={
-              questionType === "comprehension" ? comprehensive_question_form.submit : form.submit
-            }
+            handlePrimaryButtonClick={questionType === COMPREHENSION ? comprehensive_question_form.submit : form.submit}
             handleOnCancel={handleOnCancel}
           >
             <QuestionTypeModalBody

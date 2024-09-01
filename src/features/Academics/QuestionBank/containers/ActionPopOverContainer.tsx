@@ -29,12 +29,20 @@ import {
   IQuestionBankEditApiRequestData,
   ISubQuestion,
 } from "@/features/Academics/QuestionBank/QuestionBank";
-import { DELETE, DELETE_FORM, DIFFICULTY_LEVEL_ROUTE, UPDATE_FORM } from "@/features/Academics/QuestionBank/constant";
+import {
+  DELETE,
+  DELETE_FORM,
+  DIFFICULTY_LEVEL_ROUTE,
+  QUESTION_TYPE,
+  UPDATE_FORM,
+} from "@/features/Academics/QuestionBank/constant";
 import { ACADEMICS_ROUTES } from "@/utils/constants/routeConstants";
 
 interface IActionPopoverContainer {
   item?: IQuestionBankApiResponseData;
 }
+
+const { COMPREHENSION } = QUESTION_TYPE;
 
 const { DIFFICULTY_LEVEL } = ACADEMICS_ROUTES;
 const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => {
@@ -79,7 +87,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
 
   const handleOnSubmitForm = async (values: IQuestionBankApiResponseAttributes) => {
     const payload: IQuestionBankEditApiRequestData =
-      item?.attributes.question_type === "comprehension"
+      item?.attributes.question_type === COMPREHENSION
         ? {
             question_bank: {
               parent_question: {
@@ -232,7 +240,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
         <NewCustomActionPopoverComponent
           formName={formName}
           actionListArray={programActionList}
-          form={item?.attributes.question_type === "comprehension" ? comprehensive_question_form : form}
+          form={item?.attributes.question_type === COMPREHENSION ? comprehensive_question_form : form}
           isOpen={isOpen}
           togglePopoverOpen={togglePopoverOpen}
           isModalOpen={isModalOpen}
@@ -241,7 +249,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
           setSelectedAction={setSelectedAction}
           className={!isDeleteAction ? "full-screen-modal" : "rs-org-modal rs-org-modal-sm"}
         >
-          {item?.attributes.question_type === "comprehension" ? (
+          {item?.attributes.question_type === COMPREHENSION ? (
             <ComprehensiveQuestionModalBody
               form={form}
               comprehensive_question_form={comprehensive_question_form}

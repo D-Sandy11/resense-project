@@ -39,7 +39,9 @@ import {
   TextTransformation,
 } from "ckeditor5";
 import { CKEditor, CKEditorContext } from "@ckeditor/ckeditor5-react";
+
 import "ckeditor5/ckeditor5.css";
+import "./style.scss";
 
 // Define TypeScript Props Interface
 interface CustomCkEditorProps {
@@ -107,25 +109,28 @@ const CustomCkEditor: React.FC<CustomCkEditorProps> = ({
     }
   };
 
+  const editorClassName = editorType === "Inline" ? "inline-editor" : "default-editor";
   const Editor = getEditor();
 
   return (
-    <CKEditorContext context={Context} contextWatchdog={ContextWatchdog}>
-      <CKEditor
-        editor={Editor as any} // Type assertion to bypass type issues
-        data={data}
-        config={{
-          toolbar,
-          plugins,
-          ...additionalConfig, // Allow additional configuration to be passed
-        }}
-        onChange={(event, editor) => {
-          const content = editor.getData();
-          if (onChange) onChange(content);
-          console.log(event);
-        }}
-      />
-    </CKEditorContext>
+    <div className={editorClassName}>
+      <CKEditorContext context={Context} contextWatchdog={ContextWatchdog}>
+        <CKEditor
+          editor={Editor as any} // Type assertion to bypass type issues
+          data={data}
+          config={{
+            toolbar,
+            plugins,
+            ...additionalConfig, // Allow additional configuration to be passed
+          }}
+          onChange={(event, editor) => {
+            const content = editor.getData();
+            if (onChange) onChange(content);
+            console.log(event);
+          }}
+        />
+      </CKEditorContext>
+    </div>
   );
 };
 

@@ -107,6 +107,8 @@ const QuestionBankModalBody: React.FC<IQuestionBankModalBody> = ({
                   <AntdTypography.Text className="fs-5 fw-medium">
                     {translator("questionBank.detail")}
                   </AntdTypography.Text>
+                  <CustomAsteriskMark value={translator("questionBank.question")} />
+
                   <AntdRow gutter={152}>
                     <AntdCol span={24}>
                       <Item
@@ -172,61 +174,65 @@ const QuestionBankModalBody: React.FC<IQuestionBankModalBody> = ({
                   subQuestionType === MULTIPLE_CHOICE ||
                   subQuestionType === TRUE_FALSE ||
                   subQuestionType === MULTIPLE_RESPONSE) && (
-                  <AntdCard className="rs-ord-add-card">
-                    <AntdFlex vertical={true} gap={12} className="rs-ord-add-card-list px-1 py-0.75">
+                  <>
+                    <AntdFlex vertical={true} gap={12}>
                       <CustomAsteriskMark value={translator("questionBank.answerOption")} />
-                      {Object.entries(options ?? {}).map(([key, value], index) => (
-                        <AntdRow gutter={50} className="px-0.5" key={key}>
-                          <AntdCol>
-                            <AntdTypography.Text className="fs-5 fw-medium">
-                              {`${translator("questionBank.option")} ${key.toUpperCase()}`}
-                            </AntdTypography.Text>
-                          </AntdCol>
-                          <AntdCol span={8}>
-                            <Item
-                              name={["options", key]}
-                              rules={[{ required: true, message: translator("questionBank.validations.options") }]}
-                            >
-                              <AntdInput.TextArea
-                                rows={4}
-                                maxLength={500}
-                                value={value}
-                                onChange={(e) => handleOptionChange?.(key, e.target.value)}
-                              />
-                            </Item>
-                          </AntdCol>
-                          <AntdCol>
-                            {Object.entries(options ?? {}).length > 2 && index >= 2 && (
+                      <AntdCard className="rs-ord-add-card" style={{ backgroundColor: "#FAFAFA" }}>
+                        <AntdFlex vertical={true} gap={12} className="rs-ord-add-card-list px-1 py-0.75">
+                          {Object.entries(options ?? {}).map(([key, value], index) => (
+                            <AntdRow gutter={50} className="px-0.5" key={key}>
+                              <AntdCol>
+                                <AntdTypography.Text className="fs-5 fw-medium">
+                                  {`${translator("questionBank.option")} ${key.toUpperCase()}`}
+                                </AntdTypography.Text>
+                              </AntdCol>
+                              <AntdCol span={18}>
+                                <Item
+                                  name={["options", key]}
+                                  rules={[{ required: true, message: translator("questionBank.validations.options") }]}
+                                >
+                                  <AntdInput.TextArea
+                                    rows={4}
+                                    maxLength={800}
+                                    value={value}
+                                    onChange={(e) => handleOptionChange?.(key, e.target.value)}
+                                  />
+                                </Item>
+                              </AntdCol>
+                              <AntdCol>
+                                {Object.entries(options ?? {}).length > 2 && index >= 2 && (
+                                  <AntdButton
+                                    icon={<DeleteOutlined />}
+                                    onClick={() => handleRemoveOption?.(key)} // Add logic to remove the option
+                                    type="text"
+                                    className="p-0.5"
+                                  />
+                                )}
+                              </AntdCol>
+                            </AntdRow>
+                          ))}
+                          {(questionType === MULTIPLE_CHOICE ||
+                            questionType === MULTIPLE_RESPONSE ||
+                            subQuestionType === MULTIPLE_CHOICE ||
+                            subQuestionType === MULTIPLE_RESPONSE) && (
+                            <AntdRow>
                               <AntdButton
-                                icon={<DeleteOutlined />}
-                                onClick={() => handleRemoveOption?.(key)} // Add logic to remove the option
-                                type="text"
-                                className="p-0.5"
-                              />
-                            )}
-                          </AntdCol>
-                        </AntdRow>
-                      ))}
-                      {(questionType === MULTIPLE_CHOICE ||
-                        questionType === MULTIPLE_RESPONSE ||
-                        subQuestionType === MULTIPLE_CHOICE ||
-                        subQuestionType === MULTIPLE_RESPONSE) && (
-                        <AntdRow>
-                          <AntdButton
-                            type="primary"
-                            onClick={handleAddOptions}
-                            disabled={Object.keys(options ?? {}).length >= 6}
-                          >
-                            {translator("questionBank.addNewOption")}
-                          </AntdButton>
-                        </AntdRow>
-                      )}
+                                style={{ color: themeConfig.token.secondaryGrey }}
+                                onClick={handleAddOptions}
+                                disabled={Object.keys(options ?? {}).length >= 6}
+                              >
+                                {translator("questionBank.addNewOption")}
+                              </AntdButton>
+                            </AntdRow>
+                          )}
+                        </AntdFlex>
+                      </AntdCard>
                     </AntdFlex>
-                  </AntdCard>
+                  </>
                 )}
 
                 {(questionType === ESSAY || subQuestionType === ESSAY) && (
-                  <AntdFlex vertical gap={22}>
+                  <AntdFlex vertical gap={12}>
                     <CustomAsteriskMark value={translator("questionBank.refernceAnswer")} />
                     {Object.entries(options ?? {}).map(([key]) => (
                       <Item
@@ -238,12 +244,13 @@ const QuestionBankModalBody: React.FC<IQuestionBankModalBody> = ({
                           rows={4}
                           maxLength={500}
                           // value={value}
-                          onChange={(e) => handleOptionChange?.("a", e.target.value)}
+                          onChange={(e) => handleOptionChange?.("r", e.target.value)}
                         />
                       </Item>
                     ))}
                   </AntdFlex>
                 )}
+
                 {questionType != ESSAY && subQuestionType != ESSAY && (
                   <AntdFlex vertical={true} gap={12}>
                     <CustomAsteriskMark value={translator("questionBank.rightAnswer")} />
