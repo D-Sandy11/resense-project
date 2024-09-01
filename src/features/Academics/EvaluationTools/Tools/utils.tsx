@@ -18,6 +18,7 @@ export const EDU_LEVEL_LIST = "edu_level_list";
 
 export const INDEPENDENT = "Independent";
 export const DEPENDENT = "Dependent";
+export const FACULTY_TO_CHOOSE = "Faculty to choose";
 
 //Action list configuration
 export const getToolsActionList = (isActive: boolean, isDeleteable: boolean): Array<IAction> => {
