@@ -10,7 +10,7 @@ import CustomFilterSelector from "@/shared/CustomFilterSelector";
 import { CaretDownOutlined, ProfileFilled } from "@/core/AntdIconsWrappers";
 
 import { IQuestionBankComponent } from "@/features/Academics/QuestionBank/QuestionBank";
-import { QUESTION_TYPE } from "../constant";
+import { QUESTION_TYPE } from "@/features/Academics/QuestionBank/constant";
 
 const { Search } = AntdInput;
 const { Text } = AntdTypography;

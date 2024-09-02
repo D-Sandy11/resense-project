@@ -9,6 +9,7 @@ import {
   useFetchDifficultyLevelListQuery,
 } from "@/features/Academics/QuestionBank/api.ts";
 import { IDifficultyLevelApiResponseAttributes } from "@/features/Academics/QuestionBank/QuestionBank";
+import { IErrorResponse } from "@/features/Settings/settings";
 
 const DifficultyLevelContainer = () => {
   const { data: fetchDifficultyLevelList, isLoading } = useFetchDifficultyLevelListQuery();
@@ -27,6 +28,14 @@ const DifficultyLevelContainer = () => {
     if (response.data?.success) {
       toggleModalOpen();
       form.resetFields();
+    } else {
+      const error = response.error as IErrorResponse;
+
+      const fieldErrors = Object.entries(error.data).map(([field, errorMessages]) => ({
+        name: field,
+        errors: Array.isArray(errorMessages) ? errorMessages : [errorMessages as string],
+      }));
+      form.setFields(fieldErrors);
     }
   };
 

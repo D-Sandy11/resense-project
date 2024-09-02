@@ -7,6 +7,8 @@ import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
 
 import { DELETE, EDIT, QUESTION_TYPE } from "@/features/Academics/QuestionBank/constant.ts";
 
+import "@/features/Academics/QuestionBank/components/style.scss";
+
 import {
   IDifficultyLevelApiResponseAttributes,
   IDifficultyLevelApiResponseData,
@@ -32,7 +34,7 @@ export const getOptionsByType = (type: string) => {
     case MULTIPLE_RESPONSE:
       return { 1: "", 2: "", 3: "", 4: "" };
     case TRUE_FALSE:
-      return { a: "", b: "" };
+      return { a: "True", b: "False" };
     case ESSAY:
       return { r: "" };
     default:
@@ -49,7 +51,17 @@ export const questionBankColumns: () => IQuestionBankColumns[] = () => [
     width: 150,
     checked: true,
     visibility: SELECTABLE,
-    render: (text: string) => <div dangerouslySetInnerHTML={{ __html: text || "_" }} />,
+    className: "custom-question-field",
+    render: (text: string) => {
+      const previewText = text.length > 50 ? text.substring(0, 50) + "..." : text;
+      return (
+        <div
+          className="custom-question-field-text"
+          data-full-text={text}
+          dangerouslySetInnerHTML={{ __html: previewText || "_" }}
+        />
+      );
+    },
   },
   {
     title: translator("questionBank.course"),
@@ -64,7 +76,7 @@ export const questionBankColumns: () => IQuestionBankColumns[] = () => [
   {
     title: translator("questionBank.author"),
     dataIndex: ["attributes", "author"],
-    key: "author",
+    key: "created_by",
     fixed: LEFT,
     width: 150,
     checked: true,
@@ -84,7 +96,7 @@ export const questionBankColumns: () => IQuestionBankColumns[] = () => [
   {
     title: translator("questionBank.difficultyLevel"),
     dataIndex: ["attributes", "difficulty_level"],
-    key: "difficulty_level",
+    key: "difficulty_level_uid",
     fixed: LEFT,
     width: 150,
     checked: true,
@@ -122,9 +134,14 @@ export const filterData = () => [
     items: "question_types",
   },
   {
-    key: "difficulty_level",
+    key: "difficulty_level_uid",
     title: translator("questionBank.difficultyLevel"),
     items: "difficulty_level",
+  },
+  {
+    key: "created_by",
+    title: translator("questionBank.author"),
+    items: "author",
   },
 ];
 
@@ -150,17 +167,23 @@ export const difficultyLevelColumns = () => [
   },
 ];
 
-export const difficultyLevelActionList = () => [
-  {
-    key: DELETE,
-    value: "modal.delete",
-    modalTitle: "questionBank.modal.deleteModalTitle",
-  },
-];
+export const difficultyLevelActionList = (is_deletable: boolean): IAction[] => {
+  const actions = [];
+
+  if (is_deletable) {
+    actions.push({
+      key: DELETE,
+      value: "modal.delete",
+      modalTitle: "questionBank.modal.deleteModalTitle",
+    });
+  }
+  return actions;
+};
 
 export const difficultyLevelnitialValue: IDifficultyLevelApiResponseAttributes = {
   uid: "",
   name: "",
+  is_deletable: false,
 };
 
 export const extractPlainText = (htmlString: string): string => {

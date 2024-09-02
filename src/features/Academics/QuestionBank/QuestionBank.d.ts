@@ -283,6 +283,7 @@ export interface IDifficultyLevelApiResponseData {
 export interface IDifficultyLevelApiResponseAttributes {
   uid: string;
   name: string;
+  is_deletable: boolean;
 }
 
 export interface IDifficultyLevelComponenet {

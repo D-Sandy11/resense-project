@@ -42,7 +42,7 @@ const DifficultyLevelActionPopOver: React.FC<IActionPopoverContainerDifficultyLe
     <NewCustomActionPopoverComponent
       formName={DIFFICULTY_LEVEL_DELETE_FORM}
       form={form}
-      actionListArray={difficultyLevelActionList()}
+      actionListArray={difficultyLevelActionList(item.attributes.is_deletable)}
       isOpen={isOpen}
       selectedAction={selectedAction}
       togglePopoverOpen={togglePopoverOpen}

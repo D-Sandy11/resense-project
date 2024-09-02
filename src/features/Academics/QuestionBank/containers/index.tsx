@@ -23,6 +23,7 @@ import {
   IQuestionBankMutationResponse,
   ISubQuestion,
 } from "@/features/Academics/QuestionBank/QuestionBank";
+import { IErrorResponse } from "@/features/Settings/settings";
 
 const { DIFFICULTY_LEVEL } = ACADEMICS_ROUTES;
 const { COMPREHENSION } = QUESTION_TYPE;
@@ -235,6 +236,14 @@ const QuestionBank = () => {
       toggleModal();
       questionType === COMPREHENSION ? comprehensive_question_form.resetFields : form.resetFields();
       setSubQuestions([]);
+    } else {
+      const error = response.error as IErrorResponse;
+
+      const fieldErrors = Object.entries(error.data).map(([field, errorMessages]) => ({
+        name: field,
+        errors: Array.isArray(errorMessages) ? errorMessages : [errorMessages as string],
+      }));
+      form.setFields(fieldErrors);
     }
   };
 

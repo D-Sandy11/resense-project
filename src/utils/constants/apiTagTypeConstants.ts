@@ -10,5 +10,6 @@ export const API_TAG_TYPES = {
   EMPLOYEE_LOGINS_API: "employeeLoginsApi",
   QUESTION_BANK_LIST: "questionBankList",
   QUESTION_BANK_DROPDOWN: "questionBankDropdownList",
+  QUESTION_BANK_SHOW_LIST: "questionBankShowList",
   DIFFICULTY_LEVEL: "difficultyLevelList",
 };

@@ -20,11 +20,14 @@ import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import CustomCkEditor from "@/shared/CustomCkEditor";
 
 import { humanizeText } from "@/utils/textUtils";
+import { extractPlainText } from "@/features/Academics/QuestionBank/utils.tsx";
 
 import { IQuestionBankModalBody } from "@/features/Academics/QuestionBank/QuestionBank";
 
 import { themeConfig } from "@/ThemeConfig";
 import { QUESTION_TYPE } from "@/features/Academics/QuestionBank/constant";
+
+import "./style.scss";
 
 const { Text } = AntdTypography;
 const { Item } = AntdForm;
@@ -58,12 +61,24 @@ const QuestionBankModalBody: React.FC<IQuestionBankModalBody> = ({
     handleSetOptions?.(subQuestionType);
   }, [subQuestionType]);
 
+  useEffect(() => {
+    if (
+      initialValues.correct_answer &&
+      Array.isArray(initialValues.correct_answer) &&
+      (initialValues.question_type == MULTIPLE_CHOICE || initialValues.question_type == TRUE_FALSE)
+    ) {
+      const singleCorrectAnswer = initialValues.correct_answer[0] || "";
+      form.setFieldsValue({ correct_answer: singleCorrectAnswer });
+    }
+  }, [initialValues]);
+
   return (
     <AntdForm form={form} layout="vertical" initialValues={initialValues} name={formName} onFinish={handleOnSubmitForm}>
       {isDeleteAction ? (
-        <AntdFlex>
+        <AntdFlex className="text-truncate">
           <Text>
-            {translator("deleteConfirmationModalMsg")} {humanizeText(initialValues?.question_type || "")} ?
+            {translator("deleteConfirmationModalMsg")}{" "}
+            {humanizeText(extractPlainText(initialValues?.question ?? "") || "")} ?
           </Text>
         </AntdFlex>
       ) : (
@@ -191,12 +206,14 @@ const QuestionBankModalBody: React.FC<IQuestionBankModalBody> = ({
                                 <Item
                                   name={["options", key]}
                                   rules={[{ required: true, message: translator("questionBank.validations.options") }]}
+                                  initialValue={value}
                                 >
                                   <AntdInput.TextArea
                                     rows={4}
                                     maxLength={800}
                                     value={value}
                                     onChange={(e) => handleOptionChange?.(key, e.target.value)}
+                                    disabled={questionType === TRUE_FALSE}
                                   />
                                 </Item>
                               </AntdCol>
@@ -264,13 +281,8 @@ const QuestionBankModalBody: React.FC<IQuestionBankModalBody> = ({
                           <Item
                             name="correct_answer"
                             rules={[{ required: true, message: translator("questionBank.validations.correct_answer") }]}
-                            initialValue={
-                              initialValues.correct_answer?.at(0)
-                                ? form.setFieldValue("correct_answer", initialValues.correct_answer.at(0))
-                                : ""
-                            }
                           >
-                            <AntdRadio.Group onChange={handleRadioChange}>
+                            <AntdRadio.Group onChange={handleRadioChange} value={form.getFieldValue("correct_answer")}>
                               {Object.keys(options ?? {}).map((key) => (
                                 <AntdRadio value={key} key={key}>
                                   {`${translator("questionBank.option")} ${key.toUpperCase()}`}
@@ -284,7 +296,7 @@ const QuestionBankModalBody: React.FC<IQuestionBankModalBody> = ({
                             initialValue={initialValues?.correct_answer}
                             rules={[{ required: true, message: translator("questionBank.validations.correct_answer") }]}
                           >
-                            <Group onChange={handleCheckBoxChange} value={initialValues?.correct_answer}>
+                            <Group onChange={handleCheckBoxChange}>
                               {Object.keys(options ?? {}).map((key) => (
                                 <Checkbox value={key} key={key}>
                                   {`${translator("questionBank.option")} ${key.toUpperCase()}`}

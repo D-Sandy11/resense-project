@@ -21,12 +21,12 @@ import {
 
 import { DELETE } from "@/features/Academics/QuestionBank/constant.ts";
 
-const { QUESTION_BANK_LIST, QUESTION_BANK_DROPDOWN, DIFFICULTY_LEVEL } = API_TAG_TYPES;
+const { QUESTION_BANK_LIST, QUESTION_BANK_DROPDOWN, DIFFICULTY_LEVEL, QUESTION_BANK_SHOW_LIST } = API_TAG_TYPES;
 
 const questionBankApi = createApi({
   reducerPath: "questionBankApi",
   baseQuery: axiosBaseQuery(),
-  tagTypes: [QUESTION_BANK_LIST, QUESTION_BANK_DROPDOWN, DIFFICULTY_LEVEL],
+  tagTypes: [QUESTION_BANK_LIST, QUESTION_BANK_DROPDOWN, DIFFICULTY_LEVEL, QUESTION_BANK_SHOW_LIST],
   endpoints: (builder) => ({
     fetchQuestionBankList: builder.query<IQuestionBankApiResponse, IParamsData>({
       query: ({ searchValue, currentPage, pageSize, filterString }) => ({
@@ -48,6 +48,7 @@ const questionBankApi = createApi({
         url: `${QUESTION_BANK_URL}/${uid}`,
         method: GET,
       }),
+      providesTags: [QUESTION_BANK_SHOW_LIST],
     }),
 
     createQuestionBank: builder.mutation<void, IQuestionBankApiRequestData>({
@@ -66,7 +67,7 @@ const questionBankApi = createApi({
         data,
         showSuccesNotification: true,
       }),
-      invalidatesTags: [QUESTION_BANK_LIST, QUESTION_BANK_DROPDOWN],
+      invalidatesTags: [QUESTION_BANK_LIST, QUESTION_BANK_DROPDOWN, QUESTION_BANK_SHOW_LIST],
     }),
     deleteQuestionBank: builder.mutation<IQuestionBankApiResponse, string | undefined>({
       query: (id) => ({
