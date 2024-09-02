@@ -21,15 +21,17 @@ import CustomModal from "@/shared/CustomModal";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import CustomCkEditor from "@/shared/CustomCkEditor";
 
-import { initialValue, stripHtmlTags } from "@/features/Academics/QuestionBank/utils";
+import { initialValue, extractPlainText } from "@/features/Academics/QuestionBank/utils";
 import { humanizeText } from "@/utils/textUtils";
 
-import { FORM } from "@/features/Academics/QuestionBank/constant";
+import { FORM, QUESTION_TYPE } from "@/features/Academics/QuestionBank/constant";
 import { IComprehensiveQuestionModalBody } from "@/features/Academics/QuestionBank/QuestionBank";
 
 const { Text } = AntdTypography;
 const { Item } = AntdForm;
 const { Panel } = AntdCollapse;
+
+const { TRUE_FALSE, MULTIPLE_CHOICE } = QUESTION_TYPE;
 
 const ComprehensiveQuestionModalBody: React.FC<IComprehensiveQuestionModalBody> = ({
   form,
@@ -115,10 +117,9 @@ const ComprehensiveQuestionModalBody: React.FC<IComprehensiveQuestionModalBody> 
                         <Text className="rs-org-collapse-head-text fs-4 fw-medium">{`${item.question_type}`}</Text>
                         <Text className="rs-org-collapse-head-text fs-4 fw-medium">|</Text>
                         <Text className="rs-org-collapse-head-text fs-4 fw-medium">
-                          {stripHtmlTags(item.question ?? "")}
+                          {extractPlainText(item.question ?? "")}
                         </Text>
                       </AntdSpace>
-                      {/* <ActionPopoverContainer item={item} /> */}
                     </AntdFlex>
                   }
                   key={index}
@@ -126,7 +127,7 @@ const ComprehensiveQuestionModalBody: React.FC<IComprehensiveQuestionModalBody> 
                   <AntdFlex vertical className="collapse-card-list">
                     <AntdFlex vertical className="collapse-card-body">
                       <CustomAsteriskMark value={translator("questionBank.question")} />
-                      <Text className="fs-4">{stripHtmlTags(item.question ?? "")}</Text>
+                      <Text className="fs-4">{extractPlainText(item.question ?? "")}</Text>
                       {Object.entries(item.options ?? {}).map(([key, value]) => (
                         <AntdFlex vertical={true} gap={12} key={key}>
                           <AntdRow gutter={60} key={key}>
@@ -144,7 +145,7 @@ const ComprehensiveQuestionModalBody: React.FC<IComprehensiveQuestionModalBody> 
                           <CustomAsteriskMark value={translator("questionBank.rightAnswer")} />
                         </AntdCol>
                         <AntdCol>
-                          {item.question_type === "multiple_choice" || item.question_type === "true_false" ? (
+                          {item.question_type === MULTIPLE_CHOICE || item.question_type === TRUE_FALSE ? (
                             <Item
                               name="correct_answer"
                               rules={[

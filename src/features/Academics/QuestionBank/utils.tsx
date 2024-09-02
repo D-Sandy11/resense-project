@@ -5,7 +5,7 @@ import translator from "@/i18n/translator";
 import { FREEZE, LEFT, RIGHT, SELECTABLE } from "@/shared/CustomColumnSelector/constants";
 import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
 
-import { DELETE, EDIT } from "@/features/Academics/QuestionBank/constant.ts";
+import { DELETE, EDIT, QUESTION_TYPE } from "@/features/Academics/QuestionBank/constant.ts";
 
 import {
   IDifficultyLevelApiResponseAttributes,
@@ -14,6 +14,8 @@ import {
   IQuestionBankApiResponseData,
   IQuestionBankColumns,
 } from "@/features/Academics/QuestionBank/QuestionBank";
+
+const { ESSAY, TRUE_FALSE, MULTIPLE_CHOICE, MULTIPLE_RESPONSE } = QUESTION_TYPE;
 
 export const updatedInitialValues = (questionBankData: IQuestionBankApiCreateResponse | undefined) => ({
   difficulty_level: questionBankData?.difficulty_level,
@@ -26,12 +28,12 @@ export const updatedInitialValues = (questionBankData: IQuestionBankApiCreateRes
 
 export const getOptionsByType = (type: string) => {
   switch (type) {
-    case "multiple_choice":
-    case "multiple_response":
+    case MULTIPLE_CHOICE:
+    case MULTIPLE_RESPONSE:
       return { 1: "", 2: "", 3: "", 4: "" };
-    case "true_false":
+    case TRUE_FALSE:
       return { a: "", b: "" };
-    case "essay":
+    case ESSAY:
       return { r: "" };
     default:
       return {};
@@ -161,7 +163,7 @@ export const difficultyLevelnitialValue: IDifficultyLevelApiResponseAttributes =
   name: "",
 };
 
-export const stripHtmlTags = (htmlString: string): string => {
+export const extractPlainText = (htmlString: string): string => {
   if (!htmlString) return "";
   const div = document.createElement("div");
   div.innerHTML = htmlString;

@@ -1,4 +1,7 @@
 import React, { useEffect, useState } from "react";
+import Checkbox from "antd/es/checkbox/Checkbox";
+import Group from "antd/es/checkbox/Group";
+
 import {
   AntdButton,
   AntdCard,
@@ -12,8 +15,6 @@ import {
   AntdTypography,
 } from "@/core/AntdWrappers";
 import { DeleteOutlined, SettingOutlined } from "@/core/AntdIconsWrappers";
-import Checkbox from "antd/es/checkbox/Checkbox";
-import Group from "antd/es/checkbox/Group";
 import translator from "@/i18n/translator";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import CustomCkEditor from "@/shared/CustomCkEditor";

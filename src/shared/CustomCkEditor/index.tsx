@@ -49,10 +49,10 @@ interface CustomCkEditorProps {
   data?: string;
   onChange?: (content: string) => void;
   toolbar?: string[];
-  plugins?: any[];
+  plugins?: Array<typeof Plugin>;
   additionalConfig?: Partial<{
     toolbar: string[];
-    plugins: any[];
+    plugins: Array<typeof Plugin>;
   }>;
 }
 
