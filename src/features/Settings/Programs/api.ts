@@ -7,6 +7,7 @@ import {
   DEPARTMENTS_ENDPOINTS,
   EDUCATIONAL_UNIT_URL,
   FETCH_ALL_DEPARTMENTS,
+  FETCH_AFFILIATION_TYPE_OPTIONS,
   FETCH_COMMENCEMENT_YRS,
   FETCH_DEPARTMENT_OPTIONS,
   FETCH_FACULTY_SUBFACULTY_OPTIONS,
@@ -149,6 +150,19 @@ const programApi = createApi({
         data,
       }),
     }),
+    fetchAdditionalProgramDetails: builder.query<any, any>({
+      query: (data) => ({
+        url: `program_requirements?type=f`,
+        method: GET,
+        data,
+      }),
+    }),
+    fetchAffiliationTypeOptions: builder.query<any, any>({
+      query: () => ({
+        url: FETCH_AFFILIATION_TYPE_OPTIONS,
+        method: GET,
+      }),
+    }),
   }),
 });
 
@@ -170,6 +184,8 @@ export const {
   useFetchEducationalUnitOptionsQuery,
   useFetchYearOfImplementationOptionsQuery,
   useValidateProgramNameMutation,
+  useFetchAdditionalProgramDetailsQuery,
+  useFetchAffiliationTypeOptionsQuery
 } = programApi;
 
 export default programApi;

@@ -82,6 +82,7 @@ export const FETCH_ALL_DEPARTMENTS = "departments?type=f";
 
 export const FETCH_COMMENCEMENT_YRS = "academic_years";
 export const FETCH_FACULTY_SUBFACULTY_OPTIONS = "programs/list_of_faculty_sub_faculty";
+export const FETCH_AFFILIATION_TYPE_OPTIONS = "organisations/dropdown_data";
 
 // FormFields APIs
 export const FORMFIELDS = "employee_form_fields";

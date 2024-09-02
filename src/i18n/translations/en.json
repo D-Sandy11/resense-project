@@ -517,7 +517,8 @@
         "previous": "Previous",
         "cancel": "Cancel",
         "create": "Create",
-        "upload": "Upload"
+        "upload": "Upload",
+        "continue": "Continue"
       },
       "modalTitle": {
         "edit": "Edit Program",

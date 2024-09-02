@@ -36,4 +36,20 @@ export const FORM_KEYS = {
   // step 2
   PROGRAM_STRUCTURE: "program_structure_uid",
   TERM_DISPLAY_PREFERENCE: "term_display_pref",
+
+  //Step 3
+  MULTIPLE_EXIT: "multiple_exit",
+  AE_PATTERN: "ae_pattern",
+  HONORS: "honors",
+  DOUBLE_MINOR: "double_minor",
+  PROGRAM_INTAKE: "program_intake",
+  PROGRAM_AFFILIATION: "program_affiliation",
+
+  //Step 4
+  INTAKE_INFORMATION: "intake_information",
+  AFFILIATION_TYPE: "affiliation_type",
+};
+
+export const SELECTED_PROGRAM_TYPE = {
+  MAJOR_MINOR: "major_minor",
 };

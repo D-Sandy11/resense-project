@@ -81,6 +81,7 @@ const DepartmentLevel: React.FC = () => {
     const documentValues = values[FORM_KEYS.DOCUMENT];
     //Make POST call If currentStep === 0 && apiContextValue === null else make PUT call
     if (currentStep === 0 && apiContextValue === null) {
+      debugger;
       const response: any = await createProgram({
         data: { program: values, draft: isDraft },
         currentStep: currentStep,
@@ -104,21 +105,55 @@ const DepartmentLevel: React.FC = () => {
           nextStep();
         }
       }
+    } else if (currentStep === 2) {
+      const mergedArray = [];
+      for (const key in values) {
+        if (Array.isArray(values[key])) {
+          mergedArray.push(...values[key]);
+        }
+      }
+
+      const payLoad = {
+        multiple_exit: values.multiple_exit,
+        program_qual_title: mergedArray,
+      };
+
+      const response: any = await updateProgram({
+        data: { program: payLoad },
+        currentStep: currentStep,
+        programId: apiContextValue?.uid || "",
+      });
+
+      const { data } = response;
+      if (data?.success && isLastStep) {
+        nextStep();
+      }
     } else {
       const response: any = await updateProgram({
-        data: { program: values, draft: isDraft },
+        data: {
+          program: {
+            ...values,
+            status: currentStep === 3 ? PROGRAM_STATUS.ACTIVE : "",
+          },
+          draft: isDraft,
+        },
         currentStep: currentStep,
         programId: apiContextValue?.uid || "",
       });
 
       const { data } = response;
 
-      if (data?.success && isLastStep) {
+      if (data?.success) {
         if (isDraft) {
           toggleModal();
           setApiContextValue(null);
         } else {
-          nextStep();
+          if (isLastStep) {
+            nextStep();
+          } else {
+            toggleModal();
+            setApiContextValue(null);
+          }
         }
       }
     }

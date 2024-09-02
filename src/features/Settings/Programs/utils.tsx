@@ -9,11 +9,13 @@ import getColumnSearchProps from "@/utils/helpers/columnHelper";
 import translator from "@/i18n/translator";
 import ProgramInfoContainer from "./DepartmentLevel/containers/ProgramInfoContainer";
 import ProgramStructureContainer from "./DepartmentLevel/containers/ProgramStructureContainer";
-import QualificationModal from "./SharedComponents/QualificationModal";
-import BatchWiseInfoModal from "./SharedComponents/BatchWiseInfoModal";
+import QualificationContainer from "./DepartmentLevel/containers/QualificationContainer";
+import BatchWiseInfoContainer from "@/features/Settings/Programs/DepartmentLevel/containers/BatchWiseInfoContainer";
+
 import { IDeptProgramColumns, IProgramList } from "./program";
 import { ISelectOption } from "../settings";
 import { IStepItem } from "@/shared/CustomStepper";
+
 
 const { ACTIVE_PROGRAMS, DRAFT_PROGRAMS, CLOSED_PROGRAMS } = SETTINGS_ROUTES;
 
@@ -39,6 +41,10 @@ const {
   DOCUMENT,
   PROGRAM_STRUCTURE,
   TERM_DISPLAY_PREFERENCE,
+  HONORS,
+  DOUBLE_MINOR,
+  PROGRAM_AFFILIATION,
+  PROGRAM_INTAKE,
 } = FORM_KEYS;
 
 export const initialValues: any = {
@@ -63,16 +69,24 @@ export const initialValues: any = {
   [DOCUMENT]: "",
   [PROGRAM_STRUCTURE]: "",
   [TERM_DISPLAY_PREFERENCE]: "",
-  // [HONORS]: [],
-  // [DOUBLE_MINOR]: [],
-  // [1]: [],
-  // [2]: [],
-  // [3]: [],
-  // [4]: [],
-  // [5]: [],
-  // [6]: [],
-  // [PROGRAM_AFFILIATION]: [],
-  // [PROGRAM_INTAKE]: [],
+  [HONORS]: [],
+  [DOUBLE_MINOR]: [],
+  [1]: [],
+  [2]: [],
+  [3]: [],
+  [4]: [],
+  [5]: [],
+  [6]: [],
+  [PROGRAM_AFFILIATION]: [{ key: "1", applicable_from: "2002-03", affiliation_type: "", applicable_till: "" }],
+  [PROGRAM_INTAKE]: [
+    {
+      applicable_from: "2002-03",
+      registration_year_intake: "",
+      lateral_entry_intake: "",
+      additional_div_intake: "",
+      applicable_till: "",
+    },
+  ],
 };
 
 //Keeping this in utils because its reusable
@@ -288,24 +302,24 @@ export const steps = (
   status: string | undefined,
 ): IStepItem[] => [
   {
-    key: "1",
+    key: "0",
     label: translator("settings.program.stepper.label.ProgramInfo"),
     content: <ProgramInfoContainer form={form} isDraft={isDraft} status={status} />,
   },
   {
-    key: "2",
+    key: "1",
     label: translator("settings.program.stepper.label.ProgramStructure"),
     content: <ProgramStructureContainer form={form} status={status} />,
   },
   {
-    key: "3",
+    key: "2",
     label: translator("settings.program.stepper.label.QualificationTitle"),
-    content: <QualificationModal form={form} current={current} />,
+    content: <QualificationContainer form={form} current={current} />,
   },
   {
-    key: "4",
+    key: "3",
     label: translator("settings.program.stepper.label.BatchWiseInfo"),
-    content: <BatchWiseInfoModal form={form} current={current} />,
+    content: <BatchWiseInfoContainer form={form} current={current} />,
   },
 ];
 
@@ -338,4 +352,154 @@ export const updatedInitialValues = (programData: any | undefined) => ({
   //step 2
   [PROGRAM_STRUCTURE]: programData?.[PROGRAM_STRUCTURE],
   [TERM_DISPLAY_PREFERENCE]: programData?.[TERM_DISPLAY_PREFERENCE],
+  [HONORS]: [],
+  [DOUBLE_MINOR]: [],
+  [1]: [],
+  [2]: [],
+  [3]: [],
+  [4]: [],
+  [5]: [],
+  [6]: [],
+  [PROGRAM_AFFILIATION]: [], //mapResponseInArrayOfObject(programData?.[PROGRAM_AFFILIATION]),
+  [PROGRAM_INTAKE]: [], //mapResponseInArrayOfObject(programData?.[PROGRAM_INTAKE]),
 });
+
+// Columns for basic Qualification
+export const Columns = (selectedProgramType: string, additionalProgramList: [{ value: string; label: string }]) => {
+  let columns: Array<{
+    title: string;
+    dataIndex: string;
+    editable: boolean;
+    inputType: string;
+    selectOptions?: { label: string; value: string | number }[];
+    placeholderOptions?: { label: string; value: string | number }[];
+  }> = [
+    {
+      title: "Qualification Title",
+      dataIndex: "qualification_title",
+      editable: true,
+      inputType: selectedProgramType !== "major_minor" ? "text" : "placeholder",
+      placeholderOptions:
+        selectedProgramType === "major_minor"
+          ? [{ label: "Compulsory Minor (%Compulsory-Minor%)", value: "%Compulsory-Minor%" }]
+          : undefined,
+    },
+    {
+      title: "Additional Requirement",
+      dataIndex: "additional_requirements",
+      editable: true,
+      inputType: "multiselect",
+      selectOptions: additionalProgramList,
+    },
+
+    { title: "Min. Total Program Credits", dataIndex: "total_program_credit", editable: true, inputType: "number" },
+    { title: "Min. Credit of Major Courses", dataIndex: "major_credit", editable: true, inputType: "number" },
+    { title: "Min. Credit of Minor Courses", dataIndex: "minor_credit", editable: true, inputType: "number" },
+  ];
+
+  if (selectedProgramType !== "major_minor") {
+    columns = columns.filter((column) => column.dataIndex !== "major_credit" && column.dataIndex !== "minor_credit");
+  }
+  return columns;
+};
+
+// Columns for Advance qualification title
+export const qualificationTitleColumns = (type: string, additionalProgramList: any) => {
+  const columns = [
+    {
+      title: "Qualification Title",
+      dataIndex: "qualification_title",
+      editable: true,
+      inputType: "placeholder",
+      placeholderOptions: [
+        { label: "Compulsory Minor (%Compulsory-Minor%)", value: "%Compulsory-Minor%" },
+        { label: "Honors (%Honors%)", value: "%Honors%" },
+      ],
+    },
+    {
+      title: "Additional Requirement",
+      dataIndex: "additional_requirements",
+      editable: true,
+      inputType: "multiselect",
+      selectOptions: additionalProgramList,
+    },
+    { title: "Min. Credit of Honor Courses", dataIndex: "minCreditsHonorCourses", editable: true, inputType: "text" },
+    {
+      title: type !== "honors" ? "Min. Credit of 2nd Minor Courses" : "Min. Credit of Honor Courses",
+      dataIndex: "major_credit",
+      editable: true,
+      inputType: "text",
+    },
+  ];
+  return columns;
+};
+
+export const intakeInformationColumn = (commencementYearData: [{ value: string; label: string }]) => [
+  {
+    title: "Applicable from Batch Starting Year",
+    dataIndex: "applicable_from",
+    editable: false,
+  },
+  {
+    title: "Registration Year Batch Sanctioned Intake",
+    dataIndex: "registration_year_intake",
+    editable: true,
+    inputType: "text",
+  },
+  {
+    title: "Lateral Entry Sactioned Intake(if any)",
+    dataIndex: "lateral_entry_intake",
+    editable: true,
+    inputType: "text",
+  },
+  {
+    title: "Additional Divisional Sanctioned Intake(if any)",
+    dataIndex: "additional_div_intake",
+    editable: true,
+    inputType: "text",
+  },
+  {
+    title: "Applicable till Batch Starting Year",
+    dataIndex: "applicable_till",
+    editable: true,
+    inputType: "select",
+    selectOptions: commencementYearData,
+  },
+];
+
+export const affiliationTypeColumn = (
+  commencementYearData: [{ value: string; label: string }],
+  affiliationTypeData: [{ value: string; label: string }],
+) => [
+  {
+    title: "Applicable from Batch Starting Year",
+    dataIndex: "applicable_from",
+    editable: false,
+  },
+  {
+    title: "Affiliation Type",
+    dataIndex: "affiliation_type",
+    editable: true,
+    inputType: "select",
+    selectOptions: affiliationTypeData,
+  },
+  {
+    title: "Applicable till Batch Starting Year",
+    dataIndex: "applicable_till",
+    editable: true,
+    inputType: "select",
+    selectOptions: commencementYearData,
+  },
+];
+
+/// Function to format data to array of object
+export const mapResponseInArrayOfObject = (data: any) => {
+  if (Array.isArray(data)) {
+    return data.map((item: any) => ({
+      id: item.id,
+      type: item.type,
+      ...item.attributes,
+    }));
+  }
+  return [];
+};

@@ -17,6 +17,7 @@ interface CustomModalProps {
   handleOnCancel: () => void;
   isPrimaryButtonDisabled?: boolean;
   className?: string;
+  isSecondaryButtonDisabled?: boolean;
 }
 
 const CustomModal: React.FC<CustomModalProps> = ({
@@ -32,6 +33,7 @@ const CustomModal: React.FC<CustomModalProps> = ({
   handleOnCancel,
   isPrimaryButtonDisabled,
   className,
+  
 }) => {
   return (
     <Modal
