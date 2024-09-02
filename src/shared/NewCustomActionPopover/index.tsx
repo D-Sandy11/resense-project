@@ -83,7 +83,6 @@ const NewCustomActionPopoverComponent: React.FC<INewCustomActionPopoverComponent
           className="full-screen-modal"
           title={customStepperTitle}
           isOpen={isModalOpen}
-          footer={null}
           formName={formName}
           width={1000}
           closable={false}
