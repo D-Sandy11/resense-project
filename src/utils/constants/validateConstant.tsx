@@ -33,10 +33,13 @@ export const numberExp = /^[0-9]+$/;
 
 export const ifscExp = /^[A-Z]{4}0[A-Z0-9]{6}$/;
 
-// alphanumeric 4 char
+// alphanumeric 2 char
 export const departmentCodeRegex = /^[a-zA-Z0-9]{2}$/;
 
 //alphanumeric up-to 4 characters.
 export const bosCodeRegex = /^[a-zA-Z0-9]{1,4}$/;
+
+// alphanumeric 2-4 char
+export const programCodeRegex = /^[a-zA-Z0-9]{2,4}$/;
 
 export const alphaNumeric = /[^a-zA-Z0-9]/g;

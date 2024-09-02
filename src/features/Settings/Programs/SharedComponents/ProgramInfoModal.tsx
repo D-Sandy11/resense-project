@@ -18,7 +18,7 @@ import { UploadOutlined } from "@/core/AntdIconsWrappers";
 
 import translator from "@/i18n/translator";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
-import { nameRegx } from "@/utils/constants/validateConstant";
+import { clientIdExp, nameRegx, programCodeRegex } from "@/utils/constants/validateConstant";
 import { DIPLOMA_KEY, ENGG_KEY, FORM_KEYS, UG_KEY } from "../constants";
 import { NA, UNIVERSITY } from "../../constants";
 
@@ -227,6 +227,10 @@ const ProgramInfoModal: React.FC<any> = ({
                     required: !isDraft,
                     message: translator("settings.program.programInfo.message.enrollmentNumber"),
                   },
+                  {
+                    pattern: clientIdExp,
+                    message: translator("settings.program.programInfo.message.enrollmentAlphanumeric"),
+                  },
                 ]}
                 validateTrigger={["onBlur", "onChange"]}
               >
@@ -312,6 +316,10 @@ const ProgramInfoModal: React.FC<any> = ({
                     required: !isDraft,
                     message: translator("settings.program.programInfo.message.instituteProgramCode"),
                   },
+                  {
+                    pattern: clientIdExp,
+                    message: translator("settings.program.programInfo.message.instituteProgramCodeAlphanumeric"),
+                  },
                 ]}
                 validateTrigger={["onBlur", "onChange"]}
               >
@@ -344,6 +352,10 @@ const ProgramInfoModal: React.FC<any> = ({
                   {
                     required: !selectedBlunodeProgramCode,
                     message: translator("settings.program.programInfo.message.blunodeProgramCodeInput"),
+                  },
+                  {
+                    pattern: programCodeRegex,
+                    message: translator("settings.program.programInfo.message.blunodeProgramCodeRegex"),
                   },
                 ]}
                 validateTrigger={["onBlur", "onChange"]}
