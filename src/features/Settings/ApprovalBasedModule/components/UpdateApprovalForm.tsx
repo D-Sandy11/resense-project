@@ -180,11 +180,7 @@ const ApprovalProcessForm: React.FC<IApprovalProcessFormProps> = ({
       {requesterType === translator("settings.approvalBasedModule.positionEmployeeLabel") && (
         <AntdForm.Item label={translator("settings.approvalBasedModule.requesterFormItemLabel")}>
           <Space size="large">
-            <AntdForm.Item
-              name={translator("settings.approvalBasedModule.requesterPositionName")}
-              noStyle
-              rules={[{ required: true, message: "This field is required field" }]}
-            >
+            <AntdForm.Item name={translator("settings.approvalBasedModule.requesterPositionName")} noStyle>
               <Select
                 mode="multiple"
                 placeholder={translator("settings.approvalBasedModule.requesterPlaceHolder")}
@@ -199,6 +195,25 @@ const ApprovalProcessForm: React.FC<IApprovalProcessFormProps> = ({
                 style={{ width: 250 }}
                 options={employeeData}
               />
+            </AntdForm.Item>
+
+            <AntdForm.Item dependencies={["requesterPosition", "requesterEmployee"]}>
+              {({ getFieldValue }) => {
+                const requesterPosition = getFieldValue(
+                  translator("settings.approvalBasedModule.requesterPositionName"),
+                );
+                const requesterEmployee = getFieldValue("requesterEmployee");
+
+                if (!requesterPosition.length && !requesterEmployee.length) {
+                  return (
+                    <div style={{ color: "red" }}>
+                      Please select at least one option from either requester position or employee
+                    </div>
+                  );
+                }
+
+                return null;
+              }}
             </AntdForm.Item>
           </Space>
         </AntdForm.Item>
@@ -228,11 +243,7 @@ const ApprovalProcessForm: React.FC<IApprovalProcessFormProps> = ({
             <Space key={level} align="baseline">
               <AntdForm.Item label={`Level ${level}`} style={{ marginBottom: 0 }}>
                 <Space size="large">
-                  <AntdForm.Item
-                    name={`approverPosition${level}`}
-                    noStyle
-                    rules={[{ required: true, message: "This field is required field" }]}
-                  >
+                  <AntdForm.Item name={`approverPosition${level}`} noStyle>
                     <Select
                       mode="multiple"
                       placeholder={translator("settings.approvalBasedModule.requesterPlaceHolder")}
@@ -249,6 +260,23 @@ const ApprovalProcessForm: React.FC<IApprovalProcessFormProps> = ({
                     ></Select>
                   </AntdForm.Item>
                 </Space>
+              </AntdForm.Item>
+              <AntdForm.Item dependencies={["approverPosition", "approverEmployee"]}>
+                {({ getFieldValue }) => {
+                  // const level = getFieldValue('level'); // access the level value
+                  const approverPosition = getFieldValue(`approverPosition${level}`);
+                  const approverEmployee = getFieldValue(`approverEmployee${level}`);
+
+                  if (!approverPosition.length && !approverEmployee.length) {
+                    return (
+                      <div style={{ color: "red" }}>
+                        Please select at least one option from either approver position or employee
+                      </div>
+                    );
+                  }
+
+                  return null;
+                }}
               </AntdForm.Item>
               {approverLevels.length > 1 && (
                 <AntdButton
@@ -278,11 +306,7 @@ const ApprovalProcessForm: React.FC<IApprovalProcessFormProps> = ({
           <Title level={5}>{translator("settings.approvalBasedModule.IssuerTittle")}</Title>
           <AntdForm.Item label={translator("settings.approvalBasedModule.IssuerLabel")}>
             <Space size="large">
-              <AntdForm.Item
-                name="issuerPosition"
-                noStyle
-                rules={[{ required: true, message: "This field is required field" }]}
-              >
+              <AntdForm.Item name="issuerPosition" noStyle>
                 <Select
                   mode="multiple"
                   placeholder={translator("settings.approvalBasedModule.requesterPlaceHolder")}
@@ -299,6 +323,22 @@ const ApprovalProcessForm: React.FC<IApprovalProcessFormProps> = ({
                 ></Select>
               </AntdForm.Item>
             </Space>
+          </AntdForm.Item>
+          <AntdForm.Item dependencies={["issuerPosition", "issuerEmployee"]}>
+            {({ getFieldValue }) => {
+              const issuerPosition = getFieldValue(translator("issuerPosition"));
+              const issuerEmployee = getFieldValue("issuerEmployee");
+
+              if (!issuerPosition.length && !issuerEmployee.length) {
+                return (
+                  <div style={{ color: "red" }}>
+                    Please select at least one option from either issuer position or employee
+                  </div>
+                );
+              }
+
+              return null;
+            }}
           </AntdForm.Item>
         </>
       )}
