@@ -37,7 +37,7 @@ import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
 //   (next: Dispatch<Action<string>>) =>
 //   (action: Action<string>) => {
 
-const { EMPLOYEE_LOGINS_API } = API_TAG_TYPES;
+const { EMPLOYEE_LOGINS_API, BOARD_OF_STUDY } = API_TAG_TYPES;
 
 // Middleware to watch for changes and invalidate cache
 
@@ -72,8 +72,8 @@ const invalidateCacheMiddleware = (storeAPI: any) => (next: any) => (action: any
     storeAPI.dispatch(resultToolTypeApi.util.invalidateTags(["resultToolType"]));
     storeAPI.dispatch(employeeLoginsApi.util.invalidateTags([EMPLOYEE_LOGINS_API]));
     storeAPI.dispatch(employeeLoginsApi.util.invalidateTags(["employeeList"]));
-    storeAPI.dispatch(boardOfStudyApi.util.invalidateTags(["boardOfStudyApi"]));
     storeAPI.dispatch(approvalApi.util.invalidateTags(["approvalList"]));
+    storeAPI.dispatch(boardOfStudyApi.util.invalidateTags([BOARD_OF_STUDY]));
   }
 
   return result;
