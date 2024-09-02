@@ -6,7 +6,7 @@ export interface IApprovalList {
   approvalBasedData: IModuleData[];
   employeeDetails: IEmployeeDetailsResponse | undefined;
   positionDetails: IPositionListResponse | undefined;
-  approvalListData: IApprovalBasedModuleResponse | undefined;
+  approvalListData: IApprovalBasedModuleUpdateResponse | undefined;
   handleEdit: (record: IModuleData) => void;
   handleSave: (values: IValueResponse) => void;
   handleCancel: () => void;
@@ -266,4 +266,10 @@ export interface IModuleData {
   issuer: string[];
 }
 
-export interface Inumber {}
+export interface Iitem {
+  attributes: {
+    roleable_id: string;
+    uid: string;
+    role: string;
+  };
+}

@@ -27,6 +27,7 @@ const ApprovalBasedModuleComponent: React.FC<IApprovalList> = ({
   attributesData,
 }) => {
   const flag = attributesData?.to_set;
+  const name = approvalListData?.data?.attributes.name;
   return (
     <AntdFlex vertical gap={16} className="flex-1 ovf-y">
       <AntdFlex justify="space-between" className="rs-sub-page-head">
@@ -45,11 +46,12 @@ const ApprovalBasedModuleComponent: React.FC<IApprovalList> = ({
       <CustomModal
         title={
           flag
-            ? translator("settings.approvalBasedModule.setText") +
-              attributesData?.name +
+            ? // want to print attribute in my approvalListData name
+              translator("settings.approvalBasedModule.setText") +
+              name +
               translator("settings.approvalBasedModule.processText")
             : translator("settings.approvalBasedModule.editText") +
-              attributesData?.name +
+              name +
               translator("settings.approvalBasedModule.processText")
         }
         isOpen={isModalOpen}

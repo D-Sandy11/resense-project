@@ -1,5 +1,4 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-
 import { ReactNode } from "react";
 import { ColumnsType, TablePaginationConfig } from "antd/es/table";
 import { AntdTable } from "@/core/AntdWrappers";
