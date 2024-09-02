@@ -15,6 +15,8 @@ import translator from "@/i18n/translator";
 import { CustomTable } from "@/shared/CustomTable";
 import { examPatterColumn, termTypesColumns } from "../utils";
 import { ACADEMIC_PATTERN_CONSTANTS } from "../../AcademicMasters/ProgramStructures/constants";
+import { getLabelFromValue } from "@/utils/mapKeyWithLabels";
+import { yesOrNoSelectOptions } from "../../utils";
 
 const { Text } = Typography;
 
@@ -27,7 +29,8 @@ const ProgramStructureModal: React.FC<any> = ({
   programStructureOptions,
   handleOnProgramStructure,
   selectedProgramStructure,
-  termDisplayPreferenceOptions,
+  systemConstantsData,
+  classDetails,
 }) => {
   const isTermDisplayPreference =
     programStructureData?.academic_pattern === SEMESTER || programStructureData?.academic_pattern === TRIMESTER;
@@ -35,14 +38,16 @@ const ProgramStructureModal: React.FC<any> = ({
   return (
     <>
       <AntdTypography.Title level={5} className="left-align-title">
-        {translator("settings.program.programStructure.heading")}
+        {translator("settings.program.programStructure.title")}
       </AntdTypography.Title>
       <AntdRow gutter={16}>
         <AntdCol span={8}>
           <AntdForm.Item
-            label={"Program Structure Name"}
+            label={translator("settings.program.programStructure.label.programStructureName")}
             name={PROGRAM_STRUCTURE}
-            rules={[{ required: true, message: translator("settings.program.programInfo.message.programType") }]}
+            rules={[
+              { required: true, message: translator("settings.program.programStructure.message.programStructure") },
+            ]}
           >
             <AntdSelect
               disabled={isActiveStatus}
@@ -51,23 +56,27 @@ const ProgramStructureModal: React.FC<any> = ({
             />
           </AntdForm.Item>
         </AntdCol>
-        {isTermDisplayPreference && (
-          <AntdCol span={8}>
-            <AntdForm.Item
-              label={"Term Display Preference"}
-              name={TERM_DISPLAY_PREFERENCE}
-              rules={[{ required: false, message: translator("settings.program.programInfo.message.programType") }]}
-            >
-              <AntdSelect options={termDisplayPreferenceOptions} />
-            </AntdForm.Item>
-          </AntdCol>
-        )}
+        <AntdCol span={8}>
+          <AntdForm.Item
+            hidden={!isTermDisplayPreference}
+            label={translator("settings.program.programStructure.label.termDisplaypreference")}
+            name={TERM_DISPLAY_PREFERENCE}
+            rules={[
+              {
+                required: isTermDisplayPreference,
+                message: translator("settings.program.programStructure.message.termDisplaypreference"),
+              },
+            ]}
+          >
+            <AntdSelect options={systemConstantsData?.term_display_pref} />
+          </AntdForm.Item>
+        </AntdCol>
       </AntdRow>
       <AntdDivider />
       {selectedProgramStructure !== null && (
         <AntdFlex vertical={true}>
           {/* Primary information */}
-          <AntdFlex vertical={true} gap={12}>
+          <AntdFlex vertical={true} gap={20}>
             <AntdTypography.Text className="fs-5 fw-medium">
               {translator("settings.academicMasters.programStructure.primaryInformation")}
             </AntdTypography.Text>
@@ -98,14 +107,21 @@ const ProgramStructureModal: React.FC<any> = ({
                   {translator("settings.academicMasters.programStructure.academicPattern")}
                 </Text>
 
-                <Text className="fs-4 form-text">{programStructureData?.academic_pattern}</Text>
+                <Text className="fs-4 form-text">
+                  {getLabelFromValue(programStructureData?.academic_pattern, systemConstantsData?.academic_patterns)}
+                </Text>
               </AntdCol>
               <AntdCol span={8}>
                 <Text className="fs-3 form-label-text d-block mb-0.5">
                   {translator("settings.academicMasters.programStructure.academicAndExamPattern")}
                 </Text>
 
-                <Text className="fs-4 form-text">{programStructureData?.academic_exam_pattern}</Text>
+                <Text className="fs-4 form-text">
+                  {getLabelFromValue(
+                    programStructureData?.academic_exam_pattern,
+                    systemConstantsData?.academic_exam_patterns,
+                  )}
+                </Text>
               </AntdCol>
             </AntdRow>
           </AntdFlex>
@@ -118,7 +134,7 @@ const ProgramStructureModal: React.FC<any> = ({
             </AntdTypography.Text>
             <AntdRow>
               <CustomTable
-                dataSource={programStructureData?.ae_pattern}
+                dataSource={classDetails}
                 columns={examPatterColumn()}
                 isPagination={false}
                 className="table-with-footer class-details-table"
@@ -138,7 +154,9 @@ const ProgramStructureModal: React.FC<any> = ({
                   {translator("settings.academicMasters.programStructure.additionalMandatoryInternship")}{" "}
                 </Text>
 
-                <Text className="fs-4 form-text">{programStructureData?.additional_internship_required}</Text>
+                <Text className="fs-4 form-text">
+                  {getLabelFromValue(programStructureData?.additional_internship_required, yesOrNoSelectOptions)}
+                </Text>
               </AntdCol>
               {programStructureData?.additional_internship_required === "yes" && (
                 <>
@@ -176,7 +194,9 @@ const ProgramStructureModal: React.FC<any> = ({
                 {translator("settings.academicMasters.programStructure.promotionAlgorithmn")}{" "}
               </Text>
 
-              <Text className="fs-4 form-text">{programStructureData?.apply_promotion_algo}</Text>
+              <Text className="fs-4 form-text">
+                {getLabelFromValue(programStructureData?.apply_promotion_algo, yesOrNoSelectOptions)}
+              </Text>
             </AntdCol>
           </AntdRow>
           <AntdRow gutter={152}>

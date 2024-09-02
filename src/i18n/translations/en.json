@@ -576,6 +576,17 @@
           "documentUpload": "Please upload a Document"
         }
       },
+      "programStructure": {
+        "title": "Program Structure & Term Display Preference",
+        "label": {
+          "programStructureName": "Program Structure Name",
+          "termDisplaypreference": "Term Display Preference"
+        },
+        "message": {
+          "programStructure": "Please select program structure",
+          "termDisplaypreference": "Please select term display preference"
+        }
+      },
       "stepper": {
         "label": {
           "ProgramInfo": "Program Info",

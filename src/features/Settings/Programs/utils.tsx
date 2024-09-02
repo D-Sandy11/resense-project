@@ -291,6 +291,7 @@ export const steps = (form: any, current: any, initialValues: any, isDraft: bool
 
 //Initial values of program Form
 export const updatedInitialValues = (programData: any | undefined) => ({
+  //step 1
   [PROGRAM_NAME]: programData?.[PROGRAM_NAME],
   [PROGRAM_TYPE]: programData?.[PROGRAM_TYPE],
   [EDUCATION_LEVEL]: programData?.[EDUCATION_LEVEL],
@@ -310,7 +311,11 @@ export const updatedInitialValues = (programData: any | undefined) => ({
   [CBCS_OR_ELECTIVE_COURSE]: programData?.[CBCS_OR_ELECTIVE_COURSE],
   [YEAR_OF_IMPLEMENTATION]: programData?.[YEAR_OF_IMPLEMENTATION],
   [DOCUMENT]: programData?.[DOCUMENT],
+
+  //close program
   [CLOSURE_YEAR]: programData?.[CLOSURE_YEAR],
+
+  //step 2
   [PROGRAM_STRUCTURE]: programData?.[PROGRAM_STRUCTURE],
   [TERM_DISPLAY_PREFERENCE]: programData?.[TERM_DISPLAY_PREFERENCE],
 });

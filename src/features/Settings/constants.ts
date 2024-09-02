@@ -4,6 +4,8 @@ export const RED = "red";
 export const BLUE = "blue";
 
 export const NA = "NA";
+export const YES = "yes";
+export const NO = "no";
 
 //faculty action constants
 export const EDIT_FACULTY = "Edit";

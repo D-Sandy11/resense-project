@@ -1,6 +1,6 @@
 import { SETTINGS_ROUTES, ROUTES } from "@/utils/constants/routeConstants";
 
-import { UNIVERSITY } from "@/features/Settings/constants";
+import { NO, UNIVERSITY, YES } from "@/features/Settings/constants";
 
 import translator from "@/i18n/translator";
 
@@ -109,4 +109,10 @@ export const subFacultyData: IsubFacultyData[] = [
   { srNo: "1", subFacultyOfStudy: "Engieering and Technology" },
   { srNo: "2", subFacultyOfStudy: "Engieering and Technology" },
   { srNo: "3", subFacultyOfStudy: "Engieering and Technology" },
+];
+
+//Yes or no select options
+export const yesOrNoSelectOptions = [
+  { value: YES, label: "Yes" },
+  { value: NO, label: "No" },
 ];

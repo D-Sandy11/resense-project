@@ -24,7 +24,7 @@ const CustomStepperModal: React.FC<any> = ({
   status,
   isLoading = false,
 }) => {
-  const [currentStep, setCurrentStep] = useState(0);
+  const [currentStep, setCurrentStep] = useState(1);
   const [isDraft, setIsDraft] = useState(false);
 
   const [form] = AntdForm.useForm();

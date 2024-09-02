@@ -96,7 +96,7 @@ const ProgramInfoModal: React.FC<any> = ({
                 hidden={!isEducationalUnit}
               />
               <AntdForm.Item
-                hidden={!isEducationalUnit || !isDraft}
+                hidden={!isEducationalUnit}
                 required
                 name={EDUCATIONAL_UNIT}
                 rules={[
@@ -338,11 +338,11 @@ const ProgramInfoModal: React.FC<any> = ({
 
             <AntdCol span={8}>
               <AntdForm.Item
-                hidden={selectedBlunodeProgramCode !== false}
+                hidden={selectedBlunodeProgramCode}
                 name={BLUNODE_PROGRAM_CODE}
                 rules={[
                   {
-                    required: isEducationalUnit || !isDraft,
+                    required: !selectedBlunodeProgramCode,
                     message: translator("settings.program.programInfo.message.blunodeProgramCodeInput"),
                   },
                 ]}
