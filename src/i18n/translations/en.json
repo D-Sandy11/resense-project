@@ -516,6 +516,12 @@
         "create": "Create",
         "upload": "Upload"
       },
+      "modalTitle": {
+        "edit": "Edit Program",
+        "delete": "Delete Program",
+        "close": "Close Program",
+        "editclosed": "Edit Closed Program"
+      },
       "departmentTiltle": "Department-level Programs",
       "programInfo": {
         "title": "Create Department-level Program",

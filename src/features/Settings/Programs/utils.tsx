@@ -128,17 +128,17 @@ export const programActionList = (status: string) => [
   {
     key: EDIT,
     value: "modal.edit",
-    modalTitle: "Edit Program",
+    modalTitle: "settings.program.modalTitle.edit",
   },
   {
     key: DELETE,
     value: "modal.delete",
-    modalTitle: "Delete Program",
+    modalTitle: "settings.program.modalTitle.delete",
   },
   {
     key: CLOSE_PROGRAM,
     value: "modal.closeProgram",
-    modalTitle: status === "inactive" ? "Edit Closed Program" : "Close Program",
+    modalTitle: status === PROGRAM_STATUS.CLOSED ? "Edit Closed Program" : "settings.program.modalTitle.delete",
   },
 ];
 
@@ -250,7 +250,7 @@ export const examPatterColumn = () => [
 
 export const termTypesColumns = () => [
   {
-    title: "Term Type(s)",
+    title: translator("settings.academicMasters.programStructure.termType"),
     dataIndex: "term_item",
     key: "term_item",
   },
