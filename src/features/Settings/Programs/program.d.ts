@@ -4,3 +4,64 @@ export interface IProgramListComponentProps {
   handleFormSubmit: () => void;
   handleDraft: () => void;
 }
+
+type IProgramQualTitle = {
+  id: string;
+  type: string;
+  attributes: {
+    uid: string;
+    qualification_title: string;
+    org_uid: string;
+    program_uid: string;
+    additional_requirements: string[];
+    total_program_credit: string | null;
+    major_credit: string;
+    minor_credit: string | null;
+    applicable_for_class: number | null;
+    advanced_qual_title_type: string | null;
+    is_basic: boolean;
+    order_no: number;
+    is_default: boolean;
+    created_by: string;
+    updated_by: string | null;
+  };
+};
+
+type IProgramAttributes = {
+  display_status: string;
+  uid: string;
+  name: string;
+  program_type: string;
+  sub_type: string;
+  blunode_program_code: string;
+  status: string;
+  bos_program: boolean;
+  dept_uid_name: string;
+  edu_level: string;
+  commencement_year: string;
+  is_deletable: boolean;
+  is_editable: boolean;
+  closure_year: string | null;
+  edu_unit_uid_name: string | null;
+  program_duration: number;
+  current_intake: number;
+  program_qual_title: {
+    data: IProgramQualTitle[];
+  };
+};
+
+type IProgramListing = {
+  id: string;
+  type: string;
+  attributes: IProgramAttributes;
+};
+
+type IProgramList = {
+  active: IProgramListing[];
+  draft: IProgramListing[];
+  inactive: IProgramListing[];
+};
+
+type IDeptProgramColumns = ColumnType<IProgramListing> & {
+  hidden?: boolean;
+};

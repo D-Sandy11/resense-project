@@ -46,6 +46,7 @@ import {
   IResultToolTypeData,
 } from "@/features/Academics/CourseManagement/CourseMasters/courseMaster";
 import { IBoardOfStudies } from "@/features/Settings/BoardOfStudies/BoardOfStudies";
+import { IProgramListing } from "@/features/Settings/Programs/program";
 
 type ICommonType =
   | IsubFacultyData
@@ -89,7 +90,8 @@ type ICommonType =
   | IPlacementData
   | IBoardOfStudies
   | IModuleData
-  | IResultToolTypeData;
+  | IResultToolTypeData
+  | IProgramListing;
 
 interface ISortTableProps<T extends ICommonType> {
   isLoading?: boolean;

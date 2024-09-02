@@ -6,6 +6,7 @@ import { DELETE, GET, PATCH, POST, PUT } from "@/utils/constants/apiConstants";
 import {
   DEPARTMENTS_ENDPOINTS,
   EDUCATIONAL_UNIT_URL,
+  FETCH_ALL_DEPARTMENTS,
   FETCH_COMMENCEMENT_YRS,
   FETCH_DEPARTMENT_OPTIONS,
   FETCH_FACULTY_SUBFACULTY_OPTIONS,
@@ -100,6 +101,13 @@ const programApi = createApi({
         data,
       }),
     }),
+    fetchAllDepartments: builder.query<any, any>({
+      query: (data) => ({
+        url: FETCH_ALL_DEPARTMENTS,
+        method: GET,
+        data,
+      }),
+    }),
     fetchFacultySubFacultyOptions: builder.query<any, any>({
       query: (data) => ({
         url: FETCH_FACULTY_SUBFACULTY_OPTIONS,
@@ -156,6 +164,7 @@ export const {
   useFetchParentProgramOptionsQuery,
   useFetchEduLevelFacultyCommYearOptionsQuery,
   useFetchDepartmentsOptionsQuery,
+  useFetchAllDepartmentsQuery,
   useFetchFacultySubFacultyOptionsQuery,
   useFetchCommYearOptionsQuery,
   useFetchEducationalUnitOptionsQuery,

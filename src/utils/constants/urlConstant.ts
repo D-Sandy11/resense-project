@@ -78,6 +78,8 @@ export const TERM_DURATION_URL = {
 export const PROGRAMS = "programs";
 export const VALIDATE_NAME_OF_PROGRAM = "programs/check_uniqueness";
 export const FETCH_DEPARTMENT_OPTIONS = "programs/list_of_departments";
+export const FETCH_ALL_DEPARTMENTS = "departments?type=f";
+
 export const FETCH_COMMENCEMENT_YRS = "academic_years";
 export const FETCH_FACULTY_SUBFACULTY_OPTIONS = "programs/list_of_faculty_sub_faculty";
 

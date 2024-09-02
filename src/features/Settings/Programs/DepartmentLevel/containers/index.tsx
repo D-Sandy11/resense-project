@@ -9,7 +9,7 @@ import translator from "@/i18n/translator";
 import { initialValues, steps, tabItems } from "../../utils";
 import programApi, {
   useCreateProgramMutation,
-  // useFetchDepartmentsOptionsQuery,
+  useFetchAllDepartmentsQuery,
   useFetchProgramListQuery,
   useUpdateProgramMutation,
 } from "../../api";
@@ -46,7 +46,9 @@ const DepartmentLevel: React.FC = () => {
   const { data: programList } = useFetchProgramListQuery({ filter: { sub_type: DEPARTMENT } });
 
   //Query to fetch departments listing
-  // const { data: departmentsData } = useFetchDepartmentsOptionsQuery({});
+  const { data: departmentsData } = useFetchAllDepartmentsQuery({});
+
+  const departmentsList = departmentsData?.data?.formatted_departments;
 
   // Create program  mutation
   const [createProgram] = useCreateProgramMutation();
@@ -184,7 +186,7 @@ const DepartmentLevel: React.FC = () => {
 
         <AntdFlex className="rs-page-content flex-1 ovf-y flex-column">
           <AntdFlex className="rs-card flex-column bg-light p-rel mh100 ovf-y">
-            <CustomTabs items={tabItems(programList?.data, organisationType)} />
+            <CustomTabs items={tabItems(programList?.data, organisationType, departmentsList)} />
           </AntdFlex>
         </AntdFlex>
       </AntdFlex>

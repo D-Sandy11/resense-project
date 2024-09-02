@@ -11,6 +11,8 @@ import ProgramInfoContainer from "./DepartmentLevel/containers/ProgramInfoContai
 import ProgramStructureContainer from "./DepartmentLevel/containers/ProgramStructureContainer";
 import QualificationModal from "./SharedComponents/QualificationModal";
 import BatchWiseInfoModal from "./SharedComponents/BatchWiseInfoModal";
+import { IDeptProgramColumns, IProgramList } from "./program";
+import { ISelectOption } from "../settings";
 
 const { ACTIVE_PROGRAMS, DRAFT_PROGRAMS, CLOSED_PROGRAMS } = SETTINGS_ROUTES;
 
@@ -73,7 +75,7 @@ export const initialValues: any = {
 };
 
 //Keeping this in utils because its reusable
-export const tabItems = (programList: any, organisationType: string) => [
+export const tabItems = (programList: IProgramList, organisationType: string, departmentsList: ISelectOption) => [
   {
     key: ACTIVE_PROGRAMS,
     label: `Active Programs (${programList?.active?.length})`,
@@ -82,6 +84,7 @@ export const tabItems = (programList: any, organisationType: string) => [
         type={ACTIVE_PROGRAMS}
         programList={programList?.active}
         organisationType={organisationType}
+        departmentsList={departmentsList}
       />
     ),
   },
@@ -93,6 +96,7 @@ export const tabItems = (programList: any, organisationType: string) => [
         type={DRAFT_PROGRAMS}
         programList={programList?.draft}
         organisationType={organisationType}
+        departmentsList={departmentsList}
       />
     ),
   },
@@ -104,6 +108,7 @@ export const tabItems = (programList: any, organisationType: string) => [
         type={CLOSED_PROGRAMS}
         programList={programList?.inactive}
         organisationType={organisationType}
+        departmentsList={departmentsList}
       />
     ),
   },
@@ -142,8 +147,21 @@ export const programActionList = (status: string) => [
   },
 ];
 
+//modify label value options to label text
+const modifyArray = (arr: ISelectOption[]) => {
+  return arr?.map((item: ISelectOption) => ({
+    ...item,
+    text: item.label,
+    label: undefined, // Remove the 'label' property
+  }));
+};
+
 //Program list columns
-export const departmentLevelProgramColumns = (type: string, organisationType: string) => [
+export const departmentLevelProgramColumns = (
+  type: string,
+  organisationType: string,
+  departmentsList: ISelectOption[],
+): IDeptProgramColumns[] => [
   {
     title: "Program Name",
     dataIndex: ["attributes", "name"],
@@ -187,7 +205,7 @@ export const departmentLevelProgramColumns = (type: string, organisationType: st
     title: "Department",
     dataIndex: ["attributes", "dept_uid_name"],
     //TODO: Need to add filters from department list api
-    filters: [{ text: "Dept 1", value: "dept_1" }],
+    filters: modifyArray(departmentsList),
     onFilter: (value: string, record: { attributes: any }) => record.attributes.department === value,
     key: "dept_uid_name",
   },
