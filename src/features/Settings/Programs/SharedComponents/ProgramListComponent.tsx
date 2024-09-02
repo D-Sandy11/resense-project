@@ -1,6 +1,5 @@
 import React from "react";
 
-import { AntdFlex } from "@/core/AntdWrappers";
 import { CustomTable } from "@/shared/CustomTable";
 import { departmentLevelProgramColumns } from "../utils";
 import { IProgramListing } from "../program";
@@ -22,14 +21,13 @@ const ProgramListComponent: React.FC<IProgramListComponent> = ({
   programTypesList,
 }) => {
   return (
-    <AntdFlex className="flex-1 ovf-y">
-      <CustomTable
-        isLoading={false}
-        dataSource={programList}
-        columns={departmentLevelProgramColumns(type, organisationType, departmentsList, programTypesList)}
-        scroll={{ x: true }}
-      />
-    </AntdFlex>
+    <CustomTable
+      isLoading={false}
+      dataSource={programList}
+      columns={departmentLevelProgramColumns(type, organisationType, departmentsList, programTypesList)}
+      scroll={{ x: true }}
+      className="wp100 pt-1"
+    />
   );
 };
 

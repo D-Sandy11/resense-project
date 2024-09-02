@@ -174,8 +174,8 @@ const DepartmentLevel: React.FC = () => {
   return (
     //Added context provider if uid is necessary in all steps of the form
     <APIContext.Provider value={apiContextValue}>
-      <AntdFlex vertical gap={16} className="flex-1 ovf-y">
-        <AntdFlex justify="space-between">
+      <AntdFlex vertical gap="middle" className="flex-1 ovf-y p-1">
+        <AntdFlex justify="space-between" gap="middle" align="center">
           <AntdTypography.Title level={5} className="fw-bold">
             {translator("settings.program.departmentTiltle")}
           </AntdTypography.Title>
@@ -201,8 +201,16 @@ const DepartmentLevel: React.FC = () => {
         </AntdFlex>
 
         <AntdFlex className="rs-page-content flex-1 ovf-y flex-column">
-          <AntdFlex className="rs-card flex-column bg-light p-rel mh100 ovf-y">
-            <CustomTabs items={tabItems(programList?.data, organisationType, departmentsList, programTypesList)} />
+          <AntdFlex className="flex-1 ovf-y">
+            <AntdFlex className="flex-column p-rel flex-1 ovf-y" gap={12}>
+              <AntdFlex className="rs-card flex-column bg-light p-rel mh100 ovf-y">
+                <AntdFlex vertical gap="large" className="p-1 flex-1 ovf-y">
+                  <CustomTabs
+                    items={tabItems(programList?.data, organisationType, departmentsList, programTypesList)}
+                  />
+                </AntdFlex>
+              </AntdFlex>
+            </AntdFlex>
           </AntdFlex>
         </AntdFlex>
       </AntdFlex>
