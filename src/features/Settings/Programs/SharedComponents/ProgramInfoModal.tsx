@@ -19,8 +19,8 @@ import { UploadOutlined } from "@/core/AntdIconsWrappers";
 import translator from "@/i18n/translator";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import { nameRegx } from "@/utils/constants/validateConstant";
-import { FORM_KEYS } from "../constants";
-import { UNIVERSITY } from "../../constants";
+import { DIPLOMA_KEY, ENGG_KEY, FORM_KEYS, UG_KEY } from "../constants";
+import { NA, UNIVERSITY } from "../../constants";
 
 const {
   EDUCATIONAL_UNIT,
@@ -70,11 +70,15 @@ const ProgramInfoModal: React.FC<any> = ({
   isDraft,
   isActiveStatus,
 }) => {
-  const isFyAcademicsApplicable = selectedEducationLevel === "b_ug" && selectedSubFacultyOfStudy === "engineering";
-  const isBranchTransferApplicable =
-    (selectedEducationLevel === "b_ug" || selectedEducationLevel === "a_diploma") &&
-    selectedSubFacultyOfStudy === "engineering";
+  //To check if FyAcademicsApplicable applicable or not
+  const isFyAcademicsApplicable = selectedEducationLevel === UG_KEY && selectedSubFacultyOfStudy === ENGG_KEY;
 
+  //To check if BranchTransferApplicable applicable or not
+  const isBranchTransferApplicable =
+    (selectedEducationLevel === UG_KEY || selectedEducationLevel === DIPLOMA_KEY) &&
+    selectedSubFacultyOfStudy === ENGG_KEY;
+
+  //To check if orgType is University
   const isEducationalUnit = orgType === UNIVERSITY;
 
   return (
@@ -82,10 +86,15 @@ const ProgramInfoModal: React.FC<any> = ({
       <AntdFlex vertical={true}>
         {/* Program primary details */}
         <AntdFlex vertical={true} gap={12}>
-          <AntdTypography.Text className="fs-5 fw-medium">Program Primary Details</AntdTypography.Text>
+          <AntdTypography.Text className="fs-5 fw-medium">
+            {translator("settings.program.programInfo.programPrimary")}
+          </AntdTypography.Text>
           <AntdRow gutter={152}>
             <AntdCol span={8} style={{ display: isEducationalUnit ? "block" : "none" }}>
-              <CustomAsteriskMark value={"Educational Unit"} hidden={!isEducationalUnit} />
+              <CustomAsteriskMark
+                value={translator("settings.program.programInfo.label.educationalUnit")}
+                hidden={!isEducationalUnit}
+              />
               <AntdForm.Item
                 hidden={!isEducationalUnit || !isDraft}
                 required
@@ -93,7 +102,7 @@ const ProgramInfoModal: React.FC<any> = ({
                 rules={[
                   {
                     required: isEducationalUnit,
-                    message: "Required Field",
+                    message: translator("settings.program.programInfo.message.educationalUnit"),
                   },
                 ]}
                 validateTrigger={["onBlur", "onChange"]}
@@ -102,14 +111,14 @@ const ProgramInfoModal: React.FC<any> = ({
               </AntdForm.Item>
             </AntdCol>
             <AntdCol span={8}>
-              <CustomAsteriskMark value={"Program Name"} />
+              <CustomAsteriskMark value={translator("settings.program.programInfo.label.programName")} />
               <AntdForm.Item
                 required
                 name={PROGRAM_NAME}
                 rules={[
                   {
                     required: true,
-                    message: "Required Field",
+                    message: translator("settings.program.programInfo.message.programName"),
                   },
                   {
                     pattern: nameRegx,
@@ -126,18 +135,21 @@ const ProgramInfoModal: React.FC<any> = ({
                 ]}
                 validateTrigger={["onBlur", "onChange"]}
               >
-                <AntdInput placeholder={"Enter Program Name"} onBlur={handleOnProgramName} />
+                <AntdInput
+                  placeholder={translator("settings.program.programInfo.placeholder.programName")}
+                  onBlur={handleOnProgramName}
+                />
               </AntdForm.Item>
             </AntdCol>
             <AntdCol span={8}>
-              <CustomAsteriskMark value={"Program Type"} />
+              <CustomAsteriskMark value={translator("settings.program.programInfo.label.programType")} />
               <AntdForm.Item
                 required
                 name={PROGRAM_TYPE}
                 rules={[
                   {
                     required: !isDraft,
-                    message: "Required Field",
+                    message: translator("settings.program.programInfo.message.programType"),
                   },
                 ]}
                 validateTrigger={["onBlur", "onChange"]}
@@ -146,14 +158,14 @@ const ProgramInfoModal: React.FC<any> = ({
               </AntdForm.Item>
             </AntdCol>
             <AntdCol span={8}>
-              <CustomAsteriskMark value={"Education Level"} />
+              <CustomAsteriskMark value={translator("settings.program.programInfo.label.educationLevel")} />
               <AntdForm.Item
                 required
                 name={EDUCATION_LEVEL}
                 rules={[
                   {
                     required: !isDraft,
-                    message: "Required Field",
+                    message: translator("settings.program.programInfo.message.educationLevel"),
                   },
                 ]}
                 validateTrigger={["onBlur", "onChange"]}
@@ -166,14 +178,14 @@ const ProgramInfoModal: React.FC<any> = ({
               </AntdForm.Item>
             </AntdCol>
             <AntdCol span={8}>
-              <CustomAsteriskMark value={"Department"} />
+              <CustomAsteriskMark value={translator("settings.program.programInfo.label.department")} />
               <AntdForm.Item
                 required
                 name={DEPARTMENT}
                 rules={[
                   {
                     required: !isDraft,
-                    message: "Required Field",
+                    message: translator("settings.program.programInfo.message.department"),
                   },
                 ]}
                 validateTrigger={["onBlur", "onChange"]}
@@ -182,14 +194,14 @@ const ProgramInfoModal: React.FC<any> = ({
               </AntdForm.Item>
             </AntdCol>
             <AntdCol span={8}>
-              <CustomAsteriskMark value={"Commencement Year"} />
+              <CustomAsteriskMark value={translator("settings.program.programInfo.label.commencementYear")} />
               <AntdForm.Item
                 required
                 name={COMMENCEMENT_YEAR}
                 rules={[
                   {
                     required: !isDraft,
-                    message: "Required Field",
+                    message: translator("settings.program.programInfo.message.commencementYear"),
                   },
                 ]}
                 validateTrigger={["onBlur", "onChange"]}
@@ -202,21 +214,25 @@ const ProgramInfoModal: React.FC<any> = ({
               </AntdForm.Item>
             </AntdCol>
             <AntdCol span={8}>
-              <CustomAsteriskMark value={"Label for Student Enrollment No."} isTooltip={true} toolipText="HEHE" />
+              <CustomAsteriskMark
+                value={translator("settings.program.programInfo.label.enrollmentNumber")}
+                isTooltip={true}
+                toolipText={translator("settings.program.programInfo.enrollmentNumber")}
+              />
               <AntdForm.Item
                 required
                 name={LABEL_STUDENYT_ENROLL_NO}
                 rules={[
                   {
                     required: !isDraft,
-                    message: "Required Field",
+                    message: translator("settings.program.programInfo.message.enrollmentNumber"),
                   },
                 ]}
                 validateTrigger={["onBlur", "onChange"]}
               >
                 <AntdInput
                   disabled={isActiveStatus}
-                  placeholder={translator("settings.academicMasters.programStructure.programStructureName")}
+                  placeholder={translator("settings.program.programInfo.placeholder.enrollmentNumber")}
                 />
               </AntdForm.Item>
             </AntdCol>
@@ -227,23 +243,23 @@ const ProgramInfoModal: React.FC<any> = ({
         {/* Parent program, Faculty and code details */}
         <AntdFlex vertical={true} gap={12}>
           <AntdTypography.Text className="fs-5 fw-medium">
-            Parent Program, Faculty and Code Details{" "}
+            {translator("settings.program.programInfo.parentProgramfacultyTitle")}
           </AntdTypography.Text>
           <AntdRow gutter={152}>
             <AntdCol span={8}>
               <CustomAsteriskMark
-                value={"Map to Parent Program"}
+                value={translator("settings.program.programInfo.label.parentProgram")}
                 isTooltip={true}
-                toolipText="To be chosen only when you are creating a new program in order to accommodate some structural changes which cannot be made in its parent."
+                toolipText={translator("settings.program.programInfo.parentProgram")}
               />
               <AntdForm.Item
                 required
-                initialValue={"NA"}
+                initialValue={NA}
                 name={MAP_TO_PARENT_PROGRAM}
                 rules={[
                   {
                     required: !isDraft,
-                    message: "Required Field",
+                    message: translator("settings.program.programInfo.message.parentProgram"),
                   },
                 ]}
                 validateTrigger={["onBlur", "onChange"]}
@@ -252,14 +268,14 @@ const ProgramInfoModal: React.FC<any> = ({
               </AntdForm.Item>
             </AntdCol>
             <AntdCol span={8}>
-              <CustomAsteriskMark value={"Faculty of Study"} />
+              <CustomAsteriskMark value={translator("settings.program.programInfo.label.facultyOfStudy")} />
               <AntdForm.Item
                 required
                 name={FACULTY_OF_STUDY}
                 rules={[
                   {
                     required: !isDraft,
-                    message: "Required Field",
+                    message: translator("settings.program.programInfo.message.facultyOfStudy"),
                   },
                 ]}
                 validateTrigger={["onBlur", "onChange"]}
@@ -268,14 +284,14 @@ const ProgramInfoModal: React.FC<any> = ({
               </AntdForm.Item>
             </AntdCol>
             <AntdCol span={8}>
-              <CustomAsteriskMark value={"Sub-faculty of Study"} />
+              <CustomAsteriskMark value={translator("settings.program.programInfo.label.subFacultyOfStudy")} />
               <AntdForm.Item
                 required
                 name={SUB_FACULTY_OF_STUDY}
                 rules={[
                   {
                     required: !isDraft,
-                    message: "Required Field",
+                    message: translator("settings.program.programInfo.message.subFacultyOfStudy"),
                   },
                 ]}
                 validateTrigger={["onBlur", "onChange"]}
@@ -285,37 +301,37 @@ const ProgramInfoModal: React.FC<any> = ({
             </AntdCol>
             <AntdCol span={8}>
               <CustomAsteriskMark
-                value={"Institute Program Code (if applicable)"}
+                value={translator("settings.program.programInfo.label.instituteProgramCode")}
                 isTooltip={true}
-                toolipText="hihihi"
+                toolipText={translator("settings.program.programInfo.instituteProgramCode")}
               />
               <AntdForm.Item
                 name={INSTITUTE_PROGRAM_CODE}
                 rules={[
                   {
                     required: !isDraft,
-                    message: "Required Field",
+                    message: translator("settings.program.programInfo.message.instituteProgramCode"),
                   },
                 ]}
                 validateTrigger={["onBlur", "onChange"]}
               >
-                <AntdInput placeholder={"Institute Program Code"} />
+                <AntdInput placeholder={translator("settings.program.programInfo.placeholder.instituteProgramCode")} />
               </AntdForm.Item>
             </AntdCol>
             <AntdCol span={8}>
-              <CustomAsteriskMark value={"Blunode Program Code"} />
+              <CustomAsteriskMark value={translator("settings.program.programInfo.label.blunodeProgramCode")} />
               <AntdForm.Item
                 name={IS_BLUNODE_PROGRAM_CODE}
                 rules={[
                   {
                     required: !isDraft,
-                    message: "Required Field",
+                    message: translator("settings.program.programInfo.message.blunodeProgramCode"),
                   },
                 ]}
               >
                 <AntdRadio.Group disabled={isActiveStatus}>
-                  <AntdRadio value={true}>{"New - System Generated"}</AntdRadio>
-                  <AntdRadio value={false}>{"New - Enter Manually"}</AntdRadio>
+                  <AntdRadio value={true}>{translator("settings.program.programInfo.newSystemGenerated")}</AntdRadio>
+                  <AntdRadio value={false}>{translator("settings.program.programInfo.newEnterManually")}</AntdRadio>
                 </AntdRadio.Group>
               </AntdForm.Item>
             </AntdCol>
@@ -326,15 +342,15 @@ const ProgramInfoModal: React.FC<any> = ({
                 name={BLUNODE_PROGRAM_CODE}
                 rules={[
                   {
-                    required: isEducationalUnit && !isDraft,
-                    message: "Required Field",
+                    required: isEducationalUnit || !isDraft,
+                    message: translator("settings.program.programInfo.message.blunodeProgramCodeInput"),
                   },
                 ]}
                 validateTrigger={["onBlur", "onChange"]}
               >
                 <AntdInput
                   disabled={isActiveStatus}
-                  placeholder={"Enter Program Code"}
+                  placeholder={translator("settings.program.programInfo.placeholder.programCode")}
                   onBlur={handleOnManualProgramCode}
                 />
               </AntdForm.Item>
@@ -349,42 +365,50 @@ const ProgramInfoModal: React.FC<any> = ({
           gap={12}
           style={{ display: isFyAcademicsApplicable || isBranchTransferApplicable ? "block" : "none" }}
         >
-          <AntdTypography.Text className="fs-5 fw-medium">Applicability Details </AntdTypography.Text>
+          <AntdTypography.Text className="fs-5 fw-medium">
+            {translator("settings.program.programInfo.applicabilitydetails")}
+          </AntdTypography.Text>
         </AntdFlex>
         <AntdRow gutter={152}>
           <AntdCol span={8} style={{ display: isFyAcademicsApplicable ? "block" : "none" }}>
-            <CustomAsteriskMark value={"First Year Department Applicable"} hidden={!isFyAcademicsApplicable} />
+            <CustomAsteriskMark
+              value={translator("settings.program.programInfo.label.firstYearDepartmentApplicable")}
+              hidden={!isFyAcademicsApplicable}
+            />
             <AntdForm.Item
               hidden={!isFyAcademicsApplicable}
               name={FY_ACADEMICS_APPLICABLE}
               rules={[
                 {
                   required: isFyAcademicsApplicable && !isDraft,
-                  message: "Required Field",
+                  message: translator("settings.program.programInfo.message.firstYearDepartmentApplicable"),
                 },
               ]}
             >
               <AntdRadio.Group disabled={isActiveStatus}>
-                <AntdRadio value={true}>{"Yes"}</AntdRadio>
-                <AntdRadio value={false}>{"No"}</AntdRadio>
+                <AntdRadio value={true}>{translator("settings.program.programInfo.yes")}</AntdRadio>
+                <AntdRadio value={false}>{translator("settings.program.programInfo.no")}</AntdRadio>
               </AntdRadio.Group>
             </AntdForm.Item>
           </AntdCol>
           <AntdCol span={8} style={{ display: isBranchTransferApplicable ? "block" : "none" }}>
-            <CustomAsteriskMark value={"Branch Transfer Applicable"} hidden={!isBranchTransferApplicable} />
+            <CustomAsteriskMark
+              value={translator("settings.program.programInfo.label.branchTransferApplicable")}
+              hidden={!isBranchTransferApplicable}
+            />
             <AntdForm.Item
               hidden={!isBranchTransferApplicable}
               name={BRANCH_TRANSFER_APPLICABLE}
               rules={[
                 {
                   required: isBranchTransferApplicable && !isDraft,
-                  message: "Required Field",
+                  message: translator("settings.program.programInfo.message.branchTransferApplicable"),
                 },
               ]}
             >
               <AntdRadio.Group disabled={isActiveStatus}>
-                <AntdRadio value={true}>{"Yes"}</AntdRadio>
-                <AntdRadio value={false}>{"No"}</AntdRadio>
+                <AntdRadio value={true}>{translator("settings.program.programInfo.yes")}</AntdRadio>
+                <AntdRadio value={false}>{translator("settings.program.programInfo.no")}</AntdRadio>
               </AntdRadio.Group>
             </AntdForm.Item>
           </AntdCol>
@@ -394,36 +418,36 @@ const ProgramInfoModal: React.FC<any> = ({
       {/* Implementation of CBCS/ Elective Course Details */}
       <AntdFlex vertical={true} gap={12}>
         <AntdTypography.Text className="fs-5 fw-medium">
-          Implementation of CBCS / Elective Course System
+          {translator("settings.program.programInfo.cbcsElectiveSystem")}
         </AntdTypography.Text>
       </AntdFlex>
       <AntdRow gutter={152}>
         <AntdCol span={8}>
-          <CustomAsteriskMark value={"Implementation of CBCS / Elective Course System"} />
+          <CustomAsteriskMark value={translator("settings.program.programInfo.label.cbcsElectiveSystem")} />
           <AntdForm.Item
             name={CBCS_OR_ELECTIVE_COURSE}
             rules={[
               {
                 required: !isDraft,
-                message: "Required Field",
+                message: translator("settings.program.programInfo.message.cbcsElectiveSystem"),
               },
             ]}
           >
             <AntdRadio.Group>
-              <AntdRadio value={true}>{"Yes"}</AntdRadio>
-              <AntdRadio value={false}>{"No"}</AntdRadio>
+              <AntdRadio value={true}>{translator("settings.program.programInfo.yes")}</AntdRadio>
+              <AntdRadio value={false}>{translator("settings.program.programInfo.no")}</AntdRadio>
             </AntdRadio.Group>
           </AntdForm.Item>
         </AntdCol>
         <AntdCol span={8}>
-          <CustomAsteriskMark value={"Year of Implementation"} />
+          <CustomAsteriskMark value={translator("settings.program.programInfo.label.yearOfImplementation")} />
           <AntdForm.Item
             required
             name={YEAR_OF_IMPLEMENTATION}
             rules={[
               {
                 required: !isDraft,
-                message: "Required Field",
+                message: translator("settings.program.programInfo.message.yearOfImplementation"),
               },
             ]}
             validateTrigger={["onBlur", "onChange"]}
@@ -432,7 +456,7 @@ const ProgramInfoModal: React.FC<any> = ({
           </AntdForm.Item>
         </AntdCol>
         <AntdCol span={8}>
-          <AntdForm.Item name={DOCUMENT} label={"Document"}>
+          <AntdForm.Item name={DOCUMENT} label={translator("settings.program.programInfo.label.documentUpload")}>
             <AntdUpload
               beforeUpload={beforeUpload}
               accept=".pdf,.doc,.docx,.txt,"
@@ -443,7 +467,7 @@ const ProgramInfoModal: React.FC<any> = ({
               <AntdButton icon={<UploadOutlined />}>Click to Upload</AntdButton>
             </AntdUpload>
             <AntdTypography.Text type="secondary" className="fs-3">
-              Maximum upload file size: 5 MB
+              {translator("visiosnAndMission.universityOrInstitue.maximunupload")}{" "}
             </AntdTypography.Text>
             {customItemRender()}
           </AntdForm.Item>

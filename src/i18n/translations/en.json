@@ -506,93 +506,82 @@
         "facultyOfstudy": "Please Select Faculty of Study",
         "subFacultyOfstudy": "Please Select Sub-faculty of Study"
       },
-      "program": {
-        "button": {
-          "createProgram": "Create Program",
-          "saveNext": "Save And Next",
-          "saveDraft": "Save As Draft",
-          "previous": "Previous",
-          "cancel": "Cancel",
-          "create": "Create",
-          "upload": "Upload"
+    "program": {
+      "button": {
+        "createProgram": "Create Program",
+        "continue": "Continue",
+        "saveDraft": "Save As Draft",
+        "previous": "Previous",
+        "cancel": "Cancel",
+        "create": "Create",
+        "upload": "Upload"
+      },
+      "departmentTiltle": "Department-level Programs",
+      "programInfo": {
+        "title": "Create Department-level Program",
+        "programPrimary": "Program Primary Details",
+        "parentProgramfacultyTitle": "Parent program faculty and code details",
+        "newSystemGenerated": "New - System Generated",
+        "newEnterManually": "New - Enter Manually",
+        "yes": "Yes",
+        "no": "No",
+        "applicabilitydetails": "Applicability details",
+        "cbcsElectiveSystem": "Implementation of CBCS / Elective Course System",
+        "enrollmentNumber": "For University/Board Enrolment No. i.e., PRN, URN, etc.",
+        "instituteProgramCode": "This is the program code defined by regulatory authority.",
+        "parentProgram": "To be chosen only when you are creating a new program in order to accommodate some structural changes which cannot be made in its parent.",
+        "label": {
+          "programName": "Program Name",
+          "programType": "Program Type",
+          "educationalUnit": "Educational Unit",
+          "educationLevel": "Education Level",
+          "department": "Department",
+          "commencementYear": "Commencement Year",
+          "enrollmentNumber": "Label for Student Enrollment Number",
+          "parentProgram": "Map to Parent Program",
+          "facultyOfStudy": "Faculty of Study",
+          "subFacultyOfStudy": "Sub-faculty of Study",
+          "instituteProgramCode": "Institute Program Code (if applicable)",
+          "blunodeProgramCode": "BluNode Program Code",
+          "firstYearDepartmentApplicable": "First-Year Department Applicable",
+          "branchTransferApplicable": "Branch Transfer Applicable",
+          "cbcsElectiveSystem": "Implementation of CBCS / Elective Course System",
+          "yearOfImplementation": "Year of Implementation",
+          "documentUpload": "Document"
         },
-        "programInfo": {
-          "title": "Create Department-level Program",
-          "programPrimary": "Program Primary Details",
-          "ParentProgramfacultyTitle": "Parent program faculty and code details",
-          "newSystemGenerated": "New-System Generated",
-          "newEnterManually": "New-Enter Manually",
-          "applicabilitydetails": "Applicability details",
-          "cbcElectiveSystem": "Implementation of CBCS / Elective Course System",
-          "enrollmentNumber": "for University/Board Enrolment No. i.e., PRN, URN, etc.",
-          "instituteProgramCode": "This is the program code defined by regulatory authority.",
-          "parentProgram": "To be chosen only when creating a new program to accommodate structural changes not possible in its parent.",
-          "label": {
-            "programName": "Program Name",
-            "programType": "Program Type",
-            "educationalUnit": "Educational Unit",
-            "educationLevel": "Education Level",
-            "department": "Department",
-            "commencementYear": "Commencement Year",
-            "EnrollmentNumber": "Label for Student Enrollment Number",
-            "parentProgram": "Map to Parent Program",
-            "facultyOfStudy": "Faculty of Study",
-            "subFacultyOfStudy": "Sub-faculty of Study",
-            "instituteProgramCode": "Institute Program Code",
-            "blunodeProgramCode": "BluNode Program Code",
-            "firstYearDepartmentApplicable": "First-Year Department Applicable",
-            "branchTransferApplicable": "Branch Transfer Applicable",
-            "cbcElectiveSystem": "Implementation of CBCS / Elective Course System",
-            "yearOfImplementation": "Year of Implementation",
-            "linkToDocument": "Link to Document",
-            "documentUpload": "Document Upload",
-            "programCode": "Program Code"
-          },
-          "radioValue": {
-            "systemGenerated": "systemGenerated",
-            "enterManually": "enterManually"
-          },
-          "placeholder": {
-            "programName": "Program Name",
-            "educationalUnit": "Educational Unit",
-            "EnrollmentNumber": "Student Enrollment Number",
-            "instituteProgramCode": "Institute Program Code",
-            "linkToDocument": "Link to Document",
-            "promoCode": "Enter Progrom Code",
-            "selectYear": "Select Year"
-          },
-          "message": {
-            "programName": "Please enter program name",
-            "programType": "Please select program",
-            "educationalUnit": "Please select educational unit",
-            "educationLevel": "Please select education level",
-            "department": "Please select department",
-            "commencementYear": "Please select commencement year",
-            "EnrollmentNumber": "Please enter enrollment number",
-            "parentProgram": "Please select parent program",
-            "facultyOfStudy": "Please select faculty of study",
-            "subFacultyOfStudy": "Please select sub-faculty of study",
-            "instituteProgramCode": "Please enter institute program code",
-            "blunodeProgramCode": "Please select BluNode program code",
-            "firstYearDepartmentApplicable": "Please select First-Year Department Applicable",
-            "branchTransferApplicable": "Please select Branch Transfer Applicable",
-            "cbcElectiveSystem": "Please select if CBCS / Elective Course System is implemented",
-            "yearOfImplementation": "Please select Year of Implementation",
-            "linkToDocument": "Please enter Link to Document",
-            "documentUpload": "Please upload a Document",
-            "promoCode": "Please enter Program Code"
-          }
+        "placeholder": {
+          "programName": "Enter Program Name",
+          "enrollmentNumber": "Enter Student Enrollment Number",
+          "instituteProgramCode": "Enter Institute Program Code",
+          "programCode": "Enter Progrom Code"
         },
-        "stepper": {
-          "label": {
-            "ProgramInfo": "Program Info",
-            "ProgramStructure": "Program Structure",
-            "QualificationTitle": "Qualification Title(Degree)",
-            "BatchWiseInfo": "Batch-wise Info"
-          }
-        },
-        "batchWiseInfoModal": {
-          "label": {}
+        "message": {
+          "programName": "Please enter program name",
+          "programType": "Please select program type",
+          "educationalUnit": "Please select educational unit",
+          "educationLevel": "Please select education level",
+          "department": "Please select department",
+          "commencementYear": "Please select commencement year",
+          "enrollmentNumber": "Please enter student enrollment number",
+          "parentProgram": "Please select parent program",
+          "facultyOfStudy": "Please select faculty of study",
+          "subFacultyOfStudy": "Please select sub-faculty of study",
+          "instituteProgramCode": "Please enter institute program code",
+          "blunodeProgramCode": "Please select BluNode program code",
+          "blunodeProgramCodeInput": "Please Enter BluNode program code",
+          "firstYearDepartmentApplicable": "Please select first-year department applicable",
+          "branchTransferApplicable": "Please select branch transfer applicable",
+          "cbcsElectiveSystem": "Please select if CBCS / Elective Course System",
+          "yearOfImplementation": "Please select Year of Implementation",
+          "documentUpload": "Please upload a Document"
+        }
+      },
+      "stepper": {
+        "label": {
+          "ProgramInfo": "Program Info",
+          "ProgramStructure": "Program Structure",
+          "QualificationTitle": "Qualification Title(Degree)",
+          "BatchWiseInfo": "Batch-wise Info"
         }
       }
     },

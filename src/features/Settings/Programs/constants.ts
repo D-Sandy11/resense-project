@@ -4,7 +4,12 @@ export const PROGRAM_STATUS = {
   CLOSED: "inactive",
 };
 
+export const DEPARTMENT = "department";
+export const MAX_FILE_SIZE = 5;
 export const PROGRAM_TYPE = "program";
+export const UG_KEY = "b_ug";
+export const ENGG_KEY = "engineering";
+export const DIPLOMA_KEY = "a_diploma";
 
 export const FORM_KEYS = {
   //step 1

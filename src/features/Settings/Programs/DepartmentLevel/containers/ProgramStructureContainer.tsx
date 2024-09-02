@@ -10,6 +10,7 @@ import { TERM_DISPLAY_PREFERENCE } from "@/features/Settings/constants";
 const { PROGRAM_STRUCTURE } = FORM_KEYS;
 
 const ProgramStructureContainer: React.FC<any> = ({ form, isActiveStatus }) => {
+  // Selected field values
   const [selectedProgramStructure, setSelectedProgramStructure] = useState<string | null>(
     form.getFieldValue(PROGRAM_STRUCTURE) || null,
   );
@@ -28,12 +29,14 @@ const ProgramStructureContainer: React.FC<any> = ({ form, isActiveStatus }) => {
     value: [TERM_DISPLAY_PREFERENCE],
   });
 
+  // To fetch program structure options
   const { data: programStructureOption } = useFetchProgramStructureOptionsQuery({});
 
   const programStructureData = data?.data?.attributes;
   const programStructureOptionsList = programStructureOption?.data?.program_structure_list;
   const termDisplayPreferenceOptions = systemConstantsData?.data?.term_display_pref;
 
+  // Handle on program structure change
   const handleOnProgramStructure = (value: string) => {
     setSelectedProgramStructure(value);
     form.setFieldValue(FORM_KEYS.PROGRAM_STRUCTURE, value);

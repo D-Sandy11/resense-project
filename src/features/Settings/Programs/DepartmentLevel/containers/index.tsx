@@ -7,13 +7,18 @@ import { AntdButton, AntdFlex } from "@/core/AntdWrappers";
 import Title from "antd/es/typography/Title";
 import translator from "@/i18n/translator";
 import { initialValues, steps, tabItems } from "../../utils";
-import programApi, { useCreateProgramMutation, useFetchProgramListQuery, useUpdateProgramMutation } from "../../api";
+import programApi, {
+  useCreateProgramMutation,
+  // useFetchDepartmentsOptionsQuery,
+  useFetchProgramListQuery,
+  useUpdateProgramMutation,
+} from "../../api";
 import { useAppDispatch, useAppSelector } from "@/redux/reduxHooks";
 import { RootState } from "@/redux/store";
 import CustomStepperModal from "@/shared/CustomStepperModal";
 import { s3ClientSingleton } from "@/shared/DigitalOceanDocsUtils/Containers/S3Client";
 import { SCHEMA_NAMES } from "@/shared/DigitalOceanDocsUtils/constants";
-import { FORM_KEYS, PROGRAM_TYPE } from "../../constants";
+import { DEPARTMENT, FORM_KEYS, PROGRAM_TYPE } from "../../constants";
 import { useUploadDocumentMutation } from "@/shared/DigitalOceanDocsUtils/api";
 import { setNotification } from "@/shared/Notification/slice";
 import { SUCCESS } from "@/utils/constants/appConstants";
@@ -25,10 +30,12 @@ const DepartmentLevel: React.FC = () => {
   const dispatch = useAppDispatch();
 
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [apiContextValue, setApiContextValue] = useState<any>(null); // Dynamic context value
-
   const toggleModal = () => setIsModalOpen(!isModalOpen);
 
+  // Dynamic context value
+  const [apiContextValue, setApiContextValue] = useState<any>(null);
+
+  //Fetch login details from the reducer
   const {
     data: { attributes },
   } = useAppSelector((state: RootState) => state.login);
@@ -36,7 +43,10 @@ const DepartmentLevel: React.FC = () => {
   const organisationType = attributes?.organisation_type;
 
   // Query to fetch program list
-  const { data: programList } = useFetchProgramListQuery({ filter: { sub_type: "department" } });
+  const { data: programList } = useFetchProgramListQuery({ filter: { sub_type: DEPARTMENT } });
+
+  //Query to fetch departments listing
+  // const { data: departmentsData } = useFetchDepartmentsOptionsQuery({});
 
   // Create program  mutation
   const [createProgram] = useCreateProgramMutation();
@@ -47,18 +57,19 @@ const DepartmentLevel: React.FC = () => {
   //Upload document mutation
   const [uploadDocument] = useUploadDocumentMutation();
 
-  //To handle on submit
+  //To handle on program submit
   const handleOnSubmit = async (values: any, currentStep: any, isLastStep: any, nextStep: any, isDraft: boolean) => {
     const documentValues = values[FORM_KEYS.DOCUMENT];
+    //Make POST call If currentStep === 0 && apiContextValue === null else make PUT call
     if (currentStep === 0 && apiContextValue === null) {
       const response: any = await createProgram({
         data: { program: values, draft: isDraft },
-
         currentStep: currentStep,
       });
 
       const { data } = response;
 
+      //Handling after Successful API call
       if (data?.success) {
         if (isDraft) {
           if (documentValues && Object.keys(documentValues).length > 0) {
@@ -147,7 +158,7 @@ const DepartmentLevel: React.FC = () => {
       <AntdFlex vertical gap={16} className="flex-1 ovf-y">
         <AntdFlex justify="space-between">
           <Title level={5} className="fw-bold">
-            Department-level Programs
+            {translator("settings.program.departmentTiltle")}
           </Title>
 
           <AntdButton type="primary" ghost onClick={toggleModal}>
@@ -156,14 +167,14 @@ const DepartmentLevel: React.FC = () => {
 
           <CustomStepperModal
             className="full-screen-modal"
-            title={"Create Department-Level Program"}
+            title={translator("settings.program.programInfo.title")}
             isOpen={isModalOpen}
             footer={null}
             width={1000}
             formName={"createProgram"}
             closable={false}
-            primaryButtonText={"Continue"}
-            cancelText={"Cancel"}
+            primaryButtonText={translator("settings.program.button.continue")}
+            cancelText={translator("settings.program.button.cancel")}
             handleOnCancel={handleonStepperCancel}
             handleOnSubmit={handleOnSubmit}
             steps={steps}

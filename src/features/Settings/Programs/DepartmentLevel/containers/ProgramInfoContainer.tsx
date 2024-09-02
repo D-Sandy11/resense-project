@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { PROGRAM_TYPES } from "@/features/Settings/constants";
+import { NA, PROGRAM_TYPES } from "@/features/Settings/constants";
 import ProgramInfoModal from "../../SharedComponents/ProgramInfoModal";
 import { useFetchProgramStructureConstantsQuery } from "@/features/Settings/AcademicMasters/ProgramStructures/api";
 import React, { useEffect, useState } from "react";
@@ -14,7 +14,7 @@ import {
   useFetchYearOfImplementationOptionsQuery,
   useValidateProgramNameMutation,
 } from "../../api";
-import { FORM_KEYS } from "../../constants";
+import { FORM_KEYS, MAX_FILE_SIZE, PROGRAM_STATUS } from "../../constants";
 import { IErrorResponse } from "@/features/Settings/settings";
 import { RootState } from "@/redux/store";
 import { useAppDispatch, useAppSelector } from "@/redux/reduxHooks";
@@ -24,8 +24,6 @@ import { setNotification } from "@/shared/Notification/slice";
 import { ERROR } from "@/utils/constants/appConstants";
 import translator from "@/i18n/translator";
 import { DeleteOutlined, PaperClipOutlined } from "@/core/AntdIconsWrappers";
-
-import { NA } from "@/features/Settings/AcademicMasters/ProgramStructures/constants";
 
 const {
   PROGRAM_NAME,
@@ -44,14 +42,15 @@ const {
 } = FORM_KEYS;
 
 const ProgramInfoContainer: React.FC<any> = ({ form, initialValues, isDraft, status }) => {
-  const isActiveStatus = status === "active";
   const dispatch = useAppDispatch();
   const [facultyDisabled, setFacultyDisabled] = useState(true);
 
-  const maxSizeMB = 5;
+  const isActiveStatus = status === PROGRAM_STATUS.ACTIVE;
+
+  const maxSizeMB = MAX_FILE_SIZE;
   const maxSizeBytes = maxSizeMB * 1024 * 1024;
 
-  //blunode Program code value
+  //Selected form field values
   const selectedBlunodeProgramCode = AntdForm.useWatch(IS_BLUNODE_PROGRAM_CODE, form);
   const selectedEducationLevel = AntdForm.useWatch(EDUCATION_LEVEL, form);
   const selectedDepartment = AntdForm.useWatch(DEPARTMENT, form);
@@ -60,6 +59,7 @@ const ProgramInfoContainer: React.FC<any> = ({ form, initialValues, isDraft, sta
   const selectedCommencementYear = AntdForm.useWatch(COMMENCEMENT_YEAR, form);
   const selectedDocument = AntdForm.useWatch(DOCUMENT, form);
 
+  // Fetch login details from reducer
   const {
     data: {
       attributes: { org_uid, organisation_type },
@@ -87,12 +87,12 @@ const ProgramInfoContainer: React.FC<any> = ({ form, initialValues, isDraft, sta
 
   // Query to fetch parent program options data
   const { data: parentProgramOptionData } = useFetchParentProgramOptionsQuery(
-    selectedEducationLevel ? { sub_type: "department", edu_level: selectedEducationLevel } : skipToken,
+    selectedEducationLevel ? { sub_type: DEPARTMENT, edu_level: selectedEducationLevel } : skipToken,
   );
 
   // Query to fetch parent program data
   const { data: parentProgramData, isFetching: isParentProgramFetching } = useFetchProgramQuery(
-    selectedParentProgram && selectedParentProgram !== "NA"
+    selectedParentProgram && selectedParentProgram !== NA
       ? {
           uid: selectedParentProgram,
         }
@@ -119,8 +119,8 @@ const ProgramInfoContainer: React.FC<any> = ({ form, initialValues, isDraft, sta
 
   //parent program options with NA value
   const parentProgramOptions = parentProgramOptionData?.data?.program_list
-    ? [...parentProgramOptionData.data.program_list, { value: "NA", label: "NA" }]
-    : [{ value: "NA", label: "NA" }];
+    ? [...parentProgramOptionData.data.program_list, { value: NA, label: NA }]
+    : [{ value: NA, label: NA }];
 
   // validate program name
   const [validateProgramNameMutation] = useValidateProgramNameMutation();

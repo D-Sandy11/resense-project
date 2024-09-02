@@ -3,6 +3,8 @@ export const GREEN = "green";
 export const RED = "red";
 export const BLUE = "blue";
 
+export const NA = "NA";
+
 //faculty action constants
 export const EDIT_FACULTY = "Edit";
 export const DELETE_FACULTY = "Delete";
@@ -46,7 +48,6 @@ export const UNIVERSITY = "University";
 export const UGPGPHD = "UG/PG/PHD";
 
 //system constants
-
 export const PROGRAM_DURATIONS_CONSTANTS = "program_durations";
 export const NO_OF_CLASSES_CONSTANTS = "no_of_classes";
 export const ACADEMIC_PATTERNS_CONSTANTS = "academic_patterns";
