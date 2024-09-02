@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import React from "react";
-import { FORM_KEYS } from "../constants";
+
 import {
   AntdCol,
   AntdDivider,
@@ -11,19 +11,32 @@ import {
   AntdTypography,
   Typography,
 } from "@/core/AntdWrappers";
-import translator from "@/i18n/translator";
 import { CustomTable } from "@/shared/CustomTable";
-import { examPatterColumn, termTypesColumns } from "../utils";
+
+import { ISelectOption } from "../../settings";
 import { ACADEMIC_PATTERN_CONSTANTS } from "../../AcademicMasters/ProgramStructures/constants";
+import { FORM_KEYS } from "../constants";
 import { getLabelFromValue } from "@/utils/mapKeyWithLabels";
 import { yesOrNoSelectOptions } from "../../utils";
+import { examPatterColumn, termTypesColumns } from "../utils";
+import translator from "@/i18n/translator";
 
 const { Text } = Typography;
 
 const { SEMESTER, TRIMESTER } = ACADEMIC_PATTERN_CONSTANTS;
 const { PROGRAM_STRUCTURE, TERM_DISPLAY_PREFERENCE } = FORM_KEYS;
 
-const ProgramStructureModal: React.FC<any> = ({
+interface IProgramStructureModal {
+  isActiveStatus: boolean;
+  programStructureData: any;
+  programStructureOptions: ISelectOption[];
+  handleOnProgramStructure: (value: string) => void;
+  selectedProgramStructure: string | null;
+  systemConstantsData: any;
+  classDetails: any;
+}
+
+const ProgramStructureModal: React.FC<IProgramStructureModal> = ({
   isActiveStatus,
   programStructureData,
   programStructureOptions,

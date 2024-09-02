@@ -1,10 +1,12 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import React, { useState } from "react";
-import { useFetchProgramStructureOptionsQuery, useFetchProgramStructureQuery } from "../../api";
-import ProgramStructureModal from "../../SharedComponents/ProgramStructureModal";
 import { skipToken } from "@reduxjs/toolkit/query";
-import { FORM_KEYS } from "../../constants";
+
+import ProgramStructureModal from "../../SharedComponents/ProgramStructureModal";
+
+import { useFetchProgramStructureOptionsQuery, useFetchProgramStructureQuery } from "../../api";
 import { useFetchProgramStructureConstantsQuery } from "@/features/Settings/AcademicMasters/ProgramStructures/api";
+
+import { FORM_KEYS, PROGRAM_STATUS } from "../../constants";
 import {
   ACADEMIC_EXAM_PATTERNS_CONSTANTS,
   ACADEMIC_PATTERNS_CONSTANTS,
@@ -16,7 +18,14 @@ import { getLabelFromValue } from "@/utils/mapKeyWithLabels";
 
 const { PROGRAM_STRUCTURE } = FORM_KEYS;
 
-const ProgramStructureContainer: React.FC<any> = ({ form, isActiveStatus }) => {
+interface IProgramStructureContainer {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  form: any;
+  status: string;
+}
+const ProgramStructureContainer: React.FC<IProgramStructureContainer> = ({ form, status }) => {
+  const isActiveStatus = status === PROGRAM_STATUS.ACTIVE;
+
   // Selected field values
   const [selectedProgramStructure, setSelectedProgramStructure] = useState<string | null>(
     form.getFieldValue(PROGRAM_STRUCTURE) || null,

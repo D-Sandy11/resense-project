@@ -507,6 +507,9 @@
         "subFacultyOfstudy": "Please Select Sub-faculty of Study"
       },
     "program": {
+      "activeProgram": "Active Programs",
+      "draftProgram": "Draft Programs ",
+      "inactiveProgram": "Closed Programs ",
       "button": {
         "createProgram": "Create Program",
         "continue": "Continue",
@@ -522,7 +525,22 @@
         "close": "Close Program",
         "editclosed": "Edit Closed Program"
       },
+      "columns": {
+        "programName": "Program Name",
+        "programCode": "Program Code",
+        "educationLevel": "Education Level",
+        "educationUnit": "Education Unit",
+        "basicQualificationTitle": "Basic Qualification Title",
+        "programType": "Program Type",
+        "department": "Department",
+        "programDuration": "Program Duration",
+        "currentIntake": "Current Intake",
+        "commencementYear": "Commencement Year",
+        "closureYear": "Closure Year"
+      },
       "departmentTiltle": "Department-level Programs",
+      "editDepartmentTitle": "Edit Department-level Programs",
+
       "programInfo": {
         "title": "Create Department-level Program",
         "programPrimary": "Program Primary Details",

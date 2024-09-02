@@ -28,6 +28,7 @@ const NewCustomActionPopoverComponent: React.FC<INewCustomActionPopoverComponent
   className,
   handleOnEditSubmit,
   isCustomStepperModal,
+  customStepperTitle,
   initialValues,
   isLoading = false,
   status,
@@ -80,14 +81,14 @@ const NewCustomActionPopoverComponent: React.FC<INewCustomActionPopoverComponent
       {isCustomStepperModal ? (
         <CustomStepperModal
           className="full-screen-modal"
-          title={"Edit Department-Level Program"}
+          title={customStepperTitle}
           isOpen={isModalOpen}
           footer={null}
           formName={formName}
           width={1000}
           closable={false}
-          primaryButtonText={"Continue"}
-          cancelText={"Cancel"}
+          primaryButtonText={translator("settings.program.button.continue")}
+          cancelText={translator("settings.program.button.cancel")}
           handleOnCancel={toggleModal}
           handleOnSubmit={handleOnEditSubmit}
           steps={steps}

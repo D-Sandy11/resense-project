@@ -1,14 +1,16 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import React, { useEffect, useState } from "react";
-import { Form } from "antd";
+import { skipToken } from "@reduxjs/toolkit/query";
 
+import { AntdForm } from "@/core/AntdWrappers";
+
+import { useAppSelector } from "@/redux/reduxHooks";
+import { RootState } from "@/redux/store";
 import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
-
-import { programActionList, updatedInitialValues } from "../../utils";
-import { CLOSE_PROGRAM, DELETE, EDIT, PROGRAM_TYPES } from "@/features/Settings/constants";
 import CustomConfirmDeleteModal from "@/shared/CustomConfirmDeleteModal";
 import CloseProgram from "../../SharedComponents/CloseProgram";
-import { AntdForm } from "@/core/AntdWrappers";
+import CustomSpinner from "@/shared/CustomSpinner";
+
 import {
   useCloseProgramMutation,
   useDeleteProgramMutation,
@@ -19,12 +21,12 @@ import {
   useFetchYearOfImplementationOptionsQuery,
   useUpdateProgramMutation,
 } from "../../api";
-import { skipToken } from "@reduxjs/toolkit/query";
 import { useFetchProgramStructureConstantsQuery } from "@/features/Settings/AcademicMasters/ProgramStructures/api";
+
 import { FORM_KEYS } from "../../constants";
-import { useAppSelector } from "@/redux/reduxHooks";
-import { RootState } from "@/redux/store";
-import CustomSpinner from "@/shared/CustomSpinner";
+import { CLOSE_PROGRAM, DELETE, EDIT, PROGRAM_TYPES } from "@/features/Settings/constants";
+import { programActionList, updatedInitialValues } from "../../utils";
+import translator from "@/i18n/translator";
 
 const { COMMENCEMENT_YEAR, CLOSURE_YEAR, EDUCATION_LEVEL } = FORM_KEYS;
 interface IActionPopoverContainer {
@@ -42,7 +44,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
   const [selectedAction, setSelectedAction] = useState<string | null>(null);
 
   //Create a form instance
-  const [form] = Form.useForm();
+  const [form] = AntdForm.useForm();
 
   const isEdit = selectedAction === EDIT;
   const isClose = selectedAction === CLOSE_PROGRAM;
@@ -192,6 +194,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
       setSelectedAction={setSelectedAction}
       handleOnEditSubmit={handleOnEditSubmit}
       isCustomStepperModal={isEdit}
+      customStepperTitle={translator("settings.program.editDepartmentTitle")}
       status={item?.status}
       className={isDelete ? "rs-org-modal rs-org-modal-sm" : "rs-org-modal rs-org-modal-md"}
       initialValues={updatedInitialValues(programData)}

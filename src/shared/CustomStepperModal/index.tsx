@@ -127,7 +127,7 @@ const CustomStepperModal: React.FC<any> = ({
           initialValues={initialValues}
           id="wizardForm"
         >
-          <CustomStepper steps={steps(form, currentStep, initialValues, isDraft, status)} current={currentStep} />
+          <CustomStepper steps={steps(form, currentStep, isDraft, status)} current={currentStep} />
         </AntdForm>
       )}
     </AntdModal>

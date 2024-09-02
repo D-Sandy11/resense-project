@@ -5,6 +5,7 @@ import { AntdCol, AntdFlex, AntdForm, AntdInput, AntdRow, AntdSelect, AntdTypogr
 
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import { PROGRAM_TYPES } from "@/features/Settings/constants";
+import { ISelectOption } from "@/features/Settings/settings";
 
 const {
   PROGRAM_NAME,
@@ -16,7 +17,15 @@ const {
   CLOSURE_YEAR,
 } = FORM_KEYS;
 
-const CloseProgram: React.FC<any> = ({
+interface ICloseProgram {
+  isDepartment: boolean;
+  systemConstantsData: any;
+  departmentOptions: ISelectOption[];
+  eduLevelOptions: ISelectOption[];
+  commencementYearOptions: ISelectOption[];
+  yearOfImplementationOptions: ISelectOption[];
+}
+const CloseProgram: React.FC<ICloseProgram> = ({
   isDepartment,
   systemConstantsData,
   departmentOptions,

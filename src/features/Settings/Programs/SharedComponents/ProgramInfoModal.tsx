@@ -13,6 +13,8 @@ import {
   AntdUpload,
   AntdFlex,
   AntdButton,
+  UploadChangeParam,
+  UploadFile,
 } from "@/core/AntdWrappers";
 import { UploadOutlined } from "@/core/AntdIconsWrappers";
 
@@ -21,6 +23,7 @@ import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import { clientIdExp, nameRegx, programCodeRegex } from "@/utils/constants/validateConstant";
 import { DIPLOMA_KEY, ENGG_KEY, FORM_KEYS, UG_KEY } from "../constants";
 import { NA, UNIVERSITY } from "../../constants";
+import { ISelectOption } from "../../settings";
 
 const {
   EDUCATIONAL_UNIT,
@@ -43,7 +46,34 @@ const {
   DOCUMENT,
 } = FORM_KEYS;
 
-const ProgramInfoModal: React.FC<any> = ({
+interface IProgramInfoModal {
+  programTypesOptions?: ISelectOption[];
+  departmentOptions?: ISelectOption[];
+  eduLevelOptions?: ISelectOption[];
+  facultiesOptions?: ISelectOption[];
+  subFacultiesOptions?: ISelectOption[];
+  commencementYearOptions?: ISelectOption[];
+  parentProgramOptions?: ISelectOption[];
+  educationalUnitOptions?: ISelectOption[];
+  yearOfImplementationOptions?: ISelectOption[];
+  handleOnProgramName: (event: { target: { value: string } }) => void;
+  handleOnEducationlevelChange: () => void;
+  handleOnDepartmentChange: () => void;
+  handleOnCommencementYearChange: () => void;
+  handleOnManualProgramCode: (event: { target: { value: string } }) => void;
+  handleOnParentChange: (value: string) => void;
+  beforeUpload: any;
+  onFileChange: (info: UploadChangeParam<UploadFile<File>>) => void;
+  facultyDisabled: boolean;
+  orgType: string;
+  selectedBlunodeProgramCode: boolean;
+  selectedEducationLevel: string;
+  selectedSubFacultyOfStudy: string;
+  customItemRender: () => JSX.Element;
+  isDraft: boolean;
+  isActiveStatus: boolean;
+}
+const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
   programTypesOptions,
   eduLevelOptions,
   departmentOptions,

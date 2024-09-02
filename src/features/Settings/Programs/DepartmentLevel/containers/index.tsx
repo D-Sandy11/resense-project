@@ -1,30 +1,36 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import React, { createContext, useState } from "react";
 
+import { RootState } from "@/redux/store";
+import { useAppDispatch, useAppSelector } from "@/redux/reduxHooks";
+import { AntdButton, AntdFlex, AntdTypography } from "@/core/AntdWrappers";
+import { s3ClientSingleton } from "@/shared/DigitalOceanDocsUtils/Containers/S3Client";
 import CustomTabs from "@/shared/CustomTab";
+import CustomStepperModal from "@/shared/CustomStepperModal";
 
-import { AntdButton, AntdFlex } from "@/core/AntdWrappers";
-import Title from "antd/es/typography/Title";
-import translator from "@/i18n/translator";
-import { initialValues, steps, tabItems } from "../../utils";
 import programApi, {
   useCreateProgramMutation,
   useFetchAllDepartmentsQuery,
   useFetchProgramListQuery,
   useUpdateProgramMutation,
 } from "../../api";
-import { useAppDispatch, useAppSelector } from "@/redux/reduxHooks";
-import { RootState } from "@/redux/store";
-import CustomStepperModal from "@/shared/CustomStepperModal";
-import { s3ClientSingleton } from "@/shared/DigitalOceanDocsUtils/Containers/S3Client";
+import { setNotification } from "@/shared/Notification/slice";
+import { useUploadDocumentMutation } from "@/shared/DigitalOceanDocsUtils/api";
+import { useFetchProgramStructureConstantsQuery } from "@/features/Settings/AcademicMasters/ProgramStructures/api";
+
 import { SCHEMA_NAMES } from "@/shared/DigitalOceanDocsUtils/constants";
 import { DEPARTMENT, FORM_KEYS, PROGRAM_TYPE } from "../../constants";
-import { useUploadDocumentMutation } from "@/shared/DigitalOceanDocsUtils/api";
-import { setNotification } from "@/shared/Notification/slice";
 import { SUCCESS } from "@/utils/constants/appConstants";
+import { PROGRAM_TYPES } from "@/features/Settings/constants";
 import { IDocumentsPathArray } from "@/features/Settings/ErpCoordinator/containers/ErpCoordinatorListing";
+import { initialValues, steps, tabItems } from "../../utils";
+import translator from "@/i18n/translator";
 
-export const APIContext = createContext<any>(null);
+interface IAPIContextType {
+  uid: string;
+}
+
+export const APIContext = createContext<IAPIContextType | null>(null);
 
 const DepartmentLevel: React.FC = () => {
   const dispatch = useAppDispatch();
@@ -33,7 +39,7 @@ const DepartmentLevel: React.FC = () => {
   const toggleModal = () => setIsModalOpen(!isModalOpen);
 
   // Dynamic context value
-  const [apiContextValue, setApiContextValue] = useState<any>(null);
+  const [apiContextValue, setApiContextValue] = useState<IAPIContextType | null>(null);
 
   //Fetch login details from the reducer
   const {
@@ -45,9 +51,14 @@ const DepartmentLevel: React.FC = () => {
   // Query to fetch program list
   const { data: programList } = useFetchProgramListQuery({ filter: { sub_type: DEPARTMENT } });
 
+  // Query to fetch system constants
+  const { data: systemConstantsData } = useFetchProgramStructureConstantsQuery({
+    value: [PROGRAM_TYPES],
+  });
+  const programTypesList = systemConstantsData?.data?.program_types;
+
   //Query to fetch departments listing
   const { data: departmentsData } = useFetchAllDepartmentsQuery({});
-
   const departmentsList = departmentsData?.data?.formatted_departments;
 
   // Create program  mutation
@@ -60,7 +71,13 @@ const DepartmentLevel: React.FC = () => {
   const [uploadDocument] = useUploadDocumentMutation();
 
   //To handle on program submit
-  const handleOnSubmit = async (values: any, currentStep: any, isLastStep: any, nextStep: any, isDraft: boolean) => {
+  const handleOnSubmit = async (
+    values: { [key: string]: any },
+    currentStep: number,
+    isLastStep: boolean,
+    nextStep: () => void,
+    isDraft: boolean,
+  ) => {
     const documentValues = values[FORM_KEYS.DOCUMENT];
     //Make POST call If currentStep === 0 && apiContextValue === null else make PUT call
     if (currentStep === 0 && apiContextValue === null) {
@@ -159,9 +176,9 @@ const DepartmentLevel: React.FC = () => {
     <APIContext.Provider value={apiContextValue}>
       <AntdFlex vertical gap={16} className="flex-1 ovf-y">
         <AntdFlex justify="space-between">
-          <Title level={5} className="fw-bold">
+          <AntdTypography.Title level={5} className="fw-bold">
             {translator("settings.program.departmentTiltle")}
-          </Title>
+          </AntdTypography.Title>
 
           <AntdButton type="primary" ghost onClick={toggleModal}>
             {translator("settings.program.button.createProgram")}
@@ -186,7 +203,7 @@ const DepartmentLevel: React.FC = () => {
 
         <AntdFlex className="rs-page-content flex-1 ovf-y flex-column">
           <AntdFlex className="rs-card flex-column bg-light p-rel mh100 ovf-y">
-            <CustomTabs items={tabItems(programList?.data, organisationType, departmentsList)} />
+            <CustomTabs items={tabItems(programList?.data, organisationType, departmentsList, programTypesList)} />
           </AntdFlex>
         </AntdFlex>
       </AntdFlex>

@@ -1,8 +1,16 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { NA, PROGRAM_TYPES } from "@/features/Settings/constants";
-import ProgramInfoModal from "../../SharedComponents/ProgramInfoModal";
-import { useFetchProgramStructureConstantsQuery } from "@/features/Settings/AcademicMasters/ProgramStructures/api";
 import React, { useEffect, useState } from "react";
+import { skipToken } from "@reduxjs/toolkit/query";
+
+import { RootState } from "@/redux/store";
+import { useAppDispatch, useAppSelector } from "@/redux/reduxHooks";
+import { AntdFlex, AntdForm, AntdTypography, AntdUpload, UploadChangeParam, UploadFile } from "@/core/AntdWrappers";
+import { DeleteOutlined, PaperClipOutlined } from "@/core/AntdIconsWrappers";
+import { setNotification } from "@/shared/Notification/slice";
+
+import ProgramInfoModal from "../../SharedComponents/ProgramInfoModal";
+
+import { useFetchProgramStructureConstantsQuery } from "@/features/Settings/AcademicMasters/ProgramStructures/api";
 import {
   useFetchCommYearOptionsQuery,
   useFetchDepartmentsOptionsQuery,
@@ -14,16 +22,13 @@ import {
   useFetchYearOfImplementationOptionsQuery,
   useValidateProgramNameMutation,
 } from "../../api";
+
 import { FORM_KEYS, MAX_FILE_SIZE, PROGRAM_STATUS } from "../../constants";
-import { IErrorResponse } from "@/features/Settings/settings";
-import { RootState } from "@/redux/store";
-import { useAppDispatch, useAppSelector } from "@/redux/reduxHooks";
-import { AntdFlex, AntdForm, AntdTypography, AntdUpload, UploadChangeParam, UploadFile } from "@/core/AntdWrappers";
-import { skipToken } from "@reduxjs/toolkit/query";
-import { setNotification } from "@/shared/Notification/slice";
+import { NA, PROGRAM_TYPES } from "@/features/Settings/constants";
 import { ERROR } from "@/utils/constants/appConstants";
+import { IErrorResponse } from "@/features/Settings/settings";
+
 import translator from "@/i18n/translator";
-import { DeleteOutlined, PaperClipOutlined } from "@/core/AntdIconsWrappers";
 
 const {
   PROGRAM_NAME,
@@ -41,7 +46,12 @@ const {
   CBCS_OR_ELECTIVE_COURSE,
 } = FORM_KEYS;
 
-const ProgramInfoContainer: React.FC<any> = ({ form, initialValues, isDraft, status }) => {
+interface IProgramInfoContainer {
+  form: any;
+  isDraft: boolean;
+  status: string;
+}
+const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, status }) => {
   const dispatch = useAppDispatch();
   const [facultyDisabled, setFacultyDisabled] = useState(true);
 
@@ -126,7 +136,7 @@ const ProgramInfoContainer: React.FC<any> = ({ form, initialValues, isDraft, sta
   const [validateProgramNameMutation] = useValidateProgramNameMutation();
 
   //Handle on program change
-  const handleOnProgramName = async (event: any) => {
+  const handleOnProgramName = async (event: { target: { value: string } }) => {
     const programName = event.target.value;
     const response = await validateProgramNameMutation({ column_name: PROGRAM_NAME, column_value: programName });
 
@@ -144,7 +154,7 @@ const ProgramInfoContainer: React.FC<any> = ({ form, initialValues, isDraft, sta
   };
 
   //Handle on program change
-  const handleOnManualProgramCode = async (event: any) => {
+  const handleOnManualProgramCode = async (event: { target: { value: string } }) => {
     const programCode = event.target.value;
     const response = await validateProgramNameMutation({
       column_name: BLUNODE_PROGRAM_CODE,
@@ -333,7 +343,6 @@ const ProgramInfoContainer: React.FC<any> = ({ form, initialValues, isDraft, sta
       selectedEducationLevel={selectedEducationLevel}
       selectedSubFacultyOfStudy={selectedSubFacultyOfStudy}
       customItemRender={customItemRender}
-      initialValues={initialValues}
       isDraft={isDraft}
       isActiveStatus={isActiveStatus}
     />
