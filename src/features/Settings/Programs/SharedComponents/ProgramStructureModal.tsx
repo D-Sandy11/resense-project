@@ -22,7 +22,7 @@ const { SEMESTER, TRIMESTER } = ACADEMIC_PATTERN_CONSTANTS;
 const { PROGRAM_STRUCTURE, TERM_DISPLAY_PREFERENCE } = FORM_KEYS;
 
 const ProgramStructureModal: React.FC<any> = ({
-  isEdit,
+  isActiveStatus,
   programStructureData,
   programStructureOptions,
   handleOnProgramStructure,
@@ -44,7 +44,11 @@ const ProgramStructureModal: React.FC<any> = ({
             name={PROGRAM_STRUCTURE}
             rules={[{ required: true, message: translator("settings.program.programInfo.message.programType") }]}
           >
-            <AntdSelect disabled={isEdit} options={programStructureOptions} onChange={handleOnProgramStructure} />
+            <AntdSelect
+              disabled={isActiveStatus}
+              options={programStructureOptions}
+              onChange={handleOnProgramStructure}
+            />
           </AntdForm.Item>
         </AntdCol>
         {isTermDisplayPreference && (

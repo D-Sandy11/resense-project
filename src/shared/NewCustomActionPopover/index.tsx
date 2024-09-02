@@ -30,6 +30,7 @@ const NewCustomActionPopoverComponent: React.FC<INewCustomActionPopoverComponent
   isCustomStepperModal,
   initialValues,
   isLoading = false,
+  status,
 }) => {
   //Find item from action list
   const findActionFromActionList = (item: string) => actionListArray.find((action: IAction) => action.key === item);
@@ -90,8 +91,8 @@ const NewCustomActionPopoverComponent: React.FC<INewCustomActionPopoverComponent
           handleOnCancel={toggleModal}
           handleOnSubmit={handleOnEditSubmit}
           steps={steps}
+          status={status}
           initialValues={initialValues}
-          isEdit={true}
           isLoading={isLoading}
         />
       ) : (

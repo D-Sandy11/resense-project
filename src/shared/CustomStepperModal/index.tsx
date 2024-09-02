@@ -21,21 +21,47 @@ const CustomStepperModal: React.FC<any> = ({
   handleOnSubmit,
   initialValues,
   className,
-  isEdit = false,
+  status,
   isLoading = false,
 }) => {
   const [currentStep, setCurrentStep] = useState(0);
-  const [submittable, setSubmittable] = React.useState<boolean>(false);
+  const [isDraft, setIsDraft] = useState(false);
 
   const [form] = AntdForm.useForm();
-  const values = AntdForm.useWatch([], form);
 
   const nextStep = () => setCurrentStep((prev) => prev + 1);
   const prevStep = () => setCurrentStep((prev) => prev - 1);
 
-  const handleFinish = (values: any) => {
+  const handleFinish = () => {
     const isLastStep = currentStep !== steps(form, currentStep).length - 1;
-    handleOnSubmit(values, currentStep, isLastStep, nextStep);
+    if (isDraft) {
+      // Get the form values as an array of key-value pairs
+      const fieldsToValidate = Object.entries(form.getFieldsValue())
+        .filter(([, value]) => {
+          // Apply your filtering logic here based on key or value
+          return value !== undefined && value !== null && value !== "";
+        })
+        .map(([key]) => key); // Extract the keys of the fields that need to be validated
+
+      form
+        .validateFields(fieldsToValidate)
+        .then((filteredValues) => {
+          handleOnSubmit(filteredValues, currentStep, isLastStep, nextStep, isDraft);
+        })
+        .catch((errorInfo) => {
+          console.log("Validation Failed:", errorInfo);
+        });
+    } else {
+      // Full validation for submission
+      form
+        .validateFields()
+        .then((values) => {
+          handleOnSubmit(values, currentStep, isLastStep, nextStep, isDraft);
+        })
+        .catch((errorInfo) => {
+          console.log("Validation Failed:", errorInfo);
+        });
+    }
   };
 
   const handleCancel = () => {
@@ -45,15 +71,18 @@ const CustomStepperModal: React.FC<any> = ({
   };
 
   React.useEffect(() => {
-    form
-      .validateFields({ validateOnly: true })
-      .then(() => setSubmittable(true))
-      .catch(() => setSubmittable(false));
-  }, [form, values]);
-
-  React.useEffect(() => {
     form.setFieldsValue(initialValues);
-  }, [initialValues]);
+  }, [initialValues, form]);
+
+  const handleDraftClick = () => {
+    setIsDraft(true);
+    form.submit();
+  };
+
+  const handleSubmitClick = () => {
+    setIsDraft(false);
+    form.submit();
+  };
 
   return (
     <AntdModal
@@ -73,7 +102,10 @@ const CustomStepperModal: React.FC<any> = ({
                 Back
               </AntdButton>
             )}
-            <AntdButton form="wizardForm" disabled={!submittable} danger={isDanger} type="primary" htmlType="submit">
+            <AntdButton form="wizardForm" danger={isDanger} type="default" onClick={handleDraftClick}>
+              {"Save as Draft"}
+            </AntdButton>
+            <AntdButton form="wizardForm" danger={isDanger} type="primary" onClick={handleSubmitClick}>
               {currentStep === steps(form, currentStep).length - 1 ? "Done" : primaryButtonText}
             </AntdButton>
             <AntdButton onClick={handleCancel}>{cancelText}</AntdButton>
@@ -95,7 +127,7 @@ const CustomStepperModal: React.FC<any> = ({
           initialValues={initialValues}
           id="wizardForm"
         >
-          <CustomStepper steps={steps(form, currentStep, isEdit, initialValues)} current={currentStep} />
+          <CustomStepper steps={steps(form, currentStep, initialValues, isDraft, status)} current={currentStep} />
         </AntdForm>
       )}
     </AntdModal>

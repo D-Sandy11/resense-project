@@ -48,25 +48,35 @@ const DepartmentLevel: React.FC = () => {
   const [uploadDocument] = useUploadDocumentMutation();
 
   //To handle on submit
-  const handleOnSubmit = async (values: any, currentStep: any, isLastStep: any, nextStep: any) => {
-    //TODO:  make setApiContextValue(null) if program is saved in draft mode or steps finishes
-
+  const handleOnSubmit = async (values: any, currentStep: any, isLastStep: any, nextStep: any, isDraft: boolean) => {
+    const documentValues = values[FORM_KEYS.DOCUMENT];
     if (currentStep === 0 && apiContextValue === null) {
       const response: any = await createProgram({
-        data: { program: values },
+        data: { program: values, draft: isDraft },
+
         currentStep: currentStep,
       });
 
       const { data } = response;
 
       if (data?.success) {
-        await uploadSingleDocumentToDigitalOcean(data?.data?.attributes?.uid, values[FORM_KEYS.DOCUMENT]);
-        setApiContextValue({ uid: data?.data?.attributes?.uid });
-        nextStep();
+        if (isDraft) {
+          if (documentValues && Object.keys(documentValues).length > 0) {
+            await uploadSingleDocumentToDigitalOcean(data?.data?.attributes?.uid, documentValues);
+          }
+          toggleModal();
+          setApiContextValue(null);
+        } else {
+          if (documentValues && Object.keys(documentValues).length > 0) {
+            await uploadSingleDocumentToDigitalOcean(data?.data?.attributes?.uid, documentValues);
+          }
+          setApiContextValue({ uid: data?.data?.attributes?.uid });
+          nextStep();
+        }
       }
     } else {
       const response: any = await updateProgram({
-        data: { program: values },
+        data: { program: values, draft: isDraft },
         currentStep: currentStep,
         programId: apiContextValue?.uid || "",
       });
@@ -74,7 +84,12 @@ const DepartmentLevel: React.FC = () => {
       const { data } = response;
 
       if (data?.success && isLastStep) {
-        nextStep();
+        if (isDraft) {
+          toggleModal();
+          setApiContextValue(null);
+        } else {
+          nextStep();
+        }
       }
     }
   };
@@ -152,7 +167,6 @@ const DepartmentLevel: React.FC = () => {
             handleOnCancel={handleonStepperCancel}
             handleOnSubmit={handleOnSubmit}
             steps={steps}
-            isEdit={false}
             initialValues={initialValues}
           />
         </AntdFlex>

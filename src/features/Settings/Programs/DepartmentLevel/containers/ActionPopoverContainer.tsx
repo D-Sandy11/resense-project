@@ -17,6 +17,7 @@ import {
   useFetchEduLevelFacultyCommYearOptionsQuery,
   useFetchProgramQuery,
   useFetchYearOfImplementationOptionsQuery,
+  useUpdateProgramMutation,
 } from "../../api";
 import { skipToken } from "@reduxjs/toolkit/query";
 import { useFetchProgramStructureConstantsQuery } from "@/features/Settings/AcademicMasters/ProgramStructures/api";
@@ -81,6 +82,9 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
       : skipToken,
   );
 
+  // Update program  mutation
+  const [updateProgram] = useUpdateProgramMutation();
+
   //close program mutation
   const [deleteProgram] = useDeleteProgramMutation();
 
@@ -111,13 +115,32 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
     }
   };
 
-  const handleOnEditSubmit = (values: any, currentStep: any) => {
-    console.log("hehe", values, currentStep);
+  //To handle edit program on submit
+  const handleOnEditSubmit = async (
+    values: any,
+    currentStep: any,
+    isLastStep: any,
+    nextStep: any,
+    isDraft: boolean,
+  ) => {
+    const response: any = await updateProgram({
+      data: { program: values, draft: isDraft },
+      currentStep: currentStep,
+      programId: item.uid,
+    });
+
+    const { data } = response;
+
+    if (data?.success && isLastStep) {
+      if (isDraft) {
+        toggleModal();
+      } else {
+        nextStep();
+      }
+    }
   };
 
   const handleOnSubmit = async (values: any) => {
-    console.log(values);
-
     if (isClose) {
       const response = await closeProgram({
         data: {
@@ -169,6 +192,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
       setSelectedAction={setSelectedAction}
       handleOnEditSubmit={handleOnEditSubmit}
       isCustomStepperModal={isEdit}
+      status={item?.status}
       className={isDelete ? "rs-org-modal rs-org-modal-sm" : "rs-org-modal rs-org-modal-md"}
       initialValues={updatedInitialValues(programData)}
       isLoading={isLoading}

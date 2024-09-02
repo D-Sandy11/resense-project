@@ -43,7 +43,8 @@ const {
   CBCS_OR_ELECTIVE_COURSE,
 } = FORM_KEYS;
 
-const ProgramInfoContainer: React.FC<any> = ({ form, isEdit, initialValues }) => {
+const ProgramInfoContainer: React.FC<any> = ({ form, initialValues, isDraft, status }) => {
+  const isActiveStatus = status === "active";
   const dispatch = useAppDispatch();
   const [facultyDisabled, setFacultyDisabled] = useState(true);
 
@@ -332,8 +333,9 @@ const ProgramInfoContainer: React.FC<any> = ({ form, isEdit, initialValues }) =>
       selectedEducationLevel={selectedEducationLevel}
       selectedSubFacultyOfStudy={selectedSubFacultyOfStudy}
       customItemRender={customItemRender}
-      isEdit={isEdit}
       initialValues={initialValues}
+      isDraft={isDraft}
+      isActiveStatus={isActiveStatus}
     />
   );
 };

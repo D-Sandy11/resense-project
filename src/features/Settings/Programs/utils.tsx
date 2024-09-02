@@ -34,6 +34,8 @@ const {
   CBCS_OR_ELECTIVE_COURSE,
   YEAR_OF_IMPLEMENTATION,
   DOCUMENT,
+  PROGRAM_STRUCTURE,
+  TERM_DISPLAY_PREFERENCE,
 } = FORM_KEYS;
 
 export const initialValues: any = {
@@ -56,6 +58,8 @@ export const initialValues: any = {
   [CBCS_OR_ELECTIVE_COURSE]: "",
   [YEAR_OF_IMPLEMENTATION]: "",
   [DOCUMENT]: "",
+  [PROGRAM_STRUCTURE]: "",
+  [TERM_DISPLAY_PREFERENCE]: "",
   // [HONORS]: [],
   // [DOUBLE_MINOR]: [],
   // [1]: [],
@@ -254,11 +258,19 @@ export const termTypesColumns = () => [
 
 //Steps
 
-export const steps = (form: any, current: any, isEdit: boolean, initialValues: any) => [
+export const steps = (form: any, current: any, initialValues: any, isDraft: boolean, status: string) => [
   {
     key: "1",
     label: translator("settings.program.stepper.label.ProgramInfo"),
-    content: <ProgramInfoContainer form={form} current={current} isEdit={isEdit} initialValues={initialValues} />,
+    content: (
+      <ProgramInfoContainer
+        form={form}
+        current={current}
+        initialValues={initialValues}
+        isDraft={isDraft}
+        status={status}
+      />
+    ),
   },
   {
     key: "2",
@@ -299,4 +311,6 @@ export const updatedInitialValues = (programData: any | undefined) => ({
   [YEAR_OF_IMPLEMENTATION]: programData?.[YEAR_OF_IMPLEMENTATION],
   [DOCUMENT]: programData?.[DOCUMENT],
   [CLOSURE_YEAR]: programData?.[CLOSURE_YEAR],
+  [PROGRAM_STRUCTURE]: programData?.[PROGRAM_STRUCTURE],
+  [TERM_DISPLAY_PREFERENCE]: programData?.[TERM_DISPLAY_PREFERENCE],
 });

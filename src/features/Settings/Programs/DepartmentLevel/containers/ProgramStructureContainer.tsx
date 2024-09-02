@@ -9,7 +9,7 @@ import { TERM_DISPLAY_PREFERENCE } from "@/features/Settings/constants";
 
 const { PROGRAM_STRUCTURE } = FORM_KEYS;
 
-const ProgramStructureContainer: React.FC<any> = ({ form, isEdit }) => {
+const ProgramStructureContainer: React.FC<any> = ({ form, isActiveStatus }) => {
   const [selectedProgramStructure, setSelectedProgramStructure] = useState<string | null>(
     form.getFieldValue(PROGRAM_STRUCTURE) || null,
   );
@@ -42,7 +42,7 @@ const ProgramStructureContainer: React.FC<any> = ({ form, isEdit }) => {
 
   return (
     <ProgramStructureModal
-      isEdit={isEdit}
+      isActiveStatus={isActiveStatus}
       programStructureData={programStructureData}
       programStructureOptions={programStructureOptionsList}
       handleOnProgramStructure={handleOnProgramStructure}

@@ -67,7 +67,8 @@ const ProgramInfoModal: React.FC<any> = ({
   selectedSubFacultyOfStudy,
   customItemRender,
   orgType,
-  isEdit,
+  isDraft,
+  isActiveStatus,
 }) => {
   const isFyAcademicsApplicable = selectedEducationLevel === "b_ug" && selectedSubFacultyOfStudy === "engineering";
   const isBranchTransferApplicable =
@@ -86,7 +87,7 @@ const ProgramInfoModal: React.FC<any> = ({
             <AntdCol span={8} style={{ display: isEducationalUnit ? "block" : "none" }}>
               <CustomAsteriskMark value={"Educational Unit"} hidden={!isEducationalUnit} />
               <AntdForm.Item
-                hidden={!isEducationalUnit}
+                hidden={!isEducationalUnit || !isDraft}
                 required
                 name={EDUCATIONAL_UNIT}
                 rules={[
@@ -135,13 +136,13 @@ const ProgramInfoModal: React.FC<any> = ({
                 name={PROGRAM_TYPE}
                 rules={[
                   {
-                    required: true,
+                    required: !isDraft,
                     message: "Required Field",
                   },
                 ]}
                 validateTrigger={["onBlur", "onChange"]}
               >
-                <AntdSelect disabled={isEdit} options={programTypesOptions} />
+                <AntdSelect disabled={isActiveStatus} options={programTypesOptions} />
               </AntdForm.Item>
             </AntdCol>
             <AntdCol span={8}>
@@ -151,13 +152,17 @@ const ProgramInfoModal: React.FC<any> = ({
                 name={EDUCATION_LEVEL}
                 rules={[
                   {
-                    required: true,
+                    required: !isDraft,
                     message: "Required Field",
                   },
                 ]}
                 validateTrigger={["onBlur", "onChange"]}
               >
-                <AntdSelect disabled={isEdit} options={eduLevelOptions} onChange={handleOnEducationlevelChange} />
+                <AntdSelect
+                  disabled={isActiveStatus}
+                  options={eduLevelOptions}
+                  onChange={handleOnEducationlevelChange}
+                />
               </AntdForm.Item>
             </AntdCol>
             <AntdCol span={8}>
@@ -167,13 +172,13 @@ const ProgramInfoModal: React.FC<any> = ({
                 name={DEPARTMENT}
                 rules={[
                   {
-                    required: true,
+                    required: !isDraft,
                     message: "Required Field",
                   },
                 ]}
                 validateTrigger={["onBlur", "onChange"]}
               >
-                <AntdSelect disabled={isEdit} options={departmentOptions} onChange={handleOnDepartmentChange} />
+                <AntdSelect disabled={isActiveStatus} options={departmentOptions} onChange={handleOnDepartmentChange} />
               </AntdForm.Item>
             </AntdCol>
             <AntdCol span={8}>
@@ -183,14 +188,14 @@ const ProgramInfoModal: React.FC<any> = ({
                 name={COMMENCEMENT_YEAR}
                 rules={[
                   {
-                    required: true,
+                    required: !isDraft,
                     message: "Required Field",
                   },
                 ]}
                 validateTrigger={["onBlur", "onChange"]}
               >
                 <AntdSelect
-                  disabled={isEdit}
+                  disabled={isActiveStatus}
                   options={commencementYearOptions}
                   onChange={handleOnCommencementYearChange}
                 />
@@ -203,14 +208,14 @@ const ProgramInfoModal: React.FC<any> = ({
                 name={LABEL_STUDENYT_ENROLL_NO}
                 rules={[
                   {
-                    required: true,
+                    required: !isDraft,
                     message: "Required Field",
                   },
                 ]}
                 validateTrigger={["onBlur", "onChange"]}
               >
                 <AntdInput
-                  disabled={isEdit}
+                  disabled={isActiveStatus}
                   placeholder={translator("settings.academicMasters.programStructure.programStructureName")}
                 />
               </AntdForm.Item>
@@ -237,13 +242,13 @@ const ProgramInfoModal: React.FC<any> = ({
                 name={MAP_TO_PARENT_PROGRAM}
                 rules={[
                   {
-                    required: true,
+                    required: !isDraft,
                     message: "Required Field",
                   },
                 ]}
                 validateTrigger={["onBlur", "onChange"]}
               >
-                <AntdSelect disabled={isEdit} options={parentProgramOptions} onChange={handleOnParentChange} />
+                <AntdSelect disabled={isActiveStatus} options={parentProgramOptions} onChange={handleOnParentChange} />
               </AntdForm.Item>
             </AntdCol>
             <AntdCol span={8}>
@@ -253,13 +258,13 @@ const ProgramInfoModal: React.FC<any> = ({
                 name={FACULTY_OF_STUDY}
                 rules={[
                   {
-                    required: true,
+                    required: !isDraft,
                     message: "Required Field",
                   },
                 ]}
                 validateTrigger={["onBlur", "onChange"]}
               >
-                <AntdSelect disabled={facultyDisabled || isEdit} options={facultiesOptions} />
+                <AntdSelect disabled={facultyDisabled || isActiveStatus} options={facultiesOptions} />
               </AntdForm.Item>
             </AntdCol>
             <AntdCol span={8}>
@@ -269,13 +274,13 @@ const ProgramInfoModal: React.FC<any> = ({
                 name={SUB_FACULTY_OF_STUDY}
                 rules={[
                   {
-                    required: true,
+                    required: !isDraft,
                     message: "Required Field",
                   },
                 ]}
                 validateTrigger={["onBlur", "onChange"]}
               >
-                <AntdSelect disabled={isEdit} options={subFacultiesOptions} />
+                <AntdSelect disabled={isActiveStatus} options={subFacultiesOptions} />
               </AntdForm.Item>
             </AntdCol>
             <AntdCol span={8}>
@@ -288,7 +293,7 @@ const ProgramInfoModal: React.FC<any> = ({
                 name={INSTITUTE_PROGRAM_CODE}
                 rules={[
                   {
-                    required: true,
+                    required: !isDraft,
                     message: "Required Field",
                   },
                 ]}
@@ -303,12 +308,12 @@ const ProgramInfoModal: React.FC<any> = ({
                 name={IS_BLUNODE_PROGRAM_CODE}
                 rules={[
                   {
-                    required: true,
+                    required: !isDraft,
                     message: "Required Field",
                   },
                 ]}
               >
-                <AntdRadio.Group disabled={isEdit}>
+                <AntdRadio.Group disabled={isActiveStatus}>
                   <AntdRadio value={true}>{"New - System Generated"}</AntdRadio>
                   <AntdRadio value={false}>{"New - Enter Manually"}</AntdRadio>
                 </AntdRadio.Group>
@@ -321,13 +326,17 @@ const ProgramInfoModal: React.FC<any> = ({
                 name={BLUNODE_PROGRAM_CODE}
                 rules={[
                   {
-                    required: isEducationalUnit,
+                    required: isEducationalUnit && !isDraft,
                     message: "Required Field",
                   },
                 ]}
                 validateTrigger={["onBlur", "onChange"]}
               >
-                <AntdInput disabled={isEdit} placeholder={"Enter Program Code"} onBlur={handleOnManualProgramCode} />
+                <AntdInput
+                  disabled={isActiveStatus}
+                  placeholder={"Enter Program Code"}
+                  onBlur={handleOnManualProgramCode}
+                />
               </AntdForm.Item>
             </AntdCol>
           </AntdRow>
@@ -350,12 +359,12 @@ const ProgramInfoModal: React.FC<any> = ({
               name={FY_ACADEMICS_APPLICABLE}
               rules={[
                 {
-                  required: isFyAcademicsApplicable,
+                  required: isFyAcademicsApplicable && !isDraft,
                   message: "Required Field",
                 },
               ]}
             >
-              <AntdRadio.Group disabled={isEdit}>
+              <AntdRadio.Group disabled={isActiveStatus}>
                 <AntdRadio value={true}>{"Yes"}</AntdRadio>
                 <AntdRadio value={false}>{"No"}</AntdRadio>
               </AntdRadio.Group>
@@ -368,12 +377,12 @@ const ProgramInfoModal: React.FC<any> = ({
               name={BRANCH_TRANSFER_APPLICABLE}
               rules={[
                 {
-                  required: isBranchTransferApplicable,
+                  required: isBranchTransferApplicable && !isDraft,
                   message: "Required Field",
                 },
               ]}
             >
-              <AntdRadio.Group disabled={isEdit}>
+              <AntdRadio.Group disabled={isActiveStatus}>
                 <AntdRadio value={true}>{"Yes"}</AntdRadio>
                 <AntdRadio value={false}>{"No"}</AntdRadio>
               </AntdRadio.Group>
@@ -395,7 +404,7 @@ const ProgramInfoModal: React.FC<any> = ({
             name={CBCS_OR_ELECTIVE_COURSE}
             rules={[
               {
-                required: true,
+                required: !isDraft,
                 message: "Required Field",
               },
             ]}
@@ -413,7 +422,7 @@ const ProgramInfoModal: React.FC<any> = ({
             name={YEAR_OF_IMPLEMENTATION}
             rules={[
               {
-                required: false,
+                required: !isDraft,
                 message: "Required Field",
               },
             ]}

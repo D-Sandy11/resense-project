@@ -34,5 +34,6 @@ export interface INewCustomActionPopoverComponent {
   isCustomStepperModal?: boolean;
   handleOnEditSubmit?: any;
   initialValues?: any;
-  isLoading: boolean;
+  status?: string;
+  isLoading?: boolean;
 }
