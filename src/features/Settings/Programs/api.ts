@@ -185,7 +185,7 @@ export const {
   useFetchYearOfImplementationOptionsQuery,
   useValidateProgramNameMutation,
   useFetchAdditionalProgramDetailsQuery,
-  useFetchAffiliationTypeOptionsQuery
+  useFetchAffiliationTypeOptionsQuery,
 } = programApi;
 
 export default programApi;

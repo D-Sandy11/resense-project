@@ -1,8 +1,8 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import React, { useState } from "react";
-import type { ColumnsType, ColumnType } from "antd/es/table";
+import type { ColumnType } from "antd/es/table";
 import { AntdButton, AntdSpace, AntdTypography } from "@/core/AntdWrappers";
-import { DeleteOutlined, EditOutlined, PlusOutlined } from "@/core/AntdIconsWrappers";
+import { DeleteOutlined, PlusOutlined } from "@/core/AntdIconsWrappers";
 import { EditableRow, EditableCell } from "@/features/Settings/Programs/SharedComponents/EditableRowsCells";
 import { CustomTable } from "@/shared/CustomTable";
 
@@ -20,6 +20,7 @@ interface CustomEditableRowTableProps<T> {
   rowKey?: string;
   className?: string;
   showActions?: boolean;
+  handleDelete?: any;
   enableRowSelection?: boolean;
   showAddItem?: boolean;
 }
@@ -40,6 +41,7 @@ export const CustomEditableRowTable = <T extends object>({
   handleSave,
   rowKey = "key",
   className = "",
+  handleDelete,
   showActions = true,
   enableRowSelection = true,
   showAddItem = true,
@@ -49,14 +51,15 @@ export const CustomEditableRowTable = <T extends object>({
   const [dataSource, setDataSource] = useState<T[]>(initialDataSource);
 
   const handleAdd = () => {
-    const maxKey = dataSource?.length > 0 ? Math.max(...dataSource?.map((item) => (item as any)[rowKey])) : 0;
+    // eslint-disable-next-line no-unsafe-optional-chaining
+    const maxKey = dataSource?.length > 0 ? Math.max(...dataSource?.map((item: any) => (item as any)[rowKey])) : 0;
     const newRow: any = { [rowKey]: maxKey + 1 };
     setDataSource([...dataSource, newRow]);
   };
 
-  const handleDelete = (key: string) => {
-    setDataSource(dataSource.filter((item) => (item as any)[rowKey] !== key));
-  };
+  // const handleDelete = (key: string) => {
+  //   setDataSource(dataSource.filter((item) => (item as any)[rowKey] !== key));
+  // };
 
   //ToDO Need to add dyamic selection for onSelectChange
   const onSelectChange = (value: string, record: T, dataIndex: string) => {
@@ -125,11 +128,11 @@ export const CustomEditableRowTable = <T extends object>({
               }
             : undefined
         }
-        className="rs-org-table-with-footer class-details-table"
+        className={`rs-org-table-with-footer class-details-table ${className}`}
         components={components}
         dataSource={dataSource}
-        columns={finalColumns}
-        rowKey={rowKey}
+        columns={finalColumns as any}
+        // rowKey={rowKey}
         {...otherProps}
         isPagination={false}
         footer={

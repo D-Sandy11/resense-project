@@ -33,7 +33,6 @@ const CustomModal: React.FC<CustomModalProps> = ({
   handleOnCancel,
   isPrimaryButtonDisabled,
   className,
-  
 }) => {
   return (
     <Modal

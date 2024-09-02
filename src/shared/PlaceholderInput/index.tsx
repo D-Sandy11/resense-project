@@ -1,22 +1,22 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { DownloadOutlined } from "@/core/AntdIconsWrappers";
 import { Button, Dropdown, Input, Menu } from "antd";
-import { useRef, useState } from "react";
+import React, { useRef, useState } from "react";
 
-interface Placeholder {
-  label: string;
-  value: string;
-}
+// interface Placeholder {
+//   label: string;
+//   value: string;
+// }
 
-interface PlaceholderInputProps {
-  placeholders: Placeholder[];
+interface IPlaceholderInput {
+  placeholders: any;
   value?: string;
   onChange?: (value: string) => void;
 }
 
-export const PlaceholderInput: React.FC<PlaceholderInputProps> = ({ placeholders, value = "", onChange }) => {
+export const PlaceholderInput: React.FC<IPlaceholderInput> = ({ placeholders, value = "", onChange }) => {
   const [inputValue, setInputValue] = useState(value);
-  const inputRef = useRef<Input>(null);
+  const inputRef = useRef<any>(null);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const newValue = e.target.value;
@@ -48,7 +48,7 @@ export const PlaceholderInput: React.FC<PlaceholderInputProps> = ({ placeholders
 
   const menu = (
     <Menu>
-      {placeholders.map((placeholder) => (
+      {placeholders?.map((placeholder: any) => (
         <Menu.Item key={placeholder.value} onClick={() => insertPlaceholder(placeholder.value)}>
           {placeholder.label}
         </Menu.Item>

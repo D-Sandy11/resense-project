@@ -15,7 +15,7 @@ import BatchWiseInfoContainer from "@/features/Settings/Programs/DepartmentLevel
 import { IDeptProgramColumns, IProgramList } from "./program";
 import { ISelectOption } from "../settings";
 import { IStepItem } from "@/shared/CustomStepper";
-
+import { modifyArray } from "@/utils/mapKeyWithLabels";
 
 const { ACTIVE_PROGRAMS, DRAFT_PROGRAMS, CLOSED_PROGRAMS } = SETTINGS_ROUTES;
 
@@ -170,15 +170,6 @@ export const programActionList = (status: string) => [
       status === PROGRAM_STATUS.CLOSED ? "settings.program.modalTitle.editclosed" : "settings.program.modalTitle.close",
   },
 ];
-
-//modify label value options to label text
-const modifyArray = (arr: ISelectOption[]) => {
-  return arr?.map((item: ISelectOption) => ({
-    ...item,
-    text: item.label,
-    label: undefined, // Remove the 'label' property
-  }));
-};
 
 //Program list columns
 export const departmentLevelProgramColumns = (
@@ -365,7 +356,10 @@ export const updatedInitialValues = (programData: any | undefined) => ({
 });
 
 // Columns for basic Qualification
-export const Columns = (selectedProgramType: string, additionalProgramList: [{ value: string; label: string }]) => {
+export const qualificationTitlecolumns = (
+  selectedProgramType: string,
+  additionalProgramList: [{ value: string; label: string }],
+) => {
   let columns: Array<{
     title: string;
     dataIndex: string;
@@ -492,7 +486,7 @@ export const affiliationTypeColumn = (
   },
 ];
 
-/// Function to format data to array of object
+// Function to format data to array of object
 export const mapResponseInArrayOfObject = (data: any) => {
   if (Array.isArray(data)) {
     return data.map((item: any) => ({

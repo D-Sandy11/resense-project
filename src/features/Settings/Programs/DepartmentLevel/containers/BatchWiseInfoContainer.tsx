@@ -1,24 +1,16 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import React, { useContext, useEffect, useState } from "react";
-import {
-  useFetchAffiliationTypeOptionsQuery,
-  useFetchCommYearOptionsQuery,
-  useFetchEduLevelFacultyCommYearOptionsQuery,
-  useFetchProgramQuery,
-  useFetchProgramStructureOptionsQuery,
-  useFetchProgramStructureQuery,
-} from "../../api";
+import React, { useEffect } from "react";
+import { useFetchAffiliationTypeOptionsQuery, useFetchCommYearOptionsQuery, useFetchProgramQuery } from "../../api";
 import BatchWiseInfoModal from "../../SharedComponents/BatchWiseInfoModal";
 import { skipToken } from "@reduxjs/toolkit/query";
 import { FORM_KEYS } from "../../constants";
 import { mapResponseInArrayOfObject } from "../../utils";
+import { NA } from "@/features/Settings/constants";
 
-const { MAP_TO_PARENT_PROGRAM, PROGRAM_STRUCTURE, COMMENCEMENT_YEAR, PROGRAM_AFFILIATION, PROGRAM_INTAKE } = FORM_KEYS;
+const { MAP_TO_PARENT_PROGRAM, COMMENCEMENT_YEAR, PROGRAM_AFFILIATION, PROGRAM_INTAKE } = FORM_KEYS;
 
 const BatchWiseInfoContainer: React.FC<any> = ({ form, current }) => {
-  console.log("MAP_TO_PARENT_PROGRAM==>" + form.getFieldValue(MAP_TO_PARENT_PROGRAM));
-
-  const isParent = form.getFieldValue(MAP_TO_PARENT_PROGRAM) !== "NA";
+  const isParent = form.getFieldValue(MAP_TO_PARENT_PROGRAM) !== NA;
 
   const { data: parentProgramData, isSuccess: parentProgramDataSuccess } = useFetchProgramQuery(
     isParent
@@ -27,7 +19,6 @@ const BatchWiseInfoContainer: React.FC<any> = ({ form, current }) => {
         }
       : skipToken,
   );
-
 
   // Query to fetch Commencement year  data
   const { data: commencementYearData } = useFetchCommYearOptionsQuery(

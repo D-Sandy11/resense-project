@@ -1,5 +1,6 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import React, { createContext, useContext, useEffect, useState, ReactNode } from "react";
+import React, { createContext, useContext, useState, ReactNode } from "react";
 import { Select } from "antd";
 import { AntdForm, AntdInput, AntdInputNumber } from "@/core/AntdWrappers";
 import type { FormInstance } from "antd/es/form";
@@ -49,14 +50,7 @@ export const EditableCell: React.FC<EditableCellProps> = ({
   ...restProps
 }) => {
   const [editing, setEditing] = useState(true);
-  const inputRef = React.useRef<AntdInput | AntdInputNumber | Select | PlaceholderInput>(null);
   const form = useContext(EditableContext)!;
-
-  useEffect(() => {
-    if (editing) {
-      inputRef.current?.focus();
-    }
-  }, [editing]);
 
   const toggleEdit = () => {
     setEditing(!editing);
@@ -86,15 +80,14 @@ export const EditableCell: React.FC<EditableCellProps> = ({
           },
         ]}
       >
-        {inputType === "text" && <AntdInput ref={inputRef} onPressEnter={save} onBlur={save} />}
-        {inputType === "number" && <AntdInputNumber ref={inputRef} onPressEnter={save} onBlur={save} />}
-        {inputType === "select" && <Select ref={inputRef} onBlur={save} options={selectOptions} />}
+        {inputType === "text" && <AntdInput onPressEnter={save} onBlur={save} />}
+        {inputType === "number" && <AntdInputNumber onPressEnter={save} onBlur={save} />}
+        {inputType === "select" && <Select onBlur={save} options={selectOptions} />}
         {inputType === "selectWithOnChangeLogic" && (
-          <Select ref={inputRef} onBlur={save} options={selectOptions} onChange={(value) => onSelectChange(value)} />
+          <Select onBlur={save} options={selectOptions} onChange={(value) => onSelectChange(value)} />
         )}
         {inputType === "multiselect" && (
           <Select
-            ref={inputRef}
             mode="multiple"
             onBlur={save}
             onChange={(value) => form.setFieldsValue({ [dataIndex]: value })}
@@ -103,7 +96,6 @@ export const EditableCell: React.FC<EditableCellProps> = ({
         )}
         {inputType === "placeholder" && (
           <PlaceholderInput
-            ref={inputRef as React.RefObject<PlaceholderInput>}
             placeholders={placeholderOptions}
             onChange={(value) => form.setFieldsValue({ [dataIndex]: value })}
           />

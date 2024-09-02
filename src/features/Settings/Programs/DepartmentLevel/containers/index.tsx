@@ -19,7 +19,7 @@ import { useUploadDocumentMutation } from "@/shared/DigitalOceanDocsUtils/api";
 import { useFetchProgramStructureConstantsQuery } from "@/features/Settings/AcademicMasters/ProgramStructures/api";
 
 import { SCHEMA_NAMES } from "@/shared/DigitalOceanDocsUtils/constants";
-import { DEPARTMENT, FORM_KEYS, PROGRAM_TYPE } from "../../constants";
+import { DEPARTMENT, FORM_KEYS, PROGRAM_STATUS, PROGRAM_TYPE } from "../../constants";
 import { SUCCESS } from "@/utils/constants/appConstants";
 import { PROGRAM_TYPES } from "@/features/Settings/constants";
 import { IDocumentsPathArray } from "@/features/Settings/ErpCoordinator/containers/ErpCoordinatorListing";
@@ -81,7 +81,6 @@ const DepartmentLevel: React.FC = () => {
     const documentValues = values[FORM_KEYS.DOCUMENT];
     //Make POST call If currentStep === 0 && apiContextValue === null else make PUT call
     if (currentStep === 0 && apiContextValue === null) {
-      debugger;
       const response: any = await createProgram({
         data: { program: values, draft: isDraft },
         currentStep: currentStep,

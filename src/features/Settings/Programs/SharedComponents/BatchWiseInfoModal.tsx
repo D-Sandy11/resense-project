@@ -7,29 +7,22 @@ import { FORM_KEYS } from "../constants";
 
 const { PROGRAM_AFFILIATION, PROGRAM_INTAKE } = FORM_KEYS;
 
-const BatchWiseInfoModal: React.FC<any> = ({
-  form,
-  isParent,
-  handleSave,
-  handleDelete,
-  commencementYearData,
-  affiliationTypeData,
-}) => {
+const BatchWiseInfoModal: React.FC<any> = ({ form, handleSave, commencementYearData, affiliationTypeData }) => {
   console.log(form);
 
-  const initialAffiliationTypeDataSource = [
-    { key: "1", applicable_from: "2002-2003", affiliation_type: "", applicable_till: "" },
-  ];
+  // const initialAffiliationTypeDataSource = [
+  //   { key: "1", applicable_from: "2002-2003", affiliation_type: "", applicable_till: "" },
+  // ];
 
-  const initialIntakeInformationDataSource = [
-    {
-      applicable_from: "2002-2003",
-      registration_year_intake: "",
-      lateral_entry_intake: "",
-      additional_div_intake: "",
-      applicable_till: "",
-    },
-  ];
+  // const initialIntakeInformationDataSource = [
+  //   {
+  //     applicable_from: "2002-2003",
+  //     registration_year_intake: "",
+  //     lateral_entry_intake: "",
+  //     additional_div_intake: "",
+  //     applicable_till: "",
+  //   },
+  // ];
 
   return (
     <>

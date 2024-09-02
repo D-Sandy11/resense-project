@@ -1,7 +1,8 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import React, { useEffect, useState } from "react";
 import { CustomEditableRowTable } from "@/shared/CustomEditableRowTable";
 import { AntdCol, AntdDivider, AntdFlex, AntdForm, AntdRadio, AntdRow, AntdTypography } from "@/core/AntdWrappers";
-import { Columns, qualificationTitleColumns } from "@/features/Settings/Programs/utils";
+import { qualificationTitlecolumns, qualificationTitleColumns } from "@/features/Settings/Programs/utils";
 import { FORM_KEYS, SELECTED_PROGRAM_TYPE } from "@/features/Settings/Programs/constants";
 
 const { HONORS, DOUBLE_MINOR, MULTIPLE_EXIT } = FORM_KEYS;
@@ -21,27 +22,27 @@ const QualificationModal: React.FC<any> = ({
     form.setFieldValue(MULTIPLE_EXIT, "yes");
   }, [form]);
 
-  const initialHoonorDataSource = [
-    {
-      key: "1",
-      additionalRequirement: "",
-      minCreditsHonorCourses: "",
-      minTotalProgramCredit: "",
-      qualification: "",
-      qualificationTitle: "",
-    },
-  ];
+  // const initialHoonorDataSource = [
+  //   {
+  //     key: "1",
+  //     additionalRequirement: "",
+  //     minCreditsHonorCourses: "",
+  //     minTotalProgramCredit: "",
+  //     qualification: "",
+  //     qualificationTitle: "",
+  //   },
+  // ];
 
-  const initialDoubleMinorDataSource = [
-    {
-      key: "1",
-      additionalRequirement: "",
-      minCreditsHonorCourses: "",
-      minTotalProgramCredit: "",
-      qualification: "",
-      qualificationTitle: "",
-    },
-  ];
+  // const initialDoubleMinorDataSource = [
+  //   {
+  //     key: "1",
+  //     additionalRequirement: "",
+  //     minCreditsHonorCourses: "",
+  //     minTotalProgramCredit: "",
+  //     qualification: "",
+  //     qualificationTitle: "",
+  //   },
+  // ];
 
   return (
     <>
@@ -78,13 +79,13 @@ const QualificationModal: React.FC<any> = ({
         {multipleExit === "b_no" ? (
           <CustomEditableRowTable
             initialDataSource={[]}
-            columns={Columns(selectedProgramType ,additionalProgramList)}
+            columns={qualificationTitlecolumns(selectedProgramType, additionalProgramList)}
             handleSave={(row) => handleSave(row, HONORS)}
-            handleDelete={(key) => handleDelete(key, HONORS)}
+            handleDelete={(key: any) => handleDelete(key, HONORS)}
           />
         ) : (
           <>
-            {aePatternData?.map((item, index) => {
+            {aePatternData?.map((item: any, index: any) => {
               const fieldName = `${index + 1}`;
               return (
                 <React.Fragment key={fieldName}>
@@ -104,10 +105,10 @@ const QualificationModal: React.FC<any> = ({
 
                   <AntdForm.Item name={fieldName} rules={[]}>
                     <CustomEditableRowTable
-                      initialDataSource= {[]} //{form.getFieldValue(fieldName)}
-                      columns={Columns(selectedProgramType, additionalProgramList)}
+                      initialDataSource={[]} //{form.getFieldValue(fieldName)}
+                      columns={qualificationTitlecolumns(selectedProgramType, additionalProgramList)}
                       handleSave={(row) => handleSave(row, fieldName)}
-                      handleDelete={(key) => handleDelete(key, fieldName)}
+                      handleDelete={(key: any) => handleDelete(key, fieldName)}
                     />
                   </AntdForm.Item>
                   <AntdDivider />
@@ -128,10 +129,10 @@ const QualificationModal: React.FC<any> = ({
 
         <AntdForm.Item name={HONORS} rules={[]}>
           <CustomEditableRowTable
-            initialDataSource= {[]} //{form.getFieldValue(HONORS)}
+            initialDataSource={[]} //{form.getFieldValue(HONORS)}
             columns={qualificationTitleColumns(HONORS, additionalProgramList)}
             handleSave={(row) => handleSave(row, HONORS)}
-            handleDelete={(key) => handleDelete(key, HONORS)}
+            handleDelete={(key: any) => handleDelete(key, HONORS)}
           />
         </AntdForm.Item>
 
@@ -144,10 +145,10 @@ const QualificationModal: React.FC<any> = ({
 
             <AntdForm.Item name={DOUBLE_MINOR} rules={[]}>
               <CustomEditableRowTable
-                initialDataSource=  {[]} //{form.getFieldValue(DOUBLE_MINOR)}
+                initialDataSource={[]} //{form.getFieldValue(DOUBLE_MINOR)}
                 columns={qualificationTitleColumns(DOUBLE_MINOR, additionalProgramList)}
                 handleSave={(row) => handleSave(row, DOUBLE_MINOR)}
-                handleDelete={(key) => handleDelete(key, DOUBLE_MINOR)}
+                handleDelete={(key: any) => handleDelete(key, DOUBLE_MINOR)}
               />
             </AntdForm.Item>
           </>

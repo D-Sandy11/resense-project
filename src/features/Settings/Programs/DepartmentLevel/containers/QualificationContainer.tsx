@@ -5,9 +5,9 @@ import QualificationModal from "../../SharedComponents/QualificationModal";
 import { skipToken } from "@reduxjs/toolkit/query";
 import { FORM_KEYS } from "../../constants";
 
-const { PROGRAM_TYPE, PROGRAM_STRUCTURE, MULTIPLE_EXIT, HONORS, DOUBLE_MINOR, MAP_TO_PARENT_PROGRAM } = FORM_KEYS;
+const { PROGRAM_TYPE, PROGRAM_STRUCTURE, MULTIPLE_EXIT, HONORS, DOUBLE_MINOR } = FORM_KEYS;
 
-const QualificationContainer: React.FC<any> = ({ form, current }) => {
+const QualificationContainer: React.FC<any> = ({ form }) => {
   const { data: additionalProgramList } = useFetchAdditionalProgramDetailsQuery({});
 
   const [selectedProgramType] = useState<string | null>(form.getFieldValue(PROGRAM_TYPE) || null);
