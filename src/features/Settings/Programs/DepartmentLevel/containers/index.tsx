@@ -188,7 +188,6 @@ const DepartmentLevel: React.FC = () => {
             className="full-screen-modal"
             title={translator("settings.program.programInfo.title")}
             isOpen={isModalOpen}
-            footer={null}
             width={1000}
             formName={"createProgram"}
             closable={false}

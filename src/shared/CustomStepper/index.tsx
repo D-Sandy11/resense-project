@@ -1,19 +1,19 @@
 import React from "react";
 import { Steps } from "antd";
 
-interface IStepItem {
+export interface IStepItem {
   key: string;
   label: string;
   content: React.ReactNode;
   disabled?: boolean;
 }
 
-interface IStepComponentProps {
+export interface ICustomStepper {
   steps: IStepItem[];
   current: number;
 }
 
-const CustomStepper: React.FC<IStepComponentProps> = ({ steps, current }) => {
+const CustomStepper: React.FC<ICustomStepper> = ({ steps, current }) => {
   const items = steps.map((item) => ({ key: item.key, title: item.label }));
 
   const headerStyle: React.CSSProperties = {

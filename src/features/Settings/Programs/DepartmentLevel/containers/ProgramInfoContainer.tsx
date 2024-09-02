@@ -48,8 +48,8 @@ const {
 
 interface IProgramInfoContainer {
   form: any;
-  isDraft: boolean;
-  status: string;
+  isDraft: boolean | undefined;
+  status: string | undefined;
 }
 const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, status }) => {
   const dispatch = useAppDispatch();

@@ -2,12 +2,36 @@
 
 import React, { useState } from "react";
 import { AntdButton, AntdFlex, AntdForm, AntdModal, Typography } from "@/core/AntdWrappers";
-import CustomStepper from "../CustomStepper";
+import CustomStepper, { IStepItem } from "../CustomStepper";
 import CustomSpinner from "../CustomSpinner";
 
 const { Title } = Typography;
 
-const CustomStepperModal: React.FC<any> = ({
+interface ICustomStepperModal {
+  title: string | undefined;
+  isOpen: boolean;
+  width?: number;
+  formName: string;
+  closable?: boolean;
+  steps: (form: any, currentStep: number, isDraft?: boolean, status?: string) => IStepItem[];
+  primaryButtonText: string;
+  isDanger?: boolean;
+  cancelText?: string;
+  handleOnCancel: () => void;
+  handleOnSubmit: (
+    values: any,
+    currentStep: number,
+    isLastStep: boolean,
+    nextStep: () => void,
+    isDraft: boolean,
+  ) => void;
+  initialValues?: any;
+  className?: string;
+  status?: string;
+  isLoading?: boolean;
+}
+
+const CustomStepperModal: React.FC<ICustomStepperModal> = ({
   title,
   isOpen,
   width,

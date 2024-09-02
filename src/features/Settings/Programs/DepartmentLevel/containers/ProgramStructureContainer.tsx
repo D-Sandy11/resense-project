@@ -21,7 +21,7 @@ const { PROGRAM_STRUCTURE } = FORM_KEYS;
 interface IProgramStructureContainer {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   form: any;
-  status: string;
+  status: string | undefined;
 }
 const ProgramStructureContainer: React.FC<IProgramStructureContainer> = ({ form, status }) => {
   const isActiveStatus = status === PROGRAM_STATUS.ACTIVE;

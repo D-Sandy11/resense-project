@@ -70,7 +70,7 @@ interface IProgramInfoModal {
   selectedEducationLevel: string;
   selectedSubFacultyOfStudy: string;
   customItemRender: () => JSX.Element;
-  isDraft: boolean;
+  isDraft: boolean | undefined;
   isActiveStatus: boolean;
 }
 const ProgramInfoModal: React.FC<IProgramInfoModal> = ({

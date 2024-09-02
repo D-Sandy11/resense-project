@@ -13,6 +13,7 @@ import QualificationModal from "./SharedComponents/QualificationModal";
 import BatchWiseInfoModal from "./SharedComponents/BatchWiseInfoModal";
 import { IDeptProgramColumns, IProgramList } from "./program";
 import { ISelectOption } from "../settings";
+import { IStepItem } from "@/shared/CustomStepper";
 
 const { ACTIVE_PROGRAMS, DRAFT_PROGRAMS, CLOSED_PROGRAMS } = SETTINGS_ROUTES;
 
@@ -202,10 +203,10 @@ export const departmentLevelProgramColumns = (
   },
   {
     title: translator("settings.program.columns.programType"),
-    dataIndex: ["attributes", "program_type"],
+    dataIndex: ["attributes", "program_type_name"],
     filters: modifyArray(programTypesList),
     onFilter: (value: string, record: { attributes: any }) => record.attributes.program_type === value,
-    key: "program_type",
+    key: "program_type_name",
   },
   {
     title: translator("settings.program.columns.department"),
@@ -280,7 +281,12 @@ export const termTypesColumns = () => [
 ];
 
 //Steps
-export const steps = (form: any, current: number, isDraft: boolean, status: string) => [
+export const steps = (
+  form: any,
+  current: number,
+  isDraft: boolean | undefined,
+  status: string | undefined,
+): IStepItem[] => [
   {
     key: "1",
     label: translator("settings.program.stepper.label.ProgramInfo"),
