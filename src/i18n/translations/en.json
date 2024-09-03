@@ -482,37 +482,12 @@
         "Please tick the checkbox": "Please tick the checkbox"
       }
     },
-    "boardOfStudies": {
-      "title": "Board Of Studies",
-      "bos": "BOS",
-      "name": "BOS Name",
-      "code": "BOS Code",
-      "facultyOfStudy": "Faculty of Study",
-      "subFacultyOfStudy": "Sub-faculty of Study",
-      "basicInfo": "Basic Info.",
-      "action": "Action",
-      "createButton": "Create",
-      "cancelButton": "Cancel",
-      "facultyDetail": "Faculty Of Study Details",
-      "modalTitle": {
-        "create": "Create BOS",
-        "edit": "Edit BOS",
-        "delete": "Delete BOS"
-      },
-      "validations": {
-        "name": "Please Enter Name",
-        "code": "Please Enter Code",
-        "codePattern": "Code must be alphanumeric up-to 4 characters.",
-        "facultyOfstudy": "Please Select Faculty of Study",
-        "subFacultyOfstudy": "Please Select Sub-faculty of Study"
-      },
     "program": {
       "activeProgram": "Active Programs",
       "draftProgram": "Draft Programs ",
       "inactiveProgram": "Closed Programs ",
       "button": {
         "createProgram": "Create Program",
-        "continue": "Continue",
         "saveDraft": "Save As Draft",
         "previous": "Previous",
         "cancel": "Cancel",
@@ -622,6 +597,31 @@
           "QualificationTitle": "Qualification Title(Degree)",
           "BatchWiseInfo": "Batch-wise Info"
         }
+      }
+    },
+    "boardOfStudies": {
+      "title": "Board Of Studies",
+      "bos": "BOS",
+      "name": "BOS Name",
+      "code": "BOS Code",
+      "facultyOfStudy": "Faculty of Study",
+      "subFacultyOfStudy": "Sub-faculty of Study",
+      "basicInfo": "Basic Info.",
+      "action": "Action",
+      "createButton": "Create",
+      "cancelButton": "Cancel",
+      "facultyDetail": "Faculty Of Study Details",
+      "modalTitle": {
+        "create": "Create BOS",
+        "edit": "Edit BOS",
+        "delete": "Delete BOS"
+      },
+      "validations": {
+        "name": "Please Enter Name",
+        "code": "Please Enter Code",
+        "codePattern": "Code must be alphanumeric up-to 4 characters.",
+        "facultyOfstudy": "Please Select Faculty of Study",
+        "subFacultyOfstudy": "Please Select Sub-faculty of Study"
       }
     },
     "modal": {
