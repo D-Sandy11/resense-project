@@ -287,22 +287,6 @@ const ApprovalProcessForm: React.FC<IApprovalProcessFormProps> = ({
               </AntdForm.Item>
             </Space>
           </AntdForm.Item>
-          <AntdForm.Item dependencies={["issuerPosition", "issuerEmployee"]}>
-            {({ getFieldValue }) => {
-              const issuerPosition = getFieldValue(translator("issuerPosition"));
-              const issuerEmployee = getFieldValue("issuerEmployee");
-
-              if (!issuerPosition.length && !issuerEmployee.length) {
-                return (
-                  <div style={{ color: "red" }}>
-                    Please select at least one option from either issuer position or employee
-                  </div>
-                );
-              }
-
-              return null;
-            }}
-          </AntdForm.Item>
         </>
       )}
     </AntdForm>
