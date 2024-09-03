@@ -1298,11 +1298,13 @@
     "tooltip": "Access Rights Tooltip",
     "userTypes": {
       "userTypes": "User Types",
+      "userType": "User Type",
       "students": "Students",
       "parents": "Parents",
       "employees": "Employees",
       "nonAcademicDept": "Non - Academic Deptartments",
       "academicDept": "Academic Deptartments",
+      "generalSettings": "General Settings",
       "office": "Office",
       "library": "Library",
       "deptForTest": "Dept For Test",
@@ -1344,7 +1346,8 @@
       "assistantProf": "Assistant Professor",
       "register": "Register",
       "teaching": "Teaching",
-      "nonTeaching": "Non-Teaching"
+      "nonTeaching": "Non-Teaching",
+      "assignAccessRight": "Assign Access Rights"
     },
     "modal": {
       "userTypes": "Access Rights - User Types",

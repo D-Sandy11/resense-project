@@ -12,7 +12,7 @@ const UserTypesAccessRightsModal: React.FC = ({ getAccessRightsData, userType, a
   return (
     <AntdFlex vertical>
       <AntdFlex vertical gap="small" className="mb-0.5">
-        <Text className="form-label-text fs-3">User Type</Text>
+        <Text className="form-label-text fs-3">{translator("accessRights.userTypes.userType")}</Text>{" "}
         <Text className="form-text fs-4">{userType}</Text>
       </AntdFlex>
       {/* TODO: will be uncommented on merging access rights PR */}
@@ -20,7 +20,7 @@ const UserTypesAccessRightsModal: React.FC = ({ getAccessRightsData, userType, a
 
       <AntdDivider />
       <AntdFlex vertical gap="small">
-        <Text className="form-text fs-5 fw-medium">General Settings</Text>
+        <Text className="form-text fs-5 fw-medium">{translator("accessRights.userTypes.generalSettings")}</Text>{" "}
         <AccessRightsTable
           accessRigthsData={accessRightsData}
           getAccessRightsData={getAccessRightsData}

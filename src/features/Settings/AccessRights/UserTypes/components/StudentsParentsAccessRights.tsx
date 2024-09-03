@@ -35,7 +35,6 @@ const StudentParentsAccessRights: React.FC = () => {
 
   const [formattedAccessRights, setFormattedAccessRights] = useState<any>();
 
-  // let formattedAccessRights;
   useEffect(() => {
     if (userTypesAccessRights?.data) {
       // formattedAccessRights = transformAccessRightsData(userTypesAccessRights.data);
@@ -44,15 +43,15 @@ const StudentParentsAccessRights: React.FC = () => {
     }
   }, [userTypesAccessRights]);
 
-  // let formattedAccessRights;
-  useEffect(() => {
-    if (formattedAccessRights) {
-      // debugger
-      const a = formatAccessRightsToApiData(formattedAccessRights);
-      // debugger
-      console.log("formatted access rights", a);
-    }
-  }, [formattedAccessRights]);
+  // // let formattedAccessRights;
+  // useEffect(() => {
+  //   if (formattedAccessRights) {
+  //     // debugger
+  //     const a = formatAccessRightsToApiData(formattedAccessRights);
+  //     // debugger
+  //     console.log("formatted access rights", a);
+  //   }
+  // }, [formattedAccessRights]);
 
   console.log("formattedAccessRights", typeof formattedAccessRights, formattedAccessRights);
 
@@ -64,7 +63,7 @@ const StudentParentsAccessRights: React.FC = () => {
   };
 
   const updateAccessRightsClick = () => {
-    debugger
+    debugger;
     console.log("accessRightsData", accessRightsData);
     const accessRightsApiData = formatAccessRightsToApiData(accessRightsData);
 

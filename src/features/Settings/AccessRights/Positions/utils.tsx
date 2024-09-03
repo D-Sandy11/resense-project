@@ -7,7 +7,7 @@ import translator from "@/i18n/translator";
 import { ACTIVE, DELETE, EDIT, INACTIVE } from "@/features/Settings/constants";
 import { DEPARTMENT_LEVEL, INSTITUTE_LEVEL } from "./constants";
 import { ColumnsType } from "antd/es/table";
-import { IDataType } from "./Positions";
+import { IDataType, IPositionData } from "./Positions";
 import PositionsActionPopOverContainer from "./containers/PositionsActionPopOverContainer";
 import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
 
@@ -39,7 +39,7 @@ export const positionColumn = () => [
       { text: translator("accessRights.positions.instituteLevel"), value: INSTITUTE_LEVEL },
       { text: translator("accessRights.positions.deptLevel"), value: DEPARTMENT_LEVEL },
     ],
-    onFilter: (value, record) => record.attributes.position_type === value,
+    onFilter: (value: string, record: IPositionData) => record.attributes.position_type === value,
   },
   {
     title: "Status",
@@ -48,14 +48,13 @@ export const positionColumn = () => [
       { text: translator("table.active"), value: ACTIVE },
       { text: translator("table.inactive"), value: INACTIVE },
     ],
-    onFilter: (value, record) => record.attributes.status === value,
+    onFilter: (value: string, record: IPositionData) => record.attributes.status === value,
   },
   {
     title: translator("employeeMasters.action"),
     dataIndex: "action",
     key: "action",
-    render: (item: any) => <PositionsActionPopOverContainer rowData={item} />,
-    // record.attributes.is_editable && record.attributes.is_deletable ? <ActionPopoverContainer item={record} /> : "",
+    render: (_: string, item: IPositionData) => <PositionsActionPopOverContainer rowData={item} />,
   },
 ];
 

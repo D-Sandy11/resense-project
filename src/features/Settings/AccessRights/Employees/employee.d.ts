@@ -5,6 +5,18 @@ export interface IParamsData {
   filterString: string;
 }
 
+interface IEmployee {
+  uid: string;
+  name: string;
+  code: string | null;
+}
+
+interface IEmployeeResponse {
+  success: boolean;
+  employees: IEmployee[];
+  message: string;
+}
+
 export interface IEmployeeComponent {
   employeesList: IEmployeeApiResponseData[] | [];
   employeeCount: IEmployeeCount | undefined;
@@ -15,6 +27,12 @@ export interface IEmployeeComponent {
   filteredColumns: IColumn[];
   handleTableChange: (pagination: { current: number; pageSize: number }, filters: Record<string, string[]>) => void;
   pageSize: number;
+  isModalOpen: boolean;
+  handleOnSubmit: () => void;
+  handleOnCancel: () => void;
+  multipleEmployeesList: IEmployeeResponse;
+  handleOnAccessEmployee: () => void;
+  getAccessRightsData: () => void;
 }
 
 export interface IAccessEmployeeColumns {
@@ -27,4 +45,10 @@ export interface IAccessEmployeeColumns {
 export interface IFilterValues {
   column: string;
   value: string[];
+}
+
+export interface IEmployeeModalBody {
+  multipleEmployeesList?: IEmployeeResponse;
+  selectedRowKeys?: React.Key[];
+  getAccessRightsData?: () => void;
 }

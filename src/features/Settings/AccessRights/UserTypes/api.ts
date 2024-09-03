@@ -29,7 +29,7 @@ const accessRightsUserTypesApi = createApi({
         // url: `${ACCESS_RIGHTS}/${data.uid}`,
         url: ACCESS_RIGHTS,
         method: PUT,
-        data: data.accessRightsData,
+        data: data,
         showSuccesNotification: true,
       }),
       invalidatesTags: ["getUserTypesAccessRights"],

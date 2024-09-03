@@ -1,15 +1,17 @@
+import React from "react";
+
+import EmployeeModalBody from "@/features/Settings/AccessRights/Employees/components/EmployeeModalBody";
+
 import { AntdButton, AntdFlex, AntdInput, AntdTypography } from "@/core/AntdWrappers";
 import { CustomTable } from "@/shared/CustomTable";
-import React from "react";
-import translator from "@/i18n/translator";
 import { SearchOutlined } from "@/core/AntdIconsWrappers";
-import { themeConfig } from "@/ThemeConfig";
-import { IEmployeeComponent } from "../employee";
-import { IEmployeeApiResponseData } from "@/features/Employees/EmployeesRecords/employeeRecord";
+import translator from "@/i18n/translator";
 import CustomModal from "@/shared/CustomModal";
-import EmployeeModalBody from "./EmployeeModalBody";
-// import EmployeeModalBody from "./EmployeeModalBody";
-// import EmployeeModalBody from ".";
+
+import { IEmployeeComponent } from "@/features/Settings/AccessRights/Employees/employee";
+import { IEmployeeApiResponseData } from "@/features/Employees/EmployeesRecords/employeeRecord";
+
+import { themeConfig } from "@/ThemeConfig";
 
 const { Text } = AntdTypography;
 
@@ -33,7 +35,7 @@ const EmployeesComponent: React.FC<IEmployeeComponent> = ({
   return (
     <AntdFlex vertical gap="middle" className="flex-1 ovf-y p-1">
       <AntdFlex justify="space-between" gap="middle" align="center">
-        <Text className="fs-5 fw-bold">Employees</Text>
+        <Text className="fs-5 fw-bold"> {translator("accessRights.employees.assignAccessRight")}</Text>
       </AntdFlex>
       <AntdFlex>
         <AntdFlex gap={10}>
@@ -46,7 +48,7 @@ const EmployeesComponent: React.FC<IEmployeeComponent> = ({
           />
 
           <AntdButton type="primary" onClick={handleOnAccessEmployee} disabled={!selectedRowKeys.length}>
-            Assign Access Rights
+            {translator("accessRights.employees.employees")}
           </AntdButton>
         </AntdFlex>
       </AntdFlex>

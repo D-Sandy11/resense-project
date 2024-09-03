@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 
 import { AntdButton, AntdFlex, AntdInput, AntdTypography } from "@/core/AntdWrappers";
 
@@ -10,8 +10,11 @@ import translator from "@/i18n/translator";
 import { draggablePositionColumns, positionColumn } from "../utils";
 
 import { IDataType } from "../Positions";
-import { useGetPositionsListQuery } from "../api";
+import { useCreatePositionMutation, useGetPositionsListQuery } from "../api";
 import PositionsModal from "../containers/PositionsModal";
+import { transformAccessRightsData } from "@/shared/AccessRightsTable/FormatAccessRights";
+import { useGetUserTypesAccessRightsQuery } from "../../UserTypes/api";
+import { EMPLOYEE } from "../../UserTypes/utils";
 
 const { Text } = AntdTypography;
 const { Search } = AntdInput;
@@ -43,7 +46,30 @@ const PositionsComponent: React.FC<IPositionsComponent> = ({
     setIsPositionsModalOpen(!isPositionsModalOpen);
   };
 
-  const handleFormSubmit = () => {
+  const { data: userTypesAccessRights } = useGetUserTypesAccessRightsQuery({
+    user_type: EMPLOYEE,
+  });
+
+  const [formattedAccessRights, setFormattedAccessRights] = useState<any>();
+
+  useEffect(() => {
+    if (userTypesAccessRights?.data) {
+      // formattedAccessRights = transformAccessRightsData(userTypesAccessRights.data);
+      setFormattedAccessRights(transformAccessRightsData(userTypesAccessRights.data));
+      console.log("formatted access rights", formattedAccessRights);
+    }
+  }, [userTypesAccessRights]);
+
+  const [createPosition] = useCreatePositionMutation();
+
+  const handleCreatePosition = (data) => {
+    debugger;
+    console.log("inside handle create position", data);
+    const response = createPosition();
+
+    if (response?.data) {
+    }
+
     // formik.handleSubmit();
   };
 
@@ -120,7 +146,7 @@ const PositionsComponent: React.FC<IPositionsComponent> = ({
           width={700}
           primaryButtonText={translator("employeeMasters.createButton")}
           cancelText={translator("employeeMasters.cancelButton")}
-          handlePrimaryButtonClick={handleFormSubmit}
+          handlePrimaryButtonClick={handleCreatePosition}
           handleOnCancel={handleOnCancel}
           isPrimaryButtonDisabled={false}
           className="full-screen-modal"

@@ -1,10 +1,13 @@
 import React, { useState } from "react";
-import CustomActionPopoverComponent from "@/shared/CustomActionPopover";
-import { IEmployeeApiResponseData } from "@/features/Employees/EmployeesRecords/employeeRecord";
-import { employeeActionList } from "../utils";
-import EmployeeModalBody from "../components/EmployeeModalBody";
 import { useFormik } from "formik";
+
+import EmployeeModalBody from "@/features/Settings/AccessRights/Employees/components/EmployeeModalBody";
+
+import CustomActionPopoverComponent from "@/shared/CustomActionPopover";
 import { validationSchema } from "@/features/Settings/ErpCoordinator/validations";
+
+import { employeeActionList } from "@/features/Settings/AccessRights/Employees/utils";
+import { IEmployeeApiResponseData } from "@/features/Employees/EmployeesRecords/employeeRecord";
 
 interface IEmployeeActionPopoverContainer {
   item: IEmployeeApiResponseData;
@@ -32,10 +35,6 @@ const EmployeeActionPopOverContainer: React.FC<IEmployeeActionPopoverContainer> 
   // handle on submit
   const handleOnSubmit = () => {
     console.log("Submit");
-  };
-
-  const getAccessRightsData = (data) => {
-    console.log("access rights data -------------------", data);
   };
 
   return (

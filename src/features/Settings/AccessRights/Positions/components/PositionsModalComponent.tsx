@@ -1,26 +1,35 @@
+import React from "react";
+
 import { AntdCol, AntdDivider, AntdFlex, AntdForm, AntdInput, AntdRow, Select } from "@/core/AntdWrappers";
 import { DELETE } from "@/features/Settings/constants";
+
 import translator from "@/i18n/translator";
 import AccessRightsTable from "@/shared/AccessRightsTable/AccessRightsTable";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
-import React, { useEffect, useState } from "react";
-import { useGetUserTypesAccessRightsQuery } from "../../UserTypes/api";
-import { EMPLOYEE } from "../../UserTypes/utils";
 
-const PositionsModalComponent: React.FC = ({ getAccessRightsData, positionTypes, formik, selectedAction }) => {
-  const { data: userTypesAccessRights } = useGetUserTypesAccessRightsQuery({
-    user_type: EMPLOYEE,
-  });
+import { IPositionsModalComponent } from "../Positions";
 
-  const [formattedAccessRights, setFormattedAccessRights] = useState<any>();
+const PositionsModalComponent: React.FC<IPositionsModalComponent> = ({
+  getAccessRightsData,
+  positionTypes,
+  formik,
+  selectedAction,
+  accessRightsData,
+  // getChildData,
+}) => {
+  // const { data: userTypesAccessRights } = useGetUserTypesAccessRightsQuery({
+  //   user_type: EMPLOYEE,
+  // });
 
-  useEffect(() => {
-    if (userTypesAccessRights?.data) {
-      // formattedAccessRights = transformAccessRightsData(userTypesAccessRights.data);
-      setFormattedAccessRights(transformAccessRightsData(userTypesAccessRights.data));
-      console.log("formatted access rights", formattedAccessRights);
-    }
-  }, [userTypesAccessRights]);
+  // const [formattedAccessRights, setFormattedAccessRights] = useState<any>();
+
+  // useEffect(() => {
+  //   if (userTypesAccessRights?.data) {
+  //     // formattedAccessRights = transformAccessRightsData(userTypesAccessRights.data);
+  //     setFormattedAccessRights(transformAccessRightsData(userTypesAccessRights.data));
+  //     console.log("formatted access rights", formattedAccessRights);
+  //   }
+  // }, [userTypesAccessRights]);
 
   return (
     <>
@@ -47,7 +56,11 @@ const PositionsModalComponent: React.FC = ({ getAccessRightsData, positionTypes,
             </AntdRow>
           </AntdForm>
           <AntdDivider className="mt-0" />
-          <AccessRightsTable accessRigthsData={""} getAccessRightsData={getAccessRightsData} mode={"edit"} />
+          <AccessRightsTable
+            accessRigthsData={accessRightsData}
+            getAccessRightsData={getAccessRightsData}
+            mode={"edit"}
+          />
         </AntdFlex>
       ) : (
         <>{translator("deleteConfirmationModalMsg") + formik.values.positionName} </>

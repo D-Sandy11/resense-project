@@ -72,3 +72,38 @@ export interface IPositionTypesListResponse {
   };
   message: string;
 }
+
+// --------------------------------------------------------
+
+export interface IPositionsModal {
+  getAccessRightsData?: () => void;
+  formik?: FormikProps<FormData>;
+  selectedAction?: string | undefined;
+}
+
+export interface IPositionsModalComponent {
+  getAccessRightsData: () => void;
+  formik: FormikProps<FormData>;
+  selectedAction: string | undefined;
+  positionTypes: IPositionType[];
+  accessRightsData: any;
+}
+
+interface IPositionType {
+  value: string;
+  label: string;
+}
+
+interface IPositionTypeData {
+  position_type: IPositionType[];
+}
+
+interface IPositionTypeResponse {
+  success: boolean;
+  data: IPositionTypeData;
+  message: string;
+}
+
+export interface IPositionsActionPopOverContainer {
+  rowData: IPositionData;
+}

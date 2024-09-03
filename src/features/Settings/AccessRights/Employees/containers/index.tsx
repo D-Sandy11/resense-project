@@ -1,11 +1,17 @@
 import React, { useEffect, useState } from "react";
-import { useFetchEmployeeDropdownListQuery, useFetchEmployeeListQuery, useGetMultipleEmployeesListQuery } from "../api";
-import EmployeesComponent from "../components";
-import { employeesColumns, filterData } from "../utils";
 
-import { IDropdownValues } from "@/features/Employees/EmployeesRecords/employeeRecord";
-import { IFilterValues } from "../employee";
+import EmployeesComponent from "@/features/Settings/AccessRights/Employees/components/index";
+
+import {
+  useFetchEmployeeDropdownListQuery,
+  useFetchEmployeeListQuery,
+  useGetMultipleEmployeesListQuery,
+} from "@/features/Settings/AccessRights/Employees/api";
 import { skipToken } from "@reduxjs/toolkit/query";
+
+import { employeesColumns, filterData } from "@/features/Settings/AccessRights/Employees/utils";
+import { IDropdownValues } from "@/features/Employees/EmployeesRecords/employeeRecord";
+import { IFilterValues } from "@/features/Settings/AccessRights/Employees/employee";
 
 const Employees: React.FC = () => {
   // Search Filter
@@ -30,7 +36,6 @@ const Employees: React.FC = () => {
 
   // Create new access right employee modal state and toggle function
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const toggleModal = () => setIsModalOpen(!isModalOpen);
 
   // Query to fetch Employees list
   const { data: employeesList, isLoading } = useFetchEmployeeListQuery({
@@ -53,16 +58,17 @@ const Employees: React.FC = () => {
     );
     return {
       ...col,
-      filters: employeeDropdownList?.data?.[filterInfo?.items]?.map((item: IDropdownValues) => ({
-        text: item.label,
-        value: item.value,
-      })),
+      filters:
+        filterInfo?.items &&
+        employeeDropdownList?.data?.[filterInfo?.items]?.map((item: IDropdownValues) => ({
+          text: item.label,
+          value: item.value,
+        })),
     };
   });
 
   // function to handle the selected rows
   const onSelectChange = (newSelectedRowKeys: React.Key[]) => {
-    console.log("Selected Row Keys:", newSelectedRowKeys);
     setSelectedRowKeys(newSelectedRowKeys);
   };
 

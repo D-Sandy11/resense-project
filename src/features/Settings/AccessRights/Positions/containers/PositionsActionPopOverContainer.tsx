@@ -1,14 +1,17 @@
 import React, { useState } from "react";
-import PositionsModalComponent from "../components/PositionsModalComponent";
-import CustomActionPopoverComponent from "@/shared/CustomActionPopover";
-import { getPositionsActionListArray, positionsInitialValues } from "../utils";
-import { EDIT, DELETE } from "@/features/Settings/constants";
 import { useFormik } from "formik";
-import { useDeletePositionMutation, useUpdatePositionMutation } from "../api";
-import { positionsValidationSchema } from "../validations";
-import PositionsModal from "./PositionsModal";
 
-const PositionsActionPopOverContainer: React.FC = ({ rowData }) => {
+import PositionsModal from "@/features/Settings/AccessRights/Positions/containers/PositionsModal";
+
+import CustomActionPopoverComponent from "@/shared/CustomActionPopover";
+import { positionsValidationSchema } from "@/features/Settings/AccessRights/Positions/validations";
+import { useDeletePositionMutation, useUpdatePositionMutation } from "@/features/Settings/AccessRights/Positions/api";
+
+import { getPositionsActionListArray, positionsInitialValues } from "@/features/Settings/AccessRights/Positions/utils";
+import { EDIT, DELETE } from "@/features/Settings/constants";
+import { IPositionsActionPopOverContainer } from "@/features/Settings/AccessRights/Positions/Positions";
+
+const PositionsActionPopOverContainer: React.FC<IPositionsActionPopOverContainer> = ({ rowData }) => {
   const [isOpen, setIsOpen] = useState(false);
   const togglePopoverOpen = () => setIsOpen(!isOpen);
 
@@ -42,7 +45,7 @@ const PositionsActionPopOverContainer: React.FC = ({ rowData }) => {
           positionsData,
           uid: rowData?.attributes?.uid,
         };
-
+        debugger;
         const response = await updatePosition(data);
 
         if (response?.data?.success) {

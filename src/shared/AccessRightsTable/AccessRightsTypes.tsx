@@ -38,6 +38,7 @@ export const accessRightsColumns = (
         }}
       />
     ),
+    width: "25%",
     align: "center" as AlignType,
   },
   {

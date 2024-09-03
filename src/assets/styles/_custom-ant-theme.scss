@@ -540,11 +540,10 @@
 .rs-org-btn-link {
   white-space: pre-wrap;
   text-align: left;
-  >span {
+  > span {
     text-decoration: underline;
   }
 }
-
 //Ant Checkbox
 .rs-org-checkbox {
   .ant-checkbox {
@@ -553,11 +552,10 @@
       height: 1.125rem;
       border-radius: 0.125rem;
     }
-
     &.ant-checkbox-checked {
       .ant-checkbox-inner {
         &::after {
-          background: url('../images/check.svg') no-repeat;
+          background: url("../images/check.svg") no-repeat;
           background-size: 100%;
           left: 50%;
           transform: translate(-50%, -50%);
