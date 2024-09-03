@@ -180,7 +180,7 @@ const ApprovalProcessForm: React.FC<IApprovalProcessFormProps> = ({
       {requesterType === translator("settings.approvalBasedModule.positionEmployeeLabel") && (
         <AntdForm.Item label={translator("settings.approvalBasedModule.requesterFormItemLabel")}>
           <Space size="large">
-            <AntdForm.Item name={translator("settings.approvalBasedModule.requesterPositionName")} noStyle>
+            <AntdForm.Item name="requesterPosition" noStyle>
               <Select
                 mode="multiple"
                 placeholder={translator("settings.approvalBasedModule.requesterPlaceHolder")}
@@ -196,25 +196,6 @@ const ApprovalProcessForm: React.FC<IApprovalProcessFormProps> = ({
                 options={employeeData}
               />
             </AntdForm.Item>
-
-            <AntdForm.Item dependencies={["requesterPosition", "requesterEmployee"]}>
-              {({ getFieldValue }) => {
-                const requesterPosition = getFieldValue(
-                  translator("settings.approvalBasedModule.requesterPositionName"),
-                );
-                const requesterEmployee = getFieldValue("requesterEmployee");
-
-                if (!requesterPosition.length && !requesterEmployee.length) {
-                  return (
-                    <div style={{ color: "red" }}>
-                      Please select at least one option from either requester position or employee
-                    </div>
-                  );
-                }
-
-                return null;
-              }}
-            </AntdForm.Item>
           </Space>
         </AntdForm.Item>
       )}
@@ -225,7 +206,6 @@ const ApprovalProcessForm: React.FC<IApprovalProcessFormProps> = ({
       <AntdForm.Item
         name={translator("settings.approvalBasedModule.approvername")}
         label={translator("settings.approvalBasedModule.approverLabel")}
-        rules={[{ required: true }]}
       >
         <AntdRadio.Group onChange={handleApproverChange}>
           <AntdRadio value={translator("settings.approvalBasedModule.yesLabel")}>
@@ -260,23 +240,6 @@ const ApprovalProcessForm: React.FC<IApprovalProcessFormProps> = ({
                     ></Select>
                   </AntdForm.Item>
                 </Space>
-              </AntdForm.Item>
-              <AntdForm.Item dependencies={["approverPosition", "approverEmployee"]}>
-                {({ getFieldValue }) => {
-                  // const level = getFieldValue('level'); // access the level value
-                  const approverPosition = getFieldValue(`approverPosition${level}`);
-                  const approverEmployee = getFieldValue(`approverEmployee${level}`);
-
-                  if (!approverPosition.length && !approverEmployee.length) {
-                    return (
-                      <div style={{ color: "red" }}>
-                        Please select at least one option from either approver position or employee
-                      </div>
-                    );
-                  }
-
-                  return null;
-                }}
               </AntdForm.Item>
               {approverLevels.length > 1 && (
                 <AntdButton
