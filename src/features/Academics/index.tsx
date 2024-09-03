@@ -1,20 +1,24 @@
 import { Navigate, Outlet, Route, Routes } from "react-router-dom";
 
 import CourseManagement from "@/features/Academics/CourseManagement/index";
+import QuestionBank from "@/features/Academics/QuestionBank/containers/index.tsx";
+import DifficultyLevelContainer from "@/features/Academics/QuestionBank/DifficultyLevel/containers/index.tsx";
 
 import { AntdFlex } from "@/core/AntdWrappers";
 
 import { ACADEMICS_ROUTES } from "@/utils/constants/routeConstants";
 
-const { COURSE_MANAGEMENT } = ACADEMICS_ROUTES;
+const { COURSE_MANAGEMENT, QUESTION_BANK, DIFFICULTY_LEVEL } = ACADEMICS_ROUTES;
 
 const Academics = () => {
   return (
-    <AntdFlex className="flex-1 ovf-y pt-1 px-0.5" gap={12}>
+    <AntdFlex className="flex-1 ovf-y p-1" gap={12}>
       <AntdFlex className="flex-1 ovf-y">
         <Routes>
           <Route path={COURSE_MANAGEMENT} element={<CourseManagement />} />
           <Route path="*" element={<Navigate to={COURSE_MANAGEMENT} replace />} />
+          <Route path={QUESTION_BANK} element={<QuestionBank />} />
+          <Route path={DIFFICULTY_LEVEL} element={<DifficultyLevelContainer />} />
         </Routes>
         <Outlet />
       </AntdFlex>

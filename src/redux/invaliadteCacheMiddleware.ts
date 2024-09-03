@@ -24,6 +24,7 @@ import resultToolTypeApi from "@/features/Academics/CourseManagement/CourseMaste
 import employeeLoginsApi from "@/features/Employees/EmployeeLogins/api";
 import boardOfStudyApi from "@/features/Settings/BoardOfStudies/BoardOfStudy/api";
 import approvalApi from "@/features/Settings/ApprovalBasedModule/api";
+import questionBankApi from "@/features/Academics/QuestionBank/api";
 
 import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
 
@@ -37,7 +38,7 @@ import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
 //   (next: Dispatch<Action<string>>) =>
 //   (action: Action<string>) => {
 
-const { EMPLOYEE_LOGINS_API, BOARD_OF_STUDY } = API_TAG_TYPES;
+const { EMPLOYEE_LOGINS_API, BOARD_OF_STUDY, QUESTION_BANK_LIST } = API_TAG_TYPES;
 
 // Middleware to watch for changes and invalidate cache
 
@@ -74,6 +75,7 @@ const invalidateCacheMiddleware = (storeAPI: any) => (next: any) => (action: any
     storeAPI.dispatch(employeeLoginsApi.util.invalidateTags(["employeeList"]));
     storeAPI.dispatch(approvalApi.util.invalidateTags(["approvalList"]));
     storeAPI.dispatch(boardOfStudyApi.util.invalidateTags([BOARD_OF_STUDY]));
+    storeAPI.dispatch(questionBankApi.util.invalidateTags([QUESTION_BANK_LIST]));
   }
 
   return result;
