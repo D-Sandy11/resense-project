@@ -36,11 +36,8 @@ const QuestionBankComponent: React.FC<IQuestionBankComponent> = ({
   questionBankCount,
   form,
   options,
-  handleRadioChange,
   questionType,
-  handleCheckBoxChange,
   handleAddOptions,
-  handleOptionChange,
   handleOnCancelSubModal,
   toggleSubModal,
   isSubModalOpen,
@@ -50,9 +47,6 @@ const QuestionBankComponent: React.FC<IQuestionBankComponent> = ({
   subQuestions,
   editingIndex,
   comprehensive_question_form,
-  handleSubQuestionType,
-  subQuestionType,
-  subOptions,
   handleDeleteSubQuestion,
   handleButtonClick,
   handleRemoveOption,
@@ -188,11 +182,8 @@ const QuestionBankComponent: React.FC<IQuestionBankComponent> = ({
               form={form}
               handleOnSubmitForm={handleOnSubmitForm}
               options={options}
-              handleRadioChange={handleRadioChange}
               questionType={questionType}
-              handleCheckBoxChange={handleCheckBoxChange}
               handleAddOptions={handleAddOptions}
-              handleOptionChange={handleOptionChange}
               isDeleteAction={false}
               questionBankDropdownList={questionBankDropdownList}
               handleButtonClick={handleButtonClick}
@@ -204,9 +195,6 @@ const QuestionBankComponent: React.FC<IQuestionBankComponent> = ({
               handleSubModalSubmit={handleSubModalSubmit}
               subQuestions={subQuestions}
               editingIndex={editingIndex}
-              handleSubQuestionType={handleSubQuestionType}
-              subQuestionType={subQuestionType}
-              subOptions={subOptions}
               handleDeleteSubQuestion={handleDeleteSubQuestion}
               handleRemoveOption={handleRemoveOption}
               handleSetOptions={handleSetOptions}

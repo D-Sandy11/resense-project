@@ -20,11 +20,8 @@ const QuestionTypeModalBody: React.FC<IQuestionTypeModalBody> = ({
   form,
   handleOnSubmitForm,
   options,
-  handleRadioChange,
   questionType,
-  handleCheckBoxChange,
   handleAddOptions,
-  handleOptionChange,
   questionBankDropdownList,
   handleButtonClick,
   handleOnCancelSubModal,
@@ -36,9 +33,6 @@ const QuestionTypeModalBody: React.FC<IQuestionTypeModalBody> = ({
   subQuestions,
   editingIndex,
   comprehensive_question_form,
-  handleSubQuestionType,
-  subQuestionType,
-  subOptions,
   handleDeleteSubQuestion,
   handleRemoveOption,
   handleSetOptions,
@@ -52,11 +46,11 @@ const QuestionTypeModalBody: React.FC<IQuestionTypeModalBody> = ({
 
   return (
     <AntdFlex vertical={true}>
-      <AntdFlex vertical={true} gap={12}>
+      <AntdFlex vertical={true} gap={22}>
         <AntdTypography.Text className="fs-5 fw-medium">
           {translator("questionBank.selecttionAndAssignment")}
         </AntdTypography.Text>
-        <AntdRow gutter={152}>
+        <AntdRow gutter={152} className="px-0.5">
           <AntdCol span={8}>
             <CustomAsteriskMark value={translator("questionBank.questionType")} />
             <AntdSelect
@@ -79,59 +73,48 @@ const QuestionTypeModalBody: React.FC<IQuestionTypeModalBody> = ({
       </AntdFlex>
       <AntdDivider />
 
-      <AntdFlex vertical={true} gap={12}>
-        {selectedQuestionType &&
-          (questionType === COMPREHENSION ? (
-            <ComprehensiveQuestionModalBody
-              form={form}
-              comprehensive_question_form={comprehensive_question_form}
-              formName={FORM}
-              handleOnSubmitForm={handleOnSubmitForm}
-              difficultyLevel={questionBankDropdownList?.difficulty_level}
-              handleRadioChange={handleRadioChange}
-              questionTypes={questionBankDropdownList?.question_types}
-              handleCheckBoxChange={handleCheckBoxChange}
-              initialValues={initialValue}
-              handleAddOptions={handleAddOptions}
-              handleOptionChange={handleOptionChange}
-              isDeleteAction={false}
-              handleOnCancelSubModal={handleOnCancelSubModal}
-              toggleSubModal={toggleSubModal}
-              isSubModalOpen={isSubModalOpen}
-              handleAddSubQuestion={handleAddSubQuestion}
-              handleEditSubQuestion={handleEditSubQuestion}
-              handleSubModalSubmit={handleSubModalSubmit}
-              subQuestions={subQuestions}
-              editingIndex={editingIndex}
-              handleSubQuestionType={handleSubQuestionType}
-              subQuestionType={subQuestionType}
-              subOptions={subOptions}
-              handleDeleteSubQuestion={handleDeleteSubQuestion}
-              handleButtonClick={handleButtonClick}
-              handleSetOptions={handleSetOptions}
-              options={options}
-              handleRemoveOption={handleRemoveOption}
-            />
-          ) : (
-            <QuestionBankModalBody
-              form={form}
-              formName={FORM}
-              handleOnSubmitForm={handleOnSubmitForm}
-              difficultyLevel={questionBankDropdownList?.difficulty_level}
-              options={options}
-              handleRadioChange={handleRadioChange}
-              questionType={questionType}
-              handleCheckBoxChange={handleCheckBoxChange}
-              initialValues={initialValue}
-              handleAddOptions={handleAddOptions}
-              handleOptionChange={handleOptionChange}
-              isDeleteAction={false}
-              handleButtonClick={handleButtonClick}
-              handleRemoveOption={handleRemoveOption}
-              isComprehensiveQuestion={false}
-            />
-          ))}
-      </AntdFlex>
+      {selectedQuestionType &&
+        (questionType === COMPREHENSION ? (
+          <ComprehensiveQuestionModalBody
+            form={form}
+            comprehensive_question_form={comprehensive_question_form}
+            formName={FORM}
+            handleOnSubmitForm={handleOnSubmitForm}
+            difficultyLevel={questionBankDropdownList?.difficulty_level}
+            questionTypes={questionBankDropdownList?.question_types}
+            initialValues={initialValue}
+            handleAddOptions={handleAddOptions}
+            isDeleteAction={false}
+            handleOnCancelSubModal={handleOnCancelSubModal}
+            toggleSubModal={toggleSubModal}
+            isSubModalOpen={isSubModalOpen}
+            handleAddSubQuestion={handleAddSubQuestion}
+            handleEditSubQuestion={handleEditSubQuestion}
+            handleSubModalSubmit={handleSubModalSubmit}
+            subQuestions={subQuestions}
+            editingIndex={editingIndex}
+            handleDeleteSubQuestion={handleDeleteSubQuestion}
+            handleButtonClick={handleButtonClick}
+            handleSetOptions={handleSetOptions}
+            options={options}
+            handleRemoveOption={handleRemoveOption}
+          />
+        ) : (
+          <QuestionBankModalBody
+            form={form}
+            formName={`${FORM}_${questionType}`}
+            handleOnSubmitForm={handleOnSubmitForm}
+            difficultyLevel={questionBankDropdownList?.difficulty_level}
+            options={options}
+            questionType={questionType}
+            initialValues={initialValue}
+            handleAddOptions={handleAddOptions}
+            isDeleteAction={false}
+            handleButtonClick={handleButtonClick}
+            handleRemoveOption={handleRemoveOption}
+            isComprehensiveQuestion={false}
+          />
+        ))}
     </AntdFlex>
   );
 };

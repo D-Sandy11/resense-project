@@ -2,7 +2,7 @@ import ActionPopoverContainer from "@/features/Academics/QuestionBank/containers
 import DifficultyLevelActionPopOver from "@/features/Academics/QuestionBank/DifficultyLevel/containers/DifficultyLevelActionPopOver.tsx";
 
 import translator from "@/i18n/translator";
-import { FREEZE, LEFT, RIGHT, SELECTABLE } from "@/shared/CustomColumnSelector/constants";
+import { FREEZE, RIGHT, SELECTABLE } from "@/shared/CustomColumnSelector/constants";
 import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
 
 import { DELETE, EDIT, QUESTION_TYPE } from "@/features/Academics/QuestionBank/constant.ts";
@@ -16,6 +16,7 @@ import {
   IQuestionBankApiResponseData,
   IQuestionBankColumns,
 } from "@/features/Academics/QuestionBank/QuestionBank";
+import { Tooltip } from "antd";
 
 const { ESSAY, TRUE_FALSE, MULTIPLE_CHOICE, MULTIPLE_RESPONSE } = QUESTION_TYPE;
 
@@ -34,7 +35,7 @@ export const getOptionsByType = (type: string) => {
     case MULTIPLE_RESPONSE:
       return { 1: "", 2: "", 3: "", 4: "" };
     case TRUE_FALSE:
-      return { a: "True", b: "False" };
+      return { True: "", False: "" };
     case ESSAY:
       return { r: "" };
     default:
@@ -42,32 +43,42 @@ export const getOptionsByType = (type: string) => {
   }
 };
 
+const onCellStyle = {
+  onCell: () => ({
+    style: {
+      minWidth: 600,
+    },
+  }),
+};
+
 export const questionBankColumns: () => IQuestionBankColumns[] = () => [
   {
     title: translator("questionBank.titleName"),
     dataIndex: ["attributes", "question"],
     key: "question",
-    fixed: LEFT,
     width: 150,
     checked: true,
     visibility: SELECTABLE,
     className: "custom-question-field",
+    ...onCellStyle,
     render: (text: string) => {
-      const previewText = text.length > 50 ? text.substring(0, 50) + "..." : text;
+      const previewText = text.length > 100 ? text.substring(0, 100) + "..." : text;
       return (
-        <div
-          className="custom-question-field-text"
-          data-full-text={text}
-          dangerouslySetInnerHTML={{ __html: previewText || "_" }}
-        />
+        <Tooltip title={extractPlainText(text)}>
+          <div
+            className="custom-question-field-text"
+            data-full-text={text}
+            dangerouslySetInnerHTML={{ __html: previewText || "_" }}
+          />
+        </Tooltip>
       );
     },
   },
+
   {
     title: translator("questionBank.course"),
     dataIndex: ["attributes", "course"],
     key: "course",
-    fixed: LEFT,
     width: 150,
     checked: true,
     visibility: SELECTABLE,
@@ -77,7 +88,6 @@ export const questionBankColumns: () => IQuestionBankColumns[] = () => [
     title: translator("questionBank.author"),
     dataIndex: ["attributes", "author"],
     key: "created_by",
-    fixed: LEFT,
     width: 150,
     checked: true,
     visibility: SELECTABLE,
@@ -87,7 +97,7 @@ export const questionBankColumns: () => IQuestionBankColumns[] = () => [
     title: translator("questionBank.questionType"),
     dataIndex: ["attributes", "question_type"],
     key: "question_type",
-    fixed: LEFT,
+
     width: 150,
     checked: true,
     visibility: SELECTABLE,
@@ -97,7 +107,6 @@ export const questionBankColumns: () => IQuestionBankColumns[] = () => [
     title: translator("questionBank.difficultyLevel"),
     dataIndex: ["attributes", "difficulty_level"],
     key: "difficulty_level_uid",
-    fixed: LEFT,
     width: 150,
     checked: true,
     visibility: SELECTABLE,
