@@ -67,7 +67,7 @@ const CustomStepperModal: React.FC<ICustomStepperModal> = ({
   const handleFinish = () => {
     const isLastStep = currentStep !== steps(form, currentStep).length - 1;
 
-    if (!isDirty) {
+    if (!isDirty && !isDraft) {
       // If no changes were made, skip the API call and go to the next step
       if (isLastStep) {
         nextStep();

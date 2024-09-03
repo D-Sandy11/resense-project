@@ -27,8 +27,8 @@ const ProgramListComponent: React.FC<IProgramListComponent> = ({
       isLoading={false}
       dataSource={programList}
       columns={departmentLevelProgramColumns(type, organisationType, departmentsList, programTypesList)}
-      scroll={{ x: true }}
-      className="wp100 pt-1"
+      scroll={{ x: true, y: "true" }}
+      className="wp100 pt-1 rs-org-scroll-table"
       onRow={(record: IProgramListing) => ({
         onClick: () => handleRowClick(record),
         style: { cursor: "pointer" }, // Change cursor to pointer
