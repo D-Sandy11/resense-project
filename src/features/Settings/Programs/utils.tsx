@@ -403,6 +403,7 @@ export const updatedInitialValues = (programData: any | undefined, processedData
   // Dynamically populate year data (1 to 6)
   processedData &&
     Object.keys(processedData).forEach((key) => {
+      // eslint-disable-next-line no-prototype-builtins
       if (initialValues?.hasOwnProperty(key)) {
         initialValues[key] = processedData[key];
         initialValues[`yearRadio${key}`] = "a_yes";

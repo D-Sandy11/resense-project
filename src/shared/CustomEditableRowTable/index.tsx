@@ -53,6 +53,7 @@ export const CustomEditableRowTable = <T extends object>({
   const [dataSource, setDataSource] = useState<T[]>(initialDataSource);
 
   const handleAdd = () => {
+    // eslint-disable-next-line no-unsafe-optional-chaining
     const maxKey = dataSource?.length > 0 ? Math.max(...dataSource?.map((item: any) => (item as any)[rowKey])) : 0;
     const newRow: any = { [rowKey]: maxKey + 1 };
     setDataSource([...dataSource, newRow]);
@@ -100,9 +101,9 @@ export const CustomEditableRowTable = <T extends object>({
     title: "Actions",
     dataIndex: "actions",
     render: (_: any, record: T) => {
-    if (isViewMode || (record as any).uid !== undefined) return null; // Hide actions in view mode
-    
-    return (
+      if (isViewMode || (record as any).uid !== undefined) return null; // Hide actions in view mode
+
+      return (
         <AntdSpace>
           <AntdButton icon={<DeleteOutlined />} onClick={() => handleDelete((record as any)[rowKey])} />
         </AntdSpace>

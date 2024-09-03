@@ -60,7 +60,7 @@ const QualificationModal: React.FC<any> = ({
 
         {/* CustomEditableRowTable based on Multiple Exit */}
         {multipleExit === "b_no" ? (
-          <AntdForm.Item name={YEARS_DATA} rules={[{ validator: validateDetails(YEARS_DATA) }]}>
+          <AntdForm.Item name={YEARS_DATA} rules={isViewMode ? [] : [{ validator: validateDetails(YEARS_DATA) }]}>
             <CustomEditableRowTable
               initialDataSource={[]}
               columns={qualificationTitlecolumns(selectedProgramType, additionalProgramList)}
@@ -89,14 +89,13 @@ const QualificationModal: React.FC<any> = ({
                     </AntdCol>
                   </AntdRow>
 
-                  <AntdForm.Item name={fieldName} rules={[{ validator: validateDetails(fieldName) }]}>
+                  <AntdForm.Item name={fieldName} rules={isViewMode ? [] : [{ validator: validateDetails(fieldName) }]}>
                     <CustomEditableRowTable
                       initialDataSource={form.getFieldValue(fieldName)}
                       columns={qualificationTitlecolumns(selectedProgramType, additionalProgramList)}
                       handleSave={(row) => handleSave(row, fieldName)}
                       handleDelete={(row: any) => handleDelete(row, fieldName)}
                       isViewMode={isViewMode}
-
                     />
                   </AntdForm.Item>
                   <AntdDivider />
@@ -115,7 +114,7 @@ const QualificationModal: React.FC<any> = ({
 
         <AntdTypography.Text className="fs-5 fw-medium">Honors </AntdTypography.Text>
 
-        <AntdForm.Item name={HONORS} rules={[{ validator: validateDetails(HONORS) }]}>
+        <AntdForm.Item name={HONORS} rules={isViewMode ? [] : [{ validator: validateDetails(HONORS) }]}>
           <CustomEditableRowTable
             initialDataSource={form.getFieldValue(HONORS)} //[]
             columns={advanceQualificationTitleColumns(HONORS, additionalProgramList)}
@@ -132,7 +131,7 @@ const QualificationModal: React.FC<any> = ({
           <>
             <AntdTypography.Text className="fs-5 fw-medium">Double Minor </AntdTypography.Text>
 
-            <AntdForm.Item name={DOUBLE_MINOR} rules={[{ validator: validateDetails(DOUBLE_MINOR) }]}>
+            <AntdForm.Item name={DOUBLE_MINOR} rules={isViewMode ? [] : [{ validator: validateDetails(DOUBLE_MINOR) }]}>
               <CustomEditableRowTable
                 initialDataSource={form.getFieldValue(DOUBLE_MINOR)}
                 columns={advanceQualificationTitleColumns(DOUBLE_MINOR, additionalProgramList)}
