@@ -611,3 +611,22 @@ export const processProgramQualTitle = (data: any) => {
 
   return result;
 };
+
+//Validate Class details
+export const validateDetails = (fieldName: string) => {
+  return (_: unknown, value: any[]) => {
+    return new Promise<void>((resolve, reject) => {
+      if (!value || !Array.isArray(value)) {
+        return reject(new Error(`${fieldName} must be an array.`));
+      }
+
+      const isEveryItemFilled = value.every((item) => item && Object.values(item).every(Boolean));
+
+      if (isEveryItemFilled) {
+        return resolve();
+      }
+
+      return reject(new Error(`All details in ${fieldName} must be filled.`));
+    });
+  };
+};

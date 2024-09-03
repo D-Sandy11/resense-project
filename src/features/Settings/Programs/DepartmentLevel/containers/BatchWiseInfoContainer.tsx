@@ -9,7 +9,7 @@ import { NA } from "@/features/Settings/constants";
 
 const { MAP_TO_PARENT_PROGRAM, COMMENCEMENT_YEAR, PROGRAM_AFFILIATION, PROGRAM_INTAKE } = FORM_KEYS;
 
-const BatchWiseInfoContainer: React.FC<any> = ({ form, current }) => {
+const BatchWiseInfoContainer: React.FC<any> = ({ form, current, isViewMode }) => {
   const isParent = form.getFieldValue(MAP_TO_PARENT_PROGRAM) !== NA;
 
   const { data: parentProgramData, isSuccess: parentProgramDataSuccess } = useFetchProgramQuery(
@@ -84,6 +84,7 @@ const BatchWiseInfoContainer: React.FC<any> = ({ form, current }) => {
       handleDelete={handleDelete}
       commencementYearData={updatedCommencementYearData}
       affiliationTypeData={affiliationTypeData?.data?.affiliation_type}
+      isViewMode={isViewMode}
     />
   );
 };

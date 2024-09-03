@@ -2,7 +2,11 @@
 import React, { useEffect, useState } from "react";
 import { CustomEditableRowTable } from "@/shared/CustomEditableRowTable";
 import { AntdCol, AntdDivider, AntdFlex, AntdForm, AntdRadio, AntdRow, AntdTypography } from "@/core/AntdWrappers";
-import { qualificationTitlecolumns, advanceQualificationTitleColumns } from "@/features/Settings/Programs/utils";
+import {
+  qualificationTitlecolumns,
+  advanceQualificationTitleColumns,
+  validateDetails,
+} from "@/features/Settings/Programs/utils";
 import { FORM_KEYS, SELECTED_PROGRAM_TYPE } from "@/features/Settings/Programs/constants";
 
 const { HONORS, DOUBLE_MINOR, MULTIPLE_EXIT, YEARS_DATA } = FORM_KEYS;
@@ -14,6 +18,7 @@ const QualificationModal: React.FC<any> = ({
   additionalProgramList,
   handleSave,
   handleDelete,
+  isViewMode,
 }) => {
   const [multipleExit, setMultipleExit] = useState("yes");
 
@@ -55,12 +60,15 @@ const QualificationModal: React.FC<any> = ({
 
         {/* CustomEditableRowTable based on Multiple Exit */}
         {multipleExit === "b_no" ? (
-          <CustomEditableRowTable
-            initialDataSource={[]}
-            columns={qualificationTitlecolumns(selectedProgramType, additionalProgramList)}
-            handleSave={(row) => handleSave(row, YEARS_DATA)}
-            handleDelete={(row: any) => handleDelete(row, YEARS_DATA)}
-          />
+          <AntdForm.Item name={YEARS_DATA} rules={[{ validator: validateDetails(YEARS_DATA) }]}>
+            <CustomEditableRowTable
+              initialDataSource={[]}
+              columns={qualificationTitlecolumns(selectedProgramType, additionalProgramList)}
+              handleSave={(row) => handleSave(row, YEARS_DATA)}
+              handleDelete={(row: any) => handleDelete(row, YEARS_DATA)}
+              isViewMode={isViewMode}
+            />
+          </AntdForm.Item>
         ) : (
           <>
             {aePatternData?.map((item: any, index: any) => {
@@ -81,12 +89,14 @@ const QualificationModal: React.FC<any> = ({
                     </AntdCol>
                   </AntdRow>
 
-                  <AntdForm.Item name={fieldName} rules={[]}>
+                  <AntdForm.Item name={fieldName} rules={[{ validator: validateDetails(fieldName) }]}>
                     <CustomEditableRowTable
                       initialDataSource={form.getFieldValue(fieldName)}
                       columns={qualificationTitlecolumns(selectedProgramType, additionalProgramList)}
                       handleSave={(row) => handleSave(row, fieldName)}
                       handleDelete={(row: any) => handleDelete(row, fieldName)}
+                      isViewMode={isViewMode}
+
                     />
                   </AntdForm.Item>
                   <AntdDivider />
@@ -105,12 +115,13 @@ const QualificationModal: React.FC<any> = ({
 
         <AntdTypography.Text className="fs-5 fw-medium">Honors </AntdTypography.Text>
 
-        <AntdForm.Item name={HONORS} rules={[]}>
+        <AntdForm.Item name={HONORS} rules={[{ validator: validateDetails(HONORS) }]}>
           <CustomEditableRowTable
             initialDataSource={form.getFieldValue(HONORS)} //[]
             columns={advanceQualificationTitleColumns(HONORS, additionalProgramList)}
             handleSave={(row) => handleSave(row, HONORS)}
             handleDelete={(row: any) => handleDelete(row, HONORS)}
+            isViewMode={isViewMode}
           />
         </AntdForm.Item>
 
@@ -121,12 +132,13 @@ const QualificationModal: React.FC<any> = ({
           <>
             <AntdTypography.Text className="fs-5 fw-medium">Double Minor </AntdTypography.Text>
 
-            <AntdForm.Item name={DOUBLE_MINOR} rules={[]}>
+            <AntdForm.Item name={DOUBLE_MINOR} rules={[{ validator: validateDetails(DOUBLE_MINOR) }]}>
               <CustomEditableRowTable
                 initialDataSource={form.getFieldValue(DOUBLE_MINOR)}
                 columns={advanceQualificationTitleColumns(DOUBLE_MINOR, additionalProgramList)}
                 handleSave={(row) => handleSave(row, DOUBLE_MINOR)}
                 handleDelete={(row: any) => handleDelete(row, DOUBLE_MINOR)}
+                isViewMode={isViewMode}
               />
             </AntdForm.Item>
           </>

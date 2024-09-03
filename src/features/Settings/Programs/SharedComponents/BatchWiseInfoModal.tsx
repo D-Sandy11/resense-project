@@ -7,7 +7,13 @@ import { FORM_KEYS } from "../constants";
 
 const { PROGRAM_AFFILIATION, PROGRAM_INTAKE } = FORM_KEYS;
 
-const BatchWiseInfoModal: React.FC<any> = ({ form, handleSave, commencementYearData, affiliationTypeData }) => {
+const BatchWiseInfoModal: React.FC<any> = ({
+  form,
+  handleSave,
+  commencementYearData,
+  affiliationTypeData,
+  isViewMode,
+}) => {
   console.log(form);
 
   // const initialAffiliationTypeDataSource = [
@@ -36,6 +42,7 @@ const BatchWiseInfoModal: React.FC<any> = ({ form, handleSave, commencementYearD
             showActions={false}
             enableRowSelection={false}
             showAddItem={false}
+            isViewMode={isViewMode}
           />
         </AntdForm.Item>
       </AntdFlex>
@@ -52,6 +59,7 @@ const BatchWiseInfoModal: React.FC<any> = ({ form, handleSave, commencementYearD
             showActions={false}
             enableRowSelection={false}
             showAddItem={false}
+            isViewMode={isViewMode}
           />
         </AntdForm.Item>
       </AntdFlex>

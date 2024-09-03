@@ -23,6 +23,7 @@ interface CustomEditableRowTableProps<T> {
   handleDelete?: any;
   enableRowSelection?: boolean;
   showAddItem?: boolean;
+  isViewMode?: boolean;
 }
 
 const rowSelection = {
@@ -45,29 +46,22 @@ export const CustomEditableRowTable = <T extends object>({
   showActions = true,
   enableRowSelection = true,
   showAddItem = true,
+  isViewMode = false, // Add default value for isViewMode
   ...otherProps
 }: CustomEditableRowTableProps<T>) => {
   const [selectionType] = useState<"radio">("radio");
   const [dataSource, setDataSource] = useState<T[]>(initialDataSource);
 
   const handleAdd = () => {
-    // eslint-disable-next-line no-unsafe-optional-chaining
     const maxKey = dataSource?.length > 0 ? Math.max(...dataSource?.map((item: any) => (item as any)[rowKey])) : 0;
     const newRow: any = { [rowKey]: maxKey + 1 };
     setDataSource([...dataSource, newRow]);
   };
 
-  // const handleDelete = (key: string) => {
-  //   setDataSource(dataSource.filter((item) => (item as any)[rowKey] !== key));
-  // };
-
-  //ToDO Need to add dyamic selection for onSelectChange
   const onSelectChange = (value: string, record: T, dataIndex: string) => {
-    // Call handleSave whenever a value is selected in a dropdown
     const row = { ...record, [dataIndex]: value };
     handleSave(row);
 
-    // If the value is "Present", add a new row
     if (value === "Present") {
       handleAdd();
     }
@@ -81,7 +75,8 @@ export const CustomEditableRowTable = <T extends object>({
   };
 
   const mergedColumns = columns.map((col) => {
-    if (!col.editable) {
+    if (!col.editable || isViewMode) {
+      // Disable editing in view mode
       return col;
     }
 
@@ -105,7 +100,9 @@ export const CustomEditableRowTable = <T extends object>({
     title: "Actions",
     dataIndex: "actions",
     render: (_: any, record: T) => {
-      return (
+    if (isViewMode || (record as any).uid !== undefined) return null; // Hide actions in view mode
+    
+    return (
         <AntdSpace>
           <AntdButton icon={<DeleteOutlined />} onClick={() => handleDelete((record as any)[rowKey])} />
         </AntdSpace>
@@ -113,38 +110,36 @@ export const CustomEditableRowTable = <T extends object>({
     },
   };
 
-  const finalColumns = showActions ? [...mergedColumns, actionColumn] : mergedColumns;
+  const finalColumns = showActions && !isViewMode ? [...mergedColumns, actionColumn] : mergedColumns;
 
   return (
-    <>
-      <CustomTable<T>
-        rowSelection={
-          enableRowSelection
-            ? {
-                type: selectionType,
-                ...rowSelection,
-              }
-            : undefined
-        }
-        className={`rs-org-table-with-footer class-details-table ${className}`}
-        components={components}
-        dataSource={dataSource}
-        columns={finalColumns as any}
-        {...otherProps}
-        isPagination={false}
-        footer={
-          showAddItem
-            ? () => (
-                <>
-                  <AntdButton onClick={handleAdd} className="table-footer-btn px-0.25 py-0 mr-0.5 text-light">
-                    <PlusOutlined />
-                  </AntdButton>
-                  <AntdTypography.Text className="fs-3 table-footer-btn-text">Add Item</AntdTypography.Text>
-                </>
-              )
-            : undefined
-        }
-      />
-    </>
+    <CustomTable<T>
+      rowSelection={
+        enableRowSelection && !isViewMode // Disable row selection in view mode
+          ? {
+              type: selectionType,
+              ...rowSelection,
+            }
+          : undefined
+      }
+      className={`rs-org-table-with-footer class-details-table ${className}`}
+      components={components}
+      dataSource={dataSource}
+      columns={finalColumns as any}
+      {...otherProps}
+      isPagination={false}
+      footer={
+        showAddItem && !isViewMode // Hide add button in view mode
+          ? () => (
+              <>
+                <AntdButton onClick={handleAdd} className="table-footer-btn px-0.25 py-0 mr-0.5 text-light">
+                  <PlusOutlined />
+                </AntdButton>
+                <AntdTypography.Text className="fs-3 table-footer-btn-text">Add Item</AntdTypography.Text>
+              </>
+            )
+          : undefined
+      }
+    />
   );
 };

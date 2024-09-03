@@ -7,7 +7,7 @@ import { FORM_KEYS } from "../../constants";
 
 const { PROGRAM_TYPE, PROGRAM_STRUCTURE, MULTIPLE_EXIT, HONORS, DOUBLE_MINOR } = FORM_KEYS;
 
-const QualificationContainer: React.FC<any> = ({ form }) => {
+const QualificationContainer: React.FC<any> = ({ form, isViewMode }) => {
   const { data: additionalProgramList } = useFetchAdditionalProgramDetailsQuery({});
 
   const [selectedProgramType] = useState<string | null>(form.getFieldValue(PROGRAM_TYPE) || null);
@@ -69,6 +69,7 @@ const QualificationContainer: React.FC<any> = ({ form }) => {
       additionalProgramList={additionalProgramList?.data?.program_requirement_list}
       handleSave={handleSave}
       handleDelete={handleDelete}
+      isViewMode={isViewMode}
     />
   );
 };
