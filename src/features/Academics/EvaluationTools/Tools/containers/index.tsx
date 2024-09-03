@@ -18,6 +18,7 @@ import {
   IToolsCreateValues,
   IValueLabel,
 } from "@/features/Academics/EvaluationTools/Tools/Tools";
+import { IErrorResponse } from "@/features/Settings/settings";
 
 const Tools: React.FC = () => {
   // State for controlling modal visibility
@@ -129,14 +130,18 @@ const Tools: React.FC = () => {
   // Handle create form submit
   const handleOnSubmit = useCallback(
     async (values: IToolsCreateValues) => {
-      try {
-        const response = await addTool(values).unwrap();
-        if (response.success) {
-          toggleModalOpen();
-          form.resetFields();
-        }
-      } catch (error) {
-        console.error("Error adding tool:", error);
+      const response = await addTool({ tool: values.tool }).unwrap();
+      if (response.success) {
+        toggleModalOpen();
+        form.resetFields();
+      } else {
+        const error = response.errors as IErrorResponse;
+
+        const fieldErrors = Object.entries(error.data).map(([field, errorMessages]) => ({
+          name: field,
+          errors: Array.isArray(errorMessages) ? errorMessages : [errorMessages as string],
+        }));
+        form.setFields(fieldErrors);
       }
     },
     [addTool, toggleModalOpen, form],

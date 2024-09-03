@@ -7,19 +7,6 @@ import { LEFT, RIGHT } from "@/features/Employees/EmployeesRecords/constants";
 import { IToolAttributes, IToolColumns, IToolResponse } from "@/features/Academics/EvaluationTools/Tools/Tools";
 import ToolsActionPopoverContainer from "@/features/Academics/EvaluationTools/Tools/containers/ToolsActionPopoverContainer";
 
-// My constants
-export const CREATE_FORM = "createTools";
-export const DELETE_FORM = "deleteTools";
-export const UPDATE_FORM = "updateTools";
-export const ACTIVATE_FORM = "activateTools";
-export const DEACTIVATE_FORM = "deactivateTools";
-export const FETCH_TOOLS_LIST = "fetch_tools_list";
-export const EDU_LEVEL_LIST = "edu_level_list";
-
-export const INDEPENDENT = "Independent";
-export const DEPENDENT = "Dependent";
-export const FACULTY_TO_CHOOSE = "Faculty to choose";
-
 //Action list configuration
 export const getToolsActionList = (isActive: boolean, isDeleteable: boolean): Array<IAction> => {
   const actionList: Array<IAction> = [

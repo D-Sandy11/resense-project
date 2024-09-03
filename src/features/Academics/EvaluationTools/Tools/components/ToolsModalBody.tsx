@@ -22,12 +22,8 @@ import { humanizeText } from "@/utils/textUtils";
 
 import { VALIDATE_START_WITH_NUMBER } from "@/features/Academics/CourseManagement/constants";
 import { IToolFormValues, ItoolsModalBody } from "@/features/Academics/EvaluationTools/Tools/Tools";
-import {
-  dependencyOptions,
-  DEPENDENT,
-  FACULTY_TO_CHOOSE,
-  INDEPENDENT,
-} from "@/features/Academics/EvaluationTools/Tools/utils";
+import { dependencyOptions } from "@/features/Academics/EvaluationTools/Tools/utils";
+import { INDEPENDENT, FACULTY_TO_CHOOSE, DEPENDENT, INTERNAL, EXTERNAL, YES, NO, DEFINE_HERE } from "../constants";
 
 const { Text } = AntdTypography;
 const { Item } = AntdForm;
@@ -97,15 +93,9 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
       });
       setDependencyType(initialValues.tool_dependency); // Sync state with initialValues
       setToolAssessmentMethod(initialValues.tool_assessment_method);
-      setDependentTools(
-        transformedDependentTools.length > 0 ? transformedDependentTools : [{ uid: "", toolName: "" }], // Start with one if empty
-      );
+      setDependentTools(transformedDependentTools.length > 0 ? transformedDependentTools : [{ uid: "", toolName: "" }]);
     }
   }, [initialValues, form, transformedChooseMethods, transformedDependentTools]);
-
-  useEffect(() => {
-    setDependencyType(form.getFieldValue("tool_dependency"));
-  }, [form.getFieldValue("tool_dependency")]);
 
   const handleDependencyChange = useCallback((value: string) => {
     setDependencyType(value);
@@ -144,10 +134,6 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
     },
     [chooseMethodValues, dependentTools, setDependentTools],
   );
-
-  const handleOnReset = useCallback(() => {
-    setDependentTools([{ uid: "", toolName: "" }]);
-  }, [form]);
 
   const handleFinish = useCallback(
     (values: IToolFormValues) => {
@@ -189,20 +175,12 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
       if (handleFormSubmit) {
         handleFormSubmit(transformedData);
       }
-      setDependentTools([{ uid: "", toolName: "" }]);
     },
     [chooseMethodValues, dependentTools, handleFormSubmit],
   );
 
   return (
-    <AntdForm
-      form={form}
-      onReset={handleOnReset}
-      layout="vertical"
-      initialValues={initialValues}
-      name={formName}
-      onFinish={handleFinish}
-    >
+    <AntdForm form={form} layout="vertical" initialValues={initialValues} name={formName} onFinish={handleFinish}>
       {isDeleteAction || isActivateAction || isDeactivateAction ? (
         <AntdFlex>
           <Text>
@@ -313,8 +291,8 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
                       <CustomAsteriskMark value={translator("evaluationTools.assessmentLevel")} />
                       <Item name="assessment_level" rules={[{ required: true }]}>
                         <Group disabled={showTools ? !showTools.is_assessment_level_editable : false}>
-                          <AntdRadio value="Internal">{translator("evaluationTools.text.internal")}</AntdRadio>
-                          <AntdRadio value="External">{translator("evaluationTools.text.external")}</AntdRadio>
+                          <AntdRadio value={INTERNAL}>{translator("evaluationTools.text.internal")}</AntdRadio>
+                          <AntdRadio value={EXTERNAL}>{translator("evaluationTools.text.external")}</AntdRadio>
                         </Group>
                       </Item>
                     </AntdCol>
@@ -324,8 +302,8 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
                       <CustomAsteriskMark value={translator("evaluationTools.coAttainmentApplicability")} />
                       <Item name="co_attaint_applicability" rules={[{ required: true }]}>
                         <Group disabled={showTools ? !showTools.is_co_attaint_applicability_editable : false}>
-                          <AntdRadio value="Yes">{translator("evaluationTools.radioOptions.yes")}</AntdRadio>
-                          <AntdRadio value="No">{translator("evaluationTools.radioOptions.no")}</AntdRadio>
+                          <AntdRadio value={YES}>{translator("evaluationTools.radioOptions.yes")}</AntdRadio>
+                          <AntdRadio value={NO}>{translator("evaluationTools.radioOptions.no")}</AntdRadio>
                         </Group>
                       </Item>
                     </AntdCol>
@@ -337,8 +315,8 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
                       <CustomAsteriskMark value={translator("evaluationTools.endExamTool")} />
                       <Item name="end_exam_tool" rules={[{ required: true }]}>
                         <Group>
-                          <AntdRadio value="Yes">{translator("yes")}</AntdRadio>
-                          <AntdRadio value="No">{translator("no")}</AntdRadio>
+                          <AntdRadio value={YES}>{translator("yes")}</AntdRadio>
+                          <AntdRadio value={NO}>{translator("no")}</AntdRadio>
                         </Group>
                       </Item>
                     </AntdCol>
@@ -348,10 +326,10 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
                       <CustomAsteriskMark value={translator("evaluationTools.toolAssessmentMethod")} />
                       <Item name="tool_assessment_method" rules={[{ required: true }]}>
                         <Group onChange={(e) => setToolAssessmentMethod(e.target.value)} value={toolAssessmentMethod}>
-                          <AntdRadio value="Define here">
+                          <AntdRadio value={DEFINE_HERE}>
                             {translator("evaluationTools.radioOptions.defineHere")}
                           </AntdRadio>
-                          <AntdRadio value="Faculty to choose">
+                          <AntdRadio value={FACULTY_TO_CHOOSE}>
                             {translator("evaluationTools.radioOptions.facultyToChoose")}
                           </AntdRadio>
                         </Group>
@@ -400,14 +378,14 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
                                 style={{ position: "relative" }}
                               >
                                 <AntdFlex gap={12} className="wp100 flex-1">
-                                  <Item name={["dependent_tools", index]} className="wp100 mb-0">
+                                  <Item name="dependent_tools" className="wp100 mb-0">
                                     <AntdSelect
                                       showSearch
                                       value={tool.uid}
                                       options={getFilteredOptions(index)}
-                                      // options={chooseMethodValues?.data.tools_data_list} // Ensure options are correct
                                       onChange={(value) => handleDependentToolChange(index, value)} // Handle change with index
                                     />
+
                                     <> </>
                                   </Item>
                                 </AntdFlex>

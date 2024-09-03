@@ -31,6 +31,7 @@ export interface IHandleEditApiResponse {
 
 interface IDeleteToolResponse {
   success: boolean;
+  errors: object;
   message: string;
   data: IToolAttributes;
 }
@@ -79,13 +80,13 @@ export interface IToolsComponent {
   toggleModalOpen: () => void;
   handleOnCancel: () => void;
   form: FormInstance;
-  isModalOpen: boolean;
+  isModalOpen?: boolean;
   formName?: string;
   eduLevels: Array;
-  selectedEduLevel: string;
+  selectedEduLevel?: string;
   handleEduLevelChange: (value: string, label: IValueLabel) => void;
   chooseMethodValues?: IFetchToolsListResponse;
-  selectedEduLevelLabel: string;
+  selectedEduLevelLabel?: string;
   setSelectedEduLevel: function;
   handleFormSubmit?: function;
   lengthOfActiveToolsList?: number;
@@ -101,10 +102,10 @@ export interface IActiveToolsComponent {
   toggleModalOpen: () => void;
   handleOnCancel: () => void;
   handleFormSubmit: function;
-  selectedEduLevel: string;
-  selectedEduLevelLabel: string;
+  selectedEduLevel?: string;
+  selectedEduLevelLabel?: string;
   form: FormInstance;
-  isModalOpen: boolean;
+  isModalOpen?: boolean;
   formName?: string;
   title: string;
   chooseMethodValues?: IFetchToolsListResponse;
@@ -129,10 +130,10 @@ export interface IActiveToolsContainer {
   chooseMethodValues?: IFetchToolsListResponse;
   handleFormSubmit: function;
   toggleModalOpen: () => void;
-  isModalOpen: boolean;
+  isModalOpen?: boolean;
   handleOnCancel: () => void;
-  selectedEduLevel: string;
-  selectedEduLevelLabel: string;
+  selectedEduLevel?: string;
+  selectedEduLevelLabel?: string;
   handleEduLevelChange: function;
   length?: number;
   form: FormInstance;

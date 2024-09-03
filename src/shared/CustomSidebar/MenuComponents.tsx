@@ -67,7 +67,6 @@ const MenuComponents: React.FC<IMenuComponents> = ({ activeKey }) => {
       case "tools":
         navigate(TOOLS_ROUTES);
         break;
-      case "sub2":
       default:
         navigate("/dashboard");
         break;
@@ -98,8 +97,6 @@ const MenuComponents: React.FC<IMenuComponents> = ({ activeKey }) => {
         break;
     }
   }, [activeKey]);
-
-  console.log(dashboardMenu);
 
   return (
     <AntdMenu

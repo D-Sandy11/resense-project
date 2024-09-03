@@ -15,14 +15,7 @@ import {
   useUpdateToolMutation,
 } from "@/features/Academics/EvaluationTools/Tools/api";
 
-import {
-  initialValue,
-  updatedInitialValues,
-  DELETE_FORM,
-  UPDATE_FORM,
-  ACTIVATE_FORM,
-  DEACTIVATE_FORM,
-} from "@/features/Academics/EvaluationTools/Tools/utils";
+import { initialValue, updatedInitialValues } from "@/features/Academics/EvaluationTools/Tools/utils";
 
 import { DELETE } from "@/features/Academics/CourseManagement/constants";
 import { ACTIVATE, DEACTIVATE } from "@/features/Settings/constants";
@@ -32,6 +25,7 @@ import {
   IToolsActionPopoverContainer,
   IToolsCreateValues,
 } from "@/features/Academics/EvaluationTools/Tools/Tools";
+import { ACTIVATE_FORM, DEACTIVATE_FORM, DELETE_FORM, UPDATE_FORM } from "../constants";
 
 const ToolsActionPopoverContainer: React.FC<IToolsActionPopoverContainer> = ({ item, actionList }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -62,7 +56,6 @@ const ToolsActionPopoverContainer: React.FC<IToolsActionPopoverContainer> = ({ i
   const [toggleTool] = useToggleToolMutation();
 
   const { data } = useFetchToolDetailsQuery(isModalOpen && !isDeleteAction ? { uid: item.attributes.uid } : skipToken);
-
   const { data: allEduLevels } = useFetchEduLevelsQuery();
 
   const showTools = data?.data?.attributes;

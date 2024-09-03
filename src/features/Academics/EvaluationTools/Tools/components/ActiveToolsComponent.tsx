@@ -8,7 +8,8 @@ import { CustomTable } from "@/shared/CustomTable";
 import NewCustomModal from "@/shared/NewCustomModal";
 import translator from "@/i18n/translator";
 
-import { CREATE_FORM, initialValue, toolsColumns } from "@/features/Academics/EvaluationTools/Tools/utils";
+import { initialValue, toolsColumns } from "@/features/Academics/EvaluationTools/Tools/utils";
+import { CREATE_FORM } from "../constants";
 
 const { Search } = AntdInput;
 const formName = CREATE_FORM;
@@ -84,31 +85,34 @@ const ActiveToolsComponent: React.FC<IActiveToolsComponent> = ({
         />
       </AntdFlex>
 
-      <NewCustomModal
-        form={form}
-        formName={formName}
-        title={translator("evaluationTools.createTitle")}
-        isOpen={isModalOpen}
-        closable={false}
-        footer={null}
-        primaryButtonText={translator("courseMaster.createButton")}
-        cancelText={translator("courseMaster.cancelButton")}
-        handleOnCancel={handleOnCancel}
-        className="rs-org-modal rs-org-modal-md"
-      >
-        <ToolsModalBody
-          formName={formName}
-          isDeleteAction={false}
+      {isModalOpen && (
+        <NewCustomModal
           form={form}
+          formName={formName}
           title={translator("evaluationTools.createTitle")}
-          initialValues={initialValue}
-          chooseMethodValues={chooseMethodValues}
-          handleFormSubmit={handleFormSubmit}
-          selectedEduLevel={selectedEduLevel}
-          selectedEduLevelLabel={selectedEduLevelLabel}
-          transformToolData={transformToolData}
-        />
-      </NewCustomModal>
+          isOpen={isModalOpen}
+          closable={false}
+          footer={null}
+          primaryButtonText={translator("courseMaster.createButton")}
+          cancelText={translator("courseMaster.cancelButton")}
+          handleOnCancel={handleOnCancel}
+          className="rs-org-modal rs-org-modal-md"
+        >
+          <ToolsModalBody
+            formName={formName}
+            isDeleteAction={false}
+            form={form}
+            title={translator("evaluationTools.createTitle")}
+            initialValues={initialValue}
+            chooseMethodValues={chooseMethodValues}
+            handleFormSubmit={handleFormSubmit}
+            selectedEduLevel={selectedEduLevel}
+            selectedEduLevelLabel={selectedEduLevelLabel}
+            transformToolData={transformToolData}
+            // isModalOpen={isModalOpen}
+          />
+        </NewCustomModal>
+      )}
     </AntdFlex>
   );
 };

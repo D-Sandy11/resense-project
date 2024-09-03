@@ -13,8 +13,7 @@ import {
   IParamsData,
   IToolsCreateValues,
 } from "@/features/Academics/EvaluationTools/Tools/Tools";
-
-import { EDU_LEVEL_LIST, FETCH_TOOLS_LIST } from "@/features/Academics/EvaluationTools/Tools/utils";
+import { EDU_LEVEL_LIST, FETCH_TOOLS_LIST } from "./constants";
 
 const { TOOLS_API } = API_TAG_TYPES;
 
