@@ -390,11 +390,11 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
 
             <AntdCol span={8}>
               <AntdForm.Item
-                hidden={selectedBlunodeProgramCode}
+                hidden={selectedBlunodeProgramCode !== false}
                 name={BLUNODE_PROGRAM_CODE}
                 rules={[
                   {
-                    required: !selectedBlunodeProgramCode,
+                    required: selectedBlunodeProgramCode === false || !isDraft,
                     message: translator("settings.program.programInfo.message.blunodeProgramCodeInput"),
                   },
                   {
