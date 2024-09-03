@@ -136,8 +136,12 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
     if (data?.success && isLastStep) {
       if (isDraft) {
         toggleModal();
+        //Fetching newly updated changes
+        refetch();
       } else {
         nextStep();
+        //Fetching newly updated changes
+        refetch();
       }
     }
   };

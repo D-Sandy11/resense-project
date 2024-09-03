@@ -50,14 +50,25 @@ const CustomStepperModal: React.FC<ICustomStepperModal> = ({
 }) => {
   const [currentStep, setCurrentStep] = useState(0);
   const [isDraft, setIsDraft] = useState(false);
+  const [isDirty, setIsDirty] = useState(false); // Track if the form is dirty
 
   const [form] = AntdForm.useForm();
 
   const nextStep = () => setCurrentStep((prev) => prev + 1);
-  const prevStep = () => setCurrentStep((prev) => prev - 1);
+  const prevStep = () => {
+    setCurrentStep((prev) => prev - 1);
+    setIsDirty(false);
+  };
 
   const handleFinish = () => {
     const isLastStep = currentStep !== steps(form, currentStep).length - 1;
+
+    if (!isDirty) {
+      // If no changes were made, skip the API call and go to the next step
+      nextStep();
+      return;
+    }
+
     if (isDraft) {
       // Get the form values as an array of key-value pairs
       const fieldsToValidate = Object.entries(form.getFieldsValue())
@@ -92,6 +103,7 @@ const CustomStepperModal: React.FC<ICustomStepperModal> = ({
     handleOnCancel();
     form.resetFields();
     setCurrentStep(0);
+    setIsDirty(false); // Reset dirty state
   };
 
   React.useEffect(() => {
@@ -150,6 +162,7 @@ const CustomStepperModal: React.FC<ICustomStepperModal> = ({
           layout="vertical"
           initialValues={initialValues}
           id="wizardForm"
+          onValuesChange={() => setIsDirty(true)} // Set dirty state on value change
         >
           <CustomStepper steps={steps(form, currentStep, isDraft, status)} current={currentStep} />
         </AntdForm>
