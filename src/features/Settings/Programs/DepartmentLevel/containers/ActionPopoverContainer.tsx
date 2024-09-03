@@ -23,7 +23,7 @@ import {
 } from "../../api";
 import { useFetchProgramStructureConstantsQuery } from "@/features/Settings/AcademicMasters/ProgramStructures/api";
 
-import { FORM_KEYS } from "../../constants";
+import { FORM_KEYS, PROGRAM_STATUS } from "../../constants";
 import { CLOSE_PROGRAM, DELETE, EDIT, PROGRAM_TYPES } from "@/features/Settings/constants";
 import { programActionList, updatedInitialValues } from "../../utils";
 import translator from "@/i18n/translator";
@@ -34,6 +34,8 @@ interface IActionPopoverContainer {
 }
 
 const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => {
+  const isActiveStatus = item?.status === PROGRAM_STATUS.ACTIVE;
+
   const [isOpen, setIsOpen] = useState(false);
   const togglePopoverOpen = () => setIsOpen(!isOpen);
 
@@ -188,7 +190,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
   return (
     <NewCustomActionPopoverComponent
       formName={formName()}
-      actionListArray={programActionList(programData?.status)}
+      actionListArray={programActionList(programData?.status, item)}
       form={form}
       isOpen={isOpen}
       togglePopoverOpen={togglePopoverOpen}
@@ -200,6 +202,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
       isCustomStepperModal={isEdit}
       customStepperTitle={translator("settings.program.editDepartmentTitle")}
       status={item?.status}
+      isDraftButton={!isActiveStatus}
       className={isDelete ? "rs-org-modal rs-org-modal-sm" : "rs-org-modal rs-org-modal-md"}
       initialValues={updatedInitialValues(programData)}
       isLoading={isLoading}

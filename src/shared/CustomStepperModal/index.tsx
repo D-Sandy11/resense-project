@@ -25,6 +25,7 @@ interface ICustomStepperModal {
     nextStep: () => void,
     isDraft: boolean,
   ) => void;
+  isDraftButton?: boolean;
   initialValues?: any;
   className?: string;
   status?: string;
@@ -43,6 +44,7 @@ const CustomStepperModal: React.FC<ICustomStepperModal> = ({
   cancelText = "Cancel",
   handleOnCancel,
   handleOnSubmit,
+  isDraftButton = true,
   initialValues,
   className,
   status,
@@ -138,9 +140,11 @@ const CustomStepperModal: React.FC<ICustomStepperModal> = ({
                 Back
               </AntdButton>
             )}
-            <AntdButton form="wizardForm" danger={isDanger} type="default" onClick={handleDraftClick}>
-              {"Save as Draft"}
-            </AntdButton>
+            {isDraftButton && (
+              <AntdButton form="wizardForm" danger={isDanger} type="default" onClick={handleDraftClick}>
+                {"Save as Draft"}
+              </AntdButton>
+            )}
             <AntdButton form="wizardForm" danger={isDanger} type="primary" onClick={handleSubmitClick}>
               {currentStep === steps(form, currentStep).length - 1 ? "Done" : primaryButtonText}
             </AntdButton>

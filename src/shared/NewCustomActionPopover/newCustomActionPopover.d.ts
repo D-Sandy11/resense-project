@@ -36,5 +36,6 @@ export interface INewCustomActionPopoverComponent {
   handleOnEditSubmit?: any;
   initialValues?: any;
   status?: string;
+  isDraftButton?: boolean;
   isLoading?: boolean;
 }

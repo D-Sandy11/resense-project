@@ -32,6 +32,7 @@ const NewCustomActionPopoverComponent: React.FC<INewCustomActionPopoverComponent
   initialValues,
   isLoading = false,
   status,
+  isDraftButton,
 }) => {
   //Find item from action list
   const findActionFromActionList = (item: string) => actionListArray.find((action: IAction) => action.key === item);
@@ -91,6 +92,7 @@ const NewCustomActionPopoverComponent: React.FC<INewCustomActionPopoverComponent
           handleOnCancel={toggleModal}
           handleOnSubmit={handleOnEditSubmit}
           steps={steps}
+          isDraftButton={isDraftButton}
           status={status}
           initialValues={initialValues}
           isLoading={isLoading}

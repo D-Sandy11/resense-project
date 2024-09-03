@@ -12,7 +12,7 @@ import ProgramStructureContainer from "./DepartmentLevel/containers/ProgramStruc
 import QualificationContainer from "./DepartmentLevel/containers/QualificationContainer";
 import BatchWiseInfoContainer from "@/features/Settings/Programs/DepartmentLevel/containers/BatchWiseInfoContainer";
 
-import { IDeptProgramColumns, IProgramList } from "./program";
+import { IDeptProgramColumns, IProgramAttributes, IProgramList } from "./program";
 import { ISelectOption } from "../settings";
 import { IStepItem } from "@/shared/CustomStepper";
 import { modifyArray } from "@/utils/mapKeyWithLabels";
@@ -151,25 +151,35 @@ export const fetchSelectedProgramType = (type: string) => {
   }
 };
 
-//Action list configuration
-export const programActionList = (status: string) => [
-  {
-    key: EDIT,
-    value: "modal.edit",
-    modalTitle: "settings.program.modalTitle.edit",
-  },
-  {
-    key: DELETE,
-    value: "modal.delete",
-    modalTitle: "settings.program.modalTitle.delete",
-  },
-  {
+// Action list configuration
+export const programActionList = (status: string, item: IProgramAttributes) => {
+  const actions = [];
+
+  if (item.is_editable) {
+    actions.push({
+      key: EDIT,
+      value: "modal.edit",
+      modalTitle: "settings.program.modalTitle.edit",
+    });
+  }
+
+  if (item.is_deletable) {
+    actions.push({
+      key: DELETE,
+      value: "modal.delete",
+      modalTitle: "settings.program.modalTitle.delete",
+    });
+  }
+
+  actions.push({
     key: CLOSE_PROGRAM,
     value: "modal.closeProgram",
     modalTitle:
       status === PROGRAM_STATUS.CLOSED ? "settings.program.modalTitle.editclosed" : "settings.program.modalTitle.close",
-  },
-];
+  });
+
+  return actions;
+};
 
 //Program list columns
 export const departmentLevelProgramColumns = (
