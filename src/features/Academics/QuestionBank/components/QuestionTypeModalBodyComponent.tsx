@@ -20,11 +20,8 @@ const QuestionTypeModalBody: React.FC<IQuestionTypeModalBody> = ({
   form,
   handleOnSubmitForm,
   options,
-  handleRadioChange,
   questionType,
-  handleCheckBoxChange,
   handleAddOptions,
-  handleOptionChange,
   questionBankDropdownList,
   handleButtonClick,
   handleOnCancelSubModal,
@@ -36,9 +33,6 @@ const QuestionTypeModalBody: React.FC<IQuestionTypeModalBody> = ({
   subQuestions,
   editingIndex,
   comprehensive_question_form,
-  handleSubQuestionType,
-  subQuestionType,
-  subOptions,
   handleDeleteSubQuestion,
   handleRemoveOption,
   handleSetOptions,
@@ -87,12 +81,9 @@ const QuestionTypeModalBody: React.FC<IQuestionTypeModalBody> = ({
             formName={FORM}
             handleOnSubmitForm={handleOnSubmitForm}
             difficultyLevel={questionBankDropdownList?.difficulty_level}
-            handleRadioChange={handleRadioChange}
             questionTypes={questionBankDropdownList?.question_types}
-            handleCheckBoxChange={handleCheckBoxChange}
             initialValues={initialValue}
             handleAddOptions={handleAddOptions}
-            handleOptionChange={handleOptionChange}
             isDeleteAction={false}
             handleOnCancelSubModal={handleOnCancelSubModal}
             toggleSubModal={toggleSubModal}
@@ -102,9 +93,6 @@ const QuestionTypeModalBody: React.FC<IQuestionTypeModalBody> = ({
             handleSubModalSubmit={handleSubModalSubmit}
             subQuestions={subQuestions}
             editingIndex={editingIndex}
-            handleSubQuestionType={handleSubQuestionType}
-            subQuestionType={subQuestionType}
-            subOptions={subOptions}
             handleDeleteSubQuestion={handleDeleteSubQuestion}
             handleButtonClick={handleButtonClick}
             handleSetOptions={handleSetOptions}
@@ -118,12 +106,9 @@ const QuestionTypeModalBody: React.FC<IQuestionTypeModalBody> = ({
             handleOnSubmitForm={handleOnSubmitForm}
             difficultyLevel={questionBankDropdownList?.difficulty_level}
             options={options}
-            handleRadioChange={handleRadioChange}
             questionType={questionType}
-            handleCheckBoxChange={handleCheckBoxChange}
             initialValues={initialValue}
             handleAddOptions={handleAddOptions}
-            handleOptionChange={handleOptionChange}
             isDeleteAction={false}
             handleButtonClick={handleButtonClick}
             handleRemoveOption={handleRemoveOption}

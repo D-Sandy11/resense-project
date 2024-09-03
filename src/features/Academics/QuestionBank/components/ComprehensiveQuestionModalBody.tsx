@@ -38,12 +38,9 @@ const ComprehensiveQuestionModalBody: React.FC<IComprehensiveQuestionModalBody> 
   formName,
   difficultyLevel,
   handleOnSubmitForm,
-  handleRadioChange,
-  handleCheckBoxChange,
   isDeleteAction,
   initialValues,
   handleAddOptions,
-  handleOptionChange,
   OpenDifficultyModel,
   questionTypes,
   isSubModalOpen,
@@ -54,7 +51,6 @@ const ComprehensiveQuestionModalBody: React.FC<IComprehensiveQuestionModalBody> 
   subQuestions,
   editingIndex,
   comprehensive_question_form,
-  subQuestionType,
   handleButtonClick,
   handleSetOptions,
   options,
@@ -152,7 +148,7 @@ const ComprehensiveQuestionModalBody: React.FC<IComprehensiveQuestionModalBody> 
                                 { required: true, message: translator("questionBank.validations.correct_answer") },
                               ]}
                             >
-                              <AntdRadio.Group onChange={handleRadioChange}>
+                              <AntdRadio.Group>
                                 {Object.keys(item.options ?? {}).map((key) => (
                                   <AntdRadio value={key} key={key}>
                                     {`${translator("questionBank.option")} ${key.toUpperCase()}`}
@@ -203,13 +199,10 @@ const ComprehensiveQuestionModalBody: React.FC<IComprehensiveQuestionModalBody> 
                 formName={FORM}
                 handleOnSubmitForm={handleSubModalSubmit}
                 difficultyLevel={difficultyLevel}
-                options={editingIndex !== null ? subQuestions[editingIndex]?.options : options}
-                handleRadioChange={handleRadioChange}
-                questionType={editingIndex !== null ? subQuestions[editingIndex].question_type : subQuestionType}
-                handleCheckBoxChange={handleCheckBoxChange}
+                options={options}
+                questionType={""}
                 initialValues={editingIndex !== null ? subQuestions[editingIndex] : initialValue}
                 handleAddOptions={handleAddOptions}
-                handleOptionChange={handleOptionChange}
                 isDeleteAction={false}
                 OpenDifficultyModel={OpenDifficultyModel}
                 isSubModalOpen={isSubModalOpen}

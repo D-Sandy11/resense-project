@@ -39,13 +39,10 @@ const QuestionBankModalBody: React.FC<IQuestionBankModalBody> = ({
   difficultyLevel,
   handleOnSubmitForm,
   options,
-  handleRadioChange,
   questionType,
-  handleCheckBoxChange,
   isDeleteAction,
   initialValues,
   handleAddOptions,
-  handleOptionChange,
   handleButtonClick,
   handleRemoveOption,
   isComprehensiveQuestion,
@@ -212,12 +209,7 @@ const QuestionBankModalBody: React.FC<IQuestionBankModalBody> = ({
                                       ]}
                                       initialValue={value}
                                     >
-                                      <AntdInput.TextArea
-                                        rows={4}
-                                        maxLength={800}
-                                        value={value}
-                                        onChange={(e) => handleOptionChange?.(key, e.target.value)}
-                                      />
+                                      <AntdInput.TextArea rows={4} maxLength={800} value={value} />
                                     </Item>
                                   </AntdCol>
                                   <AntdCol>
@@ -238,7 +230,7 @@ const QuestionBankModalBody: React.FC<IQuestionBankModalBody> = ({
                                 subQuestionType === MULTIPLE_RESPONSE) && (
                                 <AntdRow>
                                   <AntdButton
-                                    style={{ color: themeConfig.token.secondaryGrey }}
+                                    style={{ color: "#525C6D" }}
                                     onClick={handleAddOptions}
                                     disabled={Object.keys(options ?? {}).length >= 6}
                                   >
@@ -267,7 +259,6 @@ const QuestionBankModalBody: React.FC<IQuestionBankModalBody> = ({
                           rows={4}
                           maxLength={500}
                           // value={value}
-                          onChange={(e) => handleOptionChange?.("r", e.target.value)}
                         />
                       </Item>
                     ))}
@@ -287,7 +278,7 @@ const QuestionBankModalBody: React.FC<IQuestionBankModalBody> = ({
                             name="correct_answer"
                             rules={[{ required: true, message: translator("questionBank.validations.correct_answer") }]}
                           >
-                            <AntdRadio.Group onChange={handleRadioChange} value={form.getFieldValue("correct_answer")}>
+                            <AntdRadio.Group value={form.getFieldValue("correct_answer")}>
                               {Object.keys(options ?? {}).map((key) => (
                                 <AntdRadio value={key} key={key}>
                                   {questionType === TRUE_FALSE
@@ -303,7 +294,7 @@ const QuestionBankModalBody: React.FC<IQuestionBankModalBody> = ({
                             initialValue={initialValues?.correct_answer}
                             rules={[{ required: true, message: translator("questionBank.validations.correct_answer") }]}
                           >
-                            <Group onChange={handleCheckBoxChange}>
+                            <Group>
                               {Object.keys(options ?? {}).map((key) => (
                                 <Checkbox value={key} key={key}>
                                   {`${translator("questionBank.option")} ${key.toUpperCase()}`}
