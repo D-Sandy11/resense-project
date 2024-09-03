@@ -111,3 +111,6 @@ export const QUESTION_BANK_DROPDOWN_URL = "question_banks/fetch_dropdown_data";
 
 //Difficulty Level
 export const DIFFICULTY_LEVEL_URL = "difficulty_levels";
+
+// Tools
+export const TOOLS = "tools";

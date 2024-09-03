@@ -36,6 +36,7 @@ import local from "@/utils/helpers/local";
 import { initialState } from "@/features/LandingPage/slice";
 
 import { LOGGED_IN_USER } from "@/utils/constants/appConstants";
+import toolsApi from "@/features/Academics/EvaluationTools/Tools/api";
 
 const preloadedState = {
   login: local.getItem(LOGGED_IN_USER) || initialState,
@@ -74,6 +75,7 @@ const store = configureStore({
       boardOfStudyApi.middleware,
       approvalApi.middleware,
       questionBankApi.middleware,
+      toolsApi.middleware,
     ]),
   devTools: true,
 });

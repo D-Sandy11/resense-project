@@ -542,6 +542,8 @@
     }
   },
   "deleteConfirmationModalMsg": "Are you sure you want to delete ",
+  "activateConfirmationModalMsg": "Are you sure you want to activate ",
+  "deactivateConfirmationModalMsg": "Are you sure you want to deactivate ",
   "yes": "Yes",
   "no": "No",
   "documents": {
@@ -1063,5 +1065,76 @@
         "name": "Please enter Difficulty Level"
       }
     }
+  },
+  "evaluationTools": {
+    "title": "Evaluation Tools",
+    "childTitle1": "Tools",
+    "childTitle2": "Attainment Levels",
+    "active": "Active",
+    "inactive": "Inactive",
+    "searchPlaceholder": "Search by Tool Name",
+    "newTool": "+ Create Tool",
+    "import": "Import Independent Tools",
+    "columnTitle": {
+      "toolName": "Tool Name",
+      "toolDependency": "Tool Dependency",
+      "assessmentLevel": "Assessment Level",
+      "coAttaintApplicability": "CO Attainment Applicability",
+      "publish": "Publish",
+      "endExamTool": "End Exam Tool",
+      "toolAssessmentMethod": "Tool Assessment Method",
+      "chooseMethods": "Choose Methods",
+      "dependentTools": "Dependent Tools"
+    },
+    "text": {
+      "dependent": "Dependent",
+      "independent": "Independent",
+      "internal": "Internal",
+      "external": "External",
+      "assignmentAssessment": "Assignment Assessment",
+      "directAssessment": "Direct Assessment",
+      "experimentAssessment": "Experiment Assessment",
+      "labTestAssessment": "Lab Test Assessment",
+      "questionWiseAssessment": "Question-wise Assessment",
+      "rubricsBasedAssessmentProject": "Rubrics-based Assessment (Project-wise COs)",
+      "rubricsBasedAssessmentRubrics": "Rubrics-based Assessment (Rubrics-wise COs)",
+      "tutorialAssessment": "Tutorial Assessment"
+    },
+    "value": {
+      "independent": "independent",
+      "dependent": "dependent"
+    },
+    "radioOptions": {
+      "yes": "Yes",
+      "no": "No",
+      "defineHere": "Define Here",
+      "facultyToChoose": "Faculty to Choose"
+    },
+    "createTitle": "Create Tools",
+    "basicInfo": "Basic Info",
+    "eduLevel": "Education Level",
+    "toolName": "Enter Tool Name",
+    "toolDetails": "Tool Details",
+    "validations": {
+      "toolName": "Please enter Tool Name",
+      "dependency": "Tool Dependency is required",
+      "publish": "Publish is required",
+      "toolSelection": "Please select dependent tools"
+    },
+    "dependency": "Tool Dependency",
+    "selectTools": "Select Tools",
+    "assessmentLevel": "Assessment Level",
+    "coAttainmentApplicability": "CO Attainment Applicability",
+    "endExamTool": "End Exam Tool",
+    "toolAssessmentMethod": "Tool Assessment Method",
+    "chooseMethod": "Choose Method",
+    "selectEduLevel": "Select Education Level",
+    "actionList": {
+      "edit": "Edit Tool",
+      "delete": "Delete Tool",
+      "activate": "Activate Tool",
+      "deactivate": "Deactivate Tool"
+    },
+    "addTool": "Add Tool"
   }
 }

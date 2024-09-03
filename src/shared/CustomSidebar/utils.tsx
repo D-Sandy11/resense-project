@@ -128,6 +128,7 @@ export const vissionAndMissionMenu = (organisation_type: string): MenuItem[] => 
     label: "Department",
   },
 ];
+
 export const academics = (): MenuItem[] => [
   {
     key: "courseManagement",
@@ -135,10 +136,16 @@ export const academics = (): MenuItem[] => [
     children: [{ key: "courseMasters", label: translator("courseMaster.masters") }],
   },
   {
+    key: "evaluationTools",
+    label: translator("evaluationTools.title"),
+    children: [{ key: "tools", label: translator("evaluationTools.childTitle1") }],
+  },
+  {
     key: "questionBank",
     label: translator("questionBank.title"),
   },
 ];
+
 export const tabItems: TabsProps["items"] = [
   {
     key: DASHBOARD,
