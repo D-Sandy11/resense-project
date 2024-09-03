@@ -25,7 +25,7 @@ import { useFetchProgramStructureConstantsQuery } from "@/features/Settings/Acad
 
 import { FORM_KEYS, PROGRAM_STATUS } from "../../constants";
 import { CLOSE_PROGRAM, DELETE, EDIT, PROGRAM_TYPES } from "@/features/Settings/constants";
-import { programActionList, updatedInitialValues } from "../../utils";
+import { processProgramQualTitle, programActionList, updatedInitialValues } from "../../utils";
 import translator from "@/i18n/translator";
 
 const { COMMENCEMENT_YEAR, CLOSURE_YEAR, EDUCATION_LEVEL } = FORM_KEYS;
@@ -127,23 +127,57 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
     nextStep: any,
     isDraft: boolean,
   ) => {
-    const response: any = await updateProgram({
-      data: { program: values, draft: isDraft },
-      currentStep: currentStep,
-      programId: item.uid,
-    });
+    // Need to handle conditon for step 2 explicitly as we need to format payload
+    if (currentStep === 2) {
+      const mergedArray = [];
+      for (const key in values) {
+        if (Array.isArray(values[key])) {
+          mergedArray.push(...values[key]);
+        }
+      }
 
-    const { data } = response;
+      const response: any = await updateProgram({
+        data: {
+          program: {
+            multiple_exit: values.multiple_exit,
+            program_qual_title: mergedArray,
+          },
+        },
+        currentStep: currentStep,
+        programId: item.uid,
+      });
+      const { data } = response;
 
-    if (data?.success && isLastStep) {
-      if (isDraft) {
-        toggleModal();
-        //Fetching newly updated changes
-        refetch();
-      } else {
-        nextStep();
-        //Fetching newly updated changes
-        refetch();
+      if (data?.success && isLastStep) {
+        if (isDraft) {
+          toggleModal();
+          refetch();
+        } else {
+          nextStep();
+          refetch();
+        }
+      }
+    } else {
+      const response: any = await updateProgram({
+        data: { program: values, draft: isDraft },
+        currentStep: currentStep,
+        programId: item.uid,
+      });
+
+      const { data } = response;
+
+      if (data?.success) {
+        if (isDraft) {
+          toggleModal();
+          refetch();
+        } else {
+          if (isLastStep) {
+            refetch();
+            nextStep();
+          } else {
+            toggleModal();
+          }
+        }
       }
     }
   };
@@ -173,6 +207,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
       }
     } else return;
   };
+  const processedData = processProgramQualTitle(data?.data);
 
   //Refetch data only if modal opened
   useEffect(() => {
@@ -183,9 +218,9 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
 
   //Update initialvalues of program
   useEffect(() => {
-    const newInitialValues = updatedInitialValues(programData);
+    const newInitialValues = updatedInitialValues(programData, processedData);
     form.setFieldsValue(newInitialValues);
-  }, [programData, form]);
+  }, [programData, form, processedData]);
 
   return (
     <NewCustomActionPopoverComponent
@@ -204,12 +239,12 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
       status={item?.status}
       isDraftButton={isDraft}
       className={isDelete ? "rs-org-modal rs-org-modal-sm" : "rs-org-modal rs-org-modal-md"}
-      initialValues={updatedInitialValues(programData)}
+      initialValues={updatedInitialValues(programData, processedData)}
       isLoading={isLoading}
     >
       <AntdForm
         layout="vertical"
-        initialValues={isDelete ? {} : updatedInitialValues(programData)}
+        initialValues={isDelete ? {} : updatedInitialValues(programData, processedData)}
         form={form}
         name={formName()}
         onFinish={handleOnSubmit}

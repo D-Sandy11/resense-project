@@ -45,7 +45,24 @@ const {
   DOUBLE_MINOR,
   PROGRAM_AFFILIATION,
   PROGRAM_INTAKE,
+  MULTIPLE_EXIT,
 } = FORM_KEYS;
+
+const bqtInitialValues = {
+  key: 1,
+  qualification_title: "",
+  additional_requirements: [],
+  total_program_credit: "",
+  major_credit: "",
+  minor_credit: "",
+};
+
+const aqtInitialValues = {
+  key: "1",
+  qualification_title: "",
+  additional_requirements: [],
+  major_credit: "",
+};
 
 export const initialValues: any = {
   [PROGRAM_NAME]: "",
@@ -69,14 +86,15 @@ export const initialValues: any = {
   [DOCUMENT]: "",
   [PROGRAM_STRUCTURE]: "",
   [TERM_DISPLAY_PREFERENCE]: "",
-  [HONORS]: [],
-  [DOUBLE_MINOR]: [],
-  [1]: [],
-  [2]: [],
-  [3]: [],
-  [4]: [],
-  [5]: [],
-  [6]: [],
+  [MULTIPLE_EXIT]: "",
+  [HONORS]: [aqtInitialValues],
+  [DOUBLE_MINOR]: [aqtInitialValues],
+  [1]: [bqtInitialValues],
+  [2]: [bqtInitialValues],
+  [3]: [bqtInitialValues],
+  [4]: [bqtInitialValues],
+  [5]: [bqtInitialValues],
+  [6]: [bqtInitialValues],
   [PROGRAM_AFFILIATION]: [{ key: "1", applicable_from: "2002-03", affiliation_type: "", applicable_till: "" }],
   [PROGRAM_INTAKE]: [
     {
@@ -338,45 +356,78 @@ export const steps = (
 ];
 
 //Initial values of program Form
-export const updatedInitialValues = (programData: any | undefined) => ({
-  //step 1
-  [PROGRAM_NAME]: programData?.[PROGRAM_NAME],
-  [PROGRAM_TYPE]: programData?.[PROGRAM_TYPE],
-  [EDUCATION_LEVEL]: programData?.[EDUCATION_LEVEL],
-  [DEPARTMENT]: programData?.[DEPARTMENT],
-  [BLUNODE_PROGRAM_CODE]: programData?.[BLUNODE_PROGRAM_CODE],
-  [COMMENCEMENT_YEAR]: programData?.[COMMENCEMENT_YEAR],
-  [CLOSURE_YEAR]: programData?.[CLOSURE_YEAR],
-  [EDUCATIONAL_UNIT]: programData?.[EDUCATIONAL_UNIT],
-  [MAP_TO_PARENT_PROGRAM]: programData?.[MAP_TO_PARENT_PROGRAM],
-  [FACULTY_OF_STUDY]: programData?.[FACULTY_OF_STUDY],
-  [SUB_FACULTY_OF_STUDY]: programData?.[SUB_FACULTY_OF_STUDY],
-  [INSTITUTE_PROGRAM_CODE]: programData?.[INSTITUTE_PROGRAM_CODE],
-  [IS_BLUNODE_PROGRAM_CODE]: programData?.[IS_BLUNODE_PROGRAM_CODE],
-  [FY_ACADEMICS_APPLICABLE]: programData?.[FY_ACADEMICS_APPLICABLE],
-  [BRANCH_TRANSFER_APPLICABLE]: programData?.[BRANCH_TRANSFER_APPLICABLE],
-  [LABEL_STUDENYT_ENROLL_NO]: programData?.[LABEL_STUDENYT_ENROLL_NO],
-  [CBCS_OR_ELECTIVE_COURSE]: programData?.[CBCS_OR_ELECTIVE_COURSE],
-  [YEAR_OF_IMPLEMENTATION]: programData?.[YEAR_OF_IMPLEMENTATION],
-  [DOCUMENT]: programData?.[DOCUMENT],
+export const updatedInitialValues = (programData: any | undefined, processedData: any | undefined) => {
+  const initialValues = {
+    // Step 1
+    [PROGRAM_NAME]: programData?.[PROGRAM_NAME],
+    [PROGRAM_TYPE]: programData?.[PROGRAM_TYPE],
+    [EDUCATION_LEVEL]: programData?.[EDUCATION_LEVEL],
+    [DEPARTMENT]: programData?.[DEPARTMENT],
+    [BLUNODE_PROGRAM_CODE]: programData?.[BLUNODE_PROGRAM_CODE],
+    [COMMENCEMENT_YEAR]: programData?.[COMMENCEMENT_YEAR],
+    [CLOSURE_YEAR]: programData?.[CLOSURE_YEAR],
+    [EDUCATIONAL_UNIT]: programData?.[EDUCATIONAL_UNIT],
+    [MAP_TO_PARENT_PROGRAM]: programData?.[MAP_TO_PARENT_PROGRAM],
+    [FACULTY_OF_STUDY]: programData?.[FACULTY_OF_STUDY],
+    [SUB_FACULTY_OF_STUDY]: programData?.[SUB_FACULTY_OF_STUDY],
+    [INSTITUTE_PROGRAM_CODE]: programData?.[INSTITUTE_PROGRAM_CODE],
+    [IS_BLUNODE_PROGRAM_CODE]: programData?.[IS_BLUNODE_PROGRAM_CODE],
+    [FY_ACADEMICS_APPLICABLE]: programData?.[FY_ACADEMICS_APPLICABLE],
+    [BRANCH_TRANSFER_APPLICABLE]: programData?.[BRANCH_TRANSFER_APPLICABLE],
+    [LABEL_STUDENYT_ENROLL_NO]: programData?.[LABEL_STUDENYT_ENROLL_NO],
+    [CBCS_OR_ELECTIVE_COURSE]: programData?.[CBCS_OR_ELECTIVE_COURSE],
+    [YEAR_OF_IMPLEMENTATION]: programData?.[YEAR_OF_IMPLEMENTATION],
+    [DOCUMENT]: programData?.[DOCUMENT],
 
-  //close program
-  [CLOSURE_YEAR]: programData?.[CLOSURE_YEAR],
+    // Close program
+    [CLOSURE_YEAR]: programData?.[CLOSURE_YEAR],
 
-  //step 2
-  [PROGRAM_STRUCTURE]: programData?.[PROGRAM_STRUCTURE],
-  [TERM_DISPLAY_PREFERENCE]: programData?.[TERM_DISPLAY_PREFERENCE],
-  [HONORS]: [],
-  [DOUBLE_MINOR]: [],
-  [1]: [],
-  [2]: [],
-  [3]: [],
-  [4]: [],
-  [5]: [],
-  [6]: [],
-  [PROGRAM_AFFILIATION]: [], //mapResponseInArrayOfObject(programData?.[PROGRAM_AFFILIATION]),
-  [PROGRAM_INTAKE]: [], //mapResponseInArrayOfObject(programData?.[PROGRAM_INTAKE]),
-});
+    // Step 2
+    [PROGRAM_STRUCTURE]: programData?.[PROGRAM_STRUCTURE],
+    [TERM_DISPLAY_PREFERENCE]: programData?.[TERM_DISPLAY_PREFERENCE],
+
+    //Step 3
+    [MULTIPLE_EXIT]: programData?.[MULTIPLE_EXIT],
+    [HONORS]: [],
+    [DOUBLE_MINOR]: [],
+    [1]: [],
+    [2]: [],
+    [3]: [],
+    [4]: [],
+    [5]: [],
+    [6]: [],
+    [PROGRAM_AFFILIATION]: [],
+    [PROGRAM_INTAKE]: [],
+  };
+
+  // Dynamically populate year data (1 to 6)
+  processedData &&
+    Object.keys(processedData).forEach((key) => {
+      if (initialValues?.hasOwnProperty(key)) {
+        initialValues[key] = processedData[key];
+        initialValues[`yearRadio${key}`] = "a_yes";
+      }
+    });
+
+  // Populate HONORS and DOUBLE_MINOR
+  if (processedData && processedData["honors"]) {
+    initialValues[HONORS] = processedData["honors"];
+  }
+
+  if (processedData && processedData["double_minor"]) {
+    initialValues[DOUBLE_MINOR] = processedData["double_minor"];
+  }
+
+  if (processedData && processedData["program_intake"]) {
+    initialValues[PROGRAM_INTAKE] = processedData["program_intake"];
+  }
+
+  if (processedData && processedData["program_affiliation"]) {
+    initialValues[PROGRAM_AFFILIATION] = processedData["program_affiliation"];
+  }
+
+  return initialValues;
+};
 
 // Columns for basic Qualification
 export const qualificationTitlecolumns = (
@@ -421,7 +472,7 @@ export const qualificationTitlecolumns = (
 };
 
 // Columns for Advance qualification title
-export const qualificationTitleColumns = (type: string, additionalProgramList: any) => {
+export const advanceQualificationTitleColumns = (type: string, additionalProgramList: any) => {
   const columns = [
     {
       title: "Qualification Title",
@@ -440,7 +491,6 @@ export const qualificationTitleColumns = (type: string, additionalProgramList: a
       inputType: "multiselect",
       selectOptions: additionalProgramList,
     },
-    { title: "Min. Credit of Honor Courses", dataIndex: "minCreditsHonorCourses", editable: true, inputType: "text" },
     {
       title: type !== "honors" ? "Min. Credit of 2nd Minor Courses" : "Min. Credit of Honor Courses",
       dataIndex: "major_credit",
@@ -519,4 +569,45 @@ export const mapResponseInArrayOfObject = (data: any) => {
     }));
   }
   return [];
+};
+
+// function to load data as per required format in 3rd and 4th step for intial values
+export const processProgramQualTitle = (data: any) => {
+  const result: Record<string, any[]> = {};
+
+  if (data?.attributes?.multiple_exit === "a_yes") {
+    data?.attributes?.program_qual_title?.data?.forEach((item: any) => {
+      const attributes = item.attributes;
+
+      const key = attributes.is_basic
+        ? attributes.applicable_for_class?.toString()
+        : attributes?.advanced_qual_title_type;
+
+      // Check if the key is already present in the result object, if not initialize it with an empty array
+      if (!result[key]) {
+        result[key] = [];
+      }
+
+      // Push the current attributes to the appropriate key in the result object
+      result[key].push(attributes);
+    });
+  } else {
+    data?.attributes?.program_qual_title?.data?.forEach((item: any) => {
+      const attributes = item.attributes;
+
+      const key = attributes.is_basic ? "years_data" : attributes?.advanced_qual_title_type;
+
+      if (!result[key]) {
+        result[key] = [];
+      }
+
+      result[key].push(attributes);
+    });
+  }
+
+  result["program_intake"] = data?.attributes?.program_intake?.data?.map((item: any) => item.attributes) || [];
+  result["program_affiliation"] =
+    data?.attributes?.program_affiliation?.data?.map((item: any) => item.attributes) || [];
+
+  return result;
 };

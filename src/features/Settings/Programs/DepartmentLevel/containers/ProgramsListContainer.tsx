@@ -7,7 +7,7 @@ import { IProgramListing } from "../../program";
 import { ISelectOption } from "@/features/Settings/settings";
 import CustomStepperModal from "@/shared/CustomStepperModal";
 import translator from "@/i18n/translator";
-import { steps, updatedInitialValues } from "../../utils";
+import { processProgramQualTitle, steps, updatedInitialValues } from "../../utils";
 import { useFetchProgramQuery } from "../../api";
 import { skipToken } from "@reduxjs/toolkit/query";
 
@@ -40,6 +40,7 @@ const ProgramsListContainer: React.FC<IProgramListContainer> = ({
   );
 
   const programData = data?.data?.attributes;
+  const processedData = processProgramQualTitle(data?.data);
 
   //Handle on row click
   const handleRowClick = (record: IProgramListing) => {
@@ -80,7 +81,7 @@ const ProgramsListContainer: React.FC<IProgramListContainer> = ({
         handleOnSubmit={handleOnNext}
         steps={steps}
         isDraftButton={false}
-        initialValues={updatedInitialValues(programData)}
+        initialValues={updatedInitialValues(programData, processedData)}
         isLoading={isLoading}
         isViewMode={true}
       />

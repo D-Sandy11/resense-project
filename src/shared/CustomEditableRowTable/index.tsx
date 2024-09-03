@@ -105,8 +105,6 @@ export const CustomEditableRowTable = <T extends object>({
     title: "Actions",
     dataIndex: "actions",
     render: (_: any, record: T) => {
-      //const isLastRow = index === dataSource.length - 1;
-
       return (
         <AntdSpace>
           <AntdButton icon={<DeleteOutlined />} onClick={() => handleDelete((record as any)[rowKey])} />
@@ -132,7 +130,6 @@ export const CustomEditableRowTable = <T extends object>({
         components={components}
         dataSource={dataSource}
         columns={finalColumns as any}
-        // rowKey={rowKey}
         {...otherProps}
         isPagination={false}
         footer={

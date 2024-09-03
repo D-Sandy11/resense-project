@@ -44,7 +44,7 @@ export const FORM_KEYS = {
   DOUBLE_MINOR: "double_minor",
   PROGRAM_INTAKE: "program_intake",
   PROGRAM_AFFILIATION: "program_affiliation",
-
+  YEARS_DATA: "years_data",
   //Step 4
   INTAKE_INFORMATION: "intake_information",
   AFFILIATION_TYPE: "affiliation_type",

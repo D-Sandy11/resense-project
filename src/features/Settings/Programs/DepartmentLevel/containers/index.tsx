@@ -132,7 +132,7 @@ const DepartmentLevel: React.FC = () => {
         data: {
           program: {
             ...values,
-            status: currentStep === 3 ? PROGRAM_STATUS.ACTIVE : "",
+            status: currentStep === 3 && !isDraft ? PROGRAM_STATUS.ACTIVE : "",
           },
           draft: isDraft,
         },

@@ -79,6 +79,7 @@ export const EditableCell: React.FC<EditableCellProps> = ({
             message: `${title} is required.`,
           },
         ]}
+        initialValue={record[dataIndex]}
       >
         {inputType === "text" && <AntdInput onPressEnter={save} onBlur={save} />}
         {inputType === "number" && <AntdInputNumber onPressEnter={save} onBlur={save} />}

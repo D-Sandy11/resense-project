@@ -2,10 +2,10 @@
 import React, { useEffect, useState } from "react";
 import { CustomEditableRowTable } from "@/shared/CustomEditableRowTable";
 import { AntdCol, AntdDivider, AntdFlex, AntdForm, AntdRadio, AntdRow, AntdTypography } from "@/core/AntdWrappers";
-import { qualificationTitlecolumns, qualificationTitleColumns } from "@/features/Settings/Programs/utils";
+import { qualificationTitlecolumns, advanceQualificationTitleColumns } from "@/features/Settings/Programs/utils";
 import { FORM_KEYS, SELECTED_PROGRAM_TYPE } from "@/features/Settings/Programs/constants";
 
-const { HONORS, DOUBLE_MINOR, MULTIPLE_EXIT } = FORM_KEYS;
+const { HONORS, DOUBLE_MINOR, MULTIPLE_EXIT, YEARS_DATA } = FORM_KEYS;
 
 const QualificationModal: React.FC<any> = ({
   form,
@@ -21,28 +21,6 @@ const QualificationModal: React.FC<any> = ({
     // Set form's multiple_exit field to "yes" on component mount
     form.setFieldValue(MULTIPLE_EXIT, "yes");
   }, [form]);
-
-  // const initialHoonorDataSource = [
-  //   {
-  //     key: "1",
-  //     additionalRequirement: "",
-  //     minCreditsHonorCourses: "",
-  //     minTotalProgramCredit: "",
-  //     qualification: "",
-  //     qualificationTitle: "",
-  //   },
-  // ];
-
-  // const initialDoubleMinorDataSource = [
-  //   {
-  //     key: "1",
-  //     additionalRequirement: "",
-  //     minCreditsHonorCourses: "",
-  //     minTotalProgramCredit: "",
-  //     qualification: "",
-  //     qualificationTitle: "",
-  //   },
-  // ];
 
   return (
     <>
@@ -80,8 +58,8 @@ const QualificationModal: React.FC<any> = ({
           <CustomEditableRowTable
             initialDataSource={[]}
             columns={qualificationTitlecolumns(selectedProgramType, additionalProgramList)}
-            handleSave={(row) => handleSave(row, HONORS)}
-            handleDelete={(key: any) => handleDelete(key, HONORS)}
+            handleSave={(row) => handleSave(row, YEARS_DATA)}
+            handleDelete={(row: any) => handleDelete(row, YEARS_DATA)}
           />
         ) : (
           <>
@@ -105,10 +83,10 @@ const QualificationModal: React.FC<any> = ({
 
                   <AntdForm.Item name={fieldName} rules={[]}>
                     <CustomEditableRowTable
-                      initialDataSource={[]} //{form.getFieldValue(fieldName)}
+                      initialDataSource={form.getFieldValue(fieldName)}
                       columns={qualificationTitlecolumns(selectedProgramType, additionalProgramList)}
                       handleSave={(row) => handleSave(row, fieldName)}
-                      handleDelete={(key: any) => handleDelete(key, fieldName)}
+                      handleDelete={(row: any) => handleDelete(row, fieldName)}
                     />
                   </AntdForm.Item>
                   <AntdDivider />
@@ -129,10 +107,10 @@ const QualificationModal: React.FC<any> = ({
 
         <AntdForm.Item name={HONORS} rules={[]}>
           <CustomEditableRowTable
-            initialDataSource={[]} //{form.getFieldValue(HONORS)}
-            columns={qualificationTitleColumns(HONORS, additionalProgramList)}
+            initialDataSource={form.getFieldValue(HONORS)} //[]
+            columns={advanceQualificationTitleColumns(HONORS, additionalProgramList)}
             handleSave={(row) => handleSave(row, HONORS)}
-            handleDelete={(key: any) => handleDelete(key, HONORS)}
+            handleDelete={(row: any) => handleDelete(row, HONORS)}
           />
         </AntdForm.Item>
 
@@ -145,10 +123,10 @@ const QualificationModal: React.FC<any> = ({
 
             <AntdForm.Item name={DOUBLE_MINOR} rules={[]}>
               <CustomEditableRowTable
-                initialDataSource={[]} //{form.getFieldValue(DOUBLE_MINOR)}
-                columns={qualificationTitleColumns(DOUBLE_MINOR, additionalProgramList)}
+                initialDataSource={form.getFieldValue(DOUBLE_MINOR)}
+                columns={advanceQualificationTitleColumns(DOUBLE_MINOR, additionalProgramList)}
                 handleSave={(row) => handleSave(row, DOUBLE_MINOR)}
-                handleDelete={(key: any) => handleDelete(key, DOUBLE_MINOR)}
+                handleDelete={(row: any) => handleDelete(row, DOUBLE_MINOR)}
               />
             </AntdForm.Item>
           </>

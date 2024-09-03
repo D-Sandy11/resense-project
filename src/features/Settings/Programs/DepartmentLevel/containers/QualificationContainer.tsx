@@ -28,13 +28,18 @@ const QualificationContainer: React.FC<any> = ({ form }) => {
     const currentData = form.getFieldValue(fieldName) || [];
     const existingIndex = currentData.findIndex((item: any) => item.key === row.key);
     const isBasic = fieldName !== HONORS && fieldName !== DOUBLE_MINOR;
+    const isMultipleExit = form.getFieldValue(MULTIPLE_EXIT) !== "b_no";
 
     const newRow = {
       ...row,
       is_basic: isBasic,
-      applicable_for_class: isBasic ? fieldName : null,
+      applicable_for_class: isMultipleExit ? (isBasic ? fieldName : null) : null,
       multiple_exit: form.getFieldValue(MULTIPLE_EXIT),
-      advanced_qual_title_type: fieldName === HONORS || fieldName === DOUBLE_MINOR ? fieldName : null,
+      advanced_qual_title_type: isMultipleExit
+        ? fieldName === HONORS || fieldName === DOUBLE_MINOR
+          ? fieldName
+          : null
+        : null,
     };
 
     let updatedDataSource;
