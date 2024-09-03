@@ -293,6 +293,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
               handleButtonClick={handleButtonClick}
               isComprehensiveQuestion={false}
               handleRemoveOption={handleRemoveOption}
+              handleAddOptions={handleAddOptions}
             />
           )}
         </NewCustomActionPopoverComponent>

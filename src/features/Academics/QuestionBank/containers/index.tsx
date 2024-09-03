@@ -9,6 +9,7 @@ import {
   useCreateQuestionBankMutation,
   useFetchQuestionBankDropdownListQuery,
   useFetchQuestionBankListQuery,
+  useFetchQuestionTypeQuery,
 } from "@/features/Academics/QuestionBank/api.ts";
 
 import { filterData, getOptionsByType, questionBankColumns } from "@/features/Academics/QuestionBank/utils.tsx";
@@ -20,10 +21,11 @@ import {
   IFilterValues,
   IQuestionBankApiCreateResponse,
   IQuestionBankApiRequestData,
+  IQuestionBankApiResponseData,
   IQuestionBankMutationResponse,
   ISubQuestion,
 } from "@/features/Academics/QuestionBank/QuestionBank";
-import { IErrorResponse } from "@/features/Settings/settings";
+import { mapValuesWithLabels } from "@/utils/mapKeyWithLabels";
 
 const { DIFFICULTY_LEVEL } = ACADEMICS_ROUTES;
 const { COMPREHENSION } = QUESTION_TYPE;
@@ -62,6 +64,8 @@ const QuestionBank = () => {
   const [subQuestions, setSubQuestions] = useState<ISubQuestion[]>([]);
   const [editingIndex, setEditingIndex] = useState<number | null>(null);
 
+  const [modifiedQuestionBank, setModifiedQuestionBank] = useState<IQuestionBankApiResponseData[]>([]);
+
   const [subQuestionType, setSubQuestionType] = useState<string>("");
   const [subOptions, setSubOptions] = useState({});
 
@@ -78,6 +82,10 @@ const QuestionBank = () => {
     pageSize,
     filterString,
   });
+
+  const { data: listData } = useFetchQuestionTypeQuery({ value: ["question_types"] });
+
+  const questionTypeOptions = listData?.data?.question_types;
 
   // function to handle when filter is applied
   const handleOnApply = (keys: string[], column: string) => {
@@ -183,10 +191,6 @@ const QuestionBank = () => {
   };
 
   useEffect(() => {
-    setOptions(getOptionsByType(questionType));
-  }, [questionType]);
-
-  useEffect(() => {
     const filterString = filterValues?.reduce((acc, { column, value }) => {
       const columnFilters = value?.map((val) => `filter[${column}][]=${val}`).join("&");
       return acc ? `${acc}&${columnFilters}` : columnFilters;
@@ -236,14 +240,7 @@ const QuestionBank = () => {
       toggleModal();
       questionType === COMPREHENSION ? comprehensive_question_form.resetFields : form.resetFields();
       setSubQuestions([]);
-    } else {
-      const error = response.error as IErrorResponse;
-
-      const fieldErrors = Object.entries(error.data).map(([field, errorMessages]) => ({
-        name: field,
-        errors: Array.isArray(errorMessages) ? errorMessages : [errorMessages as string],
-      }));
-      form.setFields(fieldErrors);
+      setOptions({});
     }
   };
 
@@ -287,6 +284,29 @@ const QuestionBank = () => {
     setOptions(updatedOptions);
   };
 
+  useEffect(() => {
+    const modifiedFacultyListData = questionBankList?.data.map((data: IQuestionBankApiResponseData) => {
+      // Since `question_type` is a string, we don't need to map over it. Directly use the string.
+      const questionTypeLabel = data?.attributes?.question_type
+        ? mapValuesWithLabels([data.attributes.question_type], questionTypeOptions)[0]
+        : undefined; // Fetch the label for question_type
+
+      return {
+        ...data,
+        attributes: {
+          ...data.attributes,
+          question_type: questionTypeLabel, // Update the `question_type` with its label
+        },
+      };
+    });
+
+    setModifiedQuestionBank(modifiedFacultyListData || []);
+  }, [questionTypeOptions, questionBankList]);
+
+  useEffect(() => {
+    setOptions(getOptionsByType(questionType));
+  }, [questionType]);
+
   return (
     <>
       {currentPath === DIFFICULTY_LEVEL_ROUTE ? (
@@ -296,7 +316,7 @@ const QuestionBank = () => {
           isModalOpen={isModalOpen}
           handleCreateClick={toggleModal}
           handleOnCancel={handleOnCancel}
-          questionBankList={questionBankList?.data || []}
+          questionBankList={modifiedQuestionBank}
           questionBankDropdownList={questionBankDropdownList?.data}
           questionBankCount={questionBankList?.count ?? 0}
           onDropdownChange={onDropdownChange}

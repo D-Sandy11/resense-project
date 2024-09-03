@@ -315,3 +315,16 @@ export interface ICreateDifficultyLevelApiResponse {
   data: IDifficultyLevelApiResponseData;
   message: string;
 }
+export interface IOption {
+  value: string;
+  label: string;
+}
+export interface IQuestionTypeListResponse {
+  success: boolean;
+  data: { question_types: IOption[] };
+  message: string;
+}
+
+export interface IQuestionTypeListRequest {
+  value: string[];
+}
