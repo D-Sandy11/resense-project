@@ -295,7 +295,6 @@ const ApprovalBasedModuleContainer: React.FC = () => {
       handleSave={handleSave}
       handleCancel={handleCancel}
       form={form}
-      attributesData={approvalList}
     />
   );
 };
