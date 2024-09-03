@@ -37,6 +37,7 @@ type IProgramAttributes = {
   status: string;
   bos_program: boolean;
   dept_uid_name: string;
+  dept_uid: string;
   edu_level: string;
   commencement_year: string;
   is_deletable: boolean;

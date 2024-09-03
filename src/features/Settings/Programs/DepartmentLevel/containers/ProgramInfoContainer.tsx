@@ -50,8 +50,9 @@ interface IProgramInfoContainer {
   form: any;
   isDraft: boolean | undefined;
   status: string | undefined;
+  isViewMode: boolean;
 }
-const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, status }) => {
+const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, status, isViewMode }) => {
   const dispatch = useAppDispatch();
   const [facultyDisabled, setFacultyDisabled] = useState(true);
 
@@ -345,6 +346,7 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
       customItemRender={customItemRender}
       isDraft={isDraft}
       isActiveStatus={isActiveStatus}
+      isViewMode={isViewMode}
     />
   );
 };

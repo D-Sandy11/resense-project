@@ -22,8 +22,9 @@ interface IProgramStructureContainer {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   form: any;
   status: string | undefined;
+  isViewMode: boolean;
 }
-const ProgramStructureContainer: React.FC<IProgramStructureContainer> = ({ form, status }) => {
+const ProgramStructureContainer: React.FC<IProgramStructureContainer> = ({ form, status, isViewMode }) => {
   const isActiveStatus = status === PROGRAM_STATUS.ACTIVE;
 
   // Selected field values
@@ -65,8 +66,6 @@ const ProgramStructureContainer: React.FC<IProgramStructureContainer> = ({ form,
 
   //Modify class data to show it to user
   const updatedClasses = programStructureData?.ae_pattern?.map((classItem) => {
-    console.log("classItem", classItem, systemConstantsData?.final_exam_conductions);
-
     return {
       ...classItem,
       final_exam_applicable: getLabelFromValue(classItem.final_exam_applicable, yesOrNoSelectOptions),
@@ -86,6 +85,7 @@ const ProgramStructureContainer: React.FC<IProgramStructureContainer> = ({ form,
       selectedProgramStructure={selectedProgramStructure}
       systemConstantsData={systemConstantsData?.data}
       classDetails={updatedClasses || []}
+      isViewMode={isViewMode}
     />
   );
 };

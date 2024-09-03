@@ -100,7 +100,7 @@ interface ISortTableProps<T extends ICommonType> {
   dataSource: T[];
   columns: ColumnsType<T>;
   scroll?: { y?: number | string; x?: number | true | string };
-  onRow?: () => { onClick: () => void };
+  onRow?: (record?: any) => { onClick: () => void };
   footer?: () => ReactNode;
   className?: string;
   isPagination?: false | TablePaginationConfig | undefined;

@@ -11,6 +11,7 @@ interface IProgramListComponent {
   organisationType: string;
   departmentsList: ISelectOption[];
   programTypesList: ISelectOption[];
+  handleRowClick: (record: IProgramListing) => void;
 }
 
 const ProgramListComponent: React.FC<IProgramListComponent> = ({
@@ -19,6 +20,7 @@ const ProgramListComponent: React.FC<IProgramListComponent> = ({
   organisationType,
   departmentsList,
   programTypesList,
+  handleRowClick,
 }) => {
   return (
     <CustomTable
@@ -27,6 +29,10 @@ const ProgramListComponent: React.FC<IProgramListComponent> = ({
       columns={departmentLevelProgramColumns(type, organisationType, departmentsList, programTypesList)}
       scroll={{ x: true }}
       className="wp100 pt-1"
+      onRow={(record: IProgramListing) => ({
+        onClick: () => handleRowClick(record),
+        style: { cursor: "pointer" }, // Change cursor to pointer
+      })}
     />
   );
 };

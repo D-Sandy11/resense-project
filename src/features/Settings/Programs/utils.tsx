@@ -171,12 +171,16 @@ export const programActionList = (status: string, item: IProgramAttributes) => {
     });
   }
 
-  actions.push({
-    key: CLOSE_PROGRAM,
-    value: "modal.closeProgram",
-    modalTitle:
-      status === PROGRAM_STATUS.CLOSED ? "settings.program.modalTitle.editclosed" : "settings.program.modalTitle.close",
-  });
+  if (item.status !== PROGRAM_STATUS.DRAFT) {
+    actions.push({
+      key: CLOSE_PROGRAM,
+      value: "modal.closeProgram",
+      modalTitle:
+        status === PROGRAM_STATUS.CLOSED
+          ? "settings.program.modalTitle.editclosed"
+          : "settings.program.modalTitle.close",
+    });
+  }
 
   return actions;
 };
@@ -220,14 +224,14 @@ export const departmentLevelProgramColumns = (
     title: translator("settings.program.columns.programType"),
     dataIndex: ["attributes", "program_type_name"],
     filters: modifyArray(programTypesList),
-    onFilter: (value: string, record: { attributes: any }) => record.attributes.program_type === value,
+    onFilter: (value: string, record: { attributes: IProgramAttributes }) => record.attributes.program_type === value,
     key: "program_type_name",
   },
   {
     title: translator("settings.program.columns.department"),
     dataIndex: ["attributes", "dept_uid_name"],
     filters: modifyArray(departmentsList),
-    onFilter: (value: string, record: { attributes: any }) => record.attributes.dept_uid === value,
+    onFilter: (value: string, record: { attributes: IProgramAttributes }) => record.attributes.dept_uid === value,
     key: "dept_uid_name",
   },
   {
@@ -255,7 +259,15 @@ export const departmentLevelProgramColumns = (
     title: "Action",
     key: "action",
     fixed: "right",
-    render: (value: { attributes: any }) => <ActionPopoverContainer item={value.attributes} />,
+    render: (value: { attributes: IProgramAttributes }) => (
+      <div
+        onClick={(e) => {
+          e.stopPropagation(); // Prevent row click event from firing
+        }}
+      >
+        <ActionPopoverContainer item={value.attributes} />
+      </div>
+    ),
   },
 ];
 
@@ -301,26 +313,27 @@ export const steps = (
   current: number,
   isDraft: boolean | undefined,
   status: string | undefined,
+  isViewMode: boolean = false,
 ): IStepItem[] => [
   {
     key: "0",
     label: translator("settings.program.stepper.label.ProgramInfo"),
-    content: <ProgramInfoContainer form={form} isDraft={isDraft} status={status} />,
+    content: <ProgramInfoContainer form={form} isDraft={isDraft} status={status} isViewMode={isViewMode} />,
   },
   {
     key: "1",
     label: translator("settings.program.stepper.label.ProgramStructure"),
-    content: <ProgramStructureContainer form={form} status={status} />,
+    content: <ProgramStructureContainer form={form} status={status} isViewMode={isViewMode} />,
   },
   {
     key: "2",
     label: translator("settings.program.stepper.label.QualificationTitle"),
-    content: <QualificationContainer form={form} current={current} />,
+    content: <QualificationContainer form={form} current={current} isViewMode={isViewMode} />,
   },
   {
     key: "3",
     label: translator("settings.program.stepper.label.BatchWiseInfo"),
-    content: <BatchWiseInfoContainer form={form} current={current} />,
+    content: <BatchWiseInfoContainer form={form} current={current} isViewMode={isViewMode} />,
   },
 ];
 

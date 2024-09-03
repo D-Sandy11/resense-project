@@ -34,7 +34,7 @@ interface IActionPopoverContainer {
 }
 
 const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => {
-  const isActiveStatus = item?.status === PROGRAM_STATUS.ACTIVE;
+  const isDraft = item?.status === PROGRAM_STATUS.DRAFT;
 
   const [isOpen, setIsOpen] = useState(false);
   const togglePopoverOpen = () => setIsOpen(!isOpen);
@@ -202,7 +202,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
       isCustomStepperModal={isEdit}
       customStepperTitle={translator("settings.program.editDepartmentTitle")}
       status={item?.status}
-      isDraftButton={!isActiveStatus}
+      isDraftButton={isDraft}
       className={isDelete ? "rs-org-modal rs-org-modal-sm" : "rs-org-modal rs-org-modal-md"}
       initialValues={updatedInitialValues(programData)}
       isLoading={isLoading}
