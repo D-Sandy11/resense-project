@@ -102,9 +102,9 @@ const CustomColumnSelector: React.FC<ICustomColumnSelector> = ({ columns, checke
             </AntdMenu.Item>
           ),
       )}
-      <AntdMenu.Divider />
       <AntdMenu.Item className="rs-org-dropdown-action-btn bg-light">
-        <AntdFlex gap="small">
+        <AntdMenu.Divider className="wp100" />
+        <AntdFlex gap="small" flex={1} className="p-0.5">
           <AntdButton type="default" onClick={resetColumns} className="flex-1">
             Reset
           </AntdButton>
@@ -129,7 +129,7 @@ const CustomColumnSelector: React.FC<ICustomColumnSelector> = ({ columns, checke
         onClick={(e) => e.preventDefault()}
         icon={<InsertRowRightOutlined />}
       >
-        <AntdTypography.Text className="rs-org-btn-grey-text fs-0.75 fw-medium">Select Columns</AntdTypography.Text>
+        <AntdTypography.Text className="rs-org-btn-grey-text fs-3 fw-medium">Select Columns</AntdTypography.Text>
         <CaretDownOutlined className="rs-org-btn-grey-right-icon" />
       </AntdButton>
     </AntdDropdown>

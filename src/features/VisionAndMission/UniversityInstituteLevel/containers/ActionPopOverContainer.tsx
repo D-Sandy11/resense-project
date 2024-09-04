@@ -508,7 +508,7 @@ const UniversityActionPopOver: React.FC<IActionPopoverContainerUniversityProps> 
             !isDeleteAction &&
             !isFreezeAction &&
             !isunFreezeAction &&
-            !(formik.isValid && formik.dirty && formik.values.documents.length > 0)
+            !(formik.isValid && formik.dirty && formik?.values?.documents?.length > 0)
           }
           toggleModal={toggleModal}
           className="full-screen-modal"
