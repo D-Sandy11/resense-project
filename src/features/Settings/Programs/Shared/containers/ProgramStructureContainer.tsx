@@ -26,6 +26,7 @@ interface IProgramStructureContainer {
 }
 const ProgramStructureContainer: React.FC<IProgramStructureContainer> = ({ form, status, isViewMode }) => {
   const isActiveStatus = status === PROGRAM_STATUS.ACTIVE;
+  const isInactiveStatus = status === PROGRAM_STATUS.CLOSED;
 
   // Selected field values
   const [selectedProgramStructure, setSelectedProgramStructure] = useState<string | null>(
@@ -78,7 +79,6 @@ const ProgramStructureContainer: React.FC<IProgramStructureContainer> = ({ form,
 
   return (
     <ProgramStructureModal
-      isActiveStatus={isActiveStatus}
       programStructureData={programStructureData}
       programStructureOptions={programStructureOptionsList}
       handleOnProgramStructure={handleOnProgramStructure}
@@ -86,6 +86,7 @@ const ProgramStructureContainer: React.FC<IProgramStructureContainer> = ({ form,
       systemConstantsData={systemConstantsData?.data}
       classDetails={updatedClasses || []}
       isViewMode={isViewMode}
+      isEditMode={isActiveStatus || isInactiveStatus}
     />
   );
 };

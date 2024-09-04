@@ -57,6 +57,7 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
   const [facultyDisabled, setFacultyDisabled] = useState(true);
 
   const isActiveStatus = status === PROGRAM_STATUS.ACTIVE;
+  const isInactiveStatus = status === PROGRAM_STATUS.CLOSED;
 
   const maxSizeMB = MAX_FILE_SIZE;
   const maxSizeBytes = maxSizeMB * 1024 * 1024;
@@ -346,7 +347,7 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
       selectedSubFacultyOfStudy={selectedSubFacultyOfStudy}
       customItemRender={customItemRender}
       isDraft={isDraft}
-      isActiveStatus={isActiveStatus}
+      isEditMode={isActiveStatus || isInactiveStatus}
       isViewMode={isViewMode}
       isDepartment={true}
     />

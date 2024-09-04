@@ -58,12 +58,23 @@ const ProgramsListContainer: React.FC<IProgramListContainer> = ({
   };
 
   //To handle edit program on submit
-  const handleOnNext = async (isLastStep: any, nextStep: any) => {
+  const handleOnNext = async (
+    _values: { [key: string]: any },
+    _currentStep: number,
+    isLastStep: boolean,
+    nextStep: () => void,
+    _isDraft: boolean,
+    handleCancel: () => void,
+  ) => {
     if (isLastStep) {
       nextStep();
     } else {
-      toggleModal();
+      handleCancel();
     }
+  };
+
+  const handleOnCancel = () => {
+    toggleModal();
   };
 
   return (
@@ -87,7 +98,7 @@ const ProgramsListContainer: React.FC<IProgramListContainer> = ({
         closable={false}
         primaryButtonText={translator("settings.program.button.continue")}
         cancelText={translator("settings.program.button.cancel")}
-        handleOnCancel={toggleModal}
+        handleOnCancel={handleOnCancel}
         handleOnSubmit={handleOnNext}
         steps={isDepartment ? steps : instituteSteps}
         isDraftButton={false}

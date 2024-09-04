@@ -75,7 +75,7 @@ interface IProgramInfoModal {
   selectedSubFacultyOfStudy: string;
   customItemRender: () => JSX.Element;
   isDraft: boolean | undefined;
-  isActiveStatus: boolean;
+  isEditMode: boolean;
   isViewMode: boolean;
   isDepartment: boolean;
 }
@@ -105,7 +105,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
   customItemRender,
   orgType,
   isDraft,
-  isActiveStatus,
+  isEditMode,
   isViewMode,
   isDepartment,
 }) => {
@@ -194,7 +194,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 ]}
                 validateTrigger={["onBlur", "onChange"]}
               >
-                <AntdSelect disabled={isActiveStatus || isViewMode} options={programTypesOptions} />
+                <AntdSelect disabled={isEditMode || isViewMode} options={programTypesOptions} />
               </AntdForm.Item>
             </AntdCol>
             <AntdCol span={8}>
@@ -211,7 +211,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 validateTrigger={["onBlur", "onChange"]}
               >
                 <AntdSelect
-                  disabled={isActiveStatus || isViewMode}
+                  disabled={isEditMode || isViewMode}
                   options={eduLevelOptions}
                   onChange={handleOnEducationlevelChange}
                 />
@@ -235,7 +235,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 validateTrigger={["onBlur", "onChange"]}
               >
                 <AntdSelect
-                  disabled={isActiveStatus || isViewMode}
+                  disabled={isEditMode || isViewMode}
                   options={departmentOptions}
                   onChange={handleOnDepartmentChange}
                 />
@@ -255,7 +255,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 validateTrigger={["onBlur", "onChange"]}
               >
                 <AntdSelect
-                  disabled={isActiveStatus || isViewMode}
+                  disabled={isEditMode || isViewMode}
                   options={commencementYearOptions}
                   onChange={handleOnCommencementYearChange}
                 />
@@ -283,7 +283,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 validateTrigger={["onBlur", "onChange"]}
               >
                 <AntdInput
-                  disabled={isActiveStatus || isViewMode}
+                  disabled={isEditMode || isViewMode}
                   placeholder={translator("settings.program.programInfo.placeholder.enrollmentNumber")}
                 />
               </AntdForm.Item>
@@ -317,7 +317,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 validateTrigger={["onBlur", "onChange"]}
               >
                 <AntdSelect
-                  disabled={isActiveStatus || isViewMode}
+                  disabled={isEditMode || isViewMode}
                   options={parentProgramOptions}
                   onChange={handleOnParentChange}
                 />
@@ -337,7 +337,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 validateTrigger={["onBlur", "onChange"]}
               >
                 <AntdSelect
-                  disabled={facultyDisabled || isActiveStatus || isViewMode}
+                  disabled={facultyDisabled || isEditMode || isViewMode}
                   options={facultiesOptions}
                   onChange={handleOnFacultyChange}
                 />
@@ -356,7 +356,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 ]}
                 validateTrigger={["onBlur", "onChange"]}
               >
-                <AntdSelect disabled={isActiveStatus || isViewMode} options={subFacultiesOptions} />
+                <AntdSelect disabled={isEditMode || isViewMode} options={subFacultiesOptions} />
               </AntdForm.Item>
             </AntdCol>
             <AntdCol span={8}>
@@ -401,7 +401,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                   },
                 ]}
               >
-                <AntdRadio.Group disabled={isActiveStatus || isViewMode}>
+                <AntdRadio.Group disabled={isEditMode || isViewMode}>
                   <AntdRadio value={true}>{translator("settings.program.programInfo.newSystemGenerated")}</AntdRadio>
                   <AntdRadio value={false}>{translator("settings.program.programInfo.newEnterManually")}</AntdRadio>
                 </AntdRadio.Group>
@@ -425,7 +425,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 validateTrigger={["onBlur", "onChange"]}
               >
                 <AntdInput
-                  disabled={isActiveStatus || isViewMode}
+                  disabled={isEditMode || isViewMode}
                   placeholder={translator("settings.program.programInfo.placeholder.programCode")}
                   onBlur={handleOnManualProgramCode}
                 />
@@ -461,7 +461,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 },
               ]}
             >
-              <AntdRadio.Group disabled={isActiveStatus || isViewMode}>
+              <AntdRadio.Group disabled={isEditMode || isViewMode}>
                 <AntdRadio value={true}>{translator("settings.program.programInfo.yes")}</AntdRadio>
                 <AntdRadio value={false}>{translator("settings.program.programInfo.no")}</AntdRadio>
               </AntdRadio.Group>
@@ -482,7 +482,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 },
               ]}
             >
-              <AntdRadio.Group disabled={isActiveStatus || isViewMode}>
+              <AntdRadio.Group disabled={isEditMode || isViewMode}>
                 <AntdRadio value={true}>{translator("settings.program.programInfo.yes")}</AntdRadio>
                 <AntdRadio value={false}>{translator("settings.program.programInfo.no")}</AntdRadio>
               </AntdRadio.Group>

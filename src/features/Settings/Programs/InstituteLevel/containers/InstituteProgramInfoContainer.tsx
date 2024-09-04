@@ -54,6 +54,7 @@ const InstituteProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, 
   const dispatch = useAppDispatch();
 
   const isActiveStatus = status === PROGRAM_STATUS.ACTIVE;
+  const isInactiveStatus = status === PROGRAM_STATUS.CLOSED;
 
   const maxSizeMB = MAX_FILE_SIZE;
   const maxSizeBytes = maxSizeMB * 1024 * 1024;
@@ -61,6 +62,7 @@ const InstituteProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, 
   //Selected form field values
   const selectedBlunodeProgramCode = AntdForm.useWatch(IS_BLUNODE_PROGRAM_CODE, form);
   const selectedEducationLevel = AntdForm.useWatch(EDUCATION_LEVEL, form);
+  const selectedFacultyOfStudy = AntdForm.useWatch(FACULTY_OF_STUDY, form);
   const selectedSubFacultyOfStudy = AntdForm.useWatch(SUB_FACULTY_OF_STUDY, form);
   const selectedParentProgram = AntdForm.useWatch(MAP_TO_PARENT_PROGRAM, form);
   const selectedCommencementYear = AntdForm.useWatch(COMMENCEMENT_YEAR, form);
@@ -116,6 +118,9 @@ const InstituteProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, 
   const programTypesOptions = systemConstantsData?.data?.[PROGRAM_TYPES];
   const facultyData = facultySubFacultyData?.data || [];
   const parentProgram = parentProgramData?.data?.attributes;
+  const subFacultiesOptions = facultyData.find((faculty: any) => faculty.value === selectedFacultyOfStudy);
+
+  console.log("subFacultiesOptions", subFacultiesOptions);
 
   //parent program options with NA value
   const parentProgramOptions = parentProgramOptionData?.data?.program_list
@@ -175,7 +180,19 @@ const InstituteProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, 
 
   //Handle on Education level change
   const handleOnFacultyChange = (value: string) => {
-    console.log(value);
+    if (facultyData) {
+      const foundObject = facultyData.find((faculty: any) => faculty.value === value);
+
+      form.setFieldsValue({
+        [SUB_FACULTY_OF_STUDY]: undefined,
+      });
+
+      if (foundObject?.sub_faculties?.length === 1) {
+        form.setFieldsValue({
+          [SUB_FACULTY_OF_STUDY]: foundObject?.sub_faculties[0]?.value,
+        });
+      }
+    }
   };
 
   //Handle on map to parent change
@@ -302,7 +319,7 @@ const InstituteProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, 
       programTypesOptions={programTypesOptions}
       eduLevelOptions={educationLevelAndCommencementYear?.data?.edu_level}
       facultiesOptions={facultyData}
-      subFacultiesOptions={facultyData[0]?.sub_faculties}
+      subFacultiesOptions={subFacultiesOptions?.sub_faculties || []}
       commencementYearOptions={commencementYearData?.data?.academic_years_dropdown}
       parentProgramOptions={parentProgramOptions}
       educationalUnitOptions={educationalUnits?.data?.educational_unit_list}
@@ -321,7 +338,7 @@ const InstituteProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, 
       selectedSubFacultyOfStudy={selectedSubFacultyOfStudy}
       customItemRender={customItemRender}
       isDraft={isDraft}
-      isActiveStatus={isActiveStatus}
+      isEditMode={isActiveStatus || isInactiveStatus}
       isViewMode={isViewMode}
       isDepartment={false}
     />

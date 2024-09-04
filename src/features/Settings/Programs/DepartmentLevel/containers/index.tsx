@@ -77,7 +77,7 @@ const DepartmentLevel: React.FC = () => {
     isLastStep: boolean,
     nextStep: () => void,
     isDraft: boolean,
-    resetFormFields: () => void,
+    handleCancel: () => void,
   ) => {
     const documentValues = values[FORM_KEYS.DOCUMENT];
     //Make POST call If currentStep === 0 && apiContextValue === null else make PUT call
@@ -96,7 +96,7 @@ const DepartmentLevel: React.FC = () => {
             await uploadSingleDocumentToDigitalOcean(data?.data?.attributes?.uid, documentValues);
           }
           toggleModal();
-          resetFormFields();
+          handleCancel();
           setApiContextValue(null);
         } else {
           if (documentValues && Object.keys(documentValues).length > 0) {
@@ -146,13 +146,13 @@ const DepartmentLevel: React.FC = () => {
 
       if (data?.success) {
         if (isDraft) {
-          toggleModal();
           setApiContextValue(null);
+          handleCancel();
         } else {
           if (isLastStep) {
             nextStep();
           } else {
-            toggleModal();
+            handleCancel();
             setApiContextValue(null);
           }
         }
@@ -233,6 +233,8 @@ const DepartmentLevel: React.FC = () => {
             handleOnSubmit={handleOnSubmit}
             steps={steps}
             initialValues={initialValues}
+            confirmationTitle={translator("settings.program.confirmModal.title")}
+            confirmationMsg={translator("settings.program.confirmModal.message")}
           />
         </AntdFlex>
 

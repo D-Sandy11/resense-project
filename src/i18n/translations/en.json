@@ -522,6 +522,10 @@
         "commencementYear": "Commencement Year",
         "closureYear": "Closure Year"
       },
+      "confirmModal": {
+        "title": "Cancel Program",
+        "message": "If you cancel, the added information will be lost. Are you sure you want to cancel program?"
+      },
       "programInfo": {
         "programPrimary": "Program Primary Details",
         "parentProgramfacultyTitle": "Parent program faculty and code details",
