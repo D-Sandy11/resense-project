@@ -1,0 +1,279 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import React, { useEffect, useState } from "react";
+import { skipToken } from "@reduxjs/toolkit/query";
+
+import { AntdForm } from "@/core/AntdWrappers";
+
+import { useAppSelector } from "@/redux/reduxHooks";
+import { RootState } from "@/redux/store";
+import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
+import CustomConfirmDeleteModal from "@/shared/CustomConfirmDeleteModal";
+import CloseProgram from "../CloseProgram";
+import CustomSpinner from "@/shared/CustomSpinner";
+
+import {
+  useCloseProgramMutation,
+  useDeleteProgramMutation,
+  useFetchCommYearOptionsQuery,
+  useFetchDepartmentsOptionsQuery,
+  useFetchEduLevelFacultyCommYearOptionsQuery,
+  useFetchProgramQuery,
+  useFetchYearOfImplementationOptionsQuery,
+  useUpdateProgramMutation,
+} from "../../api";
+import { useFetchProgramStructureConstantsQuery } from "@/features/Settings/AcademicMasters/ProgramStructures/api";
+
+import { DEPARTMENT, FORM_KEYS, INSTITUTE, PROGRAM_STATUS } from "../../constants";
+import { CLOSE_PROGRAM, DELETE, EDIT, PROGRAM_TYPES } from "@/features/Settings/constants";
+import { processProgramQualTitle, programActionList, updatedInitialValues } from "../../utils";
+import translator from "@/i18n/translator";
+import { IProgramAttributes } from "../../program";
+
+const { COMMENCEMENT_YEAR, CLOSURE_YEAR, EDUCATION_LEVEL } = FORM_KEYS;
+interface IActionPopoverContainer {
+  item: IProgramAttributes;
+  isDepartment: boolean;
+}
+
+const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, isDepartment }) => {
+  const isDraft = item?.status === PROGRAM_STATUS.DRAFT;
+
+  const [isOpen, setIsOpen] = useState(false);
+  const togglePopoverOpen = () => setIsOpen(!isOpen);
+
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const toggleModal = () => setIsModalOpen(!isModalOpen);
+
+  // Maintaining the selected action name
+  const [selectedAction, setSelectedAction] = useState<string | null>(null);
+
+  //Create a form instance
+  const [form] = AntdForm.useForm();
+
+  const isEdit = selectedAction === EDIT;
+  const isClose = selectedAction === CLOSE_PROGRAM;
+  const isDelete = selectedAction === DELETE;
+
+  const selectedCommencementYear = AntdForm.useWatch(COMMENCEMENT_YEAR, form);
+  const selectedEducationLevel = AntdForm.useWatch(EDUCATION_LEVEL, form);
+
+  const {
+    data: {
+      attributes: { org_uid },
+    },
+  } = useAppSelector((state: RootState) => state.login);
+
+  // Query to fetch system constants
+  const { data: systemConstantsData } = useFetchProgramStructureConstantsQuery({
+    value: [PROGRAM_TYPES],
+  });
+
+  // Query to fetch Departments data
+  const { data: departmentsData } = useFetchDepartmentsOptionsQuery(
+    selectedEducationLevel ? { edu_level: selectedEducationLevel } : skipToken,
+  );
+
+  // Query to fetch Education level data
+  const { data: educationLevelAndCommencementYear } = useFetchEduLevelFacultyCommYearOptionsQuery({});
+
+  // Query to fetch Commencement year  data
+  const { data: commencementYearData } = useFetchCommYearOptionsQuery({ org_uid: org_uid });
+
+  // Query to fetch Year of implementation data
+  const { data: yearOfImplementationData } = useFetchYearOfImplementationOptionsQuery(
+    selectedCommencementYear
+      ? {
+          year: selectedCommencementYear,
+        }
+      : skipToken,
+  );
+
+  // Update program  mutation
+  const [updateProgram] = useUpdateProgramMutation();
+
+  //close program mutation
+  const [deleteProgram] = useDeleteProgramMutation();
+
+  //delete program mutation
+  const [closeProgram] = useCloseProgramMutation();
+
+  //Query to fetch selected program  data
+  const { data, refetch, isLoading } = useFetchProgramQuery(
+    (isClose || isEdit) && isModalOpen
+      ? {
+          uid: item.uid,
+        }
+      : skipToken,
+  );
+
+  const programData = data?.data?.attributes;
+
+  const formName = () => {
+    switch (selectedAction) {
+      case EDIT:
+        return "editProgram";
+      case CLOSE_PROGRAM:
+        return "closeProgram";
+      case DELETE:
+        return "deleteProgram";
+      default:
+        return "deleteProgram";
+    }
+  };
+
+  //To handle edit program on submit
+  const handleOnEditSubmit = async (
+    values: any,
+    currentStep: any,
+    isLastStep: any,
+    nextStep: any,
+    isDraft: boolean,
+  ) => {
+    // Need to handle conditon for step 2 explicitly as we need to format payload
+    if (currentStep === 2) {
+      const mergedArray = [];
+      for (const key in values) {
+        if (Array.isArray(values[key])) {
+          mergedArray.push(...values[key]);
+        }
+      }
+
+      const response: any = await updateProgram({
+        data: {
+          program: {
+            multiple_exit: values.multiple_exit,
+            program_qual_title: mergedArray,
+            sub_type: isDepartment ? DEPARTMENT : INSTITUTE,
+          },
+        },
+        currentStep: currentStep,
+        programId: item.uid,
+      });
+      const { data } = response;
+
+      if (data?.success && isLastStep) {
+        if (isDraft) {
+          toggleModal();
+          refetch();
+        } else {
+          nextStep();
+          refetch();
+        }
+      }
+    } else {
+      const response: any = await updateProgram({
+        data: { program: { ...values, sub_type: isDepartment ? DEPARTMENT : INSTITUTE }, draft: isDraft },
+        currentStep: currentStep,
+        programId: item.uid,
+      });
+
+      const { data } = response;
+
+      if (data?.success) {
+        if (isDraft) {
+          toggleModal();
+          refetch();
+        } else {
+          if (isLastStep) {
+            refetch();
+            nextStep();
+          } else {
+            toggleModal();
+          }
+        }
+      }
+    }
+  };
+
+  const handleOnSubmit = async (values: any) => {
+    if (isClose) {
+      const response = await closeProgram({
+        data: {
+          program: {
+            closure_year: values[CLOSURE_YEAR],
+            sub_type: isDepartment ? DEPARTMENT : INSTITUTE,
+          },
+        },
+        programId: item.uid,
+      });
+
+      const { data } = response;
+
+      if (data?.success) {
+        toggleModal();
+      }
+    } else if (isDelete) {
+      const response = await deleteProgram(item.uid);
+
+      const { data } = response;
+      if (data?.success) {
+        toggleModal();
+      }
+    } else return;
+  };
+  const processedData = processProgramQualTitle(data?.data);
+
+  //Refetch data only if modal opened
+  useEffect(() => {
+    if ((isEdit || isClose) && isModalOpen) {
+      refetch();
+    }
+  }, [refetch, isModalOpen, isEdit, isClose]);
+
+  //Update initialvalues of program
+  useEffect(() => {
+    const newInitialValues = updatedInitialValues(programData, processedData);
+    form.setFieldsValue(newInitialValues);
+  }, [programData, form, processedData]);
+
+  return (
+    <NewCustomActionPopoverComponent
+      formName={formName()}
+      actionListArray={programActionList(programData?.status, item)}
+      form={form}
+      isOpen={isOpen}
+      togglePopoverOpen={togglePopoverOpen}
+      isModalOpen={isModalOpen}
+      toggleModal={toggleModal}
+      selectedAction={selectedAction || ""}
+      setSelectedAction={setSelectedAction}
+      handleOnEditSubmit={handleOnEditSubmit}
+      isCustomStepperModal={isEdit}
+      customStepperTitle={
+        isDepartment
+          ? translator("settings.program.editDepartmentTitle")
+          : translator("settings.program.editInstituteTitle")
+      }
+      status={item?.status}
+      isDraftButton={isDraft}
+      className={isDelete ? "rs-org-modal rs-org-modal-sm" : "rs-org-modal rs-org-modal-md"}
+      initialValues={updatedInitialValues(programData, processedData)}
+      isLoading={isLoading}
+    >
+      <AntdForm
+        layout="vertical"
+        initialValues={isDelete ? {} : updatedInitialValues(programData, processedData)}
+        form={form}
+        name={formName()}
+        onFinish={handleOnSubmit}
+      >
+        {isDelete ? (
+          <CustomConfirmDeleteModal value={item.name} />
+        ) : !isLoading ? (
+          <CloseProgram
+            isDepartment={isDepartment}
+            systemConstantsData={systemConstantsData?.data}
+            departmentOptions={departmentsData?.data}
+            eduLevelOptions={educationLevelAndCommencementYear?.data?.edu_level}
+            commencementYearOptions={commencementYearData?.data?.academic_years_dropdown}
+            yearOfImplementationOptions={yearOfImplementationData?.data?.academic_years_dropdown}
+          />
+        ) : (
+          <CustomSpinner />
+        )}
+      </AntdForm>
+    </NewCustomActionPopoverComponent>
+  );
+};
+
+export default ActionPopoverContainer;

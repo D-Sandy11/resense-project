@@ -28,6 +28,7 @@ export const SETTINGS_ROUTES = {
   FACULTY_OF_STUDY: "faculty-of-studies",
   PROGRAM_STRUCTURE: "program-structure",
   PROGRAM_ADDITIONAL_REQUIREMENT: "program-additional-requirements",
+
   //term duration
   TERM_DURATION: "term-duration" + "/*",
 
@@ -47,13 +48,25 @@ export const SETTINGS_ROUTES = {
   //board of studies
   BOARD_OF_STUDIES: "board-of-studies" + "/*",
   BOS: "bos",
+
   // approval based module
   APPROVAL_BASED_MODULE: "approval",
+
+  //programs
+  PROGRAMS: "programs" + "/*",
+
+  DEPARTMENT_LEVEL: "department-level" + "/*",
+  INSTITUTE_LEVEL: "institute-level" + "/*",
+
+  ACTIVE_PROGRAMS: "active-programs",
+  DRAFT_PROGRAMS: "draft-programs",
+  CLOSED_PROGRAMS: "closed-programs",
 };
 
 export const EMPLOYEES_ROUTES = {
   //employee record
   EMPLOYEE_RECORDS: "employee-records",
+
   //employee settings
   EMPLOYEE_SETTINGS: "employee-settings" + "/*",
   FORM_FIELDS: "form-fields",

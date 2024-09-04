@@ -1,0 +1,356 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import React, { useEffect, useState } from "react";
+import { skipToken } from "@reduxjs/toolkit/query";
+
+import { RootState } from "@/redux/store";
+import { useAppDispatch, useAppSelector } from "@/redux/reduxHooks";
+import { AntdFlex, AntdForm, AntdTypography, AntdUpload, UploadChangeParam, UploadFile } from "@/core/AntdWrappers";
+import { DeleteOutlined, PaperClipOutlined } from "@/core/AntdIconsWrappers";
+import { setNotification } from "@/shared/Notification/slice";
+
+import ProgramInfoModal from "../../Shared/components/ProgramInfoModal";
+
+import { useFetchProgramStructureConstantsQuery } from "@/features/Settings/AcademicMasters/ProgramStructures/api";
+import {
+  useFetchCommYearOptionsQuery,
+  useFetchDepartmentsOptionsQuery,
+  useFetchEducationalUnitOptionsQuery,
+  useFetchEduLevelFacultyCommYearOptionsQuery,
+  useFetchFacultySubFacultyOptionsQuery,
+  useFetchParentProgramOptionsQuery,
+  useFetchProgramQuery,
+  useFetchYearOfImplementationOptionsQuery,
+  useValidateProgramNameMutation,
+} from "../../api";
+
+import { FORM_KEYS, MAX_FILE_SIZE, DEPARTMENT as SUB_TYPE_DEPARTMENT, PROGRAM_STATUS } from "../../constants";
+import { NA, PROGRAM_TYPES } from "@/features/Settings/constants";
+import { ERROR } from "@/utils/constants/appConstants";
+import { IErrorResponse } from "@/features/Settings/settings";
+
+import translator from "@/i18n/translator";
+
+const {
+  PROGRAM_NAME,
+  SUB_FACULTY_OF_STUDY,
+  FACULTY_OF_STUDY,
+  IS_BLUNODE_PROGRAM_CODE,
+  BLUNODE_PROGRAM_CODE,
+  EDUCATION_LEVEL,
+  COMMENCEMENT_YEAR,
+  YEAR_OF_IMPLEMENTATION,
+  DEPARTMENT,
+  DOCUMENT,
+  MAP_TO_PARENT_PROGRAM,
+  INSTITUTE_PROGRAM_CODE,
+  CBCS_OR_ELECTIVE_COURSE,
+} = FORM_KEYS;
+
+interface IProgramInfoContainer {
+  form: any;
+  isDraft: boolean | undefined;
+  status: string | undefined;
+  isViewMode: boolean;
+}
+const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, status, isViewMode }) => {
+  const dispatch = useAppDispatch();
+  const [facultyDisabled, setFacultyDisabled] = useState(true);
+
+  const isActiveStatus = status === PROGRAM_STATUS.ACTIVE;
+
+  const maxSizeMB = MAX_FILE_SIZE;
+  const maxSizeBytes = maxSizeMB * 1024 * 1024;
+
+  //Selected form field values
+  const selectedBlunodeProgramCode = AntdForm.useWatch(IS_BLUNODE_PROGRAM_CODE, form);
+  const selectedEducationLevel = AntdForm.useWatch(EDUCATION_LEVEL, form);
+  const selectedDepartment = AntdForm.useWatch(DEPARTMENT, form);
+  const selectedSubFacultyOfStudy = AntdForm.useWatch(SUB_FACULTY_OF_STUDY, form);
+  const selectedParentProgram = AntdForm.useWatch(MAP_TO_PARENT_PROGRAM, form);
+  const selectedCommencementYear = AntdForm.useWatch(COMMENCEMENT_YEAR, form);
+  const selectedDocument = AntdForm.useWatch(DOCUMENT, form);
+
+  // Fetch login details from reducer
+  const {
+    data: {
+      attributes: { org_uid, organisation_type },
+    },
+  } = useAppSelector((state: RootState) => state.login);
+
+  // Query to fetch Educational Units data
+  const { data: educationalUnits } = useFetchEducationalUnitOptionsQuery({ type: "f" });
+
+  // Query to fetch system constants
+  const { data: systemConstantsData } = useFetchProgramStructureConstantsQuery({
+    value: [PROGRAM_TYPES],
+  });
+
+  // Query to fetch Education level data
+  const { data: educationLevelAndCommencementYear } = useFetchEduLevelFacultyCommYearOptionsQuery({});
+
+  // Query to fetch Departments data
+  const { data: departmentsData } = useFetchDepartmentsOptionsQuery(
+    selectedEducationLevel ? { edu_level: selectedEducationLevel } : skipToken,
+  );
+
+  // Query to fetch Commencement year  data
+  const { data: commencementYearData } = useFetchCommYearOptionsQuery({ org_uid: org_uid });
+
+  // Query to fetch parent program options data
+  const { data: parentProgramOptionData } = useFetchParentProgramOptionsQuery({
+    sub_type: SUB_TYPE_DEPARTMENT,
+    edu_level: selectedEducationLevel,
+  });
+
+  // Query to fetch parent program data
+  const { data: parentProgramData, isFetching: isParentProgramFetching } = useFetchProgramQuery(
+    selectedParentProgram && selectedParentProgram !== NA
+      ? {
+          uid: selectedParentProgram,
+        }
+      : skipToken,
+  );
+
+  // Query to fetch faculty subfaculty data
+  const { data: facultySubFacultyData, isFetching } = useFetchFacultySubFacultyOptionsQuery(
+    selectedDepartment ? { dept_uid: selectedDepartment } : skipToken,
+  );
+
+  // Query to fetch Year of implementation data
+  const { data: yearOfImplementationData } = useFetchYearOfImplementationOptionsQuery(
+    selectedCommencementYear
+      ? {
+          year: selectedCommencementYear,
+        }
+      : skipToken,
+  );
+
+  const programTypesOptions = systemConstantsData?.data?.[PROGRAM_TYPES];
+  const facultyData = facultySubFacultyData?.data || [];
+  const parentProgram = parentProgramData?.data?.attributes;
+
+  //parent program options with NA value
+  const parentProgramOptions = parentProgramOptionData?.data?.program_list
+    ? [...parentProgramOptionData.data.program_list, { value: NA, label: NA }]
+    : [{ value: NA, label: NA }];
+
+  // validate program name
+  const [validateProgramNameMutation] = useValidateProgramNameMutation();
+
+  //Handle on program change
+  const handleOnProgramName = async (event: { target: { value: string } }) => {
+    const programName = event.target.value;
+    const response = await validateProgramNameMutation({ column_name: PROGRAM_NAME, column_value: programName });
+
+    if (response?.data?.success) {
+      form.setFieldValue(PROGRAM_NAME, programName);
+    } else {
+      const error = response.error as IErrorResponse;
+      form.setFields([
+        {
+          name: PROGRAM_NAME,
+          errors: [`${error.data.base[0] || "Something went wrong"}`],
+        },
+      ]);
+    }
+  };
+
+  //Handle on program change
+  const handleOnManualProgramCode = async (event: { target: { value: string } }) => {
+    const programCode = event.target.value;
+    const response = await validateProgramNameMutation({
+      column_name: BLUNODE_PROGRAM_CODE,
+      column_value: programCode,
+    });
+
+    if (response?.data?.success) {
+      form.setFieldValue(BLUNODE_PROGRAM_CODE, programCode);
+    } else {
+      const error = response.error as IErrorResponse;
+      form.setFields([
+        {
+          name: BLUNODE_PROGRAM_CODE,
+          errors: [`${error.data.base[0] || "Something went wrong"}`],
+        },
+      ]);
+    }
+  };
+
+  //Handle on Education level change
+  const handleOnEducationlevelChange = () => {
+    form.setFieldsValue({
+      [DEPARTMENT]: undefined,
+      [FACULTY_OF_STUDY]: undefined,
+      [SUB_FACULTY_OF_STUDY]: undefined,
+      [MAP_TO_PARENT_PROGRAM]: NA,
+    });
+    setFacultyDisabled(false);
+  };
+
+  //Handle on Department change
+  const handleOnDepartmentChange = () => {
+    form.setFieldsValue({
+      [FACULTY_OF_STUDY]: undefined,
+      [SUB_FACULTY_OF_STUDY]: undefined,
+      [MAP_TO_PARENT_PROGRAM]: NA,
+    });
+
+    if (facultyData && facultyData?.length > 0) {
+      updateFacultyAndSubFaculty(facultyData);
+    }
+  };
+
+  //Handle on map to parent change
+  const handleOnParentChange = (value: string) => {
+    if (value !== NA) {
+      form.setFieldsValue({
+        [FACULTY_OF_STUDY]: parentProgram[FACULTY_OF_STUDY],
+        [SUB_FACULTY_OF_STUDY]: parentProgram[SUB_FACULTY_OF_STUDY],
+        [INSTITUTE_PROGRAM_CODE]: parentProgram[INSTITUTE_PROGRAM_CODE],
+        [CBCS_OR_ELECTIVE_COURSE]: parentProgram[CBCS_OR_ELECTIVE_COURSE],
+      });
+    } else {
+      //update faculty and subfaculrt according to department
+      updateFacultyAndSubFaculty(facultyData);
+
+      //reset INSTITUTE_PROGRAM_CODE, CBCS_OR_ELECTIVE_COURSE
+      form.setFieldsValue({
+        [INSTITUTE_PROGRAM_CODE]: null,
+        [CBCS_OR_ELECTIVE_COURSE]: undefined,
+      });
+    }
+  };
+
+  //Update faculty and subfaculty once department changes
+  const updateFacultyAndSubFaculty = (facultyData: any) => {
+    form.setFieldsValue({
+      [FACULTY_OF_STUDY]: facultyData[0]?.value,
+    });
+    setFacultyDisabled(true);
+
+    // Check if there's only one sub-faculty and set it as default
+    if (facultyData[0]?.sub_faculties?.length === 1) {
+      form.setFieldsValue({
+        [SUB_FACULTY_OF_STUDY]: facultyData[0]?.sub_faculties[0]?.value,
+      });
+    }
+  };
+
+  //handle on commencement year change
+  const handleOnCommencementYearChange = () => {
+    form.setFieldsValue({ [YEAR_OF_IMPLEMENTATION]: null });
+  };
+
+  //handle on Remove file
+  const handleRemoveFile = () => {
+    form.setFieldsValue({
+      [DOCUMENT]: null,
+    });
+  };
+
+  //Handle on file change
+  const onFileChange = (info: UploadChangeParam<UploadFile<File>>) => {
+    const fileList: any = info.fileList;
+
+    form.setFieldsValue({
+      [DOCUMENT]: {
+        uid: fileList[0].uid,
+        name: fileList[0].name,
+        status: fileList[0].status ?? "done",
+        originFileObj: fileList[0].originFileObj as File,
+      },
+    });
+  };
+
+  //File validations before file upload
+  const beforeUpload = (file: File) => {
+    if (file.size > maxSizeBytes) {
+      dispatch(
+        setNotification({
+          type: ERROR,
+          message: `${file.name} ${translator("erpCoordinator.beforeUploadMsg")} ${maxSizeMB} MB.`,
+        }),
+      );
+      return AntdUpload.LIST_IGNORE; // This will prevent the file from being added to the list
+    }
+    return false;
+  };
+
+  // Custom file list renderer for upload file field
+  const customItemRender = () => {
+    return (
+      selectedDocument && (
+        <>
+          <AntdFlex
+            className="rs-upload-list ant-upload-list-item ant-upload-list-item-done p-0.5"
+            align="middle"
+            gap="middle"
+            key={selectedDocument.name ? selectedDocument.name : selectedDocument?.attributes?.file_name}
+          >
+            <AntdFlex className="flex-1">
+              <AntdFlex align="middle" gap="small">
+                <PaperClipOutlined style={{ marginRight: 8 }} />
+                <AntdTypography.Text className="fs-4">
+                  {selectedDocument.name ? selectedDocument.name : selectedDocument?.attributes?.file_name}
+                </AntdTypography.Text>
+              </AntdFlex>
+            </AntdFlex>
+            <AntdFlex>
+              <AntdFlex align="middle" gap="small">
+                <DeleteOutlined onClick={() => handleRemoveFile()} />
+              </AntdFlex>
+            </AntdFlex>
+          </AntdFlex>
+        </>
+      )
+    );
+  };
+
+  // Effect to update form fields when facultyData is fetched
+  useEffect(() => {
+    if (facultyData && !isFetching) {
+      updateFacultyAndSubFaculty(facultyData);
+    }
+  }, [facultyData, isFetching]);
+
+  // Effect to update dependent fields when parentProgramData is fetched
+  useEffect(() => {
+    if (parentProgramData && !isParentProgramFetching && selectedParentProgram !== NA) {
+      handleOnParentChange(selectedParentProgram);
+    }
+  }, [parentProgramData, isParentProgramFetching, selectedParentProgram]);
+
+  return (
+    <ProgramInfoModal
+      programTypesOptions={programTypesOptions}
+      departmentOptions={departmentsData?.data}
+      eduLevelOptions={educationLevelAndCommencementYear?.data?.edu_level}
+      facultiesOptions={facultyData}
+      subFacultiesOptions={facultyData[0]?.sub_faculties}
+      commencementYearOptions={commencementYearData?.data?.academic_years_dropdown}
+      parentProgramOptions={parentProgramOptions}
+      educationalUnitOptions={educationalUnits?.data?.educational_unit_list}
+      yearOfImplementationOptions={yearOfImplementationData?.data?.academic_years_dropdown}
+      handleOnProgramName={handleOnProgramName}
+      handleOnEducationlevelChange={handleOnEducationlevelChange}
+      handleOnDepartmentChange={handleOnDepartmentChange}
+      handleOnCommencementYearChange={handleOnCommencementYearChange}
+      handleOnManualProgramCode={handleOnManualProgramCode}
+      handleOnParentChange={handleOnParentChange}
+      beforeUpload={beforeUpload}
+      onFileChange={onFileChange}
+      facultyDisabled={facultyDisabled}
+      orgType={organisation_type}
+      selectedBlunodeProgramCode={selectedBlunodeProgramCode}
+      selectedEducationLevel={selectedEducationLevel}
+      selectedSubFacultyOfStudy={selectedSubFacultyOfStudy}
+      customItemRender={customItemRender}
+      isDraft={isDraft}
+      isActiveStatus={isActiveStatus}
+      isViewMode={isViewMode}
+      isDepartment={true}
+    />
+  );
+};
+
+export default ProgramInfoContainer;

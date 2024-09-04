@@ -28,6 +28,7 @@ import resultToolTypeApi from "@/features/Academics/CourseManagement/CourseMaste
 import employeeLoginsApi from "@/features/Employees/EmployeeLogins/api";
 import boardOfStudyApi from "@/features/Settings/BoardOfStudies/BoardOfStudy/api";
 import approvalApi from "@/features/Settings/ApprovalBasedModule/api";
+import programApi from "@/features/Settings/Programs/api";
 
 import employeeApi from "@/features/Employees/EmployeesRecords/api";
 import erpCoordinatorsApi from "@/features/Settings/ErpCoordinator/api";
@@ -76,6 +77,7 @@ const store = configureStore({
       approvalApi.middleware,
       questionBankApi.middleware,
       toolsApi.middleware,
+      programApi.middleware,
     ]),
   devTools: true,
 });
