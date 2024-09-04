@@ -306,6 +306,7 @@ const Department = () => {
     toggleModalOpen();
     formik.resetForm();
     setComponents([{ label: "1", description: "" }]);
+    formik.setFieldValue("documents", []);
   };
 
   const formik = useFormik({
@@ -426,25 +427,29 @@ const Department = () => {
   const maxSizeBytes = maxSizeMB * 1024 * 1024;
 
   const onFileChange = (info: UploadChangeParam<UploadFile<File>>) => {
-    const fileList: UploadedFile[] = info.fileList.map((file) => {
-      return {
-        uid: file.uid,
-        name: file.name,
-        status: file.status ?? "done",
-        originFileObj: file.originFileObj as File,
-      };
-    });
+    const { file } = info;
 
-    const uploadedDocList: any = formik?.values.documents?.map((file) => file) || [];
+    // Get the current document list from the form values
+    let uploadedDocList: UploadedFile[] = formik.values.documents || [];
 
-    const existingUIDs = new Set(uploadedDocList.map((file: any) => file.uid));
+    // Handle file removal
+    if (file.status === "removed") {
+      uploadedDocList = uploadedDocList.filter((existingFile: UploadedFile) => existingFile.uid !== file.uid);
+    } else {
+      // Handle file addition
+      const existingFile = uploadedDocList.find((existingFile: UploadedFile) => existingFile.uid === file.uid);
 
-    fileList.forEach((file) => {
-      if (!existingUIDs.has(file.uid)) {
-        uploadedDocList.push(file.originFileObj);
+      if (!existingFile) {
+        uploadedDocList.push({
+          uid: file.uid,
+          name: file.name,
+          status: file.status ?? "done",
+          originFileObj: file.originFileObj as File,
+        });
       }
-    });
+    }
 
+    // Update the form with the new document list
     formik.setFieldValue("documents", uploadedDocList);
   };
 
