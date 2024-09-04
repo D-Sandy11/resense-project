@@ -2,11 +2,7 @@
 import React, { useEffect, useState } from "react";
 import { CustomEditableRowTable } from "@/shared/CustomEditableRowTable";
 import { AntdCol, AntdDivider, AntdFlex, AntdForm, AntdRadio, AntdRow, AntdTypography } from "@/core/AntdWrappers";
-import {
-  qualificationTitlecolumns,
-  advanceQualificationTitleColumns,
-  validateDetails,
-} from "@/features/Settings/Programs/utils";
+import { qualificationTitlecolumns, advanceQualificationTitleColumns } from "@/features/Settings/Programs/utils";
 import { FORM_KEYS, SELECTED_PROGRAM_TYPE } from "@/features/Settings/Programs/constants";
 
 const { HONORS, DOUBLE_MINOR, MULTIPLE_EXIT, YEARS_DATA } = FORM_KEYS;
@@ -60,7 +56,7 @@ const QualificationModal: React.FC<any> = ({
 
         {/* CustomEditableRowTable based on Multiple Exit */}
         {multipleExit === "b_no" ? (
-          <AntdForm.Item name={YEARS_DATA} rules={isViewMode ? [] : [{ validator: validateDetails(YEARS_DATA) }]}>
+          <AntdForm.Item name={YEARS_DATA} rules={[]}>
             <CustomEditableRowTable
               initialDataSource={[]}
               columns={qualificationTitlecolumns(selectedProgramType, additionalProgramList)}
@@ -89,7 +85,7 @@ const QualificationModal: React.FC<any> = ({
                     </AntdCol>
                   </AntdRow>
 
-                  <AntdForm.Item name={fieldName} rules={isViewMode ? [] : [{ validator: validateDetails(fieldName) }]}>
+                  <AntdForm.Item name={fieldName} rules={[]}>
                     <CustomEditableRowTable
                       initialDataSource={form.getFieldValue(fieldName)}
                       columns={qualificationTitlecolumns(selectedProgramType, additionalProgramList)}
@@ -114,7 +110,7 @@ const QualificationModal: React.FC<any> = ({
 
         <AntdTypography.Text className="fs-5 fw-medium">Honors </AntdTypography.Text>
 
-        <AntdForm.Item name={HONORS} rules={isViewMode ? [] : [{ validator: validateDetails(HONORS) }]}>
+        <AntdForm.Item name={HONORS} rules={[]}>
           <CustomEditableRowTable
             initialDataSource={form.getFieldValue(HONORS)} //[]
             columns={advanceQualificationTitleColumns(HONORS, additionalProgramList)}
@@ -131,7 +127,7 @@ const QualificationModal: React.FC<any> = ({
           <>
             <AntdTypography.Text className="fs-5 fw-medium">Double Minor </AntdTypography.Text>
 
-            <AntdForm.Item name={DOUBLE_MINOR} rules={isViewMode ? [] : [{ validator: validateDetails(DOUBLE_MINOR) }]}>
+            <AntdForm.Item name={DOUBLE_MINOR} rules={[]}>
               <CustomEditableRowTable
                 initialDataSource={form.getFieldValue(DOUBLE_MINOR)}
                 columns={advanceQualificationTitleColumns(DOUBLE_MINOR, additionalProgramList)}
