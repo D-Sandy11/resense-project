@@ -61,6 +61,14 @@ export const approvalBasedColumns = (handleEditClick: HandleEditClick): ColumnsT
   {
     title: "Action",
     key: "action",
-    render: (record: IModuleData) => <Button icon={<EditOutlined />} onClick={() => handleEditClick(record)} />,
+    render: (record: IModuleData) => (
+      <Tooltip
+        title={
+          record?.requester?.length === 0 && record.approver.length === 0 && record.issuer.length === 0 ? "Set" : "Edit"
+        }
+      >
+        <Button icon={<EditOutlined />} onClick={() => handleEditClick(record)} />
+      </Tooltip>
+    ),
   },
 ];

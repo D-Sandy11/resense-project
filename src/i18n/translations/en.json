@@ -51,7 +51,7 @@
       "bankDetails": "Bank Accounts",
       "educationalUnits": "Educational Units",
       "boardOfStudies": "Board of Studies",
-      "approvalBasedModule": "Approval Based Module"
+      "approvalBasedModule": "Approval Based Modules"
     },
     "approvalBasedModule": {
       "requesterName": "Student",
@@ -71,7 +71,7 @@
       "employeePlaceHolder": "Select Employee(s)",
       "approvername": "approver",
       "approverLabel": "Select Approver",
-      "saveBtn": "Save",
+      "saveBtn": "Update",
       "cancelBtn": "Cancel",
       "approverMessage": "For each Approval Level, you must select at least one value under any of Position or Employee columns.",
       "addApproverLabel": "Add Approver Level",
