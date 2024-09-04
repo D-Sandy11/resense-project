@@ -8,7 +8,7 @@ import { useAppSelector } from "@/redux/reduxHooks";
 import { RootState } from "@/redux/store";
 import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
 import CustomConfirmDeleteModal from "@/shared/CustomConfirmDeleteModal";
-import CloseProgram from "../../SharedComponents/CloseProgram";
+import CloseProgram from "../CloseProgram";
 import CustomSpinner from "@/shared/CustomSpinner";
 
 import {
@@ -23,17 +23,19 @@ import {
 } from "../../api";
 import { useFetchProgramStructureConstantsQuery } from "@/features/Settings/AcademicMasters/ProgramStructures/api";
 
-import { FORM_KEYS, PROGRAM_STATUS } from "../../constants";
+import { DEPARTMENT, FORM_KEYS, INSTITUTE, PROGRAM_STATUS } from "../../constants";
 import { CLOSE_PROGRAM, DELETE, EDIT, PROGRAM_TYPES } from "@/features/Settings/constants";
 import { processProgramQualTitle, programActionList, updatedInitialValues } from "../../utils";
 import translator from "@/i18n/translator";
+import { IProgramAttributes } from "../../program";
 
 const { COMMENCEMENT_YEAR, CLOSURE_YEAR, EDUCATION_LEVEL } = FORM_KEYS;
 interface IActionPopoverContainer {
-  item: any;
+  item: IProgramAttributes;
+  isDepartment: boolean;
 }
 
-const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => {
+const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, isDepartment }) => {
   const isDraft = item?.status === PROGRAM_STATUS.DRAFT;
 
   const [isOpen, setIsOpen] = useState(false);
@@ -141,6 +143,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
           program: {
             multiple_exit: values.multiple_exit,
             program_qual_title: mergedArray,
+            sub_type: isDepartment ? DEPARTMENT : INSTITUTE,
           },
         },
         currentStep: currentStep,
@@ -159,7 +162,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
       }
     } else {
       const response: any = await updateProgram({
-        data: { program: values, draft: isDraft },
+        data: { program: { ...values, sub_type: isDepartment ? DEPARTMENT : INSTITUTE }, draft: isDraft },
         currentStep: currentStep,
         programId: item.uid,
       });
@@ -188,6 +191,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
         data: {
           program: {
             closure_year: values[CLOSURE_YEAR],
+            sub_type: isDepartment ? DEPARTMENT : INSTITUTE,
           },
         },
         programId: item.uid,
@@ -235,7 +239,11 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
       setSelectedAction={setSelectedAction}
       handleOnEditSubmit={handleOnEditSubmit}
       isCustomStepperModal={isEdit}
-      customStepperTitle={translator("settings.program.editDepartmentTitle")}
+      customStepperTitle={
+        isDepartment
+          ? translator("settings.program.editDepartmentTitle")
+          : translator("settings.program.editInstituteTitle")
+      }
       status={item?.status}
       isDraftButton={isDraft}
       className={isDelete ? "rs-org-modal rs-org-modal-sm" : "rs-org-modal rs-org-modal-md"}
@@ -253,7 +261,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
           <CustomConfirmDeleteModal value={item.name} />
         ) : !isLoading ? (
           <CloseProgram
-            isDepartment={true}
+            isDepartment={isDepartment}
             systemConstantsData={systemConstantsData?.data}
             departmentOptions={departmentsData?.data}
             eduLevelOptions={educationLevelAndCommencementYear?.data?.edu_level}

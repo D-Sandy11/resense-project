@@ -3,7 +3,7 @@ import React from "react";
 import { AntdDivider, AntdFlex, AntdForm, AntdTypography } from "@/core/AntdWrappers";
 import { CustomEditableRowTable } from "@/shared/CustomEditableRowTable";
 import { affiliationTypeColumn, intakeInformationColumn, validateDetails } from "@/features/Settings/Programs/utils";
-import { FORM_KEYS } from "../constants";
+import { FORM_KEYS } from "../../constants";
 
 const { PROGRAM_AFFILIATION, PROGRAM_INTAKE } = FORM_KEYS;
 

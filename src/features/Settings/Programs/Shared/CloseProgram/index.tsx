@@ -83,23 +83,22 @@ const CloseProgram: React.FC<ICloseProgram> = ({
               <AntdSelect disabled options={eduLevelOptions} />
             </AntdForm.Item>
           </AntdCol>
-          {isDepartment && (
-            <AntdCol span={8}>
-              <CustomAsteriskMark value={"Department"} />
-              <AntdForm.Item
-                required
-                name={DEPARTMENT}
-                rules={[
-                  {
-                    required: true,
-                    message: "Required Field",
-                  },
-                ]}
-              >
-                <AntdSelect disabled options={departmentOptions} />
-              </AntdForm.Item>
-            </AntdCol>
-          )}
+          <AntdCol span={8} style={{ display: isDepartment ? "block" : "none" }}>
+            <CustomAsteriskMark value={"Department"} hidden={!isDepartment} />
+            <AntdForm.Item
+              hidden={!isDepartment}
+              required
+              name={DEPARTMENT}
+              rules={[
+                {
+                  required: isDepartment,
+                  message: "Required Field",
+                },
+              ]}
+            >
+              <AntdSelect disabled options={departmentOptions} />
+            </AntdForm.Item>
+          </AntdCol>
           <AntdCol span={8}>
             <CustomAsteriskMark value={"Commencement Year"} />
             <AntdForm.Item

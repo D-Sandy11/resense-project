@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { skipToken } from "@reduxjs/toolkit/query";
 
-import ProgramStructureModal from "../../SharedComponents/ProgramStructureModal";
+import ProgramStructureModal from "../components/ProgramStructureModal";
 
 import { useFetchProgramStructureOptionsQuery, useFetchProgramStructureQuery } from "../../api";
 import { useFetchProgramStructureConstantsQuery } from "@/features/Settings/AcademicMasters/ProgramStructures/api";

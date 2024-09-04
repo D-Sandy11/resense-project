@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import React, { useEffect } from "react";
 import { useFetchAffiliationTypeOptionsQuery, useFetchCommYearOptionsQuery, useFetchProgramQuery } from "../../api";
-import BatchWiseInfoModal from "../../SharedComponents/BatchWiseInfoModal";
+import BatchWiseInfoModal from "../components/BatchWiseInfoModal";
 import { skipToken } from "@reduxjs/toolkit/query";
 import { FORM_KEYS } from "../../constants";
 import { mapResponseInArrayOfObject } from "../../utils";

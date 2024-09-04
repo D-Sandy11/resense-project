@@ -8,7 +8,7 @@ import { AntdFlex, AntdForm, AntdTypography, AntdUpload, UploadChangeParam, Uplo
 import { DeleteOutlined, PaperClipOutlined } from "@/core/AntdIconsWrappers";
 import { setNotification } from "@/shared/Notification/slice";
 
-import ProgramInfoModal from "../../SharedComponents/ProgramInfoModal";
+import ProgramInfoModal from "../../Shared/components/ProgramInfoModal";
 
 import { useFetchProgramStructureConstantsQuery } from "@/features/Settings/AcademicMasters/ProgramStructures/api";
 import {
@@ -347,6 +347,7 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
       isDraft={isDraft}
       isActiveStatus={isActiveStatus}
       isViewMode={isViewMode}
+      isDepartment={true}
     />
   );
 };

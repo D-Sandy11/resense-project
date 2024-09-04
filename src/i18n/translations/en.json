@@ -483,6 +483,14 @@
       }
     },
     "program": {
+      "departmentTitle": "Department-level Programs",
+      "createDepartmentTitle": "Create Department-level Program",
+      "editDepartmentTitle": "Edit Department-level Programs",
+
+      "instituteTitle": "Institute-level Programs",
+      "createInstituteTitle": "Create Institute-level Program",
+      "editInstituteTitle": "Edit Institute-level Programs",
+
       "activeProgram": "Active Programs",
       "draftProgram": "Draft Programs ",
       "inactiveProgram": "Closed Programs ",
@@ -514,11 +522,7 @@
         "commencementYear": "Commencement Year",
         "closureYear": "Closure Year"
       },
-      "departmentTiltle": "Department-level Programs",
-      "editDepartmentTitle": "Edit Department-level Programs",
-
       "programInfo": {
-        "title": "Create Department-level Program",
         "programPrimary": "Program Primary Details",
         "parentProgramfacultyTitle": "Parent program faculty and code details",
         "newSystemGenerated": "New - System Generated",
@@ -567,7 +571,6 @@
           "parentProgram": "Please select parent program",
           "facultyOfStudy": "Please select faculty of study",
           "subFacultyOfStudy": "Please select sub-faculty of study",
-          "instituteProgramCode": "Please enter institute program code",
           "instituteProgramCodeAlphanumeric": "Institute program code must be alphanumeric",
           "blunodeProgramCode": "Please select BluNode program code",
           "blunodeProgramCodeInput": "Please Enter BluNode program code",

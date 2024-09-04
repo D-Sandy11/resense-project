@@ -15,15 +15,18 @@ import {
   AntdButton,
   UploadChangeParam,
   UploadFile,
+  AntdTooltip,
 } from "@/core/AntdWrappers";
-import { UploadOutlined } from "@/core/AntdIconsWrappers";
+import { InfoCircleOutlined, UploadOutlined } from "@/core/AntdIconsWrappers";
 
 import translator from "@/i18n/translator";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import { clientIdExp, nameRegx, programCodeRegex } from "@/utils/constants/validateConstant";
-import { DIPLOMA_KEY, ENGG_KEY, FORM_KEYS, UG_KEY } from "../constants";
-import { NA, UNIVERSITY } from "../../constants";
-import { ISelectOption } from "../../settings";
+import { DIPLOMA_KEY, ENGG_KEY, FORM_KEYS, UG_KEY } from "../../constants";
+import { NA, UNIVERSITY } from "../../../constants";
+import { ISelectOption } from "../../../settings";
+
+import { themeConfig } from "@/ThemeConfig";
 
 const {
   EDUCATIONAL_UNIT,
@@ -58,13 +61,14 @@ interface IProgramInfoModal {
   yearOfImplementationOptions?: ISelectOption[];
   handleOnProgramName: (event: { target: { value: string } }) => void;
   handleOnEducationlevelChange: () => void;
-  handleOnDepartmentChange: () => void;
+  handleOnDepartmentChange?: () => void;
   handleOnCommencementYearChange: () => void;
   handleOnManualProgramCode: (event: { target: { value: string } }) => void;
   handleOnParentChange: (value: string) => void;
+  handleOnFacultyChange?: (value: string) => void;
   beforeUpload: any;
   onFileChange: (info: UploadChangeParam<UploadFile<File>>) => void;
-  facultyDisabled: boolean;
+  facultyDisabled?: boolean;
   orgType: string;
   selectedBlunodeProgramCode: boolean;
   selectedEducationLevel: string;
@@ -73,6 +77,7 @@ interface IProgramInfoModal {
   isDraft: boolean | undefined;
   isActiveStatus: boolean;
   isViewMode: boolean;
+  isDepartment: boolean;
 }
 const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
   programTypesOptions,
@@ -90,9 +95,10 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
   handleOnCommencementYearChange,
   handleOnParentChange,
   handleOnManualProgramCode,
+  handleOnFacultyChange,
   beforeUpload,
   onFileChange,
-  facultyDisabled,
+  facultyDisabled = false,
   selectedBlunodeProgramCode,
   selectedEducationLevel,
   selectedSubFacultyOfStudy,
@@ -101,6 +107,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
   isDraft,
   isActiveStatus,
   isViewMode,
+  isDepartment,
 }) => {
   //To check if FyAcademicsApplicable applicable or not
   const isFyAcademicsApplicable = selectedEducationLevel === UG_KEY && selectedSubFacultyOfStudy === ENGG_KEY;
@@ -210,14 +217,18 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 />
               </AntdForm.Item>
             </AntdCol>
-            <AntdCol span={8}>
-              <CustomAsteriskMark value={translator("settings.program.programInfo.label.department")} />
+            <AntdCol span={8} style={{ display: isDepartment ? "block" : "none" }}>
+              <CustomAsteriskMark
+                value={translator("settings.program.programInfo.label.department")}
+                hidden={!isDepartment}
+              />
               <AntdForm.Item
+                hidden={!isDepartment}
                 required
                 name={DEPARTMENT}
                 rules={[
                   {
-                    required: !isDraft,
+                    required: isDepartment && !isDraft,
                     message: translator("settings.program.programInfo.message.department"),
                   },
                 ]}
@@ -325,7 +336,11 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 ]}
                 validateTrigger={["onBlur", "onChange"]}
               >
-                <AntdSelect disabled={facultyDisabled || isActiveStatus || isViewMode} options={facultiesOptions} />
+                <AntdSelect
+                  disabled={facultyDisabled || isActiveStatus || isViewMode}
+                  options={facultiesOptions}
+                  onChange={handleOnFacultyChange}
+                />
               </AntdForm.Item>
             </AntdCol>
             <AntdCol span={8}>
@@ -345,18 +360,23 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
               </AntdForm.Item>
             </AntdCol>
             <AntdCol span={8}>
-              <CustomAsteriskMark
-                value={translator("settings.program.programInfo.label.instituteProgramCode")}
-                isTooltip={true}
-                toolipText={translator("settings.program.programInfo.instituteProgramCode")}
-              />
               <AntdForm.Item
+                label={
+                  <span>
+                    {translator("settings.program.programInfo.label.instituteProgramCode")}
+                    <AntdTooltip
+                      placement="right"
+                      title={translator("settings.program.programInfo.instituteProgramCode")}
+                    >
+                      <InfoCircleOutlined
+                        className="mb-0.5"
+                        style={{ color: themeConfig.token.secondaryGrey, marginLeft: 8 }}
+                      />
+                    </AntdTooltip>
+                  </span>
+                }
                 name={INSTITUTE_PROGRAM_CODE}
                 rules={[
-                  {
-                    required: !isDraft,
-                    message: translator("settings.program.programInfo.message.instituteProgramCode"),
-                  },
                   {
                     pattern: clientIdExp,
                     message: translator("settings.program.programInfo.message.instituteProgramCodeAlphanumeric"),

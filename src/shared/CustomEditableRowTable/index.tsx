@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import type { ColumnType } from "antd/es/table";
 import { AntdButton, AntdSpace, AntdTypography } from "@/core/AntdWrappers";
 import { DeleteOutlined, PlusOutlined } from "@/core/AntdIconsWrappers";
-import { EditableRow, EditableCell } from "@/features/Settings/Programs/SharedComponents/EditableRowsCells";
+import { EditableRow, EditableCell } from "@/features/Settings/Programs/Shared/EditableRowsCells";
 import { CustomTable } from "@/shared/CustomTable";
 
 interface EditableColumnType<T> extends ColumnType<T> {

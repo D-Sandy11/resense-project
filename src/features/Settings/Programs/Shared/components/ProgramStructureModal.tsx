@@ -13,12 +13,12 @@ import {
 } from "@/core/AntdWrappers";
 import { CustomTable } from "@/shared/CustomTable";
 
-import { ISelectOption } from "../../settings";
-import { ACADEMIC_PATTERN_CONSTANTS } from "../../AcademicMasters/ProgramStructures/constants";
-import { FORM_KEYS } from "../constants";
+import { ISelectOption } from "../../../settings";
+import { ACADEMIC_PATTERN_CONSTANTS } from "../../../AcademicMasters/ProgramStructures/constants";
+import { FORM_KEYS } from "../../constants";
 import { getLabelFromValue } from "@/utils/mapKeyWithLabels";
-import { yesOrNoSelectOptions } from "../../utils";
-import { examPatterColumn, termTypesColumns } from "../utils";
+import { yesOrNoSelectOptions } from "../../../utils";
+import { examPatterColumn, termTypesColumns } from "../../utils";
 import translator from "@/i18n/translator";
 
 const { Text } = Typography;

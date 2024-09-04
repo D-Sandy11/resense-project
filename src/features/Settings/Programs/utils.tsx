@@ -1,21 +1,22 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 // import { IAction } from "@/shared/NewCustomActionPopover/newCustomActionPopover";
-import ActionPopoverContainer from "./DepartmentLevel/containers/ActionPopoverContainer";
+import ActionPopoverContainer from "./Shared/containers/ActionPopoverContainer";
 import { DELETE, EDIT, CLOSE_PROGRAM } from "../constants";
 import { SETTINGS_ROUTES } from "@/utils/constants/routeConstants";
 import { FORM_KEYS, PROGRAM_STATUS } from "./constants";
-import ProgramsListContainer from "./DepartmentLevel/containers/ProgramsListContainer";
+import ProgramsListContainer from "./ProgramsListContainer";
 import getColumnSearchProps from "@/utils/helpers/columnHelper";
 import translator from "@/i18n/translator";
 import ProgramInfoContainer from "./DepartmentLevel/containers/ProgramInfoContainer";
-import ProgramStructureContainer from "./DepartmentLevel/containers/ProgramStructureContainer";
-import QualificationContainer from "./DepartmentLevel/containers/QualificationContainer";
-import BatchWiseInfoContainer from "@/features/Settings/Programs/DepartmentLevel/containers/BatchWiseInfoContainer";
+import ProgramStructureContainer from "./Shared/containers/ProgramStructureContainer";
+import QualificationContainer from "./Shared/containers/QualificationContainer";
+import BatchWiseInfoContainer from "@/features/Settings/Programs/Shared/containers/BatchWiseInfoContainer";
 
 import { IDeptProgramColumns, IProgramAttributes, IProgramList } from "./program";
 import { ISelectOption } from "../settings";
 import { IStepItem } from "@/shared/CustomStepper";
 import { modifyArray } from "@/utils/mapKeyWithLabels";
+import InstituteProgramInfoContainer from "./InstituteLevel/containers/InstituteProgramInfoContainer";
 
 const { ACTIVE_PROGRAMS, DRAFT_PROGRAMS, CLOSED_PROGRAMS } = SETTINGS_ROUTES;
 
@@ -110,9 +111,11 @@ export const initialValues: any = {
 //Keeping this in utils because its reusable
 export const tabItems = (
   programList: IProgramList,
+  isLoading: boolean,
   organisationType: string,
-  departmentsList: ISelectOption[],
+  departmentsList: ISelectOption[] = [],
   programTypesList: ISelectOption[],
+  isDepartment: boolean,
 ) => [
   {
     key: ACTIVE_PROGRAMS,
@@ -120,10 +123,12 @@ export const tabItems = (
     children: (
       <ProgramsListContainer
         type={ACTIVE_PROGRAMS}
-        programList={programList?.active}
+        programList={programList?.active || []}
         organisationType={organisationType}
         departmentsList={departmentsList}
         programTypesList={programTypesList}
+        isDepartment={isDepartment}
+        isLoading={isLoading}
       />
     ),
   },
@@ -133,10 +138,12 @@ export const tabItems = (
     children: (
       <ProgramsListContainer
         type={DRAFT_PROGRAMS}
-        programList={programList?.draft}
+        programList={programList?.draft || []}
         organisationType={organisationType}
         departmentsList={departmentsList}
         programTypesList={programTypesList}
+        isDepartment={isDepartment}
+        isLoading={isLoading}
       />
     ),
   },
@@ -146,10 +153,12 @@ export const tabItems = (
     children: (
       <ProgramsListContainer
         type={CLOSED_PROGRAMS}
-        programList={programList?.inactive}
+        programList={programList?.inactive || []}
         organisationType={organisationType}
         departmentsList={departmentsList}
         programTypesList={programTypesList}
+        isDepartment={isDepartment}
+        isLoading={isLoading}
       />
     ),
   },
@@ -204,11 +213,12 @@ export const programActionList = (status: string, item: IProgramAttributes) => {
 };
 
 //Program list columns
-export const departmentLevelProgramColumns = (
+export const programColumns = (
   type: string,
   organisationType: string,
-  departmentsList: ISelectOption[],
+  departmentsList: ISelectOption[] = [],
   programTypesList: ISelectOption[],
+  isDepartment: boolean,
 ): IDeptProgramColumns[] => [
   {
     title: translator("settings.program.columns.programName"),
@@ -249,6 +259,7 @@ export const departmentLevelProgramColumns = (
     title: translator("settings.program.columns.department"),
     dataIndex: ["attributes", "dept_uid_name"],
     filters: modifyArray(departmentsList),
+    hidden: !isDepartment,
     onFilter: (value: string, record: { attributes: IProgramAttributes }) => record.attributes.dept_uid === value,
     key: "dept_uid_name",
   },
@@ -283,7 +294,7 @@ export const departmentLevelProgramColumns = (
           e.stopPropagation(); // Prevent row click event from firing
         }}
       >
-        <ActionPopoverContainer item={value.attributes} />
+        <ActionPopoverContainer item={value.attributes} isDepartment={isDepartment} />
       </div>
     ),
   },
@@ -337,6 +348,36 @@ export const steps = (
     key: "0",
     label: translator("settings.program.stepper.label.ProgramInfo"),
     content: <ProgramInfoContainer form={form} isDraft={isDraft} status={status} isViewMode={isViewMode} />,
+  },
+  {
+    key: "1",
+    label: translator("settings.program.stepper.label.ProgramStructure"),
+    content: <ProgramStructureContainer form={form} status={status} isViewMode={isViewMode} />,
+  },
+  {
+    key: "2",
+    label: translator("settings.program.stepper.label.QualificationTitle"),
+    content: <QualificationContainer form={form} current={current} isViewMode={isViewMode} />,
+  },
+  {
+    key: "3",
+    label: translator("settings.program.stepper.label.BatchWiseInfo"),
+    content: <BatchWiseInfoContainer form={form} current={current} isViewMode={isViewMode} />,
+  },
+];
+
+// Institute Steps
+export const instituteSteps = (
+  form: any,
+  current: number,
+  isDraft: boolean | undefined,
+  status: string | undefined,
+  isViewMode: boolean = false,
+): IStepItem[] => [
+  {
+    key: "0",
+    label: translator("settings.program.stepper.label.ProgramInfo"),
+    content: <InstituteProgramInfoContainer form={form} isDraft={isDraft} status={status} isViewMode={isViewMode} />,
   },
   {
     key: "1",

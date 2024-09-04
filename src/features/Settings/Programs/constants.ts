@@ -5,6 +5,8 @@ export const PROGRAM_STATUS = {
 };
 
 export const DEPARTMENT = "department";
+export const INSTITUTE = "institute";
+
 export const MAX_FILE_SIZE = 5;
 export const PROGRAM_TYPE = "program";
 export const UG_KEY = "b_ug";

@@ -1,14 +1,14 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import React, { useState } from "react";
 
-import ProgramListComponent from "../../SharedComponents/ProgramListComponent";
+import ProgramListComponent from "./Shared/components/ProgramListComponent";
 
-import { IProgramListing } from "../../program";
+import { IProgramListing } from "./program";
 import { ISelectOption } from "@/features/Settings/settings";
 import CustomStepperModal from "@/shared/CustomStepperModal";
 import translator from "@/i18n/translator";
-import { processProgramQualTitle, steps, updatedInitialValues } from "../../utils";
-import { useFetchProgramQuery } from "../../api";
+import { instituteSteps, processProgramQualTitle, steps, updatedInitialValues } from "./utils";
+import { useFetchProgramQuery } from "./api";
 import { skipToken } from "@reduxjs/toolkit/query";
 
 interface IProgramListContainer {
@@ -17,6 +17,8 @@ interface IProgramListContainer {
   organisationType: string;
   departmentsList: ISelectOption[];
   programTypesList: ISelectOption[];
+  isDepartment: boolean;
+  isLoading: boolean;
 }
 const ProgramsListContainer: React.FC<IProgramListContainer> = ({
   type,
@@ -24,6 +26,8 @@ const ProgramsListContainer: React.FC<IProgramListContainer> = ({
   organisationType,
   departmentsList,
   programTypesList,
+  isDepartment,
+  isLoading,
 }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const toggleModal = () => setIsModalOpen(!isModalOpen);
@@ -31,7 +35,11 @@ const ProgramsListContainer: React.FC<IProgramListContainer> = ({
   const [selectedRowUid, setSelectedRowUid] = useState("");
 
   //Query to fetch selected program  data
-  const { data, refetch, isLoading } = useFetchProgramQuery(
+  const {
+    data,
+    refetch,
+    isLoading: isProgramLoadinng,
+  } = useFetchProgramQuery(
     selectedRowUid
       ? {
           uid: selectedRowUid,
@@ -67,6 +75,8 @@ const ProgramsListContainer: React.FC<IProgramListContainer> = ({
         departmentsList={departmentsList}
         programTypesList={programTypesList}
         handleRowClick={handleRowClick}
+        isDepartment={isDepartment}
+        isLoading={isLoading}
       />
       <CustomStepperModal
         className="full-screen-modal"
@@ -79,10 +89,10 @@ const ProgramsListContainer: React.FC<IProgramListContainer> = ({
         cancelText={translator("settings.program.button.cancel")}
         handleOnCancel={toggleModal}
         handleOnSubmit={handleOnNext}
-        steps={steps}
+        steps={isDepartment ? steps : instituteSteps}
         isDraftButton={false}
         initialValues={updatedInitialValues(programData, processedData)}
-        isLoading={isLoading}
+        isLoading={isProgramLoadinng}
         isViewMode={true}
       />
     </>

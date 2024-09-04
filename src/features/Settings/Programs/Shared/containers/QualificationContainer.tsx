@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import React, { useState } from "react";
 import { useFetchAdditionalProgramDetailsQuery, useFetchProgramStructureQuery } from "../../api";
-import QualificationModal from "../../SharedComponents/QualificationModal";
+import QualificationModal from "../components/QualificationModal";
 import { skipToken } from "@reduxjs/toolkit/query";
 import { FORM_KEYS } from "../../constants";
 

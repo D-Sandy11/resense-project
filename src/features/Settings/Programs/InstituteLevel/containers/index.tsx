@@ -1,7 +1,249 @@
-import React from "react";
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import React, { createContext, useState } from "react";
+
+import { RootState } from "@/redux/store";
+import { useAppDispatch, useAppSelector } from "@/redux/reduxHooks";
+import { AntdButton, AntdFlex, AntdTypography } from "@/core/AntdWrappers";
+import { s3ClientSingleton } from "@/shared/DigitalOceanDocsUtils/Containers/S3Client";
+import CustomTabs from "@/shared/CustomTab";
+import CustomStepperModal from "@/shared/CustomStepperModal";
+
+import programApi, { useCreateProgramMutation, useFetchProgramListQuery, useUpdateProgramMutation } from "../../api";
+import { setNotification } from "@/shared/Notification/slice";
+import { useUploadDocumentMutation } from "@/shared/DigitalOceanDocsUtils/api";
+import { useFetchProgramStructureConstantsQuery } from "@/features/Settings/AcademicMasters/ProgramStructures/api";
+
+import { SCHEMA_NAMES } from "@/shared/DigitalOceanDocsUtils/constants";
+import { FORM_KEYS, INSTITUTE, PROGRAM_STATUS, PROGRAM_TYPE } from "../../constants";
+import { SUCCESS } from "@/utils/constants/appConstants";
+import { PROGRAM_TYPES } from "@/features/Settings/constants";
+import { IDocumentsPathArray } from "@/features/Settings/ErpCoordinator/containers/ErpCoordinatorListing";
+import { initialValues, instituteSteps, tabItems } from "../../utils";
+import translator from "@/i18n/translator";
+
+interface IAPIContextType {
+  uid: string;
+}
+
+export const APIContext = createContext<IAPIContextType | null>(null);
 
 const InstituteLevel: React.FC = () => {
-  return <></>;
+  const dispatch = useAppDispatch();
+
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const toggleModal = () => setIsModalOpen(!isModalOpen);
+
+  // Dynamic context value
+  const [apiContextValue, setApiContextValue] = useState<IAPIContextType | null>(null);
+
+  //Fetch login details from the reducer
+  const {
+    data: { attributes },
+  } = useAppSelector((state: RootState) => state.login);
+
+  const organisationType = attributes?.organisation_type;
+
+  // Query to fetch program list
+  const { data: programList, isLoading } = useFetchProgramListQuery({ filter: { sub_type: INSTITUTE } });
+
+  // Query to fetch system constants
+  const { data: systemConstantsData } = useFetchProgramStructureConstantsQuery({
+    value: [PROGRAM_TYPES],
+  });
+  const programTypesList = systemConstantsData?.data?.program_types;
+
+  // Create program  mutation
+  const [createProgram] = useCreateProgramMutation();
+
+  // Update program  mutation
+  const [updateProgram] = useUpdateProgramMutation();
+
+  //Upload document mutation
+  const [uploadDocument] = useUploadDocumentMutation();
+
+  //To handle on program submit
+  const handleInstituteOnSubmit = async (
+    values: { [key: string]: any },
+    currentStep: number,
+    isLastStep: boolean,
+    nextStep: () => void,
+    isDraft: boolean,
+    resetFormFields: () => void,
+  ) => {
+    const documentValues = values[FORM_KEYS.DOCUMENT];
+    //Make POST call If currentStep === 0 && apiContextValue === null else make PUT call
+    if (currentStep === 0 && apiContextValue === null) {
+      const response: any = await createProgram({
+        data: { program: { ...values, sub_type: INSTITUTE }, draft: isDraft },
+        currentStep: currentStep,
+      });
+
+      const { data } = response;
+
+      //Handling after Successful API call
+      if (data?.success) {
+        if (isDraft) {
+          if (documentValues && Object.keys(documentValues).length > 0) {
+            await uploadSingleDocumentToDigitalOcean(data?.data?.attributes?.uid, documentValues);
+          }
+          toggleModal();
+          resetFormFields();
+          setApiContextValue(null);
+        } else {
+          if (documentValues && Object.keys(documentValues).length > 0) {
+            await uploadSingleDocumentToDigitalOcean(data?.data?.attributes?.uid, documentValues);
+          }
+          setApiContextValue({ uid: data?.data?.attributes?.uid });
+          nextStep();
+        }
+      }
+    } else if (currentStep === 2) {
+      const mergedArray = [];
+      for (const key in values) {
+        if (Array.isArray(values[key])) {
+          mergedArray.push(...values[key]);
+        }
+      }
+
+      const payLoad = {
+        multiple_exit: values.multiple_exit,
+        program_qual_title: mergedArray,
+      };
+
+      const response: any = await updateProgram({
+        data: { program: { ...payLoad, sub_type: INSTITUTE } },
+        currentStep: currentStep,
+        programId: apiContextValue?.uid || "",
+      });
+
+      const { data } = response;
+      if (data?.success && isLastStep) {
+        nextStep();
+      }
+    } else {
+      const response: any = await updateProgram({
+        data: {
+          program: {
+            ...values,
+            status: currentStep === 3 && !isDraft ? PROGRAM_STATUS.ACTIVE : "",
+            sub_type: INSTITUTE,
+          },
+          draft: isDraft,
+        },
+        currentStep: currentStep,
+        programId: apiContextValue?.uid || "",
+      });
+
+      const { data } = response;
+
+      if (data?.success) {
+        if (isDraft) {
+          toggleModal();
+          setApiContextValue(null);
+        } else {
+          if (isLastStep) {
+            nextStep();
+          } else {
+            toggleModal();
+            setApiContextValue(null);
+          }
+        }
+      }
+    }
+  };
+
+  //To handle on stepper cancel
+  const handleonStepperCancel = () => {
+    toggleModal();
+    setApiContextValue(null);
+  };
+
+  //To handle the document upload to the digital ocean
+  const uploadSingleDocumentToDigitalOcean = async (programUid: string, file: any) => {
+    const documentsPathArray = [];
+    const filePath = `${s3ClientSingleton.bucketName}/${attributes?.org_uid}/${SCHEMA_NAMES.PROGRAM}/${programUid}/${file.name}`;
+    documentsPathArray.push({ documentName: file.name, documentPath: filePath });
+
+    const response = await s3ClientSingleton.uploadFile(filePath, file);
+    if (response) {
+      uploadFileApiCall(documentsPathArray, programUid);
+    }
+  };
+
+  //To upoload the document to the digital ocean
+  const uploadFileApiCall = async (documentsArray: IDocumentsPathArray[], programUid: string) => {
+    try {
+      const documentsRequestArray = documentsArray?.map((doc) => ({
+        file_name: doc.documentName,
+        url: doc.documentPath,
+        resourceable_id: programUid,
+        resourceable_type: PROGRAM_TYPE,
+        org_uid: attributes?.org_uid,
+      }));
+
+      const saveDocUrlsToBackendRequestParams = {
+        documents: documentsRequestArray,
+      };
+
+      const response = await uploadDocument(saveDocUrlsToBackendRequestParams);
+
+      if (response?.data) {
+        dispatch(programApi.util.invalidateTags(["programList"]));
+        dispatch(setNotification({ type: SUCCESS, message: translator("documents.documentsUploadSuccess") }));
+      }
+
+      console.log("Upload files to backend api response", response);
+    } catch (error) {
+      // TODO: add console.error everywhere
+      console.log("Error while multiple files api call", error);
+    }
+  };
+
+  return (
+    //Added context provider if uid is necessary in all steps of the form
+    <APIContext.Provider value={apiContextValue}>
+      <AntdFlex vertical gap="middle" className="flex-1 ovf-y p-1">
+        <AntdFlex justify="space-between" gap="middle" align="center">
+          <AntdTypography.Title level={5} className="fw-bold">
+            {translator("settings.program.instituteTitle")}
+          </AntdTypography.Title>
+
+          <AntdButton type="primary" ghost onClick={toggleModal}>
+            {translator("settings.program.button.createProgram")}
+          </AntdButton>
+
+          <CustomStepperModal
+            className="full-screen-modal"
+            title={translator("settings.program.createInstituteTitle")}
+            isOpen={isModalOpen}
+            width={1000}
+            formName={"instituteCreateProgram"}
+            closable={false}
+            primaryButtonText={translator("settings.program.button.continue")}
+            cancelText={translator("settings.program.button.cancel")}
+            handleOnCancel={handleonStepperCancel}
+            handleOnSubmit={handleInstituteOnSubmit}
+            steps={instituteSteps}
+            initialValues={initialValues}
+          />
+        </AntdFlex>
+
+        <AntdFlex className="rs-page-content flex-1 ovf-y flex-column">
+          <AntdFlex className="flex-1 ovf-y">
+            <AntdFlex className="flex-column p-rel flex-1 ovf-y" gap={12}>
+              <AntdFlex className="rs-card flex-column bg-light p-rel mh100 ovf-y">
+                <AntdFlex vertical gap="large" className="p-1 flex-1 ovf-y">
+                  <CustomTabs
+                    items={tabItems(programList?.data, isLoading, organisationType, [], programTypesList, false)}
+                  />
+                </AntdFlex>
+              </AntdFlex>
+            </AntdFlex>
+          </AntdFlex>
+        </AntdFlex>
+      </AntdFlex>
+    </APIContext.Provider>
+  );
 };
 
 export default InstituteLevel;

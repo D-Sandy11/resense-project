@@ -24,6 +24,7 @@ interface ICustomStepperModal {
     isLastStep: boolean,
     nextStep: () => void,
     isDraft: boolean,
+    resetFormFields: () => void,
   ) => void;
   isDraftButton?: boolean;
   initialValues?: any;
@@ -89,17 +90,18 @@ const CustomStepperModal: React.FC<ICustomStepperModal> = ({
       form
         .validateFields(fieldsToValidate)
         .then((filteredValues) => {
-          handleOnSubmit(filteredValues, currentStep, isLastStep, nextStep, isDraft);
+          handleOnSubmit(filteredValues, currentStep, isLastStep, nextStep, isDraft, resetFormFields);
         })
         .catch((errorInfo) => {
           console.log("Validation Failed:", errorInfo);
         });
     } else {
       // Full validation for submission
+
       form
         .validateFields()
         .then((values) => {
-          handleOnSubmit(values, currentStep, isLastStep, nextStep, isDraft);
+          handleOnSubmit(values, currentStep, isLastStep, nextStep, isDraft, resetFormFields);
         })
         .catch((errorInfo) => {
           console.log("Validation Failed:", errorInfo);
@@ -107,10 +109,14 @@ const CustomStepperModal: React.FC<ICustomStepperModal> = ({
     }
   };
 
+  const resetFormFields = () => {
+    form.resetFields();
+  };
+
   const handleCancel = () => {
     handleOnCancel();
-    form.resetFields();
     setCurrentStep(0);
+    resetFormFields();
     setIsDirty(false); // Reset dirty state
   };
 

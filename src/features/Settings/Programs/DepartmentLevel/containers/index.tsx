@@ -49,7 +49,7 @@ const DepartmentLevel: React.FC = () => {
   const organisationType = attributes?.organisation_type;
 
   // Query to fetch program list
-  const { data: programList } = useFetchProgramListQuery({ filter: { sub_type: DEPARTMENT } });
+  const { data: programList, isLoading } = useFetchProgramListQuery({ filter: { sub_type: DEPARTMENT } });
 
   // Query to fetch system constants
   const { data: systemConstantsData } = useFetchProgramStructureConstantsQuery({
@@ -77,6 +77,7 @@ const DepartmentLevel: React.FC = () => {
     isLastStep: boolean,
     nextStep: () => void,
     isDraft: boolean,
+    resetFormFields: () => void,
   ) => {
     const documentValues = values[FORM_KEYS.DOCUMENT];
     //Make POST call If currentStep === 0 && apiContextValue === null else make PUT call
@@ -95,6 +96,7 @@ const DepartmentLevel: React.FC = () => {
             await uploadSingleDocumentToDigitalOcean(data?.data?.attributes?.uid, documentValues);
           }
           toggleModal();
+          resetFormFields();
           setApiContextValue(null);
         } else {
           if (documentValues && Object.keys(documentValues).length > 0) {
@@ -211,7 +213,7 @@ const DepartmentLevel: React.FC = () => {
       <AntdFlex vertical gap="middle" className="flex-1 ovf-y p-1">
         <AntdFlex justify="space-between" gap="middle" align="center">
           <AntdTypography.Title level={5} className="fw-bold">
-            {translator("settings.program.departmentTiltle")}
+            {translator("settings.program.departmentTitle")}
           </AntdTypography.Title>
 
           <AntdButton type="primary" ghost onClick={toggleModal}>
@@ -220,7 +222,7 @@ const DepartmentLevel: React.FC = () => {
 
           <CustomStepperModal
             className="full-screen-modal"
-            title={translator("settings.program.programInfo.title")}
+            title={translator("settings.program.createDepartmentTitle")}
             isOpen={isModalOpen}
             width={1000}
             formName={"createProgram"}
@@ -240,7 +242,14 @@ const DepartmentLevel: React.FC = () => {
               <AntdFlex className="rs-card flex-column bg-light p-rel mh100 ovf-y">
                 <AntdFlex vertical gap="large" className="p-1 flex-1 ovf-y">
                   <CustomTabs
-                    items={tabItems(programList?.data, organisationType, departmentsList, programTypesList)}
+                    items={tabItems(
+                      programList?.data,
+                      isLoading,
+                      organisationType,
+                      departmentsList,
+                      programTypesList,
+                      true,
+                    )}
                   />
                 </AntdFlex>
               </AntdFlex>

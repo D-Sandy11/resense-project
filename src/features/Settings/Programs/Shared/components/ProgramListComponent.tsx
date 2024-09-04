@@ -1,9 +1,9 @@
 import React from "react";
 
 import { CustomTable } from "@/shared/CustomTable";
-import { departmentLevelProgramColumns } from "../utils";
-import { IProgramListing } from "../program";
-import { ISelectOption } from "../../settings";
+import { programColumns } from "../../utils";
+import { IProgramListing } from "../../program";
+import { ISelectOption } from "../../../settings";
 
 interface IProgramListComponent {
   type: string;
@@ -12,6 +12,8 @@ interface IProgramListComponent {
   departmentsList: ISelectOption[];
   programTypesList: ISelectOption[];
   handleRowClick: (record: IProgramListing) => void;
+  isDepartment: boolean;
+  isLoading: boolean;
 }
 
 const ProgramListComponent: React.FC<IProgramListComponent> = ({
@@ -21,12 +23,14 @@ const ProgramListComponent: React.FC<IProgramListComponent> = ({
   departmentsList,
   programTypesList,
   handleRowClick,
+  isDepartment,
+  isLoading,
 }) => {
   return (
     <CustomTable
-      isLoading={false}
+      isLoading={isLoading}
       dataSource={programList}
-      columns={departmentLevelProgramColumns(type, organisationType, departmentsList, programTypesList)}
+      columns={programColumns(type, organisationType, departmentsList, programTypesList, isDepartment)}
       scroll={{ x: true, y: "true" }}
       className="wp100 pt-1 rs-org-scroll-table"
       onRow={(record: IProgramListing) => ({
