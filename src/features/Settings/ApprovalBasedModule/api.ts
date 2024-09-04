@@ -37,7 +37,6 @@ const approvalApi = createApi({
         method: GET,
         data,
       }),
-      providesTags: ["approvalList"],
     }),
     fetchPostionList: builder.query<IPositionListResponse, void>({
       query: (data) => ({
@@ -45,7 +44,6 @@ const approvalApi = createApi({
         method: GET,
         data,
       }),
-      providesTags: ["approvalList"],
     }),
     updateApprovalBasedModule: builder.mutation({
       query: (data) => ({
