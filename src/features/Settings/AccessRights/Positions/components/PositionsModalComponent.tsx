@@ -14,8 +14,8 @@ const PositionsModalComponent: React.FC<IPositionsModalComponent> = ({
   positionTypes,
   formik,
   selectedAction,
+  positionData,
   accessRightsData,
-  // getChildData,
 }) => {
   // const { data: userTypesAccessRights } = useGetUserTypesAccessRightsQuery({
   //   user_type: EMPLOYEE,
@@ -30,6 +30,8 @@ const PositionsModalComponent: React.FC<IPositionsModalComponent> = ({
   //     console.log("formatted access rights", formattedAccessRights);
   //   }
   // }, [userTypesAccessRights]);
+  // debugger
+  console.log("accessRightsData", accessRightsData);
 
   return (
     <>
@@ -40,16 +42,21 @@ const PositionsModalComponent: React.FC<IPositionsModalComponent> = ({
               <AntdCol span={6}>
                 <CustomAsteriskMark value={translator("accessRights.positions.positionName")} />
                 <AntdForm.Item className="mb-0">
-                  <AntdInput name="Position Name" placeholder={translator("accessRights.positions.positionName")} />
+                  <AntdInput
+                    name={translator("accessRights.positions.positionName")}
+                    value={positionData?.name}
+                    placeholder={translator("accessRights.positions.placeholder.name")}
+                  />
                 </AntdForm.Item>
               </AntdCol>
               <AntdCol span={6}>
                 <CustomAsteriskMark value={translator("accessRights.positions.positionType")} />
                 <AntdForm.Item>
                   <Select
-                    placeholder={translator("settings.selectHere")}
+                    placeholder={translator("accessRights.positions.placeholder.type")}
                     // onChange={(value: { value: string; label: string }) => setFieldValue("coordinatorType", value)}
                     options={positionTypes}
+                    value={positionData?.position_type}
                   />
                 </AntdForm.Item>
               </AntdCol>

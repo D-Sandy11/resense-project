@@ -6,10 +6,16 @@ import { useGetPositionTypesListQuery } from "@/features/Settings/AccessRights/P
 
 import { IPositionsModal } from "@/features/Settings/AccessRights/Positions/Positions";
 
-const PositionsModal: React.FC<IPositionsModal> = ({ formik, selectedAction, getAccessRightsData }) => {
+const PositionsModal: React.FC<IPositionsModal> = ({
+  formik,
+  selectedAction,
+  getAccessRightsData,
+  positionData,
+  acessRightsData,
+}) => {
   const { data: positionTypes } = useGetPositionTypesListQuery();
   // debugger
-  console.log("positionTypes", positionTypes);
+  console.log("positionTypes", positionTypes, acessRightsData);
 
   return (
     <PositionsModalComponent
@@ -17,6 +23,8 @@ const PositionsModal: React.FC<IPositionsModal> = ({ formik, selectedAction, get
       positionTypes={positionTypes?.data?.position_type}
       formik={formik}
       selectedAction={selectedAction}
+      positionData={positionData}
+      acessRightsData={acessRightsData}
     />
   );
 };

@@ -63,7 +63,7 @@ const PositionsComponent: React.FC<IPositionsComponent> = ({
   const [createPosition] = useCreatePositionMutation();
 
   const handleCreatePosition = (data) => {
-    debugger;
+    // debugger;
     console.log("inside handle create position", data);
     const response = createPosition();
 
@@ -151,7 +151,7 @@ const PositionsComponent: React.FC<IPositionsComponent> = ({
           isPrimaryButtonDisabled={false}
           className="full-screen-modal"
         >
-          <PositionsModal getAccessRightsData={getAccessRightsData} />
+          <PositionsModal getAccessRightsData={getAccessRightsData} acessRightsData={formattedAccessRights} />
         </CustomModal>
       </AntdFlex>
     </>

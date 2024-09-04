@@ -27,7 +27,7 @@ const accessRightsPositionsApi = createApi({
       }),
       providesTags: ["positionsList"],
     }),
-    getPosition: builder.query<IPositionResponse, void>({
+    getPosition: builder.query<IPositionResponse, { uid: string }>({
       query: (data) => ({
         url: `${POSITIONS}/${data.uid}`,
         method: GET,

@@ -1329,7 +1329,11 @@
       "positionType": "Position Type",
       "instituteLevel": "University/Institute-level",
       "deptLevel": "Department-Level",
-      "positionName": "Position Name"
+      "positionName": "Position Name",
+      "placeholder": {
+        "name": "Enter position name",
+        "type": "Select position type"
+      }
     },
     "employees": {
       "employees": "Employees",

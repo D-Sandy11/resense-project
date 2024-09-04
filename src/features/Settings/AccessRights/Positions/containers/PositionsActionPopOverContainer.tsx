@@ -5,11 +5,16 @@ import PositionsModal from "@/features/Settings/AccessRights/Positions/container
 
 import CustomActionPopoverComponent from "@/shared/CustomActionPopover";
 import { positionsValidationSchema } from "@/features/Settings/AccessRights/Positions/validations";
-import { useDeletePositionMutation, useUpdatePositionMutation } from "@/features/Settings/AccessRights/Positions/api";
+import {
+  useDeletePositionMutation,
+  useGetPositionQuery,
+  useUpdatePositionMutation,
+} from "@/features/Settings/AccessRights/Positions/api";
 
 import { getPositionsActionListArray, positionsInitialValues } from "@/features/Settings/AccessRights/Positions/utils";
 import { EDIT, DELETE } from "@/features/Settings/constants";
 import { IPositionsActionPopOverContainer } from "@/features/Settings/AccessRights/Positions/Positions";
+import { skipToken } from "@reduxjs/toolkit/query";
 
 const PositionsActionPopOverContainer: React.FC<IPositionsActionPopOverContainer> = ({ rowData }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -22,6 +27,8 @@ const PositionsActionPopOverContainer: React.FC<IPositionsActionPopOverContainer
   const toggleConfirmDelete = () => setConfirmDelete(!confirmDelete);
 
   const [selectedAction, setSelectedAction] = useState("");
+
+  const { data: positionsData } = useGetPositionQuery(isModalOpen ? { uid: rowData?.attributes?.uid } : skipToken);
 
   // -------------------------------------------------------------------------------------------------------------
 
@@ -45,7 +52,7 @@ const PositionsActionPopOverContainer: React.FC<IPositionsActionPopOverContainer
           positionsData,
           uid: rowData?.attributes?.uid,
         };
-        debugger;
+        // debugger;
         const response = await updatePosition(data);
 
         if (response?.data?.success) {
@@ -106,7 +113,12 @@ const PositionsActionPopOverContainer: React.FC<IPositionsActionPopOverContainer
       handleOnModalCancelClick={handleOnModalCancelClick}
       className={selectedAction !== DELETE ? "full-screen-modal" : "rs-org-modal rs-org-modal-sm"}
     >
-      <PositionsModal formik={formik} selectedAction={selectedAction} getAccessRightsData={getAccessRightsData} />
+      <PositionsModal
+        formik={formik}
+        selectedAction={selectedAction}
+        getAccessRightsData={getAccessRightsData}
+        positionData={positionsData?.data.attributes}
+      />
     </CustomActionPopoverComponent>
   );
 };
