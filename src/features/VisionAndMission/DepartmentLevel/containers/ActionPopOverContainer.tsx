@@ -54,12 +54,12 @@ import {
   IDepartmentListProps,
   IEducationalProps,
   IDocumentsPathArray,
-  IUploadedFile,
   IDocumentAttributes,
 } from "@/features/VisionAndMission/DepartmentLevel/department";
 import { setNotification } from "@/shared/Notification/slice";
 import { SUCCESS } from "@/utils/constants/appConstants";
 import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
+import { UploadedFile } from "../../UniversityInstituteLevel/univerisity";
 
 const { DEPARTMENT } = API_TAG_TYPES;
 
@@ -377,25 +377,29 @@ const DepartmentActionPopOver: React.FC<IActionPopoverContainerDepartmentProps> 
   const maxSizeBytes = maxSizeMB * 1024 * 1024;
 
   const onFileChange = (info: UploadChangeParam<UploadFile<File>>) => {
-    const fileList: IUploadedFile[] = info.fileList.map((file) => {
-      return {
-        uid: file.uid,
-        name: file.name,
-        status: file.status ?? DONE,
-        originFileObj: file.originFileObj as File,
-      };
-    });
+    const { file } = info;
 
-    const uploadedDocList: any = formik?.values.documents?.map((file: File) => file) || [];
+    // Get the current document list from the form values
+    let uploadedDocList = formik.values.documents || [];
 
-    const existingUIDs = new Set(uploadedDocList.map((file: any) => file.uid));
+    // Handle file removal
+    if (file.status === "removed") {
+      uploadedDocList = uploadedDocList.filter((existingFile: UploadedFile) => existingFile.uid !== file.uid);
+    } else {
+      // Handle file addition
+      const existingFile = uploadedDocList.find((existingFile: UploadedFile) => existingFile.uid === file.uid);
 
-    fileList.forEach((file) => {
-      if (!existingUIDs.has(file.uid)) {
-        uploadedDocList.push(file.originFileObj);
+      if (!existingFile) {
+        uploadedDocList.push({
+          uid: file.uid,
+          name: file.name,
+          status: file.status ?? "done",
+          originFileObj: file.originFileObj as File,
+        });
       }
-    });
+    }
 
+    // Update the form with the new document list
     formik.setFieldValue("documents", uploadedDocList);
   };
 

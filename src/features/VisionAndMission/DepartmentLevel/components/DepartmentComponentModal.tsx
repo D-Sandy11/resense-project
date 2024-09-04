@@ -128,7 +128,7 @@ const DepartmentComponentModal: React.FC<IDeaprtmentProps> = ({
   return (
     <>
       <AntdForm layout="vertical">
-        <AntdFlex vertical gap={22}>
+        <AntdFlex vertical gap={24}>
           <Text className="fs-5 fw-medium">
             {translator("visiosnAndMission.universityOrInstitue.primaryInformation")}
           </Text>
@@ -249,7 +249,7 @@ const DepartmentComponentModal: React.FC<IDeaprtmentProps> = ({
           )}
         </AntdFlex>
         <AntdDivider />
-        <AntdFlex vertical gap={22}>
+        <AntdFlex vertical gap={20}>
           <Text className="fs-5 fw-medium">{translator("visiosnAndMission.universityOrInstitue.vision")}</Text>
           <AntdRow gutter={160} className="px-0.5">
             <AntdCol span={16}>

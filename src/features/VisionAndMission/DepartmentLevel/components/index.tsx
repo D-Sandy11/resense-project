@@ -17,7 +17,7 @@ import {
   AntdTypography,
   AntdCard,
 } from "@/core/AntdWrappers";
-import { DeleteOutlined, DownloadOutlined, EyeOutlined, FileOutlined } from "@/core/AntdIconsWrappers";
+import { DeleteOutlined, DownloadOutlined, EyeOutlined } from "@/core/AntdIconsWrappers";
 
 import { RootState } from "@/redux/store";
 import { useAppSelector } from "@/redux/reduxHooks";
@@ -156,8 +156,15 @@ const DepartmentComponent: React.FC<IDeaprtmentComponentProps> = ({
           </AntdRow>
         )}
         <AntdFlex justify="end" gap={20}>
-          <AntdButton className="rs-org-btn-icon" type="link" icon={<FileOutlined />} onClick={handleDownloadReport}>
-            {translator("visiosnAndMission.universityOrInstitue.downloadReport")}
+          <AntdButton
+            className="rs-org-btn-grey px-0.5"
+            icon={<DownloadOutlined />}
+            type="link"
+            onClick={handleDownloadReport}
+          >
+            <Text className="rs-org-btn-grey-text fs-3 fw-medium">
+              {translator("visiosnAndMission.universityOrInstitue.downloadReport")}
+            </Text>
           </AntdButton>
 
           {canCreate === true ? (
@@ -177,9 +184,9 @@ const DepartmentComponent: React.FC<IDeaprtmentComponentProps> = ({
                 header={
                   <AntdFlex className="rs-org-collapse-head" justify="space-between" align="middle" gap={20}>
                     <AntdSpace size={30} className="flex-1">
-                      <Text className="rs-org-collapse-head-text fs-4 fw-medium">{`${item.attributes.from_year}`}</Text>
-                      <Text className="rs-org-collapse-head-text fs-4 fw-medium">to</Text>
-                      <Text className="rs-org-collapse-head-text fs-4 fw-medium">{`${item.attributes.to_year}`}</Text>
+                      <Text className="rs-org-collapse-head-text fs-3 fw-medium">{`${item.attributes.from_year}`}</Text>
+                      <Text className="rs-org-collapse-head-text fs-3 fw-medium">to</Text>
+                      <Text className="rs-org-collapse-head-text fs-3 fw-medium">{`${item.attributes.to_year}`}</Text>
                     </AntdSpace>
                     <DepartmentActionPopOver item={item} />
                   </AntdFlex>
@@ -188,38 +195,40 @@ const DepartmentComponent: React.FC<IDeaprtmentComponentProps> = ({
               >
                 <AntdFlex vertical className="collapse-card-list">
                   <AntdFlex className="collapse-card-head" justify="space-between">
-                    <Text className="fs-5 fw-bold">{translator("visiosnAndMission.universityOrInstitue.vision")}</Text>
-                    <Text type="success" className="fs-4 fw-bold">
+                    <Text className="fs-3 fw-bold">{translator("visiosnAndMission.universityOrInstitue.vision")}</Text>
+                    <Text type="success" className="fs-3 fw-bold">
                       {translator("visiosnAndMission.universityOrInstitue.approvedBy")}:
                       {item.attributes.vision_approved_in}
                     </Text>
                   </AntdFlex>
                   <AntdFlex vertical className="collapse-card-body">
-                    <Text className="fs-4">{item.attributes.vision}</Text>
+                    <Text className="fs-3">{item.attributes.vision}</Text>
                   </AntdFlex>
                 </AntdFlex>
                 <AntdFlex vertical className="collapse-card-list">
                   <AntdFlex className="collapse-card-head" justify="space-between">
-                    <Text className="fs-5 fw-bold">{translator("visiosnAndMission.universityOrInstitue.mission")}</Text>
-                    <Text type="success" className="fs-4 fw-bold">
+                    <Text className="fs-3 fw-bold">{translator("visiosnAndMission.universityOrInstitue.mission")}</Text>
+                    <Text type="success" className="fs-3 fw-bold">
                       {translator("visiosnAndMission.universityOrInstitue.approvedBy")}:
                       {item.attributes.mission_approved_in}
                     </Text>
                   </AntdFlex>
                   <AntdFlex vertical className="collapse-card-body">
-                    <Text className="fs-4"> {item.attributes.mission}</Text>
+                    <Text className="fs-3"> {item.attributes.mission}</Text>
                   </AntdFlex>
                 </AntdFlex>
                 <AntdFlex vertical className="collapse-card-list">
                   <AntdFlex className="collapse-card-head" justify="space-between">
-                    <Text className="fs-5 fw-bold">
+                    <Text className="fs-3 fw-bold">
                       {translator("visiosnAndMission.universityOrInstitue.mission_components")}
                     </Text>
                   </AntdFlex>
                   <AntdFlex vertical className="collapse-card-body">
                     <AntdList>
                       {item.attributes.mission_components.map((component, idx) => (
-                        <AntdList key={idx}>{component.description}</AntdList>
+                        <AntdList key={idx} className="fs-3">
+                          {component.description}
+                        </AntdList>
                       ))}
                     </AntdList>
                     <ul>
