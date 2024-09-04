@@ -34,6 +34,7 @@ import {
   IUploadedFile,
 } from "@/features/VisionAndMission/DepartmentLevel/department";
 import NewCustomDropdown from "@/shared/NewCustomDropDown";
+import { Breadcrumb } from "antd";
 
 const { Panel } = AntdCollapse;
 const { Text, Title } = AntdTypography;
@@ -116,6 +117,16 @@ const DepartmentComponent: React.FC<IDeaprtmentComponentProps> = ({
         <Title level={5} className="fw-bold">
           {translator("visiosnAndMission.department.title")}
         </Title>
+        <Breadcrumb
+          items={[
+            {
+              title: "Vision & Mission",
+            },
+            {
+              title: <a href="">Department-level</a>,
+            },
+          ]}
+        />
 
         {organisation_type === UNIVERSITY ? (
           <AntdCard>

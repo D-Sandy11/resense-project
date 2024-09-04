@@ -37,6 +37,7 @@ const { Panel } = AntdCollapse;
 const { Text, Title } = AntdTypography;
 
 import "./styles.scss";
+import { Breadcrumb } from "antd";
 
 const UniverSityInstituteComponent: React.FC<IUniverSityInstituteComponentProps> = ({
   formik,
@@ -109,13 +110,37 @@ const UniverSityInstituteComponent: React.FC<IUniverSityInstituteComponentProps>
     <>
       <AntdFlex vertical className="flex-1 ovf-y px-0.5 py-0.25" gap={20}>
         {organisation_type === UNIVERSITY ? (
-          <Title level={5} className="fw-bold">
-            {translator("visiosnAndMission.universityOrInstitue.title")}
-          </Title>
+          <AntdFlex>
+            <Title level={5} className="fw-bold">
+              {translator("visiosnAndMission.universityOrInstitue.title")}
+            </Title>
+            <Breadcrumb
+              items={[
+                {
+                  title: "Vision & Mission",
+                },
+                {
+                  title: <a href="">University</a>,
+                },
+              ]}
+            />
+          </AntdFlex>
         ) : (
-          <Title level={5} className="fw-bold">
-            {translator("visiosnAndMission.universityOrInstitue.instituteTitle")}
-          </Title>
+          <AntdFlex>
+            <Title level={5} className="fw-bold">
+              {translator("visiosnAndMission.universityOrInstitue.instituteTitle")}
+            </Title>
+            <Breadcrumb
+              items={[
+                {
+                  title: "Vision & Mission",
+                },
+                {
+                  title: <a href="">Institute</a>,
+                },
+              ]}
+            />
+          </AntdFlex>
         )}
 
         {organisation_type === UNIVERSITY && (
