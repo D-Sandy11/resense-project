@@ -18,7 +18,6 @@ interface CustomModalProps {
   isDanger?: boolean;
   secondaryButtonText?: string;
   cancelText?: string;
-  handleSecondaryButtonClick?: () => void;
   handleOnCancel: () => void;
   className?: string;
 }
@@ -60,11 +59,10 @@ const NewCustomModal: React.FC<CustomModalProps> = ({
       footer={
         <AntdFlex justify="end" className="d-flex align-center rs-action-footer">
           <AntdFlex justify="end" className="modal-header-action-btn">
-            <AntdButton form={formName} disabled={!submittable} onClick={form.submit} danger={isDanger} type="primary">
+            <AntdButton onClick={handleOnCancel}>{cancelText}</AntdButton>
+            <AntdButton form={formName} disabled={!submittable} danger={isDanger} type="primary" htmlType="submit">
               {primaryButtonText}
             </AntdButton>
-
-            <AntdButton onClick={handleOnCancel}>{cancelText}</AntdButton>
           </AntdFlex>
         </AntdFlex>
       }

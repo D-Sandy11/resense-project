@@ -28,6 +28,7 @@ import resultToolTypeApi from "@/features/Academics/CourseManagement/CourseMaste
 import employeeLoginsApi from "@/features/Employees/EmployeeLogins/api";
 import boardOfStudyApi from "@/features/Settings/BoardOfStudies/BoardOfStudy/api";
 import approvalApi from "@/features/Settings/ApprovalBasedModule/api";
+import programApi from "@/features/Settings/Programs/api";
 
 import employeeApi from "@/features/Employees/EmployeesRecords/api";
 import erpCoordinatorsApi from "@/features/Settings/ErpCoordinator/api";
@@ -36,6 +37,7 @@ import local from "@/utils/helpers/local";
 import { initialState } from "@/features/LandingPage/slice";
 
 import { LOGGED_IN_USER } from "@/utils/constants/appConstants";
+import toolsApi from "@/features/Academics/EvaluationTools/Tools/api";
 
 const preloadedState = {
   login: local.getItem(LOGGED_IN_USER) || initialState,
@@ -74,6 +76,8 @@ const store = configureStore({
       boardOfStudyApi.middleware,
       approvalApi.middleware,
       questionBankApi.middleware,
+      toolsApi.middleware,
+      programApi.middleware,
     ]),
   devTools: true,
 });

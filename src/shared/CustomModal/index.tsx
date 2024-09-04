@@ -12,13 +12,12 @@ interface CustomModalProps {
   closable?: boolean;
   primaryButtonText?: string;
   isDanger?: boolean;
-  secondaryButtonText?: string;
   cancelText?: string;
   handlePrimaryButtonClick: () => void;
-  handleSecondaryButtonClick?: () => void;
   handleOnCancel: () => void;
   isPrimaryButtonDisabled?: boolean;
   className?: string;
+  isSecondaryButtonDisabled?: boolean;
 }
 
 const CustomModal: React.FC<CustomModalProps> = ({

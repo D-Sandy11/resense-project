@@ -8,4 +8,5 @@ export const DOWNLOAD = "download";
 export const UNIVERSITY = "University";
 export const DONE = "done";
 
+//constants for file types
 export const VISION_AND_MISSION_TYPE = "vision_and_mission";

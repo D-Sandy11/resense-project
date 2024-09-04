@@ -134,12 +134,8 @@ export interface IQuestionBankComponent {
   onSelectChange: (keys: React.Key[]) => void;
   pageSize: number;
   options: { [key: string]: string } | undefined;
-
-  handleRadioChange: (e: RadioChangeEvent) => void;
   questionType: string;
-  handleCheckBoxChange: (selectedKey: string[]) => void;
   handleAddOptions: () => void;
-  handleOptionChange: (key: string, value: string) => void;
   isSubModalOpen: boolean;
   handleOnCancelSubModal: () => void;
   toggleSubModal: () => void;
@@ -149,9 +145,6 @@ export interface IQuestionBankComponent {
   subQuestions: ISubQuestion[];
   editingIndex: number | null;
   comprehensive_question_form: FormInstance;
-  handleSubQuestionType: (values: string) => void;
-  subQuestionType: string;
-  subOptions: { [key: string]: string };
   handleDeleteSubQuestion: (indexToDelete: number) => void;
   handleButtonClick: () => void;
   handleRemoveOption: (string) => void;
@@ -175,11 +168,8 @@ export interface IQuestionTypeModalBody {
   form: FormInstance;
   handleOnSubmitForm: (IQuestionBankApiCreateResponse) => void;
   options: { [key: string]: string } | undefined;
-  handleRadioChange: (e: RadioChangeEvent) => void;
   questionType: string;
-  handleCheckBoxChange: (selectedKey: string[]) => void;
   handleAddOptions: () => void;
-  handleOptionChange: (key: string, value: string) => void;
   isDeleteAction: boolean;
   isSubModalOpen: boolean;
   toggleSubModal: () => void;
@@ -191,9 +181,6 @@ export interface IQuestionTypeModalBody {
   subQuestions: ISubQuestion[];
   editingIndex: number | null;
   comprehensive_question_form: FormInstance;
-  handleSubQuestionType: (values: string) => void;
-  subQuestionType: string;
-  subOptions: { [key: string]: string };
   handleDeleteSubQuestion: (indexToDelete: number) => void;
   handleRemoveOption: (string) => void;
   handleSetOptions: (string) => void;
@@ -206,11 +193,8 @@ export interface IQuestionBankModalBody {
   difficultyLevel: IDropdownValues[] | undefined;
   handleOnSubmitForm: (IQuestionBankApiCreateResponse) => void;
   options: { [key: string]: string } | undefined;
-  handleRadioChange: (e: RadioChangeEvent) => void;
   questionType: string;
-  handleCheckBoxChange: (selectedKey: string[]) => void;
   handleAddOptions?: () => void;
-  handleOptionChange?: (key: string, value: string) => void;
   isDeleteAction: boolean;
   initialValues: IQuestionBankApiCreateResponse | ISubQuestion;
   OpenDifficultyModel?: () => void;
@@ -228,10 +212,7 @@ export interface IComprehensiveQuestionModalBody {
   formName: string;
   difficultyLevel: IDropdownValues[] | undefined;
   handleOnSubmitForm: (IQuestionBankApiCreateResponse) => void;
-  handleRadioChange: (e: RadioChangeEvent) => void;
-  handleCheckBoxChange: (selectedKey: string[]) => void;
   handleAddOptions?: () => void;
-  handleOptionChange?: (key: string, value: string) => void;
   isDeleteAction: boolean;
   initialValues: IQuestionBankApiCreateResponse;
   OpenDifficultyModel?: () => void;
@@ -245,9 +226,6 @@ export interface IComprehensiveQuestionModalBody {
   subQuestions: ISubQuestion[];
   editingIndex: number | null;
   comprehensive_question_form: FormInstance;
-  handleSubQuestionType: (values: string) => void;
-  subQuestionType: string;
-  subOptions: { [key: string]: string };
   handleDeleteSubQuestion: (indexToDelete: number) => void;
   handleButtonClick: () => void;
   handleSetOptions?: (string) => void;
@@ -314,4 +292,17 @@ export interface ICreateDifficultyLevelApiResponse {
   success: true;
   data: IDifficultyLevelApiResponseData;
   message: string;
+}
+export interface IOption {
+  value: string;
+  label: string;
+}
+export interface IQuestionTypeListResponse {
+  success: boolean;
+  data: { question_types: IOption[] };
+  message: string;
+}
+
+export interface IQuestionTypeListRequest {
+  value: string[];
 }

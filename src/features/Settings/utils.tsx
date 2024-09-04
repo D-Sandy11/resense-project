@@ -1,6 +1,6 @@
 import { SETTINGS_ROUTES, ROUTES } from "@/utils/constants/routeConstants";
 
-import { UNIVERSITY } from "@/features/Settings/constants";
+import { NO, UNIVERSITY, YES } from "@/features/Settings/constants";
 
 import translator from "@/i18n/translator";
 
@@ -19,6 +19,7 @@ const {
   ERP_COORDINATOR,
   BOARD_OF_STUDIES,
   APPROVAL_BASED_MODULE,
+  PROGRAMS,
 } = SETTINGS_ROUTES;
 
 export const settingsMenuOptions = (orgType?: string) => [
@@ -51,7 +52,7 @@ export const settingsMenuOptions = (orgType?: string) => [
   },
   {
     title: translator("settings.menuOptions.programs"),
-    path: UNDER_DEVELOPMENT_PAGE,
+    path: PROGRAMS,
   },
   {
     title: translator("settings.menuOptions.accessRightsUserType"),
@@ -108,4 +109,10 @@ export const subFacultyData: IsubFacultyData[] = [
   { srNo: "1", subFacultyOfStudy: "Engieering and Technology" },
   { srNo: "2", subFacultyOfStudy: "Engieering and Technology" },
   { srNo: "3", subFacultyOfStudy: "Engieering and Technology" },
+];
+
+//Yes or no select options
+export const yesOrNoSelectOptions = [
+  { value: YES, label: "Yes" },
+  { value: NO, label: "No" },
 ];

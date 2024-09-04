@@ -3,7 +3,12 @@ import { createApi } from "@reduxjs/toolkit/query/react";
 import axiosBaseQuery from "@/axiosconfig/baseQuery";
 
 import { GET, POST, PUT } from "@/utils/constants/apiConstants";
-import { DIFFICULTY_LEVEL_URL, QUESTION_BANK_DROPDOWN_URL, QUESTION_BANK_URL } from "@/utils/constants/urlConstant";
+import {
+  DIFFICULTY_LEVEL_URL,
+  QUESTION_BANK_DROPDOWN_URL,
+  QUESTION_BANK_URL,
+  SYSTEM_CONSTANTS,
+} from "@/utils/constants/urlConstant";
 import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
 
 import {
@@ -17,6 +22,8 @@ import {
   IQuestionBankApiResponse,
   IQuestionBankDropdownApiResponse,
   IQuestionBankShowApiResponse,
+  IQuestionTypeListRequest,
+  IQuestionTypeListResponse,
 } from "@/features/Academics/QuestionBank/QuestionBank";
 
 import { DELETE } from "@/features/Academics/QuestionBank/constant.ts";
@@ -58,7 +65,7 @@ const questionBankApi = createApi({
         data,
         showSuccesNotification: true,
       }),
-      invalidatesTags: [QUESTION_BANK_LIST, QUESTION_BANK_DROPDOWN],
+      invalidatesTags: [QUESTION_BANK_LIST, QUESTION_BANK_DROPDOWN, DIFFICULTY_LEVEL],
     }),
     updateQuestionBank: builder.mutation<IQuestionBankShowApiResponse, IQuestionBankApiEditRequest>({
       query: ({ id, data }) => ({
@@ -67,7 +74,7 @@ const questionBankApi = createApi({
         data,
         showSuccesNotification: true,
       }),
-      invalidatesTags: [QUESTION_BANK_LIST, QUESTION_BANK_DROPDOWN, QUESTION_BANK_SHOW_LIST],
+      invalidatesTags: [QUESTION_BANK_LIST, QUESTION_BANK_DROPDOWN, QUESTION_BANK_SHOW_LIST, DIFFICULTY_LEVEL],
     }),
     deleteQuestionBank: builder.mutation<IQuestionBankApiResponse, string | undefined>({
       query: (id) => ({
@@ -102,6 +109,13 @@ const questionBankApi = createApi({
       }),
       invalidatesTags: [DIFFICULTY_LEVEL],
     }),
+    fetchQuestionType: builder.query<IQuestionTypeListResponse, IQuestionTypeListRequest>({
+      query: (data) => ({
+        url: SYSTEM_CONSTANTS,
+        method: GET,
+        data,
+      }),
+    }),
   }),
 });
 
@@ -115,6 +129,7 @@ export const {
   useFetchDifficultyLevelListQuery,
   useAddDifficultyLevelMutation,
   useDeleteDifficultyLevelMutation,
+  useFetchQuestionTypeQuery,
 } = questionBankApi;
 
 export default questionBankApi;

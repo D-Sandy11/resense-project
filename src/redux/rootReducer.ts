@@ -31,6 +31,8 @@ import employeeLoginsApi from "@/features/Employees/EmployeeLogins/api";
 import boardOfStudyApi from "@/features/Settings/BoardOfStudies/BoardOfStudy/api";
 import approvalApi from "@/features/Settings/ApprovalBasedModule/api";
 import questionBankApi from "@/features/Academics/QuestionBank/api";
+import toolsApi from "@/features/Academics/EvaluationTools/Tools/api";
+import programApi from "@/features/Settings/Programs/api";
 
 const rootReducer = combineReducers({
   login: loginReducer,
@@ -63,6 +65,8 @@ const rootReducer = combineReducers({
   [boardOfStudyApi.reducerPath]: boardOfStudyApi.reducer,
   [approvalApi.reducerPath]: approvalApi.reducer,
   [questionBankApi.reducerPath]: questionBankApi.reducer,
+  [toolsApi.reducerPath]: toolsApi.reducer,
+  [programApi.reducerPath]: programApi.reducer,
 });
 
 export default rootReducer;

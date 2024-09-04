@@ -50,6 +50,8 @@ import {
   IDifficultyLevelApiResponseData,
   IQuestionBankApiResponseData,
 } from "@/features/Academics/QuestionBank/QuestionBank";
+import { IToolColumns } from "@/features/Academics/EvaluationTools/Tools/Tools";
+import { IProgramListing } from "@/features/Settings/Programs/program";
 
 type ICommonType =
   | IsubFacultyData
@@ -95,7 +97,9 @@ type ICommonType =
   | IModuleData
   | IResultToolTypeData
   | IQuestionBankApiResponseData
-  | IDifficultyLevelApiResponseData;
+  | IDifficultyLevelApiResponseData
+  | IToolColumns
+  | IProgramListing;
 
 interface ISortTableProps<T extends ICommonType> {
   isLoading?: boolean;
@@ -104,7 +108,7 @@ interface ISortTableProps<T extends ICommonType> {
   dataSource: T[];
   columns: ColumnsType<T>;
   scroll?: { y?: number | string; x?: number | true | string };
-  onRow?: () => { onClick: () => void };
+  onRow?: (record?: any) => { onClick: () => void };
   footer?: () => ReactNode;
   className?: string;
   isPagination?: false | TablePaginationConfig | undefined;
