@@ -23,7 +23,7 @@ import {
   useValidateProgramNameMutation,
 } from "../../api";
 
-import { FORM_KEYS, MAX_FILE_SIZE, PROGRAM_STATUS } from "../../constants";
+import { FORM_KEYS, MAX_FILE_SIZE, DEPARTMENT as SUB_TYPE_DEPARTMENT, PROGRAM_STATUS } from "../../constants";
 import { NA, PROGRAM_TYPES } from "@/features/Settings/constants";
 import { ERROR } from "@/utils/constants/appConstants";
 import { IErrorResponse } from "@/features/Settings/settings";
@@ -97,9 +97,10 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
   const { data: commencementYearData } = useFetchCommYearOptionsQuery({ org_uid: org_uid });
 
   // Query to fetch parent program options data
-  const { data: parentProgramOptionData } = useFetchParentProgramOptionsQuery(
-    selectedEducationLevel ? { sub_type: DEPARTMENT, edu_level: selectedEducationLevel } : skipToken,
-  );
+  const { data: parentProgramOptionData } = useFetchParentProgramOptionsQuery({
+    sub_type: SUB_TYPE_DEPARTMENT,
+    edu_level: selectedEducationLevel,
+  });
 
   // Query to fetch parent program data
   const { data: parentProgramData, isFetching: isParentProgramFetching } = useFetchProgramQuery(
