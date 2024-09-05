@@ -15,7 +15,7 @@ const BatchWiseInfoContainer: React.FC<any> = ({ form, current, isViewMode, isDr
   const { data: parentProgramData, isSuccess: parentProgramDataSuccess } = useFetchProgramQuery(
     isParent
       ? {
-          uid: form.getFieldValue(MAP_TO_PARENT_PROGRAM), //"6a66874c-6566-4359-940f-68236acde4a0",
+          uid: form.getFieldValue(MAP_TO_PARENT_PROGRAM),
         }
       : skipToken,
   );
@@ -24,7 +24,7 @@ const BatchWiseInfoContainer: React.FC<any> = ({ form, current, isViewMode, isDr
   const { data: commencementYearData } = useFetchCommYearOptionsQuery(
     current === 3
       ? {
-          year: form.getFieldValue(COMMENCEMENT_YEAR), // "2002-2003"
+          year: form.getFieldValue(COMMENCEMENT_YEAR),
         }
       : skipToken,
   );
@@ -53,7 +53,6 @@ const BatchWiseInfoContainer: React.FC<any> = ({ form, current, isViewMode, isDr
   });
 
   const handleSave = (row: any, fieldName: string) => {
-    console.log("In Handle Save", row, fieldName);
     const currentData = form.getFieldValue(fieldName) || [];
     const existingIndex = currentData.findIndex((item: any) => item.key === row.key);
 
@@ -76,7 +75,7 @@ const BatchWiseInfoContainer: React.FC<any> = ({ form, current, isViewMode, isDr
     const updatedDataSource = currentData
       .map((item: any) => {
         if (item.key === row.key) {
-          if (item.uid) {
+          if (item.program_uid) {
             // If the item is an existing entry, mark it as `to_delete`
             return { ...item, to_delete: true };
           } else {

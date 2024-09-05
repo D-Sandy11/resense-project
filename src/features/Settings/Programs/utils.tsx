@@ -60,7 +60,7 @@ const bqtInitialValues = {
 };
 
 const aqtInitialValues = {
-  key: "1",
+  key: 1,
   qualification_title: "",
   additional_requirements: [],
   major_credit: "",
@@ -98,9 +98,10 @@ export const initialValues: any = {
   [4]: [bqtInitialValues],
   [5]: [bqtInitialValues],
   [6]: [bqtInitialValues],
-  [PROGRAM_AFFILIATION]: [{ key: "1", applicable_from: "2002-03", affiliation_type: "", applicable_till: "" }],
+  [PROGRAM_AFFILIATION]: [{ key: 1, applicable_from: "2002-03", affiliation_type: "", applicable_till: "" }],
   [PROGRAM_INTAKE]: [
     {
+      key: 1,
       applicable_from: "2002-03",
       registration_year_intake: "",
       lateral_entry_intake: "",
@@ -671,7 +672,9 @@ export const processProgramQualTitle = (data: any) => {
       const attributes = item.attributes;
 
       const key = attributes.is_basic
-        ? isMultipleExit ? attributes.applicable_for_class?.toString() : "years_data"
+        ? isMultipleExit
+          ? attributes.applicable_for_class?.toString()
+          : "years_data"
         : attributes?.advanced_qual_title_type;
 
       if (!result[key]) {

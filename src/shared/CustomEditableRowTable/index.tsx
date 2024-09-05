@@ -66,7 +66,7 @@ export const CustomEditableRowTable = <T extends object>({
   const handleAddBatchwiseInfo = (updatedRow: any) => {
     const maxKey = data?.length > 0 ? Math.max(...data.map((item: any) => (item as any)[rowKey])) : 0;
     const newRow: any = {
-      [rowKey]: maxKey + 1,
+      [rowKey]: isNaN(maxKey) ? 1 : maxKey + 1,
       uid: isNaN(maxKey) ? 1 : maxKey + 1,
       applicable_from: updatedRow.applicable_till || null,
     };
@@ -82,8 +82,17 @@ export const CustomEditableRowTable = <T extends object>({
 
     if (dataIndex === "applicable_till" && value === currentAcademicYear) {
       const rowIndex = data.findIndex((item) => (item as any)[rowKey] === (record as any)[rowKey]);
-      const updatedDataSource = data.slice(0, rowIndex + 1);
+      const rowsToRemoveOrMark = data.slice(rowIndex + 1); // Get all rows after the updated row
+
+      const updatedDataSource = data.slice(0, rowIndex + 1); // Retain rows up to the updated row
       setData(updatedDataSource);
+
+      // Call handleDelete for each row that needs to be deleted or marked
+      rowsToRemoveOrMark.forEach((row) => {
+        if (handleDelete) {
+          handleDelete(row); // Pass the relevant field name
+        }
+      });
     }
 
     if (value !== currentAcademicYear && dataIndex === "applicable_till") {

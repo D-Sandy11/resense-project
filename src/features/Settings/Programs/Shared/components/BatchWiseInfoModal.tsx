@@ -14,6 +14,7 @@ const BatchWiseInfoModal: React.FC<any> = ({
   affiliationTypeData,
   isViewMode,
   isDraft,
+  handleDelete,
 }) => {
   return (
     <>
@@ -28,6 +29,7 @@ const BatchWiseInfoModal: React.FC<any> = ({
             dataSource={form.getFieldValue(PROGRAM_INTAKE)}
             columns={intakeInformationColumn(commencementYearData)}
             handleSave={(row) => handleSave(row, PROGRAM_INTAKE)}
+            handleDelete={(row: any) => handleDelete(row, PROGRAM_INTAKE)}
             showActions={false}
             enableRowSelection={false}
             showAddItem={false}
@@ -49,6 +51,7 @@ const BatchWiseInfoModal: React.FC<any> = ({
             dataSource={form.getFieldValue(PROGRAM_AFFILIATION)}
             columns={affiliationTypeColumn(commencementYearData, affiliationTypeData)}
             handleSave={(row) => handleSave(row, PROGRAM_AFFILIATION)}
+            handleDelete={(row: any) => handleDelete(row, PROGRAM_AFFILIATION)}
             showActions={false}
             enableRowSelection={false}
             showAddItem={false}
