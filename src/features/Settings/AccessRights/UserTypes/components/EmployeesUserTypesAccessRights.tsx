@@ -35,9 +35,7 @@ const EmployeesUserTypesAccessRights: React.FC = () => {
 
   useEffect(() => {
     if (userTypesAccessRights?.data) {
-      // formattedAccessRights = transformAccessRightsData(userTypesAccessRights.data);
       setFormattedAccessRights(transformAccessRightsData(userTypesAccessRights.data));
-      console.log("formatted access rights", formattedAccessRights);
     }
   }, [userTypesAccessRights]);
 

@@ -12,6 +12,8 @@ import { skipToken } from "@reduxjs/toolkit/query";
 import { employeesColumns, filterData } from "@/features/Settings/AccessRights/Employees/utils";
 import { IDropdownValues } from "@/features/Employees/EmployeesRecords/employeeRecord";
 import { IFilterValues } from "@/features/Settings/AccessRights/Employees/employee";
+import { useUpdateAccessRightsMutation } from "@/shared/AccessRightsTable/api";
+import { formatAccessRightsToApiData } from "@/shared/AccessRightsTable/FormatAccessRights";
 
 const Employees: React.FC = () => {
   // Search Filter
@@ -122,20 +124,35 @@ const Employees: React.FC = () => {
     setEmployeesUids(employeeUids);
   }, [filterValues, selectedRowKeys]);
 
-  const handleOnSubmit = () => {
-    console.log("OnSubmit");
-  };
-
   const handleOnCancel = () => {
     setIsModalOpen(false);
   };
 
-  const handleOnAccessEmployee = () => {
+  const handleOnAssignAccessEmployee = () => {
     setIsModalOpen(true);
   };
 
-  const getAccessRightsData = () => {
-    console.log("getAccessRightsData");
+  // --------------------------------------------------------------------------
+
+  // update access rights
+
+  const [accessRightsData, setAccessRightsData] = useState();
+
+  const getAccessRightsData = (data) => {
+    console.log("getAccessRightsData", data);
+    setAccessRightsData(data);
+  };
+
+  const [updateAccessRights] = useUpdateAccessRightsMutation();
+
+  const updateEmployeeAccessRights = () => {
+    const accessRightsApiData = formatAccessRightsToApiData(accessRightsData);
+
+    const response = updateAccessRights(accessRightsApiData);
+
+    if (response?.data?.success) {
+      setIsModalOpen(false);
+    }
   };
 
   return (
@@ -150,10 +167,10 @@ const Employees: React.FC = () => {
       onSelectChange={onSelectChange}
       filteredColumns={filteredColumns}
       isModalOpen={isModalOpen}
-      handleOnSubmit={handleOnSubmit}
+      handleOnSubmit={updateEmployeeAccessRights}
       handleOnCancel={handleOnCancel}
       multipleEmployeesList={multipleEmployeesList}
-      handleOnAccessEmployee={handleOnAccessEmployee}
+      handleOnAssignAccessEmployee={handleOnAssignAccessEmployee}
       getAccessRightsData={getAccessRightsData}
     />
   );

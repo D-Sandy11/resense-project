@@ -10,7 +10,7 @@ import translator from "@/i18n/translator";
 import { draggablePositionColumns, positionColumn } from "../utils";
 
 import { IDataType } from "../Positions";
-import { useCreatePositionMutation, useGetPositionsListQuery } from "../api";
+import { useGetPositionsListQuery } from "../api";
 import PositionsModal from "../containers/PositionsModal";
 import { transformAccessRightsData } from "@/shared/AccessRightsTable/FormatAccessRights";
 import { useGetUserTypesAccessRightsQuery } from "../../UserTypes/api";
@@ -26,8 +26,10 @@ interface IPositionsComponent {
   handleCancelButtonClick: () => void;
   handleReorderButtonClick: () => void;
   handleRowReorder: (reorderedData: IDataType[]) => void;
+  handleCreatePosition: () => void;
   isReordering: boolean;
   data: IDataType[];
+  formik: any;
 }
 
 const PositionsComponent: React.FC<IPositionsComponent> = ({
@@ -35,8 +37,11 @@ const PositionsComponent: React.FC<IPositionsComponent> = ({
   handleCancelButtonClick,
   handleReorderButtonClick,
   handleRowReorder,
+  handleCreatePosition,
   isReordering,
   data,
+  formik,
+  accessRightsData
 }) => {
   const { data: positionsData } = useGetPositionsListQuery();
   console.log(positionsData);
@@ -54,24 +59,9 @@ const PositionsComponent: React.FC<IPositionsComponent> = ({
 
   useEffect(() => {
     if (userTypesAccessRights?.data) {
-      // formattedAccessRights = transformAccessRightsData(userTypesAccessRights.data);
       setFormattedAccessRights(transformAccessRightsData(userTypesAccessRights.data));
-      console.log("formatted access rights", formattedAccessRights);
     }
   }, [userTypesAccessRights]);
-
-  const [createPosition] = useCreatePositionMutation();
-
-  const handleCreatePosition = (data) => {
-    // debugger;
-    console.log("inside handle create position", data);
-    const response = createPosition();
-
-    if (response?.data) {
-    }
-
-    // formik.handleSubmit();
-  };
 
   const handleOnCancel = () => {
     togglePositionsModal();
@@ -151,7 +141,12 @@ const PositionsComponent: React.FC<IPositionsComponent> = ({
           isPrimaryButtonDisabled={false}
           className="full-screen-modal"
         >
-          <PositionsModal getAccessRightsData={getAccessRightsData} acessRightsData={formattedAccessRights} />
+          <PositionsModal
+            getAccessRightsData={getAccessRightsData}
+            acessRightsData={formattedAccessRights}
+            formik={formik}
+            accessRightsData={accessRightsData}
+          />
         </CustomModal>
       </AntdFlex>
     </>

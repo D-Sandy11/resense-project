@@ -51,7 +51,7 @@ const EmployeeActionPopOverContainer: React.FC<IEmployeeActionPopoverContainer> 
       isPrimaryButtonDisabled={false}
       className="rs-org-modal rs-org-modal-md"
     >
-      <EmployeeModalBody />
+      <EmployeeModalBody employeeUidsAccessRights={item?.attributes?.uid} />
     </CustomActionPopoverComponent>
   );
 };

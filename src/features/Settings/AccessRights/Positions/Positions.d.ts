@@ -14,6 +14,10 @@ export interface IPositionRequest {
   position_type: string;
 }
 
+export interface IPositionTypeRequest {
+  position: IPositionRequest;
+}
+
 // -------------Position Create/Get/Put Response-----------------
 
 interface IPositionAttributes {
@@ -36,7 +40,7 @@ interface IPositionData {
 
 export interface IPositionResponse {
   success: boolean;
-  data: PositionData[];
+  data: PositionData;
   message: string;
 }
 
@@ -80,6 +84,7 @@ export interface IPositionsModal {
   formik?: FormikProps<FormData>;
   selectedAction?: string | undefined;
   positionData?: PositionAttributes;
+  accessRightsData: any
 }
 export interface IPositionsModalComponent {
   getAccessRightsData: () => void;

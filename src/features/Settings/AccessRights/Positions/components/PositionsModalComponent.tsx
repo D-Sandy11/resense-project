@@ -14,7 +14,6 @@ const PositionsModalComponent: React.FC<IPositionsModalComponent> = ({
   positionTypes,
   formik,
   selectedAction,
-  positionData,
   accessRightsData,
 }) => {
   // const { data: userTypesAccessRights } = useGetUserTypesAccessRightsQuery({
@@ -37,26 +36,46 @@ const PositionsModalComponent: React.FC<IPositionsModalComponent> = ({
     <>
       {selectedAction !== DELETE ? (
         <AntdFlex vertical>
-          <AntdForm layout="vertical">
+          <AntdForm layout="vertical" onFinish={formik.handleSubmit}>
             <AntdRow gutter={120}>
               <AntdCol span={6}>
                 <CustomAsteriskMark value={translator("accessRights.positions.positionName")} />
-                <AntdForm.Item className="mb-0">
+                <AntdForm.Item
+                  className="mb-0"
+                  required
+                  validateStatus={formik.touched.positionName && formik.errors.positionName ? "error" : ""}
+                  help={
+                    formik.touched.positionName && formik.errors.positionName
+                      ? translator(formik.errors.positionName)
+                      : ""
+                  }
+                >
                   <AntdInput
-                    name={translator("accessRights.positions.positionName")}
-                    value={positionData?.name}
+                    name="positionName"
                     placeholder={translator("accessRights.positions.placeholder.name")}
+                    onBlur={formik.handleBlur}
+                    onChange={formik.handleChange}
+                    value={formik.values.positionName}
                   />
                 </AntdForm.Item>
               </AntdCol>
               <AntdCol span={6}>
                 <CustomAsteriskMark value={translator("accessRights.positions.positionType")} />
-                <AntdForm.Item>
+                <AntdForm.Item
+                  required
+                  validateStatus={formik.touched.positionType && formik.errors.positionType ? "error" : ""}
+                  help={
+                    formik.touched.positionType && formik.errors.positionType
+                      ? translator(formik.errors.positionType)
+                      : ""
+                  }
+                >
                   <Select
                     placeholder={translator("accessRights.positions.placeholder.type")}
                     // onChange={(value: { value: string; label: string }) => setFieldValue("coordinatorType", value)}
                     options={positionTypes}
-                    value={positionData?.position_type}
+                    value={formik.values.positionType}
+                    onChange={(value) => formik.setFieldValue("positionType", value)}
                   />
                 </AntdForm.Item>
               </AntdCol>

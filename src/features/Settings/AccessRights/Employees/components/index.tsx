@@ -30,25 +30,23 @@ const EmployeesComponent: React.FC<IEmployeeComponent> = ({
   handleOnSubmit,
   handleOnCancel,
   multipleEmployeesList,
-  handleOnAccessEmployee,
+  handleOnAssignAccessEmployee,
 }) => {
   return (
     <AntdFlex vertical gap="middle" className="flex-1 ovf-y p-1">
       <AntdFlex justify="space-between" gap="middle" align="center">
         <Text className="fs-5 fw-bold"> {translator("accessRights.employees.assignAccessRight")}</Text>
-      </AntdFlex>
-      <AntdFlex>
         <AntdFlex gap={10}>
           <AntdInput
-            className="rs-search-box fs-2 py-0.5 rs-search-box-sm rs-search-box-clear"
+            className="rs-search-box fs-3 rs-search-box-sm rs-search-box-clear"
             placeholder={translator("employee.employeeRecord.searchEmployeePlaceholder")}
-            prefix={<SearchOutlined style={{ color: themeConfig.token.secondaryGrey }} />}
-            onChange={(e) => handleOnSearch(e.target.value)}
-            allowClear
+            suffix={<SearchOutlined className="fs-6" style={{ color: themeConfig.token.secondaryGrey }} />}
+            onBlur={(event) => handleOnSearch(event.target.value)}
+            onChange={(event) => handleOnSearch(event.target.value)}
           />
 
-          <AntdButton type="primary" onClick={handleOnAccessEmployee} disabled={!selectedRowKeys.length}>
-            {translator("accessRights.employees.employees")}
+          <AntdButton type="primary" onClick={handleOnAssignAccessEmployee} disabled={!selectedRowKeys.length}>
+            {translator("accessRights.employees.assignAccessRight")}
           </AntdButton>
         </AntdFlex>
       </AntdFlex>

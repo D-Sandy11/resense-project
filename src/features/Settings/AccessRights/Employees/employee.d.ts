@@ -31,7 +31,7 @@ export interface IEmployeeComponent {
   handleOnSubmit: () => void;
   handleOnCancel: () => void;
   multipleEmployeesList: IEmployeeResponse;
-  handleOnAccessEmployee: () => void;
+  handleOnAssignAccessEmployee: () => void;
   getAccessRightsData: () => void;
 }
 

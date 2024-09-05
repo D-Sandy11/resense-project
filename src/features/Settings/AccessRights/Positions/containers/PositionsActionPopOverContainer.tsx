@@ -1,11 +1,13 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useFormik } from "formik";
 
 import PositionsModal from "@/features/Settings/AccessRights/Positions/containers/PositionsModal";
 
+import { useAppDispatch } from "@/redux/reduxHooks";
+
 import CustomActionPopoverComponent from "@/shared/CustomActionPopover";
 import { positionsValidationSchema } from "@/features/Settings/AccessRights/Positions/validations";
-import {
+import accessRightsPositionsApi, {
   useDeletePositionMutation,
   useGetPositionQuery,
   useUpdatePositionMutation,
@@ -15,6 +17,8 @@ import { getPositionsActionListArray, positionsInitialValues } from "@/features/
 import { EDIT, DELETE } from "@/features/Settings/constants";
 import { IPositionsActionPopOverContainer } from "@/features/Settings/AccessRights/Positions/Positions";
 import { skipToken } from "@reduxjs/toolkit/query";
+import { useGetAccessRightsQuery } from "@/shared/AccessRightsTable/api";
+import { transformAccessRightsData } from "@/shared/AccessRightsTable/FormatAccessRights";
 
 const PositionsActionPopOverContainer: React.FC<IPositionsActionPopOverContainer> = ({ rowData }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -28,16 +32,27 @@ const PositionsActionPopOverContainer: React.FC<IPositionsActionPopOverContainer
 
   const [selectedAction, setSelectedAction] = useState("");
 
-  const { data: positionsData } = useGetPositionQuery(isModalOpen ? { uid: rowData?.attributes?.uid } : skipToken);
+  const { data: positionsData, refetch } = useGetPositionQuery(
+    isModalOpen ? { uid: rowData?.attributes?.uid } : skipToken,
+  );
 
   // -------------------------------------------------------------------------------------------------------------
 
-  // Edit and Delete Erp Coordinator API calls
+  // Edit and Delete Position API calls
 
   const [updatePosition] = useUpdatePositionMutation();
   const [deletePosition] = useDeletePositionMutation();
 
-  const onErpCoordinatorModalSubmit = async () => {
+  const dispatch = useAppDispatch();
+
+  useEffect(() => {
+    if (isModalOpen) {
+      refetch();
+    }
+  }, [isModalOpen, refetch]);
+
+  const onPositionModalSubmit = async () => {
+    debugger;
     try {
       if (selectedAction === EDIT) {
         // Edit api call
@@ -48,19 +63,16 @@ const PositionsActionPopOverContainer: React.FC<IPositionsActionPopOverContainer
           },
         };
 
-        const data = {
-          positionsData,
+        const data = await updatePosition({
           uid: rowData?.attributes?.uid,
-        };
-        // debugger;
-        const response = await updatePosition(data);
+          data: positionsData,
+        });
 
-        if (response?.data?.success) {
-          //access rights banvayche
-
+        if (data?.data?.success) {
           setIsModalOpen(!isModalOpen);
           formik.resetForm();
           setSelectedAction("");
+          dispatch(accessRightsPositionsApi.util.invalidateTags(["positionsList"]));
         }
       }
       if (selectedAction === DELETE) {
@@ -76,6 +88,7 @@ const PositionsActionPopOverContainer: React.FC<IPositionsActionPopOverContainer
           formik.resetForm();
           setSelectedAction("");
           toggleConfirmDelete();
+          dispatch(accessRightsPositionsApi.util.invalidateTags(["positionsList"]));
         }
       }
     } catch (error) {
@@ -87,17 +100,42 @@ const PositionsActionPopOverContainer: React.FC<IPositionsActionPopOverContainer
     setSelectedAction("");
     toggleConfirmDelete();
   };
-  const formik = useFormik<any>({
-    initialValues: positionsInitialValues,
+
+  const formik = useFormik({
+    enableReinitialize: true,
+    initialValues: positionsData
+      ? {
+          positionName: positionsData?.data?.attributes?.name,
+          positionType: positionsData?.data?.attributes?.position_type,
+        }
+      : positionsInitialValues,
     validationSchema: positionsValidationSchema,
-    onSubmit: onErpCoordinatorModalSubmit,
+    onSubmit: onPositionModalSubmit,
   });
+
+  // -------------------------------------------------------------------------------------
+
+  // Access Rights
+
+  // he test karaychayb
 
   const getAccessRightsData = (data) => {
     console.log("access rights data -------------------", data);
   };
 
   console.log("selected action", selectedAction);
+
+  const [formattedAccessRights, setFormattedAccessRights] = useState<any>();
+
+  debugger
+  const { data: employeeAccessRights } = useGetAccessRightsQuery({
+    resourceable_id: rowData?.attributes?.uid,
+    resourceable_type: "Position",
+  });
+
+  if (employeeAccessRights?.data) {
+    setFormattedAccessRights(transformAccessRightsData(employeeAccessRights.data));
+  }
 
   return (
     <CustomActionPopoverComponent
@@ -109,7 +147,7 @@ const PositionsActionPopOverContainer: React.FC<IPositionsActionPopOverContainer
       toggleModal={toggleModal}
       selectedAction={selectedAction}
       setSelectedAction={setSelectedAction}
-      isPrimaryButtonDisabled={selectedAction === DELETE && !confirmDelete}
+      isPrimaryButtonDisabled={selectedAction !== DELETE && !(formik.isValid && formik.dirty)}
       handleOnModalCancelClick={handleOnModalCancelClick}
       className={selectedAction !== DELETE ? "full-screen-modal" : "rs-org-modal rs-org-modal-sm"}
     >
@@ -118,6 +156,7 @@ const PositionsActionPopOverContainer: React.FC<IPositionsActionPopOverContainer
         selectedAction={selectedAction}
         getAccessRightsData={getAccessRightsData}
         positionData={positionsData?.data.attributes}
+        accessRightsData={formattedAccessRights}
       />
     </CustomActionPopoverComponent>
   );

@@ -11,11 +11,11 @@ const PositionsModal: React.FC<IPositionsModal> = ({
   selectedAction,
   getAccessRightsData,
   positionData,
-  acessRightsData,
+  accessRightsData,
 }) => {
   const { data: positionTypes } = useGetPositionTypesListQuery();
   // debugger
-  console.log("positionTypes", positionTypes, acessRightsData);
+  console.log("positionTypes", positionTypes, accessRightsData);
 
   return (
     <PositionsModalComponent
@@ -24,7 +24,7 @@ const PositionsModal: React.FC<IPositionsModal> = ({
       formik={formik}
       selectedAction={selectedAction}
       positionData={positionData}
-      acessRightsData={acessRightsData}
+      accessRightsData={accessRightsData}
     />
   );
 };

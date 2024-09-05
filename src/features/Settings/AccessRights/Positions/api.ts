@@ -9,6 +9,7 @@ import {
   IPositionListResponse,
   IPositionRequest,
   IPositionResponse,
+  IPositionTypeRequest,
   IPositionTypesListResponse,
 } from "./Positions";
 
@@ -49,11 +50,11 @@ const accessRightsPositionsApi = createApi({
       }),
       invalidatesTags: ["positionsList"],
     }),
-    updatePosition: builder.mutation<IPositionResponse, IPositionRequest>({
-      query: (data) => ({
-        url: `${POSITIONS}/${data.uid}`,
+    updatePosition: builder.mutation<IPositionResponse, { uid: string; data: IPositionTypeRequest }>({
+      query: ({ uid, data }) => ({
+        url: `${POSITIONS}/${uid}`,
         method: PUT,
-        data: data.erpCoordinatorData,
+        data,
         showSuccesNotification: true,
       }),
       invalidatesTags: ["positionsList"],
