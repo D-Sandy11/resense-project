@@ -63,14 +63,6 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
     [initialValues],
   );
 
-  // // Use state for form values and update them dynamically
-  // const [dependencyType, setDependencyType] = useState(initialValues?.tool_dependency);
-  // const [toolAssessmentMethod, setToolAssessmentMethod] = useState(initialValues?.tool_assessment_method);
-
-  // // State for dependent tools
-  // const [dependentTools, setDependentTools] = useState(
-  //   transformedDependentTools.length > 0 ? transformedDependentTools : [{ uid: "", toolName: "" }], // Always start with at least one input
-  // );
   const dispatch = useAppDispatch();
 
   // Selecting state from Redux
@@ -81,11 +73,11 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
   // Filter options to disable already selected tools
   const getFilteredOptions = useCallback(
     (index: number) => {
-      const selectedUids = dependentTools?.map((tool) => tool.uid);
+      const selectedUids = dependentTools?.map((tool) => tool.uid) || [];
       return (
         chooseMethodValues?.data.tools_data_list.map((tool) => ({
           ...tool,
-          disabled: selectedUids?.includes(tool.value) && dependentTools[index].uid !== tool.value,
+          disabled: selectedUids.includes(tool.value) && dependentTools?.[index]?.uid !== tool.value,
         })) || []
       );
     },
@@ -100,40 +92,34 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
         choose_methods: transformedChooseMethods, // Pre-fill with array of keys
         dependent_tools: transformedDependentTools.map((tool) => tool.uid),
       });
-      // setDependencyType(initialValues.tool_dependency); // Sync state with initialValues
-      // setToolAssessmentMethod(initialValues.tool_assessment_method);
-      // setDependentTools(transformedDependentTools.length > 0 ? transformedDependentTools : [{ uid: "", toolName: "" }]);
       // Dispatch actions to sync Redux state with initialValues
       dispatch(setDependencyType(initialValues.tool_dependency));
-      dispatch(setToolAssessmentMethod(initialValues.tool_assessment_method));
+      if (!Array.isArray(initialValues.tool_assessment_method)) {
+        dispatch(setToolAssessmentMethod(initialValues.tool_assessment_method));
+      }
       dispatch(
         setDependentTools(
           transformedDependentTools.length > 0 ? transformedDependentTools : [{ uid: "", toolName: "" }],
         ),
       );
     }
-  }, [initialValues, form, transformedChooseMethods, transformedDependentTools]);
+  }, [initialValues, form, transformedChooseMethods, transformedDependentTools, dispatch]);
 
   const handleDependencyChange = useCallback(
     (value: string) => {
-      // setDependencyType(value);
       dispatch(setDependencyType(value));
     },
     [dispatch],
   );
 
   const handleAddDependentTool = useCallback(() => {
-    dispatch(setDependentTools([...dependentTools, { uid: "", toolName: "" }])); // Add new tool without removing existing ones
+    dispatch(setDependentTools([...(dependentTools ?? []), { uid: "", toolName: "" }])); // Add new tool without removing existing ones
   }, [dependentTools, dispatch]);
 
   const handleRemoveDependentTool = useCallback(
     (uid: string) => {
-      // Filter out the tool with the given uid
-      // const updatedTools = dependentTools.filter((tool) => tool.uid !== uid);
-
-      // // Update the state with the filtered tools
-      // setDependentTools(updatedTools);
-      const updatedTools = dependentTools?.filter((tool) => tool.uid !== uid);
+      // Update the state with the filtered tools
+      const updatedTools = dependentTools?.filter((tool) => tool.uid !== uid) ?? [];
       dispatch(setDependentTools(updatedTools));
     },
     [dependentTools, dispatch],
@@ -143,21 +129,17 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
     (index: number, value: string) => {
       // Find the selected tool data from chooseMethodValues
       const selectedTool = chooseMethodValues?.data.tools_data_list.find((item) => item.value === value);
-      // Ensure the selected tool is valid
-      console.log("aadhi kay yeta?? ", dependentTools);
 
+      // Ensure the selected tool is valid
       if (selectedTool) {
-        const updatedTools = [...dependentTools];
+        const updatedTools = [...(dependentTools ?? [])];
+
         updatedTools[index] = {
           ...updatedTools[index],
           uid: value,
           toolName: selectedTool.label, // Update toolName with the selected tool's label
         };
         dispatch(setDependentTools(updatedTools));
-
-        console.log("nntr kay yeta?? ", dependentTools);
-        console.log("tyacha nntr kay yeta?? ", updatedTools);
-        console.log("tyacha nntr dependent kay yeta?? ", dependentTools);
       }
     },
     [chooseMethodValues, dispatch, dependentTools],
@@ -407,31 +389,32 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
                           {dependentTools?.map((tool, index) => {
                             return (
                               <AntdFlex
-                                key={tool.uid}
+                                key={index}
                                 gap={60}
                                 className="rs-ord-add-card-list px-1 py-0.75"
                                 style={{ position: "relative" }}
                               >
                                 <AntdFlex gap={12} className="wp100 flex-1">
                                   <Item
-                                    name="dependent_tools"
+                                    name={`dependent_tools ${index}`}
                                     className="wp100 mb-0"
-                                    rules={[
-                                      {
-                                        required: true,
-                                        message: translator("evaluationTools.validations.toolSelection"),
-                                      },
-                                      {
-                                        validator: (_, value) => {
-                                          if (!value || value === "") {
-                                            return Promise.reject(
-                                              translator("evaluationTools.validations.toolSelection"),
-                                            );
-                                          }
-                                          return Promise.resolve();
-                                        },
-                                      },
-                                    ]}
+                                    // TODO: debugged this validator, seems a bit issue here, will fix ASAP.
+                                    // rules={[
+                                    //   {
+                                    //     required: true,
+                                    //     message: translator("evaluationTools.validations.toolSelection"),
+                                    //   },
+                                    //   {
+                                    //     validator: (_, value) => {
+                                    //       if (!value || value === "") {
+                                    //         return Promise.reject(
+                                    //           translator("evaluationTools.validations.toolSelection"),
+                                    //         );
+                                    //       }
+                                    //       return Promise.resolve();
+                                    //     },
+                                    //   },
+                                    // ]}
                                   >
                                     <AntdSelect
                                       showSearch
@@ -444,7 +427,7 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
                                   </Item>
                                 </AntdFlex>
                                 <AntdFlex>
-                                  {dependentTools.length > 1 && (
+                                  {dependentTools.length > 1 && index >= 1 && (
                                     <AntdButton
                                       icon={<DeleteOutlined />}
                                       type="text"

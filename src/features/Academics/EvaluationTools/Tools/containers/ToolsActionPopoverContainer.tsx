@@ -57,7 +57,6 @@ const ToolsActionPopoverContainer: React.FC<IToolsActionPopoverContainer> = ({ i
 
   const { data } = useFetchToolDetailsQuery(isModalOpen && !isDeleteAction ? { uid: item.attributes.uid } : skipToken);
   const { data: allEduLevels } = useFetchEduLevelsQuery();
-  console.log("modal open aahe ka?", isModalOpen);
 
   const showTools = data?.data?.attributes;
   const [form] = AntdForm.useForm();
@@ -76,7 +75,7 @@ const ToolsActionPopoverContainer: React.FC<IToolsActionPopoverContainer> = ({ i
   )?.label;
 
   const togglePopoverOpen = () => setIsOpen(!isOpen);
-  const toggleModal = () => setIsModalOpen(!isModalOpen);
+  const toggleModal = () => setIsModalOpen((status) => !status);
 
   // handle update function for Edit Tool
   const handleOnUpdate = useCallback(

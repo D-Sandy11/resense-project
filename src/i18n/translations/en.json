@@ -1108,8 +1108,8 @@
     "radioOptions": {
       "yes": "Yes",
       "no": "No",
-      "defineHere": "Define Here",
-      "facultyToChoose": "Faculty to Choose"
+      "defineHere": "Define here",
+      "facultyToChoose": "Faculty to choose"
     },
     "createTitle": "Create Tools",
     "basicInfo": "Basic Info",
@@ -1136,7 +1136,7 @@
       "activate": "Activate Tool",
       "deactivate": "Deactivate Tool"
     },
-    "addTool": "Add Tool",
+    "addTool": "Select New Tool",
     "selectOption": "Select Option",
     "toolSelection": "Tool Selection"
   }

@@ -13,7 +13,6 @@ import { CREATE_FORM } from "../constants";
 import { SearchOutlined } from "@/core/AntdIconsWrappers";
 import { themeConfig } from "@/ThemeConfig";
 
-// const { Search } = AntdInput;
 const formName = CREATE_FORM;
 
 const ActiveToolsComponent: React.FC<IActiveToolsComponent> = ({
@@ -38,12 +37,13 @@ const ActiveToolsComponent: React.FC<IActiveToolsComponent> = ({
   return (
     <AntdFlex vertical className="ovf-y">
       {/* Title Section */}
-      <AntdFlex justify="space-between" align="center" className="mb-0.25 px-2 py-2">
+      <AntdFlex justify="space-between" align="center" className="pl-1 pt-1 pr-1">
+        {/* Title Section */}
         <AntdTypography.Title level={5} className="fw-bold">
           {title}
         </AntdTypography.Title>
 
-        {/* Create A new Tool */}
+        {/* Buttons Section */}
         <AntdFlex>
           <AntdButton disabled type="default">
             {translator("evaluationTools.import")}
@@ -55,10 +55,10 @@ const ActiveToolsComponent: React.FC<IActiveToolsComponent> = ({
       </AntdFlex>
 
       {/* Search Section */}
-      <AntdRow gutter={50}>
-        <AntdCol span={7} className="px-3 pl-4 ml-1">
+      <AntdRow gutter={70}>
+        <AntdCol span={9} className="ml-1 mt-1">
           <AntdInput
-            className="rs-search-box fs-2 py-0.5 rs-search-box-clear"
+            className="rs-search-box fs-2 py-0.5 rs-search-box-clear wp-100"
             placeholder={translator("evaluationTools.searchPlaceholder")}
             prefix={<SearchOutlined style={{ color: themeConfig.token.secondaryGrey }} />}
             onChange={(e) => handleOnSearch(e.target.value)}
@@ -68,7 +68,7 @@ const ActiveToolsComponent: React.FC<IActiveToolsComponent> = ({
       </AntdRow>
 
       {/* Table Section */}
-      <AntdFlex className="flex-1 ovf-y m-1">
+      <AntdFlex className="flex-1 ovf-auto mt-1 mx-1">
         <CustomTable
           scroll={data && data.length ? { x: true, y: "true" } : { x: true }}
           dataSource={data}

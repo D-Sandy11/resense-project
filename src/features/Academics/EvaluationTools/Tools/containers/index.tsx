@@ -31,32 +31,19 @@ const Tools: React.FC = () => {
   const selectedEduLevel = useAppSelector((state: RootState) => state.tools.selectedEduLevel);
   const selectedEduLevelLabel = useAppSelector((state: RootState) => state.tools.selectedEduLevelLabel);
 
-  // const [isModalOpen, setIsModalOpen] = useState(false);
   const [form] = AntdForm.useForm();
 
   // Toggle modal visibility
   const toggleModal = () => dispatch(toggleModalOpen());
 
-  // const toggleModalOpen = () => setIsModalOpen(!isModalOpen);
-
   // Handle modal cancel action
   const handleOnCancel = () => {
     form.resetFields();
     dispatch(resetState());
-    console.log(
-      "MI kaye",
-      useAppSelector((state: RootState) => state.tools.dependentTools),
-    );
-
-    // toggleModal();
   };
 
   // Fetching education levels
   const { data: allEduLevels, isFetching: isEduLevelsFetching } = useFetchEduLevelsQuery();
-
-  // State to manage the selected education level
-  // const [selectedEduLevel, setSelectedEduLevel] = useState<string>();
-  // const [selectedEduLevelLabel, setSelectedEduLevelLabel] = useState<string>();
 
   // Fetching active tools based on the selected education level
   const { data: activeToolsList, isLoading: activeToolsIsLoading } = useFetchToolListQuery({
@@ -99,8 +86,6 @@ const Tools: React.FC = () => {
     }
   }, [isEduLevelsFetching, allEduLevels, dispatch]);
 
-  console.log(allEduLevels?.data?.edu_levels_list, "mi kone?");
-
   const modifiedEduLevelsList =
     allEduLevels?.data?.edu_levels_list.reduce<Array<{ value: string; label: string }>>((acc, item) => {
       if (item.value === "b_ug" || item.value === "c_pg") {
@@ -112,9 +97,6 @@ const Tools: React.FC = () => {
       }
       return acc;
     }, []) || [];
-  console.log(allEduLevels?.data.edu_levels_list, " ==== ");
-
-  console.log("mi kaye ??? ", modifiedEduLevelsList);
 
   // Handle select change
   const handleEduLevelChange = (value: string, label: IValueLabel) => {

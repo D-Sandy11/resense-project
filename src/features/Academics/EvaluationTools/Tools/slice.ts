@@ -43,26 +43,20 @@ const toolsSlice = createSlice({
       state.dependentTools = action.payload;
     },
     addDependentTool(state) {
+      state.dependentTools = state.dependentTools ?? []; // Ensure it's not undefined
       state.dependentTools.push({ uid: "", toolName: "" });
     },
     removeDependentTool(state, action: PayloadAction<string>) {
-      state.dependentTools = state.dependentTools.filter((tool) => tool.uid !== action.payload);
+      if (state.dependentTools) {
+        state.dependentTools = state.dependentTools.filter((tool) => tool.uid !== action.payload);
+      }
     },
     setChooseMethods(state, action: PayloadAction<string[] | Record<string, string>>) {
       state.chooseMethods = action.payload;
     },
     resetState(state) {
-      // console.log("modal open ahe?", state.isModalOpen);
       state.isModalOpen = false;
-      // console.log("modal open ahe?", state.isModalOpen);
-
-      // state.selectedEduLevel = undefined;
-      // state.selectedEduLevelLabel = undefined;
-      // console.log("dep type ahe?", state.dependencyType);
       state.dependencyType = "";
-      // console.log("dep type ahe?", state.dependencyType);
-
-      // state.toolAssessmentMethod = undefined;
       state.dependentTools = [{ uid: "", toolName: "" }];
       state.chooseMethods = [];
     },

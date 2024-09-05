@@ -10,6 +10,8 @@ import translator from "@/i18n/translator";
 import { modalConfig } from "@/shared/NewCustomActionPopover/util";
 
 import "./style.scss";
+// import { resetState } from "@/features/Academics/EvaluationTools/Tools/slice";
+// import { useAppDispatch } from "@/redux/reduxHooks";
 
 const NewCustomActionPopoverComponent: React.FC<INewCustomActionPopoverComponent> = ({
   formName,
@@ -24,10 +26,11 @@ const NewCustomActionPopoverComponent: React.FC<INewCustomActionPopoverComponent
   width,
   children,
   className,
+  // onCancel,
 }) => {
   //Find item from action list
   const findActionFromActionList = (item: string) => actionListArray.find((action: IAction) => action.key === item);
-
+  // const dispatch = useAppDispatch();
   //Handle on action list item
   const handleOnActionClick = (item: IAction) => {
     setSelectedAction(findActionFromActionList(item.key)?.key || "");
@@ -38,6 +41,8 @@ const NewCustomActionPopoverComponent: React.FC<INewCustomActionPopoverComponent
   // Handle on cancel of modal
   const handleOnCancel = () => {
     toggleModal();
+    // if (onCancel) onCancel();
+    // dispatch(resetState());
     form.resetFields();
   };
 
@@ -69,22 +74,24 @@ const NewCustomActionPopoverComponent: React.FC<INewCustomActionPopoverComponent
       >
         <MoreOutlined />
       </AntdPopver>
-      <NewCustomModal
-        form={form}
-        formName={formName}
-        title={translator(findActionFromActionList(selectedAction)?.modalTitle || "")}
-        isOpen={isModalOpen}
-        closable={false}
-        footer={null}
-        width={width}
-        primaryButtonText={translator(modalConfig[selectedAction]?.primaryButtonText) || ""}
-        isDanger={modalConfig[selectedAction]?.primaryButtonType === "danger" || false}
-        cancelText={translator("modal.cancelButtonText")}
-        handleOnCancel={handleOnCancel}
-        className={className}
-      >
-        {children}
-      </NewCustomModal>
+      {isModalOpen && (
+        <NewCustomModal
+          form={form}
+          formName={formName}
+          title={translator(findActionFromActionList(selectedAction)?.modalTitle || "")}
+          isOpen={isModalOpen}
+          closable={false}
+          footer={null}
+          width={width}
+          primaryButtonText={translator(modalConfig[selectedAction]?.primaryButtonText) || ""}
+          isDanger={modalConfig[selectedAction]?.primaryButtonType === "danger" || false}
+          cancelText={translator("modal.cancelButtonText")}
+          handleOnCancel={handleOnCancel}
+          className={className}
+        >
+          {children}
+        </NewCustomModal>
+      )}
     </>
   );
 };

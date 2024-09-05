@@ -2,7 +2,6 @@
 
 import React from "react";
 import { AntdButton, AntdFlex, AntdForm, AntdModal, Typography } from "@/core/AntdWrappers";
-import { CloseOutlined } from "@/core/AntdIconsWrappers";
 
 const { Title } = Typography;
 
@@ -55,8 +54,6 @@ const NewCustomModal: React.FC<CustomModalProps> = ({
           <Title level={5} className="fw-bold">
             {title}
           </Title>
-
-          <CloseOutlined onClick={handleOnCancel} />
         </AntdFlex>
       }
       open={isOpen}
