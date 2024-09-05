@@ -114,19 +114,21 @@ const DepartmentComponent: React.FC<IDeaprtmentComponentProps> = ({
   return (
     <>
       <AntdFlex vertical className="flex-1 ovf-y px-0.5 py-0.25" gap={20}>
-        <Title level={5} className="fw-bold">
-          {translator("visiosnAndMission.department.title")}
-        </Title>
-        <Breadcrumb
-          items={[
-            {
-              title: "Vision & Mission",
-            },
-            {
-              title: <a href="">Department-level</a>,
-            },
-          ]}
-        />
+        <AntdFlex gap={11}>
+          <Title level={5} className="fw-bold">
+            {translator("visiosnAndMission.department.title")}
+          </Title>
+          <Breadcrumb
+            items={[
+              {
+                title: "Vision & Mission",
+              },
+              {
+                title: <a href="">Department-level</a>,
+              },
+            ]}
+          />
+        </AntdFlex>
 
         {organisation_type === UNIVERSITY ? (
           <AntdCard>
