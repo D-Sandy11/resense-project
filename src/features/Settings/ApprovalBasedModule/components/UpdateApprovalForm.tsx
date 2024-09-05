@@ -244,15 +244,15 @@ const ApprovalProcessForm: React.FC<IApprovalProcessFormProps> = ({
                     ></Select>
                   </AntdForm.Item>
                 </Space>
+                {approverLevels.length > 1 && (
+                  <AntdButton
+                    icon={<DeleteOutlined />}
+                    onClick={() => removeApproverLevel(level)}
+                    type="text"
+                    className="p-0.5"
+                  />
+                )}
               </AntdForm.Item>
-              {approverLevels.length > 1 && (
-                <AntdButton
-                  icon={<DeleteOutlined />}
-                  onClick={() => removeApproverLevel(level)}
-                  type="text"
-                  className="p-0.5"
-                />
-              )}
             </Space>
           ))}
           <AntdButton type="dashed" onClick={addApproverLevel} style={{ width: "60%" }}>
