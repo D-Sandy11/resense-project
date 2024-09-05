@@ -180,10 +180,12 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
   //Handle on Education level change
   const handleOnEducationlevelChange = () => {
     form.setFieldsValue({
-      [DEPARTMENT]: undefined,
-      [FACULTY_OF_STUDY]: undefined,
-      [SUB_FACULTY_OF_STUDY]: undefined,
+      [DEPARTMENT]: "",
+      [FACULTY_OF_STUDY]: "",
+      [SUB_FACULTY_OF_STUDY]: "",
       [MAP_TO_PARENT_PROGRAM]: NA,
+      [INSTITUTE_PROGRAM_CODE]: "",
+      [CBCS_OR_ELECTIVE_COURSE]: "",
     });
     setFacultyDisabled(false);
   };
@@ -191,12 +193,14 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
   //Handle on Department change
   const handleOnDepartmentChange = () => {
     form.setFieldsValue({
-      [FACULTY_OF_STUDY]: undefined,
-      [SUB_FACULTY_OF_STUDY]: undefined,
+      [FACULTY_OF_STUDY]: "",
+      [SUB_FACULTY_OF_STUDY]: "",
       [MAP_TO_PARENT_PROGRAM]: NA,
+      [INSTITUTE_PROGRAM_CODE]: "",
+      [CBCS_OR_ELECTIVE_COURSE]: "",
     });
 
-    if (facultyData && facultyData?.length > 0) {
+    if (facultyData?.length > 0) {
       updateFacultyAndSubFaculty(facultyData);
     }
   };
@@ -210,14 +214,18 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
         [INSTITUTE_PROGRAM_CODE]: parentProgram[INSTITUTE_PROGRAM_CODE],
         [CBCS_OR_ELECTIVE_COURSE]: parentProgram[CBCS_OR_ELECTIVE_COURSE],
       });
+      setFacultyDisabled(true);
     } else {
       //update faculty and subfaculrt according to department
       updateFacultyAndSubFaculty(facultyData);
 
       //reset INSTITUTE_PROGRAM_CODE, CBCS_OR_ELECTIVE_COURSE
       form.setFieldsValue({
-        [INSTITUTE_PROGRAM_CODE]: null,
-        [CBCS_OR_ELECTIVE_COURSE]: undefined,
+        [DEPARTMENT]: "",
+        [FACULTY_OF_STUDY]: "",
+        [SUB_FACULTY_OF_STUDY]: "",
+        [INSTITUTE_PROGRAM_CODE]: "",
+        [CBCS_OR_ELECTIVE_COURSE]: "",
       });
     }
   };
