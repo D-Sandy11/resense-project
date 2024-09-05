@@ -206,9 +206,13 @@ const CustomStepperModal: React.FC<ICustomStepperModal> = ({
             layout="vertical"
             initialValues={initialValues}
             id="wizardForm"
-            onValuesChange={() => setIsDirty(true)} // Set dirty state on value change
+            onValuesChange={() => setIsDirty(true)}
           >
-            <CustomStepper steps={steps(form, currentStep, isDraft, status, isViewMode, uid)} current={currentStep} />
+            <CustomStepper
+              steps={steps(form, currentStep, isDraft, status, isViewMode, uid)}
+              current={currentStep}
+              onStepChange={(step) => setCurrentStep(step)}
+            />
           </AntdForm>
         )}
       </AntdModal>

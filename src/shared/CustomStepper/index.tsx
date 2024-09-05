@@ -13,10 +13,15 @@ export interface IStepItem {
 export interface ICustomStepper {
   steps: IStepItem[];
   current: number;
+  onStepChange: (currentStep: number) => void;
 }
 
-const CustomStepper: React.FC<ICustomStepper> = ({ steps, current }) => {
-  const items = steps.map((item) => ({ key: item.key, title: item.label }));
+const CustomStepper: React.FC<ICustomStepper> = ({ steps, current, onStepChange }) => {
+  const items = steps.map((item, index) => ({
+    key: item.key,
+    title: item.label,
+    disabled: index > current,
+  }));
 
   const headerStyle: React.CSSProperties = {
     display: "flex",
@@ -36,7 +41,16 @@ const CustomStepper: React.FC<ICustomStepper> = ({ steps, current }) => {
     <>
       <div style={headerStyle}>
         <div style={stepsStyle}>
-          <Steps size="small" current={current} items={items} />
+          <Steps
+            size="small"
+            current={current}
+            items={items}
+            onChange={(step) => {
+              if (step <= current) {
+                onStepChange(step); // Allow only previous steps to be clicked
+              }
+            }}
+          />
         </div>
       </div>
       <div style={contentStyle}>{steps[current].content}</div>
