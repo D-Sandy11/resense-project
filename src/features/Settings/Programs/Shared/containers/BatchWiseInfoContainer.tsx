@@ -9,7 +9,7 @@ import { NA } from "@/features/Settings/constants";
 
 const { MAP_TO_PARENT_PROGRAM, COMMENCEMENT_YEAR, PROGRAM_AFFILIATION, PROGRAM_INTAKE } = FORM_KEYS;
 
-const BatchWiseInfoContainer: React.FC<any> = ({ form, current, isViewMode }) => {
+const BatchWiseInfoContainer: React.FC<any> = ({ form, current, isViewMode, isDraft }) => {
   const isParent = form.getFieldValue(MAP_TO_PARENT_PROGRAM) !== NA;
 
   const { data: parentProgramData, isSuccess: parentProgramDataSuccess } = useFetchProgramQuery(
@@ -70,9 +70,23 @@ const BatchWiseInfoContainer: React.FC<any> = ({ form, current, isViewMode }) =>
   };
 
   // Using this for deleting data on handle save of Editable Table
-  const handleDelete = (key: string, fieldName: string) => {
+
+  const handleDelete = (row: any, fieldName: string) => {
     const currentData = form.getFieldValue(fieldName) || [];
-    const updatedDataSource = currentData.filter((item: any) => item.key !== key);
+    const updatedDataSource = currentData
+      .map((item: any) => {
+        if (item.key === row.key) {
+          if (item.uid) {
+            // If the item is an existing entry, mark it as `to_delete`
+            return { ...item, to_delete: true };
+          } else {
+            return null;
+          }
+        }
+        return item;
+      })
+      .filter((item: any) => item !== null);
+
     form.setFieldValue(fieldName, updatedDataSource);
   };
 
@@ -85,6 +99,7 @@ const BatchWiseInfoContainer: React.FC<any> = ({ form, current, isViewMode }) =>
       commencementYearData={updatedCommencementYearData}
       affiliationTypeData={affiliationTypeData?.data?.affiliation_type}
       isViewMode={isViewMode}
+      isDraft={isDraft}
     />
   );
 };
