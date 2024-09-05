@@ -91,18 +91,19 @@ const DepartmentLevel: React.FC = () => {
 
       //Handling after Successful API call
       if (data?.success) {
+        const uid = response.data.data.attributes.uid;
+        setApiContextValue({ uid: uid });
+
         if (isDraft) {
           if (documentValues && Object.keys(documentValues).length > 0) {
             await uploadSingleDocumentToDigitalOcean(data?.data?.attributes?.uid, documentValues);
           }
-          toggleModal();
           handleCancel();
           setApiContextValue(null);
         } else {
           if (documentValues && Object.keys(documentValues).length > 0) {
             await uploadSingleDocumentToDigitalOcean(data?.data?.attributes?.uid, documentValues);
           }
-          setApiContextValue({ uid: data?.data?.attributes?.uid });
           nextStep();
         }
       }
@@ -145,16 +146,11 @@ const DepartmentLevel: React.FC = () => {
       const { data } = response;
 
       if (data?.success) {
-        if (isDraft) {
+        if (isLastStep) {
+          nextStep();
+        } else if (isDraft) {
           setApiContextValue(null);
           handleCancel();
-        } else {
-          if (isLastStep) {
-            nextStep();
-          } else {
-            handleCancel();
-            setApiContextValue(null);
-          }
         }
       }
     }

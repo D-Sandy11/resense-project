@@ -343,11 +343,12 @@ export const steps = (
   isDraft: boolean | undefined,
   status: string | undefined,
   isViewMode: boolean = false,
+  uid: string | undefined,
 ): IStepItem[] => [
   {
     key: "0",
     label: translator("settings.program.stepper.label.ProgramInfo"),
-    content: <ProgramInfoContainer form={form} isDraft={isDraft} status={status} isViewMode={isViewMode} />,
+    content: <ProgramInfoContainer form={form} isDraft={isDraft} status={status} isViewMode={isViewMode} uid={uid} />,
   },
   {
     key: "1",
@@ -373,11 +374,14 @@ export const instituteSteps = (
   isDraft: boolean | undefined,
   status: string | undefined,
   isViewMode: boolean = false,
+  uid: string | undefined,
 ): IStepItem[] => [
   {
     key: "0",
     label: translator("settings.program.stepper.label.ProgramInfo"),
-    content: <InstituteProgramInfoContainer form={form} isDraft={isDraft} status={status} isViewMode={isViewMode} />,
+    content: (
+      <InstituteProgramInfoContainer form={form} isDraft={isDraft} status={status} isViewMode={isViewMode} uid={uid} />
+    ),
   },
   {
     key: "1",

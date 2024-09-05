@@ -7,6 +7,7 @@ export interface IStepItem {
   content: React.ReactNode;
   disabled?: boolean;
   isViewMode?: boolean;
+  uid?: string | undefined;
 }
 
 export interface ICustomStepper {

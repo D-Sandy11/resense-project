@@ -82,6 +82,9 @@ const InstituteLevel: React.FC = () => {
 
       //Handling after Successful API call
       if (data?.success) {
+        const uid = response.data.data.attributes.uid;
+        setApiContextValue({ uid: uid });
+
         if (isDraft) {
           if (documentValues && Object.keys(documentValues).length > 0) {
             await uploadSingleDocumentToDigitalOcean(data?.data?.attributes?.uid, documentValues);
@@ -92,7 +95,6 @@ const InstituteLevel: React.FC = () => {
           if (documentValues && Object.keys(documentValues).length > 0) {
             await uploadSingleDocumentToDigitalOcean(data?.data?.attributes?.uid, documentValues);
           }
-          setApiContextValue({ uid: data?.data?.attributes?.uid });
           nextStep();
         }
       }
@@ -136,16 +138,11 @@ const InstituteLevel: React.FC = () => {
       const { data } = response;
 
       if (data?.success) {
-        if (isDraft) {
-          handleCancel();
+        if (isLastStep) {
+          nextStep();
+        } else if (isDraft) {
           setApiContextValue(null);
-        } else {
-          if (isLastStep) {
-            nextStep();
-          } else {
-            handleCancel();
-            setApiContextValue(null);
-          }
+          handleCancel();
         }
       }
     }

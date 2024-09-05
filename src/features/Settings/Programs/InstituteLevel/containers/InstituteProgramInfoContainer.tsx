@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import React, { useEffect } from "react";
+import React, { useContext, useEffect } from "react";
 import { skipToken } from "@reduxjs/toolkit/query";
 
 import { RootState } from "@/redux/store";
@@ -28,6 +28,7 @@ import { ERROR } from "@/utils/constants/appConstants";
 import { IErrorResponse } from "@/features/Settings/settings";
 
 import translator from "@/i18n/translator";
+import { APIContext } from ".";
 
 const {
   PROGRAM_NAME,
@@ -49,9 +50,13 @@ interface IProgramInfoContainer {
   isDraft: boolean | undefined;
   status: string | undefined;
   isViewMode: boolean;
+  uid: string | undefined;
 }
-const InstituteProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, status, isViewMode }) => {
+const InstituteProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, status, isViewMode, uid }) => {
   const dispatch = useAppDispatch();
+
+  const apiData = useContext(APIContext);
+  console.log("apiData", apiData, "uid", uid);
 
   const isActiveStatus = status === PROGRAM_STATUS.ACTIVE;
   const isInactiveStatus = status === PROGRAM_STATUS.CLOSED;

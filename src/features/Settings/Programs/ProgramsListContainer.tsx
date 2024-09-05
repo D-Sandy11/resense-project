@@ -107,6 +107,7 @@ const ProgramsListContainer: React.FC<IProgramListContainer> = ({
         initialValues={updatedInitialValues(programData, processedData)}
         isLoading={isProgramLoadinng}
         isViewMode={true}
+        uid={selectedRowUid}
       />
     </>
   );

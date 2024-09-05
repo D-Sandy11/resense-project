@@ -15,7 +15,14 @@ interface ICustomStepperModal {
   width?: number;
   formName: string;
   closable?: boolean;
-  steps: (form: any, currentStep: number, isDraft?: boolean, status?: string, isViewMode?: boolean) => IStepItem[];
+  steps: (
+    form: any,
+    currentStep: number,
+    isDraft?: boolean,
+    status?: string,
+    isViewMode?: boolean,
+    uid?: string,
+  ) => IStepItem[];
   primaryButtonText: string;
   isDanger?: boolean;
   cancelText?: string;
@@ -38,6 +45,7 @@ interface ICustomStepperModal {
   confirmationMsg?: any;
   confirmationPrimaryText?: any;
   confirmationCancelText?: any;
+  uid?: string;
 }
 
 const CustomStepperModal: React.FC<ICustomStepperModal> = ({
@@ -62,6 +70,7 @@ const CustomStepperModal: React.FC<ICustomStepperModal> = ({
   confirmationMsg = "Are you sure you want to cancel? All unsaved changes will be lost.",
   confirmationPrimaryText = "Save As Draft",
   confirmationCancelText = "Yes - Cancel",
+  uid = "",
 }) => {
   const [currentStep, setCurrentStep] = useState(0);
   const [isDraft, setIsDraft] = useState(false);
@@ -199,7 +208,7 @@ const CustomStepperModal: React.FC<ICustomStepperModal> = ({
             id="wizardForm"
             onValuesChange={() => setIsDirty(true)} // Set dirty state on value change
           >
-            <CustomStepper steps={steps(form, currentStep, isDraft, status, isViewMode)} current={currentStep} />
+            <CustomStepper steps={steps(form, currentStep, isDraft, status, isViewMode, uid)} current={currentStep} />
           </AntdForm>
         )}
       </AntdModal>
