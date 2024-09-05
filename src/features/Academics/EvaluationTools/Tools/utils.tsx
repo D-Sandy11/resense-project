@@ -84,13 +84,13 @@ export const toolsColumns: () => IToolColumns[] = () => {
       title: translator("evaluationTools.columnTitle.assessmentLevel"),
       dataIndex: ["attributes", "assessment_level"],
       key: "assessment_level",
-      ...onCellStyle(150),
+      ...onCellStyle(140),
     },
     {
       title: translator("evaluationTools.columnTitle.coAttaintApplicability"),
       dataIndex: ["attributes", "co_attaint_applicability"],
       key: "co_attaint_applicability",
-      ...onCellStyle(150),
+      ...onCellStyle(140),
       sorter: (a: IToolResponse, b: IToolResponse) =>
         (a?.attributes?.co_attaint_applicability || "").localeCompare(b?.attributes?.co_attaint_applicability || ""),
     },
