@@ -82,7 +82,7 @@ const ToolsComponent: React.FC<IToolsComponent> = ({
           <AntdSelect
             placeholder={translator("evaluationTools.selectEduLevel")}
             style={{ width: "10vw" }}
-            options={eduLevels?.data.edu_levels_list}
+            options={eduLevels}
             value={selectedEduLevel}
             onChange={(value, label) => handleEduLevelChange(value, label as IValueLabel)}
           />
@@ -98,7 +98,7 @@ const ToolsComponent: React.FC<IToolsComponent> = ({
 
       {/* Active - Inactive Tabs */}
       <AntdFlex vertical className="flex-1 ovf-y">
-        <CustomTabs className="rs-tab-level1" items={items} />
+        <CustomTabs className="rs-tab-level1 rs-tab-level-with-top-body-margin" items={items} />
       </AntdFlex>
     </AntdFlex>
   );

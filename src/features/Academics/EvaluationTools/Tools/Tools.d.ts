@@ -219,7 +219,7 @@ export interface IToolFormValues {
   publish?: string;
   co_attaint_applicability?: string;
   end_exam_tool?: string;
-  tool_assessment_method?: string | string[];
+  tool_assessment_method?: string | undefined;
   choose_methods?: object | string[] | string; // Adjusted to match the object structure in the request
   dependent_tools?: object | string[] | { [key: string]: { name: string; is_removable: boolean } } | undefined;
   is_co_attaint_applicability_editable?: boolean;

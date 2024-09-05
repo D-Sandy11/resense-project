@@ -1136,6 +1136,8 @@
       "activate": "Activate Tool",
       "deactivate": "Deactivate Tool"
     },
-    "addTool": "Add Tool"
+    "addTool": "Add Tool",
+    "selectOption": "Select Option",
+    "toolSelection": "Tool Selection"
   }
 }

@@ -57,6 +57,7 @@ const ToolsActionPopoverContainer: React.FC<IToolsActionPopoverContainer> = ({ i
 
   const { data } = useFetchToolDetailsQuery(isModalOpen && !isDeleteAction ? { uid: item.attributes.uid } : skipToken);
   const { data: allEduLevels } = useFetchEduLevelsQuery();
+  console.log("modal open aahe ka?", isModalOpen);
 
   const showTools = data?.data?.attributes;
   const [form] = AntdForm.useForm();

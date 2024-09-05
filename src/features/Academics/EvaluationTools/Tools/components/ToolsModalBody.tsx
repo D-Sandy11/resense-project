@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo } from "react";
 
 import {
   AntdCol,
@@ -24,6 +24,9 @@ import { VALIDATE_START_WITH_NUMBER } from "@/features/Academics/CourseManagemen
 import { IToolFormValues, ItoolsModalBody } from "@/features/Academics/EvaluationTools/Tools/Tools";
 import { dependencyOptions } from "@/features/Academics/EvaluationTools/Tools/utils";
 import { INDEPENDENT, FACULTY_TO_CHOOSE, DEPENDENT, INTERNAL, EXTERNAL, YES, NO, DEFINE_HERE } from "../constants";
+import { useAppDispatch, useAppSelector } from "@/redux/reduxHooks";
+import { setDependencyType, setDependentTools, setToolAssessmentMethod } from "../slice";
+import { RootState } from "@/redux/store";
 
 const { Text } = AntdTypography;
 const { Item } = AntdForm;
@@ -60,23 +63,29 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
     [initialValues],
   );
 
-  // Use state for form values and update them dynamically
-  const [dependencyType, setDependencyType] = useState(initialValues?.tool_dependency);
-  const [toolAssessmentMethod, setToolAssessmentMethod] = useState(initialValues?.tool_assessment_method);
+  // // Use state for form values and update them dynamically
+  // const [dependencyType, setDependencyType] = useState(initialValues?.tool_dependency);
+  // const [toolAssessmentMethod, setToolAssessmentMethod] = useState(initialValues?.tool_assessment_method);
 
-  // State for dependent tools
-  const [dependentTools, setDependentTools] = useState(
-    transformedDependentTools.length > 0 ? transformedDependentTools : [{ uid: "", toolName: "" }], // Always start with at least one input
-  );
+  // // State for dependent tools
+  // const [dependentTools, setDependentTools] = useState(
+  //   transformedDependentTools.length > 0 ? transformedDependentTools : [{ uid: "", toolName: "" }], // Always start with at least one input
+  // );
+  const dispatch = useAppDispatch();
+
+  // Selecting state from Redux
+  const dependencyType = useAppSelector((state: RootState) => state.tools.dependencyType);
+  const toolAssessmentMethod = useAppSelector((state: RootState) => state.tools.toolAssessmentMethod);
+  const dependentTools = useAppSelector((state: RootState) => state.tools.dependentTools);
 
   // Filter options to disable already selected tools
   const getFilteredOptions = useCallback(
     (index: number) => {
-      const selectedUids = dependentTools.map((tool) => tool.uid);
+      const selectedUids = dependentTools?.map((tool) => tool.uid);
       return (
         chooseMethodValues?.data.tools_data_list.map((tool) => ({
           ...tool,
-          disabled: selectedUids.includes(tool.value) && dependentTools[index]?.uid !== tool.value,
+          disabled: selectedUids?.includes(tool.value) && dependentTools[index].uid !== tool.value,
         })) || []
       );
     },
@@ -91,37 +100,52 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
         choose_methods: transformedChooseMethods, // Pre-fill with array of keys
         dependent_tools: transformedDependentTools.map((tool) => tool.uid),
       });
-      setDependencyType(initialValues.tool_dependency); // Sync state with initialValues
-      setToolAssessmentMethod(initialValues.tool_assessment_method);
-      setDependentTools(transformedDependentTools.length > 0 ? transformedDependentTools : [{ uid: "", toolName: "" }]);
+      // setDependencyType(initialValues.tool_dependency); // Sync state with initialValues
+      // setToolAssessmentMethod(initialValues.tool_assessment_method);
+      // setDependentTools(transformedDependentTools.length > 0 ? transformedDependentTools : [{ uid: "", toolName: "" }]);
+      // Dispatch actions to sync Redux state with initialValues
+      dispatch(setDependencyType(initialValues.tool_dependency));
+      dispatch(setToolAssessmentMethod(initialValues.tool_assessment_method));
+      dispatch(
+        setDependentTools(
+          transformedDependentTools.length > 0 ? transformedDependentTools : [{ uid: "", toolName: "" }],
+        ),
+      );
     }
   }, [initialValues, form, transformedChooseMethods, transformedDependentTools]);
 
-  const handleDependencyChange = useCallback((value: string) => {
-    setDependencyType(value);
-  }, []);
+  const handleDependencyChange = useCallback(
+    (value: string) => {
+      // setDependencyType(value);
+      dispatch(setDependencyType(value));
+    },
+    [dispatch],
+  );
 
   const handleAddDependentTool = useCallback(() => {
-    setDependentTools((prevTools) => [...prevTools, { uid: "", toolName: "" }]);
-  }, []);
+    dispatch(setDependentTools([...dependentTools, { uid: "", toolName: "" }])); // Add new tool without removing existing ones
+  }, [dependentTools, dispatch]);
 
   const handleRemoveDependentTool = useCallback(
     (uid: string) => {
       // Filter out the tool with the given uid
-      const updatedTools = dependentTools.filter((tool) => tool.uid !== uid);
+      // const updatedTools = dependentTools.filter((tool) => tool.uid !== uid);
 
-      // Update the state with the filtered tools
-      setDependentTools(updatedTools);
+      // // Update the state with the filtered tools
+      // setDependentTools(updatedTools);
+      const updatedTools = dependentTools?.filter((tool) => tool.uid !== uid);
+      dispatch(setDependentTools(updatedTools));
     },
-    [dependentTools, setDependentTools],
+    [dependentTools, dispatch],
   );
 
   const handleDependentToolChange = useCallback(
     (index: number, value: string) => {
       // Find the selected tool data from chooseMethodValues
       const selectedTool = chooseMethodValues?.data.tools_data_list.find((item) => item.value === value);
-
       // Ensure the selected tool is valid
+      console.log("aadhi kay yeta?? ", dependentTools);
+
       if (selectedTool) {
         const updatedTools = [...dependentTools];
         updatedTools[index] = {
@@ -129,10 +153,14 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
           uid: value,
           toolName: selectedTool.label, // Update toolName with the selected tool's label
         };
-        setDependentTools(updatedTools);
+        dispatch(setDependentTools(updatedTools));
+
+        console.log("nntr kay yeta?? ", dependentTools);
+        console.log("tyacha nntr kay yeta?? ", updatedTools);
+        console.log("tyacha nntr dependent kay yeta?? ", dependentTools);
       }
     },
-    [chooseMethodValues, dependentTools, setDependentTools],
+    [chooseMethodValues, dispatch, dependentTools],
   );
 
   const handleFinish = useCallback(
@@ -165,7 +193,7 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
                       )?.label ?? values.choose_methods)
                     : "",
               },
-          dependent_tools: dependentTools.reduce((acc: Record<string, string>, tool) => {
+          dependent_tools: dependentTools?.reduce((acc: Record<string, string>, tool) => {
             acc[tool.uid] = tool.toolName;
             return acc;
           }, {}),
@@ -180,7 +208,7 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
   );
 
   return (
-    <AntdForm form={form} layout="vertical" initialValues={initialValues} name={formName} onFinish={handleFinish}>
+    <AntdForm form={form} layout="vertical" name={formName} onFinish={handleFinish}>
       {isDeleteAction || isActivateAction || isDeactivateAction ? (
         <AntdFlex>
           <Text>
@@ -263,6 +291,7 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
                     <AntdSelect
                       options={dependencyOptions()}
                       onChange={handleDependencyChange}
+                      placeholder={translator("evaluationTools.selectOption")}
                       disabled={initialValues?.tool_dependency !== ""}
                     />
                   </Item>
@@ -325,7 +354,11 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
                     <AntdCol span={9}>
                       <CustomAsteriskMark value={translator("evaluationTools.toolAssessmentMethod")} />
                       <Item name="tool_assessment_method" rules={[{ required: true }]}>
-                        <Group onChange={(e) => setToolAssessmentMethod(e.target.value)} value={toolAssessmentMethod}>
+                        {/* <Group onChange={(e) => setToolAssessmentMethod(e.target.value)} value={toolAssessmentMethod}> */}
+                        <Group
+                          onChange={(e) => dispatch(setToolAssessmentMethod(e.target.value))}
+                          value={toolAssessmentMethod}
+                        >
                           <AntdRadio value={DEFINE_HERE}>
                             {translator("evaluationTools.radioOptions.defineHere")}
                           </AntdRadio>
@@ -344,6 +377,8 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
                       <Item name="choose_methods" rules={[{ required: true }]} style={{ width: "24vw" }}>
                         <AntdSelect
                           options={chooseMethodValues?.data.tool_assessment_method_list}
+                          maxTagCount={0}
+                          placeholder={translator("evaluationTools.selectOption")}
                           mode={toolAssessmentMethod === FACULTY_TO_CHOOSE ? "multiple" : undefined}
                         />
                       </Item>
@@ -358,7 +393,7 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
                   <AntdRow gutter={152} className="px-0.5">
                     {/* Tool Details */}
                     <AntdCol span={9}>
-                      <Text className="fs-5 fw-medium">{translator("evaluationTools.toolDetails")}</Text>
+                      <Text className="fs-5 fw-medium">{translator("evaluationTools.toolSelection")}</Text>
                     </AntdCol>
                   </AntdRow>
 
@@ -369,7 +404,7 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
                         title={<CustomAsteriskMark value={translator("evaluationTools.selectTools")} />}
                       >
                         <AntdFlex vertical>
-                          {dependentTools.map((tool, index) => {
+                          {dependentTools?.map((tool, index) => {
                             return (
                               <AntdFlex
                                 key={tool.uid}
@@ -378,7 +413,26 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
                                 style={{ position: "relative" }}
                               >
                                 <AntdFlex gap={12} className="wp100 flex-1">
-                                  <Item name="dependent_tools" className="wp100 mb-0">
+                                  <Item
+                                    name="dependent_tools"
+                                    className="wp100 mb-0"
+                                    rules={[
+                                      {
+                                        required: true,
+                                        message: translator("evaluationTools.validations.toolSelection"),
+                                      },
+                                      {
+                                        validator: (_, value) => {
+                                          if (!value || value === "") {
+                                            return Promise.reject(
+                                              translator("evaluationTools.validations.toolSelection"),
+                                            );
+                                          }
+                                          return Promise.resolve();
+                                        },
+                                      },
+                                    ]}
+                                  >
                                     <AntdSelect
                                       showSearch
                                       value={tool.uid}
