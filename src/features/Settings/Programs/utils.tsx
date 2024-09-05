@@ -119,7 +119,7 @@ export const tabItems = (
 ) => [
   {
     key: ACTIVE_PROGRAMS,
-    label: `${translator("settings.program.activeProgram")} (${programList?.active?.length})`,
+    label: `${translator("settings.program.activeProgram")} (${programList?.active?.length || 0})`,
     children: (
       <ProgramsListContainer
         type={ACTIVE_PROGRAMS}
@@ -134,7 +134,7 @@ export const tabItems = (
   },
   {
     key: DRAFT_PROGRAMS,
-    label: `${translator("settings.program.draftProgram")} (${programList?.draft?.length})`,
+    label: `${translator("settings.program.draftProgram")} (${programList?.draft?.length || 0})`,
     children: (
       <ProgramsListContainer
         type={DRAFT_PROGRAMS}
@@ -149,7 +149,7 @@ export const tabItems = (
   },
   {
     key: CLOSED_PROGRAMS,
-    label: `${translator("settings.program.inactiveProgram")}(${programList?.inactive?.length})`,
+    label: `${translator("settings.program.inactiveProgram")}(${programList?.inactive?.length || 0})`,
     children: (
       <ProgramsListContainer
         type={CLOSED_PROGRAMS}

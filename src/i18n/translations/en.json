@@ -486,10 +486,12 @@
       "departmentTitle": "Department-level Programs",
       "createDepartmentTitle": "Create Department-level Program",
       "editDepartmentTitle": "Edit Department-level Programs",
+      "viewDepartmentTitle": "View Department-level Program",
 
       "instituteTitle": "Institute-level Programs",
       "createInstituteTitle": "Create Institute-level Program",
       "editInstituteTitle": "Edit Institute-level Programs",
+      "viewInstituteTitle": "View Institute-level Program",
 
       "activeProgram": "Active Programs",
       "draftProgram": "Draft Programs ",
@@ -596,6 +598,10 @@
           "programStructure": "Please select program structure",
           "termDisplaypreference": "Please select term display preference"
         }
+      },
+      "closeProgram": {
+        "closureYearLabel": "Closure Year",
+        "closureYearMsg": "Please select closure year"
       },
       "stepper": {
         "label": {
