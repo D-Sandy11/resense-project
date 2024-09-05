@@ -137,7 +137,7 @@ const DepartmentComponentModal: React.FC<IDeaprtmentProps> = ({
                 </Text>
               </AntdFlex>
               <AntdFlex vertical className="px-0.5">
-                <AntdRow gutter={24}>
+                <AntdRow gutter={152}>
                   {organisation_type === UNIVERSITY && (
                     <AntdCol span={10}>
                       <AntdForm.Item
@@ -177,7 +177,7 @@ const DepartmentComponentModal: React.FC<IDeaprtmentProps> = ({
               {selectedAction !== EDIT ? (
                 <AntdFlex vertical className="px-0.5">
                   <AntdRow gutter={152}>
-                    <AntdCol span={4}>
+                    <AntdCol span={6}>
                       <AntdForm.Item
                         label={translator("visiosnAndMission.universityOrInstitue.fromYear")}
                         required
@@ -187,6 +187,7 @@ const DepartmentComponentModal: React.FC<IDeaprtmentProps> = ({
                         }
                       >
                         <AntdSelect
+                          className="wp100"
                           placeholder={translator("visiosnAndMission.universityOrInstitue.selectFromYear")}
                           onChange={(value) => formik.setFieldValue("from_year", value)}
                           onBlur={formik.handleBlur}
@@ -198,7 +199,7 @@ const DepartmentComponentModal: React.FC<IDeaprtmentProps> = ({
                         />
                       </AntdForm.Item>
                     </AntdCol>
-                    <AntdCol span={4}>
+                    <AntdCol span={6}>
                       <AntdForm.Item
                         label={translator("visiosnAndMission.universityOrInstitue.toYear")}
                         required
