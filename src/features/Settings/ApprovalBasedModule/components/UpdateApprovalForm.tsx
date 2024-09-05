@@ -144,7 +144,8 @@ const ApprovalProcessForm: React.FC<IApprovalProcessFormProps> = ({
   };
 
   const removeApproverLevel = (level: number) => {
-    const updatedLevels = approverLevels.filter((l: number) => l !== level);
+    const updatedLevels = approverLevels.filter((l: number) => l !== level).map((l: number) => (l > level ? l - 1 : l)); // Renumber the levels after the removed one
+
     setApproverLevels(updatedLevels);
   };
 

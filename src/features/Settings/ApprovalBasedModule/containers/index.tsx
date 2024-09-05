@@ -98,62 +98,6 @@ const ApprovalBasedModuleContainer: React.FC = () => {
 
     return maxOrder;
   };
-
-  //   // If requester is Student or Employee, delete all existing requester roleable IDs
-  //   if (
-  //     newValues.requester === translator("settings.approvalBasedModule.requesterName") ||
-  //     newValues.requester === translator("settings.approvalBasedModule.EmployeeName")
-  //   ) {
-  //     const existingRequesterRoles = approvalListData?.data?.attributes?.requester?.data ?? [];
-  //     to_delete.push(...existingRequesterRoles.map((item: Iitem) => item.attributes.uid));
-  //   }
-
-  //   // If approver is No, delete all existing approver roleable IDs
-  //   if (newValues.approver === translator("settings.approvalBasedModule.noLabel")) {
-  //     const existingApproverRoles = approvalListData?.data?.attributes?.approver?.data ?? [];
-  //     to_delete.push(...existingApproverRoles.map((item: Iitem) => item.attributes.uid));
-  //   }
-
-  //   // Consolidate all existing roleable_ids from the approvalListData
-  //   const existingRoles = [
-  //     ...(approvalListData?.data?.attributes?.requester?.data ?? []),
-  //     ...(approvalListData?.data?.attributes?.approver?.data ?? []),
-  //     ...(approvalListData?.data?.attributes?.issuer?.data ?? []),
-  //   ];
-
-  //   // Determine which roleable_ids are no longer present in new values
-  //   const newApproverIds = new Set(
-  //     newValues.approver === translator("settings.approvalBasedModule.noLabel")
-  //       ? []
-  //       : approverLevels.flatMap((level) => [
-  //           ...(newValues[`approverPosition${level}`] ?? []),
-  //           ...(newValues[`approverEmployee${level}`] ?? []),
-  //         ]),
-  //   );
-
-  //   const newIssuerIds = new Set(newValues.issuer ?? []);
-  //   existingRoles.forEach((item) => {
-  //     if (
-  //       item.attributes.roleable_id &&
-  //       !newIssuerIds.has(item.attributes.roleable_id) &&
-  //       item.attributes.role === "issuer"
-  //     ) {
-  //       to_delete.push(item.attributes.uid);
-  //     }
-  //   })
-  //   existingRoles.forEach((item) => {
-  //     if (
-  //       item.attributes.roleable_id &&
-  //       !newApproverIds.has(item.attributes.roleable_id) &&
-  //       item.attributes.role === "approver"
-  //     ) {
-  //       to_delete.push(item.attributes.uid);
-  //     }
-  //   });
-
-  //   return to_delete;
-  // };
-
   const getDeletedRoleableIds = (newValues: IValueResponse) => {
     const to_delete: string[] = [];
 
@@ -269,6 +213,7 @@ const ApprovalBasedModuleContainer: React.FC = () => {
         );
       }
     }
+
     console.log(values.requester, "requester");
     if (values.requester === "Student" || values.requester === "Employee") {
       // If requester is Student or Employee, send user_type: Student or user_type: Employee
@@ -284,7 +229,7 @@ const ApprovalBasedModuleContainer: React.FC = () => {
       requester.push(...matchedRequesterIds);
     }
     console.log("values", values);
-    const approverLevels = ["1", "2", "3"];
+    const approverLevels = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"];
     const approver: IApproverOrIssuerRole[] = [];
     if (values.approver === translator("settings.approvalBasedModule.yesLabel")) {
       approverLevels.forEach((level) => {
