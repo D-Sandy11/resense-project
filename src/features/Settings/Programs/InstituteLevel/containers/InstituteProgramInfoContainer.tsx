@@ -95,7 +95,11 @@ const InstituteProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, 
   );
 
   // Query to fetch parent program data
-  const { data: parentProgramData, isFetching: isParentProgramFetching } = useFetchProgramQuery(
+  const {
+    data: parentProgramData,
+    isFetching: isParentProgramFetching,
+    refetch,
+  } = useFetchProgramQuery(
     selectedParentProgram && selectedParentProgram !== NA
       ? {
           uid: selectedParentProgram,
@@ -104,7 +108,7 @@ const InstituteProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, 
   );
 
   // Query to fetch faculty subfaculty data
-  const { data: facultySubFacultyData, isFetching } = useFetchFacultySubFacultyOptionsQuery({});
+  const { data: facultySubFacultyData } = useFetchFacultySubFacultyOptionsQuery({});
 
   // Query to fetch Year of implementation data
   const { data: yearOfImplementationData } = useFetchYearOfImplementationOptionsQuery(
@@ -119,8 +123,6 @@ const InstituteProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, 
   const facultyData = facultySubFacultyData?.data || [];
   const parentProgram = parentProgramData?.data?.attributes;
   const subFacultiesOptions = facultyData.find((faculty: any) => faculty.value === selectedFacultyOfStudy);
-
-  console.log("subFacultiesOptions", subFacultiesOptions);
 
   //parent program options with NA value
   const parentProgramOptions = parentProgramOptionData?.data?.program_list
@@ -172,8 +174,8 @@ const InstituteProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, 
   //Handle on Education level change
   const handleOnEducationlevelChange = () => {
     form.setFieldsValue({
-      [FACULTY_OF_STUDY]: undefined,
-      [SUB_FACULTY_OF_STUDY]: undefined,
+      [FACULTY_OF_STUDY]: "",
+      [SUB_FACULTY_OF_STUDY]: "",
       [MAP_TO_PARENT_PROGRAM]: NA,
     });
   };
@@ -184,7 +186,7 @@ const InstituteProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, 
       const foundObject = facultyData.find((faculty: any) => faculty.value === value);
 
       form.setFieldsValue({
-        [SUB_FACULTY_OF_STUDY]: undefined,
+        [SUB_FACULTY_OF_STUDY]: "",
       });
 
       if (foundObject?.sub_faculties?.length === 1) {
@@ -198,6 +200,7 @@ const InstituteProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, 
   //Handle on map to parent change
   const handleOnParentChange = (value: string) => {
     if (value !== NA) {
+      refetch();
       form.setFieldsValue({
         [FACULTY_OF_STUDY]: parentProgram[FACULTY_OF_STUDY],
         [SUB_FACULTY_OF_STUDY]: parentProgram[SUB_FACULTY_OF_STUDY],
@@ -205,27 +208,12 @@ const InstituteProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, 
         [CBCS_OR_ELECTIVE_COURSE]: parentProgram[CBCS_OR_ELECTIVE_COURSE],
       });
     } else {
-      //update faculty and subfaculrt according to department
-      updateFacultyAndSubFaculty(facultyData);
-
       //reset INSTITUTE_PROGRAM_CODE, CBCS_OR_ELECTIVE_COURSE
       form.setFieldsValue({
+        [FACULTY_OF_STUDY]: "",
+        [SUB_FACULTY_OF_STUDY]: "",
         [INSTITUTE_PROGRAM_CODE]: null,
-        [CBCS_OR_ELECTIVE_COURSE]: undefined,
-      });
-    }
-  };
-
-  //Update faculty and subfaculty
-  const updateFacultyAndSubFaculty = (facultyData: any) => {
-    form.setFieldsValue({
-      [FACULTY_OF_STUDY]: facultyData[0]?.value,
-    });
-
-    // Check if there's only one sub-faculty and set it as default
-    if (facultyData[0]?.sub_faculties?.length === 1) {
-      form.setFieldsValue({
-        [SUB_FACULTY_OF_STUDY]: facultyData[0]?.sub_faculties[0]?.value,
+        [CBCS_OR_ELECTIVE_COURSE]: "",
       });
     }
   };
@@ -299,13 +287,6 @@ const InstituteProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, 
       )
     );
   };
-
-  // Effect to update form fields when facultyData is fetched
-  useEffect(() => {
-    if (facultyData && !isFetching) {
-      updateFacultyAndSubFaculty(facultyData);
-    }
-  }, [facultyData, isFetching]);
 
   // Effect to update dependent fields when parentProgramData is fetched
   useEffect(() => {

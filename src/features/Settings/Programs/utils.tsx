@@ -74,7 +74,7 @@ export const initialValues: any = {
   [COMMENCEMENT_YEAR]: "",
   [CLOSURE_YEAR]: "",
   [EDUCATIONAL_UNIT]: "",
-  [MAP_TO_PARENT_PROGRAM]: "",
+  [MAP_TO_PARENT_PROGRAM]: "NA",
   [FACULTY_OF_STUDY]: "",
   [SUB_FACULTY_OF_STUDY]: "",
   [INSTITUTE_PROGRAM_CODE]: "",

@@ -23,7 +23,7 @@ import translator from "@/i18n/translator";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import { clientIdExp, nameRegx, programCodeRegex } from "@/utils/constants/validateConstant";
 import { DIPLOMA_KEY, ENGG_KEY, FORM_KEYS, UG_KEY } from "../../constants";
-import { NA, UNIVERSITY } from "../../../constants";
+import { UNIVERSITY } from "../../../constants";
 import { ISelectOption } from "../../../settings";
 
 import { themeConfig } from "@/ThemeConfig";
@@ -306,7 +306,6 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
               />
               <AntdForm.Item
                 required
-                initialValue={NA}
                 name={MAP_TO_PARENT_PROGRAM}
                 rules={[
                   {
@@ -410,11 +409,11 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
 
             <AntdCol span={8}>
               <AntdForm.Item
-                hidden={selectedBlunodeProgramCode !== false}
+                hidden={selectedBlunodeProgramCode !== false || isDraft}
                 name={BLUNODE_PROGRAM_CODE}
                 rules={[
                   {
-                    required: selectedBlunodeProgramCode === false || !isDraft,
+                    required: !isDraft && selectedBlunodeProgramCode === false,
                     message: translator("settings.program.programInfo.message.blunodeProgramCodeInput"),
                   },
                   {
