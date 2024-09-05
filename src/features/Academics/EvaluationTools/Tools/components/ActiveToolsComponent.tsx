@@ -10,8 +10,10 @@ import translator from "@/i18n/translator";
 
 import { initialValue, toolsColumns } from "@/features/Academics/EvaluationTools/Tools/utils";
 import { CREATE_FORM } from "../constants";
+import { SearchOutlined } from "@/core/AntdIconsWrappers";
+import { themeConfig } from "@/ThemeConfig";
 
-const { Search } = AntdInput;
+// const { Search } = AntdInput;
 const formName = CREATE_FORM;
 
 const ActiveToolsComponent: React.FC<IActiveToolsComponent> = ({
@@ -55,11 +57,12 @@ const ActiveToolsComponent: React.FC<IActiveToolsComponent> = ({
       {/* Search Section */}
       <AntdRow gutter={50}>
         <AntdCol span={7} className="px-3 pl-4 ml-1">
-          <Search
-            className="rs-search-box rs-search-box-clear"
+          <AntdInput
+            className="rs-search-box fs-2 py-0.5 rs-search-box-clear"
             placeholder={translator("evaluationTools.searchPlaceholder")}
+            prefix={<SearchOutlined style={{ color: themeConfig.token.secondaryGrey }} />}
+            onChange={(e) => handleOnSearch(e.target.value)}
             allowClear
-            onSearch={handleOnSearch}
           />
         </AntdCol>
       </AntdRow>
@@ -67,7 +70,7 @@ const ActiveToolsComponent: React.FC<IActiveToolsComponent> = ({
       {/* Table Section */}
       <AntdFlex className="flex-1 ovf-y m-1">
         <CustomTable
-          scroll={{ x: true, y: "true" }}
+          scroll={data && data.length ? { x: true, y: "true" } : { x: true }}
           dataSource={data}
           columns={toolsColumns()}
           isLoading={isLoading}
@@ -85,34 +88,34 @@ const ActiveToolsComponent: React.FC<IActiveToolsComponent> = ({
         />
       </AntdFlex>
 
-      {isModalOpen && (
-        <NewCustomModal
-          form={form}
+      {/* {isModalOpen && ( */}
+      <NewCustomModal
+        form={form}
+        formName={formName}
+        title={translator("evaluationTools.createTitle")}
+        isOpen={isModalOpen}
+        closable={false}
+        footer={null}
+        primaryButtonText={translator("courseMaster.createButton")}
+        cancelText={translator("courseMaster.cancelButton")}
+        handleOnCancel={handleOnCancel}
+        className="rs-org-modal rs-org-modal-md"
+      >
+        <ToolsModalBody
           formName={formName}
+          isDeleteAction={false}
+          form={form}
           title={translator("evaluationTools.createTitle")}
-          isOpen={isModalOpen}
-          closable={false}
-          footer={null}
-          primaryButtonText={translator("courseMaster.createButton")}
-          cancelText={translator("courseMaster.cancelButton")}
-          handleOnCancel={handleOnCancel}
-          className="rs-org-modal rs-org-modal-md"
-        >
-          <ToolsModalBody
-            formName={formName}
-            isDeleteAction={false}
-            form={form}
-            title={translator("evaluationTools.createTitle")}
-            initialValues={initialValue}
-            chooseMethodValues={chooseMethodValues}
-            handleFormSubmit={handleFormSubmit}
-            selectedEduLevel={selectedEduLevel}
-            selectedEduLevelLabel={selectedEduLevelLabel}
-            transformToolData={transformToolData}
-            // isModalOpen={isModalOpen}
-          />
-        </NewCustomModal>
-      )}
+          initialValues={initialValue}
+          chooseMethodValues={chooseMethodValues}
+          handleFormSubmit={handleFormSubmit}
+          selectedEduLevel={selectedEduLevel}
+          selectedEduLevelLabel={selectedEduLevelLabel}
+          transformToolData={transformToolData}
+          // isModalOpen={isModalOpen}
+        />
+      </NewCustomModal>
+      {/* )} */}
     </AntdFlex>
   );
 };

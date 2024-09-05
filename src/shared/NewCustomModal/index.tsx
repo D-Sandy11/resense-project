@@ -2,6 +2,7 @@
 
 import React from "react";
 import { AntdButton, AntdFlex, AntdForm, AntdModal, Typography } from "@/core/AntdWrappers";
+import { CloseOutlined } from "@/core/AntdIconsWrappers";
 
 const { Title } = Typography;
 
@@ -9,7 +10,7 @@ interface CustomModalProps {
   form: any;
   formName: string;
   title: string;
-  isOpen: boolean;
+  isOpen?: boolean;
   children: React.ReactNode;
   footer?: React.ReactNode;
   width?: string | number;
@@ -54,6 +55,8 @@ const NewCustomModal: React.FC<CustomModalProps> = ({
           <Title level={5} className="fw-bold">
             {title}
           </Title>
+
+          <CloseOutlined onClick={handleOnCancel} />
         </AntdFlex>
       }
       open={isOpen}
@@ -61,7 +64,14 @@ const NewCustomModal: React.FC<CustomModalProps> = ({
         <AntdFlex justify="end" className="d-flex align-center rs-action-footer">
           <AntdFlex justify="end" className="modal-header-action-btn">
             <AntdButton onClick={handleOnCancel}>{cancelText}</AntdButton>
-            <AntdButton form={formName} disabled={!submittable} danger={isDanger} type="primary" htmlType="submit">
+            <AntdButton
+              form={formName}
+              disabled={!submittable}
+              onClick={form.submit}
+              danger={isDanger}
+              type="primary"
+              style={{ backgroundColor: !submittable ? "#a7bfed" : undefined, color: "white" }}
+            >
               {primaryButtonText}
             </AntdButton>
           </AntdFlex>

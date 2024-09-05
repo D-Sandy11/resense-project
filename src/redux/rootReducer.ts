@@ -5,6 +5,7 @@ import { loginReducer } from "@/features/LandingPage/slice";
 import loginApi from "@/features/LandingPage/api";
 import bankAccountApi from "@/features/Settings/BankAccounts/api";
 import { sidebarReducer } from "@/shared/CustomSidebar/slice";
+import { toolsReducer } from "@/features/Academics/EvaluationTools/Tools/slice";
 
 import adminApi from "@/features/Settings/Admins/api";
 import facultyOfStudyApi from "@/features/Settings/AcademicMasters/FacultyOfStudy/api";
@@ -37,6 +38,7 @@ const rootReducer = combineReducers({
   login: loginReducer,
   sidebar: sidebarReducer,
   notification: notificationReducer,
+  tools: toolsReducer,
   [loginApi.reducerPath]: loginApi.reducer,
   [adminApi.reducerPath]: adminApi.reducer,
   [bankAccountApi.reducerPath]: bankAccountApi.reducer,
