@@ -21,7 +21,11 @@ import erpCoordinatorsApi, {
 import { setNotification } from "@/shared/Notification/slice";
 import translator from "@/i18n/translator";
 
-import { editDeleteErpCoordinatorInitialValues, getActionListArray } from "@/features/Settings/ErpCoordinator/utils";
+import {
+  editDeleteErpCoordinatorInitialValues,
+  erpCoordinatorTypesForGetListApi,
+  getActionListArray,
+} from "@/features/Settings/ErpCoordinator/utils";
 
 import { DELETE, EDIT } from "@/features/Settings/constants";
 import { ERP_COORDINATOR_RESOURCEABLE_TYPE } from "@/features/Settings/ErpCoordinator/constants";
@@ -56,6 +60,8 @@ const ErpCoordinatorActionPopoverContainer: React.FC<IErpCoordinatorActionPopove
       attributes: { org_uid },
     },
   } = useAppSelector((state: RootState) => state.login);
+
+  const currentErpCoordinatorType = erpCoordinatorTypesForGetListApi.find((type) => type.label === currentPath)?.value;
 
   const [getErpCoordinatorTrigger, { isLoading: erpCoordinatorLoading }] = useLazyGetErpCoordinatorQuery();
 
@@ -242,6 +248,7 @@ const ErpCoordinatorActionPopoverContainer: React.FC<IErpCoordinatorActionPopove
           erp_coordinator: {
             from_date: formik.values.from,
             to_date: formik.values.to,
+            erp_coordinator_type: currentErpCoordinatorType,
           },
         };
 
@@ -262,8 +269,14 @@ const ErpCoordinatorActionPopoverContainer: React.FC<IErpCoordinatorActionPopove
       }
       if (selectedAction === DELETE) {
         // Delete api call
-        const response = await deleteErpCoordinator(rowData?.attributes?.uid);
+        // const response = await deleteErpCoordinator(rowData?.attributes?.uid, currentErpCoordinatorType);
 
+        const response = await deleteErpCoordinator({
+          uid: rowData?.attributes?.uid,
+          erp_coordinator_type: currentErpCoordinatorType,
+        });
+
+        console.log("response", response);
         // TODO: delete all doc of this erp coordinator
 
         if (response?.data?.success) {
@@ -292,7 +305,10 @@ const ErpCoordinatorActionPopoverContainer: React.FC<IErpCoordinatorActionPopove
 
   const onActionClick = async () => {
     if (rowData?.attributes) {
-      const erpCoordinatorRecord = await getErpCoordinatorTrigger({ uid: rowData.attributes.uid });
+      const erpCoordinatorRecord = await getErpCoordinatorTrigger({
+        uid: rowData.attributes.uid,
+        erp_coordinator_type: currentErpCoordinatorType,
+      });
 
       if (!erpCoordinatorLoading && erpCoordinatorRecord?.data?.success) {
         const {

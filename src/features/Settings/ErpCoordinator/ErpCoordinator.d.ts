@@ -22,6 +22,7 @@ export interface IErpCoordinatorComponent {
   beforeUpload: any;
   handleViewFileClick: any;
   handleDeleteFile: any;
+  academicCordinatorType: any;
   // handleRemoveFile: any;
 }
 
@@ -56,6 +57,7 @@ interface IErpCoordinatorsListResponse {
 
 interface IErpCoordinatorShowRequest {
   uid: string;
+  erp_coordinator_type?: string;
 }
 
 interface IErpCoordinatorShowResponse {
@@ -83,6 +85,7 @@ interface IAddErpCoordinatorRequest {
   erp_coordinator: {
     org_uid: string;
     employee_uid: string;
+    position_uid?: string;
     erp_coordinator_type: string;
     from_date: string | null;
     to_date: string | null;
@@ -120,4 +123,53 @@ interface IDeleteErpCoordinatorResponse {
 
 interface IErpCoordinatorActionPopoverContainer {
   rowData: IErpCoordinatorData;
+}
+
+interface Position {
+  name: string;
+}
+
+interface IEditDeleteAcademicCoordinatorRequest {
+  position: Position;
+}
+
+interface IEditDeleteAcademicCoordinatorFormValues {
+  coordinatorType: string;
+}
+
+interface IActionPopoverAcademicCoordinator {
+  item: IPositionData;
+}
+
+interface IPositionAttributes {
+  uid: string;
+  name: string;
+  position_type: string;
+  status: string;
+  is_academic_coordinator: boolean;
+  is_seeded: boolean;
+  org_uid: string;
+  created_at: string;
+  updated_at: string;
+}
+
+interface IPositionData {
+  id: string;
+  type: string;
+  attributes: PositionAttributes;
+}
+
+interface IAcademicCoordinatorApiResponse {
+  success: boolean;
+  data: PositionData;
+  message: string;
+}
+
+interface IAcademicCoordinatorProps {
+  formik: FormikProps<FormValues>;
+  isModalOpen: boolean;
+  dataSource?: any;
+  toggleModalOpen: () => void;
+  handleFormSubmit: () => void;
+  handleOnCancel: () => void;
 }

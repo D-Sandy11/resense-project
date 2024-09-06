@@ -15,3 +15,7 @@ export const validationSchema = Yup.object().shape({
       return value > from;
     }),
 });
+
+export const academicValidationSchema = Yup.object().shape({
+  coordinatorType: Yup.string().required("erpCoordinator.errors.cordinatorTypeRequired"),
+});

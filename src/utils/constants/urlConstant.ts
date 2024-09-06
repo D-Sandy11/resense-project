@@ -25,6 +25,10 @@ export const DOCUMENTS_API_ENDPOINT = "documents";
 export const ERP_COORDINATOR_API_ENDPOINTS = {
   ERP_COORDINATORS: "erp_coordinators",
   ERP_COORDINATOR_USERS_LIST: "erp_coordinators/employee_details",
+  ACADEMIC_COORDINATOR_LIST_DATA: "erp_coordinators/index_academic_coordinator_type?type=f",
+  ACADEMIC_COORDINATOR_TYPE: "erp_coordinators/create_academic_coordinator_type",
+  GET_ACADEMIC_COORDINATOR_TYPE: "erp_coordinators/index_academic_coordinator_type",
+  POSITIONS: "positions",
 };
 
 //Educational Unit APIs

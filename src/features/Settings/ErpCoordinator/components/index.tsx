@@ -6,15 +6,14 @@ import { InfoCircleOutlined } from "@/core/AntdIconsWrappers";
 
 import ErpCoordinatorsListing from "../containers/ErpCoordinatorListing";
 // TODO: will be uncommented once academic coordinator type is created at backend
-// import AcademicCoordinatorTypes from "./AcademicCoordinatorTypes";
 
 import CustomTabs from "@/shared/CustomTab";
-import UnderDevelopmentPage from "@/shared/UnderDevelopmentPage";
 
 import translator from "@/i18n/translator";
 
 import { COORDINATOR_TYPE_ROUTE } from "../constants";
 import { ERP_COORDINATOR_ROUTES } from "@/utils/constants/routeConstants";
+import AcademicCoordinatorTypes from "../AcademicCoordinatorType/containers";
 
 const { Title } = AntdTypography;
 
@@ -34,7 +33,7 @@ const ErpCoordinatorsTabComponent: React.FC = () => {
     {
       key: ACADEMIC_ERP_COORDINATOR_ROUTE,
       label: translator("erpCoordinator.academicERPCoordinator"),
-      children: <UnderDevelopmentPage />,
+      children: <ErpCoordinatorsListing />,
     },
     {
       key: OFFICE_ERP_COORDINATOR_ROUTE,
@@ -50,9 +49,9 @@ const ErpCoordinatorsTabComponent: React.FC = () => {
     <>
       {currentPath === COORDINATOR_TYPE_ROUTE ? (
         // TODO: will be uncommented once academic coordinator type is created at backend
-        // <AcademicCoordinatorTypes />
-        <>Academic Coordinator Types</>
+        <AcademicCoordinatorTypes />
       ) : (
+        // <>Academic Coordinator Types </>
         <AntdFlex vertical gap={16} className="flex-1 ovf-y">
           <AntdFlex justify="space-between" className="rs-sub-page-head">
             <AntdFlex gap="small" align="center">

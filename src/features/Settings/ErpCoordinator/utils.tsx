@@ -146,7 +146,7 @@ export const academicErpCoordinatorColumns = (): ColumnType<IErpCoordinatorData>
         </Link>
       </AntdFlex>
     ),
-    dataIndex: ["attributes", "academic_coordinator_type"],
+    dataIndex: ["attributes", "position_name"],
     key: "academicCoordinatorType",
   },
 
