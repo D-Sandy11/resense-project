@@ -13,7 +13,7 @@ import {
   AntdCard,
   AntdButton,
 } from "@/core/AntdWrappers";
-import { DeleteOutlined, PlusOutlined } from "@/core/AntdIconsWrappers";
+import { PlusOutlined } from "@/core/AntdIconsWrappers";
 
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import translator from "@/i18n/translator";
@@ -25,8 +25,13 @@ import { IToolFormValues, ItoolsModalBody } from "@/features/Academics/Evaluatio
 import { dependencyOptions } from "@/features/Academics/EvaluationTools/Tools/utils";
 import { INDEPENDENT, FACULTY_TO_CHOOSE, DEPENDENT, INTERNAL, EXTERNAL, YES, NO, DEFINE_HERE } from "../constants";
 import { useAppDispatch, useAppSelector } from "@/redux/reduxHooks";
-import { setDependencyType, setDependentTools, setToolAssessmentMethod } from "../slice";
+import {
+  setDependencyType,
+  setDependentTools,
+  setToolAssessmentMethod,
+} from "@/features/Academics/EvaluationTools/Tools/slice";
 import { RootState } from "@/redux/store";
+import { DELETE_BUTTON } from "@/assets/all-svg";
 
 const { Text } = AntdTypography;
 const { Item } = AntdForm;
@@ -170,9 +175,9 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
             : {
                 [typeof values.choose_methods === "string" ? values.choose_methods : ""]:
                   typeof values.choose_methods === "string"
-                    ? (chooseMethodValues?.data.tool_assessment_method_list.find(
+                    ? chooseMethodValues?.data.tool_assessment_method_list.find(
                         (item) => item.value === values.choose_methods,
-                      )?.label ?? values.choose_methods)
+                      )?.label ?? values.choose_methods
                     : "",
               },
           dependent_tools: dependentTools?.reduce((acc: Record<string, string>, tool) => {
@@ -210,7 +215,7 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
               <Text className="fs-5 fw-medium">{translator("evaluationTools.basicInfo")}</Text>
               {/* Education Level */}
               <AntdRow gutter={152} className="px-0.5">
-                <AntdCol span={9}>
+                <AntdCol span={11}>
                   <AntdFlex vertical>
                     <CustomAsteriskMark value={translator("evaluationTools.eduLevel")} />
                     <Item
@@ -231,7 +236,7 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
                   </AntdFlex>
                 </AntdCol>
 
-                <AntdCol span={9}>
+                <AntdCol span={10} className="ml-3">
                   {/* Tool Name */}
                   <CustomAsteriskMark value={translator("evaluationTools.columnTitle.toolName")} />
                   <Item
@@ -258,29 +263,29 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
               </AntdRow>
             </AntdFlex>
 
-            <AntdDivider />
+            <AntdDivider className="mt-1" />
 
             <AntdFlex vertical={true} gap={22}>
               <Text className="fs-5 fw-medium">{translator("evaluationTools.toolDetails")}</Text>
               <AntdRow gutter={152} className="px-0.5">
                 {/* Tool Dependency */}
-                <AntdCol span={9}>
+                <AntdCol span={11}>
                   <CustomAsteriskMark value={translator("evaluationTools.dependency")} />
                   <Item
                     name="tool_dependency"
                     rules={[{ required: true, message: translator("evaluationTools.validations.dependency") }]}
                   >
                     <AntdSelect
+                      placeholder={translator("evaluationTools.selectOption")}
                       options={dependencyOptions()}
                       onChange={handleDependencyChange}
-                      placeholder={translator("evaluationTools.selectOption")}
                       disabled={initialValues?.tool_dependency !== ""}
                     />
                   </Item>
                 </AntdCol>
 
                 {/* Publish Radio */}
-                <AntdCol span={9}>
+                <AntdCol span={11} className="ml-3">
                   <CustomAsteriskMark value={translator("evaluationTools.columnTitle.publish")} />
                   <Item
                     name="publish"
@@ -288,7 +293,9 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
                   >
                     <Group>
                       <AntdRadio value="Yes">{translator("evaluationTools.radioOptions.yes")}</AntdRadio>
-                      <AntdRadio value="No">{translator("evaluationTools.radioOptions.no")}</AntdRadio>
+                      <AntdRadio value="No" className="ml-2">
+                        {translator("evaluationTools.radioOptions.no")}
+                      </AntdRadio>
                     </Group>
                   </Item>
                 </AntdCol>
@@ -298,23 +305,27 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
                 <>
                   <AntdRow gutter={152} className="px-0.5">
                     {/* Assessment Level */}
-                    <AntdCol span={9}>
+                    <AntdCol span={11}>
                       <CustomAsteriskMark value={translator("evaluationTools.assessmentLevel")} />
                       <Item name="assessment_level" rules={[{ required: true }]}>
                         <Group disabled={showTools ? !showTools.is_assessment_level_editable : false}>
                           <AntdRadio value={INTERNAL}>{translator("evaluationTools.text.internal")}</AntdRadio>
-                          <AntdRadio value={EXTERNAL}>{translator("evaluationTools.text.external")}</AntdRadio>
+                          <AntdRadio value={EXTERNAL} className="ml-2">
+                            {translator("evaluationTools.text.external")}
+                          </AntdRadio>
                         </Group>
                       </Item>
                     </AntdCol>
 
                     {/* CO Attainment Applicability */}
-                    <AntdCol span={9}>
+                    <AntdCol span={11} className="ml-3">
                       <CustomAsteriskMark value={translator("evaluationTools.coAttainmentApplicability")} />
                       <Item name="co_attaint_applicability" rules={[{ required: true }]}>
                         <Group disabled={showTools ? !showTools.is_co_attaint_applicability_editable : false}>
                           <AntdRadio value={YES}>{translator("evaluationTools.radioOptions.yes")}</AntdRadio>
-                          <AntdRadio value={NO}>{translator("evaluationTools.radioOptions.no")}</AntdRadio>
+                          <AntdRadio value={NO} className="ml-3">
+                            {translator("evaluationTools.radioOptions.no")}
+                          </AntdRadio>
                         </Group>
                       </Item>
                     </AntdCol>
@@ -322,18 +333,20 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
 
                   <AntdRow gutter={152} className="px-0.5">
                     {/* End Exam Tool */}
-                    <AntdCol span={9}>
+                    <AntdCol span={11}>
                       <CustomAsteriskMark value={translator("evaluationTools.endExamTool")} />
                       <Item name="end_exam_tool" rules={[{ required: true }]}>
                         <Group>
                           <AntdRadio value={YES}>{translator("yes")}</AntdRadio>
-                          <AntdRadio value={NO}>{translator("no")}</AntdRadio>
+                          <AntdRadio value={NO} className="ml-2">
+                            {translator("no")}
+                          </AntdRadio>
                         </Group>
                       </Item>
                     </AntdCol>
 
                     {/* Tool Assessment Method */}
-                    <AntdCol span={9}>
+                    <AntdCol span={11} className="ml-3">
                       <CustomAsteriskMark value={translator("evaluationTools.toolAssessmentMethod")} />
                       <Item name="tool_assessment_method" rules={[{ required: true }]}>
                         {/* <Group onChange={(e) => setToolAssessmentMethod(e.target.value)} value={toolAssessmentMethod}> */}
@@ -359,7 +372,7 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
                       <Item name="choose_methods" rules={[{ required: true }]} style={{ width: "24vw" }}>
                         <AntdSelect
                           options={chooseMethodValues?.data.tool_assessment_method_list}
-                          maxTagCount={0}
+                          // maxTagCount={0}
                           placeholder={translator("evaluationTools.selectOption")}
                           mode={toolAssessmentMethod === FACULTY_TO_CHOOSE ? "multiple" : undefined}
                         />
@@ -371,7 +384,7 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
 
               {dependencyType === DEPENDENT && (
                 <>
-                  <AntdDivider />
+                  <AntdDivider className="mt-1" />
                   <AntdRow gutter={152} className="px-0.5">
                     {/* Tool Details */}
                     <AntdCol span={9}>
@@ -391,13 +404,14 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
                               <AntdFlex
                                 key={index}
                                 gap={60}
-                                className="rs-ord-add-card-list px-1 py-0.75"
+                                className={`rs-ord-add-card-list px-1 py-0.75 `}
                                 style={{ position: "relative" }}
                               >
                                 <AntdFlex gap={12} className="wp100 flex-1">
                                   <Item
                                     name={`dependent_tools ${index}`}
-                                    className="wp100 mb-0"
+                                    className={`wp100 mb-0 `}
+                                    // key={index}
                                     // TODO: debugged this validator, seems a bit issue here, will fix ASAP.
                                     // rules={[
                                     //   {
@@ -406,6 +420,7 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
                                     //   },
                                     //   {
                                     //     validator: (_, value) => {
+                                    //       console.log("hey ahet values", value);
                                     //       if (!value || value === "") {
                                     //         return Promise.reject(
                                     //           translator("evaluationTools.validations.toolSelection"),
@@ -422,14 +437,12 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
                                       options={getFilteredOptions(index)}
                                       onChange={(value) => handleDependentToolChange(index, value)} // Handle change with index
                                     />
-
                                     <> </>
                                   </Item>
                                 </AntdFlex>
                                 <AntdFlex>
                                   {dependentTools.length > 1 && index >= 1 && (
                                     <AntdButton
-                                      icon={<DeleteOutlined />}
                                       type="text"
                                       disabled={
                                         initialValues &&
@@ -443,9 +456,11 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
                                         )[tool.uid]?.is_removable === false
                                       }
                                       className="p-0.5"
-                                      style={{ position: "absolute", right: "16px" }}
+                                      // style={{ position: "absolute", right: "16px" }}
                                       onClick={() => handleRemoveDependentTool(tool.uid)}
-                                    />
+                                    >
+                                      <DELETE_BUTTON />
+                                    </AntdButton>
                                   )}
                                 </AntdFlex>
                               </AntdFlex>
