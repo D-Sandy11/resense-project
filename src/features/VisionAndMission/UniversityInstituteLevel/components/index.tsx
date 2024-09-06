@@ -110,7 +110,7 @@ const UniverSityInstituteComponent: React.FC<IUniverSityInstituteComponentProps>
     <>
       <AntdFlex vertical className="flex-1 ovf-y px-0.5 py-0.25" gap={20}>
         {organisation_type === UNIVERSITY ? (
-          <AntdFlex>
+          <AntdFlex gap={11}>
             <Title level={5} className="fw-bold">
               {translator("visiosnAndMission.universityOrInstitue.title")}
             </Title>

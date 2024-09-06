@@ -17,7 +17,7 @@ import {
   AntdDivider,
   AntdCard,
 } from "@/core/AntdWrappers";
-import { DeleteOutlined, EyeOutlined, InboxOutlined, PaperClipOutlined, PlusOutlined } from "@/core/AntdIconsWrappers";
+import { DeleteOutlined, EyeOutlined, InboxOutlined, PaperClipOutlined } from "@/core/AntdIconsWrappers";
 import translator from "@/i18n/translator";
 import { RootState } from "@/redux/store";
 import { useAppSelector } from "@/redux/reduxHooks";
@@ -26,6 +26,8 @@ import { ACCEPTED_FILE_TYPES } from "@/utils/constants/fileTypeConstants";
 
 import { EDIT, UNIVERSITY } from "@/features/VisionAndMission/contants";
 import { IDeaprtmentProps, IUploadedFile } from "@/features/VisionAndMission/DepartmentLevel/department";
+import { PLUSICON } from "@/assets/all-svg";
+import HTMLReactParser from "html-react-parser/lib/index";
 
 const { Text } = AntdTypography;
 const { Dragger } = AntdUpload;
@@ -137,7 +139,7 @@ const DepartmentComponentModal: React.FC<IDeaprtmentProps> = ({
                 </Text>
               </AntdFlex>
               <AntdFlex vertical className="px-0.5">
-                <AntdRow gutter={24}>
+                <AntdRow gutter={152}>
                   {organisation_type === UNIVERSITY && (
                     <AntdCol span={10}>
                       <AntdForm.Item
@@ -177,7 +179,7 @@ const DepartmentComponentModal: React.FC<IDeaprtmentProps> = ({
               {selectedAction !== EDIT ? (
                 <AntdFlex vertical className="px-0.5">
                   <AntdRow gutter={152}>
-                    <AntdCol span={4}>
+                    <AntdCol span={6}>
                       <AntdForm.Item
                         label={translator("visiosnAndMission.universityOrInstitue.fromYear")}
                         required
@@ -187,6 +189,7 @@ const DepartmentComponentModal: React.FC<IDeaprtmentProps> = ({
                         }
                       >
                         <AntdSelect
+                          className="wp100"
                           placeholder={translator("visiosnAndMission.universityOrInstitue.selectFromYear")}
                           onChange={(value) => formik.setFieldValue("from_year", value)}
                           onBlur={formik.handleBlur}
@@ -198,7 +201,7 @@ const DepartmentComponentModal: React.FC<IDeaprtmentProps> = ({
                         />
                       </AntdForm.Item>
                     </AntdCol>
-                    <AntdCol span={4}>
+                    <AntdCol span={6}>
                       <AntdForm.Item
                         label={translator("visiosnAndMission.universityOrInstitue.toYear")}
                         required
@@ -404,14 +407,15 @@ const DepartmentComponentModal: React.FC<IDeaprtmentProps> = ({
                           </AntdFlex>
                         ))}
                       </AntdFlex>
-                      <AntdFlex className="rs-ord-add-card-footer px-1 py-0.25">
+                      <AntdFlex gap={8} className="rs-ord-add-card-footer px-1 py-0.25">
                         <AntdButton
-                          type="primary"
-                          className="footer-action-btn mr-0.5 text-light"
-                          icon={<PlusOutlined />}
+                          ghost
+                          type="text"
+                          className="footer-action-btn text-light"
+                          icon={HTMLReactParser(PLUSICON)}
                           onClick={handleAddComponent}
                         />
-                        <AntdTypography.Text className="fs-3 footer-text">Add</AntdTypography.Text>
+                        <AntdTypography.Text className="mt-0.25 fs-3 footer-text">Add</AntdTypography.Text>
                       </AntdFlex>
                     </AntdCard>
                   </AntdCol>
