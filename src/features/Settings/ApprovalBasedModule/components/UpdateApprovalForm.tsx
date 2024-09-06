@@ -67,8 +67,8 @@ const ApprovalProcessForm: React.FC<IApprovalProcessFormProps> = ({
       if (requester && requester.data && requester.data.length > 0) {
         const firstRequester = requester.data[0].attributes;
         const userType = firstRequester.user_type || translator("settings.approvalBasedModule.positionEmployeeLabel");
-        updatedInitialValues.requester = userType.toLowerCase();
-        setRequesterType(userType.toLowerCase());
+        updatedInitialValues.requester = userType;
+        setRequesterType(userType);
 
         if (userType.toLowerCase() === translator("settings.approvalBasedModule.positionEmployeeLabel")) {
           const selectedPositions = requester.data
@@ -100,8 +100,6 @@ const ApprovalProcessForm: React.FC<IApprovalProcessFormProps> = ({
           const id = String(a.attributes.roleable_id); // Convert to string
           const type = a.attributes.roleable_type;
 
-          console.log("approvr", approver);
-
           if (type === translator("settings.approvalBasedModule.PositionName")) {
             positionsByLevel[level] = [...(positionsByLevel[level] || []), id];
           } else if (type === translator("settings.approvalBasedModule.EmployeeName")) {
@@ -114,8 +112,6 @@ const ApprovalProcessForm: React.FC<IApprovalProcessFormProps> = ({
           updatedInitialValues[`approverEmployee${level}`] = employeesByLevel[level] || [];
         });
       }
-
-      console.log(approver, updatedInitialValues);
 
       if (issuer && issuer.data && issuer.data.length > 0) {
         const selectedPositions = issuer.data

@@ -75,7 +75,7 @@ const ApprovalBasedModuleContainer: React.FC = () => {
       setIsModalOpen(false);
       setSelectedRecord(null);
       form.resetFields();
-      // window.location.reload();
+      window.location.reload();
     } catch (error) {
       console.error("API Error:", error);
     }
@@ -93,7 +93,6 @@ const ApprovalBasedModuleContainer: React.FC = () => {
   const findMaxOrder = (existingApproverRoles: any) => {
     const orders = existingApproverRoles.map((item: any) => item.attributes.order);
     // Find the maximum order value
-    console.log("orders", orders);
     const maxOrder = Math.max(...orders);
 
     return maxOrder;
@@ -126,7 +125,6 @@ const ApprovalBasedModuleContainer: React.FC = () => {
 
     // Handling approver role
     const existingApproverRoles = approvalListData?.data?.attributes?.approver?.data ?? [];
-    console.log("upexistingApprover", approvalListData);
     if (newValues.approver === "no") {
       // Adjust this condition based on your actual logic
       to_delete.push(...existingApproverRoles.map((item: Iitem) => item.attributes.uid));
@@ -139,8 +137,6 @@ const ApprovalBasedModuleContainer: React.FC = () => {
           ...(newValues[`approverPosition${level}`] || []),
           ...(newValues[`approverEmployee${level}`] || []),
         ]);
-
-        console.log(newApproverIds, "newApproverIds");
 
         // Filter and iterate over existing approvers of the current level
         const existingApproverRoles = approvalListData?.data?.attributes?.approver?.data ?? [];
@@ -214,10 +210,19 @@ const ApprovalBasedModuleContainer: React.FC = () => {
       }
     }
 
-    console.log(values.requester, "requester");
     if (values.requester === "Student" || values.requester === "Employee") {
-      // If requester is Student or Employee, send user_type: Student or user_type: Employee
-      requester.push({ user_type: values.requester });
+      // Retrieve existing requester roles
+      const existingRequesterRoles = approvalListData?.data?.attributes?.requester?.data ?? [];
+
+      // Check if existing requester is not a Student before pushing
+      if (values.requester !== "Student") {
+        // Only push to requester if the requester is not a Student
+        const isRequesterStudent = existingRequesterRoles.some((role: any) => role.attributes?.user_type === "Student");
+
+        if (!isRequesterStudent) {
+          requester.push({ user_type: values.requester });
+        }
+      }
     } else {
       // If not the case, extract requester roleable_id match with current and push it
       const existingRequesterRoles = approvalListData?.data?.attributes?.requester?.data ?? [];
