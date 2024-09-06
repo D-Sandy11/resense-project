@@ -4,14 +4,14 @@ import { skipToken } from "@reduxjs/toolkit/query";
 
 import { AntdForm } from "@/core/AntdWrappers";
 
-import { useAppSelector } from "@/redux/reduxHooks";
+import { useAppDispatch, useAppSelector } from "@/redux/reduxHooks";
 import { RootState } from "@/redux/store";
 import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
 import CustomConfirmDeleteModal from "@/shared/CustomConfirmDeleteModal";
 import CloseProgram from "../CloseProgram";
 import CustomSpinner from "@/shared/CustomSpinner";
 
-import {
+import programApi, {
   useCloseProgramMutation,
   useDeleteProgramMutation,
   useFetchCommYearOptionsQuery,
@@ -23,11 +23,17 @@ import {
 } from "../../api";
 import { useFetchProgramStructureConstantsQuery } from "@/features/Settings/AcademicMasters/ProgramStructures/api";
 
-import { DEPARTMENT, FORM_KEYS, INSTITUTE, PROGRAM_STATUS } from "../../constants";
+import { DEPARTMENT, FORM_KEYS, INSTITUTE, PROGRAM_STATUS, PROGRAM_TYPE } from "../../constants";
 import { CLOSE_PROGRAM, DELETE, EDIT, PROGRAM_TYPES } from "@/features/Settings/constants";
 import { instituteSteps, processProgramQualTitle, programActionList, steps, updatedInitialValues } from "../../utils";
 import translator from "@/i18n/translator";
 import { IProgramAttributes } from "../../program";
+import { s3ClientSingleton } from "@/shared/DigitalOceanDocsUtils/Containers/S3Client";
+import { SCHEMA_NAMES } from "@/shared/DigitalOceanDocsUtils/constants";
+import { IDocumentsPathArray } from "@/features/VisionAndMission/UniversityInstituteLevel/univerisity";
+import { SUCCESS } from "@/utils/constants/appConstants";
+import { useUploadDocumentMutation } from "@/shared/DigitalOceanDocsUtils/api";
+import { setNotification } from "@/shared/Notification/slice";
 
 const { COMMENCEMENT_YEAR, CLOSURE_YEAR, EDUCATION_LEVEL } = FORM_KEYS;
 interface IActionPopoverContainer {
@@ -37,6 +43,11 @@ interface IActionPopoverContainer {
 
 const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, isDepartment }) => {
   const isDraft = item?.status === PROGRAM_STATUS.DRAFT;
+
+  //Fetch login details from the reducer
+  const {
+    data: { attributes },
+  } = useAppSelector((state: RootState) => state.login);
 
   const [isOpen, setIsOpen] = useState(false);
   const togglePopoverOpen = () => setIsOpen(!isOpen);
@@ -88,6 +99,8 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, isDep
       : skipToken,
   );
 
+  const dispatch = useAppDispatch();
+
   // Update program  mutation
   const [updateProgram] = useUpdateProgramMutation();
 
@@ -96,6 +109,9 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, isDep
 
   //delete program mutation
   const [closeProgram] = useCloseProgramMutation();
+
+  //Upload document mutation
+  const [uploadDocument] = useUploadDocumentMutation();
 
   //Query to fetch selected program  data
   const { data, refetch, isLoading } = useFetchProgramQuery(
@@ -131,6 +147,8 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, isDep
     handleCancel: () => void,
   ) => {
     // Need to handle conditon for step 2 explicitly as we need to format payload
+    const documentValues = values[FORM_KEYS.DOCUMENT];
+
     if (currentStep === 2) {
       const mergedArray = [];
       for (const key in values) {
@@ -172,9 +190,15 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, isDep
 
       if (data?.success) {
         if (isDraft) {
+          if (documentValues && Object.keys(documentValues).length > 0) {
+            await uploadSingleDocumentToDigitalOcean(data?.data?.attributes?.uid, documentValues);
+          }
           handleCancel();
           refetch();
         } else {
+          if (documentValues && Object.keys(documentValues).length > 0) {
+            await uploadSingleDocumentToDigitalOcean(data?.data?.attributes?.uid, documentValues);
+          }
           if (isLastStep) {
             refetch();
             nextStep();
@@ -183,6 +207,47 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, isDep
           }
         }
       }
+    }
+  };
+
+  //To handle the document upload to the digital ocean
+  const uploadSingleDocumentToDigitalOcean = async (programUid: string, file: any) => {
+    const documentsPathArray = [];
+    const filePath = `${s3ClientSingleton.bucketName}/${attributes?.org_uid}/${SCHEMA_NAMES.PROGRAM}/${programUid}/${file.name}`;
+    documentsPathArray.push({ documentName: file.name, documentPath: filePath });
+
+    const response = await s3ClientSingleton.uploadFile(filePath, file);
+    if (response) {
+      uploadFileApiCall(documentsPathArray, programUid);
+    }
+  };
+
+  //To upoload the document to the digital ocean
+  const uploadFileApiCall = async (documentsArray: IDocumentsPathArray[], programUid: string) => {
+    try {
+      const documentsRequestArray = documentsArray?.map((doc) => ({
+        file_name: doc.documentName,
+        url: doc.documentPath,
+        resourceable_id: programUid,
+        resourceable_type: PROGRAM_TYPE,
+        org_uid: attributes?.org_uid,
+      }));
+
+      const saveDocUrlsToBackendRequestParams = {
+        documents: documentsRequestArray,
+      };
+
+      const response = await uploadDocument(saveDocUrlsToBackendRequestParams);
+
+      if (response?.data) {
+        dispatch(programApi.util.invalidateTags(["programList"]));
+        dispatch(setNotification({ type: SUCCESS, message: translator("documents.documentsUploadSuccess") }));
+      }
+
+      console.log("Upload files to backend api response", response);
+    } catch (error) {
+      // TODO: add console.error everywhere
+      console.log("Error while multiple files api call", error);
     }
   };
 
@@ -253,6 +318,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, isDep
       isLoading={isLoading}
       confirmationTitle={translator("settings.program.confirmModal.title")}
       confirmationMsg={translator("settings.program.confirmModal.message")}
+      uid={item.uid}
     >
       <AntdForm
         layout="vertical"

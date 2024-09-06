@@ -90,15 +90,15 @@ const CustomStepperModal: React.FC<ICustomStepperModal> = ({
 
   // Handle on Finish
   const handleFinish = () => {
-    if (!isDirty && !isDraft) {
-      // If no changes were made, skip the API call and go to the next step
-      if (isLastStep) {
-        nextStep();
-        return;
-      } else {
-        handleCancel();
-      }
-    }
+    // if (!isDirty && !isDraft) {
+    //   // If no changes were made, skip the API call and go to the next step
+    //   if (isLastStep) {
+    //     nextStep();
+    //     return;
+    //   } else {
+    //     handleCancel();
+    //   }
+    // }
 
     if (isDraft) {
       // Get the form values as an array of key-value pairs
