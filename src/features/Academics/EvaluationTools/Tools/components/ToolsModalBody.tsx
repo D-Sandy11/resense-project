@@ -410,7 +410,7 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
                                 <AntdFlex gap={12} className="wp100 flex-1">
                                   <Item
                                     name={`dependent_tools ${index}`}
-                                    className={`wp100 mb-0 `}
+                                    className={`wp100 mb-0  ${index === 0 ? "mr-3.5" : ""}`}
                                     // key={index}
                                     // TODO: debugged this validator, seems a bit issue here, will fix ASAP.
                                     // rules={[
@@ -456,7 +456,7 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
                                         )[tool.uid]?.is_removable === false
                                       }
                                       className="p-0.5"
-                                      // style={{ position: "absolute", right: "16px" }}
+                                      style={{ position: "absolute", right: "16px" }}
                                       onClick={() => handleRemoveDependentTool(tool.uid)}
                                     >
                                       <DELETE_BUTTON />
