@@ -27,7 +27,8 @@ const ActiveToolsComponent: React.FC<IActiveToolsComponent> = ({
   handleFormSubmit,
   selectedEduLevel,
   selectedEduLevelLabel,
-  length,
+  handleTableChange,
+  // length,
   pageSize,
   setPageSize,
   setCurrentPage,
@@ -78,17 +79,18 @@ const ActiveToolsComponent: React.FC<IActiveToolsComponent> = ({
             showQuickJumper: true,
             showSizeChanger: true,
             pageSize: pageSize,
-            total: length,
+            total: data?.length,
             onChange: (page, pageSize) => {
               setCurrentPage(page);
               setPageSize(pageSize);
             },
           }}
           className="rs-org-scroll-table"
+          onChange={handleTableChange}
         />
+        {/* {console.log("change of data?", data)} */}
       </AntdFlex>
 
-      {/* {isModalOpen && ( */}
       <NewCustomModal
         form={form}
         formName={formName}
@@ -99,7 +101,8 @@ const ActiveToolsComponent: React.FC<IActiveToolsComponent> = ({
         primaryButtonText={translator("courseMaster.createButton")}
         cancelText={translator("courseMaster.cancelButton")}
         handleOnCancel={handleOnCancel}
-        className="rs-org-modal rs-org-modal-md"
+        className="rs-org-modal rs-org-modal-md scrollable-modal"
+        centered={true}
       >
         <ToolsModalBody
           formName={formName}
@@ -112,10 +115,8 @@ const ActiveToolsComponent: React.FC<IActiveToolsComponent> = ({
           selectedEduLevel={selectedEduLevel}
           selectedEduLevelLabel={selectedEduLevelLabel}
           transformToolData={transformToolData}
-          // isModalOpen={isModalOpen}
         />
       </NewCustomModal>
-      {/* )} */}
     </AntdFlex>
   );
 };

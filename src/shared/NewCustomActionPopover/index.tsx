@@ -88,6 +88,7 @@ const NewCustomActionPopoverComponent: React.FC<INewCustomActionPopoverComponent
           cancelText={translator("modal.cancelButtonText")}
           handleOnCancel={handleOnCancel}
           className={className}
+          centered={true}
         >
           {children}
         </NewCustomModal>
