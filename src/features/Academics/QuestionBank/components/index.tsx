@@ -5,16 +5,15 @@ import QuestionTypeModalBody from "@/features/Academics/QuestionBank/components/
 import { AntdButton, AntdCard, AntdCol, AntdFlex, AntdInput, AntdRow, AntdTypography } from "@/core/AntdWrappers";
 import { CustomTable } from "@/shared/CustomTable";
 import translator from "@/i18n/translator";
-import CustomModal from "@/shared/CustomModal";
 import CustomFilterSelector from "@/shared/CustomFilterSelector";
-import { CaretDownOutlined, ProfileFilled } from "@/core/AntdIconsWrappers";
+import NewCustomModal from "@/shared/NewCustomModal";
+import { CaretDownOutlined, ProfileFilled, SearchOutlined } from "@/core/AntdIconsWrappers";
 
 import { IQuestionBankComponent } from "@/features/Academics/QuestionBank/QuestionBank";
-import { QUESTION_TYPE } from "@/features/Academics/QuestionBank/constant";
+import { FORM } from "@/features/Academics/QuestionBank/constant";
+import { themeConfig } from "@/ThemeConfig";
 
-const { Search } = AntdInput;
 const { Text } = AntdTypography;
-const { COMPREHENSION } = QUESTION_TYPE;
 
 const QuestionBankComponent: React.FC<IQuestionBankComponent> = ({
   isModalOpen,
@@ -39,14 +38,11 @@ const QuestionBankComponent: React.FC<IQuestionBankComponent> = ({
   questionType,
   handleAddOptions,
   handleOnCancelSubModal,
-  toggleSubModal,
   isSubModalOpen,
   handleAddSubQuestion,
-  handleEditSubQuestion,
   handleSubModalSubmit,
   subQuestions,
-  editingIndex,
-  comprehensive_question_form,
+  sub_question_form,
   handleDeleteSubQuestion,
   handleButtonClick,
   handleRemoveOption,
@@ -92,12 +88,12 @@ const QuestionBankComponent: React.FC<IQuestionBankComponent> = ({
 
         {/* Search and Actions Section */}
         <AntdFlex justify="space-between">
-          <Search
-            className="rs-search-box rs-search-box-clear"
-            placeholder={translator("employee.employeeRecord.searchEmployeePlaceholder")}
-            onSearch={(value) => handleOnSearch(value)}
+          <AntdInput
+            className="rs-search-box fs-2 py-0.5 rs-search-box-clear"
+            placeholder={translator("questionBank.searchPlaceholder")}
+            prefix={<SearchOutlined style={{ color: themeConfig.token.secondaryGrey }} />}
+            onChange={(e) => handleOnSearch(e.target.value)}
             allowClear
-            style={{ width: "178px" }}
           />
           <AntdFlex>
             <AntdButton
@@ -165,18 +161,19 @@ const QuestionBankComponent: React.FC<IQuestionBankComponent> = ({
 
         {/* Modal for Creating Question Bank */}
         {isModalOpen && (
-          <CustomModal
+          <NewCustomModal
+            formName={FORM}
+            form={form}
             className="full-screen-modal"
             title={translator("questionBank.modal.createTitle")}
             isOpen={isModalOpen}
             closable={false}
             primaryButtonText={translator("questionBank.modal.createButton")}
             cancelText={translator("questionBank.modal.cancelButton")}
-            handlePrimaryButtonClick={questionType === COMPREHENSION ? comprehensive_question_form.submit : form.submit}
             handleOnCancel={handleOnCancel}
           >
             <QuestionTypeModalBody
-              comprehensive_question_form={comprehensive_question_form}
+              sub_question_form={sub_question_form}
               questionTypes={questionBankDropdownList?.question_types}
               onDropdownChange={onDropdownChange}
               form={form}
@@ -188,18 +185,15 @@ const QuestionBankComponent: React.FC<IQuestionBankComponent> = ({
               questionBankDropdownList={questionBankDropdownList}
               handleButtonClick={handleButtonClick}
               handleOnCancelSubModal={handleOnCancelSubModal}
-              toggleSubModal={toggleSubModal}
               isSubModalOpen={isSubModalOpen}
               handleAddSubQuestion={handleAddSubQuestion}
-              handleEditSubQuestion={handleEditSubQuestion}
               handleSubModalSubmit={handleSubModalSubmit}
               subQuestions={subQuestions}
-              editingIndex={editingIndex}
               handleDeleteSubQuestion={handleDeleteSubQuestion}
               handleRemoveOption={handleRemoveOption}
               handleSetOptions={handleSetOptions}
             />
-          </CustomModal>
+          </NewCustomModal>
         )}
       </AntdFlex>
     </AntdFlex>
