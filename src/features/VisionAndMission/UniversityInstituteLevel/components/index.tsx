@@ -17,7 +17,7 @@ import {
   AntdSpace,
   AntdTypography,
 } from "@/core/AntdWrappers";
-import { DeleteOutlined, EyeOutlined, FileOutlined, DownloadOutlined } from "@/core/AntdIconsWrappers";
+import { DeleteOutlined, EyeOutlined, DownloadOutlined } from "@/core/AntdIconsWrappers";
 import CustomModal from "@/shared/CustomModal";
 import translator from "@/i18n/translator";
 import { useAppSelector } from "@/redux/reduxHooks";
@@ -37,6 +37,7 @@ const { Panel } = AntdCollapse;
 const { Text, Title } = AntdTypography;
 
 import "./styles.scss";
+import { Breadcrumb } from "antd";
 
 const UniverSityInstituteComponent: React.FC<IUniverSityInstituteComponentProps> = ({
   formik,
@@ -109,13 +110,37 @@ const UniverSityInstituteComponent: React.FC<IUniverSityInstituteComponentProps>
     <>
       <AntdFlex vertical className="flex-1 ovf-y px-0.5 py-0.25" gap={20}>
         {organisation_type === UNIVERSITY ? (
-          <Title level={5} className="fw-bold">
-            {translator("visiosnAndMission.universityOrInstitue.title")}
-          </Title>
+          <AntdFlex gap={11}>
+            <Title level={5} className="fw-bold">
+              {translator("visiosnAndMission.universityOrInstitue.title")}
+            </Title>
+            <Breadcrumb
+              items={[
+                {
+                  title: "Vision & Mission",
+                },
+                {
+                  title: <a href="">University</a>,
+                },
+              ]}
+            />
+          </AntdFlex>
         ) : (
-          <Title level={5} className="fw-bold">
-            {translator("visiosnAndMission.universityOrInstitue.instituteTitle")}
-          </Title>
+          <AntdFlex>
+            <Title level={5} className="fw-bold">
+              {translator("visiosnAndMission.universityOrInstitue.instituteTitle")}
+            </Title>
+            <Breadcrumb
+              items={[
+                {
+                  title: "Vision & Mission",
+                },
+                {
+                  title: <a href="">Institute</a>,
+                },
+              ]}
+            />
+          </AntdFlex>
         )}
 
         {organisation_type === UNIVERSITY && (
@@ -134,8 +159,15 @@ const UniverSityInstituteComponent: React.FC<IUniverSityInstituteComponentProps>
           </AntdCard>
         )}
         <AntdFlex justify="end" gap={20}>
-          <AntdButton className="rs-org-btn-icon" type="link" icon={<FileOutlined />} onClick={handleDownloadReport}>
-            {translator("visiosnAndMission.universityOrInstitue.downloadReport")}
+          <AntdButton
+            className="rs-org-btn-grey px-0.5"
+            icon={<DownloadOutlined />}
+            type="link"
+            onClick={handleDownloadReport}
+          >
+            <Text className="rs-org-btn-grey-text fs-3 fw-medium">
+              {translator("visiosnAndMission.universityOrInstitue.downloadReport")}
+            </Text>
           </AntdButton>
           {canCreate === true ? (
             <AntdButton type="primary" onClick={handleCreateModal}>
@@ -154,9 +186,9 @@ const UniverSityInstituteComponent: React.FC<IUniverSityInstituteComponentProps>
                 header={
                   <AntdFlex className="rs-org-collapse-head" justify="space-between" align="middle" gap={20}>
                     <AntdSpace size={30} className="flex-1">
-                      <Text className="rs-org-collapse-head-text fs-4 fw-medium">{`${item.attributes.from_year}`}</Text>
-                      <Text className="rs-org-collapse-head-text fs-4 fw-medium">to</Text>
-                      <Text className="rs-org-collapse-head-text fs-4 fw-medium">{`${item.attributes.to_year}`}</Text>
+                      <Text className="rs-org-collapse-head-text fs-3 fw-medium">{`${item.attributes.from_year}`}</Text>
+                      <Text className="rs-org-collapse-head-text fs-3 fw-medium">to</Text>
+                      <Text className="rs-org-collapse-head-text fs-3 fw-medium">{`${item.attributes.to_year}`}</Text>
                     </AntdSpace>
                     <UniversityActionPopOver item={item} />
                   </AntdFlex>
@@ -165,38 +197,40 @@ const UniverSityInstituteComponent: React.FC<IUniverSityInstituteComponentProps>
               >
                 <AntdFlex vertical className="collapse-card-list">
                   <AntdFlex className="collapse-card-head" justify="space-between">
-                    <Text className="fs-5 fw-bold">{translator("visiosnAndMission.universityOrInstitue.vision")}</Text>
-                    <Text type="success" className="fs-4 fw-bold">
+                    <Text className="fs-3 fw-bold">{translator("visiosnAndMission.universityOrInstitue.vision")}</Text>
+                    <Text className="fs-3 fw-bold" type="secondary">
                       {translator("visiosnAndMission.universityOrInstitue.approvedBy")}:
                       {item.attributes.vision_approved_in}
                     </Text>
                   </AntdFlex>
                   <AntdFlex vertical className="collapse-card-body">
-                    <Text className="fs-4">{item.attributes.vision}</Text>
+                    <Text className="fs-3">{item.attributes.vision}</Text>
                   </AntdFlex>
                 </AntdFlex>
                 <AntdFlex vertical className="collapse-card-list">
                   <AntdFlex className="collapse-card-head" justify="space-between">
-                    <Text className="fs-5 fw-bold">{translator("visiosnAndMission.universityOrInstitue.mission")}</Text>
-                    <Text type="success" className="fs-4 fw-bold">
+                    <Text className="fs-3 fw-bold">{translator("visiosnAndMission.universityOrInstitue.mission")}</Text>
+                    <Text type="secondary" className="fs-3 fw-bold">
                       {translator("visiosnAndMission.universityOrInstitue.approvedBy")}:
                       {item.attributes.mission_approved_in}
                     </Text>
                   </AntdFlex>
                   <AntdFlex vertical className="collapse-card-body">
-                    <Text className="fs-4"> {item.attributes.mission}</Text>
+                    <Text className="fs-3"> {item.attributes.mission}</Text>
                   </AntdFlex>
                 </AntdFlex>
                 <AntdFlex vertical className="collapse-card-list">
                   <AntdFlex className="collapse-card-head" justify="space-between">
-                    <Text className="fs-5 fw-bold">
+                    <Text className="fs-3 fw-bold">
                       {translator("visiosnAndMission.universityOrInstitue.mission_components")}
                     </Text>
                   </AntdFlex>
                   <AntdFlex vertical className="collapse-card-body">
                     <AntdList>
                       {item.attributes.mission_components.map((component, idx) => (
-                        <AntdList key={idx}>{component.description}</AntdList>
+                        <AntdList key={idx} className="fs-3">
+                          {component.description}
+                        </AntdList>
                       ))}
                     </AntdList>{" "}
                     <ul>

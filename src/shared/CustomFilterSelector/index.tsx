@@ -100,7 +100,7 @@ const CustomFilterSelector: React.FC<ICustomFilterSelector> = ({ column, title, 
         <AntdSpace direction="vertical">
           <span>
             {title}
-            <CaretDownOutlined />
+            <CaretDownOutlined className="p-0.5" />
           </span>
           {checkedList.length > 0 && (
             <AntdTag
