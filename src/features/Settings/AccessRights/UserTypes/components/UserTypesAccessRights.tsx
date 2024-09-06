@@ -20,12 +20,14 @@ const UserTypesAccessRightsModal: React.FC = ({ getAccessRightsData, userType, a
 
       <AntdDivider />
       <AntdFlex vertical gap="small">
-        <Text className="form-text fs-5 fw-medium">{translator("accessRights.userTypes.generalSettings")}</Text>{" "}
-        <AccessRightsTable
-          accessRigthsData={accessRightsData}
-          getAccessRightsData={getAccessRightsData}
-          mode={"edit"}
-        />
+        <Text className="form-text fs-5 fw-medium">{translator("accessRights.userTypes.generalSettings")}</Text>
+        {accessRightsData && (
+          <AccessRightsTable
+            accessRigthsData={accessRightsData}
+            getAccessRightsData={getAccessRightsData}
+            mode={"edit"}
+          />
+        )}
       </AntdFlex>
       {/* <>Access Right Table</> */}
     </AntdFlex>

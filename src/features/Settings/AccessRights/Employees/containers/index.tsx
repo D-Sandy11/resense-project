@@ -6,6 +6,7 @@ import {
   useFetchEmployeeDropdownListQuery,
   useFetchEmployeeListQuery,
   useGetMultipleEmployeesListQuery,
+  useUpdateMultipleAccessRightsMutation,
 } from "@/features/Settings/AccessRights/Employees/api";
 import { skipToken } from "@reduxjs/toolkit/query";
 
@@ -13,7 +14,7 @@ import { employeesColumns, filterData } from "@/features/Settings/AccessRights/E
 import { IDropdownValues } from "@/features/Employees/EmployeesRecords/employeeRecord";
 import { IFilterValues } from "@/features/Settings/AccessRights/Employees/employee";
 import { useUpdateAccessRightsMutation } from "@/shared/AccessRightsTable/api";
-import { formatAccessRightsToApiData } from "@/shared/AccessRightsTable/FormatAccessRights";
+import { AccessRight, formatAccessRightsToApiData } from "@/shared/AccessRightsTable/FormatAccessRights";
 
 const Employees: React.FC = () => {
   // Search Filter
@@ -38,6 +39,7 @@ const Employees: React.FC = () => {
 
   // Create new access right employee modal state and toggle function
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const toggleModal = () => setIsModalOpen(!isModalOpen);
 
   // Query to fetch Employees list
   const { data: employeesList, isLoading } = useFetchEmployeeListQuery({
@@ -136,19 +138,30 @@ const Employees: React.FC = () => {
 
   // update access rights
 
-  const [accessRightsData, setAccessRightsData] = useState();
+  const [accessRightsData, setAccessRightsData] = useState<AccessRight[]>([]);
 
-  const getAccessRightsData = (data) => {
-    console.log("getAccessRightsData", data);
+  const getAccessRightsData = (data: any) => {
     setAccessRightsData(data);
   };
 
   const [updateAccessRights] = useUpdateAccessRightsMutation();
+  const [updateMultipleAccessRights] = useUpdateMultipleAccessRightsMutation();
 
-  const updateEmployeeAccessRights = () => {
-    const accessRightsApiData = formatAccessRightsToApiData(accessRightsData);
-
-    const response = updateAccessRights(accessRightsApiData);
+  const updateEmployeeAccessRights = async () => {
+    let accessRightsApiData;
+    let response;
+    if (selectedRowKeys.length === 1) {
+      accessRightsApiData = formatAccessRightsToApiData(accessRightsData, selectedRowKeys[0]?.toString(), "Employee");
+      response = await updateAccessRights(accessRightsApiData);
+    } else {
+      accessRightsApiData = formatAccessRightsToApiData(
+        accessRightsData,
+        undefined,
+        "Employee",
+        selectedRowKeys.map((key) => key.toString()),
+      );
+      response = await updateMultipleAccessRights(accessRightsApiData);
+    }
 
     if (response?.data?.success) {
       setIsModalOpen(false);
@@ -172,6 +185,7 @@ const Employees: React.FC = () => {
       multipleEmployeesList={multipleEmployeesList}
       handleOnAssignAccessEmployee={handleOnAssignAccessEmployee}
       getAccessRightsData={getAccessRightsData}
+      toggleModal={toggleModal}
     />
   );
 };

@@ -8,7 +8,7 @@ import { ACCESS_RIGHTS_API_ENDPOINTS } from "@/utils/constants/urlConstant";
 const { ACCESS_RIGHTS } = ACCESS_RIGHTS_API_ENDPOINTS;
 
 const accessRightsApi = createApi({
-  reducerPath: "accessRightsPositionsApi",
+  reducerPath: "accessRightsApi",
   baseQuery: axiosBaseQuery(),
   tagTypes: ["positionsList"],
   endpoints: (builder) => ({

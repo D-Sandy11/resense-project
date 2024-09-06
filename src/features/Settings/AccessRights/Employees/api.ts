@@ -1,8 +1,9 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { createApi } from "@reduxjs/toolkit/query/react";
 
 import axiosBaseQuery from "@/axiosconfig/baseQuery";
 
-import { GET } from "@/utils/constants/apiConstants";
+import { GET, PUT } from "@/utils/constants/apiConstants";
 import { ACCESS_RIGHTS_API_ENDPOINTS, EMPLOYEES_DROPDOWN_URL, EMPLOYEES_URL } from "@/utils/constants/urlConstant";
 import {
   IEmployeeApiResponse,
@@ -10,7 +11,7 @@ import {
 } from "@/features/Employees/EmployeesRecords/employeeRecord";
 import { IParamsData } from "./employee";
 
-const { ACCESS_RIGHTS, EMPLOYEES_LIST } = ACCESS_RIGHTS_API_ENDPOINTS;
+const { ACCESS_RIGHTS, EMPLOYEES_LIST, CREATE_MULTIPLE } = ACCESS_RIGHTS_API_ENDPOINTS;
 
 const accessRightsEmployeeApi = createApi({
   reducerPath: "accessRightsEmployeeApi",
@@ -39,10 +40,22 @@ const accessRightsEmployeeApi = createApi({
       }),
       providesTags: ["employeeDropdownList"],
     }),
+    updateMultipleAccessRights: builder.mutation<any, any>({
+      query: (data) => ({
+        url: `${ACCESS_RIGHTS}/${CREATE_MULTIPLE}`,
+        method: PUT,
+        data,
+        showSuccesNotification: true,
+      }),
+    }),
   }),
 });
 
-export const { useFetchEmployeeListQuery, useFetchEmployeeDropdownListQuery, useGetMultipleEmployeesListQuery } =
-  accessRightsEmployeeApi;
+export const {
+  useFetchEmployeeListQuery,
+  useFetchEmployeeDropdownListQuery,
+  useGetMultipleEmployeesListQuery,
+  useUpdateMultipleAccessRightsMutation,
+} = accessRightsEmployeeApi;
 
 export default accessRightsEmployeeApi;

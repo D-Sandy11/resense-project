@@ -32,9 +32,8 @@ import approvalApi from "@/features/Settings/ApprovalBasedModule/api";
 import employeeApi from "@/features/Employees/EmployeesRecords/api";
 import erpCoordinatorsApi from "@/features/Settings/ErpCoordinator/api";
 import questionBankApi from "@/features/Academics/QuestionBank/api";
-import accessRightsUserTypesApi from "@/features/Settings/AccessRights/UserTypes/api";
+import userAccessRightsUserTypesApi from "@/features/Settings/AccessRights/UserTypes/api";
 import accessRightsPositionsApi from "@/features/Settings/AccessRights/Positions/api";
-// import accessRightsEmployeeApi from "@/features/Settings/AccessRights/Employees/api";
 import accessRightsEmployeeApi from "@/features/Settings/AccessRights/Employees/api";
 
 import { initialState } from "@/features/LandingPage/slice";
@@ -42,6 +41,7 @@ import local from "@/utils/helpers/local";
 
 import { LOGGED_IN_USER } from "@/utils/constants/appConstants";
 import toolsApi from "@/features/Academics/EvaluationTools/Tools/api";
+import accessRightsApi from "@/shared/AccessRightsTable/api";
 
 const preloadedState = {
   login: local.getItem(LOGGED_IN_USER) || initialState,
@@ -84,9 +84,10 @@ const store = configureStore({
       adminApi.middleware,
       documentsApi.middleware,
       erpCoordinatorsApi.middleware,
-      accessRightsUserTypesApi.middleware,
+      userAccessRightsUserTypesApi.middleware,
       accessRightsPositionsApi.middleware,
       accessRightsEmployeeApi.middleware,
+      accessRightsApi.middleware,
     ]),
   devTools: true,
 });

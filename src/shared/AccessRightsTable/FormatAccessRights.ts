@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 // Define the TypeScript interfaces for your data
 export interface AccessRight {
   uid: string;
@@ -84,6 +85,7 @@ export const transformAccessRightsData = (data: ApiData[]): AccessRight[] => {
   const result: AccessRight[] = [];
 
   // Build the nested structure
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   map?.forEach((value, key) => {
     if (value.parent_menu_key === null) {
       result.push(value);
@@ -106,6 +108,7 @@ export const formatAccessRightsToApiData = (
   data: AccessRight[],
   resourceable_id?: string,
   resourceable_type?: string,
+  employee_uids?: string[],
 ) => {
   const formattedData: any[] = [];
 
@@ -121,6 +124,7 @@ export const formatAccessRightsToApiData = (
         has_more_permission: !!childModules?.length,
         resourceable_id: resourceable_id || item.resourceable_id,
         resourceable_type: resourceable_type || item.resourceable_type,
+        employee_uids: employee_uids || null,
       };
 
       formattedData.push(formattedItem);

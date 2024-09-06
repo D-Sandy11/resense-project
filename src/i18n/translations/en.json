@@ -1333,7 +1333,9 @@
       "placeholder": {
         "name": "Enter position name",
         "type": "Select position type"
-      }
+      },
+      "positionNameRequired": "Position Name is required",
+      "positionTypeRequired": "Position Type is required"
     },
     "employees": {
       "employees": "Employees",
@@ -1359,7 +1361,12 @@
       "editPosition": "Access Rights - Edit Position",
       "deletePosition": "Delete Position",
       "employees": "Access Rights - Employees",
-      "multipleEmployees": "Access Rights - Multiple Employees"
+      "multipleEmployees": "Access Rights - Multiple Employees",
+      "accessEmployeeTitle": "Assign Access Rights - Employees",
+      "accessMultipleEmployeesTitle": "Assign Access Rights - Multiple Employees",
+      "primaryButtonText": "Save",
+      "cancelText": "Cancel",
+      "editAccessEmployeeTitle": "Edit Access Rights - Employees"
     }
   },
   "table": {

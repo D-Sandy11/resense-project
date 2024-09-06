@@ -15,9 +15,10 @@ import PositionsModal from "../containers/PositionsModal";
 import { transformAccessRightsData } from "@/shared/AccessRightsTable/FormatAccessRights";
 import { useGetUserTypesAccessRightsQuery } from "../../UserTypes/api";
 import { EMPLOYEE } from "../../UserTypes/utils";
+import { SearchOutlined } from "@/core/AntdIconsWrappers";
+import { themeConfig } from "@/ThemeConfig";
 
 const { Text } = AntdTypography;
-const { Search } = AntdInput;
 
 // use DragHandle component exported from this file
 
@@ -30,6 +31,7 @@ interface IPositionsComponent {
   isReordering: boolean;
   data: IDataType[];
   formik: any;
+  accessRightsData: any;
 }
 
 const PositionsComponent: React.FC<IPositionsComponent> = ({
@@ -41,11 +43,14 @@ const PositionsComponent: React.FC<IPositionsComponent> = ({
   isReordering,
   data,
   formik,
-  accessRightsData
+  accessRightsData,
+  getAccessRightsData,
 }) => {
   const { data: positionsData } = useGetPositionsListQuery();
-  console.log(positionsData);
   const [isPositionsModalOpen, setIsPositionsModalOpen] = useState(false);
+
+  const [filteredData, setFilteredData] = useState(positionsData?.data || []);
+  const [searchText, setSearchText] = useState("");
 
   const togglePositionsModal = () => {
     setIsPositionsModalOpen(!isPositionsModalOpen);
@@ -68,12 +73,27 @@ const PositionsComponent: React.FC<IPositionsComponent> = ({
     // formik.resetForm();
   };
 
-  const handleOnSearch = (searchText: string) => {
-    console.log("searchText", searchText);
-  };
+  useEffect(() => {
+    // Update filtered data whenever positionsData changes
+    if (positionsData?.data) {
+      setFilteredData(positionsData.data);
+    }
+  }, [positionsData]);
 
-  const getAccessRightsData = (data) => {
-    console.log("access rights data -------------------", data);
+  const handleOnSearch = (text: string) => {
+    setSearchText(text);
+
+    if (text) {
+      const filtered = positionsData?.data.filter((item: IDataType) => {
+        return (
+          item?.attributes?.name?.toLowerCase().includes(text.toLowerCase()) ||
+          item?.attributes?.position_type?.toLowerCase().includes(text.toLowerCase())
+        );
+      });
+      setFilteredData(filtered);
+    } else {
+      setFilteredData(positionsData?.data || []);
+    }
   };
 
   return (
@@ -84,13 +104,14 @@ const PositionsComponent: React.FC<IPositionsComponent> = ({
           <AntdFlex gap={10}>
             {!isReordering ? (
               <>
-                <Search
-                  className="rs-search-box"
+                <AntdInput
+                  className="rs-search-box rs-search-box-sm fs-2 py-0.5 rs-search-box-clear"
                   placeholder={translator("accessRights.positions.searchPositions")}
-                  onSearch={handleOnSearch}
-                  onBlur={(event) => handleOnSearch(event.target.value)}
+                  prefix={<SearchOutlined style={{ color: themeConfig.token.secondaryGrey }} />}
                   onChange={(event) => handleOnSearch(event.target.value)}
+                  allowClear
                 />
+
                 <AntdButton onClick={handleReorderButtonClick} type="primary" ghost>
                   {translator("accessRights.positions.reorder")}
                 </AntdButton>
@@ -112,12 +133,7 @@ const PositionsComponent: React.FC<IPositionsComponent> = ({
         </AntdFlex>
         <AntdFlex className="px-1">
           {!isReordering ? (
-            <CustomTable
-              dataSource={positionsData?.data}
-              columns={positionColumn()}
-              isPagination={false}
-              className="wp100"
-            />
+            <CustomTable dataSource={filteredData} columns={positionColumn()} isPagination={false} className="wp100" />
           ) : (
             <CustomDraggableRowTable<IDataType>
               data={data}

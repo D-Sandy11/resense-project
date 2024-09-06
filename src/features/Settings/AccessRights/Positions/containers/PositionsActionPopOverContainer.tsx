@@ -52,7 +52,6 @@ const PositionsActionPopOverContainer: React.FC<IPositionsActionPopOverContainer
   }, [isModalOpen, refetch]);
 
   const onPositionModalSubmit = async () => {
-    debugger;
     try {
       if (selectedAction === EDIT) {
         // Edit api call
@@ -123,19 +122,24 @@ const PositionsActionPopOverContainer: React.FC<IPositionsActionPopOverContainer
     console.log("access rights data -------------------", data);
   };
 
-  console.log("selected action", selectedAction);
-
   const [formattedAccessRights, setFormattedAccessRights] = useState<any>();
 
-  debugger
-  const { data: employeeAccessRights } = useGetAccessRightsQuery({
-    resourceable_id: rowData?.attributes?.uid,
-    resourceable_type: "Position",
-  });
+  const accessRightsData = useGetAccessRightsQuery(
+    isModalOpen && selectedAction === EDIT
+      ? {
+          resourceable_id: rowData?.attributes?.uid,
+          resourceable_type: "Position",
+        }
+      : skipToken,
+  );
 
-  if (employeeAccessRights?.data) {
-    setFormattedAccessRights(transformAccessRightsData(employeeAccessRights.data));
-  }
+  const { data: employeeAccessRights } = accessRightsData;
+
+  useEffect(() => {
+    if (employeeAccessRights?.data) {
+      setFormattedAccessRights(transformAccessRightsData(employeeAccessRights.data));
+    }
+  }, [employeeAccessRights]);
 
   return (
     <CustomActionPopoverComponent
@@ -147,7 +151,7 @@ const PositionsActionPopOverContainer: React.FC<IPositionsActionPopOverContainer
       toggleModal={toggleModal}
       selectedAction={selectedAction}
       setSelectedAction={setSelectedAction}
-      isPrimaryButtonDisabled={selectedAction !== DELETE && !(formik.isValid && formik.dirty)}
+      // isPrimaryButtonDisabled={selectedAction !== DELETE && !(formik.isValid && formik.dirty)}
       handleOnModalCancelClick={handleOnModalCancelClick}
       className={selectedAction !== DELETE ? "full-screen-modal" : "rs-org-modal rs-org-modal-sm"}
     >

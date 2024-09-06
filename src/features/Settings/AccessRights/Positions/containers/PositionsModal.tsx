@@ -14,8 +14,6 @@ const PositionsModal: React.FC<IPositionsModal> = ({
   accessRightsData,
 }) => {
   const { data: positionTypes } = useGetPositionTypesListQuery();
-  // debugger
-  console.log("positionTypes", positionTypes, accessRightsData);
 
   return (
     <PositionsModalComponent

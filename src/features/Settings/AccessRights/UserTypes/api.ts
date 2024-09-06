@@ -5,10 +5,10 @@ import axiosBaseQuery from "@/axiosconfig/baseQuery";
 import { GET, PUT } from "@/utils/constants/apiConstants";
 import { ACCESS_RIGHTS_API_ENDPOINTS } from "@/utils/constants/urlConstant";
 
-const { ACCESS_RIGHTS, EMPLOYEES_DEPARTMENTS, USER_TYPES } = ACCESS_RIGHTS_API_ENDPOINTS;
+const { ACCESS_RIGHTS, EMPLOYEES_DEPARTMENTS } = ACCESS_RIGHTS_API_ENDPOINTS;
 
-const accessRightsUserTypesApi = createApi({
-  reducerPath: "accessRightsUserTypesApi",
+const userAccessRightsUserTypesApi = createApi({
+  reducerPath: "userAccessRightsUserTypesApi",
   baseQuery: axiosBaseQuery(),
   tagTypes: ["getUserTypesAccessRights"],
   endpoints: (builder) => ({
@@ -18,6 +18,7 @@ const accessRightsUserTypesApi = createApi({
         method: GET,
         data,
       }),
+      // transformResponse: // use this to api response transformation
       providesTags: ["getUserTypesAccessRights"],
       //   only refetch in the case of student and parents
     }),
@@ -44,6 +45,6 @@ const accessRightsUserTypesApi = createApi({
 });
 
 export const { useGetUserTypesAccessRightsQuery, useUpdateUserTypesAccessRightsMutation, useGetEmployeesDataQuery } =
-  accessRightsUserTypesApi;
+  userAccessRightsUserTypesApi;
 
-export default accessRightsUserTypesApi;
+export default userAccessRightsUserTypesApi;

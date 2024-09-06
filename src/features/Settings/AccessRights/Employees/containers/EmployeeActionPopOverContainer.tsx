@@ -1,13 +1,18 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import React, { useState } from "react";
 import { useFormik } from "formik";
 
 import EmployeeModalBody from "@/features/Settings/AccessRights/Employees/components/EmployeeModalBody";
 
 import CustomActionPopoverComponent from "@/shared/CustomActionPopover";
-import { validationSchema } from "@/features/Settings/ErpCoordinator/validations";
+// import { validationSchema } from "@/features/Settings/ErpCoordinator/validations";
 
 import { employeeActionList } from "@/features/Settings/AccessRights/Employees/utils";
 import { IEmployeeApiResponseData } from "@/features/Employees/EmployeesRecords/employeeRecord";
+import { useGetMultipleEmployeesListQuery } from "../api";
+import { skipToken } from "@reduxjs/toolkit/query";
+import { AccessRight, formatAccessRightsToApiData } from "@/shared/AccessRightsTable/FormatAccessRights";
+import { useUpdateAccessRightsMutation } from "@/shared/AccessRightsTable/api";
 
 interface IEmployeeActionPopoverContainer {
   item: IEmployeeApiResponseData;
@@ -24,22 +29,40 @@ const EmployeeActionPopOverContainer: React.FC<IEmployeeActionPopoverContainer> 
 
   const [selectedAction, setSelectedAction] = useState<string | null>(null);
 
+  // Query to fetch multiple employees List
+  const employeeUids = `employee_uids[]=${item.attributes.uid}`;
+  const { data: multipleEmployeesList } = useGetMultipleEmployeesListQuery(
+    isModalOpen ? { employeesUids: employeeUids } : skipToken,
+  );
+
   //formik configs
   const formik = useFormik({
     enableReinitialize: true,
     initialValues: item,
-    validationSchema: validationSchema, //Add your validation schema
-    onSubmit: () => handleOnSubmit(),
+    onSubmit: (values: any) => updateMutipleEmployeeAccessRights(values),
   });
 
-  // handle on submit
-  const handleOnSubmit = () => {
-    console.log("Submit");
+  const [accessRightsData, setAccessRightsData] = useState<AccessRight[]>([]);
+
+  const getAccessRightsData = (data: any) => {
+    setAccessRightsData(data);
+  };
+
+  const [updateAccessRights] = useUpdateAccessRightsMutation();
+
+  const updateMutipleEmployeeAccessRights = async (data: any) => {
+    const accessRightsApiData = formatAccessRightsToApiData(accessRightsData, data?.attributes?.uid);
+
+    const response = await updateAccessRights(accessRightsApiData);
+
+    if (response?.data?.success) {
+      setIsModalOpen(false);
+    }
   };
 
   return (
     <CustomActionPopoverComponent
-      actionListArray={employeeActionList}
+      actionListArray={employeeActionList()}
       formik={formik}
       isOpen={isOpen}
       togglePopoverOpen={togglePopoverOpen}
@@ -47,11 +70,16 @@ const EmployeeActionPopOverContainer: React.FC<IEmployeeActionPopoverContainer> 
       toggleModal={toggleModal}
       selectedAction={selectedAction || ""}
       setSelectedAction={setSelectedAction}
-      width={600}
+      width={700}
       isPrimaryButtonDisabled={false}
-      className="rs-org-modal rs-org-modal-md"
+      className="full-screen-modal"
     >
-      <EmployeeModalBody employeeUidsAccessRights={item?.attributes?.uid} />
+      <EmployeeModalBody
+        multipleEmployeesList={multipleEmployeesList}
+        toggleModal={toggleModal}
+        selectedRowKeys={[item.attributes.uid]}
+        getAccessRightsData={getAccessRightsData}
+      />
     </CustomActionPopoverComponent>
   );
 };

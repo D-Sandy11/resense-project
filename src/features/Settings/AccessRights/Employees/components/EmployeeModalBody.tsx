@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import React, { useEffect, useState } from "react";
 
 import { AntdCol, AntdDivider, AntdFlex, AntdForm, AntdRow, AntdTypography } from "@/core/AntdWrappers";
@@ -7,6 +8,7 @@ import translator from "@/i18n/translator";
 
 import { IEmployeeModalBody } from "@/features/Settings/AccessRights/Employees/employee";
 import { useGetAccessRightsQuery } from "@/shared/AccessRightsTable/api";
+
 import { transformAccessRightsData } from "@/shared/AccessRightsTable/FormatAccessRights";
 
 const { Text } = AntdTypography;
@@ -27,13 +29,13 @@ const EmployeeModalBody: React.FC<IEmployeeModalBody> = ({
     if (employeeAccessRights?.data) {
       setFormattedAccessRights(transformAccessRightsData(employeeAccessRights.data));
     }
-  }, []);
+  }, [employeeAccessRights]);
 
   return (
     <AntdFlex vertical>
       <AntdFlex vertical>
         <AntdForm>
-          {selectedRowKeys?.length === 1 ? (
+          {(selectedRowKeys?.length ?? 0) <= 1 ? (
             <AntdRow gutter={24}>
               <AntdCol span={8}>
                 <Text type="secondary">{translator("accessRights.employees.name")}</Text>{" "}
@@ -65,11 +67,13 @@ const EmployeeModalBody: React.FC<IEmployeeModalBody> = ({
         </AntdForm>
         <AntdDivider className="mt-0" />
       </AntdFlex>
-      <AccessRightsTable
-        accessRigthsData={formattedAccessRights}
-        getAccessRightsData={getAccessRightsData}
-        mode={"edit"}
-      />
+      {formattedAccessRights && (
+        <AccessRightsTable
+          accessRigthsData={formattedAccessRights}
+          getAccessRightsData={getAccessRightsData}
+          mode={"edit"}
+        />
+      )}
     </AntdFlex>
   );
 };

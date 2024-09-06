@@ -93,6 +93,7 @@ const AccessRightsTable: React.FC<AccessRightsTableProps> = ({
     children: item.childModules ? renderChildModules(item.childModules) : undefined,
   }));
 
+  // TODO: Refactor this - call on particular condition or inside use effect
   getAccessRightsData(data);
 
   return (

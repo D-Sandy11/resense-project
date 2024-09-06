@@ -70,10 +70,10 @@ export const filterData = () => [
   },
 ];
 
-export const employeeActionList = [
+export const employeeActionList = () => [
   {
     key: "edit",
     value: "modal.edit",
-    modalTitle: "Edit Access",
+    modalTitle: translator("accessRights.modal.editAccessEmployeeTitle"),
   },
 ];

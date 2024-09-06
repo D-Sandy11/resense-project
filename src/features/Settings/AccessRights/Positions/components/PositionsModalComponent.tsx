@@ -16,22 +16,6 @@ const PositionsModalComponent: React.FC<IPositionsModalComponent> = ({
   selectedAction,
   accessRightsData,
 }) => {
-  // const { data: userTypesAccessRights } = useGetUserTypesAccessRightsQuery({
-  //   user_type: EMPLOYEE,
-  // });
-
-  // const [formattedAccessRights, setFormattedAccessRights] = useState<any>();
-
-  // useEffect(() => {
-  //   if (userTypesAccessRights?.data) {
-  //     // formattedAccessRights = transformAccessRightsData(userTypesAccessRights.data);
-  //     setFormattedAccessRights(transformAccessRightsData(userTypesAccessRights.data));
-  //     console.log("formatted access rights", formattedAccessRights);
-  //   }
-  // }, [userTypesAccessRights]);
-  // debugger
-  console.log("accessRightsData", accessRightsData);
-
   return (
     <>
       {selectedAction !== DELETE ? (
@@ -72,21 +56,23 @@ const PositionsModalComponent: React.FC<IPositionsModalComponent> = ({
                 >
                   <Select
                     placeholder={translator("accessRights.positions.placeholder.type")}
-                    // onChange={(value: { value: string; label: string }) => setFieldValue("coordinatorType", value)}
                     options={positionTypes}
-                    value={formik.values.positionType}
-                    onChange={(value) => formik.setFieldValue("positionType", value)}
+                    value={formik.values.positionType || undefined}
+                    onChange={(value) => formik.setFieldValue("positionType", value)} // Update Formik state on change
+                    onBlur={() => formik.setFieldTouched("positionType", true)} // Manually trigger Formik's blur
                   />
                 </AntdForm.Item>
               </AntdCol>
             </AntdRow>
           </AntdForm>
           <AntdDivider className="mt-0" />
-          <AccessRightsTable
-            accessRigthsData={accessRightsData}
-            getAccessRightsData={getAccessRightsData}
-            mode={"edit"}
-          />
+          {accessRightsData && (
+            <AccessRightsTable
+              accessRigthsData={accessRightsData}
+              getAccessRightsData={getAccessRightsData}
+              mode={"edit"}
+            />
+          )}
         </AntdFlex>
       ) : (
         <>{translator("deleteConfirmationModalMsg") + formik.values.positionName} </>

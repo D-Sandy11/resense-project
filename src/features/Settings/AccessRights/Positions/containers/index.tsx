@@ -159,6 +159,7 @@ const Positions: React.FC = () => {
         data={data}
         formik={formik}
         accessRightsData={formattedAccessRights}
+        getAccessRightsData={getAccessRightsData}
       />
     </>
   );
