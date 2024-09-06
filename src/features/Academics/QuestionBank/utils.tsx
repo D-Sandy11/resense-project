@@ -1,3 +1,5 @@
+import { Tooltip } from "antd";
+
 import ActionPopoverContainer from "@/features/Academics/QuestionBank/containers/ActionPopOverContainer.tsx";
 import DifficultyLevelActionPopOver from "@/features/Academics/QuestionBank/DifficultyLevel/containers/DifficultyLevelActionPopOver.tsx";
 
@@ -6,9 +8,6 @@ import { FREEZE, RIGHT, SELECTABLE } from "@/shared/CustomColumnSelector/constan
 import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
 
 import { DELETE, EDIT, QUESTION_TYPE } from "@/features/Academics/QuestionBank/constant.ts";
-
-import "@/features/Academics/QuestionBank/components/style.scss";
-
 import {
   IDifficultyLevelApiResponseAttributes,
   IDifficultyLevelApiResponseData,
@@ -16,7 +15,8 @@ import {
   IQuestionBankApiResponseData,
   IQuestionBankColumns,
 } from "@/features/Academics/QuestionBank/QuestionBank";
-import { Tooltip } from "antd";
+
+import "@/features/Academics/QuestionBank/components/style.scss";
 
 const { ESSAY, TRUE_FALSE, MULTIPLE_CHOICE, MULTIPLE_RESPONSE } = QUESTION_TYPE;
 
@@ -62,12 +62,14 @@ export const questionBankColumns: () => IQuestionBankColumns[] = () => [
     className: "custom-question-field",
     ...onCellStyle,
     render: (text: string) => {
-      const previewText = text.length > 100 ? text.substring(0, 100) + "..." : text;
+      const plainText = extractPlainText(text);
+      const previewText = plainText.length > 100 ? plainText.substring(0, 100) + "..." : plainText;
+
       return (
-        <Tooltip title={extractPlainText(text)}>
+        <Tooltip title={plainText}>
           <div
             className="custom-question-field-text"
-            data-full-text={text}
+            data-full-text={plainText}
             dangerouslySetInnerHTML={{ __html: previewText || "_" }}
           />
         </Tooltip>
