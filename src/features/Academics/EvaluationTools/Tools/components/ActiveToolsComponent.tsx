@@ -9,7 +9,7 @@ import NewCustomModal from "@/shared/NewCustomModal";
 import translator from "@/i18n/translator";
 
 import { initialValue, toolsColumns } from "@/features/Academics/EvaluationTools/Tools/utils";
-import { CREATE_FORM } from "../constants";
+import { CREATE_FORM } from "@/features/Academics/EvaluationTools/Tools/constants";
 import { SearchOutlined } from "@/core/AntdIconsWrappers";
 import { themeConfig } from "@/ThemeConfig";
 
@@ -28,7 +28,6 @@ const ActiveToolsComponent: React.FC<IActiveToolsComponent> = ({
   selectedEduLevel,
   selectedEduLevelLabel,
   handleTableChange,
-  // length,
   pageSize,
   setPageSize,
   setCurrentPage,
@@ -54,7 +53,6 @@ const ActiveToolsComponent: React.FC<IActiveToolsComponent> = ({
           </AntdButton>
         </AntdFlex>
       </AntdFlex>
-
       {/* Search Section */}
       <AntdRow gutter={70}>
         <AntdCol span={9} className="ml-1 mt-1">
@@ -67,7 +65,6 @@ const ActiveToolsComponent: React.FC<IActiveToolsComponent> = ({
           />
         </AntdCol>
       </AntdRow>
-
       {/* Table Section */}
       <AntdFlex className="flex-1 ovf-auto mt-1 mx-1">
         <CustomTable
@@ -88,35 +85,35 @@ const ActiveToolsComponent: React.FC<IActiveToolsComponent> = ({
           className="rs-org-scroll-table"
           onChange={handleTableChange}
         />
-        {/* {console.log("change of data?", data)} */}
       </AntdFlex>
-
-      <NewCustomModal
-        form={form}
-        formName={formName}
-        title={translator("evaluationTools.createTitle")}
-        isOpen={isModalOpen}
-        closable={false}
-        footer={null}
-        primaryButtonText={translator("courseMaster.createButton")}
-        cancelText={translator("courseMaster.cancelButton")}
-        handleOnCancel={handleOnCancel}
-        className="rs-org-modal rs-org-modal-md scrollable-modal"
-        centered={true}
-      >
-        <ToolsModalBody
-          formName={formName}
-          isDeleteAction={false}
+      {isModalOpen && (
+        <NewCustomModal
           form={form}
+          formName={formName}
           title={translator("evaluationTools.createTitle")}
-          initialValues={initialValue}
-          chooseMethodValues={chooseMethodValues}
-          handleFormSubmit={handleFormSubmit}
-          selectedEduLevel={selectedEduLevel}
-          selectedEduLevelLabel={selectedEduLevelLabel}
-          transformToolData={transformToolData}
-        />
-      </NewCustomModal>
+          isOpen={isModalOpen}
+          closable={false}
+          footer={null}
+          primaryButtonText={translator("courseMaster.createButton")}
+          cancelText={translator("courseMaster.cancelButton")}
+          handleOnCancel={handleOnCancel}
+          className="rs-org-modal rs-org-modal-md scrollable-modal"
+          centered={true}
+        >
+          <ToolsModalBody
+            formName={formName}
+            isDeleteAction={false}
+            form={form}
+            title={translator("evaluationTools.createTitle")}
+            initialValues={initialValue}
+            chooseMethodValues={chooseMethodValues}
+            handleFormSubmit={handleFormSubmit}
+            selectedEduLevel={selectedEduLevel}
+            selectedEduLevelLabel={selectedEduLevelLabel}
+            transformToolData={transformToolData}
+          />
+        </NewCustomModal>
+      )}
     </AntdFlex>
   );
 };

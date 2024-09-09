@@ -23,7 +23,16 @@ import { humanizeText } from "@/utils/textUtils";
 import { VALIDATE_START_WITH_NUMBER } from "@/features/Academics/CourseManagement/constants";
 import { IToolFormValues, ItoolsModalBody } from "@/features/Academics/EvaluationTools/Tools/Tools";
 import { dependencyOptions } from "@/features/Academics/EvaluationTools/Tools/utils";
-import { INDEPENDENT, FACULTY_TO_CHOOSE, DEPENDENT, INTERNAL, EXTERNAL, YES, NO, DEFINE_HERE } from "../constants";
+import {
+  INDEPENDENT,
+  FACULTY_TO_CHOOSE,
+  DEPENDENT,
+  INTERNAL,
+  EXTERNAL,
+  YES,
+  NO,
+  DEFINE_HERE,
+} from "@/features/Academics/EvaluationTools/Tools/constants";
 import { useAppDispatch, useAppSelector } from "@/redux/reduxHooks";
 import {
   setDependencyType,
@@ -292,8 +301,8 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
                     rules={[{ required: true, message: translator("evaluationTools.validations.publish") }]}
                   >
                     <Group>
-                      <AntdRadio value="Yes">{translator("evaluationTools.radioOptions.yes")}</AntdRadio>
-                      <AntdRadio value="No" className="ml-2">
+                      <AntdRadio value={YES}>{translator("evaluationTools.radioOptions.yes")}</AntdRadio>
+                      <AntdRadio value={NO} className="ml-2">
                         {translator("evaluationTools.radioOptions.no")}
                       </AntdRadio>
                     </Group>
@@ -349,7 +358,6 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
                     <AntdCol span={11} className="ml-3">
                       <CustomAsteriskMark value={translator("evaluationTools.toolAssessmentMethod")} />
                       <Item name="tool_assessment_method" rules={[{ required: true }]}>
-                        {/* <Group onChange={(e) => setToolAssessmentMethod(e.target.value)} value={toolAssessmentMethod}> */}
                         <Group
                           onChange={(e) => dispatch(setToolAssessmentMethod(e.target.value))}
                           value={toolAssessmentMethod}
@@ -411,25 +419,6 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
                                   <Item
                                     name={`dependent_tools ${index}`}
                                     className={`wp100 mb-0  ${index === 0 ? "mr-3.5" : ""}`}
-                                    // key={index}
-                                    // TODO: debugged this validator, seems a bit issue here, will fix ASAP.
-                                    // rules={[
-                                    //   {
-                                    //     required: true,
-                                    //     message: translator("evaluationTools.validations.toolSelection"),
-                                    //   },
-                                    //   {
-                                    //     validator: (_, value) => {
-                                    //       console.log("hey ahet values", value);
-                                    //       if (!value || value === "") {
-                                    //         return Promise.reject(
-                                    //           translator("evaluationTools.validations.toolSelection"),
-                                    //         );
-                                    //       }
-                                    //       return Promise.resolve();
-                                    //     },
-                                    //   },
-                                    // ]}
                                   >
                                     <AntdSelect
                                       showSearch
