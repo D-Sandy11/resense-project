@@ -78,20 +78,6 @@ const Tools: React.FC = () => {
   // Ref to handle the initial fetch logic
   const initialFetchHandled = useRef(false);
 
-  // Set initial selected education level when the data is available
-  useEffect(() => {
-    if (!isEduLevelsFetching && allEduLevels?.data.edu_levels_list.length && !initialFetchHandled.current) {
-      const firstEduLevel = allEduLevels.data.edu_levels_list[0];
-
-      // Dispatch to set the first education level in Redux
-      dispatch(setSelectedEduLevel(firstEduLevel.value));
-      dispatch(setSelectedEduLevelLabel(firstEduLevel.label));
-
-      // Mark initial fetch as handled to avoid resetting
-      initialFetchHandled.current = true;
-    }
-  }, [isEduLevelsFetching, allEduLevels, dispatch]);
-
   const modifiedEduLevelsList =
     allEduLevels?.data?.edu_levels_list.reduce<Array<{ value: string; label: string }>>((acc, item) => {
       if (item.value === B_UG || item.value === C_PG) {
@@ -169,6 +155,26 @@ const Tools: React.FC = () => {
     },
     [addTool, toggleModal, form],
   );
+
+  // Set initial selected education level when the data is available
+  useEffect(() => {
+    if (!isEduLevelsFetching && allEduLevels?.data.edu_levels_list.length && !initialFetchHandled.current) {
+      const firstEduLevel = allEduLevels.data.edu_levels_list[0];
+
+      // Dispatch to set the first education level in Redux
+      if (firstEduLevel.value === B_UG || firstEduLevel.value === C_PG) {
+        dispatch(setSelectedEduLevel(B_UG));
+        dispatch(setSelectedEduLevelLabel(UG_PG));
+      } else {
+        // Otherwise, set it normally
+        dispatch(setSelectedEduLevel(firstEduLevel.value));
+        dispatch(setSelectedEduLevelLabel(firstEduLevel.label));
+      }
+
+      // Mark initial fetch as handled to avoid resetting
+      initialFetchHandled.current = true;
+    }
+  }, [isEduLevelsFetching, allEduLevels, dispatch, modifiedEduLevelsList]);
 
   return (
     <ToolsComponent
