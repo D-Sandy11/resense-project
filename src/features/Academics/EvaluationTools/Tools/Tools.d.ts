@@ -212,14 +212,14 @@ export interface IChooseMethodValues {
 
 // Interface for the form values (including partial, since not all fields are required)
 export interface IToolFormValues {
-  tool_name?: string;
+  tool_name?: string | undefined;
   edu_level?: string;
   tool_dependency?: string;
   assessment_level?: string;
   publish?: string;
   co_attaint_applicability?: string;
-  end_exam_tool?: string;
-  tool_assessment_method?: string | string[];
+  end_exam_tool?: string | undefined;
+  tool_assessment_method?: string | undefined | string[];
   choose_methods?: object | string[] | string; // Adjusted to match the object structure in the request
   dependent_tools?: object | string[] | { [key: string]: { name: string; is_removable: boolean } } | undefined;
   is_co_attaint_applicability_editable?: boolean;

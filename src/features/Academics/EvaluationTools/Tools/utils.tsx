@@ -38,13 +38,13 @@ export const getToolsActionList = (isActive: boolean, isDeleteable: boolean): Ar
   return actionList;
 };
 
-const onCellStyle = {
+const onCellStyle = (minWidth: number) => ({
   onCell: () => ({
     style: {
-      minWidth: 150,
+      minWidth: minWidth,
     },
   }),
-};
+});
 
 export const toolDependencyFilters = () => [
   {
@@ -64,14 +64,14 @@ export const toolsColumns: () => IToolColumns[] = () => {
       dataIndex: ["attributes", "tool_name"],
       key: "tool_name",
       fixed: LEFT,
-      ...onCellStyle,
+      ...onCellStyle(150),
       sorter: (a: IToolResponse, b: IToolResponse) => a.attributes.tool_name.localeCompare(b.attributes.tool_name),
     },
     {
       title: translator("evaluationTools.columnTitle.toolDependency"),
       dataIndex: ["attributes", "tool_dependency"],
       key: "tool_dependency",
-      ...onCellStyle,
+      ...onCellStyle(150),
       sorter: (a: IToolResponse, b: IToolResponse) =>
         a.attributes.tool_dependency.localeCompare(b.attributes.tool_dependency),
       filters: toolDependencyFilters(),
@@ -84,13 +84,13 @@ export const toolsColumns: () => IToolColumns[] = () => {
       title: translator("evaluationTools.columnTitle.assessmentLevel"),
       dataIndex: ["attributes", "assessment_level"],
       key: "assessment_level",
-      ...onCellStyle,
+      ...onCellStyle(140),
     },
     {
       title: translator("evaluationTools.columnTitle.coAttaintApplicability"),
       dataIndex: ["attributes", "co_attaint_applicability"],
       key: "co_attaint_applicability",
-      ...onCellStyle,
+      ...onCellStyle(140),
       sorter: (a: IToolResponse, b: IToolResponse) =>
         (a?.attributes?.co_attaint_applicability || "").localeCompare(b?.attributes?.co_attaint_applicability || ""),
     },
@@ -98,18 +98,18 @@ export const toolsColumns: () => IToolColumns[] = () => {
       title: translator("evaluationTools.columnTitle.publish"),
       dataIndex: ["attributes", "publish"],
       key: "publish",
-      ...onCellStyle,
+      ...onCellStyle(80),
     },
     {
       title: translator("evaluationTools.columnTitle.endExamTool"),
       dataIndex: ["attributes", "end_exam_tool"],
       key: "end_exam_tool",
-      ...onCellStyle,
+      ...onCellStyle(125),
     },
     {
       title: translator("evaluationTools.columnTitle.toolAssessmentMethod"),
       key: "choose_methods_tool",
-      ...onCellStyle,
+      ...onCellStyle(320),
       render: (item: IToolResponse) => {
         const chooseMethods = item?.attributes?.choose_methods;
         const chooseMethodsValues = chooseMethods ? Object.values(chooseMethods).join(", ") : "";
@@ -121,7 +121,7 @@ export const toolsColumns: () => IToolColumns[] = () => {
       title: translator("employee.employeeRecord.columnTitle.action"),
       key: "operation",
       fixed: RIGHT,
-      ...onCellStyle,
+      ...onCellStyle(70),
       render: (item: IToolResponse) => {
         const isActive = item?.attributes?.is_active;
         const isDeleteable = item?.attributes?.is_deleteable; // Get the is_deleteable flag

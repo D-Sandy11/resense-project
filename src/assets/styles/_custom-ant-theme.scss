@@ -229,6 +229,12 @@
       border-radius: 0.5rem;
     }
   }
+
+  &.rs-tab-level-with-top-body-margin {
+    .rs-tab-body {
+      margin: 0.875rem 0 0;
+    }
+  }
 }
 
 //Full Screen Modal
@@ -519,5 +525,13 @@
         }
       }
     }
+  }
+}
+
+// Medium screen scrollable modal==>
+.scrollable-modal {
+  .ant-modal-body {
+    max-height: calc(100vh - 244px);
+    overflow: hidden auto;
   }
 }
