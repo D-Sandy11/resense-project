@@ -34,8 +34,16 @@ const EditableRow: React.FC<IsEditableRowProps> = ({
             {terms.map((term, index) => {
               const termId = termData.length - terms.length + index;
 
-              // Pass options only to Term-2
-              const termOptions = index === 1 ? options : [];
+              // // Pass options only to Term-2
+              // const termOptions = index === 1 ? options : [];
+              // Conditionally check if Term-1 and Term-3 are the same
+              const isTerm1AndTerm3Same = terms[0] === terms[2];
+
+              // If Term-1 and Term-3 are the same, set Term-2 to the same value and disable its options
+              const termValue = index === 1 && isTerm1AndTerm3Same ? terms[0] : term;
+
+              // Pass options only to Term-2, unless Term-1 and Term-3 are the same
+              const termOptions = index === 1 && !isTerm1AndTerm3Same ? options : [];
 
               return (
                 <AntdRow key={`${placementData.key}-${index}`} gutter={16} align="middle">
@@ -46,7 +54,7 @@ const EditableRow: React.FC<IsEditableRowProps> = ({
                   </AntdCol>
                   <AntdCol flex="auto">
                     <EditableColumn
-                      term={term}
+                      term={termValue}
                       index={index}
                       options={termOptions}
                       handleTermChange={handleTermChange}
