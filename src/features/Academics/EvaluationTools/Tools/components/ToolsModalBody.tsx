@@ -154,6 +154,9 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
           toolName: selectedTool.label, // Update toolName with the selected tool's label
         };
         dispatch(setDependentTools(updatedTools));
+        form.setFieldsValue({
+          [`dependent_tools ${index}`]: value, // update the form field value explicitly
+        });
       }
     },
     [chooseMethodValues, dispatch, dependentTools],
@@ -419,6 +422,22 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
                                   <Item
                                     name={`dependent_tools ${index}`}
                                     className={`wp100 mb-0  ${index === 0 ? "mr-3.5" : ""}`}
+                                    rules={[
+                                      {
+                                        required: true,
+                                        message: translator("evaluationTools.validations.toolSelection"),
+                                      },
+                                      {
+                                        validator: (_, value) => {
+                                          if (!value || value.trim() === "") {
+                                            return Promise.reject(
+                                              translator("evaluationTools.validations.toolSelection"),
+                                            );
+                                          }
+                                          return Promise.resolve();
+                                        },
+                                      },
+                                    ]}
                                   >
                                     <AntdSelect
                                       showSearch
