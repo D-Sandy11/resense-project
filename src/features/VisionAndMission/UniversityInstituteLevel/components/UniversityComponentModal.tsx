@@ -142,7 +142,7 @@ const UniversityComponentModal: React.FC<IUniversityComponentProps> = ({
                     }
                   >
                     <AntdInput name="edu_unit_uid" type="hidden" value={selectedEducationalist} />
-                    <AntdInput readOnly value={selectedEducationalistLabel} disabled />
+                    <Text>{selectedEducationalistLabel}</Text>
                   </AntdForm.Item>
                 </AntdCol>
               </AntdRow>
@@ -203,14 +203,15 @@ const UniversityComponentModal: React.FC<IUniversityComponentProps> = ({
                   validateStatus={formik.touched.from_year && formik.errors.from_year ? "error" : ""}
                   help={formik.touched.from_year && formik.errors.from_year ? translator(formik.errors.from_year) : ""}
                 >
-                  <AntdSelect
+                  {/* <AntdSelect
                     placeholder={translator("visiosnAndMission.universityOrInstitue.selectFromYear")}
                     onChange={(value) => formik.setFieldValue("from_year", value)}
                     onBlur={formik.handleBlur}
                     value={formik.values.from_year}
                     options={fromYearList?.map((year) => ({ value: year.value, label: year.label }))}
                     disabled
-                  />
+                  /> */}
+                  <Text>{formik.values.from_year}</Text>
                 </AntdForm.Item>
               </AntdCol>
               <AntdCol span={4}>
@@ -220,14 +221,15 @@ const UniversityComponentModal: React.FC<IUniversityComponentProps> = ({
                   validateStatus={formik.touched.to_year && formik.errors.to_year ? "error" : ""}
                   help={formik.touched.to_year && formik.errors.to_year ? translator(formik.errors.to_year) : ""}
                 >
-                  <AntdSelect
+                  {/* <AntdSelect
                     placeholder={translator("visiosnAndMission.universityOrInstitue.selectToYear")}
                     onChange={(value) => formik.setFieldValue("to_year", value)}
                     onBlur={formik.handleBlur}
                     value={formik.values.to_year}
                     options={toYearList?.map((year) => ({ value: year.value, label: year.label }))}
                     disabled
-                  />
+                  /> */}
+                  <Text>{formik.values.to_year}</Text>
                 </AntdForm.Item>
               </AntdCol>
             </AntdRow>

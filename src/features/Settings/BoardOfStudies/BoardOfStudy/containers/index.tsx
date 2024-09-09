@@ -38,6 +38,7 @@ const BoardOfStudy: React.FC = () => {
   const toggleModalOpen = () => setIsModalOpen(!isModalOpen);
 
   const handleOnCancel = () => {
+    form.resetFields();
     toggleModalOpen();
   };
 

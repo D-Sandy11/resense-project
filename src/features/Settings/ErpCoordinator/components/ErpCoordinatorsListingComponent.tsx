@@ -81,6 +81,8 @@ const ErpCoordinatorsListingComponent: React.FC<IErpCoordinatorsListingComponent
     org_uid,
   });
 
+  console.log(" inside erp list component erpCoordinatorsList", erpCoordinatorsList);
+
   useEffect(() => {
     refetchErpCoordinatorsListApi();
   }, [currentErpCoordinatorType]);
