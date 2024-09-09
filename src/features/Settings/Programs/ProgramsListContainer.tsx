@@ -58,12 +58,23 @@ const ProgramsListContainer: React.FC<IProgramListContainer> = ({
   };
 
   //To handle edit program on submit
-  const handleOnNext = async (isLastStep: any, nextStep: any) => {
+  const handleOnNext = async (
+    _values: { [key: string]: any },
+    _currentStep: number,
+    isLastStep: boolean,
+    nextStep: () => void,
+    _isDraft: boolean,
+    handleCancel: () => void,
+  ) => {
     if (isLastStep) {
       nextStep();
     } else {
-      toggleModal();
+      handleCancel();
     }
+  };
+
+  const handleOnCancel = () => {
+    toggleModal();
   };
 
   return (
@@ -80,20 +91,23 @@ const ProgramsListContainer: React.FC<IProgramListContainer> = ({
       />
       <CustomStepperModal
         className="full-screen-modal"
-        title={"View Program"}
+        title={translator(
+          isDepartment ? "settings.program.viewDepartmentTitle" : "settings.program.viewInstituteTitle",
+        )}
         isOpen={isModalOpen}
         formName={"view program"}
         width={1000}
         closable={false}
         primaryButtonText={translator("settings.program.button.continue")}
         cancelText={translator("settings.program.button.cancel")}
-        handleOnCancel={toggleModal}
+        handleOnCancel={handleOnCancel}
         handleOnSubmit={handleOnNext}
         steps={isDepartment ? steps : instituteSteps}
         isDraftButton={false}
         initialValues={updatedInitialValues(programData, processedData)}
         isLoading={isProgramLoadinng}
         isViewMode={true}
+        uid={selectedRowUid}
       />
     </>
   );

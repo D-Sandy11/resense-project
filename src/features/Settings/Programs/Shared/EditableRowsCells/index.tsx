@@ -82,7 +82,7 @@ export const EditableCell: React.FC<EditableCellProps> = ({
         initialValue={record[dataIndex]}
       >
         {inputType === "text" && <AntdInput onPressEnter={save} onBlur={save} />}
-        {inputType === "number" && <AntdInputNumber onPressEnter={save} onBlur={save} />}
+        {inputType === "number" && <AntdInputNumber min={0} onPressEnter={save} onBlur={save} />}
         {inputType === "select" && <Select onBlur={save} options={selectOptions} />}
         {inputType === "selectWithOnChangeLogic" && (
           <Select onBlur={save} options={selectOptions} onChange={(value) => onSelectChange(value)} />

@@ -1,8 +1,11 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { CustomEditableRowTable } from "@/shared/CustomEditableRowTable";
 import { AntdCol, AntdDivider, AntdFlex, AntdForm, AntdRadio, AntdRow, AntdTypography } from "@/core/AntdWrappers";
-import { qualificationTitlecolumns, advanceQualificationTitleColumns } from "@/features/Settings/Programs/utils";
+import {
+  qualificationTitlecolumns,
+  advanceQualificationTitleColumns,
+  validateDetails,
+} from "@/features/Settings/Programs/utils";
 import { FORM_KEYS, SELECTED_PROGRAM_TYPE } from "@/features/Settings/Programs/constants";
 
 const { HONORS, DOUBLE_MINOR, MULTIPLE_EXIT, YEARS_DATA } = FORM_KEYS;
@@ -15,19 +18,17 @@ const QualificationModal: React.FC<any> = ({
   handleSave,
   handleDelete,
   isViewMode,
+  yearRadioValues,
+  handleYearRadioChange,
+  multipleExit,
+  setMultipleExit,
+  isDraft,
 }) => {
-  const [multipleExit, setMultipleExit] = useState("yes");
-
-  useEffect(() => {
-    // Set form's multiple_exit field to "yes" on component mount
-    form.setFieldValue(MULTIPLE_EXIT, "yes");
-  }, [form]);
-
   return (
     <>
       <AntdFlex vertical={true}>
         <AntdFlex vertical={true} gap={12}>
-          <AntdTypography.Text className="fs-5 fw-medium">Section A - Basic Qualification Title </AntdTypography.Text>
+          <AntdTypography.Text className="fs-5 fw-medium">Section A - Basic Qualification Title</AntdTypography.Text>
         </AntdFlex>
 
         <AntdRow gutter={16}>
@@ -56,10 +57,14 @@ const QualificationModal: React.FC<any> = ({
 
         {/* CustomEditableRowTable based on Multiple Exit */}
         {multipleExit === "b_no" ? (
-          <AntdForm.Item name={YEARS_DATA} rules={[]}>
+          <AntdForm.Item
+            name={YEARS_DATA}
+            rules={isViewMode || isDraft ? [] : [{ validator: validateDetails(YEARS_DATA) }]}
+          >
             <CustomEditableRowTable
               initialDataSource={[]}
-              columns={qualificationTitlecolumns(selectedProgramType, additionalProgramList)}
+              dataSource={form.getFieldValue(YEARS_DATA)}
+              columns={qualificationTitlecolumns(selectedProgramType, additionalProgramList, multipleExit)}
               handleSave={(row) => handleSave(row, YEARS_DATA)}
               handleDelete={(row: any) => handleDelete(row, YEARS_DATA)}
               isViewMode={isViewMode}
@@ -69,6 +74,10 @@ const QualificationModal: React.FC<any> = ({
           <>
             {aePatternData?.map((item: any, index: any) => {
               const fieldName = `${index + 1}`;
+              const radioFieldName = `yearRadio${index + 1}`;
+              const radioValue = yearRadioValues[radioFieldName];
+              const isLastIndex = index === aePatternData.length - 1;
+
               return (
                 <React.Fragment key={fieldName}>
                   <AntdRow gutter={16}>
@@ -76,8 +85,11 @@ const QualificationModal: React.FC<any> = ({
                       <AntdTypography.Text className="fs-5 fw-medium">{item.class_name}</AntdTypography.Text>
                     </AntdCol>
                     <AntdCol span={4}>
-                      <AntdForm.Item name={`yearRadio${index + 1}`} rules={[]}>
-                        <AntdRadio.Group>
+                      <AntdForm.Item name={radioFieldName} rules={[]}>
+                        <AntdRadio.Group
+                          value={radioValue}
+                          onChange={(e) => handleYearRadioChange(index, e.target.value)}
+                        >
                           <AntdRadio value={"a_yes"}>{"Yes"}</AntdRadio>
                           <AntdRadio value={"b_no"}>{"No"}</AntdRadio>
                         </AntdRadio.Group>
@@ -85,10 +97,21 @@ const QualificationModal: React.FC<any> = ({
                     </AntdCol>
                   </AntdRow>
 
-                  <AntdForm.Item name={fieldName} rules={[]}>
+                  <AntdForm.Item
+                    name={fieldName}
+                    //rules={isViewMode || isDraft ? [] : [{ validator: validateDetails(fieldName) }]}
+                    rules={[]}
+                    hidden={radioValue === "b_no"}
+                  >
                     <CustomEditableRowTable
                       initialDataSource={form.getFieldValue(fieldName)}
-                      columns={qualificationTitlecolumns(selectedProgramType, additionalProgramList)}
+                      dataSource={form.getFieldValue(fieldName)}
+                      columns={qualificationTitlecolumns(
+                        selectedProgramType,
+                        additionalProgramList,
+                        multipleExit,
+                        isLastIndex,
+                      )}
                       handleSave={(row) => handleSave(row, fieldName)}
                       handleDelete={(row: any) => handleDelete(row, fieldName)}
                       isViewMode={isViewMode}
@@ -105,14 +128,15 @@ const QualificationModal: React.FC<any> = ({
 
         {/* Section B - Advance Qualification Title */}
         <AntdFlex vertical={true} gap={12}>
-          <AntdTypography.Text className="fs-5 fw-medium">Section B - Advance Qualification Title </AntdTypography.Text>
+          <AntdTypography.Text className="fs-5 fw-medium">Section B - Advance Qualification Title</AntdTypography.Text>
         </AntdFlex>
 
-        <AntdTypography.Text className="fs-5 fw-medium">Honors </AntdTypography.Text>
+        <AntdTypography.Text className="fs-5 fw-medium">Honors</AntdTypography.Text>
 
-        <AntdForm.Item name={HONORS} rules={[]}>
+        <AntdForm.Item name={HONORS} rules={isViewMode || isDraft ? [] : [{ validator: validateDetails(HONORS) }]}>
           <CustomEditableRowTable
-            initialDataSource={form.getFieldValue(HONORS)} //[]
+            initialDataSource={form.getFieldValue(HONORS)}
+            dataSource={form.getFieldValue(HONORS)}
             columns={advanceQualificationTitleColumns(HONORS, additionalProgramList)}
             handleSave={(row) => handleSave(row, HONORS)}
             handleDelete={(row: any) => handleDelete(row, HONORS)}
@@ -123,13 +147,17 @@ const QualificationModal: React.FC<any> = ({
         <AntdDivider />
 
         {/* Double Minor Section */}
-        {selectedProgramType == SELECTED_PROGRAM_TYPE.MAJOR_MINOR && (
+        {selectedProgramType === SELECTED_PROGRAM_TYPE.MAJOR_MINOR && (
           <>
-            <AntdTypography.Text className="fs-5 fw-medium">Double Minor </AntdTypography.Text>
+            <AntdTypography.Text className="fs-5 fw-medium">Double Minor</AntdTypography.Text>
 
-            <AntdForm.Item name={DOUBLE_MINOR} rules={[]}>
+            <AntdForm.Item
+              name={DOUBLE_MINOR}
+              rules={isViewMode || isDraft ? [] : [{ validator: validateDetails(DOUBLE_MINOR) }]}
+            >
               <CustomEditableRowTable
                 initialDataSource={form.getFieldValue(DOUBLE_MINOR)}
+                dataSource={form.getFieldValue(DOUBLE_MINOR)}
                 columns={advanceQualificationTitleColumns(DOUBLE_MINOR, additionalProgramList)}
                 handleSave={(row) => handleSave(row, DOUBLE_MINOR)}
                 handleDelete={(row: any) => handleDelete(row, DOUBLE_MINOR)}

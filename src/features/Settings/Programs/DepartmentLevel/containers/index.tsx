@@ -77,7 +77,7 @@ const DepartmentLevel: React.FC = () => {
     isLastStep: boolean,
     nextStep: () => void,
     isDraft: boolean,
-    resetFormFields: () => void,
+    handleCancel: () => void,
   ) => {
     const documentValues = values[FORM_KEYS.DOCUMENT];
     //Make POST call If currentStep === 0 && apiContextValue === null else make PUT call
@@ -91,18 +91,19 @@ const DepartmentLevel: React.FC = () => {
 
       //Handling after Successful API call
       if (data?.success) {
+        const uid = response.data.data.attributes.uid;
+        setApiContextValue({ uid: uid });
+
         if (isDraft) {
           if (documentValues && Object.keys(documentValues).length > 0) {
             await uploadSingleDocumentToDigitalOcean(data?.data?.attributes?.uid, documentValues);
           }
-          toggleModal();
-          resetFormFields();
+          handleCancel();
           setApiContextValue(null);
         } else {
           if (documentValues && Object.keys(documentValues).length > 0) {
             await uploadSingleDocumentToDigitalOcean(data?.data?.attributes?.uid, documentValues);
           }
-          setApiContextValue({ uid: data?.data?.attributes?.uid });
           nextStep();
         }
       }
@@ -145,16 +146,11 @@ const DepartmentLevel: React.FC = () => {
       const { data } = response;
 
       if (data?.success) {
-        if (isDraft) {
-          toggleModal();
+        if (isLastStep) {
+          nextStep();
+        } else if (isDraft) {
           setApiContextValue(null);
-        } else {
-          if (isLastStep) {
-            nextStep();
-          } else {
-            toggleModal();
-            setApiContextValue(null);
-          }
+          handleCancel();
         }
       }
     }
@@ -233,6 +229,8 @@ const DepartmentLevel: React.FC = () => {
             handleOnSubmit={handleOnSubmit}
             steps={steps}
             initialValues={initialValues}
+            confirmationTitle={translator("settings.program.confirmModal.title")}
+            confirmationMsg={translator("settings.program.confirmModal.message")}
           />
         </AntdFlex>
 

@@ -486,10 +486,12 @@
       "departmentTitle": "Department-level Programs",
       "createDepartmentTitle": "Create Department-level Program",
       "editDepartmentTitle": "Edit Department-level Programs",
+      "viewDepartmentTitle": "View Department-level Program",
 
       "instituteTitle": "Institute-level Programs",
       "createInstituteTitle": "Create Institute-level Program",
       "editInstituteTitle": "Edit Institute-level Programs",
+      "viewInstituteTitle": "View Institute-level Program",
 
       "activeProgram": "Active Programs",
       "draftProgram": "Draft Programs ",
@@ -521,6 +523,10 @@
         "currentIntake": "Current Intake",
         "commencementYear": "Commencement Year",
         "closureYear": "Closure Year"
+      },
+      "confirmModal": {
+        "title": "Cancel Program",
+        "message": "If you cancel, the added information will be lost. Are you sure you want to cancel program?"
       },
       "programInfo": {
         "programPrimary": "Program Primary Details",
@@ -592,6 +598,10 @@
           "programStructure": "Please select program structure",
           "termDisplaypreference": "Please select term display preference"
         }
+      },
+      "closeProgram": {
+        "closureYearLabel": "Closure Year",
+        "closureYearMsg": "Please select closure year"
       },
       "stepper": {
         "label": {
