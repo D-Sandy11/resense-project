@@ -138,13 +138,10 @@ export interface IQuestionBankComponent {
   handleAddOptions: () => void;
   isSubModalOpen: boolean;
   handleOnCancelSubModal: () => void;
-  toggleSubModal: () => void;
   handleAddSubQuestion: () => void;
-  handleEditSubQuestion: (index: number) => void;
   handleSubModalSubmit: (subQuestionData: ISubQuestion) => void;
   subQuestions: ISubQuestion[];
-  editingIndex: number | null;
-  comprehensive_question_form: FormInstance;
+  sub_question_form: FormInstance;
   handleDeleteSubQuestion: (indexToDelete: number) => void;
   handleButtonClick: () => void;
   handleRemoveOption: (string) => void;
@@ -172,22 +169,19 @@ export interface IQuestionTypeModalBody {
   handleAddOptions: () => void;
   isDeleteAction: boolean;
   isSubModalOpen: boolean;
-  toggleSubModal: () => void;
   handleOnCancelSubModal: () => void;
   handleButtonClick: () => void;
   handleAddSubQuestion: () => void;
-  handleEditSubQuestion: (index: number) => void;
   handleSubModalSubmit: (subQuestionData: ISubQuestion) => void;
   subQuestions: ISubQuestion[];
-  editingIndex: number | null;
-  comprehensive_question_form: FormInstance;
+  sub_question_form: FormInstance;
   handleDeleteSubQuestion: (indexToDelete: number) => void;
   handleRemoveOption: (string) => void;
   handleSetOptions: (string) => void;
 }
 
 export interface IQuestionBankModalBody {
-  isComprehensiveQuestion: boolean;
+  isSubQuestion: boolean;
   form: FormInstance;
   formName: string;
   difficultyLevel: IDropdownValues[] | undefined;
@@ -199,12 +193,12 @@ export interface IQuestionBankModalBody {
   initialValues: IQuestionBankApiCreateResponse | ISubQuestion;
   OpenDifficultyModel?: () => void;
   isSubModalOpen?: boolean;
-  toggleSubModal?: () => void;
   handleOnCancelSubModal?: () => void;
   handleButtonClick: () => void;
   handleSetOptions?: (string) => void;
   handleRemoveOption: (string) => void;
   questionTypes?: IDropdownValues[];
+  isEditSubQuestion: boolean;
 }
 
 export interface IComprehensiveQuestionModalBody {
@@ -219,13 +213,10 @@ export interface IComprehensiveQuestionModalBody {
   questionTypes: IDropdownValues[];
   isSubModalOpen: boolean;
   handleOnCancelSubModal: () => void;
-  toggleSubModal: () => void;
   handleAddSubQuestion: () => void;
-  handleEditSubQuestion: (index: number) => void;
   handleSubModalSubmit: (subQuestionData: ISubQuestion) => void;
   subQuestions: ISubQuestion[];
-  editingIndex: number | null;
-  comprehensive_question_form: FormInstance;
+  sub_question_form: FormInstance;
   handleDeleteSubQuestion: (indexToDelete: number) => void;
   handleButtonClick: () => void;
   handleSetOptions?: (string) => void;
@@ -272,6 +263,7 @@ export interface IDifficultyLevelComponenet {
   toggleModalOpen: () => void;
   handleOnSubmit: (values: IDifficultyLevelApiResponseAttributes) => void;
   handleOnCancel: () => void;
+  handleArrowClick: () => void;
 }
 
 export interface IDifficultyLevelModalBody {

@@ -1142,7 +1142,7 @@
     }
   },
   "questionBank": {
-    "subQuestion": "Add Sub Question",
+    "subQuestion": "+ Add Sub Question",
     "title": "Question Bank",
     "program": "Program",
     "course": "Course",
@@ -1170,6 +1170,8 @@
     "selectCourse": "Please Select Course",
     "detail": "Question Details",
     "subQuestions": "Sub-questions",
+    "searchPlaceholder": "Search by Title",
+    "subQuestionType": "Sub-question Type",
     "validations": {
       "refrence_answer": "Please Enter Refrence Answer",
       "correct_answer": "Correct Answer must be selected",
@@ -1186,7 +1188,9 @@
       "createButton": "Create",
       "cancelButton": "Cancel",
       "editModalTitle": "Edit",
-      "deleteModalTitle": "Delete"
+      "deleteModalTitle": "Delete",
+      "add": "Add",
+      "subQuestionCreateTitle": "Sub-question"
     },
     "difficultyLevels": {
       "title": "Configure Difficulty Level",
