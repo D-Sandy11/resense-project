@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import React, { useEffect, useState } from "react";
 import { useFormik } from "formik";
 
@@ -14,6 +15,14 @@ import { useAppDispatch, useAppSelector } from "@/redux/reduxHooks";
 import { acdemicCordinatorInitialValues } from "@/features/Settings/ErpCoordinator/AcademicCoordinatorType/utils";
 
 import { academicValidationSchema } from "@/features/Settings/ErpCoordinator/validations";
+import { useUpdateAccessRightsMutation } from "@/shared/AccessRightsTable/api";
+import {
+  AccessRight,
+  formatAccessRightsToApiData,
+  transformAccessRightsData,
+} from "@/shared/AccessRightsTable/FormatAccessRights";
+import { useGetUserTypesAccessRightsQuery } from "@/features/Settings/AccessRights/UserTypes/api";
+import { EMPLOYEE } from "@/features/Settings/AccessRights/UserTypes/utils";
 
 const AcademicCoordinatorTypes: React.FC = () => {
   const {
@@ -31,9 +40,31 @@ const AcademicCoordinatorTypes: React.FC = () => {
 
   const { data: fetchAcademicCordinatorData, refetch: refetchData } = useGetAcademicCordinatorTypeListQuery();
 
+  // Access Rights
+
+  const [formattedAccessRights, setFormattedAccessRights] = useState<any>();
+
+  const { data: userTypesAccessRights } = useGetUserTypesAccessRightsQuery({
+    user_type: EMPLOYEE,
+  });
+
+  useEffect(() => {
+    if (userTypesAccessRights?.data) {
+      setFormattedAccessRights(transformAccessRightsData(userTypesAccessRights.data));
+    }
+  }, [userTypesAccessRights]);
+
   useEffect(() => {
     refetchData();
   }, [org_uid]);
+
+  const [accessRightsData, setAccessRightsData] = useState<AccessRight[]>([]);
+
+  const getAccessRightsData = (data: any) => {
+    setAccessRightsData(data);
+  };
+
+  const [updateAccessRights] = useUpdateAccessRightsMutation();
 
   const handleOnSubmit = async () => {
     const response = await createAcademicCordinator({
@@ -44,9 +75,14 @@ const AcademicCoordinatorTypes: React.FC = () => {
     const { data } = response;
 
     if (data?.success) {
-      toggleModalOpen();
-      formik.resetForm();
-      dispatch(erpCoordinatorsApi.util.invalidateTags(["academicCoordinatorsList"]));
+      const accessRightsApiData = formatAccessRightsToApiData(accessRightsData, data?.data?.attributes.uid, "Position");
+      const updateResponse = await updateAccessRights(accessRightsApiData);
+
+      if (updateResponse?.data?.success) {
+        toggleModalOpen();
+        formik.resetForm();
+        dispatch(erpCoordinatorsApi.util.invalidateTags(["academicCoordinatorsList"]));
+      }
     }
   };
 
@@ -73,6 +109,8 @@ const AcademicCoordinatorTypes: React.FC = () => {
       toggleModalOpen={toggleModalOpen}
       handleFormSubmit={handleFormSubmit}
       handleOnCancel={handleOnCancel}
+      accessRigthsData={formattedAccessRights}
+      getAccessRightsData={getAccessRightsData}
     />
   );
 };

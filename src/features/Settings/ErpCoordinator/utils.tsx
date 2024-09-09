@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { ColumnType } from "antd/es/table";
 
-import { AntdFlex, UploadChangeParam, UploadFile } from "@/core/AntdWrappers";
+import { AntdFlex } from "@/core/AntdWrappers";
 import { SettingOutlined } from "@/core/AntdIconsWrappers";
 
 import ErpCoordinatorActionPopoverContainer from "./containers/ErpCoordinatorActionPopoverContainer";

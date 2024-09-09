@@ -1056,7 +1056,9 @@
       "editModalPrefix": "Edit ",
       "editModalSuffix": " ERP Coordinator",
       "deleteModalPrefix": "Delete Record - ",
-      "deleteModalSuffix": " ERP Coordinator"
+      "deleteModalSuffix": " ERP Coordinator",
+      "overallErpTitle": "Overall ERP Coordinator",
+      "officeErpTitle": "Office ERP Coordinator"
     },
     "placeholder": {
       "name": "Select a name",

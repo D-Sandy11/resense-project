@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import React, { useEffect, useState } from "react";
 
 import { AntdButton, AntdFlex, AntdInput, AntdTypography } from "@/core/AntdWrappers";
@@ -32,6 +33,7 @@ interface IPositionsComponent {
   data: IDataType[];
   formik: any;
   accessRightsData: any;
+  getAccessRightsData: (values: any) => void;
 }
 
 const PositionsComponent: React.FC<IPositionsComponent> = ({
@@ -50,7 +52,6 @@ const PositionsComponent: React.FC<IPositionsComponent> = ({
   const [isPositionsModalOpen, setIsPositionsModalOpen] = useState(false);
 
   const [filteredData, setFilteredData] = useState(positionsData?.data || []);
-  const [searchText, setSearchText] = useState("");
 
   const togglePositionsModal = () => {
     setIsPositionsModalOpen(!isPositionsModalOpen);
@@ -81,8 +82,6 @@ const PositionsComponent: React.FC<IPositionsComponent> = ({
   }, [positionsData]);
 
   const handleOnSearch = (text: string) => {
-    setSearchText(text);
-
     if (text) {
       const filtered = positionsData?.data.filter((item: IDataType) => {
         return (

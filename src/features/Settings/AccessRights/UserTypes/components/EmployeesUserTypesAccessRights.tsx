@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import React, { useEffect, useState } from "react";
 
 import { AntdCol, AntdRow, AntdFlex, AntdButton, AntdTypography } from "@/core/AntdWrappers";
@@ -52,14 +53,13 @@ const EmployeesUserTypesAccessRights: React.FC = () => {
     setEditAccessRightsModal(!editAccessRightsModal);
   };
 
-  const handleEditClick = (selectedUserType: string) => {
-    setUserType(selectedUserType);
+  const handleEditClick = (selectedUserType: any) => {
+    setUserType(selectedUserType?.name);
     toggleEditAccessRightsModal();
   };
 
   // const userType = "user type";
-  const getAccessRightsData = (data) => {
-    console.log("access rights data -------------------", data);
+  const getAccessRightsData = (data: any) => {
     setAccessRightsData(data);
   };
 
@@ -74,7 +74,6 @@ const EmployeesUserTypesAccessRights: React.FC = () => {
   // };
 
   const updateAccessRightsClick = () => {
-    debugger;
     console.log("accessRightsData", accessRightsData);
     const accessRightsApiData = formatAccessRightsToApiData(accessRightsData);
 
@@ -85,7 +84,6 @@ const EmployeesUserTypesAccessRights: React.FC = () => {
     }
   };
 
-  const deptNames = ["a", "b", "c", "d", "e", "f", "g", "h", "i"];
   const rows = [];
   for (let i = 0; i < nonAcademicDepartments?.length; i += 4) {
     const rowButtons = nonAcademicDepartments?.slice(i, i + 4).map((dept, index) => (

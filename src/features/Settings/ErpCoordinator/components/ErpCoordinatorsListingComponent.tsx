@@ -9,7 +9,6 @@ import { UserOutlined } from "@/core/AntdIconsWrappers";
 import CustomModal from "@/shared/CustomModal";
 import CustomSpinner from "@/shared/CustomSpinner";
 import { CustomTable } from "@/shared/CustomTable";
-import UnderDevelopmentPage from "@/shared/UnderDevelopmentPage";
 // TODO: will be use after merging access rights feature
 // import AccessRightsTable from "@/shared/AccessRightsTable/AccessRightsTable";
 
@@ -24,6 +23,14 @@ import { academicErpCoordinatorColumns, erpCoordinatorTypes, overallAndOfficeErp
 // import { ACADEMIC_ROUTES } from "@/utils/constants/routeConstants";
 // import AcademicCoordinatorTypes from "./AcademicCoordinatorTypes";
 import { ACADEMIC } from "../constants";
+import AcademicCordinatorModalBody from "../AcademicCoordinatorType/components/AcademicCordinatorModalBody";
+import { useGetAccessRightsQuery, useUpdateAccessRightsMutation } from "@/shared/AccessRightsTable/api";
+import {
+  AccessRight,
+  formatAccessRightsToApiData,
+  transformAccessRightsData,
+} from "@/shared/AccessRightsTable/FormatAccessRights";
+import { skipToken } from "@reduxjs/toolkit/query";
 
 // ---------------------------------------------------------------------------------------------------------------
 
@@ -91,6 +98,45 @@ const ErpCoordinatorsListingComponent: React.FC<IErpCoordinatorsListingComponent
 
   const currentErpCoordinatorDisplayValue = erpCoordinatorTypes.find((type) => type.label === currentPath)?.value;
 
+  const [formattedAccessRights, setFormattedAccessRights] = useState<any>();
+
+  const [updateAccessRights] = useUpdateAccessRightsMutation();
+
+  const { data: userTypesAccessRights } = useGetAccessRightsQuery(
+    erpCoordinatorsList?.data[0]
+      ? {
+          resourceable_id: erpCoordinatorsList?.data[0]?.attributes?.position_uid,
+          resourceable_type: "Position",
+        }
+      : skipToken,
+  );
+
+  useEffect(() => {
+    if (userTypesAccessRights?.data) {
+      setFormattedAccessRights(transformAccessRightsData(userTypesAccessRights.data));
+    }
+  }, [userTypesAccessRights]);
+
+  const [accessRightsData, setAccessRightsData] = useState<AccessRight[]>([]);
+
+  const getAccessRightsData = (data: any) => {
+    setAccessRightsData(data);
+  };
+
+  const handleOnSubmit = async () => {
+    const accessRightsApiData = formatAccessRightsToApiData(
+      accessRightsData,
+      erpCoordinatorsList?.data[0]?.attributes?.position_uid,
+      "Position",
+    );
+    const updateResponse = await updateAccessRights(accessRightsApiData);
+
+    if (updateResponse?.data?.success) {
+      toggleAccessRightsModal();
+      formik.resetForm();
+    }
+  };
+
   return (
     <AntdFlex vertical gap="middle" className="flex-1 ovf-y p-1">
       <AntdFlex justify="space-between" gap="middle" align="center">
@@ -100,7 +146,13 @@ const ErpCoordinatorsListingComponent: React.FC<IErpCoordinatorsListingComponent
         <AntdFlex>
           <AntdFlex gap={10}>
             {currentPath !== ACADEMIC && (
-              <AntdButton type="primary" ghost icon={<UserOutlined />} onClick={handleAccessRightsClick}>
+              <AntdButton
+                type="primary"
+                ghost
+                icon={<UserOutlined />}
+                onClick={handleAccessRightsClick}
+                disabled={erpCoordinatorsList?.data?.length === 0}
+              >
                 {translator("accessRights.accessRights")}
               </AntdButton>
             )}
@@ -156,13 +208,17 @@ const ErpCoordinatorsListingComponent: React.FC<IErpCoordinatorsListingComponent
           width={500}
           primaryButtonText={translator("modal.add")}
           cancelText={translator("modal.cancelButtonText")}
-          handlePrimaryButtonClick={() => {}}
+          handlePrimaryButtonClick={handleOnSubmit}
           handleOnCancel={toggleAccessRightsModal}
           className="full-screen-modal"
         >
-          {/* TODO: will be uncommented on merging access rights PR */}
-          {/* <AccessRightsTable /> */}
-          <UnderDevelopmentPage />
+          <AcademicCordinatorModalBody
+            accessRigthsData={formattedAccessRights}
+            getAccessRightsData={getAccessRightsData}
+            erpCoordinatorType={currentPath}
+            type="create"
+            formik={formik}
+          />
         </CustomModal>
       )}
 

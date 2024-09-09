@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import React, { useEffect, useState } from "react";
 import accessRightsPositionsApi, {
   useCreatePositionMutation,
@@ -111,7 +112,6 @@ const Positions: React.FC = () => {
     const response = await createPosition(positionsData.position);
 
     if (response?.data?.success) {
-      debugger;
       //access rights banvayche
       const accessRightsApiData = formatAccessRightsToApiData(accessRightsData);
       const updateAccresponse = updateAccessRights(accessRightsApiData);

@@ -51,8 +51,7 @@ const EmployeeActionPopOverContainer: React.FC<IEmployeeActionPopoverContainer> 
   const [updateAccessRights] = useUpdateAccessRightsMutation();
 
   const updateMutipleEmployeeAccessRights = async (data: any) => {
-    const accessRightsApiData = formatAccessRightsToApiData(accessRightsData, data?.attributes?.uid);
-
+    const accessRightsApiData = formatAccessRightsToApiData(accessRightsData, data?.attributes?.uid, "Employee");
     const response = await updateAccessRights(accessRightsApiData);
 
     if (response?.data?.success) {

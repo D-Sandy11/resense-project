@@ -20,6 +20,8 @@ const CreateCoordinatorTypeForm: React.FC<IAcademicCoordinatorProps> = ({
   toggleModalOpen,
   handleFormSubmit,
   handleOnCancel,
+  accessRigthsData,
+  getAccessRightsData,
 }) => {
   return (
     <AntdFlex vertical gap={16} className="flex-1 ovf-y">
@@ -47,7 +49,13 @@ const CreateCoordinatorTypeForm: React.FC<IAcademicCoordinatorProps> = ({
           handleOnCancel={handleOnCancel}
           className="full-screen-modal"
         >
-          <AcademicCordinatorModalBody type="create" formik={formik} />
+          <AcademicCordinatorModalBody
+            type="create"
+            formik={formik}
+            accessRigthsData={accessRigthsData}
+            getAccessRightsData={getAccessRightsData}
+            selectedAction="Create"
+          />
         </CustomModal>
       </AntdFlex>
     </AntdFlex>

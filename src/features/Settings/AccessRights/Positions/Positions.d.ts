@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { UniqueIdentifier } from "@dnd-kit/core";
 
 export interface IPositionReorder {
@@ -84,7 +85,7 @@ export interface IPositionsModal {
   formik?: FormikProps<FormData>;
   selectedAction?: string | undefined;
   positionData?: PositionAttributes;
-  accessRightsData: any
+  accessRightsData: any;
 }
 export interface IPositionsModalComponent {
   getAccessRightsData: () => void;

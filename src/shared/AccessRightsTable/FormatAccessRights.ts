@@ -123,8 +123,9 @@ export const formatAccessRightsToApiData = (
         ...rest,
         has_more_permission: !!childModules?.length,
         resourceable_id: resourceable_id || item.resourceable_id,
-        resourceable_type: resourceable_type || item.resourceable_type,
+        resourceable_type: resourceable_type ? resourceable_type || item.resourceable_type : null,
         employee_uids: employee_uids || null,
+        user_type: resourceable_type && resourceable_id ? null : item.user_type,
       };
 
       formattedData.push(formattedItem);
