@@ -126,17 +126,41 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
     [dispatch],
   );
 
+  // to add dependent tools
   const handleAddDependentTool = useCallback(() => {
-    dispatch(setDependentTools([...(dependentTools ?? []), { uid: "", toolName: "" }])); // Add new tool without removing existing ones
-  }, [dependentTools, dispatch]);
+    const newDependentTools = [...(dependentTools ?? []), { uid: "", toolName: "" }];
+
+    // Update dependent tools in Redux
+    dispatch(setDependentTools(newDependentTools));
+
+    // Create an object with the correct format for field names
+    const formFields: { [key: string]: string } = {};
+    newDependentTools.forEach((tool, index) => {
+      formFields[`dependent_tools ${index}`] = tool.uid;
+    });
+
+    // Update form fields to reflect the newly added tool
+    form.setFieldsValue(formFields);
+  }, [dependentTools, dispatch, form]);
 
   const handleRemoveDependentTool = useCallback(
-    (uid: string) => {
-      // Update the state with the filtered tools
-      const updatedTools = dependentTools?.filter((tool) => tool.uid !== uid) ?? [];
-      dispatch(setDependentTools(updatedTools));
+    (indexToDelete: number) => {
+      // Create a new array without the tool at the specified index
+      const updatedDependentTools = dependentTools?.filter((_, index) => index !== indexToDelete) ?? [];
+
+      // Update the Redux state
+      dispatch(setDependentTools(updatedDependentTools));
+
+      // Create an object with the correct format for remaining form fields
+      const formFields: { [key: string]: string } = {};
+      updatedDependentTools.forEach((tool, index) => {
+        formFields[`dependent_tools ${index}`] = tool.uid;
+      });
+
+      // Update form fields to reflect the deleted tool
+      form.setFieldsValue(formFields);
     },
-    [dependentTools, dispatch],
+    [dependentTools, dispatch, form],
   );
 
   const handleDependentToolChange = useCallback(
@@ -423,13 +447,14 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
                                     name={`dependent_tools ${index}`}
                                     className={`wp100 mb-0  ${index === 0 ? "mr-3.5" : ""}`}
                                     rules={[
-                                      {
-                                        required: true,
-                                        message: translator("evaluationTools.validations.toolSelection"),
-                                      },
+                                      // {
+                                      //   required: true,
+                                      //   message: translator("evaluationTools.validations.toolSelection"),
+                                      // },
                                       {
                                         validator: (_, value) => {
-                                          if (!value || value.trim() === "") {
+                                          console.log("value kaye?", value);
+                                          if (!value || value.trim() === "" || value === undefined) {
                                             return Promise.reject(
                                               translator("evaluationTools.validations.toolSelection"),
                                             );
@@ -438,6 +463,7 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
                                         },
                                       },
                                     ]}
+                                    validateTrigger={["onChange", "onBlur"]}
                                   >
                                     <AntdSelect
                                       showSearch
@@ -465,7 +491,7 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
                                       }
                                       className="p-0.5"
                                       style={{ position: "absolute", right: "16px" }}
-                                      onClick={() => handleRemoveDependentTool(tool.uid)}
+                                      onClick={() => handleRemoveDependentTool(index)}
                                     >
                                       <DELETE_BUTTON />
                                     </AntdButton>
