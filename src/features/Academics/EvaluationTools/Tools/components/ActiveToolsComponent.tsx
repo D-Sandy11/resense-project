@@ -57,7 +57,7 @@ const ActiveToolsComponent: React.FC<IActiveToolsComponent> = ({
       <AntdRow gutter={70}>
         <AntdCol span={9} className="ml-1 mt-1">
           <AntdInput
-            className="rs-search-box fs-2 py-0.5 rs-search-box-clear wp-100"
+            className="rs-search-box fs-3 py-0.5 rs-search-box-clear wp-100"
             placeholder={translator("evaluationTools.searchPlaceholder")}
             prefix={<SearchOutlined style={{ color: themeConfig.token.secondaryGrey }} />}
             onChange={(e) => handleOnSearch(e.target.value)}
