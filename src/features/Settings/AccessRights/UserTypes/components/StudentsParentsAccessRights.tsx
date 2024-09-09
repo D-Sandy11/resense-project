@@ -48,12 +48,11 @@ const StudentParentsAccessRights: React.FC = () => {
     setAccessRightsData(data);
   };
 
-  const updateAccessRightsClick = () => {
+  const updateAccessRightsClick = async () => {
     console.log("accessRightsData", accessRightsData);
     const accessRightsApiData = formatAccessRightsToApiData(accessRightsData);
 
-    const response = updateUserTypesAccessRights(accessRightsApiData);
-
+    const response = await updateUserTypesAccessRights(accessRightsApiData);
     if (response?.data?.success) {
       toggleEditAccessRightsModal();
     }

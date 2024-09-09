@@ -158,7 +158,7 @@ const Employees: React.FC = () => {
       accessRightsApiData = formatAccessRightsToApiData(
         accessRightsData,
         undefined,
-        "Employee",
+        undefined,
         selectedRowKeys.map((key) => key.toString()),
       );
       response = await updateMultipleAccessRights(accessRightsApiData);

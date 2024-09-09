@@ -18,8 +18,8 @@ import { getPositionsActionListArray, positionsInitialValues } from "@/features/
 import { EDIT, DELETE } from "@/features/Settings/constants";
 import { IPositionsActionPopOverContainer } from "@/features/Settings/AccessRights/Positions/Positions";
 import { skipToken } from "@reduxjs/toolkit/query";
-import { useGetAccessRightsQuery } from "@/shared/AccessRightsTable/api";
-import { transformAccessRightsData } from "@/shared/AccessRightsTable/FormatAccessRights";
+import { useGetAccessRightsQuery, useUpdateAccessRightsMutation } from "@/shared/AccessRightsTable/api";
+import { formatAccessRightsToApiData, transformAccessRightsData } from "@/shared/AccessRightsTable/FormatAccessRights";
 
 const PositionsActionPopOverContainer: React.FC<IPositionsActionPopOverContainer> = ({ rowData }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -44,6 +44,8 @@ const PositionsActionPopOverContainer: React.FC<IPositionsActionPopOverContainer
   const [updatePosition] = useUpdatePositionMutation();
   const [deletePosition] = useDeletePositionMutation();
 
+  const [updateAccessRights] = useUpdateAccessRightsMutation();
+
   const dispatch = useAppDispatch();
 
   useEffect(() => {
@@ -63,23 +65,26 @@ const PositionsActionPopOverContainer: React.FC<IPositionsActionPopOverContainer
           },
         };
 
-        const data = await updatePosition({
+        const response = await updatePosition({
           uid: rowData?.attributes?.uid,
           data: positionsData,
         });
 
-        if (data?.data?.success) {
-          setIsModalOpen(!isModalOpen);
-          formik.resetForm();
-          setSelectedAction("");
-          dispatch(accessRightsPositionsApi.util.invalidateTags(["positionsList"]));
+        if (response?.data?.success) {
+          const accessRightsApiData = formatAccessRightsToApiData(accessRightsData);
+          const updateAccresponse = updateAccessRights(accessRightsApiData);
+
+          if (updateAccresponse?.data?.success) {
+            setIsModalOpen(!isModalOpen);
+            formik.resetForm();
+            setSelectedAction("");
+            dispatch(accessRightsPositionsApi.util.invalidateTags(["positionsList"]));
+          }
         }
       }
       if (selectedAction === DELETE) {
         // Delete api call
         const response = await deletePosition(rowData?.attributes?.uid);
-
-        // TODO: delete all doc of this erp coordinator
 
         if (response?.data?.success) {
           //access rights delete karayche
@@ -117,15 +122,15 @@ const PositionsActionPopOverContainer: React.FC<IPositionsActionPopOverContainer
 
   // Access Rights
 
-  // he test karaychayb
+  const [accessRightsData, setAccessRightsData] = useState();
 
   const getAccessRightsData = (data) => {
-    console.log("access rights data -------------------", data);
+    setAccessRightsData(data);
   };
 
   const [formattedAccessRights, setFormattedAccessRights] = useState<any>();
 
-  const accessRightsData = useGetAccessRightsQuery(
+  const { data: employeeAccessRights } = useGetAccessRightsQuery(
     isModalOpen && selectedAction === EDIT
       ? {
           resourceable_id: rowData?.attributes?.uid,
@@ -133,8 +138,6 @@ const PositionsActionPopOverContainer: React.FC<IPositionsActionPopOverContainer
         }
       : skipToken,
   );
-
-  const { data: employeeAccessRights } = accessRightsData;
 
   useEffect(() => {
     if (employeeAccessRights?.data) {

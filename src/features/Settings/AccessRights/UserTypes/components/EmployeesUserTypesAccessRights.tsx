@@ -15,8 +15,12 @@ import {
   useGetUserTypesAccessRightsQuery,
   useUpdateUserTypesAccessRightsMutation,
 } from "../api";
-import { formatAccessRightsToApiData, transformAccessRightsData } from "@/shared/AccessRightsTable/FormatAccessRights";
-import { EMPLOYEE } from "../utils";
+import {
+  AccessRight,
+  formatAccessRightsToApiData,
+  transformAccessRightsData,
+} from "@/shared/AccessRightsTable/FormatAccessRights";
+import { skipToken } from "@reduxjs/toolkit/query";
 
 const { Text } = AntdTypography;
 
@@ -26,13 +30,19 @@ const { D_TEACHING_ALL, D_NON_TEACHING_ALL, UG_TECHING_FY, UG_NON_TEACHING_FY, U
 const EmployeesUserTypesAccessRights: React.FC = () => {
   const [editAccessRightsModal, setEditAccessRightsModal] = useState(false);
   const [userType, setUserType] = useState("");
+  const [userUid, setUserUid] = useState("");
 
-  const [accessRightsData, setAccessRightsData] = useState();
+  const [accessRightsData, setAccessRightsData] = useState<AccessRight[]>([]);
   const [formattedAccessRights, setFormattedAccessRights] = useState<any>();
 
-  const { data: userTypesAccessRights } = useGetUserTypesAccessRightsQuery({
-    user_type: EMPLOYEE,
-  });
+  const { data: userTypesAccessRights } = useGetUserTypesAccessRightsQuery(
+    editAccessRightsModal && userUid
+      ? {
+          resourceable_id: userUid,
+          resourceable_type: "Department",
+        }
+      : skipToken,
+  );
 
   useEffect(() => {
     if (userTypesAccessRights?.data) {
@@ -55,6 +65,7 @@ const EmployeesUserTypesAccessRights: React.FC = () => {
 
   const handleEditClick = (selectedUserType: any) => {
     setUserType(selectedUserType?.name);
+    setUserUid(selectedUserType?.uid);
     toggleEditAccessRightsModal();
   };
 
@@ -73,11 +84,10 @@ const EmployeesUserTypesAccessRights: React.FC = () => {
   //   // }
   // };
 
-  const updateAccessRightsClick = () => {
-    console.log("accessRightsData", accessRightsData);
-    const accessRightsApiData = formatAccessRightsToApiData(accessRightsData);
+  const updateAccessRightsClick = async () => {
+    const accessRightsApiData = formatAccessRightsToApiData(accessRightsData, userUid, "Department");
 
-    const response = updateUserTypesAccessRights(accessRightsApiData);
+    const response = await updateUserTypesAccessRights(accessRightsApiData);
 
     if (response?.data?.success) {
       toggleEditAccessRightsModal();

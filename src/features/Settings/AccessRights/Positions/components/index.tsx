@@ -32,7 +32,6 @@ interface IPositionsComponent {
   isReordering: boolean;
   data: IDataType[];
   formik: any;
-  accessRightsData: any;
   getAccessRightsData: (values: any) => void;
 }
 
@@ -45,7 +44,6 @@ const PositionsComponent: React.FC<IPositionsComponent> = ({
   isReordering,
   data,
   formik,
-  accessRightsData,
   getAccessRightsData,
 }) => {
   const { data: positionsData } = useGetPositionsListQuery();
@@ -158,9 +156,8 @@ const PositionsComponent: React.FC<IPositionsComponent> = ({
         >
           <PositionsModal
             getAccessRightsData={getAccessRightsData}
-            acessRightsData={formattedAccessRights}
+            accessRightsData={formattedAccessRights}
             formik={formik}
-            accessRightsData={accessRightsData}
           />
         </CustomModal>
       </AntdFlex>

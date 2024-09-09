@@ -23,12 +23,8 @@ const userAccessRightsUserTypesApi = createApi({
       providesTags: ["getUserTypesAccessRights"],
       //   only refetch in the case of student and parents
     }),
-    updateUserTypesAccessRights: builder.mutation<
-      IUpdateUserTypesAccessRightsResponse,
-      IUpdateUserTypesAccessRightsRequest
-    >({
+    updateUserTypesAccessRights: builder.mutation<any, any>({
       query: (data) => ({
-        // url: `${ACCESS_RIGHTS}/${data.uid}`,
         url: ACCESS_RIGHTS,
         method: PUT,
         data: data,

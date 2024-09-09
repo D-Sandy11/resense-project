@@ -12,9 +12,7 @@ import { useFormik } from "formik";
 import { positionsInitialValues } from "../utils";
 import { positionsValidationSchema } from "../validations";
 import { useUpdateAccessRightsMutation } from "@/shared/AccessRightsTable/api";
-import { formatAccessRightsToApiData, transformAccessRightsData } from "@/shared/AccessRightsTable/FormatAccessRights";
-import { useGetUserTypesAccessRightsQuery } from "../../UserTypes/api";
-import { EMPLOYEE } from "../../UserTypes/utils";
+import { formatAccessRightsToApiData } from "@/shared/AccessRightsTable/FormatAccessRights";
 
 // this initial data maybe hardcoded in ui or coming from backend through api
 // const initialData: IPositionReorder[] = [
@@ -122,7 +120,6 @@ const Positions: React.FC = () => {
         dispatch(accessRightsPositionsApi.util.invalidateTags(["positionsList"]));
       }
     }
-    setIsModalOpen(!isModalOpen);
   };
 
   const formik = useFormik<any>({
@@ -130,22 +127,6 @@ const Positions: React.FC = () => {
     validationSchema: positionsValidationSchema,
     onSubmit: handleCreatePosition,
   });
-
-  // -------------------------------------------------------------------------------------
-
-  // Access Rights
-
-  const [formattedAccessRights, setFormattedAccessRights] = useState<any>();
-
-  const { data: userTypesAccessRights } = useGetUserTypesAccessRightsQuery({
-    user_type: EMPLOYEE,
-  });
-
-  useEffect(() => {
-    if (userTypesAccessRights?.data) {
-      setFormattedAccessRights(transformAccessRightsData(userTypesAccessRights.data));
-    }
-  }, [userTypesAccessRights]);
 
   return (
     <>
@@ -158,7 +139,6 @@ const Positions: React.FC = () => {
         isReordering={isReordering}
         data={data}
         formik={formik}
-        accessRightsData={formattedAccessRights}
         getAccessRightsData={getAccessRightsData}
       />
     </>
