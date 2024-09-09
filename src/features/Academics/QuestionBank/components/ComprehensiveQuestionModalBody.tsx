@@ -26,7 +26,7 @@ import { humanizeText } from "@/utils/textUtils";
 
 import { QUESTION_TYPE, SUB_QUESTION_FORM } from "@/features/Academics/QuestionBank/constant";
 import { IComprehensiveQuestionModalBody } from "@/features/Academics/QuestionBank/QuestionBank";
-import ComprehensionQuestionActionPopoverContainer from "../containers/ComprehensionQuestionActionPopoverContainer";
+import ComprehensionQuestionActionPopoverContainer from "@/features/Academics/QuestionBank/containers/ComprehensionQuestionActionPopoverContainer.tsx";
 
 const { Text } = AntdTypography;
 const { Item } = AntdForm;
@@ -157,13 +157,11 @@ const ComprehensiveQuestionModalBody: React.FC<IComprehensiveQuestionModalBody> 
 
                           {item.question_type === ESSAY && (
                             <AntdFlex vertical>
-                              <CustomAsteriskMark value={translator("questionBank.referenceAnswer")} />
+                              <CustomAsteriskMark value={translator("questionBank.refernceAnswer")} />
 
                               {Object.entries(item.options ?? {}).map(([key, value]) => (
-                                <AntdFlex vertical={true} gap={12} key={key}>
-                                  <AntdRow gutter={60}>
-                                    <Text>{value}</Text>
-                                  </AntdRow>
+                                <AntdFlex vertical={true} key={key}>
+                                  <Text>{value}</Text>
                                 </AntdFlex>
                               ))}
                             </AntdFlex>
@@ -175,12 +173,10 @@ const ComprehensiveQuestionModalBody: React.FC<IComprehensiveQuestionModalBody> 
                             <>
                               <AntdFlex vertical>
                                 <CustomAsteriskMark value={translator("questionBank.rightAnswer")} />
-                                {item.question_type === MULTIPLE_CHOICE ||
-                                item.question_type === MULTIPLE_RESPONSE ||
-                                item.question_type === TRUE_FALSE ? (
-                                  <AntdRadio.Group value={item.correct_answer?.at(0)}>
+                                {item.question_type === MULTIPLE_CHOICE || item.question_type === TRUE_FALSE ? (
+                                  <AntdRadio.Group value={item.correct_answer?.[0]}>
                                     {Object.keys(item.options ?? {}).map((key) => (
-                                      <AntdRadio value={key} key={key}>
+                                      <AntdRadio value={key} key={key} defaultChecked>
                                         {`${translator("questionBank.option")} ${key}`}
                                       </AntdRadio>
                                     ))}
@@ -189,7 +185,7 @@ const ComprehensiveQuestionModalBody: React.FC<IComprehensiveQuestionModalBody> 
                                   <Group value={item?.correct_answer}>
                                     {Object.keys(item.options ?? {}).map((key) => (
                                       <AntdCheckbox value={key} key={key} checked={item.correct_answer?.includes(key)}>
-                                        {`${translator("questionBank.option")} ${key})}`}
+                                        {`${translator("questionBank.option")} ${key}`}
                                       </AntdCheckbox>
                                     ))}
                                   </Group>
