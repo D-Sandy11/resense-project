@@ -21,7 +21,13 @@ import {
 import { IErrorResponse } from "@/features/Settings/settings";
 import { useAppDispatch, useAppSelector } from "@/redux/reduxHooks";
 import { RootState } from "@/redux/store";
-import { resetState, setSelectedEduLevel, setSelectedEduLevelLabel, toggleModalOpen } from "../slice";
+import {
+  resetState,
+  setSelectedEduLevel,
+  setSelectedEduLevelLabel,
+  toggleModalOpen,
+} from "@/features/Academics/EvaluationTools/Tools/slice";
+import { B_UG, C_PG, UG_PG } from "@/features/Academics/EvaluationTools/Tools/constants";
 
 const Tools: React.FC = () => {
   // State for controlling modal visibility
@@ -88,9 +94,9 @@ const Tools: React.FC = () => {
 
   const modifiedEduLevelsList =
     allEduLevels?.data?.edu_levels_list.reduce<Array<{ value: string; label: string }>>((acc, item) => {
-      if (item.value === "b_ug" || item.value === "c_pg") {
-        if (!acc.some((el) => el.value === "b_ug")) {
-          acc.push({ value: "b_ug", label: "UG/PG" });
+      if (item.value === B_UG || item.value === C_PG) {
+        if (!acc.some((el) => el.value === B_UG)) {
+          acc.push({ value: B_UG, label: UG_PG });
         }
       } else {
         acc.push(item);
