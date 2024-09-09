@@ -29,7 +29,6 @@ const DifficultyLevelComponenet: React.FC<IDifficultyLevelComponenet> = ({
     <AntdFlex vertical gap="middle" className="flex-1 ovf-y p-1">
       <AntdFlex justify="space-between" align="center">
         <Text className="fs-5 fw-bold">
-          {" "}
           <ArrowLeftOutlined onClick={handleArrowClick} className="rs-user-arrowicon mr-0.5 fs-5" />
           {translator("questionBank.difficultyLevels.title")}
         </Text>

@@ -50,6 +50,8 @@ const QuestionBankModalBody: React.FC<IQuestionBankModalBody> = ({
   handleSetOptions,
   isEditSubQuestion,
 }) => {
+  const filteredQuestionTypes = questionTypes?.filter((type) => type.value !== "comprehension");
+
   const [subQuestionType, setSubQuestionType] = useState("");
   const handleSelect = (value: string) => {
     setSubQuestionType(value);
@@ -103,7 +105,7 @@ const QuestionBankModalBody: React.FC<IQuestionBankModalBody> = ({
                         >
                           <AntdSelect
                             placeholder={translator("questionBank.selectQuestionType")}
-                            options={questionTypes}
+                            options={filteredQuestionTypes}
                             onChange={(value) => handleSelect(value)}
                             className="wp100"
                           />
@@ -113,14 +115,39 @@ const QuestionBankModalBody: React.FC<IQuestionBankModalBody> = ({
                   </AntdCol>
 
                   <AntdCol span={12}>
-                    <CustomAsteriskMark value={translator("questionBank.difficultyLevel")} />
-                    <Item name="difficulty_level_uid" validateTrigger={["onBlur", "onChange"]} required>
-                      <AntdSelect
-                        placeholder={translator("questionBank.selectDifficultyLevel")}
-                        options={difficultyLevel}
-                        className="wp100"
-                      />
-                    </Item>
+                    <AntdRow gutter={16} className="px-0">
+                      <AntdCol span={24}>
+                        <AntdFlex gap={16} align="middle">
+                          <CustomAsteriskMark value={translator("questionBank.difficultyLevel")} />
+                          <AntdButton
+                            icon={<SettingOutlined />}
+                            onClick={handleButtonClick}
+                            style={{
+                              color: themeConfig.token.secondaryGrey,
+                              marginLeft: "auto",
+                            }}
+                            type="text"
+                          />
+                        </AntdFlex>
+                        <Item
+                          name="difficulty_level_uid"
+                          required
+                          rules={[
+                            {
+                              required: true,
+                              message: translator("questionBank.validations.difficultyLevel"),
+                            },
+                          ]}
+                          validateTrigger={["onBlur", "onChange"]}
+                        >
+                          <AntdSelect
+                            placeholder={translator("questionBank.selectDifficultyLevel")}
+                            options={difficultyLevel}
+                            className="wp100"
+                          />
+                        </Item>
+                      </AntdCol>
+                    </AntdRow>
                   </AntdCol>
                 </AntdRow>
               </AntdFlex>
@@ -218,7 +245,7 @@ const QuestionBankModalBody: React.FC<IQuestionBankModalBody> = ({
                                     <AntdTypography.Text className="fs-5 fw-medium">
                                       {questionType === TRUE_FALSE
                                         ? `${key} ${translator("questionBank.option")}`
-                                        : `${translator("questionBank.option")} ${key.toUpperCase()}`}
+                                        : `${translator("questionBank.option")} ${key}`}
                                     </AntdTypography.Text>
                                   </AntdCol>
                                   <AntdCol span={18}>

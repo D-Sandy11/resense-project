@@ -159,10 +159,18 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
   ) => {
     const previousQuestionType = editingIndex !== null ? subQuestions[editingIndex]?.question_type : "";
 
+    // Ensure correct_answer is an array of strings or undefined
+    const normalizedCorrectAnswer: string[] | undefined = subQuestionData.correct_answer
+      ? Array.isArray(subQuestionData.correct_answer)
+        ? subQuestionData.correct_answer.filter((answer): answer is string => answer !== undefined)
+        : [subQuestionData.correct_answer]
+      : undefined;
+
     const updatedSubQuestionData: ISubQuestion = {
       ...(editingIndex !== null ? subQuestions[editingIndex] : {}),
       ...subQuestionData,
       question_type: subQuestionData.question_type || previousQuestionType,
+      correct_answer: normalizedCorrectAnswer, // Ensure correct_answer is always a string array or undefined
     };
 
     if (editingIndex !== null) {
