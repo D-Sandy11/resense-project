@@ -121,13 +121,14 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
   const isEducationalUnit = orgType === UNIVERSITY;
 
   return (
-    <>
-      <AntdFlex vertical={true}>
-        {/* Program primary details */}
-        <AntdFlex vertical={true} gap={12}>
-          <AntdTypography.Text className="fs-5 fw-medium">
-            {translator("settings.program.programInfo.programPrimary")}
-          </AntdTypography.Text>
+    <AntdFlex vertical>
+      {/* Program primary details */}
+      <AntdFlex vertical gap={22}>
+        <AntdTypography.Text className="fs-5 fw-medium">
+          {translator("settings.program.programInfo.programPrimary")}
+        </AntdTypography.Text>
+
+        <AntdFlex vertical className="px-0.5">
           <AntdRow gutter={152}>
             <AntdCol span={8} style={{ display: isEducationalUnit ? "block" : "none" }}>
               <CustomAsteriskMark
@@ -268,6 +269,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 toolipText={translator("settings.program.programInfo.enrollmentNumber")}
               />
               <AntdForm.Item
+                className="mb-0"
                 required
                 name={LABEL_STUDENYT_ENROLL_NO}
                 rules={[
@@ -290,13 +292,16 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
             </AntdCol>
           </AntdRow>
         </AntdFlex>
-        <AntdDivider />
+      </AntdFlex>
+      <AntdDivider />
 
-        {/* Parent program, Faculty and code details */}
-        <AntdFlex vertical={true} gap={12}>
-          <AntdTypography.Text className="fs-5 fw-medium">
-            {translator("settings.program.programInfo.parentProgramfacultyTitle")}
-          </AntdTypography.Text>
+      {/* Parent program, Faculty and code details */}
+      <AntdFlex vertical gap={22}>
+        <AntdTypography.Text className="fs-5 fw-medium">
+          {translator("settings.program.programInfo.parentProgramfacultyTitle")}
+        </AntdTypography.Text>
+
+        <AntdFlex vertical className="px-0.5">
           <AntdRow gutter={152}>
             <AntdCol span={8}>
               <CustomAsteriskMark
@@ -432,124 +437,129 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
             </AntdCol>
           </AntdRow>
         </AntdFlex>
-        <AntdDivider />
+      </AntdFlex>
+      <AntdDivider className="mt-0" />
 
-        {/* Applicability Details */}
-        <AntdFlex
-          vertical={true}
-          gap={12}
-          style={{ display: isFyAcademicsApplicable || isBranchTransferApplicable ? "block" : "none" }}
-        >
-          <AntdTypography.Text className="fs-5 fw-medium">
-            {translator("settings.program.programInfo.applicabilitydetails")}
-          </AntdTypography.Text>
+      {/* Applicability Details */}
+      <AntdFlex
+        vertical
+        gap={22}
+        style={{ display: isFyAcademicsApplicable || isBranchTransferApplicable ? "block" : "none" }}
+      >
+        <AntdTypography.Text className="fs-5 fw-medium">
+          {translator("settings.program.programInfo.applicabilitydetails")}
+        </AntdTypography.Text>
+        <AntdFlex vertical className="px-0.5">
+          <AntdRow gutter={152}>
+            <AntdCol span={8} style={{ display: isFyAcademicsApplicable ? "block" : "none" }}>
+              <CustomAsteriskMark
+                value={translator("settings.program.programInfo.label.firstYearDepartmentApplicable")}
+                hidden={!isFyAcademicsApplicable}
+              />
+              <AntdForm.Item
+                hidden={!isFyAcademicsApplicable}
+                name={FY_ACADEMICS_APPLICABLE}
+                rules={[
+                  {
+                    required: isFyAcademicsApplicable && !isDraft,
+                    message: translator("settings.program.programInfo.message.firstYearDepartmentApplicable"),
+                  },
+                ]}
+              >
+                <AntdRadio.Group disabled={isEditMode || isViewMode}>
+                  <AntdRadio value={true}>{translator("settings.program.programInfo.yes")}</AntdRadio>
+                  <AntdRadio value={false}>{translator("settings.program.programInfo.no")}</AntdRadio>
+                </AntdRadio.Group>
+              </AntdForm.Item>
+            </AntdCol>
+            <AntdCol span={8} style={{ display: isBranchTransferApplicable ? "block" : "none" }}>
+              <CustomAsteriskMark
+                value={translator("settings.program.programInfo.label.branchTransferApplicable")}
+                hidden={!isBranchTransferApplicable}
+              />
+              <AntdForm.Item
+                hidden={!isBranchTransferApplicable}
+                name={BRANCH_TRANSFER_APPLICABLE}
+                rules={[
+                  {
+                    required: isBranchTransferApplicable && !isDraft,
+                    message: translator("settings.program.programInfo.message.branchTransferApplicable"),
+                  },
+                ]}
+              >
+                <AntdRadio.Group disabled={isEditMode || isViewMode}>
+                  <AntdRadio value={true}>{translator("settings.program.programInfo.yes")}</AntdRadio>
+                  <AntdRadio value={false}>{translator("settings.program.programInfo.no")}</AntdRadio>
+                </AntdRadio.Group>
+              </AntdForm.Item>
+            </AntdCol>
+          </AntdRow>
         </AntdFlex>
-        <AntdRow gutter={152}>
-          <AntdCol span={8} style={{ display: isFyAcademicsApplicable ? "block" : "none" }}>
-            <CustomAsteriskMark
-              value={translator("settings.program.programInfo.label.firstYearDepartmentApplicable")}
-              hidden={!isFyAcademicsApplicable}
-            />
-            <AntdForm.Item
-              hidden={!isFyAcademicsApplicable}
-              name={FY_ACADEMICS_APPLICABLE}
-              rules={[
-                {
-                  required: isFyAcademicsApplicable && !isDraft,
-                  message: translator("settings.program.programInfo.message.firstYearDepartmentApplicable"),
-                },
-              ]}
-            >
-              <AntdRadio.Group disabled={isEditMode || isViewMode}>
-                <AntdRadio value={true}>{translator("settings.program.programInfo.yes")}</AntdRadio>
-                <AntdRadio value={false}>{translator("settings.program.programInfo.no")}</AntdRadio>
-              </AntdRadio.Group>
-            </AntdForm.Item>
-          </AntdCol>
-          <AntdCol span={8} style={{ display: isBranchTransferApplicable ? "block" : "none" }}>
-            <CustomAsteriskMark
-              value={translator("settings.program.programInfo.label.branchTransferApplicable")}
-              hidden={!isBranchTransferApplicable}
-            />
-            <AntdForm.Item
-              hidden={!isBranchTransferApplicable}
-              name={BRANCH_TRANSFER_APPLICABLE}
-              rules={[
-                {
-                  required: isBranchTransferApplicable && !isDraft,
-                  message: translator("settings.program.programInfo.message.branchTransferApplicable"),
-                },
-              ]}
-            >
-              <AntdRadio.Group disabled={isEditMode || isViewMode}>
-                <AntdRadio value={true}>{translator("settings.program.programInfo.yes")}</AntdRadio>
-                <AntdRadio value={false}>{translator("settings.program.programInfo.no")}</AntdRadio>
-              </AntdRadio.Group>
-            </AntdForm.Item>
-          </AntdCol>
-        </AntdRow>
       </AntdFlex>
 
       {/* Implementation of CBCS/ Elective Course Details */}
-      <AntdFlex vertical={true} gap={12}>
+      <AntdFlex vertical gap={22}>
         <AntdTypography.Text className="fs-5 fw-medium">
           {translator("settings.program.programInfo.cbcsElectiveSystem")}
         </AntdTypography.Text>
+
+        <AntdFlex vertical className="px-0.5">
+          <AntdRow gutter={152}>
+            <AntdCol span={8}>
+              <CustomAsteriskMark value={translator("settings.program.programInfo.label.cbcsElectiveSystem")} />
+              <AntdForm.Item
+                name={CBCS_OR_ELECTIVE_COURSE}
+                rules={[
+                  {
+                    required: !isDraft,
+                    message: translator("settings.program.programInfo.message.cbcsElectiveSystem"),
+                  },
+                ]}
+              >
+                <AntdRadio.Group disabled={isViewMode}>
+                  <AntdRadio value={true}>{translator("settings.program.programInfo.yes")}</AntdRadio>
+                  <AntdRadio value={false}>{translator("settings.program.programInfo.no")}</AntdRadio>
+                </AntdRadio.Group>
+              </AntdForm.Item>
+            </AntdCol>
+            <AntdCol span={8}>
+              <CustomAsteriskMark value={translator("settings.program.programInfo.label.yearOfImplementation")} />
+              <AntdForm.Item
+                required
+                name={YEAR_OF_IMPLEMENTATION}
+                rules={[
+                  {
+                    required: !isDraft,
+                    message: translator("settings.program.programInfo.message.yearOfImplementation"),
+                  },
+                ]}
+                validateTrigger={["onBlur", "onChange"]}
+              >
+                <AntdSelect disabled={isViewMode} options={yearOfImplementationOptions} />
+              </AntdForm.Item>
+            </AntdCol>
+            <AntdCol span={8}>
+              <AntdForm.Item name={DOCUMENT} label={translator("settings.program.programInfo.label.documentUpload")}>
+                <AntdUpload
+                  disabled={isViewMode}
+                  beforeUpload={beforeUpload}
+                  accept=".pdf,.doc,.docx,.txt,"
+                  onChange={onFileChange}
+                  maxCount={1}
+                  itemRender={() => null}
+                >
+                  <AntdButton icon={<UploadOutlined />}>Click to Upload</AntdButton>
+                </AntdUpload>
+                <AntdTypography.Text type="secondary" className="fs-3">
+                  {translator("visiosnAndMission.universityOrInstitue.maximunupload")}{" "}
+                </AntdTypography.Text>
+                {customItemRender()}
+              </AntdForm.Item>
+            </AntdCol>
+          </AntdRow>
+        </AntdFlex>
       </AntdFlex>
-      <AntdRow gutter={152}>
-        <AntdCol span={8}>
-          <CustomAsteriskMark value={translator("settings.program.programInfo.label.cbcsElectiveSystem")} />
-          <AntdForm.Item
-            name={CBCS_OR_ELECTIVE_COURSE}
-            rules={[
-              {
-                required: !isDraft,
-                message: translator("settings.program.programInfo.message.cbcsElectiveSystem"),
-              },
-            ]}
-          >
-            <AntdRadio.Group disabled={isViewMode}>
-              <AntdRadio value={true}>{translator("settings.program.programInfo.yes")}</AntdRadio>
-              <AntdRadio value={false}>{translator("settings.program.programInfo.no")}</AntdRadio>
-            </AntdRadio.Group>
-          </AntdForm.Item>
-        </AntdCol>
-        <AntdCol span={8}>
-          <CustomAsteriskMark value={translator("settings.program.programInfo.label.yearOfImplementation")} />
-          <AntdForm.Item
-            required
-            name={YEAR_OF_IMPLEMENTATION}
-            rules={[
-              {
-                required: !isDraft,
-                message: translator("settings.program.programInfo.message.yearOfImplementation"),
-              },
-            ]}
-            validateTrigger={["onBlur", "onChange"]}
-          >
-            <AntdSelect disabled={isViewMode} options={yearOfImplementationOptions} />
-          </AntdForm.Item>
-        </AntdCol>
-        <AntdCol span={8}>
-          <AntdForm.Item name={DOCUMENT} label={translator("settings.program.programInfo.label.documentUpload")}>
-            <AntdUpload
-              disabled={isViewMode}
-              beforeUpload={beforeUpload}
-              accept=".pdf,.doc,.docx,.txt,"
-              onChange={onFileChange}
-              maxCount={1}
-              itemRender={() => null}
-            >
-              <AntdButton icon={<UploadOutlined />}>Click to Upload</AntdButton>
-            </AntdUpload>
-            <AntdTypography.Text type="secondary" className="fs-3">
-              {translator("visiosnAndMission.universityOrInstitue.maximunupload")}{" "}
-            </AntdTypography.Text>
-            {customItemRender()}
-          </AntdForm.Item>
-        </AntdCol>
-      </AntdRow>
-    </>
+    </AntdFlex>
   );
 };
 

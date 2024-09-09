@@ -211,6 +211,7 @@ const CustomStepperModal: React.FC<ICustomStepperModal> = ({
             <CustomStepper
               steps={steps(form, currentStep, isDraft, status, isViewMode, uid)}
               current={currentStep}
+              className="no-divider"
               onStepChange={(step) => setCurrentStep(step)}
             />
           </AntdForm>

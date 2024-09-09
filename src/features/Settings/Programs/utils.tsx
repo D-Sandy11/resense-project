@@ -707,7 +707,6 @@ export const processProgramQualTitle = (data: any) => {
   return result;
 };
 
-
 //Validate Class details
 export const validateDetails = (fieldName: string) => {
   return (_: unknown, value: any[]) => {
