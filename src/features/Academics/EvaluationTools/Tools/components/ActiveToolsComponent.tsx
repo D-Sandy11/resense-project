@@ -27,7 +27,6 @@ const ActiveToolsComponent: React.FC<IActiveToolsComponent> = ({
   handleFormSubmit,
   selectedEduLevel,
   selectedEduLevelLabel,
-  handleTableChange,
   pageSize,
   setPageSize,
   setCurrentPage,
@@ -83,7 +82,6 @@ const ActiveToolsComponent: React.FC<IActiveToolsComponent> = ({
             },
           }}
           className="rs-org-scroll-table"
-          onChange={handleTableChange}
         />
       </AntdFlex>
       {isModalOpen && (

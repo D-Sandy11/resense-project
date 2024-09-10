@@ -78,10 +78,14 @@ const ToolsComponent: React.FC<IToolsComponent> = ({
     <AntdFlex vertical className="flex-1 ovf-y">
       {/* Select Edu level section */}
       <AntdFlex>
-        <AntdFlex className="flex-1 ovf-y " justify="flex-end" style={{ backgroundColor: "#f2f8fe" }}>
+        <AntdFlex className="flex-1 ovf-y " justify="flex-end" style={{ backgroundColor: "#F2F9FF" }}>
           <AntdSelect
             placeholder={translator("evaluationTools.selectEduLevel")}
-            style={{ width: "10vw" }}
+            className="my-0.5 mx-1"
+            style={{
+              width: "14vw",
+              height: "24px",
+            }}
             options={eduLevels}
             value={selectedEduLevel}
             onChange={(value, label) => handleEduLevelChange(value, label as IValueLabel)}
@@ -90,14 +94,14 @@ const ToolsComponent: React.FC<IToolsComponent> = ({
       </AntdFlex>
 
       {/* Title Section */}
-      <AntdFlex justify="space-between" align="center" className="my-1.25 mx-1.125">
+      <AntdFlex justify="space-between" align="center" className="px-1 pt-0.5">
         <AntdTypography.Title level={5} className="fw-bold">
           {translator("evaluationTools.childTitle1")}
         </AntdTypography.Title>
       </AntdFlex>
 
       {/* Active - Inactive Tabs */}
-      <AntdFlex vertical className="flex-1 ovf-y my-0.5 px-0.375">
+      <AntdFlex vertical className="flex-1 ovf-y my-0.5 px-0.375 px-1">
         <CustomTabs className="rs-tab-level1 rs-tab-level-with-top-body-margin" items={items} />
       </AntdFlex>
     </AntdFlex>

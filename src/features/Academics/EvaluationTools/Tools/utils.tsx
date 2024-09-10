@@ -46,6 +46,23 @@ const onCellStyle = (minWidth: number) => ({
   }),
 });
 
+const sortByToolName = (a: IToolResponse, b: IToolResponse) => {
+  const nameA = a.attributes.tool_name;
+  const nameB = b.attributes.tool_name;
+
+  // Extract the numeric part from the tool name, if available
+  const numA = parseInt(nameA.replace(/[^0-9]/g, ""), 10);
+  const numB = parseInt(nameB.replace(/[^0-9]/g, ""), 10);
+
+  // If both names have numbers, compare numerically
+  if (!isNaN(numA) && !isNaN(numB)) {
+    return numA - numB;
+  }
+
+  // Otherwise, compare alphabetically
+  return nameA.localeCompare(nameB);
+};
+
 export const toolDependencyFilters = () => [
   {
     text: translator("evaluationTools.text.dependent"),
@@ -65,7 +82,7 @@ export const toolsColumns: () => IToolColumns[] = () => {
       key: "tool_name",
       fixed: LEFT,
       ...onCellStyle(150),
-      sorter: (a: IToolResponse, b: IToolResponse) => a.attributes.tool_name.localeCompare(b.attributes.tool_name),
+      sorter: (a: IToolResponse, b: IToolResponse) => sortByToolName(a, b),
     },
     {
       title: translator("evaluationTools.columnTitle.toolDependency"),
@@ -73,7 +90,7 @@ export const toolsColumns: () => IToolColumns[] = () => {
       key: "tool_dependency",
       ...onCellStyle(150),
       sorter: (a: IToolResponse, b: IToolResponse) =>
-        a.attributes.tool_dependency.localeCompare(b.attributes.tool_dependency),
+        a.attributes.tool_dependency.localeCompare(b.attributes.tool_dependency, "en", { sensitivity: "base" }),
       filters: toolDependencyFilters(),
       onFilter: (value: string | Key, record: IToolResponse) => {
         const dependency = record.attributes.tool_dependency.toLowerCase();

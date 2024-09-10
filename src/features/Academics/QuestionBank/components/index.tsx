@@ -50,7 +50,7 @@ const QuestionBankComponent: React.FC<IQuestionBankComponent> = ({
   handleOptionChange,
 }) => {
   return (
-    <AntdFlex vertical gap={12} className="flex-1 ovf-y">
+    <AntdFlex vertical gap={12} className="flex-1 ovf-y" style={{ padding: "19px" }}>
       {/* Header Section */}
       <AntdFlex justify="space-between" align="center">
         <AntdTypography.Title level={5} className="fw-bold">
