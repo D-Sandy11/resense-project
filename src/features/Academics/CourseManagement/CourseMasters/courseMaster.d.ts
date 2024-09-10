@@ -231,3 +231,30 @@ interface IDownloadReportResponse {
   file_path: string;
   file_name: string;
 }
+
+export interface ICourseCategoryColumns {
+  key: string;
+  title: string;
+  dataIndex?: string[] | string;
+  fixed?: "left" | "right" | boolean;
+  width?: number;
+  render?: (_: string, record: ICourseCategoryData) => JSX.Element;
+}
+
+export interface IElectiveSpecializationColumns {
+  key: string;
+  title: string;
+  dataIndex?: string[] | string;
+  fixed?: "left" | "right" | boolean;
+  width?: number;
+  render?: (_: string, record: IElectiveSpecializationData) => JSX.Element;
+}
+
+export interface IResultToolTypeColumns {
+  key: string;
+  title: string;
+  dataIndex?: string[] | string;
+  fixed?: "left" | "right" | boolean;
+  width?: number;
+  render?: (_: string, record: IResultToolTypeData) => JSX.Element;
+}

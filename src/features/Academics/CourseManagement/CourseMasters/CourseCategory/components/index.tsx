@@ -78,7 +78,7 @@ const CourseCatgoriesComponent: React.FC<ICourseCatgoriesComponentProps> = ({
         </AntdFlex>
 
         <AntdFlex className="flex-1 ovf-y">
-          <CustomTable dataSource={dataSource} columns={categoryColumns()} isPagination={false} className="wp100" />
+          <CustomTable dataSource={dataSource} columns={categoryColumns()} isPagination={false} />
         </AntdFlex>
 
         <NewCustomModal
