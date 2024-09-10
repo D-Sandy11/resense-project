@@ -1,5 +1,4 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-import React, { useEffect, useState } from "react";
+import React from "react";
 
 import { AntdCol, AntdDivider, AntdFlex, AntdForm, AntdRow, AntdTypography } from "@/core/AntdWrappers";
 import AccessRightsTable from "@/shared/AccessRightsTable/AccessRightsTable";
@@ -7,9 +6,6 @@ import AccessRightsTable from "@/shared/AccessRightsTable/AccessRightsTable";
 import translator from "@/i18n/translator";
 
 import { IEmployeeModalBody } from "@/features/Settings/AccessRights/Employees/employee";
-import { useGetAccessRightsQuery } from "@/shared/AccessRightsTable/api";
-
-import { transformAccessRightsData } from "@/shared/AccessRightsTable/FormatAccessRights";
 
 const { Text } = AntdTypography;
 
@@ -17,20 +13,8 @@ const EmployeeModalBody: React.FC<IEmployeeModalBody> = ({
   multipleEmployeesList,
   selectedRowKeys,
   getAccessRightsData,
+  accessRightsData,
 }) => {
-  const [formattedAccessRights, setFormattedAccessRights] = useState<any>();
-
-  const { data: employeeAccessRights } = useGetAccessRightsQuery({
-    resourceable_id: selectedRowKeys?.[0],
-    resourceable_type: "Employee",
-  });
-
-  useEffect(() => {
-    if (employeeAccessRights?.data) {
-      setFormattedAccessRights(transformAccessRightsData(employeeAccessRights.data));
-    }
-  }, [employeeAccessRights]);
-
   return (
     <AntdFlex vertical>
       <AntdFlex vertical>
@@ -67,9 +51,9 @@ const EmployeeModalBody: React.FC<IEmployeeModalBody> = ({
         </AntdForm>
         <AntdDivider className="mt-0" />
       </AntdFlex>
-      {formattedAccessRights && (
+      {accessRightsData && (
         <AccessRightsTable
-          accessRigthsData={formattedAccessRights}
+          accessRigthsData={accessRightsData}
           getAccessRightsData={getAccessRightsData}
           mode={"edit"}
         />

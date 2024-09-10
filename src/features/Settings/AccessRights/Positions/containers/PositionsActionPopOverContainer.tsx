@@ -140,9 +140,9 @@ const PositionsActionPopOverContainer: React.FC<IPositionsActionPopOverContainer
 
   // Access Rights
 
-  const [accessRightsData, setAccessRightsData] = useState();
+  const [accessRightsData, setAccessRightsData] = useState<AccessRight[]>([]);
 
-  const getAccessRightsData = (data) => {
+  const getAccessRightsData = (data: any) => {
     setAccessRightsData(data);
   };
 

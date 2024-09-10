@@ -34,6 +34,7 @@ export interface IEmployeeComponent {
   multipleEmployeesList: IEmployeeResponse;
   handleOnAssignAccessEmployee: () => void;
   getAccessRightsData: (values: any) => void;
+  accessRightsData: any;
 }
 
 export interface IAccessEmployeeColumns {
@@ -52,6 +53,7 @@ export interface IEmployeeModalBody {
   multipleEmployeesList?: IEmployeeResponse;
   selectedRowKeys?: React.Key[];
   getAccessRightsData?: (values: any) => void;
+  accessRightsData?: any;
 }
 
 export interface IEmployeeComponent {

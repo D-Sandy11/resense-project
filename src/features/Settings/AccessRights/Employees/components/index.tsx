@@ -32,6 +32,7 @@ const EmployeesComponent: React.FC<IEmployeeComponent> = ({
   handleOnAssignAccessEmployee,
   toggleModal,
   getAccessRightsData,
+  accessRightsData,
 }) => {
   return (
     <AntdFlex vertical gap="middle" className="flex-1 ovf-y p-1">
@@ -93,6 +94,7 @@ const EmployeesComponent: React.FC<IEmployeeComponent> = ({
             selectedRowKeys={selectedRowKeys}
             toggleModal={toggleModal}
             getAccessRightsData={getAccessRightsData}
+            accessRightsData={accessRightsData}
           />
         </CustomModal>
       )}

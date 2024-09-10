@@ -14,8 +14,12 @@ import { skipToken } from "@reduxjs/toolkit/query";
 import { employeesColumns, filterData } from "@/features/Settings/AccessRights/Employees/utils";
 import { IDropdownValues } from "@/features/Employees/EmployeesRecords/employeeRecord";
 import { IFilterValues } from "@/features/Settings/AccessRights/Employees/employee";
-import { useUpdateAccessRightsMutation } from "@/shared/AccessRightsTable/api";
-import { AccessRight, formatAccessRightsToApiData } from "@/shared/AccessRightsTable/FormatAccessRights";
+import { useGetAccessRightsQuery, useUpdateAccessRightsMutation } from "@/shared/AccessRightsTable/api";
+import {
+  AccessRight,
+  formatAccessRightsToApiData,
+  transformAccessRightsData,
+} from "@/shared/AccessRightsTable/FormatAccessRights";
 
 const Employees: React.FC = () => {
   // Search Filter
@@ -169,6 +173,22 @@ const Employees: React.FC = () => {
     }
   };
 
+  const [formattedAccessRights, setFormattedAccessRights] = useState<any>();
+
+  const { data: employeeAccessRights } = useGetAccessRightsQuery(
+    selectedRowKeys.length
+      ? {
+          user_type: "Employee",
+        }
+      : skipToken,
+  );
+
+  useEffect(() => {
+    if (employeeAccessRights?.data) {
+      setFormattedAccessRights(transformAccessRightsData(employeeAccessRights.data));
+    }
+  }, [employeeAccessRights]);
+
   return (
     <EmployeesComponent
       employeeCount={employeesList?.count}
@@ -187,6 +207,7 @@ const Employees: React.FC = () => {
       handleOnAssignAccessEmployee={handleOnAssignAccessEmployee}
       getAccessRightsData={getAccessRightsData}
       toggleModal={toggleModal}
+      accessRightsData={formattedAccessRights}
     />
   );
 };

@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useFormik } from "formik";
 
 import EmployeeModalBody from "@/features/Settings/AccessRights/Employees/components/EmployeeModalBody";
@@ -11,8 +11,16 @@ import { employeeActionList } from "@/features/Settings/AccessRights/Employees/u
 import { IEmployeeApiResponseData } from "@/features/Employees/EmployeesRecords/employeeRecord";
 import { useGetMultipleEmployeesListQuery } from "../api";
 import { skipToken } from "@reduxjs/toolkit/query";
-import { AccessRight, formatAccessRightsToApiData } from "@/shared/AccessRightsTable/FormatAccessRights";
-import { useUpdateAccessRightsMutation } from "@/shared/AccessRightsTable/api";
+import {
+  AccessRight,
+  formatAccessRightsToApiData,
+  transformAccessRightsData,
+} from "@/shared/AccessRightsTable/FormatAccessRights";
+import {
+  useCreateAccessRightsMutation,
+  useGetAccessRightsQuery,
+  useUpdateAccessRightsMutation,
+} from "@/shared/AccessRightsTable/api";
 
 interface IEmployeeActionPopoverContainer {
   item: IEmployeeApiResponseData;
@@ -43,19 +51,55 @@ const EmployeeActionPopOverContainer: React.FC<IEmployeeActionPopoverContainer> 
   });
 
   const [accessRightsData, setAccessRightsData] = useState<AccessRight[]>([]);
+  const [formattedAccessRights, setFormattedAccessRights] = useState<any>();
+
+  const { data: employeeAccessRights } = useGetAccessRightsQuery(
+    isModalOpen
+      ? {
+          resourceable_id: item.attributes.uid,
+          resourceable_type: "Employee",
+        }
+      : skipToken,
+  );
+
+  useEffect(() => {
+    if (employeeAccessRights?.data) {
+      setFormattedAccessRights(transformAccessRightsData(employeeAccessRights.data));
+    }
+  }, [employeeAccessRights]);
 
   const getAccessRightsData = (data: any) => {
     setAccessRightsData(data);
   };
 
   const [updateAccessRights] = useUpdateAccessRightsMutation();
+  const [createAccessRights] = useCreateAccessRightsMutation();
+  const user_type = employeeAccessRights?.data?.[0].attributes?.user_type;
 
   const updateMutipleEmployeeAccessRights = async (data: any) => {
-    const accessRightsApiData = formatAccessRightsToApiData(accessRightsData, data?.attributes?.uid, "Employee");
-    const response = await updateAccessRights(accessRightsApiData);
+    if (user_type === "Employee") {
+      const accessRightsApiData = formatAccessRightsToApiData(accessRightsData, data?.attributes?.uid, "Employee");
+      if (accessRightsApiData?.access_rights) {
+        const updatedAccessRightsApiData = {
+          ...accessRightsApiData,
+          access_rights: accessRightsApiData.access_rights.map((record: any) => ({
+            ...record,
+            uid: null, // Set the uid field to null for each record
+          })),
+        };
+        const response = await createAccessRights(updatedAccessRightsApiData);
 
-    if (response?.data?.success) {
-      setIsModalOpen(false);
+        if (response?.data?.success) {
+          setIsModalOpen(false);
+        }
+      }
+    } else {
+      const accessRightsApiData = formatAccessRightsToApiData(accessRightsData, data?.attributes?.uid, "Employee");
+      const response = await updateAccessRights(accessRightsApiData);
+
+      if (response?.data?.success) {
+        setIsModalOpen(false);
+      }
     }
   };
 
@@ -78,6 +122,7 @@ const EmployeeActionPopOverContainer: React.FC<IEmployeeActionPopoverContainer> 
         toggleModal={toggleModal}
         selectedRowKeys={[item.attributes.uid]}
         getAccessRightsData={getAccessRightsData}
+        accessRightsData={formattedAccessRights}
       />
     </CustomActionPopoverComponent>
   );

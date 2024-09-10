@@ -11,8 +11,8 @@ import { useDispatch } from "react-redux";
 import { useFormik } from "formik";
 import { positionsInitialValues } from "../utils";
 import { positionsValidationSchema } from "../validations";
-import { useUpdateAccessRightsMutation } from "@/shared/AccessRightsTable/api";
-import { formatAccessRightsToApiData } from "@/shared/AccessRightsTable/FormatAccessRights";
+import { useCreateAccessRightsMutation } from "@/shared/AccessRightsTable/api";
+import { AccessRight, formatAccessRightsToApiData } from "@/shared/AccessRightsTable/FormatAccessRights";
 
 const Positions: React.FC = () => {
   const [data, setData] = useState<IPositionReorder[]>([]);
@@ -90,7 +90,7 @@ const Positions: React.FC = () => {
 
   // Access Rights
 
-  const [accessRightsData, setAccessRightsData] = useState();
+  const [accessRightsData, setAccessRightsData] = useState<AccessRight[]>([]);
 
   const getAccessRightsData = (data: any) => {
     console.log("getAccessRightsData", data);
@@ -98,7 +98,7 @@ const Positions: React.FC = () => {
   };
 
   const [createPosition] = useCreatePositionMutation();
-  const [updateAccessRights] = useUpdateAccessRightsMutation();
+  const [createAccessRights] = useCreateAccessRightsMutation();
 
   const handleCreatePosition = async () => {
     const positionsData = {
@@ -116,12 +116,21 @@ const Positions: React.FC = () => {
         response.data?.data?.attributes.uid,
         "Position",
       );
-      const updateAccessRightsResponse = await updateAccessRights(accessRightsApiData);
+      if (accessRightsApiData?.access_rights) {
+        const updatedAccessRightsApiData = {
+          ...accessRightsApiData,
+          access_rights: accessRightsApiData.access_rights.map((record: any) => ({
+            ...record,
+            uid: null, // Set the uid field to null for each record
+          })),
+        };
+        const updateAccessRightsResponse = await createAccessRights(updatedAccessRightsApiData);
 
-      if (updateAccessRightsResponse?.data?.success) {
-        setIsPositionsModalOpen(!isPositionsModalOpen);
-        formik.resetForm();
-        dispatch(accessRightsPositionsApi.util.invalidateTags(["positionsList"]));
+        if (updateAccessRightsResponse?.data?.success) {
+          setIsPositionsModalOpen(!isPositionsModalOpen);
+          formik.resetForm();
+          dispatch(accessRightsPositionsApi.util.invalidateTags(["positionsList"]));
+        }
       }
     }
   };
