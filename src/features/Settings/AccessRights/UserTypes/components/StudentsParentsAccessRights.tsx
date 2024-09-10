@@ -38,10 +38,10 @@ const StudentParentsAccessRights: React.FC = () => {
 
   useEffect(() => {
     if (userTypesAccessRights?.data) {
-      setFormattedAccessRights(transformAccessRightsData(userTypesAccessRights.data));
-      console.log("formatted access rights", formattedAccessRights);
+      const formattedData = transformAccessRightsData(userTypesAccessRights.data);
+      setFormattedAccessRights(formattedData);
     }
-  }, [userTypesAccessRights]);
+  }, [userTypesAccessRights, currentPath]);
 
   const getAccessRightsData = (data) => {
     console.log("access rights data -------------------", data);

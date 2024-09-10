@@ -15,6 +15,7 @@ const PositionsModalComponent: React.FC<IPositionsModalComponent> = ({
   formik,
   selectedAction,
   accessRightsData,
+  positionData,
 }) => {
   return (
     <>
@@ -39,6 +40,7 @@ const PositionsModalComponent: React.FC<IPositionsModalComponent> = ({
                     placeholder={translator("accessRights.positions.placeholder.name")}
                     onBlur={formik.handleBlur}
                     onChange={formik.handleChange}
+                    disabled={positionData?.is_seeded}
                     value={formik.values.positionName}
                   />
                 </AntdForm.Item>
@@ -60,6 +62,7 @@ const PositionsModalComponent: React.FC<IPositionsModalComponent> = ({
                     value={formik.values.positionType || undefined}
                     onChange={(value) => formik.setFieldValue("positionType", value)} // Update Formik state on change
                     onBlur={() => formik.setFieldTouched("positionType", true)} // Manually trigger Formik's blur
+                    disabled={positionData?.is_seeded}
                   />
                 </AntdForm.Item>
               </AntdCol>

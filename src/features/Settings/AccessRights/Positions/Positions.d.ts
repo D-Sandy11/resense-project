@@ -81,7 +81,7 @@ export interface IPositionTypesListResponse {
 // --------------------------------------------------------
 
 export interface IPositionsModal {
-  getAccessRightsData?: (value) => void;
+  getAccessRightsData?: (value: any) => void;
   formik?: FormikProps<FormData>;
   selectedAction?: string | undefined;
   positionData?: PositionAttributes;

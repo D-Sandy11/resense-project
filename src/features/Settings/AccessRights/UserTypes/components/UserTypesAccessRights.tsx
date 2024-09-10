@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import React from "react";
 
 import AccessRightsTable from "@/shared/AccessRightsTable/AccessRightsTable";
@@ -7,8 +8,16 @@ import { AntdDivider, AntdFlex, AntdTypography } from "@/core/AntdWrappers";
 
 const { Text } = AntdTypography;
 
-const UserTypesAccessRightsModal: React.FC = ({ getAccessRightsData, userType, accessRightsData }) => {
-  console.log("UserTypesAccessRightsModal", accessRightsData);
+interface IUserTypesAccessRightsModal {
+  getAccessRightsData: (data: any) => void;
+  userType: string;
+  accessRightsData: any;
+}
+const UserTypesAccessRightsModal: React.FC<IUserTypesAccessRightsModal> = ({
+  getAccessRightsData,
+  userType,
+  accessRightsData,
+}) => {
   return (
     <AntdFlex vertical>
       <AntdFlex vertical gap="small" className="mb-0.5">

@@ -58,19 +58,7 @@ const PositionsActionPopOverContainer: React.FC<IPositionsActionPopOverContainer
     try {
       if (selectedAction === EDIT) {
         // Edit api call
-        const positionsData = {
-          position: {
-            name: formik.values.positionName,
-            position_type: formik.values.positionType,
-          },
-        };
-
-        const response = await updatePosition({
-          uid: rowData?.attributes?.uid,
-          data: positionsData,
-        });
-
-        if (response?.data?.success) {
+        if (rowData?.attributes?.is_seeded) {
           const accessRightsApiData = formatAccessRightsToApiData(
             accessRightsData,
             rowData?.attributes?.uid,
@@ -83,6 +71,34 @@ const PositionsActionPopOverContainer: React.FC<IPositionsActionPopOverContainer
             formik.resetForm();
             setSelectedAction("");
             dispatch(accessRightsPositionsApi.util.invalidateTags(["positionsList"]));
+          }
+        } else {
+          const positionsData = {
+            position: {
+              name: formik.values.positionName,
+              position_type: formik.values.positionType,
+            },
+          };
+
+          const response = await updatePosition({
+            uid: rowData?.attributes?.uid,
+            data: positionsData,
+          });
+
+          if (response?.data?.success) {
+            const accessRightsApiData = formatAccessRightsToApiData(
+              accessRightsData,
+              rowData?.attributes?.uid,
+              "Position",
+            );
+            const updateAccresponse = await updateAccessRights(accessRightsApiData);
+
+            if (updateAccresponse?.data?.success) {
+              setIsModalOpen(!isModalOpen);
+              formik.resetForm();
+              setSelectedAction("");
+              dispatch(accessRightsPositionsApi.util.invalidateTags(["positionsList"]));
+            }
           }
         }
       }
@@ -149,7 +165,7 @@ const PositionsActionPopOverContainer: React.FC<IPositionsActionPopOverContainer
 
   return (
     <CustomActionPopoverComponent
-      actionListArray={getPositionsActionListArray()}
+      actionListArray={getPositionsActionListArray(rowData?.attributes?.is_seeded)}
       formik={formik}
       isOpen={isOpen}
       togglePopoverOpen={togglePopoverOpen}
@@ -157,7 +173,7 @@ const PositionsActionPopOverContainer: React.FC<IPositionsActionPopOverContainer
       toggleModal={toggleModal}
       selectedAction={selectedAction}
       setSelectedAction={setSelectedAction}
-      // isPrimaryButtonDisabled={selectedAction !== DELETE && !(formik.isValid && formik.dirty)}
+      isPrimaryButtonDisabled={false}
       handleOnModalCancelClick={handleOnModalCancelClick}
       className={selectedAction !== DELETE ? "full-screen-modal" : "rs-org-modal rs-org-modal-sm"}
     >

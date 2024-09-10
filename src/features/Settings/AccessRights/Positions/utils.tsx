@@ -17,18 +17,26 @@ export const positionsInitialValues = {
 };
 
 // actions listing array
-export const getPositionsActionListArray = (): IAction[] => [
-  {
-    key: EDIT,
-    value: "modal.edit",
-    modalTitle: translator("accessRights.modal.editPosition"),
-  },
-  {
-    key: DELETE,
-    value: "modal.delete",
-    modalTitle: translator("accessRights.modal.deletePosition"),
-  },
-];
+export const getPositionsActionListArray = (isSeeded: boolean = false): IAction[] => {
+  const actionList: IAction[] = [
+    {
+      key: EDIT,
+      value: "modal.edit",
+      modalTitle: translator("accessRights.modal.editPosition"),
+    },
+    {
+      key: DELETE,
+      value: "modal.delete",
+      modalTitle: translator("accessRights.modal.deletePosition"),
+    },
+  ];
+
+  if (isSeeded) {
+    return actionList.filter((ele) => ele.key !== DELETE);
+  } else {
+    return actionList;
+  }
+};
 
 export const positionColumn = () => [
   { title: "Position", dataIndex: ["attributes", "name"] },
