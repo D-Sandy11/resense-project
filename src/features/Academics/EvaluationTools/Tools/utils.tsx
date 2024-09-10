@@ -4,7 +4,14 @@ import { DELETE, EDIT, ACTIVATE, DEACTIVATE } from "@/features/Settings/constant
 import translator from "@/i18n/translator";
 import { IAction } from "@/shared/NewCustomActionPopover/newCustomActionPopover";
 import { LEFT, RIGHT } from "@/features/Employees/EmployeesRecords/constants";
-import { IToolAttributes, IToolColumns, IToolResponse } from "@/features/Academics/EvaluationTools/Tools/Tools";
+import {
+  IDropdownOption,
+  IFetchToolsListResponse,
+  IToolAttributes,
+  IToolColumns,
+  IToolFormValues,
+  IToolResponse,
+} from "@/features/Academics/EvaluationTools/Tools/Tools";
 import ToolsActionPopoverContainer from "@/features/Academics/EvaluationTools/Tools/containers/ToolsActionPopoverContainer";
 
 //Action list configuration
@@ -244,3 +251,72 @@ export const chooseMethodFilters = () => [
     value: "tutorial_assessment",
   },
 ];
+
+export const transformData = (
+  values: IToolFormValues,
+  chooseMethodValues: IFetchToolsListResponse,
+  dependentTools:
+    | {
+        uid: string;
+        toolName: string;
+      }[]
+    | undefined,
+) => {
+  const transformedData = {
+    tool: {
+      tool_name: values.tool_name,
+      edu_level: values.edu_level,
+      tool_dependency: values.tool_dependency,
+      assessment_level: values.assessment_level,
+      publish: values.publish,
+      co_attaint_applicability: values.co_attaint_applicability,
+      end_exam_tool: values.end_exam_tool,
+      tool_assessment_method: values.tool_assessment_method,
+      choose_methods: Array.isArray(values.choose_methods)
+        ? values.choose_methods.reduce((acc: Record<string, string>, method: string) => {
+            const methodLabel =
+              chooseMethodValues?.data.tool_assessment_method_list.find(
+                (item: IDropdownOption) => item.value === method,
+              )?.label ?? "";
+            if (methodLabel) {
+              acc[method] = methodLabel;
+            }
+            return acc;
+          }, {})
+        : {
+            [typeof values.choose_methods === "string" ? values.choose_methods : ""]:
+              typeof values.choose_methods === "string"
+                ? chooseMethodValues?.data.tool_assessment_method_list.find(
+                    (item) => item.value === values.choose_methods,
+                  )?.label ?? values.choose_methods
+                : "",
+          },
+      dependent_tools: dependentTools?.reduce((acc: Record<string, string>, tool) => {
+        acc[tool.uid] = tool.toolName;
+        return acc;
+      }, {}),
+    },
+  };
+
+  return transformedData;
+};
+
+// Filter options to disable already selected tools
+export const getFilteredOptions = (
+  index: number,
+  chooseMethodValues: IFetchToolsListResponse,
+  dependentTools:
+    | {
+        uid: string;
+        toolName: string;
+      }[]
+    | undefined,
+) => {
+  const selectedUids = dependentTools?.map((tool) => tool.uid) || [];
+  return (
+    chooseMethodValues?.data.tools_data_list.map((tool) => ({
+      ...tool,
+      disabled: selectedUids.includes(tool.value) && dependentTools?.[index]?.uid !== tool.value,
+    })) || []
+  );
+};
