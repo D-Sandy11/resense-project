@@ -38,12 +38,29 @@ export const getToolsActionList = (isActive: boolean, isDeleteable: boolean): Ar
   return actionList;
 };
 
-const onCellStyle = {
+const onCellStyle = (minWidth: number) => ({
   onCell: () => ({
     style: {
-      minWidth: 150,
+      minWidth: minWidth,
     },
   }),
+});
+
+const sortByToolName = (a: IToolResponse, b: IToolResponse) => {
+  const nameA = a.attributes.tool_name;
+  const nameB = b.attributes.tool_name;
+
+  // Extract the numeric part from the tool name, if available
+  const numA = parseInt(nameA.replace(/[^0-9]/g, ""), 10);
+  const numB = parseInt(nameB.replace(/[^0-9]/g, ""), 10);
+
+  // If both names have numbers, compare numerically
+  if (!isNaN(numA) && !isNaN(numB)) {
+    return numA - numB;
+  }
+
+  // Otherwise, compare alphabetically
+  return nameA.localeCompare(nameB);
 };
 
 export const toolDependencyFilters = () => [
@@ -64,16 +81,16 @@ export const toolsColumns: () => IToolColumns[] = () => {
       dataIndex: ["attributes", "tool_name"],
       key: "tool_name",
       fixed: LEFT,
-      ...onCellStyle,
-      sorter: (a: IToolResponse, b: IToolResponse) => a.attributes.tool_name.localeCompare(b.attributes.tool_name),
+      ...onCellStyle(150),
+      sorter: (a: IToolResponse, b: IToolResponse) => sortByToolName(a, b),
     },
     {
       title: translator("evaluationTools.columnTitle.toolDependency"),
       dataIndex: ["attributes", "tool_dependency"],
       key: "tool_dependency",
-      ...onCellStyle,
+      ...onCellStyle(150),
       sorter: (a: IToolResponse, b: IToolResponse) =>
-        a.attributes.tool_dependency.localeCompare(b.attributes.tool_dependency),
+        a.attributes.tool_dependency.localeCompare(b.attributes.tool_dependency, "en", { sensitivity: "base" }),
       filters: toolDependencyFilters(),
       onFilter: (value: string | Key, record: IToolResponse) => {
         const dependency = record.attributes.tool_dependency.toLowerCase();
@@ -84,13 +101,13 @@ export const toolsColumns: () => IToolColumns[] = () => {
       title: translator("evaluationTools.columnTitle.assessmentLevel"),
       dataIndex: ["attributes", "assessment_level"],
       key: "assessment_level",
-      ...onCellStyle,
+      ...onCellStyle(140),
     },
     {
       title: translator("evaluationTools.columnTitle.coAttaintApplicability"),
       dataIndex: ["attributes", "co_attaint_applicability"],
       key: "co_attaint_applicability",
-      ...onCellStyle,
+      ...onCellStyle(140),
       sorter: (a: IToolResponse, b: IToolResponse) =>
         (a?.attributes?.co_attaint_applicability || "").localeCompare(b?.attributes?.co_attaint_applicability || ""),
     },
@@ -98,18 +115,18 @@ export const toolsColumns: () => IToolColumns[] = () => {
       title: translator("evaluationTools.columnTitle.publish"),
       dataIndex: ["attributes", "publish"],
       key: "publish",
-      ...onCellStyle,
+      ...onCellStyle(80),
     },
     {
       title: translator("evaluationTools.columnTitle.endExamTool"),
       dataIndex: ["attributes", "end_exam_tool"],
       key: "end_exam_tool",
-      ...onCellStyle,
+      ...onCellStyle(125),
     },
     {
       title: translator("evaluationTools.columnTitle.toolAssessmentMethod"),
       key: "choose_methods_tool",
-      ...onCellStyle,
+      ...onCellStyle(320),
       render: (item: IToolResponse) => {
         const chooseMethods = item?.attributes?.choose_methods;
         const chooseMethodsValues = chooseMethods ? Object.values(chooseMethods).join(", ") : "";
@@ -121,7 +138,7 @@ export const toolsColumns: () => IToolColumns[] = () => {
       title: translator("employee.employeeRecord.columnTitle.action"),
       key: "operation",
       fixed: RIGHT,
-      ...onCellStyle,
+      ...onCellStyle(70),
       render: (item: IToolResponse) => {
         const isActive = item?.attributes?.is_active;
         const isDeleteable = item?.attributes?.is_deleteable; // Get the is_deleteable flag

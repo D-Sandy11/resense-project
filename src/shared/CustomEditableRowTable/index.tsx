@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import type { ColumnType } from "antd/es/table";
 import { AntdButton, AntdSpace, AntdTypography } from "@/core/AntdWrappers";
 import { DeleteOutlined, PlusOutlined } from "@/core/AntdIconsWrappers";
@@ -15,29 +15,21 @@ interface EditableColumnType<T> extends ColumnType<T> {
 
 interface CustomEditableRowTableProps<T> {
   initialDataSource: T[];
+  dataSource: T[];
   columns: EditableColumnType<T>[];
   handleSave: (row: T) => void;
   rowKey?: string;
   className?: string;
   showActions?: boolean;
-  handleDelete?: any;
+  handleDelete?: (row: T) => void;
   enableRowSelection?: boolean;
   showAddItem?: boolean;
   isViewMode?: boolean;
 }
 
-const rowSelection = {
-  onChange: (selectedRowKeys: React.Key[], selectedRows: any[]) => {
-    console.log(`selectedRowKeys: ${selectedRowKeys}`, "selectedRows: ", selectedRows);
-  },
-  getCheckboxProps: (record: any) => ({
-    disabled: record.name === "Disabled User",
-    name: record.name,
-  }),
-};
-
 export const CustomEditableRowTable = <T extends object>({
   initialDataSource,
+  dataSource,
   columns,
   handleSave,
   rowKey = "key",
@@ -46,26 +38,86 @@ export const CustomEditableRowTable = <T extends object>({
   showActions = true,
   enableRowSelection = true,
   showAddItem = true,
-  isViewMode = false, // Add default value for isViewMode
+  isViewMode = false,
   ...otherProps
 }: CustomEditableRowTableProps<T>) => {
-  const [selectionType] = useState<"radio">("radio");
-  const [dataSource, setDataSource] = useState<T[]>(initialDataSource);
+  const [data, setData] = useState<T[]>(initialDataSource);
+  const [selectedRowKey, setSelectedRowKey] = useState<React.Key | null>(null);
+
+  useEffect(() => {
+    setData(dataSource);
+    const defaultRow = dataSource?.find((item: any) => item.is_default === true);
+
+    if (defaultRow) {
+      setSelectedRowKey((defaultRow as any)[rowKey]);
+    } else {
+      setSelectedRowKey(null);
+    }
+  }, [dataSource, rowKey]);
 
   const handleAdd = () => {
-    // eslint-disable-next-line no-unsafe-optional-chaining
-    const maxKey = dataSource?.length > 0 ? Math.max(...dataSource?.map((item: any) => (item as any)[rowKey])) : 0;
-    const newRow: any = { [rowKey]: maxKey + 1 };
-    setDataSource([...dataSource, newRow]);
+    const maxKey = data?.length > 0 ? Math.max(...data.map((item: any) => (item as any)[rowKey])) : 0;
+    const newRow: any = {
+      [rowKey]: isNaN(maxKey) ? 1 : maxKey + 1,
+      uid: isNaN(maxKey) ? 1 : maxKey + 1,
+    };
+    setData([...data, newRow]);
+  };
+
+  const handleAddBatchwiseInfo = (updatedRow: any) => {
+    const maxKey = data?.length > 0 ? Math.max(...data.map((item: any) => (item as any)[rowKey])) : 0;
+    const newRow: any = {
+      [rowKey]: isNaN(maxKey) ? 1 : maxKey + 1,
+      uid: isNaN(maxKey) ? 1 : maxKey + 1,
+      applicable_from: updatedRow.applicable_till || null,
+    };
+    setData([...data, newRow]);
   };
 
   const onSelectChange = (value: string, record: T, dataIndex: string) => {
-    const row = { ...record, [dataIndex]: value };
-    handleSave(row);
+    const updatedRow = { ...record, [dataIndex]: value };
+    handleSave(updatedRow);
 
-    if (value === "Present") {
-      handleAdd();
+    const currentYear = new Date().getFullYear();
+    const currentAcademicYear = `${currentYear}-${String(currentYear + 1).slice(-2)}`;
+
+    if (dataIndex === "applicable_till" && value === currentAcademicYear) {
+      const rowIndex = data.findIndex((item) => (item as any)[rowKey] === (record as any)[rowKey]);
+      const rowsToRemoveOrMark = data.slice(rowIndex + 1); // Get all rows after the updated row
+
+      const updatedDataSource = data.slice(0, rowIndex + 1); // Retain rows up to the updated row
+      setData(updatedDataSource);
+
+      // Call handleDelete for each row that needs to be deleted or marked
+      rowsToRemoveOrMark.forEach((row) => {
+        if (handleDelete) {
+          handleDelete(row); // Pass the relevant field name
+        }
+      });
     }
+
+    if (value !== currentAcademicYear && dataIndex === "applicable_till") {
+      handleAddBatchwiseInfo(updatedRow);
+    }
+  };
+
+  const handleRowDelete = (record: T) => {
+    const updatedData = data.filter((item) => (item as any)[rowKey] !== (record as any)[rowKey]);
+    setData(updatedData);
+    if (handleDelete) {
+      handleDelete(record);
+    }
+  };
+
+  const handleRowSelection = (record: T) => {
+    const updatedData = data.map((item) => ({
+      ...item,
+      is_default: (item as any)[rowKey] === (record as any)[rowKey],
+    }));
+
+    setData(updatedData);
+    setSelectedRowKey((record as any)[rowKey]);
+    handleSave({ ...record, is_default: true });
   };
 
   const components = {
@@ -77,7 +129,6 @@ export const CustomEditableRowTable = <T extends object>({
 
   const mergedColumns = columns.map((col) => {
     if (!col.editable || isViewMode) {
-      // Disable editing in view mode
       return col;
     }
 
@@ -85,6 +136,7 @@ export const CustomEditableRowTable = <T extends object>({
       ...col,
       onCell: (record: T) => ({
         record,
+        //editable: col.editable && (record as any).is_editable,
         editable: col.editable,
         dataIndex: col.dataIndex,
         title: col.title,
@@ -101,11 +153,11 @@ export const CustomEditableRowTable = <T extends object>({
     title: "Actions",
     dataIndex: "actions",
     render: (_: any, record: T) => {
-      if (isViewMode || (record as any).uid !== undefined) return null; // Hide actions in view mode
+      if (isViewMode || (record as any).is_deletable === false || data?.length == 1) return null;
 
       return (
         <AntdSpace>
-          <AntdButton icon={<DeleteOutlined />} onClick={() => handleDelete((record as any)[rowKey])} />
+          <AntdButton icon={<DeleteOutlined />} onClick={() => handleRowDelete(record)} />
         </AntdSpace>
       );
     },
@@ -116,21 +168,27 @@ export const CustomEditableRowTable = <T extends object>({
   return (
     <CustomTable<T>
       rowSelection={
-        enableRowSelection && !isViewMode // Disable row selection in view mode
+        enableRowSelection && !isViewMode
           ? {
-              type: selectionType,
-              ...rowSelection,
+              type: "radio",
+              selectedRowKeys: [selectedRowKey],
+              onChange: (selectedRowKeys: any) => {
+                const selectedRecord = data.find((item) => (item as any)[rowKey] === selectedRowKeys[0]);
+                if (selectedRecord) {
+                  handleRowSelection(selectedRecord);
+                }
+              },
             }
           : undefined
       }
       className={`rs-org-table-with-footer class-details-table ${className}`}
       components={components}
-      dataSource={dataSource}
+      dataSource={data}
       columns={finalColumns as any}
       {...otherProps}
       isPagination={false}
       footer={
-        showAddItem && !isViewMode // Hide add button in view mode
+        showAddItem && !isViewMode
           ? () => (
               <>
                 <AntdButton onClick={handleAdd} className="table-footer-btn px-0.25 py-0 mr-0.5 text-light">

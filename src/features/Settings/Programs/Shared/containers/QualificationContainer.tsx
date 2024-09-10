@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useFetchAdditionalProgramDetailsQuery, useFetchProgramStructureQuery } from "../../api";
 import QualificationModal from "../components/QualificationModal";
 import { skipToken } from "@reduxjs/toolkit/query";
@@ -7,10 +7,12 @@ import { FORM_KEYS } from "../../constants";
 
 const { PROGRAM_TYPE, PROGRAM_STRUCTURE, MULTIPLE_EXIT, HONORS, DOUBLE_MINOR } = FORM_KEYS;
 
-const QualificationContainer: React.FC<any> = ({ form, isViewMode }) => {
+const QualificationContainer: React.FC<any> = ({ form, isViewMode, isDraft }) => {
   const { data: additionalProgramList } = useFetchAdditionalProgramDetailsQuery({});
 
   const [selectedProgramType] = useState<string | null>(form.getFieldValue(PROGRAM_TYPE) || null);
+  const [yearRadioValues, setYearRadioValues] = useState<any>({});
+  const [multipleExit, setMultipleExit] = useState(form.getFieldValue(MULTIPLE_EXIT));
 
   //const [qualificationTitleData, setQualificationTitleData] = useState([]);
 
@@ -33,6 +35,7 @@ const QualificationContainer: React.FC<any> = ({ form, isViewMode }) => {
     const newRow = {
       ...row,
       is_basic: isBasic,
+      to_delete: false, // for handling delete  we are adding this.
       applicable_for_class: isMultipleExit ? (isBasic ? fieldName : null) : null,
       multiple_exit: form.getFieldValue(MULTIPLE_EXIT),
       advanced_qual_title_type: isMultipleExit
@@ -54,12 +57,43 @@ const QualificationContainer: React.FC<any> = ({ form, isViewMode }) => {
     form.setFieldValue(fieldName, updatedDataSource);
   };
 
-  // Using this for deleting data on handle save of Editable Table
-  const handleDelete = (key: string, fieldName: string) => {
+  const handleDelete = (row: any, fieldName: string) => {
     const currentData = form.getFieldValue(fieldName) || [];
-    const updatedDataSource = currentData.filter((item: any) => item.key !== key);
+
+    const updatedDataSource = currentData
+      .map((item: any) => {
+        if (item.uid === row.uid) {
+          if (item.program_uid) {
+            // If the item is an existing entry, mark it as `to_delete`
+            return { ...item, to_delete: true };
+          } else {
+            return null;
+          }
+        }
+        return item;
+      })
+      .filter((item: any) => item !== null);
+
     form.setFieldValue(fieldName, updatedDataSource);
   };
+
+  const handleYearRadioChange = (index: number, value: string) => {
+    setYearRadioValues((prev: any) => ({ ...prev, [`yearRadio${index + 1}`]: value }));
+  };
+
+  useEffect(() => {
+    // Initialize yearRadioValues with default values
+    const initialYearRadioValues = aePatternData?.reduce((acc: any, item: any, index: number) => {
+      const radioFieldName = `yearRadio${index + 1}`;
+      acc[radioFieldName] = item.defaultValue || "a_yes";
+      return acc;
+    }, {});
+
+    setYearRadioValues(initialYearRadioValues);
+
+    // Set form initial values
+    form.setFieldsValue(initialYearRadioValues);
+  }, [aePatternData, setYearRadioValues, form]);
 
   return (
     <QualificationModal
@@ -70,6 +104,11 @@ const QualificationContainer: React.FC<any> = ({ form, isViewMode }) => {
       handleSave={handleSave}
       handleDelete={handleDelete}
       isViewMode={isViewMode}
+      yearRadioValues={yearRadioValues}
+      handleYearRadioChange={handleYearRadioChange}
+      multipleExit={multipleExit}
+      setMultipleExit={setMultipleExit}
+      isDraft={isDraft}
     />
   );
 };

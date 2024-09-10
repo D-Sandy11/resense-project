@@ -10,6 +10,10 @@ import {
 } from "@/features/Academics/QuestionBank/api.ts";
 import { IDifficultyLevelApiResponseAttributes } from "@/features/Academics/QuestionBank/QuestionBank";
 import { IErrorResponse } from "@/features/Settings/settings";
+import { useNavigate } from "react-router-dom";
+import { ACADEMICS_ROUTES } from "@/utils/constants/routeConstants";
+
+const { QUESTION_BANK } = ACADEMICS_ROUTES;
 
 const DifficultyLevelContainer = () => {
   const { data: fetchDifficultyLevelList, isLoading } = useFetchDifficultyLevelListQuery();
@@ -18,6 +22,12 @@ const DifficultyLevelContainer = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const toggleModalOpen = () => setIsModalOpen(!isModalOpen);
+
+  const navigate = useNavigate(); // Initialize useNavigate
+
+  const handleArrowClick = () => {
+    navigate(QUESTION_BANK);
+  };
 
   const handleOnSubmit = async (values: IDifficultyLevelApiResponseAttributes) => {
     const response = await addDifficultyLevelMutation({
@@ -51,6 +61,7 @@ const DifficultyLevelContainer = () => {
       handleOnCancel={handleOnCancel}
       isLoading={isLoading}
       handleOnSubmit={handleOnSubmit}
+      handleArrowClick={handleArrowClick}
       form={form}
     />
   );

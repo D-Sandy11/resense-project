@@ -11,7 +11,6 @@ import { modalConfig } from "@/shared/NewCustomActionPopover/util";
 
 import "./style.scss";
 import CustomStepperModal from "../CustomStepperModal";
-import { steps } from "@/features/Settings/Programs/utils";
 
 const NewCustomActionPopoverComponent: React.FC<INewCustomActionPopoverComponent> = ({
   formName,
@@ -23,6 +22,7 @@ const NewCustomActionPopoverComponent: React.FC<INewCustomActionPopoverComponent
   toggleModal,
   selectedAction = "",
   setSelectedAction,
+  steps,
   width,
   children,
   className,
@@ -33,6 +33,8 @@ const NewCustomActionPopoverComponent: React.FC<INewCustomActionPopoverComponent
   isLoading = false,
   status,
   isDraftButton,
+  confirmationTitle,
+  confirmationMsg,
 }) => {
   //Find item from action list
   const findActionFromActionList = (item: string) => actionListArray.find((action: IAction) => action.key === item);
@@ -96,24 +98,28 @@ const NewCustomActionPopoverComponent: React.FC<INewCustomActionPopoverComponent
           status={status}
           initialValues={initialValues}
           isLoading={isLoading}
+          confirmationTitle={confirmationTitle}
+          confirmationMsg={confirmationMsg}
         />
       ) : (
-        <NewCustomModal
-          form={form}
-          formName={formName}
-          title={translator(findActionFromActionList(selectedAction)?.modalTitle || "")}
-          isOpen={isModalOpen}
-          closable={false}
-          footer={null}
-          width={width}
-          primaryButtonText={translator(modalConfig[selectedAction]?.primaryButtonText) || ""}
-          isDanger={modalConfig[selectedAction]?.primaryButtonType === "danger" || false}
-          cancelText={translator("modal.cancelButtonText")}
-          handleOnCancel={handleOnCancel}
-          className={className}
-        >
-          {children}
-        </NewCustomModal>
+        isModalOpen && (
+          <NewCustomModal
+            form={form}
+            formName={formName}
+            title={translator(findActionFromActionList(selectedAction)?.modalTitle || "")}
+            isOpen={isModalOpen}
+            closable={false}
+            footer={null}
+            width={width}
+            primaryButtonText={translator(modalConfig[selectedAction]?.primaryButtonText) || ""}
+            isDanger={modalConfig[selectedAction]?.primaryButtonType === "danger" || false}
+            cancelText={translator("modal.cancelButtonText")}
+            handleOnCancel={handleOnCancel}
+            className={className}
+          >
+            {children}
+          </NewCustomModal>
+        )
       )}
     </>
   );

@@ -53,7 +53,7 @@ const BoardOfStudiesModalBody: React.FC<IBoardOfStudiesModalBody> = ({
                       name="name"
                       rules={[{ required: true, message: translator("settings.boardOfStudies.validations.name") }]}
                     >
-                      <AntdInput placeholder={translator("settings.boardOfStudies.name")} />
+                      <AntdInput placeholder={translator("settings.boardOfStudies.namePlaceHolder")} />
                     </Item>
                   </AntdCol>
                   <AntdCol span={12}>
@@ -68,7 +68,7 @@ const BoardOfStudiesModalBody: React.FC<IBoardOfStudiesModalBody> = ({
                         },
                       ]}
                     >
-                      <AntdInput placeholder={translator("settings.boardOfStudies.code")} />
+                      <AntdInput placeholder={translator("settings.boardOfStudies.codePlaceHolder")} />
                     </Item>
                   </AntdCol>
                 </AntdRow>
@@ -108,7 +108,7 @@ const BoardOfStudiesModalBody: React.FC<IBoardOfStudiesModalBody> = ({
                     >
                       <Select
                         mode="multiple"
-                        placeholder={translator("settings.selectHere")}
+                        placeholder={translator("settings.boardOfStudies.subFacultyPlaceHolder")}
                         options={subFacultyData}
                       />
                     </Item>

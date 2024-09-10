@@ -486,10 +486,12 @@
       "departmentTitle": "Department-level Programs",
       "createDepartmentTitle": "Create Department-level Program",
       "editDepartmentTitle": "Edit Department-level Programs",
+      "viewDepartmentTitle": "View Department-level Program",
 
       "instituteTitle": "Institute-level Programs",
       "createInstituteTitle": "Create Institute-level Program",
       "editInstituteTitle": "Edit Institute-level Programs",
+      "viewInstituteTitle": "View Institute-level Program",
 
       "activeProgram": "Active Programs",
       "draftProgram": "Draft Programs ",
@@ -521,6 +523,10 @@
         "currentIntake": "Current Intake",
         "commencementYear": "Commencement Year",
         "closureYear": "Closure Year"
+      },
+      "confirmModal": {
+        "title": "Cancel Program",
+        "message": "If you cancel, the added information will be lost. Are you sure you want to cancel program?"
       },
       "programInfo": {
         "programPrimary": "Program Primary Details",
@@ -593,6 +599,10 @@
           "termDisplaypreference": "Please select term display preference"
         }
       },
+      "closeProgram": {
+        "closureYearLabel": "Closure Year",
+        "closureYearMsg": "Please select closure year"
+      },
       "stepper": {
         "label": {
           "ProgramInfo": "Program Info",
@@ -603,17 +613,20 @@
       }
     },
     "boardOfStudies": {
-      "title": "Board Of Studies",
+      "title": "Board of Studies",
       "bos": "BOS",
       "name": "BOS Name",
       "code": "BOS Code",
       "facultyOfStudy": "Faculty of Study",
       "subFacultyOfStudy": "Sub-faculty of Study",
-      "basicInfo": "Basic Info.",
+      "basicInfo": "Basic Info",
       "action": "Action",
       "createButton": "Create BOS",
       "cancelButton": "Cancel",
-      "facultyDetail": "Faculty Of Study Details",
+      "facultyDetail": "Faculty of Study Details",
+      "namePlaceHolder": "Enter BOS Name",
+      "codePlaceHolder": "Enter BOS Code",
+      "subFacultyPlaceHolder": "Select Sub-faculty of Study",
       "modalTitle": {
         "create": "Create BOS",
         "edit": "Edit BOS",
@@ -1030,10 +1043,11 @@
     "overall": "Overall",
     "academic": "Academic",
     "office": "Office",
-    "overallERPCoordinator": "Overall ERP Coordinator",
-    "academicERPCoordinator": "Academic ERP Coordinator",
-    "officeERPCoordinator": "Office ERP Coordinator",
+    "overallERPCoordinator": "Overall ERP Coordinators",
+    "academicERPCoordinator": "Academic ERP Coordinators",
+    "officeERPCoordinator": "Office ERP Coordinators",
     "beforeUploadMsg": "is too large. Maximum file size is",
+    "maximunupload": "Maximum upload file size: 5 MB",
     "modal": {
       "add": "Add ",
       "editModalPrefix": "Edit ",
@@ -1128,7 +1142,7 @@
     }
   },
   "questionBank": {
-    "subQuestion": "Add Sub Question",
+    "subQuestion": "+ Add Sub Question",
     "title": "Question Bank",
     "program": "Program",
     "course": "Course",
@@ -1156,6 +1170,8 @@
     "selectCourse": "Please Select Course",
     "detail": "Question Details",
     "subQuestions": "Sub-questions",
+    "searchPlaceholder": "Search by Title",
+    "subQuestionType": "Sub-question Type",
     "validations": {
       "refrence_answer": "Please Enter Refrence Answer",
       "correct_answer": "Correct Answer must be selected",
@@ -1172,7 +1188,9 @@
       "createButton": "Create",
       "cancelButton": "Cancel",
       "editModalTitle": "Edit",
-      "deleteModalTitle": "Delete"
+      "deleteModalTitle": "Delete",
+      "add": "Add",
+      "subQuestionCreateTitle": "Sub-question"
     },
     "difficultyLevels": {
       "title": "Configure Difficulty Level",
@@ -1228,8 +1246,8 @@
     "radioOptions": {
       "yes": "Yes",
       "no": "No",
-      "defineHere": "Define Here",
-      "facultyToChoose": "Faculty to Choose"
+      "defineHere": "Define here",
+      "facultyToChoose": "Faculty to choose"
     },
     "createTitle": "Create Tools",
     "basicInfo": "Basic Info",
@@ -1256,6 +1274,8 @@
       "activate": "Activate Tool",
       "deactivate": "Deactivate Tool"
     },
-    "addTool": "Add Tool"
+    "addTool": "Select New Tool",
+    "selectOption": "Select Option",
+    "toolSelection": "Tool Selection"
   }
 }

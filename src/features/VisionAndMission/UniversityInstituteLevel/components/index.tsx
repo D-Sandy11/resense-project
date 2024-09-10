@@ -198,7 +198,7 @@ const UniverSityInstituteComponent: React.FC<IUniverSityInstituteComponentProps>
                 <AntdFlex vertical className="collapse-card-list">
                   <AntdFlex className="collapse-card-head" justify="space-between">
                     <Text className="fs-3 fw-bold">{translator("visiosnAndMission.universityOrInstitue.vision")}</Text>
-                    <Text className="fs-3 fw-bold" type="secondary">
+                    <Text type="success" className="fs-3 fw-bold">
                       {translator("visiosnAndMission.universityOrInstitue.approvedBy")}:
                       {item.attributes.vision_approved_in}
                     </Text>
@@ -210,7 +210,7 @@ const UniverSityInstituteComponent: React.FC<IUniverSityInstituteComponentProps>
                 <AntdFlex vertical className="collapse-card-list">
                   <AntdFlex className="collapse-card-head" justify="space-between">
                     <Text className="fs-3 fw-bold">{translator("visiosnAndMission.universityOrInstitue.mission")}</Text>
-                    <Text type="secondary" className="fs-3 fw-bold">
+                    <Text type="success" className="fs-3 fw-bold">
                       {translator("visiosnAndMission.universityOrInstitue.approvedBy")}:
                       {item.attributes.mission_approved_in}
                     </Text>

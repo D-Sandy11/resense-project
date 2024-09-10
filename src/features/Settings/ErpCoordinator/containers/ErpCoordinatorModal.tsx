@@ -12,7 +12,7 @@ import { setNotification } from "@/shared/Notification/slice";
 import { useAppDispatch } from "@/redux/reduxHooks";
 import { s3ClientSingleton } from "@/shared/DigitalOceanDocsUtils/Containers/S3Client";
 import { useDeleteDocumentsMutation } from "@/shared/DigitalOceanDocsUtils/api";
-import erpCoordinatorsApi from "../api";
+import erpCoordinatorsApi, { useGetErpCoordinatorsAcademicListQuery } from "../api";
 
 import translator from "@/i18n/translator";
 
@@ -36,6 +36,8 @@ export interface UploadedFile {
 const ErpCoordinatorModal: React.FC<IErpCoordinatorModal> = ({ formik, erpCoordinatorType, selectedAction = ADD }) => {
   const dispatch = useAppDispatch();
 
+  const { data: academicCordinatorType } = useGetErpCoordinatorsAcademicListQuery();
+
   // ------------------------------------------------------------------------------------------------------------------------
 
   // File selector function
@@ -44,51 +46,78 @@ const ErpCoordinatorModal: React.FC<IErpCoordinatorModal> = ({ formik, erpCoordi
   const maxSizeMB = 5;
   const maxSizeBytes = maxSizeMB * 1024 * 1024;
 
+  // const onFileChange = (info: UploadChangeParam<UploadFile<File>>) => {
+  //   const fileList: UploadedFile[] = info.fileList
+  //     // .filter((file) => {
+  //     //   if (file.originFileObj && file.originFileObj.size > maxSizeBytes) {
+  //     //     return false; // Exclude files that exceed the size limit
+  //     //   }
+  //     //   return true;
+  //     // })
+  //     .map((file) => {
+  //       console.log(file.status);
+  //       return {
+  //         uid: file.uid,
+  //         name: file.name,
+  //         status: file.status ?? "done",
+  //         originFileObj: file.originFileObj as File,
+  //       };
+  //     });
+
+  //   const uploadedDocList: any = formik?.values.documents?.map((file) => file) || [];
+
+  //   // Create a set of existing UIDs for quick lookup
+  //   const existingUIDs = new Set(uploadedDocList.map((file: any) => file.uid));
+
+  //   fileList.forEach((file) => {
+  //     if (!existingUIDs.has(file.uid)) {
+  //       uploadedDocList.push(file.originFileObj);
+  //     }
+  //   });
+
+  //   // const { file } = info;
+
+  //   // const newlyUploadedFile = {
+  //   //   uid: file.uid,
+  //   //   name: file.name,
+  //   //   status: file.status ?? "done",
+  //   //   originFileObj: file,
+  //   // };
+
+  //   // uploadedDocList?.push(newlyUploadedFile);
+
+  //   formik.setFieldValue(
+  //     "documents",
+  //     // fileList.map((file) => file.originFileObj),
+  //     uploadedDocList,
+  //   );
+  // };
+
   const onFileChange = (info: UploadChangeParam<UploadFile<File>>) => {
-    const fileList: UploadedFile[] = info.fileList
-      // .filter((file) => {
-      //   if (file.originFileObj && file.originFileObj.size > maxSizeBytes) {
-      //     return false; // Exclude files that exceed the size limit
-      //   }
-      //   return true;
-      // })
-      .map((file) => {
-        console.log(file.status);
-        return {
+    const { file } = info;
+
+    // Get the current document list from the form values
+    let uploadedDocList = formik.values.documents || [];
+
+    // Handle file removal
+    if (file.status === "removed") {
+      uploadedDocList = uploadedDocList.filter((existingFile: UploadedFile) => existingFile.uid !== file.uid);
+    } else {
+      // Handle file addition
+      const existingFile = uploadedDocList.find((existingFile: UploadedFile) => existingFile.uid === file.uid);
+
+      if (!existingFile) {
+        uploadedDocList.push({
           uid: file.uid,
           name: file.name,
           status: file.status ?? "done",
           originFileObj: file.originFileObj as File,
-        };
-      });
-
-    const uploadedDocList: any = formik?.values.documents?.map((file) => file) || [];
-
-    // Create a set of existing UIDs for quick lookup
-    const existingUIDs = new Set(uploadedDocList.map((file: any) => file.uid));
-
-    fileList.forEach((file) => {
-      if (!existingUIDs.has(file.uid)) {
-        uploadedDocList.push(file.originFileObj);
+        });
       }
-    });
+    }
 
-    // const { file } = info;
-
-    // const newlyUploadedFile = {
-    //   uid: file.uid,
-    //   name: file.name,
-    //   status: file.status ?? "done",
-    //   originFileObj: file,
-    // };
-
-    // uploadedDocList?.push(newlyUploadedFile);
-
-    formik.setFieldValue(
-      "documents",
-      // fileList.map((file) => file.originFileObj),
-      uploadedDocList,
-    );
+    // Update the form with the new document list
+    formik.setFieldValue("documents", uploadedDocList);
   };
 
   const beforeUpload = (file: File) => {
@@ -128,8 +157,6 @@ const ErpCoordinatorModal: React.FC<IErpCoordinatorModal> = ({ formik, erpCoordi
 
     console.log("deleteApiCallResponse", deleteApiCallResponse);
   };
-
-  console.log("first------------------", formik.values.documents);
 
   const deleteDocumentFromDigitalOcean = async (filePath: string) => {
     const deleteFromDigitalOceanResponse = await s3ClientSingleton.deleteFile(filePath);
@@ -175,6 +202,7 @@ const ErpCoordinatorModal: React.FC<IErpCoordinatorModal> = ({ formik, erpCoordi
       onFileChange={onFileChange}
       beforeUpload={beforeUpload}
       handleViewFileClick={handleViewFileClick}
+      academicCordinatorType={academicCordinatorType?.data}
       // handleRemoveFile={handleRemoveFile}
       handleDeleteFile={handleDeleteFile}
     />

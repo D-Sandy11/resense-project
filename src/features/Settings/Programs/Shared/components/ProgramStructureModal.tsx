@@ -27,7 +27,7 @@ const { SEMESTER, TRIMESTER } = ACADEMIC_PATTERN_CONSTANTS;
 const { PROGRAM_STRUCTURE, TERM_DISPLAY_PREFERENCE } = FORM_KEYS;
 
 interface IProgramStructureModal {
-  isActiveStatus: boolean;
+  isEditMode: boolean;
   programStructureData: any;
   programStructureOptions: ISelectOption[];
   handleOnProgramStructure: (value: string) => void;
@@ -38,7 +38,7 @@ interface IProgramStructureModal {
 }
 
 const ProgramStructureModal: React.FC<IProgramStructureModal> = ({
-  isActiveStatus,
+  isEditMode,
   programStructureData,
   programStructureOptions,
   handleOnProgramStructure,
@@ -65,7 +65,7 @@ const ProgramStructureModal: React.FC<IProgramStructureModal> = ({
             ]}
           >
             <AntdSelect
-              disabled={isActiveStatus || isViewMode}
+              disabled={isEditMode || isViewMode}
               options={programStructureOptions}
               onChange={handleOnProgramStructure}
             />

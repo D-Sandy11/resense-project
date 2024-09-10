@@ -76,7 +76,8 @@ const ErpCoordinatorsListing: React.FC = () => {
   const location = useLocation();
   const currentPath: string = location.pathname.split("/").pop() ?? "";
 
-  const currentErpCoordinatorType = erpCoordinatorTypesForGetListApi.find((type) => type.label === currentPath)?.value;
+  const currentErpCoordinatorType =
+    erpCoordinatorTypesForGetListApi.find((type) => type.label === currentPath)?.value || "academic_coordinator";
 
   // ---------------------------------------------------------------------------------------------------------------
 
@@ -109,7 +110,7 @@ const ErpCoordinatorsListing: React.FC = () => {
 
       const response = await uploadDocument(saveDocUrlsToBackendRequestParams);
 
-      // TODO:
+      // TODO:erp_coordinator_type
       // const allUploadsSuccessful = response?.data?.data.every((response) => result === true);
 
       // if (allUploadsSuccessful) {
@@ -193,6 +194,7 @@ const ErpCoordinatorsListing: React.FC = () => {
 
   const handleOnCancel = () => {
     formik.resetForm();
+    formik.setFieldValue("documents", []);
     toggleIsAddErpCoordinatorModalOpen();
   };
 
@@ -203,7 +205,6 @@ const ErpCoordinatorsListing: React.FC = () => {
   // ---------------------------------------------------------------------------------------------------------------
 
   // Create ERP Coordinator
-
   const createErpCoordinatorClick = async () => {
     const erpCoordinatorData = {
       erp_coordinator: {
@@ -212,6 +213,9 @@ const ErpCoordinatorsListing: React.FC = () => {
         erp_coordinator_type: currentErpCoordinatorType || "",
         from_date: formik.values.from,
         to_date: formik.values.to,
+        ...(currentErpCoordinatorType === "academic_coordinator" && {
+          position_uid: formik.values.coordinatorType || "",
+        }),
       },
     };
 

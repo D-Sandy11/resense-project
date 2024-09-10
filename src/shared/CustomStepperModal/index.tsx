@@ -4,6 +4,8 @@ import React, { useState } from "react";
 import { AntdButton, AntdFlex, AntdForm, AntdModal, Typography } from "@/core/AntdWrappers";
 import CustomStepper, { IStepItem } from "../CustomStepper";
 import CustomSpinner from "../CustomSpinner";
+import { PROGRAM_STATUS } from "@/features/Settings/Programs/constants";
+import ConfirmationModal from "../ConfirmationModal";
 
 const { Title } = Typography;
 
@@ -13,7 +15,14 @@ interface ICustomStepperModal {
   width?: number;
   formName: string;
   closable?: boolean;
-  steps: (form: any, currentStep: number, isDraft?: boolean, status?: string, isViewMode?: boolean) => IStepItem[];
+  steps: (
+    form: any,
+    currentStep: number,
+    isDraft?: boolean,
+    status?: string,
+    isViewMode?: boolean,
+    uid?: string,
+  ) => IStepItem[];
   primaryButtonText: string;
   isDanger?: boolean;
   cancelText?: string;
@@ -24,7 +33,7 @@ interface ICustomStepperModal {
     isLastStep: boolean,
     nextStep: () => void,
     isDraft: boolean,
-    resetFormFields: () => void,
+    handleCancel: () => void,
   ) => void;
   isDraftButton?: boolean;
   initialValues?: any;
@@ -32,6 +41,11 @@ interface ICustomStepperModal {
   status?: string;
   isLoading?: boolean;
   isViewMode?: boolean;
+  confirmationTitle?: any;
+  confirmationMsg?: any;
+  confirmationPrimaryText?: any;
+  confirmationCancelText?: any;
+  uid?: string;
 }
 
 const CustomStepperModal: React.FC<ICustomStepperModal> = ({
@@ -52,12 +66,21 @@ const CustomStepperModal: React.FC<ICustomStepperModal> = ({
   status,
   isLoading = false,
   isViewMode = false,
+  confirmationTitle = "Confirm Cancellation",
+  confirmationMsg = "Are you sure you want to cancel? All unsaved changes will be lost.",
+  confirmationPrimaryText = "Save As Draft",
+  confirmationCancelText = "Yes - Cancel",
+  uid = "",
 }) => {
   const [currentStep, setCurrentStep] = useState(0);
   const [isDraft, setIsDraft] = useState(false);
   const [isDirty, setIsDirty] = useState(false); // Track if the form is dirty
+  const [isConfirmationModalVisible, setIsConfirmationModalVisible] = useState(false);
+  const toggleConfirmationModal = () => setIsConfirmationModalVisible(!isConfirmationModalVisible);
 
   const [form] = AntdForm.useForm();
+
+  const isLastStep = currentStep !== steps(form, currentStep).length - 1;
 
   const nextStep = () => setCurrentStep((prev) => prev + 1);
   const prevStep = () => {
@@ -65,9 +88,8 @@ const CustomStepperModal: React.FC<ICustomStepperModal> = ({
     setIsDirty(false);
   };
 
+  // Handle on Finish
   const handleFinish = () => {
-    const isLastStep = currentStep !== steps(form, currentStep).length - 1;
-
     if (!isDirty && !isDraft) {
       // If no changes were made, skip the API call and go to the next step
       if (isLastStep) {
@@ -90,18 +112,17 @@ const CustomStepperModal: React.FC<ICustomStepperModal> = ({
       form
         .validateFields(fieldsToValidate)
         .then((filteredValues) => {
-          handleOnSubmit(filteredValues, currentStep, isLastStep, nextStep, isDraft, resetFormFields);
+          handleOnSubmit(filteredValues, currentStep, isLastStep, nextStep, isDraft, handleCancel);
         })
         .catch((errorInfo) => {
           console.log("Validation Failed:", errorInfo);
         });
     } else {
       // Full validation for submission
-
       form
         .validateFields()
         .then((values) => {
-          handleOnSubmit(values, currentStep, isLastStep, nextStep, isDraft, resetFormFields);
+          handleOnSubmit(values, currentStep, isLastStep, nextStep, isDraft, handleCancel);
         })
         .catch((errorInfo) => {
           console.log("Validation Failed:", errorInfo);
@@ -109,15 +130,21 @@ const CustomStepperModal: React.FC<ICustomStepperModal> = ({
     }
   };
 
-  const resetFormFields = () => {
-    form.resetFields();
-  };
-
+  // Handle on cancel click
   const handleCancel = () => {
     handleOnCancel();
     setCurrentStep(0);
-    resetFormFields();
-    setIsDirty(false); // Reset dirty state
+    form.resetFields();
+    setIsDirty(false);
+  };
+
+  //Added confirmation modal in case of program creation or draft
+  const handleOnConfirmationCancel = () => {
+    if (status !== PROGRAM_STATUS.ACTIVE && status !== PROGRAM_STATUS.CLOSED && !isViewMode) {
+      toggleConfirmationModal();
+    } else {
+      handleCancel();
+    }
   };
 
   React.useEffect(() => {
@@ -135,55 +162,78 @@ const CustomStepperModal: React.FC<ICustomStepperModal> = ({
   };
 
   return (
-    <AntdModal
-      title={
-        <AntdFlex justify="space-between" align="center">
-          <Title level={5} className="fw-bold">
-            {title}
-          </Title>
-        </AntdFlex>
-      }
-      open={isOpen}
-      footer={
-        <AntdFlex justify="end" className="d-flex align-center rs-action-footer ">
-          <AntdFlex justify="end" className="modal-header-action-btn">
-            {currentStep > 0 && (
-              <AntdButton onClick={prevStep} type="primary">
-                Back
-              </AntdButton>
-            )}
-            {isDraftButton && (
-              <AntdButton form="wizardForm" danger={isDanger} type="default" onClick={handleDraftClick}>
-                {"Save as Draft"}
-              </AntdButton>
-            )}
-            <AntdButton form="wizardForm" danger={isDanger} type="primary" onClick={handleSubmitClick}>
-              {currentStep === steps(form, currentStep).length - 1 ? "Done" : primaryButtonText}
-            </AntdButton>
-            <AntdButton onClick={handleCancel}>{cancelText}</AntdButton>
+    <>
+      <AntdModal
+        title={
+          <AntdFlex justify="space-between" align="center">
+            <Title level={5} className="fw-bold">
+              {title}
+            </Title>
           </AntdFlex>
-        </AntdFlex>
-      }
-      width={width}
-      closable={closable}
-      className={className}
-    >
-      {isLoading ? (
-        <CustomSpinner />
-      ) : (
-        <AntdForm
-          form={form}
-          name={formName}
-          onFinish={handleFinish}
-          layout="vertical"
-          initialValues={initialValues}
-          id="wizardForm"
-          onValuesChange={() => setIsDirty(true)} // Set dirty state on value change
-        >
-          <CustomStepper steps={steps(form, currentStep, isDraft, status, isViewMode)} current={currentStep} />
-        </AntdForm>
-      )}
-    </AntdModal>
+        }
+        open={isOpen}
+        footer={
+          <AntdFlex justify="end" className="d-flex align-center rs-action-footer ">
+            <AntdFlex justify="end" className="modal-header-action-btn">
+              {currentStep > 0 && (
+                <AntdButton onClick={prevStep} type="primary">
+                  Back
+                </AntdButton>
+              )}
+              {isDraftButton && (
+                <AntdButton form="wizardForm" danger={isDanger} type="default" onClick={handleDraftClick}>
+                  {"Save as Draft"}
+                </AntdButton>
+              )}
+              <AntdButton form="wizardForm" danger={isDanger} type="primary" onClick={handleSubmitClick}>
+                {currentStep === steps(form, currentStep).length - 1 ? "Done" : primaryButtonText}
+              </AntdButton>
+              <AntdButton onClick={handleOnConfirmationCancel}>{cancelText}</AntdButton>
+            </AntdFlex>
+          </AntdFlex>
+        }
+        width={width}
+        closable={closable}
+        className={className}
+      >
+        {isLoading ? (
+          <CustomSpinner />
+        ) : (
+          <AntdForm
+            form={form}
+            name={formName}
+            onFinish={handleFinish}
+            layout="vertical"
+            initialValues={initialValues}
+            id="wizardForm"
+            onValuesChange={() => setIsDirty(true)}
+          >
+            <CustomStepper
+              steps={steps(form, currentStep, isDraft, status, isViewMode, uid)}
+              current={currentStep}
+              onStepChange={(step) => setCurrentStep(step)}
+            />
+          </AntdForm>
+        )}
+      </AntdModal>
+      <ConfirmationModal
+        isModalOpen={isConfirmationModalVisible}
+        confirmationTitle={confirmationTitle}
+        confirmationMsg={confirmationMsg}
+        onConfirmOk={() => {
+          handleDraftClick();
+          toggleConfirmationModal();
+        }}
+        confirmationPrimaryText={confirmationPrimaryText}
+        onConfirmCancel={() => {
+          toggleConfirmationModal();
+          handleCancel();
+        }}
+        confirmationCancelText={confirmationCancelText}
+        isDanger={true}
+        className="rs-org-modal rs-org-modal-sm"
+      />
+    </>
   );
 };
 

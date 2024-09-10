@@ -25,7 +25,7 @@ import { useFetchProgramStructureConstantsQuery } from "@/features/Settings/Acad
 
 import { DEPARTMENT, FORM_KEYS, INSTITUTE, PROGRAM_STATUS } from "../../constants";
 import { CLOSE_PROGRAM, DELETE, EDIT, PROGRAM_TYPES } from "@/features/Settings/constants";
-import { processProgramQualTitle, programActionList, updatedInitialValues } from "../../utils";
+import { instituteSteps, processProgramQualTitle, programActionList, steps, updatedInitialValues } from "../../utils";
 import translator from "@/i18n/translator";
 import { IProgramAttributes } from "../../program";
 
@@ -128,6 +128,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, isDep
     isLastStep: any,
     nextStep: any,
     isDraft: boolean,
+    handleCancel: () => void,
   ) => {
     // Need to handle conditon for step 2 explicitly as we need to format payload
     if (currentStep === 2) {
@@ -153,7 +154,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, isDep
 
       if (data?.success && isLastStep) {
         if (isDraft) {
-          toggleModal();
+          handleCancel();
           refetch();
         } else {
           nextStep();
@@ -171,14 +172,14 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, isDep
 
       if (data?.success) {
         if (isDraft) {
-          toggleModal();
+          handleCancel();
           refetch();
         } else {
           if (isLastStep) {
             refetch();
             nextStep();
           } else {
-            toggleModal();
+            handleCancel();
           }
         }
       }
@@ -239,6 +240,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, isDep
       setSelectedAction={setSelectedAction}
       handleOnEditSubmit={handleOnEditSubmit}
       isCustomStepperModal={isEdit}
+      steps={isDepartment ? steps : instituteSteps}
       customStepperTitle={
         isDepartment
           ? translator("settings.program.editDepartmentTitle")
@@ -249,6 +251,8 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, isDep
       className={isDelete ? "rs-org-modal rs-org-modal-sm" : "rs-org-modal rs-org-modal-md"}
       initialValues={updatedInitialValues(programData, processedData)}
       isLoading={isLoading}
+      confirmationTitle={translator("settings.program.confirmModal.title")}
+      confirmationMsg={translator("settings.program.confirmModal.message")}
     >
       <AntdForm
         layout="vertical"

@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { skipToken } from "@reduxjs/toolkit/query";
 
 import ToolsModalBody from "../components/ToolsModalBody";
@@ -25,7 +25,7 @@ import {
   IToolsActionPopoverContainer,
   IToolsCreateValues,
 } from "@/features/Academics/EvaluationTools/Tools/Tools";
-import { ACTIVATE_FORM, DEACTIVATE_FORM, DELETE_FORM, UPDATE_FORM } from "../constants";
+import { ACTIVATE_FORM, B_UG, C_PG, DEACTIVATE_FORM, DELETE_FORM, UG_PG, UPDATE_FORM } from "../constants";
 
 const ToolsActionPopoverContainer: React.FC<IToolsActionPopoverContainer> = ({ item, actionList }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -70,12 +70,18 @@ const ToolsActionPopoverContainer: React.FC<IToolsActionPopoverContainer> = ({ i
   }, [showTools, form]);
 
   // to pass it in the edit field
-  const matchedEduLevel = allEduLevels?.data.edu_levels_list.find(
-    (eduLevel) => eduLevel.value === showTools?.edu_level,
-  )?.label;
+  const matchedEduLevel = useMemo(() => {
+    const eduLevelValue = showTools?.edu_level;
+
+    if (eduLevelValue === B_UG || eduLevelValue === C_PG) {
+      return UG_PG;
+    }
+
+    return allEduLevels?.data.edu_levels_list.find((eduLevel) => eduLevel.value === eduLevelValue)?.label;
+  }, [showTools?.edu_level, allEduLevels?.data.edu_levels_list]);
 
   const togglePopoverOpen = () => setIsOpen(!isOpen);
-  const toggleModal = () => setIsModalOpen(!isModalOpen);
+  const toggleModal = () => setIsModalOpen((status) => !status);
 
   // handle update function for Edit Tool
   const handleOnUpdate = useCallback(
@@ -145,7 +151,7 @@ const ToolsActionPopoverContainer: React.FC<IToolsActionPopoverContainer> = ({ i
       width={700}
       isModalOpen={isModalOpen}
       toggleModal={toggleModal}
-      className={!isDeleteAction ? "rs-org-modal rs-org-modal-md" : "rs-org-modal rs-org-modal-sm"}
+      className={!isDeleteAction ? "rs-org-modal rs-org-modal-md scrollable-modal" : "rs-org-modal rs-org-modal-sm"}
     >
       <ToolsModalBody
         formName={formName}

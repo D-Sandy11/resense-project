@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback, useRef } from "react";
+import React, { useEffect, /*useState,*/ useCallback, useRef } from "react";
 
 import ToolsComponent from "@/features/Academics/EvaluationTools/Tools/components";
 
@@ -19,27 +19,37 @@ import {
   IValueLabel,
 } from "@/features/Academics/EvaluationTools/Tools/Tools";
 import { IErrorResponse } from "@/features/Settings/settings";
+import { useAppDispatch, useAppSelector } from "@/redux/reduxHooks";
+import { RootState } from "@/redux/store";
+import {
+  resetState,
+  setSelectedEduLevel,
+  setSelectedEduLevelLabel,
+  toggleModalOpen,
+} from "@/features/Academics/EvaluationTools/Tools/slice";
+import { B_UG, C_PG, UG_PG } from "@/features/Academics/EvaluationTools/Tools/constants";
 
 const Tools: React.FC = () => {
   // State for controlling modal visibility
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  const dispatch = useAppDispatch();
+
+  const isModalOpen = useAppSelector((state: RootState) => state.tools.isModalOpen);
+  const selectedEduLevel = useAppSelector((state: RootState) => state.tools.selectedEduLevel);
+  const selectedEduLevelLabel = useAppSelector((state: RootState) => state.tools.selectedEduLevelLabel);
+
   const [form] = AntdForm.useForm();
 
   // Toggle modal visibility
-  const toggleModalOpen = () => setIsModalOpen(!isModalOpen);
+  const toggleModal = () => dispatch(toggleModalOpen());
 
   // Handle modal cancel action
   const handleOnCancel = () => {
     form.resetFields();
-    toggleModalOpen();
+    dispatch(resetState());
   };
 
   // Fetching education levels
   const { data: allEduLevels, isFetching: isEduLevelsFetching } = useFetchEduLevelsQuery();
-
-  // State to manage the selected education level
-  const [selectedEduLevel, setSelectedEduLevel] = useState<string>();
-  const [selectedEduLevelLabel, setSelectedEduLevelLabel] = useState<string>();
 
   // Fetching active tools based on the selected education level
   const { data: activeToolsList, isLoading: activeToolsIsLoading } = useFetchToolListQuery({
@@ -68,25 +78,23 @@ const Tools: React.FC = () => {
   // Ref to handle the initial fetch logic
   const initialFetchHandled = useRef(false);
 
-  // Set initial selected education level when the data is available
-  useEffect(() => {
-    if (!isEduLevelsFetching && allEduLevels?.data.edu_levels_list.length && !initialFetchHandled.current) {
-      const firstEduLevel = allEduLevels.data.edu_levels_list[0];
-
-      // Set the first education level as the default selected value
-      setSelectedEduLevel(firstEduLevel.value);
-      setSelectedEduLevelLabel(firstEduLevel.label);
-
-      // Mark initial fetch as handled to avoid resetting
-      initialFetchHandled.current = true;
-    }
-  }, [isEduLevelsFetching, allEduLevels]);
+  const modifiedEduLevelsList =
+    allEduLevels?.data?.edu_levels_list.reduce<Array<{ value: string; label: string }>>((acc, item) => {
+      if (item.value === B_UG || item.value === C_PG) {
+        if (!acc.some((el) => el.value === B_UG)) {
+          acc.push({ value: B_UG, label: UG_PG });
+        }
+      } else {
+        acc.push(item);
+      }
+      return acc;
+    }, []) || [];
 
   // Handle select change
   const handleEduLevelChange = (value: string, label: IValueLabel) => {
     form.setFieldValue("edu_level", value);
-    setSelectedEduLevel(label.value);
-    setSelectedEduLevelLabel(label.label);
+    dispatch(setSelectedEduLevel(label.value));
+    dispatch(setSelectedEduLevelLabel(label.label));
   };
 
   // Data transformation function
@@ -132,8 +140,9 @@ const Tools: React.FC = () => {
     async (values: IToolsCreateValues) => {
       const response = await addTool({ tool: values.tool }).unwrap();
       if (response.success) {
-        toggleModalOpen();
+        toggleModal();
         form.resetFields();
+        dispatch(resetState());
       } else {
         const error = response.errors as IErrorResponse;
 
@@ -144,21 +153,41 @@ const Tools: React.FC = () => {
         form.setFields(fieldErrors);
       }
     },
-    [addTool, toggleModalOpen, form],
+    [addTool, toggleModal, form],
   );
+
+  // Set initial selected education level when the data is available
+  useEffect(() => {
+    if (!isEduLevelsFetching && allEduLevels?.data.edu_levels_list.length && !initialFetchHandled.current) {
+      const firstEduLevel = allEduLevels.data.edu_levels_list[0];
+
+      // Dispatch to set the first education level in Redux
+      if (firstEduLevel.value === B_UG || firstEduLevel.value === C_PG) {
+        dispatch(setSelectedEduLevel(B_UG));
+        dispatch(setSelectedEduLevelLabel(UG_PG));
+      } else {
+        // Otherwise, set it normally
+        dispatch(setSelectedEduLevel(firstEduLevel.value));
+        dispatch(setSelectedEduLevelLabel(firstEduLevel.label));
+      }
+
+      // Mark initial fetch as handled to avoid resetting
+      initialFetchHandled.current = true;
+    }
+  }, [isEduLevelsFetching, allEduLevels, dispatch, modifiedEduLevelsList]);
 
   return (
     <ToolsComponent
       activeData={activeToolsList}
       inactiveData={inactiveToolsList}
-      eduLevels={allEduLevels}
+      eduLevels={modifiedEduLevelsList}
       selectedEduLevel={selectedEduLevel || ""}
       setSelectedEduLevel={setSelectedEduLevel}
       selectedEduLevelLabel={selectedEduLevelLabel || ""}
       handleEduLevelChange={handleEduLevelChange}
       form={form}
       isModalOpen={isModalOpen}
-      toggleModalOpen={toggleModalOpen}
+      toggleModalOpen={toggleModal}
       handleOnCancel={handleOnCancel}
       chooseMethodValues={toolsDropdownData}
       handleFormSubmit={handleOnSubmit}

@@ -138,17 +138,15 @@ export interface IQuestionBankComponent {
   handleAddOptions: () => void;
   isSubModalOpen: boolean;
   handleOnCancelSubModal: () => void;
-  toggleSubModal: () => void;
   handleAddSubQuestion: () => void;
-  handleEditSubQuestion: (index: number) => void;
   handleSubModalSubmit: (subQuestionData: ISubQuestion) => void;
   subQuestions: ISubQuestion[];
-  editingIndex: number | null;
-  comprehensive_question_form: FormInstance;
+  sub_question_form: FormInstance;
   handleDeleteSubQuestion: (indexToDelete: number) => void;
   handleButtonClick: () => void;
   handleRemoveOption: (string) => void;
   handleSetOptions: (string) => void;
+  handleOptionChange: (key: string, newValue: string) => void;
 }
 
 export interface IQuestionBankDropdownApiResponse {
@@ -172,39 +170,38 @@ export interface IQuestionTypeModalBody {
   handleAddOptions: () => void;
   isDeleteAction: boolean;
   isSubModalOpen: boolean;
-  toggleSubModal: () => void;
   handleOnCancelSubModal: () => void;
   handleButtonClick: () => void;
   handleAddSubQuestion: () => void;
-  handleEditSubQuestion: (index: number) => void;
   handleSubModalSubmit: (subQuestionData: ISubQuestion) => void;
   subQuestions: ISubQuestion[];
-  editingIndex: number | null;
-  comprehensive_question_form: FormInstance;
+  sub_question_form: FormInstance;
   handleDeleteSubQuestion: (indexToDelete: number) => void;
   handleRemoveOption: (string) => void;
   handleSetOptions: (string) => void;
+  handleOptionChange: (key: string, newValue: string) => void;
 }
 
 export interface IQuestionBankModalBody {
-  isComprehensiveQuestion: boolean;
+  isSubQuestion: boolean;
   form: FormInstance;
   formName: string;
   difficultyLevel: IDropdownValues[] | undefined;
   handleOnSubmitForm: (IQuestionBankApiCreateResponse) => void;
   options: { [key: string]: string } | undefined;
   questionType: string;
-  handleAddOptions?: () => void;
+  handleAddOptions?: (boolean) => void;
   isDeleteAction: boolean;
   initialValues: IQuestionBankApiCreateResponse | ISubQuestion;
   OpenDifficultyModel?: () => void;
   isSubModalOpen?: boolean;
-  toggleSubModal?: () => void;
   handleOnCancelSubModal?: () => void;
   handleButtonClick: () => void;
   handleSetOptions?: (string) => void;
-  handleRemoveOption: (string) => void;
+  handleRemoveOption: (string, boolan) => void;
   questionTypes?: IDropdownValues[];
+  isEditSubQuestion: boolean;
+  handleOptionChange: (key: string, newValue: string) => void;
 }
 
 export interface IComprehensiveQuestionModalBody {
@@ -219,18 +216,16 @@ export interface IComprehensiveQuestionModalBody {
   questionTypes: IDropdownValues[];
   isSubModalOpen: boolean;
   handleOnCancelSubModal: () => void;
-  toggleSubModal: () => void;
   handleAddSubQuestion: () => void;
-  handleEditSubQuestion: (index: number) => void;
   handleSubModalSubmit: (subQuestionData: ISubQuestion) => void;
   subQuestions: ISubQuestion[];
-  editingIndex: number | null;
-  comprehensive_question_form: FormInstance;
+  sub_question_form: FormInstance;
   handleDeleteSubQuestion: (indexToDelete: number) => void;
   handleButtonClick: () => void;
   handleSetOptions?: (string) => void;
   options?: { [key: string]: string } | undefined;
   handleRemoveOption: (string) => void;
+  handleOptionChange: (key: string, newValue: string) => void;
 }
 
 export interface IQuestionBankColumns {
@@ -272,6 +267,7 @@ export interface IDifficultyLevelComponenet {
   toggleModalOpen: () => void;
   handleOnSubmit: (values: IDifficultyLevelApiResponseAttributes) => void;
   handleOnCancel: () => void;
+  handleArrowClick: () => void;
 }
 
 export interface IDifficultyLevelModalBody {

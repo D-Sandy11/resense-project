@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 
 import QuestionBankModalBody from "@/features/Academics/QuestionBank/components/QuestionBankModalBody";
 
@@ -24,14 +24,15 @@ import CustomCkEditor from "@/shared/CustomCkEditor";
 import { initialValue, extractPlainText } from "@/features/Academics/QuestionBank/utils";
 import { humanizeText } from "@/utils/textUtils";
 
-import { FORM, QUESTION_TYPE } from "@/features/Academics/QuestionBank/constant";
+import { QUESTION_TYPE, SUB_QUESTION_FORM } from "@/features/Academics/QuestionBank/constant";
 import { IComprehensiveQuestionModalBody } from "@/features/Academics/QuestionBank/QuestionBank";
+import ComprehensionQuestionActionPopoverContainer from "@/features/Academics/QuestionBank/containers/ComprehensionQuestionActionPopoverContainer.tsx";
 
 const { Text } = AntdTypography;
 const { Item } = AntdForm;
 const { Panel } = AntdCollapse;
 
-const { TRUE_FALSE, MULTIPLE_CHOICE } = QUESTION_TYPE;
+const { ESSAY, TRUE_FALSE, MULTIPLE_CHOICE, MULTIPLE_RESPONSE } = QUESTION_TYPE;
 
 const ComprehensiveQuestionModalBody: React.FC<IComprehensiveQuestionModalBody> = ({
   form,
@@ -41,46 +42,46 @@ const ComprehensiveQuestionModalBody: React.FC<IComprehensiveQuestionModalBody> 
   isDeleteAction,
   initialValues,
   handleAddOptions,
-  OpenDifficultyModel,
   questionTypes,
   isSubModalOpen,
   handleOnCancelSubModal,
-  toggleSubModal,
   handleAddSubQuestion,
   handleSubModalSubmit,
   subQuestions,
-  editingIndex,
-  comprehensive_question_form,
+  sub_question_form,
   handleButtonClick,
   handleSetOptions,
   options,
   handleRemoveOption,
+  handleDeleteSubQuestion,
+  handleOptionChange,
 }) => {
+  const [questionCount, setQuestionCount] = useState(0);
+
+  useEffect(() => {
+    setQuestionCount(subQuestions.length + 1);
+  }, [subQuestions]);
+
   return (
-    <AntdForm
-      form={comprehensive_question_form}
-      layout="vertical"
-      initialValues={initialValues}
-      name={formName}
-      onFinish={handleOnSubmitForm}
-    >
+    <AntdForm form={form} layout="vertical" initialValues={initialValues} name={formName} onFinish={handleOnSubmitForm}>
       {isDeleteAction ? (
-        <AntdFlex>
+        <AntdFlex className="text-truncate">
           <Text>
-            {translator("deleteConfirmationModalMsg")} {humanizeText("xyz")}?
+            {translator("deleteConfirmationModalMsg")}
+            {humanizeText(extractPlainText(initialValues?.question ?? "") || "")} ?
           </Text>
         </AntdFlex>
       ) : (
         <>
           <AntdFlex vertical={true}>
-            <AntdFlex vertical={true} gap={12}>
+            <AntdFlex vertical={true} gap={22}>
               <Text className="fs-5 fw-medium">{translator("questionBank.detail")}</Text>
               <AntdRow gutter={152}>
                 <AntdCol span={24}>
                   <Item
                     name="question"
-                    initialValue={initialValues?.question}
                     rules={[{ required: true, message: translator("questionBank.validations.question") }]}
+                    validateTrigger={["onBlur", "onChange"]}
                   >
                     <CustomCkEditor
                       editorType={"Inline"}
@@ -95,124 +96,142 @@ const ComprehensiveQuestionModalBody: React.FC<IComprehensiveQuestionModalBody> 
               </AntdRow>
             </AntdFlex>
             <AntdDivider />
-          </AntdFlex>
 
-          <AntdRow>
-            <AntdButton type="primary" onClick={handleAddSubQuestion}>
-              {translator("questionBank.subQuestion")}
-            </AntdButton>
-          </AntdRow>
+            <AntdFlex justify="space-between" gap={22}>
+              <Text className="fs-5 fw-medium">{translator("questionBank.subQuestions")}</Text>
+              <AntdButton type="primary" onClick={handleAddSubQuestion}>
+                {translator("questionBank.subQuestion")}
+              </AntdButton>
+            </AntdFlex>
 
-          <AntdFlex vertical className="flex-1 ovf-y">
-            <AntdCollapse accordion className="rs-org-collapse vission-mission-collapse">
-              {subQuestions.map((item, index) => (
-                <Panel
-                  header={
-                    <AntdFlex className="rs-org-collapse-head" justify="space-between" align="middle" gap={20}>
-                      <AntdSpace size={30} className="flex-1">
-                        <Text className="rs-org-collapse-head-text fs-4 fw-medium">{`${item.question_type}`}</Text>
-                        <Text className="rs-org-collapse-head-text fs-4 fw-medium">|</Text>
-                        <Text className="rs-org-collapse-head-text fs-4 fw-medium">
-                          {extractPlainText(item.question ?? "")}
-                        </Text>
-                      </AntdSpace>
-                    </AntdFlex>
-                  }
-                  key={index}
-                >
-                  <AntdFlex vertical className="collapse-card-list">
-                    <AntdFlex vertical className="collapse-card-body">
-                      <CustomAsteriskMark value={translator("questionBank.question")} />
-                      <Text className="fs-4">{extractPlainText(item.question ?? "")}</Text>
-                      {Object.entries(item.options ?? {}).map(([key, value]) => (
-                        <AntdFlex vertical={true} gap={12} key={key}>
-                          <AntdRow gutter={60} key={key}>
-                            <AntdCol>
-                              <Text>{`${translator("questionBank.option")} ${key.toUpperCase()}`}</Text>
-                            </AntdCol>
-                            <AntdCol>
-                              <Text>{value}</Text>
-                            </AntdCol>
-                          </AntdRow>
+            <AntdFlex vertical={true} gap={22} style={{ marginTop: 16 }}>
+              <AntdFlex vertical className="flex-1 ovf-y">
+                <AntdCollapse accordion className="rs-org-collapse vission-mission-collapse">
+                  {subQuestions.map((item, index) => (
+                    <Panel
+                      header={
+                        <AntdFlex className="rs-org-collapse-head" justify="space-between" align="middle" gap={20}>
+                          <AntdSpace size={30} className="flex-1">
+                            <Text className="rs-org-collapse-head-text fs-4 fw-medium">{`${index + 1}.${item.question_type}`}</Text>
+                            <Text className="rs-org-collapse-head-text fs-4 fw-medium">|</Text>
+                            <Text className="rs-org-collapse-head-text fs-4 fw-medium">
+                              {extractPlainText(item.question ?? "")}
+                            </Text>
+                          </AntdSpace>
+                          <ComprehensionQuestionActionPopoverContainer
+                            item={subQuestions[index]}
+                            index={index}
+                            difficultyLevel={difficultyLevel ?? []}
+                            handleSubModalSubmit={handleSubModalSubmit}
+                            handleDeleteSubQuestion={handleDeleteSubQuestion}
+                          />
                         </AntdFlex>
-                      ))}
-                      <AntdRow>
-                        <AntdCol>
-                          <CustomAsteriskMark value={translator("questionBank.rightAnswer")} />
-                        </AntdCol>
-                        <AntdCol>
-                          {item.question_type === MULTIPLE_CHOICE || item.question_type === TRUE_FALSE ? (
-                            <Item
-                              name="correct_answer"
-                              rules={[
-                                { required: true, message: translator("questionBank.validations.correct_answer") },
-                              ]}
-                            >
-                              <AntdRadio.Group>
-                                {Object.keys(item.options ?? {}).map((key) => (
-                                  <AntdRadio value={key} key={key}>
-                                    {`${translator("questionBank.option")} ${key.toUpperCase()}`}
-                                  </AntdRadio>
+                      }
+                      key={index}
+                    >
+                      <AntdFlex vertical className="collapse-card-list">
+                        <AntdFlex vertical className="collapse-card-body" gap={20}>
+                          <AntdFlex vertical>
+                            <CustomAsteriskMark value={translator("questionBank.question")} />
+                            <Text className="fs-4 form-text">{extractPlainText(item.question ?? "")}</Text>
+                          </AntdFlex>
+
+                          {item.question_type !== ESSAY && (
+                            <>
+                              <AntdFlex vertical>
+                                <CustomAsteriskMark value={translator("questionBank.option")} />
+                                {Object.entries(item.options ?? {}).map(([key, value]) => (
+                                  <AntdFlex vertical={true} gap={22} key={key}>
+                                    <AntdRow gutter={22}>
+                                      <AntdCol>
+                                        <Text>{`${translator("questionBank.option")} ${key}`}</Text>
+                                      </AntdCol>
+                                      <AntdCol>
+                                        <Text>{value}</Text>
+                                      </AntdCol>
+                                    </AntdRow>
+                                  </AntdFlex>
                                 ))}
-                              </AntdRadio.Group>
-                            </Item>
-                          ) : (
-                            <Item
-                              name="correct_answer"
-                              initialValue={item?.correct_answer}
-                              rules={[
-                                { required: true, message: translator("questionBank.validations.correct_answer") },
-                              ]}
-                            >
-                              <Group value={item?.correct_answer}>
-                                {Object.keys(item.options ?? {}).map((key) => (
-                                  <AntdCheckbox value={key} key={key} checked={item.correct_answer?.includes(key)}>
-                                    {`${translator("questionBank.option")} ${key.toUpperCase()}`}
-                                  </AntdCheckbox>
-                                ))}
-                              </Group>
-                            </Item>
+                              </AntdFlex>
+                            </>
                           )}
-                        </AntdCol>
-                      </AntdRow>
-                    </AntdFlex>
-                  </AntdFlex>
-                </Panel>
-              ))}
-            </AntdCollapse>
+
+                          {item.question_type === ESSAY && (
+                            <AntdFlex vertical>
+                              <CustomAsteriskMark value={translator("questionBank.refernceAnswer")} />
+
+                              {Object.entries(item.options ?? {}).map(([key, value]) => (
+                                <AntdFlex vertical={true} key={key}>
+                                  <Text>{value}</Text>
+                                </AntdFlex>
+                              ))}
+                            </AntdFlex>
+                          )}
+
+                          {(item.question_type === MULTIPLE_CHOICE ||
+                            item.question_type === MULTIPLE_RESPONSE ||
+                            item.question_type === TRUE_FALSE) && (
+                            <>
+                              <AntdFlex vertical>
+                                <CustomAsteriskMark value={translator("questionBank.rightAnswer")} />
+                                {item.question_type === MULTIPLE_CHOICE || item.question_type === TRUE_FALSE ? (
+                                  <AntdRadio.Group value={item.correct_answer?.[0]}>
+                                    {Object.keys(item.options ?? {}).map((key) => (
+                                      <AntdRadio value={key} key={key} defaultChecked>
+                                        {`${translator("questionBank.option")} ${key}`}
+                                      </AntdRadio>
+                                    ))}
+                                  </AntdRadio.Group>
+                                ) : (
+                                  <Group value={item?.correct_answer}>
+                                    {Object.keys(item.options ?? {}).map((key) => (
+                                      <AntdCheckbox value={key} key={key} checked={item.correct_answer?.includes(key)}>
+                                        {`${translator("questionBank.option")} ${key}`}
+                                      </AntdCheckbox>
+                                    ))}
+                                  </Group>
+                                )}
+                              </AntdFlex>
+                            </>
+                          )}
+                        </AntdFlex>
+                      </AntdFlex>
+                    </Panel>
+                  ))}
+                </AntdCollapse>
+              </AntdFlex>
+            </AntdFlex>
           </AntdFlex>
 
           {isSubModalOpen && (
             <CustomModal
               className="rs-org-modal rs-org-modal-md"
-              title={translator("questionBank.modal.createTitle")}
+              title={`${translator("questionBank.modal.subQuestionCreateTitle")} ${questionCount}`}
               isOpen={isSubModalOpen}
               footer={null}
               closable={false}
-              primaryButtonText={translator("questionBank.modal.createButton")}
+              primaryButtonText={translator("questionBank.modal.add")}
               cancelText={translator("questionBank.modal.cancelButton")}
-              handlePrimaryButtonClick={form.submit}
+              handlePrimaryButtonClick={sub_question_form.submit}
               handleOnCancel={handleOnCancelSubModal}
             >
               <QuestionBankModalBody
-                form={form}
-                formName={FORM}
+                form={sub_question_form}
+                formName={SUB_QUESTION_FORM}
                 handleOnSubmitForm={handleSubModalSubmit}
                 difficultyLevel={difficultyLevel}
                 options={options}
                 questionType={""}
-                initialValues={editingIndex !== null ? subQuestions[editingIndex] : initialValue}
+                initialValues={initialValue}
                 handleAddOptions={handleAddOptions}
                 isDeleteAction={false}
-                OpenDifficultyModel={OpenDifficultyModel}
-                isSubModalOpen={isSubModalOpen}
-                toggleSubModal={toggleSubModal}
-                handleOnCancelSubModal={handleOnCancelSubModal}
                 handleButtonClick={handleButtonClick}
-                isComprehensiveQuestion={true}
+                isSubQuestion={true}
+                isEditSubQuestion={false}
                 questionTypes={questionTypes}
                 handleSetOptions={handleSetOptions}
                 handleRemoveOption={handleRemoveOption}
+                handleOptionChange={handleOptionChange}
               />
             </CustomModal>
           )}
