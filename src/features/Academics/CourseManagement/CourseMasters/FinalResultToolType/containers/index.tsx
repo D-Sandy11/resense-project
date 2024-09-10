@@ -55,6 +55,7 @@ const FinalResultToolTypeContainer: React.FC = () => {
 
   const handleOnCancel = () => {
     toggleModalOpen();
+    form.resetFields();
   };
 
   return (
