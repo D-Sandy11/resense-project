@@ -65,7 +65,6 @@ const Settings = () => {
     const currentPath = parts[2];
 
     const matchingMenuItem = menuData.find((item) => item.path.includes(currentPath));
-
     if (matchingMenuItem) {
       setActiveMenuItem(matchingMenuItem.path);
     }

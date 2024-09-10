@@ -25,12 +25,14 @@ const ActiveToolsComponent: React.FC<IActiveToolsComponent> = ({
   toggleModalOpen,
   title,
   handleFormSubmit,
+  length,
   selectedEduLevel,
   selectedEduLevelLabel,
   pageSize,
   setPageSize,
   setCurrentPage,
   handleOnSearch,
+  handleTableChange,
   transformToolData,
 }) => {
   return (
@@ -44,7 +46,7 @@ const ActiveToolsComponent: React.FC<IActiveToolsComponent> = ({
 
         {/* Buttons Section */}
         <AntdFlex>
-          <AntdButton disabled type="default">
+          <AntdButton disabled style={{ backgroundColor: "#a7bfed", color: "white" }}>
             {translator("evaluationTools.import")}
           </AntdButton>
           <AntdButton onClick={toggleModalOpen} className="ml-1" type="primary">
@@ -52,6 +54,7 @@ const ActiveToolsComponent: React.FC<IActiveToolsComponent> = ({
           </AntdButton>
         </AntdFlex>
       </AntdFlex>
+
       {/* Search Section */}
       <AntdRow gutter={70}>
         <AntdCol span={9} className="ml-1 mt-1">
@@ -64,6 +67,7 @@ const ActiveToolsComponent: React.FC<IActiveToolsComponent> = ({
           />
         </AntdCol>
       </AntdRow>
+
       {/* Table Section */}
       <AntdFlex className="flex-1 ovf-auto mt-1 mx-1">
         <CustomTable
@@ -75,11 +79,14 @@ const ActiveToolsComponent: React.FC<IActiveToolsComponent> = ({
             showQuickJumper: true,
             showSizeChanger: true,
             pageSize: pageSize,
-            total: data?.length,
+            total: length,
             onChange: (page, pageSize) => {
               setCurrentPage(page);
               setPageSize(pageSize);
             },
+          }}
+          onChange={(pagination: { current?: number; pageSize?: number }, filters: Record<string, string[]>) => {
+            handleTableChange(pagination, filters); // Handle pagination and filters
           }}
           className="rs-org-scroll-table"
         />
