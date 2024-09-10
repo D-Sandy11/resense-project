@@ -79,7 +79,16 @@
       "IssuerLabel": "You must select at least one value under any of Position or Employee fields",
       "setText": "Set ",
       "processText": " Process",
-      "editText": "Edit "
+      "editText": "Edit ",
+      "pendingReview": "Note: By updating approver levels,",
+      "pendingRewiewOne": " all pending requests will go to the first approver",
+      "approverLevelHeader": "Approver Level",
+      "positionHeader": "Position",
+      "employeeHeader": "Employee",
+      "RequesterText": "Requester",
+      "positionEmployee": "Position/Employee",
+      "approverName": "Approver",
+      "levelTxt": "Level "
     },
     "uniInstDetails": {
       "title": "University/Institute Details",

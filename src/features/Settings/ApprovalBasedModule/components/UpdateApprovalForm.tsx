@@ -1,6 +1,17 @@
 import React, { useState, useEffect } from "react";
 
-import { AntdForm, AntdButton, Select, AntdRadio, Typography, Space, AntdDivider, AntdFlex } from "@/core/AntdWrappers";
+import {
+  AntdForm,
+  AntdButton,
+  Select,
+  AntdRadio,
+  Typography,
+  AntdDivider,
+  AntdFlex,
+  AntdRow,
+  AntdCol,
+  Space,
+} from "@/core/AntdWrappers";
 import { PlusOutlined, DeleteOutlined } from "@/core/AntdIconsWrappers";
 import { RadioChangeEvent } from "antd/lib";
 
@@ -12,7 +23,7 @@ import {
   IRequesterData,
 } from "@/features/Settings/ApprovalBasedModule/ApprovalBasedModule";
 
-const { Title, Text } = Typography;
+const { Text } = Typography;
 
 const ApprovalProcessForm: React.FC<IApprovalProcessFormProps> = ({
   approvalListData,
@@ -67,8 +78,8 @@ const ApprovalProcessForm: React.FC<IApprovalProcessFormProps> = ({
       if (requester && requester.data && requester.data.length > 0) {
         const firstRequester = requester.data[0].attributes;
         const userType = firstRequester.user_type || translator("settings.approvalBasedModule.positionEmployeeLabel");
-        updatedInitialValues.requester = userType;
-        setRequesterType(userType);
+        updatedInitialValues.requester = userType.toLowerCase();
+        setRequesterType(userType.toLowerCase());
 
         if (userType.toLowerCase() === translator("settings.approvalBasedModule.positionEmployeeLabel")) {
           const selectedPositions = requester.data
@@ -100,6 +111,8 @@ const ApprovalProcessForm: React.FC<IApprovalProcessFormProps> = ({
           const id = String(a.attributes.roleable_id); // Convert to string
           const type = a.attributes.roleable_type;
 
+          console.log("approvr", approver);
+
           if (type === translator("settings.approvalBasedModule.PositionName")) {
             positionsByLevel[level] = [...(positionsByLevel[level] || []), id];
           } else if (type === translator("settings.approvalBasedModule.EmployeeName")) {
@@ -112,6 +125,8 @@ const ApprovalProcessForm: React.FC<IApprovalProcessFormProps> = ({
           updatedInitialValues[`approverEmployee${level}`] = employeesByLevel[level] || [];
         });
       }
+
+      console.log(approver, updatedInitialValues);
 
       if (issuer && issuer.data && issuer.data.length > 0) {
         const selectedPositions = issuer.data
@@ -140,8 +155,7 @@ const ApprovalProcessForm: React.FC<IApprovalProcessFormProps> = ({
   };
 
   const removeApproverLevel = (level: number) => {
-    const updatedLevels = approverLevels.filter((l: number) => l !== level).map((l: number) => (l > level ? l - 1 : l)); // Renumber the levels after the removed one
-
+    const updatedLevels = approverLevels.filter((l: number) => l !== level);
     setApproverLevels(updatedLevels);
   };
 
@@ -164,130 +178,228 @@ const ApprovalProcessForm: React.FC<IApprovalProcessFormProps> = ({
   return (
     <AntdForm form={form} layout="vertical" onFinish={handleSubmit}>
       {/* Requester Section */}
-      <Title level={5}>Requester</Title>
-      <AntdForm.Item
-        name={translator("settings.approvalBasedModule.requesterNameForm")}
-        label={translator("settings.approvalBasedModule.selectRequester")}
-        rules={[{ required: true }]}
-      >
-        <AntdRadio.Group onChange={handleRequesterChange}>
-          <AntdRadio value={translator("settings.approvalBasedModule.requesterName")}>Student</AntdRadio>
-          <AntdRadio value={translator("settings.approvalBasedModule.EmployeeName")}>Employee</AntdRadio>
-          <AntdRadio value={translator("settings.approvalBasedModule.positionEmployeeLabel")}>
-            Position/Employee
-          </AntdRadio>
-        </AntdRadio.Group>
-      </AntdForm.Item>
-      {requesterType === translator("settings.approvalBasedModule.positionEmployeeLabel") && (
-        <AntdForm.Item label={translator("settings.approvalBasedModule.requesterFormItemLabel")}>
-          <Space size="large">
-            <AntdForm.Item name="requesterPosition" noStyle>
-              <Select
-                mode="multiple"
-                placeholder={translator("settings.approvalBasedModule.requesterPlaceHolder")}
-                style={{ width: 250 }}
-                options={positionData}
-              ></Select>
-            </AntdForm.Item>
-            <AntdForm.Item name="requesterEmployee" noStyle>
-              <Select
-                mode="multiple"
-                placeholder={translator("settings.approvalBasedModule.employeePlaceHolder")}
-                style={{ width: 250 }}
-                options={employeeData}
-              />
-            </AntdForm.Item>
-          </Space>
-        </AntdForm.Item>
-      )}
+      <AntdFlex vertical gap={22}>
+        <Text className="fs-5 fw-medium">{translator("settings.approvalBasedModule.RequesterText")}</Text>
 
-      {/* Approver Section */}
-      <AntdDivider />
-      <Title level={5}>Approver</Title>
-      <AntdForm.Item
-        name={translator("settings.approvalBasedModule.approvername")}
-        label={translator("settings.approvalBasedModule.approverLabel")}
-      >
-        <AntdRadio.Group onChange={handleApproverChange}>
-          <AntdRadio value={translator("settings.approvalBasedModule.yesLabel")}>
-            {translator("settings.approvalBasedModule.yesLabel")}
-          </AntdRadio>
-          <AntdRadio value={translator("settings.approvalBasedModule.noLabel")}>
-            {translator("settings.approvalBasedModule.noLabel")}
-          </AntdRadio>
-        </AntdRadio.Group>
-      </AntdForm.Item>
-      {approverEnabled && (
-        <>
-          <Text type="secondary">{translator("settings.approvalBasedModule.approverMessage")}</Text>
-          {approverLevels.map((level: number) => (
-            <Space key={level} align="baseline">
-              <AntdForm.Item label={`Level ${level}`} style={{ marginBottom: 0 }}>
-                <Space size="large">
-                  <AntdForm.Item name={`approverPosition${level}`} noStyle>
+        <AntdRow gutter={24} className="px-0.5">
+          <AntdCol span={10}>
+            <AntdForm.Item
+              name={translator("settings.approvalBasedModule.requesterNameForm")}
+              label={translator("settings.approvalBasedModule.selectRequester")}
+              rules={[{ required: true }]}
+            >
+              <AntdRadio.Group onChange={handleRequesterChange}>
+                <AntdRadio value={translator("settings.approvalBasedModule.requesterName")}>
+                  {translator("settings.approvalBasedModule.requesterName")}
+                </AntdRadio>
+                <AntdRadio value={translator("settings.approvalBasedModule.EmployeeName")}>
+                  {translator("settings.approvalBasedModule.EmployeeName")}
+                </AntdRadio>
+                <AntdRadio value={translator("settings.approvalBasedModule.positionEmployeeLabel")}>
+                  {translator("settings.approvalBasedModule.positionEmployee")}
+                </AntdRadio>
+              </AntdRadio.Group>
+            </AntdForm.Item>
+          </AntdCol>
+        </AntdRow>
+      </AntdFlex>
+
+      {requesterType === translator("settings.approvalBasedModule.positionEmployeeLabel") && (
+        <AntdFlex vertical>
+          <AntdForm.Item label={translator("settings.approvalBasedModule.requesterFormItemLabel")} className="px-0.5">
+            <AntdRow gutter={176}>
+              <AntdCol span={10}>
+                <Space direction="vertical" style={{ width: "100%" }}>
+                  <Text type="secondary">{translator("settings.approvalBasedModule.positionHeader")}</Text>
+                  <AntdForm.Item name="requesterPosition" noStyle>
                     <Select
                       mode="multiple"
                       placeholder={translator("settings.approvalBasedModule.requesterPlaceHolder")}
-                      style={{ width: 250 }}
+                      style={{ width: "100%" }}
                       options={positionData}
-                    ></Select>
+                    />
                   </AntdForm.Item>
-                  <AntdForm.Item name={`approverEmployee${level}`} noStyle>
+                </Space>
+              </AntdCol>
+              <AntdCol span={10}>
+                <Space direction="vertical" style={{ width: "100%" }}>
+                  <Text type="secondary">{translator("settings.approvalBasedModule.positionHeader")}</Text>
+                  <AntdForm.Item name="requesterEmployee" noStyle>
                     <Select
                       mode="multiple"
                       placeholder={translator("settings.approvalBasedModule.employeePlaceHolder")}
-                      style={{ width: 250 }}
+                      style={{ width: "100%" }}
                       options={employeeData}
-                    ></Select>
+                    />
                   </AntdForm.Item>
                 </Space>
-                {approverLevels.length > 1 && (
-                  <AntdButton
-                    icon={<DeleteOutlined />}
-                    onClick={() => removeApproverLevel(level)}
-                    type="text"
-                    className="p-0.5"
-                  />
-                )}
-              </AntdForm.Item>
-            </Space>
-          ))}
-          <AntdButton type="dashed" onClick={addApproverLevel} style={{ width: "60%" }}>
-            <PlusOutlined /> {translator("settings.approvalBasedModule.addApproverLabel")}
-          </AntdButton>
-          <AntdFlex>
-            {"Note: By updating approver levels," +
-              approvalListData?.data?.attributes?.no_of_pending_request +
-              " all pending requests will go to the first approver"}
-          </AntdFlex>
-        </>
+              </AntdCol>
+            </AntdRow>
+            <AntdDivider className="mb-0" />
+          </AntdForm.Item>
+        </AntdFlex>
       )}
+      {/* Approver Section */}
+
+      <AntdFlex vertical gap={22}>
+        <Text className="fs-5 fw-medium">{translator("settings.approvalBasedModule.approverName")}</Text>
+
+        <AntdForm.Item>
+          <AntdRow gutter={176} className="px-0.5">
+            <AntdCol span={10}>
+              <AntdForm.Item
+                name={translator("settings.approvalBasedModule.approvername")}
+                label={translator("settings.approvalBasedModule.approverLabel")}
+              >
+                <AntdRadio.Group onChange={handleApproverChange}>
+                  <AntdRadio value={translator("settings.approvalBasedModule.yesLabel")}>
+                    {translator("settings.approvalBasedModule.yesLabel")}
+                  </AntdRadio>
+                  <AntdRadio value={translator("settings.approvalBasedModule.noLabel")}>
+                    {translator("settings.approvalBasedModule.noLabel")}
+                  </AntdRadio>
+                </AntdRadio.Group>
+              </AntdForm.Item>
+            </AntdCol>
+          </AntdRow>
+        </AntdForm.Item>
+
+        {approverEnabled && (
+          <>
+            <AntdFlex vertical style={{ border: "1px solid #d9d9d9", padding: "16px", borderRadius: "4px" }}>
+              <AntdRow justify="space-between" style={{ marginBottom: "8px" }}>
+                <Text type="secondary">{translator("settings.approvalBasedModule.approverMessage")}</Text>
+              </AntdRow>
+
+              {/* Table Header Row */}
+              <AntdRow
+                gutter={[16, 16]}
+                style={{ backgroundColor: "#fafafa", padding: "8px 16px", borderRadius: "4px" }}
+              >
+                <AntdCol span={4}>
+                  <Text type="secondary">{translator("settings.approvalBasedModule.approverLevelHeader")}</Text>
+                </AntdCol>
+                <AntdCol span={9}>
+                  <Text type="secondary">{translator("settings.approvalBasedModule.positionHeader")}</Text>
+                </AntdCol>
+                <AntdCol span={9}>
+                  <Text type="secondary">{translator("settings.approvalBasedModule.employeeHeader")}</Text>
+                </AntdCol>
+              </AntdRow>
+
+              {/* Approver Levels */}
+              {approverLevels.map((level: number) => (
+                <AntdForm.Item key={level} style={{ marginBottom: 0 }}>
+                  <AntdRow gutter={[16, 16]} align="middle">
+                    {/* Level Number */}
+                    <AntdCol span={4}>
+                      <Text>
+                        {translator("settings.approvalBasedModule.levelTxt")} {level}
+                      </Text>
+                    </AntdCol>
+
+                    {/* Position Selector */}
+                    <AntdCol span={9}>
+                      <AntdForm.Item
+                        name={`approverPosition${level}`}
+                        rules={[{ required: true, message: "Please select at least one position!" }]}
+                      >
+                        <Select
+                          mode="multiple"
+                          placeholder={translator("settings.approvalBasedModule.requesterPlaceHolder")}
+                          style={{ width: "100%" }}
+                          options={positionData}
+                        />
+                      </AntdForm.Item>
+                    </AntdCol>
+
+                    {/* Employee Selector */}
+                    <AntdCol span={9}>
+                      <AntdForm.Item
+                        name={`approverEmployee${level}`}
+                        rules={[{ required: true, message: "Please select at least one employee!" }]}
+                      >
+                        <Select
+                          mode="multiple"
+                          placeholder={translator("settings.approvalBasedModule.employeePlaceHolder")}
+                          style={{ width: "100%" }}
+                          options={employeeData}
+                        />
+                      </AntdForm.Item>
+                    </AntdCol>
+
+                    {/* Remove Button */}
+                    <AntdCol span={2}>
+                      {approverLevels.length > 1 && (
+                        <AntdButton icon={<DeleteOutlined />} onClick={() => removeApproverLevel(level)} type="text" />
+                      )}
+                    </AntdCol>
+                  </AntdRow>
+                </AntdForm.Item>
+              ))}
+
+              {/* Add Approver Level Button */}
+              <AntdRow>
+                <AntdButton
+                  type="dashed"
+                  onClick={addApproverLevel}
+                  style={{ width: "100%", marginTop: "16px", display: "flex", justifyContent: "left" }}
+                >
+                  <PlusOutlined />
+                  {translator("settings.approvalBasedModule.addApproverLabel")}
+                </AntdButton>
+              </AntdRow>
+            </AntdFlex>
+
+            {/* Pending Requests Note */}
+            <AntdFlex style={{ marginTop: "16px" }}>
+              <Text type="secondary" italic>
+                {translator("settings.approvalBasedModule.pendingReview") +
+                  approvalListData?.data?.attributes?.no_of_pending_request +
+                  translator("settings.approvalBasedModule.pendingRewiewOne")}
+              </Text>
+            </AntdFlex>
+          </>
+        )}
+      </AntdFlex>
 
       {/* Issuer Section */}
       {isIssuerRequired && (
         <>
           <AntdDivider />
-          <Title level={5}>{translator("settings.approvalBasedModule.IssuerTittle")}</Title>
-          <AntdForm.Item label={translator("settings.approvalBasedModule.IssuerLabel")}>
-            <Space size="large">
-              <AntdForm.Item name="issuerPosition" noStyle>
-                <Select
-                  mode="multiple"
-                  placeholder={translator("settings.approvalBasedModule.requesterPlaceHolder")}
-                  style={{ width: 250 }}
-                  options={positionData}
-                ></Select>
-              </AntdForm.Item>
-              <AntdForm.Item name="issuerEmployee" noStyle>
-                <Select
-                  mode="multiple"
-                  placeholder={translator("settings.approvalBasedModule.employeePlaceHolder")}
-                  style={{ width: 250 }}
-                  options={employeeData}
-                ></Select>
-              </AntdForm.Item>
-            </Space>
-          </AntdForm.Item>
+          <AntdFlex vertical gap={22}>
+            <Text className="fs-5 fw-medium">{translator("settings.approvalBasedModule.IssuerTittle")}</Text>
+            <AntdForm.Item className="px-0.5" label={translator("settings.approvalBasedModule.IssuerLabel")}>
+              <AntdRow gutter={176}>
+                <AntdCol span={10}>
+                  <Space direction="vertical" style={{ width: "100%" }}>
+                    <Text type="secondary">{translator("settings.approvalBasedModule.positionHeader")}</Text>
+                    <AntdForm.Item name="issuerPosition" noStyle>
+                      <Select
+                        mode="multiple"
+                        placeholder={translator("settings.approvalBasedModule.requesterPlaceHolder")}
+                        style={{ width: "100%" }}
+                        options={positionData}
+                      />
+                    </AntdForm.Item>
+                  </Space>
+                </AntdCol>
+                <AntdCol span={10}>
+                  <Space direction="vertical" style={{ width: "100%" }}>
+                    <Text type="secondary">{translator("settings.approvalBasedModule.employeeHeader")}</Text>
+                    <AntdForm.Item name="issuerEmployee" noStyle>
+                      <Select
+                        mode="multiple"
+                        placeholder={translator("settings.approvalBasedModule.employeePlaceHolder")}
+                        style={{ width: "100%" }}
+                        options={employeeData}
+                      />
+                    </AntdForm.Item>
+                  </Space>
+                </AntdCol>
+              </AntdRow>
+            </AntdForm.Item>
+          </AntdFlex>
         </>
       )}
     </AntdForm>

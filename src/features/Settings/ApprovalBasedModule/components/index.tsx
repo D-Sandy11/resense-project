@@ -61,7 +61,7 @@ const ApprovalBasedModuleComponent: React.FC<IApprovalList> = ({
         cancelText={translator("settings.approvalBasedModule.cancelBtn")}
         handleOnCancel={handleCancel}
         handlePrimaryButtonClick={form.submit}
-        className="rs-org-modal rs-org-modal-md"
+        className="full-screen-modal"
       >
         <UpdateApprovalFormComponent
           form={form}
