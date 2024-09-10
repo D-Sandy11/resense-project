@@ -211,9 +211,9 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
             : {
                 [typeof values.choose_methods === "string" ? values.choose_methods : ""]:
                   typeof values.choose_methods === "string"
-                    ? (chooseMethodValues?.data.tool_assessment_method_list.find(
+                    ? chooseMethodValues?.data.tool_assessment_method_list.find(
                         (item) => item.value === values.choose_methods,
-                      )?.label ?? values.choose_methods)
+                      )?.label ?? values.choose_methods
                     : "",
               },
           dependent_tools: dependentTools?.reduce((acc: Record<string, string>, tool) => {
@@ -447,13 +447,8 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
                                     name={`dependent_tools ${index}`}
                                     className={`wp100 mb-0  ${index === 0 ? "mr-3.5" : ""}`}
                                     rules={[
-                                      // {
-                                      //   required: true,
-                                      //   message: translator("evaluationTools.validations.toolSelection"),
-                                      // },
                                       {
                                         validator: (_, value) => {
-                                          console.log("value kaye?", value);
                                           if (!value || value.trim() === "" || value === undefined) {
                                             return Promise.reject(
                                               translator("evaluationTools.validations.toolSelection"),
