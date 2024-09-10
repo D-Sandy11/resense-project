@@ -84,20 +84,6 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
   const toolAssessmentMethod = useAppSelector((state: RootState) => state.tools.toolAssessmentMethod);
   const dependentTools = useAppSelector((state: RootState) => state.tools.dependentTools);
 
-  // // Filter options to disable already selected tools
-  // const getFilteredOptions = useCallback(
-  //   (index: number) => {
-  //     const selectedUids = dependentTools?.map((tool) => tool.uid) || [];
-  //     return (
-  //       chooseMethodValues?.data.tools_data_list.map((tool) => ({
-  //         ...tool,
-  //         disabled: selectedUids.includes(tool.value) && dependentTools?.[index]?.uid !== tool.value,
-  //       })) || []
-  //     );
-  //   },
-  //   [dependentTools, chooseMethodValues],
-  // );
-
   // Use useEffect to update form fields when initialValues change
   useEffect(() => {
     if (initialValues) {
