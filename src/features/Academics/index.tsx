@@ -13,17 +13,15 @@ const { COURSE_MANAGEMENT, QUESTION_BANK, DIFFICULTY_LEVEL, EVALUATION_TOOLS } =
 
 const Academics = () => {
   return (
-    <AntdFlex className="flex-1 ovf-y p-1" gap={12}>
-      <AntdFlex className="flex-1 ovf-y">
-        <Routes>
-          <Route path={COURSE_MANAGEMENT} element={<CourseManagement />} />
-          <Route path={EVALUATION_TOOLS} element={<Tools />} />
-          <Route path="*" element={<Navigate to={COURSE_MANAGEMENT} replace />} />
-          <Route path={QUESTION_BANK} element={<QuestionBank />} />
-          <Route path={DIFFICULTY_LEVEL} element={<DifficultyLevelContainer />} />
-        </Routes>
-        <Outlet />
-      </AntdFlex>
+    <AntdFlex className="flex-1 ovf-y" gap={12}>
+      <Routes>
+        <Route path={COURSE_MANAGEMENT} element={<CourseManagement />} />
+        <Route path={EVALUATION_TOOLS} element={<Tools />} />
+        <Route path="*" element={<Navigate to={COURSE_MANAGEMENT} replace />} />
+        <Route path={QUESTION_BANK} element={<QuestionBank />} />
+        <Route path={DIFFICULTY_LEVEL} element={<DifficultyLevelContainer />} />
+      </Routes>
+      <Outlet />
     </AntdFlex>
   );
 };
