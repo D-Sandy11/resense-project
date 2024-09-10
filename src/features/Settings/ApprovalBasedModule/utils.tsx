@@ -1,8 +1,9 @@
-import { EditOutlined } from "@ant-design/icons";
 import { Button, Tooltip } from "antd";
 import { AntdTag } from "@/core/AntdWrappers";
 import { ColumnsType } from "antd/lib/table";
 import { IModuleData } from "./ApprovalBasedModule";
+import HTMLReactParser from "html-react-parser/lib/index";
+import { EDIT, PLUSICON } from "@/assets/all-svg";
 
 // Define the columns for the table
 type HandleEditClick = (record: IModuleData) => void;
@@ -67,7 +68,14 @@ export const approvalBasedColumns = (handleEditClick: HandleEditClick): ColumnsT
           record?.requester?.length === 0 && record.approver.length === 0 && record.issuer.length === 0 ? "Set" : "Edit"
         }
       >
-        <Button icon={<EditOutlined />} onClick={() => handleEditClick(record)} />
+        <Button
+          icon={
+            record?.requester?.length === 0 && record.approver.length === 0 && record.issuer.length === 0
+              ? HTMLReactParser(PLUSICON)
+              : HTMLReactParser(EDIT)
+          }
+          onClick={() => handleEditClick(record)}
+        />
       </Tooltip>
     ),
   },

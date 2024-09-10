@@ -28,7 +28,7 @@ const ApprovalBasedModuleComponent: React.FC<IApprovalList> = ({
   const flag = approvalListData?.data?.attributes.to_set;
   const name = approvalListData?.data?.attributes.name;
   return (
-    <AntdFlex vertical gap={16} className="flex-1 ovf-y">
+    <AntdFlex vertical gap={12} className="flex-1 ovf-y">
       <AntdFlex justify="space-between" className="rs-sub-page-head">
         <Title level={5} className="fw-bold">
           {translator("settings.menuOptions.approvalBasedModule")}
