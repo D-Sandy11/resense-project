@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 
 import QuestionBankModalBody from "@/features/Academics/QuestionBank/components/QuestionBankModalBody.tsx";
@@ -67,19 +67,38 @@ const ComprehensionQuestionActionPopoverContainer: React.FC<IComprehensionQuesti
     navigate(DIFFICULTY_LEVEL);
   };
 
-  const handleAddOptions = () => {
+  const handleAddOptions = (isSubQuestion = false) => {
     const keys = Object.keys(options || {});
-    const lastKey = keys[keys.length - 1];
-    const nextKey = String.fromCharCode(lastKey.charCodeAt(0) + 1);
+    const nextKey = (keys.length + 1).toString();
     const updatedOptions = { ...options, [nextKey]: "" };
     setOptions(updatedOptions);
+    if (isSubQuestion) form.setFieldsValue({ options: updatedOptions });
   };
 
-  const handleRemoveOption = (key: string) => {
+  const handleRemoveOption = (key: string, isSubQuestion = false) => {
     const updatedOptions: Record<string, string> = { ...options };
     delete updatedOptions[key];
-    setOptions(updatedOptions);
+    const reorderedOptions: Record<string, string> = {};
+    Object.values(updatedOptions).forEach((value, index) => {
+      reorderedOptions[String(index + 1)] = value;
+    });
+
+    setOptions(reorderedOptions);
+    if (isSubQuestion) form.setFieldsValue({ options: reorderedOptions });
   };
+
+  const handleOptionChange = (key: string, newValue: string) => {
+    setOptions((prevOptions) => ({
+      ...prevOptions,
+      [key]: newValue,
+    }));
+  };
+
+  useEffect(() => {
+    if (item) {
+      setOptions(item.options);
+    }
+  }, [isModalOpen]);
 
   return (
     <>
@@ -103,7 +122,7 @@ const ComprehensionQuestionActionPopoverContainer: React.FC<IComprehensionQuesti
             formName={`${formName}_${index}`}
             handleOnSubmitForm={isDeleteAction ? handleOnDelete : handleOnSubmitForm}
             difficultyLevel={difficultyLevel}
-            options={item.options}
+            options={options}
             questionType={item?.question_type ?? ""}
             isDeleteAction={isDeleteAction}
             initialValues={item}
@@ -112,6 +131,7 @@ const ComprehensionQuestionActionPopoverContainer: React.FC<IComprehensionQuesti
             isEditSubQuestion={true}
             handleRemoveOption={handleRemoveOption}
             handleAddOptions={handleAddOptions}
+            handleOptionChange={handleOptionChange}
           />
         </NewCustomActionPopoverComponent>
       )}

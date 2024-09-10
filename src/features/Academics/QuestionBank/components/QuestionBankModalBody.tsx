@@ -49,6 +49,7 @@ const QuestionBankModalBody: React.FC<IQuestionBankModalBody> = ({
   questionTypes,
   handleSetOptions,
   isEditSubQuestion,
+  handleOptionChange,
 }) => {
   const filteredQuestionTypes = questionTypes?.filter((type) => type.value !== "comprehension");
 
@@ -171,7 +172,6 @@ const QuestionBankModalBody: React.FC<IQuestionBankModalBody> = ({
                       />
                       <Item
                         name="question"
-                        initialValue={initialValues?.question}
                         rules={[{ required: true, message: translator("questionBank.validations.question") }]}
                         validateTrigger={["onBlur", "onChange"]}
                       >
@@ -257,14 +257,19 @@ const QuestionBankModalBody: React.FC<IQuestionBankModalBody> = ({
                                       initialValue={value}
                                       validateTrigger={["onBlur", "onChange"]}
                                     >
-                                      <AntdInput.TextArea rows={4} maxLength={800} value={value} />
+                                      <AntdInput.TextArea
+                                        rows={4}
+                                        maxLength={800}
+                                        value={value}
+                                        onChange={(e) => handleOptionChange(key, e.target.value)}
+                                      />
                                     </Item>
                                   </AntdCol>
                                   <AntdCol>
                                     {Object.entries(options ?? {}).length > 2 && index >= 2 && (
                                       <AntdButton
                                         icon={<DeleteFilled />}
-                                        onClick={() => handleRemoveOption?.(key)}
+                                        onClick={() => handleRemoveOption(key, isSubQuestion)}
                                         type="text"
                                         className="p-0.5"
                                       />
@@ -272,6 +277,7 @@ const QuestionBankModalBody: React.FC<IQuestionBankModalBody> = ({
                                   </AntdCol>
                                 </AntdRow>
                               ))}
+
                               {(questionType === MULTIPLE_CHOICE ||
                                 questionType === MULTIPLE_RESPONSE ||
                                 subQuestionType === MULTIPLE_CHOICE ||
@@ -279,7 +285,7 @@ const QuestionBankModalBody: React.FC<IQuestionBankModalBody> = ({
                                 <AntdRow>
                                   <AntdButton
                                     style={{ color: "#525C6D" }}
-                                    onClick={handleAddOptions}
+                                    onClick={() => handleAddOptions?.(isSubQuestion)}
                                     disabled={Object.keys(options ?? {}).length >= 6}
                                   >
                                     {translator("questionBank.addNewOption")}
@@ -304,11 +310,7 @@ const QuestionBankModalBody: React.FC<IQuestionBankModalBody> = ({
                         rules={[{ required: true, message: translator("questionBank.validations.refrence_answer") }]}
                         validateTrigger={["onBlur", "onChange"]}
                       >
-                        <AntdInput.TextArea
-                          rows={4}
-                          maxLength={500}
-                          // value={value}
-                        />
+                        <AntdInput.TextArea rows={4} maxLength={500} />
                       </Item>
                     ))}
                   </AntdFlex>

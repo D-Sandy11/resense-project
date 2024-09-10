@@ -33,11 +33,13 @@ const QuestionTypeModalBody: React.FC<IQuestionTypeModalBody> = ({
   handleDeleteSubQuestion,
   handleRemoveOption,
   handleSetOptions,
+  handleOptionChange,
 }) => {
   const [selectedQuestionType, setSelectedQuestionType] = useState<string | undefined>(undefined);
 
   const handleSelect = (value: string) => {
     setSelectedQuestionType(value);
+    handleSetOptions(value);
     onDropdownChange(value);
   };
 
@@ -92,6 +94,7 @@ const QuestionTypeModalBody: React.FC<IQuestionTypeModalBody> = ({
             handleSetOptions={handleSetOptions}
             options={options}
             handleRemoveOption={handleRemoveOption}
+            handleOptionChange={handleOptionChange}
           />
         ) : (
           <QuestionBankModalBody
@@ -108,6 +111,7 @@ const QuestionTypeModalBody: React.FC<IQuestionTypeModalBody> = ({
             handleRemoveOption={handleRemoveOption}
             isSubQuestion={false}
             isEditSubQuestion={false}
+            handleOptionChange={handleOptionChange}
           />
         ))}
     </AntdFlex>
