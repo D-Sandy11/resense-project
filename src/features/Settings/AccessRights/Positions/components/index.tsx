@@ -25,7 +25,7 @@ const { Text } = AntdTypography;
 
 interface IPositionsComponent {
   handleDoneButtonClick: () => void;
-  handleCancelButtonClick: () => void;
+  handleReorderCancelButtonClick: () => void;
   handleReorderButtonClick: () => void;
   handleRowReorder: (reorderedData: IDataType[]) => void;
   handleCreatePosition: () => void;
@@ -33,11 +33,14 @@ interface IPositionsComponent {
   data: IDataType[];
   formik: any;
   getAccessRightsData: (values: any) => void;
+  handleOnModalCancel: () => void;
+  isPositionsModalOpen: boolean;
+  togglePositionsModal: () => void;
 }
 
 const PositionsComponent: React.FC<IPositionsComponent> = ({
   handleDoneButtonClick,
-  handleCancelButtonClick,
+  handleReorderCancelButtonClick,
   handleReorderButtonClick,
   handleRowReorder,
   handleCreatePosition,
@@ -45,15 +48,13 @@ const PositionsComponent: React.FC<IPositionsComponent> = ({
   data,
   formik,
   getAccessRightsData,
+  handleOnModalCancel,
+  isPositionsModalOpen,
+  togglePositionsModal,
 }) => {
   const { data: positionsData } = useGetPositionsListQuery();
-  const [isPositionsModalOpen, setIsPositionsModalOpen] = useState(false);
 
   const [filteredData, setFilteredData] = useState(positionsData?.data || []);
-
-  const togglePositionsModal = () => {
-    setIsPositionsModalOpen(!isPositionsModalOpen);
-  };
 
   const { data: userTypesAccessRights } = useGetUserTypesAccessRightsQuery({
     user_type: EMPLOYEE,
@@ -67,13 +68,7 @@ const PositionsComponent: React.FC<IPositionsComponent> = ({
     }
   }, [userTypesAccessRights]);
 
-  const handleOnCancel = () => {
-    togglePositionsModal();
-    // formik.resetForm();
-  };
-
   useEffect(() => {
-    // Update filtered data whenever positionsData changes
     if (positionsData?.data) {
       setFilteredData(positionsData.data);
     }
@@ -118,7 +113,7 @@ const PositionsComponent: React.FC<IPositionsComponent> = ({
               </>
             ) : (
               <>
-                <AntdButton onClick={handleCancelButtonClick} type="primary" ghost>
+                <AntdButton onClick={handleReorderCancelButtonClick} type="primary" ghost>
                   {translator("modal.cancelButtonText")}
                 </AntdButton>
                 <AntdButton onClick={handleDoneButtonClick} type="primary">
@@ -142,7 +137,7 @@ const PositionsComponent: React.FC<IPositionsComponent> = ({
         </AntdFlex>
 
         <CustomModal
-          title={translator("employeeMasters.designation.createTitle")}
+          title={translator("accessRights.positions.createPosition")}
           isOpen={isPositionsModalOpen}
           closable={false}
           footer={null}
@@ -150,7 +145,7 @@ const PositionsComponent: React.FC<IPositionsComponent> = ({
           primaryButtonText={translator("employeeMasters.createButton")}
           cancelText={translator("employeeMasters.cancelButton")}
           handlePrimaryButtonClick={handleCreatePosition}
-          handleOnCancel={handleOnCancel}
+          handleOnCancel={handleOnModalCancel}
           isPrimaryButtonDisabled={false}
           className="full-screen-modal"
         >

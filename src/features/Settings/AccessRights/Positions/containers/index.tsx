@@ -14,26 +14,30 @@ import { positionsValidationSchema } from "../validations";
 import { useUpdateAccessRightsMutation } from "@/shared/AccessRightsTable/api";
 import { formatAccessRightsToApiData } from "@/shared/AccessRightsTable/FormatAccessRights";
 
-// this initial data maybe hardcoded in ui or coming from backend through api
-// const initialData: IPositionReorder[] = [
-//   { key: "1", designation: "Director" },
-//   { key: "2", designation: "Principal" },
-//   { key: "3", designation: "Professor" },
-// ];
-
 const Positions: React.FC = () => {
   const [data, setData] = useState<IPositionReorder[]>([]);
 
   const [isReordering, setIsReordering] = useState(false);
-  // const [reload, setReload] = useState(false);
-
-  const [isModalOpen, setIsModalOpen] = useState(false);
 
   const [reorderPositions] = useReorderPositionsMutation();
 
   const { data: positionsData } = useGetPositionsListQuery();
 
   const dispatch = useDispatch();
+
+  // --------------------------------------------------------------------------
+
+  // Modal
+
+  const [isPositionsModalOpen, setIsPositionsModalOpen] = useState(false);
+  const togglePositionsModal = () => {
+    setIsPositionsModalOpen(!isPositionsModalOpen);
+  };
+
+  const handleOnModalCancel = () => {
+    togglePositionsModal();
+    formik.resetForm();
+  };
 
   // --------------------------------------------------------------------------
 
@@ -70,10 +74,8 @@ const Positions: React.FC = () => {
     }
   };
 
-  const handleCancelButtonClick = () => {
-    // setIsReordering(false);
+  const handleReorderCancelButtonClick = () => {
     toggleReordering();
-    // setReload((prev) => !prev);
   };
 
   const handleReorderButtonClick = () => {
@@ -81,7 +83,6 @@ const Positions: React.FC = () => {
   };
 
   const handleRowReorder = (reorderedData: IPositionReorder[]) => {
-    // here we'll get our table data in reorderedData variable
     setData(reorderedData);
   };
 
@@ -91,7 +92,7 @@ const Positions: React.FC = () => {
 
   const [accessRightsData, setAccessRightsData] = useState();
 
-  const getAccessRightsData = (data) => {
+  const getAccessRightsData = (data: any) => {
     console.log("getAccessRightsData", data);
     setAccessRightsData(data);
   };
@@ -110,12 +111,15 @@ const Positions: React.FC = () => {
     const response = await createPosition(positionsData.position);
 
     if (response?.data?.success) {
-      //access rights banvayche
-      const accessRightsApiData = formatAccessRightsToApiData(accessRightsData);
-      const updateAccresponse = updateAccessRights(accessRightsApiData);
+      const accessRightsApiData = formatAccessRightsToApiData(
+        accessRightsData,
+        response.data?.data?.attributes.uid,
+        "Position",
+      );
+      const updateAccessRightsResponse = await updateAccessRights(accessRightsApiData);
 
-      if (updateAccresponse?.data?.success) {
-        setIsModalOpen(!isModalOpen);
+      if (updateAccessRightsResponse?.data?.success) {
+        setIsPositionsModalOpen(!isPositionsModalOpen);
         formik.resetForm();
         dispatch(accessRightsPositionsApi.util.invalidateTags(["positionsList"]));
       }
@@ -132,7 +136,7 @@ const Positions: React.FC = () => {
     <>
       <PositionsComponent
         handleDoneButtonClick={handleDoneButtonClick}
-        handleCancelButtonClick={handleCancelButtonClick}
+        handleReorderCancelButtonClick={handleReorderCancelButtonClick}
         handleReorderButtonClick={handleReorderButtonClick}
         handleCreatePosition={handleCreatePosition}
         handleRowReorder={handleRowReorder}
@@ -140,6 +144,9 @@ const Positions: React.FC = () => {
         data={data}
         formik={formik}
         getAccessRightsData={getAccessRightsData}
+        handleOnModalCancel={handleOnModalCancel}
+        isPositionsModalOpen={isPositionsModalOpen}
+        togglePositionsModal={togglePositionsModal}
       />
     </>
   );

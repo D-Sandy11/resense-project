@@ -71,8 +71,12 @@ const PositionsActionPopOverContainer: React.FC<IPositionsActionPopOverContainer
         });
 
         if (response?.data?.success) {
-          const accessRightsApiData = formatAccessRightsToApiData(accessRightsData);
-          const updateAccresponse = updateAccessRights(accessRightsApiData);
+          const accessRightsApiData = formatAccessRightsToApiData(
+            accessRightsData,
+            rowData?.attributes?.uid,
+            "Position",
+          );
+          const updateAccresponse = await updateAccessRights(accessRightsApiData);
 
           if (updateAccresponse?.data?.success) {
             setIsModalOpen(!isModalOpen);
@@ -87,8 +91,6 @@ const PositionsActionPopOverContainer: React.FC<IPositionsActionPopOverContainer
         const response = await deletePosition(rowData?.attributes?.uid);
 
         if (response?.data?.success) {
-          //access rights delete karayche
-
           setIsModalOpen(!isModalOpen);
           formik.resetForm();
           setSelectedAction("");
