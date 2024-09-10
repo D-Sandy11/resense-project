@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Table } from "antd";
 import { DownOutlined, RightOutlined } from "@ant-design/icons";
 import { accessRightsColumns } from "./AccessRightsTypes";
@@ -32,6 +32,92 @@ interface AccessRightsTableProps {
   accessRigthsData?: IModuleData[];
 }
 
+// const AccessRightsTable: React.FC<AccessRightsTableProps> = ({
+//   getAccessRightsData = () => {},
+//   mode,
+//   accessRigthsData,
+// }) => {
+//   const [data, setData] = useState<IModuleData[]>(accessRigthsData || initialAccessRightsData);
+//   const [expandedKeys, setExpandedKeys] = useState<string[]>([]);
+
+//   const updateAccessRight = (
+//     items: IModuleData[],
+//     key: string,
+//     column: keyof IModuleData,
+//     value: AccessRightEnum,
+//   ): IModuleData[] => {
+//     return items.map((item) => {
+//       if (item.menu_key === key) {
+//         return {
+//           ...item,
+//           [column]: value,
+//         };
+//       }
+
+//       if (item.childModules) {
+//         return {
+//           ...item,
+//           childModules: updateAccessRight(item.childModules, key, column, value),
+//         };
+//       }
+
+//       return item;
+//     });
+//   };
+
+//   const handleCheckboxChange = (checked: boolean, key: string, column: keyof IModuleData) => {
+//     if (mode === VIEW) return; // Prevent changes in VIEW mode
+
+//     const newValue = checked ? AccessRightEnum.Allowed : AccessRightEnum.NotAllowed;
+//     const newData = updateAccessRight(data, key, column, newValue);
+//     setData(newData);
+//   };
+
+//   const toggleExpand = (key: string) => {
+//     setExpandedKeys((prevExpandedKeys) =>
+//       prevExpandedKeys.includes(key) ? prevExpandedKeys.filter((k) => k !== key) : [...prevExpandedKeys, key],
+//     );
+//   };
+
+//   const renderChildModules: any = (childModules: IModuleData[]) => {
+//     return childModules?.map((child) => ({
+//       ...child,
+//       key: child.menu_key,
+//       children: child.childModules ? renderChildModules(child.childModules) : undefined,
+//     }));
+//   };
+
+//   const dataSource = data.map((item) => ({
+//     ...item,
+//     key: item.menu_key,
+//     children: item.childModules ? renderChildModules(item.childModules) : undefined,
+//   }));
+
+//   // TODO: Refactor this - call on particular condition or inside use effect
+//   getAccessRightsData(data);
+
+//   return (
+//     <Table
+//       columns={accessRightsColumns(handleCheckboxChange, expandedKeys, mode)}
+//       dataSource={dataSource}
+//       expandable={{
+//         expandedRowKeys: expandedKeys,
+//         onExpand: (expanded, record) => toggleExpand(record.key),
+//         expandIcon: ({ expanded, onExpand, record }) =>
+//           record.childModules ? (
+//             <span onClick={(e) => onExpand(record, e)} style={{ cursor: "pointer", marginRight: 8 }}>
+//               {expanded ? <DownOutlined /> : <RightOutlined />}
+//             </span>
+//           ) : null,
+//       }}
+//       pagination={false}
+//       rowKey="key"
+//     />
+//   );
+// };
+
+// export default AccessRightsTable;
+
 const AccessRightsTable: React.FC<AccessRightsTableProps> = ({
   getAccessRightsData = () => {},
   mode,
@@ -39,6 +125,13 @@ const AccessRightsTable: React.FC<AccessRightsTableProps> = ({
 }) => {
   const [data, setData] = useState<IModuleData[]>(accessRigthsData || initialAccessRightsData);
   const [expandedKeys, setExpandedKeys] = useState<string[]>([]);
+
+  // Use useEffect to update the state whenever accessRigthsData changes
+  useEffect(() => {
+    if (accessRigthsData) {
+      setData(accessRigthsData); // Update state with new data
+    }
+  }, [accessRigthsData]); // Dependency on accessRigthsData prop
 
   const updateAccessRight = (
     items: IModuleData[],
@@ -93,8 +186,10 @@ const AccessRightsTable: React.FC<AccessRightsTableProps> = ({
     children: item.childModules ? renderChildModules(item.childModules) : undefined,
   }));
 
-  // TODO: Refactor this - call on particular condition or inside use effect
-  getAccessRightsData(data);
+  // Call getAccessRightsData whenever the data state changes
+  useEffect(() => {
+    getAccessRightsData(data);
+  }, [data, getAccessRightsData]);
 
   return (
     <Table
