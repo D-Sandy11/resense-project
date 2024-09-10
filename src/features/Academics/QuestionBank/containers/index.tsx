@@ -152,12 +152,13 @@ const QuestionBank = () => {
     setQuestionType(value);
   };
 
-  const handleAddOptions = () => {
+  const handleAddOptions = (isSubQuestion = false) => {
     const keys = Object.keys(options);
-    const lastKey = keys[keys.length - 1];
-    const nextKey = String.fromCharCode(lastKey.charCodeAt(0) + 1);
+    const nextKey = (keys.length + 1).toString();
     const updatedOptions = { ...options, [nextKey]: "" };
     setOptions(updatedOptions);
+    if (isSubQuestion) sub_question_form.setFieldsValue({ options: updatedOptions });
+    else form.setFieldsValue({ options: updatedOptions });
   };
 
   const handleAddSubQuestion = () => {
@@ -224,6 +225,8 @@ const QuestionBank = () => {
 
   const handleOnCancel = () => {
     toggleModal();
+    setOptions("");
+    setQuestionType("");
     form.resetFields();
   };
 
@@ -274,10 +277,24 @@ const QuestionBank = () => {
     navigate(DIFFICULTY_LEVEL);
   };
 
-  const handleRemoveOption = (key: string) => {
+  const handleRemoveOption = (key: string, isSubQuestion = false) => {
     const updatedOptions: Record<string, string> = { ...options };
     delete updatedOptions[key];
-    setOptions(updatedOptions);
+    const reorderedOptions: Record<string, string> = {};
+    Object.values(updatedOptions).forEach((value, index) => {
+      reorderedOptions[String(index + 1)] = value;
+    });
+
+    setOptions(reorderedOptions);
+    if (isSubQuestion) sub_question_form.setFieldsValue({ options: reorderedOptions });
+    else form.setFieldsValue({ options: reorderedOptions });
+  };
+
+  const handleOptionChange = (key: string, newValue: string) => {
+    setOptions((prevOptions) => ({
+      ...prevOptions,
+      [key]: newValue,
+    }));
   };
 
   useEffect(() => {
@@ -339,6 +356,7 @@ const QuestionBank = () => {
           handleButtonClick={handleButtonClick}
           handleRemoveOption={handleRemoveOption}
           handleSetOptions={handleSetOptions}
+          handleOptionChange={handleOptionChange}
         />
       )}
     </>

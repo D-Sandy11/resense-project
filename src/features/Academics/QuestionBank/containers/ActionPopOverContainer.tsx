@@ -137,11 +137,11 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
   };
 
   const handleAddOptions = () => {
-    const keys = Object.keys(options || {});
-    const lastKey = keys[keys.length - 1];
-    const nextKey = String.fromCharCode(lastKey.charCodeAt(0) + 1);
+    const keys = Object.keys(options);
+    const nextKey = (keys.length + 1).toString();
     const updatedOptions = { ...options, [nextKey]: "" };
     setOptions(updatedOptions);
+    form.setFieldsValue({ options: updatedOptions });
   };
 
   const handleAddSubQuestion = () => {
@@ -197,11 +197,31 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
   const handleRemoveOption = (key: string) => {
     const updatedOptions: Record<string, string> = { ...options };
     delete updatedOptions[key];
-    setOptions(updatedOptions);
+    const reorderedOptions: Record<string, string> = {};
+    Object.values(updatedOptions).forEach((value, index) => {
+      reorderedOptions[String(index + 1)] = value;
+    });
+
+    setOptions(reorderedOptions);
+
+    form.setFields(
+      Object.entries(reorderedOptions).map(([newKey, value]) => ({
+        name: ["options", newKey],
+        value,
+      })),
+    );
   };
 
   const handleSetOptions = (questionType: string) => {
     setOptions(getOptionsByType(questionType));
+  };
+
+  const handleOptionChange = (key: string, newValue: string) => {
+    setOptions((prevOptions) => ({
+      ...prevOptions,
+      [key]: newValue, // Update the specific option with the new value
+    }));
+    form.setFieldsValue({ [`options ${key}`]: newValue });
   };
 
   useEffect(() => {
@@ -221,7 +241,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
     if (showQuestionBank) {
       setOptions(showQuestionBank?.options ?? "");
     }
-  }, [showQuestionBank]);
+  }, [showQuestionBank, isModalOpen]);
 
   return (
     <>
@@ -261,6 +281,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
               handleButtonClick={handleButtonClick}
               handleRemoveOption={handleRemoveOption}
               handleSetOptions={handleSetOptions}
+              handleOptionChange={handleOptionChange}
             />
           ) : (
             <QuestionBankModalBody
@@ -269,16 +290,17 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
               handleOnSubmitForm={isDeleteAction ? handleOnDelete : handleOnSubmitForm}
               difficultyLevel={questionBankDropdownList?.data?.difficulty_level}
               options={options}
-              questionType={""}
-              initialValues={initialValue}
+              questionType={showQuestionBank?.question_type || ""}
+              initialValues={initialValues}
               handleAddOptions={handleAddOptions}
               isDeleteAction={isDeleteAction}
               handleButtonClick={handleButtonClick}
-              isSubQuestion={true}
+              isSubQuestion={false}
               questionTypes={questionBankDropdownList?.data?.question_types}
               handleRemoveOption={handleRemoveOption}
               handleSetOptions={handleSetOptions}
               isEditSubQuestion={false}
+              handleOptionChange={handleOptionChange}
             />
           )}
         </NewCustomActionPopoverComponent>

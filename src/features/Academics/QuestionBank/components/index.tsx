@@ -47,6 +47,7 @@ const QuestionBankComponent: React.FC<IQuestionBankComponent> = ({
   handleButtonClick,
   handleRemoveOption,
   handleSetOptions,
+  handleOptionChange,
 }) => {
   return (
     <AntdFlex vertical gap={12} className="flex-1 ovf-y">
@@ -192,6 +193,7 @@ const QuestionBankComponent: React.FC<IQuestionBankComponent> = ({
               handleDeleteSubQuestion={handleDeleteSubQuestion}
               handleRemoveOption={handleRemoveOption}
               handleSetOptions={handleSetOptions}
+              handleOptionChange={handleOptionChange}
             />
           </NewCustomModal>
         )}
