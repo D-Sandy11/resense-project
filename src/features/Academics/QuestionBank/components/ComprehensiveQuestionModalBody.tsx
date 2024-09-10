@@ -54,6 +54,7 @@ const ComprehensiveQuestionModalBody: React.FC<IComprehensiveQuestionModalBody> 
   options,
   handleRemoveOption,
   handleDeleteSubQuestion,
+  handleOptionChange,
 }) => {
   const [questionCount, setQuestionCount] = useState(0);
 
@@ -103,7 +104,7 @@ const ComprehensiveQuestionModalBody: React.FC<IComprehensiveQuestionModalBody> 
               </AntdButton>
             </AntdFlex>
 
-            <AntdFlex vertical={true} gap={22}>
+            <AntdFlex vertical={true} gap={22} style={{ marginTop: 16 }}>
               <AntdFlex vertical className="flex-1 ovf-y">
                 <AntdCollapse accordion className="rs-org-collapse vission-mission-collapse">
                   {subQuestions.map((item, index) => (
@@ -230,6 +231,7 @@ const ComprehensiveQuestionModalBody: React.FC<IComprehensiveQuestionModalBody> 
                 questionTypes={questionTypes}
                 handleSetOptions={handleSetOptions}
                 handleRemoveOption={handleRemoveOption}
+                handleOptionChange={handleOptionChange}
               />
             </CustomModal>
           )}

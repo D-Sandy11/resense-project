@@ -39,7 +39,7 @@ import toolsApi from "@/features/Academics/EvaluationTools/Tools/api";
 //   (next: Dispatch<Action<string>>) =>
 //   (action: Action<string>) => {
 
-const { EMPLOYEE_LOGINS_API, BOARD_OF_STUDY, QUESTION_BANK_LIST, TOOLS_API } = API_TAG_TYPES;
+const { EMPLOYEE_LOGINS_API, BOARD_OF_STUDY, QUESTION_BANK_LIST, TOOLS_API, DIFFICULTY_LEVEL } = API_TAG_TYPES;
 
 // Middleware to watch for changes and invalidate cache
 
@@ -76,6 +76,7 @@ const invalidateCacheMiddleware = (storeAPI: any) => (next: any) => (action: any
     storeAPI.dispatch(approvalApi.util.invalidateTags(["approvalList"]));
     storeAPI.dispatch(boardOfStudyApi.util.invalidateTags([BOARD_OF_STUDY]));
     storeAPI.dispatch(questionBankApi.util.invalidateTags([QUESTION_BANK_LIST]));
+    storeAPI.dispatch(questionBankApi.util.invalidateTags([DIFFICULTY_LEVEL]));
     storeAPI.dispatch(toolsApi.util.invalidateTags([TOOLS_API]));
   }
 
