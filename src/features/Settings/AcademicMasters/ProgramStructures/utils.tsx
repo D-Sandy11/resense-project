@@ -12,9 +12,10 @@ import translator from "@/i18n/translator";
 
 import { DELETE, EDIT, EDIT_TERM, SET, VIEW } from "@/features/Settings/constants";
 import { NO, ODD, VIEW_SPACE, YES } from "@/features/Settings/AcademicMasters/ProgramStructures/constants";
-import { DeleteOutlined, InfoCircleOutlined } from "@/core/AntdIconsWrappers";
+import { InfoCircleOutlined } from "@/core/AntdIconsWrappers";
 import { MouseEventHandler } from "react";
-import { AntdFlex, AntdTag, AntdTooltip } from "@/core/AntdWrappers";
+import { AntdButton, AntdFlex, AntdTag, AntdTooltip } from "@/core/AntdWrappers";
+import { DELETE_BUTTON } from "@/assets/all-svg";
 
 import { themeConfig } from "@/ThemeConfig";
 
@@ -211,7 +212,16 @@ export const termTypesColumns = (handleOnDeleteTermType: MouseEventHandler<HTMLS
   },
   {
     render: (value: { term_item: string }) => {
-      return value.term_item === ODD && <DeleteOutlined onClick={handleOnDeleteTermType} />;
+      return (
+        value.term_item === ODD && (
+          <AntdButton
+            style={{ backgroundColor: "transparent", borderColor: "transparent" }}
+            onClick={handleOnDeleteTermType}
+          >
+            <DELETE_BUTTON />
+          </AntdButton>
+        )
+      );
     },
   },
 ];
@@ -284,3 +294,36 @@ const programColumns = (): IProgramColumns[] => [
 ];
 
 export default programColumns;
+
+// Function to convert numbers to Roman numerals
+export const toRoman = (num: number): string => {
+  const romanNumerals = [
+    { value: 1000, numeral: "M" },
+    { value: 900, numeral: "CM" },
+    { value: 500, numeral: "D" },
+    { value: 400, numeral: "CD" },
+    { value: 100, numeral: "C" },
+    { value: 90, numeral: "XC" },
+    { value: 50, numeral: "L" },
+    { value: 40, numeral: "XL" },
+    { value: 10, numeral: "X" },
+    { value: 9, numeral: "IX" },
+    { value: 8, numeral: "VIII" },
+    { value: 7, numeral: "VII" },
+    { value: 6, numeral: "VI" },
+    { value: 5, numeral: "V" },
+    { value: 4, numeral: "IV" },
+    { value: 3, numeral: "III" },
+    { value: 2, numeral: "II" },
+    { value: 1, numeral: "I" },
+  ];
+
+  let result = "";
+  for (const { value, numeral } of romanNumerals) {
+    while (num >= value) {
+      result += numeral;
+      num -= value;
+    }
+  }
+  return result;
+};
