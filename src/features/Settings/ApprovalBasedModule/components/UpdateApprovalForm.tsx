@@ -11,8 +11,9 @@ import {
   AntdRow,
   AntdCol,
   Space,
+  AntdCard,
 } from "@/core/AntdWrappers";
-import { PlusOutlined, DeleteOutlined } from "@/core/AntdIconsWrappers";
+
 import { RadioChangeEvent } from "antd/lib";
 
 import translator from "@/i18n/translator";
@@ -23,6 +24,8 @@ import {
   IRequesterData,
 } from "@/features/Settings/ApprovalBasedModule/ApprovalBasedModule";
 import { message } from "antd";
+import { DELETE, PLUSICON } from "@/assets/all-svg";
+import HTMLReactParser from "html-react-parser/lib/index";
 
 const { Text } = Typography;
 
@@ -281,89 +284,106 @@ const ApprovalProcessForm: React.FC<IApprovalProcessFormProps> = ({
 
         {approverEnabled && (
           <>
-            <AntdFlex vertical style={{ border: "1px solid #d9d9d9", padding: "16px", borderRadius: "4px" }}>
-              <AntdRow justify="space-between" style={{ marginBottom: "8px" }}>
-                <Text type="secondary">{translator("settings.approvalBasedModule.approverMessage")}</Text>
-              </AntdRow>
-
-              {/* Table Header Row */}
-              <AntdRow
-                gutter={[16, 16]}
-                style={{ backgroundColor: "#fafafa", padding: "8px 16px", borderRadius: "4px" }}
-              >
-                <AntdCol span={4}>
-                  <Text type="secondary">{translator("settings.approvalBasedModule.approverLevelHeader")}</Text>
-                </AntdCol>
-                <AntdCol span={9}>
-                  <Text type="secondary">{translator("settings.approvalBasedModule.positionHeader")}</Text>
-                </AntdCol>
-                <AntdCol span={9}>
-                  <Text type="secondary">{translator("settings.approvalBasedModule.employeeHeader")}</Text>
-                </AntdCol>
-              </AntdRow>
-
-              {/* Approver Levels */}
-              {approverLevels.map((level: number) => (
-                <AntdForm.Item key={level} style={{ marginBottom: 0 }}>
-                  <AntdRow gutter={[16, 16]} align="middle">
-                    {/* Level Number */}
-                    <AntdCol span={4}>
-                      <Text>
-                        {translator("settings.approvalBasedModule.levelTxt")} {level}
-                      </Text>
-                    </AntdCol>
-
-                    {/* Position Selector */}
-                    <AntdCol span={9}>
-                      <AntdForm.Item
-                        name={`approverPosition${level}`}
-                        rules={[{ required: true, message: "Please select at least one position!" }]}
-                      >
-                        <Select
-                          mode="multiple"
-                          placeholder={translator("settings.approvalBasedModule.requesterPlaceHolder")}
-                          style={{ width: "100%" }}
-                          options={positionData}
-                        />
-                      </AntdForm.Item>
-                    </AntdCol>
-
-                    {/* Employee Selector */}
-                    <AntdCol span={9}>
-                      <AntdForm.Item
-                        name={`approverEmployee${level}`}
-                        rules={[{ required: true, message: "Please select at least one employee!" }]}
-                      >
-                        <Select
-                          mode="multiple"
-                          placeholder={translator("settings.approvalBasedModule.employeePlaceHolder")}
-                          style={{ width: "100%" }}
-                          options={employeeData}
-                        />
-                      </AntdForm.Item>
-                    </AntdCol>
-
-                    {/* Remove Button */}
-                    <AntdCol span={2}>
-                      {approverLevels.length > 1 && (
-                        <AntdButton icon={<DeleteOutlined />} onClick={() => removeApproverLevel(level)} type="text" />
-                      )}
-                    </AntdCol>
+            <AntdFlex vertical>
+              <AntdCard className="rs-ord-add-card p-0">
+                <AntdFlex vertical>
+                  <AntdRow justify="space-between" className="m-1">
+                    <Text type="secondary">{translator("settings.approvalBasedModule.approverMessage")}</Text>
                   </AntdRow>
-                </AntdForm.Item>
-              ))}
 
-              {/* Add Approver Level Button */}
-              <AntdRow>
-                <AntdButton
-                  type="dashed"
-                  onClick={addApproverLevel}
-                  style={{ width: "100%", marginTop: "16px", display: "flex", justifyContent: "left" }}
-                >
-                  <PlusOutlined />
-                  {translator("settings.approvalBasedModule.addApproverLabel")}
-                </AntdButton>
-              </AntdRow>
+                  {/* Table Header Row */}
+                  <AntdFlex vertical className="mx-0.75">
+                    <AntdRow className="py-0.5" gutter={20} style={{ backgroundColor: "#faf7ff", borderRadius: "4px" }}>
+                      <AntdCol span={4}>
+                        <Text className="ml-0.5" type="secondary">
+                          {translator("settings.approvalBasedModule.approverLevelHeader")}
+                        </Text>
+                      </AntdCol>
+                      <AntdCol span={8}>
+                        <Text type="secondary">{translator("settings.approvalBasedModule.positionHeader")}</Text>
+                      </AntdCol>
+                      <AntdCol span={6}>
+                        <Text type="secondary">{translator("settings.approvalBasedModule.employeeHeader")}</Text>
+                      </AntdCol>
+                    </AntdRow>
+                  </AntdFlex>
+
+                  {/* Approver Levels */}
+                  {approverLevels.map((level: number) => (
+                    <AntdForm.Item key={level}>
+                      <AntdRow gutter={24} align="middle">
+                        {/* Level Number */}
+                        <AntdCol span={4}>
+                          <Text className="ml-1">
+                            {translator("settings.approvalBasedModule.levelTxt")} {level}
+                          </Text>
+                        </AntdCol>
+
+                        {/* Position Selector */}
+                        <AntdCol span={16}>
+                          <AntdRow gutter={146} className="mt-1">
+                            <AntdCol span={10}>
+                              <AntdForm.Item
+                                name={`approverPosition${level}`}
+                                rules={[{ required: true, message: "Please select at least one position!" }]}
+                              >
+                                <Select
+                                  mode="multiple"
+                                  placeholder={translator("settings.approvalBasedModule.requesterPlaceHolder")}
+                                  style={{ width: "100%" }}
+                                  options={positionData}
+                                />
+                              </AntdForm.Item>
+                            </AntdCol>
+
+                            {/* Employee Selector */}
+                            <AntdCol span={10}>
+                              <AntdForm.Item
+                                name={`approverEmployee${level}`}
+                                rules={[{ required: true, message: "Please select at least one employee!" }]}
+                              >
+                                <Select
+                                  mode="multiple"
+                                  placeholder={translator("settings.approvalBasedModule.employeePlaceHolder")}
+                                  style={{ width: "100%" }}
+                                  options={employeeData}
+                                />
+                              </AntdForm.Item>
+                            </AntdCol>
+                          </AntdRow>
+                        </AntdCol>
+
+                        {/* Remove Button */}
+                        <AntdCol span={4}>
+                          {approverLevels.length > 1 && (
+                            <AntdButton
+                              icon={HTMLReactParser(DELETE)}
+                              onClick={() => removeApproverLevel(level)}
+                              type="text"
+                            />
+                          )}
+                        </AntdCol>
+                      </AntdRow>
+                    </AntdForm.Item>
+                  ))}
+
+                  {/* Add Approver Level Button */}
+
+                  <AntdFlex className="rs-ord-add-card-footer" flex={1}>
+                    <AntdButton
+                      type="text"
+                      className="pl-1"
+                      icon={HTMLReactParser(PLUSICON)}
+                      onClick={addApproverLevel}
+                      style={{ width: "100%", justifyContent: "left" }}
+                    >
+                      <Text className="mt-0.25 fs-3 footer-text">
+                        {translator("settings.approvalBasedModule.addApproverLabel")}
+                      </Text>
+                    </AntdButton>
+                  </AntdFlex>
+                </AntdFlex>
+              </AntdCard>
             </AntdFlex>
 
             {/* Pending Requests Note */}
