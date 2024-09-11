@@ -1,4 +1,4 @@
-import React from "react";
+import React, { memo } from "react";
 
 import { AntdSelect, AntdOption, AntdForm } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
@@ -40,4 +40,4 @@ const EditableColumn: React.FC<IsEditableColumnProps> = ({
   );
 };
 
-export default EditableColumn;
+export default memo(EditableColumn);

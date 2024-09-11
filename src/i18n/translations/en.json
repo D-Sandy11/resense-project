@@ -243,6 +243,8 @@
         "setTitle": "Set AY wise placement for academic terms",
         "editTermTitle": "Edit AY wise placement for academic terms",
         "viewTitle": "AY wise placement for academic terms",
+        "mustBeGreaterThanZero": "No. of Credits must be greater than zero",
+        "twoDecimalPlacesError": "Must have exactly two decimal places",
         "classYears": {
           "firstYear": "First Year",
           "secondYear": "Second Year",
@@ -253,7 +255,7 @@
         },
         "classColumns": {
           "class": "Class",
-          "classDuration": "Class Duration",
+          "classDuration": "Class Duration (Years)",
           "noOfAcademicTerms": "No. of Academic Terms",
           "finalExamApplicable": "Final Exam Applicable",
           "finalExamConduction": "Final Exam Conduction",
@@ -261,7 +263,7 @@
         },
         "columns": {
           "programStructureName": "Program Structure Name",
-          "programDuration": "Program duration",
+          "programDuration": "Program duration (Years)",
           "noOfClasses": "No. of Classes",
           "academicPattern": "Academic Pattern",
           "academicAndExamPattern": "Academic & Exam Pattern",
@@ -273,7 +275,7 @@
         },
         "primaryInformation": "Primary Information",
         "programStructureName": "Program Structure Name",
-        "programDuration": "Program Duration(Years)",
+        "programDuration": "Program Duration (Years)",
         "noOfClasses": "No. of Classes",
         "academicPattern": "Academic Pattern",
         "academicAndExamPattern": "Academic & Exam Pattern",
@@ -281,13 +283,13 @@
         "internshipDetails": "Internship Details",
         "additionalMandatoryInternship": "Additional Mandatory Internship (apart from regular curriculum)",
         "internshipDuration": "Internship Duration (Years)",
-        "noOfCredits": "No. of Credits(if any)",
+        "noOfCredits": "No. of Credits (if any)",
         "noOfCreditsPlaceholder": "Enter Number of Credits",
         "promotionAlgorithmAndTermTypes": "Promotion Algorithm and Term Type(s)",
         "promotionAlgorithmn": "Promotion Algorithmn",
         "termType": "Term Type(s)",
         "termTypeTooltip": "Add only if there are parallel odd batch(es)",
-        "addTermType": "Add Term Type",
+        "addProgram": "Add Program",
         "programStructureNameRequired": "Please Enter Name",
         "programStructureNameAlphabetOnly": "Please enter a valid name with only letters and spaces.",
         "nameErrorMin": "Name should be greater than 2 characters",
@@ -482,18 +484,151 @@
         "Please tick the checkbox": "Please tick the checkbox"
       }
     },
+    "program": {
+      "departmentTitle": "Department-level Programs",
+      "createDepartmentTitle": "Create Department-level Program",
+      "editDepartmentTitle": "Edit Department-level Programs",
+      "viewDepartmentTitle": "View Department-level Program",
+
+      "instituteTitle": "Institute-level Programs",
+      "createInstituteTitle": "Create Institute-level Program",
+      "editInstituteTitle": "Edit Institute-level Programs",
+      "viewInstituteTitle": "View Institute-level Program",
+
+      "activeProgram": "Active Programs",
+      "draftProgram": "Draft Programs ",
+      "inactiveProgram": "Closed Programs ",
+      "button": {
+        "createProgram": "Create Program",
+        "saveDraft": "Save As Draft",
+        "previous": "Previous",
+        "cancel": "Cancel",
+        "create": "Create",
+        "upload": "Upload",
+        "continue": "Continue"
+      },
+      "modalTitle": {
+        "edit": "Edit Program",
+        "delete": "Delete Program",
+        "close": "Close Program",
+        "editclosed": "Edit Closed Program"
+      },
+      "columns": {
+        "programName": "Program Name",
+        "programCode": "Program Code",
+        "educationLevel": "Education Level",
+        "educationUnit": "Education Unit",
+        "basicQualificationTitle": "Basic Qualification Title",
+        "programType": "Program Type",
+        "department": "Department",
+        "programDuration": "Program Duration",
+        "currentIntake": "Current Intake",
+        "commencementYear": "Commencement Year",
+        "closureYear": "Closure Year"
+      },
+      "confirmModal": {
+        "title": "Cancel Program",
+        "message": "If you cancel, the added information will be lost. Are you sure you want to cancel program?"
+      },
+      "programInfo": {
+        "programPrimary": "Program Primary Details",
+        "parentProgramfacultyTitle": "Parent program faculty and code details",
+        "newSystemGenerated": "New - System Generated",
+        "newEnterManually": "New - Enter Manually",
+        "yes": "Yes",
+        "no": "No",
+        "applicabilitydetails": "Applicability details",
+        "cbcsElectiveSystem": "Implementation of CBCS / Elective Course System",
+        "enrollmentNumber": "For University/Board Enrolment No. i.e., PRN, URN, etc.",
+        "instituteProgramCode": "This is the program code defined by regulatory authority.",
+        "parentProgram": "To be chosen only when you are creating a new program in order to accommodate some structural changes which cannot be made in its parent.",
+        "label": {
+          "programName": "Program Name",
+          "programType": "Program Type",
+          "educationalUnit": "Educational Unit",
+          "educationLevel": "Education Level",
+          "department": "Department",
+          "commencementYear": "Commencement Year",
+          "enrollmentNumber": "Label for Student Enrolment Number",
+          "parentProgram": "Map to Parent Program",
+          "facultyOfStudy": "Faculty of Study",
+          "subFacultyOfStudy": "Sub-faculty of Study",
+          "instituteProgramCode": "Institute Program Code (if applicable)",
+          "blunodeProgramCode": "BluNode Program Code",
+          "firstYearDepartmentApplicable": "First-Year Department Applicable",
+          "branchTransferApplicable": "Branch Transfer Applicable",
+          "cbcsElectiveSystem": "Implementation of CBCS / Elective Course System",
+          "yearOfImplementation": "Year of Implementation",
+          "documentUpload": "Document"
+        },
+        "placeholder": {
+          "programName": "Enter Program Name",
+          "enrollmentNumber": "Enter Student Enrolment Number",
+          "instituteProgramCode": "Enter Institute Program Code",
+          "programCode": "Enter Progrom Code"
+        },
+        "message": {
+          "programName": "Please enter program name",
+          "programType": "Please select program type",
+          "educationalUnit": "Please select educational unit",
+          "educationLevel": "Please select education level",
+          "department": "Please select department",
+          "commencementYear": "Please select commencement year",
+          "enrollmentNumber": "Please enter student enrolment number",
+          "enrollmentAlphanumeric": "Enrolment number must be alphanumeric",
+          "parentProgram": "Please select parent program",
+          "facultyOfStudy": "Please select faculty of study",
+          "subFacultyOfStudy": "Please select sub-faculty of study",
+          "instituteProgramCodeAlphanumeric": "Institute program code must be alphanumeric",
+          "blunodeProgramCode": "Please select BluNode program code",
+          "blunodeProgramCodeInput": "Please Enter BluNode program code",
+          "blunodeProgramCodeRegex": "Program code must be alphanumeric and 2-4 characters long",
+          "firstYearDepartmentApplicable": "Please select first-year department applicable",
+          "branchTransferApplicable": "Please select branch transfer applicable",
+          "cbcsElectiveSystem": "Please select if CBCS / Elective Course System",
+          "yearOfImplementation": "Please select Year of Implementation",
+          "documentUpload": "Please upload a Document"
+        }
+      },
+      "programStructure": {
+        "title": "Program Structure & Term Display Preference",
+        "label": {
+          "programStructureName": "Program Structure Name",
+          "termDisplaypreference": "Term Display Preference"
+        },
+        "message": {
+          "programStructure": "Please select program structure",
+          "termDisplaypreference": "Please select term display preference"
+        }
+      },
+      "closeProgram": {
+        "closureYearLabel": "Closure Year",
+        "closureYearMsg": "Please select closure year"
+      },
+      "stepper": {
+        "label": {
+          "ProgramInfo": "Program Info",
+          "ProgramStructure": "Program Structure",
+          "QualificationTitle": "Qualification Title(Degree)",
+          "BatchWiseInfo": "Batch-wise Info"
+        }
+      }
+    },
     "boardOfStudies": {
-      "title": "Board Of Studies",
+      "title": "Board of Studies",
       "bos": "BOS",
       "name": "BOS Name",
       "code": "BOS Code",
       "facultyOfStudy": "Faculty of Study",
       "subFacultyOfStudy": "Sub-faculty of Study",
-      "basicInfo": "Basic Info.",
+      "basicInfo": "Basic Info",
       "action": "Action",
       "createButton": "Create BOS",
       "cancelButton": "Cancel",
-      "facultyDetail": "Faculty Of Study Details",
+      "facultyDetail": "Faculty of Study Details",
+      "namePlaceHolder": "Enter BOS Name",
+      "codePlaceHolder": "Enter BOS Code",
+      "subFacultyPlaceHolder": "Select Sub-faculty of Study",
       "modalTitle": {
         "create": "Create BOS",
         "edit": "Edit BOS",
@@ -1008,7 +1143,7 @@
     }
   },
   "questionBank": {
-    "subQuestion": "Add Sub Question",
+    "subQuestion": "+ Add Sub Question",
     "title": "Question Bank",
     "program": "Program",
     "course": "Course",
@@ -1036,6 +1171,8 @@
     "selectCourse": "Please Select Course",
     "detail": "Question Details",
     "subQuestions": "Sub-questions",
+    "searchPlaceholder": "Search by Title",
+    "subQuestionType": "Sub-question Type",
     "validations": {
       "refrence_answer": "Please Enter Refrence Answer",
       "correct_answer": "Correct Answer must be selected",
@@ -1052,7 +1189,9 @@
       "createButton": "Create",
       "cancelButton": "Cancel",
       "editModalTitle": "Edit",
-      "deleteModalTitle": "Delete"
+      "deleteModalTitle": "Delete",
+      "add": "Add",
+      "subQuestionCreateTitle": "Sub-question"
     },
     "difficultyLevels": {
       "title": "Configure Difficulty Level",
@@ -1108,8 +1247,8 @@
     "radioOptions": {
       "yes": "Yes",
       "no": "No",
-      "defineHere": "Define Here",
-      "facultyToChoose": "Faculty to Choose"
+      "defineHere": "Define here",
+      "facultyToChoose": "Faculty to choose"
     },
     "createTitle": "Create Tools",
     "basicInfo": "Basic Info",
@@ -1136,6 +1275,8 @@
       "activate": "Activate Tool",
       "deactivate": "Deactivate Tool"
     },
-    "addTool": "Add Tool"
+    "addTool": "Select New Tool",
+    "selectOption": "Select Option",
+    "toolSelection": "Tool Selection"
   }
 }
