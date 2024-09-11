@@ -6,11 +6,13 @@ import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
 
 import {
   IBoardOfStudies,
+  IBoardOfStudiesColumns,
   IBoardOfStudyType,
   IDropdownDataResponse,
   IFaculty,
 } from "@/features/Settings/BoardOfStudies/BoardOfStudies";
 import { DELETE, EDIT } from "@/features/Settings/BoardOfStudies/BoardOfStudy/constant";
+import { RIGHT } from "@/shared/CustomColumnSelector/constants";
 
 export const updatedInitialValues = (boardOfStudyData: IBoardOfStudyType | undefined) => ({
   name: boardOfStudyData?.name,
@@ -19,26 +21,38 @@ export const updatedInitialValues = (boardOfStudyData: IBoardOfStudyType | undef
   subfaculty_of_study: boardOfStudyData?.subfaculty_of_study,
 });
 
-export const boardOfStudiesColumns = () => [
+const onCellStyle = (minWidth: number) => ({
+  onCell: () => ({
+    style: {
+      minWidth: minWidth,
+    },
+  }),
+});
+
+export const boardOfStudiesColumns: () => IBoardOfStudiesColumns[] = () => [
   {
     title: translator("settings.boardOfStudies.name"),
     dataIndex: ["attributes", "name"],
     key: "name",
+    ...onCellStyle(300),
   },
   {
     title: translator("settings.boardOfStudies.code"),
     dataIndex: ["attributes", "code"],
     key: "code",
+    ...onCellStyle(130),
   },
   {
     title: translator("settings.boardOfStudies.facultyOfStudy"),
     dataIndex: ["attributes", "faculty_of_study"],
     key: "faculty_of_study",
+    ...onCellStyle(300),
   },
   {
     title: translator("settings.boardOfStudies.subFacultyOfStudy"),
     dataIndex: ["attributes", "subfaculty_of_study"],
     key: "subfaculty_of_study",
+    ...onCellStyle(300),
     render: (subfaculty_of_study: string[]) => (
       <AntdFlex wrap gap="small">
         {subfaculty_of_study.map((subFaculty, index) => (
@@ -54,6 +68,8 @@ export const boardOfStudiesColumns = () => [
     title: translator("settings.boardOfStudies.action"),
     dataIndex: "action",
     key: "action",
+    fixed: RIGHT,
+    ...onCellStyle(70),
     render: (_: string, record: IBoardOfStudies) => {
       return <ActionPopover item={record} />;
     },
