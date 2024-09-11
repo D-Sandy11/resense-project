@@ -22,6 +22,7 @@ import {
   IApprovalProcessFormProps,
   IRequesterData,
 } from "@/features/Settings/ApprovalBasedModule/ApprovalBasedModule";
+import { message } from "antd";
 
 const { Text } = Typography;
 
@@ -175,6 +176,18 @@ const ApprovalProcessForm: React.FC<IApprovalProcessFormProps> = ({
     }));
   };
 
+  const handleSelectChange = () => {
+    // Get the current values of both fields
+    const requesterPosition = form.getFieldValue("requesterPosition") || [];
+    const requesterEmployee = form.getFieldValue("requesterEmployee") || [];
+
+    if (requesterPosition.length === 0 && requesterEmployee.length === 0) {
+      form.getFieldInstance("Both Requester Position and Requester Employee cannot be empty.");
+    } else {
+      message.destroy();
+    }
+  };
+
   return (
     <AntdForm form={form} layout="vertical" onFinish={handleSubmit}>
       {/* Requester Section */}
@@ -217,6 +230,7 @@ const ApprovalProcessForm: React.FC<IApprovalProcessFormProps> = ({
                       placeholder={translator("settings.approvalBasedModule.requesterPlaceHolder")}
                       style={{ width: "100%" }}
                       options={positionData}
+                      onChange={() => handleSelectChange()}
                     />
                   </AntdForm.Item>
                 </Space>
@@ -230,6 +244,7 @@ const ApprovalProcessForm: React.FC<IApprovalProcessFormProps> = ({
                       placeholder={translator("settings.approvalBasedModule.employeePlaceHolder")}
                       style={{ width: "100%" }}
                       options={employeeData}
+                      onChange={() => handleSelectChange()}
                     />
                   </AntdForm.Item>
                 </Space>

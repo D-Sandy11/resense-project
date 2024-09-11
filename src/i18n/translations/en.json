@@ -55,8 +55,8 @@
     },
     "approvalBasedModule": {
       "requesterName": "Student",
-      "noLabel": "no",
-      "yesLabel": "yes",
+      "noLabel": "No",
+      "yesLabel": "Yes",
       "positionEmployeeLabel": "position-employee",
       "PositionName": "Position",
       "EmployeeName": "Employee",
