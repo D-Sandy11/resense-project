@@ -36,6 +36,7 @@ import {
   Collapse,
   Upload,
   Badge,
+  Breadcrumb,
 } from "antd";
 
 import {
@@ -120,5 +121,6 @@ export { Upload as AntdUpload };
 export { Upload };
 export { Badge as AntdBadge };
 export { ColumnsType };
+export { Breadcrumb };
 export type { UploadChangeParam };
 export type { UploadFile };
