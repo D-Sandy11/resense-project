@@ -57,7 +57,7 @@ const CourseCategoryModalBody: React.FC<ICourseCategoryModalBody> = ({
             </AntdFlex>
             <AntdDivider />
             <AntdFlex vertical={true} gap={22}>
-              <Text className="fs-5 fw-medium">{translator("courseMaster.category.title")}</Text>
+              <Text className="fs-5 fw-medium">{translator("courseMaster.category.course_category")}</Text>
               <AntdRow gutter={152} className="px-0.5">
                 <AntdCol span={9}>
                   <CustomAsteriskMark value={translator("courseMaster.category.course_category")} />

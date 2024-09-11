@@ -71,6 +71,7 @@ const ElectiveSpecializationContainer: React.FC = () => {
 
   const handleOnCancel = () => {
     toggleModalOpen();
+    form.resetFields();
   };
 
   const handleSubfacultyChange = (value: string, option: ISubFaculty) => {

@@ -22,7 +22,7 @@ import { humanizeText } from "@/utils/textUtils";
 
 import { VALIDATE_START_WITH_NUMBER } from "@/features/Academics/CourseManagement/constants";
 import { IToolFormValues, ItoolsModalBody } from "@/features/Academics/EvaluationTools/Tools/Tools";
-import { dependencyOptions } from "@/features/Academics/EvaluationTools/Tools/utils";
+import { dependencyOptions, getFilteredOptions, transformData } from "@/features/Academics/EvaluationTools/Tools/utils";
 import {
   INDEPENDENT,
   FACULTY_TO_CHOOSE,
@@ -83,20 +83,6 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
   const dependencyType = useAppSelector((state: RootState) => state.tools.dependencyType);
   const toolAssessmentMethod = useAppSelector((state: RootState) => state.tools.toolAssessmentMethod);
   const dependentTools = useAppSelector((state: RootState) => state.tools.dependentTools);
-
-  // Filter options to disable already selected tools
-  const getFilteredOptions = useCallback(
-    (index: number) => {
-      const selectedUids = dependentTools?.map((tool) => tool.uid) || [];
-      return (
-        chooseMethodValues?.data.tools_data_list.map((tool) => ({
-          ...tool,
-          disabled: selectedUids.includes(tool.value) && dependentTools?.[index]?.uid !== tool.value,
-        })) || []
-      );
-    },
-    [dependentTools, chooseMethodValues],
-  );
 
   // Use useEffect to update form fields when initialValues change
   useEffect(() => {
@@ -188,43 +174,11 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
 
   const handleFinish = useCallback(
     (values: IToolFormValues) => {
-      const transformedData = {
-        tool: {
-          tool_name: values.tool_name,
-          edu_level: values.edu_level,
-          tool_dependency: values.tool_dependency,
-          assessment_level: values.assessment_level,
-          publish: values.publish,
-          co_attaint_applicability: values.co_attaint_applicability,
-          end_exam_tool: values.end_exam_tool,
-          tool_assessment_method: values.tool_assessment_method,
-          choose_methods: Array.isArray(values.choose_methods)
-            ? values.choose_methods.reduce((acc: Record<string, string>, method: string) => {
-                const methodLabel =
-                  chooseMethodValues?.data.tool_assessment_method_list.find((item) => item.value === method)?.label ??
-                  "";
-                if (methodLabel) {
-                  acc[method] = methodLabel;
-                }
-                return acc;
-              }, {})
-            : {
-                [typeof values.choose_methods === "string" ? values.choose_methods : ""]:
-                  typeof values.choose_methods === "string"
-                    ? (chooseMethodValues?.data.tool_assessment_method_list.find(
-                        (item) => item.value === values.choose_methods,
-                      )?.label ?? values.choose_methods)
-                    : "",
-              },
-          dependent_tools: dependentTools?.reduce((acc: Record<string, string>, tool) => {
-            acc[tool.uid] = tool.toolName;
-            return acc;
-          }, {}),
-        },
-      };
-
-      if (handleFormSubmit) {
-        handleFormSubmit(transformedData);
+      if (chooseMethodValues) {
+        const transformedData = transformData(values, chooseMethodValues, dependentTools);
+        if (handleFormSubmit) {
+          handleFormSubmit(transformedData);
+        }
       }
     },
     [chooseMethodValues, dependentTools, handleFormSubmit],
@@ -447,13 +401,8 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
                                     name={`dependent_tools ${index}`}
                                     className={`wp100 mb-0  ${index === 0 ? "mr-3.5" : ""}`}
                                     rules={[
-                                      // {
-                                      //   required: true,
-                                      //   message: translator("evaluationTools.validations.toolSelection"),
-                                      // },
                                       {
                                         validator: (_, value) => {
-                                          console.log("value kaye?", value);
                                           if (!value || value.trim() === "" || value === undefined) {
                                             return Promise.reject(
                                               translator("evaluationTools.validations.toolSelection"),
@@ -468,7 +417,11 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
                                     <AntdSelect
                                       showSearch
                                       value={tool.uid}
-                                      options={getFilteredOptions(index)}
+                                      options={
+                                        chooseMethodValues
+                                          ? getFilteredOptions(index, chooseMethodValues, dependentTools)
+                                          : []
+                                      }
                                       onChange={(value) => handleDependentToolChange(index, value)} // Handle change with index
                                     />
                                     <> </>

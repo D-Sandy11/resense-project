@@ -42,7 +42,7 @@ export interface IResponseData {
 }
 
 export interface IToolResponse {
-  id: string;
+  id: number;
   type: string;
   attributes: IToolAttributes;
 }
@@ -114,7 +114,10 @@ export interface IActiveToolsComponent {
   setCurrentPage: (number) => void;
   pageSize: number;
   setPageSize: (number) => void;
-  handleTableChange: () => void;
+  handleTableChange: (
+    pagination: { current?: number; pageSize?: number },
+    newFilters: Record<string, string[]>,
+  ) => void;
   handleOnSearch: (value: string) => void;
   isLoading: boolean;
   transformToolData?: function;

@@ -97,3 +97,12 @@ export interface ISubFacultyListResponse {
 export interface ISubFacultyListRequest {
   value: string[];
 }
+
+export interface IBoardOfStudiesColumns {
+  key: string;
+  title: string;
+  dataIndex?: string[] | string;
+  fixed?: "left" | "right" | boolean;
+  width?: number;
+  render?: ((_: string, record: IBoardOfStudies) => JSX.Element) | ((subfaculty_of_study: string[]) => JSX.Element);
+}
