@@ -151,7 +151,11 @@ const ToolsActionPopoverContainer: React.FC<IToolsActionPopoverContainer> = ({ i
       width={700}
       isModalOpen={isModalOpen}
       toggleModal={toggleModal}
-      className={!isDeleteAction ? "rs-org-modal rs-org-modal-md scrollable-modal" : "rs-org-modal rs-org-modal-sm"}
+      className={
+        isDeleteAction || isDeactivateAction || isActivateAction
+          ? "rs-org-modal rs-org-modal-sm scrollable-modal"
+          : "rs-org-modal rs-org-modal-md scrollable-modal"
+      }
     >
       <ToolsModalBody
         formName={formName}

@@ -1072,6 +1072,7 @@
   },
   "evaluationTools": {
     "title": "Evaluation Tools",
+    "parent": "Academics",
     "childTitle1": "Tools",
     "childTitle2": "Attainment Levels",
     "active": "Active",

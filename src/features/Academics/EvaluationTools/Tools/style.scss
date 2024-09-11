@@ -1,0 +1,75 @@
+@import "@/assets/styles/core";
+@import "@/assets/styles/utilities";
+@import "@/assets/styles/custom-ant-theme";
+
+.custom-item {
+  margin-bottom: 0px;
+}
+
+.rs-ord-add-card-footer {
+  background-color: var(--athens-gray);
+
+  .footer-action-btn {
+    border: none;
+    border-radius: 0.25rem;
+    width: unset;
+    padding-inline: unset;
+    padding: 0.125rem;
+    background-color: grey; /* Default grey background */
+
+    &:hover,
+    &:focus {
+      background-color: #1890ff !important; /* Blue on hover */
+    }
+  }
+
+  .footer-text {
+    color: var(--slate-gray);
+  }
+}
+
+.rs-ord-add-card-custom {
+  border: 1px solid var(--grey86);
+  border-radius: 0.375rem;
+
+  .ant-card-head {
+    padding: 1rem 1rem 0rem 1rem;
+    min-height: unset;
+    background-color: var(--grey98Shade);
+
+    .ant-card-head-title {
+      font-size: 0.75rem;
+      color: var(--light-slate-gray);
+      font-weight: $fw-400;
+    }
+  }
+  .ant-card-body {
+    padding: 0;
+
+    .rs-ord-add-card-list {
+      &:not(:first-child) {
+        border-top: 1px solid var(--grey86);
+      }
+    }
+  }
+
+  .rs-ord-add-card-footer {
+    background-color: var(--athens-gray);
+
+    .footer-action-btn {
+      border: none;
+      border-radius: 0.25rem;
+      width: unset;
+      padding-inline: unset;
+      padding: 0.125rem;
+
+      &:hover,
+      &:focus {
+        background-color: rgba(#000, 0.15);
+      }
+    }
+    .footer-text {
+      color: var(--slate-gray);
+    }
+  }
+}
