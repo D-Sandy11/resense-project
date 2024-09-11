@@ -69,6 +69,7 @@ export const approvalBasedColumns = (handleEditClick: HandleEditClick): ColumnsT
         }
       >
         <Button
+          type="text"
           icon={
             record?.requester?.length === 0 && record.approver.length === 0 && record.issuer.length === 0
               ? HTMLReactParser(PLUSICON)
