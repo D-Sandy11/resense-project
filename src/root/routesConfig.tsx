@@ -36,6 +36,8 @@ export interface IRoutesConfig {
   isClient: boolean;
   isHeader: boolean;
   isSidebar: boolean;
+  action?: string;
+  resource?: string;
 }
 
 const routesConfig: Array<IRoutesConfig> = [

@@ -86,7 +86,7 @@ export const transformAccessRightsData = (data: ApiData[]): AccessRight[] => {
 
   // Build the nested structure
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  map?.forEach((value, key) => {
+  map?.forEach((value, _key) => {
     if (value.parent_menu_key === null) {
       result.push(value);
     } else {
@@ -105,15 +105,15 @@ export const transformAccessRightsData = (data: ApiData[]): AccessRight[] => {
 
 // Helper function to convert AccessRight data to API format
 export const formatAccessRightsToApiData = (
-  data: AccessRight[],
+  data: AccessRight[] | undefined,
   resourceable_id?: string,
   resourceable_type?: string,
   employee_uids?: string[],
 ) => {
   const formattedData: any[] = [];
 
-  const transformData = (items: AccessRight[]) => {
-    items.forEach((item) => {
+  const transformData = (items: AccessRight[] | undefined) => {
+    items?.forEach((item) => {
       const {
         childModules, // Remove childModules from the destructured object
         ...rest // Include all other fields

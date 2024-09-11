@@ -19,7 +19,11 @@ import { EDIT, DELETE } from "@/features/Settings/constants";
 import { IPositionsActionPopOverContainer } from "@/features/Settings/AccessRights/Positions/Positions";
 import { skipToken } from "@reduxjs/toolkit/query";
 import { useGetAccessRightsQuery, useUpdateAccessRightsMutation } from "@/shared/AccessRightsTable/api";
-import { formatAccessRightsToApiData, transformAccessRightsData } from "@/shared/AccessRightsTable/FormatAccessRights";
+import {
+  AccessRight,
+  formatAccessRightsToApiData,
+  transformAccessRightsData,
+} from "@/shared/AccessRightsTable/FormatAccessRights";
 
 const PositionsActionPopOverContainer: React.FC<IPositionsActionPopOverContainer> = ({ rowData }) => {
   const [isOpen, setIsOpen] = useState(false);

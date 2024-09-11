@@ -96,7 +96,7 @@ const EmployeesUserTypesAccessRights: React.FC = () => {
 
   const rows = [];
   for (let i = 0; i < nonAcademicDepartments?.length; i += 4) {
-    const rowButtons = nonAcademicDepartments?.slice(i, i + 4).map((dept, index) => (
+    const rowButtons = nonAcademicDepartments?.slice(i, i + 4).map((dept: any, index: number) => (
       <AntdCol span={4} key={index}>
         <AntdButton
           onClick={() => handleEditClick(dept)}

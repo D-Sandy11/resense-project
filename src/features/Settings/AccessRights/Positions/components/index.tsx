@@ -10,7 +10,7 @@ import CustomModal from "@/shared/CustomModal";
 import translator from "@/i18n/translator";
 import { draggablePositionColumns, positionColumn } from "../utils";
 
-import { IDataType } from "../Positions";
+import { IPositionData } from "../Positions";
 import { useGetPositionsListQuery } from "../api";
 import PositionsModal from "../containers/PositionsModal";
 import { transformAccessRightsData } from "@/shared/AccessRightsTable/FormatAccessRights";
@@ -27,10 +27,10 @@ interface IPositionsComponent {
   handleDoneButtonClick: () => void;
   handleReorderCancelButtonClick: () => void;
   handleReorderButtonClick: () => void;
-  handleRowReorder: (reorderedData: IDataType[]) => void;
+  handleRowReorder: (reorderedData: IPositionData[]) => void;
   handleCreatePosition: () => void;
   isReordering: boolean;
-  data: IDataType[];
+  data: IPositionData[];
   formik: any;
   getAccessRightsData: (values: any) => void;
   handleOnModalCancel: () => void;
@@ -76,7 +76,7 @@ const PositionsComponent: React.FC<IPositionsComponent> = ({
 
   const handleOnSearch = (text: string) => {
     if (text) {
-      const filtered = positionsData?.data.filter((item: IDataType) => {
+      const filtered = positionsData?.data?.filter((item: IPositionData) => {
         return (
           item?.attributes?.name?.toLowerCase().includes(text.toLowerCase()) ||
           item?.attributes?.position_type?.toLowerCase().includes(text.toLowerCase())
@@ -123,11 +123,17 @@ const PositionsComponent: React.FC<IPositionsComponent> = ({
             )}
           </AntdFlex>
         </AntdFlex>
-        <AntdFlex className="px-1">
+        <AntdFlex className="flex-1 ovf-y p-1">
           {!isReordering ? (
-            <CustomTable dataSource={filteredData} columns={positionColumn()} isPagination={false} className="wp100" />
+            <CustomTable
+              scroll={{ y: "true" }}
+              dataSource={filteredData}
+              columns={positionColumn()}
+              isPagination={false}
+              className="rs-org-scroll-table"
+            />
           ) : (
-            <CustomDraggableRowTable<IDataType>
+            <CustomDraggableRowTable<IPositionData>
               data={data}
               columns={draggablePositionColumns}
               rowKey="key"

@@ -12,7 +12,7 @@ export enum AccessRightEnum {
 // Function to generate columns for the table
 export const accessRightsColumns = (
   handleCheckboxChange: (checked: boolean, key: string, column: keyof IModuleData) => void,
-  expandedKeys: string[],
+  _expandedKeys: string[],
   mode: typeof VIEW | typeof EDIT,
 ) => [
   {

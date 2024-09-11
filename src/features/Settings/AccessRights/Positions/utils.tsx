@@ -7,7 +7,7 @@ import translator from "@/i18n/translator";
 import { ACTIVE, DELETE, EDIT, INACTIVE } from "@/features/Settings/constants";
 import { DEPARTMENT_LEVEL, INSTITUTE_LEVEL } from "./constants";
 import { ColumnsType } from "antd/es/table";
-import { IDataType, IPositionData } from "./Positions";
+import { IPositionData } from "./Positions";
 import PositionsActionPopOverContainer from "./containers/PositionsActionPopOverContainer";
 import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
 
@@ -66,7 +66,7 @@ export const positionColumn = () => [
   },
 ];
 
-export const draggablePositionColumns: ColumnsType<IDataType> = [
+export const draggablePositionColumns: ColumnsType<IPositionData> = [
   { title: "Position", dataIndex: "position" },
   {
     title: "Position Type",

@@ -6,7 +6,6 @@ import { GET, POST, DELETE, PUT } from "@/utils/constants/apiConstants";
 import { ACCESS_RIGHTS_API_ENDPOINTS } from "@/utils/constants/urlConstant";
 import {
   IPosition,
-  IPositionListResponse,
   IPositionRequest,
   IPositionResponse,
   IPositionTypeRequest,
@@ -20,7 +19,7 @@ const accessRightsPositionsApi = createApi({
   baseQuery: axiosBaseQuery(),
   tagTypes: ["positionsList"],
   endpoints: (builder) => ({
-    getPositionsList: builder.query<IPositionListResponse, void>({
+    getPositionsList: builder.query<IPositionResponse, void>({
       query: (data) => ({
         url: POSITIONS,
         method: GET,

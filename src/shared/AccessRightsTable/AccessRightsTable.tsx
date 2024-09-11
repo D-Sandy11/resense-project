@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import { Table } from "antd";
 import { DownOutlined, RightOutlined } from "@ant-design/icons";
 import { accessRightsColumns } from "./AccessRightsTypes";
-import { initialAccessRightsData } from "./AccessRightsModules";
+// import { initialAccessRightsData } from "./AccessRightsModules";
 import { AccessRightEnum } from "./FormatAccessRights";
 
 export const VIEW = "view";
@@ -123,7 +123,9 @@ const AccessRightsTable: React.FC<AccessRightsTableProps> = ({
   mode,
   accessRigthsData,
 }) => {
-  const [data, setData] = useState<IModuleData[]>(accessRigthsData || initialAccessRightsData);
+  // const [data, setData] = useState<IModuleData[]>(accessRigthsData || initialAccessRightsData);
+  const [data, setData] = useState<IModuleData[] | undefined>(accessRigthsData);
+
   const [expandedKeys, setExpandedKeys] = useState<string[]>([]);
 
   // Use useEffect to update the state whenever accessRigthsData changes
@@ -134,12 +136,12 @@ const AccessRightsTable: React.FC<AccessRightsTableProps> = ({
   }, [accessRigthsData]); // Dependency on accessRigthsData prop
 
   const updateAccessRight = (
-    items: IModuleData[],
+    items: IModuleData[] | undefined,
     key: string,
     column: keyof IModuleData,
     value: AccessRightEnum,
-  ): IModuleData[] => {
-    return items.map((item) => {
+  ): IModuleData[] | undefined => {
+    return items?.map((item) => {
       if (item.menu_key === key) {
         return {
           ...item,
@@ -180,7 +182,7 @@ const AccessRightsTable: React.FC<AccessRightsTableProps> = ({
     }));
   };
 
-  const dataSource = data.map((item) => ({
+  const dataSource = data?.map((item) => ({
     ...item,
     key: item.menu_key,
     children: item.childModules ? renderChildModules(item.childModules) : undefined,
@@ -197,7 +199,7 @@ const AccessRightsTable: React.FC<AccessRightsTableProps> = ({
       dataSource={dataSource}
       expandable={{
         expandedRowKeys: expandedKeys,
-        onExpand: (expanded, record) => toggleExpand(record.key),
+        onExpand: (_expanded, record) => toggleExpand(record.key),
         expandIcon: ({ expanded, onExpand, record }) =>
           record.childModules ? (
             <span onClick={(e) => onExpand(record, e)} style={{ cursor: "pointer", marginRight: 8 }}>

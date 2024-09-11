@@ -33,7 +33,7 @@ interface IPositionAttributes {
   updated_at: string;
 }
 
-interface IPositionData {
+export interface IPositionData {
   id: string;
   type: string;
   attributes: PositionAttributes;
@@ -64,7 +64,7 @@ export interface IPositionListResponse {
 
 export interface IPosition {
   position: {
-    uids: string[];
+    uids: UniqueIdentifier[];
   };
 }
 
@@ -88,10 +88,10 @@ export interface IPositionsModal {
   accessRightsData: any;
 }
 export interface IPositionsModalComponent {
-  getAccessRightsData: (value) => void;
+  getAccessRightsData: ((value) => void) | undefined;
   formik: FormikProps<FormData>;
   selectedAction: string | undefined;
-  positionTypes: IPositionType[];
+  positionTypes: IPositionType[] | undefined;
   accessRightsData: any;
   positionData?: PositionAttributes;
 }

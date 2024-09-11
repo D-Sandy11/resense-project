@@ -13,7 +13,7 @@ const userAccessRightsUserTypesApi = createApi({
   baseQuery: axiosBaseQuery(),
   tagTypes: ["getUserTypesAccessRights"],
   endpoints: (builder) => ({
-    getUserTypesAccessRights: builder.query<IGetUserTypesAccessRightsResponse, IGetUserTypesAccessRightsRequest>({
+    getUserTypesAccessRights: builder.query<any, any>({
       query: (data) => ({
         url: ACCESS_RIGHTS,
         method: GET,

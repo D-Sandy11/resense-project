@@ -30,7 +30,7 @@ const StudentParentsAccessRights: React.FC = () => {
   const currentPath: string = location.pathname.split("/").pop() || "";
 
   const { data: userTypesAccessRights } = useGetUserTypesAccessRightsQuery({
-    user_type: userTypesList[currentPath],
+    user_type: userTypesList[currentPath as keyof typeof userTypesList],
   });
   const [updateUserTypesAccessRights] = useUpdateUserTypesAccessRightsMutation();
 
@@ -43,7 +43,7 @@ const StudentParentsAccessRights: React.FC = () => {
     }
   }, [userTypesAccessRights, currentPath]);
 
-  const getAccessRightsData = (data) => {
+  const getAccessRightsData = (data: any) => {
     console.log("access rights data -------------------", data);
     setAccessRightsData(data);
   };
