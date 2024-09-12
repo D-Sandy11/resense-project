@@ -15,6 +15,7 @@ import {
   useUpdateFacultyOfStudyMutation,
 } from "@/features/Settings/AcademicMasters/FacultyOfStudy/api";
 import departmentsApi from "@/features/Settings/Departments/api";
+import boardOfStudyApi from "@/features/Settings/BoardOfStudies/BoardOfStudy/api";
 
 import {
   facultyActionList,
@@ -33,10 +34,13 @@ import {
   IUpdateFacultyResponse,
   IfacultyAndSubFacultyDetails,
 } from "@/features/Settings/AcademicMasters/FacultyOfStudy/faculty";
+import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
 
 interface IActionPopoverContainer {
   item: IFacultyAttributes;
 }
+
+const { BOARD_OF_STUDY_DROPDOWN } = API_TAG_TYPES;
 
 const ActionPopover: React.FC<IActionPopoverContainer> = ({ item }) => {
   const dispatch = useAppDispatch();
@@ -89,6 +93,7 @@ const ActionPopover: React.FC<IActionPopoverContainer> = ({ item }) => {
       toggleModal();
       formik.resetForm();
       dispatch(departmentsApi.util.invalidateTags(["deparmentDropdownList"]));
+      dispatch(boardOfStudyApi.util.invalidateTags([BOARD_OF_STUDY_DROPDOWN]));
     }
   };
 
@@ -100,6 +105,7 @@ const ActionPopover: React.FC<IActionPopoverContainer> = ({ item }) => {
     if (data?.success) {
       toggleModal();
       dispatch(departmentsApi.util.invalidateTags(["deparmentDropdownList"]));
+      dispatch(boardOfStudyApi.util.invalidateTags([BOARD_OF_STUDY_DROPDOWN]));
     }
   };
 

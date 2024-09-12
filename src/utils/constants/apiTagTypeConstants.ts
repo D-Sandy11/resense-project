@@ -14,6 +14,7 @@ export const API_TAG_TYPES = {
   PROGRAM_STRUCTURE: "programStructure",
   BOARD_OF_STUDY_LIST: "boardOfStudyList",
   BOARD_OF_STUDY: "boardOfStudy",
+  BOARD_OF_STUDY_DROPDOWN: "boardOfStudyDropDown",
   QUESTION_BANK_LIST: "questionBankList",
   QUESTION_BANK_DROPDOWN: "questionBankDropdownList",
   QUESTION_BANK_SHOW_LIST: "questionBankShowList",
