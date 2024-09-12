@@ -36,7 +36,7 @@ const ActiveToolsComponent: React.FC<IActiveToolsComponent> = ({
   transformToolData,
 }) => {
   return (
-    <AntdFlex vertical className="ovf-y">
+    <AntdFlex vertical className="flex-1 ovf-y">
       {/* Title Section */}
       <AntdFlex justify="space-between" align="center" className="pl-1 pt-1 pr-1">
         {/* Title Section */}
