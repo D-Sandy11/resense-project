@@ -521,3 +521,11 @@
     }
   }
 }
+
+// Medium screen scrollable modal==>
+.scrollable-modal {
+  .ant-modal-body {
+    max-height: calc(100vh - 244px);
+    overflow: hidden auto;
+  }
+}

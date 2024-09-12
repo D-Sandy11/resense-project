@@ -11,6 +11,7 @@ import { DELETE, EDIT, QUESTION_TYPE } from "@/features/Academics/QuestionBank/c
 import {
   IDifficultyLevelApiResponseAttributes,
   IDifficultyLevelApiResponseData,
+  IDifficultyLevelColumns,
   IQuestionBankApiCreateResponse,
   IQuestionBankApiResponseData,
   IQuestionBankColumns,
@@ -43,13 +44,13 @@ export const getOptionsByType = (type: string) => {
   }
 };
 
-const onCellStyle = {
+const onCellStyle = (minWidth: number) => ({
   onCell: () => ({
     style: {
-      minWidth: 600,
+      minWidth: minWidth,
     },
   }),
-};
+});
 
 export const questionBankColumns: () => IQuestionBankColumns[] = () => [
   {
@@ -121,6 +122,7 @@ export const questionBankColumns: () => IQuestionBankColumns[] = () => [
     width: 150,
     visibility: FREEZE,
     checked: true,
+    ...onCellStyle(70),
     render: (item: IQuestionBankApiResponseData) => <ActionPopoverContainer item={item} />,
   },
 ];
@@ -164,16 +166,19 @@ export const initialValue: IQuestionBankApiCreateResponse = {
   correct_answer: [],
 };
 
-export const difficultyLevelColumns = () => [
+export const difficultyLevelColumns: () => IDifficultyLevelColumns[] = () => [
   {
     title: translator("questionBank.difficultyLevels.name"),
     dataIndex: ["attributes", "name"],
     key: "name",
+    ...onCellStyle(980),
   },
   {
     title: translator("questionBank.difficultyLevels.action"),
     dataIndex: "action",
     key: "action",
+    fixed: RIGHT,
+    ...onCellStyle(60),
     render: (_: string, record: IDifficultyLevelApiResponseData) => <DifficultyLevelActionPopOver item={record} />,
   },
 ];

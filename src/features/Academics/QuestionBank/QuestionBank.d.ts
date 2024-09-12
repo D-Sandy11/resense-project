@@ -302,3 +302,12 @@ export interface IQuestionTypeListResponse {
 export interface IQuestionTypeListRequest {
   value: string[];
 }
+
+export interface IDifficultyLevelColumns {
+  key: string;
+  title: string;
+  dataIndex?: string[] | string;
+  fixed?: "left" | "right" | boolean;
+  width?: number;
+  render?: (_: string, record: IDifficultyLevelApiResponseData) => JSX.Element;
+}
