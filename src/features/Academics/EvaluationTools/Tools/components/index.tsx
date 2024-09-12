@@ -2,7 +2,7 @@ import React from "react";
 
 import ActiveToolsContainer from "@/features/Academics/EvaluationTools/Tools/containers/ActiveToolsContainer";
 
-import { AntdFlex, AntdTypography, AntdSelect } from "@/core/AntdWrappers";
+import { AntdFlex, AntdTypography, AntdSelect, Breadcrumb } from "@/core/AntdWrappers";
 import CustomTabs from "@/shared/CustomTab";
 import translator from "@/i18n/translator";
 
@@ -94,10 +94,28 @@ const ToolsComponent: React.FC<IToolsComponent> = ({
       </AntdFlex>
 
       {/* Title Section */}
-      <AntdFlex justify="space-between" align="center" className="px-1 pt-0.5">
-        <AntdTypography.Title level={5} className="fw-bold">
-          {translator("evaluationTools.childTitle1")}
-        </AntdTypography.Title>
+      <AntdFlex className="px-1 pt-0.5">
+        <AntdFlex gap={4}>
+          <AntdTypography.Title level={5} className="fw-bold">
+            {translator("evaluationTools.childTitle1")}
+          </AntdTypography.Title>
+
+          <Breadcrumb
+            className="ml-0.5  pt-0.5"
+            style={{ fontSize: "12px" }} // Reduce font size
+            items={[
+              {
+                title: translator("evaluationTools.parent"),
+              },
+              {
+                title: translator("evaluationTools.title"),
+              },
+              {
+                title: <span style={{ color: "blue" }}>{translator("evaluationTools.childTitle1")}</span>,
+              },
+            ]}
+          />
+        </AntdFlex>
       </AntdFlex>
 
       {/* Active - Inactive Tabs */}

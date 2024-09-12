@@ -57,7 +57,7 @@ const ElectiveSpecializationModalBody: React.FC<IElectiveSpecializationModalBody
             <AntdDivider />
             <AntdFlex vertical={true} gap={22}>
               <Text className="fs-5 fw-medium">
-                {translator("courseMaster.elective_specialization.elective_specialization")}{" "}
+                {translator("courseMaster.elective_specialization.elective_specialization")}
               </Text>
               <AntdRow gutter={152} className="px-0.5">
                 <AntdCol span={9}>

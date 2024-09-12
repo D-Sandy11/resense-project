@@ -630,7 +630,7 @@
       "subFacultyOfStudy": "Sub-faculty of Study",
       "basicInfo": "Basic Info.",
       "action": "Action",
-      "createButton": "Create BOS",
+      "createButton": "+ Create BOS",
       "cancelButton": "Cancel",
       "facultyDetail": "Faculty of Study Details",
       "namePlaceHolder": "Enter BOS Name",
@@ -1216,6 +1216,7 @@
   },
   "evaluationTools": {
     "title": "Evaluation Tools",
+    "parent": "Academics",
     "childTitle1": "Tools",
     "childTitle2": "Attainment Levels",
     "active": "Active",
