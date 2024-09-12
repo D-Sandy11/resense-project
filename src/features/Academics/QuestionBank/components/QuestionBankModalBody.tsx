@@ -164,7 +164,7 @@ const QuestionBankModalBody: React.FC<IQuestionBankModalBody> = ({
                   )}
 
                   <AntdRow gutter={152} className="px-0.5">
-                    <AntdCol span={isSubQuestion ? 24 : 16}>
+                    <AntdCol span={isSubQuestion ? 24 : 20}>
                       <CustomAsteriskMark
                         value={
                           isSubQuestion ? translator("questionBank.subQuestions") : translator("questionBank.question")
@@ -235,20 +235,20 @@ const QuestionBankModalBody: React.FC<IQuestionBankModalBody> = ({
                   <>
                     <AntdFlex vertical={true} gap={22} className="px-0.5">
                       <AntdRow>
-                        <AntdCol span={isSubQuestion ? 24 : 16}>
+                        <AntdCol span={isSubQuestion ? 24 : 20}>
                           <CustomAsteriskMark value={translator("questionBank.answerOption")} />
                           <AntdCard className="rs-ord-add-card" style={{ backgroundColor: "#FAFAFA" }}>
                             <AntdFlex vertical={true} gap={22} className="rs-ord-add-card-list px-1 py-1.5">
                               {Object.entries(options ?? {}).map(([key, value], index) => (
                                 <AntdRow gutter={50} className="px-0.5" key={key}>
                                   <AntdCol>
-                                    <AntdTypography.Text className="fs-5 fw-medium">
+                                    <AntdTypography.Text className="fs-3 fw-medium">
                                       {questionType === TRUE_FALSE
                                         ? `${key} ${translator("questionBank.option")}`
                                         : `${translator("questionBank.option")} ${key}`}
                                     </AntdTypography.Text>
                                   </AntdCol>
-                                  <AntdCol span={18}>
+                                  <AntdCol span={17}>
                                     <Item
                                       name={["options", key]}
                                       rules={[
@@ -303,16 +303,18 @@ const QuestionBankModalBody: React.FC<IQuestionBankModalBody> = ({
                 {(questionType === ESSAY || subQuestionType === ESSAY) && (
                   <AntdFlex vertical className="px-0.5">
                     <CustomAsteriskMark value={translator("questionBank.refernceAnswer")} />
-                    {Object.entries(options ?? {}).map(([key]) => (
-                      <Item
-                        name={["options", key]}
-                        key={key}
-                        rules={[{ required: true, message: translator("questionBank.validations.refrence_answer") }]}
-                        validateTrigger={["onBlur", "onChange"]}
-                      >
-                        <AntdInput.TextArea rows={4} maxLength={500} />
-                      </Item>
-                    ))}
+                    <AntdCol span={20}>
+                      {Object.entries(options ?? {}).map(([key]) => (
+                        <Item
+                          name={["options", key]}
+                          key={key}
+                          rules={[{ required: true, message: translator("questionBank.validations.refrence_answer") }]}
+                          validateTrigger={["onBlur", "onChange"]}
+                        >
+                          <AntdInput.TextArea rows={4} maxLength={500} />
+                        </Item>
+                      ))}
+                    </AntdCol>
                   </AntdFlex>
                 )}
 

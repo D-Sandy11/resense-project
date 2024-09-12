@@ -1065,7 +1065,7 @@
       "title": "Configure Difficulty Level",
       "name": "Name",
       "action": "Action",
-      "add": "Add New",
+      "add": "+ Add New",
       "addDifficultyLevel": "Difficulty Level",
       "createTitle": "Create Difficulty Level",
       "addPlaceholder": "Enter Difficulty Level",

@@ -1,16 +1,16 @@
-import { Tooltip } from "antd";
-
 import ActionPopoverContainer from "@/features/Academics/QuestionBank/containers/ActionPopOverContainer.tsx";
 import DifficultyLevelActionPopOver from "@/features/Academics/QuestionBank/DifficultyLevel/containers/DifficultyLevelActionPopOver.tsx";
 
 import translator from "@/i18n/translator";
 import { FREEZE, RIGHT, SELECTABLE } from "@/shared/CustomColumnSelector/constants";
 import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
+import { AntdTooltip } from "@/core/AntdWrappers";
 
 import { DELETE, EDIT, QUESTION_TYPE } from "@/features/Academics/QuestionBank/constant.ts";
 import {
   IDifficultyLevelApiResponseAttributes,
   IDifficultyLevelApiResponseData,
+  IDifficultyLevelColumns,
   IQuestionBankApiCreateResponse,
   IQuestionBankApiResponseData,
   IQuestionBankColumns,
@@ -43,13 +43,13 @@ export const getOptionsByType = (type: string) => {
   }
 };
 
-const onCellStyle = {
+const onCellStyle = (minWidth: number) => ({
   onCell: () => ({
     style: {
-      minWidth: 600,
+      minWidth: minWidth,
     },
   }),
-};
+});
 
 export const questionBankColumns: () => IQuestionBankColumns[] = () => [
   {
@@ -66,13 +66,13 @@ export const questionBankColumns: () => IQuestionBankColumns[] = () => [
       const previewText = plainText.length > 100 ? plainText.substring(0, 100) + "..." : plainText;
 
       return (
-        <Tooltip title={plainText}>
+        <AntdTooltip title={plainText}>
           <div
             className="custom-question-field-text"
             data-full-text={plainText}
             dangerouslySetInnerHTML={{ __html: previewText || "_" }}
           />
-        </Tooltip>
+        </AntdTooltip>
       );
     },
   },
@@ -121,6 +121,7 @@ export const questionBankColumns: () => IQuestionBankColumns[] = () => [
     width: 150,
     visibility: FREEZE,
     checked: true,
+    ...onCellStyle(70),
     render: (item: IQuestionBankApiResponseData) => <ActionPopoverContainer item={item} />,
   },
 ];
@@ -164,16 +165,19 @@ export const initialValue: IQuestionBankApiCreateResponse = {
   correct_answer: [],
 };
 
-export const difficultyLevelColumns = () => [
+export const difficultyLevelColumns: () => IDifficultyLevelColumns[] = () => [
   {
     title: translator("questionBank.difficultyLevels.name"),
     dataIndex: ["attributes", "name"],
     key: "name",
+    ...onCellStyle(980),
   },
   {
     title: translator("questionBank.difficultyLevels.action"),
     dataIndex: "action",
     key: "action",
+    fixed: RIGHT,
+    ...onCellStyle(60),
     render: (_: string, record: IDifficultyLevelApiResponseData) => <DifficultyLevelActionPopOver item={record} />,
   },
 ];

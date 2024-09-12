@@ -39,7 +39,7 @@ import toolsApi from "@/features/Academics/EvaluationTools/Tools/api";
 //   (next: Dispatch<Action<string>>) =>
 //   (action: Action<string>) => {
 
-const { EMPLOYEE_LOGINS_API, BOARD_OF_STUDY, QUESTION_BANK_LIST, TOOLS_API, DIFFICULTY_LEVEL } = API_TAG_TYPES;
+const { EMPLOYEE_LOGINS_API, BOARD_OF_STUDY_LIST, QUESTION_BANK_LIST, TOOLS_API, DIFFICULTY_LEVEL } = API_TAG_TYPES;
 
 // Middleware to watch for changes and invalidate cache
 
