@@ -205,7 +205,7 @@ const ComprehensiveQuestionModalBody: React.FC<IComprehensiveQuestionModalBody> 
 
           {isSubModalOpen && (
             <CustomModal
-              className="rs-org-modal rs-org-modal-md"
+              className="rs-org-modal rs-org-modal-md scrollable-modal"
               title={`${translator("questionBank.modal.subQuestionCreateTitle")} ${questionCount}`}
               isOpen={isSubModalOpen}
               footer={null}

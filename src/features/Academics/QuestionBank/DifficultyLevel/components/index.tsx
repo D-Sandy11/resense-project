@@ -57,7 +57,7 @@ const DifficultyLevelComponenet: React.FC<IDifficultyLevelComponenet> = ({
         primaryButtonText={translator("questionBank.modal.createButton")}
         cancelText={translator("questionBank.modal.cancelButton")}
         handleOnCancel={handleOnCancel}
-        className="rs-org-modal rs-org-modal-md"
+        className="rs-org-modal rs-org-modal-sm"
       >
         <DifficultyLevelModalBody
           formName={DIFFICULTY_LEVEL_FORM}
