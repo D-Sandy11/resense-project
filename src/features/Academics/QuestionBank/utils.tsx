@@ -1,11 +1,10 @@
-import { Tooltip } from "antd";
-
 import ActionPopoverContainer from "@/features/Academics/QuestionBank/containers/ActionPopOverContainer.tsx";
 import DifficultyLevelActionPopOver from "@/features/Academics/QuestionBank/DifficultyLevel/containers/DifficultyLevelActionPopOver.tsx";
 
 import translator from "@/i18n/translator";
 import { FREEZE, RIGHT, SELECTABLE } from "@/shared/CustomColumnSelector/constants";
 import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
+import { AntdTooltip } from "@/core/AntdWrappers";
 
 import { DELETE, EDIT, QUESTION_TYPE } from "@/features/Academics/QuestionBank/constant.ts";
 import {
@@ -67,13 +66,13 @@ export const questionBankColumns: () => IQuestionBankColumns[] = () => [
       const previewText = plainText.length > 100 ? plainText.substring(0, 100) + "..." : plainText;
 
       return (
-        <Tooltip title={plainText}>
+        <AntdTooltip title={plainText}>
           <div
             className="custom-question-field-text"
             data-full-text={plainText}
             dangerouslySetInnerHTML={{ __html: previewText || "_" }}
           />
-        </Tooltip>
+        </AntdTooltip>
       );
     },
   },
