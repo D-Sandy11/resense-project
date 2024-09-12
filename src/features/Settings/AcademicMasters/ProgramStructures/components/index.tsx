@@ -79,7 +79,7 @@ const ProgramStructuresComponent: React.FC<IProgramStructuresComponent> = ({
       <AntdFlex className="flex-1 ovf-y">
         <CustomTable
           isLoading={isLoading}
-          isPagination={false}
+          isPagination={{ showSizeChanger: true }}
           dataSource={programStructureList || []}
           columns={programColumns()}
           scroll={{ x: true }}
