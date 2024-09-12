@@ -14,7 +14,7 @@ import {
   AntdSelect,
   AntdTypography,
 } from "@/core/AntdWrappers";
-import { DeleteOutlined, SettingOutlined } from "@/core/AntdIconsWrappers";
+import { DeleteFilled, SettingOutlined } from "@/core/AntdIconsWrappers";
 import translator from "@/i18n/translator";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import CustomCkEditor from "@/shared/CustomCkEditor";
@@ -45,14 +45,18 @@ const QuestionBankModalBody: React.FC<IQuestionBankModalBody> = ({
   handleAddOptions,
   handleButtonClick,
   handleRemoveOption,
-  isComprehensiveQuestion,
+  isSubQuestion,
   questionTypes,
   handleSetOptions,
+  isEditSubQuestion,
+  handleOptionChange,
 }) => {
+  const filteredQuestionTypes = questionTypes?.filter((type) => type.value !== "comprehension");
+
   const [subQuestionType, setSubQuestionType] = useState("");
   const handleSelect = (value: string) => {
     setSubQuestionType(value);
-    handleSetOptions?.(subQuestionType);
+    handleSetOptions?.(value);
   };
   useEffect(() => {
     handleSetOptions?.(subQuestionType);
@@ -74,60 +78,102 @@ const QuestionBankModalBody: React.FC<IQuestionBankModalBody> = ({
       {isDeleteAction ? (
         <AntdFlex className="text-truncate">
           <Text>
-            {translator("deleteConfirmationModalMsg")}{" "}
+            {translator("deleteConfirmationModalMsg")}
             {humanizeText(extractPlainText(initialValues?.question ?? "") || "")} ?
           </Text>
         </AntdFlex>
       ) : (
         <>
           <AntdFlex vertical={true}>
-            {isComprehensiveQuestion && (
-              <AntdFlex vertical={true} gap={22}>
-                <AntdTypography.Text className="fs-5 fw-medium">
-                  {translator("questionBank.selecttionAndAssignment")}
-                </AntdTypography.Text>
-
-                <CustomAsteriskMark value={translator("questionBank.questionType")} />
+            {isSubQuestion && (
+              <AntdFlex vertical={true} gap={22} justify="space-between">
                 <AntdRow gutter={152} className="px-0.5">
-                  <AntdCol span={8}>
-                    <Item name="question_type">
-                      <AntdSelect
-                        placeholder={translator("questionBank.selectQuestionType")}
-                        options={questionTypes}
-                        onChange={(value) => handleSelect(value)}
-                        className="wp100"
-                      />
-                    </Item>
+                  <AntdCol span={12}>
+                    {isEditSubQuestion ? (
+                      <AntdFlex vertical>
+                        <Text className="fs-3 form-label-text d-block mb-0.5">
+                          {translator("questionBank.subQuestionType")}
+                        </Text>
+                        <Text className="fs-4 form-text">{initialValues.question_type}</Text>
+                      </AntdFlex>
+                    ) : (
+                      <>
+                        <CustomAsteriskMark value={translator("questionBank.subQuestionType")} />
+                        <Item
+                          name="question_type"
+                          validateTrigger={["onBlur", "onChange"]}
+                          rules={[{ required: true, message: translator("questionBank.validations.questionType") }]}
+                        >
+                          <AntdSelect
+                            placeholder={translator("questionBank.selectQuestionType")}
+                            options={filteredQuestionTypes}
+                            onChange={(value) => handleSelect(value)}
+                            className="wp100"
+                          />
+                        </Item>
+                      </>
+                    )}
                   </AntdCol>
 
-                  <CustomAsteriskMark value={translator("questionBank.difficultyLevel")} />
-                  <AntdCol span={8}>
-                    <Item name="difficulty_level_uid">
-                      <AntdSelect
-                        placeholder={translator("questionBank.selectDifficultyLevel")}
-                        options={difficultyLevel}
-                        className="wp100"
-                      />
-                    </Item>
+                  <AntdCol span={12}>
+                    <AntdRow gutter={16} className="px-0">
+                      <AntdCol span={24}>
+                        <AntdFlex gap={16} align="middle">
+                          <CustomAsteriskMark value={translator("questionBank.difficultyLevel")} />
+                          <AntdButton
+                            icon={<SettingOutlined />}
+                            onClick={handleButtonClick}
+                            style={{
+                              color: themeConfig.token.secondaryGrey,
+                              marginLeft: "auto",
+                            }}
+                            type="text"
+                          />
+                        </AntdFlex>
+                        <Item
+                          name="difficulty_level_uid"
+                          required
+                          rules={[
+                            {
+                              required: true,
+                              message: translator("questionBank.validations.difficultyLevel"),
+                            },
+                          ]}
+                          validateTrigger={["onBlur", "onChange"]}
+                        >
+                          <AntdSelect
+                            placeholder={translator("questionBank.selectDifficultyLevel")}
+                            options={difficultyLevel}
+                            className="wp100"
+                          />
+                        </Item>
+                      </AntdCol>
+                    </AntdRow>
                   </AntdCol>
                 </AntdRow>
               </AntdFlex>
             )}
 
-            {((isComprehensiveQuestion && subQuestionType != "") || !isComprehensiveQuestion) && (
+            {((isSubQuestion && subQuestionType != "") || !isSubQuestion || isEditSubQuestion) && (
               <>
                 <AntdFlex vertical={true} gap={22}>
-                  <AntdTypography.Text className="fs-5 fw-medium">
-                    {translator("questionBank.detail")}
-                  </AntdTypography.Text>
+                  {!isSubQuestion && (
+                    <AntdTypography.Text className="fs-5 fw-medium">
+                      {translator("questionBank.detail")}
+                    </AntdTypography.Text>
+                  )}
 
                   <AntdRow gutter={152} className="px-0.5">
-                    <AntdCol span={16}>
-                      <CustomAsteriskMark value={translator("questionBank.question")} />
+                    <AntdCol span={isSubQuestion ? 24 : 20}>
+                      <CustomAsteriskMark
+                        value={
+                          isSubQuestion ? translator("questionBank.subQuestions") : translator("questionBank.question")
+                        }
+                      />
                       <Item
                         name="question"
-                        initialValue={initialValues?.question}
                         rules={[{ required: true, message: translator("questionBank.validations.question") }]}
+                        validateTrigger={["onBlur", "onChange"]}
                       >
                         <CustomCkEditor
                           editorType={"Inline"}
@@ -142,7 +188,7 @@ const QuestionBankModalBody: React.FC<IQuestionBankModalBody> = ({
                   </AntdRow>
                 </AntdFlex>
 
-                {!isComprehensiveQuestion && (
+                {!isSubQuestion && (
                   <AntdFlex vertical={true} gap={22}>
                     <AntdRow gutter={152} className="px-0.5">
                       <AntdCol span={8}>
@@ -153,7 +199,7 @@ const QuestionBankModalBody: React.FC<IQuestionBankModalBody> = ({
                             onClick={handleButtonClick}
                             style={{
                               color: themeConfig.token.secondaryGrey,
-                              marginLeft: "auto", // Pushes the button to the end of the flex container
+                              marginLeft: "auto",
                             }}
                             type="text"
                           />
@@ -167,6 +213,7 @@ const QuestionBankModalBody: React.FC<IQuestionBankModalBody> = ({
                               message: translator("questionBank.validations.difficultyLevel"),
                             },
                           ]}
+                          validateTrigger={["onBlur", "onChange"]}
                         >
                           <AntdSelect
                             placeholder={translator("questionBank.selectDifficultyLevel")}
@@ -188,35 +235,41 @@ const QuestionBankModalBody: React.FC<IQuestionBankModalBody> = ({
                   <>
                     <AntdFlex vertical={true} gap={22} className="px-0.5">
                       <AntdRow>
-                        <AntdCol span={16}>
+                        <AntdCol span={isSubQuestion ? 24 : 20}>
                           <CustomAsteriskMark value={translator("questionBank.answerOption")} />
                           <AntdCard className="rs-ord-add-card" style={{ backgroundColor: "#FAFAFA" }}>
                             <AntdFlex vertical={true} gap={22} className="rs-ord-add-card-list px-1 py-1.5">
                               {Object.entries(options ?? {}).map(([key, value], index) => (
                                 <AntdRow gutter={50} className="px-0.5" key={key}>
                                   <AntdCol>
-                                    <AntdTypography.Text className="fs-5 fw-medium">
+                                    <AntdTypography.Text className="fs-3 fw-medium">
                                       {questionType === TRUE_FALSE
                                         ? `${key} ${translator("questionBank.option")}`
-                                        : `${translator("questionBank.option")} ${key.toUpperCase()}`}
+                                        : `${translator("questionBank.option")} ${key}`}
                                     </AntdTypography.Text>
                                   </AntdCol>
-                                  <AntdCol span={18}>
+                                  <AntdCol span={17}>
                                     <Item
                                       name={["options", key]}
                                       rules={[
                                         { required: true, message: translator("questionBank.validations.options") },
                                       ]}
                                       initialValue={value}
+                                      validateTrigger={["onBlur", "onChange"]}
                                     >
-                                      <AntdInput.TextArea rows={4} maxLength={800} value={value} />
+                                      <AntdInput.TextArea
+                                        rows={4}
+                                        maxLength={800}
+                                        value={value}
+                                        onChange={(e) => handleOptionChange(key, e.target.value)}
+                                      />
                                     </Item>
                                   </AntdCol>
                                   <AntdCol>
                                     {Object.entries(options ?? {}).length > 2 && index >= 2 && (
                                       <AntdButton
-                                        icon={<DeleteOutlined />}
-                                        onClick={() => handleRemoveOption?.(key)} // Add logic to remove the option
+                                        icon={<DeleteFilled />}
+                                        onClick={() => handleRemoveOption(key, isSubQuestion)}
                                         type="text"
                                         className="p-0.5"
                                       />
@@ -224,6 +277,7 @@ const QuestionBankModalBody: React.FC<IQuestionBankModalBody> = ({
                                   </AntdCol>
                                 </AntdRow>
                               ))}
+
                               {(questionType === MULTIPLE_CHOICE ||
                                 questionType === MULTIPLE_RESPONSE ||
                                 subQuestionType === MULTIPLE_CHOICE ||
@@ -231,7 +285,7 @@ const QuestionBankModalBody: React.FC<IQuestionBankModalBody> = ({
                                 <AntdRow>
                                   <AntdButton
                                     style={{ color: "#525C6D" }}
-                                    onClick={handleAddOptions}
+                                    onClick={() => handleAddOptions?.(isSubQuestion)}
                                     disabled={Object.keys(options ?? {}).length >= 6}
                                   >
                                     {translator("questionBank.addNewOption")}
@@ -249,19 +303,18 @@ const QuestionBankModalBody: React.FC<IQuestionBankModalBody> = ({
                 {(questionType === ESSAY || subQuestionType === ESSAY) && (
                   <AntdFlex vertical className="px-0.5">
                     <CustomAsteriskMark value={translator("questionBank.refernceAnswer")} />
-                    {Object.entries(options ?? {}).map(([key]) => (
-                      <Item
-                        name={["options", key]}
-                        key={key}
-                        rules={[{ required: true, message: translator("questionBank.validations.refrence_answer") }]}
-                      >
-                        <AntdInput.TextArea
-                          rows={4}
-                          maxLength={500}
-                          // value={value}
-                        />
-                      </Item>
-                    ))}
+                    <AntdCol span={20}>
+                      {Object.entries(options ?? {}).map(([key]) => (
+                        <Item
+                          name={["options", key]}
+                          key={key}
+                          rules={[{ required: true, message: translator("questionBank.validations.refrence_answer") }]}
+                          validateTrigger={["onBlur", "onChange"]}
+                        >
+                          <AntdInput.TextArea rows={4} maxLength={500} />
+                        </Item>
+                      ))}
+                    </AntdCol>
                   </AntdFlex>
                 )}
 
@@ -277,13 +330,14 @@ const QuestionBankModalBody: React.FC<IQuestionBankModalBody> = ({
                           <Item
                             name="correct_answer"
                             rules={[{ required: true, message: translator("questionBank.validations.correct_answer") }]}
+                            validateTrigger={["onBlur", "onChange"]}
                           >
                             <AntdRadio.Group value={form.getFieldValue("correct_answer")}>
                               {Object.keys(options ?? {}).map((key) => (
                                 <AntdRadio value={key} key={key}>
                                   {questionType === TRUE_FALSE
                                     ? `${key} ${translator("questionBank.option")}`
-                                    : `${translator("questionBank.option")} ${key.toUpperCase()}`}
+                                    : `${translator("questionBank.option")} ${key}`}
                                 </AntdRadio>
                               ))}
                             </AntdRadio.Group>
@@ -293,11 +347,12 @@ const QuestionBankModalBody: React.FC<IQuestionBankModalBody> = ({
                             name="correct_answer"
                             initialValue={initialValues?.correct_answer}
                             rules={[{ required: true, message: translator("questionBank.validations.correct_answer") }]}
+                            validateTrigger={["onBlur", "onChange"]}
                           >
                             <Group>
                               {Object.keys(options ?? {}).map((key) => (
                                 <Checkbox value={key} key={key}>
-                                  {`${translator("questionBank.option")} ${key.toUpperCase()}`}
+                                  {`${translator("questionBank.option")} ${key}`}
                                 </Checkbox>
                               ))}
                             </Group>

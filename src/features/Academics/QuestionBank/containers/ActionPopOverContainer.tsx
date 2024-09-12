@@ -15,7 +15,13 @@ import {
   useUpdateQuestionBankMutation,
 } from "@/features/Academics/QuestionBank/api";
 
-import { initialValue, programActionList, updatedInitialValues } from "@/features/Academics/QuestionBank/utils";
+import { ACADEMICS_ROUTES } from "@/utils/constants/routeConstants";
+import {
+  getOptionsByType,
+  initialValue,
+  programActionList,
+  updatedInitialValues,
+} from "@/features/Academics/QuestionBank/utils";
 
 import {
   IQuestionBankApiCreateResponse,
@@ -31,10 +37,9 @@ import {
   QUESTION_TYPE,
   UPDATE_FORM,
 } from "@/features/Academics/QuestionBank/constant";
-import { ACADEMICS_ROUTES } from "@/utils/constants/routeConstants";
 
 interface IActionPopoverContainer {
-  item?: IQuestionBankApiResponseData;
+  item: IQuestionBankApiResponseData;
 }
 
 const { COMPREHENSION } = QUESTION_TYPE;
@@ -46,9 +51,9 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
   const currentPath: string = location.pathname.split("/").pop() ?? "";
 
   const [form] = AntdForm.useForm();
-  const [comprehensive_question_form] = AntdForm.useForm();
+  const [sub_question_form] = AntdForm.useForm();
 
-  const [options, setOptions] = useState<{ [key: string]: string } | undefined>({ a: "" });
+  const [options, setOptions] = useState({});
 
   const [selectedAction, setSelectedAction] = useState<string | null>(null);
   const [subQuestions, setSubQuestions] = useState<ISubQuestion[]>([]);
@@ -57,8 +62,6 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
   const formName = isDeleteAction ? DELETE_FORM : UPDATE_FORM;
 
   const [initialValues, setInitialValues] = useState<IQuestionBankApiCreateResponse>(initialValue);
-
-  const [editingIndex, setEditingIndex] = useState<number | null>(null);
 
   const [isOpen, setIsOpen] = useState(false);
   const togglePopoverOpen = () => setIsOpen(!isOpen);
@@ -71,7 +74,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
 
   const [updateQuestionBank] = useUpdateQuestionBankMutation();
   const [deleteQuestionBankMutation] = useDeleteQuestionBankMutation();
-  const { data } = useShowQuestionBankQuery(isModalOpen ? { uid: item?.attributes.uid } : skipToken);
+  const { data } = useShowQuestionBankQuery(isModalOpen ? { uid: item.attributes.uid } : skipToken);
 
   const showQuestionBank = data?.data?.attributes;
 
@@ -79,7 +82,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
 
   const handleOnSubmitForm = async (values: IQuestionBankApiResponseAttributes) => {
     const payload: IQuestionBankEditApiRequestData =
-      item?.attributes.question_type === COMPREHENSION
+      showQuestionBank?.question_type === COMPREHENSION
         ? {
             question_bank: {
               parent_question: {
@@ -90,9 +93,12 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
                 question_type: subQuestion.question_type,
                 question: subQuestion.question,
                 difficulty_level_uid: subQuestion.difficulty_level_uid,
-
                 options: subQuestion.options,
-                correct_answer: subQuestion.correct_answer,
+                correct_answer: Array.isArray(subQuestion.correct_answer)
+                  ? subQuestion.correct_answer.flat().filter((item): item is string => typeof item === "string")
+                  : subQuestion.correct_answer
+                    ? [subQuestion.correct_answer]
+                    : undefined,
               })),
             },
           }
@@ -111,7 +117,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
           };
 
     const response = await updateQuestionBank({
-      id: item?.attributes.uid ?? "",
+      id: item.attributes.uid ?? "",
       data: payload,
     });
     const { data } = response;
@@ -122,7 +128,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
   };
 
   const handleOnDelete = async () => {
-    const response = await deleteQuestionBankMutation(item?.attributes.uid);
+    const response = await deleteQuestionBankMutation(item.attributes.uid);
     const { data } = response;
 
     if (data?.success) {
@@ -131,20 +137,14 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
   };
 
   const handleAddOptions = () => {
-    const keys = Object.keys(options || {});
-    const lastKey = keys[keys.length - 1];
-    const nextKey = String.fromCharCode(lastKey.charCodeAt(0) + 1);
+    const keys = Object.keys(options);
+    const nextKey = (keys.length + 1).toString();
     const updatedOptions = { ...options, [nextKey]: "" };
     setOptions(updatedOptions);
+    form.setFieldsValue({ options: updatedOptions });
   };
 
   const handleAddSubQuestion = () => {
-    setEditingIndex(null);
-    toggleSubModal();
-  };
-
-  const handleEditSubQuestion = (index: number) => {
-    setEditingIndex(index);
     toggleSubModal();
   };
 
@@ -152,10 +152,25 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
     toggleSubModal();
   };
 
-  const handleSubModalSubmit = (subQuestionData: ISubQuestion) => {
-    const updatedSubQuestionData = {
+  const handleSubModalSubmit = (
+    subQuestionData: ISubQuestion,
+    isSubQuestion = false,
+    editingIndex: number | null = null,
+  ) => {
+    const previousQuestionType = editingIndex !== null ? subQuestions[editingIndex]?.question_type : "";
+
+    // Ensure correct_answer is an array of strings or undefined
+    const normalizedCorrectAnswer: string[] | undefined = subQuestionData.correct_answer
+      ? Array.isArray(subQuestionData.correct_answer)
+        ? subQuestionData.correct_answer.filter((answer): answer is string => answer !== undefined)
+        : [subQuestionData.correct_answer]
+      : undefined;
+
+    const updatedSubQuestionData: ISubQuestion = {
+      ...(editingIndex !== null ? subQuestions[editingIndex] : {}),
       ...subQuestionData,
-      uid: editingIndex !== null ? subQuestions[editingIndex]?.uid : subQuestionData.uid || Math.random().toString(8), // Preserve or create `uid`
+      question_type: subQuestionData.question_type || previousQuestionType,
+      correct_answer: normalizedCorrectAnswer, // Ensure correct_answer is always a string array or undefined
     };
 
     if (editingIndex !== null) {
@@ -163,10 +178,11 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
       updatedSubQuestions[editingIndex] = updatedSubQuestionData;
       setSubQuestions(updatedSubQuestions);
     } else {
-      setSubQuestions([...subQuestions, updatedSubQuestionData]);
+      setSubQuestions((prevSubQuestions) => [...prevSubQuestions, updatedSubQuestionData]);
     }
 
-    handleOnCancelSubModal();
+    if (!isSubQuestion) handleOnCancelSubModal();
+    sub_question_form.resetFields();
   };
 
   const handleDeleteSubQuestion = (indexToDelete: number) => {
@@ -181,7 +197,31 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
   const handleRemoveOption = (key: string) => {
     const updatedOptions: Record<string, string> = { ...options };
     delete updatedOptions[key];
-    setOptions(updatedOptions);
+    const reorderedOptions: Record<string, string> = {};
+    Object.values(updatedOptions).forEach((value, index) => {
+      reorderedOptions[String(index + 1)] = value;
+    });
+
+    setOptions(reorderedOptions);
+
+    form.setFields(
+      Object.entries(reorderedOptions).map(([newKey, value]) => ({
+        name: ["options", newKey],
+        value,
+      })),
+    );
+  };
+
+  const handleSetOptions = (questionType: string) => {
+    setOptions(getOptionsByType(questionType));
+  };
+
+  const handleOptionChange = (key: string, newValue: string) => {
+    setOptions((prevOptions) => ({
+      ...prevOptions,
+      [key]: newValue, // Update the specific option with the new value
+    }));
+    form.setFieldsValue({ [`options ${key}`]: newValue });
   };
 
   useEffect(() => {
@@ -199,9 +239,9 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
 
   useEffect(() => {
     if (showQuestionBank) {
-      setOptions(showQuestionBank?.options);
+      setOptions(showQuestionBank?.options ?? "");
     }
-  }, [showQuestionBank]);
+  }, [showQuestionBank, isModalOpen]);
 
   return (
     <>
@@ -211,7 +251,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
         <NewCustomActionPopoverComponent
           formName={formName}
           actionListArray={programActionList}
-          form={item?.attributes.question_type === COMPREHENSION ? comprehensive_question_form : form}
+          form={form}
           isOpen={isOpen}
           togglePopoverOpen={togglePopoverOpen}
           isModalOpen={isModalOpen}
@@ -220,28 +260,28 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
           setSelectedAction={setSelectedAction}
           className={!isDeleteAction ? "full-screen-modal" : "rs-org-modal rs-org-modal-sm"}
         >
-          {item?.attributes.question_type === COMPREHENSION ? (
+          {showQuestionBank?.question_type === COMPREHENSION ? (
             <ComprehensiveQuestionModalBody
               form={form}
-              comprehensive_question_form={comprehensive_question_form}
+              sub_question_form={sub_question_form}
               formName={formName}
-              handleOnSubmitForm={handleOnSubmitForm}
+              handleOnSubmitForm={isDeleteAction ? handleOnDelete : handleOnSubmitForm}
               difficultyLevel={questionBankDropdownList?.data?.difficulty_level}
               questionTypes={questionBankDropdownList?.data?.question_types}
               initialValues={initialValues}
               handleAddOptions={handleAddOptions}
-              isDeleteAction={false}
+              options={options}
+              isDeleteAction={isDeleteAction}
               handleOnCancelSubModal={handleOnCancelSubModal}
-              toggleSubModal={toggleSubModal}
               isSubModalOpen={isSubModalOpen}
               handleAddSubQuestion={handleAddSubQuestion}
-              handleEditSubQuestion={handleEditSubQuestion}
               handleSubModalSubmit={handleSubModalSubmit}
               subQuestions={subQuestions}
-              editingIndex={editingIndex}
               handleDeleteSubQuestion={handleDeleteSubQuestion}
               handleButtonClick={handleButtonClick}
               handleRemoveOption={handleRemoveOption}
+              handleSetOptions={handleSetOptions}
+              handleOptionChange={handleOptionChange}
             />
           ) : (
             <QuestionBankModalBody
@@ -250,13 +290,17 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
               handleOnSubmitForm={isDeleteAction ? handleOnDelete : handleOnSubmitForm}
               difficultyLevel={questionBankDropdownList?.data?.difficulty_level}
               options={options}
-              questionType={showQuestionBank?.question_type ?? ""}
-              isDeleteAction={isDeleteAction}
+              questionType={showQuestionBank?.question_type || ""}
               initialValues={initialValues}
-              handleButtonClick={handleButtonClick}
-              isComprehensiveQuestion={false}
-              handleRemoveOption={handleRemoveOption}
               handleAddOptions={handleAddOptions}
+              isDeleteAction={isDeleteAction}
+              handleButtonClick={handleButtonClick}
+              isSubQuestion={false}
+              questionTypes={questionBankDropdownList?.data?.question_types}
+              handleRemoveOption={handleRemoveOption}
+              handleSetOptions={handleSetOptions}
+              isEditSubQuestion={false}
+              handleOptionChange={handleOptionChange}
             />
           )}
         </NewCustomActionPopoverComponent>

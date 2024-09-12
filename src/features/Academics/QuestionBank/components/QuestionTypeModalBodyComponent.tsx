@@ -25,22 +25,21 @@ const QuestionTypeModalBody: React.FC<IQuestionTypeModalBody> = ({
   questionBankDropdownList,
   handleButtonClick,
   handleOnCancelSubModal,
-  toggleSubModal,
   isSubModalOpen,
   handleAddSubQuestion,
-  handleEditSubQuestion,
   handleSubModalSubmit,
   subQuestions,
-  editingIndex,
-  comprehensive_question_form,
+  sub_question_form,
   handleDeleteSubQuestion,
   handleRemoveOption,
   handleSetOptions,
+  handleOptionChange,
 }) => {
   const [selectedQuestionType, setSelectedQuestionType] = useState<string | undefined>(undefined);
 
   const handleSelect = (value: string) => {
     setSelectedQuestionType(value);
+    handleSetOptions(value);
     onDropdownChange(value);
   };
 
@@ -77,7 +76,7 @@ const QuestionTypeModalBody: React.FC<IQuestionTypeModalBody> = ({
         (questionType === COMPREHENSION ? (
           <ComprehensiveQuestionModalBody
             form={form}
-            comprehensive_question_form={comprehensive_question_form}
+            sub_question_form={sub_question_form}
             formName={FORM}
             handleOnSubmitForm={handleOnSubmitForm}
             difficultyLevel={questionBankDropdownList?.difficulty_level}
@@ -86,23 +85,21 @@ const QuestionTypeModalBody: React.FC<IQuestionTypeModalBody> = ({
             handleAddOptions={handleAddOptions}
             isDeleteAction={false}
             handleOnCancelSubModal={handleOnCancelSubModal}
-            toggleSubModal={toggleSubModal}
             isSubModalOpen={isSubModalOpen}
             handleAddSubQuestion={handleAddSubQuestion}
-            handleEditSubQuestion={handleEditSubQuestion}
             handleSubModalSubmit={handleSubModalSubmit}
             subQuestions={subQuestions}
-            editingIndex={editingIndex}
             handleDeleteSubQuestion={handleDeleteSubQuestion}
             handleButtonClick={handleButtonClick}
             handleSetOptions={handleSetOptions}
             options={options}
             handleRemoveOption={handleRemoveOption}
+            handleOptionChange={handleOptionChange}
           />
         ) : (
           <QuestionBankModalBody
             form={form}
-            formName={`${FORM}_${questionType}`}
+            formName={FORM}
             handleOnSubmitForm={handleOnSubmitForm}
             difficultyLevel={questionBankDropdownList?.difficulty_level}
             options={options}
@@ -112,7 +109,9 @@ const QuestionTypeModalBody: React.FC<IQuestionTypeModalBody> = ({
             isDeleteAction={false}
             handleButtonClick={handleButtonClick}
             handleRemoveOption={handleRemoveOption}
-            isComprehensiveQuestion={false}
+            isSubQuestion={false}
+            isEditSubQuestion={false}
+            handleOptionChange={handleOptionChange}
           />
         ))}
     </AntdFlex>

@@ -27,22 +27,22 @@ const DifficultyLevelModalBody: React.FC<IDifficultyLevelModalBody> = ({
         </AntdFlex>
       ) : (
         <>
-          <AntdFlex vertical={true}>
-            <AntdFlex vertical={true} gap={22}>
-              <Text className="fs-5 fw-medium">{translator("questionBank.difficultyLevel")}</Text>
-              <AntdRow gutter={152} className="px-0.5">
-                <AntdCol span={9}>
-                  <CustomAsteriskMark value={translator("questionBank.difficultyLevel")} />
-                  <Item
-                    name="name"
-                    rules={[{ required: true, message: translator("questionBank.difficultyLevels.validation.name") }]}
-                  >
-                    <AntdInput placeholder={translator("questionBank.difficultyLevels.addPlaceholder")} />
-                  </Item>
-                </AntdCol>
-              </AntdRow>
-            </AntdFlex>
-          </AntdFlex>
+          <AntdRow>
+            <AntdCol span={16}>
+              <AntdFlex vertical gap="small">
+                <AntdFlex gap={12}>
+                  <Text className="fs-5 fw-medium">{translator("questionBank.difficultyLevel")}</Text>
+                </AntdFlex>
+                <CustomAsteriskMark value={translator("questionBank.difficultyLevel")} />
+                <Item
+                  name="name"
+                  rules={[{ required: true, message: translator("questionBank.difficultyLevels.validation.name") }]}
+                >
+                  <AntdInput placeholder={translator("questionBank.difficultyLevels.addPlaceholder")} />
+                </Item>
+              </AntdFlex>
+            </AntdCol>
+          </AntdRow>
         </>
       )}
     </AntdForm>

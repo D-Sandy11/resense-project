@@ -13,10 +13,10 @@ import {
 } from "@/features/Academics/QuestionBank/api.ts";
 
 import { filterData, getOptionsByType, questionBankColumns } from "@/features/Academics/QuestionBank/utils.tsx";
-
-import { DIFFICULTY_LEVEL_ROUTE, QUESTION_TYPE } from "@/features/Academics/QuestionBank/constant.ts";
 import { ACADEMICS_ROUTES } from "@/utils/constants/routeConstants";
 import { mapValuesWithLabels } from "@/utils/mapKeyWithLabels";
+
+import { DIFFICULTY_LEVEL_ROUTE, QUESTION_TYPE } from "@/features/Academics/QuestionBank/constant.ts";
 import {
   IDropdownValues,
   IFilterValues,
@@ -32,7 +32,7 @@ const { COMPREHENSION } = QUESTION_TYPE;
 
 const QuestionBank = () => {
   const [form] = AntdForm.useForm();
-  const [comprehensive_question_form] = AntdForm.useForm();
+  const [sub_question_form] = AntdForm.useForm();
 
   const navigate = useNavigate();
   const location = useLocation();
@@ -61,7 +61,6 @@ const QuestionBank = () => {
   const [filterString, setFilterString] = useState<string>("");
 
   const [subQuestions, setSubQuestions] = useState<ISubQuestion[]>([]);
-  const [editingIndex, setEditingIndex] = useState<number | null>(null);
 
   const [modifiedQuestionBank, setModifiedQuestionBank] = useState<IQuestionBankApiResponseData[]>([]);
 
@@ -153,22 +152,16 @@ const QuestionBank = () => {
     setQuestionType(value);
   };
 
-  const handleAddOptions = () => {
+  const handleAddOptions = (isSubQuestion = false) => {
     const keys = Object.keys(options);
-    const lastKey = keys[keys.length - 1];
-    const nextKey = String.fromCharCode(lastKey.charCodeAt(0) + 1);
+    const nextKey = (keys.length + 1).toString();
     const updatedOptions = { ...options, [nextKey]: "" };
     setOptions(updatedOptions);
+    if (isSubQuestion) sub_question_form.setFieldsValue({ options: updatedOptions });
+    else form.setFieldsValue({ options: updatedOptions });
   };
 
   const handleAddSubQuestion = () => {
-    setEditingIndex(null);
-    toggleSubModal();
-  };
-
-  const handleEditSubQuestion = (index: number) => {
-    setEditingIndex(index);
-    setQuestionType(subQuestions[index].question_type ?? "");
     toggleSubModal();
   };
 
@@ -186,36 +179,45 @@ const QuestionBank = () => {
   };
 
   const handleOnSubmitForm: AntdFormProps<IQuestionBankApiCreateResponse>["onFinish"] = async (values) => {
-    const payload: IQuestionBankApiRequestData = {
-      question_bank: {
-        question_type: questionType,
-        question: values.question,
-        options: values.options,
-        difficulty_level_uid: questionType !== COMPREHENSION ? values.difficulty_level_uid : undefined,
-        correct_answer: Array.isArray(values.correct_answer)
-          ? values.correct_answer.flat().filter((item): item is string => typeof item === "string")
-          : values.correct_answer
-            ? [values.correct_answer]
-            : undefined,
-        sub_questions:
-          questionType === COMPREHENSION
-            ? subQuestions.map((subQuestion) => ({
+    const payload: IQuestionBankApiRequestData =
+      questionType === COMPREHENSION
+        ? {
+            question_bank: {
+              question_type: questionType,
+              question: values.question,
+              sub_questions: subQuestions.map((subQuestion) => ({
                 question_type: subQuestion.question_type,
                 question: subQuestion.question,
                 difficulty_level_uid: subQuestion.difficulty_level_uid,
                 options: subQuestion.options,
-                correct_answer: subQuestion.correct_answer,
-              }))
-            : undefined,
-      },
-    };
+                correct_answer: Array.isArray(subQuestion.correct_answer)
+                  ? subQuestion.correct_answer.flat().filter((item): item is string => typeof item === "string")
+                  : subQuestion.correct_answer
+                    ? [subQuestion.correct_answer]
+                    : undefined,
+              })),
+            },
+          }
+        : {
+            question_bank: {
+              difficulty_level_uid: values.difficulty_level_uid,
+              question_type: questionType,
+              correct_answer: Array.isArray(values.correct_answer)
+                ? values.correct_answer.flat().filter((item): item is string => typeof item === "string")
+                : values.correct_answer
+                  ? [values.correct_answer]
+                  : undefined,
+              options: values.options,
+              question: values.question,
+            },
+          };
 
     const response: IQuestionBankMutationResponse = await createQuestionBankMutation(payload);
     const { data } = response;
 
     if (data?.success) {
       toggleModal();
-      questionType === COMPREHENSION ? comprehensive_question_form.resetFields : form.resetFields();
+      form.resetFields();
       setSubQuestions([]);
       setOptions({});
     }
@@ -223,15 +225,37 @@ const QuestionBank = () => {
 
   const handleOnCancel = () => {
     toggleModal();
-    questionType === COMPREHENSION ? comprehensive_question_form.resetFields : form.resetFields();
+    setOptions("");
+    setQuestionType("");
+    form.resetFields();
   };
 
   const handleOnCancelSubModal = () => {
+    sub_question_form.resetFields();
     toggleSubModal();
   };
 
-  const handleSubModalSubmit = (subQuestionData: ISubQuestion) => {
-    const updatedSubQuestionData = { ...subQuestionData };
+  const handleSubModalSubmit = (
+    subQuestionData: ISubQuestion,
+    isSubQuestion = false,
+    editingIndex: number | null = null,
+  ) => {
+    const previousQuestionType = editingIndex !== null ? subQuestions[editingIndex]?.question_type : "";
+
+    // Ensure correct_answer is an array of strings or undefined
+    const normalizedCorrectAnswer: string[] | undefined = subQuestionData.correct_answer
+      ? Array.isArray(subQuestionData.correct_answer)
+        ? subQuestionData.correct_answer.filter((answer): answer is string => answer !== undefined)
+        : [subQuestionData.correct_answer]
+      : undefined;
+
+    const updatedSubQuestionData: ISubQuestion = {
+      ...(editingIndex !== null ? subQuestions[editingIndex] : {}),
+      ...subQuestionData,
+      question_type: subQuestionData.question_type || previousQuestionType,
+      correct_answer: normalizedCorrectAnswer, // Ensure correct_answer is always a string array or undefined
+    };
+
     if (editingIndex !== null) {
       const updatedSubQuestions = [...subQuestions];
       updatedSubQuestions[editingIndex] = updatedSubQuestionData;
@@ -239,7 +263,9 @@ const QuestionBank = () => {
     } else {
       setSubQuestions((prevSubQuestions) => [...prevSubQuestions, updatedSubQuestionData]);
     }
-    handleOnCancelSubModal();
+
+    if (!isSubQuestion) handleOnCancelSubModal();
+    sub_question_form.resetFields();
   };
 
   const handleDeleteSubQuestion = (indexToDelete: number) => {
@@ -251,10 +277,24 @@ const QuestionBank = () => {
     navigate(DIFFICULTY_LEVEL);
   };
 
-  const handleRemoveOption = (key: string) => {
+  const handleRemoveOption = (key: string, isSubQuestion = false) => {
     const updatedOptions: Record<string, string> = { ...options };
     delete updatedOptions[key];
-    setOptions(updatedOptions);
+    const reorderedOptions: Record<string, string> = {};
+    Object.values(updatedOptions).forEach((value, index) => {
+      reorderedOptions[String(index + 1)] = value;
+    });
+
+    setOptions(reorderedOptions);
+    if (isSubQuestion) sub_question_form.setFieldsValue({ options: reorderedOptions });
+    else form.setFieldsValue({ options: reorderedOptions });
+  };
+
+  const handleOptionChange = (key: string, newValue: string) => {
+    setOptions((prevOptions) => ({
+      ...prevOptions,
+      [key]: newValue,
+    }));
   };
 
   useEffect(() => {
@@ -307,18 +347,16 @@ const QuestionBank = () => {
           questionType={questionType}
           handleAddOptions={handleAddOptions}
           handleOnCancelSubModal={handleOnCancelSubModal}
-          toggleSubModal={toggleSubModal}
           isSubModalOpen={isSubModalOpen}
           handleAddSubQuestion={handleAddSubQuestion}
-          handleEditSubQuestion={handleEditSubQuestion}
           handleSubModalSubmit={handleSubModalSubmit}
           subQuestions={subQuestions}
-          editingIndex={editingIndex}
-          comprehensive_question_form={comprehensive_question_form}
+          sub_question_form={sub_question_form}
           handleDeleteSubQuestion={handleDeleteSubQuestion}
           handleButtonClick={handleButtonClick}
           handleRemoveOption={handleRemoveOption}
           handleSetOptions={handleSetOptions}
+          handleOptionChange={handleOptionChange}
         />
       )}
     </>
