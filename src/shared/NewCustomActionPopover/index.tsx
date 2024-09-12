@@ -69,6 +69,7 @@ const NewCustomActionPopoverComponent: React.FC<INewCustomActionPopoverComponent
       >
         <MoreOutlined />
       </AntdPopver>
+
       {isModalOpen && (
         <NewCustomModal
           form={form}
@@ -83,6 +84,7 @@ const NewCustomActionPopoverComponent: React.FC<INewCustomActionPopoverComponent
           cancelText={translator("modal.cancelButtonText")}
           handleOnCancel={handleOnCancel}
           className={className}
+          centered={true}
         >
           {children}
         </NewCustomModal>

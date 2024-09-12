@@ -9,9 +9,10 @@ import NewCustomModal from "@/shared/NewCustomModal";
 import translator from "@/i18n/translator";
 
 import { initialValue, toolsColumns } from "@/features/Academics/EvaluationTools/Tools/utils";
-import { CREATE_FORM } from "../constants";
+import { CREATE_FORM } from "@/features/Academics/EvaluationTools/Tools/constants";
+import { SearchOutlined } from "@/core/AntdIconsWrappers";
+import { themeConfig } from "@/ThemeConfig";
 
-const { Search } = AntdInput;
 const formName = CREATE_FORM;
 
 const ActiveToolsComponent: React.FC<IActiveToolsComponent> = ({
@@ -24,26 +25,28 @@ const ActiveToolsComponent: React.FC<IActiveToolsComponent> = ({
   toggleModalOpen,
   title,
   handleFormSubmit,
+  length,
   selectedEduLevel,
   selectedEduLevelLabel,
-  length,
   pageSize,
   setPageSize,
   setCurrentPage,
   handleOnSearch,
+  handleTableChange,
   transformToolData,
 }) => {
   return (
-    <AntdFlex vertical className="ovf-y">
+    <AntdFlex vertical className="flex-1 ovf-y">
       {/* Title Section */}
-      <AntdFlex justify="space-between" align="center" className="mb-0.25 px-2 py-2">
+      <AntdFlex justify="space-between" align="center" className="pl-1 pt-1 pr-1">
+        {/* Title Section */}
         <AntdTypography.Title level={5} className="fw-bold">
           {title}
         </AntdTypography.Title>
 
-        {/* Create A new Tool */}
+        {/* Buttons Section */}
         <AntdFlex>
-          <AntdButton disabled type="default">
+          <AntdButton disabled style={{ backgroundColor: "#a7bfed", color: "white" }}>
             {translator("evaluationTools.import")}
           </AntdButton>
           <AntdButton onClick={toggleModalOpen} className="ml-1" type="primary">
@@ -53,21 +56,22 @@ const ActiveToolsComponent: React.FC<IActiveToolsComponent> = ({
       </AntdFlex>
 
       {/* Search Section */}
-      <AntdRow gutter={50}>
-        <AntdCol span={7} className="px-3 pl-4 ml-1">
-          <Search
-            className="rs-search-box rs-search-box-clear"
+      <AntdRow gutter={70}>
+        <AntdCol span={9} className="ml-1 mt-1">
+          <AntdInput
+            className="rs-search-box fs-3 py-0.5 rs-search-box-clear wp-100"
             placeholder={translator("evaluationTools.searchPlaceholder")}
+            prefix={<SearchOutlined style={{ color: themeConfig.token.secondaryGrey }} />}
+            onChange={(e) => handleOnSearch(e.target.value)}
             allowClear
-            onSearch={handleOnSearch}
           />
         </AntdCol>
       </AntdRow>
 
       {/* Table Section */}
-      <AntdFlex className="flex-1 ovf-y m-1">
+      <AntdFlex className="flex-1 ovf-auto mt-1 mx-1">
         <CustomTable
-          scroll={{ x: true, y: "true" }}
+          scroll={data && data.length ? { x: true, y: "true" } : { x: true }}
           dataSource={data}
           columns={toolsColumns()}
           isLoading={isLoading}
@@ -81,10 +85,12 @@ const ActiveToolsComponent: React.FC<IActiveToolsComponent> = ({
               setPageSize(pageSize);
             },
           }}
+          onChange={(pagination: { current?: number; pageSize?: number }, filters: Record<string, string[]>) => {
+            handleTableChange(pagination, filters); // Handle pagination and filters
+          }}
           className="rs-org-scroll-table"
         />
       </AntdFlex>
-
       {isModalOpen && (
         <NewCustomModal
           form={form}
@@ -96,7 +102,8 @@ const ActiveToolsComponent: React.FC<IActiveToolsComponent> = ({
           primaryButtonText={translator("courseMaster.createButton")}
           cancelText={translator("courseMaster.cancelButton")}
           handleOnCancel={handleOnCancel}
-          className="rs-org-modal rs-org-modal-md"
+          className="rs-org-modal rs-org-modal-md scrollable-modal"
+          centered={true}
         >
           <ToolsModalBody
             formName={formName}
@@ -109,7 +116,6 @@ const ActiveToolsComponent: React.FC<IActiveToolsComponent> = ({
             selectedEduLevel={selectedEduLevel}
             selectedEduLevelLabel={selectedEduLevelLabel}
             transformToolData={transformToolData}
-            // isModalOpen={isModalOpen}
           />
         </NewCustomModal>
       )}

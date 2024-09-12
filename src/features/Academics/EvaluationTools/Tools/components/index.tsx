@@ -2,7 +2,7 @@ import React from "react";
 
 import ActiveToolsContainer from "@/features/Academics/EvaluationTools/Tools/containers/ActiveToolsContainer";
 
-import { AntdFlex, AntdTypography, AntdSelect } from "@/core/AntdWrappers";
+import { AntdFlex, AntdTypography, AntdSelect, Breadcrumb } from "@/core/AntdWrappers";
 import CustomTabs from "@/shared/CustomTab";
 import translator from "@/i18n/translator";
 
@@ -78,11 +78,15 @@ const ToolsComponent: React.FC<IToolsComponent> = ({
     <AntdFlex vertical className="flex-1 ovf-y">
       {/* Select Edu level section */}
       <AntdFlex>
-        <AntdFlex className="flex-1 ovf-y" justify="flex-end">
+        <AntdFlex className="flex-1 ovf-y " justify="flex-end" style={{ backgroundColor: "#F2F9FF" }}>
           <AntdSelect
             placeholder={translator("evaluationTools.selectEduLevel")}
-            style={{ width: "10vw" }}
-            options={eduLevels?.data.edu_levels_list}
+            className="my-0.5 mx-1"
+            style={{
+              width: "14vw",
+              height: "24px",
+            }}
+            options={eduLevels}
             value={selectedEduLevel}
             onChange={(value, label) => handleEduLevelChange(value, label as IValueLabel)}
           />
@@ -90,15 +94,33 @@ const ToolsComponent: React.FC<IToolsComponent> = ({
       </AntdFlex>
 
       {/* Title Section */}
-      <AntdFlex justify="space-between" align="center" style={{ padding: "6px 20px" }} className="mb-0.25">
-        <AntdTypography.Title level={4} className="fw-bold">
-          {translator("evaluationTools.childTitle1")}
-        </AntdTypography.Title>
+      <AntdFlex className="px-1 pt-0.5">
+        <AntdFlex gap={4}>
+          <AntdTypography.Title level={5} className="fw-bold">
+            {translator("evaluationTools.childTitle1")}
+          </AntdTypography.Title>
+
+          <Breadcrumb
+            className="ml-0.5  pt-0.5"
+            style={{ fontSize: "12px" }} // Reduce font size
+            items={[
+              {
+                title: translator("evaluationTools.parent"),
+              },
+              {
+                title: translator("evaluationTools.title"),
+              },
+              {
+                title: <span style={{ color: "blue" }}>{translator("evaluationTools.childTitle1")}</span>,
+              },
+            ]}
+          />
+        </AntdFlex>
       </AntdFlex>
 
       {/* Active - Inactive Tabs */}
-      <AntdFlex vertical className="flex-1 ovf-y">
-        <CustomTabs className="rs-tab-level1" items={items} />
+      <AntdFlex vertical className="flex-1 ovf-y my-0.5 px-0.375 px-1">
+        <CustomTabs className="rs-tab-level1 rs-tab-level-with-top-body-margin" items={items} />
       </AntdFlex>
     </AntdFlex>
   );
