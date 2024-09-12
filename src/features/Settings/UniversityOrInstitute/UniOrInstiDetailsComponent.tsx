@@ -52,7 +52,7 @@ const UniOrInstiDetailsComponent: React.FC<IUniOrInstiDetailsComponentProps> = (
       </AntdFlex>
       <AntdFlex className="flex-1 ovf-y flex-column rs-page-content">
         <AntdFlex className="flex-column p-rel flex-1 ovf-y">
-          <CustomTabs items={items} className="rs-tab-level1" />
+          <CustomTabs items={items} className="rs-tab-level1 rs-tab-level-with-top-body-margin" />
         </AntdFlex>
       </AntdFlex>
     </AntdFlex>
