@@ -240,7 +240,7 @@ const ApprovalProcessForm: React.FC<IApprovalProcessFormProps> = ({
               </AntdCol>
               <AntdCol span={10}>
                 <Space direction="vertical" style={{ width: "100%" }}>
-                  <Text type="secondary">{translator("settings.approvalBasedModule.positionHeader")}</Text>
+                  <Text type="secondary">{translator("settings.approvalBasedModule.employeeHeader")}</Text>
                   <AntdForm.Item name="requesterEmployee" noStyle>
                     <Select
                       mode="multiple"
@@ -268,6 +268,7 @@ const ApprovalProcessForm: React.FC<IApprovalProcessFormProps> = ({
               <AntdForm.Item
                 name={translator("settings.approvalBasedModule.approvername")}
                 label={translator("settings.approvalBasedModule.approverLabel")}
+                required
               >
                 <AntdRadio.Group onChange={handleApproverChange}>
                   <AntdRadio value={translator("settings.approvalBasedModule.yesLabel")}>
