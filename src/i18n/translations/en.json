@@ -1175,19 +1175,19 @@
     "bulkEdit": " Bulk Edit",
     "importQuestion": "Import Question",
     "assignToCourse": "Assign To Course",
-    "selecttionAndAssignment": "Selection And Assignment",
+    "selecttionAndAssignment": "Selection and Assignment",
     "selectCourse": "Please Select Course",
     "detail": "Question Details",
     "subQuestions": "Sub-questions",
     "searchPlaceholder": "Search by Title",
     "subQuestionType": "Sub-question Type",
     "validations": {
-      "refrence_answer": "Please Enter Refrence Answer",
-      "correct_answer": "Correct Answer must be selected",
-      "options": "Please Enter Options",
-      "question": "please Enter Question",
-      "questionType": "Please Enter Question Type",
-      "difficultyLevel": "Please Enter Difficulty Level"
+      "refrence_answer": "Please enter refrence answer",
+      "correct_answer": "correct answer must be selected",
+      "options": "Please enter options",
+      "question": "Please enter question",
+      "questionType": "Please enter question type",
+      "difficultyLevel": "Please enter difficulty level"
     },
     "modal": {
       "selectQuestionType": "Select Question Type",
@@ -1210,7 +1210,7 @@
       "createTitle": "Create Difficulty Level",
       "addPlaceholder": "Enter Difficulty Level",
       "validation": {
-        "name": "Please enter Difficulty Level"
+        "name": "Please enter difficulty level"
       }
     }
   },

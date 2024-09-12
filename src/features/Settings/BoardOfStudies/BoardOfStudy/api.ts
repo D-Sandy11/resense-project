@@ -15,13 +15,13 @@ import {
   ISubFacultyListResponse,
 } from "@/features/Settings/BoardOfStudies/BoardOfStudies";
 
-const { BOARD_OF_STUDY_LIST, BOARD_OF_STUDY } = API_TAG_TYPES;
+const { BOARD_OF_STUDY_LIST, BOARD_OF_STUDY, BOARD_OF_STUDY_DROPDOWN } = API_TAG_TYPES;
 const { FETCH_BOARD_OF_STUDY_URL, FETCH_FACULTY_OF_STUDY_URL } = BOARD_OF_STUDY_ENDPOINTS;
 
 const boardOfStudyApi = createApi({
   reducerPath: "boardOfStudyApi",
   baseQuery: axiosBaseQuery(),
-  tagTypes: [BOARD_OF_STUDY_LIST, BOARD_OF_STUDY],
+  tagTypes: [BOARD_OF_STUDY_LIST, BOARD_OF_STUDY, BOARD_OF_STUDY_DROPDOWN],
   endpoints: (builder) => ({
     addBoardOfStudy: builder.mutation<IShowBoardOfStudyResponse, IBoardOfStudy>({
       query: (data) => ({
@@ -68,6 +68,7 @@ const boardOfStudyApi = createApi({
         url: FETCH_FACULTY_OF_STUDY_URL,
         method: GET,
       }),
+      providesTags: [BOARD_OF_STUDY_DROPDOWN],
     }),
     fetchSubFacultyList: builder.query<ISubFacultyListResponse, ISubFacultyListRequest>({
       query: (data) => ({
