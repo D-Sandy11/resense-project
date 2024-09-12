@@ -120,11 +120,6 @@ export const newColumns = (initialStartTermNumber: number, aePattern: number, se
           // If viewing, populate termData with existing placement data
           termData.length = 0; // Clear previous data
           placementData.ay_wise_placement?.forEach((t) => {
-            // termData.push({
-            //   uid: t.uid,
-            //   term_name: t.term_name,
-            //   term_ay: t.term_ay,
-            // });
             terms.push(`AY-${t.term_ay}`);
           });
         } else if (termData.length <= aePattern * 2) {
