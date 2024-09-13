@@ -276,25 +276,6 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
                     />
                   </Item>
                 </AntdCol>
-
-                {/* Publish Radio */}
-                <AntdCol span={11} className="ml-3 mb-0">
-                  <CustomAsteriskMark value={translator("evaluationTools.columnTitle.publish")} />
-                  <Item
-                    name="publish"
-                    style={{ marginBottom: "0px" }}
-                    rules={[{ required: true, message: translator("evaluationTools.validations.publish") }]}
-                  >
-                    <Group>
-                      <AntdRadio className="mb-0 mt-0" value={YES}>
-                        {translator("evaluationTools.radioOptions.yes")}
-                      </AntdRadio>
-                      <AntdRadio value={NO} className="ml-2 mb-0 mt-0">
-                        {translator("evaluationTools.radioOptions.no")}
-                      </AntdRadio>
-                    </Group>
-                  </Item>
-                </AntdCol>
               </AntdRow>
 
               {dependencyType === INDEPENDENT && (
@@ -332,8 +313,27 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
                   </AntdRow>
 
                   <AntdRow gutter={152} className="px-0.5">
+                    {/* Publish Radio */}
+                    <AntdCol span={11} className="mb-0">
+                      <CustomAsteriskMark value={translator("evaluationTools.columnTitle.publish")} />
+                      <Item
+                        name="publish"
+                        style={{ marginBottom: "0px" }}
+                        rules={[{ required: true, message: translator("evaluationTools.validations.publish") }]}
+                      >
+                        <Group>
+                          <AntdRadio className="mb-0 mt-0" value={YES}>
+                            {translator("evaluationTools.radioOptions.yes")}
+                          </AntdRadio>
+                          <AntdRadio value={NO} className="ml-2 mb-0 mt-0">
+                            {translator("evaluationTools.radioOptions.no")}
+                          </AntdRadio>
+                        </Group>
+                      </Item>
+                    </AntdCol>
+
                     {/* End Exam Tool */}
-                    <AntdCol span={11}>
+                    <AntdCol span={11} className="ml-3">
                       <CustomAsteriskMark value={translator("evaluationTools.endExamTool")} />
                       <Item style={{ marginBottom: "0px" }} name="end_exam_tool" rules={[{ required: true }]}>
                         <Group>
@@ -344,9 +344,12 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
                         </Group>
                       </Item>
                     </AntdCol>
+                  </AntdRow>
 
+                  {/* Choose Method */}
+                  <AntdRow gutter={152} className="px-0.5">
                     {/* Tool Assessment Method */}
-                    <AntdCol span={11} className="ml-3">
+                    <AntdCol span={11}>
                       <CustomAsteriskMark value={translator("evaluationTools.toolAssessmentMethod")} />
                       <Item style={{ marginBottom: "0px" }} name="tool_assessment_method" rules={[{ required: true }]}>
                         <Group
@@ -362,11 +365,8 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
                         </Group>
                       </Item>
                     </AntdCol>
-                  </AntdRow>
 
-                  {/* Choose Method */}
-                  <AntdRow gutter={152} className="px-0.5">
-                    <AntdCol span={9}>
+                    <AntdCol span={9} className="ml-3">
                       <CustomAsteriskMark value={translator("evaluationTools.chooseMethod")} />
                       <Item name="choose_methods" rules={[{ required: true }]} style={{ width: "24vw" }}>
                         <AntdSelect
@@ -383,6 +383,27 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
 
               {dependencyType === DEPENDENT && (
                 <>
+                  <AntdRow gutter={152} className="px-0.5">
+                    {/* Publish Radio */}
+                    <AntdCol span={11} className="mb-0">
+                      <CustomAsteriskMark value={translator("evaluationTools.columnTitle.publish")} />
+                      <Item
+                        name="publish"
+                        style={{ marginBottom: "0px" }}
+                        rules={[{ required: true, message: translator("evaluationTools.validations.publish") }]}
+                      >
+                        <Group>
+                          <AntdRadio className="mb-0 mt-0" value={YES}>
+                            {translator("evaluationTools.radioOptions.yes")}
+                          </AntdRadio>
+                          <AntdRadio value={NO} className="ml-2 mb-0 mt-0">
+                            {translator("evaluationTools.radioOptions.no")}
+                          </AntdRadio>
+                        </Group>
+                      </Item>
+                    </AntdCol>
+                  </AntdRow>
+
                   <AntdDivider className="mt-1" />
                   <AntdRow gutter={152} className="px-0.5">
                     {/* Tool Details */}
