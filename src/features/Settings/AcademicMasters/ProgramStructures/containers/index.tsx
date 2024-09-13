@@ -51,6 +51,9 @@ const ProgramStructures: React.FC = () => {
   //Set modified program structure list data
   const [modifiedProgramStructureList, setModifiedProgramStructureList] = useState<IProgramStructureItem[]>([]);
 
+  // Confirmation modal for on cancel
+  const [isConfirmationModalVisible, setConfirmationModalVisible] = useState(false);
+
   // Term Type table data
   const [termTypeDataSource, setTermTypeDataSource] = useState<ITermTypeData[]>([]);
 
@@ -216,9 +219,18 @@ const ProgramStructures: React.FC = () => {
     }
   };
 
-  // handle on cancel button
+  const toggleConfirmationModal = () => {
+    setConfirmationModalVisible(!isConfirmationModalVisible);
+  };
+
   const handleOnCancel = () => {
-    toggleModal();
+    toggleConfirmationModal(); // Show the confirmation modal instead of closing immediately
+  };
+
+  // Handle the final cancellation after confirmation
+  const handleCancel = () => {
+    toggleConfirmationModal(); // Close the confirmation modal
+    toggleModal(); // Close the main modal
     form.resetFields();
   };
 
@@ -370,6 +382,9 @@ const ProgramStructures: React.FC = () => {
       handleOnAcademicAndExamPatternChange={handleOnAcademicAndExamPatternChange}
       handleOnAdditionalMandatoryInternship={handleOnAdditionalMandatoryInternship}
       isPromotionAlgoDisabled={isPromotionAlgoDisabled}
+      handleCancel={handleCancel}
+      isConfirmationModalVisible={isConfirmationModalVisible}
+      toggleConfirmationModal={toggleConfirmationModal}
     />
   );
 };

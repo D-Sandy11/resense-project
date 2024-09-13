@@ -254,6 +254,10 @@
         "viewTitle": "AY wise placement for academic terms",
         "mustBeGreaterThanZero": "No. of Credits must be greater than zero",
         "twoDecimalPlacesError": "Must have exactly two decimal places",
+        "confirmationPrimaryText": "Yes, Cancel",
+        "confirmationCancelText": "No, Go Back",
+        "confirmationTitle": "Confirm Action",
+        "confirmationMsg": "Are you sure you want to cancel?",
         "classYears": {
           "firstYear": "First Year",
           "secondYear": "Second Year",
