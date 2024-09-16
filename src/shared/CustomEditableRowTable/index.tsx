@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from "react";
 import type { ColumnType } from "antd/es/table";
 import { AntdButton, AntdSpace, AntdTypography } from "@/core/AntdWrappers";
-import { DeleteOutlined, PlusOutlined } from "@/core/AntdIconsWrappers";
+import { PlusOutlined } from "@/core/AntdIconsWrappers";
 import { EditableRow, EditableCell } from "@/features/Settings/Programs/Shared/EditableRowsCells";
 import { CustomTable } from "@/shared/CustomTable";
+import { DELETE } from "@/assets/all-svg";
+import HTMLReactParser from "html-react-parser/lib/index";
 
 interface EditableColumnType<T> extends ColumnType<T> {
   editable?: boolean;
@@ -156,7 +158,7 @@ export const CustomEditableRowTable = <T extends object>({
 
       return (
         <AntdSpace>
-          <AntdButton icon={<DeleteOutlined />} onClick={() => handleRowDelete(record)} />
+          <AntdButton icon={HTMLReactParser(DELETE)} onClick={() => handleRowDelete(record)} />
         </AntdSpace>
       );
     },

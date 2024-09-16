@@ -8,6 +8,8 @@ import {
 } from "@/features/Settings/Programs/utils";
 import { FORM_KEYS, SELECTED_PROGRAM_TYPE } from "@/features/Settings/Programs/constants";
 
+const { Text } = AntdTypography;
+
 const { HONORS, DOUBLE_MINOR, MULTIPLE_EXIT, YEARS_DATA } = FORM_KEYS;
 
 const QualificationModal: React.FC<any> = ({
