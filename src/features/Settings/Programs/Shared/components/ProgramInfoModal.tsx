@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import React from "react";
 
 import {
@@ -23,8 +22,8 @@ import translator from "@/i18n/translator";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import { clientIdExp, nameRegx, programCodeRegex } from "@/utils/constants/validateConstant";
 import { DIPLOMA_KEY, ENGG_KEY, FORM_KEYS, UG_KEY } from "../../constants";
-import { UNIVERSITY } from "../../../constants";
-import { ISelectOption } from "../../../settings";
+import { UNIVERSITY } from "@/features/Settings/constants";
+import { ISelectOption } from "@/features/Settings/settings";
 
 import { themeConfig } from "@/ThemeConfig";
 import CustomModal from "@/shared/CustomModal";
@@ -67,7 +66,7 @@ interface IProgramInfoModal {
   handleOnManualProgramCode: (event: { target: { value: string } }) => void;
   handleOnParentChange: (value: string) => void;
   handleOnFacultyChange?: (value: string) => void;
-  beforeUpload: any;
+  beforeUpload: (file: File) => void;
   onFileChange: (info: UploadChangeParam<UploadFile<File>>) => void;
   facultyDisabled?: boolean;
   orgType: string;
@@ -79,10 +78,10 @@ interface IProgramInfoModal {
   isEditMode: boolean;
   isViewMode: boolean;
   isDepartment: boolean;
-  handleDeleteFile: any;
-  onConfirmDocumentDeleteClick: any;
-  handleCancelDocModalClick: any;
-  isDeleteDocModalOpen: any;
+  handleDeleteFile: (filePath: string, documentUid: string) => void;
+  onConfirmDocumentDeleteClick: () => void;
+  handleCancelDocModalClick: () => void;
+  isDeleteDocModalOpen: boolean;
 }
 const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
   programTypesOptions,
@@ -549,7 +548,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
               itemRender={() => null}
             >
               <AntdButton disabled={isViewMode} icon={<UploadOutlined />}>
-                Click to Upload
+                {translator("settings.program.programInfo.uploadButton")}
               </AntdButton>
             </AntdUpload>
             <AntdTypography.Text type="secondary" className="fs-3">

@@ -20,14 +20,14 @@ import programApi, {
   useFetchProgramQuery,
   useFetchYearOfImplementationOptionsQuery,
   useUpdateProgramMutation,
-} from "../../api";
+} from "@/features/Settings/Programs/api";
 import { useFetchProgramStructureConstantsQuery } from "@/features/Settings/AcademicMasters/ProgramStructures/api";
 
 import { DEPARTMENT, FORM_KEYS, INSTITUTE, PROGRAM_STATUS, PROGRAM_TYPE } from "../../constants";
 import { CLOSE_PROGRAM, DELETE, EDIT, PROGRAM_TYPES } from "@/features/Settings/constants";
 import { instituteSteps, processProgramQualTitle, programActionList, steps, updatedInitialValues } from "../../utils";
 import translator from "@/i18n/translator";
-import { IProgramAttributes } from "../../program";
+import { IProgramAttributes } from "@/features/Settings/Programs/program";
 import { s3ClientSingleton } from "@/shared/DigitalOceanDocsUtils/Containers/S3Client";
 import { SCHEMA_NAMES } from "@/shared/DigitalOceanDocsUtils/constants";
 import { IDocumentsPathArray } from "@/features/VisionAndMission/UniversityInstituteLevel/univerisity";
@@ -243,11 +243,8 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, isDep
         dispatch(programApi.util.invalidateTags(["programList"]));
         dispatch(setNotification({ type: SUCCESS, message: translator("documents.documentsUploadSuccess") }));
       }
-
-      console.log("Upload files to backend api response", response);
     } catch (error) {
-      // TODO: add console.error everywhere
-      console.log("Error while multiple files api call", error);
+      console.error("Error while multiple files api call", error);
     }
   };
 

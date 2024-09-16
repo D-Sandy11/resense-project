@@ -8,7 +8,7 @@ import { AntdFlex, AntdForm, AntdTypography, AntdUpload, UploadChangeParam, Uplo
 import { DeleteOutlined, PaperClipOutlined } from "@/core/AntdIconsWrappers";
 import { setNotification } from "@/shared/Notification/slice";
 
-import ProgramInfoModal from "../../Shared/components/ProgramInfoModal";
+import ProgramInfoModal from "@/features/Settings/Programs/Shared/components/ProgramInfoModal";
 
 import { useFetchProgramStructureConstantsQuery } from "@/features/Settings/AcademicMasters/ProgramStructures/api";
 import programApi, {
@@ -21,7 +21,7 @@ import programApi, {
   useFetchProgramQuery,
   useFetchYearOfImplementationOptionsQuery,
   useValidateProgramNameMutation,
-} from "../../api";
+} from "@/features/Settings/Programs/api";
 
 import {
   FORM_KEYS,
@@ -29,7 +29,7 @@ import {
   DEPARTMENT as SUB_TYPE_DEPARTMENT,
   PROGRAM_STATUS,
   PROGRAM_TYPE,
-} from "../../constants";
+} from "@/features/Settings/Programs/constants";
 import { NA, PROGRAM_TYPES } from "@/features/Settings/constants";
 import { ERROR } from "@/utils/constants/appConstants";
 import { IErrorResponse } from "@/features/Settings/settings";
@@ -38,7 +38,7 @@ import translator from "@/i18n/translator";
 import { APIContext } from ".";
 import { useDeleteDocumentsMutation, useListDocumentsQuery } from "@/shared/DigitalOceanDocsUtils/api";
 import { s3ClientSingleton } from "@/shared/DigitalOceanDocsUtils/Containers/S3Client";
-import { IUploadedFile } from "@/features/VisionAndMission/DepartmentLevel/department";
+import { IUploadedFile } from "../../program";
 
 const {
   PROGRAM_NAME,
@@ -69,7 +69,6 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
   const [facultyDisabled, setFacultyDisabled] = useState(true);
 
   const apiData = useContext(APIContext);
-  console.log("status", status);
 
   const isActiveStatus = status === PROGRAM_STATUS.ACTIVE;
   const isInactiveStatus = status === PROGRAM_STATUS.CLOSED;
@@ -279,7 +278,7 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
   };
 
   const [isDeleteDocModalOpen, setIsDeleteDocModalOpen] = useState(false);
-  const [currentItem, setCurrentItem] = useState<any>();
+  const [currentItem, setCurrentItem] = useState<IUploadedFile[]>([]);
 
   const handleCancelDocModalClick = () => {
     setIsDeleteDocModalOpen(!isDeleteDocModalOpen);
@@ -296,14 +295,7 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
     }
   };
 
-  //handle on Remove file
-  // const handleRemoveFile = () => {
-  //   form.setFieldsValue({
-  //     [DOCUMENT]: null,
-  //   });
-  // };
-
-  const handleRemoveFile = (file: IUploadedFile) => {
+  const handleRemoveFile = (file: IUploadedFile[]) => {
     if (!apiData && !uid) {
       form.setFieldsValue({ [DOCUMENT]: null });
     } else {
@@ -327,6 +319,7 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
 
   //File validations before file upload
   const beforeUpload = (file: File) => {
+    //  TODO - in the edit condition first check for the documents present (we get flag from backend) if yes then give a check
     // if (uid) {
     //   dispatch(
     //     setNotification({
@@ -381,10 +374,6 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
     );
   };
 
-  // useEffect(() => {
-  //   refetch();
-  // }, []);
-
   useEffect(() => {
     if (apiData) {
       form.setFieldValue(DOCUMENT, documentList?.data);
@@ -401,7 +390,7 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
         dispatch(programApi.util.invalidateTags(["programList"]));
       }
     } catch (error) {
-      console.log("Document delete failed", error);
+      console.error("Document delete failed", error);
     }
   };
 
