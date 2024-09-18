@@ -82,7 +82,7 @@ const ProgramStructuresComponent: React.FC<IProgramStructuresComponent> = ({
           isPagination={{ showSizeChanger: true }}
           dataSource={programStructureList || []}
           columns={programColumns()}
-          scroll={{ x: true }}
+          scroll={{ x: true, y: "true" }}
         />
       </AntdFlex>
 

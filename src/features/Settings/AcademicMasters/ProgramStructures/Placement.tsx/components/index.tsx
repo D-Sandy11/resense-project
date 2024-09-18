@@ -39,12 +39,17 @@ const Placement: React.FC<IPlacementProps> = ({
       <AntdRow>
         <AntdCol>
           <CustomAsteriskMark value={translator("settings.academicMasters.programStructure.name")}></CustomAsteriskMark>
-          <AntdTypography>{name}</AntdTypography>
+          <AntdTypography className="pb-1.5">{name}</AntdTypography>
         </AntdCol>
       </AntdRow>
       <AntdRow>
         <AntdCol>
-          <CustomTable dataSource={placementData} columns={columns} isPagination={false} />
+          <CustomTable
+            dataSource={placementData}
+            columns={columns}
+            isPagination={false}
+            className="custom-bordered-table"
+          />
         </AntdCol>
       </AntdRow>
     </AntdForm>

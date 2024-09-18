@@ -34,7 +34,7 @@ import {
 import { FORM_KEYS, YES } from "@/features/Settings/AcademicMasters/ProgramStructures/constants";
 
 import "./style.scss";
-import { TWO_DECIMAL_PLACES, nameRegx } from "@/utils/constants/validateConstant";
+import { nameRegx } from "@/utils/constants/validateConstant";
 
 const {
   NAME,
@@ -296,33 +296,22 @@ const ProgramStructureModalBody: React.FC<IProgramStructureModalBody> = ({
                     rules={[
                       {
                         type: "number",
-                        min: 0,
+                        min: 1,
                         max: 999,
                         message: translator("settings.academicMasters.programStructure.noOfCreditsMinMax"),
-                      },
-                      {
-                        validator: (_, value) => {
-                          if (value && !TWO_DECIMAL_PLACES.test(value)) {
-                            return Promise.reject(
-                              new Error(translator("settings.academicMasters.programStructure.twoDecimalPlacesError")),
-                            );
-                          }
-                          if (value <= 0) {
-                            return Promise.reject(
-                              new Error(translator("settings.academicMasters.programStructure.mustBeGreaterThanZero")),
-                            );
-                          }
-                          return Promise.resolve();
-                        },
                       },
                     ]}
                     validateTrigger={["onBlur", "onChange"]}
                   >
                     <AntdInputNumber
                       type="number"
+                      min={1}
+                      max={999}
                       controls={false}
                       className="wp100"
                       placeholder={translator("settings.academicMasters.programStructure.noOfCreditsPlaceholder")}
+                      precision={2} // Allow 2 decimal places
+                      step={0.01}
                     />
                   </AntdForm.Item>
                 </AntdCol>
@@ -336,25 +325,28 @@ const ProgramStructureModalBody: React.FC<IProgramStructureModalBody> = ({
             <AntdTypography.Text className="fs-5 fw-medium">
               {translator("settings.academicMasters.programStructure.promotionAlgorithmAndTermTypes")}
             </AntdTypography.Text>
+
+            <AntdRow gutter={152}>
+              <AntdCol span={8}>
+                <CustomAsteriskMark
+                  value={translator("settings.academicMasters.programStructure.promotionAlgorithmn")}
+                />
+                <AntdForm.Item
+                  required
+                  name={APPLY_PROMOTION_ALGO}
+                  rules={[
+                    {
+                      required: true,
+                      message: translator("settings.academicMasters.programStructure.promotionAlgorithmnRequired"),
+                    },
+                  ]}
+                  validateTrigger={["onBlur", "onChange"]}
+                >
+                  <AntdSelect disabled={isPromotionAlgoDisabled} options={yesOrNoSelectOptions} />
+                </AntdForm.Item>
+              </AntdCol>
+            </AntdRow>
           </AntdFlex>
-          <AntdRow gutter={152}>
-            <AntdCol span={8}>
-              <CustomAsteriskMark value={translator("settings.academicMasters.programStructure.promotionAlgorithmn")} />
-              <AntdForm.Item
-                required
-                name={APPLY_PROMOTION_ALGO}
-                rules={[
-                  {
-                    required: true,
-                    message: translator("settings.academicMasters.programStructure.promotionAlgorithmnRequired"),
-                  },
-                ]}
-                validateTrigger={["onBlur", "onChange"]}
-              >
-                <AntdSelect disabled={isPromotionAlgoDisabled} options={yesOrNoSelectOptions} />
-              </AntdForm.Item>
-            </AntdCol>
-          </AntdRow>
           <AntdRow gutter={152}>
             <AntdCol span={8}>
               <CustomTable
@@ -366,7 +358,7 @@ const ProgramStructureModalBody: React.FC<IProgramStructureModalBody> = ({
                     <AntdButton
                       disabled={!isPromotionAlgoNo}
                       onClick={handleOnAddTermType}
-                      className="table-footer-btn px-0.25 py-0 mr-0.5 text-light"
+                      className="table-footer-btn mr-0.5 p-0.25 mt-0.25 text-light"
                     >
                       <PlusOutlined />
                     </AntdButton>
