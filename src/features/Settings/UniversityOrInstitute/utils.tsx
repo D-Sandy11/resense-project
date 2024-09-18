@@ -14,7 +14,7 @@ export const subFacultyData: IsubFacultyData[] = [
 
 export const subFacultyColumns = [
   {
-    title: "Sr no",
+    title: "Sr.no.",
     dataIndex: "srNo",
     key: "srNo",
   },
