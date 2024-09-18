@@ -489,12 +489,10 @@
       "createDepartmentTitle": "Create Department-level Program",
       "editDepartmentTitle": "Edit Department-level Programs",
       "viewDepartmentTitle": "View Department-level Program",
-
       "instituteTitle": "Institute-level Programs",
       "createInstituteTitle": "Create Institute-level Program",
       "editInstituteTitle": "Edit Institute-level Programs",
       "viewInstituteTitle": "View Institute-level Program",
-
       "activeProgram": "Active Programs",
       "draftProgram": "Draft Programs ",
       "inactiveProgram": "Closed Programs ",
@@ -1223,7 +1221,7 @@
       "coAttaintApplicability": "CO Attainment Applicability",
       "publish": "Publish",
       "endExamTool": "End Exam Tool",
-      "toolAssessmentMethod": "Tool Assessment Method",
+      "toolAssessmentMethod": "Assessment Method",
       "chooseMethods": "Choose Methods",
       "dependentTools": "Dependent Tools"
     },
@@ -1267,8 +1265,8 @@
     "assessmentLevel": "Assessment Level",
     "coAttainmentApplicability": "CO Attainment Applicability",
     "endExamTool": "End Exam Tool",
-    "toolAssessmentMethod": "Tool Assessment Method",
-    "chooseMethod": "Choose Method",
+    "toolAssessmentMethod": "Assessment Method",
+    "chooseMethod": "Choose Assessment Method",
     "selectEduLevel": "Select Education Level",
     "actionList": {
       "edit": "Edit Tool",
