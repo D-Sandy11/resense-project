@@ -8,10 +8,10 @@ import { AntdFlex, AntdForm, AntdTypography, AntdUpload, UploadChangeParam, Uplo
 import { DeleteOutlined, PaperClipOutlined } from "@/core/AntdIconsWrappers";
 import { setNotification } from "@/shared/Notification/slice";
 
-import ProgramInfoModal from "../../Shared/components/ProgramInfoModal";
+import ProgramInfoModal from "@/features/Settings/Programs/Shared/components/ProgramInfoModal";
 
 import { useFetchProgramStructureConstantsQuery } from "@/features/Settings/AcademicMasters/ProgramStructures/api";
-import {
+import programApi, {
   useFetchCommYearOptionsQuery,
   useFetchDepartmentsOptionsQuery,
   useFetchEducationalUnitOptionsQuery,
@@ -21,15 +21,24 @@ import {
   useFetchProgramQuery,
   useFetchYearOfImplementationOptionsQuery,
   useValidateProgramNameMutation,
-} from "../../api";
+} from "@/features/Settings/Programs/api";
 
-import { FORM_KEYS, MAX_FILE_SIZE, DEPARTMENT as SUB_TYPE_DEPARTMENT, PROGRAM_STATUS } from "../../constants";
+import {
+  FORM_KEYS,
+  MAX_FILE_SIZE,
+  DEPARTMENT as SUB_TYPE_DEPARTMENT,
+  PROGRAM_STATUS,
+  PROGRAM_TYPE,
+} from "@/features/Settings/Programs/constants";
 import { NA, PROGRAM_TYPES } from "@/features/Settings/constants";
 import { ERROR } from "@/utils/constants/appConstants";
 import { IErrorResponse } from "@/features/Settings/settings";
 
 import translator from "@/i18n/translator";
 import { APIContext } from ".";
+import { useDeleteDocumentsMutation, useListDocumentsQuery } from "@/shared/DigitalOceanDocsUtils/api";
+import { s3ClientSingleton } from "@/shared/DigitalOceanDocsUtils/Containers/S3Client";
+import { IUploadedFile } from "../../program";
 
 const {
   PROGRAM_NAME,
@@ -54,12 +63,12 @@ interface IProgramInfoContainer {
   isViewMode: boolean;
   uid: string | undefined;
 }
+
 const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, status, isViewMode, uid }) => {
   const dispatch = useAppDispatch();
   const [facultyDisabled, setFacultyDisabled] = useState(true);
 
   const apiData = useContext(APIContext);
-  console.log("apiData", apiData, "uid", uid);
 
   const isActiveStatus = status === PROGRAM_STATUS.ACTIVE;
   const isInactiveStatus = status === PROGRAM_STATUS.CLOSED;
@@ -139,6 +148,19 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
   const parentProgramOptions = parentProgramOptionData?.data?.program_list
     ? [...parentProgramOptionData.data.program_list, { value: NA, label: NA }]
     : [{ value: NA, label: NA }];
+
+  //fetch docs
+  const { data: documentList } = useListDocumentsQuery(
+    apiData
+      ? {
+          org_uid: org_uid,
+          resourceable_type: PROGRAM_TYPE,
+          resourceable_id: apiData.uid,
+        }
+      : skipToken,
+  );
+
+  const [deleteDocuments] = useDeleteDocumentsMutation();
 
   // validate program name
   const [validateProgramNameMutation] = useValidateProgramNameMutation();
@@ -255,17 +277,36 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
     form.setFieldsValue({ [YEAR_OF_IMPLEMENTATION]: null });
   };
 
-  //handle on Remove file
-  const handleRemoveFile = () => {
-    form.setFieldsValue({
-      [DOCUMENT]: null,
-    });
+  const [isDeleteDocModalOpen, setIsDeleteDocModalOpen] = useState(false);
+  const [currentItem, setCurrentItem] = useState<IUploadedFile[]>([]);
+
+  const handleCancelDocModalClick = () => {
+    setIsDeleteDocModalOpen(!isDeleteDocModalOpen);
+  };
+
+  const toggleDeleteDocModal = () => {
+    setIsDeleteDocModalOpen(!isDeleteDocModalOpen);
+  };
+
+  const onConfirmDocumentDeleteClick = () => {
+    if (currentItem) {
+      handleDeleteFile(currentItem[0]?.attributes?.url, currentItem[0]?.attributes?.uid);
+      toggleDeleteDocModal();
+    }
+  };
+
+  const handleRemoveFile = (file: IUploadedFile[]) => {
+    if (!apiData && !uid) {
+      form.setFieldsValue({ [DOCUMENT]: null });
+    } else {
+      setCurrentItem(file);
+      toggleDeleteDocModal();
+    }
   };
 
   //Handle on file change
   const onFileChange = (info: UploadChangeParam<UploadFile<File>>) => {
     const fileList: any = info.fileList;
-
     form.setFieldsValue({
       [DOCUMENT]: {
         uid: fileList[0].uid,
@@ -278,6 +319,16 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
 
   //File validations before file upload
   const beforeUpload = (file: File) => {
+    //  TODO - in the edit condition first check for the documents present (we get flag from backend) if yes then give a check
+    // if (uid) {
+    //   dispatch(
+    //     setNotification({
+    //       type: ERROR,
+    //       message: "Delete the existing file ",
+    //     }),
+    //   );
+    //   return AntdUpload.LIST_IGNORE; // This will prevent the file from being added to the list
+    // }
     if (file.size > maxSizeBytes) {
       dispatch(
         setNotification({
@@ -292,6 +343,9 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
 
   // Custom file list renderer for upload file field
   const customItemRender = () => {
+    if (!selectedDocument || (Array.isArray(selectedDocument) && selectedDocument.length === 0)) return null;
+
+    const fileName = selectedDocument?.name || selectedDocument[0]?.attributes?.file_name;
     return (
       selectedDocument && (
         <>
@@ -299,25 +353,58 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
             className="rs-upload-list ant-upload-list-item ant-upload-list-item-done p-0.5"
             align="middle"
             gap="middle"
-            key={selectedDocument.name ? selectedDocument.name : selectedDocument?.attributes?.file_name}
+            key={fileName}
           >
             <AntdFlex className="flex-1">
               <AntdFlex align="middle" gap="small">
                 <PaperClipOutlined style={{ marginRight: 8 }} />
-                <AntdTypography.Text className="fs-4">
-                  {selectedDocument.name ? selectedDocument.name : selectedDocument?.attributes?.file_name}
-                </AntdTypography.Text>
+                <AntdTypography.Text className="fs-4">{fileName}</AntdTypography.Text>
               </AntdFlex>
             </AntdFlex>
             <AntdFlex>
-              <AntdFlex align="middle" gap="small">
-                <DeleteOutlined onClick={() => handleRemoveFile()} />
-              </AntdFlex>
+              {!isViewMode && (
+                <AntdFlex align="middle" gap="small">
+                  <DeleteOutlined onClick={() => handleRemoveFile(selectedDocument)} />
+                </AntdFlex>
+              )}
             </AntdFlex>
           </AntdFlex>
         </>
       )
     );
+  };
+
+  useEffect(() => {
+    if (apiData) {
+      form.setFieldValue(DOCUMENT, documentList?.data);
+    }
+  }, [documentList, form]); // Depend on `documentList` and `form` to update the form value when documentList changes
+
+  // Delete Documents
+
+  const deleteSingleDocumentFromDB = async (documentUid: string) => {
+    try {
+      const deleteApiCallResponse = await deleteDocuments(documentUid);
+      if (deleteApiCallResponse) {
+        form.setFieldsValue({ [DOCUMENT]: null });
+        dispatch(programApi.util.invalidateTags(["programList"]));
+      }
+    } catch (error) {
+      console.error("Document delete failed", error);
+    }
+  };
+
+  const deleteDocumentFromDigitalOcean = async (filePath: string) => {
+    const deleteFromDigitalOceanResponse = await s3ClientSingleton.deleteFile(filePath);
+
+    return deleteFromDigitalOceanResponse;
+  };
+
+  const handleDeleteFile = async (filePath: string, documentUid: string) => {
+    const deleteFromDigitalOceanResponse = await deleteDocumentFromDigitalOcean(filePath);
+    if (deleteFromDigitalOceanResponse) {
+      await deleteSingleDocumentFromDB(documentUid);
+    }
   };
 
   // Effect to update form fields when facultyData is fetched
@@ -363,6 +450,10 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
       isEditMode={isActiveStatus || isInactiveStatus}
       isViewMode={isViewMode}
       isDepartment={true}
+      handleDeleteFile={handleDeleteFile}
+      handleCancelDocModalClick={handleCancelDocModalClick}
+      onConfirmDocumentDeleteClick={onConfirmDocumentDeleteClick}
+      isDeleteDocModalOpen={isDeleteDocModalOpen}
     />
   );
 };
