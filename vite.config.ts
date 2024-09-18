@@ -22,4 +22,5 @@ export default defineConfig({
   build: {
     sourcemap: false,
   },
+  optimizeDeps: { exclude: ["node_modules/.cache"] },
 });
