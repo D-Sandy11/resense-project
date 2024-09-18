@@ -182,13 +182,20 @@ export const columns: (orgType: string) => IEmployeeColumns[] = (orgType) => {
       render: (text: string) => text || "_",
     },
     {
-      title: translator("employee.employeeRecord.columnTitle.action"),
+      //title: translator("employee.employeeRecord.columnTitle.action"),
       key: "operation",
       fixed: RIGHT,
-      width: 150,
       visibility: FREEZE,
       checked: true,
       render: (item: IEmployeeApiResponseData) => <AccessRecordContainer item={item.attributes} />,
+      onCell: () => {
+        return {
+          style: {
+            minWidth: 56,
+          },
+        };
+      },
+      title: "",
     },
   ];
 
