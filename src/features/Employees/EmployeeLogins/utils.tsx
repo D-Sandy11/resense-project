@@ -117,17 +117,24 @@ export const employeeLoginsColumns: (orgType: string) => IEmployeeLoginColumns[]
       ...onCellStyle,
     },
     {
-      title: translator("employee.employeeRecord.columnTitle.action"),
+      // title: translator("employee.employeeRecord.columnTitle.action"),
       key: "operation",
       fixed: RIGHT,
       ...onCellStyle,
-      width: 150,
       checked: true,
       render: (item: IEmployeeApiResponseData) => {
         return (
           ![ACTIVE, REGISTERED].includes(item.attributes.login_status || "") && <ActionPopoverContainer item={item} />
         );
       },
+      onCell: () => {
+        return {
+          style: {
+            minWidth: 56,
+          },
+        };
+      },
+      title: "",
     },
   ];
 

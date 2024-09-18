@@ -28,7 +28,7 @@ const CreateEmployeeInformationModalBody: React.FC<IEmployeeInformationCreateMod
 }) => {
   return (
     <AntdForm form={form} layout="vertical" initialValues={initialValues} onFinish={handleOnSubmit}>
-      <AntdFlex vertical={true} gap={"middle"}>
+      <AntdFlex vertical={true} gap="middle">
         <AntdFlex className="rs-org-steps-wrap rs-org-fixed-steps bg-light">
           <Steps
             className="rs-org-steps align-center"
@@ -40,169 +40,175 @@ const CreateEmployeeInformationModalBody: React.FC<IEmployeeInformationCreateMod
             ]}
           />
         </AntdFlex>
-        <AntdFlex vertical className="pt-3.5">
+        <AntdFlex vertical className="pt-3.5" gap={16}>
           {/* Personal information */}
           <Title level={5}>{translator("employee.employeeRecord.modal.personalInformationTitle")}</Title>
-          <AntdRow gutter={50}>
-            {employeesFormFields?.first_name?.is_include && (
-              <AntdCol span={8}>
-                <Item
-                  name="first_name"
-                  label={translator("employee.employeeRecord.modal.firstNameField")}
-                  rules={[
-                    ...(employeesFormFields.first_name.is_require
-                      ? validationSchema().first_name
-                      : [validationSchema().first_name[1]]),
-                  ]}
-                >
-                  <AntdInput placeholder={translator("employee.employeeRecord.modal.firstNamePlaceholder")} />
-                </Item>
-              </AntdCol>
-            )}
-            {employeesFormFields?.middle_name?.is_include && (
-              <AntdCol span={8}>
-                <Item
-                  name="middle_name"
-                  label={translator("employee.employeeRecord.modal.middleNameField")}
-                  rules={[
-                    ...(employeesFormFields.middle_name.is_require
-                      ? validationSchema().middle_name
-                      : [validationSchema().middle_name[1]]),
-                  ]}
-                >
-                  <AntdInput placeholder={translator("employee.employeeRecord.modal.middleNamePlaceholder")} />
-                </Item>
-              </AntdCol>
-            )}
-            {employeesFormFields?.last_name?.is_include && (
-              <AntdCol span={8}>
-                <Item
-                  name="last_name"
-                  label={translator("employee.employeeRecord.modal.lastNameField")}
-                  rules={[
-                    ...(employeesFormFields.last_name.is_require
-                      ? validationSchema().last_name
-                      : [validationSchema().last_name[1]]),
-                  ]}
-                >
-                  <AntdInput placeholder={translator("employee.employeeRecord.modal.lastNamePlaceholder")} />
-                </Item>
-              </AntdCol>
-            )}
-            {employeesFormFields?.mother_name?.is_include && (
-              <AntdCol span={8}>
-                <Item
-                  name="mother_name"
-                  label={translator("employee.employeeRecord.modal.motherNameField")}
-                  rules={[
-                    ...(employeesFormFields?.mother_name?.is_require
-                      ? validationSchema().mother_name
-                      : [validationSchema().mother_name[1]]),
-                  ]}
-                >
-                  <AntdInput placeholder={translator("employee.employeeRecord.modal.motherNamePlaceholder")} />
-                </Item>
-              </AntdCol>
-            )}
-            {employeesFormFields?.display_name?.is_include && (
-              <AntdCol span={8}>
-                <Item
-                  name="display_name"
-                  label={translator("employee.employeeRecord.modal.displayNameField")}
-                  rules={[...(employeesFormFields.display_name.is_require ? validationSchema().display_name : [])]}
-                >
-                  <AntdSelect
-                    className="wp100"
-                    placeholder={translator("employee.employeeRecord.modal.displayNamePlaceholder")}
-                    options={employeeDropdownList?.employee_display_name_format}
-                  />
-                </Item>
-              </AntdCol>
-            )}
-            {employeesFormFields?.gender_uid?.is_include && (
-              <AntdCol span={8}>
-                <Item
-                  name="gender_uid"
-                  label={translator("employee.employeeRecord.modal.genderField")}
-                  rules={[...(employeesFormFields.gender_uid.is_require ? validationSchema().gender : [])]}
-                >
-                  <AntdSelect
-                    className="wp100"
-                    placeholder={translator("employee.employeeRecord.modal.genderPlaceholder")}
-                    options={employeeDropdownList?.gender_list}
-                  />
-                </Item>
-              </AntdCol>
-            )}
-          </AntdRow>
-          <AntdDivider />
+          <AntdFlex vertical className="px-0.5">
+            <AntdRow gutter={50}>
+              {employeesFormFields?.first_name?.is_include && (
+                <AntdCol span={8}>
+                  <Item
+                    name="first_name"
+                    label={translator("employee.employeeRecord.modal.firstNameField")}
+                    rules={[
+                      ...(employeesFormFields.first_name.is_require
+                        ? validationSchema().first_name
+                        : [validationSchema().first_name[1]]),
+                    ]}
+                  >
+                    <AntdInput placeholder={translator("employee.employeeRecord.modal.firstNamePlaceholder")} />
+                  </Item>
+                </AntdCol>
+              )}
+              {employeesFormFields?.middle_name?.is_include && (
+                <AntdCol span={8}>
+                  <Item
+                    name="middle_name"
+                    label={translator("employee.employeeRecord.modal.middleNameField")}
+                    rules={[
+                      ...(employeesFormFields.middle_name.is_require
+                        ? validationSchema().middle_name
+                        : [validationSchema().middle_name[1]]),
+                    ]}
+                  >
+                    <AntdInput placeholder={translator("employee.employeeRecord.modal.middleNamePlaceholder")} />
+                  </Item>
+                </AntdCol>
+              )}
+              {employeesFormFields?.last_name?.is_include && (
+                <AntdCol span={8}>
+                  <Item
+                    name="last_name"
+                    label={translator("employee.employeeRecord.modal.lastNameField")}
+                    rules={[
+                      ...(employeesFormFields.last_name.is_require
+                        ? validationSchema().last_name
+                        : [validationSchema().last_name[1]]),
+                    ]}
+                  >
+                    <AntdInput placeholder={translator("employee.employeeRecord.modal.lastNamePlaceholder")} />
+                  </Item>
+                </AntdCol>
+              )}
+              {employeesFormFields?.mother_name?.is_include && (
+                <AntdCol span={8}>
+                  <Item
+                    name="mother_name"
+                    label={translator("employee.employeeRecord.modal.motherNameField")}
+                    rules={[
+                      ...(employeesFormFields?.mother_name?.is_require
+                        ? validationSchema().mother_name
+                        : [validationSchema().mother_name[1]]),
+                    ]}
+                  >
+                    <AntdInput placeholder={translator("employee.employeeRecord.modal.motherNamePlaceholder")} />
+                  </Item>
+                </AntdCol>
+              )}
+              {employeesFormFields?.display_name?.is_include && (
+                <AntdCol span={8}>
+                  <Item
+                    name="display_name"
+                    label={translator("employee.employeeRecord.modal.displayNameField")}
+                    rules={[...(employeesFormFields.display_name.is_require ? validationSchema().display_name : [])]}
+                  >
+                    <AntdSelect
+                      className="wp100"
+                      placeholder={translator("employee.employeeRecord.modal.displayNamePlaceholder")}
+                      options={employeeDropdownList?.employee_display_name_format}
+                    />
+                  </Item>
+                </AntdCol>
+              )}
+              {employeesFormFields?.gender_uid?.is_include && (
+                <AntdCol span={8}>
+                  <Item
+                    name="gender_uid"
+                    label={translator("employee.employeeRecord.modal.genderField")}
+                    rules={[...(employeesFormFields.gender_uid.is_require ? validationSchema().gender : [])]}
+                  >
+                    <AntdSelect
+                      className="wp100"
+                      placeholder={translator("employee.employeeRecord.modal.genderPlaceholder")}
+                      options={employeeDropdownList?.gender_list}
+                    />
+                  </Item>
+                </AntdCol>
+              )}
+            </AntdRow>
+            <AntdDivider className="m-0" />
+          </AntdFlex>
+        </AntdFlex>
 
-          {/* Contact Information */}
+        {/* Contact Information */}
+        <AntdFlex vertical gap={16}>
           <Title level={5}>{translator("employee.employeeRecord.modal.contactInformationTitle")}</Title>
-          <AntdRow gutter={50}>
-            {employeesFormFields?.personal_email?.is_include && (
-              <AntdCol span={8}>
-                <Item
-                  name="personal_email"
-                  label={translator("employee.employeeRecord.modal.personalEmailField")}
-                  rules={[
-                    ...(employeesFormFields?.personal_email?.is_require
-                      ? validationSchema().personal_email
-                      : [validationSchema().personal_email[1]]),
-                  ]}
-                >
-                  <AntdInput placeholder={translator("employee.employeeRecord.modal.personalEmailPlaceholder")} />
-                </Item>
-              </AntdCol>
-            )}
-            {employeesFormFields?.official_email?.is_include && (
-              <AntdCol span={8}>
-                <Item
-                  label={translator("employee.employeeRecord.modal.officialEmailField")}
-                  name="official_email"
-                  rules={[
-                    ...(employeesFormFields?.official_email?.is_require
-                      ? validationSchema().official_email
-                      : [validationSchema().official_email[1]]),
-                  ]}
-                >
-                  <AntdInput placeholder={translator("employee.employeeRecord.modal.officialEmailPlaceholder")} />
-                </Item>
-              </AntdCol>
-            )}
-            {employeesFormFields?.mobile?.is_include && (
-              <AntdCol span={8}>
-                <Item
-                  name="mobile_no"
-                  label={translator("employee.employeeRecord.modal.mobileNumberField")}
-                  rules={[
-                    ...(employeesFormFields?.mobile?.is_require
-                      ? validationSchema().mobile_no
-                      : [validationSchema().mobile_no[1]]),
-                  ]}
-                >
-                  <AntdInput placeholder={translator("employee.employeeRecord.modal.mobileNumberPlaceholder")} />
-                </Item>
-              </AntdCol>
-            )}
-            {employeesFormFields?.alternate_mobile?.is_include && (
-              <AntdCol span={8}>
-                <Item
-                  label={translator("employee.employeeRecord.modal.alternativeMobileNumberField")}
-                  name="alternative_mobile_no"
-                  rules={[
-                    ...(employeesFormFields?.alternate_mobile?.is_require
-                      ? validationSchema().alternative_mobile_no
-                      : [validationSchema().alternative_mobile_no[1]]),
-                  ]}
-                >
-                  <AntdInput
-                    placeholder={translator("employee.employeeRecord.modal.alternativeMobileNumberPlaceholder")}
-                  />
-                </Item>
-              </AntdCol>
-            )}
-          </AntdRow>
+          <AntdFlex vertical className="px-0.5">
+            <AntdRow gutter={50}>
+              {employeesFormFields?.personal_email?.is_include && (
+                <AntdCol span={8}>
+                  <Item
+                    name="personal_email"
+                    label={translator("employee.employeeRecord.modal.personalEmailField")}
+                    rules={[
+                      ...(employeesFormFields?.personal_email?.is_require
+                        ? validationSchema().personal_email
+                        : [validationSchema().personal_email[1]]),
+                    ]}
+                  >
+                    <AntdInput placeholder={translator("employee.employeeRecord.modal.personalEmailPlaceholder")} />
+                  </Item>
+                </AntdCol>
+              )}
+              {employeesFormFields?.official_email?.is_include && (
+                <AntdCol span={8}>
+                  <Item
+                    label={translator("employee.employeeRecord.modal.officialEmailField")}
+                    name="official_email"
+                    rules={[
+                      ...(employeesFormFields?.official_email?.is_require
+                        ? validationSchema().official_email
+                        : [validationSchema().official_email[1]]),
+                    ]}
+                  >
+                    <AntdInput placeholder={translator("employee.employeeRecord.modal.officialEmailPlaceholder")} />
+                  </Item>
+                </AntdCol>
+              )}
+              {employeesFormFields?.mobile?.is_include && (
+                <AntdCol span={8}>
+                  <Item
+                    name="mobile_no"
+                    label={translator("employee.employeeRecord.modal.mobileNumberField")}
+                    rules={[
+                      ...(employeesFormFields?.mobile?.is_require
+                        ? validationSchema().mobile_no
+                        : [validationSchema().mobile_no[1]]),
+                    ]}
+                  >
+                    <AntdInput placeholder={translator("employee.employeeRecord.modal.mobileNumberPlaceholder")} />
+                  </Item>
+                </AntdCol>
+              )}
+              {employeesFormFields?.alternate_mobile?.is_include && (
+                <AntdCol span={8}>
+                  <Item
+                    label={translator("employee.employeeRecord.modal.alternativeMobileNumberField")}
+                    name="alternative_mobile_no"
+                    rules={[
+                      ...(employeesFormFields?.alternate_mobile?.is_require
+                        ? validationSchema().alternative_mobile_no
+                        : [validationSchema().alternative_mobile_no[1]]),
+                    ]}
+                  >
+                    <AntdInput
+                      placeholder={translator("employee.employeeRecord.modal.alternativeMobileNumberPlaceholder")}
+                    />
+                  </Item>
+                </AntdCol>
+              )}
+            </AntdRow>
+          </AntdFlex>
         </AntdFlex>
       </AntdFlex>
     </AntdForm>
