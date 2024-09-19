@@ -71,6 +71,7 @@ interface IProgramStructureModalBody {
   handleOnAcademicAndExamPatternChange?: (value: string) => void;
   handleOnAdditionalMandatoryInternship?: (value: string) => void;
   isPromotionAlgoDisabled: boolean;
+  isEditSelected: boolean;
 }
 
 const ProgramStructureModalBody: React.FC<IProgramStructureModalBody> = ({
@@ -94,6 +95,7 @@ const ProgramStructureModalBody: React.FC<IProgramStructureModalBody> = ({
   handleOnAcademicAndExamPatternChange,
   handleOnAdditionalMandatoryInternship,
   isPromotionAlgoDisabled,
+  isEditSelected,
 }) => {
   const additionalMandatoryInternshipRequired = AntdForm.useWatch(ADDITIONAL_INTERNSHIP_REQUIRED, form);
 
@@ -101,7 +103,13 @@ const ProgramStructureModalBody: React.FC<IProgramStructureModalBody> = ({
   const isAdditionalMandatoryInternshipRequired = additionalMandatoryInternshipRequired === YES;
 
   return (
-    <AntdForm layout="vertical" initialValues={initialValues} form={form} name={formName} onFinish={handleOnSubmit}>
+    <AntdForm
+      layout="vertical"
+      initialValues={isEditSelected ? initialValues : {}}
+      form={form}
+      name={formName}
+      onFinish={handleOnSubmit}
+    >
       {isDeleteSelected ? (
         <CustomConfirmDeleteModal value={item?.name || ""} />
       ) : (
@@ -158,7 +166,11 @@ const ProgramStructureModalBody: React.FC<IProgramStructureModalBody> = ({
                   ]}
                   validateTrigger={["onBlur", "onChange"]}
                 >
-                  <AntdSelect options={selectOptions?.program_durations} />
+                  <AntdSelect
+                    placeholder={translator("settings.academicMasters.programStructure.placeholders.programDuration")}
+                    options={selectOptions?.program_durations}
+                    allowClear
+                  />
                 </AntdForm.Item>
               </AntdCol>
               <AntdCol span={8}>
@@ -174,7 +186,11 @@ const ProgramStructureModalBody: React.FC<IProgramStructureModalBody> = ({
                   ]}
                   validateTrigger={["onBlur", "onChange"]}
                 >
-                  <AntdSelect options={selectOptions?.no_of_classes} onChange={handleOnNoClassesChange} />
+                  <AntdSelect
+                    placeholder={translator("settings.academicMasters.programStructure.placeholders.noOfClasses")}
+                    options={selectOptions?.no_of_classes}
+                    onChange={handleOnNoClassesChange}
+                  />
                 </AntdForm.Item>
               </AntdCol>
               <AntdCol span={8}>
@@ -190,7 +206,11 @@ const ProgramStructureModalBody: React.FC<IProgramStructureModalBody> = ({
                   ]}
                   validateTrigger={["onBlur", "onChange"]}
                 >
-                  <AntdSelect options={selectOptions?.academic_patterns} onChange={handleOnAcademicPatternChange} />
+                  <AntdSelect
+                    placeholder={translator("settings.academicMasters.programStructure.placeholders.academicPattern")}
+                    options={selectOptions?.academic_patterns}
+                    onChange={handleOnAcademicPatternChange}
+                  />
                 </AntdForm.Item>
               </AntdCol>
               <AntdCol span={8}>
@@ -209,6 +229,9 @@ const ProgramStructureModalBody: React.FC<IProgramStructureModalBody> = ({
                   validateTrigger={["onBlur", "onChange"]}
                 >
                   <AntdSelect
+                    placeholder={translator(
+                      "settings.academicMasters.programStructure.placeholders.academicAndExamPattern",
+                    )}
                     options={selectOptions?.academic_exam_patterns}
                     onChange={handleOnAcademicAndExamPatternChange}
                   />
@@ -263,7 +286,13 @@ const ProgramStructureModalBody: React.FC<IProgramStructureModalBody> = ({
                   ]}
                   validateTrigger={["onBlur", "onChange"]}
                 >
-                  <AntdSelect options={yesOrNoSelectOptions} onChange={handleOnAdditionalMandatoryInternship} />
+                  <AntdSelect
+                    placeholder={translator(
+                      "settings.academicMasters.programStructure.placeholders.additionalMandatoryInternship",
+                    )}
+                    options={yesOrNoSelectOptions}
+                    onChange={handleOnAdditionalMandatoryInternship}
+                  />
                 </AntdForm.Item>
               </AntdCol>
               <>
@@ -285,7 +314,12 @@ const ProgramStructureModalBody: React.FC<IProgramStructureModalBody> = ({
                     ]}
                     validateTrigger={["onBlur", "onChange"]}
                   >
-                    <AntdSelect options={selectOptions?.additional_mandatory_internship_durations} />
+                    <AntdSelect
+                      placeholder={translator(
+                        "settings.academicMasters.programStructure.placeholders.internshipDuration",
+                      )}
+                      options={selectOptions?.additional_mandatory_internship_durations}
+                    />
                   </AntdForm.Item>
                 </AntdCol>
                 <AntdCol span={8}>
@@ -342,7 +376,13 @@ const ProgramStructureModalBody: React.FC<IProgramStructureModalBody> = ({
                   ]}
                   validateTrigger={["onBlur", "onChange"]}
                 >
-                  <AntdSelect disabled={isPromotionAlgoDisabled} options={yesOrNoSelectOptions} />
+                  <AntdSelect
+                    placeholder={translator(
+                      "settings.academicMasters.programStructure.placeholders.promotionAlgorithmn",
+                    )}
+                    options={yesOrNoSelectOptions}
+                    disabled={isPromotionAlgoDisabled}
+                  />
                 </AntdForm.Item>
               </AntdCol>
             </AntdRow>

@@ -273,6 +273,15 @@
           "action": "Action",
           "ayWisePlacementOfTerms": "Ay-wise Placement of Terms"
         },
+        "placeholders": {
+          "programDuration": "Select Program Duration",
+          "noOfClasses": "Select No. of Classes",
+          "academicPattern": "Select Academic Pattern",
+          "academicAndExamPattern": "Select Academic & Exam Pattern",
+          "additionalMandatoryInternship": "Select Internship Option",
+          "internshipDuration": "Select the Internship Duration",
+          "promotionAlgorithmn": "Select Promotion Algorithm"
+        },
         "primaryInformation": "Primary Information",
         "programStructureName": "Program Structure Name",
         "programDuration": "Program Duration (Years)",
