@@ -224,7 +224,17 @@ const ProgramStructures: React.FC = () => {
   };
 
   const handleOnCancel = () => {
-    toggleConfirmationModal(); // Show the confirmation modal instead of closing immediately
+    const formValues = form.getFieldsValue(); // Get all the form values
+    const allFieldsEmpty = Object.values(formValues).every((value) => !value); // Check if all values are empty
+
+    if (allFieldsEmpty) {
+      // If all fields are empty, directly close the modal
+      toggleModal();
+      form.resetFields(); // Reset form fields if necessary
+    } else {
+      // Otherwise, show the confirmation modal
+      toggleConfirmationModal();
+    }
   };
 
   // Handle the final cancellation after confirmation
