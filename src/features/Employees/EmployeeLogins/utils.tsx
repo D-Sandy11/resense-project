@@ -117,7 +117,6 @@ export const employeeLoginsColumns: (orgType: string) => IEmployeeLoginColumns[]
       ...onCellStyle,
     },
     {
-      // title: translator("employee.employeeRecord.columnTitle.action"),
       key: "operation",
       fixed: RIGHT,
       ...onCellStyle,

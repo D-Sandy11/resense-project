@@ -55,7 +55,6 @@ export const getColumns = (
     ],
   },
   {
-    // title: translator("employeeFormFields.action"),
     dataIndex: "action",
     render: (_: string, record: ITableData) => {
       const editable = isEditing(record);

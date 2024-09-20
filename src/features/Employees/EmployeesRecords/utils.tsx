@@ -182,7 +182,6 @@ export const columns: (orgType: string) => IEmployeeColumns[] = (orgType) => {
       render: (text: string) => text || "_",
     },
     {
-      //title: translator("employee.employeeRecord.columnTitle.action"),
       key: "operation",
       fixed: RIGHT,
       visibility: FREEZE,
