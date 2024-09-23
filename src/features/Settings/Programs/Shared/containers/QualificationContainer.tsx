@@ -62,7 +62,7 @@ const QualificationContainer: React.FC<any> = ({ form, isViewMode, isDraft }) =>
 
     const updatedDataSource = currentData
       .map((item: any) => {
-        if (item.uid === row.uid) {
+        if (item.key === row.key) {
           if (item.program_uid) {
             // If the item is an existing entry, mark it as `to_delete`
             return { ...item, to_delete: true };

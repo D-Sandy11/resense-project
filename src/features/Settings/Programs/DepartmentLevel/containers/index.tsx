@@ -212,7 +212,7 @@ const DepartmentLevel: React.FC = () => {
             {translator("settings.program.departmentTitle")}
           </AntdTypography.Title>
 
-          <AntdButton type="primary" ghost onClick={toggleModal}>
+          <AntdButton type="primary" onClick={toggleModal}>
             {translator("settings.program.button.createProgram")}
           </AntdButton>
 
@@ -223,7 +223,7 @@ const DepartmentLevel: React.FC = () => {
             width={1000}
             formName={"createProgram"}
             closable={false}
-            primaryButtonText={translator("settings.program.button.continue")}
+            primaryButtonText={translator("settings.program.button.saveAndnext")}
             cancelText={translator("settings.program.button.cancel")}
             handleOnCancel={handleonStepperCancel}
             handleOnSubmit={handleOnSubmit}

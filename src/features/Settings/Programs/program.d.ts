@@ -66,3 +66,12 @@ type IProgramList = {
 type IDeptProgramColumns = ColumnType<IProgramListing> & {
   hidden?: boolean;
 };
+
+interface IFileAttributes {
+  url: string;
+  uid: string;
+}
+
+interface IUploadedFile {
+  attributes: IFileAttributes;
+}

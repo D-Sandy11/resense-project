@@ -1,9 +1,16 @@
 // Colors
 
+.text-primary {
+  color: var(--primary);
+}
+
 .text-light {
   color: var(--light) !important;
 }
 
+.text-bg-light {
+  background: var(--alice-blue);
+}
 .bg-light {
   background: var(--light) !important;
 }

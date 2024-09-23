@@ -6,6 +6,7 @@ import DepartmentLevel from "./DepartmentLevel/containers";
 import InstituteLevel from "./InstituteLevel/containers";
 
 import { SETTINGS_ROUTES } from "@/utils/constants/routeConstants";
+import translator from "@/i18n/translator";
 
 const { DEPARTMENT_LEVEL, INSTITUTE_LEVEL } = SETTINGS_ROUTES;
 
@@ -13,12 +14,12 @@ const Programs: React.FC = () => {
   const items = [
     {
       key: DEPARTMENT_LEVEL,
-      label: "Department Level",
+      label: translator("settings.program.departmentTitle"),
       children: <DepartmentLevel />,
     },
     {
       key: INSTITUTE_LEVEL,
-      label: "Institute Level",
+      label: translator("settings.program.instituteTitle"),
       children: <InstituteLevel />,
     },
   ];

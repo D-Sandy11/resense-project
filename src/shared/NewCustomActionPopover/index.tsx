@@ -35,6 +35,7 @@ const NewCustomActionPopoverComponent: React.FC<INewCustomActionPopoverComponent
   isDraftButton,
   confirmationTitle,
   confirmationMsg,
+  uid,
 }) => {
   //Find item from action list
   const findActionFromActionList = (item: string) => actionListArray.find((action: IAction) => action.key === item);
@@ -100,6 +101,7 @@ const NewCustomActionPopoverComponent: React.FC<INewCustomActionPopoverComponent
           isLoading={isLoading}
           confirmationTitle={confirmationTitle}
           confirmationMsg={confirmationMsg}
+          uid={uid}
         />
       ) : (
         isModalOpen && (

@@ -46,12 +46,12 @@ import {
   IResultToolTypeData,
 } from "@/features/Academics/CourseManagement/CourseMasters/courseMaster";
 import { IBoardOfStudies } from "@/features/Settings/BoardOfStudies/BoardOfStudies";
+import { IProgramListing } from "@/features/Settings/Programs/program";
 import {
   IDifficultyLevelApiResponseData,
   IQuestionBankApiResponseData,
 } from "@/features/Academics/QuestionBank/QuestionBank";
 import { IToolColumns } from "@/features/Academics/EvaluationTools/Tools/Tools";
-import { IProgramListing } from "@/features/Settings/Programs/program";
 import { IPositionColumnData } from "@/features/Settings/AccessRights/Positions/Positions";
 
 type ICommonType =
@@ -101,7 +101,11 @@ type ICommonType =
   | IDifficultyLevelApiResponseData
   | IToolColumns
   | IProgramListing
-  | IPositionColumnData;
+  | IPositionColumnData
+  | IProgramListing
+  | IQuestionBankApiResponseData
+  | IDifficultyLevelApiResponseData
+  | IToolColumns;
 
 interface ISortTableProps<T extends ICommonType> {
   isLoading?: boolean;

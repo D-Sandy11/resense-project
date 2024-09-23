@@ -14,9 +14,10 @@ export interface ICustomStepper {
   steps: IStepItem[];
   current: number;
   onStepChange: (currentStep: number) => void;
+  className?: string;
 }
 
-const CustomStepper: React.FC<ICustomStepper> = ({ steps, current, onStepChange }) => {
+const CustomStepper: React.FC<ICustomStepper> = ({ steps, current, onStepChange, className }) => {
   const items = steps.map((item, index) => ({
     key: item.key,
     title: item.label,
@@ -43,6 +44,7 @@ const CustomStepper: React.FC<ICustomStepper> = ({ steps, current, onStepChange 
         <div style={stepsStyle}>
           <Steps
             size="small"
+            className={className}
             current={current}
             items={items}
             onChange={(step) => {

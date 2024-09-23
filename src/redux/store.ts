@@ -90,6 +90,9 @@ const store = configureStore({
       accessRightsPositionsApi.middleware,
       accessRightsEmployeeApi.middleware,
       accessRightsApi.middleware,
+      programApi.middleware,
+      questionBankApi.middleware,
+      toolsApi.middleware,
     ]),
   devTools: true,
 });

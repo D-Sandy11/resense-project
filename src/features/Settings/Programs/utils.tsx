@@ -17,6 +17,7 @@ import { ISelectOption } from "../settings";
 import { IStepItem } from "@/shared/CustomStepper";
 import { modifyArray } from "@/utils/mapKeyWithLabels";
 import InstituteProgramInfoContainer from "./InstituteLevel/containers/InstituteProgramInfoContainer";
+import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 
 const { ACTIVE_PROGRAMS, DRAFT_PROGRAMS, CLOSED_PROGRAMS } = SETTINGS_ROUTES;
 
@@ -47,6 +48,7 @@ const {
   PROGRAM_AFFILIATION,
   PROGRAM_INTAKE,
   MULTIPLE_EXIT,
+  YEARS_DATA,
 } = FORM_KEYS;
 
 const bqtInitialValues = {
@@ -98,6 +100,7 @@ export const initialValues: any = {
   [4]: [bqtInitialValues],
   [5]: [bqtInitialValues],
   [6]: [bqtInitialValues],
+  [YEARS_DATA]: [bqtInitialValues],
   [PROGRAM_AFFILIATION]: [{ key: 1, applicable_from: "2002-03", affiliation_type: "", applicable_till: "" }],
   [PROGRAM_INTAKE]: [
     {
@@ -555,12 +558,12 @@ export const advanceQualificationTitleColumns = (type: string, additionalProgram
 
 export const intakeInformationColumn = (commencementYearData: [{ value: string; label: string }]) => [
   {
-    title: "Applicable from Batch Starting Year",
+    title: <CustomAsteriskMark value={translator("Applicable from Batch Starting Year")} />,
     dataIndex: "applicable_from",
     editable: false,
   },
   {
-    title: "Registration Year Batch Sanctioned Intake",
+    title: <CustomAsteriskMark value={translator("Registration Year Batch Sanctioned Intake")} />,
     dataIndex: "registration_year_intake",
     editable: true,
     inputType: "number",
@@ -578,7 +581,7 @@ export const intakeInformationColumn = (commencementYearData: [{ value: string; 
     inputType: "number",
   },
   {
-    title: "Applicable till Batch Starting Year",
+    title: <CustomAsteriskMark value={translator("Applicable till Batch Starting Year")} />,
     dataIndex: "applicable_till",
     editable: true,
     inputType: "selectWithOnChangeLogic", //"select",
@@ -591,19 +594,19 @@ export const affiliationTypeColumn = (
   affiliationTypeData: [{ value: string; label: string }],
 ) => [
   {
-    title: "Applicable from Batch Starting Year",
+    title: <CustomAsteriskMark value={translator("Applicable from Batch Starting Year")} />,
     dataIndex: "applicable_from",
     editable: false,
   },
   {
-    title: "Affiliation Type",
+    title: <CustomAsteriskMark value={translator("Affiliation Type")} />,
     dataIndex: "affiliation_type",
     editable: true,
     inputType: "select",
     selectOptions: affiliationTypeData,
   },
   {
-    title: "Applicable till Batch Starting Year",
+    title: <CustomAsteriskMark value={translator("Applicable till Batch Starting Year")} />,
     dataIndex: "applicable_till",
     editable: true,
     inputType: "selectWithOnChangeLogic", //"select",
@@ -624,45 +627,6 @@ export const mapResponseInArrayOfObject = (data: any) => {
 };
 
 // function to load data as per required format in 3rd and 4th step for intial values
-// export const processProgramQualTitle = (data: any) => {
-//   const result: Record<string, any[]> = {};
-
-//   if (data?.attributes?.multiple_exit === "a_yes") {
-//     data?.attributes?.program_qual_title?.data?.forEach((item: any) => {
-//       const attributes = item.attributes;
-
-//       const key = attributes.is_basic
-//         ? attributes.applicable_for_class?.toString()
-//         : attributes?.advanced_qual_title_type;
-
-//       // Check if the key is already present in the result object, if not initialize it with an empty array
-//       if (!result[key]) {
-//         result[key] = [];
-//       }
-
-//       // Push the current attributes to the appropriate key in the result object
-//       result[key].push(attributes);
-//     });
-//   } else {
-//     data?.attributes?.program_qual_title?.data?.forEach((item: any) => {
-//       const attributes = item.attributes;
-
-//       const key = attributes.is_basic ? "years_data" : attributes?.advanced_qual_title_type;
-
-//       if (!result[key]) {
-//         result[key] = [];
-//       }
-
-//       result[key].push(attributes);
-//     });
-//   }
-
-//   result["program_intake"] = data?.attributes?.program_intake?.data?.map((item: any) => item.attributes) || [];
-//   result["program_affiliation"] =
-//     data?.attributes?.program_affiliation?.data?.map((item: any) => item.attributes) || [];
-
-//   return result;
-// };
 
 export const processProgramQualTitle = (data: any) => {
   const result: Record<string, any[]> = {};
