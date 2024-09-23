@@ -5,6 +5,9 @@ import { AntdButton, AntdFlex, Typography } from "@/core/AntdWrappers";
 import { CustomTable } from "@/shared/CustomTable";
 import ProgramStructureModalBody from "@/features/Settings/AcademicMasters/ProgramStructures/components/ProgramStructureModalBody";
 import NewCustomModal from "@/shared/NewCustomModal";
+import ConfirmationModal from "@/shared/ConfirmationModal";
+
+import translator from "@/i18n/translator";
 
 import {
   IComponents,
@@ -14,7 +17,6 @@ import {
   ITermTypeData,
 } from "@/features/Settings/AcademicMasters/ProgramStructures/programStructure";
 import programColumns, { initialValues } from "@/features/Settings/AcademicMasters/ProgramStructures/utils";
-import translator from "@/i18n/translator";
 
 const { Text } = Typography;
 
@@ -42,6 +44,9 @@ export interface IProgramStructuresComponent {
   handleOnAdditionalMandatoryInternship?: (value: string) => void;
   isPromotionAlgoDisabled: boolean;
   isEditSelected: boolean;
+  handleCancel: () => void;
+  isConfirmationModalVisible: boolean;
+  toggleConfirmationModal: () => void;
 }
 
 const ProgramStructuresComponent: React.FC<IProgramStructuresComponent> = ({
@@ -67,6 +72,9 @@ const ProgramStructuresComponent: React.FC<IProgramStructuresComponent> = ({
   handleOnAdditionalMandatoryInternship,
   isPromotionAlgoDisabled,
   isEditSelected,
+  handleCancel,
+  isConfirmationModalVisible,
+  toggleConfirmationModal,
 }) => {
   const formName = "programStructures";
 
@@ -124,6 +132,19 @@ const ProgramStructuresComponent: React.FC<IProgramStructuresComponent> = ({
           isPromotionAlgoDisabled={isPromotionAlgoDisabled}
         />
       </NewCustomModal>
+      <ConfirmationModal
+        isModalOpen={isConfirmationModalVisible}
+        confirmationTitle={translator("settings.academicMasters.programStructure.confirmationTitle")}
+        confirmationMsg={translator("settings.academicMasters.programStructure.confirmationMsg")}
+        onConfirmOk={() => {
+          handleCancel(); // Close the main modal and reset form on confirm
+        }}
+        confirmationPrimaryText={translator("settings.academicMasters.programStructure.confirmationPrimaryText")}
+        onConfirmCancel={toggleConfirmationModal} // Just close the confirmation modal on cancel
+        confirmationCancelText={translator("settings.academicMasters.programStructure.confirmationCancelText")}
+        isDanger={true}
+        className="rs-org-modal rs-org-modal-sm"
+      />
     </AntdFlex>
   );
 };

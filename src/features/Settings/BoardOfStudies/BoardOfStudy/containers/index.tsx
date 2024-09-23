@@ -39,6 +39,7 @@ const BoardOfStudy: React.FC = () => {
 
   const handleOnCancel = () => {
     form.resetFields();
+    setSubFacultyData([]);
     toggleModalOpen();
   };
 
@@ -53,6 +54,7 @@ const BoardOfStudy: React.FC = () => {
     });
     if (response.data?.success) {
       toggleModalOpen();
+      setSubFacultyData([]);
       form.resetFields();
     }
   };

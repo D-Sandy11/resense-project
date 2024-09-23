@@ -149,7 +149,7 @@ const UniversityComponentModal: React.FC<IUniversityComponentProps> = ({
             </AntdFlex>
           </>
         )}
-        <AntdFlex vertical gap={22}>
+        <AntdFlex vertical gap={22} className="pt-1">
           <Text className="fs-5 fw-medium">
             {translator("visiosnAndMission.universityOrInstitue.additionalInformation")}
           </Text>
@@ -235,52 +235,54 @@ const UniversityComponentModal: React.FC<IUniversityComponentProps> = ({
             </AntdRow>
           )}
         </AntdFlex>
-        <AntdDivider />
-        <AntdFlex vertical gap={22}>
-          <Text className="fs-5 fw-medium">{translator("visiosnAndMission.universityOrInstitue.vision")}</Text>
-          <AntdRow gutter={160} className="px-0.5">
-            <AntdCol span={16}>
-              <AntdForm.Item
-                label={translator("visiosnAndMission.universityOrInstitue.vision")}
-                required
-                validateStatus={formik.touched.vision && formik.errors.vision ? "error" : ""}
-                help={formik.touched.vision && formik.errors.vision ? translator(formik.errors.vision) : ""}
-              >
-                <AntdInput.TextArea
-                  name="vision"
-                  rows={4}
-                  placeholder={translator("visiosnAndMission.universityOrInstitue.enterVision")}
-                  maxLength={500}
-                  onChange={formik.handleChange}
-                  onBlur={formik.handleBlur}
-                  value={formik.values.vision}
-                />
-              </AntdForm.Item>
-            </AntdCol>
-            <AntdCol span={8}>
-              <AntdForm.Item
-                label={translator("visiosnAndMission.universityOrInstitue.approvedBy")}
-                validateStatus={formik.touched.vision_approved_in && formik.errors.vision_approved_in ? "error" : ""}
-                help={
-                  formik.touched.vision_approved_in && formik.errors.vision_approved_in
-                    ? translator(formik.errors.vision_approved_in)
-                    : ""
-                }
-              >
-                <AntdInput
-                  name="vision_approved_in"
-                  placeholder={translator("visiosnAndMission.universityOrInstitue.enterApprovedBy")}
-                  onChange={formik.handleChange}
-                  onBlur={formik.handleBlur}
-                  value={formik.values.vision_approved_in}
-                />
-              </AntdForm.Item>
-            </AntdCol>
-          </AntdRow>
+        <AntdDivider className="m-0" />
+        <AntdFlex vertical gap={20} className="pt-1">
+          <Text className="p-0.25 fs-5 fw-medium">{translator("visiosnAndMission.universityOrInstitue.vision")}</Text>
+          <AntdFlex vertical className="px-0.5">
+            <AntdRow gutter={152} className="px-0.5">
+              <AntdCol span={16}>
+                <AntdForm.Item
+                  label={translator("visiosnAndMission.universityOrInstitue.vision")}
+                  required
+                  validateStatus={formik.touched.vision && formik.errors.vision ? "error" : ""}
+                  help={formik.touched.vision && formik.errors.vision ? translator(formik.errors.vision) : ""}
+                >
+                  <AntdInput.TextArea
+                    name="vision"
+                    rows={4}
+                    placeholder={translator("visiosnAndMission.universityOrInstitue.enterVision")}
+                    maxLength={500}
+                    onChange={formik.handleChange}
+                    onBlur={formik.handleBlur}
+                    value={formik.values.vision}
+                  />
+                </AntdForm.Item>
+              </AntdCol>
+              <AntdCol span={8}>
+                <AntdForm.Item
+                  label={translator("visiosnAndMission.universityOrInstitue.approvedBy")}
+                  validateStatus={formik.touched.vision_approved_in && formik.errors.vision_approved_in ? "error" : ""}
+                  help={
+                    formik.touched.vision_approved_in && formik.errors.vision_approved_in
+                      ? translator(formik.errors.vision_approved_in)
+                      : ""
+                  }
+                >
+                  <AntdInput
+                    name="vision_approved_in"
+                    placeholder={translator("visiosnAndMission.universityOrInstitue.enterApprovedBy")}
+                    onChange={formik.handleChange}
+                    onBlur={formik.handleBlur}
+                    value={formik.values.vision_approved_in}
+                  />
+                </AntdForm.Item>
+              </AntdCol>
+            </AntdRow>
+          </AntdFlex>
         </AntdFlex>
-        <AntdFlex vertical gap={22}>
-          <Text className="fs-5 fw-medium">{translator("visiosnAndMission.universityOrInstitue.mission")}</Text>
-          <AntdRow gutter={160} className="px-0.5">
+        <AntdFlex vertical gap={22} className="pt-1">
+          <Text className="p-0.25 fs-5 fw-medium">{translator("visiosnAndMission.universityOrInstitue.mission")}</Text>
+          <AntdRow gutter={152} className="px-0.5 pb-0.5">
             <AntdCol span={16}>
               <AntdForm.Item
                 label={translator("visiosnAndMission.universityOrInstitue.mission")}
@@ -320,12 +322,12 @@ const UniversityComponentModal: React.FC<IUniversityComponentProps> = ({
             </AntdCol>
           </AntdRow>
         </AntdFlex>
-        <AntdFlex vertical gap={22}>
-          <Text className="fs-5 fw-medium">
+        <AntdFlex vertical gap={22} className="pt-1">
+          <Text className="p-0.25 fs-5 fw-medium">
             {translator("visiosnAndMission.universityOrInstitue.mission_components")}
           </Text>
           <AntdFlex vertical gap={22}>
-            <AntdRow gutter={160} className="px-0.5">
+            <AntdRow gutter={152} className="px-0.5 pb-0.5">
               <AntdCol span={16}>
                 <AntdCard
                   className="rs-ord-add-card"
@@ -388,31 +390,35 @@ const UniversityComponentModal: React.FC<IUniversityComponentProps> = ({
           </AntdFlex>
         </AntdFlex>
         <AntdDivider />
-        <AntdRow className="px-0.5">
-          <Text>{translator("visiosnAndMission.universityOrInstitue.documentForReference")}</Text>
-        </AntdRow>
-        <AntdRow className="px-0.5">
-          <AntdForm.Item
-            label={translator("erpCoordinator.documents")}
-            required
-            validateStatus={formik.touched.documents && formik.errors.documents ? "error" : ""}
-            help={formik.touched.documents && formik.errors.documents ? translator(formik.errors.documents) : ""}
-          >
-            <Dragger
-              beforeUpload={beforeUpload}
-              accept={ACCEPTED_FILE_TYPES}
-              onChange={onFileChange}
-              multiple
-              itemRender={() => null}
-            >
-              <p className="ant-upload-drag-icon">
-                <InboxOutlined />
-              </p>
-              <p className="ant-upload-text">{translator("erpCoordinator.dragDocumentsMessage")}</p>
-            </Dragger>
-            <Text>{translator("visiosnAndMission.universityOrInstitue.maximunupload")}</Text>
-          </AntdForm.Item>
-        </AntdRow>
+        <AntdFlex vertical className="px-0.5">
+          <AntdRow className="px-0.5">
+            <Text>{translator("visiosnAndMission.universityOrInstitue.documentForReference")}</Text>
+          </AntdRow>
+          <AntdFlex vertical className="px-0.5">
+            <AntdRow className="px-0.5">
+              <AntdForm.Item
+                label={translator("erpCoordinator.documents")}
+                required
+                validateStatus={formik.touched.documents && formik.errors.documents ? "error" : ""}
+                help={formik.touched.documents && formik.errors.documents ? translator(formik.errors.documents) : ""}
+              >
+                <Dragger
+                  beforeUpload={beforeUpload}
+                  accept={ACCEPTED_FILE_TYPES}
+                  onChange={onFileChange}
+                  multiple
+                  itemRender={() => null}
+                >
+                  <p className="ant-upload-drag-icon">
+                    <InboxOutlined />
+                  </p>
+                  <p className="ant-upload-text">{translator("erpCoordinator.dragDocumentsMessage")}</p>
+                </Dragger>
+                <Text>{translator("visiosnAndMission.universityOrInstitue.maximunupload")}</Text>
+              </AntdForm.Item>
+            </AntdRow>
+          </AntdFlex>
+        </AntdFlex>
         <AntdRow>
           <AntdForm.Item>{customItemRender()}</AntdForm.Item>
         </AntdRow>

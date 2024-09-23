@@ -52,12 +52,12 @@
       "bankDetails": "Bank Accounts",
       "educationalUnits": "Educational Units",
       "boardOfStudies": "Board of Studies",
-      "approvalBasedModule": "Approval Based Module"
+      "approvalBasedModule": "Approval Based Modules"
     },
     "approvalBasedModule": {
       "requesterName": "Student",
-      "noLabel": "no",
-      "yesLabel": "yes",
+      "noLabel": "No",
+      "yesLabel": "Yes",
       "positionEmployeeLabel": "position-employee",
       "PositionName": "Position",
       "EmployeeName": "Employee",
@@ -72,7 +72,7 @@
       "employeePlaceHolder": "Select Employee(s)",
       "approvername": "approver",
       "approverLabel": "Select Approver",
-      "saveBtn": "Save",
+      "saveBtn": "Update",
       "cancelBtn": "Cancel",
       "approverMessage": "For each Approval Level, you must select at least one value under any of Position or Employee columns.",
       "addApproverLabel": "Add Approver Level",
@@ -80,7 +80,16 @@
       "IssuerLabel": "You must select at least one value under any of Position or Employee fields",
       "setText": "Set ",
       "processText": " Process",
-      "editText": "Edit "
+      "editText": "Edit ",
+      "pendingReview": "Note: By updating approver levels,",
+      "pendingRewiewOne": " all pending requests will go to the first approver",
+      "approverLevelHeader": "Approver Level",
+      "positionHeader": "Position",
+      "employeeHeader": "Employee",
+      "RequesterText": "Requester",
+      "positionEmployee": "Position/Employee",
+      "approverName": "Approver",
+      "levelTxt": "Level "
     },
     "uniInstDetails": {
       "title": "University/Institute Details",
@@ -246,6 +255,10 @@
         "viewTitle": "AY wise Placement of Academic Terms",
         "mustBeGreaterThanZero": "No. of Credits must be greater than zero",
         "twoDecimalPlacesError": "Must have exactly two decimal places",
+        "confirmationPrimaryText": "Yes, Cancel",
+        "confirmationCancelText": "No, Go Back",
+        "confirmationTitle": "Confirm Action",
+        "confirmationMsg": "Are you sure you want to cancel?",
         "classYears": {
           "firstYear": "First Year",
           "secondYear": "Second Year",
@@ -499,12 +512,10 @@
       "createDepartmentTitle": "Create Department-level Program",
       "editDepartmentTitle": "Edit Department-level Programs",
       "viewDepartmentTitle": "View Department-level Program",
-
       "instituteTitle": "Institute-level Programs",
       "createInstituteTitle": "Create Institute-level Program",
       "editInstituteTitle": "Edit Institute-level Programs",
       "viewInstituteTitle": "View Institute-level Program",
-
       "activeProgram": "Active Programs",
       "draftProgram": "Draft Programs ",
       "inactiveProgram": "Closed Programs ",

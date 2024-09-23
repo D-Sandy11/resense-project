@@ -51,6 +51,9 @@ const ProgramStructures: React.FC = () => {
   //Set modified program structure list data
   const [modifiedProgramStructureList, setModifiedProgramStructureList] = useState<IProgramStructureItem[]>([]);
 
+  // Confirmation modal for on cancel
+  const [isConfirmationModalVisible, setConfirmationModalVisible] = useState(false);
+
   // Term Type table data
   const [termTypeDataSource, setTermTypeDataSource] = useState<ITermTypeData[]>([]);
 
@@ -216,9 +219,28 @@ const ProgramStructures: React.FC = () => {
     }
   };
 
-  // handle on cancel button
+  const toggleConfirmationModal = () => {
+    setConfirmationModalVisible(!isConfirmationModalVisible);
+  };
+
   const handleOnCancel = () => {
-    toggleModal();
+    const formValues = form.getFieldsValue(); // Get all the form values
+    const allFieldsEmpty = Object.values(formValues).every((value) => !value); // Check if all values are empty
+
+    if (allFieldsEmpty) {
+      // If all fields are empty, directly close the modal
+      toggleModal();
+      form.resetFields(); // Reset form fields if necessary
+    } else {
+      // Otherwise, show the confirmation modal
+      toggleConfirmationModal();
+    }
+  };
+
+  // Handle the final cancellation after confirmation
+  const handleCancel = () => {
+    toggleConfirmationModal(); // Close the confirmation modal
+    toggleModal(); // Close the main modal
     form.resetFields();
   };
 
@@ -371,6 +393,9 @@ const ProgramStructures: React.FC = () => {
       handleOnAcademicAndExamPatternChange={handleOnAcademicAndExamPatternChange}
       handleOnAdditionalMandatoryInternship={handleOnAdditionalMandatoryInternship}
       isPromotionAlgoDisabled={isPromotionAlgoDisabled}
+      handleCancel={handleCancel}
+      isConfirmationModalVisible={isConfirmationModalVisible}
+      toggleConfirmationModal={toggleConfirmationModal}
     />
   );
 };
