@@ -41,4 +41,5 @@ export interface INewCustomActionPopoverComponent {
   isLoading?: boolean;
   confirmationTitle?: string;
   confirmationMsg?: string;
+  uid?: string | undefined;
 }
