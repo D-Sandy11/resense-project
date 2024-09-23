@@ -5,10 +5,13 @@ export const themeConfig = {
     fontFamily: "'Noto Sans', sans-serif",
     colorText: "var(--ebony-clay)",
     secondaryGrey: "var(--gull-gray)",
-    linkIconColor: "#7286A2", // TODO: @sangeeta use colour constants here
     grey86: "var(--grey86)",
     colorPrimary: "#205cd1",
     colorError: "#ff4949",
+    linkIconColor: "var(--light-slate-gray)",
+    hawkesBlue: "var(--hawkes-blue)",
+    textBlack: "var(--dark)",
+    textLight: "var(--light)",
   },
   components: {
     // add component level Tokens here alognwith your component name first
@@ -30,6 +33,7 @@ export const themeConfig = {
       defaultBg: "var(--grey93)",
       defaultBorderColor: "var(--grey86)",
       colorError: "var(--persian-red)",
+      colorLink: "var(--primary)",
     },
     Table: {
       headerBg: "var(--grey98Shade)",
@@ -51,7 +55,7 @@ export const themeConfig = {
       padding: 0,
     },
     Form: {
-      labelColor: "var( --light-slate-gray)",
+      labelColor: "var(--light-slate-gray)",
       labelFontSize: 12,
       fontSize: 13,
     },

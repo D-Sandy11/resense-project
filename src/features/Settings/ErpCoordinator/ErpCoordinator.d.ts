@@ -37,6 +37,7 @@ interface IErpCoordinatorData {
     to_date: string;
     status: string;
     employee_uid: string;
+    position_uid?: string;
     org_id: string;
     number_of_documents: number;
     academic_coordinator_type?: string;
@@ -172,4 +173,6 @@ interface IAcademicCoordinatorProps {
   toggleModalOpen: () => void;
   handleFormSubmit: () => void;
   handleOnCancel: () => void;
+  accessRigthsData: any;
+  getAccessRightsData: (values: any) => void;
 }

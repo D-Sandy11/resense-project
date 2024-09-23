@@ -32,15 +32,15 @@ const CourseMaster: React.FC = () => {
   ];
 
   return (
-    <AntdFlex vertical gap={20} className="flex-1 ovf-y">
-      <AntdFlex justify="space-between" align="center">
+    <AntdFlex vertical className="flex-1 ovf-y">
+      <AntdFlex justify="space-between" align="center" className="px-1 pt-0.5">
         <AntdTypography.Title level={5} className="fw-bold">
           {translator("courseMaster.title")}
         </AntdTypography.Title>
       </AntdFlex>
-      <AntdFlex className="flex-1 ovf-y flex-column rs-page-content">
-        <AntdFlex className="rs-card flex-column bg-light p-rel mh100 ovf-y">
-          <CustomTabs items={items} />
+      <AntdFlex className="rs-page-content flex-1 ovf-y flex-column">
+        <AntdFlex vertical className="flex-1 ovf-y my-0.5 px-0.375 px-1">
+          <CustomTabs items={items} className="rs-tab-level1 rs-tab-level-with-top-body-margin" />
         </AntdFlex>
       </AntdFlex>
     </AntdFlex>

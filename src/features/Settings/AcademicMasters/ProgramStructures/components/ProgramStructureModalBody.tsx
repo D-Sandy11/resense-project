@@ -34,7 +34,7 @@ import {
 import { FORM_KEYS, YES } from "@/features/Settings/AcademicMasters/ProgramStructures/constants";
 
 import "./style.scss";
-import { nameRegx } from "@/utils/constants/validateConstant";
+import { TWO_DECIMAL_PLACES, nameRegx } from "@/utils/constants/validateConstant";
 
 const {
   NAME,
@@ -300,6 +300,21 @@ const ProgramStructureModalBody: React.FC<IProgramStructureModalBody> = ({
                         max: 999,
                         message: translator("settings.academicMasters.programStructure.noOfCreditsMinMax"),
                       },
+                      {
+                        validator: (_, value) => {
+                          if (value && !TWO_DECIMAL_PLACES.test(value)) {
+                            return Promise.reject(
+                              new Error(translator("settings.academicMasters.programStructure.twoDecimalPlacesError")),
+                            );
+                          }
+                          if (value <= 0) {
+                            return Promise.reject(
+                              new Error(translator("settings.academicMasters.programStructure.mustBeGreaterThanZero")),
+                            );
+                          }
+                          return Promise.resolve();
+                        },
+                      },
                     ]}
                     validateTrigger={["onBlur", "onChange"]}
                   >
@@ -356,7 +371,7 @@ const ProgramStructureModalBody: React.FC<IProgramStructureModalBody> = ({
                       <PlusOutlined />
                     </AntdButton>
                     <AntdTypography.Text className="fs-3 table-footer-btn-text">
-                      {translator("settings.academicMasters.programStructure.addTermType")}
+                      {translator("settings.academicMasters.programStructure.addProgram")}
                     </AntdTypography.Text>
                   </>
                 )}

@@ -11,9 +11,9 @@ import CustomTabs from "@/shared/CustomTab";
 
 import translator from "@/i18n/translator";
 
-import { COORDINATOR_TYPE_ROUTE } from "../constants";
 import { ERP_COORDINATOR_ROUTES } from "@/utils/constants/routeConstants";
 import AcademicCoordinatorTypes from "../AcademicCoordinatorType/containers";
+import { COORDINATOR_TYPE_ROUTE } from "../constants";
 
 const { Title } = AntdTypography;
 
@@ -65,7 +65,10 @@ const ErpCoordinatorsTabComponent: React.FC = () => {
           </AntdFlex>
           <AntdFlex className="flex-1 ovf-y flex-column rs-page-content">
             <AntdFlex vertical>
-              <CustomTabs items={erpCoordinatorTypesTabItems} className="rs-tab-level1" />
+              <CustomTabs
+                items={erpCoordinatorTypesTabItems}
+                className="rs-tab-level1 rs-tab-level-with-top-body-margin"
+              />
             </AntdFlex>
           </AntdFlex>
         </AntdFlex>

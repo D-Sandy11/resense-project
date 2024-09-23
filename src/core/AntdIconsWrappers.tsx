@@ -36,6 +36,9 @@ import {
   DiffOutlined,
   InsertRowRightOutlined,
   UploadOutlined,
+  DeleteFilled,
+  DownOutlined,
+  RightOutlined,
 } from "@ant-design/icons";
 
 export {
@@ -76,4 +79,7 @@ export {
   DiffOutlined,
   InsertRowRightOutlined,
   UploadOutlined,
+  DeleteFilled,
+  DownOutlined,
+  RightOutlined,
 };

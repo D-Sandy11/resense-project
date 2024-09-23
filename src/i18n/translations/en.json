@@ -48,6 +48,7 @@
       "accessRightsPositions": "Access Rights - Positions",
       "accessRightsApprovalProcess": "Access Rights - Approval Process",
       "academicMastersDetails": "Academic Masters",
+      "accessRights": "Access Rights",
       "bankDetails": "Bank Accounts",
       "educationalUnits": "Educational Units",
       "boardOfStudies": "Board of Studies",
@@ -243,6 +244,8 @@
         "setTitle": "Set AY wise placement for academic terms",
         "editTermTitle": "Edit AY wise placement for academic terms",
         "viewTitle": "AY wise placement for academic terms",
+        "mustBeGreaterThanZero": "No. of Credits must be greater than zero",
+        "twoDecimalPlacesError": "Must have exactly two decimal places",
         "classYears": {
           "firstYear": "First Year",
           "secondYear": "Second Year",
@@ -253,7 +256,7 @@
         },
         "classColumns": {
           "class": "Class",
-          "classDuration": "Class Duration",
+          "classDuration": "Class Duration (Years)",
           "noOfAcademicTerms": "No. of Academic Terms",
           "finalExamApplicable": "Final Exam Applicable",
           "finalExamConduction": "Final Exam Conduction",
@@ -261,7 +264,7 @@
         },
         "columns": {
           "programStructureName": "Program Structure Name",
-          "programDuration": "Program duration",
+          "programDuration": "Program duration (Years)",
           "noOfClasses": "No. of Classes",
           "academicPattern": "Academic Pattern",
           "academicAndExamPattern": "Academic & Exam Pattern",
@@ -273,7 +276,7 @@
         },
         "primaryInformation": "Primary Information",
         "programStructureName": "Program Structure Name",
-        "programDuration": "Program Duration(Years)",
+        "programDuration": "Program Duration (Years)",
         "noOfClasses": "No. of Classes",
         "academicPattern": "Academic Pattern",
         "academicAndExamPattern": "Academic & Exam Pattern",
@@ -281,13 +284,13 @@
         "internshipDetails": "Internship Details",
         "additionalMandatoryInternship": "Additional Mandatory Internship (apart from regular curriculum)",
         "internshipDuration": "Internship Duration (Years)",
-        "noOfCredits": "No. of Credits(if any)",
+        "noOfCredits": "No. of Credits (if any)",
         "noOfCreditsPlaceholder": "Enter Number of Credits",
         "promotionAlgorithmAndTermTypes": "Promotion Algorithm and Term Type(s)",
         "promotionAlgorithmn": "Promotion Algorithmn",
         "termType": "Term Type(s)",
         "termTypeTooltip": "Add only if there are parallel odd batch(es)",
-        "addTermType": "Add Term Type",
+        "addProgram": "Add Program",
         "programStructureNameRequired": "Please Enter Name",
         "programStructureNameAlphabetOnly": "Please enter a valid name with only letters and spaces.",
         "nameErrorMin": "Name should be greater than 2 characters",
@@ -621,7 +624,7 @@
       "subFacultyOfStudy": "Sub-faculty of Study",
       "basicInfo": "Basic Info",
       "action": "Action",
-      "createButton": "Create BOS",
+      "createButton": "+ Create BOS",
       "cancelButton": "Cancel",
       "facultyDetail": "Faculty of Study Details",
       "namePlaceHolder": "Enter BOS Name",
@@ -658,6 +661,7 @@
     "setAywisePlacement": "Set Terms AY-wise",
     "editAywisePlacement": "Edit Terms AY-wise",
     "viewAywisePlacement": "View Terms AY-wise",
+    "update": "Update",
     "buttons": {
       "add": "Add",
       "edit": "Update",
@@ -672,7 +676,8 @@
       "create": "Create",
       "set": "Set",
       "done": "Done",
-      "closeProgram": "Close Program"
+      "closeProgram": "Close Program",
+      "save": "Save"
     }
   },
   "deleteConfirmationModalMsg": "Are you sure you want to delete ",
@@ -1036,6 +1041,7 @@
     "searchPlaceholder": "Search items"
   },
   "erpCoordinator": {
+    "erpCoordinator": "ERP Coordinator",
     "erpCoordinators": "ERP Coordinators",
     "tooltip": "Only BluNode Coordinators and Admins will be able to raise tickets",
     "coordinator": "Coordinator",
@@ -1053,7 +1059,9 @@
       "editModalPrefix": "Edit ",
       "editModalSuffix": " ERP Coordinator",
       "deleteModalPrefix": "Delete Record - ",
-      "deleteModalSuffix": " ERP Coordinator"
+      "deleteModalSuffix": " ERP Coordinator",
+      "overallErpTitle": "Overall ERP Coordinator",
+      "officeErpTitle": "Office ERP Coordinator"
     },
     "placeholder": {
       "name": "Select a name",
@@ -1064,7 +1072,8 @@
       "fromDateRequired": "From date is required",
       "fromDateGreaterThanToday": "From date should be greater than Today's date",
       "toDateGreaterThanToday": "To date should be greater than Today's date",
-      "toDateGreaterThanFromDate": "To date should be greater than From date"
+      "toDateGreaterThanFromDate": "To date should be greater than From date",
+      "cordinatorTypeRequired": "Coordinator type is required"
     },
     "name": "Name",
     "employeeNumber": "Employee Number",
@@ -1074,12 +1083,23 @@
     "status": "Status",
     "documents": "Documents",
     "action": "Action",
+    "active": "Active",
+    "inactive": "Inactive",
     "dragDocumentsMessage": "Click or drag files to this area to upload",
     "confirmDeleteDocumentsMessage": "The attached documents (if any) will also get deleted and cannot be recovered. Are you sure you want to delete the above record?",
     "confirmDeleteMessage": "I confirm to delete this above record"
   },
-  "accessRights": {
-    "accessRights": "Access Rights"
+  "accessTightsTable": {
+    "modules": "Modules",
+    "read": "Read",
+    "create": "Create",
+    "edit": "Edit",
+    "delete": "Delete",
+    "verify": "Verify",
+    "freez": "Freez",
+    "unfreez": "Unfreez",
+    "administrativeAccess": "Administrative Access",
+    "morePermissions": "More Permissions"
   },
   "filter": {
     "active": "Active",
@@ -1089,7 +1109,7 @@
     "download": "Download",
     "bulkEdit": " Bulk Edit",
     "importData": " Import Data",
-    "masters": "Masters",
+    "masters": "Course Masters",
     "courseManagment": "Course Management",
     "title": "Course Masters",
     "action": "Action",
@@ -1100,8 +1120,8 @@
       "sub_faculty": "Sub-faculty of Study",
       "course_category": "Course Category",
       "title": "Course Categories",
-      "addButton": "+ Create Course Categories",
-      "createTitle": "Create Course Categories",
+      "addButton": "+ Create Course Category",
+      "createTitle": "Create Course Category",
       "addPlacholder": "Enter Course Category",
       "editModalTitle": "Edit Course Category",
       "deleteModalTitle": "Delete Course Category",
@@ -1114,7 +1134,7 @@
       "sub_faculty": "Sub-faculty of Study",
       "elective_specialization": "Elective Specialization",
       "title": "Elective Specializations",
-      "addButton": "+ Create Elective Specializations",
+      "addButton": "+ Create Elective Specialization",
       "createTitle": "Create Elective Specialization",
       "addPlacholder": "Enter Elective Specialization",
       "editModalTitle": "Edit Elective Specialization",
@@ -1127,7 +1147,7 @@
     "result_tool_type": {
       "result_tool_type": "Final Result Tool Type",
       "title": "Final Result Tool Types",
-      "addButton": "+ Create Final Result Tool Types",
+      "addButton": "+ Create Final Result Tool Type",
       "createTitle": "Create Final Result Tool Type",
       "addPlacholder": "Enter Final Result Tool Type",
       "editModalTitle": "Edit Final Result Tool Type",
@@ -1142,7 +1162,7 @@
     }
   },
   "questionBank": {
-    "subQuestion": "Add Sub Question",
+    "subQuestion": "+ Add Sub Question",
     "title": "Question Bank",
     "program": "Program",
     "course": "Course",
@@ -1166,17 +1186,19 @@
     "bulkEdit": " Bulk Edit",
     "importQuestion": "Import Question",
     "assignToCourse": "Assign To Course",
-    "selecttionAndAssignment": "Selection And Assignment",
+    "selecttionAndAssignment": "Selection and Assignment",
     "selectCourse": "Please Select Course",
     "detail": "Question Details",
     "subQuestions": "Sub-questions",
+    "searchPlaceholder": "Search by Title",
+    "subQuestionType": "Sub-question Type",
     "validations": {
-      "refrence_answer": "Please Enter Refrence Answer",
-      "correct_answer": "Correct Answer must be selected",
-      "options": "Please Enter Options",
-      "question": "please Enter Question",
-      "questionType": "Please Enter Question Type",
-      "difficultyLevel": "Please Enter Difficulty Level"
+      "refrence_answer": "Please enter refrence answer",
+      "correct_answer": "correct answer must be selected",
+      "options": "Please enter options",
+      "question": "Please enter question",
+      "questionType": "Please enter question type",
+      "difficultyLevel": "Please enter difficulty level"
     },
     "modal": {
       "selectQuestionType": "Select Question Type",
@@ -1186,23 +1208,26 @@
       "createButton": "Create",
       "cancelButton": "Cancel",
       "editModalTitle": "Edit",
-      "deleteModalTitle": "Delete"
+      "deleteModalTitle": "Delete",
+      "add": "Add",
+      "subQuestionCreateTitle": "Sub-question"
     },
     "difficultyLevels": {
       "title": "Configure Difficulty Level",
       "name": "Name",
       "action": "Action",
-      "add": "Add New",
+      "add": "+ Add New",
       "addDifficultyLevel": "Difficulty Level",
       "createTitle": "Create Difficulty Level",
       "addPlaceholder": "Enter Difficulty Level",
       "validation": {
-        "name": "Please enter Difficulty Level"
+        "name": "Please enter difficulty level"
       }
     }
   },
   "evaluationTools": {
     "title": "Evaluation Tools",
+    "parent": "Academics",
     "childTitle1": "Tools",
     "childTitle2": "Attainment Levels",
     "active": "Active",
@@ -1217,7 +1242,7 @@
       "coAttaintApplicability": "CO Attainment Applicability",
       "publish": "Publish",
       "endExamTool": "End Exam Tool",
-      "toolAssessmentMethod": "Tool Assessment Method",
+      "toolAssessmentMethod": "Assessment Method",
       "chooseMethods": "Choose Methods",
       "dependentTools": "Dependent Tools"
     },
@@ -1242,8 +1267,8 @@
     "radioOptions": {
       "yes": "Yes",
       "no": "No",
-      "defineHere": "Define Here",
-      "facultyToChoose": "Faculty to Choose"
+      "defineHere": "Define here",
+      "facultyToChoose": "Faculty to choose"
     },
     "createTitle": "Create Tools",
     "basicInfo": "Basic Info",
@@ -1261,8 +1286,8 @@
     "assessmentLevel": "Assessment Level",
     "coAttainmentApplicability": "CO Attainment Applicability",
     "endExamTool": "End Exam Tool",
-    "toolAssessmentMethod": "Tool Assessment Method",
-    "chooseMethod": "Choose Method",
+    "toolAssessmentMethod": "Assessment Method",
+    "chooseMethod": "Choose Assessment Method",
     "selectEduLevel": "Select Education Level",
     "actionList": {
       "edit": "Edit Tool",
@@ -1270,6 +1295,95 @@
       "activate": "Activate Tool",
       "deactivate": "Deactivate Tool"
     },
-    "addTool": "Add Tool"
+    "addTool": "Select New Tool",
+    "selectOption": "Select Option",
+    "toolSelection": "Tool Selection"
+  },
+  "accessRights": {
+    "accessRights": "Access Rights",
+    "tooltip": "Access Rights Tooltip",
+    "userTypes": {
+      "userTypes": "User Types",
+      "userType": "User Type",
+      "students": "Students",
+      "parents": "Parents",
+      "employees": "Employees",
+      "nonAcademicDept": "Non - Academic Deptartments",
+      "academicDept": "Academic Deptartments",
+      "generalSettings": "General Settings",
+      "office": "Office",
+      "library": "Library",
+      "deptForTest": "Dept For Test",
+      "newDept": "New Dept",
+      "diploma": "Diploma",
+      "dTeachingAll": "Teaching Staff - All Academic Departments",
+      "dNonTeachingAll": "Non - Teaching Staff - All Academic Departments",
+      "ug": "UG",
+      "pg": "PG",
+      "phd": "Ph.D.",
+      "ugTeachingFY": "Teaching Staff - First Year Department",
+      "ugNonTeachingFY": "Non - Teaching Staff - First Year Department",
+      "ugTeachingAll": "Teaching Staff - All Academic Departments Except First Year",
+      "ugNonTeachingAll": "Non - Teaching Staff - All Academic Departments Except First Year"
+    },
+    "positions": {
+      "positions": "Positions",
+      "searchPositions": "Search Positions",
+      "createPosition": "Create Position",
+      "reorder": "Reorder",
+      "position": "Position",
+      "positionType": "Position Type",
+      "instituteLevel": "University/Institute-level",
+      "deptLevel": "Department-Level",
+      "positionName": "Position Name",
+      "placeholder": {
+        "name": "Enter position name",
+        "type": "Select position type"
+      },
+      "positionNameRequired": "Position Name is required",
+      "positionTypeRequired": "Position Type is required"
+    },
+    "employees": {
+      "employees": "Employees",
+      "searchEmployees": "Search Employees",
+      "name": "Employee Name",
+      "number": "Employee No.",
+      "department": "Department",
+      "designation": "Designation",
+      "employeeType": "Emplouee Type",
+      "employeeStatus": "Employee Status",
+      "list": "Employee List",
+      "management": "Management",
+      "office": "Office",
+      "assistantProf": "Assistant Professor",
+      "register": "Register",
+      "teaching": "Teaching",
+      "nonTeaching": "Non-Teaching",
+      "assignAccessRight": "Assign Access Rights"
+    },
+    "modal": {
+      "userTypes": "Access Rights - User Types",
+      "createPosition": "Access Rights - Create Position",
+      "editPosition": "Access Rights - Edit Position",
+      "deletePosition": "Delete Position",
+      "employees": "Access Rights - Employees",
+      "multipleEmployees": "Access Rights - Multiple Employees",
+      "accessEmployeeTitle": "Assign Access Rights - Employees",
+      "accessMultipleEmployeesTitle": "Assign Access Rights - Multiple Employees",
+      "primaryButtonText": "Save",
+      "cancelText": "Cancel",
+      "editAccessEmployeeTitle": "Edit Access Rights - Employees"
+    }
+  },
+  "table": {
+    "status": "Status",
+    "action": "Action",
+    "active": "Active",
+    "inactive": "Inactive"
+  },
+  "actionPopover": {
+    "edit": "Edit",
+    "delete": "Delete",
+    "markInactive": "Mark Inactive"
   }
 }

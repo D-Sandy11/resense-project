@@ -11,7 +11,13 @@ import { columns } from "@/features/Settings/ErpCoordinator/AcademicCoordinatorT
 
 import { IAcademicCoordinatorProps } from "@/features/Settings/ErpCoordinator/ErpCoordinator";
 
+import { ArrowLeftOutlined } from "@ant-design/icons";
+import { useNavigate } from "react-router-dom";
+import { ERP_COORDINATOR_ROUTES, SETTINGS_ROUTES } from "@/utils/constants/routeConstants";
+
 const { Title, Text } = Typography;
+const { ERP_COORDINATOR } = SETTINGS_ROUTES;
+const { ACADEMIC } = ERP_COORDINATOR_ROUTES;
 
 const CreateCoordinatorTypeForm: React.FC<IAcademicCoordinatorProps> = ({
   formik,
@@ -20,14 +26,22 @@ const CreateCoordinatorTypeForm: React.FC<IAcademicCoordinatorProps> = ({
   toggleModalOpen,
   handleFormSubmit,
   handleOnCancel,
+  accessRigthsData,
+  getAccessRightsData,
 }) => {
+  const navigate = useNavigate();
   return (
     <AntdFlex vertical gap={16} className="flex-1 ovf-y">
       <AntdFlex justify="space-between" className="rs-sub-page-head">
-        <Title level={5} className="fw-bold">
-          <Text className="fw-normal">{translator("erpCoordinator.erpCoordinator")}</Text>
-          {" > "} {translator("erpCoordinator.academicCoordinatorType")}
-        </Title>
+        <AntdFlex>
+          <AntdButton type="link" className="p-0 mr-1">
+            <ArrowLeftOutlined onClick={() => navigate(ERP_COORDINATOR + ACADEMIC)} />
+          </AntdButton>
+          <Title level={5} className="fw-bold">
+            <Text className="fw-normal">{translator("erpCoordinator.erpCoordinator")}</Text>
+            {" > "} {translator("erpCoordinator.academicCoordinatorType")}
+          </Title>
+        </AntdFlex>
         <AntdButton type="primary" onClick={toggleModalOpen}>
           {translator("modal.create")} {translator("erpCoordinator.academicCoordinatorType")}
         </AntdButton>
@@ -47,7 +61,13 @@ const CreateCoordinatorTypeForm: React.FC<IAcademicCoordinatorProps> = ({
           handleOnCancel={handleOnCancel}
           className="full-screen-modal"
         >
-          <AcademicCordinatorModalBody type="create" formik={formik} />
+          <AcademicCordinatorModalBody
+            type="create"
+            formik={formik}
+            accessRigthsData={accessRigthsData}
+            getAccessRightsData={getAccessRightsData}
+            selectedAction="Create"
+          />
         </CustomModal>
       </AntdFlex>
     </AntdFlex>

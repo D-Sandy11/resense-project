@@ -36,6 +36,8 @@ export interface IRoutesConfig {
   isClient: boolean;
   isHeader: boolean;
   isSidebar: boolean;
+  action?: string;
+  resource?: string;
 }
 
 const routesConfig: Array<IRoutesConfig> = [
@@ -47,6 +49,8 @@ const routesConfig: Array<IRoutesConfig> = [
     isClient: true,
     isHeader: false,
     isSidebar: false,
+    resource: "",
+    action: "",
   },
   {
     key: "underDevelopmentPage",

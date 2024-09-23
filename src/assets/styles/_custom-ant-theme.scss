@@ -229,6 +229,12 @@
       border-radius: 0.5rem;
     }
   }
+
+  &.rs-tab-level-with-top-body-margin {
+    .rs-tab-body {
+      margin: 0.875rem 0 0;
+    }
+  }
 }
 
 //Full Screen Modal
@@ -516,6 +522,46 @@
               color: var(--primary);
             }
           }
+        }
+      }
+    }
+  }
+}
+
+// Medium screen scrollable modal==>
+.scrollable-modal {
+  .ant-modal-body {
+    max-height: calc(100vh - 244px);
+    overflow: hidden auto;
+  }
+}
+
+//Ant button link
+.rs-org-btn-link {
+  white-space: pre-wrap;
+  text-align: left;
+  > span {
+    text-decoration: underline;
+  }
+}
+//Ant Checkbox
+.rs-org-checkbox {
+  .ant-checkbox {
+    .ant-checkbox-inner {
+      width: 1.125rem;
+      height: 1.125rem;
+      border-radius: 0.125rem;
+    }
+    &.ant-checkbox-checked {
+      .ant-checkbox-inner {
+        &::after {
+          background: url("../images/check.svg") no-repeat;
+          background-size: 100%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+          width: 0.75rem;
+          height: 0.625rem;
+          border: none;
         }
       }
     }

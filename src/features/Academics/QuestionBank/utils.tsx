@@ -4,19 +4,19 @@ import DifficultyLevelActionPopOver from "@/features/Academics/QuestionBank/Diff
 import translator from "@/i18n/translator";
 import { FREEZE, RIGHT, SELECTABLE } from "@/shared/CustomColumnSelector/constants";
 import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
+import { AntdTooltip } from "@/core/AntdWrappers";
 
 import { DELETE, EDIT, QUESTION_TYPE } from "@/features/Academics/QuestionBank/constant.ts";
-
-import "@/features/Academics/QuestionBank/components/style.scss";
-
 import {
   IDifficultyLevelApiResponseAttributes,
   IDifficultyLevelApiResponseData,
+  IDifficultyLevelColumns,
   IQuestionBankApiCreateResponse,
   IQuestionBankApiResponseData,
   IQuestionBankColumns,
 } from "@/features/Academics/QuestionBank/QuestionBank";
-import { Tooltip } from "antd";
+
+import "@/features/Academics/QuestionBank/components/style.scss";
 
 const { ESSAY, TRUE_FALSE, MULTIPLE_CHOICE, MULTIPLE_RESPONSE } = QUESTION_TYPE;
 
@@ -43,13 +43,13 @@ export const getOptionsByType = (type: string) => {
   }
 };
 
-const onCellStyle = {
+const onCellStyle = (minWidth: number) => ({
   onCell: () => ({
     style: {
-      minWidth: 600,
+      minWidth: minWidth,
     },
   }),
-};
+});
 
 export const questionBankColumns: () => IQuestionBankColumns[] = () => [
   {
@@ -62,15 +62,17 @@ export const questionBankColumns: () => IQuestionBankColumns[] = () => [
     className: "custom-question-field",
     ...onCellStyle,
     render: (text: string) => {
-      const previewText = text.length > 100 ? text.substring(0, 100) + "..." : text;
+      const plainText = extractPlainText(text);
+      const previewText = plainText.length > 100 ? plainText.substring(0, 100) + "..." : plainText;
+
       return (
-        <Tooltip title={extractPlainText(text)}>
+        <AntdTooltip title={plainText}>
           <div
             className="custom-question-field-text"
-            data-full-text={text}
+            data-full-text={plainText}
             dangerouslySetInnerHTML={{ __html: previewText || "_" }}
           />
-        </Tooltip>
+        </AntdTooltip>
       );
     },
   },
@@ -119,6 +121,7 @@ export const questionBankColumns: () => IQuestionBankColumns[] = () => [
     width: 150,
     visibility: FREEZE,
     checked: true,
+    ...onCellStyle(70),
     render: (item: IQuestionBankApiResponseData) => <ActionPopoverContainer item={item} />,
   },
 ];
@@ -162,16 +165,19 @@ export const initialValue: IQuestionBankApiCreateResponse = {
   correct_answer: [],
 };
 
-export const difficultyLevelColumns = () => [
+export const difficultyLevelColumns: () => IDifficultyLevelColumns[] = () => [
   {
     title: translator("questionBank.difficultyLevels.name"),
     dataIndex: ["attributes", "name"],
     key: "name",
+    ...onCellStyle(980),
   },
   {
     title: translator("questionBank.difficultyLevels.action"),
     dataIndex: "action",
     key: "action",
+    fixed: RIGHT,
+    ...onCellStyle(60),
     render: (_: string, record: IDifficultyLevelApiResponseData) => <DifficultyLevelActionPopOver item={record} />,
   },
 ];

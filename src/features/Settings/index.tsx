@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import { Link, Navigate, Outlet, Route, Routes, useLocation } from "react-router-dom";
 import HTMLReactParser from "html-react-parser/lib/index";
 
@@ -18,6 +18,7 @@ import ErpCoordinators from "./ErpCoordinator/containers";
 import BoardOfStudies from "@/features/Settings/BoardOfStudies";
 import ApprovalBasedModule from "@/features/Settings/ApprovalBasedModule/containers";
 import Programs from "./Programs";
+import AccessRights from "./AccessRights";
 
 import { settingsMenuOptions, universitySettingsMenuOptions } from "@/features/Settings/utils";
 import translator from "@/i18n/translator";
@@ -41,9 +42,10 @@ const {
   BOARD_OF_STUDIES,
   APPROVAL_BASED_MODULE,
   PROGRAMS,
+  ACCESS_RIGHTS,
 } = SETTINGS_ROUTES;
 
-const Settings = () => {
+const Settings: React.FC = () => {
   // fetch organisation type
   const {
     data: { attributes },
@@ -65,7 +67,6 @@ const Settings = () => {
     const currentPath = parts[2];
 
     const matchingMenuItem = menuData.find((item) => item.path.includes(currentPath));
-
     if (matchingMenuItem) {
       setActiveMenuItem(matchingMenuItem.path);
     }
@@ -153,6 +154,7 @@ const Settings = () => {
           <Route path={BOARD_OF_STUDIES} element={<BoardOfStudies />} />
           <Route path={APPROVAL_BASED_MODULE} element={<ApprovalBasedModule />} />
           <Route path={PROGRAMS} element={<Programs />} />
+          <Route path={ACCESS_RIGHTS} element={<AccessRights />} />
           <Route path="*" element={<Navigate to={UNI_INSTITUTE_DETAILS} replace />} />
         </Routes>
         <Outlet />

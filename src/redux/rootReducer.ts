@@ -5,6 +5,7 @@ import { loginReducer } from "@/features/LandingPage/slice";
 import loginApi from "@/features/LandingPage/api";
 import bankAccountApi from "@/features/Settings/BankAccounts/api";
 import { sidebarReducer } from "@/shared/CustomSidebar/slice";
+import { toolsReducer } from "@/features/Academics/EvaluationTools/Tools/slice";
 
 import adminApi from "@/features/Settings/Admins/api";
 import facultyOfStudyApi from "@/features/Settings/AcademicMasters/FacultyOfStudy/api";
@@ -33,11 +34,16 @@ import approvalApi from "@/features/Settings/ApprovalBasedModule/api";
 import questionBankApi from "@/features/Academics/QuestionBank/api";
 import toolsApi from "@/features/Academics/EvaluationTools/Tools/api";
 import programApi from "@/features/Settings/Programs/api";
+import userAccessRightsUserTypesApi from "@/features/Settings/AccessRights/UserTypes/api";
+import accessRightsPositionsApi from "@/features/Settings/AccessRights/Positions/api";
+import accessRightsEmployeeApi from "@/features/Settings/AccessRights/Employees/api";
+import accessRightsApi from "@/shared/AccessRightsTable/api";
 
 const rootReducer = combineReducers({
   login: loginReducer,
   sidebar: sidebarReducer,
   notification: notificationReducer,
+  tools: toolsReducer,
   [loginApi.reducerPath]: loginApi.reducer,
   [adminApi.reducerPath]: adminApi.reducer,
   [bankAccountApi.reducerPath]: bankAccountApi.reducer,
@@ -67,6 +73,10 @@ const rootReducer = combineReducers({
   [questionBankApi.reducerPath]: questionBankApi.reducer,
   [toolsApi.reducerPath]: toolsApi.reducer,
   [programApi.reducerPath]: programApi.reducer,
+  [userAccessRightsUserTypesApi.reducerPath]: userAccessRightsUserTypesApi.reducer,
+  [accessRightsPositionsApi.reducerPath]: accessRightsPositionsApi.reducer,
+  [accessRightsEmployeeApi.reducerPath]: accessRightsEmployeeApi.reducer,
+  [accessRightsApi.reducerPath]: accessRightsApi.reducer,
 });
 
 export default rootReducer;

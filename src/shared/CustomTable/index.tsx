@@ -52,6 +52,7 @@ import {
 } from "@/features/Academics/QuestionBank/QuestionBank";
 import { IToolColumns } from "@/features/Academics/EvaluationTools/Tools/Tools";
 import { IProgramListing } from "@/features/Settings/Programs/program";
+import { IPositionColumnData } from "@/features/Settings/AccessRights/Positions/Positions";
 
 type ICommonType =
   | IsubFacultyData
@@ -99,7 +100,8 @@ type ICommonType =
   | IQuestionBankApiResponseData
   | IDifficultyLevelApiResponseData
   | IToolColumns
-  | IProgramListing;
+  | IProgramListing
+  | IPositionColumnData;
 
 interface ISortTableProps<T extends ICommonType> {
   isLoading?: boolean;

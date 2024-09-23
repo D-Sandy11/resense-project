@@ -1,12 +1,9 @@
-import { SETTINGS_ROUTES, ROUTES } from "@/utils/constants/routeConstants";
-
-import { NO, UNIVERSITY, YES } from "@/features/Settings/constants";
-
 import translator from "@/i18n/translator";
 
+import { SETTINGS_ROUTES } from "@/utils/constants/routeConstants";
+import { NO, UNIVERSITY, YES } from "@/features/Settings/constants";
 import { IsubFacultyData } from "@/features/Settings/settings";
 
-const { UNDER_DEVELOPMENT_PAGE } = ROUTES;
 const {
   UNI_INSTITUTE_DETAILS,
   ACADEMIC_YEARS_DETAILS,
@@ -20,6 +17,7 @@ const {
   BOARD_OF_STUDIES,
   APPROVAL_BASED_MODULE,
   PROGRAMS,
+  ACCESS_RIGHTS,
 } = SETTINGS_ROUTES;
 
 export const settingsMenuOptions = (orgType?: string) => [
@@ -55,16 +53,8 @@ export const settingsMenuOptions = (orgType?: string) => [
     path: PROGRAMS,
   },
   {
-    title: translator("settings.menuOptions.accessRightsUserType"),
-    path: UNDER_DEVELOPMENT_PAGE,
-  },
-  {
-    title: translator("settings.menuOptions.accessRightsPositions"),
-    path: UNDER_DEVELOPMENT_PAGE,
-  },
-  {
-    title: translator("settings.menuOptions.accessRightsApprovalProcess"),
-    path: UNDER_DEVELOPMENT_PAGE,
+    title: translator("settings.menuOptions.accessRights"),
+    path: ACCESS_RIGHTS,
   },
   {
     title: translator("settings.menuOptions.bankDetails"),

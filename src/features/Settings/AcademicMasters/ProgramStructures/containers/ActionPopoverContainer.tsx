@@ -138,7 +138,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
   // AY wise placement details
 
   // Api call for Fetching data for AY Wise Academic Yerm
-  const { data: fetchAcademicTermData } = useFetchAYAcademicTermQuery(
+  const { data: fetchAcademicTermData, refetch: refetchPlacementData } = useFetchAYAcademicTermQuery(
     isViewSelected || isEditTermAction ? { program_structure_uid: item?.uid } : skipToken,
   );
 
@@ -182,6 +182,9 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
     }
   }, [fetchAcademicTermData, isModalOpen]);
 
+  useEffect(() => {
+    if (isModalOpen && isViewSelected) refetchPlacementData();
+  }, [isModalOpen]);
   // Functionalities for AY wise Placement
   // Function set the Academic terms
 

@@ -10,6 +10,8 @@ export const ALERT = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none
 
 export const EDIT = `<svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 9.50163V12.0016H2.5L9.87333 4.6283L7.37333 2.1283L0 9.50163ZM11.8067 2.69496C11.8685 2.63329 11.9175 2.56003 11.951 2.47938C11.9844 2.39873 12.0016 2.31228 12.0016 2.22496C12.0016 2.13765 11.9844 2.0512 11.951 1.97055C11.9175 1.8899 11.8685 1.81664 11.8067 1.75496L10.2467 0.194963C10.185 0.13316 10.1117 0.0841286 10.0311 0.0506743C9.95043 0.01722 9.86398 0 9.77667 0C9.68935 0 9.6029 0.01722 9.52225 0.0506743C9.4416 0.0841286 9.36834 0.13316 9.30667 0.194963L8.08667 1.41496L10.5867 3.91496L11.8067 2.69496Z" fill="currentColor"/></svg>`;
 
+export const DELETE = `<svg width="10" height="12" viewBox="0 0 10 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9.66683 0.666667H7.3335L6.66683 0H3.3335L2.66683 0.666667H0.333496V2H9.66683M1.00016 10.6667C1.00016 11.0203 1.14064 11.3594 1.39069 11.6095C1.64074 11.8595 1.97987 12 2.3335 12H7.66683C8.02045 12 8.35959 11.8595 8.60964 11.6095C8.85969 11.3594 9.00016 11.0203 9.00016 10.6667V2.66667H1.00016V10.6667Z" fill="#97A3B6"/></svg>`;
+
 export const LEFT_ARROW = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 12H4M4 12L10 18M4 12L10 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
 export const RIGHT_DOUBLE_ARROW = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 17L11 12L6 7M13 17L18 12L13 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -31,3 +33,12 @@ export const DASHBOARDICON: React.FC = () => (
 );
 
 export const PLUSICON = `<svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"> <rect width="18" height="18" rx="4" fill="#A1ACBD"/> <path d="M9.63788 8.712H12.7739V10.008H9.63788V13.224H8.32588V10.008H5.18988V8.712H8.32588V5.48H9.63788V8.712Z" fill="white"/> </svg>`;
+// eslint-disable-next-line react-refresh/only-export-components
+export const DELETE_BUTTON: React.FC = () => (
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path
+      d="M12.5879 2.66667H10.2691L9.60653 2H6.29388L5.63135 2.66667H3.3125V4H12.5879M3.97503 12.6667C3.97503 13.0203 4.11463 13.3594 4.36313 13.6095C4.61163 13.8595 4.94866 14 5.30009 14H10.6003C10.9518 14 11.2888 13.8595 11.5373 13.6095C11.7858 13.3594 11.9254 13.0203 11.9254 12.6667V4.66667H3.97503V12.6667Z"
+      fill="#97A3B6"
+    />
+  </svg>
+);
