@@ -20,7 +20,7 @@ export const mobileRegExp = /^\d{10}$/;
 
 export const pinRegExp = /^\d{6}$/;
 
-export const clientIdExp = /^[a-zA-Z0-9]+$/;
+export const clientIdExp = /^[a-zA-Z0-9]{0,10}$/;
 
 // This regex allows user to enter 2 alphanumeric code
 export const educationalUnitCodeRegex = /^[a-zA-Z0-9]{2}$/;

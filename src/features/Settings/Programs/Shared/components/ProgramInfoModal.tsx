@@ -21,7 +21,7 @@ import { InfoCircleOutlined, UploadOutlined } from "@/core/AntdIconsWrappers";
 
 import translator from "@/i18n/translator";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
-import { clientIdExp, nameRegx, programCodeRegex } from "@/utils/constants/validateConstant";
+import { clientIdExp, programCodeRegex } from "@/utils/constants/validateConstant";
 import { DIPLOMA_KEY, ENGG_KEY, FORM_KEYS, UG_KEY } from "../../constants";
 import { UNIVERSITY } from "../../../constants";
 import { ISelectOption } from "../../../settings";
@@ -160,10 +160,11 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                     required: true,
                     message: translator("settings.program.programInfo.message.programName"),
                   },
-                  {
-                    pattern: nameRegx,
-                    message: translator("settings.academicMasters.programStructure.programStructureNameAlphabetOnly"),
-                  },
+                  // Kept this commented for future use
+                  // {
+                  //   pattern: nameRegx,
+                  //   message: translator("settings.academicMasters.programStructure.programStructureNameAlphabetOnly"),
+                  // },
                   {
                     min: 2,
                     message: translator("settings.academicMasters.programStructure.nameErrorMin"),
@@ -548,7 +549,9 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                   maxCount={1}
                   itemRender={() => null}
                 >
-                  <AntdButton icon={<UploadOutlined />}>Click to Upload</AntdButton>
+                  <AntdButton icon={<UploadOutlined />}>
+                    {translator("settings.program.programInfo.button.uploadBtn")}
+                  </AntdButton>
                 </AntdUpload>
                 <AntdTypography.Text type="secondary" className="fs-3">
                   {translator("visiosnAndMission.universityOrInstitue.maximunupload")}{" "}

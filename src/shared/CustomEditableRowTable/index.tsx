@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import React, { useEffect, useState } from "react";
 import type { ColumnType } from "antd/es/table";
 import { AntdButton, AntdSpace, AntdTypography } from "@/core/AntdWrappers";
@@ -60,7 +61,6 @@ export const CustomEditableRowTable = <T extends object>({
     const maxKey = data?.length > 0 ? Math.max(...data.map((item: any) => (item as any)[rowKey])) : 0;
     const newRow: any = {
       [rowKey]: isNaN(maxKey) ? 1 : maxKey + 1,
-      uid: isNaN(maxKey) ? 1 : maxKey + 1,
     };
     setData([...data, newRow]);
   };
@@ -69,7 +69,6 @@ export const CustomEditableRowTable = <T extends object>({
     const maxKey = data?.length > 0 ? Math.max(...data.map((item: any) => (item as any)[rowKey])) : 0;
     const newRow: any = {
       [rowKey]: isNaN(maxKey) ? 1 : maxKey + 1,
-      uid: isNaN(maxKey) ? 1 : maxKey + 1,
       applicable_from: updatedRow.applicable_till || null,
     };
     setData([...data, newRow]);

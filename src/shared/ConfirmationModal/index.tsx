@@ -39,11 +39,10 @@ const ConfirmationModal: React.FC<IConfirmationModalProps> = ({
       footer={
         <AntdFlex justify="end" className="d-flex align-center rs-action-footer">
           <AntdFlex justify="end" className="modal-header-action-btn">
-            <AntdButton onClick={onConfirmOk}>{confirmationPrimaryText}</AntdButton>
-
             <AntdButton onClick={onConfirmCancel} type="primary" danger={isDanger}>
               {confirmationCancelText}
             </AntdButton>
+            <AntdButton onClick={onConfirmOk}>{confirmationPrimaryText}</AntdButton>
           </AntdFlex>
         </AntdFlex>
       }
