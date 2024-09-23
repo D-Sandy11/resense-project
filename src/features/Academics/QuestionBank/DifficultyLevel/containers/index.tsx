@@ -2,7 +2,7 @@ import React, { useState } from "react";
 
 import DifficultyLevelComponenet from "@/features/Academics/QuestionBank/DifficultyLevel/components/index.tsx";
 
-import CustomBaseModal from "@/shared/CustomBaseModal";
+import NewCustomModal from "@/shared/NewCustomModal";
 import { AntdForm } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
 import {
@@ -43,13 +43,14 @@ const DifficultyLevelContainer: React.FC<IDifficultyLevelContainer> = ({ isModal
     toggleSubModalOpen();
   };
   return (
-    <CustomBaseModal
+    <NewCustomModal
       title={translator("courseMaster.category.createTitle")}
       isOpen={isModalOpen}
       closable={false}
       cancelText={translator("courseMaster.cancelButton")}
       handleOnCancel={handleOnCancel}
       className="rs-org-modal rs-org-modal-md"
+      showButton={true}
     >
       <DifficultyLevelComponenet
         dataSource={fetchDifficultyLevelList?.data || []}
@@ -60,7 +61,7 @@ const DifficultyLevelContainer: React.FC<IDifficultyLevelContainer> = ({ isModal
         handleOnSubmit={handleOnSubmit}
         form={form}
       />
-    </CustomBaseModal>
+    </NewCustomModal>
   );
 };
 export default DifficultyLevelContainer;

@@ -6,8 +6,8 @@ import { AntdButton, AntdFlex, AntdForm, AntdModal, Typography } from "@/core/An
 const { Title } = Typography;
 
 interface CustomModalProps {
-  form: any;
-  formName: string;
+  form?: any;
+  formName?: string;
   title: string;
   isOpen?: boolean;
   children: React.ReactNode;
@@ -22,6 +22,7 @@ interface CustomModalProps {
   handleOnCancel: () => void;
   className?: string;
   centered?: boolean;
+  showButton?: boolean;
 }
 
 const NewCustomModal: React.FC<CustomModalProps> = ({
@@ -38,16 +39,19 @@ const NewCustomModal: React.FC<CustomModalProps> = ({
   handleOnCancel,
   className,
   centered,
+  showButton = false,
 }) => {
   const [submittable, setSubmittable] = React.useState<boolean>(false);
-  const values = AntdForm.useWatch([], form);
+  const values = !showButton ? AntdForm.useWatch([], form) : undefined;
 
   React.useEffect(() => {
-    form
-      .validateFields({ validateOnly: true })
-      .then(() => setSubmittable(true))
-      .catch(() => setSubmittable(false));
-  }, [form, values]);
+    if (!showButton && form) {
+      form
+        .validateFields({ validateOnly: true })
+        .then(() => setSubmittable(true))
+        .catch(() => setSubmittable(false));
+    }
+  }, [form, values, showButton]);
 
   return (
     <AntdModal
@@ -64,16 +68,18 @@ const NewCustomModal: React.FC<CustomModalProps> = ({
         <AntdFlex justify="end" className="d-flex align-center rs-action-footer">
           <AntdFlex justify="end" className="modal-header-action-btn">
             <AntdButton onClick={handleOnCancel}>{cancelText}</AntdButton>
-            <AntdButton
-              form={formName}
-              disabled={!submittable}
-              onClick={form.submit}
-              danger={isDanger}
-              type="primary"
-              style={{ backgroundColor: !submittable ? "#a7bfed" : undefined, color: "white" }}
-            >
-              {primaryButtonText}
-            </AntdButton>
+            {!showButton && (
+              <AntdButton
+                form={formName}
+                disabled={!submittable}
+                onClick={form.submit}
+                danger={isDanger}
+                type="primary"
+                style={{ backgroundColor: !submittable ? "#a7bfed" : undefined, color: "white" }}
+              >
+                {primaryButtonText}
+              </AntdButton>
+            )}
           </AntdFlex>
         </AntdFlex>
       }
