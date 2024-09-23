@@ -404,3 +404,17 @@ export interface IEmployeeMutationResponse {
   } | void;
   error?: unknown;
 }
+
+export interface IOption {
+  value: string;
+  label: string;
+}
+export interface ISysytemConstantListResponse {
+  success: boolean;
+  data: { employee_types: IOption[]; employment_status: IOption[] };
+  message: string;
+}
+
+export interface ISysytemConstantListRequest {
+  value: string[];
+}
