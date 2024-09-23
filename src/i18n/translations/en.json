@@ -1194,7 +1194,6 @@
     "difficultyLevels": {
       "title": "Configure Difficulty Level",
       "name": "Name",
-      "action": "Action",
       "add": "+ Add New",
       "addDifficultyLevel": "Difficulty Level",
       "createTitle": "Create Difficulty Level",

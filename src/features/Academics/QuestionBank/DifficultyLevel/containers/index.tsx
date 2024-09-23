@@ -1,33 +1,27 @@
-import { useState } from "react";
+import React, { useState } from "react";
 
 import DifficultyLevelComponenet from "@/features/Academics/QuestionBank/DifficultyLevel/components/index.tsx";
 
+import CustomBaseModal from "@/shared/CustomBaseModal";
 import { AntdForm } from "@/core/AntdWrappers";
+import translator from "@/i18n/translator";
+import {
+  useFetchDifficultyLevelListQuery,
+  useAddDifficultyLevelMutation,
+} from "@/features/Academics/QuestionBank/api.ts";
 
 import {
-  useAddDifficultyLevelMutation,
-  useFetchDifficultyLevelListQuery,
-} from "@/features/Academics/QuestionBank/api.ts";
-import { IDifficultyLevelApiResponseAttributes } from "@/features/Academics/QuestionBank/QuestionBank";
-import { IErrorResponse } from "@/features/Settings/settings";
-import { useNavigate } from "react-router-dom";
-import { ACADEMICS_ROUTES } from "@/utils/constants/routeConstants";
+  IDifficultyLevelApiResponseAttributes,
+  IDifficultyLevelContainer,
+} from "@/features/Academics/QuestionBank/QuestionBank";
 
-const { QUESTION_BANK } = ACADEMICS_ROUTES;
-
-const DifficultyLevelContainer = () => {
+const DifficultyLevelContainer: React.FC<IDifficultyLevelContainer> = ({ isModalOpen, toggleModalOpen }) => {
   const { data: fetchDifficultyLevelList, isLoading } = useFetchDifficultyLevelListQuery();
   const [form] = AntdForm.useForm();
   const [addDifficultyLevelMutation] = useAddDifficultyLevelMutation();
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isSubModalOpen, setIsSubModalOpen] = useState(false);
 
-  const toggleModalOpen = () => setIsModalOpen(!isModalOpen);
-
-  const navigate = useNavigate(); // Initialize useNavigate
-
-  const handleArrowClick = () => {
-    navigate(QUESTION_BANK);
-  };
+  const toggleSubModalOpen = () => setIsSubModalOpen(!isSubModalOpen);
 
   const handleOnSubmit = async (values: IDifficultyLevelApiResponseAttributes) => {
     const response = await addDifficultyLevelMutation({
@@ -36,34 +30,37 @@ const DifficultyLevelContainer = () => {
       },
     });
     if (response.data?.success) {
-      toggleModalOpen();
+      toggleSubModalOpen();
       form.resetFields();
-    } else {
-      const error = response.error as IErrorResponse;
-
-      const fieldErrors = Object.entries(error.data).map(([field, errorMessages]) => ({
-        name: field,
-        errors: Array.isArray(errorMessages) ? errorMessages : [errorMessages as string],
-      }));
-      form.setFields(fieldErrors);
     }
   };
 
   const handleOnCancel = () => {
-    toggleModalOpen();
+    toggleModalOpen(false);
   };
 
+  const handleOnSubModalCancel = () => {
+    toggleSubModalOpen();
+  };
   return (
-    <DifficultyLevelComponenet
-      dataSource={fetchDifficultyLevelList?.data || []}
-      isModalOpen={isModalOpen}
-      toggleModalOpen={toggleModalOpen}
+    <CustomBaseModal
+      title={translator("courseMaster.category.createTitle")}
+      isOpen={isModalOpen}
+      closable={false}
+      cancelText={translator("courseMaster.cancelButton")}
       handleOnCancel={handleOnCancel}
-      isLoading={isLoading}
-      handleOnSubmit={handleOnSubmit}
-      handleArrowClick={handleArrowClick}
-      form={form}
-    />
+      className="rs-org-modal rs-org-modal-md"
+    >
+      <DifficultyLevelComponenet
+        dataSource={fetchDifficultyLevelList?.data || []}
+        isModalOpen={isSubModalOpen}
+        toggleModalOpen={toggleSubModalOpen}
+        handleOnCancel={handleOnSubModalCancel}
+        isLoading={isLoading}
+        handleOnSubmit={handleOnSubmit}
+        form={form}
+      />
+    </CustomBaseModal>
   );
 };
 export default DifficultyLevelContainer;
