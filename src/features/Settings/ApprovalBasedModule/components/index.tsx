@@ -24,9 +24,8 @@ const ApprovalBasedModuleComponent: React.FC<IApprovalList> = ({
   handleEdit,
   handleSave,
   handleCancel,
-  attributesData,
 }) => {
-  const flag = attributesData?.to_set;
+  const flag = approvalListData?.data?.attributes.to_set;
   const name = approvalListData?.data?.attributes.name;
   return (
     <AntdFlex vertical gap={16} className="flex-1 ovf-y">

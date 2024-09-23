@@ -32,7 +32,7 @@ const BoardOfStudiesComponent: React.FC<IBoardOfStudiesComponentProps> = ({
         <Text className="fs-5 fw-bold">{translator("settings.boardOfStudies.bos")}</Text>
 
         <AntdButton type="primary" onClick={toggleModalOpen}>
-          {translator("settings.boardOfStudies.modalTitle.create")}
+          {translator("settings.boardOfStudies.createButton")}
         </AntdButton>
       </AntdFlex>
 
@@ -46,7 +46,7 @@ const BoardOfStudiesComponent: React.FC<IBoardOfStudiesComponentProps> = ({
         title={translator("settings.boardOfStudies.modalTitle.create")}
         isOpen={isModalOpen}
         closable={false}
-        primaryButtonText={translator("settings.boardOfStudies.createButton")}
+        primaryButtonText={translator("settings.boardOfStudies.modalTitle.create")}
         cancelText={translator("settings.boardOfStudies.cancelButton")}
         handleOnCancel={handleOnCancel}
         className="rs-org-modal rs-org-modal-md"

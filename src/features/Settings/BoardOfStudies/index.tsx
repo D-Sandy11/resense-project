@@ -29,7 +29,7 @@ const BoardOfStudies: React.FC = () => {
       </AntdFlex>
       <AntdFlex className="rs-page-content flex-1 ovf-y flex-column">
         <AntdFlex className="flex-column p-rel mh100 ovf-y">
-          <CustomTabs items={items} className="rs-tab-level1" />
+          <CustomTabs items={items} className="rs-tab-level1 rs-tab-level-with-top-body-margin" />
         </AntdFlex>
       </AntdFlex>
     </AntdFlex>

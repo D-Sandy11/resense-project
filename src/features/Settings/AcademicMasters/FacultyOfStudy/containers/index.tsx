@@ -11,6 +11,7 @@ import {
   useFetchOrgSpecificSubFacultyListQuery,
 } from "@/features/Settings/AcademicMasters/FacultyOfStudy/api";
 import departmentsApi from "@/features/Settings/Departments/api";
+import boardOfStudyApi from "@/features/Settings/BoardOfStudies/BoardOfStudy/api";
 
 import { facultyInitialValues, validationSchema } from "@/features/Settings/AcademicMasters/FacultyOfStudy/utils";
 import {
@@ -21,6 +22,9 @@ import {
   ISubFacultyOption,
   IfacultyAndSubFacultyDetails,
 } from "@/features/Settings/AcademicMasters/FacultyOfStudy/faculty";
+import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
+
+const { BOARD_OF_STUDY_DROPDOWN } = API_TAG_TYPES;
 
 const FacultyOfStudy: React.FC = () => {
   // Create new faculty of study modal state and toggle function
@@ -64,6 +68,7 @@ const FacultyOfStudy: React.FC = () => {
       toggleModal();
       formik.resetForm();
       dispatch(departmentsApi.util.invalidateTags(["deparmentDropdownList"]));
+      dispatch(boardOfStudyApi.util.invalidateTags([BOARD_OF_STUDY_DROPDOWN]));
     }
   };
 

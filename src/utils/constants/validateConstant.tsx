@@ -43,3 +43,4 @@ export const bosCodeRegex = /^[a-zA-Z0-9]{1,4}$/;
 export const programCodeRegex = /^[a-zA-Z0-9]{2,4}$/;
 
 export const alphaNumeric = /[^a-zA-Z0-9]/g;
+export const TWO_DECIMAL_PLACES = /^\d+(\.\d{1,2})?$/;

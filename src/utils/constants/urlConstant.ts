@@ -25,6 +25,10 @@ export const DOCUMENTS_API_ENDPOINT = "documents";
 export const ERP_COORDINATOR_API_ENDPOINTS = {
   ERP_COORDINATORS: "erp_coordinators",
   ERP_COORDINATOR_USERS_LIST: "erp_coordinators/employee_details",
+  ACADEMIC_COORDINATOR_LIST_DATA: "erp_coordinators/index_academic_coordinator_type?type=f",
+  ACADEMIC_COORDINATOR_TYPE: "erp_coordinators/create_academic_coordinator_type",
+  GET_ACADEMIC_COORDINATOR_TYPE: "erp_coordinators/index_academic_coordinator_type",
+  POSITIONS: "positions",
 };
 
 //Educational Unit APIs
@@ -116,3 +120,12 @@ export const BOARD_OF_STUDY_ENDPOINTS = {
 export const APPROVAL_LIST = "approval_based_modules";
 export const EMPLOYEE_LIST_DROPDOWN = "erp_coordinators/employee_details";
 export const POSITION_LIST_DROPDOWN = "positions?type=f";
+//Question Bank
+export const QUESTION_BANK_URL = "question_banks";
+export const QUESTION_BANK_DROPDOWN_URL = "question_banks/fetch_dropdown_data";
+
+//Difficulty Level
+export const DIFFICULTY_LEVEL_URL = "difficulty_levels";
+
+// Tools
+export const TOOLS = "tools";

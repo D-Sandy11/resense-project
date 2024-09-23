@@ -9,7 +9,7 @@ interface CustomModalProps {
   form: any;
   formName: string;
   title: string;
-  isOpen: boolean;
+  isOpen?: boolean;
   children: React.ReactNode;
   footer?: React.ReactNode;
   width?: string | number;
@@ -20,6 +20,7 @@ interface CustomModalProps {
   cancelText?: string;
   handleOnCancel: () => void;
   className?: string;
+  centered?: boolean;
 }
 
 const NewCustomModal: React.FC<CustomModalProps> = ({
@@ -35,6 +36,7 @@ const NewCustomModal: React.FC<CustomModalProps> = ({
   cancelText = "Cancel",
   handleOnCancel,
   className,
+  centered,
 }) => {
   const [submittable, setSubmittable] = React.useState<boolean>(false);
   const values = AntdForm.useWatch([], form);
@@ -56,14 +58,21 @@ const NewCustomModal: React.FC<CustomModalProps> = ({
         </AntdFlex>
       }
       open={isOpen}
+      centered={centered}
       footer={
         <AntdFlex justify="end" className="d-flex align-center rs-action-footer">
           <AntdFlex justify="end" className="modal-header-action-btn">
-            <AntdButton form={formName} disabled={!submittable} onClick={form.submit} danger={isDanger} type="primary">
+            <AntdButton onClick={handleOnCancel}>{cancelText}</AntdButton>
+            <AntdButton
+              form={formName}
+              disabled={!submittable}
+              onClick={form.submit}
+              danger={isDanger}
+              type="primary"
+              style={{ backgroundColor: !submittable ? "#a7bfed" : undefined, color: "white" }}
+            >
               {primaryButtonText}
             </AntdButton>
-
-            <AntdButton onClick={handleOnCancel}>{cancelText}</AntdButton>
           </AntdFlex>
         </AntdFlex>
       }

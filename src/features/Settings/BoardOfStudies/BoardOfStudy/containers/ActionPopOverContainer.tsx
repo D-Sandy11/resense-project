@@ -25,7 +25,7 @@ import {
   IBoardOfStudyType,
   IFaculty,
 } from "@/features/Settings/BoardOfStudies/BoardOfStudies";
-import { DELETE_FORM, UPDATE_FORM } from "@/features/Settings/BoardOfStudies/BoardOfStudy/constant";
+import { DELETE_FORM, EDIT, UPDATE_FORM } from "@/features/Settings/BoardOfStudies/BoardOfStudy/constant";
 import { DELETE } from "@/utils/constants/apiConstants";
 
 const ActionPopover: React.FC<IActionPopoverContainer> = ({ item }) => {
@@ -39,12 +39,13 @@ const ActionPopover: React.FC<IActionPopoverContainer> = ({ item }) => {
   const { data: dropdownData, isSuccess: isDropdownDataSucess } = useFetchFacultyOfStudyQuery();
 
   const isDeleteAction = selectedAction === DELETE;
+  const isEditSelected = selectedAction === EDIT;
   const formName = isDeleteAction ? DELETE_FORM : UPDATE_FORM;
 
   const [updateBoardOfStudyMutation] = useUpdateBoardOfStudyMutation();
   const [deleteBoardOfStudyMutation] = useDeleteBoardOfStudyMutation();
 
-  const { data } = useShowBoardOfStudyQuery(isModalOpen ? { uid: item.attributes.uid } : skipToken);
+  const { data, refetch } = useShowBoardOfStudyQuery(isEditSelected ? { uid: item.attributes.uid } : skipToken);
 
   const showBoardOfStudy = data?.data?.attributes;
 
@@ -85,15 +86,8 @@ const ActionPopover: React.FC<IActionPopoverContainer> = ({ item }) => {
     }
   };
 
-  useEffect(() => {
-    const newInitialValues = updatedInitialValues(showBoardOfStudy);
-    setInitialValues(newInitialValues);
-
-    form.setFieldsValue(newInitialValues);
-  }, [showBoardOfStudy, form]);
-
   const handleOnUpdate = async (values: IBoardOfStudyType) => {
-    const courseCategoryData: IBoardOfStudy = {
+    const boardOfStudiesData: IBoardOfStudy = {
       board_of_study: {
         name: values.name,
         code: values.code,
@@ -104,7 +98,7 @@ const ActionPopover: React.FC<IActionPopoverContainer> = ({ item }) => {
 
     const response = await updateBoardOfStudyMutation({
       id: item.attributes.uid,
-      data: courseCategoryData,
+      data: boardOfStudiesData,
     });
     const { data } = response;
 
@@ -122,6 +116,21 @@ const ActionPopover: React.FC<IActionPopoverContainer> = ({ item }) => {
       toggleModal();
     }
   };
+
+  useEffect(() => {
+    if (selectedAction === EDIT && isModalOpen) {
+      refetch();
+    }
+  }, [selectedAction, refetch, isModalOpen]);
+
+  useEffect(() => {
+    if (showBoardOfStudy) {
+      const newInitialValues = updatedInitialValues(showBoardOfStudy);
+      setInitialValues(newInitialValues);
+
+      form.setFieldsValue(newInitialValues);
+    }
+  }, [showBoardOfStudy, form]);
 
   return (
     <NewCustomActionPopoverComponent

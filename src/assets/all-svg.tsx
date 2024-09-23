@@ -31,3 +31,14 @@ export const DASHBOARDICON: React.FC = () => (
     />
   </svg>
 );
+
+export const PLUSICON = `<svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"> <rect width="18" height="18" rx="4" fill="#A1ACBD"/> <path d="M9.63788 8.712H12.7739V10.008H9.63788V13.224H8.32588V10.008H5.18988V8.712H8.32588V5.48H9.63788V8.712Z" fill="white"/> </svg>`;
+// eslint-disable-next-line react-refresh/only-export-components
+export const DELETE_BUTTON: React.FC = () => (
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path
+      d="M12.5879 2.66667H10.2691L9.60653 2H6.29388L5.63135 2.66667H3.3125V4H12.5879M3.97503 12.6667C3.97503 13.0203 4.11463 13.3594 4.36313 13.6095C4.61163 13.8595 4.94866 14 5.30009 14H10.6003C10.9518 14 11.2888 13.8595 11.5373 13.6095C11.7858 13.3594 11.9254 13.0203 11.9254 12.6667V4.66667H3.97503V12.6667Z"
+      fill="#97A3B6"
+    />
+  </svg>
+);

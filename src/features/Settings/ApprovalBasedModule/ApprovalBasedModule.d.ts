@@ -11,7 +11,6 @@ export interface IApprovalList {
   handleSave: (values: IValueResponse) => void;
   handleCancel: () => void;
   form: FormInstance;
-  attributesData: ApprovalListDataAttributes;
 }
 
 export interface IApprovalBasedModuleComponentProps {

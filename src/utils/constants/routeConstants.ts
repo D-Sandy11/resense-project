@@ -96,8 +96,13 @@ export const ACADEMIC_ROUTES = {
 export const ACADEMICS_ROUTES = {
   COURSE_MASTER: "/academics/course-management/masters",
   COURSE_MANAGEMENT: "course-management" + "/*",
+  QUESTION_BANK: "question-bank" + "/*",
+  DIFFICULTY_LEVEL: "/academics/question-bank/difficulty-level",
   MASTER: "masters" + "/*",
   COURSE_CATEGORY: "course-category",
   ELECTIVE_SPECIALIZATION: "elective-specialization",
   FINAL_RESULT_TOOL_TYPE: "result-tool-type",
+  EVALUATION_TOOLS: "evaluation-tools" + "/*",
+  TOOLS: "tools" + "/*",
+  TOOLS_ROUTES: "/academics/evaluation-tools/tools",
 };

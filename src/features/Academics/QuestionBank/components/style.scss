@@ -1,0 +1,19 @@
+.text-truncate {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+  width: 100%;
+}
+
+.custom-question-field {
+  .custom-question-field-text {
+    display: block;
+    width: 100%;
+    max-width: 120ch; // This should fit approximately 120 characters
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    position: relative;
+  }
+}

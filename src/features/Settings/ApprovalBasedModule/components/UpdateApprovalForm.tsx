@@ -180,11 +180,7 @@ const ApprovalProcessForm: React.FC<IApprovalProcessFormProps> = ({
       {requesterType === translator("settings.approvalBasedModule.positionEmployeeLabel") && (
         <AntdForm.Item label={translator("settings.approvalBasedModule.requesterFormItemLabel")}>
           <Space size="large">
-            <AntdForm.Item
-              name={translator("settings.approvalBasedModule.requesterPositionName")}
-              noStyle
-              rules={[{ required: true, message: "This field is required field" }]}
-            >
+            <AntdForm.Item name="requesterPosition" noStyle>
               <Select
                 mode="multiple"
                 placeholder={translator("settings.approvalBasedModule.requesterPlaceHolder")}
@@ -210,7 +206,6 @@ const ApprovalProcessForm: React.FC<IApprovalProcessFormProps> = ({
       <AntdForm.Item
         name={translator("settings.approvalBasedModule.approvername")}
         label={translator("settings.approvalBasedModule.approverLabel")}
-        rules={[{ required: true }]}
       >
         <AntdRadio.Group onChange={handleApproverChange}>
           <AntdRadio value={translator("settings.approvalBasedModule.yesLabel")}>
@@ -228,11 +223,7 @@ const ApprovalProcessForm: React.FC<IApprovalProcessFormProps> = ({
             <Space key={level} align="baseline">
               <AntdForm.Item label={`Level ${level}`} style={{ marginBottom: 0 }}>
                 <Space size="large">
-                  <AntdForm.Item
-                    name={`approverPosition${level}`}
-                    noStyle
-                    rules={[{ required: true, message: "This field is required field" }]}
-                  >
+                  <AntdForm.Item name={`approverPosition${level}`} noStyle>
                     <Select
                       mode="multiple"
                       placeholder={translator("settings.approvalBasedModule.requesterPlaceHolder")}
@@ -278,11 +269,7 @@ const ApprovalProcessForm: React.FC<IApprovalProcessFormProps> = ({
           <Title level={5}>{translator("settings.approvalBasedModule.IssuerTittle")}</Title>
           <AntdForm.Item label={translator("settings.approvalBasedModule.IssuerLabel")}>
             <Space size="large">
-              <AntdForm.Item
-                name="issuerPosition"
-                noStyle
-                rules={[{ required: true, message: "This field is required field" }]}
-              >
+              <AntdForm.Item name="issuerPosition" noStyle>
                 <Select
                   mode="multiple"
                   placeholder={translator("settings.approvalBasedModule.requesterPlaceHolder")}

@@ -22,7 +22,7 @@ import {
 import translator from "@/i18n/translator";
 import CustomModal from "@/shared/CustomModal";
 
-import { coordinatorTypesList } from "../utils";
+// import { coordinatorTypesList } from "../utils";
 
 import { ACADEMIC } from "../constants";
 import { STANDARD_DATE_FORMAT } from "@/utils/constants/dateConstants";
@@ -42,6 +42,7 @@ const ErpCoordinatorModalComponent: React.FC<IErpCoordinatorComponent> = ({
   beforeUpload,
   handleViewFileClick,
   handleDeleteFile,
+  academicCordinatorType,
 }) => {
   // const { onFileChange } = useContext(FileListContext);
 
@@ -157,7 +158,8 @@ const ErpCoordinatorModalComponent: React.FC<IErpCoordinatorComponent> = ({
                       placeholder={translator("erpCoordinator.placeholder.coordinatorType")}
                       // optionFilterProp="children"
                       onChange={(value: { value: string; label: string }) => setFieldValue("coordinatorType", value)}
-                      options={coordinatorTypesList}
+                      // options={coordinatorTypesList}
+                      options={academicCordinatorType}
                     />
                   </AntdForm.Item>
                 )}
@@ -265,6 +267,7 @@ const ErpCoordinatorModalComponent: React.FC<IErpCoordinatorComponent> = ({
                 </p>
                 <Text className="ant-upload-text">{translator("erpCoordinator.dragDocumentsMessage")}</Text>
               </Dragger>
+              <Text>{translator("erpCoordinator.maximunupload")}</Text>
             </AntdForm.Item>
             <>{customItemRender()}</>
           </AntdForm>

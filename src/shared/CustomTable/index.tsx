@@ -47,6 +47,11 @@ import {
 } from "@/features/Academics/CourseManagement/CourseMasters/courseMaster";
 import { IBoardOfStudies } from "@/features/Settings/BoardOfStudies/BoardOfStudies";
 import { IProgramListing } from "@/features/Settings/Programs/program";
+import {
+  IDifficultyLevelApiResponseData,
+  IQuestionBankApiResponseData,
+} from "@/features/Academics/QuestionBank/QuestionBank";
+import { IToolColumns } from "@/features/Academics/EvaluationTools/Tools/Tools";
 
 type ICommonType =
   | IsubFacultyData
@@ -91,7 +96,10 @@ type ICommonType =
   | IBoardOfStudies
   | IModuleData
   | IResultToolTypeData
-  | IProgramListing;
+  | IProgramListing
+  | IQuestionBankApiResponseData
+  | IDifficultyLevelApiResponseData
+  | IToolColumns;
 
 interface ISortTableProps<T extends ICommonType> {
   isLoading?: boolean;
