@@ -11,9 +11,9 @@ import translator from "@/i18n/translator";
 import { themeConfig } from "@/ThemeConfig";
 import { USER_TYPES_EMPLOYEES } from "../constants";
 import {
+  useCreateAccessRightsByEduLevelMutation,
   useGetEmployeesDataQuery,
   useGetUserTypesAccessRightsQuery,
-  useUpdateUserTypesAccessRightsMutation,
 } from "../api";
 import {
   AccessRight,
@@ -21,10 +21,18 @@ import {
   transformAccessRightsData,
 } from "@/shared/AccessRightsTable/FormatAccessRights";
 import { skipToken } from "@reduxjs/toolkit/query";
+import { useCreateAccessRightsMutation, useUpdateAccessRightsMutation } from "@/shared/AccessRightsTable/api";
+
+interface EmployeeAccessRights {
+  edu_level?: string[];
+  employee_type?: string;
+  resourceable_id?: string;
+  resourceable_type?: string;
+}
 
 const { Text } = AntdTypography;
 
-const { D_TEACHING_ALL, D_NON_TEACHING_ALL, UG_TECHING_FY, UG_NON_TEACHING_FY, UG_TEACHING_ALL, UG_NON_TEACHING_ALL } =
+const { D_TEACHING_ALL, D_NON_TEACHING_ALL, UG_TEACHING_FY, UG_NON_TEACHING_FY, UG_TEACHING_ALL, UG_NON_TEACHING_ALL } =
   USER_TYPES_EMPLOYEES;
 
 const EmployeesUserTypesAccessRights: React.FC = () => {
@@ -35,13 +43,10 @@ const EmployeesUserTypesAccessRights: React.FC = () => {
   const [accessRightsData, setAccessRightsData] = useState<AccessRight[]>([]);
   const [formattedAccessRights, setFormattedAccessRights] = useState<any>();
 
+  const [employeeAccessRights, setEmployeeAccessRights] = useState<EmployeeAccessRights | undefined>(undefined);
+
   const { data: userTypesAccessRights } = useGetUserTypesAccessRightsQuery(
-    editAccessRightsModal && userUid
-      ? {
-          resourceable_id: userUid,
-          resourceable_type: "Department",
-        }
-      : skipToken,
+    editAccessRightsModal ? employeeAccessRights : skipToken,
   );
 
   useEffect(() => {
@@ -50,14 +55,11 @@ const EmployeesUserTypesAccessRights: React.FC = () => {
     }
   }, [userTypesAccessRights]);
 
-  const [updateUserTypesAccessRights] = useUpdateUserTypesAccessRightsMutation();
   const { data } = useGetEmployeesDataQuery();
 
   const nonAcademicDepartments = data?.data?.non_academic_departments;
   const educationalLevels = data?.data?.educational_levels;
   const academicDepartments = data?.data?.academic_departments;
-
-  console.log("useGetEmployeesDataQuery data", data);
 
   const toggleEditAccessRightsModal = () => {
     setEditAccessRightsModal(!editAccessRightsModal);
@@ -67,30 +69,167 @@ const EmployeesUserTypesAccessRights: React.FC = () => {
     setUserType(selectedUserType?.name);
     setUserUid(selectedUserType?.uid);
     toggleEditAccessRightsModal();
+
+    switch (selectedUserType?.name) {
+      case D_TEACHING_ALL:
+        setEmployeeAccessRights({ edu_level: ["a_diploma"], employee_type: "teaching" });
+        break;
+      case D_NON_TEACHING_ALL:
+        setEmployeeAccessRights({ edu_level: ["a_diploma"], employee_type: "non_teaching" });
+        break;
+      case UG_TEACHING_FY:
+        setEmployeeAccessRights({
+          resourceable_id: academicDepartments.first_year_department.uid,
+          resourceable_type: "Department",
+          employee_type: "teaching",
+        });
+        break;
+      case UG_NON_TEACHING_FY:
+        setEmployeeAccessRights({
+          resourceable_id: academicDepartments.first_year_department.uid,
+          resourceable_type: "Department",
+          employee_type: "non_teaching",
+        });
+        break;
+      case UG_TEACHING_ALL:
+        setEmployeeAccessRights({
+          edu_level: Object.keys(educationalLevels).filter((key) => key !== "a_diploma"),
+          employee_type: "teaching",
+        });
+        break;
+      case UG_NON_TEACHING_ALL:
+        setEmployeeAccessRights({
+          edu_level: Object.keys(educationalLevels).filter((key) => key !== "a_diploma"),
+          employee_type: "non_teaching",
+        });
+        break;
+      default:
+        setEmployeeAccessRights({
+          resourceable_id: selectedUserType?.uid,
+          resourceable_type: "Department",
+        });
+        break;
+    }
   };
 
-  // const userType = "user type";
   const getAccessRightsData = (data: any) => {
     setAccessRightsData(data);
   };
 
-  // const updateAccessRightsClick = () => {
-  //   // const updateData: {
-  //   //   id: ,
-  //   //   accessRightsData: ,
-  //   // }
-  //   // const response = updateUserTypesAccessRights();
-  //   // if (response?.data?.success) {
-  //   // }
-  // };
+  const [updateAccessRights] = useUpdateAccessRightsMutation();
+  const [createAccessRights] = useCreateAccessRightsMutation();
+  const [createAccessRightsByEduLevel] = useCreateAccessRightsByEduLevelMutation();
 
   const updateAccessRightsClick = async () => {
-    const accessRightsApiData = formatAccessRightsToApiData(accessRightsData, userUid, "Department");
+    let accessRightsApiData;
+    let isNonAcademicDept = false;
 
-    const response = await updateUserTypesAccessRights(accessRightsApiData);
+    switch (userType) {
+      case D_TEACHING_ALL:
+        accessRightsApiData = formatAccessRightsToApiData(
+          accessRightsData,
+          undefined,
+          undefined,
+          undefined,
+          "teaching",
+          ["a_diploma"],
+        );
 
-    if (response?.data?.success) {
-      toggleEditAccessRightsModal();
+        break;
+
+      case D_NON_TEACHING_ALL:
+        accessRightsApiData = formatAccessRightsToApiData(
+          accessRightsData,
+          undefined,
+          undefined,
+          undefined,
+          "non_teaching",
+          ["a_diploma"],
+        );
+        break;
+
+      case UG_TEACHING_FY:
+        accessRightsApiData = formatAccessRightsToApiData(
+          accessRightsData,
+          academicDepartments.first_year_department.uid,
+          "Department",
+          undefined,
+          "teaching",
+          Object.keys(educationalLevels).filter((key) => key !== "a_diploma"),
+        );
+        break;
+
+      case UG_NON_TEACHING_FY:
+        accessRightsApiData = formatAccessRightsToApiData(
+          accessRightsData,
+          academicDepartments.first_year_department.uid,
+          "Department",
+          undefined,
+          "non_teaching",
+          Object.keys(educationalLevels).filter((key) => key !== "a_diploma"),
+        );
+        break;
+
+      case UG_TEACHING_ALL:
+        accessRightsApiData = formatAccessRightsToApiData(
+          accessRightsData,
+          undefined,
+          undefined,
+          undefined,
+          "teaching",
+          Object.keys(educationalLevels).filter((key) => key !== "a_diploma"),
+        );
+        break;
+
+      case UG_NON_TEACHING_ALL:
+        accessRightsApiData = formatAccessRightsToApiData(
+          accessRightsData,
+          undefined,
+          undefined,
+          undefined,
+          "non_teaching",
+          Object.keys(educationalLevels).filter((key) => key !== "a_diploma"),
+        );
+        break;
+
+      default:
+        accessRightsApiData = formatAccessRightsToApiData(accessRightsData, userUid, "Department");
+
+        if (userTypesAccessRights?.data?.[0].attributes?.user_type === "Employee") {
+          if (accessRightsApiData?.access_rights) {
+            accessRightsApiData = {
+              ...accessRightsApiData,
+              access_rights: accessRightsApiData.access_rights.map((record: any) => ({
+                ...record,
+                uid: null, // Set the uid field to null for each record
+              })),
+            };
+          }
+
+          const response = await createAccessRights(accessRightsApiData);
+
+          if (response?.data?.success) {
+            toggleEditAccessRightsModal();
+          }
+        } else {
+          const updateResponse = await updateAccessRights(accessRightsApiData);
+
+          if (updateResponse?.data?.success) {
+            toggleEditAccessRightsModal();
+          }
+        }
+
+        isNonAcademicDept = true;
+
+        break;
+    }
+
+    if (!isNonAcademicDept) {
+      const response = await createAccessRightsByEduLevel(accessRightsApiData);
+
+      if (response?.data?.success) {
+        toggleEditAccessRightsModal();
+      }
     }
   };
 
@@ -113,19 +252,6 @@ const EmployeesUserTypesAccessRights: React.FC = () => {
       </AntdRow>,
     );
   }
-
-  // const deptNames = ["a", "b", "c", "d", "e", "f", "g", "h", "i"];
-  // const rows = [];
-  // for (let i = 0; i < deptNames.length; i += 4) {
-  //   const rowButtons = deptNames.slice(i, i + 4).map((name, index) => (
-  //     <AntdCol span={6} key={index}>
-  //       <AntdButton onClick={() => handleEditClick(name)} type="link">
-  //         {name}
-  //       </AntdButton>
-  //     </AntdCol>
-  //   ));
-  //   rows.push(<AntdRow key={i}>{rowButtons}</AntdRow>);
-  // }
 
   return (
     <AntdFlex vertical className="py-0.75">
@@ -161,7 +287,7 @@ const EmployeesUserTypesAccessRights: React.FC = () => {
                       </Text>
                       <AntdButton
                         onClick={() => {
-                          handleEditClick(D_TEACHING_ALL);
+                          handleEditClick({ name: D_TEACHING_ALL });
                         }}
                         type="link"
                         className="rs-org-btn-link fw-normal fs-4 px-0 py-0"
@@ -170,7 +296,7 @@ const EmployeesUserTypesAccessRights: React.FC = () => {
                       </AntdButton>
                       <AntdButton
                         onClick={() => {
-                          handleEditClick(D_NON_TEACHING_ALL);
+                          handleEditClick({ name: D_NON_TEACHING_ALL });
                         }}
                         type="link"
                         className="rs-org-btn-link fw-normal fs-4 px-0 py-0"
@@ -183,12 +309,6 @@ const EmployeesUserTypesAccessRights: React.FC = () => {
                 {/* educational_levels */}
                 <AntdCol span={14}>
                   <AntdFlex vertical gap={12} className="rs-card p-0.75" align="flex-start">
-                    {/* <Text className="fs-3 fw-medium" style={{ color: themeConfig.token.textBlack }}>
-                      {educationalLevels?.ug && translator("accessRights.userTypes.ug")}/
-                      {educationalLevels?.pg && translator("accessRights.userTypes.pg")}/
-                      {educationalLevels?.phd && translator("accessRights.userTypes.phd")}
-                    </Text> */}
-
                     <Text className="fs-3 fw-medium" style={{ color: themeConfig.token.textBlack }}>
                       {[
                         educationalLevels?.b_ug && translator("accessRights.userTypes.ug"),
@@ -204,7 +324,7 @@ const EmployeesUserTypesAccessRights: React.FC = () => {
                       <>
                         <AntdButton
                           onClick={() => {
-                            handleEditClick(UG_TECHING_FY);
+                            handleEditClick({ name: UG_TEACHING_FY });
                           }}
                           type="link"
                           className="rs-org-btn-link fw-normal fs-4 px-0 py-0"
@@ -213,7 +333,7 @@ const EmployeesUserTypesAccessRights: React.FC = () => {
                         </AntdButton>
                         <AntdButton
                           onClick={() => {
-                            handleEditClick(UG_NON_TEACHING_FY);
+                            handleEditClick({ name: UG_NON_TEACHING_FY });
                           }}
                           type="link"
                           className="rs-org-btn-link fw-normal fs-4 px-0 py-0"
@@ -226,7 +346,7 @@ const EmployeesUserTypesAccessRights: React.FC = () => {
                       <>
                         <AntdButton
                           onClick={() => {
-                            handleEditClick(UG_TEACHING_ALL);
+                            handleEditClick({ name: UG_TEACHING_ALL });
                           }}
                           type="link"
                           className="rs-org-btn-link fw-normal fs-4 px-0 py-0"
@@ -235,7 +355,7 @@ const EmployeesUserTypesAccessRights: React.FC = () => {
                         </AntdButton>
                         <AntdButton
                           onClick={() => {
-                            handleEditClick(UG_NON_TEACHING_ALL);
+                            handleEditClick({ name: UG_NON_TEACHING_ALL });
                           }}
                           type="link"
                           className="rs-org-btn-link fw-normal fs-4 px-0 py-0"

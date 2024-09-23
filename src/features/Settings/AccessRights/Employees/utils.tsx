@@ -41,7 +41,7 @@ export const employeesColumns = (): IAccessEmployeeColumns[] => [
     render: (text: string) => text || "_",
   },
   {
-    title: translator("employee.employeeRecord.columnTitle.action"),
+    title: "",
     key: "operation",
     render: (item: IEmployeeApiResponseData) => <EmployeeActionPopOverContainer item={item} />,
   },

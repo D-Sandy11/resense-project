@@ -21,12 +21,11 @@ const UserTypesAccessRightsModal: React.FC<IUserTypesAccessRightsModal> = ({
   return (
     <AntdFlex vertical>
       <AntdFlex vertical gap="small" className="mb-0.5">
-        <Text className="form-label-text fs-3">{translator("accessRights.userTypes.userType")}</Text>{" "}
+        <Text className="form-label-text fs-3">{translator("accessRights.userTypes.userType")}</Text>
         <Text className="form-text fs-4">{userType}</Text>
       </AntdFlex>
-      {/* TODO: will be uncommented on merging access rights PR */}
-      {/* edit mode */}
 
+      {/* edit mode */}
       <AntdDivider />
       <AntdFlex vertical gap="small">
         <Text className="form-text fs-5 fw-medium">{translator("accessRights.userTypes.generalSettings")}</Text>
@@ -38,7 +37,6 @@ const UserTypesAccessRightsModal: React.FC<IUserTypesAccessRightsModal> = ({
           />
         )}
       </AntdFlex>
-      {/* <>Access Right Table</> */}
     </AntdFlex>
   );
 };

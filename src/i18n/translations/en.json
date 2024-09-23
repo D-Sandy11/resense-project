@@ -1069,7 +1069,8 @@
       "fromDateRequired": "From date is required",
       "fromDateGreaterThanToday": "From date should be greater than Today's date",
       "toDateGreaterThanToday": "To date should be greater than Today's date",
-      "toDateGreaterThanFromDate": "To date should be greater than From date"
+      "toDateGreaterThanFromDate": "To date should be greater than From date",
+      "cordinatorTypeRequired": "Coordinator type is required"
     },
     "name": "Name",
     "employeeNumber": "Employee Number",
@@ -1086,7 +1087,7 @@
     "confirmDeleteMessage": "I confirm to delete this above record"
   },
   "accessTightsTable": {
-    "module": "Module",
+    "modules": "Modules",
     "read": "Read",
     "create": "Create",
     "edit": "Edit",
@@ -1095,7 +1096,7 @@
     "freez": "Freez",
     "unfreez": "Unfreez",
     "administrativeAccess": "Administrative Access",
-    "morePermisssions": "More Permissions"
+    "morePermissions": "More Permissions"
   },
   "filter": {
     "active": "Active",

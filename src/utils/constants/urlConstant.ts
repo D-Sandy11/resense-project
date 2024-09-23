@@ -129,4 +129,5 @@ export const ACCESS_RIGHTS_API_ENDPOINTS = {
   EMPLOYEES_LIST: "employees_list",
   EMPLOYEES_DEPARTMENTS: "employees_deparments",
   CREATE_MULTIPLE: "create_multiple",
+  CREATE_MULTIPLE_BY_EDU_LEVEL: "create_multiple_by_edu_level",
 };

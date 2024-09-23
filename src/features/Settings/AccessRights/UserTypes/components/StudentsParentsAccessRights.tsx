@@ -44,12 +44,10 @@ const StudentParentsAccessRights: React.FC = () => {
   }, [userTypesAccessRights, currentPath]);
 
   const getAccessRightsData = (data: any) => {
-    console.log("access rights data -------------------", data);
     setAccessRightsData(data);
   };
 
   const updateAccessRightsClick = async () => {
-    console.log("accessRightsData", accessRightsData);
     const accessRightsApiData = formatAccessRightsToApiData(accessRightsData);
 
     const response = await updateUserTypesAccessRights(accessRightsApiData);

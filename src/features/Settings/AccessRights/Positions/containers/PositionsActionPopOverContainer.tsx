@@ -119,7 +119,7 @@ const PositionsActionPopOverContainer: React.FC<IPositionsActionPopOverContainer
         }
       }
     } catch (error) {
-      console.log("Error while uploading or deleting doc", error);
+      console.error("Error while uploading or deleting doc", error);
     }
   };
 

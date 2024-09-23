@@ -1,4 +1,5 @@
 // import { UniqueIdentifier } from "@dnd-kit/core";
+import { Key } from "react";
 
 import { DragHandle } from "@/shared/CustomDraggableRowsTable";
 
@@ -6,8 +7,8 @@ import translator from "@/i18n/translator";
 
 import { ACTIVE, DELETE, EDIT, INACTIVE } from "@/features/Settings/constants";
 import { DEPARTMENT_LEVEL, INSTITUTE_LEVEL } from "./constants";
-import { ColumnsType } from "antd/es/table";
-import { IPositionData } from "./Positions";
+import { ColumnsType, ColumnType } from "antd/es/table";
+import { IPositionData, IPositionReorder } from "./Positions";
 import PositionsActionPopOverContainer from "./containers/PositionsActionPopOverContainer";
 import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
 
@@ -38,7 +39,7 @@ export const getPositionsActionListArray = (isSeeded: boolean = false): IAction[
   }
 };
 
-export const positionColumn = () => [
+export const positionColumn = (): ColumnType<IPositionData>[] => [
   { title: "Position", dataIndex: ["attributes", "name"] },
   {
     title: "Position Type",
@@ -47,7 +48,8 @@ export const positionColumn = () => [
       { text: translator("accessRights.positions.instituteLevel"), value: INSTITUTE_LEVEL },
       { text: translator("accessRights.positions.deptLevel"), value: DEPARTMENT_LEVEL },
     ],
-    onFilter: (value: string, record: IPositionData) => record.attributes.position_type === value,
+    // Casting value to string as we know it's a string in our case
+    onFilter: (value: boolean | Key, record: IPositionData) => record.attributes.position_type === (value as string),
   },
   {
     title: "Status",
@@ -56,21 +58,22 @@ export const positionColumn = () => [
       { text: translator("table.active"), value: ACTIVE },
       { text: translator("table.inactive"), value: INACTIVE },
     ],
-    onFilter: (value: string, record: IPositionData) => record.attributes.status === value,
+    // Casting value to string as we know it's a string in our case
+    onFilter: (value: boolean | Key, record: IPositionData) => record.attributes.status === (value as string),
   },
   {
-    title: translator("employeeMasters.action"),
+    title: "",
     dataIndex: "action",
     key: "action",
     render: (_: string, item: IPositionData) => <PositionsActionPopOverContainer rowData={item} />,
   },
 ];
 
-export const draggablePositionColumns: ColumnsType<IPositionData> = [
+export const draggablePositionColumns: ColumnsType<IPositionReorder> = [
   { title: "Position", dataIndex: "position" },
   {
     title: "Position Type",
-    dataIndex: "positionType",
+    dataIndex: "position_type",
   },
   {
     title: "Status",

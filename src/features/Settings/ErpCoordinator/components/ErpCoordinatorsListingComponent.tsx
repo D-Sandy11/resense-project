@@ -24,7 +24,11 @@ import { academicErpCoordinatorColumns, erpCoordinatorTypes, overallAndOfficeErp
 // import AcademicCoordinatorTypes from "./AcademicCoordinatorTypes";
 import { ACADEMIC } from "../constants";
 import AcademicCordinatorModalBody from "../AcademicCoordinatorType/components/AcademicCordinatorModalBody";
-import { useGetAccessRightsQuery, useUpdateAccessRightsMutation } from "@/shared/AccessRightsTable/api";
+import {
+  useCreateAccessRightsMutation,
+  useGetAccessRightsQuery,
+  useUpdateAccessRightsMutation,
+} from "@/shared/AccessRightsTable/api";
 import {
   AccessRight,
   formatAccessRightsToApiData,
@@ -88,8 +92,6 @@ const ErpCoordinatorsListingComponent: React.FC<IErpCoordinatorsListingComponent
     org_uid,
   });
 
-  console.log(" inside erp list component erpCoordinatorsList", erpCoordinatorsList);
-
   useEffect(() => {
     refetchErpCoordinatorsListApi();
   }, [currentErpCoordinatorType]);
@@ -101,8 +103,9 @@ const ErpCoordinatorsListingComponent: React.FC<IErpCoordinatorsListingComponent
   const [formattedAccessRights, setFormattedAccessRights] = useState<any>();
 
   const [updateAccessRights] = useUpdateAccessRightsMutation();
+  const [createAccessRights] = useCreateAccessRightsMutation();
 
-  const { data: userTypesAccessRights } = useGetAccessRightsQuery(
+  const { data: erpCoordinatorAccessRights } = useGetAccessRightsQuery(
     erpCoordinatorsList?.data[0]
       ? {
           resourceable_id: erpCoordinatorsList?.data[0]?.attributes?.position_uid,
@@ -112,28 +115,51 @@ const ErpCoordinatorsListingComponent: React.FC<IErpCoordinatorsListingComponent
   );
 
   useEffect(() => {
-    if (userTypesAccessRights?.data) {
-      setFormattedAccessRights(transformAccessRightsData(userTypesAccessRights.data));
+    if (erpCoordinatorAccessRights?.data) {
+      setFormattedAccessRights(transformAccessRightsData(erpCoordinatorAccessRights.data));
     }
-  }, [userTypesAccessRights]);
+  }, [erpCoordinatorAccessRights]);
 
   const [accessRightsData, setAccessRightsData] = useState<AccessRight[]>([]);
+  const user_type = erpCoordinatorAccessRights?.data?.[0].attributes?.user_type;
 
   const getAccessRightsData = (data: any) => {
     setAccessRightsData(data);
   };
 
-  const handleOnSubmit = async () => {
-    const accessRightsApiData = formatAccessRightsToApiData(
-      accessRightsData,
-      erpCoordinatorsList?.data[0]?.attributes?.position_uid,
-      "Position",
-    );
-    const updateResponse = await updateAccessRights(accessRightsApiData);
+  const handleOnAccessRigthsSubmit = async () => {
+    if (user_type === "Employee") {
+      const accessRightsApiData = formatAccessRightsToApiData(
+        accessRightsData,
+        erpCoordinatorsList?.data[0]?.attributes?.position_uid,
+        "Position",
+      );
+      if (accessRightsApiData?.access_rights) {
+        const updatedAccessRightsApiData = {
+          ...accessRightsApiData,
+          access_rights: accessRightsApiData.access_rights.map((record: any) => ({
+            ...record,
+            uid: null, // Set the uid field to null for each record
+          })),
+        };
+        const response = await createAccessRights(updatedAccessRightsApiData);
 
-    if (updateResponse?.data?.success) {
-      toggleAccessRightsModal();
-      formik.resetForm();
+        if (response?.data?.success) {
+          toggleAccessRightsModal();
+        }
+      }
+    } else {
+      const accessRightsApiData = formatAccessRightsToApiData(
+        accessRightsData,
+        erpCoordinatorsList?.data[0]?.attributes?.position_uid,
+        "Position",
+      );
+
+      const updateResponse = await updateAccessRights(accessRightsApiData);
+
+      if (updateResponse?.data?.success) {
+        toggleAccessRightsModal();
+      }
     }
   };
 
@@ -141,7 +167,7 @@ const ErpCoordinatorsListingComponent: React.FC<IErpCoordinatorsListingComponent
     <AntdFlex vertical gap="middle" className="flex-1 ovf-y p-1">
       <AntdFlex justify="space-between" gap="middle" align="center">
         <Text className="fs-5 fw-bold">
-          {translator(`${currentErpCoordinatorDisplayValue}`)} {translator("erpCoordinator.coordinators")}
+          {translator(`${currentErpCoordinatorDisplayValue}`)} {translator("erpCoordinator.erpCoordinators")}
         </Text>
         <AntdFlex>
           <AntdFlex gap={10}>
@@ -158,7 +184,7 @@ const ErpCoordinatorsListingComponent: React.FC<IErpCoordinatorsListingComponent
             )}
             <AntdButton onClick={handleAddCoordinator} type="primary">
               {translator("erpCoordinator.modal.add")}
-              {translator(`${currentErpCoordinatorDisplayValue}`)} {translator("erpCoordinator.coordinator")}
+              {translator(`${currentErpCoordinatorDisplayValue}`)} {translator("erpCoordinator.erpCoordinators")}
             </AntdButton>
           </AntdFlex>
         </AntdFlex>
@@ -206,9 +232,9 @@ const ErpCoordinatorsListingComponent: React.FC<IErpCoordinatorsListingComponent
           closable={false}
           footer={null}
           width={500}
-          primaryButtonText={translator("modal.add")}
+          primaryButtonText={translator("modal.update")}
           cancelText={translator("modal.cancelButtonText")}
-          handlePrimaryButtonClick={handleOnSubmit}
+          handlePrimaryButtonClick={handleOnAccessRigthsSubmit}
           handleOnCancel={toggleAccessRightsModal}
           className="full-screen-modal"
         >

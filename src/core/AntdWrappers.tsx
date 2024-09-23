@@ -126,3 +126,4 @@ export { ColumnsType };
 export { Breadcrumb };
 export type { UploadChangeParam };
 export type { UploadFile };
+export { Popover as AntdPopover };

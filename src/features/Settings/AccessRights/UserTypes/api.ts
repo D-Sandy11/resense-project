@@ -3,10 +3,10 @@ import { createApi } from "@reduxjs/toolkit/query/react";
 
 import axiosBaseQuery from "@/axiosconfig/baseQuery";
 
-import { GET, PUT } from "@/utils/constants/apiConstants";
+import { GET, POST, PUT } from "@/utils/constants/apiConstants";
 import { ACCESS_RIGHTS_API_ENDPOINTS } from "@/utils/constants/urlConstant";
 
-const { ACCESS_RIGHTS, EMPLOYEES_DEPARTMENTS } = ACCESS_RIGHTS_API_ENDPOINTS;
+const { ACCESS_RIGHTS, EMPLOYEES_DEPARTMENTS, CREATE_MULTIPLE_BY_EDU_LEVEL } = ACCESS_RIGHTS_API_ENDPOINTS;
 
 const userAccessRightsUserTypesApi = createApi({
   reducerPath: "userAccessRightsUserTypesApi",
@@ -38,10 +38,23 @@ const userAccessRightsUserTypesApi = createApi({
         method: GET,
       }),
     }),
+    createAccessRightsByEduLevel: builder.mutation<any, any>({
+      query: (data) => ({
+        url: `${ACCESS_RIGHTS}/${CREATE_MULTIPLE_BY_EDU_LEVEL}`,
+        method: POST,
+        data,
+        showSuccesNotification: true,
+      }),
+      invalidatesTags: ["getUserTypesAccessRights"],
+    }),
   }),
 });
 
-export const { useGetUserTypesAccessRightsQuery, useUpdateUserTypesAccessRightsMutation, useGetEmployeesDataQuery } =
-  userAccessRightsUserTypesApi;
+export const {
+  useGetUserTypesAccessRightsQuery,
+  useUpdateUserTypesAccessRightsMutation,
+  useGetEmployeesDataQuery,
+  useCreateAccessRightsByEduLevelMutation,
+} = userAccessRightsUserTypesApi;
 
 export default userAccessRightsUserTypesApi;

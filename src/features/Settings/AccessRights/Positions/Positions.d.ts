@@ -114,3 +114,28 @@ interface IPositionTypeResponse {
 export interface IPositionsActionPopOverContainer {
   rowData: IPositionData;
 }
+
+// --------------------------------------------------------
+
+type StatusType = "active" | "inactive";
+type PositionType = "institute_level" | "department_level";
+
+interface IPositionAttributes {
+  name: string;
+  position_type: PositionType;
+  status: StatusType;
+}
+
+interface IPositionData {
+  id: string;
+  attributes: IPositionAttributes;
+}
+
+export interface IPositionColumnData {
+  title: string;
+  dataIndex: string[] | string;
+  filters?: { text: string; value: string }[];
+  onFilter?: (value: string, record: IPositionData) => boolean;
+  key?: string;
+  render?: (_: string, item: IPositionData) => JSX.Element;
+}

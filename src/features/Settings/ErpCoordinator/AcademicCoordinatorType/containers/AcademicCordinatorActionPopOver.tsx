@@ -55,6 +55,7 @@ const AcademicCordinatorActionPopOver: React.FC<IActionPopoverAcademicCoordinato
         }
       : skipToken,
   );
+
   const [updateAccessRights] = useUpdateAccessRightsMutation();
 
   useEffect(() => {

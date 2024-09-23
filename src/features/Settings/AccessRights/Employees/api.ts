@@ -3,7 +3,7 @@ import { createApi } from "@reduxjs/toolkit/query/react";
 
 import axiosBaseQuery from "@/axiosconfig/baseQuery";
 
-import { GET, PUT } from "@/utils/constants/apiConstants";
+import { GET, POST } from "@/utils/constants/apiConstants";
 import { ACCESS_RIGHTS_API_ENDPOINTS, EMPLOYEES_DROPDOWN_URL, EMPLOYEES_URL } from "@/utils/constants/urlConstant";
 import {
   IEmployeeApiResponse,
@@ -43,7 +43,7 @@ const accessRightsEmployeeApi = createApi({
     updateMultipleAccessRights: builder.mutation<any, any>({
       query: (data) => ({
         url: `${ACCESS_RIGHTS}/${CREATE_MULTIPLE}`,
-        method: PUT,
+        method: POST,
         data,
         showSuccesNotification: true,
       }),

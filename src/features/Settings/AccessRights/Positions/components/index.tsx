@@ -10,7 +10,7 @@ import CustomModal from "@/shared/CustomModal";
 import translator from "@/i18n/translator";
 import { draggablePositionColumns, positionColumn } from "../utils";
 
-import { IPositionData } from "../Positions";
+import { IPositionData, IPositionReorder } from "../Positions";
 import { useGetPositionsListQuery } from "../api";
 import PositionsModal from "../containers/PositionsModal";
 import { transformAccessRightsData } from "@/shared/AccessRightsTable/FormatAccessRights";
@@ -27,10 +27,10 @@ interface IPositionsComponent {
   handleDoneButtonClick: () => void;
   handleReorderCancelButtonClick: () => void;
   handleReorderButtonClick: () => void;
-  handleRowReorder: (reorderedData: IPositionData[]) => void;
+  handleRowReorder: (reorderedData: IPositionReorder[]) => void;
   handleCreatePosition: () => void;
   isReordering: boolean;
-  data: IPositionData[];
+  data: IPositionReorder[];
   formik: any;
   getAccessRightsData: (values: any) => void;
   handleOnModalCancel: () => void;
@@ -133,7 +133,7 @@ const PositionsComponent: React.FC<IPositionsComponent> = ({
               className="rs-org-scroll-table"
             />
           ) : (
-            <CustomDraggableRowTable<IPositionData>
+            <CustomDraggableRowTable<IPositionReorder>
               data={data}
               columns={draggablePositionColumns}
               rowKey="key"
@@ -167,37 +167,3 @@ const PositionsComponent: React.FC<IPositionsComponent> = ({
 };
 
 export default PositionsComponent;
-
-// diploma ->
-// resourceable_type: edu_lvl
-// uid: abcd
-// employee_type: teach/non
-
-// ug
-
-// first year
-// resourceable_type: department
-// uid: abcd
-// employee_type: teach/non
-
-// educational_levels.ug ? ug
-
-// "educational_levels": {
-//             ug: {
-//                 "uid": "f753d3ad-6e6f-48de-b778-cdbe499d20d9",
-//             },
-//             pg: {
-//                 "uid": "776ea628-af6a-40dc-9c57-7262ea1c6b62",
-//             },
-//             phd: {
-//                 "uid": "d8efc88a-5a63-4eba-a5ff-93d77aa5a187",
-//             },
-//             diploma: {
-//                 "uid": "70768791-0d92-4d23-937d-ea3848e01c02",
-//             }
-//           },
-//         "academic_departments": {
-//             first_year_dept: {
-//                 "uid": "43ce5f1d-8322-4353-b8a3-bd9bb317b52a",
-//             }
-//           }

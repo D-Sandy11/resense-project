@@ -176,10 +176,12 @@ const Employees: React.FC = () => {
   const [formattedAccessRights, setFormattedAccessRights] = useState<any>();
 
   const { data: employeeAccessRights } = useGetAccessRightsQuery(
-    selectedRowKeys.length
-      ? {
-          user_type: "Employee",
-        }
+    isModalOpen
+      ? selectedRowKeys.length === 1
+        ? { resourceable_id: selectedRowKeys[0], resourceable_type: "Employee" }
+        : {
+            user_type: "Employee",
+          }
       : skipToken,
   );
 

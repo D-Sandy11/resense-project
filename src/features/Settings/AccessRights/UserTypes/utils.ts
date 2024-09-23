@@ -1,6 +1,5 @@
 interface IUserTypes {
-  students: string;
-  parents: string;
+  [key: string]: string;
 }
 
 export const userTypesList: IUserTypes = {

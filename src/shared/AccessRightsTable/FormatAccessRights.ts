@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+
 // Define the TypeScript interfaces for your data
 export interface AccessRight {
   uid: string;
@@ -109,6 +110,8 @@ export const formatAccessRightsToApiData = (
   resourceable_id?: string,
   resourceable_type?: string,
   employee_uids?: string[],
+  employee_type?: string,
+  edu_level?: string[],
 ) => {
   const formattedData: any[] = [];
 
@@ -125,7 +128,9 @@ export const formatAccessRightsToApiData = (
         resourceable_id: resourceable_id || item.resourceable_id,
         resourceable_type: resourceable_type ? resourceable_type || item.resourceable_type : null,
         employee_uids: employee_uids || null,
-        user_type: resourceable_type && resourceable_id ? null : item.user_type,
+        user_type: (resourceable_type && resourceable_id) || employee_uids ? null : item.user_type,
+        employee_type: employee_type || null,
+        edu_level: edu_level || null,
       };
 
       formattedData.push(formattedItem);
@@ -142,102 +147,3 @@ export const formatAccessRightsToApiData = (
     access_rights: formattedData,
   };
 };
-
-// export const formatAccessRightsToApiData = (
-//   data: AccessRight[],
-//   resourceable_id: string,
-//   resourceable_type: string,
-// ): { access_rights: ApiData[] } => {
-//   const flattenAccessRights = (items: AccessRight[]): ApiData[] => {
-//     return items.reduce((acc, item) => {
-//       const {
-//         uid,
-//         menu_name,
-//         menu_key,
-//         is_leaf_node,
-//         can_view,
-//         can_create,
-//         can_update,
-//         can_delete,
-//         can_verify,
-//         can_freeze,
-//         can_unfreeze,
-//         can_administrative,
-//         resourceable_type,
-//         resourceable_id,
-//         childModules,
-//       } = item;
-
-//       const formattedItem = {
-//         uid,
-//         menu_name,
-//         menu_key,
-//         can_view,
-//         can_create,
-//         can_update,
-//         can_delete,
-//         can_verify,
-//         can_freeze,
-//         can_unfreeze,
-//         can_administrative,
-//         has_more_permission: !!childModules, // true if there are child modules
-//         resourceable_type,
-//         resourceable_id,
-//         is_leaf_node,
-//       };
-
-//       // Add the current item to the accumulator array
-//       acc.push(formattedItem);
-
-//       // Recursively flatten and add child modules to the accumulator array
-//       if (childModules && childModules.length > 0) {
-//         acc.push(...flattenAccessRights(childModules));
-//       }
-
-//       return acc;
-//     }, [] as ApiData[]);
-//   };
-
-//   return {
-//     access_rights: flattenAccessRights(data),
-//   };
-// };
-
-// export const formatAccessRightsToApiData = (data: AccessRight[], resourceable_id, resourceable_type): ApiData[] => {
-//   debugger
-//   const result: ApiData[] = [];
-
-//   // Helper function to process each node and its children
-//   const processNode = (node: AccessRight): void => {
-//     result.push({
-//       id: node.uid, // Assuming uid can be used as an id
-//       type: "access_rights", // Assuming type for API data
-//       attributes: {
-//         uid: node.uid,
-//         menu_key: node.menu_key,
-//         can_create: node.can_create,
-//         can_update: node.can_update,
-//         can_delete: node.can_delete,
-//         can_view: node.can_view,
-//         can_verify: node.can_verify,
-//         can_freeze: node.can_freeze,
-//         can_unfreeze: node.can_unfreeze,
-//         can_administrative: node.can_administrative,
-//         org_uid: node.org_uid,
-//         menu_name: node.menu_name,
-//         user_type: node.user_type,
-//         parent_menu_key: node.parent_menu_key,
-//         is_leaf_node: node.is_leaf_node,
-//         resourceable_id: node.resourceable_id,
-//         resourceable_type: node.resourceable_type,
-//       },
-//     });
-
-//     // Process child modules recursively
-//     node.childModules?.forEach(processNode);
-//   };
-
-//   data.forEach(processNode);
-
-//   return result;
-// };

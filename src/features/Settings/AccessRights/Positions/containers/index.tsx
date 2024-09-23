@@ -93,7 +93,6 @@ const Positions: React.FC = () => {
   const [accessRightsData, setAccessRightsData] = useState<AccessRight[]>([]);
 
   const getAccessRightsData = (data: any) => {
-    console.log("getAccessRightsData", data);
     setAccessRightsData(data);
   };
 

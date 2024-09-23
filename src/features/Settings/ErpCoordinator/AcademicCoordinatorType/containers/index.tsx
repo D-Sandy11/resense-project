@@ -15,7 +15,7 @@ import { useAppDispatch, useAppSelector } from "@/redux/reduxHooks";
 import { acdemicCordinatorInitialValues } from "@/features/Settings/ErpCoordinator/AcademicCoordinatorType/utils";
 
 import { academicValidationSchema } from "@/features/Settings/ErpCoordinator/validations";
-import { useUpdateAccessRightsMutation } from "@/shared/AccessRightsTable/api";
+import { useCreateAccessRightsMutation } from "@/shared/AccessRightsTable/api";
 import {
   AccessRight,
   formatAccessRightsToApiData,
@@ -64,7 +64,7 @@ const AcademicCoordinatorTypes: React.FC = () => {
     setAccessRightsData(data);
   };
 
-  const [updateAccessRights] = useUpdateAccessRightsMutation();
+  const [createAccessRights] = useCreateAccessRightsMutation();
 
   const handleOnSubmit = async () => {
     const response = await createAcademicCordinator({
@@ -76,7 +76,7 @@ const AcademicCoordinatorTypes: React.FC = () => {
 
     if (data?.success) {
       const accessRightsApiData = formatAccessRightsToApiData(accessRightsData, data?.data?.attributes.uid, "Position");
-      const updateResponse = await updateAccessRights(accessRightsApiData);
+      const updateResponse = await createAccessRights(accessRightsApiData);
 
       if (updateResponse?.data?.success) {
         toggleModalOpen();
