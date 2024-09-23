@@ -13,8 +13,8 @@ interface CustomModalProps {
   primaryButtonText?: string;
   isDanger?: boolean;
   cancelText?: string;
-  handlePrimaryButtonClick: () => void;
-  handleOnCancel: () => void;
+  handlePrimaryButtonClick?: () => void;
+  handleOnCancel?: () => void;
   isPrimaryButtonDisabled?: boolean;
   className?: string;
   isSecondaryButtonDisabled?: boolean;

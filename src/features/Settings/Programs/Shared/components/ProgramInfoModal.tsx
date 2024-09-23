@@ -78,10 +78,10 @@ interface IProgramInfoModal {
   isEditMode: boolean;
   isViewMode: boolean;
   isDepartment: boolean;
-  handleDeleteFile: (filePath: string, documentUid: string) => void;
-  onConfirmDocumentDeleteClick: () => void;
-  handleCancelDocModalClick: () => void;
-  isDeleteDocModalOpen: boolean;
+  handleDeleteFile?: (filePath: string, documentUid: string) => void;
+  onConfirmDocumentDeleteClick?: () => void;
+  handleCancelDocModalClick?: () => void;
+  isDeleteDocModalOpen?: boolean;
 }
 const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
   programTypesOptions,
@@ -566,6 +566,23 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 {customItemRender()}
               </AntdForm.Item>
             </AntdCol>
+            {isDeleteDocModalOpen && (
+              <CustomModal
+                title={translator("documents.deleteModalTitle")}
+                isOpen={isDeleteDocModalOpen}
+                closable={false}
+                footer={null}
+                width={700}
+                primaryButtonText={translator("documents.delete")}
+                cancelText={translator("documents.cancel")}
+                handlePrimaryButtonClick={onConfirmDocumentDeleteClick}
+                handleOnCancel={handleCancelDocModalClick}
+                isDanger={true}
+                className="rs-org-modal rs-org-modal-sm"
+              >
+                {translator("documents.deleteModalContent")}
+              </CustomModal>
+            )}
           </AntdRow>
         </AntdFlex>
       </AntdFlex>
