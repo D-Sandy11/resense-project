@@ -5,6 +5,8 @@ import { AntdButton, AntdFlex, AntdForm, AntdModal, Typography } from "@/core/An
 
 const { Title } = Typography;
 
+let zIndexCounter = 1000;
+
 interface CustomModalProps {
   form?: any;
   formName?: string;
@@ -43,6 +45,15 @@ const NewCustomModal: React.FC<CustomModalProps> = ({
 }) => {
   const [submittable, setSubmittable] = React.useState<boolean>(false);
   const values = !showButton ? AntdForm.useWatch([], form) : undefined;
+  const [modalZIndex, setModalZIndex] = React.useState<number>(zIndexCounter);
+
+  // Update zIndex for every new modal opened
+  React.useEffect(() => {
+    if (isOpen) {
+      zIndexCounter += 10; // Increment zIndex for each new modal
+      setModalZIndex(zIndexCounter);
+    }
+  }, [isOpen]);
 
   React.useEffect(() => {
     if (!showButton && form) {
@@ -86,6 +97,7 @@ const NewCustomModal: React.FC<CustomModalProps> = ({
       width={width}
       closable={closable}
       className={className}
+      zIndex={modalZIndex} // Set dynamic zIndex
     >
       {children}
     </AntdModal>

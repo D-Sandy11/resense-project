@@ -44,7 +44,7 @@ const DifficultyLevelContainer: React.FC<IDifficultyLevelContainer> = ({ isModal
   };
   return (
     <NewCustomModal
-      title={translator("courseMaster.category.createTitle")}
+      title={translator("questionBank.difficultyLevels.title")}
       isOpen={isModalOpen}
       closable={false}
       cancelText={translator("courseMaster.cancelButton")}
