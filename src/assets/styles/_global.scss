@@ -314,3 +314,39 @@ body {
     }
   }
 }
+
+// button link dropdown
+.rs-org-link-dropdown {
+  .rs-org-link-dropdown-item {
+    span {
+      color: var(--primary);
+    }
+  }
+
+  &:hover {
+    .rs-org-link-dropdown-item {
+      span {
+        color: #69b1ff;
+      }
+    }
+  }
+
+  &.rs-tab-card {
+    background: transparent !important;
+    border: none;
+
+    > .rs-tabs {
+      border-radius: 0.5rem;
+      border: 1px solid var(--grey86);
+      background: var(--light);
+
+      .ant-tabs {
+        > .ant-tabs-nav {
+          &::before {
+            border: none;
+          }
+        }
+      }
+    }
+  }
+}

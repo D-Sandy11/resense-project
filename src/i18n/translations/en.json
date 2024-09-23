@@ -48,6 +48,7 @@
       "accessRightsPositions": "Access Rights - Positions",
       "accessRightsApprovalProcess": "Access Rights - Approval Process",
       "academicMastersDetails": "Academic Masters",
+      "accessRights": "Access Rights",
       "bankDetails": "Bank Accounts",
       "educationalUnits": "Educational Units",
       "boardOfStudies": "Board of Studies",
@@ -658,6 +659,7 @@
     "setAywisePlacement": "Set Terms AY-wise",
     "editAywisePlacement": "Edit Terms AY-wise",
     "viewAywisePlacement": "View Terms AY-wise",
+    "update": "Update",
     "buttons": {
       "add": "Add",
       "edit": "Update",
@@ -671,7 +673,8 @@
       "closeDepartment": "Close Department",
       "create": "Create",
       "set": "Set",
-      "done": "Done"
+      "done": "Done",
+      "save": "Save"
     }
   },
   "deleteConfirmationModalMsg": "Are you sure you want to delete ",
@@ -1035,6 +1038,7 @@
     "searchPlaceholder": "Search items"
   },
   "erpCoordinator": {
+    "erpCoordinator": "ERP Coordinator",
     "erpCoordinators": "ERP Coordinators",
     "tooltip": "Only BluNode Coordinators and Admins will be able to raise tickets",
     "coordinator": "Coordinator",
@@ -1052,7 +1056,9 @@
       "editModalPrefix": "Edit ",
       "editModalSuffix": " ERP Coordinator",
       "deleteModalPrefix": "Delete Record - ",
-      "deleteModalSuffix": " ERP Coordinator"
+      "deleteModalSuffix": " ERP Coordinator",
+      "overallErpTitle": "Overall ERP Coordinator",
+      "officeErpTitle": "Office ERP Coordinator"
     },
     "placeholder": {
       "name": "Select a name",
@@ -1063,7 +1069,8 @@
       "fromDateRequired": "From date is required",
       "fromDateGreaterThanToday": "From date should be greater than Today's date",
       "toDateGreaterThanToday": "To date should be greater than Today's date",
-      "toDateGreaterThanFromDate": "To date should be greater than From date"
+      "toDateGreaterThanFromDate": "To date should be greater than From date",
+      "cordinatorTypeRequired": "Coordinator type is required"
     },
     "name": "Name",
     "employeeNumber": "Employee Number",
@@ -1073,12 +1080,23 @@
     "status": "Status",
     "documents": "Documents",
     "action": "Action",
+    "active": "Active",
+    "inactive": "Inactive",
     "dragDocumentsMessage": "Click or drag files to this area to upload",
     "confirmDeleteDocumentsMessage": "The attached documents (if any) will also get deleted and cannot be recovered. Are you sure you want to delete the above record?",
     "confirmDeleteMessage": "I confirm to delete this above record"
   },
-  "accessRights": {
-    "accessRights": "Access Rights"
+  "accessTightsTable": {
+    "modules": "Modules",
+    "read": "Read",
+    "create": "Create",
+    "edit": "Edit",
+    "delete": "Delete",
+    "verify": "Verify",
+    "freez": "Freez",
+    "unfreez": "Unfreez",
+    "administrativeAccess": "Administrative Access",
+    "morePermissions": "More Permissions"
   },
   "filter": {
     "active": "Active",
@@ -1277,5 +1295,92 @@
     "addTool": "Select New Tool",
     "selectOption": "Select Option",
     "toolSelection": "Tool Selection"
+  },
+  "accessRights": {
+    "accessRights": "Access Rights",
+    "tooltip": "Access Rights Tooltip",
+    "userTypes": {
+      "userTypes": "User Types",
+      "userType": "User Type",
+      "students": "Students",
+      "parents": "Parents",
+      "employees": "Employees",
+      "nonAcademicDept": "Non - Academic Deptartments",
+      "academicDept": "Academic Deptartments",
+      "generalSettings": "General Settings",
+      "office": "Office",
+      "library": "Library",
+      "deptForTest": "Dept For Test",
+      "newDept": "New Dept",
+      "diploma": "Diploma",
+      "dTeachingAll": "Teaching Staff - All Academic Departments",
+      "dNonTeachingAll": "Non - Teaching Staff - All Academic Departments",
+      "ug": "UG",
+      "pg": "PG",
+      "phd": "Ph.D.",
+      "ugTeachingFY": "Teaching Staff - First Year Department",
+      "ugNonTeachingFY": "Non - Teaching Staff - First Year Department",
+      "ugTeachingAll": "Teaching Staff - All Academic Departments Except First Year",
+      "ugNonTeachingAll": "Non - Teaching Staff - All Academic Departments Except First Year"
+    },
+    "positions": {
+      "positions": "Positions",
+      "searchPositions": "Search Positions",
+      "createPosition": "Create Position",
+      "reorder": "Reorder",
+      "position": "Position",
+      "positionType": "Position Type",
+      "instituteLevel": "University/Institute-level",
+      "deptLevel": "Department-Level",
+      "positionName": "Position Name",
+      "placeholder": {
+        "name": "Enter position name",
+        "type": "Select position type"
+      },
+      "positionNameRequired": "Position Name is required",
+      "positionTypeRequired": "Position Type is required"
+    },
+    "employees": {
+      "employees": "Employees",
+      "searchEmployees": "Search Employees",
+      "name": "Employee Name",
+      "number": "Employee No.",
+      "department": "Department",
+      "designation": "Designation",
+      "employeeType": "Emplouee Type",
+      "employeeStatus": "Employee Status",
+      "list": "Employee List",
+      "management": "Management",
+      "office": "Office",
+      "assistantProf": "Assistant Professor",
+      "register": "Register",
+      "teaching": "Teaching",
+      "nonTeaching": "Non-Teaching",
+      "assignAccessRight": "Assign Access Rights"
+    },
+    "modal": {
+      "userTypes": "Access Rights - User Types",
+      "createPosition": "Access Rights - Create Position",
+      "editPosition": "Access Rights - Edit Position",
+      "deletePosition": "Delete Position",
+      "employees": "Access Rights - Employees",
+      "multipleEmployees": "Access Rights - Multiple Employees",
+      "accessEmployeeTitle": "Assign Access Rights - Employees",
+      "accessMultipleEmployeesTitle": "Assign Access Rights - Multiple Employees",
+      "primaryButtonText": "Save",
+      "cancelText": "Cancel",
+      "editAccessEmployeeTitle": "Edit Access Rights - Employees"
+    }
+  },
+  "table": {
+    "status": "Status",
+    "action": "Action",
+    "active": "Active",
+    "inactive": "Inactive"
+  },
+  "actionPopover": {
+    "edit": "Edit",
+    "delete": "Delete",
+    "markInactive": "Mark Inactive"
   }
 }

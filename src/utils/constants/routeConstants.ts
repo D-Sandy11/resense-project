@@ -31,6 +31,9 @@ export const SETTINGS_ROUTES = {
   //term duration
   TERM_DURATION: "term-duration" + "/*",
 
+  // erp coordinator
+  ERP_COORDINATOR: "erp-coordinator/*",
+
   //Departments
   DEPARTMENTS: "departments/*",
   ACTIVE_DEPARTMENTS: "active-Departments",
@@ -41,19 +44,19 @@ export const SETTINGS_ROUTES = {
   //educational unit
   EDUCATIONAL_UNIT: "educational-units",
 
-  //erp coordinator
-  ERP_COORDINATOR: "erp-coordinator/*",
-
   //board of studies
   BOARD_OF_STUDIES: "board-of-studies" + "/*",
   BOS: "bos",
   // approval based module
   APPROVAL_BASED_MODULE: "approval",
+  // access rights
+  ACCESS_RIGHTS: "access-rights/*",
 };
 
 export const EMPLOYEES_ROUTES = {
   //employee record
   EMPLOYEE_RECORDS: "employee-records",
+
   //employee settings
   EMPLOYEE_SETTINGS: "employee-settings" + "/*",
   FORM_FIELDS: "form-fields",
@@ -80,6 +83,7 @@ export const ERP_COORDINATOR_ROUTES = {
 export const ACADEMIC_ROUTES = {
   COORDINATOR_TYPE: "coordinator-type",
 };
+
 export const ACADEMICS_ROUTES = {
   COURSE_MASTER: "/academics/course-management/masters",
   COURSE_MANAGEMENT: "course-management" + "/*",
@@ -92,4 +96,16 @@ export const ACADEMICS_ROUTES = {
   EVALUATION_TOOLS: "evaluation-tools" + "/*",
   TOOLS: "tools" + "/*",
   TOOLS_ROUTES: "/academics/evaluation-tools/tools",
+};
+
+export const ACCESS_RIGHTS_ROUTES = {
+  USER_TYPES: "user-types/*",
+  POSITIONS: "positions",
+  EMPLOYEES: "employees",
+};
+
+export const USER_TYPES_ROUTES = {
+  STUDENTS: "students",
+  PARENTS: "parents",
+  EMPLOYEES_USER_TYPE: "employee",
 };

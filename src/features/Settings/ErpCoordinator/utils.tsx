@@ -123,11 +123,9 @@ export const overallAndOfficeErpCoordinatorColumns = (): ColumnType<IErpCoordina
     render: (item: string) => <StatusTagComponent item={item} />,
   },
   {
-    title: translator("erpCoordinator.action"),
+    title: "",
     key: "action",
-    render: (item: IErpCoordinatorData) => {
-      return <ErpCoordinatorActionPopoverContainer rowData={item} />;
-    },
+    render: (item: IErpCoordinatorData) => <ErpCoordinatorActionPopoverContainer rowData={item} />,
   },
 ];
 

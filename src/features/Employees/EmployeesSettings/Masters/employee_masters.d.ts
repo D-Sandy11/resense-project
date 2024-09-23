@@ -131,7 +131,6 @@ export interface IDesignationColumn {
 
 export interface IDataType {
   [key: string]: UniqueIdentifier;
-  // key: string;
   designation: string;
 }
 

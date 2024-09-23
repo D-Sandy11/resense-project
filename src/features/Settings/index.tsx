@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import { Link, Navigate, Outlet, Route, Routes, useLocation } from "react-router-dom";
 import HTMLReactParser from "html-react-parser/lib/index";
 
@@ -17,6 +17,7 @@ import EducationalUnit from "@/features/Settings/EducationalUnit/containers";
 import ErpCoordinators from "./ErpCoordinator/containers";
 import BoardOfStudies from "@/features/Settings/BoardOfStudies";
 import ApprovalBasedModule from "@/features/Settings/ApprovalBasedModule/containers";
+import AccessRights from "./AccessRights";
 
 import { settingsMenuOptions, universitySettingsMenuOptions } from "@/features/Settings/utils";
 import translator from "@/i18n/translator";
@@ -39,9 +40,10 @@ const {
   ERP_COORDINATOR,
   BOARD_OF_STUDIES,
   APPROVAL_BASED_MODULE,
+  ACCESS_RIGHTS,
 } = SETTINGS_ROUTES;
 
-const Settings = () => {
+const Settings: React.FC = () => {
   // fetch organisation type
   const {
     data: { attributes },
@@ -149,6 +151,7 @@ const Settings = () => {
           <Route path={ERP_COORDINATOR} element={<ErpCoordinators />} />
           <Route path={BOARD_OF_STUDIES} element={<BoardOfStudies />} />
           <Route path={APPROVAL_BASED_MODULE} element={<ApprovalBasedModule />} />
+          <Route path={ACCESS_RIGHTS} element={<AccessRights />} />
           <Route path="*" element={<Navigate to={UNI_INSTITUTE_DETAILS} replace />} />
         </Routes>
         <Outlet />

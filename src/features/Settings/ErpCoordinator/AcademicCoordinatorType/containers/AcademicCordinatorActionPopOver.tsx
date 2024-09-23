@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import React, { useEffect, useState } from "react";
 import { useFormik } from "formik";
 
@@ -13,14 +14,18 @@ import erpCoordinatorsApi, {
   useUpdateAcademicCordinatorTypeMutation,
 } from "@/features/Settings/ErpCoordinator/api";
 
-import translator from "@/i18n/translator";
-
 import { getActionListArray } from "@/features/Settings/ErpCoordinator/AcademicCoordinatorType/utils";
 import { acdemicCordinatorInitialValues } from "@/features/Settings/ErpCoordinator/AcademicCoordinatorType/utils";
 import { academicValidationSchema } from "@/features/Settings/ErpCoordinator/validations";
 
 import { DELETE, EDIT } from "@/features/Settings/constants";
 import { IActionPopoverAcademicCoordinator } from "@/features/Settings/ErpCoordinator/ErpCoordinator";
+import {
+  AccessRight,
+  formatAccessRightsToApiData,
+  transformAccessRightsData,
+} from "@/shared/AccessRightsTable/FormatAccessRights";
+import { useGetAccessRightsQuery, useUpdateAccessRightsMutation } from "@/shared/AccessRightsTable/api";
 
 const AcademicCordinatorActionPopOver: React.FC<IActionPopoverAcademicCoordinator> = ({ item }) => {
   const dispatch = useAppDispatch();
@@ -51,10 +56,13 @@ const AcademicCordinatorActionPopOver: React.FC<IActionPopoverAcademicCoordinato
       : skipToken,
   );
 
+  const [updateAccessRights] = useUpdateAccessRightsMutation();
+
   useEffect(() => {
     if (isModalOpen) {
       refetch().then(() => setIsDataFetched(true)); // Set state when data is fetched
     }
+    AcademicCordinatorModalBody;
   }, [isModalOpen, refetch]);
 
   useEffect(() => {
@@ -83,10 +91,19 @@ const AcademicCordinatorActionPopOver: React.FC<IActionPopoverAcademicCoordinato
         const { data } = response;
 
         if (data?.success) {
-          setIsModalOpen(!isModalOpen);
-          formik.resetForm();
-          setSelectedAction("");
-          dispatch(erpCoordinatorsApi.util.invalidateTags(["academicCoordinatorsList"]));
+          const accessRightsApiData = formatAccessRightsToApiData(
+            accessRightsData,
+            data?.data?.attributes.uid,
+            "Position",
+          );
+          const updateResponse = await updateAccessRights(accessRightsApiData);
+
+          if (updateResponse?.data?.success) {
+            setIsModalOpen(!isModalOpen);
+            formik.resetForm();
+            setSelectedAction("");
+            dispatch(erpCoordinatorsApi.util.invalidateTags(["academicCoordinatorsList"]));
+          }
         }
       }
       if (selectedAction === DELETE) {
@@ -118,6 +135,29 @@ const AcademicCordinatorActionPopOver: React.FC<IActionPopoverAcademicCoordinato
     onSubmit: onAcademicCoordinatorModalSubmit,
   });
 
+  const [formattedAccessRights, setFormattedAccessRights] = useState<any>();
+
+  const { data: userTypesAccessRights } = useGetAccessRightsQuery(
+    isModalOpen
+      ? {
+          resourceable_id: item.attributes.uid,
+          resourceable_type: "Position",
+        }
+      : skipToken,
+  );
+
+  useEffect(() => {
+    if (userTypesAccessRights?.data) {
+      setFormattedAccessRights(transformAccessRightsData(userTypesAccessRights.data));
+    }
+  }, [userTypesAccessRights]);
+
+  const [accessRightsData, setAccessRightsData] = useState<AccessRight[]>([]);
+
+  const getAccessRightsData = (data: any) => {
+    setAccessRightsData(data);
+  };
+
   return (
     <ErpCoordinatoActionPopoverContext.Provider value={{ confirmDelete, toggleConfirmDelete }}>
       <CustomActionPopoverComponent
@@ -129,15 +169,18 @@ const AcademicCordinatorActionPopOver: React.FC<IActionPopoverAcademicCoordinato
         toggleModal={toggleModal}
         selectedAction={selectedAction}
         setSelectedAction={setSelectedAction}
-        isPrimaryButtonDisabled={!(formik.isValid && formik.dirty)}
+        isPrimaryButtonDisabled={selectedAction !== DELETE && !(formik.isValid && formik.dirty)}
         handleOnModalCancelClick={handleOnModalCancelClick}
-        className={selectedAction === EDIT ? "full-screen-modal" : "rs-org-modal rs-org-modal-sm"}
+        className="full-screen-modal"
       >
-        {selectedAction !== DELETE ? (
-          <AcademicCordinatorModalBody formik={formik} type={"edit"} />
-        ) : (
-          <>{translator("deleteConfirmationModalMsg") + formik.values.coordinatorType} </>
-        )}
+        <AcademicCordinatorModalBody
+          formik={formik}
+          type={"edit"}
+          accessRigthsData={formattedAccessRights}
+          getAccessRightsData={getAccessRightsData}
+          selectedAction={selectedAction}
+          item={item}
+        />
       </CustomActionPopoverComponent>
     </ErpCoordinatoActionPopoverContext.Provider>
   );

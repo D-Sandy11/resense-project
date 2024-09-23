@@ -1,0 +1,169 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import React, { useEffect, useState } from "react";
+
+import { AntdButton, AntdFlex, AntdInput, AntdTypography } from "@/core/AntdWrappers";
+
+import CustomDraggableRowTable from "@/shared/CustomDraggableRowsTable";
+import { CustomTable } from "@/shared/CustomTable";
+import CustomModal from "@/shared/CustomModal";
+
+import translator from "@/i18n/translator";
+import { draggablePositionColumns, positionColumn } from "../utils";
+
+import { IPositionData, IPositionReorder } from "../Positions";
+import { useGetPositionsListQuery } from "../api";
+import PositionsModal from "../containers/PositionsModal";
+import { transformAccessRightsData } from "@/shared/AccessRightsTable/FormatAccessRights";
+import { useGetUserTypesAccessRightsQuery } from "../../UserTypes/api";
+import { EMPLOYEE } from "../../UserTypes/utils";
+import { SearchOutlined } from "@/core/AntdIconsWrappers";
+import { themeConfig } from "@/ThemeConfig";
+
+const { Text } = AntdTypography;
+
+// use DragHandle component exported from this file
+
+interface IPositionsComponent {
+  handleDoneButtonClick: () => void;
+  handleReorderCancelButtonClick: () => void;
+  handleReorderButtonClick: () => void;
+  handleRowReorder: (reorderedData: IPositionReorder[]) => void;
+  handleCreatePosition: () => void;
+  isReordering: boolean;
+  data: IPositionReorder[];
+  formik: any;
+  getAccessRightsData: (values: any) => void;
+  handleOnModalCancel: () => void;
+  isPositionsModalOpen: boolean;
+  togglePositionsModal: () => void;
+}
+
+const PositionsComponent: React.FC<IPositionsComponent> = ({
+  handleDoneButtonClick,
+  handleReorderCancelButtonClick,
+  handleReorderButtonClick,
+  handleRowReorder,
+  handleCreatePosition,
+  isReordering,
+  data,
+  formik,
+  getAccessRightsData,
+  handleOnModalCancel,
+  isPositionsModalOpen,
+  togglePositionsModal,
+}) => {
+  const { data: positionsData } = useGetPositionsListQuery();
+
+  const [filteredData, setFilteredData] = useState(positionsData?.data || []);
+
+  const { data: userTypesAccessRights } = useGetUserTypesAccessRightsQuery({
+    user_type: EMPLOYEE,
+  });
+
+  const [formattedAccessRights, setFormattedAccessRights] = useState<any>();
+
+  useEffect(() => {
+    if (userTypesAccessRights?.data) {
+      setFormattedAccessRights(transformAccessRightsData(userTypesAccessRights.data));
+    }
+  }, [userTypesAccessRights]);
+
+  useEffect(() => {
+    if (positionsData?.data) {
+      setFilteredData(positionsData.data);
+    }
+  }, [positionsData]);
+
+  const handleOnSearch = (text: string) => {
+    if (text) {
+      const filtered = positionsData?.data?.filter((item: IPositionData) => {
+        return (
+          item?.attributes?.name?.toLowerCase().includes(text.toLowerCase()) ||
+          item?.attributes?.position_type?.toLowerCase().includes(text.toLowerCase())
+        );
+      });
+      setFilteredData(filtered);
+    } else {
+      setFilteredData(positionsData?.data || []);
+    }
+  };
+
+  return (
+    <>
+      <AntdFlex vertical gap="middle" className="rs-card bg-light flex-1 ovf-y">
+        <AntdFlex justify="space-between" gap="small" align="center" className="px-1 pt-1">
+          <Text className="fw-bold">{translator("accessRights.positions.positions")}</Text>
+          <AntdFlex gap={10}>
+            {!isReordering ? (
+              <>
+                <AntdInput
+                  className="rs-search-box rs-search-box-sm fs-2 py-0.5 rs-search-box-clear"
+                  placeholder={translator("accessRights.positions.searchPositions")}
+                  prefix={<SearchOutlined style={{ color: themeConfig.token.secondaryGrey }} />}
+                  onChange={(event) => handleOnSearch(event.target.value)}
+                  allowClear
+                />
+
+                <AntdButton onClick={handleReorderButtonClick} type="primary" ghost>
+                  {translator("accessRights.positions.reorder")}
+                </AntdButton>
+                <AntdButton onClick={togglePositionsModal} type="primary">
+                  {translator("accessRights.positions.createPosition")}
+                </AntdButton>
+              </>
+            ) : (
+              <>
+                <AntdButton onClick={handleReorderCancelButtonClick} type="primary" ghost>
+                  {translator("modal.cancelButtonText")}
+                </AntdButton>
+                <AntdButton onClick={handleDoneButtonClick} type="primary">
+                  {translator("employeeMasters.designation.doneButton")}
+                </AntdButton>
+              </>
+            )}
+          </AntdFlex>
+        </AntdFlex>
+        <AntdFlex className="flex-1 ovf-y p-1">
+          {!isReordering ? (
+            <CustomTable
+              scroll={{ y: "true" }}
+              dataSource={filteredData}
+              columns={positionColumn()}
+              isPagination={false}
+              className="rs-org-scroll-table"
+            />
+          ) : (
+            <CustomDraggableRowTable<IPositionReorder>
+              data={data}
+              columns={draggablePositionColumns}
+              rowKey="key"
+              onRowReorder={handleRowReorder}
+            />
+          )}
+        </AntdFlex>
+
+        <CustomModal
+          title={translator("accessRights.positions.createPosition")}
+          isOpen={isPositionsModalOpen}
+          closable={false}
+          footer={null}
+          width={700}
+          primaryButtonText={translator("employeeMasters.createButton")}
+          cancelText={translator("employeeMasters.cancelButton")}
+          handlePrimaryButtonClick={handleCreatePosition}
+          handleOnCancel={handleOnModalCancel}
+          isPrimaryButtonDisabled={false}
+          className="full-screen-modal"
+        >
+          <PositionsModal
+            getAccessRightsData={getAccessRightsData}
+            accessRightsData={formattedAccessRights}
+            formik={formik}
+          />
+        </CustomModal>
+      </AntdFlex>
+    </>
+  );
+};
+
+export default PositionsComponent;
