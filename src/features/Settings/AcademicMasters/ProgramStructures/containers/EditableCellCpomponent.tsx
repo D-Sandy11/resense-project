@@ -132,6 +132,10 @@ const EditableCell: React.FC<React.PropsWithChildren<IEditableCell>> = ({
   if (finalExamApplicable === NO && isFinalExamConductions) {
     childNode = <span>{NA}</span>;
   } else if (editable) {
+    // Clear the field when switching
+    if (finalExamApplicable === YES && isFinalExamConductions) {
+      rowForm.setFieldsValue({ [dataIndex]: undefined });
+    }
     childNode = (
       <AntdForm.Item
         required
@@ -141,7 +145,12 @@ const EditableCell: React.FC<React.PropsWithChildren<IEditableCell>> = ({
         validateTrigger={["onChange"]}
         initialValue={getInitialValue()}
       >
-        <AntdSelect disabled={isFieldDisabled} options={getOptions(dataIndex)} onChange={handleOnChange} />
+        <AntdSelect
+          disabled={isFieldDisabled}
+          options={getOptions(dataIndex)}
+          onChange={handleOnChange}
+          placeholder={translator("settings.academicMasters.programStructure.selectOption")}
+        />
       </AntdForm.Item>
     );
   }

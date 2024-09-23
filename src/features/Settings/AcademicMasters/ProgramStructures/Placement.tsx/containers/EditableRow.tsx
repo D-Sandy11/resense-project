@@ -38,7 +38,7 @@ const EditableRow: React.FC<IsEditableRowProps> = ({
         <AntdRow key={`${placementData.key}-${termIndex}`} align="middle">
           <AntdCol span={8} className="pb-1">
             <AntdTypography.Text>
-              {translator("settings.academicMasters.programStructure.term")}-{toRoman(termIndex + 1)}
+              {translator("settings.academicMasters.programStructure.term")} {toRoman(termIndex + 1)}
             </AntdTypography.Text>
           </AntdCol>
           <AntdCol span={16} flex="auto">

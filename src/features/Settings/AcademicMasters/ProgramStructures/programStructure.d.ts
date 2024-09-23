@@ -52,10 +52,10 @@ interface IClassDetailData {
   key?: string | number | undefined;
   uid: string | number;
   class_name: string;
-  class_duration: string | number;
-  no_of_academic_terms: string | number;
-  final_exam_applicable: string;
-  final_exam_conduction: string;
+  class_duration?: string | number;
+  no_of_academic_terms?: string | number;
+  final_exam_applicable?: string;
+  final_exam_conduction?: string;
 }
 
 interface ITermTypeData {

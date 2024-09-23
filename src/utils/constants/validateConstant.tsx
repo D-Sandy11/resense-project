@@ -12,7 +12,7 @@ export const passwordRegExp = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[#@$!%*?&])[A
 export const otpRegExp = /^\d$/;
 
 //Allow only alphabets and white spaces
-export const nameRegx = /^[A-Za-z ]+$/;
+export const nameRegx = /^[A-Za-z0-9 ]+$/;
 
 export const roleRegx = /^super_admin$/;
 

@@ -158,8 +158,8 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
     if (!isDeleteSelected && !isEditSelected && isModalOpen) {
       const extractedData = data?.data?.attributes?.ae_pattern?.map((item) => ({
         class_name: item.class_name,
-        class_duration: item.class_duration,
-        no_of_academic_terms: item.no_of_academic_terms,
+        class_duration: item.class_duration ?? "",
+        no_of_academic_terms: item.no_of_academic_terms ?? "",
       }));
 
       // Set the extracted data to state
@@ -549,6 +549,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
             item={item}
             formName={formName}
             isDeleteSelected={isDeleteSelected}
+            isEditSelected={isEditSelected}
             form={form}
             handleOnNameSubmit={handleOnNameSubmit}
             selectOptions={systemConstantsData?.data}

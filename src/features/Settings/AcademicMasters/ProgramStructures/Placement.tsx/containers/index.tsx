@@ -46,7 +46,16 @@ export const newColumns = (initialStartTermNumber: number, aePattern: number, se
           switch (true) {
             case placementData.class_duration === 1 && placementData.no_of_academic_terms === 1:
               terms.push(`AY-${startTermNumber}`);
+              lastUsedTerm = startTermNumber + 1;
+              startTermNumber += 1;
               break;
+
+            case placementData.class_duration === 1.5 && placementData.no_of_academic_terms === 1:
+              terms.push(`AY-${startTermNumber}`);
+              lastUsedTerm = startTermNumber + 1;
+              startTermNumber += 1;
+              break;
+
             // Case 1: Class duration is 1 year with 2 academic terms
             case placementData.class_duration === 1 && placementData.no_of_academic_terms === 2:
               // Add the first academic term as AY-{startTermNumber}
