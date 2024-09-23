@@ -4,7 +4,6 @@ import QuestionBankModalBody from "@/features/Academics/QuestionBank/components/
 import DifficultyLevelContainer from "@/features/Academics/QuestionBank/DifficultyLevel/containers/index";
 import ComprehensiveQuestionModalBody from "@/features/Academics/QuestionBank/components/ComprehensiveQuestionModalBody.tsx";
 
-import { useLocation, useNavigate } from "react-router-dom";
 import { skipToken } from "@reduxjs/toolkit/query";
 import { AntdForm } from "@/core/AntdWrappers";
 import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
@@ -15,7 +14,6 @@ import {
   useUpdateQuestionBankMutation,
 } from "@/features/Academics/QuestionBank/api";
 
-import { ACADEMICS_ROUTES } from "@/utils/constants/routeConstants";
 import {
   getOptionsByType,
   initialValue,
@@ -30,13 +28,7 @@ import {
   IQuestionBankEditApiRequestData,
   ISubQuestion,
 } from "@/features/Academics/QuestionBank/QuestionBank";
-import {
-  DELETE,
-  DELETE_FORM,
-  DIFFICULTY_LEVEL_ROUTE,
-  QUESTION_TYPE,
-  UPDATE_FORM,
-} from "@/features/Academics/QuestionBank/constant";
+import { DELETE, DELETE_FORM, QUESTION_TYPE, UPDATE_FORM } from "@/features/Academics/QuestionBank/constant";
 
 interface IActionPopoverContainer {
   item: IQuestionBankApiResponseData;
@@ -44,12 +36,7 @@ interface IActionPopoverContainer {
 
 const { COMPREHENSION } = QUESTION_TYPE;
 
-const { DIFFICULTY_LEVEL } = ACADEMICS_ROUTES;
 const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => {
-  const navigate = useNavigate();
-  const location = useLocation();
-  const currentPath: string = location.pathname.split("/").pop() ?? "";
-
   const [form] = AntdForm.useForm();
   const [sub_question_form] = AntdForm.useForm();
 
@@ -57,6 +44,8 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
 
   const [selectedAction, setSelectedAction] = useState<string | null>(null);
   const [subQuestions, setSubQuestions] = useState<ISubQuestion[]>([]);
+
+  const [openDifficultyLevel, setOpenDifficultyLevel] = useState<boolean>(false);
 
   const isDeleteAction = selectedAction === DELETE;
   const formName = isDeleteAction ? DELETE_FORM : UPDATE_FORM;
@@ -191,7 +180,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
   };
 
   const handleButtonClick = () => {
-    navigate(DIFFICULTY_LEVEL);
+    setOpenDifficultyLevel(true);
   };
 
   const handleRemoveOption = (key: string) => {
@@ -245,66 +234,66 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
 
   return (
     <>
-      {currentPath === DIFFICULTY_LEVEL_ROUTE ? (
-        <DifficultyLevelContainer />
-      ) : (
-        <NewCustomActionPopoverComponent
-          formName={formName}
-          actionListArray={programActionList}
-          form={form}
-          isOpen={isOpen}
-          togglePopoverOpen={togglePopoverOpen}
-          isModalOpen={isModalOpen}
-          toggleModal={toggleModal}
-          selectedAction={selectedAction || ""}
-          setSelectedAction={setSelectedAction}
-          className={!isDeleteAction ? "full-screen-modal" : "rs-org-modal rs-org-modal-sm"}
-        >
-          {showQuestionBank?.question_type === COMPREHENSION ? (
-            <ComprehensiveQuestionModalBody
-              form={form}
-              sub_question_form={sub_question_form}
-              formName={formName}
-              handleOnSubmitForm={isDeleteAction ? handleOnDelete : handleOnSubmitForm}
-              difficultyLevel={questionBankDropdownList?.data?.difficulty_level}
-              questionTypes={questionBankDropdownList?.data?.question_types}
-              initialValues={initialValues}
-              handleAddOptions={handleAddOptions}
-              options={options}
-              isDeleteAction={isDeleteAction}
-              handleOnCancelSubModal={handleOnCancelSubModal}
-              isSubModalOpen={isSubModalOpen}
-              handleAddSubQuestion={handleAddSubQuestion}
-              handleSubModalSubmit={handleSubModalSubmit}
-              subQuestions={subQuestions}
-              handleDeleteSubQuestion={handleDeleteSubQuestion}
-              handleButtonClick={handleButtonClick}
-              handleRemoveOption={handleRemoveOption}
-              handleSetOptions={handleSetOptions}
-              handleOptionChange={handleOptionChange}
-            />
-          ) : (
-            <QuestionBankModalBody
-              form={form}
-              formName={formName}
-              handleOnSubmitForm={isDeleteAction ? handleOnDelete : handleOnSubmitForm}
-              difficultyLevel={questionBankDropdownList?.data?.difficulty_level}
-              options={options}
-              questionType={showQuestionBank?.question_type || ""}
-              initialValues={initialValues}
-              handleAddOptions={handleAddOptions}
-              isDeleteAction={isDeleteAction}
-              handleButtonClick={handleButtonClick}
-              isSubQuestion={false}
-              questionTypes={questionBankDropdownList?.data?.question_types}
-              handleRemoveOption={handleRemoveOption}
-              handleSetOptions={handleSetOptions}
-              isEditSubQuestion={false}
-              handleOptionChange={handleOptionChange}
-            />
-          )}
-        </NewCustomActionPopoverComponent>
+      {openDifficultyLevel === true && (
+        <DifficultyLevelContainer isModalOpen={openDifficultyLevel} toggleModalOpen={setOpenDifficultyLevel} />
       )}
+
+      <NewCustomActionPopoverComponent
+        formName={formName}
+        actionListArray={programActionList}
+        form={form}
+        isOpen={isOpen}
+        togglePopoverOpen={togglePopoverOpen}
+        isModalOpen={isModalOpen}
+        toggleModal={toggleModal}
+        selectedAction={selectedAction || ""}
+        setSelectedAction={setSelectedAction}
+        className={!isDeleteAction ? "full-screen-modal" : "rs-org-modal rs-org-modal-sm"}
+      >
+        {showQuestionBank?.question_type === COMPREHENSION ? (
+          <ComprehensiveQuestionModalBody
+            form={form}
+            sub_question_form={sub_question_form}
+            formName={formName}
+            handleOnSubmitForm={isDeleteAction ? handleOnDelete : handleOnSubmitForm}
+            difficultyLevel={questionBankDropdownList?.data?.difficulty_level}
+            questionTypes={questionBankDropdownList?.data?.question_types}
+            initialValues={initialValues}
+            handleAddOptions={handleAddOptions}
+            options={options}
+            isDeleteAction={isDeleteAction}
+            handleOnCancelSubModal={handleOnCancelSubModal}
+            isSubModalOpen={isSubModalOpen}
+            handleAddSubQuestion={handleAddSubQuestion}
+            handleSubModalSubmit={handleSubModalSubmit}
+            subQuestions={subQuestions}
+            handleDeleteSubQuestion={handleDeleteSubQuestion}
+            handleButtonClick={handleButtonClick}
+            handleRemoveOption={handleRemoveOption}
+            handleSetOptions={handleSetOptions}
+            handleOptionChange={handleOptionChange}
+          />
+        ) : (
+          <QuestionBankModalBody
+            form={form}
+            formName={formName}
+            handleOnSubmitForm={isDeleteAction ? handleOnDelete : handleOnSubmitForm}
+            difficultyLevel={questionBankDropdownList?.data?.difficulty_level}
+            options={options}
+            questionType={showQuestionBank?.question_type || ""}
+            initialValues={initialValues}
+            handleAddOptions={handleAddOptions}
+            isDeleteAction={isDeleteAction}
+            handleButtonClick={handleButtonClick}
+            isSubQuestion={false}
+            questionTypes={questionBankDropdownList?.data?.question_types}
+            handleRemoveOption={handleRemoveOption}
+            handleSetOptions={handleSetOptions}
+            isEditSubQuestion={false}
+            handleOptionChange={handleOptionChange}
+          />
+        )}
+      </NewCustomActionPopoverComponent>
     </>
   );
 };

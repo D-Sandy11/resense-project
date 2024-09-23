@@ -99,7 +99,7 @@ const questionBankApi = createApi({
         data,
         showSuccesNotification: true,
       }),
-      invalidatesTags: [DIFFICULTY_LEVEL],
+      invalidatesTags: [DIFFICULTY_LEVEL, QUESTION_BANK_DROPDOWN],
     }),
     deleteDifficultyLevel: builder.mutation<ICreateDifficultyLevelApiResponse, string | undefined>({
       query: (id) => ({
@@ -107,7 +107,7 @@ const questionBankApi = createApi({
         method: DELETE,
         showSuccesNotification: true,
       }),
-      invalidatesTags: [DIFFICULTY_LEVEL],
+      invalidatesTags: [DIFFICULTY_LEVEL, QUESTION_BANK_DROPDOWN],
     }),
     fetchQuestionType: builder.query<IQuestionTypeListResponse, IQuestionTypeListRequest>({
       query: (data) => ({

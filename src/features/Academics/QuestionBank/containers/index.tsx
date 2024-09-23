@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
 
 import QuestionBankComponent from "@/features/Academics/QuestionBank/components/index.tsx";
 import DifficultyLevelContainer from "@/features/Academics/QuestionBank/DifficultyLevel/containers/index.tsx";
@@ -13,10 +12,9 @@ import {
 } from "@/features/Academics/QuestionBank/api.ts";
 
 import { filterData, getOptionsByType, questionBankColumns } from "@/features/Academics/QuestionBank/utils.tsx";
-import { ACADEMICS_ROUTES } from "@/utils/constants/routeConstants";
 import { mapValuesWithLabels } from "@/utils/mapKeyWithLabels";
 
-import { DIFFICULTY_LEVEL_ROUTE, QUESTION_TYPE } from "@/features/Academics/QuestionBank/constant.ts";
+import { QUESTION_TYPE } from "@/features/Academics/QuestionBank/constant.ts";
 import {
   IDropdownValues,
   IFilterValues,
@@ -27,20 +25,16 @@ import {
   ISubQuestion,
 } from "@/features/Academics/QuestionBank/QuestionBank";
 
-const { DIFFICULTY_LEVEL } = ACADEMICS_ROUTES;
 const { COMPREHENSION } = QUESTION_TYPE;
 
 const QuestionBank = () => {
   const [form] = AntdForm.useForm();
   const [sub_question_form] = AntdForm.useForm();
 
-  const navigate = useNavigate();
-  const location = useLocation();
-  const currentPath: string = location.pathname.split("/").pop() ?? "";
-
   const [options, setOptions] = useState({});
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
   const [questionType, setQuestionType] = useState<string>("");
+  const [openDifficultyLevel, setOpenDifficultyLevel] = useState<boolean>(false);
   const toggleModal = () => setIsModalOpen(!isModalOpen);
 
   // Search Filter
@@ -274,7 +268,7 @@ const QuestionBank = () => {
   };
 
   const handleButtonClick = () => {
-    navigate(DIFFICULTY_LEVEL);
+    setOpenDifficultyLevel(true);
   };
 
   const handleRemoveOption = (key: string, isSubQuestion = false) => {
@@ -321,44 +315,44 @@ const QuestionBank = () => {
 
   return (
     <>
-      {currentPath === DIFFICULTY_LEVEL_ROUTE ? (
-        <DifficultyLevelContainer />
-      ) : (
-        <QuestionBankComponent
-          isModalOpen={isModalOpen}
-          handleCreateClick={toggleModal}
-          handleOnCancel={handleOnCancel}
-          questionBankList={modifiedQuestionBank}
-          questionBankDropdownList={questionBankDropdownList?.data}
-          questionBankCount={questionBankList?.count ?? 0}
-          onDropdownChange={onDropdownChange}
-          handleOnSubmitForm={handleOnSubmitForm}
-          isLoading={isLoading}
-          handleOnSearch={handleOnSearch}
-          handleTableChange={handleTableChange}
-          selectedRowKeys={selectedRowKeys}
-          onSelectChange={onSelectChange}
-          filteredColumns={filteredColumns}
-          setCurrentPage={setCurrentPage}
-          pageSize={pageSize}
-          setPageSize={setPageSize}
-          form={form}
-          options={options}
-          questionType={questionType}
-          handleAddOptions={handleAddOptions}
-          handleOnCancelSubModal={handleOnCancelSubModal}
-          isSubModalOpen={isSubModalOpen}
-          handleAddSubQuestion={handleAddSubQuestion}
-          handleSubModalSubmit={handleSubModalSubmit}
-          subQuestions={subQuestions}
-          sub_question_form={sub_question_form}
-          handleDeleteSubQuestion={handleDeleteSubQuestion}
-          handleButtonClick={handleButtonClick}
-          handleRemoveOption={handleRemoveOption}
-          handleSetOptions={handleSetOptions}
-          handleOptionChange={handleOptionChange}
-        />
+      {openDifficultyLevel === true && (
+        <DifficultyLevelContainer isModalOpen={openDifficultyLevel} toggleModalOpen={setOpenDifficultyLevel} />
       )}
+
+      <QuestionBankComponent
+        isModalOpen={isModalOpen}
+        handleCreateClick={toggleModal}
+        handleOnCancel={handleOnCancel}
+        questionBankList={modifiedQuestionBank}
+        questionBankDropdownList={questionBankDropdownList?.data}
+        questionBankCount={questionBankList?.count ?? 0}
+        onDropdownChange={onDropdownChange}
+        handleOnSubmitForm={handleOnSubmitForm}
+        isLoading={isLoading}
+        handleOnSearch={handleOnSearch}
+        handleTableChange={handleTableChange}
+        selectedRowKeys={selectedRowKeys}
+        onSelectChange={onSelectChange}
+        filteredColumns={filteredColumns}
+        setCurrentPage={setCurrentPage}
+        pageSize={pageSize}
+        setPageSize={setPageSize}
+        form={form}
+        options={options}
+        questionType={questionType}
+        handleAddOptions={handleAddOptions}
+        handleOnCancelSubModal={handleOnCancelSubModal}
+        isSubModalOpen={isSubModalOpen}
+        handleAddSubQuestion={handleAddSubQuestion}
+        handleSubModalSubmit={handleSubModalSubmit}
+        subQuestions={subQuestions}
+        sub_question_form={sub_question_form}
+        handleDeleteSubQuestion={handleDeleteSubQuestion}
+        handleButtonClick={handleButtonClick}
+        handleRemoveOption={handleRemoveOption}
+        handleSetOptions={handleSetOptions}
+        handleOptionChange={handleOptionChange}
+      />
     </>
   );
 };

@@ -38,6 +38,7 @@ const QuestionTypeModalBody: React.FC<IQuestionTypeModalBody> = ({
   const [selectedQuestionType, setSelectedQuestionType] = useState<string | undefined>(undefined);
 
   const handleSelect = (value: string) => {
+    form.resetFields();
     setSelectedQuestionType(value);
     handleSetOptions(value);
     onDropdownChange(value);

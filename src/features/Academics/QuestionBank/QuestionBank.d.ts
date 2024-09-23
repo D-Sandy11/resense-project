@@ -267,7 +267,6 @@ export interface IDifficultyLevelComponenet {
   toggleModalOpen: () => void;
   handleOnSubmit: (values: IDifficultyLevelApiResponseAttributes) => void;
   handleOnCancel: () => void;
-  handleArrowClick: () => void;
 }
 
 export interface IDifficultyLevelModalBody {
@@ -310,4 +309,8 @@ export interface IDifficultyLevelColumns {
   fixed?: "left" | "right" | boolean;
   width?: number;
   render?: (_: string, record: IDifficultyLevelApiResponseData) => JSX.Element;
+}
+export interface IDifficultyLevelContainer {
+  isModalOpen: boolean;
+  toggleModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
 }
