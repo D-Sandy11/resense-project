@@ -503,7 +503,8 @@
         "cancel": "Cancel",
         "create": "Create",
         "upload": "Upload",
-        "continue": "Continue"
+        "continue": "Continue",
+        "saveAndnext": "Save & Next"
       },
       "modalTitle": {
         "edit": "Edit Program",
@@ -525,12 +526,12 @@
         "closureYear": "Closure Year"
       },
       "confirmModal": {
-        "title": "Cancel Program",
-        "message": "If you cancel, the added information will be lost. Are you sure you want to cancel program?"
+        "title": "Cancel Program Creation",
+        "message": "If you cancel, the added information will be lost. Are you sure you want to cancel Program Creation?"
       },
       "programInfo": {
         "programPrimary": "Program Primary Details",
-        "parentProgramfacultyTitle": "Parent program faculty and code details",
+        "parentProgramfacultyTitle": "Parent Program, Faculty and Code Details",
         "newSystemGenerated": "New - System Generated",
         "newEnterManually": "New - Enter Manually",
         "yes": "Yes",
@@ -554,7 +555,7 @@
           "subFacultyOfStudy": "Sub-faculty of Study",
           "instituteProgramCode": "Institute Program Code (if applicable)",
           "blunodeProgramCode": "BluNode Program Code",
-          "firstYearDepartmentApplicable": "First-Year Department Applicable",
+          "firstYearDepartmentApplicable": "First Year Department Applicable",
           "branchTransferApplicable": "Branch Transfer Applicable",
           "cbcsElectiveSystem": "Implementation of CBCS / Elective Course System",
           "yearOfImplementation": "Year of Implementation",
@@ -578,7 +579,7 @@
           "parentProgram": "Please select parent program",
           "facultyOfStudy": "Please select faculty of study",
           "subFacultyOfStudy": "Please select sub-faculty of study",
-          "instituteProgramCodeAlphanumeric": "Institute program code must be alphanumeric",
+          "instituteProgramCodeAlphanumeric": "Institute program code must be 10 digit alphanumeric.",
           "blunodeProgramCode": "Please select BluNode program code",
           "blunodeProgramCodeInput": "Please Enter BluNode program code",
           "blunodeProgramCodeRegex": "Program code must be alphanumeric and 2-4 characters long",
@@ -587,6 +588,9 @@
           "cbcsElectiveSystem": "Please select if CBCS / Elective Course System",
           "yearOfImplementation": "Please select Year of Implementation",
           "documentUpload": "Please upload a Document"
+        },
+        "button": {
+          "uploadBtn": "Click to Upload"
         }
       },
       "programStructure": {
@@ -600,16 +604,27 @@
           "termDisplaypreference": "Please select term display preference"
         }
       },
+      "qualification": {
+        "title1": "Section A - Basic Qualification Title",
+        "title2": "Section B - Advance Qualification Title",
+        "heading": {
+          "multipleExit": "Multiple Exit",
+          "honors": "Honors"
+        },
+        "errorMsg": {
+          "pleaseSelectMultipleExit": "Please select multiple Exit."
+        }
+      },
       "closeProgram": {
         "closureYearLabel": "Closure Year",
         "closureYearMsg": "Please select closure year"
       },
       "stepper": {
         "label": {
-          "ProgramInfo": "Program Info",
+          "ProgramInfo": "Program Info.",
           "ProgramStructure": "Program Structure",
-          "QualificationTitle": "Qualification Title(Degree)",
-          "BatchWiseInfo": "Batch-wise Info"
+          "QualificationTitle": "Qualification Title (Degree)",
+          "BatchWiseInfo": "Batch-wise Info."
         }
       }
     },

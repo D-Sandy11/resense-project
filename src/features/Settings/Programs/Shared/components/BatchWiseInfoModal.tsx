@@ -2,7 +2,7 @@
 import React from "react";
 import { AntdDivider, AntdFlex, AntdForm, AntdTypography } from "@/core/AntdWrappers";
 import { CustomEditableRowTable } from "@/shared/CustomEditableRowTable";
-import { affiliationTypeColumn, intakeInformationColumn } from "@/features/Settings/Programs/utils";
+import { affiliationTypeColumn, intakeInformationColumn, validateDetails } from "@/features/Settings/Programs/utils";
 import { FORM_KEYS } from "../../constants";
 
 const { PROGRAM_AFFILIATION, PROGRAM_INTAKE } = FORM_KEYS;
@@ -13,30 +13,23 @@ const BatchWiseInfoModal: React.FC<any> = ({
   commencementYearData,
   affiliationTypeData,
   isViewMode,
+  isDraft,
+  handleDelete,
 }) => {
-  // const initialAffiliationTypeDataSource = [
-  //   { key: "1", applicable_from: "2002-2003", affiliation_type: "", applicable_till: "" },
-  // ];
-
-  // const initialIntakeInformationDataSource = [
-  //   {
-  //     applicable_from: "2002-2003",
-  //     registration_year_intake: "",
-  //     lateral_entry_intake: "",
-  //     additional_div_intake: "",
-  //     applicable_till: "",
-  //   },
-  // ];
-
   return (
     <>
-      <AntdFlex vertical={true}>
+      <AntdFlex vertical={true} gap={22} className="px-0.5">
         <AntdTypography.Text className="fs-5 fw-medium">Intake Information</AntdTypography.Text>
-        <AntdForm.Item name={PROGRAM_INTAKE} rules={[]}>
+        <AntdForm.Item
+          name={PROGRAM_INTAKE}
+          rules={isViewMode || isDraft ? [] : [{ validator: validateDetails(PROGRAM_INTAKE) }]}
+        >
           <CustomEditableRowTable
-            initialDataSource={form.getFieldValue(PROGRAM_INTAKE)} //initialIntakeInformationDataSource
+            initialDataSource={form.getFieldValue(PROGRAM_INTAKE)}
+            dataSource={form.getFieldValue(PROGRAM_INTAKE)}
             columns={intakeInformationColumn(commencementYearData)}
             handleSave={(row) => handleSave(row, PROGRAM_INTAKE)}
+            handleDelete={(row: any) => handleDelete(row, PROGRAM_INTAKE)}
             showActions={false}
             enableRowSelection={false}
             showAddItem={false}
@@ -47,13 +40,18 @@ const BatchWiseInfoModal: React.FC<any> = ({
 
       <AntdDivider />
 
-      <AntdFlex vertical={true}>
+      <AntdFlex vertical={true} gap={22} className="px-0.5">
         <AntdTypography.Text className="fs-5 fw-medium">Affiliation Type</AntdTypography.Text>
-        <AntdForm.Item name={PROGRAM_AFFILIATION} rules={[]}>
+        <AntdForm.Item
+          name={PROGRAM_AFFILIATION}
+          rules={isViewMode || isDraft ? [] : [{ validator: validateDetails(PROGRAM_AFFILIATION) }]}
+        >
           <CustomEditableRowTable
-            initialDataSource={form.getFieldValue(PROGRAM_AFFILIATION)} //initialAffiliationTypeDataSource
+            initialDataSource={form.getFieldValue(PROGRAM_AFFILIATION)}
+            dataSource={form.getFieldValue(PROGRAM_AFFILIATION)}
             columns={affiliationTypeColumn(commencementYearData, affiliationTypeData)}
             handleSave={(row) => handleSave(row, PROGRAM_AFFILIATION)}
+            handleDelete={(row: any) => handleDelete(row, PROGRAM_AFFILIATION)}
             showActions={false}
             enableRowSelection={false}
             showAddItem={false}

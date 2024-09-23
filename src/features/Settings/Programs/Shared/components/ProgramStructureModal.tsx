@@ -52,178 +52,199 @@ const ProgramStructureModal: React.FC<IProgramStructureModal> = ({
 
   return (
     <>
-      <AntdTypography.Title level={5} className="left-align-title">
-        {translator("settings.program.programStructure.title")}
-      </AntdTypography.Title>
-      <AntdRow gutter={16}>
-        <AntdCol span={8}>
-          <AntdForm.Item
-            label={translator("settings.program.programStructure.label.programStructureName")}
-            name={PROGRAM_STRUCTURE}
-            rules={[
-              { required: true, message: translator("settings.program.programStructure.message.programStructure") },
-            ]}
-          >
-            <AntdSelect
-              disabled={isEditMode || isViewMode}
-              options={programStructureOptions}
-              onChange={handleOnProgramStructure}
-            />
-          </AntdForm.Item>
-        </AntdCol>
-        <AntdCol span={8}>
-          <AntdForm.Item
-            hidden={!isTermDisplayPreference}
-            label={translator("settings.program.programStructure.label.termDisplaypreference")}
-            name={TERM_DISPLAY_PREFERENCE}
-            rules={[
-              {
-                required: isTermDisplayPreference,
-                message: translator("settings.program.programStructure.message.termDisplaypreference"),
-              },
-            ]}
-          >
-            <AntdSelect disabled={isViewMode} options={systemConstantsData?.term_display_pref} />
-          </AntdForm.Item>
-        </AntdCol>
-      </AntdRow>
-      <AntdDivider />
+      <AntdFlex vertical gap={22}>
+        <AntdTypography.Title level={5} className=" fw-medium left-align-title">
+          {translator("settings.program.programStructure.title")}
+        </AntdTypography.Title>
+
+        <AntdFlex vertical className="px-0.5">
+          <AntdRow gutter={152}>
+            <AntdCol span={8}>
+              <AntdForm.Item
+                label={translator("settings.program.programStructure.label.programStructureName")}
+                name={PROGRAM_STRUCTURE}
+                rules={[
+                  { required: true, message: translator("settings.program.programStructure.message.programStructure") },
+                ]}
+              >
+                <AntdSelect
+                  disabled={isEditMode || isViewMode}
+                  options={programStructureOptions}
+                  onChange={handleOnProgramStructure}
+                />
+              </AntdForm.Item>
+            </AntdCol>
+            <AntdCol span={8}>
+              <AntdForm.Item
+                hidden={!isTermDisplayPreference}
+                label={translator("settings.program.programStructure.label.termDisplaypreference")}
+                name={TERM_DISPLAY_PREFERENCE}
+                rules={[
+                  {
+                    required: isTermDisplayPreference,
+                    message: translator("settings.program.programStructure.message.termDisplaypreference"),
+                  },
+                ]}
+              >
+                <AntdSelect disabled={isViewMode} options={systemConstantsData?.term_display_pref} />
+              </AntdForm.Item>
+            </AntdCol>
+          </AntdRow>
+        </AntdFlex>
+      </AntdFlex>
+
+      <AntdDivider className="mt-0" />
+
       {selectedProgramStructure !== null && (
-        <AntdFlex vertical={true}>
+        <AntdFlex vertical>
           {/* Primary information */}
-          <AntdFlex vertical={true} gap={20}>
-            <AntdTypography.Text className="fs-5 fw-medium">
+          <AntdFlex vertical gap={22}>
+            <Text className="fs-5 fw-medium">
               {translator("settings.academicMasters.programStructure.primaryInformation")}
-            </AntdTypography.Text>
-            <AntdRow gutter={152}>
-              <AntdCol span={8}>
-                <Text className="fs-3 form-label-text d-block mb-0.5">
-                  {translator("settings.academicMasters.programStructure.programStructureName")}
-                </Text>
+            </Text>
+            <AntdFlex vertical className="px-0.5">
+              <AntdRow gutter={152} className="pb-1">
+                <AntdCol span={8}>
+                  <Text className="fs-3 form-label-text d-block mb-0.5">
+                    {translator("settings.academicMasters.programStructure.programStructureName")}
+                  </Text>
 
-                <Text className="fs-4 form-text">{programStructureData?.name}</Text>
-              </AntdCol>
-              <AntdCol span={8}>
-                <Text className="fs-3 form-label-text d-block mb-0.5">
-                  {translator("settings.academicMasters.programStructure.programDuration")}
-                </Text>
+                  <Text className="fs-4 form-text">{programStructureData?.name}</Text>
+                </AntdCol>
+                <AntdCol span={8}>
+                  <Text className="fs-3 form-label-text d-block mb-0.5">
+                    {translator("settings.academicMasters.programStructure.programDuration")}
+                  </Text>
 
-                <Text className="fs-4 form-text">{programStructureData?.duration}</Text>
-              </AntdCol>
-              <AntdCol span={8}>
-                <Text className="fs-3 form-label-text d-block mb-0.5">
-                  {translator("settings.academicMasters.programStructure.noOfClasses")}
-                </Text>
+                  <Text className="fs-4 form-text">{programStructureData?.duration}</Text>
+                </AntdCol>
+                <AntdCol span={8}>
+                  <Text className="fs-3 form-label-text d-block mb-0.5">
+                    {translator("settings.academicMasters.programStructure.noOfClasses")}
+                  </Text>
 
-                <Text className="fs-4 form-text">{programStructureData?.no_of_classes}</Text>
-              </AntdCol>
-              <AntdCol span={8}>
-                <Text className="fs-3 form-label-text d-block mb-0.5">
-                  {translator("settings.academicMasters.programStructure.academicPattern")}
-                </Text>
+                  <Text className="fs-4 form-text">{programStructureData?.no_of_classes}</Text>
+                </AntdCol>
+              </AntdRow>
+              <AntdRow gutter={152}>
+                <AntdCol span={8}>
+                  <Text className="fs-3 form-label-text d-block mb-0.5">
+                    {translator("settings.academicMasters.programStructure.academicPattern")}
+                  </Text>
 
-                <Text className="fs-4 form-text">
-                  {getLabelFromValue(programStructureData?.academic_pattern, systemConstantsData?.academic_patterns)}
-                </Text>
-              </AntdCol>
-              <AntdCol span={8}>
-                <Text className="fs-3 form-label-text d-block mb-0.5">
-                  {translator("settings.academicMasters.programStructure.academicAndExamPattern")}
-                </Text>
+                  <Text className="fs-4 form-text">
+                    {getLabelFromValue(programStructureData?.academic_pattern, systemConstantsData?.academic_patterns)}
+                  </Text>
+                </AntdCol>
+                <AntdCol span={8}>
+                  <Text className="fs-3 form-label-text d-block mb-0.5">
+                    {translator("settings.academicMasters.programStructure.academicAndExamPattern")}
+                  </Text>
 
-                <Text className="fs-4 form-text">
-                  {getLabelFromValue(
-                    programStructureData?.academic_exam_pattern,
-                    systemConstantsData?.academic_exam_patterns,
-                  )}
-                </Text>
-              </AntdCol>
-            </AntdRow>
+                  <Text className="fs-4 form-text">
+                    {getLabelFromValue(
+                      programStructureData?.academic_exam_pattern,
+                      systemConstantsData?.academic_exam_patterns,
+                    )}
+                  </Text>
+                </AntdCol>
+              </AntdRow>
+            </AntdFlex>
           </AntdFlex>
           <AntdDivider />
 
           {/* Class Details */}
-          <AntdFlex vertical={true} gap={20}>
+          <AntdFlex vertical={true} gap={22}>
             <AntdTypography.Text className="fs-5 fw-medium">
               {translator("settings.academicMasters.programStructure.classDetails")}
             </AntdTypography.Text>
-            <AntdRow>
-              <CustomTable
-                dataSource={classDetails}
-                columns={examPatterColumn()}
-                isPagination={false}
-                className="table-with-footer class-details-table"
-              />
-            </AntdRow>
+            <AntdFlex vertical className="px-0.5">
+              <AntdRow>
+                <CustomTable
+                  dataSource={classDetails}
+                  columns={examPatterColumn()}
+                  isPagination={false}
+                  className="table-with-footer class-details-table"
+                />
+              </AntdRow>
+            </AntdFlex>
           </AntdFlex>
           <AntdDivider />
 
           {/* Internship Details */}
-          <AntdFlex vertical={true} gap={12}>
+          <AntdFlex vertical gap={22}>
             <AntdTypography.Text className="fs-5 fw-medium">
               {translator("settings.academicMasters.programStructure.internshipDetails")}
             </AntdTypography.Text>
-            <AntdRow gutter={152}>
-              <AntdCol span={8}>
-                <Text className="fs-3 form-label-text d-block mb-0.5">
-                  {translator("settings.academicMasters.programStructure.additionalMandatoryInternship")}{" "}
-                </Text>
 
-                <Text className="fs-4 form-text">
-                  {getLabelFromValue(programStructureData?.additional_internship_required, yesOrNoSelectOptions)}
-                </Text>
-              </AntdCol>
-              {programStructureData?.additional_internship_required === "yes" && (
-                <>
-                  <AntdCol span={8}>
-                    <Text className="fs-3 form-label-text d-block mb-0.5">
-                      {translator("settings.academicMasters.programStructure.internshipDuration")}{" "}
-                    </Text>
+            <AntdFlex vertical className="px-0.5">
+              <AntdRow gutter={152}>
+                <AntdCol span={8}>
+                  <Text className="fs-3 form-label-text d-block mb-0.5">
+                    {translator("settings.academicMasters.programStructure.additionalMandatoryInternship")}{" "}
+                  </Text>
 
-                    <Text className="fs-4 form-text">{programStructureData?.additional_internship_duration}</Text>
-                  </AntdCol>
-                  {programStructureData?.internship_no_of_credits && (
+                  <Text className="fs-4 form-text">
+                    {getLabelFromValue(programStructureData?.additional_internship_required, yesOrNoSelectOptions)}
+                  </Text>
+                </AntdCol>
+                {programStructureData?.additional_internship_required === "yes" && (
+                  <>
                     <AntdCol span={8}>
                       <Text className="fs-3 form-label-text d-block mb-0.5">
-                        {translator("settings.academicMasters.programStructure.noOfCredits")}{" "}
+                        {translator("settings.academicMasters.programStructure.internshipDuration")}{" "}
                       </Text>
 
-                      <Text className="fs-4 form-text">{programStructureData?.internship_no_of_credits}</Text>
+                      <Text className="fs-4 form-text">{programStructureData?.additional_internship_duration}</Text>
                     </AntdCol>
-                  )}
-                </>
-              )}
-            </AntdRow>
+                    {programStructureData?.internship_no_of_credits && (
+                      <AntdCol span={8}>
+                        <Text className="fs-3 form-label-text d-block mb-0.5">
+                          {translator("settings.academicMasters.programStructure.noOfCredits")}{" "}
+                        </Text>
+
+                        <Text className="fs-4 form-text">{programStructureData?.internship_no_of_credits}</Text>
+                      </AntdCol>
+                    )}
+                  </>
+                )}
+              </AntdRow>
+            </AntdFlex>
           </AntdFlex>
           <AntdDivider />
 
           {/* Promotion Algorithm and Term Types */}
-          <AntdFlex vertical={true} gap={12}>
+          <AntdFlex vertical gap={22}>
             <AntdTypography.Text className="fs-5 fw-medium">
               {translator("settings.academicMasters.programStructure.promotionAlgorithmAndTermTypes")}
             </AntdTypography.Text>
-          </AntdFlex>
-          <AntdRow gutter={152}>
-            <AntdCol span={8}>
-              <Text className="fs-3 form-label-text d-block mb-0.5">
-                {translator("settings.academicMasters.programStructure.promotionAlgorithmn")}{" "}
-              </Text>
 
-              <Text className="fs-4 form-text">
-                {getLabelFromValue(programStructureData?.apply_promotion_algo, yesOrNoSelectOptions)}
-              </Text>
-            </AntdCol>
-          </AntdRow>
-          <AntdRow gutter={152}>
-            <AntdCol span={8}>
-              <CustomTable
-                dataSource={programStructureData?.term_type}
-                columns={termTypesColumns()}
-                isPagination={false}
-                className="rs-org-table-with-footer class-details-table"
-              />
-            </AntdCol>
-          </AntdRow>
+            <AntdFlex vertical className="px-0.5">
+              <AntdRow gutter={152}>
+                <AntdCol span={8}>
+                  <Text className="fs-3 form-label-text d-block mb-0.5">
+                    {translator("settings.academicMasters.programStructure.promotionAlgorithmn")}{" "}
+                  </Text>
+
+                  <Text className="fs-4 form-text">
+                    {getLabelFromValue(programStructureData?.apply_promotion_algo, yesOrNoSelectOptions)}
+                  </Text>
+                </AntdCol>
+              </AntdRow>
+            </AntdFlex>
+            <AntdFlex vertical className="px-0.5">
+              <AntdRow gutter={152}>
+                <AntdCol span={8}>
+                  <CustomTable
+                    dataSource={programStructureData?.term_type}
+                    columns={termTypesColumns()}
+                    isPagination={false}
+                    className="rs-org-table-with-footer class-details-table"
+                  />
+                </AntdCol>
+              </AntdRow>
+            </AntdFlex>
+          </AntdFlex>
         </AntdFlex>
       )}
     </>

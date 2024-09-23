@@ -496,6 +496,14 @@
       }
     }
   }
+
+  &.no-divider {
+    justify-content: center;
+
+    .ant-steps-item {
+      flex: unset;
+    }
+  }
 }
 
 //Collapse Component

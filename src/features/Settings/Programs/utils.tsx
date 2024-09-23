@@ -17,6 +17,7 @@ import { ISelectOption } from "../settings";
 import { IStepItem } from "@/shared/CustomStepper";
 import { modifyArray } from "@/utils/mapKeyWithLabels";
 import InstituteProgramInfoContainer from "./InstituteLevel/containers/InstituteProgramInfoContainer";
+import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 
 const { ACTIVE_PROGRAMS, DRAFT_PROGRAMS, CLOSED_PROGRAMS } = SETTINGS_ROUTES;
 
@@ -47,6 +48,7 @@ const {
   PROGRAM_AFFILIATION,
   PROGRAM_INTAKE,
   MULTIPLE_EXIT,
+  YEARS_DATA,
 } = FORM_KEYS;
 
 const bqtInitialValues = {
@@ -56,13 +58,15 @@ const bqtInitialValues = {
   total_program_credit: "",
   major_credit: "",
   minor_credit: "",
+  is_default: true,
 };
 
 const aqtInitialValues = {
-  key: "1",
+  key: 1,
   qualification_title: "",
   additional_requirements: [],
   major_credit: "",
+  is_default: true,
 };
 
 export const initialValues: any = {
@@ -87,7 +91,7 @@ export const initialValues: any = {
   [DOCUMENT]: "",
   [PROGRAM_STRUCTURE]: "",
   [TERM_DISPLAY_PREFERENCE]: "",
-  [MULTIPLE_EXIT]: "",
+  [MULTIPLE_EXIT]: "a_yes",
   [HONORS]: [aqtInitialValues],
   [DOUBLE_MINOR]: [aqtInitialValues],
   [1]: [bqtInitialValues],
@@ -96,9 +100,11 @@ export const initialValues: any = {
   [4]: [bqtInitialValues],
   [5]: [bqtInitialValues],
   [6]: [bqtInitialValues],
-  [PROGRAM_AFFILIATION]: [{ key: "1", applicable_from: "2002-03", affiliation_type: "", applicable_till: "" }],
+  [YEARS_DATA]: [bqtInitialValues],
+  [PROGRAM_AFFILIATION]: [{ key: 1, applicable_from: "2002-03", affiliation_type: "", applicable_till: "" }],
   [PROGRAM_INTAKE]: [
     {
+      key: 1,
       applicable_from: "2002-03",
       registration_year_intake: "",
       lateral_entry_intake: "",
@@ -475,10 +481,11 @@ export const updatedInitialValues = (programData: any | undefined, processedData
   return initialValues;
 };
 
-// Columns for basic Qualification
 export const qualificationTitlecolumns = (
   selectedProgramType: string,
-  additionalProgramList: [{ value: string; label: string }],
+  additionalProgramList: { value: string; label: string }[],
+  multipleExit: string,
+  isLastIndex?: boolean,
 ) => {
   let columns: Array<{
     title: string;
@@ -505,7 +512,6 @@ export const qualificationTitlecolumns = (
       inputType: "multiselect",
       selectOptions: additionalProgramList,
     },
-
     { title: "Min. Total Program Credits", dataIndex: "total_program_credit", editable: true, inputType: "number" },
     { title: "Min. Credit of Major Courses", dataIndex: "major_credit", editable: true, inputType: "number" },
     { title: "Min. Credit of Minor Courses", dataIndex: "minor_credit", editable: true, inputType: "number" },
@@ -513,7 +519,10 @@ export const qualificationTitlecolumns = (
 
   if (selectedProgramType !== "major_minor") {
     columns = columns.filter((column) => column.dataIndex !== "major_credit" && column.dataIndex !== "minor_credit");
+  } else if (selectedProgramType === "major_minor" && multipleExit == "a_yes" && !isLastIndex) {
+    columns = columns.slice(0, 3);
   }
+
   return columns;
 };
 
@@ -541,7 +550,7 @@ export const advanceQualificationTitleColumns = (type: string, additionalProgram
       title: type !== "honors" ? "Min. Credit of 2nd Minor Courses" : "Min. Credit of Honor Courses",
       dataIndex: "major_credit",
       editable: true,
-      inputType: "text",
+      inputType: "number",
     },
   ];
   return columns;
@@ -549,33 +558,33 @@ export const advanceQualificationTitleColumns = (type: string, additionalProgram
 
 export const intakeInformationColumn = (commencementYearData: [{ value: string; label: string }]) => [
   {
-    title: "Applicable from Batch Starting Year",
+    title: <CustomAsteriskMark value={translator("Applicable from Batch Starting Year")} />,
     dataIndex: "applicable_from",
     editable: false,
   },
   {
-    title: "Registration Year Batch Sanctioned Intake",
+    title: <CustomAsteriskMark value={translator("Registration Year Batch Sanctioned Intake")} />,
     dataIndex: "registration_year_intake",
     editable: true,
-    inputType: "text",
+    inputType: "number",
   },
   {
     title: "Lateral Entry Sactioned Intake(if any)",
     dataIndex: "lateral_entry_intake",
     editable: true,
-    inputType: "text",
+    inputType: "number",
   },
   {
     title: "Additional Divisional Sanctioned Intake(if any)",
     dataIndex: "additional_div_intake",
     editable: true,
-    inputType: "text",
+    inputType: "number",
   },
   {
-    title: "Applicable till Batch Starting Year",
+    title: <CustomAsteriskMark value={translator("Applicable till Batch Starting Year")} />,
     dataIndex: "applicable_till",
     editable: true,
-    inputType: "select",
+    inputType: "selectWithOnChangeLogic", //"select",
     selectOptions: commencementYearData,
   },
 ];
@@ -585,22 +594,22 @@ export const affiliationTypeColumn = (
   affiliationTypeData: [{ value: string; label: string }],
 ) => [
   {
-    title: "Applicable from Batch Starting Year",
+    title: <CustomAsteriskMark value={translator("Applicable from Batch Starting Year")} />,
     dataIndex: "applicable_from",
     editable: false,
   },
   {
-    title: "Affiliation Type",
+    title: <CustomAsteriskMark value={translator("Affiliation Type")} />,
     dataIndex: "affiliation_type",
     editable: true,
     inputType: "select",
     selectOptions: affiliationTypeData,
   },
   {
-    title: "Applicable till Batch Starting Year",
+    title: <CustomAsteriskMark value={translator("Applicable till Batch Starting Year")} />,
     dataIndex: "applicable_till",
     editable: true,
-    inputType: "select",
+    inputType: "selectWithOnChangeLogic", //"select",
     selectOptions: commencementYearData,
   },
 ];
@@ -618,42 +627,46 @@ export const mapResponseInArrayOfObject = (data: any) => {
 };
 
 // function to load data as per required format in 3rd and 4th step for intial values
+
 export const processProgramQualTitle = (data: any) => {
   const result: Record<string, any[]> = {};
 
-  if (data?.attributes?.multiple_exit === "a_yes") {
-    data?.attributes?.program_qual_title?.data?.forEach((item: any) => {
+  const processAttributes = (items: any[], isMultipleExit: boolean) => {
+    items.forEach((item: any, index: number) => {
       const attributes = item.attributes;
 
       const key = attributes.is_basic
-        ? attributes.applicable_for_class?.toString()
+        ? isMultipleExit
+          ? attributes.applicable_for_class?.toString()
+          : "years_data"
         : attributes?.advanced_qual_title_type;
 
-      // Check if the key is already present in the result object, if not initialize it with an empty array
       if (!result[key]) {
         result[key] = [];
       }
 
-      // Push the current attributes to the appropriate key in the result object
-      result[key].push(attributes);
+      // Add the key parameter with index + 1
+      result[key].push({ ...attributes, key: index + 1 });
     });
+  };
+
+  if (data?.attributes?.multiple_exit === "a_yes") {
+    processAttributes(data?.attributes?.program_qual_title?.data || [], true);
   } else {
-    data?.attributes?.program_qual_title?.data?.forEach((item: any) => {
-      const attributes = item.attributes;
-
-      const key = attributes.is_basic ? "years_data" : attributes?.advanced_qual_title_type;
-
-      if (!result[key]) {
-        result[key] = [];
-      }
-
-      result[key].push(attributes);
-    });
+    processAttributes(data?.attributes?.program_qual_title?.data || [], false);
   }
 
-  result["program_intake"] = data?.attributes?.program_intake?.data?.map((item: any) => item.attributes) || [];
+  result["program_intake"] =
+    data?.attributes?.program_intake?.data?.map((item: any, index: number) => ({
+      ...item.attributes,
+      key: index + 1,
+    })) || [];
+
   result["program_affiliation"] =
-    data?.attributes?.program_affiliation?.data?.map((item: any) => item.attributes) || [];
+    data?.attributes?.program_affiliation?.data?.map((item: any, index: number) => ({
+      ...item.attributes,
+      key: index + 1,
+    })) || [];
 
   return result;
 };
@@ -666,7 +679,8 @@ export const validateDetails = (fieldName: string) => {
         return reject(new Error(`${fieldName} must be an array.`));
       }
 
-      const isEveryItemFilled = value.every((item) => item && Object.values(item).every(Boolean));
+      // Only consider an item invalid if its value is an empty string
+      const isEveryItemFilled = value.every((item) => item && Object.values(item).every((val) => val !== ""));
 
       if (isEveryItemFilled) {
         return resolve();

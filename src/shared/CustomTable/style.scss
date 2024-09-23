@@ -168,3 +168,7 @@
     }
   }
 }
+
+.ant-table-row-selected > .ant-table-cell {
+  background-color: var(--light) !important;
+}
