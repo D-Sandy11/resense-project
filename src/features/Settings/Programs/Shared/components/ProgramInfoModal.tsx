@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import React from "react";
 
 import {
@@ -23,10 +22,11 @@ import translator from "@/i18n/translator";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import { clientIdExp, programCodeRegex } from "@/utils/constants/validateConstant";
 import { DIPLOMA_KEY, ENGG_KEY, FORM_KEYS, UG_KEY } from "../../constants";
-import { UNIVERSITY } from "../../../constants";
-import { ISelectOption } from "../../../settings";
+import { UNIVERSITY } from "@/features/Settings/constants";
+import { ISelectOption } from "@/features/Settings/settings";
 
 import { themeConfig } from "@/ThemeConfig";
+import CustomModal from "@/shared/CustomModal";
 
 const {
   EDUCATIONAL_UNIT,
@@ -66,7 +66,7 @@ interface IProgramInfoModal {
   handleOnManualProgramCode: (event: { target: { value: string } }) => void;
   handleOnParentChange: (value: string) => void;
   handleOnFacultyChange?: (value: string) => void;
-  beforeUpload: any;
+  beforeUpload: (file: File) => void;
   onFileChange: (info: UploadChangeParam<UploadFile<File>>) => void;
   facultyDisabled?: boolean;
   orgType: string;
@@ -78,6 +78,10 @@ interface IProgramInfoModal {
   isEditMode: boolean;
   isViewMode: boolean;
   isDepartment: boolean;
+  handleDeleteFile: (filePath: string, documentUid: string) => void;
+  onConfirmDocumentDeleteClick: () => void;
+  handleCancelDocModalClick: () => void;
+  isDeleteDocModalOpen: boolean;
 }
 const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
   programTypesOptions,
@@ -108,6 +112,9 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
   isEditMode,
   isViewMode,
   isDepartment,
+  handleCancelDocModalClick,
+  onConfirmDocumentDeleteClick,
+  isDeleteDocModalOpen,
 }) => {
   //To check if FyAcademicsApplicable applicable or not
   const isFyAcademicsApplicable = selectedEducationLevel === UG_KEY && selectedSubFacultyOfStudy === ENGG_KEY;
