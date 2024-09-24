@@ -7,9 +7,9 @@ interface IConfirmationModalProps {
   isModalOpen: boolean;
   confirmationTitle: string;
   confirmationMsg: string;
-  onConfirmOk: () => void;
+  onConfirmOk?: () => void;
   confirmationPrimaryText: string;
-  onConfirmCancel: () => void;
+  onConfirmCancel?: () => void;
   confirmationCancelText: string;
   isDanger: boolean;
   className: string;

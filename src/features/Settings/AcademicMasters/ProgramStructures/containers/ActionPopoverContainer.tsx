@@ -64,7 +64,7 @@ import {
   EDIT_TERM,
 } from "@/features/Settings/constants";
 import { IErrorResponse } from "@/features/Settings/settings";
-import Placement from "../Placement.tsx/components";
+import Placement from "../Placement/components";
 
 const { ANNUAL } = ACADEMIC_PATTERN_CONSTANTS;
 
