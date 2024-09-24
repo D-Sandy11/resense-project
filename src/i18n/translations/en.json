@@ -407,7 +407,8 @@
       "activeDepartments": "Active Departments",
       "closedDepartments": "Closed Departments",
       "create": "Create",
-      "departmentUniversityCodeCharacter": "Department Code must be Two alphanumeric characters"
+      "departmentUniversityCodeCharacter": "Department Code must be Two alphanumeric characters",
+      "searchPlaceholder": "Search Department"
     },
     "educationalUnit": {
       "title": "Educational Units",
