@@ -67,6 +67,9 @@ const EmployeeComponent: React.FC<IEmployeeComponent> = ({
   pageSize,
   form,
   bulkCreateForm,
+  handleValuesChange,
+  displayNameOptions,
+  isDisplayNameEnabled,
 }) => {
   return (
     <AntdFlex vertical gap={12} className="flex-1 ovf-y">
@@ -202,6 +205,9 @@ const EmployeeComponent: React.FC<IEmployeeComponent> = ({
                 form={form}
                 handleOnSubmit={handleOnSubmitForm1}
                 employeesFormFields={employeesFormFields}
+                handleValuesChange={handleValuesChange}
+                displayNameOptions={displayNameOptions}
+                isDisplayNameEnabled={isDisplayNameEnabled}
               />
             ) : (
               <CreateJoiningInformationContainer

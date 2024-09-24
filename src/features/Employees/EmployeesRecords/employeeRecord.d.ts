@@ -80,6 +80,9 @@ export interface IEmployeeComponent {
   pageSize: number;
   form: FormInstance;
   bulkCreateForm: FormInstance;
+  handleValuesChange: () => void;
+  displayNameOptions: IDropdownValues[];
+  isDisplayNameEnabled: boolean;
 }
 export interface IEmployeeCount {
   total_active_employees: number;
@@ -215,6 +218,9 @@ export interface IEmployeeInformationCreateModalBody {
   form: FormInstance;
   handleOnSubmit: (values: IEmployeeFormFields) => void;
   employeesFormFields: IEmployeeFormFieldsResponse | undefined;
+  handleValuesChange: () => void;
+  displayNameOptions: IDropdownValues[];
+  isDisplayNameEnabled: boolean;
 }
 
 export interface IAccessRecordComponent {

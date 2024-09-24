@@ -12,6 +12,7 @@ import {
   AntdSelect,
   AntdTypography,
   Steps,
+  AntdAutoComplete,
 } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
 
@@ -25,9 +26,18 @@ const CreateEmployeeInformationModalBody: React.FC<IEmployeeInformationCreateMod
   handleOnSubmit,
   employeeDropdownList,
   employeesFormFields,
+  handleValuesChange,
+  displayNameOptions,
+  isDisplayNameEnabled,
 }) => {
   return (
-    <AntdForm form={form} layout="vertical" initialValues={initialValues} onFinish={handleOnSubmit}>
+    <AntdForm
+      form={form}
+      layout="vertical"
+      initialValues={initialValues}
+      onFinish={handleOnSubmit}
+      onValuesChange={handleValuesChange}
+    >
       <AntdFlex vertical={true} gap={"middle"}>
         <AntdFlex className="rs-org-steps-wrap rs-org-fixed-steps bg-light">
           <Steps
@@ -54,6 +64,7 @@ const CreateEmployeeInformationModalBody: React.FC<IEmployeeInformationCreateMod
                       ? validationSchema().first_name
                       : [validationSchema().first_name[1]]),
                   ]}
+                  validateTrigger={["onChange", "onBlur"]}
                 >
                   <AntdInput placeholder={translator("employee.employeeRecord.modal.firstNamePlaceholder")} />
                 </Item>
@@ -84,6 +95,7 @@ const CreateEmployeeInformationModalBody: React.FC<IEmployeeInformationCreateMod
                       ? validationSchema().last_name
                       : [validationSchema().last_name[1]]),
                   ]}
+                  validateTrigger={["onChange", "onBlur"]} // Trigger validation only on user interaction
                 >
                   <AntdInput placeholder={translator("employee.employeeRecord.modal.lastNamePlaceholder")} />
                 </Item>
@@ -111,10 +123,12 @@ const CreateEmployeeInformationModalBody: React.FC<IEmployeeInformationCreateMod
                   label={translator("employee.employeeRecord.modal.displayNameField")}
                   rules={[...(employeesFormFields.display_name.is_require ? validationSchema().display_name : [])]}
                 >
-                  <AntdSelect
+                  <AntdAutoComplete
                     className="wp100"
+                    disabled={!isDisplayNameEnabled}
                     placeholder={translator("employee.employeeRecord.modal.displayNamePlaceholder")}
-                    options={employeeDropdownList?.employee_display_name_format}
+                    options={isDisplayNameEnabled ? displayNameOptions : []}
+                    fieldNames={{ label: "label", value: "label" }}
                   />
                 </Item>
               </AntdCol>
