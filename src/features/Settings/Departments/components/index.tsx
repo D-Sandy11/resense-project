@@ -1,6 +1,6 @@
 import React from "react";
 
-import { AntdButton, AntdFlex, Typography } from "@/core/AntdWrappers";
+import { AntdButton, AntdFlex, AntdInput, Typography } from "@/core/AntdWrappers";
 
 import CustomModal from "@/shared/CustomModal";
 import { CustomTable } from "@/shared/CustomTable";
@@ -15,18 +15,17 @@ import translator from "@/i18n/translator";
 import { IDepartmentComponent } from "@/features/Settings/Departments/department";
 
 import { SETTINGS_ROUTES } from "@/utils/constants/routeConstants";
+import { SearchOutlined } from "@/core/AntdIconsWrappers";
+import { themeConfig } from "@/ThemeConfig";
 
 const { ACTIVE_DEPARTMENTS, CLOSED_DEPARTMENTS } = SETTINGS_ROUTES;
-
 const { Title } = Typography;
 
 const DepartmentsComponent: React.FC<IDepartmentComponent> = ({
   toggleCreateAcademicDept,
   isCreateAcademicModalOpen,
   formik,
-  nonAcademicDeptList,
-  activeDepatList,
-  closedDepatList,
+  filteredDepartments,
   eduLevelData,
   commencementYearData,
   educationalUnitData,
@@ -40,12 +39,15 @@ const DepartmentsComponent: React.FC<IDepartmentComponent> = ({
   organisationType,
   onEduUnitChanged,
   selectedClubbedVal,
+  handleOnSearch,
 }) => {
+  // Update the search term state when the user types in the search bar
+
   const ActiveDepartments = () => {
     return (
       <CustomTable
         isPagination={false}
-        dataSource={activeDepatList}
+        dataSource={filteredDepartments}
         columns={departmentColumns(organisationType)}
         className="wp100 pt-1"
         scroll={{ x: true }}
@@ -57,7 +59,7 @@ const DepartmentsComponent: React.FC<IDepartmentComponent> = ({
     return (
       <CustomTable
         isPagination={false}
-        dataSource={closedDepatList}
+        dataSource={filteredDepartments}
         columns={departmentColumns(organisationType, true)}
         className="wp100 pt-1"
         scroll={{ x: true }}
@@ -82,6 +84,8 @@ const DepartmentsComponent: React.FC<IDepartmentComponent> = ({
               items={items}
               primaryButtonText={translator("settings.departments.createDepartment")}
               handlePrimaryButtonClick={toggleCreateAcademicDept}
+              searchPlaceHolderText={translator("settings.departments.searchPlaceholder")}
+              handleOnClickSearch={handleOnSearch}
             />
           </AntdFlex>
         );
@@ -89,13 +93,20 @@ const DepartmentsComponent: React.FC<IDepartmentComponent> = ({
         return (
           <AntdFlex vertical gap="small" className="p-1 flex-1 ovf-y">
             <AntdFlex justify="flex-end">
+              <AntdInput
+                className="rs-search-box mr-1 fs-2 py-0.5 rs-search-box-clear"
+                placeholder={translator("settings.departments.searchPlaceholder")}
+                prefix={<SearchOutlined style={{ color: themeConfig.token.secondaryGrey }} />}
+                onChange={(e) => handleOnSearch(e.target.value)} // Update search term on input
+                allowClear
+              />
               <AntdButton type="primary" onClick={toggleCreateAcademicDept}>
                 {translator("settings.departments.createNonDepartment")}
               </AntdButton>
             </AntdFlex>
             <CustomTable
               isPagination={false}
-              dataSource={nonAcademicDeptList}
+              dataSource={filteredDepartments} // Use filtered data here
               columns={nonAcaDepartmentColumns(organisationType)}
               className="wp100"
               scroll={{ x: true }}
@@ -119,6 +130,7 @@ const DepartmentsComponent: React.FC<IDepartmentComponent> = ({
       children: <ClosedDepartments />,
     },
   ];
+
   return (
     <AntdFlex vertical gap={16} className="flex-1 ovf-y">
       <AntdFlex justify="space-between" className="rs-sub-page-head">

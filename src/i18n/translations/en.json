@@ -122,7 +122,7 @@
       "appAffiliationType1": "Applicable Affiliation Type-I",
       "appAffiliationType2": "Applicable Affiliation Type-II",
       "appAffiliationType3": "Applicable Affiliation Type-III",
-      "subFaculty": "Sub-Faculty of Study",
+      "subFaculty": "Sub-faculty of Study",
       "editStartingAcademicYear": "Edit Starting Academic Year",
       "editEducationLevelDetails": "Edit Education Level Details- Active from",
       "eduLevelOffer": "Education Level Offered",
@@ -221,9 +221,9 @@
         "editTitle": "Edit Faculty of Study",
         "deleteTitle": "Delete Faculty of Study",
         "facultyColumn": "Faculty of Study",
-        "subFacultyColumn": "Sub-Faculty of Study",
+        "subFacultyColumn": "Sub-faculty of Study",
         "actionColumn": "Action",
-        "mapSubFaculty": "Map Sub-Faculty of Study",
+        "mapSubFaculty": "Map Sub-faculty of Study",
         "facultyRequired": "Faculty of study is required",
         "minCharactersRequired": "Faculty name must be at least 3 characters",
         "subFacultyRequired": "Sub-Faculty of study is required",
@@ -430,7 +430,8 @@
       "activeDepartments": "Active Departments",
       "closedDepartments": "Closed Departments",
       "create": "Create",
-      "departmentUniversityCodeCharacter": "Department Code must be Two alphanumeric characters"
+      "departmentUniversityCodeCharacter": "Department Code must be Two alphanumeric characters",
+      "searchPlaceholder": "Search Department"
     },
     "educationalUnit": {
       "title": "Educational Units",
