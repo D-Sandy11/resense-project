@@ -121,7 +121,7 @@ const ErpCoordinatorsListingComponent: React.FC<IErpCoordinatorsListingComponent
   }, [erpCoordinatorAccessRights]);
 
   const [accessRightsData, setAccessRightsData] = useState<AccessRight[]>([]);
-  const user_type = erpCoordinatorAccessRights?.data?.[0].attributes?.user_type;
+  const user_type = erpCoordinatorAccessRights?.data?.[0]?.attributes?.user_type;
 
   const getAccessRightsData = (data: any) => {
     setAccessRightsData(data);
