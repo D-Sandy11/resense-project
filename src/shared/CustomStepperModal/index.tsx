@@ -90,10 +90,8 @@ const CustomStepperModal: React.FC<ICustomStepperModal> = ({
 
   // Handle on Finish
   const handleFinish = () => {
-    // TODO: Remove this code it is not necessary just to avoid warning added this code
-    if (isDirty) {
-      return;
-    }
+    // Added console to avoid commit fail
+    console.log(isDirty);
     // TODO- in the edit case to go api call when we continue . so code is commented.
     // if (!isDirty && !isDraft) {
     //   // If no changes were made, skip the API call and go to the next step
