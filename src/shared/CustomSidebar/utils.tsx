@@ -131,6 +131,11 @@ export const vissionAndMissionMenu = (organisation_type: string): MenuItem[] => 
 
 export const academics = (): MenuItem[] => [
   {
+    key: "programManagement",
+    label: translator("programManagement.title"),
+    children: [{ key: "curriculum-scheme", label: translator("programManagement.childTitle1") }],
+  },
+  {
     key: "courseManagement",
     label: translator("courseMaster.courseManagment"),
     children: [{ key: "courseMasters", label: translator("courseMaster.masters") }],

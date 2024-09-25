@@ -28,4 +28,13 @@ export const API_TAG_TYPES = {
   CASTE_CATEGORIES: "caste_categories",
   CASTES: "castes",
   EMPLOYEE_NUMBER_SERIES: "emp_number_series",
+  CURRICULUM_SCHEMES_API: "curriculumSchemesApi",
+  HONORS_API: "honorsApi",
+  FETCH_CURRICULUM_SCHEMES: "fetchCurriculumSchemesList",
+  MINOR_QUAL_LIST: "minorQualList",
+  MINOR_QUAL: "minorQual",
+  FETCH_BOS_MINORS: "fetchBOSMinors",
+  BOS_MINORS: "bosMinors",
+  MINORS_API: "minors",
+  SINGLE_UPDATE_SCHEME: "singleUpdateScheme",
 };

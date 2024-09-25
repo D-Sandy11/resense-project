@@ -160,3 +160,12 @@ export const EMPLOYEE_MASTERS = {
 
   EMP_NUMBER_SERIES: "employee_number_series",
 };
+// Curriculum Schemes
+export const CURRICULUM_SCHEMES = "curriculum_schemes";
+export const SCHEME_HONORS = "scheme_honors";
+export const MINOR_QUALIFICATION_TITLE = "minor_qual_titles";
+export const SCHEME_BOS_MINORS = "scheme_bos_minors";
+export const SCHEME_MINORS = "scheme_minors";
+export const OFFERED_BY = "scheme_minors/offered_by_list";
+export const MINORS_LIST = "scheme_minors/minor_list";
+export const SCHEME_HONORS_PROGRAM_LIST = "scheme_honors/program_list";

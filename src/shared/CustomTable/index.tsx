@@ -58,6 +58,10 @@ import { ISalutationColumns } from "@/features/Employees/EmployeesSettings/Maste
 import { IMotherTongueColumns } from "@/features/Employees/EmployeesSettings/Masters/MotherTongues/MotherTongues";
 import { IReligionColumns } from "@/features/Employees/EmployeesSettings/Masters/Religions/Religions";
 import { IMaritalStatusColumns } from "@/features/Employees/EmployeesSettings/Masters/MaritalStatus/MaritalStatus";
+import {
+  IHonorsColumns,
+  IMinorColumns,
+} from "@/features/Academics/ProgramManagement/CurriculumScheme/CurriculumScheme";
 
 type ICommonType =
   | IsubFacultyData
@@ -111,7 +115,9 @@ type ICommonType =
   | IReligionColumns
   | ICasteColumns
   | ICasteCategoryColumns
-  | IMaritalStatusColumns;
+  | IMaritalStatusColumns
+  | IMinorColumns
+  | IHonorsColumns;
 
 interface ISortTableProps<T extends ICommonType> {
   isLoading?: boolean;

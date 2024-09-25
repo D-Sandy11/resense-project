@@ -49,6 +49,8 @@ import religionsApi from "@/features/Employees/EmployeesSettings/Masters/Religio
 import casteCategoriesApi from "@/features/Employees/EmployeesSettings/Masters/CasteCategories/api";
 import castesApi from "@/features/Employees/EmployeesSettings/Masters/Castes/api";
 import employeeNumberSeriesApi from "@/features/Employees/EmployeesSettings/Masters/EmployeeNumberSeries/api";
+import curriculumSchemesApi from "@/features/Academics/ProgramManagement/CurriculumScheme/api";
+import minorQualificationTitlesApi from "@/features/Settings/AcademicMasters/MinorQualificationTitles/api";
 
 const preloadedState = {
   login: local.getItem(LOGGED_IN_USER) || initialState,
@@ -102,6 +104,8 @@ const store = configureStore({
       casteCategoriesApi.middleware,
       castesApi.middleware,
       employeeNumberSeriesApi.middleware,
+      curriculumSchemesApi.middleware,
+      minorQualificationTitlesApi.middleware,
     ]),
   devTools: true,
 });
