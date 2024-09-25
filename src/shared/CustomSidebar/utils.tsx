@@ -144,6 +144,11 @@ export const academics = (): MenuItem[] => [
     key: "questionBank",
     label: translator("questionBank.title"),
   },
+  {
+    key: "programManagement",
+    label: translator("programManagement.title"),
+    children: [{ key: "curriculum-scheme", label: translator("programManagement.childTitle1") }],
+  },
 ];
 
 export const tabItems: TabsProps["items"] = [

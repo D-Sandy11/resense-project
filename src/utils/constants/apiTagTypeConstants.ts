@@ -21,4 +21,9 @@ export const API_TAG_TYPES = {
   DIFFICULTY_LEVEL: "difficultyLevelList",
   TOOLS_API: "toolsApi",
   ACCESS_RIGHTS_LIST: "accessRightList",
+  CURRICULUM_SCHEMES_API: "curriculumSchemesApi",
+  HONORS_API: "honorsApi",
+  FETCH_CURRICULUM_SCHEMES: "fetchCurriculumSchemesList",
+  MINOR_QUAL_LIST: "minorQualList",
+  MINOR_QUAL: "minorQual",
 };

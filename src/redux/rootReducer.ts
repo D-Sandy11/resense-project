@@ -37,6 +37,8 @@ import userAccessRightsUserTypesApi from "@/features/Settings/AccessRights/UserT
 import accessRightsPositionsApi from "@/features/Settings/AccessRights/Positions/api";
 import accessRightsEmployeeApi from "@/features/Settings/AccessRights/Employees/api";
 import accessRightsApi from "@/shared/AccessRightsTable/api";
+import curriculumSchemesApi from "@/features/Academics/ProgramManagement/CurriculumScheme/api";
+import minorQualificationTitlesApi from "@/features/Settings/AcademicMasters/MinorQualificationTitles/api";
 
 const rootReducer = combineReducers({
   login: loginReducer,
@@ -75,6 +77,8 @@ const rootReducer = combineReducers({
   [accessRightsPositionsApi.reducerPath]: accessRightsPositionsApi.reducer,
   [accessRightsEmployeeApi.reducerPath]: accessRightsEmployeeApi.reducer,
   [accessRightsApi.reducerPath]: accessRightsApi.reducer,
+  [curriculumSchemesApi.reducerPath]: curriculumSchemesApi.reducer,
+  [minorQualificationTitlesApi.reducerPath]: minorQualificationTitlesApi.reducer,
 });
 
 export default rootReducer;

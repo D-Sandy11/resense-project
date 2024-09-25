@@ -306,6 +306,18 @@
         "promotionAlgorithmnRequired": "Please Enter Promotion Algorithm",
         "term": "Term",
         "selectOption": "Select Option"
+      },
+      "minorQualTitle": {
+        "title": "Minor Qualification Titles",
+        "createButton": "+ Create Minor Qualification Titles",
+        "tableHeader": "Minor Qualification Title",
+        "createTitle": "Create Minor Qualification Titles",
+        "create": "Create",
+        "edit": "Edit",
+        "delete": "Delete",
+        "addNew": "Add Minor Qualification Title",
+        "nameValidation": "Please enter the qualification title",
+        "createB": "Configure Minor Qualification Title"
       }
     },
     "termDuration": {
@@ -1385,5 +1397,60 @@
     "edit": "Edit",
     "delete": "Delete",
     "markInactive": "Mark Inactive"
+  },
+  "programManagement": {
+    "title": "Program Management",
+    "childTitle1": "Curriculum Schemes",
+    "validations": {
+      "programSelection": "Please select a program"
+    },
+    "curriculum-scheme": {
+      "scheme-info": "Scheme Info.",
+      "honors": "Honors",
+      "bos-minors": "BOS Minors",
+      "minors": "Minors",
+      "cloneScheme": "Clone Scheme",
+      "newScheme": "+ New Scheme",
+      "edit": "Edit Curriculum Scheme",
+      "delete": "Delete Curriculum Scheme",
+      "scheme-name": "Curriculum Scheme Name",
+      "scheme-code": "Scheme Code",
+      "scheme-type": "Scheme Type",
+      "scheme-approval-date": "Scheme Approval Date",
+      "mapped-programs": "Mapped Program(s)",
+      "placeholder": {
+        "scheme-name": "Enter Scheme Name",
+        "scheme-code": "Enter Scheme Code",
+        "scheme-type": "Enter Scheme Type",
+        "approval-date": "Select Date"
+      },
+      "validation": {
+        "schemeCode": "Curriculum Scheme Code must be 2-6 alphanumeric characters"
+      },
+      "scheme-details": "Scheme Details",
+      "newCurrScheme": "New Curriculum Scheme",
+      "curriculumSchemeName": "Curriculum Scheme Name",
+      "schemeCode": "Scheme Code",
+      "schemeType": "Scheme Type",
+      "schemeApprovalDate": "Scheme Approval Date",
+      "programs": "Programs",
+      "addProgram": "Add Program"
+    },
+    "honors": {
+      "title": "Honors",
+      "code": "Honors Code",
+      "program": "Program",
+      "edit": "Edit Honors",
+      "delete": "Delete Honors",
+      "create": "Create Honors",
+      "programDetails": "Program Details",
+      "prefixCodeError": "Prefix Scheme Code & Program Code",
+      "name": "Name",
+      "validationName1": "Please enter the name",
+      "validationCode1": "Please enter the code",
+      "addHonor": "Add Honors",
+      "tier1": "Tier I",
+      "tier2": "Tier II"
+    }
   }
 }

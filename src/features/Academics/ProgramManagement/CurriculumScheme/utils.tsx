@@ -1,0 +1,153 @@
+// import translator from "@/i18n/translator";
+
+import translator from "@/i18n/translator";
+import { IHonor, IHonorsColumns, IProgram, TransformedProgram } from "./CurriculumScheme";
+import { LEFT, RIGHT } from "@/shared/CustomColumnSelector/constants";
+import { IAction } from "@/shared/NewCustomActionPopover/newCustomActionPopover";
+import { DELETE, EDIT } from "@/features/Settings/constants";
+import HonorsActionPopoverContainer from "./container/HonorsActionPopoverContainer";
+import { FormInstance, RuleObject } from "antd/es/form";
+
+// Function to generate unique IDs
+export const generateUID = () => Math.random().toString(36).substr(2, 9);
+
+export const curriculumSchemeTypeDropdownData = () => [
+  {
+    value: translator("programManagement.honors.tier1"),
+    label: translator("programManagement.honors.tier1"),
+  },
+
+  {
+    value: translator("programManagement.honors.tier2"),
+    label: translator("programManagement.honors.tier2"),
+  },
+];
+
+const onCellStyle = (minWidth: number) => ({
+  onCell: () => ({
+    style: {
+      minWidth: minWidth,
+    },
+  }),
+});
+
+export const honorsColumns = (curriculumSchemeProgramDropdown: IProgram[]): IHonorsColumns[] => {
+  const baseColumns: IHonorsColumns[] = [
+    {
+      title: translator("programManagement.curriculum-scheme.honors"),
+      dataIndex: ["attributes", "name"],
+      key: "honors",
+      fixed: LEFT,
+    },
+
+    {
+      title: translator("programManagement.honors.code"),
+      dataIndex: ["attributes", "code"],
+      key: "honors",
+      fixed: LEFT,
+    },
+    {
+      title: "",
+      key: "operation",
+      fixed: RIGHT,
+      ...onCellStyle(70),
+
+      render: (item: IHonor) => {
+        const isDeleteable = item?.attributes?.is_deleteable; // Get the is_deleteable flag
+        const actionList = getHonorsActionList(isDeleteable ?? false); // Pass the flag
+
+        return (
+          <HonorsActionPopoverContainer
+            item={item}
+            actionList={actionList}
+            curriculumSchemeProgramDropdown={curriculumSchemeProgramDropdown}
+          />
+        );
+      },
+    },
+  ];
+
+  return baseColumns;
+};
+
+export const getCurriculumSchemesActionList = (isDeleteable: boolean): Array<IAction> => {
+  const actionList: Array<IAction> = [
+    {
+      key: EDIT,
+      value: "modal.edit",
+      modalTitle: translator("programManagement.curriculum-scheme.edit"),
+    },
+
+    // Conditionally include the delete action
+    ...(isDeleteable
+      ? [
+          {
+            key: DELETE,
+            value: "modal.delete",
+            modalTitle: translator("programManagement.curriculum-scheme.delete"),
+          },
+        ]
+      : []),
+  ];
+
+  return actionList;
+};
+
+export const getHonorsActionList = (isDeleteable: boolean): Array<IAction> => {
+  const actionList: Array<IAction> = [
+    {
+      key: EDIT,
+      value: "modal.edit",
+      modalTitle: translator("programManagement.honors.edit"),
+    },
+
+    // Conditionally include the delete action
+    ...(isDeleteable
+      ? [
+          {
+            key: DELETE,
+            value: "modal.delete",
+            modalTitle: translator("programManagement.honors.delete"),
+          },
+        ]
+      : []),
+  ];
+
+  return actionList;
+};
+export const transformPrograms = (programs: IProgram[]): TransformedProgram[] => {
+  return programs.map(({ value, label }) => ({
+    uid: value,
+    program: label,
+  }));
+};
+
+export const validateUniqueName = (_: RuleObject, value: string, honorUid: string, form: FormInstance) => {
+  const fieldValues = form.getFieldsValue(); // Get all form values
+  const allNames = Object.keys(fieldValues)
+    .filter((key) => key.startsWith("honor_name_")) // Filter only honor name fields
+    .map((key) => ({ name: fieldValues[key], uid: key.split("_")[2] })); // Extract names and UIDs
+
+  const duplicate = allNames.some((item) => item.name === value && item.uid !== honorUid);
+
+  if (duplicate) {
+    return Promise.reject(new Error("Names must be unique"));
+  }
+  return Promise.resolve();
+};
+
+export const validateUniqueHonorCode = (_: RuleObject, value: string, honorUid: string, form: FormInstance) => {
+  const fieldValues = form.getFieldsValue(); // Get all form values
+
+  // Extract honor codes from form values
+  const allCodes = Object.keys(fieldValues)
+    .filter((key) => key.startsWith("honor_code_")) // Filter only honor code fields
+    .map((key) => ({ code: fieldValues[key], uid: key.split("_")[2] })); // Extract codes and UIDs
+
+  const duplicate = allCodes.some((item) => item.code === value && item.uid !== honorUid);
+
+  if (duplicate) {
+    return Promise.reject(new Error("Codes must be unique"));
+  }
+  return Promise.resolve();
+};
