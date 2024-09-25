@@ -28,6 +28,7 @@ export const SETTINGS_ROUTES = {
   FACULTY_OF_STUDY: "faculty-of-studies",
   PROGRAM_STRUCTURE: "program-structure",
   PROGRAM_ADDITIONAL_REQUIREMENT: "program-additional-requirements",
+  MINOR_QUALIFICATION_TITLES: "minor-qualification-titles",
   //term duration
   TERM_DURATION: "term-duration" + "/*",
 
@@ -95,6 +96,9 @@ export const ACADEMICS_ROUTES = {
   EVALUATION_TOOLS: "evaluation-tools" + "/*",
   TOOLS: "tools" + "/*",
   TOOLS_ROUTES: "/academics/evaluation-tools/tools",
+  PROGRAM_MANAGEMENT: "program-management" + "/*",
+  CURRICULUM_SCHEME: "curriculum-scheme" + "/*",
+  CURR_SCHEME: "/academics/program-management/curriculum-scheme",
 };
 
 export const ACCESS_RIGHTS_ROUTES = {

@@ -11,8 +11,10 @@ import { AntdFlex, Typography } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
 
 import { SETTINGS_ROUTES } from "@/utils/constants/routeConstants";
+import MinorQualificationTitles from "@/features/Settings/AcademicMasters/MinorQualificationTitles/container";
 
-const { FACULTY_OF_STUDY, PROGRAM_STRUCTURE, PROGRAM_ADDITIONAL_REQUIREMENT } = SETTINGS_ROUTES;
+const { FACULTY_OF_STUDY, PROGRAM_STRUCTURE, PROGRAM_ADDITIONAL_REQUIREMENT, MINOR_QUALIFICATION_TITLES } =
+  SETTINGS_ROUTES;
 
 const { Title } = Typography;
 
@@ -32,6 +34,11 @@ const AcademicMasters: React.FC = () => {
       key: PROGRAM_ADDITIONAL_REQUIREMENT,
       label: translator("settings.academicMasters.additionalPrograms.title"),
       children: <ProgramAdditonalRequirement />,
+    },
+    {
+      key: MINOR_QUALIFICATION_TITLES,
+      label: translator("settings.academicMasters.minorQualTitle.title"),
+      children: <MinorQualificationTitles />,
     },
   ];
 

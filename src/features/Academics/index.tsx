@@ -7,8 +7,9 @@ import Tools from "@/features/Academics/EvaluationTools/Tools/index";
 import { AntdFlex } from "@/core/AntdWrappers";
 
 import { ACADEMICS_ROUTES } from "@/utils/constants/routeConstants";
+import ProgramManagement from "@/features/Academics/ProgramManagement";
 
-const { COURSE_MANAGEMENT, QUESTION_BANK, EVALUATION_TOOLS } = ACADEMICS_ROUTES;
+const { COURSE_MANAGEMENT, QUESTION_BANK, EVALUATION_TOOLS, PROGRAM_MANAGEMENT } = ACADEMICS_ROUTES;
 
 const Academics = () => {
   return (
@@ -18,6 +19,7 @@ const Academics = () => {
         <Route path={EVALUATION_TOOLS} element={<Tools />} />
         <Route path="*" element={<Navigate to={COURSE_MANAGEMENT} replace />} />
         <Route path={QUESTION_BANK} element={<QuestionBank />} />
+        <Route path={PROGRAM_MANAGEMENT} element={<ProgramManagement />} />
       </Routes>
       <Outlet />
     </AntdFlex>
