@@ -38,6 +38,10 @@ const curriculumSchemesApi = createApi({
         method: POST,
         data: { curriculum_scheme: data },
         showSuccesNotification: true,
+<<<<<<< HEAD
+=======
+        // showFailureNotification: false,
+>>>>>>> ef9fc16b ([add]: basic CRUD of curriculum scheme)
       }),
       invalidatesTags: [CURRICULUM_SCHEMES_API, FETCH_CURRICULUM_SCHEMES],
     }),

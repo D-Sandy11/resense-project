@@ -214,7 +214,6 @@ const CurriculumSchemeModalBody: React.FC<ICurriculumSchemeModalBody> = ({
                       <AntdFlex vertical>
                         {modalPrograms?.map((program, index) => {
                           const { uid } = program;
-
                           return (
                             <AntdFlex
                               key={index}
