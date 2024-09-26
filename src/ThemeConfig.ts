@@ -63,7 +63,7 @@ export const themeConfig = {
       colorTextPlaceholder: "var(--grey70)",
       colorText: "rgba(15, 23, 42, 0.851)",
       colorBorder: "var(--grey86)",
-      inputFontSize: 13,
+      inputFontSize: 12,
       paddingInline: 12,
       paddingBlock: 6,
       lineHeight: 1,
@@ -72,15 +72,15 @@ export const themeConfig = {
       colorBorder: "var(--grey86)",
       colorTextPlaceholder: "var(--grey70)",
       colorText: "rgba(15, 23, 42, 0.851)",
-      fontSize: 13,
+      fontSize: 12,
     },
     Radio: {
       colorText: "rgba(15, 23, 42, 0.851)",
-      fontSize: 13,
+      fontSize: 12,
     },
     Checkbox: {
       colorText: "rgba(15, 23, 42, 0.851)",
-      fontSize: 13,
+      fontSize: 12,
     },
     Collapse: {
       headerBg: "var(--light)",
@@ -90,7 +90,7 @@ export const themeConfig = {
     Tooltip: {
       colorBgSpotlight: "var(--light-slate-gray)",
       colorText: "var(--light)",
-      fontSize: 10,
+      fontSize: 12,
     },
   },
 };
