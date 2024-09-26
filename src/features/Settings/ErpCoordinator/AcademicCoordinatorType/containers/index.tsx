@@ -76,12 +76,22 @@ const AcademicCoordinatorTypes: React.FC = () => {
 
     if (data?.success) {
       const accessRightsApiData = formatAccessRightsToApiData(accessRightsData, data?.data?.attributes.uid, "Position");
-      const updateResponse = await createAccessRights(accessRightsApiData);
 
-      if (updateResponse?.data?.success) {
-        toggleModalOpen();
-        formik.resetForm();
-        dispatch(erpCoordinatorsApi.util.invalidateTags(["academicCoordinatorsList"]));
+      if (accessRightsApiData?.access_rights) {
+        const updatedAccessRightsApiData = {
+          ...accessRightsApiData,
+          access_rights: accessRightsApiData.access_rights.map((record: any) => ({
+            ...record,
+            uid: null, // Set the uid field to null for each record
+          })),
+        };
+        const response = await createAccessRights(updatedAccessRightsApiData);
+
+        if (response?.data?.success) {
+          toggleModalOpen();
+          formik.resetForm();
+          dispatch(erpCoordinatorsApi.util.invalidateTags(["academicCoordinatorsList"]));
+        }
       }
     }
   };

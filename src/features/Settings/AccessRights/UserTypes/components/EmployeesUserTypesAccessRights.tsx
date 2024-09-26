@@ -276,97 +276,96 @@ const EmployeesUserTypesAccessRights: React.FC = () => {
               </Text>
             </AntdFlex>
             <AntdFlex className="px-4">
-              <AntdRow gutter={40}>
+              <AntdFlex gap={40}>
                 {/* gutter for border */}
                 {/* span for AntdCol width */}
-                <AntdCol span={10}>
-                  {educationalLevels?.a_diploma && (
-                    <AntdFlex vertical gap={12} className="rs-card p-0.75" align="flex-start">
-                      <Text className="fs-3 fw-medium" style={{ color: themeConfig.token.textBlack }}>
-                        {translator("accessRights.userTypes.diploma")}
-                      </Text>
-                      <AntdButton
-                        onClick={() => {
-                          handleEditClick({ name: D_TEACHING_ALL });
-                        }}
-                        type="link"
-                        className="rs-org-btn-link fw-normal fs-4 px-0 py-0"
-                      >
-                        {translator("accessRights.userTypes.dTeachingAll")}
-                      </AntdButton>
-                      <AntdButton
-                        onClick={() => {
-                          handleEditClick({ name: D_NON_TEACHING_ALL });
-                        }}
-                        type="link"
-                        className="rs-org-btn-link fw-normal fs-4 px-0 py-0"
-                      >
-                        {translator("accessRights.userTypes.dNonTeachingAll")}
-                      </AntdButton>
-                    </AntdFlex>
-                  )}
-                </AntdCol>
-                {/* educational_levels */}
-                <AntdCol span={14}>
+
+                {educationalLevels?.a_diploma && (
                   <AntdFlex vertical gap={12} className="rs-card p-0.75" align="flex-start">
                     <Text className="fs-3 fw-medium" style={{ color: themeConfig.token.textBlack }}>
-                      {[
-                        educationalLevels?.b_ug && translator("accessRights.userTypes.ug"),
-                        educationalLevels?.c_pg && translator("accessRights.userTypes.pg"),
-                        educationalLevels?.d_phd && translator("accessRights.userTypes.phd"),
-                      ]
-                        .filter(Boolean) // Removes any falsy values (like false, null, or undefined)
-                        .join("/")}
-                      {/* Joins the array with a slash */}
+                      {translator("accessRights.userTypes.diploma")}
                     </Text>
-
-                    {educationalLevels?.b_ug && academicDepartments?.first_year_department && (
-                      <>
-                        <AntdButton
-                          onClick={() => {
-                            handleEditClick({ name: UG_TEACHING_FY });
-                          }}
-                          type="link"
-                          className="rs-org-btn-link fw-normal fs-4 px-0 py-0"
-                        >
-                          {translator("accessRights.userTypes.ugTeachingFY")}
-                        </AntdButton>
-                        <AntdButton
-                          onClick={() => {
-                            handleEditClick({ name: UG_NON_TEACHING_FY });
-                          }}
-                          type="link"
-                          className="rs-org-btn-link fw-normal fs-4 px-0 py-0"
-                        >
-                          {translator("accessRights.userTypes.ugNonTeachingFY")}
-                        </AntdButton>
-                      </>
-                    )}
-                    {(educationalLevels?.b_ug || educationalLevels?.c_pg || educationalLevels?.d_phd) && (
-                      <>
-                        <AntdButton
-                          onClick={() => {
-                            handleEditClick({ name: UG_TEACHING_ALL });
-                          }}
-                          type="link"
-                          className="rs-org-btn-link fw-normal fs-4 px-0 py-0"
-                        >
-                          {translator("accessRights.userTypes.ugTeachingAll")}
-                        </AntdButton>
-                        <AntdButton
-                          onClick={() => {
-                            handleEditClick({ name: UG_NON_TEACHING_ALL });
-                          }}
-                          type="link"
-                          className="rs-org-btn-link fw-normal fs-4 px-0 py-0"
-                        >
-                          {translator("accessRights.userTypes.ugNonTeachingAll")}
-                        </AntdButton>
-                      </>
-                    )}
+                    <AntdButton
+                      onClick={() => {
+                        handleEditClick({ name: D_TEACHING_ALL });
+                      }}
+                      type="link"
+                      className="rs-org-btn-link fw-normal fs-4 px-0 py-0"
+                    >
+                      {translator("accessRights.userTypes.dTeachingAll")}
+                    </AntdButton>
+                    <AntdButton
+                      onClick={() => {
+                        handleEditClick({ name: D_NON_TEACHING_ALL });
+                      }}
+                      type="link"
+                      className="rs-org-btn-link fw-normal fs-4 px-0 py-0"
+                    >
+                      {translator("accessRights.userTypes.dNonTeachingAll")}
+                    </AntdButton>
                   </AntdFlex>
-                </AntdCol>
-              </AntdRow>
+                )}
+
+                {/* educational_levels */}
+
+                <AntdFlex vertical gap={12} className="rs-card p-0.75" align="flex-start">
+                  <Text className="fs-3 fw-medium" style={{ color: themeConfig.token.textBlack }}>
+                    {[
+                      educationalLevels?.b_ug && translator("accessRights.userTypes.ug"),
+                      educationalLevels?.c_pg && translator("accessRights.userTypes.pg"),
+                      educationalLevels?.d_phd && translator("accessRights.userTypes.phd"),
+                    ]
+                      .filter(Boolean) // Removes any falsy values (like false, null, or undefined)
+                      .join("/")}
+                    {/* Joins the array with a slash */}
+                  </Text>
+
+                  {educationalLevels?.b_ug && academicDepartments?.first_year_department && (
+                    <>
+                      <AntdButton
+                        onClick={() => {
+                          handleEditClick({ name: UG_TEACHING_FY });
+                        }}
+                        type="link"
+                        className="rs-org-btn-link fw-normal fs-4 px-0 py-0"
+                      >
+                        {translator("accessRights.userTypes.ugTeachingFY")}
+                      </AntdButton>
+                      <AntdButton
+                        onClick={() => {
+                          handleEditClick({ name: UG_NON_TEACHING_FY });
+                        }}
+                        type="link"
+                        className="rs-org-btn-link fw-normal fs-4 px-0 py-0"
+                      >
+                        {translator("accessRights.userTypes.ugNonTeachingFY")}
+                      </AntdButton>
+                    </>
+                  )}
+                  {(educationalLevels?.b_ug || educationalLevels?.c_pg || educationalLevels?.d_phd) && (
+                    <>
+                      <AntdButton
+                        onClick={() => {
+                          handleEditClick({ name: UG_TEACHING_ALL });
+                        }}
+                        type="link"
+                        className="rs-org-btn-link fw-normal fs-4 px-0 py-0"
+                      >
+                        {translator("accessRights.userTypes.ugTeachingAll")}
+                      </AntdButton>
+                      <AntdButton
+                        onClick={() => {
+                          handleEditClick({ name: UG_NON_TEACHING_ALL });
+                        }}
+                        type="link"
+                        className="rs-org-btn-link fw-normal fs-4 px-0 py-0"
+                      >
+                        {translator("accessRights.userTypes.ugNonTeachingAll")}
+                      </AntdButton>
+                    </>
+                  )}
+                </AntdFlex>
+              </AntdFlex>
             </AntdFlex>
           </>
         )}

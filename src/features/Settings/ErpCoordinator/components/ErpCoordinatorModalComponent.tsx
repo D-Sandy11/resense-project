@@ -147,21 +147,25 @@ const ErpCoordinatorModalComponent: React.FC<IErpCoordinatorComponent> = ({
               </AntdCol>
               <AntdCol span={12}>
                 {erpCoordinatorType === ACADEMIC && (
-                  <AntdForm.Item
-                    label={translator("erpCoordinator.academicCoordinatorType")} // star dyayacha
-                    // required
-                    validateStatus={touched.coordinatorType && errors.coordinatorType ? "error" : ""}
-                    help={touched.coordinatorType && errors.coordinatorType ? translator(errors.coordinatorType) : ""}
-                  >
-                    <AntdSelect
-                      showSearch
-                      placeholder={translator("erpCoordinator.placeholder.coordinatorType")}
-                      // optionFilterProp="children"
-                      onChange={(value: { value: string; label: string }) => setFieldValue("coordinatorType", value)}
-                      // options={coordinatorTypesList}
-                      options={academicCordinatorType}
-                    />
-                  </AntdForm.Item>
+                  <>
+                    <Text className="fs-3 form-label-text">
+                      {translator("erpCoordinator.academicCoordinatorType")} <Text className="error-message">*</Text>
+                    </Text>
+                    <AntdForm.Item
+                      // required
+                      validateStatus={touched.coordinatorType && errors.coordinatorType ? "error" : ""}
+                      help={touched.coordinatorType && errors.coordinatorType ? translator(errors.coordinatorType) : ""}
+                    >
+                      <AntdSelect
+                        showSearch
+                        placeholder={translator("erpCoordinator.placeholder.coordinatorType")}
+                        // optionFilterProp="children"
+                        onChange={(value: { value: string; label: string }) => setFieldValue("coordinatorType", value)}
+                        // options={coordinatorTypesList}
+                        options={academicCordinatorType}
+                      />
+                    </AntdForm.Item>
+                  </>
                 )}
               </AntdCol>
             </AntdRow>

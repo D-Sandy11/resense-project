@@ -190,15 +190,15 @@ const Employees: React.FC = () => {
   // get default empty access rights for multiple employees
 
   const { data: defaultEmptyAccessRightsData } = useDefaultAccessRightsQuery(
-    isModalOpen && selectedRowKeys.length > 0 ? {} : skipToken,
+    isModalOpen && selectedRowKeys.length > 1 ? {} : skipToken,
   );
 
   useEffect(() => {
     if (employeeAccessRights?.data) {
       setFormattedAccessRights(transformAccessRightsData(employeeAccessRights.data));
     }
-    if (defaultEmptyAccessRightsData) {
-      setFormattedAccessRights(transformAccessRightsData(defaultEmptyAccessRightsData));
+    if (defaultEmptyAccessRightsData?.data) {
+      setFormattedAccessRights(transformAccessRightsData(defaultEmptyAccessRightsData?.data));
     }
   }, [employeeAccessRights, defaultEmptyAccessRightsData]);
 
