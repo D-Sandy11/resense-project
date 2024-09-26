@@ -208,7 +208,7 @@
       "a_diploma": "Diploma",
       "b_ug": "UG",
       "c_pg": "PG",
-      "d_phd": "PhD",
+      "d_phd": "Ph.D.",
       "noEducationLevels": "Education levels are not present for the selected academic year"
     },
     "academicMasters": {
@@ -226,7 +226,7 @@
         "mapSubFaculty": "Map Sub-faculty of Study",
         "facultyRequired": "Faculty of study is required",
         "minCharactersRequired": "Faculty name must be at least 3 characters",
-        "subFacultyRequired": "Sub-Faculty of study is required",
+        "subFacultyRequired": "Sub-faculty of study is required",
         "subFacultyMinRequired": "Please select at least one sub-faculty",
         "facultyOfStudyPlaceholder": "Enter faculty of study",
         "subFacultyPlaceholder": "Select sub-faculty of study"
@@ -896,7 +896,7 @@
         "accessRecordTitle": "Employee Details",
         "selectionTitle": "Selections",
         "createButton": "Create",
-        "nextButton": "Next",
+        "nextButton": "Continue",
         "cancelButton": "Cancel",
         "importButton": "Import",
         "employeeInformationStep": "Employee Information",
@@ -947,7 +947,7 @@
         "employeeStatusDetailsTitle": "Employee Status Details",
         "numberPreferenceTitle": "Employee Number Preference",
         "saveButtonText": "Save",
-        "personalInformationTitle": "Personal information",
+        "personalInformationTitle": "Personal Information",
         "contactInformationTitle": "Contact Information",
         "firstNameField": "First Name",
         "firstNamePlaceholder": "Enter First Name",
@@ -1061,7 +1061,7 @@
       "invalidEmail": "This email is invalid",
       "placeholder": {
         "search": "Search by Name or Employee No.",
-        "mail": "Enter new Email Id",
+        "mail": "Enter new Email ID",
         "msg": "This field is required"
       }
     }
