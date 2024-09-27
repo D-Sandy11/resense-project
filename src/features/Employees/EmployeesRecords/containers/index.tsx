@@ -12,6 +12,7 @@ import {
   useUploadBulkEmployeeDataMutation,
   useImportBulkEmployeeDataMutation,
   useLazyDownloadBulkCreateTemplateQuery,
+  useFetchSystemConstantLabelQuery,
 } from "@/features/Employees/EmployeesRecords/api";
 import translator from "@/i18n/translator";
 
@@ -21,6 +22,7 @@ import {
   IBulkImportResponse,
   IBulkUploadResponse,
   IDropdownValues,
+  IEmployeeApiResponseData,
   IEmployeeColumns,
   IEmployeeFormFields,
   IEmployeeMutationResponse,
@@ -35,6 +37,7 @@ import {
   UNIVERSITY_VALUE,
 } from "@/features/Employees/EmployeesRecords/constants";
 import { UNIVERSITY } from "@/features/Settings/constants";
+import { mapValuesWithLabels } from "@/utils/mapKeyWithLabels";
 
 const EmployeeRecords: React.FC = () => {
   // use to fetch the organisation type
@@ -99,6 +102,8 @@ const EmployeeRecords: React.FC = () => {
   const [sortOrders, setSortOrders] = useState<{ column: string; order: string }>();
   const [sortString, setSortString] = useState<string>("");
 
+  const [modifiedEmployeeList, setModifiedEmployeeList] = useState<IEmployeeApiResponseData[]>([]);
+
   // state to manage the bulk employee response data
   const [bulkEmployeeResponse, setBulkEmployeeResponse] = useState<IBulkUploadResponse | null>(null);
 
@@ -112,6 +117,11 @@ const EmployeeRecords: React.FC = () => {
   });
   //Query to fetch dropdown list
   const { data: employeeDropdownList } = useFetchEmployeeDropdownListQuery();
+
+  const { data: listData } = useFetchSystemConstantLabelQuery({ value: ["employee_types", "employment_status"] });
+
+  const employeeTypeOptions = listData?.data?.employee_types;
+  const employeeStatusOptions = listData?.data?.employment_status;
 
   // Mutation to create new employee
   const [createEmployeeMutation] = useCreateEmployeeMutation();
@@ -350,6 +360,31 @@ const EmployeeRecords: React.FC = () => {
     }
   };
 
+  useEffect(() => {
+    const modifiedFacultyListData = employeesList?.data.map((data: IEmployeeApiResponseData) => {
+      // Map employee type
+      const employeeTypeLabel = data?.attributes?.employee_type
+        ? mapValuesWithLabels([data.attributes.employee_type], employeeTypeOptions)[0]
+        : "";
+
+      // Map employment status
+      const employeeStatusLabel = data?.attributes?.employment_status
+        ? mapValuesWithLabels([data.attributes.employment_status], employeeStatusOptions)[0]
+        : "";
+
+      return {
+        ...data,
+        attributes: {
+          ...data.attributes,
+          employee_type: employeeTypeLabel,
+          employment_status: employeeStatusLabel, // Add this field to the modified attributes
+        },
+      };
+    });
+
+    setModifiedEmployeeList(modifiedFacultyListData || []);
+  }, [employeeTypeOptions, employeeStatusOptions, employeesList]);
+
   return (
     <EmployeeComponent
       orgType={attributes.organisation_type}
@@ -360,7 +395,7 @@ const EmployeeRecords: React.FC = () => {
       handleBulkCreateCancel={handleBulkCreateCancel}
       isStep1={isStep1}
       isBulkCreateStep1={isBulkCreateStep1}
-      employeesList={employeesList?.data || []}
+      employeesList={modifiedEmployeeList}
       bulkEmployeeResponse={bulkEmployeeResponse}
       employeeCount={employeesList?.count}
       employeesFormFields={employeesList?.employee_form_fields}

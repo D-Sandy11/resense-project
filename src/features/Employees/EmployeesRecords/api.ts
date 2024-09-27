@@ -8,6 +8,7 @@ import {
   EMPLOYEES_URL,
   IMPORT_BULK_CREATE_URL,
   ORG_SETTING_URL,
+  SYSTEM_CONSTANTS,
   UPLOAD_BULK_CREATE_URL,
 } from "@/utils/constants/urlConstant";
 import { BLOB, EMPLOYEE_DROPDOWN_LIST, EMPLOYEE_LIST } from "@/features/Employees/EmployeesRecords/constants";
@@ -19,6 +20,8 @@ import {
   IEmployeesApiRequestData,
   IEmployeesDropdownApiResponse,
   IParamsData,
+  ISysytemConstantListRequest,
+  ISysytemConstantListResponse,
 } from "@/features/Employees/EmployeesRecords/employeeRecord";
 
 const employeeApi = createApi({
@@ -83,6 +86,13 @@ const employeeApi = createApi({
       }),
       invalidatesTags: [EMPLOYEE_LIST],
     }),
+    fetchSystemConstantLabel: builder.query<ISysytemConstantListResponse, ISysytemConstantListRequest>({
+      query: (data) => ({
+        url: SYSTEM_CONSTANTS,
+        method: GET,
+        data,
+      }),
+    }),
   }),
 });
 
@@ -94,6 +104,7 @@ export const {
   useLazyDownloadBulkCreateTemplateQuery,
   useUploadBulkEmployeeDataMutation,
   useImportBulkEmployeeDataMutation,
+  useFetchSystemConstantLabelQuery,
 } = employeeApi;
 
 export default employeeApi;

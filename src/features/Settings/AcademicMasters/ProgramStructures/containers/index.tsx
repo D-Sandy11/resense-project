@@ -240,8 +240,10 @@ const ProgramStructures: React.FC = () => {
   // Handle the final cancellation after confirmation
   const handleCancel = () => {
     toggleConfirmationModal(); // Close the confirmation modal
-    toggleModal(); // Close the main modal
     form.resetFields();
+    setTimeout(() => {
+      toggleModal(); // Close the main modal
+    }, 0);
   };
 
   //Handle on add term type

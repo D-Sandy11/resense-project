@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { useFormik } from "formik";
 
 import DepartmentComponent from "@/features/Settings/Departments/components";
@@ -19,7 +20,7 @@ import {
   mapEduLevels,
   mapFaculty,
 } from "@/features/Settings/Departments/utils";
-import { ACADEMIC, ACTIVE, CLOSED_DEPARMENTS } from "@/features/Settings/constants";
+import { ACADEMIC, ACTIVE, CLOSED_DEPARMENTS, NONACADEMIC } from "@/features/Settings/constants";
 import { mapValuesWithLabelsForDeparments } from "@/utils/mapKeyWithLabels";
 
 import { ICreateDepartmentValues, IDepartment, IEduLevel, IFaculty } from "@/features/Settings/Departments/department";
@@ -45,6 +46,11 @@ const Departments: React.FC = () => {
   const [facultyData, setFacultyData] = useState<Array<{ value: string; label: string }>>([]);
   const [subFacultyData, setSubFacultyData] = useState<Array<{ value: string; label: string }>>([]);
   const [selectedClubbedVal, setSelectedClubbedVal] = useState("");
+
+  const [searchTerm, setSearchTerm] = useState(""); // Search term state
+  const [filteredDepartments, setFilteredDepartments] = useState<IDepartment[]>([]); // Filtered departments
+
+  const location = useLocation();
 
   const toggleCreateAcademicModal = () => setIsCreateAcademicModalOpen(!isCreateAcademicModalOpen);
 
@@ -179,6 +185,32 @@ const Departments: React.FC = () => {
     formik.setFieldValue("deptCodePreFix", option?.toString().substring(0, 2));
   };
 
+  const handleOnSearch = (value: string) => {
+    setSearchTerm(value.trim()); // Update the search term
+  };
+
+  // Filter the departments based on department name and department code
+  const filterDepartments = (departmentsList: IDepartment[]) => {
+    if (!searchTerm) return departmentsList; // If no search term, return the full list
+    return departmentsList.filter((dept) => {
+      const matchesDepartmentName = dept.attributes.name?.toLowerCase().includes(searchTerm.toLowerCase());
+      const matchesDepartmentCode = dept.attributes.code?.toLowerCase().includes(searchTerm.toLowerCase());
+      return matchesDepartmentName || matchesDepartmentCode;
+    });
+  };
+
+  useEffect(() => {
+    const isActiveDepartmentRoute = location.pathname.includes("active-Departments");
+
+    if (activeView === ACADEMIC) {
+      // Use the current route to determine which list to use
+      const departmentsToFilter = isActiveDepartmentRoute ? activeDepatList : closedDepatList;
+      setFilteredDepartments(filterDepartments(departmentsToFilter));
+    } else if (activeView === NONACADEMIC) {
+      setFilteredDepartments(filterDepartments(nonAcademicDeptList));
+    }
+  }, [searchTerm, activeDepatList, closedDepatList, nonAcademicDeptList, activeView, location.pathname]);
+
   return (
     <>
       {activeDepatList && closedDepatList && nonAcademicDeptList && (
@@ -188,9 +220,7 @@ const Departments: React.FC = () => {
           handleOnCancel={handleOnCancel}
           isLoading={false}
           formik={formik}
-          activeDepatList={activeDepatList}
-          closedDepatList={closedDepatList}
-          nonAcademicDeptList={nonAcademicDeptList}
+          filteredDepartments={filteredDepartments}
           eduLevelData={eduLevelData}
           commencementYearData={commencementYearData}
           educationalUnitData={educationalUnitData}
@@ -203,6 +233,7 @@ const Departments: React.FC = () => {
           organisationType={attributes.organisation_type}
           onEduUnitChanged={onEduUnitChanged}
           selectedClubbedVal={selectedClubbedVal}
+          handleOnSearch={handleOnSearch}
         />
       )}
     </>

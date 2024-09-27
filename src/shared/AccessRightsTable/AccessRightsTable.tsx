@@ -110,6 +110,7 @@ const AccessRightsTable: React.FC<AccessRightsTableProps> = ({
 
   return (
     <Table
+      className="rs-org-table"
       columns={accessRightsColumns(handleCheckboxChange, expandedKeys, mode)}
       dataSource={dataSource}
       expandable={{

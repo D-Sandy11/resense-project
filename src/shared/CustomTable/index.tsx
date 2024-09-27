@@ -105,7 +105,8 @@ type ICommonType =
   | IProgramListing
   | IQuestionBankApiResponseData
   | IDifficultyLevelApiResponseData
-  | IToolColumns;
+  | IToolColumns
+  | IPositionColumnData;
 
 interface ISortTableProps<T extends ICommonType> {
   isLoading?: boolean;

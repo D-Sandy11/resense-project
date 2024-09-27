@@ -55,7 +55,6 @@ export const getColumns = (
     ],
   },
   {
-    title: translator("employeeFormFields.action"),
     dataIndex: "action",
     render: (_: string, record: ITableData) => {
       const editable = isEditing(record);
@@ -80,6 +79,14 @@ export const getColumns = (
         )
       );
     },
+    onCell: () => {
+      return {
+        style: {
+          minWidth: 56,
+        },
+      };
+    },
+    title: "",
   },
 ];
 

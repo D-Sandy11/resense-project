@@ -27,6 +27,7 @@ export interface IEmployeeColumns {
   visibility?: "default" | "freeze" | "selectable";
   filters?: { text: string; value: string }[];
   render?: unknown;
+  onCell?: () => any;
 }
 
 export interface IParamsData {
@@ -403,4 +404,18 @@ export interface IEmployeeMutationResponse {
     success: boolean;
   } | void;
   error?: unknown;
+}
+
+export interface IOption {
+  value: string;
+  label: string;
+}
+export interface ISysytemConstantListResponse {
+  success: boolean;
+  data: { employee_types: IOption[]; employment_status: IOption[] };
+  message: string;
+}
+
+export interface ISysytemConstantListRequest {
+  value: string[];
 }
