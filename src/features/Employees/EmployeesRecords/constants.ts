@@ -14,6 +14,7 @@ export const NON_TEACHING = "non_teaching";
 export const LEFT = "left";
 export const RIGHT = "right";
 export const ATTRIBUTES = "attributes";
+export const ACCESS_RECORD = "access_record";
 
 //employee regex
 export const alphabetReg = /^[A-Za-z]+$/;

@@ -70,6 +70,7 @@ const EmployeeComponent: React.FC<IEmployeeComponent> = ({
   handleValuesChange,
   displayNameOptions,
   isDisplayNameEnabled,
+  handleDisplayNameChange,
 }) => {
   return (
     <AntdFlex vertical gap={12} className="flex-1 ovf-y">
@@ -168,7 +169,13 @@ const EmployeeComponent: React.FC<IEmployeeComponent> = ({
               showQuickJumper: true,
               pageSize: pageSize,
               total: employeeCount?.total_employees,
+              showTotal: (total, range) => (
+                <div className="pagination-total">
+                  Showing <strong>{range[1]}</strong> of {total}
+                </div>
+              ),
               showSizeChanger: true,
+              pageSizeOptions: ["10", "20", "50", "100", "200", "500"],
               onChange: (page, pageSize) => {
                 setCurrentPage(page);
                 setPageSize(pageSize);
@@ -178,7 +185,7 @@ const EmployeeComponent: React.FC<IEmployeeComponent> = ({
             columns={filteredColumns}
             isLoading={isLoading}
             onChange={handleTableChange}
-            className="rs-org-scroll-table"
+            className="rs-org-scroll-table custom-pagination"
           />
         </AntdFlex>
 
@@ -208,6 +215,7 @@ const EmployeeComponent: React.FC<IEmployeeComponent> = ({
                 handleValuesChange={handleValuesChange}
                 displayNameOptions={displayNameOptions}
                 isDisplayNameEnabled={isDisplayNameEnabled}
+                handleDisplayNameChange={handleDisplayNameChange}
               />
             ) : (
               <CreateJoiningInformationContainer

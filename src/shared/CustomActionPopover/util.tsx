@@ -37,4 +37,8 @@ export const modalConfig: IModalConfig = {
     primaryButtonText: "modal.buttons.closeDepartment",
     primaryButtonType: "Primary",
   },
+  access_record: {
+    primaryButtonText: "modal.buttons.next",
+    primaryButtonType: "Primary",
+  },
 };

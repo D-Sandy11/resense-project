@@ -83,6 +83,7 @@ export interface IEmployeeComponent {
   handleValuesChange: () => void;
   displayNameOptions: IDropdownValues[];
   isDisplayNameEnabled: boolean;
+  handleDisplayNameChange: (value: string) => void;
 }
 export interface IEmployeeCount {
   total_active_employees: number;
@@ -221,6 +222,7 @@ export interface IEmployeeInformationCreateModalBody {
   handleValuesChange: () => void;
   displayNameOptions: IDropdownValues[];
   isDisplayNameEnabled: boolean;
+  handleDisplayNameChange: (value: string) => void;
 }
 
 export interface IAccessRecordComponent {

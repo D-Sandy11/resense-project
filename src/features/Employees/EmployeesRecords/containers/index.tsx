@@ -52,6 +52,15 @@ const EmployeeRecords: React.FC = () => {
   // state to manage form1 (employee information) Values
   const [employeeInformationValues, setEmployeeInformationValues] = useState<IEmployeeFormFields>(initialValues);
 
+  //store employee display name format
+  const [empDisplayNameFormat, setEmpDisplayNameFormat] = useState("");
+
+  // Handle change of display name
+  const handleDisplayNameChange = (value: string) => {
+    const selectedOption = displayNameOptions.find((option) => option.label === value);
+    setEmpDisplayNameFormat(selectedOption ? selectedOption.value : "");
+  };
+
   // Search Filter
   const [searchValue, setSearchValue] = useState<string>("");
   const handleOnSearch = (value: string) => {
@@ -266,7 +275,7 @@ const EmployeeRecords: React.FC = () => {
         appointment_subtype: values.appointment_sub_type,
         employee_type: values.employee_type,
         appointment_type_uid: values.appointment_type_uid,
-        emp_display_name_format: employeeInformationValues.display_name,
+        emp_display_name_format: empDisplayNameFormat,
       },
     });
     const { data } = response;
@@ -353,6 +362,7 @@ const EmployeeRecords: React.FC = () => {
     }
   };
 
+  //handle on Chnage Value
   const handleValuesChange = () => {
     const firstName = form.getFieldValue("first_name");
     const middleName = form.getFieldValue("middle_name");
@@ -375,10 +385,39 @@ const EmployeeRecords: React.FC = () => {
     setIsDisplayNameEnabled(enableDisplayName);
 
     if (enableDisplayName) {
-      setDisplayNameOptions(generateDisplayNameOptions(firstName, middleName, lastName));
+      const displayNameOptions = generateDisplayNameOptions(firstName, middleName, lastName);
+      setDisplayNameOptions(displayNameOptions);
+
+      const defaultFormat = employeeDropdownList?.data.employee_display_name_format?.find(
+        (format: any) => format.value === employeeDropdownList?.data.display_name_format,
+      );
+
+      if (defaultFormat) {
+        let defaultDisplayName = defaultFormat.label;
+
+        defaultDisplayName = defaultDisplayName
+          .replace("<First Name>", firstName)
+          .replace("<Middle Name>", middleName || "")
+          .replace("<Last Name>", lastName)
+          .replace("<Initials>", firstName.charAt(0) + (middleName ? middleName.charAt(0) : ""));
+
+        if (!middleName) {
+          if (defaultFormat.value === "lastname_firstname_middlename") {
+            defaultDisplayName = lastName + " " + firstName;
+          } else if (defaultFormat.value === "firstname_middlename_lastname") {
+            defaultDisplayName = firstName + " " + lastName;
+          } else if (defaultFormat.value === "initials_lastname" || defaultFormat.value === "lastname_initials") {
+            const initials = firstName.charAt(0);
+            defaultDisplayName = defaultFormat.label.replace("<Initials>", initials).replace("<Last Name>", lastName);
+          }
+        }
+
+        form.setFieldsValue({ display_name: defaultDisplayName });
+      }
     }
   }, [form.getFieldValue("first_name"), form.getFieldValue("middle_name"), form.getFieldValue("last_name")]);
 
+  //map display name key with Actual name and display the option
   const generateDisplayNameOptions = (firstName = "", middleName = "", lastName = ""): IDropdownValues[] => {
     const initials = firstName.charAt(0) + (middleName ? middleName.charAt(0) : "");
 
@@ -447,6 +486,7 @@ const EmployeeRecords: React.FC = () => {
       handleValuesChange={handleValuesChange}
       displayNameOptions={displayNameOptions}
       isDisplayNameEnabled={isDisplayNameEnabled}
+      handleDisplayNameChange={handleDisplayNameChange}
     />
   );
 };

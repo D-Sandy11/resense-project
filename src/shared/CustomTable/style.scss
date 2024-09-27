@@ -168,3 +168,18 @@
     }
   }
 }
+
+.pagination-total {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+  background-color: white;
+  padding: 0 5px;
+}
+
+.custom-pagination .ant-pagination {
+  display: flex;
+  position: relative;
+}

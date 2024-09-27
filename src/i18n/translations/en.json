@@ -660,6 +660,7 @@
     "editAywisePlacement": "Edit Terms AY-wise",
     "viewAywisePlacement": "View Terms AY-wise",
     "update": "Update",
+    "accessRecord": "Access Record",
     "buttons": {
       "add": "Add",
       "edit": "Update",
@@ -674,7 +675,8 @@
       "create": "Create",
       "set": "Set",
       "done": "Done",
-      "save": "Save"
+      "save": "Save",
+      "next": "Next"
     }
   },
   "deleteConfirmationModalMsg": "Are you sure you want to delete ",
@@ -851,6 +853,7 @@
       "employmentStatusTooltip": "For statuses other than active or inactive, their more related details can be added in the individual employee record",
       "bulkCreateEmployeeMenu": "Bulk Create Employees",
       "modal": {
+        "accessrecordTitle": "Employee Details",
         "createTitle": "Create Employee",
         "createBulkEmployeesTitle": "Create Bulk Employees",
         "accessRecordTitle": "Employee Details",
@@ -921,9 +924,9 @@
         "displayNamePlaceholder": "Select Display Name Format",
         "genderField": "Gender",
         "genderPlaceholder": "Select Gender",
-        "personalEmailField": "Personal Email",
+        "personalEmailField": "Personal Email ID",
         "personalEmailPlaceholder": "Enter Personal Email ID",
-        "officialEmailField": "Official Email",
+        "officialEmailField": "Official Email ID",
         "officialEmailPlaceholder": "Enter Official Email ID",
         "mobileNumberField": "Mobile Number",
         "mobileNumberPlaceholder": "Enter Mobile Number",
