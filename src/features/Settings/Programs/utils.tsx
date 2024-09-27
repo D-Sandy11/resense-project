@@ -366,11 +366,11 @@ export const steps = (
     label: translator("settings.program.stepper.label.QualificationTitle"),
     content: <QualificationContainer form={form} current={current} isViewMode={isViewMode} />,
   },
-  {
-    key: "3",
-    label: translator("settings.program.stepper.label.BatchWiseInfo"),
-    content: <BatchWiseInfoContainer form={form} current={current} isViewMode={isViewMode} />,
-  },
+  // {
+  //   key: "3",
+  //   label: translator("settings.program.stepper.label.BatchWiseInfo"),
+  //   content: <BatchWiseInfoContainer form={form} current={current} isViewMode={isViewMode} />,
+  // },
 ];
 
 // Institute Steps

@@ -21,6 +21,7 @@ import programApi, {
   useFetchProgramQuery,
   useFetchYearOfImplementationOptionsQuery,
   useValidateProgramNameMutation,
+  useBosProgramDataQuery,
 } from "@/features/Settings/Programs/api";
 
 import {
@@ -99,6 +100,9 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
   const { data: systemConstantsData } = useFetchProgramStructureConstantsQuery({
     value: [PROGRAM_TYPES],
   });
+
+  // query to fetch of dropdown
+  const { data: BosDropdownData } = useBosProgramDataQuery({});
 
   // Query to fetch Education level data
   const { data: educationLevelAndCommencementYear } = useFetchEduLevelFacultyCommYearOptionsQuery({});
@@ -454,6 +458,7 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
       handleCancelDocModalClick={handleCancelDocModalClick}
       onConfirmDocumentDeleteClick={onConfirmDocumentDeleteClick}
       isDeleteDocModalOpen={isDeleteDocModalOpen}
+      BosDropDown={BosDropdownData}
     />
   );
 };

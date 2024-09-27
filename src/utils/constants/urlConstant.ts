@@ -142,3 +142,9 @@ export const ACCESS_RIGHTS_API_ENDPOINTS = {
   CREATE_MULTIPLE: "create_multiple",
   CREATE_MULTIPLE_BY_EDU_LEVEL: "create_multiple_by_edu_level",
 };
+
+//BOS Program
+export const BOS_PROGRAM_API_ENDPOINTS = {
+  PROGRAM_DROPDOWN_GETDATA: "programs/:uid",
+  PROGRAM_DROPDOWN: "programs?type=bos_program",
+};

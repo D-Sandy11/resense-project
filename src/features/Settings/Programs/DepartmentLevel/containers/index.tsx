@@ -25,6 +25,7 @@ import { PROGRAM_TYPES } from "@/features/Settings/constants";
 import { IDocumentsPathArray } from "@/features/Settings/ErpCoordinator/containers/ErpCoordinatorListing";
 import { initialValues, steps, tabItems } from "../../utils";
 import translator from "@/i18n/translator";
+import { useLocation } from "react-router-dom";
 
 interface IAPIContextType {
   uid: string;
@@ -32,7 +33,10 @@ interface IAPIContextType {
 
 export const APIContext = createContext<IAPIContextType | null>(null);
 
+
 const DepartmentLevel: React.FC = () => {
+  const location = useLocation();
+  const isBOSProgram = location.pathname.includes("BOSProgram") || undefined;
   const dispatch = useAppDispatch();
 
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -83,7 +87,19 @@ const DepartmentLevel: React.FC = () => {
     //Make POST call If currentStep === 0 && apiContextValue === null else make PUT call
     if (currentStep === 0 && apiContextValue === null) {
       const response: any = await createProgram({
-        data: { program: values, draft: isDraft },
+        data: {
+          data: {
+            program: {
+              ...values,
+              ...(isBOSProgram && {
+                board_of_study_uid: "ae6c9580-fc6f-41a3-9360-d8aefe1602a0",
+                bos_program: true,
+                bos_program_code: "bos1467",
+              }),
+            },
+            draft: isDraft,
+          },
+        },
         currentStep: currentStep,
       });
 

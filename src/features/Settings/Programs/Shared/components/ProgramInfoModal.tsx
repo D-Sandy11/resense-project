@@ -27,6 +27,7 @@ import { ISelectOption } from "@/features/Settings/settings";
 
 import { themeConfig } from "@/ThemeConfig";
 import CustomModal from "@/shared/CustomModal";
+import { useLocation } from "react-router-dom";
 
 const {
   EDUCATIONAL_UNIT,
@@ -82,6 +83,7 @@ interface IProgramInfoModal {
   onConfirmDocumentDeleteClick?: () => void;
   handleCancelDocModalClick?: () => void;
   isDeleteDocModalOpen?: boolean;
+  BosDropDown: any;
 }
 const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
   programTypesOptions,
@@ -115,9 +117,12 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
   handleCancelDocModalClick,
   onConfirmDocumentDeleteClick,
   isDeleteDocModalOpen,
+  BosDropDown,
 }) => {
   //To check if FyAcademicsApplicable applicable or not
   const isFyAcademicsApplicable = selectedEducationLevel === UG_KEY && selectedSubFacultyOfStudy === ENGG_KEY;
+  const location = useLocation();
+  const isBOSProgram = location.pathname.includes("BOSProgram") || location.search.includes("BOSProgram");
 
   //To check if BranchTransferApplicable applicable or not
   const isBranchTransferApplicable =
@@ -335,6 +340,30 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 />
               </AntdForm.Item>
             </AntdCol>
+            <>
+              {!isBOSProgram && (
+                <AntdCol span={8}>
+                  <CustomAsteriskMark
+                    value="Select Bos Program"
+                    isTooltip={true}
+                    toolipText="Map To BOS Program"
+                  />
+                  <AntdForm.Item
+                    required
+                    name="MAP_TO_BOS_PROGRAM" // Assuming this is your form field name
+                    rules={[
+                      {
+                        required: !isDraft,
+                        message: "Select BOS Program",
+                      },
+                    ]}
+                    validateTrigger={["onBlur", "onChange"]}
+                  >
+                    <AntdSelect options={BosDropDown} onChange={handleOnParentChange} />
+                  </AntdForm.Item>
+                </AntdCol>
+              )}
+            </>
             <AntdCol span={8}>
               <CustomAsteriskMark value={translator("settings.program.programInfo.label.facultyOfStudy")} />
               <AntdForm.Item

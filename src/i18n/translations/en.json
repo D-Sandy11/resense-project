@@ -654,6 +654,7 @@
     "boardOfStudies": {
       "title": "Board of Studies",
       "bos": "BOS",
+      "bosProgram": "BOS Programs",
       "name": "BOS Name",
       "code": "BOS Code",
       "facultyOfStudy": "Faculty of Study",
