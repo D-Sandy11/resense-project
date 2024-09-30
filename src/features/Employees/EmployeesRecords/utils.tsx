@@ -21,6 +21,7 @@ import {
   SELECTABLE,
   UNIVERSITY,
   alphabetReg,
+  alphabetWithSpaceReg,
 } from "@/features/Employees/EmployeesRecords/constants";
 
 const onCellStyle = (minWidth: number) => ({
@@ -240,7 +241,7 @@ export const validationSchema = (form?: FormInstance): { [key: string]: Rule[] }
   ],
   mother_name: [
     { required: true, message: translator("employee.employeeRecord.modal.validation.motherNameRequired") },
-    { pattern: alphabetReg, message: translator("employee.employeeRecord.modal.validation.alphabetOnly") },
+    { pattern: alphabetWithSpaceReg, message: translator("employee.employeeRecord.modal.validation.alphabetOnly") },
   ],
   last_name: [
     { required: true, message: translator("employee.employeeRecord.modal.validation.lastNameRequired") },

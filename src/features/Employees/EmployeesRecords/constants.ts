@@ -18,6 +18,7 @@ export const ACCESS_RECORD = "access_record";
 
 //employee regex
 export const alphabetReg = /^[A-Za-z]+$/;
+export const alphabetWithSpaceReg = /^[A-Za-z\s]+$/;
 
 //date constant
 export const DATE_FORMAT = "DD-MM-YYYY";

@@ -43,6 +43,12 @@ const CreateEmployeeInformationModalBody: React.FC<IEmployeeInformationCreateMod
     setDropdownOpen(false);
   };
 
+  const handleDropdownVisibilityChange = (open: boolean) => {
+    if (!open) {
+      setDropdownOpen(false);
+    }
+  };
+
   return (
     <AntdForm
       form={form}
@@ -145,6 +151,8 @@ const CreateEmployeeInformationModalBody: React.FC<IEmployeeInformationCreateMod
                     fieldNames={{ label: "label", value: "label" }}
                     open={dropdownOpen}
                     onClick={toggleDropdown}
+                    onFocus={() => setDropdownOpen(false)}
+                    onDropdownVisibleChange={handleDropdownVisibilityChange}
                     allowClear
                   />
                 </Item>
