@@ -14,7 +14,11 @@ import { skipToken } from "@reduxjs/toolkit/query";
 import { employeesColumns, filterData } from "@/features/Settings/AccessRights/Employees/utils";
 import { IDropdownValues } from "@/features/Employees/EmployeesRecords/employeeRecord";
 import { IFilterValues } from "@/features/Settings/AccessRights/Employees/employee";
-import { useGetAccessRightsQuery, useUpdateAccessRightsMutation } from "@/shared/AccessRightsTable/api";
+import {
+  useGetAccessRightsQuery,
+  useUpdateAccessRightsMutation,
+  useDefaultAccessRightsQuery,
+} from "@/shared/AccessRightsTable/api";
 import {
   AccessRight,
   formatAccessRightsToApiData,
@@ -176,20 +180,27 @@ const Employees: React.FC = () => {
   const [formattedAccessRights, setFormattedAccessRights] = useState<any>();
 
   const { data: employeeAccessRights } = useGetAccessRightsQuery(
-    isModalOpen
-      ? selectedRowKeys.length === 1
-        ? { resourceable_id: selectedRowKeys[0], resourceable_type: "Employee" }
-        : {
-            user_type: "Employee",
-          }
+    isModalOpen && selectedRowKeys.length === 1
+      ? { resourceable_id: selectedRowKeys[0], resourceable_type: "Employee" }
       : skipToken,
+  );
+
+  // --------------------------------------------------------------------------
+
+  // get default empty access rights for multiple employees
+
+  const { data: defaultEmptyAccessRightsData } = useDefaultAccessRightsQuery(
+    isModalOpen && selectedRowKeys.length > 1 ? {} : skipToken,
   );
 
   useEffect(() => {
     if (employeeAccessRights?.data) {
       setFormattedAccessRights(transformAccessRightsData(employeeAccessRights.data));
     }
-  }, [employeeAccessRights]);
+    if (defaultEmptyAccessRightsData?.data) {
+      setFormattedAccessRights(transformAccessRightsData(defaultEmptyAccessRightsData?.data));
+    }
+  }, [employeeAccessRights, defaultEmptyAccessRightsData]);
 
   return (
     <EmployeesComponent

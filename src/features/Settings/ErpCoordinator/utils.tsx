@@ -125,6 +125,7 @@ export const overallAndOfficeErpCoordinatorColumns = (): ColumnType<IErpCoordina
   {
     title: "",
     key: "action",
+    align: "center",
     render: (item: IErpCoordinatorData) => <ErpCoordinatorActionPopoverContainer rowData={item} />,
   },
 ];

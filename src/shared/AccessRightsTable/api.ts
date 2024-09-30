@@ -6,7 +6,7 @@ import axiosBaseQuery from "@/axiosconfig/baseQuery";
 import { GET, POST, PUT } from "@/utils/constants/apiConstants";
 import { ACCESS_RIGHTS_API_ENDPOINTS } from "@/utils/constants/urlConstant";
 
-const { ACCESS_RIGHTS } = ACCESS_RIGHTS_API_ENDPOINTS;
+const { ACCESS_RIGHTS, DEFAULT_ACCESS_RIGHTS } = ACCESS_RIGHTS_API_ENDPOINTS;
 
 const accessRightsApi = createApi({
   reducerPath: "accessRightsApi",
@@ -39,11 +39,21 @@ const accessRightsApi = createApi({
       }),
       invalidatesTags: ["accessRightList"],
     }),
+    defaultAccessRights: builder.query<any, any>({
+      query: () => ({
+        url: `${ACCESS_RIGHTS}/${DEFAULT_ACCESS_RIGHTS}`,
+        method: GET,
+      }),
+    }),
   }),
 });
 
-export const { useGetAccessRightsQuery, useUpdateAccessRightsMutation, useCreateAccessRightsMutation } =
-  accessRightsApi;
+export const {
+  useGetAccessRightsQuery,
+  useUpdateAccessRightsMutation,
+  useCreateAccessRightsMutation,
+  useDefaultAccessRightsQuery,
+} = accessRightsApi;
 
 export default accessRightsApi;
 

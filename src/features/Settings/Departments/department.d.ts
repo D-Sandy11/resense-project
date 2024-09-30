@@ -213,9 +213,7 @@ export interface IDepartmentComponent {
   handleOnCancel: () => void;
   formik: FormikProps<FormValues>;
   isLoading: boolean;
-  nonAcademicDeptList: IDepartment[];
-  activeDepatList: IDepartment[];
-  closedDepatList: IDepartment[];
+  filteredDepartments: IDepartment[];
   dropdownData?: IDropdownData;
   eduLevelData: IOption[];
   commencementYearData: IOption[];
@@ -229,6 +227,7 @@ export interface IDepartmentComponent {
   organisationType: string;
   onEduUnitChanged: (option: React.ReactNode) => void;
   selectedClubbedVal: string;
+  handleOnSearch: (value: string) => void;
 }
 
 interface IRequestDepartment {

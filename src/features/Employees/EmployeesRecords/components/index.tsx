@@ -140,14 +140,14 @@ const EmployeeComponent: React.FC<IEmployeeComponent> = ({
                 e.preventDefault();
               }}
             >
-              <AntdTypography.Text className="rs-org-btn-grey-text fs-0.75 fw-medium">
+              <AntdTypography.Text className="rs-org-btn-grey-text fs-3 fw-medium">
                 {translator("employee.employeeRecord.downloadReports")}{" "}
               </AntdTypography.Text>
               <CaretDownOutlined className="rs-org-btn-grey-right-icon" />
             </AntdButton>
             <AntdDropdown overlay={menuData} trigger={["click"]}>
               <AntdButton type="link" className="rs-org-btn-grey px-0.5" icon={<ProfileFilled />}>
-                <AntdTypography.Text className="rs-org-btn-grey-text fs-0.75 fw-medium">
+                <AntdTypography.Text className="rs-org-btn-grey-text fs-3 fw-medium">
                   {translator("employee.employeeRecord.bulkOperations")}
                 </AntdTypography.Text>
                 <CaretDownOutlined className="rs-org-btn-grey-right-icon" />

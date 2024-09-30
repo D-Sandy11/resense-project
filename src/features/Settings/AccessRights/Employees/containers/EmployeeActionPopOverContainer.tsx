@@ -74,6 +74,7 @@ const EmployeeActionPopOverContainer: React.FC<IEmployeeActionPopoverContainer> 
 
   const [updateAccessRights] = useUpdateAccessRightsMutation();
   const [createAccessRights] = useCreateAccessRightsMutation();
+
   const user_type = employeeAccessRights?.data?.[0].attributes?.user_type;
 
   const updateMutipleEmployeeAccessRights = async (data: any) => {
