@@ -74,7 +74,8 @@ const CustomStepperModal: React.FC<ICustomStepperModal> = ({
 }) => {
   const [currentStep, setCurrentStep] = useState(0);
   const [isDraft, setIsDraft] = useState(false);
-  //const [isDirty, setIsDirty] = useState(false); // Track if the form is dirty
+  const [isDirty, setIsDirty] = useState(false); // Track if the form is dirty
+  console.log(isDirty);
   const [isConfirmationModalVisible, setIsConfirmationModalVisible] = useState(false);
   const toggleConfirmationModal = () => setIsConfirmationModalVisible(!isConfirmationModalVisible);
 
