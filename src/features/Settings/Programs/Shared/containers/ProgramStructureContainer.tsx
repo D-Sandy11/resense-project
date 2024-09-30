@@ -56,7 +56,7 @@ const ProgramStructureContainer: React.FC<IProgramStructureContainer> = ({ form,
   // To fetch program structure options
   const { data: programStructureOption } = useFetchProgramStructureOptionsQuery({});
 
-  const { data: ProgramDropDownData } = useFetchProgramStructureOptionsQuery({});
+  // const { data: ProgramDropDownData } = useFetchProgramStructureOptionsQuery({});
 
   const programStructureData = data?.data?.attributes;
   const programStructureOptionsList = programStructureOption?.data?.program_structure_list;

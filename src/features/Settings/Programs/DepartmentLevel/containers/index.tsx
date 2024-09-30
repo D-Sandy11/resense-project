@@ -33,7 +33,6 @@ interface IAPIContextType {
 
 export const APIContext = createContext<IAPIContextType | null>(null);
 
-
 const DepartmentLevel: React.FC = () => {
   const location = useLocation();
   const isBOSProgram = location.pathname.includes("BOSProgram") || undefined;

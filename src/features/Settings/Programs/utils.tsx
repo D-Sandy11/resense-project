@@ -350,28 +350,37 @@ export const steps = (
   status: string | undefined,
   isViewMode: boolean = false,
   uid: string | undefined,
-): IStepItem[] => [
-  {
-    key: "0",
-    label: translator("settings.program.stepper.label.ProgramInfo"),
-    content: <ProgramInfoContainer form={form} isDraft={isDraft} status={status} isViewMode={isViewMode} uid={uid} />,
-  },
-  {
-    key: "1",
-    label: translator("settings.program.stepper.label.ProgramStructure"),
-    content: <ProgramStructureContainer form={form} status={status} isViewMode={isViewMode} />,
-  },
-  {
-    key: "2",
-    label: translator("settings.program.stepper.label.QualificationTitle"),
-    content: <QualificationContainer form={form} current={current} isViewMode={isViewMode} />,
-  },
-  // {
-  //   key: "3",
-  //   label: translator("settings.program.stepper.label.BatchWiseInfo"),
-  //   content: <BatchWiseInfoContainer form={form} current={current} isViewMode={isViewMode} />,
-  // },
-];
+): IStepItem[] => {
+  const location = window.location.pathname;
+  const showBatchWiseInfo = !location.includes("BOSProgram");
+
+  return [
+    {
+      key: "0",
+      label: translator("settings.program.stepper.label.ProgramInfo"),
+      content: <ProgramInfoContainer form={form} isDraft={isDraft} status={status} isViewMode={isViewMode} uid={uid} />,
+    },
+    {
+      key: "1",
+      label: translator("settings.program.stepper.label.ProgramStructure"),
+      content: <ProgramStructureContainer form={form} status={status} isViewMode={isViewMode} />,
+    },
+    {
+      key: "2",
+      label: translator("settings.program.stepper.label.QualificationTitle"),
+      content: <QualificationContainer form={form} current={current} isViewMode={isViewMode} />,
+    },
+    ...(showBatchWiseInfo
+      ? [
+          {
+            key: "3",
+            label: translator("settings.program.stepper.label.BatchWiseInfo"),
+            content: <BatchWiseInfoContainer form={form} current={current} isViewMode={isViewMode} />,
+          },
+        ]
+      : []),
+  ];
+};
 
 // Institute Steps
 export const instituteSteps = (
