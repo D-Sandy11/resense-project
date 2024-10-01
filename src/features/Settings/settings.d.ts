@@ -20,3 +20,10 @@ export interface IErrorResponse {
     base: string[];
   };
 }
+
+export interface IProgramNameErrorResponse {
+  status: number;
+  data: {
+    name: string[];
+  };
+}

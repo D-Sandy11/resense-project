@@ -18,7 +18,7 @@ const BatchWiseInfoModal: React.FC<any> = ({
 }) => {
   return (
     <>
-      <AntdFlex vertical={true} gap={22} className="px-0.5">
+      <AntdFlex vertical={true} gap={20} className="px-0.5">
         <AntdTypography.Text className="fs-5 fw-medium">Intake Information</AntdTypography.Text>
         <AntdForm.Item
           name={PROGRAM_INTAKE}
@@ -40,7 +40,7 @@ const BatchWiseInfoModal: React.FC<any> = ({
 
       <AntdDivider />
 
-      <AntdFlex vertical={true} gap={22} className="px-0.5">
+      <AntdFlex vertical={true} gap={20} className="px-0.5">
         <AntdTypography.Text className="fs-5 fw-medium">Affiliation Type</AntdTypography.Text>
         <AntdForm.Item
           name={PROGRAM_AFFILIATION}

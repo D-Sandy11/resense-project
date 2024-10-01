@@ -83,9 +83,10 @@ const QualificationContainer: React.FC<any> = ({ form, isViewMode, isDraft }) =>
 
   useEffect(() => {
     // Initialize yearRadioValues with default values
-    const initialYearRadioValues = aePatternData?.reduce((acc: any, item: any, index: number) => {
+    const initialYearRadioValues = aePatternData?.reduce((acc: any, _item: any, index: number) => {
       const radioFieldName = `yearRadio${index + 1}`;
-      acc[radioFieldName] = item.defaultValue || "a_yes";
+      acc[radioFieldName] =
+        form.getFieldValue(radioFieldName) !== undefined ? form.getFieldValue(radioFieldName) : "b_no";
       return acc;
     }, {});
 

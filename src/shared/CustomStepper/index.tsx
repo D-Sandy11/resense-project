@@ -44,6 +44,7 @@ const CustomStepper: React.FC<ICustomStepper> = ({ steps, current, onStepChange,
         <div style={stepsStyle}>
           <Steps
             size="small"
+            style={{ boxShadow: "0px 4px 2px 0px #5A5A5A1F", paddingBottom: "10px" }}
             className={className}
             current={current}
             items={items}

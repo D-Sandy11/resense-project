@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import React, { createContext, useState } from "react";
+import React, { createContext, useEffect, useState } from "react";
 
 import { RootState } from "@/redux/store";
 import { useAppDispatch, useAppSelector } from "@/redux/reduxHooks";
@@ -23,7 +23,7 @@ import { DEPARTMENT, FORM_KEYS, PROGRAM_STATUS, PROGRAM_TYPE } from "../../const
 import { SUCCESS } from "@/utils/constants/appConstants";
 import { PROGRAM_TYPES } from "@/features/Settings/constants";
 import { IDocumentsPathArray } from "@/features/Settings/ErpCoordinator/containers/ErpCoordinatorListing";
-import { initialValues, steps, tabItems } from "../../utils";
+import { initialValues as defaultInitialValues, steps, tabItems } from "../../utils";
 import translator from "@/i18n/translator";
 
 interface IAPIContextType {
@@ -70,6 +70,26 @@ const DepartmentLevel: React.FC = () => {
   //Upload document mutation
   const [uploadDocument] = useUploadDocumentMutation();
 
+  const [commencementYear, setCommencementYear] = useState<string>(""); // State to track commencement year
+  const [initialValues, setInitialValues] = useState<any>(defaultInitialValues);
+
+  useEffect(() => {
+    if (commencementYear) {
+      setInitialValues((prevValues: any) => ({
+        ...prevValues,
+        [FORM_KEYS.COMMENCEMENT_YEAR]: commencementYear,
+        [FORM_KEYS.PROGRAM_AFFILIATION]: prevValues[FORM_KEYS.PROGRAM_AFFILIATION].map((affiliation: any) => ({
+          ...affiliation,
+          applicable_from: commencementYear,
+        })),
+        [FORM_KEYS.PROGRAM_INTAKE]: prevValues[FORM_KEYS.PROGRAM_INTAKE].map((intake: any) => ({
+          ...intake,
+          applicable_from: commencementYear,
+        })),
+      }));
+    }
+  }, [commencementYear]);
+
   //To handle on program submit
   const handleOnSubmit = async (
     values: { [key: string]: any },
@@ -82,6 +102,8 @@ const DepartmentLevel: React.FC = () => {
     const documentValues = values[FORM_KEYS.DOCUMENT];
     //Make POST call If currentStep === 0 && apiContextValue === null else make PUT call
     if (currentStep === 0 && apiContextValue === null) {
+      setCommencementYear(values[FORM_KEYS.COMMENCEMENT_YEAR]);
+
       const response: any = await createProgram({
         data: { program: values, draft: isDraft },
         currentStep: currentStep,
@@ -109,9 +131,16 @@ const DepartmentLevel: React.FC = () => {
       }
     } else if (currentStep === 2) {
       const mergedArray = [];
+
       for (const key in values) {
         if (Array.isArray(values[key])) {
-          mergedArray.push(...values[key]);
+          const yearRadioKey = `yearRadio${key}`;
+          if (key >= "1" && key <= "6" && values[yearRadioKey] === "b_no") {
+            continue; // Skip merging this array if yearRadio value is 'b_no'
+          }
+          if (Array.isArray(values[key])) {
+            mergedArray.push(...values[key]);
+          }
         }
       }
 
@@ -127,14 +156,24 @@ const DepartmentLevel: React.FC = () => {
       });
 
       const { data } = response;
-      if (data?.success && isLastStep) {
-        nextStep();
+      if (data?.success) {
+        if (isDraft) {
+          setApiContextValue(null);
+          handleCancel();
+        } else if (isLastStep) {
+          nextStep();
+        }
       }
     } else {
+      const updatedValues = {
+        ...values,
+        term_display_pref: values.term_display_pref === "" ? null : values.term_display_pref,
+      };
+
       const response: any = await updateProgram({
         data: {
           program: {
-            ...values,
+            ...updatedValues,
             status: currentStep === 3 && !isDraft ? PROGRAM_STATUS.ACTIVE : "",
           },
           draft: isDraft,
@@ -144,7 +183,6 @@ const DepartmentLevel: React.FC = () => {
       });
 
       const { data } = response;
-
       if (data?.success) {
         if (isLastStep) {
           nextStep();
