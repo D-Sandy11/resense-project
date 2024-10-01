@@ -117,6 +117,8 @@ const ErpCoordinatorModalComponent: React.FC<IErpCoordinatorComponent> = ({
     );
   };
 
+  console.log("errors", errors);
+
   return (
     <>
       {selectedAction !== DELETE ? (
@@ -188,13 +190,6 @@ const ErpCoordinatorModalComponent: React.FC<IErpCoordinatorComponent> = ({
                       }
                     }}
                     value={values.from ? dayjs(values.from) : null}
-                    disabledDate={(current) => {
-                      const joiningDate = values.joiningDate ? dayjs(values.joiningDate).startOf("day") : null;
-                      if (joiningDate) {
-                        return current.isBefore(joiningDate) || false;
-                      }
-                      return false;
-                    }}
                   />
                 </AntdForm.Item>
               </AntdCol>
@@ -214,16 +209,6 @@ const ErpCoordinatorModalComponent: React.FC<IErpCoordinatorComponent> = ({
                     }}
                     value={values.to ? dayjs(values.to) : null}
                     disabled={!values.from}
-                    disabledDate={(current) => {
-                      const from = values.from ? dayjs(values.from).startOf("day") : null;
-                      const today = dayjs().startOf("day");
-                      if (!from) {
-                        // If 'from' date is not set, disable all dates in 'to' date picker
-                        return true;
-                      }
-                      // Disable dates less than or equal to 'from' date
-                      return current && (current <= from || current < today);
-                    }}
                   />
                 </AntdForm.Item>
               </AntdCol>
