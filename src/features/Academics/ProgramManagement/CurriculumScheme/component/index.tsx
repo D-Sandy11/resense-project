@@ -1,22 +1,32 @@
-import React from "react";
-import { AntdButton, AntdCard, AntdFlex, AntdSelect, AntdTypography, Breadcrumb } from "@/core/AntdWrappers";
-import { IValueLabel } from "@/features/Academics/EvaluationTools/Tools/Tools";
+import React, { useMemo } from "react";
+
+import { AntdButton, AntdFlex, AntdSelect, AntdTypography, Breadcrumb } from "@/core/AntdWrappers";
+
 import translator from "@/i18n/translator";
+
 import { ICurriculumSchemeComponent } from "@/features/Academics/ProgramManagement/CurriculumScheme/CurriculumScheme";
 import CustomTabs from "@/shared/CustomTab";
-import { UNIVERSITY } from "@/features/Settings/constants";
-
-import CustomListWithSearch from "@/features/Academics/ProgramManagement/CurriculumScheme/component/CustomListWithSearch";
-import SchemeInfoBody from "./SchemeInfoBody";
-import { CREATE_CURRICULUM_SCHEME } from "../constants";
 import NewCustomModal from "@/shared/NewCustomModal";
-import CurriculumSchemeModalBody from "./CurriculumSchemeModalBody";
-import CurriculumSchemeActionPopoverContainer from "../container/CurriculumSchemeActionPopoverContainer";
+import SchemeInfoBody from "@/features/Academics/ProgramManagement/CurriculumScheme/component/SchemeInfoBody";
+import CurriculumSchemeModalBody from "@/features/Academics/ProgramManagement/CurriculumScheme/component/CurriculumSchemeModalBody";
+import HonorsContainer from "@/features/Academics/ProgramManagement/CurriculumScheme/Honors/container/Honors";
 
-import { getCurriculumSchemesActionList } from "../utils";
-import HonorsContainer from "../container/Honors";
+import { getCurriculumSchemesActionList } from "@/features/Academics/ProgramManagement/CurriculumScheme/utils";
+import { IValueLabel } from "@/features/Academics/EvaluationTools/Tools/Tools";
+import {
+  CLONE_CURRICULUM_SCHEME,
+  CREATE_CURRICULUM_SCHEME,
+} from "@/features/Academics/ProgramManagement/CurriculumScheme/constants";
+import BOSMinorsContainer from "@/features/Academics/ProgramManagement/CurriculumScheme/BOSMinor/container/BOSMinors";
+import MinorsContainer from "@/features/Academics/ProgramManagement/CurriculumScheme/Minors/container/Minors";
+import { UNIVERSITY } from "@/features/Settings/constants";
+import SchemeContent from "@/features/Academics/ProgramManagement/CurriculumScheme/component/SchemeContent";
+import { ACADEMICS_ROUTES } from "@/utils/constants/routeConstants";
+import CloneSchemeModalBody from "@/features/Academics/ProgramManagement/CurriculumScheme/component/CloneSchemeModalBody";
 
 const formName1 = CREATE_CURRICULUM_SCHEME;
+const cloneForm = CLONE_CURRICULUM_SCHEME;
+const { BOS_UNIVERSITY, NON_BOS } = ACADEMICS_ROUTES;
 
 const CurriculumSchemeComponent: React.FC<ICurriculumSchemeComponent> = ({
   eduLevels,
@@ -39,8 +49,23 @@ const CurriculumSchemeComponent: React.FC<ICurriculumSchemeComponent> = ({
   handleOnCancel,
   curriculumSchemeData,
   selectedSchemeInfoFromList,
+  toggleModalOpenClone,
+  clone_form,
+  isModalOpenClone,
+  handleOnCancelClone,
+  selectedSchemePrograms,
+  handleSchemeSelection,
+  handleOnCloneSubmit,
+  isBosScheme,
+  programListData,
+
+  handleCloneProgramChange,
+  handleRemoveCloneProgram,
+  handleAddCloneModalProgram,
+  cloneProgramListDataToSend,
 }) => {
   const { honor_visible, bos_visible, minor_visible } = selectedScheme || {};
+  const isUniversity = orgType === UNIVERSITY;
 
   const items = [
     {
@@ -67,7 +92,7 @@ const CurriculumSchemeComponent: React.FC<ICurriculumSchemeComponent> = ({
           {
             key: "bos-minors",
             label: translator("programManagement.curriculum-scheme.bos-minors"),
-            children: <>BOS Minors content goes here</>,
+            children: <BOSMinorsContainer curriculumSchemeData={curriculumSchemeData} />,
             isUniversityOnly: true,
           },
         ]
@@ -77,14 +102,59 @@ const CurriculumSchemeComponent: React.FC<ICurriculumSchemeComponent> = ({
           {
             key: "minors",
             label: translator("programManagement.curriculum-scheme.minors"),
-            children: <>Minors content goes here</>,
+            children: <MinorsContainer curriculumSchemeData={curriculumSchemeData} isBosScheme={isBosScheme} />,
           },
         ]
       : []),
   ];
 
-  const filteredItems = items.filter((item) => (orgType === UNIVERSITY ? true : !item.isUniversityOnly));
-  const filteredActionItems = getCurriculumSchemesActionList(curriculumSchemeData?.is_deleteable ?? false);
+  const filteredActionItems = useMemo(
+    () => getCurriculumSchemesActionList(curriculumSchemeData?.is_deleteable ?? false),
+    [curriculumSchemeData?.is_deleteable],
+  );
+
+  const levelOneTabs = useMemo(
+    () => [
+      {
+        key: BOS_UNIVERSITY,
+        label: translator("programManagement.curriculum-scheme.ubs"),
+        children: (
+          <SchemeContent
+            items={items}
+            curriculumSchemeOptions={curriculumSchemeOptions}
+            handleSchemeInfoClick={handleSchemeInfoClick}
+            curriculumSchemeData={curriculumSchemeData}
+            filteredActionItems={filteredActionItems}
+            dropDownProgramData={dropDownProgramData}
+            isBosScheme={isBosScheme}
+          />
+        ),
+      },
+      {
+        key: NON_BOS,
+        label: translator("programManagement.curriculum-scheme.non-bos"),
+        children: (
+          <SchemeContent
+            items={items}
+            curriculumSchemeOptions={curriculumSchemeOptions}
+            handleSchemeInfoClick={handleSchemeInfoClick}
+            curriculumSchemeData={curriculumSchemeData}
+            filteredActionItems={filteredActionItems}
+            dropDownProgramData={dropDownProgramData}
+            isBosScheme={isBosScheme}
+          />
+        ),
+      },
+    ],
+    [
+      curriculumSchemeData,
+      selectedSchemeInfoFromList,
+      orgType,
+      curriculumSchemeOptions,
+      dropDownProgramData,
+      filteredActionItems,
+    ], // Ensure the dependencies are minimal and accurate.
+  );
 
   return (
     <AntdFlex vertical className="flex-1 ovf-y">
@@ -131,50 +201,36 @@ const CurriculumSchemeComponent: React.FC<ICurriculumSchemeComponent> = ({
           {/* Right-aligned buttons */}
           <AntdFlex style={{ marginLeft: "auto" }} gap={8}>
             {/* Align buttons to the right */}
-            <AntdButton>{translator("programManagement.curriculum-scheme.cloneScheme")}</AntdButton>
-            <AntdButton type="primary" onClick={toggleModalOpen}>
+            <AntdButton
+              onClick={toggleModalOpenClone}
+              disabled={eduLevels.length === 0 || curriculumSchemeOptions.length === 0}
+            >
+              {translator("programManagement.curriculum-scheme.cloneScheme")}
+            </AntdButton>
+            <AntdButton type="primary" onClick={toggleModalOpen} disabled={eduLevels.length === 0}>
               {translator("programManagement.curriculum-scheme.newScheme")}
             </AntdButton>
           </AntdFlex>
         </AntdFlex>
       </AntdFlex>
 
+      {/* If organisation is university, tabs would appear */}
       {/* Searchable List with SchemeInfo, Honors, Minors  */}
-      <AntdFlex className="flex-1 ovf-y flex-column">
-        <AntdFlex className="flex-1 ovf-y ml-1 mt-1" gap={12}>
-          <AntdFlex vertical={true} className="ovf-y">
-            <CustomListWithSearch
-              year={curriculumSchemeOptions}
-              title={translator("programManagement.childTitle1")}
-              onYearClick={handleSchemeInfoClick}
-            />
-          </AntdFlex>
-
-          {/* Tabs start from here */}
-          <AntdFlex vertical gap="middle" className="flex-1 ovf-y mr-1">
-            <AntdCard className="flex-1 ovf-y">
-              <AntdFlex justify="space-between">
-                <AntdTypography.Title level={5}>{curriculumSchemeData?.name}</AntdTypography.Title>
-
-                <AntdFlex>
-                  {/* Edit button */}
-                  <CurriculumSchemeActionPopoverContainer
-                    item={curriculumSchemeData}
-                    actionList={filteredActionItems}
-                    handleSchemeInfoClick={handleSchemeInfoClick}
-                    dropDownProgramData={dropDownProgramData}
-                  />
-                </AntdFlex>
-              </AntdFlex>
-
-              {/* Active - Inactive Tabs */}
-              <AntdFlex vertical className="flex-1 ovf-y my-0.5 mt-0.5">
-                <CustomTabs className="" items={filteredItems} />
-              </AntdFlex>
-            </AntdCard>
-          </AntdFlex>
+      {isUniversity ? (
+        <AntdFlex vertical className="mx-1 mt-0.5 flex-1 ovf-y">
+          <CustomTabs className="rs-tab-level1 rs-tab-level-with-top-body-margin" items={levelOneTabs} tabLevel={2} />
         </AntdFlex>
-      </AntdFlex>
+      ) : (
+        <SchemeContent
+          items={items}
+          curriculumSchemeOptions={curriculumSchemeOptions}
+          handleSchemeInfoClick={handleSchemeInfoClick}
+          curriculumSchemeData={curriculumSchemeData}
+          filteredActionItems={filteredActionItems}
+          dropDownProgramData={dropDownProgramData}
+          isBosScheme={isBosScheme}
+        />
+      )}
 
       {isModalOpen && (
         <NewCustomModal
@@ -204,6 +260,43 @@ const CurriculumSchemeComponent: React.FC<ICurriculumSchemeComponent> = ({
             dropDownProgramData={dropDownProgramData}
             handleFormSubmit={handleFormSubmit}
             orgType={orgType}
+            programListData={programListData}
+            isBosScheme={isBosScheme}
+          />
+        </NewCustomModal>
+      )}
+
+      {isModalOpenClone && (
+        <NewCustomModal
+          form={clone_form}
+          formName={cloneForm}
+          title={translator("programManagement.curriculum-scheme.cloneScheme")}
+          isOpen={isModalOpenClone}
+          closable={false}
+          primaryButtonText={translator("courseMaster.createButton")}
+          cancelText={translator("courseMaster.cancelButton")}
+          className="full-screen-modal"
+          handleOnCancel={handleOnCancelClone}
+        >
+          <CloneSchemeModalBody
+            isUniversity={isUniversity}
+            handleRemoveProgram={handleRemoveCloneProgram}
+            handleEduLevelChange={handleEduLevelChange}
+            eduLevels={eduLevels}
+            form={clone_form}
+            formName={cloneForm}
+            handleAddModalProgram={handleAddCloneModalProgram}
+            handleProgramChange={handleCloneProgramChange}
+            dropDownProgramData={dropDownProgramData}
+            selectedEduLevel={selectedEduLevel}
+            selectedEduLevelLabel={selectedEduLevelLabel}
+            curriculumSchemeOptions={curriculumSchemeOptions}
+            selectedSchemeInfoFromList={selectedSchemeInfoFromList}
+            modalPrograms={selectedSchemePrograms}
+            handleSchemeSelection={handleSchemeSelection}
+            programListData={cloneProgramListDataToSend}
+            handleFormSubmit={handleOnCloneSubmit}
+            handleSchemeInfoClick={handleSchemeInfoClick}
           />
         </NewCustomModal>
       )}

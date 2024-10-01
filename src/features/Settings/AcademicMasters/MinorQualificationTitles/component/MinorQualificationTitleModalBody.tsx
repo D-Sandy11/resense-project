@@ -1,5 +1,4 @@
 import React, { useEffect } from "react";
-import { IMinorQualificationTitleModalBody } from "../MinorQualificationTitles";
 import {
   AntdButton,
   AntdCard,
@@ -10,11 +9,16 @@ import {
   AntdRow,
   AntdTypography,
 } from "@/core/AntdWrappers";
-import translator from "@/i18n/translator";
-import { humanizeText } from "@/utils/textUtils";
-import { DELETE_BUTTON } from "@/assets/all-svg";
 import { PlusOutlined } from "@/core/AntdIconsWrappers";
+
+import translator from "@/i18n/translator";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
+
+import { humanizeText } from "@/utils/textUtils";
+
+import { DELETE_BUTTON } from "@/assets/all-svg";
+
+import { IMinorQualificationTitleModalBody } from "@/features/Settings/AcademicMasters/MinorQualificationTitles/MinorQualificationTitles";
 
 const { Text } = AntdTypography;
 const { Item } = AntdForm;
@@ -73,7 +77,9 @@ const MinorQualificationTitleModalBody: React.FC<IMinorQualificationTitleModalBo
                           <AntdInput
                             placeholder="Enter Qualification Title"
                             value={initialValues?.title}
-                            onChange={(e) => handleEditQualification(initialValues?.uid, { title: e.target.value })}
+                            onChange={(e) =>
+                              handleEditQualification(initialValues?.uid || "", { title: e.target.value })
+                            }
                           />
                         </Item>
                       </AntdCol>

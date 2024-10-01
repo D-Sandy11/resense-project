@@ -1,3 +1,5 @@
+import React, { useEffect } from "react";
+
 import {
   AntdButton,
   AntdCard,
@@ -11,14 +13,21 @@ import {
   AntdSelect,
   AntdTypography,
 } from "@/core/AntdWrappers";
-import translator from "@/i18n/translator";
-import { humanizeText } from "@/utils/textUtils";
-import React, { useEffect, useState } from "react";
-import { IHonorsModalBody } from "../CurriculumScheme";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
+
+import translator from "@/i18n/translator";
+
+import {
+  IHonorsModalBody,
+  IValueLabel,
+} from "@/features/Academics/ProgramManagement/CurriculumScheme/CurriculumScheme";
+import {
+  validateUniqueHonorCode,
+  validateUniqueName,
+} from "@/features/Academics/ProgramManagement/CurriculumScheme/utils";
+
 import { DELETE_BUTTON } from "@/assets/all-svg";
 import { PlusOutlined } from "@/core/AntdIconsWrappers";
-import { validateUniqueHonorCode, validateUniqueName } from "../utils";
 
 const { Text } = AntdTypography;
 const { Item } = AntdForm;
@@ -33,7 +42,6 @@ const HonorsModalBody: React.FC<IHonorsModalBody> = ({
   handleEditHonor,
   initialValues,
   programDropdown,
-  // selectedProgramLabel,
   selectedProgramValue,
   curriculumSchemeData,
   honorsList,
@@ -41,6 +49,8 @@ const HonorsModalBody: React.FC<IHonorsModalBody> = ({
   handleRemoveHonor,
   useGlobalPrefix,
   handleGlobalPrefixChange,
+  handleProgramDropdownChange,
+  getPrefixCodeValue,
 }) => {
   useEffect(() => {
     if (initialValues && form) {
@@ -51,19 +61,12 @@ const HonorsModalBody: React.FC<IHonorsModalBody> = ({
     }
   }, [initialValues, selectedProgramValue, form, curriculumSchemeData?.uid]);
 
-  const [honorCode, setHonorCode] = useState("");
-
-  const handleHonorCodeChange = (schemeCode: string, programCode: string, alphanumeric: string) => {
-    const concatenatedCode = `${schemeCode}${programCode}${alphanumeric}`;
-    setHonorCode(concatenatedCode);
-  };
-
   return (
     <AntdForm form={form} layout="vertical" name={formName} onFinish={handleFormSubmit}>
       {isDeleteAction ? (
         <AntdFlex>
           <Text>
-            {translator("deleteConfirmationModalMsg")} {humanizeText(honorsName || "")} ?
+            {translator("deleteConfirmationModalMsg")} {honorsName || ""} ?
           </Text>
         </AntdFlex>
       ) : (
@@ -79,18 +82,17 @@ const HonorsModalBody: React.FC<IHonorsModalBody> = ({
                   <Item
                     initialValue={isEditAction ? initialValues?.scheme_uid : curriculumSchemeData?.uid} // This will store the UID as the value
                     name="scheme_uid"
+                    className="mb-0"
                     rules={[{ required: true }]}
-                    style={{ marginBottom: "0px" }}
                   >
                     {/* Hidden Input to hold the value */}
                     <AntdInput type="hidden" value={curriculumSchemeData?.uid} />
 
                     {/* Display the Curriculum Scheme Name */}
                     <AntdInput
-                      className="fs-5 fw-medium"
+                      className="fs-5 fw-medium mb-0"
                       value={isEditAction ? initialValues?.scheme_name : curriculumSchemeData?.name}
                       disabled
-                      style={{ marginBottom: "0px" }}
                     />
                   </Item>
                 </AntdCol>
@@ -109,11 +111,17 @@ const HonorsModalBody: React.FC<IHonorsModalBody> = ({
                   <CustomAsteriskMark value={translator("programManagement.honors.program")} />
                   <Item
                     name="program_uid"
+                    className="mb-0"
                     rules={[{ required: true }]}
-                    style={{ marginBottom: "0px" }}
                     initialValue={isEditAction ? initialValues?.program_uid : selectedProgramValue}
                   >
-                    <AntdSelect options={programDropdown} />
+                    <AntdSelect
+                      options={programDropdown}
+                      onChange={(value, option) =>
+                        handleProgramDropdownChange && handleProgramDropdownChange(value, option as IValueLabel)
+                      }
+                      disabled={isEditAction}
+                    />
                   </Item>
                 </AntdCol>
               </AntdRow>
@@ -132,32 +140,33 @@ const HonorsModalBody: React.FC<IHonorsModalBody> = ({
                       <AntdRow gutter={24} className="px-1 pt-1">
                         {/* Honor Name */}
                         <AntdCol span={11}>
-                          <CustomAsteriskMark value="Name" />
+                          <CustomAsteriskMark value={translator("programManagement.honors.name")} />
                           <Item
                             name={`honor_name_${initialValues?.uid}`}
                             initialValue={initialValues?.name}
                             rules={[
-                              { required: true, message: "Please enter the name" },
+                              { required: true, message: translator("programManagement.honors.validationName1") },
                               { validator: (_, value) => validateUniqueName(_, value, initialValues?.uid || "", form) },
                             ]}
                             validateTrigger={["onBlur", "onChange"]}
                           >
                             <AntdInput
-                              placeholder="Enter Honor Name"
+                              placeholder={translator("programManagement.honors.entHonName")}
                               value={initialValues?.name}
                               onChange={(e) => handleEditHonor(initialValues?.uid || "", { name: e.target.value })}
+                              disabled={!initialValues?.is_name_editable}
                             />
                           </Item>
                         </AntdCol>
 
                         {/* Honor Code */}
                         <AntdCol span={11}>
-                          <CustomAsteriskMark value="Honors Code" />
+                          <CustomAsteriskMark value={translator("programManagement.honors.code")} />
                           <Item
                             name={`honor_code_${initialValues?.uid}`}
                             initialValue={initialValues?.code}
                             rules={[
-                              { required: true, message: "Please enter the honor code" },
+                              { required: true, message: translator("programManagement.honors.plEntHonorCode") },
                               {
                                 validator(_, value) {
                                   return validateUniqueHonorCode(_, value || "", initialValues?.uid || "", form);
@@ -195,7 +204,7 @@ const HonorsModalBody: React.FC<IHonorsModalBody> = ({
                                 validateTrigger={["onBlur", "onChange"]}
                               >
                                 <AntdInput
-                                  placeholder="Enter Honor Name"
+                                  placeholder={translator("programManagement.honors.entHonName")}
                                   className={index === 0 ? "mt-2" : ""}
                                   value={honorsName && honorsName}
                                   onChange={(e) => handleEditHonor(honor.uid, { name: e.target.value })}
@@ -208,11 +217,12 @@ const HonorsModalBody: React.FC<IHonorsModalBody> = ({
                               {/* Show label and asterisk only for the first honor */}
                               {honorsList[0].uid === honor.uid && (
                                 <>
-                                  <CustomAsteriskMark value="Honors Code" />
+                                  <CustomAsteriskMark value={translator("programManagement.honors.code")} />
                                   <AntdCheckbox
                                     checked={useGlobalPrefix}
                                     onChange={handleGlobalPrefixChange}
-                                    style={{ marginLeft: "5px", marginBottom: "10px" }} // Adjust margin to fit below the label
+                                    className="mb-0.5 fs-1"
+                                    style={{ marginLeft: "5px" }} // Adjust margin to fit below the label
                                   >
                                     {translator("programManagement.honors.prefixCodeError")}
                                   </AntdCheckbox>
@@ -222,60 +232,23 @@ const HonorsModalBody: React.FC<IHonorsModalBody> = ({
                                 name={`honor_code_${honor.uid}`} // Use UID instead of index
                                 rules={[
                                   { required: true, message: translator("programManagement.honors.validationCode1") },
-                                  {
-                                    validator(_, value) {
-                                      return validateUniqueHonorCode(_, value || honorCode, honor.uid, form);
-                                    },
-                                  },
+                                  // {
+                                  //   validator(_, value) {
+                                  //     return validateUniqueHonorCode(_, value || honorCode, honor.uid, form);
+                                  //   },
+                                  // },
                                 ]}
                                 validateTrigger={["onBlur", "onChange"]} // Add validation trigger
                               >
-                                {useGlobalPrefix ? (
-                                  <AntdFlex gap={10}>
-                                    <AntdInput
-                                      placeholder="Scheme Code"
-                                      disabled
-                                      value={curriculumSchemeData?.code}
-                                      onChange={(e) =>
-                                        handleHonorCodeChange(
-                                          e.target.value,
-                                          curriculumSchemeData?.code || "",
-                                          honorCode.split("").slice(2).join(""),
-                                        )
-                                      } // Pass the updated scheme code and keep the current alphanumeric
-                                    />
-                                    <AntdInput
-                                      placeholder="Program Code"
-                                      disabled
-                                      value={curriculumSchemeData?.code}
-                                      onChange={(e) =>
-                                        handleHonorCodeChange(
-                                          curriculumSchemeData?.code || "",
-                                          e.target.value,
-                                          honorCode.split("").slice(2).join(""),
-                                        )
-                                      } // Pass the updated program code
-                                    />
-                                    <AntdInput
-                                      placeholder="0-2 Alphanumeric"
-                                      maxLength={2}
-                                      minLength={0}
-                                      onChange={(e) =>
-                                        handleHonorCodeChange(
-                                          curriculumSchemeData?.code || "",
-                                          curriculumSchemeData?.code || "",
-                                          e.target.value,
-                                        )
-                                      } // Pass the updated alphanumeric
-                                    />
-                                  </AntdFlex>
-                                ) : (
-                                  <AntdInput
-                                    placeholder="1-14 Alphanumeric"
-                                    onChange={(e) => handleEditHonor(honor.uid, { code: e.target.value })}
-                                    maxLength={14}
-                                  />
-                                )}
+                                <AntdInput
+                                  placeholder={translator("programManagement.curriculum-scheme.scheme-code")}
+                                  addonBefore={useGlobalPrefix ? getPrefixCodeValue && getPrefixCodeValue() : null}
+                                  onChange={(e) => {
+                                    const inputValue = e.target.value;
+                                    const prefixValue = getPrefixCodeValue && getPrefixCodeValue();
+                                    handleEditHonor(honor.uid, { code: prefixValue + inputValue });
+                                  }}
+                                />
                               </Item>
                             </AntdCol>
 

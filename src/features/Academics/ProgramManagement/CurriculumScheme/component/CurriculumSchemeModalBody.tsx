@@ -1,5 +1,8 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useMemo } from "react";
 import dayjs from "dayjs";
+
+import { ICurriculumSchemeModalBody } from "@/features/Academics/ProgramManagement/CurriculumScheme/CurriculumScheme";
+import { IValueLabel } from "@/features/Academics/EvaluationTools/Tools/Tools";
 
 import {
   AntdFlex,
@@ -13,18 +16,22 @@ import {
   AntdDatePicker,
   AntdCard,
   AntdButton,
+  AntdTooltip,
 } from "@/core/AntdWrappers";
-import { ICurriculumSchemeModalBody } from "../CurriculumScheme";
-import translator from "@/i18n/translator";
-import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
-import { curriculumSchemeTypeDropdownData } from "../utils";
-import { DATE_FORMAT } from "@/utils/constants/dateConstants";
-import { IValueLabel } from "@/features/Academics/EvaluationTools/Tools/Tools";
-import { DELETE_BUTTON } from "@/assets/all-svg";
 import { PlusOutlined } from "@/core/AntdIconsWrappers";
+import { InfoCircleOutlined } from "@/core/AntdIconsWrappers";
+
+import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
+import translator from "@/i18n/translator";
+
+import { curriculumSchemeTypeDropdownData } from "@/features/Academics/ProgramManagement/CurriculumScheme/utils";
+import { DATE_FORMAT } from "@/utils/constants/dateConstants";
 import { ALPHANUMERIC_TWO_TO_SIX } from "@/utils/constants/validateConstant";
 import { UNIVERSITY } from "@/features/Settings/constants";
 import { TIER_I } from "@/features/Academics/EvaluationTools/Tools/constants";
+
+import { themeConfig } from "@/ThemeConfig";
+import { DELETE_BUTTON } from "@/assets/all-svg";
 
 const { Text } = AntdTypography;
 const { Item } = AntdForm;
@@ -47,14 +54,21 @@ const CurriculumSchemeModalBody: React.FC<ICurriculumSchemeModalBody> = ({
   initialValues,
   curriculumSchemeName,
   matchedEduLevel,
+  programListData,
+  isBosScheme,
 }) => {
   const isUniversity = orgType === UNIVERSITY;
 
+  // To check if an option should be disabled
+  const isOptionDisabled = useMemo(() => {
+    return (optionValue: string) => modalPrograms.some((program) => program.programUid === optionValue);
+  }, [modalPrograms]);
+
   useEffect(() => {
     if (modalPrograms) {
-      modalPrograms.forEach((program, index) => {
+      modalPrograms.forEach((program) => {
         form.setFieldsValue({
-          [`programs ${index}`]: program.uid,
+          [`program_${program.uid}`]: program.programUid,
         });
       });
     }
@@ -65,7 +79,7 @@ const CurriculumSchemeModalBody: React.FC<ICurriculumSchemeModalBody> = ({
       form.setFieldsValue({
         name: initialValues?.name,
         code: initialValues?.code,
-        approval_date: dayjs(initialValues?.approval_date, "DD-MM-YYYY"),
+        approval_date: dayjs(initialValues?.approval_date, DATE_FORMAT),
         scheme_type: initialValues?.scheme_type,
         edu_level: initialValues?.edu_level,
       });
@@ -99,7 +113,7 @@ const CurriculumSchemeModalBody: React.FC<ICurriculumSchemeModalBody> = ({
                       <AntdInput type="hidden" />
                     </Item>
 
-                    <Item style={{ marginBottom: 0 }}>
+                    <Item className="mb-0">
                       <AntdSelect
                         placeholder={translator("evaluationTools.selectEduLevel")}
                         value={selectedEduLevelLabel ? selectedEduLevelLabel : matchedEduLevel}
@@ -121,12 +135,7 @@ const CurriculumSchemeModalBody: React.FC<ICurriculumSchemeModalBody> = ({
                   {/* Curriculum Scheme Name */}
                   <AntdCol span={12}>
                     <CustomAsteriskMark value={translator("programManagement.curriculum-scheme.scheme-name")} />
-                    <Item
-                      initialValue={initialValues?.name}
-                      name="name"
-                      rules={[{ required: true }]}
-                      style={{ marginBottom: "0px" }}
-                    >
+                    <Item initialValue={initialValues?.name} name="name" className="mb-0" rules={[{ required: true }]}>
                       <AntdInput
                         placeholder={translator("programManagement.curriculum-scheme.placeholder.scheme-name")}
                       />
@@ -138,6 +147,7 @@ const CurriculumSchemeModalBody: React.FC<ICurriculumSchemeModalBody> = ({
                     <CustomAsteriskMark value={translator("programManagement.curriculum-scheme.scheme-code")} />
                     <Item
                       initialValue={initialValues?.code}
+                      className="mb-0"
                       name="code"
                       rules={[
                         { required: true },
@@ -146,7 +156,6 @@ const CurriculumSchemeModalBody: React.FC<ICurriculumSchemeModalBody> = ({
                           message: translator("programManagement.curriculum-scheme.validation.schemeCode"), // Use this message for the validation
                         },
                       ]}
-                      style={{ marginBottom: "0px" }}
                     >
                       <AntdInput
                         placeholder={translator("programManagement.curriculum-scheme.placeholder.scheme-code")}
@@ -162,14 +171,14 @@ const CurriculumSchemeModalBody: React.FC<ICurriculumSchemeModalBody> = ({
                     <CustomAsteriskMark value={translator("programManagement.curriculum-scheme.scheme-type")} />
                     <Item
                       name="scheme_type"
+                      className="mb-0"
                       initialValue={initialValues ? initialValues?.scheme_type : isUniversity && TIER_I}
                       rules={[{ required: true }]}
-                      style={{ marginBottom: "0px" }}
                     >
                       <AntdSelect
                         placeholder={translator("programManagement.curriculum-scheme.placeholder.scheme-type")}
                         options={curriculumSchemeTypeDropdownData()}
-                        disabled={isUniversity}
+                        disabled={isUniversity && isBosScheme}
                       />
                     </Item>
                   </AntdCol>
@@ -180,10 +189,10 @@ const CurriculumSchemeModalBody: React.FC<ICurriculumSchemeModalBody> = ({
                       value={translator("programManagement.curriculum-scheme.scheme-approval-date")}
                     />
                     <Item
-                      initialValue={initialValues && dayjs(initialValues.approval_date, "DD-MM-YYYY")}
+                      initialValue={initialValues && dayjs(initialValues.approval_date, DATE_FORMAT)}
+                      className="mb-0"
                       name="approval_date"
                       rules={[{ required: true }]}
-                      style={{ marginBottom: "0px" }}
                     >
                       <AntdDatePicker
                         className="wp100"
@@ -194,20 +203,29 @@ const CurriculumSchemeModalBody: React.FC<ICurriculumSchemeModalBody> = ({
                   </AntdCol>
                 </AntdRow>
 
-                <AntdDivider style={{ marginBottom: 0 }} />
+                <AntdDivider className="mb-0" />
 
-                {/* Mapped Programs */}
-                <AntdRow gutter={152} className="px-0.5">
-                  <AntdCol span={9}>
-                    <Text className="fs-5 fw-medium">
-                      {translator("programManagement.curriculum-scheme.mapped-programs")}
-                    </Text>
-                  </AntdCol>
-                </AntdRow>
+                <AntdFlex className="px-0.5" gap="small">
+                  <Text className="fs-5 fw-medium">{translator("programManagement.curriculum-scheme.m-programs")}</Text>
+                  <AntdTooltip
+                    placement="right"
+                    title={
+                      <>
+                        a. Based on the selection of the first program, remaining programs can be mapped.
+                        <br />
+                        b. If the program type of the first program is Major-Minor, then programs having the same
+                        education levels, same duration, number of classes, academic pattern & terms, and exam pattern
+                        can be mapped.
+                      </>
+                    }
+                  >
+                    <InfoCircleOutlined style={{ color: themeConfig.token.secondaryGrey }} />
+                  </AntdTooltip>
+                </AntdFlex>
 
                 {/* Card */}
                 <AntdRow gutter={152} className="px-0.5">
-                  <AntdCol span={13}>
+                  <AntdCol span={11}>
                     <AntdCard
                       className="rs-ord-add-card-custom "
                       title={<CustomAsteriskMark value={translator("programManagement.curriculum-scheme.programs")} />}
@@ -218,14 +236,14 @@ const CurriculumSchemeModalBody: React.FC<ICurriculumSchemeModalBody> = ({
                           const { uid } = program;
                           return (
                             <AntdFlex
-                              key={index}
+                              key={uid}
                               gap={60}
                               className="rs-ord-add-card-list px-1 py-0.75"
                               style={{ position: "relative" }}
                             >
                               <AntdFlex gap={12} className="wp100 flex-1">
                                 <Item
-                                  name={`programs ${index}`}
+                                  name={`program_${uid}`}
                                   className={`wp100 mb-0 ${index === 0 ? "mr-3.5" : ""}`}
                                   rules={[
                                     {
@@ -244,8 +262,13 @@ const CurriculumSchemeModalBody: React.FC<ICurriculumSchemeModalBody> = ({
                                   <AntdSelect
                                     showSearch
                                     value={uid} // Use `uid` here
-                                    options={dropDownProgramData}
-                                    onChange={(value) => handleProgramChange(index, value)} // Handle change with index
+                                    // options={index == 0 ? dropDownProgramData : programListData}
+                                    options={(index === 0 ? dropDownProgramData : programListData)?.map((option) => ({
+                                      ...option,
+                                      disabled: isOptionDisabled(option.value) && option.value !== program.programUid,
+                                    }))}
+                                    onChange={(value) => handleProgramChange(uid, value)}
+                                    disabled={modalPrograms.length > 1 && index === 0 && !!modalPrograms[0]?.programUid}
                                   />
                                 </Item>
                               </AntdFlex>
@@ -253,9 +276,10 @@ const CurriculumSchemeModalBody: React.FC<ICurriculumSchemeModalBody> = ({
                                 {modalPrograms.length > 1 && index >= 1 && (
                                   <AntdButton
                                     type="text"
-                                    className="p-0.5"
-                                    style={{ position: "absolute", right: "16px" }}
-                                    onClick={() => handleRemoveProgram(index)} // Handle removal with index
+                                    className="p-0.5 p-abs mr-16"
+                                    style={{ right: "16px" }}
+                                    onClick={() => handleRemoveProgram(uid)} // Pass uid to remove
+                                    // onClick={() => handleRemoveProgram(index)} // Handle removal with index
                                   >
                                     <DELETE_BUTTON />
                                   </AntdButton>
@@ -273,6 +297,7 @@ const CurriculumSchemeModalBody: React.FC<ICurriculumSchemeModalBody> = ({
                           className="footer-action-btn mr-0.5 blue-hover-btn"
                           icon={<PlusOutlined />}
                           onClick={handleAddModalProgram}
+                          disabled={!modalPrograms[0]?.programUid}
                         />
                         <AntdTypography.Text className="fs-3 footer-text mx-0.1">
                           {translator("programManagement.curriculum-scheme.addProgram")}

@@ -1,9 +1,17 @@
 import { AntdForm } from "@/core/AntdWrappers";
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { ICreateHonor, IErrorResponse, IHonorsContainer, IValueLabel } from "../CurriculumScheme";
-import { useCreateHonorMutation, useFetchHonorsListQuery } from "../api";
-import HonorsBody from "../component/HonorsBody";
-import { generateUID } from "../utils";
+import {
+  ICreateHonor,
+  IErrorResponse,
+  IHonorsContainer,
+  IValueLabel,
+} from "@/features/Academics/ProgramManagement/CurriculumScheme/CurriculumScheme";
+import {
+  useCreateHonorMutation,
+  useFetchHonorsListQuery,
+} from "@/features/Academics/ProgramManagement/CurriculumScheme/api";
+import HonorsBody from "@/features/Academics/ProgramManagement/CurriculumScheme/Honors/component/HonorsBody";
+import { generateUID } from "@/features/Academics/ProgramManagement/CurriculumScheme/utils";
 import { CheckboxChangeEvent } from "antd/es/checkbox";
 
 const HonorsContainer: React.FC<IHonorsContainer> = ({ selectedSchemeInfoFromList, curriculumSchemeData }) => {
@@ -18,6 +26,14 @@ const HonorsContainer: React.FC<IHonorsContainer> = ({ selectedSchemeInfoFromLis
     setSelectedProgramLabel(option.label);
     setSelectedProgramValue(option.value);
   };
+
+  const getPrefixCodeValue = () => {
+    if (useGlobalPrefix) {
+      return `${curriculumSchemeData?.code}${selectedProgramLabel.split(" - ")[0]}`;
+    }
+    return "";
+  };
+
   const [isModalOpenHonors, setIsModalOpenHonors] = useState(false);
   const [honorsList, setHonorsList] = useState([{ uid: generateUID(), name: "", code: "" }]);
 
@@ -58,15 +74,6 @@ const HonorsContainer: React.FC<IHonorsContainer> = ({ selectedSchemeInfoFromLis
 
   const handleGlobalPrefixChange = async (e: CheckboxChangeEvent) => {
     setUseGlobalPrefix(e.target.checked);
-
-    // Iterate through honors to validate the honor codes
-    honorsList.forEach(async (honor) => {
-      try {
-        await honors_form.validateFields([`honor_code_${honor.uid}`]);
-      } catch (errorInfo) {
-        console.log("Validation Failed for honor code:", errorInfo);
-      }
-    });
   };
 
   const toggleModalOpenHonors = () => setIsModalOpenHonors(!isModalOpenHonors);
@@ -75,7 +82,28 @@ const HonorsContainer: React.FC<IHonorsContainer> = ({ selectedSchemeInfoFromLis
     toggleModalOpenHonors();
     honors_form.resetFields();
     setHonorsList([{ uid: generateUID(), name: "", code: "" }]);
+    setUseGlobalPrefix(false);
   };
+
+  useEffect(() => {
+    if (
+      curriculumSchemeData?.program_list &&
+      curriculumSchemeData?.program_list.length > 0 &&
+      !initialFetchHandled.current
+    ) {
+      const firstProgram = curriculumSchemeData.program_list[0];
+      setSelectedProgramLabel(firstProgram.label);
+      setSelectedProgramValue(firstProgram.value);
+      initialFetchHandled.current = true;
+    }
+  }, [
+    curriculumSchemeData?.program_list,
+    curriculumSchemeData,
+    selectedProgramLabel,
+    selectedProgramValue,
+    setSelectedProgramLabel,
+    setSelectedProgramValue,
+  ]);
 
   const { data } = useFetchHonorsListQuery(
     {
@@ -92,29 +120,14 @@ const HonorsContainer: React.FC<IHonorsContainer> = ({ selectedSchemeInfoFromLis
   // Ref to handle the initial fetch logic
   const initialFetchHandled = useRef(false);
 
-  const transformHonorData = (formValues: ICreateHonor) => {
-    const { scheme_uid, program_uid, ...honorFields } = formValues;
+  const transformHonorData = (formValues: ICreateHonor, honorsList: { uid: string; name: string; code: string }[]) => {
+    const { scheme_uid, program_uid } = formValues;
 
-    // Initialize honors array
-    const honors: { name: string; code: string }[] = [];
-
-    // Iterate over form fields to extract honor name and code pairs
-    Object.keys(honorFields).forEach((key) => {
-      if (key.startsWith("honor_name_")) {
-        const honorId = key.replace("honor_name_", ""); // Extract ID from key
-
-        // Use type assertion only on the dynamic honor fields, not the entire object
-        const honorName = honorFields[key as keyof typeof honorFields] as unknown as string;
-        const honorCode = honorFields[`honor_code_${honorId}` as keyof typeof honorFields] as unknown as string;
-
-        if (honorName && honorCode) {
-          honors.push({
-            name: honorName,
-            code: honorCode,
-          });
-        }
-      }
-    });
+    // Initialize honors array by mapping the honorsList
+    const honors = honorsList.map((honor) => ({
+      name: honor.name,
+      code: honor.code,
+    }));
 
     // Build final object in the required format
     const honorPayload = {
@@ -127,7 +140,7 @@ const HonorsContainer: React.FC<IHonorsContainer> = ({ selectedSchemeInfoFromLis
   };
 
   const handleFormSubmit = async (values: ICreateHonor) => {
-    const payLoad = transformHonorData(values);
+    const payLoad = transformHonorData(values, honorsList);
 
     const response = await createHonor(payLoad);
     if (response?.data?.success) {
@@ -144,19 +157,6 @@ const HonorsContainer: React.FC<IHonorsContainer> = ({ selectedSchemeInfoFromLis
       honors_form.setFields(fieldErrors);
     }
   };
-
-  useEffect(() => {
-    if (
-      curriculumSchemeData?.program_list &&
-      curriculumSchemeData?.program_list.length > 0 &&
-      !initialFetchHandled.current
-    ) {
-      const firstProgram = curriculumSchemeData.program_list[0];
-      setSelectedProgramLabel(firstProgram.label);
-      setSelectedProgramValue(firstProgram.value);
-      initialFetchHandled.current = true;
-    }
-  }, [curriculumSchemeData]);
 
   return (
     <HonorsBody
@@ -178,6 +178,7 @@ const HonorsContainer: React.FC<IHonorsContainer> = ({ selectedSchemeInfoFromLis
       handleProgramDropdownChange={handleProgramDropdownChange}
       useGlobalPrefix={useGlobalPrefix}
       handleGlobalPrefixChange={handleGlobalPrefixChange}
+      getPrefixCodeValue={getPrefixCodeValue}
     />
   );
 };

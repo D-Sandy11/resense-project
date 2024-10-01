@@ -1,15 +1,18 @@
-import { AntdButton, AntdCard, AntdFlex, AntdSelect } from "@/core/AntdWrappers";
-import translator from "@/i18n/translator";
 import React from "react";
-import { honorsColumns } from "../utils";
+
+import { AntdButton, AntdCard, AntdFlex, AntdSelect } from "@/core/AntdWrappers";
 import { CustomTable } from "@/shared/CustomTable";
-import { IHonorsBody, IValueLabel } from "../CurriculumScheme";
 import NewCustomModal from "@/shared/NewCustomModal";
-import { CREATE_HONORS_FORM } from "../constants";
-import HonorsModalBody from "./HonorsModalBody";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 
-const formName1 = CREATE_HONORS_FORM;
+import translator from "@/i18n/translator";
+
+import { honorsColumns } from "@/features/Academics/ProgramManagement/CurriculumScheme/utils";
+import { IHonorsBody, IValueLabel } from "@/features/Academics/ProgramManagement/CurriculumScheme/CurriculumScheme";
+import HonorsModalBody from "@/features/Academics/ProgramManagement/CurriculumScheme/Honors/component/HonorsModalBody";
+import { CREATE_HONORS_FORM } from "@/features/Academics/ProgramManagement/CurriculumScheme/constants";
+
+const formName = CREATE_HONORS_FORM;
 
 const HonorsBody: React.FC<IHonorsBody> = ({
   honorsListData,
@@ -30,15 +33,16 @@ const HonorsBody: React.FC<IHonorsBody> = ({
   handleRemoveHonor,
   useGlobalPrefix,
   handleGlobalPrefixChange,
+  getPrefixCodeValue,
 }) => {
   return (
     <AntdFlex vertical className="flex-1 ovf-y">
       <AntdFlex className="ml-1 mt-1">{translator("programManagement.honors.title")}</AntdFlex>
-      <AntdFlex justify="end">
+      <AntdFlex justify="end" className="mr-1">
         <AntdButton onClick={toggleModalOpenHonors}> {translator("programManagement.honors.create")}</AntdButton>
       </AntdFlex>
 
-      <AntdFlex className="wp-100">
+      <AntdFlex className="wp-100 mx-1">
         <AntdCard className="wp-100" style={{ flexGrow: 1, flexBasis: "100%" }}>
           <CustomAsteriskMark value={translator("programManagement.honors.program")} />
           <AntdSelect
@@ -52,7 +56,7 @@ const HonorsBody: React.FC<IHonorsBody> = ({
       </AntdFlex>
 
       {/* Honors Table Section */}
-      <AntdFlex vertical>
+      <AntdFlex className="mx-1" vertical>
         <CustomTable
           scroll={{ x: true, y: "true" }}
           dataSource={honorsListData ?? []}
@@ -64,7 +68,7 @@ const HonorsBody: React.FC<IHonorsBody> = ({
       {isModalOpenHonors && (
         <NewCustomModal
           form={honors_form}
-          formName={formName1}
+          formName={formName}
           title={translator("programManagement.honors.create")}
           isOpen={isModalOpenHonors}
           closable={false}
@@ -77,7 +81,7 @@ const HonorsBody: React.FC<IHonorsBody> = ({
         >
           <HonorsModalBody
             form={honors_form}
-            formName={formName1}
+            formName={formName}
             handleFormSubmit={handleFormSubmit}
             programDropdown={curriculumSchemeProgramDropdown}
             handleEditHonor={handleEditHonor}
@@ -90,6 +94,8 @@ const HonorsBody: React.FC<IHonorsBody> = ({
             handleRemoveHonor={handleRemoveHonor}
             useGlobalPrefix={useGlobalPrefix}
             handleGlobalPrefixChange={handleGlobalPrefixChange}
+            handleProgramDropdownChange={handleProgramDropdownChange}
+            getPrefixCodeValue={getPrefixCodeValue}
           />
         </NewCustomModal>
       )}

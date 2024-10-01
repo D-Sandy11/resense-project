@@ -19,7 +19,7 @@ export const minorsQualificationTitlesActionList = (is_deleteable: boolean): IAc
   actions.push({
     key: EDIT,
     value: "modal.edit",
-    modalTitle: "settings.boardOfStudies.edit",
+    modalTitle: "settings.academicMasters.minorQualTitle.editB",
   });
 
   if (is_deleteable) {

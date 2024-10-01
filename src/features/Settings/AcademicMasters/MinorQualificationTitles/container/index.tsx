@@ -1,11 +1,22 @@
 import React, { useState } from "react";
-import MinorQualificationTitleBody from "../component";
+
 import { AntdForm } from "@/core/AntdWrappers";
+
+import MinorQualificationTitleBody from "@/features/Settings/AcademicMasters/MinorQualificationTitles/component";
+
+import minorQualificationTitlesApi, {
+  useFetchMinorQualificationTitlesQuery,
+  useCreateMinorQualificationTitlesMutation,
+} from "@/features/Settings/AcademicMasters/MinorQualificationTitles/api";
+
 import { generateUID } from "@/features/Academics/ProgramManagement/CurriculumScheme/utils";
-// import { IErrorResponse } from "@/features/Academics/ProgramManagement/CurriculumScheme/CurriculumScheme";
-import { useFetchMinorQualificationTitlesQuery, useCreateMinorQualificationTitlesMutation } from "../api";
+
 import { IErrorResponse } from "@/features/Settings/settings";
-import { IFormValues } from "../MinorQualificationTitles";
+import { IFormValues } from "@/features/Settings/AcademicMasters/MinorQualificationTitles/MinorQualificationTitles";
+import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
+import { useAppDispatch } from "@/redux/reduxHooks";
+
+const { MINOR_QUAL_LIST, MINOR_QUAL } = API_TAG_TYPES;
 
 const MinorQualificationTitles: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -15,6 +26,7 @@ const MinorQualificationTitles: React.FC = () => {
   const [qualificationList, setQualificationList] = useState([{ uid: generateUID(), title: "" }]);
   const [createMinorQualificationTitle] = useCreateMinorQualificationTitlesMutation();
 
+  const dispatch = useAppDispatch();
   const toggleModalOpen = () => setIsModalOpen(!isModalOpen);
 
   const { data } = useFetchMinorQualificationTitlesQuery();
@@ -52,6 +64,8 @@ const MinorQualificationTitles: React.FC = () => {
       toggleModalOpen();
       form.resetFields();
       setQualificationList([{ uid: generateUID(), title: "" }]);
+      dispatch(minorQualificationTitlesApi.util.invalidateTags([MINOR_QUAL]));
+      dispatch(minorQualificationTitlesApi.util.invalidateTags([MINOR_QUAL_LIST]));
     } else {
       const error = response.error as IErrorResponse;
 

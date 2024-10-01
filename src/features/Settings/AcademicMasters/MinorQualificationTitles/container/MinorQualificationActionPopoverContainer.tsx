@@ -1,19 +1,34 @@
+import React, { useEffect, useState } from "react";
+
 import { DELETE, EDIT } from "@/features/Academics/CourseManagement/constants";
-import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
-import React, { useState } from "react";
-import { DELETE_FORM, EDIT_FORM } from "../constants";
+
 import { AntdForm } from "@/core/AntdWrappers";
-import { minorsQualificationTitlesActionList } from "../utils";
-import { IMinorQualificationActionPopoverContainer } from "@/features/Academics/ProgramManagement/CurriculumScheme/CurriculumScheme";
-import MinorQualificationTitleModalBody from "../component/MinorQualificationTitleModalBody";
-import {
+
+import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
+
+import { DELETE_FORM, EDIT_FORM } from "@/features/Settings/AcademicMasters/MinorQualificationTitles/constants";
+
+import { minorsQualificationTitlesActionList } from "@/features/Settings/AcademicMasters/MinorQualificationTitles/utils";
+
+import MinorQualificationTitleModalBody from "@/features/Settings/AcademicMasters/MinorQualificationTitles/component/MinorQualificationTitleModalBody";
+
+import minorQualificationTitlesApi, {
   useDeleteMinorQualificationTitleMutation,
   useFetchMinorQualificationTitleQuery,
   useUpdateMinorQualificationTitleMutation,
-} from "../api";
+} from "@/features/Settings/AcademicMasters/MinorQualificationTitles/api";
+
 import { generateUID } from "@/features/Academics/ProgramManagement/CurriculumScheme/utils";
+
 import { skipToken } from "@reduxjs/toolkit/query";
-import { IFormValues } from "../MinorQualificationTitles";
+
+import { IFormValues } from "@/features/Settings/AcademicMasters/MinorQualificationTitles/MinorQualificationTitles";
+
+import { IMinorQualificationActionPopoverContainer } from "@/features/Academics/ProgramManagement/CurriculumScheme/CurriculumScheme";
+import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
+import { useAppDispatch } from "@/redux/reduxHooks";
+
+const { MINOR_QUAL_LIST, MINOR_QUAL } = API_TAG_TYPES;
 
 const MinorQualificationActionPopoverContainer: React.FC<IMinorQualificationActionPopoverContainer> = ({ item }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -29,7 +44,11 @@ const MinorQualificationActionPopoverContainer: React.FC<IMinorQualificationActi
   const [updateMinorQualificationTitle] = useUpdateMinorQualificationTitleMutation();
   const [deleteMinorQualificationTitle] = useDeleteMinorQualificationTitleMutation();
 
-  const { data } = useFetchMinorQualificationTitleQuery(isModalOpen ? { uid: item.attributes.uid } : skipToken);
+  const dispatch = useAppDispatch();
+
+  const { data, refetch: refetchMinorQualificationTitles } = useFetchMinorQualificationTitleQuery(
+    isModalOpen ? { uid: item.attributes.uid } : skipToken,
+  );
   const minorQualificationTitle = data?.data?.attributes;
 
   const togglePopoverOpen = () => setIsOpen(!isOpen);
@@ -68,6 +87,7 @@ const MinorQualificationActionPopoverContainer: React.FC<IMinorQualificationActi
       if (response?.data?.success) {
         toggleModal();
         form.resetFields();
+        dispatch(minorQualificationTitlesApi.util.invalidateTags([MINOR_QUAL_LIST]));
         setQualificationList([{ uid: generateUID(), title: "" }]);
       }
     } catch (err) {
@@ -83,11 +103,19 @@ const MinorQualificationActionPopoverContainer: React.FC<IMinorQualificationActi
       if (data?.success) {
         toggleModal();
         form.resetFields();
+        dispatch(minorQualificationTitlesApi.util.invalidateTags([MINOR_QUAL]));
+        dispatch(minorQualificationTitlesApi.util.invalidateTags([MINOR_QUAL_LIST]));
       }
     } catch (err) {
       console.error("Error deleting honors", err);
     }
   };
+
+  useEffect(() => {
+    if (isModalOpen) {
+      refetchMinorQualificationTitles();
+    }
+  }, [isModalOpen, refetchMinorQualificationTitles]);
 
   return (
     <NewCustomActionPopoverComponent
