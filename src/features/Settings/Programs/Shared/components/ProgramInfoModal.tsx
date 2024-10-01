@@ -64,7 +64,7 @@ interface IProgramInfoModal {
   handleOnDepartmentChange?: () => void;
   handleOnCommencementYearChange: () => void;
   handleOnManualProgramCode: (event: { target: { value: string } }) => void;
-  handleOnInstituteProgramCode: (event: { target: { value: string } }) => void;
+  handleOnInstituteProgramCode?: (event: { target: { value: string } }) => void;
   handleOnParentChange: (value: string) => void;
   handleOnFacultyChange?: (value: string) => void;
   beforeUpload: (file: File) => void;
