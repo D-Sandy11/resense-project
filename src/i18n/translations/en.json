@@ -1070,7 +1070,7 @@
       "fromDateGreaterThanToday": "From date should be greater than Today's date",
       "toDateGreaterThanToday": "To date should be greater than Today's date",
       "toDateGreaterThanFromDate": "To date should be greater than From date",
-      "cordinatorTypeRequired": "Coordinator type is required"
+      "coordinatorTypeRequired": "Coordinator type is required"
     },
     "name": "Name",
     "employeeNumber": "Employee Number",
@@ -1299,6 +1299,7 @@
   "accessRights": {
     "accessRights": "Access Rights",
     "tooltip": "Access Rights Tooltip",
+    "permissionSettings": "Permission Settings",
     "userTypes": {
       "userTypes": "User Types",
       "userType": "User Type",

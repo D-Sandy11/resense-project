@@ -40,7 +40,7 @@ interface IErpCoordinatorData {
     position_uid?: string;
     org_id: string;
     number_of_documents: number;
-    academic_coordinator_type?: string;
+    position_name?: string;
     employee_joining_date: string;
   };
 }
@@ -147,7 +147,7 @@ interface IPositionAttributes {
   name: string;
   position_type: string;
   status: string;
-  is_academic_coordinator: boolean;
+  position_name: boolean;
   is_seeded: boolean;
   org_uid: string;
   created_at: string;

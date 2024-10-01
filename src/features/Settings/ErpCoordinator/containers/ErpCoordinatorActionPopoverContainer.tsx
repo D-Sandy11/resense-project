@@ -210,7 +210,7 @@ const ErpCoordinatorActionPopoverContainer: React.FC<IErpCoordinatorActionPopove
   const maxSizeBytes = maxSizeMB * 1024 * 1024;
 
   const handleOnEditDocuments = (erpCoordinatorUid: string, filesList: any) => {
-    const newlyUploadedFiles = filesList.filter((file: any) => !file.attributes);
+    const newlyUploadedFiles = filesList?.filter((file: any) => !file.attributes);
 
     if (newlyUploadedFiles) {
       const fileList: any = newlyUploadedFiles
@@ -299,7 +299,7 @@ const ErpCoordinatorActionPopoverContainer: React.FC<IErpCoordinatorActionPopove
 
   const formik = useFormik<IEditDeleteErpCoordinatorFormValues>({
     initialValues: editDeleteErpCoordinatorInitialValues,
-    validationSchema,
+    validationSchema: validationSchema(currentErpCoordinatorType === "academic_coordinator"),
     onSubmit: onErpCoordinatorModalSubmit,
   });
 
@@ -318,13 +318,13 @@ const ErpCoordinatorActionPopoverContainer: React.FC<IErpCoordinatorActionPopove
           from_date,
           to_date,
           number_of_documents,
-          academic_coordinator_type,
+          position_name,
           employee_joining_date,
         } = erpCoordinatorRecord.data.data.attributes;
 
         formik.setValues({
           name: `${employee_name} (${employee_number})`,
-          coordinatorType: academic_coordinator_type,
+          coordinatorType: position_name,
           from: from_date,
           // document: rowData.documents, // TODO: fix this
           to: to_date,
