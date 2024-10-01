@@ -1,11 +1,18 @@
 import React, { useState } from "react";
-import MinorQualificationTitleBody from "../component";
+
 import { AntdForm } from "@/core/AntdWrappers";
+
+import MinorQualificationTitleBody from "@/features/Settings/AcademicMasters/MinorQualificationTitles/component";
+
+import {
+  useFetchMinorQualificationTitlesQuery,
+  useCreateMinorQualificationTitlesMutation,
+} from "@/features/Settings/AcademicMasters/MinorQualificationTitles/api";
+
 import { generateUID } from "@/features/Academics/ProgramManagement/CurriculumScheme/utils";
-// import { IErrorResponse } from "@/features/Academics/ProgramManagement/CurriculumScheme/CurriculumScheme";
-import { useFetchMinorQualificationTitlesQuery, useCreateMinorQualificationTitlesMutation } from "../api";
+
 import { IErrorResponse } from "@/features/Settings/settings";
-import { IFormValues } from "../MinorQualificationTitles";
+import { IFormValues } from "@/features/Settings/AcademicMasters/MinorQualificationTitles/MinorQualificationTitles";
 
 const MinorQualificationTitles: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);

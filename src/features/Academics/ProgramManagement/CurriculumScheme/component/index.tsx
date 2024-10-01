@@ -1,20 +1,22 @@
 import React from "react";
+
 import { AntdButton, AntdCard, AntdFlex, AntdSelect, AntdTypography, Breadcrumb } from "@/core/AntdWrappers";
-import { IValueLabel } from "@/features/Academics/EvaluationTools/Tools/Tools";
+
 import translator from "@/i18n/translator";
+
 import { ICurriculumSchemeComponent } from "@/features/Academics/ProgramManagement/CurriculumScheme/CurriculumScheme";
 import CustomTabs from "@/shared/CustomTab";
-import { UNIVERSITY } from "@/features/Settings/constants";
-
-import CustomListWithSearch from "@/features/Academics/ProgramManagement/CurriculumScheme/component/CustomListWithSearch";
-import SchemeInfoBody from "./SchemeInfoBody";
-import { CREATE_CURRICULUM_SCHEME } from "../constants";
 import NewCustomModal from "@/shared/NewCustomModal";
-import CurriculumSchemeModalBody from "./CurriculumSchemeModalBody";
-import CurriculumSchemeActionPopoverContainer from "../container/CurriculumSchemeActionPopoverContainer";
+import CustomListWithSearch from "@/features/Academics/ProgramManagement/CurriculumScheme/component/CustomListWithSearch";
+import SchemeInfoBody from "@/features/Academics/ProgramManagement/CurriculumScheme/component/SchemeInfoBody";
+import CurriculumSchemeModalBody from "@/features/Academics/ProgramManagement/CurriculumScheme/component/CurriculumSchemeModalBody";
+import CurriculumSchemeActionPopoverContainer from "@/features/Academics/ProgramManagement/CurriculumScheme/container/CurriculumSchemeActionPopoverContainer";
+import HonorsContainer from "@/features/Academics/ProgramManagement/CurriculumScheme/container/Honors";
 
-import { getCurriculumSchemesActionList } from "../utils";
-import HonorsContainer from "../container/Honors";
+import { getCurriculumSchemesActionList } from "@/features/Academics/ProgramManagement/CurriculumScheme/utils";
+import { IValueLabel } from "@/features/Academics/EvaluationTools/Tools/Tools";
+import { UNIVERSITY } from "@/features/Settings/constants";
+import { CREATE_CURRICULUM_SCHEME } from "@/features/Academics/ProgramManagement/CurriculumScheme/constants";
 
 const formName1 = CREATE_CURRICULUM_SCHEME;
 

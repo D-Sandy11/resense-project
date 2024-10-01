@@ -1,13 +1,16 @@
-import { AntdButton, AntdCard, AntdFlex, AntdSelect } from "@/core/AntdWrappers";
-import translator from "@/i18n/translator";
 import React from "react";
-import { honorsColumns } from "../utils";
+
+import { AntdButton, AntdCard, AntdFlex, AntdSelect } from "@/core/AntdWrappers";
 import { CustomTable } from "@/shared/CustomTable";
-import { IHonorsBody, IValueLabel } from "../CurriculumScheme";
 import NewCustomModal from "@/shared/NewCustomModal";
-import { CREATE_HONORS_FORM } from "../constants";
-import HonorsModalBody from "./HonorsModalBody";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
+
+import translator from "@/i18n/translator";
+
+import { honorsColumns } from "@/features/Academics/ProgramManagement/CurriculumScheme/utils";
+import { IHonorsBody, IValueLabel } from "@/features/Academics/ProgramManagement/CurriculumScheme/CurriculumScheme";
+import HonorsModalBody from "@/features/Academics/ProgramManagement/CurriculumScheme/component/HonorsModalBody";
+import { CREATE_HONORS_FORM } from "@/features/Academics/ProgramManagement/CurriculumScheme/constants";
 
 const formName1 = CREATE_HONORS_FORM;
 

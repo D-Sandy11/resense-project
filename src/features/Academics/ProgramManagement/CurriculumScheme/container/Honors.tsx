@@ -1,9 +1,17 @@
 import { AntdForm } from "@/core/AntdWrappers";
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { ICreateHonor, IErrorResponse, IHonorsContainer, IValueLabel } from "../CurriculumScheme";
-import { useCreateHonorMutation, useFetchHonorsListQuery } from "../api";
-import HonorsBody from "../component/HonorsBody";
-import { generateUID } from "../utils";
+import {
+  ICreateHonor,
+  IErrorResponse,
+  IHonorsContainer,
+  IValueLabel,
+} from "@/features/Academics/ProgramManagement/CurriculumScheme/CurriculumScheme";
+import {
+  useCreateHonorMutation,
+  useFetchHonorsListQuery,
+} from "@/features/Academics/ProgramManagement/CurriculumScheme/api";
+import HonorsBody from "@/features/Academics/ProgramManagement/CurriculumScheme/component/HonorsBody";
+import { generateUID } from "@/features/Academics/ProgramManagement/CurriculumScheme/utils";
 import { CheckboxChangeEvent } from "antd/es/checkbox";
 
 const HonorsContainer: React.FC<IHonorsContainer> = ({ selectedSchemeInfoFromList, curriculumSchemeData }) => {

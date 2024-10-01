@@ -1,19 +1,30 @@
-import { DELETE, EDIT } from "@/features/Academics/CourseManagement/constants";
-import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
 import React, { useState } from "react";
-import { DELETE_FORM, EDIT_FORM } from "../constants";
+
+import { DELETE, EDIT } from "@/features/Academics/CourseManagement/constants";
+
 import { AntdForm } from "@/core/AntdWrappers";
-import { minorsQualificationTitlesActionList } from "../utils";
-import { IMinorQualificationActionPopoverContainer } from "@/features/Academics/ProgramManagement/CurriculumScheme/CurriculumScheme";
-import MinorQualificationTitleModalBody from "../component/MinorQualificationTitleModalBody";
+
+import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
+
+import { DELETE_FORM, EDIT_FORM } from "@/features/Settings/AcademicMasters/MinorQualificationTitles/constants";
+
+import { minorsQualificationTitlesActionList } from "@/features/Settings/AcademicMasters/MinorQualificationTitles/utils";
+
+import MinorQualificationTitleModalBody from "@/features/Settings/AcademicMasters/MinorQualificationTitles/component/MinorQualificationTitleModalBody";
+
 import {
   useDeleteMinorQualificationTitleMutation,
   useFetchMinorQualificationTitleQuery,
   useUpdateMinorQualificationTitleMutation,
-} from "../api";
+} from "@/features/Settings/AcademicMasters/MinorQualificationTitles/api";
+
 import { generateUID } from "@/features/Academics/ProgramManagement/CurriculumScheme/utils";
+
 import { skipToken } from "@reduxjs/toolkit/query";
-import { IFormValues } from "../MinorQualificationTitles";
+
+import { IFormValues } from "@/features/Settings/AcademicMasters/MinorQualificationTitles/MinorQualificationTitles";
+
+import { IMinorQualificationActionPopoverContainer } from "@/features/Academics/ProgramManagement/CurriculumScheme/CurriculumScheme";
 
 const MinorQualificationActionPopoverContainer: React.FC<IMinorQualificationActionPopoverContainer> = ({ item }) => {
   const [isOpen, setIsOpen] = useState(false);

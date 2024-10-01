@@ -18,7 +18,6 @@ import {
   useFetchCurriculumSchemesListQuery,
   useCreateCurriculumSchemeMutation,
   useFetchCurriculumSchemesQuery,
-  // useFetchHonorsListQuery,
 } from "@/features/Academics/ProgramManagement/CurriculumScheme/api";
 
 const CurriculumScheme: React.FC = () => {

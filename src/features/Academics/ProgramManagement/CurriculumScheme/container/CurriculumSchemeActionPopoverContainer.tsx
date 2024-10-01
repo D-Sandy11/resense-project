@@ -1,22 +1,32 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
-import { DELETE } from "@/features/Academics/CourseManagement/constants";
+import dayjs from "dayjs";
+import { skipToken } from "@reduxjs/toolkit/query";
+import { useNavigate } from "react-router-dom";
+
 import {
   useDeleteCurriculumSchemeMutation,
   useFetchCurriculumSchemesListQuery,
   useFetchCurriculumSchemesQuery,
   useUpdateCurriculumSchemeMutation,
-} from "../api";
-import { useAppSelector } from "@/redux/reduxHooks";
-import { useAppDispatch } from "@/redux/reduxHooks";
+} from "@/features/Academics/ProgramManagement/CurriculumScheme/api";
+import { useFetchEduLevelsQuery } from "@/features/Academics/EvaluationTools/Tools/api";
+import curriculumSchemesApi from "@/features/Academics/ProgramManagement/CurriculumScheme/api";
 
+import { useAppSelector, useAppDispatch } from "@/redux/reduxHooks";
 import { RootState } from "@/redux/store";
 
-import { skipToken } from "@reduxjs/toolkit/query";
-import CurriculumSchemeModalBody from "../component/CurriculumSchemeModalBody";
+import CurriculumSchemeModalBody from "@/features/Academics/ProgramManagement/CurriculumScheme/component/CurriculumSchemeModalBody";
 import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
 import { AntdForm } from "@/core/AntdWrappers";
-import { DELETE_FORM, UPDATE_FORM } from "../constants";
+
+import { DELETE_FORM, UPDATE_FORM } from "@/features/Academics/ProgramManagement/CurriculumScheme/constants";
 import { B_UG, C_PG, UG_PG } from "@/features/Academics/EvaluationTools/Tools/constants";
+import { DELETE } from "@/features/Academics/CourseManagement/constants";
+import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
+import { ACADEMICS_ROUTES } from "@/utils/constants/routeConstants";
+
+import { transformPrograms } from "@/features/Academics/ProgramManagement/CurriculumScheme/utils";
+
 import { IValueLabel } from "@/features/Academics/EvaluationTools/Tools/Tools";
 
 import {
@@ -24,14 +34,7 @@ import {
   ICurriculumSchemeActionPopoverContainer,
   IErrorResponse,
   IModalProgramType,
-} from "../CurriculumScheme";
-import { useFetchEduLevelsQuery } from "@/features/Academics/EvaluationTools/Tools/api";
-import curriculumSchemesApi from "@/features/Academics/ProgramManagement/CurriculumScheme/api";
-import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
-import { transformPrograms } from "../utils";
-import dayjs from "dayjs";
-import { ACADEMICS_ROUTES } from "@/utils/constants/routeConstants";
-import { useNavigate } from "react-router-dom";
+} from "@/features/Academics/ProgramManagement/CurriculumScheme/CurriculumScheme";
 
 const { CURRICULUM_SCHEMES_API } = API_TAG_TYPES;
 const { CURR_SCHEME } = ACADEMICS_ROUTES;
@@ -157,7 +160,6 @@ const CurriculumSchemeActionPopoverContainer: React.FC<ICurriculumSchemeActionPo
         toggleModal();
         form.resetFields();
 
-        // dispatch(curriculumSchemesApi.util.invalidateTags([CURRICULUM_SCHEMES_API]));
         if (curriculumSchemesProgramListData?.data?.curriculum_scheme_list.length) {
           const firstSchemeId = curriculumSchemesProgramListData.data?.curriculum_scheme_list[0].value;
 

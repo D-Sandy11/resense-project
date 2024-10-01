@@ -1,13 +1,23 @@
 import React, { useCallback, useState } from "react";
 import { DELETE, EDIT } from "@/features/Academics/CourseManagement/constants";
-import { ICreateHonor, IHonorsActionPopoverContainer } from "../CurriculumScheme";
+import {
+  ICreateHonor,
+  IHonorsActionPopoverContainer,
+} from "@/features/Academics/ProgramManagement/CurriculumScheme/CurriculumScheme";
 import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
 import { AntdForm } from "@/core/AntdWrappers";
-import { DELETE_HONORS_FORM, UPDATE_HONORS_FORM } from "../constants";
-import { useDeleteHonorMutation, useFetchHonorQuery, useUpdateHonorMutation } from "../api";
+import {
+  DELETE_HONORS_FORM,
+  UPDATE_HONORS_FORM,
+} from "@/features/Academics/ProgramManagement/CurriculumScheme/constants";
+import {
+  useDeleteHonorMutation,
+  useFetchHonorQuery,
+  useUpdateHonorMutation,
+} from "@/features/Academics/ProgramManagement/CurriculumScheme/api";
 import { skipToken } from "@reduxjs/toolkit/query";
-import HonorsModalBody from "../component/HonorsModalBody";
-import { generateUID } from "../utils";
+import HonorsModalBody from "@/features/Academics/ProgramManagement/CurriculumScheme/component/HonorsModalBody";
+import { generateUID } from "@/features/Academics/ProgramManagement/CurriculumScheme/utils";
 
 const HonorsActionPopoverContainer: React.FC<IHonorsActionPopoverContainer> = ({
   item,

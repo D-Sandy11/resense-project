@@ -1,6 +1,9 @@
 import React, { useEffect } from "react";
 import dayjs from "dayjs";
 
+import { ICurriculumSchemeModalBody } from "@/features/Academics/ProgramManagement/CurriculumScheme/CurriculumScheme";
+import { IValueLabel } from "@/features/Academics/EvaluationTools/Tools/Tools";
+
 import {
   AntdFlex,
   AntdForm,
@@ -14,17 +17,17 @@ import {
   AntdCard,
   AntdButton,
 } from "@/core/AntdWrappers";
-import { ICurriculumSchemeModalBody } from "../CurriculumScheme";
-import translator from "@/i18n/translator";
-import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
-import { curriculumSchemeTypeDropdownData } from "../utils";
-import { DATE_FORMAT } from "@/utils/constants/dateConstants";
-import { IValueLabel } from "@/features/Academics/EvaluationTools/Tools/Tools";
-import { DELETE_BUTTON } from "@/assets/all-svg";
 import { PlusOutlined } from "@/core/AntdIconsWrappers";
+import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
+import translator from "@/i18n/translator";
+
+import { curriculumSchemeTypeDropdownData } from "@/features/Academics/ProgramManagement/CurriculumScheme/utils";
+import { DATE_FORMAT } from "@/utils/constants/dateConstants";
 import { ALPHANUMERIC_TWO_TO_SIX } from "@/utils/constants/validateConstant";
 import { UNIVERSITY } from "@/features/Settings/constants";
 import { TIER_I } from "@/features/Academics/EvaluationTools/Tools/constants";
+
+import { DELETE_BUTTON } from "@/assets/all-svg";
 
 const { Text } = AntdTypography;
 const { Item } = AntdForm;

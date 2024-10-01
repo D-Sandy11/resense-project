@@ -1,3 +1,5 @@
+import React, { useEffect, useState } from "react";
+
 import {
   AntdButton,
   AntdCard,
@@ -11,14 +13,20 @@ import {
   AntdSelect,
   AntdTypography,
 } from "@/core/AntdWrappers";
-import translator from "@/i18n/translator";
-import { humanizeText } from "@/utils/textUtils";
-import React, { useEffect, useState } from "react";
-import { IHonorsModalBody } from "../CurriculumScheme";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
+
+import translator from "@/i18n/translator";
+
+import { humanizeText } from "@/utils/textUtils";
+
+import { IHonorsModalBody } from "@/features/Academics/ProgramManagement/CurriculumScheme/CurriculumScheme";
+import {
+  validateUniqueHonorCode,
+  validateUniqueName,
+} from "@/features/Academics/ProgramManagement/CurriculumScheme/utils";
+
 import { DELETE_BUTTON } from "@/assets/all-svg";
 import { PlusOutlined } from "@/core/AntdIconsWrappers";
-import { validateUniqueHonorCode, validateUniqueName } from "../utils";
 
 const { Text } = AntdTypography;
 const { Item } = AntdForm;
@@ -33,7 +41,6 @@ const HonorsModalBody: React.FC<IHonorsModalBody> = ({
   handleEditHonor,
   initialValues,
   programDropdown,
-  // selectedProgramLabel,
   selectedProgramValue,
   curriculumSchemeData,
   honorsList,
