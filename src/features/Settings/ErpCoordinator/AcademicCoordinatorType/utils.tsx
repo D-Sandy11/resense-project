@@ -6,11 +6,18 @@ import translator from "@/i18n/translator";
 import { DELETE, EDIT } from "@/features/Settings/constants";
 
 import { IPositionData } from "@/features/Settings/ErpCoordinator/ErpCoordinator";
+import { ColumnType } from "antd/es/table";
 
 export interface IAcademicCoordinator {
   key: string;
   type: string;
 }
+
+// interface IPositionData {
+//   attributes: {
+//     name: string;
+//   };
+// }
 
 export const acdemicCordinatorInitialValues = {
   coordinatorType: "",
@@ -31,7 +38,7 @@ export const data: IAcademicCoordinator[] = [
   },
 ];
 
-export const columns = [
+export const columns: ColumnType<IPositionData>[] = [
   {
     title: "Academic Coordinator Type",
     dataIndex: ["attributes", "name"],
