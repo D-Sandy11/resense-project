@@ -38,9 +38,10 @@ export const columns = [
     key: "type",
   },
   {
-    title: "Action",
+    title: "",
     key: "action",
     render: (item: IPositionData) => <AcademicCordinatorActionPopOver item={item} />,
+    align: "center",
   },
 ];
 
