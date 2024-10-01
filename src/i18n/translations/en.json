@@ -1451,6 +1451,20 @@
       "addHonor": "Add Honors",
       "tier1": "Tier I",
       "tier2": "Tier II"
+    },
+    "bos-minors": {
+      "title": "BOS Minors",
+      "name": "BOS Minor",
+      "code": "BOS Minor Code",
+      "bos": "BOS",
+      "minor-type": "Minor Type",
+      "minor_qual_title": "Minor Qualification Title",
+      "createBOS": "Create BOS Minors",
+      "createBOSModalTitle": "Create BOS Minor",
+      "programDetails": "Program Details",
+      "Compulsory": "Compulsory",
+      "Optional": "Optional",
+      "addMinors": "Add Minors"
     }
   }
 }

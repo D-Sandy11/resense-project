@@ -17,6 +17,7 @@ import { getCurriculumSchemesActionList } from "@/features/Academics/ProgramMana
 import { IValueLabel } from "@/features/Academics/EvaluationTools/Tools/Tools";
 import { UNIVERSITY } from "@/features/Settings/constants";
 import { CREATE_CURRICULUM_SCHEME } from "@/features/Academics/ProgramManagement/CurriculumScheme/constants";
+import BOSMinorsContainer from "../container/BOSMinors";
 
 const formName1 = CREATE_CURRICULUM_SCHEME;
 
@@ -69,7 +70,7 @@ const CurriculumSchemeComponent: React.FC<ICurriculumSchemeComponent> = ({
           {
             key: "bos-minors",
             label: translator("programManagement.curriculum-scheme.bos-minors"),
-            children: <>BOS Minors content goes here</>,
+            children: <BOSMinorsContainer />,
             isUniversityOnly: true,
           },
         ]

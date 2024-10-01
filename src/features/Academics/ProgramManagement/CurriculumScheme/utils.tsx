@@ -23,6 +23,17 @@ export const curriculumSchemeTypeDropdownData = () => [
   },
 ];
 
+export const getMinorTypeDropdownData = () => [
+  {
+    value: translator("programManagement.bos-minors.Compulsory"),
+    label: translator("programManagement.bos-minors.Compulsory"),
+  },
+  {
+    value: translator("programManagement.bos-minors.Optional"),
+    label: translator("programManagement.bos-minors.Optional"),
+  },
+];
+
 const onCellStyle = (minWidth: number) => ({
   onCell: () => ({
     style: {
@@ -150,4 +161,55 @@ export const validateUniqueHonorCode = (_: RuleObject, value: string, honorUid: 
     return Promise.reject(new Error("Codes must be unique"));
   }
   return Promise.resolve();
+};
+
+export const bosMinorsColumns = (): IHonorsColumns[] => {
+  const baseColumns: IHonorsColumns[] = [
+    {
+      title: translator("programManagement.bos-minors.name"),
+      dataIndex: ["attributes", "name"],
+      key: "bos-minors",
+      fixed: LEFT,
+    },
+
+    {
+      title: translator("programManagement.bos-minors.code"),
+      dataIndex: ["attributes", "code"],
+      key: "bos-minors",
+    },
+
+    {
+      title: translator("programManagement.bos-minors.bos"),
+      dataIndex: ["attributes", "bos"],
+      key: "bos-minors",
+    },
+
+    {
+      title: translator("programManagement.bos-minors.minor-type"),
+      dataIndex: ["attributes", "minor_type"],
+      key: "bos-minors",
+    },
+
+    {
+      title: translator("programManagement.bos-minors.minor-type"),
+      dataIndex: ["attributes", "minor_type"],
+      key: "bos-minors",
+    },
+
+    {
+      title: "",
+      key: "operation",
+      fixed: RIGHT,
+      ...onCellStyle(70),
+
+      render: (item: IHonor) => {
+        const isDeleteable = item?.attributes?.is_deleteable; // Get the is_deleteable flag
+        const actionList = getHonorsActionList(isDeleteable ?? false); // Pass the flag
+
+        return <HonorsActionPopoverContainer item={item} actionList={actionList} />;
+      },
+    },
+  ];
+
+  return baseColumns;
 };

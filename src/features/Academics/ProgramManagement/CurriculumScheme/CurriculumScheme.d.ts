@@ -296,3 +296,10 @@ export interface IHonorsContainer {
   selectedSchemeInfoFromList: string;
   curriculumSchemeData?: ISingleCurriculumSchemeFetch;
 }
+
+export interface IBOSMinorsBody {
+  isModalOpenBOSMinors: boolean;
+  bos_minors_form: FormInstance;
+  handleOnCancel: () => void;
+  toggleModalOpen: () => void;
+}
