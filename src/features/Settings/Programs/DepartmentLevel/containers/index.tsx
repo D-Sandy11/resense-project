@@ -87,17 +87,14 @@ const DepartmentLevel: React.FC = () => {
     if (currentStep === 0 && apiContextValue === null) {
       const response: any = await createProgram({
         data: {
-          data: {
-            program: {
-              ...values,
-              ...(isBOSProgram && {
-                board_of_study_uid: "ae6c9580-fc6f-41a3-9360-d8aefe1602a0",
-                bos_program: true,
-                bos_program_code: "bos1467",
-              }),
-            },
-            draft: isDraft,
+          program: {
+            ...values, // Spread the `values` object to include all dynamic form inputs
+            ...(isBOSProgram && {
+              bos_program: true,
+              blunode_program_code: values.blunode_program_code === "" ? null : values.blunode_program_code, // Set to null if empty string
+            }),
           },
+          draft: isDraft,
         },
         currentStep: currentStep,
       });
@@ -133,6 +130,11 @@ const DepartmentLevel: React.FC = () => {
       const payLoad = {
         multiple_exit: values.multiple_exit,
         program_qual_title: mergedArray,
+        ...(isBOSProgram
+          ? {
+              status: currentStep === 2 && !isDraft ? PROGRAM_STATUS.ACTIVE : "",
+            }
+          : {}),
       };
 
       const response: any = await updateProgram({
@@ -144,6 +146,11 @@ const DepartmentLevel: React.FC = () => {
       const { data } = response;
       if (data?.success && isLastStep) {
         nextStep();
+      }
+
+      if (data?.success && isBOSProgram) {
+        setApiContextValue(null);
+        handleCancel();
       }
     } else {
       const response: any = await updateProgram({
@@ -228,7 +235,7 @@ const DepartmentLevel: React.FC = () => {
           </AntdTypography.Title>
 
           <AntdButton type="primary" onClick={toggleModal}>
-            {translator("settings.program.button.createProgram")}
+            {isBOSProgram ? translator("Create BOS Program") : translator("settings.program.button.createProgram")}
           </AntdButton>
 
           <CustomStepperModal

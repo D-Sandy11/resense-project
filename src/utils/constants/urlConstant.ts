@@ -146,6 +146,8 @@ export const ACCESS_RIGHTS_API_ENDPOINTS = {
 
 //BOS Program
 export const BOS_PROGRAM_API_ENDPOINTS = {
-  PROGRAM_DROPDOWN_GETDATA: "programs/:uid",
+  // PROGRAM_DROPDOWN_GETDATA: "programs/:uid",
   PROGRAM_DROPDOWN: "programs?type=bos_program",
+  BOS_DROPDOWN: "board_of_studies?type=f",
+  GET_BOS_DATA: "programs",
 };

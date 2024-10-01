@@ -21,7 +21,9 @@ import programApi, {
   useFetchProgramQuery,
   useFetchYearOfImplementationOptionsQuery,
   useValidateProgramNameMutation,
-  useBosProgramDataQuery,
+  useBosListQuery,
+  useBosProgramListQuery,
+  useLazyBosProgramDataQuery,
 } from "@/features/Settings/Programs/api";
 
 import {
@@ -85,6 +87,7 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
   const selectedParentProgram = AntdForm.useWatch(MAP_TO_PARENT_PROGRAM, form);
   const selectedCommencementYear = AntdForm.useWatch(COMMENCEMENT_YEAR, form);
   const selectedDocument = AntdForm.useWatch(DOCUMENT, form);
+  const [isDataFetched, setIsDataFetched] = useState(false); // Initial state is false
 
   // Fetch login details from reducer
   const {
@@ -102,7 +105,28 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
   });
 
   // query to fetch of dropdown
-  const { data: BosDropdownData } = useBosProgramDataQuery({});
+  // const { data: BosDropdownData } = useBosProgramDataQuery({});
+
+  const { data: BosListDropDown } = useBosListQuery({});
+
+  const { data: BosProgramListDropDown } = useBosProgramListQuery({});
+
+  const [fetchBosProgramData] = useLazyBosProgramDataQuery();
+
+  const handleFetchBosProgramData = (uid: string) => {
+    fetchBosProgramData({ uid })
+      .unwrap()
+      .then((response) => {
+        // Assuming the API response contains the necessary form fields data
+        const data = response.data.attributes;
+        form.setFieldsValue(data);
+        // Update state to true once data is set
+        setIsDataFetched(true);
+      })
+      .catch((error) => {
+        console.error("Failed to fetch approval data:", error);
+      });
+  };
 
   // Query to fetch Education level data
   const { data: educationLevelAndCommencementYear } = useFetchEduLevelFacultyCommYearOptionsQuery({});
@@ -458,7 +482,10 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
       handleCancelDocModalClick={handleCancelDocModalClick}
       onConfirmDocumentDeleteClick={onConfirmDocumentDeleteClick}
       isDeleteDocModalOpen={isDeleteDocModalOpen}
-      BosDropDown={BosDropdownData}
+      BosListDropDown={BosListDropDown}
+      BosProgramListDropDown={BosProgramListDropDown}
+      handleFetchBosProgramData={handleFetchBosProgramData}
+      isDataFetched={isDataFetched}
     />
   );
 };

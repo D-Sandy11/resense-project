@@ -85,7 +85,10 @@ interface IProgramInfoModal {
   onConfirmDocumentDeleteClick?: () => void;
   handleCancelDocModalClick?: () => void;
   isDeleteDocModalOpen?: boolean;
-  BosDropDown: any;
+  BosListDropDown?: any;
+  BosProgramListDropDown?: any;
+  handleFetchBosProgramData?: (uid: string) => void; // Accept a uid string
+  isDataFetched?: boolean;
 }
 const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
   programTypesOptions,
@@ -119,7 +122,10 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
   handleCancelDocModalClick,
   onConfirmDocumentDeleteClick,
   isDeleteDocModalOpen,
-  BosDropDown,
+  BosListDropDown,
+  BosProgramListDropDown,
+  handleFetchBosProgramData,
+  isDataFetched,
 }) => {
   //To check if FyAcademicsApplicable applicable or not
   const isFyAcademicsApplicable = selectedEducationLevel === UG_KEY && selectedSubFacultyOfStudy === ENGG_KEY;
@@ -133,6 +139,15 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
 
   //To check if orgType is University
   const isEducationalUnit = orgType === UNIVERSITY;
+  const BosListDropDownData = BosListDropDown?.data?.board_of_studies_list?.map((item: any) => ({
+    value: item.value,
+    label: item.label,
+  }));
+
+  const BosProgramListDropDownData = BosProgramListDropDown?.data?.program_list?.map((item: any) => ({
+    value: item.value,
+    label: item.label,
+  }));
 
   return (
     <AntdFlex vertical>
@@ -149,7 +164,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 <CustomAsteriskMark value="Bos" />
                 <AntdForm.Item
                   required
-                  name="MAP_TO_BOS" // Assuming this is your form field name
+                  name="board_of_study_uid" // Assuming this is your form field name
                   rules={[
                     {
                       required: !isDraft,
@@ -158,7 +173,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                   ]}
                   validateTrigger={["onBlur", "onChange"]}
                 >
-                  <AntdSelect options={BosDropDown} onChange={handleOnParentChange} />
+                  <AntdSelect options={BosListDropDownData} onChange={handleOnParentChange} />
                 </AntdForm.Item>
               </AntdCol>
             )}
@@ -179,7 +194,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 ]}
                 validateTrigger={["onBlur", "onChange"]}
               >
-                <AntdSelect disabled={isViewMode} options={educationalUnitOptions} />
+                <AntdSelect disabled={isViewMode || isDataFetched} options={educationalUnitOptions} />
               </AntdForm.Item>
             </AntdCol>
             <AntdCol span={8}>
@@ -209,7 +224,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 validateTrigger={["onBlur", "onChange"]}
               >
                 <AntdInput
-                  disabled={isViewMode}
+                  disabled={isViewMode || isDataFetched}
                   placeholder={translator("settings.program.programInfo.placeholder.programName")}
                   onBlur={handleOnProgramName}
                 />
@@ -228,7 +243,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 ]}
                 validateTrigger={["onBlur", "onChange"]}
               >
-                <AntdSelect disabled={isEditMode || isViewMode} options={programTypesOptions} />
+                <AntdSelect disabled={isEditMode || isViewMode || isDataFetched} options={programTypesOptions} />
               </AntdForm.Item>
             </AntdCol>
             <AntdCol span={8}>
@@ -245,7 +260,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 validateTrigger={["onBlur", "onChange"]}
               >
                 <AntdSelect
-                  disabled={isEditMode || isViewMode}
+                  disabled={isEditMode || isViewMode || isDataFetched}
                   options={eduLevelOptions}
                   onChange={handleOnEducationlevelChange}
                 />
@@ -270,32 +285,35 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 validateTrigger={["onBlur", "onChange"]}
               >
                 <AntdSelect
-                  disabled={isEditMode || isViewMode}
+                  disabled={isEditMode || isViewMode || isDataFetched}
                   options={departmentOptions}
                   onChange={handleOnDepartmentChange}
                 />
               </AntdForm.Item>
             </AntdCol>
-            <AntdCol span={8}>
-              <CustomAsteriskMark value={translator("settings.program.programInfo.label.commencementYear")} />
-              <AntdForm.Item
-                required
-                name={COMMENCEMENT_YEAR}
-                rules={[
-                  {
-                    required: !isDraft,
-                    message: translator("settings.program.programInfo.message.commencementYear"),
-                  },
-                ]}
-                validateTrigger={["onBlur", "onChange"]}
-              >
-                <AntdSelect
-                  disabled={isEditMode || isViewMode}
-                  options={commencementYearOptions}
-                  onChange={handleOnCommencementYearChange}
-                />
-              </AntdForm.Item>
-            </AntdCol>
+
+            {!isBOSProgram && (
+              <AntdCol span={8}>
+                <CustomAsteriskMark value={translator("settings.program.programInfo.label.commencementYear")} />
+                <AntdForm.Item
+                  required
+                  name={COMMENCEMENT_YEAR}
+                  rules={[
+                    {
+                      required: !isDraft,
+                      message: translator("settings.program.programInfo.message.commencementYear"),
+                    },
+                  ]}
+                  validateTrigger={["onBlur", "onChange"]}
+                >
+                  <AntdSelect
+                    disabled={isEditMode || isViewMode}
+                    options={commencementYearOptions}
+                    onChange={handleOnCommencementYearChange}
+                  />
+                </AntdForm.Item>
+              </AntdCol>
+            )}
             <AntdCol span={8}>
               <CustomAsteriskMark
                 value={translator("settings.program.programInfo.label.enrollmentNumber")}
@@ -319,7 +337,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 validateTrigger={["onBlur", "onChange"]}
               >
                 <AntdInput
-                  disabled={isEditMode || isViewMode}
+                  disabled={isEditMode || isViewMode || isDataFetched}
                   placeholder={translator("settings.program.programInfo.placeholder.enrollmentNumber")}
                 />
               </AntdForm.Item>
@@ -349,7 +367,6 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                   name={MAP_TO_PARENT_PROGRAM}
                   rules={[
                     {
-                      required: !isDraft,
                       message: translator("settings.program.programInfo.message.parentProgram"),
                     },
                   ]}
@@ -369,16 +386,10 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                   <CustomAsteriskMark value="BOS Program" isTooltip={true} toolipText="Map To BOS Program" />
                   <AntdForm.Item
                     required
-                    name="MAP_TO_BOS_PROGRAM" // Assuming this is your form field name
-                    rules={[
-                      {
-                        required: !isDraft,
-                        message: "Select BOS Program",
-                      },
-                    ]}
+                    name="bos_program_code" // Assuming this is your form field name
                     validateTrigger={["onBlur", "onChange"]}
                   >
-                    <AntdSelect options={BosDropDown} onChange={handleOnParentChange} />
+                    <AntdSelect options={BosProgramListDropDownData} onChange={handleFetchBosProgramData} />
                   </AntdForm.Item>
                 </AntdCol>
               )}
@@ -393,7 +404,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 <AntdForm.Item
                   className="mb-0"
                   required
-                  name="BOS_PROGRAM_CODE"
+                  name="bos_program_code"
                   rules={[
                     {
                       required: !isDraft,
@@ -446,7 +457,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                   ]}
                   validateTrigger={["onBlur", "onChange"]}
                 >
-                  <AntdSelect disabled={isEditMode || isViewMode} options={subFacultiesOptions} />
+                  <AntdSelect disabled={isEditMode || isViewMode || isDataFetched} options={subFacultiesOptions} />
                 </AntdForm.Item>
               </AntdCol>
             )}
@@ -483,23 +494,25 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 </AntdForm.Item>
               </AntdCol>
             )}
-            <AntdCol span={8}>
-              <CustomAsteriskMark value={translator("settings.program.programInfo.label.blunodeProgramCode")} />
-              <AntdForm.Item
-                name={IS_BLUNODE_PROGRAM_CODE}
-                rules={[
-                  {
-                    required: !isDraft,
-                    message: translator("settings.program.programInfo.message.blunodeProgramCode"),
-                  },
-                ]}
-              >
-                <AntdRadio.Group disabled={isEditMode || isViewMode}>
-                  <AntdRadio value={true}>{translator("settings.program.programInfo.newSystemGenerated")}</AntdRadio>
-                  <AntdRadio value={false}>{translator("settings.program.programInfo.newEnterManually")}</AntdRadio>
-                </AntdRadio.Group>
-              </AntdForm.Item>
-            </AntdCol>
+            {!isBOSProgram && (
+              <AntdCol span={8}>
+                <CustomAsteriskMark value={translator("settings.program.programInfo.label.blunodeProgramCode")} />
+                <AntdForm.Item
+                  name={IS_BLUNODE_PROGRAM_CODE}
+                  rules={[
+                    {
+                      required: !isDraft,
+                      message: translator("settings.program.programInfo.message.blunodeProgramCode"),
+                    },
+                  ]}
+                >
+                  <AntdRadio.Group disabled={isEditMode || isViewMode}>
+                    <AntdRadio value={true}>{translator("settings.program.programInfo.newSystemGenerated")}</AntdRadio>
+                    <AntdRadio value={false}>{translator("settings.program.programInfo.newEnterManually")}</AntdRadio>
+                  </AntdRadio.Group>
+                </AntdForm.Item>
+              </AntdCol>
+            )}
 
             <AntdCol span={8}>
               <AntdForm.Item
@@ -587,31 +600,32 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
       </AntdFlex>
 
       {/* Implementation of CBCS/ Elective Course Details */}
-      <AntdFlex vertical gap={22}>
-        <AntdTypography.Text className="fs-5 fw-medium">
-          {translator("settings.program.programInfo.cbcsElectiveSystem")}
-        </AntdTypography.Text>
+      {!isBOSProgram && (
+        <AntdFlex vertical gap={22}>
+          <AntdTypography.Text className="fs-5 fw-medium">
+            {translator("settings.program.programInfo.cbcsElectiveSystem")}
+          </AntdTypography.Text>
 
-        <AntdFlex vertical className="px-0.5">
-          <AntdRow gutter={152}>
-            <AntdCol span={8}>
-              <CustomAsteriskMark value={translator("settings.program.programInfo.label.cbcsElectiveSystem")} />
-              <AntdForm.Item
-                name={CBCS_OR_ELECTIVE_COURSE}
-                rules={[
-                  {
-                    required: !isDraft,
-                    message: translator("settings.program.programInfo.message.cbcsElectiveSystem"),
-                  },
-                ]}
-              >
-                <AntdRadio.Group disabled={isViewMode}>
-                  <AntdRadio value={true}>{translator("settings.program.programInfo.yes")}</AntdRadio>
-                  <AntdRadio value={false}>{translator("settings.program.programInfo.no")}</AntdRadio>
-                </AntdRadio.Group>
-              </AntdForm.Item>
-            </AntdCol>
-            {!isBOSProgram && (
+          <AntdFlex vertical className="px-0.5">
+            <AntdRow gutter={152}>
+              <AntdCol span={8}>
+                <CustomAsteriskMark value={translator("settings.program.programInfo.label.cbcsElectiveSystem")} />
+                <AntdForm.Item
+                  name={CBCS_OR_ELECTIVE_COURSE}
+                  rules={[
+                    {
+                      required: !isDraft,
+                      message: translator("settings.program.programInfo.message.cbcsElectiveSystem"),
+                    },
+                  ]}
+                >
+                  <AntdRadio.Group disabled={isViewMode}>
+                    <AntdRadio value={true}>{translator("settings.program.programInfo.yes")}</AntdRadio>
+                    <AntdRadio value={false}>{translator("settings.program.programInfo.no")}</AntdRadio>
+                  </AntdRadio.Group>
+                </AntdForm.Item>
+              </AntdCol>
+
               <AntdCol span={8}>
                 <CustomAsteriskMark value={translator("settings.program.programInfo.label.yearOfImplementation")} />
                 <AntdForm.Item
@@ -628,8 +642,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                   <AntdSelect disabled={isViewMode} options={yearOfImplementationOptions} />
                 </AntdForm.Item>
               </AntdCol>
-            )}
-            {!isBOSProgram && (
+
               <AntdCol span={8}>
                 <AntdForm.Item name={DOCUMENT} label={translator("settings.program.programInfo.label.documentUpload")}>
                   <AntdUpload
@@ -650,27 +663,28 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                   {customItemRender()}
                 </AntdForm.Item>
               </AntdCol>
-            )}
-            {isDeleteDocModalOpen && (
-              <CustomModal
-                title={translator("documents.deleteModalTitle")}
-                isOpen={isDeleteDocModalOpen}
-                closable={false}
-                footer={null}
-                width={700}
-                primaryButtonText={translator("documents.delete")}
-                cancelText={translator("documents.cancel")}
-                handlePrimaryButtonClick={onConfirmDocumentDeleteClick}
-                handleOnCancel={handleCancelDocModalClick}
-                isDanger={true}
-                className="rs-org-modal rs-org-modal-sm"
-              >
-                {translator("documents.deleteModalContent")}
-              </CustomModal>
-            )}
-          </AntdRow>
+
+              {isDeleteDocModalOpen && (
+                <CustomModal
+                  title={translator("documents.deleteModalTitle")}
+                  isOpen={isDeleteDocModalOpen}
+                  closable={false}
+                  footer={null}
+                  width={700}
+                  primaryButtonText={translator("documents.delete")}
+                  cancelText={translator("documents.cancel")}
+                  handlePrimaryButtonClick={onConfirmDocumentDeleteClick}
+                  handleOnCancel={handleCancelDocModalClick}
+                  isDanger={true}
+                  className="rs-org-modal rs-org-modal-sm"
+                >
+                  {translator("documents.deleteModalContent")}
+                </CustomModal>
+              )}
+            </AntdRow>
+          </AntdFlex>
         </AntdFlex>
-      </AntdFlex>
+      )}
     </AntdFlex>
   );
 };
