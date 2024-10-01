@@ -67,6 +67,7 @@ interface IProgramInfoModal {
   handleOnDepartmentChange?: () => void;
   handleOnCommencementYearChange: () => void;
   handleOnManualProgramCode: (event: { target: { value: string } }) => void;
+  handleOnInstituteProgramCode?: (event: { target: { value: string } }) => void;
   handleOnParentChange: (value: string) => void;
   handleOnFacultyChange?: (value: string) => void;
   beforeUpload: (file: File) => void;
@@ -152,7 +153,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
   return (
     <AntdFlex vertical>
       {/* Program primary details */}
-      <AntdFlex vertical gap={22}>
+      <AntdFlex vertical gap={20}>
         <AntdTypography.Text className="fs-5 fw-medium">
           {translator("settings.program.programInfo.programPrimary")}
         </AntdTypography.Text>
@@ -348,7 +349,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
       <AntdDivider />
 
       {/* Parent program, Faculty and code details */}
-      <AntdFlex vertical gap={22}>
+      <AntdFlex vertical gap={20}>
         <AntdTypography.Text className="fs-5 fw-medium">
           {translator("settings.program.programInfo.parentProgramfacultyTitle")}
         </AntdTypography.Text>
@@ -531,6 +532,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 validateTrigger={["onBlur", "onChange"]}
               >
                 <AntdInput
+                  className="mt-1.5"
                   disabled={isEditMode || isViewMode}
                   placeholder={translator("settings.program.programInfo.placeholder.programCode")}
                   onBlur={handleOnManualProgramCode}
@@ -545,7 +547,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
       {/* Applicability Details */}
       <AntdFlex
         vertical
-        gap={22}
+        gap={20}
         style={{ display: isFyAcademicsApplicable || isBranchTransferApplicable ? "block" : "none" }}
       >
         <AntdTypography.Text className="fs-5 fw-medium">

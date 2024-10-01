@@ -54,4 +54,5 @@ export const FORM_KEYS = {
 
 export const SELECTED_PROGRAM_TYPE = {
   MAJOR_MINOR: "major_minor",
+  NORMAL_WITHOUT_AQT: "normal_without_advanced_qualification",
 };

@@ -235,7 +235,7 @@ const CustomStepperModal: React.FC<ICustomStepperModal> = ({
           handleCancel();
         }}
         confirmationCancelText={confirmationCancelText}
-        isDanger={true}
+        isDanger={false}
         className="rs-org-modal rs-org-modal-sm"
       />
     </>

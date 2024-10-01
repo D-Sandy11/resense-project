@@ -35,7 +35,7 @@ import {
 } from "@/features/Settings/Programs/constants";
 import { NA, PROGRAM_TYPES } from "@/features/Settings/constants";
 import { ERROR } from "@/utils/constants/appConstants";
-import { IErrorResponse } from "@/features/Settings/settings";
+import { IErrorResponse, IProgramNameErrorResponse } from "@/features/Settings/settings";
 
 import translator from "@/i18n/translator";
 import { APIContext } from ".";
@@ -201,11 +201,11 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
     if (response?.data?.success) {
       form.setFieldValue(PROGRAM_NAME, programName);
     } else {
-      const error = response.error as IErrorResponse;
+      const error = response.error as IProgramNameErrorResponse;
       form.setFields([
         {
           name: PROGRAM_NAME,
-          errors: [`${error.data.base[0] || "Something went wrong"}`],
+          errors: [`${error.data.name[0] || "Something went wrong"}`],
         },
       ]);
     }
@@ -226,6 +226,27 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
       form.setFields([
         {
           name: BLUNODE_PROGRAM_CODE,
+          errors: [`${error.data.base[0] || "Something went wrong"}`],
+        },
+      ]);
+    }
+  };
+
+  //Handle on program change
+  const handleOnInstituteProgramCode = async (event: { target: { value: string } }) => {
+    const instituteCode = event.target.value;
+    const response = await validateProgramNameMutation({
+      column_name: INSTITUTE_PROGRAM_CODE,
+      column_value: instituteCode,
+    });
+
+    if (response?.data?.success) {
+      form.setFieldValue(INSTITUTE_PROGRAM_CODE, instituteCode);
+    } else {
+      const error = response.error as IErrorResponse;
+      form.setFields([
+        {
+          name: INSTITUTE_PROGRAM_CODE,
           errors: [`${error.data.base[0] || "Something went wrong"}`],
         },
       ]);
@@ -465,6 +486,7 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
       handleOnDepartmentChange={handleOnDepartmentChange}
       handleOnCommencementYearChange={handleOnCommencementYearChange}
       handleOnManualProgramCode={handleOnManualProgramCode}
+      handleOnInstituteProgramCode={handleOnInstituteProgramCode}
       handleOnParentChange={handleOnParentChange}
       beforeUpload={beforeUpload}
       onFileChange={onFileChange}

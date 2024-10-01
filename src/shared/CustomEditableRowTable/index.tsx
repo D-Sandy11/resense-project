@@ -13,6 +13,7 @@ interface EditableColumnType<T> extends ColumnType<T> {
   inputType?: string;
   selectOptions?: Array<{ label: string; value: any }>;
   placeholderOptions?: Array<{ label: string; value: any }>;
+  validationRules?: { required: boolean; message: string }[];
 }
 
 interface CustomEditableRowTableProps<T> {
@@ -44,6 +45,7 @@ export const CustomEditableRowTable = <T extends object>({
   ...otherProps
 }: CustomEditableRowTableProps<T>) => {
   const [data, setData] = useState<T[]>(initialDataSource);
+
   const [selectedRowKey, setSelectedRowKey] = useState<React.Key | null>(null);
 
   useEffect(() => {
@@ -67,9 +69,20 @@ export const CustomEditableRowTable = <T extends object>({
 
   const handleAddBatchwiseInfo = (updatedRow: any) => {
     const maxKey = data?.length > 0 ? Math.max(...data.map((item: any) => (item as any)[rowKey])) : 0;
+
+    const incrementYearRange = (yearRange: string) => {
+      const [startYear, endYear] = yearRange.split("-").map(Number);
+      const newStartYear = startYear + 1;
+      const newEndYear = (endYear < 99 ? endYear : endYear % 100) + 1; // Handle `99` rollover
+      return `${newStartYear}-${newEndYear.toString().padStart(2, "0")}`;
+    };
+
+    // Increment applicable_till value
+    const newApplicableFrom = updatedRow?.applicable_till ? incrementYearRange(updatedRow.applicable_till) : null;
+
     const newRow: any = {
       [rowKey]: isNaN(maxKey) ? 1 : maxKey + 1,
-      applicable_from: updatedRow.applicable_till || null,
+      applicable_from: newApplicableFrom,
     };
     setData([...data, newRow]);
   };
@@ -145,6 +158,7 @@ export const CustomEditableRowTable = <T extends object>({
         selectOptions: col.selectOptions || [],
         placeholderOptions: col.placeholderOptions || [],
         onSelectChange: (value: string) => onSelectChange(value, record, col.dataIndex as string),
+        validationRules: col.validationRules || [],
       }),
     };
   });
