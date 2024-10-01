@@ -99,7 +99,9 @@ export const ACADEMICS_ROUTES = {
   TOOLS_ROUTES: "/academics/evaluation-tools/tools",
   PROGRAM_MANAGEMENT: "program-management" + "/*",
   CURRICULUM_SCHEME: "curriculum-scheme" + "/*",
-  CURR_SCHEME: "/academics/program-management/curriculum-scheme",
+  CURR_SCHEME: "/academics/program-management/curriculum-scheme/*",
+  BOS_UNIVERSITY: "bos-university" + "/*",
+  NON_BOS: "non-bos" + "/*",
 };
 
 export const ACCESS_RIGHTS_ROUTES = {

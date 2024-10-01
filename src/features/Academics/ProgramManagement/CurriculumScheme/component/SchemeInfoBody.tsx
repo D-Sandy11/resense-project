@@ -1,8 +1,12 @@
 import React from "react";
-import { ISchemeInfoBody } from "@/features/Academics/ProgramManagement/CurriculumScheme/CurriculumScheme";
+
 import { AntdForm, AntdCard, AntdCol, AntdFlex, AntdRow, AntdDivider } from "@/core/AntdWrappers";
+
 import translator from "@/i18n/translator";
+
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
+
+import { ISchemeInfoBody } from "@/features/Academics/ProgramManagement/CurriculumScheme/CurriculumScheme";
 
 const { Item } = AntdForm;
 
@@ -10,7 +14,6 @@ const SchemeInfoBody: React.FC<ISchemeInfoBody> = ({ curriculumSchemeData }) => 
   return (
     <AntdFlex className="flex-column flex-1 ovf-y">
       <AntdFlex className="ml-1 mt-1">{translator("programManagement.curriculum-scheme.scheme-info")}</AntdFlex>
-      {/* <AntdFlex className="flex-column flex-1 ovf-y mt-1 mx-1"> */}
       <AntdCard className="flex-column flex-1 ovf-y mt-1 mx-1">
         <AntdFlex vertical={true}>
           <AntdRow gutter={47}>
@@ -60,7 +63,7 @@ const SchemeInfoBody: React.FC<ISchemeInfoBody> = ({ curriculumSchemeData }) => 
           <AntdDivider />
 
           {/* Mapped Programs */}
-          <AntdFlex vertical>
+          {/* <AntdFlex vertical>
             <CustomAsteriskMark value={translator("programManagement.curriculum-scheme.mapped-programs")} />
             <AntdFlex wrap="wrap" justify="start" gap={16}>
               {curriculumSchemeData?.program_list.map((program) => (
@@ -76,6 +79,17 @@ const SchemeInfoBody: React.FC<ISchemeInfoBody> = ({ curriculumSchemeData }) => 
                 </AntdFlex>
               ))}
             </AntdFlex>
+          </AntdFlex> */}
+
+          <AntdFlex vertical>
+            <CustomAsteriskMark value={translator("programManagement.curriculum-scheme.mapped-programs")} />
+            <AntdRow gutter={[16, 16]}>
+              {curriculumSchemeData?.program_list.map((program) => (
+                <AntdCol key={program.value} xs={24} sm={12} md={8}>
+                  <AntdFlex align="center">{program.label}</AntdFlex>
+                </AntdCol>
+              ))}
+            </AntdRow>
           </AntdFlex>
         </AntdFlex>
       </AntdCard>

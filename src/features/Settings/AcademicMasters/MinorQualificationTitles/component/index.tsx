@@ -1,13 +1,17 @@
+import React from "react";
+
 import { DiffOutlined, DownloadOutlined, ImportOutlined } from "@/core/AntdIconsWrappers";
 import { AntdButton, AntdFlex, AntdTypography } from "@/core/AntdWrappers";
+
 import translator from "@/i18n/translator";
 import { CustomTable } from "@/shared/CustomTable";
-import { minorQualificationColumns } from "@/features/Settings/AcademicMasters/MinorQualificationTitles/utils";
-import React from "react";
-import { IMinorQualificationTitleBody } from "../MinorQualificationTitles";
 import NewCustomModal from "@/shared/NewCustomModal";
-import { CREATE_FORM } from "../constants";
-import MinorQualificationTitleModalBody from "./MinorQualificationTitleModalBody";
+
+import { minorQualificationColumns } from "@/features/Settings/AcademicMasters/MinorQualificationTitles/utils";
+import { CREATE_FORM } from "@/features/Settings/AcademicMasters/MinorQualificationTitles/constants";
+import MinorQualificationTitleModalBody from "@/features/Settings/AcademicMasters/MinorQualificationTitles/component/MinorQualificationTitleModalBody";
+
+import { IMinorQualificationTitleBody } from "@/features/Settings/AcademicMasters/MinorQualificationTitles/MinorQualificationTitles";
 
 const { Text } = AntdTypography;
 const formName = CREATE_FORM;
@@ -69,10 +73,11 @@ const MinorQualificationTitleBody: React.FC<IMinorQualificationTitleBody> = ({
             title={translator("settings.academicMasters.minorQualTitle.createTitle")}
             isOpen={isModalOpen}
             closable={false}
+            centered={true}
             primaryButtonText={translator("settings.academicMasters.minorQualTitle.createB")}
             cancelText={translator("settings.boardOfStudies.cancelButton")}
             handleOnCancel={handleOnCancel}
-            className="rs-org-modal rs-org-modal-md"
+            className="rs-org-modal rs-org-modal-md scrollable-modal"
           >
             <MinorQualificationTitleModalBody
               form={form}

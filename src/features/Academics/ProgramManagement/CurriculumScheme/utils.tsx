@@ -1,12 +1,23 @@
-// import translator from "@/i18n/translator";
-
 import translator from "@/i18n/translator";
-import { IHonor, IHonorsColumns, IProgram, TransformedProgram } from "./CurriculumScheme";
+import {
+  IBOSMinorColumns,
+  IBOSMinorResponseData,
+  IDepartmentData,
+  IHonor,
+  IHonorsColumns,
+  IMinorColumns,
+  IProgram,
+  ISchemeMinorResponse,
+  ITransformedProgram,
+  IValueLabel,
+} from "./CurriculumScheme";
 import { LEFT, RIGHT } from "@/shared/CustomColumnSelector/constants";
 import { IAction } from "@/shared/NewCustomActionPopover/newCustomActionPopover";
 import { DELETE, EDIT } from "@/features/Settings/constants";
-import HonorsActionPopoverContainer from "./container/HonorsActionPopoverContainer";
+import HonorsActionPopoverContainer from "./Honors/container/HonorsActionPopoverContainer";
 import { FormInstance, RuleObject } from "antd/es/form";
+import BOSMinorsActionPopoverContainer from "./BOSMinor/container/BOSMinorsActionPopoverContainer";
+import MinorsActionPopoverContainer from "./Minors/container/MinorsActionPopoverContainer";
 
 // Function to generate unique IDs
 export const generateUID = () => Math.random().toString(36).substr(2, 9);
@@ -20,6 +31,17 @@ export const curriculumSchemeTypeDropdownData = () => [
   {
     value: translator("programManagement.honors.tier2"),
     label: translator("programManagement.honors.tier2"),
+  },
+];
+
+export const getMinorTypeDropdownData = () => [
+  {
+    value: translator("programManagement.bos-minors.Compulsory"),
+    label: translator("programManagement.bos-minors.Compulsory"),
+  },
+  {
+    value: translator("programManagement.bos-minors.Optional"),
+    label: translator("programManagement.bos-minors.Optional"),
   },
 ];
 
@@ -50,7 +72,7 @@ export const honorsColumns = (curriculumSchemeProgramDropdown: IProgram[]): IHon
       title: "",
       key: "operation",
       fixed: RIGHT,
-      ...onCellStyle(70),
+      ...onCellStyle(10),
 
       render: (item: IHonor) => {
         const isDeleteable = item?.attributes?.is_deleteable; // Get the is_deleteable flag
@@ -115,10 +137,12 @@ export const getHonorsActionList = (isDeleteable: boolean): Array<IAction> => {
 
   return actionList;
 };
-export const transformPrograms = (programs: IProgram[]): TransformedProgram[] => {
+
+export const transformPrograms = (programs: IProgram[]): ITransformedProgram[] => {
   return programs.map(({ value, label }) => ({
-    uid: value,
-    program: label,
+    uid: generateUID(),
+    programUid: value,
+    programValue: label,
   }));
 };
 
@@ -150,4 +174,201 @@ export const validateUniqueHonorCode = (_: RuleObject, value: string, honorUid: 
     return Promise.reject(new Error("Codes must be unique"));
   }
   return Promise.resolve();
+};
+
+// export const bosMinorsFiltersForBOSMinors = (bosMinors: IValueLabel[]) => {
+//   return bosMinors.map((bosMinor) => {value: bosMinor.value, text: bosMinor.label});
+// };
+
+export const transformIValueLabelDataForFilters = (data: IValueLabel[]) => {
+  return data.map((bosMinor) => ({ value: bosMinor.value, text: bosMinor.label }));
+};
+
+export const bosMinorsColumns = (bosMinors: IValueLabel[]): IBOSMinorColumns[] => {
+  const baseColumns: IBOSMinorColumns[] = [
+    {
+      title: translator("programManagement.bos-minors.name"),
+      dataIndex: ["attributes", "name"],
+      key: "name",
+      fixed: LEFT,
+    },
+
+    {
+      title: translator("programManagement.bos-minors.code"),
+      dataIndex: ["attributes", "code"],
+      key: "code",
+    },
+
+    {
+      title: translator("programManagement.bos-minors.bos"),
+      dataIndex: ["attributes", "bos_name"],
+      key: "bos_uid",
+      sorter: (a: IBOSMinorResponseData, b: IBOSMinorResponseData) =>
+        a.attributes.bos_name.localeCompare(b.attributes.bos_name, "en", { sensitivity: "base" }),
+      filters: transformIValueLabelDataForFilters(bosMinors),
+      onFilter: (value, record) => {
+        return record.attributes.bos_uid === value;
+      },
+    },
+
+    {
+      title: translator("programManagement.bos-minors.minor-type"),
+      dataIndex: ["attributes", "minor_type"],
+      key: "minor_type",
+      sorter: (a: IBOSMinorResponseData, b: IBOSMinorResponseData) =>
+        a.attributes.minor_type.localeCompare(b.attributes.minor_type, "en", { sensitivity: "base" }),
+      filters: minorTypeFilters(),
+      onFilter: (value, record) => {
+        return record.attributes.minor_type === value;
+      },
+    },
+
+    {
+      title: translator("programManagement.bos-minors.minor_qual_title"),
+      dataIndex: ["attributes", "minor_qual_title"],
+      key: "minor_qual_title",
+    },
+
+    {
+      title: "",
+      key: "operation",
+      fixed: RIGHT,
+      ...onCellStyle(70),
+
+      render: (item: IBOSMinorResponseData) => {
+        return <BOSMinorsActionPopoverContainer item={item} />;
+      },
+    },
+  ];
+
+  return baseColumns;
+};
+
+export const bosMinorsQualificationTitlesActionList = (is_deleteable: boolean): IAction[] => {
+  const actions = [];
+
+  actions.push({
+    key: EDIT,
+    value: "modal.edit",
+    modalTitle: "programManagement.bos-minors.editb",
+  });
+
+  if (is_deleteable) {
+    actions.push({
+      key: DELETE,
+      value: "modal.delete",
+      modalTitle: "programManagement.bos-minors.deleteb",
+    });
+  }
+
+  return actions;
+};
+
+export const minorTypeFilters = () => [
+  {
+    text: translator("programManagement.minors.compulsory"),
+    value: translator("programManagement.minors.compulsory"),
+  },
+  {
+    text: translator("programManagement.minors.optional"),
+    value: translator("programManagement.minors.optional"),
+  },
+];
+
+export const getMinorsActionList = (isDeleteable: boolean): Array<IAction> => {
+  const actionList: Array<IAction> = [
+    {
+      key: EDIT,
+      value: "modal.edit",
+      modalTitle: translator("programManagement.minors.editM"),
+    },
+
+    // Conditionally include the delete action
+    ...(isDeleteable
+      ? [
+          {
+            key: DELETE,
+            value: "modal.delete",
+            modalTitle: translator("programManagement.minors.deleteM"),
+          },
+        ]
+      : []),
+  ];
+
+  return actionList;
+};
+
+export const transformOfferedByDataForFilters = (offeredBy: IDepartmentData[]) => {
+  return offeredBy.map((department) => ({ value: department.value, text: department.label }));
+};
+
+export const minorsColumns = (
+  isUniversity: boolean,
+  isBosScheme: boolean,
+  offeredBy: IDepartmentData[],
+): IMinorColumns[] => {
+  const baseColumns: IMinorColumns[] = [
+    {
+      title: translator("programManagement.minors.minor_name"),
+      dataIndex: ["attributes", "minor_name"],
+      key: "minor-name",
+      fixed: "left",
+    },
+    {
+      title: translator("programManagement.minors.minor_code"),
+      dataIndex: ["attributes", "minor_code"],
+      key: "minor-code",
+    },
+    // Conditionally add the BOS Minor column if the organization is a university
+    ...(isUniversity && isBosScheme
+      ? [
+          {
+            title: translator("programManagement.minors.bos_minor"),
+            dataIndex: ["attributes", "bos_minor_name"],
+            key: "bos-minor",
+          },
+        ]
+      : []),
+    {
+      title: translator("programManagement.minors.minor_type"),
+      dataIndex: ["attributes", "minor_type"],
+      key: "minor-type",
+      filters: minorTypeFilters(),
+      sorter: (a: ISchemeMinorResponse, b: ISchemeMinorResponse) =>
+        a.attributes.minor_type.localeCompare(b.attributes.minor_type, "en", { sensitivity: "base" }),
+      onFilter: (value, record) => {
+        return record.attributes.minor_type === value;
+      },
+    },
+    {
+      title: translator("programManagement.minors.offered_by"),
+      dataIndex: ["attributes", "offered_by_name"],
+      key: "offered-by",
+      filters: transformOfferedByDataForFilters(offeredBy),
+      sorter: (a: ISchemeMinorResponse, b: ISchemeMinorResponse) =>
+        a.attributes.offered_by_name?.localeCompare(b.attributes.offered_by_name, "en", { sensitivity: "base" }),
+      onFilter: (value, record) => {
+        return record.attributes.offered_by_uid === value;
+      },
+    },
+    {
+      title: translator("programManagement.minors.minor_qual_title"),
+      dataIndex: ["attributes", "minor_qual_title"],
+      key: "minor-qual-title",
+    },
+    {
+      title: "",
+      key: "operation",
+      fixed: RIGHT,
+      ...onCellStyle(70),
+
+      render: (item: ISchemeMinorResponse) => {
+        const isDeleteable = item?.attributes?.is_deleteable; // Get the is-deleteable flag
+        const actionList = getMinorsActionList(isDeleteable ?? false); // passing the flag
+        return <MinorsActionPopoverContainer item={item} actionList={actionList} />;
+      },
+    },
+  ];
+
+  return baseColumns;
 };

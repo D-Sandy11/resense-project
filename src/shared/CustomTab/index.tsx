@@ -19,6 +19,7 @@ interface TabsComponentProps {
   searchPlaceHolderText?: string;
   handleOnClickSearch?: (value: string) => void;
   className?: string;
+  tabLevel?: number;
 }
 
 const Tabs: React.FC<TabsComponentProps> = ({
@@ -28,19 +29,23 @@ const Tabs: React.FC<TabsComponentProps> = ({
   searchPlaceHolderText,
   handleOnClickSearch,
   className,
+  tabLevel = 1,
 }) => {
-  const location = useLocation();
+  const { pathname } = useLocation();
   const [activeKey, setActiveKey] = useState<string>(items[0].key);
 
   useEffect(() => {
-    // Check the current URL and set the active tab accordingly
-    const currentPath = location.pathname.split("/").pop();
+    const pathSegments = pathname.split("/");
+    const currentPath = pathSegments[pathSegments.length - tabLevel];
+
     const matchingItem = items.find((item) => item.key.split("/*")[0] === currentPath);
 
     if (matchingItem) {
       setActiveKey(matchingItem.key);
+    } else {
+      setActiveKey(items[0].key);
     }
-  }, [location.pathname, items]);
+  }, [pathname, items]);
 
   const handleTabChange = (key: string) => {
     setActiveKey(key);

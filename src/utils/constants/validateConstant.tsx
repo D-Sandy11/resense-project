@@ -42,3 +42,5 @@ export const bosCodeRegex = /^[a-zA-Z0-9]{1,4}$/;
 export const TWO_DECIMAL_PLACES = /^\d+(\.\d{1,2})?$/;
 
 export const ALPHANUMERIC_TWO_TO_SIX = /^[a-zA-Z0-9]{2,6}$/;
+
+export const BOS_MINOR_CODE_PATTERN = /^[a-zA-Z0-9]{0,10}$/;

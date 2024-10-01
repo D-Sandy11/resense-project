@@ -26,4 +26,8 @@ export const API_TAG_TYPES = {
   FETCH_CURRICULUM_SCHEMES: "fetchCurriculumSchemesList",
   MINOR_QUAL_LIST: "minorQualList",
   MINOR_QUAL: "minorQual",
+  FETCH_BOS_MINORS: "fetchBOSMinors",
+  BOS_MINORS: "bosMinors",
+  MINORS_API: "minors",
+  SINGLE_UPDATE_SCHEME: "singleUpdateScheme",
 };
