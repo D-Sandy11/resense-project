@@ -242,7 +242,7 @@
         "deleteTitle": "Delete Program Structure",
         "setTitle": "Set AY-wise Placement of Academic Terms",
         "editTermTitle": "Edit AY-wise Placement of Academic Terms",
-        "viewTitle": "AY wise Placement of Academic Terms",
+        "viewTitle": "AY-wise Placement of Academic Terms",
         "mustBeGreaterThanZero": "No. of Credits must be greater than zero",
         "twoDecimalPlacesError": "Must have exactly two decimal places",
         "classYears": {
@@ -259,7 +259,7 @@
           "noOfAcademicTerms": "No. of Academic Terms",
           "finalExamApplicable": "Final Exam Applicable",
           "finalExamConduction": "Final Exam Conduction",
-          "ayWisePlacementOfAcademicTerms": "Ay-wise Placement of Academic Terms"
+          "ayWisePlacementOfAcademicTerms": "AY-wise Placement of Academic Terms"
         },
         "columns": {
           "programStructureName": "Program Structure Name",
@@ -271,7 +271,7 @@
           "promotionalAlgorithmn": "Promotional Algorithm",
           "termTypes": "Term Type(s)",
           "action": "Action",
-          "ayWisePlacementOfTerms": "Ay-wise Placement of Terms"
+          "ayWisePlacementOfTerms": "AY-wise Placement of Terms"
         },
         "placeholders": {
           "programDuration": "Select Program Duration",

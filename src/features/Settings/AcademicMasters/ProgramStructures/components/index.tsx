@@ -85,6 +85,7 @@ const ProgramStructuresComponent: React.FC<IProgramStructuresComponent> = ({
           dataSource={programStructureList || []}
           columns={programColumns()}
           scroll={{ x: true, y: "true" }}
+          className="rs-org-scroll-table"
         />
       </AntdFlex>
 
