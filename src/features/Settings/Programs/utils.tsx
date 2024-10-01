@@ -69,6 +69,22 @@ const aqtInitialValues = {
   is_default: true,
 };
 
+const programAffiliationInitialValues = {
+  key: 1,
+  applicable_from: "2002-03",
+  affiliation_type: "",
+  applicable_till: "",
+};
+
+const programIntakeInitialValues = {
+  key: 1,
+  applicable_from: "2002-03",
+  registration_year_intake: "",
+  lateral_entry_intake: "",
+  additional_div_intake: "",
+  applicable_till: "",
+};
+
 export const initialValues: any = {
   [PROGRAM_NAME]: "",
   [PROGRAM_TYPE]: "",
@@ -101,17 +117,8 @@ export const initialValues: any = {
   [5]: [bqtInitialValues],
   [6]: [bqtInitialValues],
   [YEARS_DATA]: [bqtInitialValues],
-  [PROGRAM_AFFILIATION]: [{ key: 1, applicable_from: "2002-03", affiliation_type: "", applicable_till: "" }],
-  [PROGRAM_INTAKE]: [
-    {
-      key: 1,
-      applicable_from: "2002-03",
-      registration_year_intake: "",
-      lateral_entry_intake: "",
-      additional_div_intake: "",
-      applicable_till: "",
-    },
-  ],
+  [PROGRAM_AFFILIATION]: [programAffiliationInitialValues],
+  [PROGRAM_INTAKE]: [programIntakeInitialValues],
 };
 
 //Keeping this in utils because its reusable
@@ -364,12 +371,12 @@ export const steps = (
   {
     key: "2",
     label: translator("settings.program.stepper.label.QualificationTitle"),
-    content: <QualificationContainer form={form} current={current} isViewMode={isViewMode} />,
+    content: <QualificationContainer form={form} current={current} isViewMode={isViewMode} isDraft={isDraft} />,
   },
   {
     key: "3",
     label: translator("settings.program.stepper.label.BatchWiseInfo"),
-    content: <BatchWiseInfoContainer form={form} current={current} isViewMode={isViewMode} />,
+    content: <BatchWiseInfoContainer form={form} current={current} isViewMode={isViewMode} isDraft={isDraft} />,
   },
 ];
 
@@ -441,15 +448,18 @@ export const updatedInitialValues = (programData: any | undefined, processedData
     [MULTIPLE_EXIT]: programData?.[MULTIPLE_EXIT],
     [HONORS]: [],
     [DOUBLE_MINOR]: [],
-    [1]: [],
-    [2]: [],
-    [3]: [],
-    [4]: [],
-    [5]: [],
-    [6]: [],
+    [1]: [bqtInitialValues],
+    [2]: [bqtInitialValues],
+    [3]: [bqtInitialValues],
+    [4]: [bqtInitialValues],
+    [5]: [bqtInitialValues],
+    [6]: [bqtInitialValues],
     [PROGRAM_AFFILIATION]: [],
     [PROGRAM_INTAKE]: [],
+    [YEARS_DATA]: [bqtInitialValues],
   };
+
+  console.log("processedData", processedData);
 
   // Dynamically populate year data (1 to 6)
   processedData &&
@@ -471,11 +481,26 @@ export const updatedInitialValues = (programData: any | undefined, processedData
   }
 
   if (processedData && processedData["program_intake"]) {
-    initialValues[PROGRAM_INTAKE] = processedData["program_intake"];
+    initialValues[PROGRAM_INTAKE] =
+      processedData["program_intake"] == ""
+        ? [
+            {
+              key: 1,
+              applicable_from: programData?.[COMMENCEMENT_YEAR],
+              registration_year_intake: "",
+              lateral_entry_intake: "",
+              additional_div_intake: "",
+              applicable_till: "",
+            },
+          ]
+        : processedData["program_intake"];
   }
 
   if (processedData && processedData["program_affiliation"]) {
-    initialValues[PROGRAM_AFFILIATION] = processedData["program_affiliation"];
+    initialValues[PROGRAM_AFFILIATION] =
+      processedData["program_affiliation"] == ""
+        ? [{ key: 1, applicable_from: programData?.[COMMENCEMENT_YEAR], affiliation_type: "", applicable_till: "" }]
+        : processedData["program_affiliation"];
   }
 
   return initialValues;
@@ -488,15 +513,16 @@ export const qualificationTitlecolumns = (
   isLastIndex?: boolean,
 ) => {
   let columns: Array<{
-    title: string;
+    title: string | any;
     dataIndex: string;
     editable: boolean;
     inputType: string;
     selectOptions?: { label: string; value: string | number }[];
     placeholderOptions?: { label: string; value: string | number }[];
+    validationRules?: { required: boolean; message: string }[];
   }> = [
     {
-      title: "Qualification Title",
+      title: <CustomAsteriskMark value="Qualification Title" />,
       dataIndex: "qualification_title",
       editable: true,
       inputType: selectedProgramType !== "major_minor" ? "text" : "placeholder",
@@ -504,6 +530,7 @@ export const qualificationTitlecolumns = (
         selectedProgramType === "major_minor"
           ? [{ label: "Compulsory Minor (%Compulsory-Minor%)", value: "%Compulsory-Minor%" }]
           : undefined,
+      validationRules: [{ required: true, message: "Qualification Title is required." }],
     },
     {
       title: "Additional Requirement",
@@ -511,10 +538,29 @@ export const qualificationTitlecolumns = (
       editable: true,
       inputType: "multiselect",
       selectOptions: additionalProgramList,
+      validationRules: [],
     },
-    { title: "Min. Total Program Credits", dataIndex: "total_program_credit", editable: true, inputType: "number" },
-    { title: "Min. Credit of Major Courses", dataIndex: "major_credit", editable: true, inputType: "number" },
-    { title: "Min. Credit of Minor Courses", dataIndex: "minor_credit", editable: true, inputType: "number" },
+    {
+      title: "Min. Total Program Credits",
+      dataIndex: "total_program_credit",
+      editable: true,
+      inputType: "number",
+      validationRules: [],
+    },
+    {
+      title: "Min. Credit of Major Courses",
+      dataIndex: "major_credit",
+      editable: true,
+      inputType: "number",
+      validationRules: [],
+    },
+    {
+      title: "Min. Credit of Minor Courses",
+      dataIndex: "minor_credit",
+      editable: true,
+      inputType: "number",
+      validationRules: [],
+    },
   ];
 
   if (selectedProgramType !== "major_minor") {
@@ -538,6 +584,7 @@ export const advanceQualificationTitleColumns = (type: string, additionalProgram
         { label: "Compulsory Minor (%Compulsory-Minor%)", value: "%Compulsory-Minor%" },
         { label: "Honors (%Honors%)", value: "%Honors%" },
       ],
+      validationRules: [{ required: true, message: "Qualification Title is required." }],
     },
     {
       title: "Additional Requirement",
@@ -545,12 +592,14 @@ export const advanceQualificationTitleColumns = (type: string, additionalProgram
       editable: true,
       inputType: "multiselect",
       selectOptions: additionalProgramList,
+      validationRules: [],
     },
     {
       title: type !== "honors" ? "Min. Credit of 2nd Minor Courses" : "Min. Credit of Honor Courses",
       dataIndex: "major_credit",
       editable: true,
       inputType: "number",
+      validationRules: [],
     },
   ];
   return columns;
@@ -561,12 +610,14 @@ export const intakeInformationColumn = (commencementYearData: [{ value: string; 
     title: <CustomAsteriskMark value={translator("Applicable from Batch Starting Year")} />,
     dataIndex: "applicable_from",
     editable: false,
+    validationRules: [{ required: true, message: "Applicable from Batch Starting Year is required." }],
   },
   {
     title: <CustomAsteriskMark value={translator("Registration Year Batch Sanctioned Intake")} />,
     dataIndex: "registration_year_intake",
     editable: true,
     inputType: "number",
+    validationRules: [{ required: true, message: "Registration Year Batch Sanctioned Intake is required." }],
   },
   {
     title: "Lateral Entry Sactioned Intake(if any)",
@@ -584,8 +635,9 @@ export const intakeInformationColumn = (commencementYearData: [{ value: string; 
     title: <CustomAsteriskMark value={translator("Applicable till Batch Starting Year")} />,
     dataIndex: "applicable_till",
     editable: true,
-    inputType: "selectWithOnChangeLogic", //"select",
+    inputType: "selectWithOnChangeLogic",
     selectOptions: commencementYearData,
+    validationRules: [{ required: true, message: "Applicable till Batch Starting Year is required." }],
   },
 ];
 
@@ -597,6 +649,7 @@ export const affiliationTypeColumn = (
     title: <CustomAsteriskMark value={translator("Applicable from Batch Starting Year")} />,
     dataIndex: "applicable_from",
     editable: false,
+    validationRules: [{ required: true, message: "Applicable from Batch Starting Year is required." }],
   },
   {
     title: <CustomAsteriskMark value={translator("Affiliation Type")} />,
@@ -604,6 +657,7 @@ export const affiliationTypeColumn = (
     editable: true,
     inputType: "select",
     selectOptions: affiliationTypeData,
+    validationRules: [{ required: true, message: "Affiliation Type is required." }],
   },
   {
     title: <CustomAsteriskMark value={translator("Applicable till Batch Starting Year")} />,
@@ -611,6 +665,7 @@ export const affiliationTypeColumn = (
     editable: true,
     inputType: "selectWithOnChangeLogic", //"select",
     selectOptions: commencementYearData,
+    validationRules: [{ required: true, message: "Applicable till Batch Starting Year is required." }],
   },
 ];
 
@@ -675,6 +730,8 @@ export const processProgramQualTitle = (data: any) => {
 export const validateDetails = (fieldName: string) => {
   return (_: unknown, value: any[]) => {
     return new Promise<void>((resolve, reject) => {
+      console.log("ak :  ==> In validateDetails-------->" + fieldName);
+
       if (!value || !Array.isArray(value)) {
         return reject(new Error(`${fieldName} must be an array.`));
       }
@@ -686,6 +743,31 @@ export const validateDetails = (fieldName: string) => {
         return resolve();
       }
 
+      return reject(new Error(`All details in ${fieldName} must be filled.`));
+    });
+  };
+};
+
+export const validateDetails1 = (fieldName: string, radioValue: string = "b_no") => {
+  return (_: unknown, value: any[]) => {
+    return new Promise<void>((resolve, reject) => {
+      // If the radio value is not "a_yes", display a custom error message
+      if (radioValue !== "a_yes") {
+        return reject(new Error(`We need to fill details in ${fieldName} as we have selected 'Yes'.`));
+      }
+
+      // Validate if the value is an array and all items are filled
+      if (!value || !Array.isArray(value)) {
+        return reject(new Error(`${fieldName} must be an array.`));
+      }
+
+      const isEveryItemFilled = value.every((item) => item && Object.values(item).every((val) => val !== ""));
+
+      if (isEveryItemFilled) {
+        return resolve();
+      }
+
+      // If any item in the array has an empty value, reject with an error
       return reject(new Error(`All details in ${fieldName} must be filled.`));
     });
   };

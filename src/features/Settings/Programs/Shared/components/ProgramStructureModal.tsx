@@ -52,7 +52,7 @@ const ProgramStructureModal: React.FC<IProgramStructureModal> = ({
 
   return (
     <>
-      <AntdFlex vertical gap={22}>
+      <AntdFlex vertical gap={20}>
         <AntdTypography.Title level={5} className=" fw-medium left-align-title">
           {translator("settings.program.programStructure.title")}
         </AntdTypography.Title>
@@ -98,7 +98,7 @@ const ProgramStructureModal: React.FC<IProgramStructureModal> = ({
       {selectedProgramStructure !== null && (
         <AntdFlex vertical>
           {/* Primary information */}
-          <AntdFlex vertical gap={22}>
+          <AntdFlex vertical gap={20}>
             <Text className="fs-5 fw-medium">
               {translator("settings.academicMasters.programStructure.primaryInformation")}
             </Text>
@@ -154,7 +154,7 @@ const ProgramStructureModal: React.FC<IProgramStructureModal> = ({
           <AntdDivider />
 
           {/* Class Details */}
-          <AntdFlex vertical={true} gap={22}>
+          <AntdFlex vertical={true} gap={20}>
             <AntdTypography.Text className="fs-5 fw-medium">
               {translator("settings.academicMasters.programStructure.classDetails")}
             </AntdTypography.Text>
@@ -172,7 +172,7 @@ const ProgramStructureModal: React.FC<IProgramStructureModal> = ({
           <AntdDivider />
 
           {/* Internship Details */}
-          <AntdFlex vertical gap={22}>
+          <AntdFlex vertical gap={20}>
             <AntdTypography.Text className="fs-5 fw-medium">
               {translator("settings.academicMasters.programStructure.internshipDetails")}
             </AntdTypography.Text>
@@ -214,7 +214,7 @@ const ProgramStructureModal: React.FC<IProgramStructureModal> = ({
           <AntdDivider />
 
           {/* Promotion Algorithm and Term Types */}
-          <AntdFlex vertical gap={22}>
+          <AntdFlex vertical gap={20}>
             <AntdTypography.Text className="fs-5 fw-medium">
               {translator("settings.academicMasters.programStructure.promotionAlgorithmAndTermTypes")}
             </AntdTypography.Text>

@@ -64,6 +64,7 @@ interface IProgramInfoModal {
   handleOnDepartmentChange?: () => void;
   handleOnCommencementYearChange: () => void;
   handleOnManualProgramCode: (event: { target: { value: string } }) => void;
+  handleOnInstituteProgramCode: (event: { target: { value: string } }) => void;
   handleOnParentChange: (value: string) => void;
   handleOnFacultyChange?: (value: string) => void;
   beforeUpload: (file: File) => void;
@@ -115,6 +116,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
   handleCancelDocModalClick,
   onConfirmDocumentDeleteClick,
   isDeleteDocModalOpen,
+  handleOnInstituteProgramCode,
 }) => {
   //To check if FyAcademicsApplicable applicable or not
   const isFyAcademicsApplicable = selectedEducationLevel === UG_KEY && selectedSubFacultyOfStudy === ENGG_KEY;
@@ -130,7 +132,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
   return (
     <AntdFlex vertical>
       {/* Program primary details */}
-      <AntdFlex vertical gap={22}>
+      <AntdFlex vertical gap={20}>
         <AntdTypography.Text className="fs-5 fw-medium">
           {translator("settings.program.programInfo.programPrimary")}
         </AntdTypography.Text>
@@ -203,7 +205,11 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 ]}
                 validateTrigger={["onBlur", "onChange"]}
               >
-                <AntdSelect disabled={isEditMode || isViewMode} options={programTypesOptions} />
+                <AntdSelect
+                  disabled={isEditMode || isViewMode}
+                  options={programTypesOptions}
+                  placeholder={translator("settings.program.programInfo.label.programType")}
+                />
               </AntdForm.Item>
             </AntdCol>
             <AntdCol span={8}>
@@ -304,7 +310,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
       <AntdDivider />
 
       {/* Parent program, Faculty and code details */}
-      <AntdFlex vertical gap={22}>
+      <AntdFlex vertical gap={20}>
         <AntdTypography.Text className="fs-5 fw-medium">
           {translator("settings.program.programInfo.parentProgramfacultyTitle")}
         </AntdTypography.Text>
@@ -399,6 +405,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 <AntdInput
                   disabled={isViewMode}
                   placeholder={translator("settings.program.programInfo.placeholder.instituteProgramCode")}
+                  onBlur={handleOnInstituteProgramCode}
                 />
               </AntdForm.Item>
             </AntdCol>
@@ -414,8 +421,12 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 ]}
               >
                 <AntdRadio.Group disabled={isEditMode || isViewMode}>
-                  <AntdRadio value={true}>{translator("settings.program.programInfo.newSystemGenerated")}</AntdRadio>
-                  <AntdRadio value={false}>{translator("settings.program.programInfo.newEnterManually")}</AntdRadio>
+                  <AntdRadio value={true} className="fw-bold">
+                    {translator("settings.program.programInfo.newSystemGenerated")}
+                  </AntdRadio>
+                  <AntdRadio value={false} className="fw-bold">
+                    {translator("settings.program.programInfo.newEnterManually")}
+                  </AntdRadio>
                 </AntdRadio.Group>
               </AntdForm.Item>
             </AntdCol>
@@ -437,6 +448,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 validateTrigger={["onBlur", "onChange"]}
               >
                 <AntdInput
+                  className="mt-1.5"
                   disabled={isEditMode || isViewMode}
                   placeholder={translator("settings.program.programInfo.placeholder.programCode")}
                   onBlur={handleOnManualProgramCode}
@@ -451,7 +463,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
       {/* Applicability Details */}
       <AntdFlex
         vertical
-        gap={22}
+        gap={20}
         style={{ display: isFyAcademicsApplicable || isBranchTransferApplicable ? "block" : "none" }}
       >
         <AntdTypography.Text className="fs-5 fw-medium">
@@ -506,7 +518,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
       </AntdFlex>
 
       {/* Implementation of CBCS/ Elective Course Details */}
-      <AntdFlex vertical gap={22}>
+      <AntdFlex vertical gap={20}>
         <AntdTypography.Text className="fs-5 fw-medium">
           {translator("settings.program.programInfo.cbcsElectiveSystem")}
         </AntdTypography.Text>
