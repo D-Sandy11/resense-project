@@ -32,7 +32,11 @@ import {
 } from "@/features/Settings/Programs/constants";
 import { NA, PROGRAM_TYPES } from "@/features/Settings/constants";
 import { ERROR } from "@/utils/constants/appConstants";
-import { IErrorResponse, IProgramNameErrorResponse } from "@/features/Settings/settings";
+import {
+  IBluNodeCodeErrorResponse,
+  IInstituteCodeErrorResponse,
+  IProgramNameErrorResponse,
+} from "@/features/Settings/settings";
 
 import translator from "@/i18n/translator";
 import { APIContext } from ".";
@@ -194,11 +198,11 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
     if (response?.data?.success) {
       form.setFieldValue(BLUNODE_PROGRAM_CODE, programCode);
     } else {
-      const error = response.error as IErrorResponse;
+      const error = response.error as IBluNodeCodeErrorResponse;
       form.setFields([
         {
           name: BLUNODE_PROGRAM_CODE,
-          errors: [`${error.data.base[0] || "Something went wrong"}`],
+          errors: [`${error.data.blunode_program_code[0] || "Something went wrong"}`],
         },
       ]);
     }
@@ -215,11 +219,11 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
     if (response?.data?.success) {
       form.setFieldValue(INSTITUTE_PROGRAM_CODE, instituteCode);
     } else {
-      const error = response.error as IErrorResponse;
+      const error = response.error as IInstituteCodeErrorResponse;
       form.setFields([
         {
           name: INSTITUTE_PROGRAM_CODE,
-          errors: [`${error.data.base[0] || "Something went wrong"}`],
+          errors: [`${error.data.institute_program_code[0] || "Something went wrong"}`],
         },
       ]);
     }

@@ -68,7 +68,7 @@ const CustomStepperModal: React.FC<ICustomStepperModal> = ({
   isViewMode = false,
   confirmationTitle = "Confirm Cancellation",
   confirmationMsg = "Are you sure you want to cancel? All unsaved changes will be lost.",
-  confirmationPrimaryText = "Save As Draft",
+  confirmationPrimaryText = "Save as Draft",
   confirmationCancelText = "Yes - Cancel",
   uid = "",
 }) => {
@@ -90,7 +90,7 @@ const CustomStepperModal: React.FC<ICustomStepperModal> = ({
 
   // Handle on Finish
   const handleFinish = () => {
-    // Added console to avoid commit fail
+    //added console to avoid commit fail
     console.log(isDirty);
     // TODO- in the edit case to go api call when we continue . so code is commented.
     // if (!isDirty && !isDraft) {
@@ -234,7 +234,7 @@ const CustomStepperModal: React.FC<ICustomStepperModal> = ({
           handleCancel();
         }}
         confirmationCancelText={confirmationCancelText}
-        isDanger={true}
+        isDanger={false}
         className="rs-org-modal rs-org-modal-sm"
       />
     </>

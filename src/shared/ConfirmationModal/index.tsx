@@ -7,9 +7,9 @@ interface IConfirmationModalProps {
   isModalOpen: boolean;
   confirmationTitle: string;
   confirmationMsg: string;
-  onConfirmOk: () => void;
+  onConfirmOk?: () => void;
   confirmationPrimaryText: string;
-  onConfirmCancel: () => void;
+  onConfirmCancel?: () => void;
   confirmationCancelText: string;
   isDanger: boolean;
   className: string;
@@ -39,10 +39,12 @@ const ConfirmationModal: React.FC<IConfirmationModalProps> = ({
       footer={
         <AntdFlex justify="end" className="d-flex align-center rs-action-footer">
           <AntdFlex justify="end" className="modal-header-action-btn">
-            <AntdButton onClick={onConfirmCancel} type="primary" danger={isDanger}>
+            <AntdButton onClick={onConfirmCancel} danger={isDanger}>
               {confirmationCancelText}
             </AntdButton>
-            <AntdButton onClick={onConfirmOk}>{confirmationPrimaryText}</AntdButton>
+            <AntdButton onClick={onConfirmOk} type="primary">
+              {confirmationPrimaryText}
+            </AntdButton>
           </AntdFlex>
         </AntdFlex>
       }

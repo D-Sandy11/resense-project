@@ -5,7 +5,7 @@ import { DELETE, EDIT, CLOSE_PROGRAM } from "../constants";
 import { SETTINGS_ROUTES } from "@/utils/constants/routeConstants";
 import { FORM_KEYS, PROGRAM_STATUS } from "./constants";
 import ProgramsListContainer from "./ProgramsListContainer";
-import getColumnSearchProps from "@/utils/helpers/columnHelper";
+//import getColumnSearchProps from "@/utils/helpers/columnHelper";
 import translator from "@/i18n/translator";
 import ProgramInfoContainer from "./DepartmentLevel/containers/ProgramInfoContainer";
 import ProgramStructureContainer from "./Shared/containers/ProgramStructureContainer";
@@ -55,9 +55,9 @@ const bqtInitialValues = {
   key: 1,
   qualification_title: "",
   additional_requirements: [],
-  total_program_credit: "",
-  major_credit: "",
-  minor_credit: "",
+  total_program_credit: null,
+  major_credit: null,
+  minor_credit: null,
   is_default: true,
 };
 
@@ -119,6 +119,12 @@ export const initialValues: any = {
   [YEARS_DATA]: [bqtInitialValues],
   [PROGRAM_AFFILIATION]: [programAffiliationInitialValues],
   [PROGRAM_INTAKE]: [programIntakeInitialValues],
+  yearRadio1: "a_yes",
+  yearRadio2: "a_yes",
+  yearRadio3: "a_yes",
+  yearRadio4: "a_yes",
+  yearRadio5: "a_yes",
+  yearRadio6: "a_yes",
 };
 
 //Keeping this in utils because its reusable
@@ -211,7 +217,7 @@ export const programActionList = (status: string, item: IProgramAttributes) => {
     });
   }
 
-  if (item.status !== PROGRAM_STATUS.DRAFT) {
+  if (item.status !== PROGRAM_STATUS.DRAFT && item.status !== PROGRAM_STATUS.CLOSED) {
     actions.push({
       key: CLOSE_PROGRAM,
       value: "modal.closeProgram",
@@ -236,7 +242,7 @@ export const programColumns = (
   {
     title: translator("settings.program.columns.programName"),
     dataIndex: ["attributes", "name"],
-    ...getColumnSearchProps("attributes.name"),
+    //commenting this to remove search in column ...getColumnSearchProps("attributes.name"),
     key: "name",
   },
   {
@@ -258,7 +264,7 @@ export const programColumns = (
   {
     title: translator("settings.program.columns.basicQualificationTitle"),
     dataIndex: ["attributes", "name"],
-    ...getColumnSearchProps("attributes.name"),
+    //commenting this to remove search in column ...getColumnSearchProps("attributes.name"),
     key: "basicQualificationTitle",
   },
   {
@@ -446,8 +452,8 @@ export const updatedInitialValues = (programData: any | undefined, processedData
 
     //Step 3
     [MULTIPLE_EXIT]: programData?.[MULTIPLE_EXIT],
-    [HONORS]: [],
-    [DOUBLE_MINOR]: [],
+    [HONORS]: [aqtInitialValues],
+    [DOUBLE_MINOR]: [aqtInitialValues],
     [1]: [bqtInitialValues],
     [2]: [bqtInitialValues],
     [3]: [bqtInitialValues],
@@ -459,7 +465,7 @@ export const updatedInitialValues = (programData: any | undefined, processedData
     [YEARS_DATA]: [bqtInitialValues],
   };
 
-  console.log("processedData", processedData);
+  //console.log("processedData", processedData);
 
   // Dynamically populate year data (1 to 6)
   processedData &&
@@ -730,8 +736,6 @@ export const processProgramQualTitle = (data: any) => {
 export const validateDetails = (fieldName: string) => {
   return (_: unknown, value: any[]) => {
     return new Promise<void>((resolve, reject) => {
-      console.log("ak :  ==> In validateDetails-------->" + fieldName);
-
       if (!value || !Array.isArray(value)) {
         return reject(new Error(`${fieldName} must be an array.`));
       }
@@ -751,11 +755,6 @@ export const validateDetails = (fieldName: string) => {
 export const validateDetails1 = (fieldName: string, radioValue: string = "b_no") => {
   return (_: unknown, value: any[]) => {
     return new Promise<void>((resolve, reject) => {
-      // If the radio value is not "a_yes", display a custom error message
-      if (radioValue !== "a_yes") {
-        return reject(new Error(`We need to fill details in ${fieldName} as we have selected 'Yes'.`));
-      }
-
       // Validate if the value is an array and all items are filled
       if (!value || !Array.isArray(value)) {
         return reject(new Error(`${fieldName} must be an array.`));
@@ -768,7 +767,13 @@ export const validateDetails1 = (fieldName: string, radioValue: string = "b_no")
       }
 
       // If any item in the array has an empty value, reject with an error
-      return reject(new Error(`All details in ${fieldName} must be filled.`));
+      return reject(
+        new Error(
+          radioValue == "a_yes"
+            ? `We need to fill details in ${fieldName} as we have selected 'Yes'.`
+            : `All details in ${fieldName} must be filled.`,
+        ),
+      );
     });
   };
 };

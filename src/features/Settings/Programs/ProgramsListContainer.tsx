@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import React, { useState } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 
 import ProgramListComponent from "./Shared/components/ProgramListComponent";
 
@@ -20,6 +20,7 @@ interface IProgramListContainer {
   isDepartment: boolean;
   isLoading: boolean;
 }
+
 const ProgramsListContainer: React.FC<IProgramListContainer> = ({
   type,
   programList,
@@ -30,34 +31,34 @@ const ProgramsListContainer: React.FC<IProgramListContainer> = ({
   isLoading,
 }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [selectedRowUid, setSelectedRowUid] = useState("");
+  const [searchTerm, setSearchTerm] = useState("");
+
   const toggleModal = () => setIsModalOpen(!isModalOpen);
 
-  const [selectedRowUid, setSelectedRowUid] = useState("");
+  useEffect(() => {
+    // Reset the search term when the program list changes
+    setSearchTerm("");
+  }, [programList]);
 
-  //Query to fetch selected program  data
+  // Query to fetch selected program data
   const {
     data,
     refetch,
     isLoading: isProgramLoadinng,
-  } = useFetchProgramQuery(
-    selectedRowUid
-      ? {
-          uid: selectedRowUid,
-        }
-      : skipToken,
-  );
+  } = useFetchProgramQuery(selectedRowUid ? { uid: selectedRowUid } : skipToken);
 
   const programData = data?.data?.attributes;
   const processedData = processProgramQualTitle(data?.data);
 
-  //Handle on row click
+  // Handle on row click
   const handleRowClick = (record: IProgramListing) => {
     toggleModal();
     setSelectedRowUid(record.attributes.uid);
     refetch();
   };
 
-  //To handle edit program on submit
+  // Handle edit program on submit
   const handleOnNext = async (
     _values: { [key: string]: any },
     _currentStep: number,
@@ -77,17 +78,31 @@ const ProgramsListContainer: React.FC<IProgramListContainer> = ({
     toggleModal();
   };
 
+  // Update the search term when the user types in the search input
+  const handleonProgramSearch = (searchTerm: string) => {
+    setSearchTerm(searchTerm.trim().toLowerCase());
+  };
+
+  // Memoize the filtered program list to avoid unnecessary calculations
+  const filteredProgramList = useMemo(() => {
+    if (!searchTerm) return programList; // Return the full list if there's no search term
+
+    // Filter the program list based on the search term
+    return programList.filter((program) => program.attributes.name.toLowerCase().includes(searchTerm));
+  }, [programList, searchTerm]); // Dependencies are programList and searchTerm
+
   return (
     <>
       <ProgramListComponent
         type={type}
-        programList={programList}
+        programList={filteredProgramList} // Pass the filtered list here
         organisationType={organisationType}
         departmentsList={departmentsList}
         programTypesList={programTypesList}
         handleRowClick={handleRowClick}
         isDepartment={isDepartment}
         isLoading={isLoading}
+        handleonProgramSearch={handleonProgramSearch}
       />
       <CustomStepperModal
         className="full-screen-modal"

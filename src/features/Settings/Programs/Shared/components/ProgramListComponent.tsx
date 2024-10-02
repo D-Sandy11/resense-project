@@ -4,6 +4,10 @@ import { CustomTable } from "@/shared/CustomTable";
 import { programColumns } from "../../utils";
 import { IProgramListing } from "../../program";
 import { ISelectOption } from "../../../settings";
+import { AntdInput } from "@/core/AntdWrappers";
+import translator from "@/i18n/translator";
+import { SearchOutlined } from "@/core/AntdIconsWrappers";
+import { themeConfig } from "@/ThemeConfig";
 
 interface IProgramListComponent {
   type: string;
@@ -14,6 +18,7 @@ interface IProgramListComponent {
   handleRowClick: (record: IProgramListing) => void;
   isDepartment: boolean;
   isLoading: boolean;
+  handleonProgramSearch: (value: string) => void;
 }
 
 const ProgramListComponent: React.FC<IProgramListComponent> = ({
@@ -25,19 +30,29 @@ const ProgramListComponent: React.FC<IProgramListComponent> = ({
   handleRowClick,
   isDepartment,
   isLoading,
+  handleonProgramSearch,
 }) => {
   return (
-    <CustomTable
-      isLoading={isLoading}
-      dataSource={programList}
-      columns={programColumns(type, organisationType, departmentsList, programTypesList, isDepartment)}
-      scroll={{ x: true }}
-      className="wp100 pt-1 rs-org-scroll-table"
-      onRow={(record: IProgramListing) => ({
-        onClick: () => handleRowClick(record),
-        style: { cursor: "pointer" }, // Change cursor to pointer
-      })}
-    />
+    <>
+      <AntdInput
+        className="rs-search-box m-0.5 fs-2 py-0.5 rs-search-box-clear"
+        placeholder={translator("settings.program.searchPlaceholder")}
+        prefix={<SearchOutlined style={{ color: themeConfig.token.secondaryGrey }} />}
+        onChange={(e) => handleonProgramSearch(e.target.value)}
+        allowClear
+      />
+      <CustomTable
+        isLoading={isLoading}
+        dataSource={programList}
+        columns={programColumns(type, organisationType, departmentsList, programTypesList, isDepartment)}
+        scroll={{ x: true }}
+        className="wp100 pt-1 rs-org-scroll-table"
+        onRow={(record: IProgramListing) => ({
+          onClick: () => handleRowClick(record),
+          style: { cursor: "pointer" }, // Change cursor to pointer
+        })}
+      />
+    </>
   );
 };
 

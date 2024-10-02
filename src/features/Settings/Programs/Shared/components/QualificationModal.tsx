@@ -94,7 +94,7 @@ const QualificationModal: React.FC<any> = ({
                         <CustomAsteriskMark value={item.class_name} />
                       </AntdCol>
                       <AntdCol span={4}>
-                        <AntdForm.Item name={radioFieldName} rules={[]}>
+                        <AntdForm.Item name={radioFieldName} rules={[]} hidden={isLastIndex}>
                           <AntdRadio.Group
                             value={radioValue}
                             onChange={(e) => handleYearRadioChange(index, e.target.value)}
@@ -110,7 +110,8 @@ const QualificationModal: React.FC<any> = ({
                   <AntdForm.Item
                     name={fieldName}
                     rules={
-                      isViewMode || isDraft || radioValue !== "a_yes"
+                      // isViewMode || isDraft || radioValue !== "a_yes"
+                      isViewMode || (radioValue !== "a_yes" && isDraft)
                         ? []
                         : [{ validator: validateDetails1(fieldName, radioValue) }]
                       //  [{ validator: validateDetails(fieldName) }]
