@@ -35,7 +35,8 @@ const Tabs: React.FC<TabsComponentProps> = ({
   useEffect(() => {
     // Check the current URL and set the active tab accordingly
     const currentPath = location.pathname.split("/").pop();
-    const matchingItem = items.find((item) => item.key === currentPath);
+    const matchingItem = items.find((item) => item.key.split("/*")[0] === currentPath);
+
     if (matchingItem) {
       setActiveKey(matchingItem.key);
     }
