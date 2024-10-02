@@ -220,7 +220,11 @@ const ErpCoordinatorsListingComponent: React.FC<IErpCoordinatorsListingComponent
           handleOnCancel={handleOnCancel}
           className="rs-org-modal rs-org-modal-md"
         >
-          <ErpCoordinatorModal formik={formik} erpCoordinatorType={currentPath} />
+          <ErpCoordinatorModal
+            formik={formik}
+            erpCoordinatorType={currentPath}
+            erpCoordinatorsList={erpCoordinatorsList}
+          />
         </CustomModal>
       )}
 
