@@ -24,6 +24,7 @@ export interface IErpCoordinatorComponent {
   handleDeleteFile: any;
   academicCordinatorType: any;
   // handleRemoveFile: any;
+  erpCoordinatorsList: any;
 }
 
 // api types
