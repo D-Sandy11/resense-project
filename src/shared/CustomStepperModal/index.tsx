@@ -184,7 +184,7 @@ const CustomStepperModal: React.FC<ICustomStepperModal> = ({
                   Back
                 </AntdButton>
               )}
-              {isDraftButton && (
+              {!form.getFieldValue("bos_program_code") && isDraftButton && (
                 <AntdButton form="wizardForm" danger={isDanger} type="default" onClick={handleDraftClick}>
                   {"Save as Draft"}
                 </AntdButton>
