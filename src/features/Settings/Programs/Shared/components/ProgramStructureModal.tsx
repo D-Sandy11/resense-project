@@ -20,6 +20,7 @@ import { getLabelFromValue } from "@/utils/mapKeyWithLabels";
 import { yesOrNoSelectOptions } from "../../../utils";
 import { examPatterColumn, termTypesColumns } from "../../utils";
 import translator from "@/i18n/translator";
+import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 
 const { Text } = Typography;
 
@@ -60,8 +61,8 @@ const ProgramStructureModal: React.FC<IProgramStructureModal> = ({
         <AntdFlex vertical className="px-0.5">
           <AntdRow gutter={152}>
             <AntdCol span={8}>
+              <CustomAsteriskMark value={translator("settings.program.programStructure.label.programStructureName")} />
               <AntdForm.Item
-                label={translator("settings.program.programStructure.label.programStructureName")}
                 name={PROGRAM_STRUCTURE}
                 rules={[
                   { required: true, message: translator("settings.program.programStructure.message.programStructure") },
@@ -75,9 +76,13 @@ const ProgramStructureModal: React.FC<IProgramStructureModal> = ({
               </AntdForm.Item>
             </AntdCol>
             <AntdCol span={8}>
+              {isTermDisplayPreference && (
+                <CustomAsteriskMark
+                  value={translator("settings.program.programStructure.label.termDisplaypreference")}
+                />
+              )}
               <AntdForm.Item
                 hidden={!isTermDisplayPreference}
-                label={translator("settings.program.programStructure.label.termDisplaypreference")}
                 name={TERM_DISPLAY_PREFERENCE}
                 rules={[
                   {
@@ -156,7 +161,7 @@ const ProgramStructureModal: React.FC<IProgramStructureModal> = ({
           {/* Class Details */}
           <AntdFlex vertical={true} gap={20}>
             <AntdTypography.Text className="fs-5 fw-medium">
-              {translator("settings.academicMasters.programStructure.classDetails")}
+              {translator("settings.academicMasters.programStructure.academicAndExamPatternDetails")}
             </AntdTypography.Text>
             <AntdFlex vertical className="px-0.5">
               <AntdRow>
@@ -195,7 +200,9 @@ const ProgramStructureModal: React.FC<IProgramStructureModal> = ({
                         {translator("settings.academicMasters.programStructure.internshipDuration")}{" "}
                       </Text>
 
-                      <Text className="fs-4 form-text">{programStructureData?.additional_internship_duration}</Text>
+                      <Text className="fs-4 form-text">
+                        {programStructureData?.additional_internship_duration} Years
+                      </Text>
                     </AntdCol>
                     {programStructureData?.internship_no_of_credits && (
                       <AntdCol span={8}>

@@ -103,9 +103,16 @@ const InstituteLevel: React.FC = () => {
       }
     } else if (currentStep === 2) {
       const mergedArray = [];
+
       for (const key in values) {
         if (Array.isArray(values[key])) {
-          mergedArray.push(...values[key]);
+          const yearRadioKey = `yearRadio${key}`;
+          if (key >= "1" && key <= "6" && values[yearRadioKey] === "b_no") {
+            continue; // Skip merging this array if yearRadio value is 'b_no'
+          }
+          if (Array.isArray(values[key])) {
+            mergedArray.push(...values[key]);
+          }
         }
       }
 
@@ -121,8 +128,13 @@ const InstituteLevel: React.FC = () => {
       });
 
       const { data } = response;
-      if (data?.success && isLastStep) {
-        nextStep();
+      if (data?.success) {
+        if (isDraft) {
+          setApiContextValue(null);
+          handleCancel();
+        } else if (isLastStep) {
+          nextStep();
+        }
       }
     } else {
       const response: any = await updateProgram({

@@ -302,6 +302,7 @@
         "noOfClasses": "No. of Classes",
         "academicPattern": "Academic Pattern",
         "academicAndExamPattern": "Academic & Exam Pattern",
+        "academicAndExamPatternDetails": "Academic & Exam Pattern Details",
         "classDetails": "Class Details",
         "internshipDetails": "Internship Details",
         "additionalMandatoryInternship": "Additional Mandatory Internship (apart from regular curriculum)",
@@ -520,6 +521,7 @@
       "activeProgram": "Active Programs",
       "draftProgram": "Draft Programs ",
       "inactiveProgram": "Closed Programs ",
+      "searchPlaceholder": "Search Program",
       "button": {
         "createProgram": "Create Program",
         "saveDraft": "Save As Draft",
