@@ -170,9 +170,13 @@ const EmployeeComponent: React.FC<IEmployeeComponent> = ({
               pageSize: pageSize,
               total: employeeCount?.total_employees,
               showTotal: (total, range) => (
-                <div className="pagination-total">
-                  Showing <strong>{range[1]}</strong> of {total}
-                </div>
+                <AntdFlex className="pagination-total" gap={15}>
+                  <AntdTypography.Text>
+                    {translator("employee.employeeRecord.showing")}
+                    <AntdTypography.Text strong>{range[1]}</AntdTypography.Text>{" "}
+                    {translator("employee.employeeRecord.of")} {total}
+                  </AntdTypography.Text>
+                </AntdFlex>
               ),
               showSizeChanger: true,
               pageSizeOptions: ["10", "20", "50", "100", "200", "500"],

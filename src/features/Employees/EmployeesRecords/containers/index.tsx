@@ -31,7 +31,15 @@ import {
   ASCEND,
   DESC,
   EDUCATIONAL_UNIT_UID,
+  FIRST_NAME,
+  FIRSTNAME_LASTNAME_MIDDLENAME,
   FREEZE,
+  INITIALS,
+  INITIALS_LASTNAME,
+  LAST_NAME,
+  LASTNAME_FIRSTNAME_MIDDLENAME,
+  LASTNAME_INITIALS,
+  MIDDLE_NAME,
   UNIVERSITY_VALUE,
 } from "@/features/Employees/EmployeesRecords/constants";
 import { UNIVERSITY } from "@/features/Settings/constants";
@@ -396,19 +404,19 @@ const EmployeeRecords: React.FC = () => {
         let defaultDisplayName = defaultFormat.label;
 
         defaultDisplayName = defaultDisplayName
-          .replace("<First Name>", firstName)
-          .replace("<Middle Name>", middleName || "")
-          .replace("<Last Name>", lastName)
-          .replace("<Initials>", firstName.charAt(0) + (middleName ? middleName.charAt(0) : ""));
+          .replace(FIRST_NAME, firstName)
+          .replace(MIDDLE_NAME, middleName || "")
+          .replace(LAST_NAME, lastName)
+          .replace(INITIALS, firstName.charAt(0) + (middleName ? middleName.charAt(0) : ""));
 
         if (!middleName) {
-          if (defaultFormat.value === "lastname_firstname_middlename") {
+          if (defaultFormat.value === LASTNAME_FIRSTNAME_MIDDLENAME) {
             defaultDisplayName = lastName + " " + firstName;
-          } else if (defaultFormat.value === "firstname_middlename_lastname") {
+          } else if (defaultFormat.value === FIRSTNAME_LASTNAME_MIDDLENAME) {
             defaultDisplayName = firstName + " " + lastName;
-          } else if (defaultFormat.value === "initials_lastname" || defaultFormat.value === "lastname_initials") {
+          } else if (defaultFormat.value === INITIALS_LASTNAME || defaultFormat.value === LASTNAME_INITIALS) {
             const initials = firstName.charAt(0);
-            defaultDisplayName = defaultFormat.label.replace("<Initials>", initials).replace("<Last Name>", lastName);
+            defaultDisplayName = defaultFormat.label.replace(INITIALS, initials).replace(LAST_NAME, lastName);
           }
         }
 
@@ -434,10 +442,10 @@ const EmployeeRecords: React.FC = () => {
       })
       .map((format: any) => {
         let label = format.label
-          .replace("<First Name>", firstName)
-          .replace("<Middle Name>", middleName)
-          .replace("<Last Name>", lastName)
-          .replace("<Initials>", initials);
+          .replace(FIRST_NAME, firstName)
+          .replace(MIDDLE_NAME, middleName)
+          .replace(LAST_NAME, lastName)
+          .replace(INITIALS, initials);
 
         return { value: format.value, label };
       });
