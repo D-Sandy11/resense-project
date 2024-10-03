@@ -37,6 +37,7 @@ import {
 import { IDocumentsPathArray } from "@/features/Settings/ErpCoordinator/containers/ErpCoordinatorListing";
 import { validationSchema } from "@/features/Settings/ErpCoordinator/validations";
 import { SUCCESS } from "@/utils/constants/appConstants";
+import { skipToken } from "@reduxjs/toolkit/query";
 
 const ErpCoordinatorActionPopoverContainer: React.FC<IErpCoordinatorActionPopoverContainer> = ({ rowData }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -66,10 +67,14 @@ const ErpCoordinatorActionPopoverContainer: React.FC<IErpCoordinatorActionPopove
 
   const [getErpCoordinatorTrigger, { isLoading: erpCoordinatorLoading }] = useLazyGetErpCoordinatorQuery();
 
-  const { data: erpCoordinatorsList } = useGetErpCoordinatorsListQuery({
-    erp_coordinator_type: currentErpCoordinatorType || "",
-    org_uid,
-  });
+  const { data: erpCoordinatorsList } = useGetErpCoordinatorsListQuery(
+    currentErpCoordinatorType && org_uid
+      ? {
+          erp_coordinator_type: currentErpCoordinatorType,
+          org_uid,
+        }
+      : skipToken,
+  );
 
   // -------------------------------------------------------------------------------------------------------------
 

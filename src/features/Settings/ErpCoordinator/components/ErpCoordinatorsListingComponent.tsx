@@ -86,15 +86,20 @@ const ErpCoordinatorsListingComponent: React.FC<IErpCoordinatorsListingComponent
   const {
     data: erpCoordinatorsList,
     isLoading: isErpCoordinatorsListLoading,
-    refetch: refetchErpCoordinatorsListApi,
-  } = useGetErpCoordinatorsListQuery({
-    erp_coordinator_type: currentErpCoordinatorType || "",
-    org_uid,
-  });
+    // refetch: refetchErpCoordinatorsListApi,
+  } = useGetErpCoordinatorsListQuery(
+    currentErpCoordinatorType && org_uid
+      ? {
+          erp_coordinator_type: currentErpCoordinatorType || "academic_coordinator",
+          org_uid,
+        }
+      : skipToken,
+  );
 
-  useEffect(() => {
-    refetchErpCoordinatorsListApi();
-  }, [currentErpCoordinatorType]);
+  // useEffect(() => {
+  //   debugger
+  //   refetchErpCoordinatorsListApi();
+  // }, [currentErpCoordinatorType]);
 
   // ---------------------------------------------------------------------------------------------------------------
 
