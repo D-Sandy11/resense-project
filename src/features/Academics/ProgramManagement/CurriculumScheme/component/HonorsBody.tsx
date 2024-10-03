@@ -12,7 +12,7 @@ import { IHonorsBody, IValueLabel } from "@/features/Academics/ProgramManagement
 import HonorsModalBody from "@/features/Academics/ProgramManagement/CurriculumScheme/component/HonorsModalBody";
 import { CREATE_HONORS_FORM } from "@/features/Academics/ProgramManagement/CurriculumScheme/constants";
 
-const formName1 = CREATE_HONORS_FORM;
+const formName = CREATE_HONORS_FORM;
 
 const HonorsBody: React.FC<IHonorsBody> = ({
   honorsListData,
@@ -67,7 +67,7 @@ const HonorsBody: React.FC<IHonorsBody> = ({
       {isModalOpenHonors && (
         <NewCustomModal
           form={honors_form}
-          formName={formName1}
+          formName={formName}
           title={translator("programManagement.honors.create")}
           isOpen={isModalOpenHonors}
           closable={false}
@@ -80,7 +80,7 @@ const HonorsBody: React.FC<IHonorsBody> = ({
         >
           <HonorsModalBody
             form={honors_form}
-            formName={formName1}
+            formName={formName}
             handleFormSubmit={handleFormSubmit}
             programDropdown={curriculumSchemeProgramDropdown}
             handleEditHonor={handleEditHonor}

@@ -68,7 +68,7 @@ const CurriculumSchemeModalBody: React.FC<ICurriculumSchemeModalBody> = ({
       form.setFieldsValue({
         name: initialValues?.name,
         code: initialValues?.code,
-        approval_date: dayjs(initialValues?.approval_date, "DD-MM-YYYY"),
+        approval_date: dayjs(initialValues?.approval_date, DATE_FORMAT),
         scheme_type: initialValues?.scheme_type,
         edu_level: initialValues?.edu_level,
       });
@@ -102,7 +102,7 @@ const CurriculumSchemeModalBody: React.FC<ICurriculumSchemeModalBody> = ({
                       <AntdInput type="hidden" />
                     </Item>
 
-                    <Item style={{ marginBottom: 0 }}>
+                    <Item className="mb-0">
                       <AntdSelect
                         placeholder={translator("evaluationTools.selectEduLevel")}
                         value={selectedEduLevelLabel ? selectedEduLevelLabel : matchedEduLevel}
@@ -124,12 +124,7 @@ const CurriculumSchemeModalBody: React.FC<ICurriculumSchemeModalBody> = ({
                   {/* Curriculum Scheme Name */}
                   <AntdCol span={12}>
                     <CustomAsteriskMark value={translator("programManagement.curriculum-scheme.scheme-name")} />
-                    <Item
-                      initialValue={initialValues?.name}
-                      name="name"
-                      rules={[{ required: true }]}
-                      style={{ marginBottom: "0px" }}
-                    >
+                    <Item initialValue={initialValues?.name} name="name" className="mb-0" rules={[{ required: true }]}>
                       <AntdInput
                         placeholder={translator("programManagement.curriculum-scheme.placeholder.scheme-name")}
                       />
@@ -141,6 +136,7 @@ const CurriculumSchemeModalBody: React.FC<ICurriculumSchemeModalBody> = ({
                     <CustomAsteriskMark value={translator("programManagement.curriculum-scheme.scheme-code")} />
                     <Item
                       initialValue={initialValues?.code}
+                      className="mb-0"
                       name="code"
                       rules={[
                         { required: true },
@@ -149,7 +145,6 @@ const CurriculumSchemeModalBody: React.FC<ICurriculumSchemeModalBody> = ({
                           message: translator("programManagement.curriculum-scheme.validation.schemeCode"), // Use this message for the validation
                         },
                       ]}
-                      style={{ marginBottom: "0px" }}
                     >
                       <AntdInput
                         placeholder={translator("programManagement.curriculum-scheme.placeholder.scheme-code")}
@@ -165,9 +160,9 @@ const CurriculumSchemeModalBody: React.FC<ICurriculumSchemeModalBody> = ({
                     <CustomAsteriskMark value={translator("programManagement.curriculum-scheme.scheme-type")} />
                     <Item
                       name="scheme_type"
+                      className="mb-0"
                       initialValue={initialValues ? initialValues?.scheme_type : isUniversity && TIER_I}
                       rules={[{ required: true }]}
-                      style={{ marginBottom: "0px" }}
                     >
                       <AntdSelect
                         placeholder={translator("programManagement.curriculum-scheme.placeholder.scheme-type")}
@@ -183,10 +178,10 @@ const CurriculumSchemeModalBody: React.FC<ICurriculumSchemeModalBody> = ({
                       value={translator("programManagement.curriculum-scheme.scheme-approval-date")}
                     />
                     <Item
-                      initialValue={initialValues && dayjs(initialValues.approval_date, "DD-MM-YYYY")}
+                      initialValue={initialValues && dayjs(initialValues.approval_date, DATE_FORMAT)}
+                      className="mb-0"
                       name="approval_date"
                       rules={[{ required: true }]}
-                      style={{ marginBottom: "0px" }}
                     >
                       <AntdDatePicker
                         className="wp100"
@@ -197,7 +192,7 @@ const CurriculumSchemeModalBody: React.FC<ICurriculumSchemeModalBody> = ({
                   </AntdCol>
                 </AntdRow>
 
-                <AntdDivider style={{ marginBottom: 0 }} />
+                <AntdDivider className="mb-0" />
 
                 {/* Mapped Programs */}
                 <AntdRow gutter={152} className="px-0.5">
@@ -219,6 +214,7 @@ const CurriculumSchemeModalBody: React.FC<ICurriculumSchemeModalBody> = ({
                       <AntdFlex vertical>
                         {modalPrograms?.map((program, index) => {
                           const { uid } = program;
+
                           return (
                             <AntdFlex
                               key={index}

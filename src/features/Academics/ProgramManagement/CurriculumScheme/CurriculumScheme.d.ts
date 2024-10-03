@@ -150,7 +150,7 @@ export interface ISingleCurriculumSchemeFetch {
   scheme_type: string;
   edu_level: string;
   is_deleteable: boolean;
-  approval_date: string; // Expected format: DD-MM-YYYY
+  approval_date: string;
   is_scheme_type_editable: boolean;
   program_list: IProgram[];
 }
