@@ -133,6 +133,8 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
   const location = useLocation();
   const isBOSProgram = location.pathname.includes("BOSProgram") || location.search.includes("BOSProgram");
 
+  console.log("isBOSProgram ==>" + isBOSProgram);
+
   //To check if BranchTransferApplicable applicable or not
   const isBranchTransferApplicable =
     (selectedEducationLevel === UG_KEY || selectedEducationLevel === DIPLOMA_KEY) &&
@@ -382,7 +384,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
               </AntdCol>
             )}
             <>
-              {!isBOSProgram && (
+              {isBOSProgram && (
                 <AntdCol span={8}>
                   <CustomAsteriskMark value="BOS Program" isTooltip={true} toolipText="Map To BOS Program" />
                   <AntdForm.Item
