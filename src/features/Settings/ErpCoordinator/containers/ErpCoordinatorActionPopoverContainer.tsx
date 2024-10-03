@@ -15,6 +15,7 @@ import { SCHEMA_NAMES } from "@/shared/DigitalOceanDocsUtils/constants";
 import { useLazyListDocumentsQuery, useUploadDocumentMutation } from "@/shared/DigitalOceanDocsUtils/api";
 import erpCoordinatorsApi, {
   useDeleteErpCoordinatorMutation,
+  useGetErpCoordinatorsListQuery,
   useLazyGetErpCoordinatorQuery,
   useUpdateErpCoordinatorMutation,
 } from "@/features/Settings/ErpCoordinator/api";
@@ -36,6 +37,7 @@ import {
 import { IDocumentsPathArray } from "@/features/Settings/ErpCoordinator/containers/ErpCoordinatorListing";
 import { validationSchema } from "@/features/Settings/ErpCoordinator/validations";
 import { SUCCESS } from "@/utils/constants/appConstants";
+import { skipToken } from "@reduxjs/toolkit/query";
 
 const ErpCoordinatorActionPopoverContainer: React.FC<IErpCoordinatorActionPopoverContainer> = ({ rowData }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -64,6 +66,15 @@ const ErpCoordinatorActionPopoverContainer: React.FC<IErpCoordinatorActionPopove
   const currentErpCoordinatorType = erpCoordinatorTypesForGetListApi.find((type) => type.label === currentPath)?.value;
 
   const [getErpCoordinatorTrigger, { isLoading: erpCoordinatorLoading }] = useLazyGetErpCoordinatorQuery();
+
+  const { data: erpCoordinatorsList } = useGetErpCoordinatorsListQuery(
+    currentErpCoordinatorType && org_uid
+      ? {
+          erp_coordinator_type: currentErpCoordinatorType,
+          org_uid,
+        }
+      : skipToken,
+  );
 
   // -------------------------------------------------------------------------------------------------------------
 
@@ -210,7 +221,7 @@ const ErpCoordinatorActionPopoverContainer: React.FC<IErpCoordinatorActionPopove
   const maxSizeBytes = maxSizeMB * 1024 * 1024;
 
   const handleOnEditDocuments = (erpCoordinatorUid: string, filesList: any) => {
-    const newlyUploadedFiles = filesList.filter((file: any) => !file.attributes);
+    const newlyUploadedFiles = filesList?.filter((file: any) => !file.attributes);
 
     if (newlyUploadedFiles) {
       const fileList: any = newlyUploadedFiles
@@ -299,7 +310,7 @@ const ErpCoordinatorActionPopoverContainer: React.FC<IErpCoordinatorActionPopove
 
   const formik = useFormik<IEditDeleteErpCoordinatorFormValues>({
     initialValues: editDeleteErpCoordinatorInitialValues,
-    validationSchema,
+    validationSchema: validationSchema(currentErpCoordinatorType === "academic_coordinator"),
     onSubmit: onErpCoordinatorModalSubmit,
   });
 
@@ -318,13 +329,13 @@ const ErpCoordinatorActionPopoverContainer: React.FC<IErpCoordinatorActionPopove
           from_date,
           to_date,
           number_of_documents,
-          academic_coordinator_type,
+          position_name,
           employee_joining_date,
         } = erpCoordinatorRecord.data.data.attributes;
 
         formik.setValues({
           name: `${employee_name} (${employee_number})`,
-          coordinatorType: academic_coordinator_type,
+          coordinatorType: position_name,
           from: from_date,
           // document: rowData.documents, // TODO: fix this
           to: to_date,
@@ -363,7 +374,12 @@ const ErpCoordinatorActionPopoverContainer: React.FC<IErpCoordinatorActionPopove
         handleOnModalCancelClick={handleOnModalCancelClick}
         className="rs-org-modal rs-org-modal-md"
       >
-        <ErpCoordinatorModal formik={formik} erpCoordinatorType={currentPath} selectedAction={selectedAction} />
+        <ErpCoordinatorModal
+          formik={formik}
+          erpCoordinatorType={currentPath}
+          erpCoordinatorsList={erpCoordinatorsList}
+          selectedAction={selectedAction}
+        />
       </CustomActionPopoverComponent>
     </ErpCoordinatoActionPopoverContext.Provider>
   );

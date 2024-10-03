@@ -65,6 +65,7 @@ export const positionColumn = (): ColumnType<IPositionData>[] => [
     title: "",
     dataIndex: "action",
     key: "action",
+    align: "center",
     render: (_: string, item: IPositionData) => <PositionsActionPopOverContainer rowData={item} />,
   },
 ];

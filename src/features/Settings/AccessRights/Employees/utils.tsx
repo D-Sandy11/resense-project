@@ -42,7 +42,8 @@ export const employeesColumns = (): IAccessEmployeeColumns[] => [
   },
   {
     title: "",
-    key: "operation",
+    key: "action",
+    align: "center",
     render: (item: IEmployeeApiResponseData) => <EmployeeActionPopOverContainer item={item} />,
   },
 ];

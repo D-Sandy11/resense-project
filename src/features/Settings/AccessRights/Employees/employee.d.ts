@@ -40,6 +40,7 @@ export interface IEmployeeComponent {
 export interface IAccessEmployeeColumns {
   key: string;
   title: string;
+  align?: string;
   dataIndex?: string[] | string;
   render?: unknown;
 }

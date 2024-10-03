@@ -1,7 +1,6 @@
 import React from "react";
 
-import { AntdFlex, AntdTooltip, AntdTypography } from "@/core/AntdWrappers";
-import { InfoCircleOutlined } from "@/core/AntdIconsWrappers";
+import { AntdFlex, AntdTypography } from "@/core/AntdWrappers";
 
 import UserTypes from "./UserTypes/containers";
 import Positions from "./Positions/containers";
@@ -11,7 +10,6 @@ import CustomTabs from "@/shared/CustomTab";
 import translator from "@/i18n/translator";
 
 import { ACCESS_RIGHTS_ROUTES } from "@/utils/constants/routeConstants";
-import { themeConfig } from "@/ThemeConfig";
 
 const { Title } = AntdTypography;
 
@@ -43,9 +41,6 @@ const AccessRights: React.FC = () => {
           <Title level={5} className="fw-bold">
             {translator("accessRights.accessRights")}
           </Title>
-          <AntdTooltip placement="topLeft" title={translator("accessRights.tooltip")}>
-            <InfoCircleOutlined style={{ color: themeConfig.token.secondaryGrey }} />
-          </AntdTooltip>
         </AntdFlex>
       </AntdFlex>
       <AntdFlex className="flex-1 ovf-y flex-column">

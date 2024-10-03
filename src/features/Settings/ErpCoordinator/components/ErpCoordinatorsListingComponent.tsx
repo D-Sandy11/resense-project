@@ -86,15 +86,20 @@ const ErpCoordinatorsListingComponent: React.FC<IErpCoordinatorsListingComponent
   const {
     data: erpCoordinatorsList,
     isLoading: isErpCoordinatorsListLoading,
-    refetch: refetchErpCoordinatorsListApi,
-  } = useGetErpCoordinatorsListQuery({
-    erp_coordinator_type: currentErpCoordinatorType || "",
-    org_uid,
-  });
+    // refetch: refetchErpCoordinatorsListApi,
+  } = useGetErpCoordinatorsListQuery(
+    currentErpCoordinatorType && org_uid
+      ? {
+          erp_coordinator_type: currentErpCoordinatorType || "academic_coordinator",
+          org_uid,
+        }
+      : skipToken,
+  );
 
-  useEffect(() => {
-    refetchErpCoordinatorsListApi();
-  }, [currentErpCoordinatorType]);
+  // useEffect(() => {
+  //   debugger
+  //   refetchErpCoordinatorsListApi();
+  // }, [currentErpCoordinatorType]);
 
   // ---------------------------------------------------------------------------------------------------------------
 
@@ -220,7 +225,11 @@ const ErpCoordinatorsListingComponent: React.FC<IErpCoordinatorsListingComponent
           handleOnCancel={handleOnCancel}
           className="rs-org-modal rs-org-modal-md"
         >
-          <ErpCoordinatorModal formik={formik} erpCoordinatorType={currentPath} />
+          <ErpCoordinatorModal
+            formik={formik}
+            erpCoordinatorType={currentPath}
+            erpCoordinatorsList={erpCoordinatorsList}
+          />
         </CustomModal>
       )}
 
