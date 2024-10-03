@@ -263,7 +263,7 @@ export const programColumns = (
   },
   {
     title: translator("settings.program.columns.basicQualificationTitle"),
-    dataIndex: ["attributes", "name"],
+    dataIndex: ["attributes", "program_qual_title", "data", "0", "attributes", "qualification_title"],
     //commenting this to remove search in column ...getColumnSearchProps("attributes.name"),
     key: "basicQualificationTitle",
   },

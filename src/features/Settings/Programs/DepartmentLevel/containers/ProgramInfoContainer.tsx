@@ -4,8 +4,16 @@ import { skipToken } from "@reduxjs/toolkit/query";
 
 import { RootState } from "@/redux/store";
 import { useAppDispatch, useAppSelector } from "@/redux/reduxHooks";
-import { AntdFlex, AntdForm, AntdTypography, AntdUpload, UploadChangeParam, UploadFile } from "@/core/AntdWrappers";
-import { DeleteOutlined, PaperClipOutlined } from "@/core/AntdIconsWrappers";
+import {
+  AntdButton,
+  AntdFlex,
+  AntdForm,
+  AntdTypography,
+  AntdUpload,
+  UploadChangeParam,
+  UploadFile,
+} from "@/core/AntdWrappers";
+import { PaperClipOutlined } from "@/core/AntdIconsWrappers";
 import { setNotification } from "@/shared/Notification/slice";
 
 import ProgramInfoModal from "@/features/Settings/Programs/Shared/components/ProgramInfoModal";
@@ -43,6 +51,7 @@ import { APIContext } from ".";
 import { useDeleteDocumentsMutation, useListDocumentsQuery } from "@/shared/DigitalOceanDocsUtils/api";
 import { s3ClientSingleton } from "@/shared/DigitalOceanDocsUtils/Containers/S3Client";
 import { IUploadedFile } from "../../program";
+import { DELETE_BUTTON } from "@/assets/all-svg";
 
 const {
   PROGRAM_NAME,
@@ -388,9 +397,14 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
             </AntdFlex>
             <AntdFlex>
               {!isViewMode && (
-                <AntdFlex align="middle" gap="small">
-                  <DeleteOutlined onClick={() => handleRemoveFile(selectedDocument)} />
-                </AntdFlex>
+                <AntdButton
+                  type="text"
+                  className="p-0.5"
+                  style={{ position: "absolute", right: "16px" }}
+                  onClick={() => handleRemoveFile(selectedDocument)}
+                >
+                  <DELETE_BUTTON />
+                </AntdButton>
               )}
             </AntdFlex>
           </AntdFlex>

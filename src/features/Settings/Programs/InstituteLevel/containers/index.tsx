@@ -18,7 +18,7 @@ import { FORM_KEYS, INSTITUTE, PROGRAM_STATUS, PROGRAM_TYPE } from "../../consta
 import { SUCCESS } from "@/utils/constants/appConstants";
 import { PROGRAM_TYPES } from "@/features/Settings/constants";
 import { IDocumentsPathArray } from "@/features/Settings/ErpCoordinator/containers/ErpCoordinatorListing";
-import { initialValues, instituteSteps, tabItems } from "../../utils";
+import { initialValues as defaultInitialValues, instituteSteps, tabItems } from "../../utils";
 import translator from "@/i18n/translator";
 
 interface IAPIContextType {
@@ -61,6 +61,25 @@ const InstituteLevel: React.FC = () => {
   //Upload document mutation
   const [uploadDocument] = useUploadDocumentMutation();
 
+  const [initialValues, setInitialValues] = useState<any>(defaultInitialValues);
+
+  const updateValuesWithCommencementYear = (currentValues: any, commencementYear: string) => {
+    return {
+      ...currentValues, // Keep all current form values
+      [FORM_KEYS.COMMENCEMENT_YEAR]: commencementYear,
+      [FORM_KEYS.PROGRAM_AFFILIATION]:
+        initialValues[FORM_KEYS.PROGRAM_AFFILIATION]?.map((affiliation: any) => ({
+          ...affiliation,
+          applicable_from: commencementYear,
+        })) || [],
+      [FORM_KEYS.PROGRAM_INTAKE]:
+        initialValues[FORM_KEYS.PROGRAM_INTAKE]?.map((intake: any) => ({
+          ...intake,
+          applicable_from: commencementYear,
+        })) || [],
+    };
+  };
+
   //To handle on program submit
   const handleInstituteOnSubmit = async (
     values: { [key: string]: any },
@@ -84,6 +103,11 @@ const InstituteLevel: React.FC = () => {
       if (data?.success) {
         const uid = response.data.data.attributes.uid;
         setApiContextValue({ uid: uid });
+
+        const commencementYear = values[FORM_KEYS.COMMENCEMENT_YEAR];
+        const updatedValues = updateValuesWithCommencementYear(values, commencementYear);
+
+        setInitialValues(updatedValues);
 
         if (isDraft) {
           if (documentValues && Object.keys(documentValues).length > 0) {

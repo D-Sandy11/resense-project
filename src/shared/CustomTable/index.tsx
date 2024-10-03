@@ -126,7 +126,6 @@ export const CustomTable = <T extends ICommonType>({
   footer,
   dataSource,
   columns,
-  scroll,
   onRow,
   isPagination,
   tableTitle,
@@ -138,8 +137,8 @@ export const CustomTable = <T extends ICommonType>({
   return (
     <AntdTable
       loading={{ indicator: <CustomSpinner />, spinning: isLoading }}
-      className={`rs-org-table wp100 ${className}`}
-      scroll={scroll}
+      className={`rs-org-table wp100 rs-org-scroll-table ${className}`}
+      scroll={{ x: true, y: "true" }}
       components={components}
       rowClassName={rowClassName}
       rowSelection={rowSelection}

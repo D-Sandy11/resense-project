@@ -286,7 +286,7 @@
         "internshipDuration": "Internship Duration (Years)",
         "noOfCredits": "No. of Credits (if any)",
         "noOfCreditsPlaceholder": "Enter Number of Credits",
-        "promotionAlgorithmAndTermTypes": "Promotion Algorithm and Term Type(s)",
+        "promotionAlgorithmAndTermTypes": "Promotion Algorithm and Term Type",
         "promotionAlgorithmn": "Promotion Algorithmn",
         "termType": "Term Type(s)",
         "termTypeTooltip": "Add only if there are parallel odd batch(es)",
