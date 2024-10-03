@@ -23,8 +23,9 @@ import { DEPARTMENT, FORM_KEYS, PROGRAM_STATUS, PROGRAM_TYPE } from "../../const
 import { SUCCESS } from "@/utils/constants/appConstants";
 import { PROGRAM_TYPES } from "@/features/Settings/constants";
 import { IDocumentsPathArray } from "@/features/Settings/ErpCoordinator/containers/ErpCoordinatorListing";
-import { initialValues, steps, tabItems } from "../../utils";
+import { initialValues as defaultInitialValues, steps, tabItems } from "../../utils";
 import translator from "@/i18n/translator";
+import { useLocation } from "react-router-dom";
 
 interface IAPIContextType {
   uid: string;
@@ -33,6 +34,8 @@ interface IAPIContextType {
 export const APIContext = createContext<IAPIContextType | null>(null);
 
 const DepartmentLevel: React.FC = () => {
+  const location = useLocation();
+  const isBOSProgram = location.pathname.includes("BOSProgram") || undefined;
   const dispatch = useAppDispatch();
 
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -70,6 +73,25 @@ const DepartmentLevel: React.FC = () => {
   //Upload document mutation
   const [uploadDocument] = useUploadDocumentMutation();
 
+  const [initialValues, setInitialValues] = useState<any>(defaultInitialValues);
+
+  const updateValuesWithCommencementYear = (currentValues: any, commencementYear: string) => {
+    return {
+      ...currentValues, // Keep all current form values
+      [FORM_KEYS.COMMENCEMENT_YEAR]: commencementYear,
+      [FORM_KEYS.PROGRAM_AFFILIATION]:
+        initialValues[FORM_KEYS.PROGRAM_AFFILIATION]?.map((affiliation: any) => ({
+          ...affiliation,
+          applicable_from: commencementYear,
+        })) || [],
+      [FORM_KEYS.PROGRAM_INTAKE]:
+        initialValues[FORM_KEYS.PROGRAM_INTAKE]?.map((intake: any) => ({
+          ...intake,
+          applicable_from: commencementYear,
+        })) || [],
+    };
+  };
+
   //To handle on program submit
   const handleOnSubmit = async (
     values: { [key: string]: any },
@@ -83,7 +105,16 @@ const DepartmentLevel: React.FC = () => {
     //Make POST call If currentStep === 0 && apiContextValue === null else make PUT call
     if (currentStep === 0 && apiContextValue === null) {
       const response: any = await createProgram({
-        data: { program: values, draft: isDraft },
+        data: {
+          program: {
+            ...values, // Spread the `values` object to include all dynamic form inputs
+            ...(isBOSProgram && {
+              bos_program: true,
+              blunode_program_code: values.blunode_program_code === "" ? null : values.blunode_program_code, // Set to null if empty string
+            }),
+          },
+          draft: isDraft,
+        },
         currentStep: currentStep,
       });
 
@@ -93,6 +124,10 @@ const DepartmentLevel: React.FC = () => {
       if (data?.success) {
         const uid = response.data.data.attributes.uid;
         setApiContextValue({ uid: uid });
+        const commencementYear = values[FORM_KEYS.COMMENCEMENT_YEAR];
+        const updatedValues = updateValuesWithCommencementYear(values, commencementYear);
+
+        setInitialValues(updatedValues);
 
         if (isDraft) {
           if (documentValues && Object.keys(documentValues).length > 0) {
@@ -109,15 +144,27 @@ const DepartmentLevel: React.FC = () => {
       }
     } else if (currentStep === 2) {
       const mergedArray = [];
+
       for (const key in values) {
         if (Array.isArray(values[key])) {
-          mergedArray.push(...values[key]);
+          const yearRadioKey = `yearRadio${key}`;
+          if (key >= "1" && key <= "6" && values[yearRadioKey] === "b_no") {
+            continue; // Skip merging this array if yearRadio value is 'b_no'
+          }
+          if (Array.isArray(values[key])) {
+            mergedArray.push(...values[key]);
+          }
         }
       }
 
       const payLoad = {
         multiple_exit: values.multiple_exit,
         program_qual_title: mergedArray,
+        ...(isBOSProgram
+          ? {
+              status: currentStep === 2 && !isDraft ? PROGRAM_STATUS.ACTIVE : "",
+            }
+          : {}),
       };
 
       const response: any = await updateProgram({
@@ -127,14 +174,29 @@ const DepartmentLevel: React.FC = () => {
       });
 
       const { data } = response;
-      if (data?.success && isLastStep) {
-        nextStep();
+      if (data?.success) {
+        if (isDraft) {
+          setApiContextValue(null);
+          handleCancel();
+        } else if (isLastStep) {
+          nextStep();
+        }
+      }
+
+      if (data?.success && isBOSProgram) {
+        setApiContextValue(null);
+        handleCancel();
       }
     } else {
+      const updatedValues = {
+        ...values,
+        term_display_pref: values.term_display_pref === "" ? null : values.term_display_pref,
+      };
+
       const response: any = await updateProgram({
         data: {
           program: {
-            ...values,
+            ...updatedValues,
             status: currentStep === 3 && !isDraft ? PROGRAM_STATUS.ACTIVE : "",
           },
           draft: isDraft,
@@ -144,11 +206,10 @@ const DepartmentLevel: React.FC = () => {
       });
 
       const { data } = response;
-
       if (data?.success) {
         if (isLastStep) {
           nextStep();
-        } else if (isDraft) {
+        } else {
           setApiContextValue(null);
           handleCancel();
         }
@@ -213,7 +274,7 @@ const DepartmentLevel: React.FC = () => {
           </AntdTypography.Title>
 
           <AntdButton type="primary" onClick={toggleModal}>
-            {translator("settings.program.button.createProgram")}
+            {isBOSProgram ? translator("Create BOS Program") : translator("settings.program.button.createProgram")}
           </AntdButton>
 
           <CustomStepperModal

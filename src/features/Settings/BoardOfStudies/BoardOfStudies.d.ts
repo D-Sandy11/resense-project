@@ -18,7 +18,7 @@ export interface IBoardOfStudyType {
   name: string | undefined;
   code: string | undefined;
   faculty_of_study_uid: string | undefined;
-  subfaculty_of_study: string[] | undefined;
+  subfaculty_of_study: string[] | undefined | string;
 }
 
 export interface IBoardOfStudy {

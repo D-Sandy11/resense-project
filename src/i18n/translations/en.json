@@ -208,7 +208,7 @@
       "a_diploma": "Diploma",
       "b_ug": "UG",
       "c_pg": "PG",
-      "d_phd": "PhD",
+      "d_phd": "Ph.D.",
       "noEducationLevels": "Education levels are not present for the selected academic year"
     },
     "academicMasters": {
@@ -226,7 +226,7 @@
         "mapSubFaculty": "Map Sub-faculty of Study",
         "facultyRequired": "Faculty of study is required",
         "minCharactersRequired": "Faculty name must be at least 3 characters",
-        "subFacultyRequired": "Sub-Faculty of study is required",
+        "subFacultyRequired": "Sub-faculty of study is required",
         "subFacultyMinRequired": "Please select at least one sub-faculty",
         "facultyOfStudyPlaceholder": "Enter faculty of study",
         "subFacultyPlaceholder": "Select sub-faculty of study"
@@ -302,6 +302,7 @@
         "noOfClasses": "No. of Classes",
         "academicPattern": "Academic Pattern",
         "academicAndExamPattern": "Academic & Exam Pattern",
+        "academicAndExamPatternDetails": "Academic & Exam Pattern Details",
         "classDetails": "Class Details",
         "internshipDetails": "Internship Details",
         "additionalMandatoryInternship": "Additional Mandatory Internship (apart from regular curriculum)",
@@ -520,6 +521,7 @@
       "activeProgram": "Active Programs",
       "draftProgram": "Draft Programs ",
       "inactiveProgram": "Closed Programs ",
+      "searchPlaceholder": "Search Program",
       "button": {
         "createProgram": "Create Program",
         "saveDraft": "Save As Draft",
@@ -560,7 +562,7 @@
         "newEnterManually": "New - Enter Manually",
         "yes": "Yes",
         "no": "No",
-        "applicabilitydetails": "Applicability details",
+        "applicabilitydetails": "Applicability Details",
         "uploadButton": "Click to Upload",
         "cbcsElectiveSystem": "Implementation of CBCS / Elective Course System",
         "enrollmentNumber": "For University/Board Enrolment No. i.e., PRN, URN, etc.",
@@ -655,6 +657,7 @@
     "boardOfStudies": {
       "title": "Board of Studies",
       "bos": "BOS",
+      "bosProgram": "BOS Programs",
       "name": "BOS Name",
       "code": "BOS Code",
       "facultyOfStudy": "Faculty of Study",
@@ -896,7 +899,7 @@
         "accessRecordTitle": "Employee Details",
         "selectionTitle": "Selections",
         "createButton": "Create",
-        "nextButton": "Next",
+        "nextButton": "Continue",
         "cancelButton": "Cancel",
         "importButton": "Import",
         "employeeInformationStep": "Employee Information",
@@ -947,7 +950,7 @@
         "employeeStatusDetailsTitle": "Employee Status Details",
         "numberPreferenceTitle": "Employee Number Preference",
         "saveButtonText": "Save",
-        "personalInformationTitle": "Personal information",
+        "personalInformationTitle": "Personal Information",
         "contactInformationTitle": "Contact Information",
         "firstNameField": "First Name",
         "firstNamePlaceholder": "Enter First Name",
@@ -1061,7 +1064,7 @@
       "invalidEmail": "This email is invalid",
       "placeholder": {
         "search": "Search by Name or Employee No.",
-        "mail": "Enter new Email Id",
+        "mail": "Enter new Email ID",
         "msg": "This field is required"
       }
     }

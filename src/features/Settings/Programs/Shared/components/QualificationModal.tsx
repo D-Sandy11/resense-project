@@ -6,8 +6,10 @@ import {
   qualificationTitlecolumns,
   advanceQualificationTitleColumns,
   validateDetails,
+  validateDetails1,
 } from "@/features/Settings/Programs/utils";
 import { FORM_KEYS, SELECTED_PROGRAM_TYPE } from "@/features/Settings/Programs/constants";
+import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 
 const { HONORS, DOUBLE_MINOR, MULTIPLE_EXIT, YEARS_DATA } = FORM_KEYS;
 
@@ -28,7 +30,7 @@ const QualificationModal: React.FC<any> = ({
   return (
     <>
       <AntdFlex vertical>
-        <AntdFlex vertical gap={22}>
+        <AntdFlex vertical gap={20}>
           <AntdFlex className="p-0.5 text-bg-light">
             <AntdTypography.Text className="fs-5 text-primary fw-bold">
               Section A - Basic Qualification Title{" "}
@@ -38,7 +40,7 @@ const QualificationModal: React.FC<any> = ({
           <AntdFlex vertical className="px-0.5">
             <AntdRow gutter={20}>
               <AntdCol span={4}>
-                <AntdTypography.Text className="fs-5 fw-medium">Multiple Exit</AntdTypography.Text>
+                <CustomAsteriskMark value="Multiple Exit" />
               </AntdCol>
               <AntdCol span={4}>
                 <AntdForm.Item
@@ -68,7 +70,7 @@ const QualificationModal: React.FC<any> = ({
             rules={isViewMode || isDraft ? [] : [{ validator: validateDetails(YEARS_DATA) }]}
           >
             <CustomEditableRowTable
-              initialDataSource={[]}
+              initialDataSource={form.getFieldValue(YEARS_DATA)}
               dataSource={form.getFieldValue(YEARS_DATA)}
               columns={qualificationTitlecolumns(selectedProgramType, additionalProgramList, multipleExit)}
               handleSave={(row) => handleSave(row, YEARS_DATA)}
@@ -89,10 +91,10 @@ const QualificationModal: React.FC<any> = ({
                   <AntdFlex vertical className="px-0.5">
                     <AntdRow gutter={16}>
                       <AntdCol span={4}>
-                        <AntdTypography.Text className="fs-5 fw-medium">{item.class_name}</AntdTypography.Text>
+                        <CustomAsteriskMark value={item.class_name} />
                       </AntdCol>
                       <AntdCol span={4}>
-                        <AntdForm.Item name={radioFieldName} rules={[]}>
+                        <AntdForm.Item name={radioFieldName} rules={[]} hidden={isLastIndex}>
                           <AntdRadio.Group
                             value={radioValue}
                             onChange={(e) => handleYearRadioChange(index, e.target.value)}
@@ -105,7 +107,18 @@ const QualificationModal: React.FC<any> = ({
                     </AntdRow>
                   </AntdFlex>
 
-                  <AntdForm.Item name={fieldName} rules={[]} hidden={radioValue === "b_no"} className="mb-0">
+                  <AntdForm.Item
+                    name={fieldName}
+                    rules={
+                      // isViewMode || isDraft || radioValue !== "a_yes"
+                      isViewMode || (radioValue !== "a_yes" && isDraft)
+                        ? []
+                        : [{ validator: validateDetails1(fieldName, radioValue) }]
+                      //  [{ validator: validateDetails(fieldName) }]
+                    }
+                    hidden={radioValue === "b_no"}
+                    className="mb-0"
+                  >
                     <CustomEditableRowTable
                       initialDataSource={form.getFieldValue(fieldName)}
                       dataSource={form.getFieldValue(fieldName)}
@@ -128,49 +141,55 @@ const QualificationModal: React.FC<any> = ({
         )}
 
         {/* Section B - Advance Qualification Title */}
-        <AntdFlex vertical gap={22}>
-          <AntdFlex className="p-0.5 text-bg-light">
-            <AntdTypography.Text className="fs-5 text-primary fw-bold">
-              Section B - Advance Qualification Title{" "}
-            </AntdTypography.Text>
+
+        {selectedProgramType !== SELECTED_PROGRAM_TYPE.NORMAL_WITHOUT_AQT && (
+          <AntdFlex vertical gap={20}>
+            <AntdFlex className="p-0.5 text-bg-light">
+              <AntdTypography.Text className="fs-5 text-primary fw-bold">
+                Section B - Advance Qualification Title{" "}
+              </AntdTypography.Text>
+            </AntdFlex>
+
+            <AntdFlex vertical className="px-0.5" gap={20}>
+              <AntdTypography.Text className="fs-5 fw-medium">Honors </AntdTypography.Text>
+
+              <AntdForm.Item
+                name={HONORS}
+                rules={isViewMode || isDraft ? [] : [{ validator: validateDetails(HONORS) }]}
+              >
+                <CustomEditableRowTable
+                  initialDataSource={form.getFieldValue(HONORS)}
+                  dataSource={form.getFieldValue(HONORS)}
+                  columns={advanceQualificationTitleColumns(HONORS, additionalProgramList)}
+                  handleSave={(row) => handleSave(row, HONORS)}
+                  handleDelete={(row: any) => handleDelete(row, HONORS)}
+                  isViewMode={isViewMode}
+                />
+              </AntdForm.Item>
+            </AntdFlex>
+
+            {/* Double Minor Section */}
+            {selectedProgramType == SELECTED_PROGRAM_TYPE.MAJOR_MINOR && (
+              <>
+                <AntdDivider className="m-0" />
+                <AntdFlex vertical gap={20} className="px-0.5">
+                  <AntdTypography.Text className="fs-5 fw-medium">Double Minor </AntdTypography.Text>
+
+                  <AntdForm.Item name={DOUBLE_MINOR} rules={[]}>
+                    <CustomEditableRowTable
+                      initialDataSource={form.getFieldValue(DOUBLE_MINOR)}
+                      dataSource={form.getFieldValue(DOUBLE_MINOR)}
+                      columns={advanceQualificationTitleColumns(DOUBLE_MINOR, additionalProgramList)}
+                      handleSave={(row) => handleSave(row, DOUBLE_MINOR)}
+                      handleDelete={(row: any) => handleDelete(row, DOUBLE_MINOR)}
+                      isViewMode={isViewMode}
+                    />
+                  </AntdForm.Item>
+                </AntdFlex>
+              </>
+            )}
           </AntdFlex>
-
-          <AntdFlex vertical className="px-0.5" gap={20}>
-            <AntdTypography.Text className="fs-5 fw-medium">Honors </AntdTypography.Text>
-
-            <AntdForm.Item name={HONORS} rules={isViewMode || isDraft ? [] : [{ validator: validateDetails(HONORS) }]}>
-              <CustomEditableRowTable
-                initialDataSource={form.getFieldValue(HONORS)}
-                dataSource={form.getFieldValue(HONORS)}
-                columns={advanceQualificationTitleColumns(HONORS, additionalProgramList)}
-                handleSave={(row) => handleSave(row, HONORS)}
-                handleDelete={(row: any) => handleDelete(row, HONORS)}
-                isViewMode={isViewMode}
-              />
-            </AntdForm.Item>
-          </AntdFlex>
-          <AntdDivider className="m-0" />
-
-          {/* Double Minor Section */}
-          {selectedProgramType == SELECTED_PROGRAM_TYPE.MAJOR_MINOR && (
-            <>
-              <AntdFlex vertical gap={22} className="px-0.5">
-                <AntdTypography.Text className="fs-5 fw-medium">Double Minor </AntdTypography.Text>
-
-                <AntdForm.Item name={DOUBLE_MINOR} rules={[]}>
-                  <CustomEditableRowTable
-                    initialDataSource={form.getFieldValue(DOUBLE_MINOR)}
-                    dataSource={form.getFieldValue(DOUBLE_MINOR)}
-                    columns={advanceQualificationTitleColumns(DOUBLE_MINOR, additionalProgramList)}
-                    handleSave={(row) => handleSave(row, DOUBLE_MINOR)}
-                    handleDelete={(row: any) => handleDelete(row, DOUBLE_MINOR)}
-                    isViewMode={isViewMode}
-                  />
-                </AntdForm.Item>
-              </AntdFlex>
-            </>
-          )}
-        </AntdFlex>
+        )}
       </AntdFlex>
     </>
   );

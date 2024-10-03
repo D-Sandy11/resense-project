@@ -34,6 +34,7 @@ interface EditableCellProps {
   selectOptions?: Array<{ label: string; value: string | number }>;
   placeholderOptions?: string[];
   onSelectChange: any;
+  validationRules?: { required: boolean; message: string }[];
 }
 
 export const EditableCell: React.FC<EditableCellProps> = ({
@@ -47,6 +48,7 @@ export const EditableCell: React.FC<EditableCellProps> = ({
   selectOptions = [],
   placeholderOptions = [],
   onSelectChange,
+  validationRules = [],
   ...restProps
 }) => {
   const [editing, setEditing] = useState(true);
@@ -70,19 +72,9 @@ export const EditableCell: React.FC<EditableCellProps> = ({
 
   if (editable) {
     childNode = editing ? (
-      <AntdForm.Item
-        style={{ margin: 0 }}
-        name={dataIndex}
-        rules={[
-          {
-            required: true,
-            message: `${title} is required.`,
-          },
-        ]}
-        initialValue={record[dataIndex]}
-      >
+      <AntdForm.Item style={{ margin: 0 }} name={dataIndex} rules={validationRules} initialValue={record[dataIndex]}>
         {inputType === "text" && <AntdInput onPressEnter={save} onBlur={save} />}
-        {inputType === "number" && <AntdInputNumber min={0} onPressEnter={save} onBlur={save} />}
+        {inputType === "number" && <AntdInputNumber min={0} precision={2} onPressEnter={save} onBlur={save} />}
         {inputType === "select" && <Select onBlur={save} options={selectOptions} />}
         {inputType === "selectWithOnChangeLogic" && (
           <Select onBlur={save} options={selectOptions} onChange={(value) => onSelectChange(value)} />

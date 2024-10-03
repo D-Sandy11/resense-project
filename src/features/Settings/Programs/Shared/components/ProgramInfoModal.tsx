@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+
 import React from "react";
 
 import {
@@ -27,6 +29,7 @@ import { ISelectOption } from "@/features/Settings/settings";
 
 import { themeConfig } from "@/ThemeConfig";
 import CustomModal from "@/shared/CustomModal";
+import { useLocation } from "react-router-dom";
 
 const {
   EDUCATIONAL_UNIT,
@@ -64,6 +67,7 @@ interface IProgramInfoModal {
   handleOnDepartmentChange?: () => void;
   handleOnCommencementYearChange: () => void;
   handleOnManualProgramCode: (event: { target: { value: string } }) => void;
+  handleOnInstituteProgramCode?: (event: { target: { value: string } }) => void;
   handleOnParentChange: (value: string) => void;
   handleOnFacultyChange?: (value: string) => void;
   beforeUpload: (file: File) => void;
@@ -82,6 +86,10 @@ interface IProgramInfoModal {
   onConfirmDocumentDeleteClick?: () => void;
   handleCancelDocModalClick?: () => void;
   isDeleteDocModalOpen?: boolean;
+  BosListDropDown?: any;
+  BosProgramListDropDown?: any;
+  handleFetchBosProgramData?: (uid: string) => void; // Accept a uid string
+  isDataFetched?: boolean;
 }
 const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
   programTypesOptions,
@@ -115,9 +123,15 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
   handleCancelDocModalClick,
   onConfirmDocumentDeleteClick,
   isDeleteDocModalOpen,
+  BosListDropDown,
+  BosProgramListDropDown,
+  handleFetchBosProgramData,
+  isDataFetched,
 }) => {
   //To check if FyAcademicsApplicable applicable or not
   const isFyAcademicsApplicable = selectedEducationLevel === UG_KEY && selectedSubFacultyOfStudy === ENGG_KEY;
+  const location = useLocation();
+  const isBOSProgram = location.pathname.includes("BOSProgram") || location.search.includes("BOSProgram");
 
   //To check if BranchTransferApplicable applicable or not
   const isBranchTransferApplicable =
@@ -126,17 +140,44 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
 
   //To check if orgType is University
   const isEducationalUnit = orgType === UNIVERSITY;
+  const BosListDropDownData = BosListDropDown?.data?.board_of_studies_list?.map((item: any) => ({
+    value: item.value,
+    label: item.label,
+  }));
+
+  const BosProgramListDropDownData = BosProgramListDropDown?.data?.program_list?.map((item: any) => ({
+    value: item.value,
+    label: item.label,
+  }));
 
   return (
     <AntdFlex vertical>
       {/* Program primary details */}
-      <AntdFlex vertical gap={22}>
+      <AntdFlex vertical gap={20}>
         <AntdTypography.Text className="fs-5 fw-medium">
           {translator("settings.program.programInfo.programPrimary")}
         </AntdTypography.Text>
 
         <AntdFlex vertical className="px-0.5">
           <AntdRow gutter={152}>
+            {isBOSProgram && (
+              <AntdCol span={8}>
+                <CustomAsteriskMark value="Bos" />
+                <AntdForm.Item
+                  required
+                  name="board_of_study_uid" // Assuming this is your form field name
+                  rules={[
+                    {
+                      required: !isDraft,
+                      message: "Select BOS Field",
+                    },
+                  ]}
+                  validateTrigger={["onBlur", "onChange"]}
+                >
+                  <AntdSelect options={BosListDropDownData} onChange={handleOnParentChange} />
+                </AntdForm.Item>
+              </AntdCol>
+            )}
             <AntdCol span={8} style={{ display: isEducationalUnit ? "block" : "none" }}>
               <CustomAsteriskMark
                 value={translator("settings.program.programInfo.label.educationalUnit")}
@@ -154,7 +195,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 ]}
                 validateTrigger={["onBlur", "onChange"]}
               >
-                <AntdSelect disabled={isViewMode} options={educationalUnitOptions} />
+                <AntdSelect disabled={isViewMode || isDataFetched} options={educationalUnitOptions} />
               </AntdForm.Item>
             </AntdCol>
             <AntdCol span={8}>
@@ -184,7 +225,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 validateTrigger={["onBlur", "onChange"]}
               >
                 <AntdInput
-                  disabled={isViewMode}
+                  disabled={isViewMode || isDataFetched}
                   placeholder={translator("settings.program.programInfo.placeholder.programName")}
                   onBlur={handleOnProgramName}
                 />
@@ -203,7 +244,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 ]}
                 validateTrigger={["onBlur", "onChange"]}
               >
-                <AntdSelect disabled={isEditMode || isViewMode} options={programTypesOptions} />
+                <AntdSelect disabled={isEditMode || isViewMode || isDataFetched} options={programTypesOptions} />
               </AntdForm.Item>
             </AntdCol>
             <AntdCol span={8}>
@@ -220,12 +261,13 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 validateTrigger={["onBlur", "onChange"]}
               >
                 <AntdSelect
-                  disabled={isEditMode || isViewMode}
+                  disabled={isEditMode || isViewMode || isDataFetched}
                   options={eduLevelOptions}
                   onChange={handleOnEducationlevelChange}
                 />
               </AntdForm.Item>
             </AntdCol>
+
             <AntdCol span={8} style={{ display: isDepartment ? "block" : "none" }}>
               <CustomAsteriskMark
                 value={translator("settings.program.programInfo.label.department")}
@@ -244,32 +286,35 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 validateTrigger={["onBlur", "onChange"]}
               >
                 <AntdSelect
-                  disabled={isEditMode || isViewMode}
+                  disabled={isEditMode || isViewMode || isDataFetched}
                   options={departmentOptions}
                   onChange={handleOnDepartmentChange}
                 />
               </AntdForm.Item>
             </AntdCol>
-            <AntdCol span={8}>
-              <CustomAsteriskMark value={translator("settings.program.programInfo.label.commencementYear")} />
-              <AntdForm.Item
-                required
-                name={COMMENCEMENT_YEAR}
-                rules={[
-                  {
-                    required: !isDraft,
-                    message: translator("settings.program.programInfo.message.commencementYear"),
-                  },
-                ]}
-                validateTrigger={["onBlur", "onChange"]}
-              >
-                <AntdSelect
-                  disabled={isEditMode || isViewMode}
-                  options={commencementYearOptions}
-                  onChange={handleOnCommencementYearChange}
-                />
-              </AntdForm.Item>
-            </AntdCol>
+
+            {!isBOSProgram && (
+              <AntdCol span={8}>
+                <CustomAsteriskMark value={translator("settings.program.programInfo.label.commencementYear")} />
+                <AntdForm.Item
+                  required
+                  name={COMMENCEMENT_YEAR}
+                  rules={[
+                    {
+                      required: !isDraft,
+                      message: translator("settings.program.programInfo.message.commencementYear"),
+                    },
+                  ]}
+                  validateTrigger={["onBlur", "onChange"]}
+                >
+                  <AntdSelect
+                    disabled={isEditMode || isViewMode}
+                    options={commencementYearOptions}
+                    onChange={handleOnCommencementYearChange}
+                  />
+                </AntdForm.Item>
+              </AntdCol>
+            )}
             <AntdCol span={8}>
               <CustomAsteriskMark
                 value={translator("settings.program.programInfo.label.enrollmentNumber")}
@@ -293,7 +338,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 validateTrigger={["onBlur", "onChange"]}
               >
                 <AntdInput
-                  disabled={isEditMode || isViewMode}
+                  disabled={isEditMode || isViewMode || isDataFetched}
                   placeholder={translator("settings.program.programInfo.placeholder.enrollmentNumber")}
                 />
               </AntdForm.Item>
@@ -304,121 +349,171 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
       <AntdDivider />
 
       {/* Parent program, Faculty and code details */}
-      <AntdFlex vertical gap={22}>
+      <AntdFlex vertical gap={20}>
         <AntdTypography.Text className="fs-5 fw-medium">
           {translator("settings.program.programInfo.parentProgramfacultyTitle")}
         </AntdTypography.Text>
 
         <AntdFlex vertical className="px-0.5">
           <AntdRow gutter={152}>
-            <AntdCol span={8}>
-              <CustomAsteriskMark
-                value={translator("settings.program.programInfo.label.parentProgram")}
-                isTooltip={true}
-                toolipText={translator("settings.program.programInfo.parentProgram")}
-              />
-              <AntdForm.Item
-                required
-                name={MAP_TO_PARENT_PROGRAM}
-                rules={[
-                  {
-                    required: !isDraft,
-                    message: translator("settings.program.programInfo.message.parentProgram"),
-                  },
-                ]}
-                validateTrigger={["onBlur", "onChange"]}
-              >
-                <AntdSelect
-                  disabled={isEditMode || isViewMode}
-                  options={parentProgramOptions}
-                  onChange={handleOnParentChange}
+            {!isBOSProgram && (
+              <AntdCol span={8}>
+                <CustomAsteriskMark
+                  value={translator("settings.program.programInfo.label.parentProgram")}
+                  isTooltip={true}
+                  toolipText={translator("settings.program.programInfo.parentProgram")}
                 />
-              </AntdForm.Item>
-            </AntdCol>
-            <AntdCol span={8}>
-              <CustomAsteriskMark value={translator("settings.program.programInfo.label.facultyOfStudy")} />
-              <AntdForm.Item
-                required
-                name={FACULTY_OF_STUDY}
-                rules={[
-                  {
-                    required: !isDraft,
-                    message: translator("settings.program.programInfo.message.facultyOfStudy"),
-                  },
-                ]}
-                validateTrigger={["onBlur", "onChange"]}
-              >
-                <AntdSelect
-                  disabled={facultyDisabled || isEditMode || isViewMode}
-                  options={facultiesOptions}
-                  onChange={handleOnFacultyChange}
+                <AntdForm.Item
+                  required
+                  name={MAP_TO_PARENT_PROGRAM}
+                  rules={[
+                    {
+                      message: translator("settings.program.programInfo.message.parentProgram"),
+                    },
+                  ]}
+                  validateTrigger={["onBlur", "onChange"]}
+                >
+                  <AntdSelect
+                    disabled={isEditMode || isViewMode}
+                    options={parentProgramOptions}
+                    onChange={handleOnParentChange}
+                  />
+                </AntdForm.Item>
+              </AntdCol>
+            )}
+            <>
+              {!isBOSProgram && (
+                <AntdCol span={8}>
+                  <CustomAsteriskMark value="BOS Program" isTooltip={true} toolipText="Map To BOS Program" />
+                  <AntdForm.Item
+                    required
+                    name="bos_program_code" // Assuming this is your form field name
+                    validateTrigger={["onBlur", "onChange"]}
+                  >
+                    <AntdSelect options={BosProgramListDropDownData} onChange={handleFetchBosProgramData} />
+                  </AntdForm.Item>
+                </AntdCol>
+              )}
+            </>
+            {isBOSProgram && (
+              <AntdCol span={8}>
+                <CustomAsteriskMark
+                  value="BOS Program Code"
+                  isTooltip={true}
+                  toolipText="BOS Program Should be unique and alpha numeric"
                 />
-              </AntdForm.Item>
-            </AntdCol>
-            <AntdCol span={8}>
-              <CustomAsteriskMark value={translator("settings.program.programInfo.label.subFacultyOfStudy")} />
-              <AntdForm.Item
-                required
-                name={SUB_FACULTY_OF_STUDY}
-                rules={[
-                  {
-                    required: !isDraft,
-                    message: translator("settings.program.programInfo.message.subFacultyOfStudy"),
-                  },
-                ]}
-                validateTrigger={["onBlur", "onChange"]}
-              >
-                <AntdSelect disabled={isEditMode || isViewMode} options={subFacultiesOptions} />
-              </AntdForm.Item>
-            </AntdCol>
-            <AntdCol span={8}>
-              <AntdForm.Item
-                label={
-                  <span>
-                    {translator("settings.program.programInfo.label.instituteProgramCode")}
-                    <AntdTooltip
-                      placement="right"
-                      title={translator("settings.program.programInfo.instituteProgramCode")}
-                    >
-                      <InfoCircleOutlined
-                        className="mb-0.5"
-                        style={{ color: themeConfig.token.secondaryGrey, marginLeft: 8 }}
-                      />
-                    </AntdTooltip>
-                  </span>
-                }
-                name={INSTITUTE_PROGRAM_CODE}
-                rules={[
-                  {
-                    pattern: clientIdExp,
-                    message: translator("settings.program.programInfo.message.instituteProgramCodeAlphanumeric"),
-                  },
-                ]}
-                validateTrigger={["onBlur", "onChange"]}
-              >
-                <AntdInput
-                  disabled={isViewMode}
-                  placeholder={translator("settings.program.programInfo.placeholder.instituteProgramCode")}
-                />
-              </AntdForm.Item>
-            </AntdCol>
-            <AntdCol span={8}>
-              <CustomAsteriskMark value={translator("settings.program.programInfo.label.blunodeProgramCode")} />
-              <AntdForm.Item
-                name={IS_BLUNODE_PROGRAM_CODE}
-                rules={[
-                  {
-                    required: !isDraft,
-                    message: translator("settings.program.programInfo.message.blunodeProgramCode"),
-                  },
-                ]}
-              >
-                <AntdRadio.Group disabled={isEditMode || isViewMode}>
-                  <AntdRadio value={true}>{translator("settings.program.programInfo.newSystemGenerated")}</AntdRadio>
-                  <AntdRadio value={false}>{translator("settings.program.programInfo.newEnterManually")}</AntdRadio>
-                </AntdRadio.Group>
-              </AntdForm.Item>
-            </AntdCol>
+                <AntdForm.Item
+                  className="mb-0"
+                  required
+                  name="bos_program_code"
+                  rules={[
+                    {
+                      required: !isDraft,
+                      message: "Please Select Bos Program Code",
+                    },
+                    {
+                      pattern: clientIdExp,
+                      message: "BOS Program Should be alpha numeric",
+                    },
+                  ]}
+                  validateTrigger={["onBlur", "onChange"]}
+                >
+                  <AntdInput disabled={isEditMode || isViewMode} placeholder="BOS Program Code" />
+                </AntdForm.Item>
+              </AntdCol>
+            )}
+            {!isBOSProgram && (
+              <AntdCol span={8}>
+                <CustomAsteriskMark value={translator("settings.program.programInfo.label.facultyOfStudy")} />
+                <AntdForm.Item
+                  required
+                  name={FACULTY_OF_STUDY}
+                  rules={[
+                    {
+                      required: !isDraft,
+                      message: translator("settings.program.programInfo.message.facultyOfStudy"),
+                    },
+                  ]}
+                  validateTrigger={["onBlur", "onChange"]}
+                >
+                  <AntdSelect
+                    disabled={facultyDisabled || isEditMode || isViewMode}
+                    options={facultiesOptions}
+                    onChange={handleOnFacultyChange}
+                  />
+                </AntdForm.Item>
+              </AntdCol>
+            )}
+            {!isBOSProgram && (
+              <AntdCol span={8}>
+                <CustomAsteriskMark value={translator("settings.program.programInfo.label.subFacultyOfStudy")} />
+                <AntdForm.Item
+                  required
+                  name={SUB_FACULTY_OF_STUDY}
+                  rules={[
+                    {
+                      required: !isDraft,
+                      message: translator("settings.program.programInfo.message.subFacultyOfStudy"),
+                    },
+                  ]}
+                  validateTrigger={["onBlur", "onChange"]}
+                >
+                  <AntdSelect disabled={isEditMode || isViewMode || isDataFetched} options={subFacultiesOptions} />
+                </AntdForm.Item>
+              </AntdCol>
+            )}
+            {!isBOSProgram && (
+              <AntdCol span={8}>
+                <AntdForm.Item
+                  label={
+                    <span>
+                      {translator("settings.program.programInfo.label.instituteProgramCode")}
+                      <AntdTooltip
+                        placement="right"
+                        title={translator("settings.program.programInfo.instituteProgramCode")}
+                      >
+                        <InfoCircleOutlined
+                          className="mb-0.5"
+                          style={{ color: themeConfig.token.secondaryGrey, marginLeft: 8 }}
+                        />
+                      </AntdTooltip>
+                    </span>
+                  }
+                  name={INSTITUTE_PROGRAM_CODE}
+                  rules={[
+                    {
+                      pattern: clientIdExp,
+                      message: translator("settings.program.programInfo.message.instituteProgramCodeAlphanumeric"),
+                    },
+                  ]}
+                  validateTrigger={["onBlur", "onChange"]}
+                >
+                  <AntdInput
+                    disabled={isViewMode}
+                    placeholder={translator("settings.program.programInfo.placeholder.instituteProgramCode")}
+                  />
+                </AntdForm.Item>
+              </AntdCol>
+            )}
+            {!isBOSProgram && (
+              <AntdCol span={8}>
+                <CustomAsteriskMark value={translator("settings.program.programInfo.label.blunodeProgramCode")} />
+                <AntdForm.Item
+                  name={IS_BLUNODE_PROGRAM_CODE}
+                  rules={[
+                    {
+                      required: !isDraft,
+                      message: translator("settings.program.programInfo.message.blunodeProgramCode"),
+                    },
+                  ]}
+                >
+                  <AntdRadio.Group disabled={isEditMode || isViewMode}>
+                    <AntdRadio value={true}>{translator("settings.program.programInfo.newSystemGenerated")}</AntdRadio>
+                    <AntdRadio value={false}>{translator("settings.program.programInfo.newEnterManually")}</AntdRadio>
+                  </AntdRadio.Group>
+                </AntdForm.Item>
+              </AntdCol>
+            )}
 
             <AntdCol span={8}>
               <AntdForm.Item
@@ -437,6 +532,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 validateTrigger={["onBlur", "onChange"]}
               >
                 <AntdInput
+                  className="mt-1.5"
                   disabled={isEditMode || isViewMode}
                   placeholder={translator("settings.program.programInfo.placeholder.programCode")}
                   onBlur={handleOnManualProgramCode}
@@ -451,7 +547,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
       {/* Applicability Details */}
       <AntdFlex
         vertical
-        gap={22}
+        gap={20}
         style={{ display: isFyAcademicsApplicable || isBranchTransferApplicable ? "block" : "none" }}
       >
         <AntdTypography.Text className="fs-5 fw-medium">
@@ -506,86 +602,91 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
       </AntdFlex>
 
       {/* Implementation of CBCS/ Elective Course Details */}
-      <AntdFlex vertical gap={22}>
-        <AntdTypography.Text className="fs-5 fw-medium">
-          {translator("settings.program.programInfo.cbcsElectiveSystem")}
-        </AntdTypography.Text>
+      {!isBOSProgram && (
+        <AntdFlex vertical gap={22}>
+          <AntdTypography.Text className="fs-5 fw-medium">
+            {translator("settings.program.programInfo.cbcsElectiveSystem")}
+          </AntdTypography.Text>
 
-        <AntdFlex vertical className="px-0.5">
-          <AntdRow gutter={152}>
-            <AntdCol span={8}>
-              <CustomAsteriskMark value={translator("settings.program.programInfo.label.cbcsElectiveSystem")} />
-              <AntdForm.Item
-                name={CBCS_OR_ELECTIVE_COURSE}
-                rules={[
-                  {
-                    required: !isDraft,
-                    message: translator("settings.program.programInfo.message.cbcsElectiveSystem"),
-                  },
-                ]}
-              >
-                <AntdRadio.Group disabled={isViewMode}>
-                  <AntdRadio value={true}>{translator("settings.program.programInfo.yes")}</AntdRadio>
-                  <AntdRadio value={false}>{translator("settings.program.programInfo.no")}</AntdRadio>
-                </AntdRadio.Group>
-              </AntdForm.Item>
-            </AntdCol>
-            <AntdCol span={8}>
-              <CustomAsteriskMark value={translator("settings.program.programInfo.label.yearOfImplementation")} />
-              <AntdForm.Item
-                required
-                name={YEAR_OF_IMPLEMENTATION}
-                rules={[
-                  {
-                    required: !isDraft,
-                    message: translator("settings.program.programInfo.message.yearOfImplementation"),
-                  },
-                ]}
-                validateTrigger={["onBlur", "onChange"]}
-              >
-                <AntdSelect disabled={isViewMode} options={yearOfImplementationOptions} />
-              </AntdForm.Item>
-            </AntdCol>
-            <AntdCol span={8}>
-              <AntdForm.Item name={DOCUMENT} label={translator("settings.program.programInfo.label.documentUpload")}>
-                <AntdUpload
-                  disabled={isViewMode}
-                  beforeUpload={beforeUpload}
-                  accept=".pdf,.doc,.docx,.txt,"
-                  onChange={onFileChange}
-                  maxCount={1}
-                  itemRender={() => null}
+          <AntdFlex vertical className="px-0.5">
+            <AntdRow gutter={152}>
+              <AntdCol span={8}>
+                <CustomAsteriskMark value={translator("settings.program.programInfo.label.cbcsElectiveSystem")} />
+                <AntdForm.Item
+                  name={CBCS_OR_ELECTIVE_COURSE}
+                  rules={[
+                    {
+                      required: !isDraft,
+                      message: translator("settings.program.programInfo.message.cbcsElectiveSystem"),
+                    },
+                  ]}
                 >
-                  <AntdButton icon={<UploadOutlined />}>
-                    {translator("settings.program.programInfo.button.uploadBtn")}
-                  </AntdButton>
-                </AntdUpload>
-                <AntdTypography.Text type="secondary" className="fs-3">
-                  {translator("visiosnAndMission.universityOrInstitue.maximunupload")}{" "}
-                </AntdTypography.Text>
-                {customItemRender()}
-              </AntdForm.Item>
-            </AntdCol>
-            {isDeleteDocModalOpen && (
-              <CustomModal
-                title={translator("documents.deleteModalTitle")}
-                isOpen={isDeleteDocModalOpen}
-                closable={false}
-                footer={null}
-                width={700}
-                primaryButtonText={translator("documents.delete")}
-                cancelText={translator("documents.cancel")}
-                handlePrimaryButtonClick={onConfirmDocumentDeleteClick}
-                handleOnCancel={handleCancelDocModalClick}
-                isDanger={true}
-                className="rs-org-modal rs-org-modal-sm"
-              >
-                {translator("documents.deleteModalContent")}
-              </CustomModal>
-            )}
-          </AntdRow>
+                  <AntdRadio.Group disabled={isViewMode}>
+                    <AntdRadio value={true}>{translator("settings.program.programInfo.yes")}</AntdRadio>
+                    <AntdRadio value={false}>{translator("settings.program.programInfo.no")}</AntdRadio>
+                  </AntdRadio.Group>
+                </AntdForm.Item>
+              </AntdCol>
+
+              <AntdCol span={8}>
+                <CustomAsteriskMark value={translator("settings.program.programInfo.label.yearOfImplementation")} />
+                <AntdForm.Item
+                  required
+                  name={YEAR_OF_IMPLEMENTATION}
+                  rules={[
+                    {
+                      required: !isDraft,
+                      message: translator("settings.program.programInfo.message.yearOfImplementation"),
+                    },
+                  ]}
+                  validateTrigger={["onBlur", "onChange"]}
+                >
+                  <AntdSelect disabled={isViewMode} options={yearOfImplementationOptions} />
+                </AntdForm.Item>
+              </AntdCol>
+
+              <AntdCol span={8}>
+                <AntdForm.Item name={DOCUMENT} label={translator("settings.program.programInfo.label.documentUpload")}>
+                  <AntdUpload
+                    disabled={isViewMode}
+                    beforeUpload={beforeUpload}
+                    accept=".pdf,.doc,.docx,.txt,"
+                    onChange={onFileChange}
+                    maxCount={1}
+                    itemRender={() => null}
+                  >
+                    <AntdButton icon={<UploadOutlined />}>
+                      {translator("settings.program.programInfo.button.uploadBtn")}
+                    </AntdButton>
+                  </AntdUpload>
+                  <AntdTypography.Text type="secondary" className="fs-3">
+                    {translator("visiosnAndMission.universityOrInstitue.maximunupload")}{" "}
+                  </AntdTypography.Text>
+                  {customItemRender()}
+                </AntdForm.Item>
+              </AntdCol>
+
+              {isDeleteDocModalOpen && (
+                <CustomModal
+                  title={translator("documents.deleteModalTitle")}
+                  isOpen={isDeleteDocModalOpen}
+                  closable={false}
+                  footer={null}
+                  width={700}
+                  primaryButtonText={translator("documents.delete")}
+                  cancelText={translator("documents.cancel")}
+                  handlePrimaryButtonClick={onConfirmDocumentDeleteClick}
+                  handleOnCancel={handleCancelDocModalClick}
+                  isDanger={true}
+                  className="rs-org-modal rs-org-modal-sm"
+                >
+                  {translator("documents.deleteModalContent")}
+                </CustomModal>
+              )}
+            </AntdRow>
+          </AntdFlex>
         </AntdFlex>
-      </AntdFlex>
+      )}
     </AntdFlex>
   );
 };

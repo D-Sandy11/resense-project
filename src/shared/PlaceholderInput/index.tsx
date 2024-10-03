@@ -3,11 +3,6 @@ import { DownloadOutlined } from "@/core/AntdIconsWrappers";
 import { Button, Dropdown, Input, Menu } from "antd";
 import React, { useRef, useState } from "react";
 
-// interface Placeholder {
-//   label: string;
-//   value: string;
-// }
-
 interface IPlaceholderInput {
   placeholders: any;
   value?: string;

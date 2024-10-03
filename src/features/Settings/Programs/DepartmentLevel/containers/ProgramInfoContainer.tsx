@@ -21,6 +21,9 @@ import programApi, {
   useFetchProgramQuery,
   useFetchYearOfImplementationOptionsQuery,
   useValidateProgramNameMutation,
+  useBosListQuery,
+  useBosProgramListQuery,
+  useLazyBosProgramDataQuery,
 } from "@/features/Settings/Programs/api";
 
 import {
@@ -32,7 +35,11 @@ import {
 } from "@/features/Settings/Programs/constants";
 import { NA, PROGRAM_TYPES } from "@/features/Settings/constants";
 import { ERROR } from "@/utils/constants/appConstants";
-import { IErrorResponse } from "@/features/Settings/settings";
+import {
+  IBluNodeCodeErrorResponse,
+  IInstituteCodeErrorResponse,
+  IProgramNameErrorResponse,
+} from "@/features/Settings/settings";
 
 import translator from "@/i18n/translator";
 import { APIContext } from ".";
@@ -84,6 +91,7 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
   const selectedParentProgram = AntdForm.useWatch(MAP_TO_PARENT_PROGRAM, form);
   const selectedCommencementYear = AntdForm.useWatch(COMMENCEMENT_YEAR, form);
   const selectedDocument = AntdForm.useWatch(DOCUMENT, form);
+  const [isDataFetched, setIsDataFetched] = useState(false); // Initial state is false
 
   // Fetch login details from reducer
   const {
@@ -99,6 +107,30 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
   const { data: systemConstantsData } = useFetchProgramStructureConstantsQuery({
     value: [PROGRAM_TYPES],
   });
+
+  // query to fetch of dropdown
+  // const { data: BosDropdownData } = useBosProgramDataQuery({});
+
+  const { data: BosListDropDown } = useBosListQuery({});
+
+  const { data: BosProgramListDropDown } = useBosProgramListQuery({});
+
+  const [fetchBosProgramData] = useLazyBosProgramDataQuery();
+
+  const handleFetchBosProgramData = (uid: string) => {
+    fetchBosProgramData({ uid })
+      .unwrap()
+      .then((response) => {
+        // Assuming the API response contains the necessary form fields data
+        const data = response.data.attributes;
+        form.setFieldsValue(data);
+        // Update state to true once data is set
+        setIsDataFetched(true);
+      })
+      .catch((error) => {
+        console.error("Failed to fetch approval data:", error);
+      });
+  };
 
   // Query to fetch Education level data
   const { data: educationLevelAndCommencementYear } = useFetchEduLevelFacultyCommYearOptionsQuery({});
@@ -173,11 +205,11 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
     if (response?.data?.success) {
       form.setFieldValue(PROGRAM_NAME, programName);
     } else {
-      const error = response.error as IErrorResponse;
+      const error = response.error as IProgramNameErrorResponse;
       form.setFields([
         {
           name: PROGRAM_NAME,
-          errors: [`${error.data.base[0] || "Something went wrong"}`],
+          errors: [`${error.data.name[0] || "Something went wrong"}`],
         },
       ]);
     }
@@ -194,11 +226,32 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
     if (response?.data?.success) {
       form.setFieldValue(BLUNODE_PROGRAM_CODE, programCode);
     } else {
-      const error = response.error as IErrorResponse;
+      const error = response.error as IBluNodeCodeErrorResponse;
       form.setFields([
         {
           name: BLUNODE_PROGRAM_CODE,
-          errors: [`${error.data.base[0] || "Something went wrong"}`],
+          errors: [`${error.data.blunode_program_code[0] || "Something went wrong"}`],
+        },
+      ]);
+    }
+  };
+
+  //Handle on program change
+  const handleOnInstituteProgramCode = async (event: { target: { value: string } }) => {
+    const instituteCode = event.target.value;
+    const response = await validateProgramNameMutation({
+      column_name: INSTITUTE_PROGRAM_CODE,
+      column_value: instituteCode,
+    });
+
+    if (response?.data?.success) {
+      form.setFieldValue(INSTITUTE_PROGRAM_CODE, instituteCode);
+    } else {
+      const error = response.error as IInstituteCodeErrorResponse;
+      form.setFields([
+        {
+          name: INSTITUTE_PROGRAM_CODE,
+          errors: [`${error.data.institute_program_code[0] || "Something went wrong"}`],
         },
       ]);
     }
@@ -437,6 +490,7 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
       handleOnDepartmentChange={handleOnDepartmentChange}
       handleOnCommencementYearChange={handleOnCommencementYearChange}
       handleOnManualProgramCode={handleOnManualProgramCode}
+      handleOnInstituteProgramCode={handleOnInstituteProgramCode}
       handleOnParentChange={handleOnParentChange}
       beforeUpload={beforeUpload}
       onFileChange={onFileChange}
@@ -454,6 +508,10 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
       handleCancelDocModalClick={handleCancelDocModalClick}
       onConfirmDocumentDeleteClick={onConfirmDocumentDeleteClick}
       isDeleteDocModalOpen={isDeleteDocModalOpen}
+      BosListDropDown={BosListDropDown}
+      BosProgramListDropDown={BosProgramListDropDown}
+      handleFetchBosProgramData={handleFetchBosProgramData}
+      isDataFetched={isDataFetched}
     />
   );
 };
