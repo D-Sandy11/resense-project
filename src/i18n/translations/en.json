@@ -1238,7 +1238,7 @@
       "options": "Please enter options",
       "question": "Please enter question",
       "questionType": "Please enter question type",
-      "difficultyLevel": "Please enter difficulty level"
+      "difficultyLevel": "Please select difficulty level"
     },
     "modal": {
       "selectQuestionType": "Select Question Type",
