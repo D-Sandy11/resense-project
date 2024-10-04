@@ -90,7 +90,7 @@ const NewCustomActionPopoverComponent: React.FC<INewCustomActionPopoverComponent
           formName={formName}
           width={1000}
           closable={false}
-          primaryButtonText={translator("settings.program.button.continue")}
+          primaryButtonText={translator("settings.program.button.saveAndnext")} //settings.program.button.continue
           cancelText={translator("settings.program.button.cancel")}
           handleOnCancel={toggleModal}
           handleOnSubmit={handleOnEditSubmit}

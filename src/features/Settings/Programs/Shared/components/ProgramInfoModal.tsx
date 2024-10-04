@@ -291,10 +291,10 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                     required: !isDraft,
                     message: translator("settings.program.programInfo.message.enrollmentNumber"),
                   },
-                  {
-                    pattern: clientIdExp,
-                    message: translator("settings.program.programInfo.message.enrollmentAlphanumeric"),
-                  },
+                  // {
+                  //   pattern: clientIdExp,
+                  //   message: translator("settings.program.programInfo.message.enrollmentAlphanumeric"),
+                  // },
                 ]}
                 validateTrigger={["onBlur", "onChange"]}
               >

@@ -488,11 +488,11 @@
     "program": {
       "departmentTitle": "Department-level Programs",
       "createDepartmentTitle": "Create Department-level Program",
-      "editDepartmentTitle": "Edit Department-level Programs",
+      "editDepartmentTitle": "Edit Department-level Program",
       "viewDepartmentTitle": "View Department-level Program",
       "instituteTitle": "Institute-level Programs",
       "createInstituteTitle": "Create Institute-level Program",
-      "editInstituteTitle": "Edit Institute-level Programs",
+      "editInstituteTitle": "Edit Institute-level Program",
       "viewInstituteTitle": "View Institute-level Program",
       "activeProgram": "Active Programs",
       "draftProgram": "Draft Programs ",
@@ -671,6 +671,7 @@
     "cancelInvitation": "Cancel Invitation",
     "cancelButtonText": "Cancel",
     "closeProgram": "Close Program",
+    "editCloseProgram": "Edit Close Program",
     "create": "Create",
     "download": "Download Report",
     "setAywisePlacement": "Set Terms AY-wise",
@@ -690,7 +691,8 @@
       "create": "Create",
       "set": "Set",
       "done": "Done",
-      "closeProgram": "Close Program"
+      "closeProgram": "Close Program",
+      "editCloseProgram": "Update Closed Program"
     }
   },
   "deleteConfirmationModalMsg": "Are you sure you want to delete ",

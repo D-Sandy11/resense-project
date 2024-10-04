@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 // import { IAction } from "@/shared/NewCustomActionPopover/newCustomActionPopover";
 import ActionPopoverContainer from "./Shared/containers/ActionPopoverContainer";
-import { DELETE, EDIT, CLOSE_PROGRAM } from "../constants";
+import { DELETE, EDIT, CLOSE_PROGRAM, EDIT_CLOSE_PROGRAM } from "../constants";
 import { SETTINGS_ROUTES } from "@/utils/constants/routeConstants";
 import { FORM_KEYS, PROGRAM_STATUS } from "./constants";
 import ProgramsListContainer from "./ProgramsListContainer";
@@ -86,6 +86,7 @@ const programIntakeInitialValues = {
 };
 
 export const initialValues: any = {
+  //[DOCUMENT]: [],
   [PROGRAM_NAME]: "",
   [PROGRAM_TYPE]: "",
   [EDUCATION_LEVEL]: "",
@@ -198,10 +199,10 @@ export const fetchSelectedProgramType = (type: string) => {
 };
 
 // Action list configuration
-export const programActionList = (status: string, item: IProgramAttributes) => {
+export const programActionList = (item: IProgramAttributes) => {
   const actions = [];
 
-  if (item.is_editable) {
+  if (item.is_editable && item.status !== PROGRAM_STATUS.CLOSED) {
     actions.push({
       key: EDIT,
       value: "modal.edit",
@@ -216,18 +217,22 @@ export const programActionList = (status: string, item: IProgramAttributes) => {
       modalTitle: "settings.program.modalTitle.delete",
     });
   }
-
-  if (item.status !== PROGRAM_STATUS.DRAFT && item.status !== PROGRAM_STATUS.CLOSED) {
+  //&& item.status !== PROGRAM_STATUS.CLOSED
+  if (item.status === PROGRAM_STATUS.ACTIVE) {
     actions.push({
       key: CLOSE_PROGRAM,
       value: "modal.closeProgram",
-      modalTitle:
-        status === PROGRAM_STATUS.CLOSED
-          ? "settings.program.modalTitle.editclosed"
-          : "settings.program.modalTitle.close",
+      modalTitle: "settings.program.modalTitle.close",
     });
   }
 
+  if (item.status === PROGRAM_STATUS.CLOSED) {
+    actions.push({
+      key: EDIT_CLOSE_PROGRAM,
+      value: "modal.editCloseProgram",
+      modalTitle: "settings.program.modalTitle.editclosed",
+    });
+  }
   return actions;
 };
 

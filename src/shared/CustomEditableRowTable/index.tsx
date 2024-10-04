@@ -7,6 +7,7 @@ import { EditableRow, EditableCell } from "@/features/Settings/Programs/Shared/E
 import { CustomTable } from "@/shared/CustomTable";
 import { DELETE } from "@/assets/all-svg";
 import HTMLReactParser from "html-react-parser/lib/index";
+import CustomAsteriskMark from "../CustomAsteriskMark";
 
 interface EditableColumnType<T> extends ColumnType<T> {
   editable?: boolean;
@@ -186,6 +187,8 @@ export const CustomEditableRowTable = <T extends object>({
           ? {
               type: "radio",
               selectedRowKeys: [selectedRowKey],
+              columnTitle: <CustomAsteriskMark value="Default" />,
+              columnWidth: 80,
               onChange: (selectedRowKeys: any) => {
                 const selectedRecord = data.find((item) => (item as any)[rowKey] === selectedRowKeys[0]);
                 if (selectedRecord) {
