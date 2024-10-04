@@ -42,4 +42,8 @@ export const modalConfig: IModalConfig = {
     primaryButtonText: "modal.buttons.closeProgram",
     primaryButtonType: "Primary",
   },
+  editCloseProgram: {
+    primaryButtonText: "modal.buttons.editCloseProgram",
+    primaryButtonType: "Primary",
+  },
 };

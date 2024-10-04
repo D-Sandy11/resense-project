@@ -18,7 +18,7 @@ import { ACADEMIC_PATTERN_CONSTANTS } from "../../../AcademicMasters/ProgramStru
 import { FORM_KEYS } from "../../constants";
 import { getLabelFromValue } from "@/utils/mapKeyWithLabels";
 import { yesOrNoSelectOptions } from "../../../utils";
-import { examPatterColumn, termTypesColumns } from "../../utils";
+import { examPatterColumn } from "../../utils";
 import translator from "@/i18n/translator";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 
@@ -237,17 +237,15 @@ const ProgramStructureModal: React.FC<IProgramStructureModal> = ({
                     {getLabelFromValue(programStructureData?.apply_promotion_algo, yesOrNoSelectOptions)}
                   </Text>
                 </AntdCol>
-              </AntdRow>
-            </AntdFlex>
-            <AntdFlex vertical className="px-0.5">
-              <AntdRow gutter={152}>
+
                 <AntdCol span={8}>
-                  <CustomTable
-                    dataSource={programStructureData?.term_type}
-                    columns={termTypesColumns()}
-                    isPagination={false}
-                    className="rs-org-table-with-footer class-details-table"
-                  />
+                  <Text className="fs-3 form-label-text d-block mb-0.5">
+                    {translator("settings.academicMasters.programStructure.termType")}{" "}
+                  </Text>
+
+                  <Text className="fs-4 form-text">
+                    {programStructureData?.term_type.map((item: { term_item: string }) => item.term_item).join(", ")}
+                  </Text>
                 </AntdCol>
               </AntdRow>
             </AntdFlex>

@@ -23,7 +23,7 @@ import { InfoCircleOutlined, UploadOutlined } from "@/core/AntdIconsWrappers";
 import translator from "@/i18n/translator";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import { clientIdExp, programCodeRegex } from "@/utils/constants/validateConstant";
-import { DIPLOMA_KEY, ENGG_KEY, FORM_KEYS, UG_KEY } from "../../constants";
+import { DIPLOMA_KEY, FORM_KEYS, UG_KEY } from "../../constants";
 import { UNIVERSITY } from "@/features/Settings/constants";
 import { ISelectOption } from "@/features/Settings/settings";
 
@@ -113,7 +113,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
   facultyDisabled = false,
   selectedBlunodeProgramCode,
   selectedEducationLevel,
-  selectedSubFacultyOfStudy,
+  //selectedSubFacultyOfStudy,
   customItemRender,
   orgType,
   isDraft,
@@ -129,16 +129,15 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
   isDataFetched,
 }) => {
   //To check if FyAcademicsApplicable applicable or not
-  const isFyAcademicsApplicable = selectedEducationLevel === UG_KEY && selectedSubFacultyOfStudy === ENGG_KEY;
   const location = useLocation();
   const isBOSProgram = location.pathname.includes("BOSProgram") || location.search.includes("BOSProgram");
 
-  console.log("isBOSProgram ==>" + isBOSProgram);
+  const isFyAcademicsApplicable = selectedEducationLevel === UG_KEY;
+  //&& selectedSubFacultyOfStudy === ENGG_KEY; Removed conditon as per suggestion
 
   //To check if BranchTransferApplicable applicable or not
-  const isBranchTransferApplicable =
-    (selectedEducationLevel === UG_KEY || selectedEducationLevel === DIPLOMA_KEY) &&
-    selectedSubFacultyOfStudy === ENGG_KEY;
+  const isBranchTransferApplicable = selectedEducationLevel === UG_KEY || selectedEducationLevel === DIPLOMA_KEY;
+  // && selectedSubFacultyOfStudy === ENGG_KEY;
 
   //To check if orgType is University
   const isEducationalUnit = orgType === UNIVERSITY;
@@ -332,10 +331,10 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                     required: !isDraft,
                     message: translator("settings.program.programInfo.message.enrollmentNumber"),
                   },
-                  {
-                    pattern: clientIdExp,
-                    message: translator("settings.program.programInfo.message.enrollmentAlphanumeric"),
-                  },
+                  // {
+                  //   pattern: clientIdExp,
+                  //   message: translator("settings.program.programInfo.message.enrollmentAlphanumeric"),
+                  // },
                 ]}
                 validateTrigger={["onBlur", "onChange"]}
               >

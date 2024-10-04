@@ -190,7 +190,11 @@ const CustomStepperModal: React.FC<ICustomStepperModal> = ({
                 </AntdButton>
               )}
               <AntdButton form="wizardForm" danger={isDanger} type="primary" onClick={handleSubmitClick}>
-                {currentStep === steps(form, currentStep).length - 1 ? "Done" : primaryButtonText}
+                {currentStep === steps(form, currentStep).length - 1
+                  ? formName == "editProgram"
+                    ? "Update"
+                    : "Create"
+                  : primaryButtonText}
               </AntdButton>
               <AntdButton onClick={handleOnConfirmationCancel}>{cancelText}</AntdButton>
             </AntdFlex>

@@ -309,7 +309,7 @@
         "internshipDuration": "Internship Duration (Years)",
         "noOfCredits": "No. of Credits (if any)",
         "noOfCreditsPlaceholder": "Enter Number of Credits",
-        "promotionAlgorithmAndTermTypes": "Promotion Algorithm and Term Type(s)",
+        "promotionAlgorithmAndTermTypes": "Promotion Algorithm and Term Type",
         "promotionAlgorithmn": "Promotion Algorithmn",
         "termType": "Term Type(s)",
         "termTypeTooltip": "Add only if there are parallel odd batch(es)",
@@ -512,11 +512,11 @@
     "program": {
       "departmentTitle": "Department-level Programs",
       "createDepartmentTitle": "Create Department-level Program",
-      "editDepartmentTitle": "Edit Department-level Programs",
+      "editDepartmentTitle": "Edit Department-level Program",
       "viewDepartmentTitle": "View Department-level Program",
       "instituteTitle": "Institute-level Programs",
       "createInstituteTitle": "Create Institute-level Program",
-      "editInstituteTitle": "Edit Institute-level Programs",
+      "editInstituteTitle": "Edit Institute-level Program",
       "viewInstituteTitle": "View Institute-level Program",
       "activeProgram": "Active Programs",
       "draftProgram": "Draft Programs ",
@@ -696,6 +696,7 @@
     "cancelInvitation": "Cancel Invitation",
     "cancelButtonText": "Cancel",
     "closeProgram": "Close Program",
+    "editCloseProgram": "Edit Close Program",
     "create": "Create",
     "download": "Download Report",
     "setAywisePlacement": "Set Terms AY-wise",
@@ -717,7 +718,8 @@
       "set": "Set",
       "done": "Done",
       "closeProgram": "Close Program",
-      "save": "Save"
+      "save": "Save",
+      "editCloseProgram": "Update Closed Program"
     }
   },
   "deleteConfirmationModalMsg": "Are you sure you want to delete ",

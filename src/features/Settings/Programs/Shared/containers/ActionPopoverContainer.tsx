@@ -24,7 +24,7 @@ import programApi, {
 import { useFetchProgramStructureConstantsQuery } from "@/features/Settings/AcademicMasters/ProgramStructures/api";
 
 import { DEPARTMENT, FORM_KEYS, INSTITUTE, PROGRAM_STATUS, PROGRAM_TYPE } from "../../constants";
-import { CLOSE_PROGRAM, DELETE, EDIT, PROGRAM_TYPES } from "@/features/Settings/constants";
+import { CLOSE_PROGRAM, DELETE, EDIT, EDIT_CLOSE_PROGRAM, PROGRAM_TYPES } from "@/features/Settings/constants";
 import { instituteSteps, processProgramQualTitle, programActionList, steps, updatedInitialValues } from "../../utils";
 import translator from "@/i18n/translator";
 import { IProgramAttributes } from "@/features/Settings/Programs/program";
@@ -62,7 +62,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, isDep
   const [form] = AntdForm.useForm();
 
   const isEdit = selectedAction === EDIT;
-  const isClose = selectedAction === CLOSE_PROGRAM;
+  const isClose = selectedAction === CLOSE_PROGRAM || EDIT_CLOSE_PROGRAM;
   const isDelete = selectedAction === DELETE;
 
   const selectedCommencementYear = AntdForm.useWatch(COMMENCEMENT_YEAR, form);
@@ -292,7 +292,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, isDep
   return (
     <NewCustomActionPopoverComponent
       formName={formName()}
-      actionListArray={programActionList(programData?.status, item)}
+      actionListArray={programActionList(item)}
       form={form}
       isOpen={isOpen}
       togglePopoverOpen={togglePopoverOpen}
