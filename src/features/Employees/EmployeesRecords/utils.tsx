@@ -206,7 +206,6 @@ export const columns: (orgType: string) => IEmployeeColumns[] = (orgType) => {
           },
         };
       },
-      title: "",
     },
   ];
 
