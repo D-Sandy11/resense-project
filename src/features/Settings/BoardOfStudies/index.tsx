@@ -7,8 +7,9 @@ import { AntdFlex, Typography } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
 
 import { SETTINGS_ROUTES } from "@/utils/constants/routeConstants";
+import PROGRAM_MODULE from "@/features/Settings/Programs";
 
-const { BOS } = SETTINGS_ROUTES;
+const { BOS, BOS_PROGRAM } = SETTINGS_ROUTES;
 const { Title } = Typography;
 
 const BoardOfStudies: React.FC = () => {
@@ -17,6 +18,11 @@ const BoardOfStudies: React.FC = () => {
       key: BOS,
       label: translator("settings.boardOfStudies.bos"),
       children: <BoardOfStudy />,
+    },
+    {
+      key: BOS_PROGRAM,
+      label: translator("settings.boardOfStudies.bosProgram"),
+      children: <PROGRAM_MODULE />,
     },
   ];
 

@@ -27,3 +27,17 @@ export interface IProgramNameErrorResponse {
     name: string[];
   };
 }
+
+export interface IInstituteCodeErrorResponse {
+  status: number;
+  data: {
+    institute_program_code: string[];
+  };
+}
+
+export interface IBluNodeCodeErrorResponse {
+  status: number;
+  data: {
+    blunode_program_code: string[];
+  };
+}

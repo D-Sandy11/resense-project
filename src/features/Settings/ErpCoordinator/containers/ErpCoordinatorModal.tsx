@@ -23,6 +23,7 @@ import { IEditDeleteErpCoordinatorFormValues } from "../ErpCoordinator";
 interface IErpCoordinatorModal {
   formik: FormikProps<IEditDeleteErpCoordinatorFormValues>;
   erpCoordinatorType: string;
+  erpCoordinatorsList: any;
   selectedAction?: string;
 }
 
@@ -33,7 +34,12 @@ export interface UploadedFile {
   originFileObj: File;
 }
 
-const ErpCoordinatorModal: React.FC<IErpCoordinatorModal> = ({ formik, erpCoordinatorType, selectedAction = ADD }) => {
+const ErpCoordinatorModal: React.FC<IErpCoordinatorModal> = ({
+  formik,
+  erpCoordinatorType,
+  erpCoordinatorsList,
+  selectedAction = ADD,
+}) => {
   const dispatch = useAppDispatch();
 
   const { data: academicCordinatorType } = useGetErpCoordinatorsAcademicListQuery();
@@ -205,6 +211,7 @@ const ErpCoordinatorModal: React.FC<IErpCoordinatorModal> = ({ formik, erpCoordi
       academicCordinatorType={academicCordinatorType?.data}
       // handleRemoveFile={handleRemoveFile}
       handleDeleteFile={handleDeleteFile}
+      erpCoordinatorsList={erpCoordinatorsList}
     />
   );
 };

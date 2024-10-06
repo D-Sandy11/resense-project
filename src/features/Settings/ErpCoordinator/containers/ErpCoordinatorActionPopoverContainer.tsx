@@ -15,6 +15,7 @@ import { SCHEMA_NAMES } from "@/shared/DigitalOceanDocsUtils/constants";
 import { useLazyListDocumentsQuery, useUploadDocumentMutation } from "@/shared/DigitalOceanDocsUtils/api";
 import erpCoordinatorsApi, {
   useDeleteErpCoordinatorMutation,
+  useGetErpCoordinatorsListQuery,
   useLazyGetErpCoordinatorQuery,
   useUpdateErpCoordinatorMutation,
 } from "@/features/Settings/ErpCoordinator/api";
@@ -36,6 +37,7 @@ import {
 import { IDocumentsPathArray } from "@/features/Settings/ErpCoordinator/containers/ErpCoordinatorListing";
 import { validationSchema } from "@/features/Settings/ErpCoordinator/validations";
 import { SUCCESS } from "@/utils/constants/appConstants";
+import { skipToken } from "@reduxjs/toolkit/query";
 
 const ErpCoordinatorActionPopoverContainer: React.FC<IErpCoordinatorActionPopoverContainer> = ({ rowData }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -64,6 +66,15 @@ const ErpCoordinatorActionPopoverContainer: React.FC<IErpCoordinatorActionPopove
   const currentErpCoordinatorType = erpCoordinatorTypesForGetListApi.find((type) => type.label === currentPath)?.value;
 
   const [getErpCoordinatorTrigger, { isLoading: erpCoordinatorLoading }] = useLazyGetErpCoordinatorQuery();
+
+  const { data: erpCoordinatorsList } = useGetErpCoordinatorsListQuery(
+    currentErpCoordinatorType && org_uid
+      ? {
+          erp_coordinator_type: currentErpCoordinatorType,
+          org_uid,
+        }
+      : skipToken,
+  );
 
   // -------------------------------------------------------------------------------------------------------------
 
@@ -363,7 +374,12 @@ const ErpCoordinatorActionPopoverContainer: React.FC<IErpCoordinatorActionPopove
         handleOnModalCancelClick={handleOnModalCancelClick}
         className="rs-org-modal rs-org-modal-md"
       >
-        <ErpCoordinatorModal formik={formik} erpCoordinatorType={currentPath} selectedAction={selectedAction} />
+        <ErpCoordinatorModal
+          formik={formik}
+          erpCoordinatorType={currentPath}
+          erpCoordinatorsList={erpCoordinatorsList}
+          selectedAction={selectedAction}
+        />
       </CustomActionPopoverComponent>
     </ErpCoordinatoActionPopoverContext.Provider>
   );

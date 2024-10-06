@@ -15,6 +15,7 @@ import "./style.scss";
 const CustomActionPopoverComponent: React.FC<ICustomActionPopoverComponent> = ({
   actionListArray,
   formik,
+  useFormik = true,
   isOpen,
   togglePopoverOpen,
   isModalOpen,
@@ -26,6 +27,7 @@ const CustomActionPopoverComponent: React.FC<ICustomActionPopoverComponent> = ({
   children,
   className,
   handleOnModalCancelClick,
+  handlePrimaryButtonClick,
 }) => {
   //Find item from action list
   const findActionFromActionList = (item: string) => actionListArray.find((action: IAction) => action.key === item);
@@ -41,7 +43,9 @@ const CustomActionPopoverComponent: React.FC<ICustomActionPopoverComponent> = ({
   const handleOnCancel = () => {
     handleOnModalCancelClick && handleOnModalCancelClick();
     toggleModal();
-    formik.resetForm();
+    if (useFormik && formik) {
+      formik.resetForm();
+    }
   };
 
   // Content of the popover i.e listing of actions
@@ -82,7 +86,9 @@ const CustomActionPopoverComponent: React.FC<ICustomActionPopoverComponent> = ({
           primaryButtonText={translator(modalConfig[selectedAction]?.primaryButtonText) || ""}
           isDanger={modalConfig[selectedAction]?.primaryButtonType === "danger" || false}
           cancelText={translator("modal.cancelButtonText")}
-          handlePrimaryButtonClick={formik.handleSubmit}
+          handlePrimaryButtonClick={
+            useFormik && formik ? () => formik.handleSubmit() : handlePrimaryButtonClick || (() => {})
+          }
           isPrimaryButtonDisabled={isPrimaryButtonDisabled}
           handleOnCancel={handleOnCancel}
           className={className}

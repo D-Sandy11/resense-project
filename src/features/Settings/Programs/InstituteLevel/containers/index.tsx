@@ -20,6 +20,7 @@ import { PROGRAM_TYPES } from "@/features/Settings/constants";
 import { IDocumentsPathArray } from "@/features/Settings/ErpCoordinator/containers/ErpCoordinatorListing";
 import { initialValues, instituteSteps, tabItems } from "../../utils";
 import translator from "@/i18n/translator";
+import { useLocation } from "react-router-dom";
 
 interface IAPIContextType {
   uid: string;
@@ -29,6 +30,8 @@ export const APIContext = createContext<IAPIContextType | null>(null);
 
 const InstituteLevel: React.FC = () => {
   const dispatch = useAppDispatch();
+  const location = useLocation();
+  const isBOSProgram = location.pathname.includes("BOSProgram") || undefined;
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const toggleModal = () => setIsModalOpen(!isModalOpen);
@@ -100,9 +103,16 @@ const InstituteLevel: React.FC = () => {
       }
     } else if (currentStep === 2) {
       const mergedArray = [];
+
       for (const key in values) {
         if (Array.isArray(values[key])) {
-          mergedArray.push(...values[key]);
+          const yearRadioKey = `yearRadio${key}`;
+          if (key >= "1" && key <= "6" && values[yearRadioKey] === "b_no") {
+            continue; // Skip merging this array if yearRadio value is 'b_no'
+          }
+          if (Array.isArray(values[key])) {
+            mergedArray.push(...values[key]);
+          }
         }
       }
 
@@ -118,8 +128,13 @@ const InstituteLevel: React.FC = () => {
       });
 
       const { data } = response;
-      if (data?.success && isLastStep) {
-        nextStep();
+      if (data?.success) {
+        if (isDraft) {
+          setApiContextValue(null);
+          handleCancel();
+        } else if (isLastStep) {
+          nextStep();
+        }
       }
     } else {
       const response: any = await updateProgram({
@@ -204,8 +219,8 @@ const InstituteLevel: React.FC = () => {
             {translator("settings.program.instituteTitle")}
           </AntdTypography.Title>
 
-          <AntdButton type="primary" ghost onClick={toggleModal}>
-            {translator("settings.program.button.createProgram")}
+          <AntdButton type="primary" onClick={toggleModal}>
+            {isBOSProgram ? translator("Create BOS Program") : translator("settings.program.button.createProgram")}
           </AntdButton>
 
           <CustomStepperModal

@@ -68,13 +68,14 @@ const CustomStepperModal: React.FC<ICustomStepperModal> = ({
   isViewMode = false,
   confirmationTitle = "Confirm Cancellation",
   confirmationMsg = "Are you sure you want to cancel? All unsaved changes will be lost.",
-  confirmationPrimaryText = "Save As Draft",
+  confirmationPrimaryText = "Save as Draft",
   confirmationCancelText = "Yes - Cancel",
   uid = "",
 }) => {
   const [currentStep, setCurrentStep] = useState(0);
   const [isDraft, setIsDraft] = useState(false);
   const [isDirty, setIsDirty] = useState(false); // Track if the form is dirty
+  console.log(isDirty);
   const [isConfirmationModalVisible, setIsConfirmationModalVisible] = useState(false);
   const toggleConfirmationModal = () => setIsConfirmationModalVisible(!isConfirmationModalVisible);
 
@@ -91,7 +92,7 @@ const CustomStepperModal: React.FC<ICustomStepperModal> = ({
   // Handle on Finish
   const handleFinish = () => {
     //added console to avoid commit fail
-    console.log(isDirty)
+    console.log(isDirty);
     // TODO- in the edit case to go api call when we continue . so code is commented.
     // if (!isDirty && !isDraft) {
     //   // If no changes were made, skip the API call and go to the next step
@@ -183,7 +184,7 @@ const CustomStepperModal: React.FC<ICustomStepperModal> = ({
                   Back
                 </AntdButton>
               )}
-              {isDraftButton && (
+              {!form.getFieldValue("bos_program_code") && isDraftButton && (
                 <AntdButton form="wizardForm" danger={isDanger} type="default" onClick={handleDraftClick}>
                   {"Save as Draft"}
                 </AntdButton>

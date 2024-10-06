@@ -43,12 +43,18 @@ const ErpCoordinatorModalComponent: React.FC<IErpCoordinatorComponent> = ({
   handleViewFileClick,
   handleDeleteFile,
   academicCordinatorType,
+  erpCoordinatorsList,
 }) => {
   // const { onFileChange } = useContext(FileListContext);
 
   const { touched, errors, values, setFieldValue } = formik;
 
   const { data: usersList } = useGetErpCoordinatorsUsersListQuery();
+
+  // Filter employee_details array where erp coordinators will be filtered out
+  const filteredEmployeeDetails = usersList?.data?.employee_details.filter((employee: any) => {
+    return !erpCoordinatorsList?.data.some((record: any) => record.attributes.employee_uid === employee.value);
+  });
 
   // const onDeleteConfirm = () => {
   //   // setConfirmDelete?.(!confirmDelete);
@@ -117,7 +123,7 @@ const ErpCoordinatorModalComponent: React.FC<IErpCoordinatorComponent> = ({
     );
   };
 
-  console.log("errors", errors);
+  // console.log("errors", errors);
 
   return (
     <>
@@ -139,7 +145,8 @@ const ErpCoordinatorModalComponent: React.FC<IErpCoordinatorComponent> = ({
                     disabled={selectedAction === EDIT}
                     value={values.name || undefined}
                     onChange={(value: { value: string; label: string }) => setFieldValue("name", value)}
-                    options={usersList?.data?.employee_details || []}
+                    // options={usersList?.data?.employee_details || []}
+                    options={filteredEmployeeDetails || []}
                     filterOption={(input, option) => {
                       const label = option?.label as string;
                       return label.toLowerCase().includes(input.toLowerCase());
