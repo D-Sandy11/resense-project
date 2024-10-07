@@ -299,7 +299,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 validateTrigger={["onBlur", "onChange"]}
               >
                 <AntdInput
-                  disabled={isEditMode || isViewMode}
+                  disabled={isViewMode} //isEditMode
                   placeholder={translator("settings.program.programInfo.placeholder.enrollmentNumber")}
                 />
               </AntdForm.Item>
