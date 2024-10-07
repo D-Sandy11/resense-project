@@ -231,10 +231,10 @@ const JoiningInformationCreateModalBody: React.FC<ICreateJoiningInformationModal
                         : []),
                     ]}
                   >
-                    <AntdInput
-                      addonAfter={<SettingOutlined onClick={toggleCreateModal} />}
-                      placeholder={translator("employee.employeeRecord.modal.employeeNumberPlaceholder")}
-                      disabled={employeeDropdownList?.employee_number_logic?.auto_generate}
+                    <AntdSelect
+                      className="wp100"
+                      placeholder={translator("employee.employeeRecord.modal.appointmentTypePlaceholder")}
+                      options={employeeDropdownList?.appointment_type_list}
                     />
                   </Item>
                 </AntdCol>
