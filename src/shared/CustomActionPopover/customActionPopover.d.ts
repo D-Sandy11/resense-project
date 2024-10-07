@@ -18,7 +18,8 @@ type ICommonFormType = IFormValues;
 
 export interface ICustomActionPopoverComponent {
   actionListArray: IAction[];
-  formik: FormikProps<ICommonFormType>;
+  formik?: FormikProps<ICommonFormType>;
+  useFormik?: boolean;
   isOpen: boolean;
   togglePopoverOpen: () => void;
   isModalOpen: boolean;
@@ -30,4 +31,5 @@ export interface ICustomActionPopoverComponent {
   children: React.ReactNode;
   className?: string;
   handleOnModalCancelClick?: () => void;
+  handlePrimaryButtonClick?: () => void;
 }
