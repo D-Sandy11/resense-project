@@ -159,6 +159,7 @@
   &.rs-org-scroll-table {
     .ant-table-body {
       flex: 1;
+      @include scrollbars();
     }
   }
 
