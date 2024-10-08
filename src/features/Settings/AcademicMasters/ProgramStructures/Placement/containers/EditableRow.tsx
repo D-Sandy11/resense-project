@@ -1,6 +1,6 @@
 import React, { useMemo } from "react";
 
-import EditableColumn from "@/features/Settings/AcademicMasters/ProgramStructures/Placement.tsx/containers/EditableColumn";
+import EditableColumn from "@/features/Settings/AcademicMasters/ProgramStructures/Placement/containers/EditableColumn";
 
 import { AntdCol, AntdForm, AntdRow, AntdTypography } from "@/core/AntdWrappers";
 import { toRoman } from "@/features/Settings/AcademicMasters/ProgramStructures/utils";

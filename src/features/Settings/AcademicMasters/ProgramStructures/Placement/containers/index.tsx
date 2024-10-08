@@ -1,4 +1,4 @@
-import EditableRow from "@/features/Settings/AcademicMasters/ProgramStructures/Placement.tsx/containers/EditableRow";
+import EditableRow from "@/features/Settings/AcademicMasters/ProgramStructures/Placement/containers/EditableRow";
 
 import translator from "@/i18n/translator";
 
@@ -41,7 +41,6 @@ export const newColumns = (initialStartTermNumber: number, aePattern: number, se
         const terms: string[] = [];
         let options: string[] = [];
         const count1 = placementData.class_duration as number;
-
         if (selctedAction !== VIEW) {
           switch (true) {
             case placementData.class_duration === 1 && placementData.no_of_academic_terms === 1:
