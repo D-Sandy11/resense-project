@@ -35,9 +35,9 @@ const ProgramListComponent: React.FC<IProgramListComponent> = ({
   return (
     <>
       <AntdInput
-        className="rs-search-box m-0.5 fs-2 py-0.5 rs-search-box-clear"
+        className="rs-search-box m-0.5 fs-3 py-0.5 rs-search-box-clear"
         placeholder={translator("settings.program.searchPlaceholder")}
-        prefix={<SearchOutlined style={{ color: themeConfig.token.secondaryGrey }} />}
+        prefix={<SearchOutlined className="mr-0.25" style={{ color: themeConfig.token.secondaryGrey }} />}
         onChange={(e) => handleonProgramSearch(e.target.value)}
         allowClear
       />
@@ -45,7 +45,7 @@ const ProgramListComponent: React.FC<IProgramListComponent> = ({
         isLoading={isLoading}
         dataSource={programList}
         columns={programColumns(type, organisationType, departmentsList, programTypesList, isDepartment)}
-        scroll={{ x: true }}
+        scroll={{ x: true, y: "true" }}
         className="wp100 pt-1 rs-org-scroll-table"
         onRow={(record: IProgramListing) => ({
           onClick: () => handleRowClick(record),

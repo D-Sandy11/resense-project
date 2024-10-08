@@ -720,8 +720,8 @@
       "done": "Done",
       "closeProgram": "Close Program",
       "save": "Save",
-      "editCloseProgram": "Update Closed Program",
-      "next": "Next"
+      "next": "Next",
+      "editCloseProgram": "Update"
     }
   },
   "deleteConfirmationModalMsg": "Are you sure you want to delete ",

@@ -144,7 +144,7 @@ export const CustomTable = <T extends ICommonType>({
   return (
     <AntdTable
       loading={{ indicator: <CustomSpinner />, spinning: isLoading }}
-      className={`rs-org-table wp100 rs-org-scroll-table ${className}`}
+      className={`rs-org-table rs-org-scroll-table ${className}`}
       scroll={{ x: true, y: "true" }}
       components={components}
       rowClassName={rowClassName}

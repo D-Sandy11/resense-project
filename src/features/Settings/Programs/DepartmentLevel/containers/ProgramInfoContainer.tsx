@@ -77,10 +77,10 @@ interface IProgramInfoContainer {
   isDraft: boolean | undefined;
   status: string | undefined;
   isViewMode: boolean;
-  uid: string | undefined;
+  uid?: string | undefined;
 }
 
-const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, status, isViewMode, uid }) => {
+const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, status, isViewMode }) => {
   const dispatch = useAppDispatch();
   const [facultyDisabled, setFacultyDisabled] = useState(true);
 
@@ -357,25 +357,30 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
     }
   };
 
-  const handleRemoveFile = (file: IUploadedFile[]) => {
-    if (!apiData && !uid) {
-      form.setFieldsValue({ [DOCUMENT]: null });
+  // Then modify the function to use attributes:
+  const handleRemoveFile = (file: any) => {
+    if (file.name) {
+      const updatedDocuments = selectedDocument.filter((doc: any) => doc.uid !== file.uid);
+      form.setFieldValue(DOCUMENT, updatedDocuments);
     } else {
       setCurrentItem(file);
       toggleDeleteDocModal();
     }
   };
 
-  //Handle on file change
   const onFileChange = (info: UploadChangeParam<UploadFile<File>>) => {
-    const fileList: any = info.fileList;
+    const { fileList } = info;
+    // Map the fileList to an array of file objects that we want to store in the form
+    const formattedFileList = fileList.map((file) => ({
+      uid: file.uid,
+      name: file.name,
+      status: file.status ?? "done",
+      originFileObj: file.originFileObj as File,
+    }));
+
+    // Set the form field to the formatted file list
     form.setFieldsValue({
-      [DOCUMENT]: {
-        uid: fileList[0].uid,
-        name: fileList[0].name,
-        status: fileList[0].status ?? "done",
-        originFileObj: fileList[0].originFileObj as File,
-      },
+      [DOCUMENT]: formattedFileList,
     });
   };
 
@@ -405,40 +410,35 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
 
   // Custom file list renderer for upload file field
   const customItemRender = () => {
-    if (!selectedDocument || (Array.isArray(selectedDocument) && selectedDocument.length === 0)) return null;
+    if (!selectedDocument || selectedDocument.length === 0) return null;
 
-    const fileName = selectedDocument?.name || selectedDocument[0]?.attributes?.file_name;
-    return (
-      selectedDocument && (
-        <>
-          <AntdFlex
-            className="rs-upload-list ant-upload-list-item ant-upload-list-item-done p-0.5"
-            align="middle"
-            gap="middle"
-            key={fileName}
-          >
-            <AntdFlex className="flex-1">
-              <AntdFlex align="middle" gap="small">
-                <PaperClipOutlined style={{ marginRight: 8 }} />
-                <AntdTypography.Text className="fs-4">{fileName}</AntdTypography.Text>
-              </AntdFlex>
-            </AntdFlex>
-            <AntdFlex>
-              {!isViewMode && (
-                <AntdButton
-                  type="text"
-                  className="p-0.5"
-                  style={{ position: "absolute", right: "16px" }}
-                  onClick={() => handleRemoveFile(selectedDocument)}
-                >
-                  <DELETE_BUTTON />
-                </AntdButton>
-              )}
-            </AntdFlex>
+    return selectedDocument.map((file: any) => (
+      <AntdFlex
+        className="rs-upload-list ant-upload-list-item ant-upload-list-item-done p-0.5"
+        align="middle"
+        gap="middle"
+        key={file.uid}
+      >
+        <AntdFlex className="flex-1">
+          <AntdFlex align="middle" gap="small">
+            <PaperClipOutlined style={{ marginRight: 8 }} />
+            <AntdTypography.Text className="fs-4">{file.name}</AntdTypography.Text>
           </AntdFlex>
-        </>
-      )
-    );
+        </AntdFlex>
+        <AntdFlex>
+          {!isViewMode && (
+            <AntdButton
+              type="text"
+              className="p-0.5"
+              style={{ position: "absolute", right: "16px" }}
+              onClick={() => handleRemoveFile(file)}
+            >
+              <DELETE_BUTTON />
+            </AntdButton>
+          )}
+        </AntdFlex>
+      </AntdFlex>
+    ));
   };
 
   useEffect(() => {
@@ -526,6 +526,7 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
       BosProgramListDropDown={BosProgramListDropDown}
       handleFetchBosProgramData={handleFetchBosProgramData}
       isDataFetched={isDataFetched}
+      status={status}
     />
   );
 };

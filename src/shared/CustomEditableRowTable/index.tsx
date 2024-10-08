@@ -188,7 +188,7 @@ export const CustomEditableRowTable = <T extends object>({
               type: "radio",
               selectedRowKeys: [selectedRowKey],
               columnTitle: <CustomAsteriskMark value="Default" />,
-              columnWidth: 80,
+              columnWidth: 90,
               onChange: (selectedRowKeys: any) => {
                 const selectedRecord = data.find((item) => (item as any)[rowKey] === selectedRowKeys[0]);
                 if (selectedRecord) {

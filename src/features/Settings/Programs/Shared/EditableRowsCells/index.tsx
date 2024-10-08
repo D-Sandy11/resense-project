@@ -95,7 +95,7 @@ export const EditableCell: React.FC<EditableCellProps> = ({
         )}
       </AntdForm.Item>
     ) : (
-      <div className="editable-cell-value-wrap" onClick={toggleEdit}>
+      <div className="editable-cell-value-wrap" onClick={toggleEdit} style={{ textAlign: "center" }}>
         {children}
       </div>
     );
