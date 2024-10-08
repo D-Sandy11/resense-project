@@ -194,10 +194,10 @@ const Employees: React.FC = () => {
   );
 
   useEffect(() => {
-    if (employeeAccessRights?.data) {
+    if (employeeAccessRights?.data && selectedRowKeys.length === 1) {
       setFormattedAccessRights(transformAccessRightsData(employeeAccessRights.data));
     }
-    if (defaultEmptyAccessRightsData?.data) {
+    if (defaultEmptyAccessRightsData?.data && selectedRowKeys.length > 1) {
       setFormattedAccessRights(transformAccessRightsData(defaultEmptyAccessRightsData?.data));
     }
   }, [employeeAccessRights, defaultEmptyAccessRightsData]);

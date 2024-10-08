@@ -26,8 +26,13 @@ import boardOfStudyApi from "@/features/Settings/BoardOfStudies/BoardOfStudy/api
 import approvalApi from "@/features/Settings/ApprovalBasedModule/api";
 import questionBankApi from "@/features/Academics/QuestionBank/api";
 
-import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
 import toolsApi from "@/features/Academics/EvaluationTools/Tools/api";
+import accessRightsApi from "@/shared/AccessRightsTable/api";
+import accessRightsEmployeeApi from "@/features/Settings/AccessRights/Employees/api";
+import accessRightsPositionsApi from "@/features/Settings/AccessRights/Positions/api";
+import userAccessRightsUserTypesApi from "@/features/Settings/AccessRights/UserTypes/api";
+
+import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
 
 // TODO: just mismatching single type, if anyone can fix this just do it or we'll fix this after UAT deployment
 
@@ -51,7 +56,8 @@ const {
 
 // Middleware to watch for changes and invalidate cache
 
-const { DEPARTMENT, UNIVERSITY } = API_TAG_TYPES;
+const { DEPARTMENT, UNIVERSITY, ACCESS_RIGHTS_LIST } = API_TAG_TYPES;
+
 const invalidateCacheMiddleware = (storeAPI: any) => (next: any) => (action: any) => {
   const result = next(action);
 
@@ -88,6 +94,13 @@ const invalidateCacheMiddleware = (storeAPI: any) => (next: any) => (action: any
     storeAPI.dispatch(toolsApi.util.invalidateTags([TOOLS_API]));
     storeAPI.dispatch(boardOfStudyApi.util.invalidateTags([BOARD_OF_STUDY_DROPDOWN]));
     storeAPI.dispatch(questionBankApi.util.invalidateTags([QUESTION_BANK_DROPDOWN]));
+
+    storeAPI.dispatch(accessRightsApi.util.invalidateTags([ACCESS_RIGHTS_LIST]));
+    storeAPI.dispatch(accessRightsEmployeeApi.util.invalidateTags(["employeeList"]));
+    storeAPI.dispatch(accessRightsEmployeeApi.util.invalidateTags(["employeeDropdownList"]));
+    storeAPI.dispatch(accessRightsEmployeeApi.util.invalidateTags(["multipleEmployeeList"]));
+    storeAPI.dispatch(accessRightsPositionsApi.util.invalidateTags(["positionsList"]));
+    storeAPI.dispatch(userAccessRightsUserTypesApi.util.invalidateTags(["getUserTypesAccessRights"]));
   }
 
   return result;

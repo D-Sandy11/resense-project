@@ -1,12 +1,14 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import React from "react";
 
+import { AntdInput, AntdCol, AntdRow, AntdForm, AntdTypography } from "@/core/AntdWrappers";
+import AccessRightsTable from "@/shared/AccessRightsTable/AccessRightsTable";
+import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
+
 import translator from "@/i18n/translator";
 
-import { AntdInput, AntdCol, AntdRow, AntdForm, AntdTypography } from "@/core/AntdWrappers";
-import AccessRightsTable, { EDIT } from "@/shared/AccessRightsTable/AccessRightsTable";
-import { DELETE } from "@/utils/constants/apiConstants";
-import { IPositionData } from "../../ErpCoordinator";
+import { IPositionData } from "@/features/Settings/ErpCoordinator/ErpCoordinator";
+import { DELETE, EDIT } from "@/features/Settings/constants";
 
 interface CoordinatorTypeFormProps {
   type: "create" | "edit";
@@ -31,8 +33,8 @@ const AcademicCordinatorModalBody: React.FC<CoordinatorTypeFormProps> = ({
     <AntdForm layout="vertical" onFinish={formik.handleSubmit}>
       <AntdRow>
         <AntdCol span={6}>
+          <CustomAsteriskMark value={translator("erpCoordinator.coordinatorType")} />
           <AntdForm.Item
-            label="Coordinator Type*"
             validateStatus={formik.touched.coordinatorType && formik.errors.coordinatorType ? "error" : ""}
             help={
               formik.touched.coordinatorType && formik.errors.coordinatorType
@@ -47,7 +49,7 @@ const AcademicCordinatorModalBody: React.FC<CoordinatorTypeFormProps> = ({
                 value={formik.values.coordinatorType}
                 onChange={formik.handleChange}
                 onBlur={formik.handleBlur}
-                placeholder="Coordinator Type"
+                placeholder={translator("erpCoordinator.coordinatorType")}
               />
             )}
             {erpCoordinatorType === "overall" && (
