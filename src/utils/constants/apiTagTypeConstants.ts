@@ -20,4 +20,5 @@ export const API_TAG_TYPES = {
   QUESTION_BANK_SHOW_LIST: "questionBankShowList",
   DIFFICULTY_LEVEL: "difficultyLevelList",
   TOOLS_API: "toolsApi",
+  ACCESS_RIGHTS_LIST: "accessRightList",
 };
