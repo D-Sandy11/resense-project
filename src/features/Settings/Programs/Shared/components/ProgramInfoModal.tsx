@@ -21,7 +21,7 @@ import { InfoCircleOutlined, UploadOutlined } from "@/core/AntdIconsWrappers";
 import translator from "@/i18n/translator";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import { clientIdExp, programCodeRegex } from "@/utils/constants/validateConstant";
-import { DIPLOMA_KEY, FORM_KEYS, UG_KEY } from "../../constants";
+import { DIPLOMA_KEY, FORM_KEYS, PROGRAM_STATUS, UG_KEY } from "../../constants";
 import { UNIVERSITY } from "@/features/Settings/constants";
 import { ISelectOption } from "@/features/Settings/settings";
 
@@ -83,6 +83,7 @@ interface IProgramInfoModal {
   onConfirmDocumentDeleteClick?: () => void;
   handleCancelDocModalClick?: () => void;
   isDeleteDocModalOpen?: boolean;
+  status: string | undefined;
 }
 const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
   programTypesOptions,
@@ -117,6 +118,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
   onConfirmDocumentDeleteClick,
   isDeleteDocModalOpen,
   handleOnInstituteProgramCode,
+  status,
 }) => {
   //To check if FyAcademicsApplicable applicable or not
   const isFyAcademicsApplicable = selectedEducationLevel === UG_KEY;
@@ -481,7 +483,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 name={FY_ACADEMICS_APPLICABLE}
                 rules={[
                   {
-                    required: isFyAcademicsApplicable && !isDraft,
+                    required: isFyAcademicsApplicable && !isDraft && status === PROGRAM_STATUS.ACTIVE,
                     message: translator("settings.program.programInfo.message.firstYearDepartmentApplicable"),
                   },
                 ]}
@@ -502,7 +504,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 name={BRANCH_TRANSFER_APPLICABLE}
                 rules={[
                   {
-                    required: isBranchTransferApplicable && !isDraft,
+                    required: isBranchTransferApplicable && !isDraft && status === PROGRAM_STATUS.ACTIVE,
                     message: translator("settings.program.programInfo.message.branchTransferApplicable"),
                   },
                 ]}
@@ -565,7 +567,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                   beforeUpload={beforeUpload}
                   accept=".pdf,.doc,.docx,.txt,"
                   onChange={onFileChange}
-                  maxCount={1}
+                  multiple
                   itemRender={() => null}
                 >
                   <AntdButton icon={<UploadOutlined />}>

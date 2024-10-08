@@ -105,7 +105,7 @@ export const initialValues: any = {
   [LABEL_STUDENYT_ENROLL_NO]: "",
   [CBCS_OR_ELECTIVE_COURSE]: "",
   [YEAR_OF_IMPLEMENTATION]: "",
-  [DOCUMENT]: "",
+  [DOCUMENT]: [],
   [PROGRAM_STRUCTURE]: "",
   [TERM_DISPLAY_PREFERENCE]: "",
   [MULTIPLE_EXIT]: "a_yes",
@@ -309,7 +309,7 @@ export const programColumns = (
     hidden: type !== CLOSED_PROGRAMS,
   },
   {
-    title: "Action",
+    title: "",
     key: "action",
     fixed: "right",
     render: (value: { attributes: IProgramAttributes }) => (
@@ -321,6 +321,13 @@ export const programColumns = (
         <ActionPopoverContainer item={value.attributes} isDepartment={isDepartment} />
       </div>
     ),
+    onCell: () => {
+      return {
+        style: {
+          minWidth: 56,
+        },
+      };
+    },
   },
 ];
 
@@ -587,7 +594,7 @@ export const qualificationTitlecolumns = (
 export const advanceQualificationTitleColumns = (type: string, additionalProgramList: any) => {
   const columns = [
     {
-      title: "Qualification Title",
+      title: <CustomAsteriskMark value="Qualification Title" />,
       dataIndex: "qualification_title",
       editable: true,
       inputType: "placeholder",

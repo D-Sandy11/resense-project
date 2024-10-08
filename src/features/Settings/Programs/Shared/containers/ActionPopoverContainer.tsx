@@ -62,7 +62,8 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, isDep
   const [form] = AntdForm.useForm();
 
   const isEdit = selectedAction === EDIT;
-  const isClose = selectedAction === CLOSE_PROGRAM || EDIT_CLOSE_PROGRAM;
+  const isClose = selectedAction === CLOSE_PROGRAM;
+  const isEditClose = selectedAction === EDIT_CLOSE_PROGRAM;
   const isDelete = selectedAction === DELETE;
 
   const selectedCommencementYear = AntdForm.useWatch(COMMENCEMENT_YEAR, form);
@@ -115,7 +116,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, isDep
 
   //Query to fetch selected program  data
   const { data, refetch, isLoading } = useFetchProgramQuery(
-    (isClose || isEdit) && isModalOpen
+    (isClose || isEdit || isEditClose) && isModalOpen
       ? {
           uid: item.uid,
         }
@@ -249,7 +250,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, isDep
   };
 
   const handleOnSubmit = async (values: any) => {
-    if (isClose) {
+    if (isClose || isEditClose) {
       const response = await closeProgram({
         data: {
           program: {
@@ -278,10 +279,10 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, isDep
 
   //Refetch data only if modal opened
   useEffect(() => {
-    if ((isEdit || isClose) && isModalOpen) {
+    if ((isEdit || isClose || isEditClose) && isModalOpen) {
       refetch();
     }
-  }, [refetch, isModalOpen, isEdit, isClose]);
+  }, [refetch, isModalOpen, isEdit, isClose, isEditClose]);
 
   //Update initialvalues of program
   useEffect(() => {

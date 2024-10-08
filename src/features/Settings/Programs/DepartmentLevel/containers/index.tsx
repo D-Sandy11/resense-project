@@ -119,13 +119,13 @@ const DepartmentLevel: React.FC = () => {
 
         if (isDraft) {
           if (documentValues && Object.keys(documentValues).length > 0) {
-            await uploadSingleDocumentToDigitalOcean(data?.data?.attributes?.uid, documentValues);
+            await uploadDocumentToDigitalOcean(data?.data?.attributes?.uid, documentValues);
           }
           handleCancel();
           setApiContextValue(null);
         } else {
           if (documentValues && Object.keys(documentValues).length > 0) {
-            await uploadSingleDocumentToDigitalOcean(data?.data?.attributes?.uid, documentValues);
+            await uploadDocumentToDigitalOcean(data?.data?.attributes?.uid, documentValues);
           }
           nextStep();
         }
@@ -202,14 +202,42 @@ const DepartmentLevel: React.FC = () => {
   };
 
   //To handle the document upload to the digital ocean
-  const uploadSingleDocumentToDigitalOcean = async (programUid: string, file: any) => {
-    const documentsPathArray = [];
-    const filePath = `${s3ClientSingleton.bucketName}/${attributes?.org_uid}/${SCHEMA_NAMES.PROGRAM}/${programUid}/${file.name}`;
-    documentsPathArray.push({ documentName: file.name, documentPath: filePath });
+  // const uploadSingleDocumentToDigitalOcean = async (programUid: string, file: any) => {
+  //   const documentsPathArray = [];
+  //   const filePath = `${s3ClientSingleton.bucketName}/${attributes?.org_uid}/${SCHEMA_NAMES.PROGRAM}/${programUid}/${file.name}`;
+  //   documentsPathArray.push({ documentName: file.name, documentPath: filePath });
 
-    const response = await s3ClientSingleton.uploadFile(filePath, file);
-    if (response) {
-      uploadFileApiCall(documentsPathArray, programUid);
+  //   const response = await s3ClientSingleton.uploadFile(filePath, file);
+  //   debugger;
+  //   if (response) {
+  //     uploadFileApiCall(documentsPathArray, programUid);
+  //   }
+  // };
+
+  const uploadDocumentToDigitalOcean = async (programUid: string, filesArray: File[] = []) => {
+    const documentsPathArray: IDocumentsPathArray[] = [];
+    let results: boolean[];
+
+    //const filesArrayToIterate = filesArray.length > 0 ? filesArray : formik.values.documents;
+    const filesArrayToIterate = filesArray;
+
+    try {
+      const uploadPromises = filesArrayToIterate?.map(async (file: File) => {
+        const filePath = `${s3ClientSingleton.bucketName}/${attributes?.org_uid}/${SCHEMA_NAMES.VISION_AND_MISSION}/${programUid}/${file.name}`;
+        documentsPathArray.push({ documentName: file.name, documentPath: filePath });
+
+        const result = await s3ClientSingleton.uploadFile(filePath, file);
+        return result;
+      });
+
+      results = await Promise.all(uploadPromises);
+      const allUploadsSuccessful = results.every((result) => result === true);
+
+      if (allUploadsSuccessful) {
+        uploadFileApiCall(documentsPathArray, programUid);
+      }
+    } catch (error) {
+      console.error("One or more file uploads failed:", error);
     }
   };
 

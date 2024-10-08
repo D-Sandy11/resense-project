@@ -692,7 +692,7 @@
       "set": "Set",
       "done": "Done",
       "closeProgram": "Close Program",
-      "editCloseProgram": "Update Closed Program"
+      "editCloseProgram": "Update"
     }
   },
   "deleteConfirmationModalMsg": "Are you sure you want to delete ",
