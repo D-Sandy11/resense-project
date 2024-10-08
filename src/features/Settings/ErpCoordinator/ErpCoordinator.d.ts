@@ -23,7 +23,6 @@ export interface IErpCoordinatorComponent {
   handleViewFileClick: any;
   handleDeleteFile: any;
   academicCordinatorType: any;
-  // handleRemoveFile: any;
   erpCoordinatorsList: any;
 }
 

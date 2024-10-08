@@ -312,6 +312,9 @@ const ErpCoordinatorActionPopoverContainer: React.FC<IErpCoordinatorActionPopove
     initialValues: editDeleteErpCoordinatorInitialValues,
     validationSchema: validationSchema(currentErpCoordinatorType === "academic_coordinator"),
     onSubmit: onErpCoordinatorModalSubmit,
+    validateOnMount: false,
+    validateOnBlur: false,
+    validateOnChange: false,
   });
 
   const onActionClick = async () => {

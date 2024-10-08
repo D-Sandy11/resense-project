@@ -1075,6 +1075,7 @@
     "name": "Name",
     "employeeNumber": "Employee Number",
     "academicCoordinatorType": "Academic Coordinator Type",
+    "coordinatorType": "Coordinator Type",
     "from": "From",
     "to": "To",
     "status": "Status",

@@ -5,13 +5,15 @@ import axiosBaseQuery from "@/axiosconfig/baseQuery";
 
 import { GET, POST, PUT } from "@/utils/constants/apiConstants";
 import { ACCESS_RIGHTS_API_ENDPOINTS } from "@/utils/constants/urlConstant";
+import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
 
 const { ACCESS_RIGHTS, DEFAULT_ACCESS_RIGHTS } = ACCESS_RIGHTS_API_ENDPOINTS;
+const { ACCESS_RIGHTS_LIST } = API_TAG_TYPES;
 
 const accessRightsApi = createApi({
   reducerPath: "accessRightsApi",
   baseQuery: axiosBaseQuery(),
-  tagTypes: ["accessRightList"],
+  tagTypes: [ACCESS_RIGHTS_LIST],
   endpoints: (builder) => ({
     getAccessRights: builder.query<any, any>({
       query: (data) => ({
@@ -19,7 +21,7 @@ const accessRightsApi = createApi({
         method: GET,
         data,
       }),
-      providesTags: ["accessRightList"],
+      providesTags: [ACCESS_RIGHTS_LIST],
     }),
     updateAccessRights: builder.mutation<any, any>({
       query: (data) => ({
@@ -28,7 +30,7 @@ const accessRightsApi = createApi({
         data,
         showSuccesNotification: true,
       }),
-      invalidatesTags: ["accessRightList"],
+      invalidatesTags: [ACCESS_RIGHTS_LIST],
     }),
     createAccessRights: builder.mutation<any, any>({
       query: (data) => ({
@@ -37,7 +39,7 @@ const accessRightsApi = createApi({
         data,
         showSuccesNotification: true,
       }),
-      invalidatesTags: ["accessRightList"],
+      invalidatesTags: [ACCESS_RIGHTS_LIST],
     }),
     defaultAccessRights: builder.query<any, any>({
       query: () => ({

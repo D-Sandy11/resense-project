@@ -62,7 +62,6 @@ const AcademicCordinatorActionPopOver: React.FC<IActionPopoverAcademicCoordinato
     if (isModalOpen) {
       refetch().then(() => setIsDataFetched(true)); // Set state when data is fetched
     }
-    AcademicCordinatorModalBody;
   }, [isModalOpen, refetch]);
 
   useEffect(() => {
