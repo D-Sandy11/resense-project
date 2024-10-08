@@ -73,9 +73,9 @@ interface IProgramStructureModalBody {
   handleOnAdditionalMandatoryInternship?: (value: string) => void;
   isPromotionAlgoDisabled: boolean;
   isEditSelected: boolean;
-  handleCancel?: () => void;
-  isConfirmationModalVisible?: boolean;
-  toggleConfirmationModal?: () => void;
+  handleCancel: () => void;
+  isConfirmationModalVisible: boolean;
+  toggleConfirmationModal: () => void;
 }
 
 const ProgramStructureModalBody: React.FC<IProgramStructureModalBody> = ({
