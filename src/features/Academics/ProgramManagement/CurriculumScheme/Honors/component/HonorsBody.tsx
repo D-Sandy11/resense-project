@@ -9,7 +9,7 @@ import translator from "@/i18n/translator";
 
 import { honorsColumns } from "@/features/Academics/ProgramManagement/CurriculumScheme/utils";
 import { IHonorsBody, IValueLabel } from "@/features/Academics/ProgramManagement/CurriculumScheme/CurriculumScheme";
-import HonorsModalBody from "@/features/Academics/ProgramManagement/CurriculumScheme/component/HonorsModalBody";
+import HonorsModalBody from "@/features/Academics/ProgramManagement/CurriculumScheme/Honors/component/HonorsModalBody";
 import { CREATE_HONORS_FORM } from "@/features/Academics/ProgramManagement/CurriculumScheme/constants";
 
 const formName = CREATE_HONORS_FORM;

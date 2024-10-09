@@ -10,7 +10,7 @@ import {
   useCreateHonorMutation,
   useFetchHonorsListQuery,
 } from "@/features/Academics/ProgramManagement/CurriculumScheme/api";
-import HonorsBody from "@/features/Academics/ProgramManagement/CurriculumScheme/component/HonorsBody";
+import HonorsBody from "@/features/Academics/ProgramManagement/CurriculumScheme/Honors/component/HonorsBody";
 import { generateUID } from "@/features/Academics/ProgramManagement/CurriculumScheme/utils";
 import { CheckboxChangeEvent } from "antd/es/checkbox";
 
@@ -85,6 +85,26 @@ const HonorsContainer: React.FC<IHonorsContainer> = ({ selectedSchemeInfoFromLis
     setHonorsList([{ uid: generateUID(), name: "", code: "" }]);
   };
 
+  useEffect(() => {
+    if (
+      curriculumSchemeData?.program_list &&
+      curriculumSchemeData?.program_list.length > 0 &&
+      !initialFetchHandled.current
+    ) {
+      const firstProgram = curriculumSchemeData.program_list[0];
+      setSelectedProgramLabel(firstProgram.label);
+      setSelectedProgramValue(firstProgram.value);
+      initialFetchHandled.current = true;
+    }
+  }, [
+    curriculumSchemeData?.program_list,
+    curriculumSchemeData,
+    selectedProgramLabel,
+    selectedProgramValue,
+    setSelectedProgramLabel,
+    setSelectedProgramValue,
+  ]);
+
   const { data } = useFetchHonorsListQuery(
     {
       scheme_uid: selectedSchemeInfoFromList,
@@ -152,19 +172,6 @@ const HonorsContainer: React.FC<IHonorsContainer> = ({ selectedSchemeInfoFromLis
       honors_form.setFields(fieldErrors);
     }
   };
-
-  useEffect(() => {
-    if (
-      curriculumSchemeData?.program_list &&
-      curriculumSchemeData?.program_list.length > 0 &&
-      !initialFetchHandled.current
-    ) {
-      const firstProgram = curriculumSchemeData.program_list[0];
-      setSelectedProgramLabel(firstProgram.label);
-      setSelectedProgramValue(firstProgram.value);
-      initialFetchHandled.current = true;
-    }
-  }, [curriculumSchemeData]);
 
   return (
     <HonorsBody

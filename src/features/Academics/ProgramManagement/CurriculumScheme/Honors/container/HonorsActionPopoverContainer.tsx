@@ -16,7 +16,7 @@ import {
   useUpdateHonorMutation,
 } from "@/features/Academics/ProgramManagement/CurriculumScheme/api";
 import { skipToken } from "@reduxjs/toolkit/query";
-import HonorsModalBody from "@/features/Academics/ProgramManagement/CurriculumScheme/component/HonorsModalBody";
+import HonorsModalBody from "@/features/Academics/ProgramManagement/CurriculumScheme/Honors/component/HonorsModalBody";
 import { generateUID } from "@/features/Academics/ProgramManagement/CurriculumScheme/utils";
 
 const HonorsActionPopoverContainer: React.FC<IHonorsActionPopoverContainer> = ({

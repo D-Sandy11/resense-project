@@ -2,22 +2,42 @@ import { createApi } from "@reduxjs/toolkit/query/react";
 import axiosBaseQuery from "@/axiosconfig/baseQuery";
 
 import { GET, POST, DELETE, PUT } from "@/utils/constants/apiConstants";
-import { CURRICULUM_SCHEMES, SCHEME_HONORS } from "@/utils/constants/urlConstant";
+import {
+  CURRICULUM_SCHEMES,
+  OFFERED_BY,
+  SCHEME_BOS_MINORS,
+  SCHEME_HONORS,
+  // SCHEME_MINORS,
+} from "@/utils/constants/urlConstant";
 import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
 import {
+  ICreateBOSMinorPayload,
+  ICreateBOSMinorResponse,
   ICreateCurriculumScheme,
   ICreateHonor,
   ICurriculumSchemeCreateResponse,
   ICurriculumSchemeFetchResponse,
   ICurriculumSchemeListResponse,
+  IFetchBOSMinorsMinorQualTitleResponse,
   IFetchHonorResponse,
   IFetchHonorsListResponse,
   IFetchHonorsParams,
+  IGetBOSMinorResponse,
+  IOfferedByResponse,
   IParamsData,
+  ITransformedBOSMinorPayload,
 } from "./CurriculumScheme";
 import { CURRICULUM_SCHEME_LIST } from "./constants";
 
-const { CURRICULUM_SCHEMES_API, HONORS_API, FETCH_CURRICULUM_SCHEMES } = API_TAG_TYPES;
+const {
+  CURRICULUM_SCHEMES_API,
+  HONORS_API,
+  FETCH_CURRICULUM_SCHEMES,
+  MINOR_QUAL_LIST,
+  MINOR_QUAL,
+  FETCH_BOS_MINORS,
+  BOS_MINORS,
+} = API_TAG_TYPES;
 
 const curriculumSchemesApi = createApi({
   reducerPath: "curriculumSchemesApi",
@@ -25,10 +45,19 @@ const curriculumSchemesApi = createApi({
   tagTypes: [CURRICULUM_SCHEMES_API, HONORS_API, FETCH_CURRICULUM_SCHEMES],
   endpoints: (builder) => ({
     fetchCurriculumSchemesList: builder.query<ICurriculumSchemeListResponse, IParamsData>({
-      query: ({ edu_level }) => ({
-        url: `${CURRICULUM_SCHEMES}/${CURRICULUM_SCHEME_LIST}?edu_level=${edu_level}`,
-        method: GET,
-      }),
+      query: ({ edu_level, bos_scheme }) => {
+        // Construct the query parameters dynamically
+        // const queryParams = new URLSearchParams({ edu_level });
+        // if (bos_scheme !== undefined) {
+        //   queryParams.append("bos_scheme", String(bos_scheme));
+        // }
+
+        return {
+          url: `${CURRICULUM_SCHEMES}/${CURRICULUM_SCHEME_LIST}?bos_scheme=${bos_scheme}&edu_level=${edu_level}`,
+          // url: `${CURRICULUM_SCHEMES}/${CURRICULUM_SCHEME_LIST}?${queryParams.toString()}`,
+          method: GET,
+        };
+      },
       providesTags: [FETCH_CURRICULUM_SCHEMES],
     }),
 
@@ -39,9 +68,12 @@ const curriculumSchemesApi = createApi({
         data: { curriculum_scheme: data },
         showSuccesNotification: true,
 <<<<<<< HEAD
+<<<<<<< HEAD
 =======
         // showFailureNotification: false,
 >>>>>>> ef9fc16b ([add]: basic CRUD of curriculum scheme)
+=======
+>>>>>>> 2aa10171 ([add]: bos minors after tabs change)
       }),
       invalidatesTags: [CURRICULUM_SCHEMES_API, FETCH_CURRICULUM_SCHEMES],
     }),
@@ -122,6 +154,65 @@ const curriculumSchemesApi = createApi({
       }),
       invalidatesTags: [HONORS_API],
     }),
+
+    fetchBOSMinorsList: builder.query<IFetchBOSMinorsMinorQualTitleResponse, { scheme_uid: string }>({
+      query: ({ scheme_uid }) => ({
+        url: `${SCHEME_BOS_MINORS}/bos_minor_list/?scheme_uid=${scheme_uid}`,
+      }),
+      providesTags: [MINOR_QUAL_LIST, MINOR_QUAL],
+    }),
+
+    createBOSMinor: builder.mutation<ICreateBOSMinorResponse, ICreateBOSMinorPayload>({
+      query: (bosMinorPayload) => ({
+        url: `${SCHEME_BOS_MINORS}`,
+        method: POST,
+        data: {
+          bos_minor: bosMinorPayload,
+        },
+        showSuccesNotification: true,
+      }),
+      invalidatesTags: [FETCH_BOS_MINORS, BOS_MINORS],
+    }),
+
+    fetchBOSMinors: builder.query<IGetBOSMinorResponse, { scheme_uid: string }>({
+      query: ({ scheme_uid }) => ({
+        url: `${SCHEME_BOS_MINORS}/?scheme_uid=${scheme_uid}`,
+        method: GET,
+      }),
+      providesTags: [FETCH_BOS_MINORS, BOS_MINORS],
+    }),
+
+    fetchBOSMinor: builder.query<ICreateBOSMinorResponse, { uid: string }>({
+      query: ({ uid }) => ({
+        url: `${SCHEME_BOS_MINORS}/${uid}`,
+      }),
+    }),
+
+    deleteBOSMinor: builder.mutation<IGetBOSMinorResponse, string>({
+      query: (uid) => ({
+        url: `${SCHEME_BOS_MINORS}/${uid}`,
+        method: DELETE,
+        showSuccesNotification: true,
+      }),
+      invalidatesTags: [FETCH_BOS_MINORS, BOS_MINORS, CURRICULUM_SCHEMES_API],
+    }),
+
+    updateBOSMinor: builder.mutation<ICreateBOSMinorResponse, { uid: string; bos_minor: ITransformedBOSMinorPayload }>({
+      query: ({ uid, bos_minor }) => ({
+        url: `${SCHEME_BOS_MINORS}/${uid}`,
+        method: PUT,
+        data: { bos_minor: bos_minor },
+        showSuccesNotification: true,
+      }),
+      invalidatesTags: [FETCH_BOS_MINORS, BOS_MINORS, CURRICULUM_SCHEMES_API],
+    }),
+
+    fetchOfferedByList: builder.query<IOfferedByResponse, { edu_unit_uid: string }>({
+      query: ({ edu_unit_uid }) => ({
+        url: `${OFFERED_BY}/?edu_unit_uid=${edu_unit_uid}`,
+        method: GET,
+      }),
+    }),
   }),
 });
 
@@ -136,6 +227,13 @@ export const {
   useDeleteHonorMutation,
   useCreateHonorMutation,
   useUpdateHonorMutation,
+  useFetchBOSMinorsListQuery,
+  useCreateBOSMinorMutation,
+  useFetchBOSMinorsQuery,
+  useFetchBOSMinorQuery,
+  useDeleteBOSMinorMutation,
+  useUpdateBOSMinorMutation,
+  useFetchOfferedByListQuery,
 } = curriculumSchemesApi;
 
 export default curriculumSchemesApi;

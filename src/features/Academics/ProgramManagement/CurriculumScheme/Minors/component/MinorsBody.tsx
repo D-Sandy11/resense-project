@@ -1,0 +1,104 @@
+import { AntdButton, AntdCard, AntdFlex, AntdSelect } from "@/core/AntdWrappers";
+import translator from "@/i18n/translator";
+import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
+import React from "react";
+import { IMinorsBody, IValueLabel } from "../../CurriculumScheme";
+import { minorsColumns } from "../../utils";
+import { CustomTable } from "@/shared/CustomTable";
+import NewCustomModal from "@/shared/NewCustomModal";
+import { CREATE_MINORS_FORM } from "../../constants";
+import MinorsModalBody from "./MinorsModalBody";
+
+const formName = CREATE_MINORS_FORM;
+
+const MinorsBody: React.FC<IMinorsBody> = ({
+  form,
+  isUniversity,
+  educationUnitList,
+  selectedEducationUnitValue,
+  handleEducationalUnitDropdownChange,
+  isModalOpenMinors,
+  toggleModalOpen,
+  handleOnCancel,
+  curriculumSchemeData,
+  offeredByListData,
+  useGlobalPrefix,
+  handleAddMinor,
+  handleRemoveMinor,
+  handleFieldChange,
+  minorQualificationTitles,
+  handleCheckboxChange,
+  minorsList,
+}) => {
+  return (
+    <AntdFlex vertical className="flex-1 ovf-y">
+      <AntdFlex className="ml-1 mt-1">{translator("programManagement.minors.title")}</AntdFlex>
+      <AntdFlex justify="end">
+        <AntdButton onClick={toggleModalOpen}> {translator("programManagement.minors.create")}</AntdButton>
+      </AntdFlex>
+
+      {/* Selection card on basis of whether the org is University */}
+      {isUniversity && (
+        <AntdFlex className="wp-100">
+          <AntdCard className="wp-100" style={{ flexGrow: 1, flexBasis: "100%" }}>
+            <CustomAsteriskMark value={translator("programManagement.minors.eduUnit")} />
+            <AntdSelect
+              className="my-0.5 mx-1"
+              onChange={(value, option) => handleEducationalUnitDropdownChange(value, option as IValueLabel)}
+              value={selectedEducationUnitValue}
+              options={educationUnitList}
+              style={{ width: "20vw" }}
+            />
+          </AntdCard>
+        </AntdFlex>
+      )}
+
+      {/* Minors Table section */}
+      <AntdFlex vertical>
+        <CustomTable
+          // scroll={minorsListData && minorsListData.length ? { x: true, y: "true" } : { x: true }}
+          dataSource={[]}
+          columns={minorsColumns(isUniversity)}
+          className="rs-org-scroll-table"
+        />
+      </AntdFlex>
+
+      {isModalOpenMinors && (
+        <NewCustomModal
+          form={form}
+          formName={formName}
+          title={translator("programManagement.minors.createModal")}
+          isOpen={isModalOpenMinors}
+          closable={false}
+          footer={null}
+          width={900}
+          handleOnCancel={handleOnCancel}
+          primaryButtonText={translator("courseMaster.createButton")}
+          cancelText={translator("courseMaster.cancelButton")}
+          className="rs-org-modal rs-org-modal-md scrollable-modal"
+          centered={true}
+        >
+          <MinorsModalBody
+            form={form}
+            formName={formName}
+            curriculumSchemeData={curriculumSchemeData}
+            isUniversity={isUniversity}
+            selectedEducationUnitValue={selectedEducationUnitValue}
+            educationUnitList={educationUnitList}
+            offeredByListData={offeredByListData}
+            handleEducationalUnitDropdownChange={handleEducationalUnitDropdownChange}
+            useGlobalPrefix={useGlobalPrefix}
+            handleCheckboxChange={handleCheckboxChange}
+            handleAddMinor={handleAddMinor}
+            handleRemoveMinor={handleRemoveMinor}
+            handleFieldChange={handleFieldChange}
+            minorsList={minorsList}
+            minorQualificationTitles={minorQualificationTitles}
+          />
+        </NewCustomModal>
+      )}
+    </AntdFlex>
+  );
+};
+
+export default MinorsBody;

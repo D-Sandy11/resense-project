@@ -55,9 +55,9 @@ const CurriculumSchemeModalBody: React.FC<ICurriculumSchemeModalBody> = ({
 
   useEffect(() => {
     if (modalPrograms) {
-      modalPrograms.forEach((program, index) => {
+      modalPrograms.forEach((program) => {
         form.setFieldsValue({
-          [`programs ${index}`]: program.uid,
+          [`program_${program.uid}`]: program.programUid,
         });
       });
     }
@@ -124,7 +124,11 @@ const CurriculumSchemeModalBody: React.FC<ICurriculumSchemeModalBody> = ({
                   {/* Curriculum Scheme Name */}
                   <AntdCol span={12}>
                     <CustomAsteriskMark value={translator("programManagement.curriculum-scheme.scheme-name")} />
+<<<<<<< HEAD
                     <Item initialValue={initialValues?.name} name="name" className="mb-0" rules={[{ required: true }]}>
+=======
+                    <Item initialValue={initialValues?.name} name="name" rules={[{ required: true }]} className="mb-0">
+>>>>>>> 2aa10171 ([add]: bos minors after tabs change)
                       <AntdInput
                         placeholder={translator("programManagement.curriculum-scheme.placeholder.scheme-name")}
                       />
@@ -145,6 +149,10 @@ const CurriculumSchemeModalBody: React.FC<ICurriculumSchemeModalBody> = ({
                           message: translator("programManagement.curriculum-scheme.validation.schemeCode"), // Use this message for the validation
                         },
                       ]}
+<<<<<<< HEAD
+=======
+                      className="mb-0"
+>>>>>>> 2aa10171 ([add]: bos minors after tabs change)
                     >
                       <AntdInput
                         placeholder={translator("programManagement.curriculum-scheme.placeholder.scheme-code")}
@@ -163,6 +171,10 @@ const CurriculumSchemeModalBody: React.FC<ICurriculumSchemeModalBody> = ({
                       className="mb-0"
                       initialValue={initialValues ? initialValues?.scheme_type : isUniversity && TIER_I}
                       rules={[{ required: true }]}
+<<<<<<< HEAD
+=======
+                      className="mb-0"
+>>>>>>> 2aa10171 ([add]: bos minors after tabs change)
                     >
                       <AntdSelect
                         placeholder={translator("programManagement.curriculum-scheme.placeholder.scheme-type")}
@@ -182,6 +194,10 @@ const CurriculumSchemeModalBody: React.FC<ICurriculumSchemeModalBody> = ({
                       className="mb-0"
                       name="approval_date"
                       rules={[{ required: true }]}
+<<<<<<< HEAD
+=======
+                      className="mb-0"
+>>>>>>> 2aa10171 ([add]: bos minors after tabs change)
                     >
                       <AntdDatePicker
                         className="wp100"
@@ -205,7 +221,7 @@ const CurriculumSchemeModalBody: React.FC<ICurriculumSchemeModalBody> = ({
 
                 {/* Card */}
                 <AntdRow gutter={152} className="px-0.5">
-                  <AntdCol span={13}>
+                  <AntdCol span={11}>
                     <AntdCard
                       className="rs-ord-add-card-custom "
                       title={<CustomAsteriskMark value={translator("programManagement.curriculum-scheme.programs")} />}
@@ -216,14 +232,14 @@ const CurriculumSchemeModalBody: React.FC<ICurriculumSchemeModalBody> = ({
                           const { uid } = program;
                           return (
                             <AntdFlex
-                              key={index}
+                              key={uid}
                               gap={60}
                               className="rs-ord-add-card-list px-1 py-0.75"
                               style={{ position: "relative" }}
                             >
                               <AntdFlex gap={12} className="wp100 flex-1">
                                 <Item
-                                  name={`programs ${index}`}
+                                  name={`program_${uid}`}
                                   className={`wp100 mb-0 ${index === 0 ? "mr-3.5" : ""}`}
                                   rules={[
                                     {
@@ -243,7 +259,7 @@ const CurriculumSchemeModalBody: React.FC<ICurriculumSchemeModalBody> = ({
                                     showSearch
                                     value={uid} // Use `uid` here
                                     options={dropDownProgramData}
-                                    onChange={(value) => handleProgramChange(index, value)} // Handle change with index
+                                    onChange={(value) => handleProgramChange(uid, value)} // Pass uid instead of index
                                   />
                                 </Item>
                               </AntdFlex>
@@ -251,9 +267,10 @@ const CurriculumSchemeModalBody: React.FC<ICurriculumSchemeModalBody> = ({
                                 {modalPrograms.length > 1 && index >= 1 && (
                                   <AntdButton
                                     type="text"
-                                    className="p-0.5"
-                                    style={{ position: "absolute", right: "16px" }}
-                                    onClick={() => handleRemoveProgram(index)} // Handle removal with index
+                                    className="p-0.5 p-abs mr-16"
+                                    style={{ right: "16px" }}
+                                    onClick={() => handleRemoveProgram(uid)} // Pass uid to remove
+                                    // onClick={() => handleRemoveProgram(index)} // Handle removal with index
                                   >
                                     <DELETE_BUTTON />
                                   </AntdButton>

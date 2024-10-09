@@ -12,6 +12,7 @@ interface AcademicYearListProps {
   year: Array<{ value: string; label: string }>;
   title: string;
   onYearClick: (id: string) => void;
+  defaultSelectedYear?: string;
 }
 
 const CustomListWithSearch: React.FC<AcademicYearListProps> = ({ year, title, onYearClick }) => {
@@ -23,6 +24,14 @@ const CustomListWithSearch: React.FC<AcademicYearListProps> = ({ year, title, on
 
   const [searchTerm, setSearchTerm] = useState<string>("");
   const [selectedYear, setSelectedYear] = useState<string>("");
+
+  // useEffect(() => {
+  //   if (defaultSelectedYear) {
+  //     // Call the click handler with the default selected scheme program
+  //     // onYearClick(defaultSelectedYear);
+  //     setSelectedYear(defaultSelectedYear);
+  //   }
+  // }, []);
 
   useEffect(() => {
     if (academicYearsData.length > 0 && !selectedYear) {

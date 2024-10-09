@@ -12,7 +12,7 @@ import { minorsQualificationTitlesActionList } from "@/features/Settings/Academi
 
 import MinorQualificationTitleModalBody from "@/features/Settings/AcademicMasters/MinorQualificationTitles/component/MinorQualificationTitleModalBody";
 
-import {
+import minorQualificationTitlesApi, {
   useDeleteMinorQualificationTitleMutation,
   useFetchMinorQualificationTitleQuery,
   useUpdateMinorQualificationTitleMutation,
@@ -25,6 +25,10 @@ import { skipToken } from "@reduxjs/toolkit/query";
 import { IFormValues } from "@/features/Settings/AcademicMasters/MinorQualificationTitles/MinorQualificationTitles";
 
 import { IMinorQualificationActionPopoverContainer } from "@/features/Academics/ProgramManagement/CurriculumScheme/CurriculumScheme";
+import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
+import { useAppDispatch } from "@/redux/reduxHooks";
+
+const { MINOR_QUAL_LIST, MINOR_QUAL } = API_TAG_TYPES;
 
 const MinorQualificationActionPopoverContainer: React.FC<IMinorQualificationActionPopoverContainer> = ({ item }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -39,6 +43,8 @@ const MinorQualificationActionPopoverContainer: React.FC<IMinorQualificationActi
   const [form] = AntdForm.useForm();
   const [updateMinorQualificationTitle] = useUpdateMinorQualificationTitleMutation();
   const [deleteMinorQualificationTitle] = useDeleteMinorQualificationTitleMutation();
+
+  const dispatch = useAppDispatch();
 
   const { data } = useFetchMinorQualificationTitleQuery(isModalOpen ? { uid: item.attributes.uid } : skipToken);
   const minorQualificationTitle = data?.data?.attributes;
@@ -79,6 +85,7 @@ const MinorQualificationActionPopoverContainer: React.FC<IMinorQualificationActi
       if (response?.data?.success) {
         toggleModal();
         form.resetFields();
+        dispatch(minorQualificationTitlesApi.util.invalidateTags([MINOR_QUAL_LIST]));
         setQualificationList([{ uid: generateUID(), title: "" }]);
       }
     } catch (err) {
@@ -94,6 +101,8 @@ const MinorQualificationActionPopoverContainer: React.FC<IMinorQualificationActi
       if (data?.success) {
         toggleModal();
         form.resetFields();
+        dispatch(minorQualificationTitlesApi.util.invalidateTags([MINOR_QUAL]));
+        dispatch(minorQualificationTitlesApi.util.invalidateTags([MINOR_QUAL_LIST]));
       }
     } catch (err) {
       console.error("Error deleting honors", err);

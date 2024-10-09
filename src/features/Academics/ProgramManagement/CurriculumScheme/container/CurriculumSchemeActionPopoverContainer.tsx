@@ -1,11 +1,9 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import dayjs from "dayjs";
 import { skipToken } from "@reduxjs/toolkit/query";
-import { useNavigate } from "react-router-dom";
 
 import {
   useDeleteCurriculumSchemeMutation,
-  useFetchCurriculumSchemesListQuery,
   useFetchCurriculumSchemesQuery,
   useUpdateCurriculumSchemeMutation,
 } from "@/features/Academics/ProgramManagement/CurriculumScheme/api";
@@ -25,7 +23,7 @@ import { DELETE } from "@/features/Academics/CourseManagement/constants";
 import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
 import { ACADEMICS_ROUTES } from "@/utils/constants/routeConstants";
 
-import { transformPrograms } from "@/features/Academics/ProgramManagement/CurriculumScheme/utils";
+import { generateUID, transformPrograms } from "@/features/Academics/ProgramManagement/CurriculumScheme/utils";
 
 import { IValueLabel } from "@/features/Academics/EvaluationTools/Tools/Tools";
 
@@ -33,16 +31,15 @@ import {
   ICreateCurriculumScheme,
   ICurriculumSchemeActionPopoverContainer,
   IErrorResponse,
-  IModalProgramType,
 } from "@/features/Academics/ProgramManagement/CurriculumScheme/CurriculumScheme";
+import { useNavigate } from "react-router-dom";
 
-const { CURRICULUM_SCHEMES_API } = API_TAG_TYPES;
+// const { CURRICULUM_SCHEMES_API } = API_TAG_TYPES;
 const { CURR_SCHEME } = ACADEMICS_ROUTES;
 
 const CurriculumSchemeActionPopoverContainer: React.FC<ICurriculumSchemeActionPopoverContainer> = ({
   item,
   actionList,
-  handleSchemeInfoClick,
   dropDownProgramData,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -50,8 +47,10 @@ const CurriculumSchemeActionPopoverContainer: React.FC<ICurriculumSchemeActionPo
   const [selectedAction, setSelectedAction] = useState("");
   const [selectedEduLevel, setSelectedEduLevel] = useState<string>("");
   const [selectedEduLevelLabel, setSelectedEduLevelLabel] = useState<string>("");
-  const [modalPrograms, setModalPrograms] = useState<IModalProgramType[]>([{ uid: "", program: "" }]);
 
+  const [modalPrograms, setModalPrograms] = useState<{ uid: string; programUid: string; programValue: string }[]>([
+    { uid: generateUID(), programUid: "", programValue: "" },
+  ]);
   const dispatch = useAppDispatch();
   const [deleteCurriculumScheme] = useDeleteCurriculumSchemeMutation();
   const [updateCurriculumScheme] = useUpdateCurriculumSchemeMutation();
@@ -99,58 +98,49 @@ const CurriculumSchemeActionPopoverContainer: React.FC<ICurriculumSchemeActionPo
     setSelectedEduLevelLabel(label.label);
   };
 
-  const { data: curriculumSchemesProgramListData } = useFetchCurriculumSchemesListQuery({
-    edu_level: item?.edu_level || "",
-  });
-
+  // const { data: curriculumSchemesProgramListData } = useFetchCurriculumSchemesListQuery({
+  //   edu_level: item?.edu_level || "",
+  // });
   const handleAddModalProgram = () => {
-    const newModalPrograms = [...modalPrograms, { uid: "", program: "" }];
+    const newProgram = { uid: generateUID(), programUid: "", programValue: "" };
+    const newModalPrograms = [...modalPrograms, newProgram];
     setModalPrograms(newModalPrograms);
 
+    // Update form fields to reflect the added program
     const formFields: { [key: string]: string } = {};
-    newModalPrograms.forEach((program, index) => {
-      formFields[`programs ${index}`] = program.uid;
+    newModalPrograms.forEach((program) => {
+      formFields[`program_${program.uid}`] = program.programUid;
     });
-
-    // Update form fields to reflect the deleted tool
     form.setFieldsValue(formFields);
   };
 
-  const handleProgramChange = (index: number, value: string) => {
+  const handleProgramChange = (uid: string, value: string) => {
     const selectedProgram = dropDownProgramData?.find((item: IValueLabel) => item.value === value);
-
     if (selectedProgram) {
-      const updatedPrograms = [...modalPrograms];
-
-      // Update the uid and value of the selected program
-      updatedPrograms[index] = {
-        ...updatedPrograms[index],
-        uid: value,
-        program: selectedProgram?.label,
-      };
-
+      const updatedPrograms = modalPrograms.map((program) =>
+        program.uid === uid ? { ...program, programUid: value, programValue: selectedProgram.label } : program,
+      );
       setModalPrograms(updatedPrograms);
-
-      // Update form fields to reflect the deleted tool
-      form.setFieldsValue({ [`programs ${index}`]: value });
+      form.setFieldsValue({ [`program_${uid}`]: value });
     }
   };
 
   const handleRemoveProgram = useCallback(
-    (indexToDelete: number) => {
-      const updatedModalPrograms = modalPrograms?.filter((_, index) => index !== indexToDelete);
+    (uidToRemove: string) => {
+      const updatedModalPrograms = modalPrograms.filter((program) => program.uid !== uidToRemove);
       setModalPrograms(updatedModalPrograms);
 
+      // Update form fields to reflect the removed program
       const formFields: { [key: string]: string } = {};
-      updatedModalPrograms.forEach((program, index) => {
-        formFields[`programs ${index}`] = program.uid;
+      updatedModalPrograms.forEach((program) => {
+        formFields[`program_${program.uid}`] = program.programUid;
       });
-
-      // Update form fields to reflect the deleted program
       form.setFieldsValue(formFields);
     },
     [modalPrograms, form],
   );
+
+  const { CURRICULUM_SCHEMES_API } = API_TAG_TYPES;
 
   const handleOnDelete = async () => {
     try {
@@ -160,13 +150,14 @@ const CurriculumSchemeActionPopoverContainer: React.FC<ICurriculumSchemeActionPo
         toggleModal();
         form.resetFields();
 
-        if (curriculumSchemesProgramListData?.data?.curriculum_scheme_list.length) {
-          const firstSchemeId = curriculumSchemesProgramListData.data?.curriculum_scheme_list[0].value;
+        // if (curriculumSchemesProgramListData?.data?.curriculum_scheme_list.length) {
+        // const firstSchemeId = curriculumSchemesProgramListData.data?.curriculum_scheme_list[0].value;
 
-          // Set the first curriculum scheme ID as the selected scheme info
-          handleSchemeInfoClick(firstSchemeId);
-          navigate(CURR_SCHEME);
-        }
+        // Set the first curriculum scheme ID as the selected scheme info
+        // handleSchemeInfoClick(firstSchemeId);
+        navigate(CURR_SCHEME);
+        // }
+        // dispatch(curriculumSchemesApi.util.invalidateTags([CURRICULUM_SCHEMES_API]));
       }
     } catch (error) {
       console.error("error during course curriculum deletion: ", error);
@@ -175,12 +166,8 @@ const CurriculumSchemeActionPopoverContainer: React.FC<ICurriculumSchemeActionPo
 
   // Function to transform form data
   const handleTransformData = (values: ICreateCurriculumScheme) => {
-    const formValues = values as ICreateCurriculumScheme & { [key: string]: string };
-
     // Collect all programs from the form values into an array
-    const program_uids = Object.keys(formValues)
-      .filter((key) => key.startsWith("programs "))
-      .map((key) => formValues[key]);
+    const program_uids = modalPrograms.map((program) => program.programUid);
 
     // Format the approval date (using dayjs)
     const approvalDate = dayjs(values.approval_date).toISOString();
@@ -191,7 +178,7 @@ const CurriculumSchemeActionPopoverContainer: React.FC<ICurriculumSchemeActionPo
       name: values.name,
       code: values.code,
       scheme_type: values.scheme_type,
-      approval_date: approvalDate, // formatted as ISO string
+      approval_date: approvalDate,
       program_uids,
     };
 
