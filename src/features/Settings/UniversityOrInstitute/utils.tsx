@@ -19,7 +19,7 @@ export const subFacultyColumns = [
     key: "srNo",
   },
   {
-    title: "Sub-Faculty of Study",
+    title: "Sub-faculty of Study",
     dataIndex: "subFacultyOfStudy",
     key: "subFacultyOfStudy",
   },
