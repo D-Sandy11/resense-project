@@ -93,15 +93,15 @@ const CustomStepperModal: React.FC<ICustomStepperModal> = ({
     //added console to avoid commit fail
     console.log(isDirty);
     // TODO- in the edit case to go api call when we continue . so code is commented.
-    // if (!isDirty && !isDraft) {
-    //   // If no changes were made, skip the API call and go to the next step
-    //   if (isLastStep) {
-    //     nextStep();
-    //     return;
-    //   } else {
-    //     handleCancel();
-    //   }
-    // }
+    if (!isDirty && !isDraft) {
+      // If no changes were made, skip the API call and go to the next step
+      if (isLastStep) {
+        nextStep();
+        return;
+      } else {
+        handleCancel();
+      }
+    }
 
     if (isDraft) {
       // Get the form values as an array of key-value pairs

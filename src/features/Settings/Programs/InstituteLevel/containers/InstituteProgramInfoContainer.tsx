@@ -25,7 +25,7 @@ import {
 import { FORM_KEYS, INSTITUTE, MAX_FILE_SIZE, PROGRAM_STATUS } from "../../constants";
 import { NA, PROGRAM_TYPES } from "@/features/Settings/constants";
 import { ERROR } from "@/utils/constants/appConstants";
-import { IErrorResponse } from "@/features/Settings/settings";
+import { IErrorResponse, IInstituteCodeErrorResponse } from "@/features/Settings/settings";
 
 import translator from "@/i18n/translator";
 import { APIContext } from ".";
@@ -176,6 +176,30 @@ const InstituteProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, 
     }
   };
 
+  //Handle on program change
+  const handleOnInstituteProgramCode = async (event: { target: { value: string } }) => {
+    const instituteCode = event.target.value;
+
+    if (instituteCode !== "") {
+      const response = await validateProgramNameMutation({
+        column_name: INSTITUTE_PROGRAM_CODE,
+        column_value: instituteCode,
+      });
+
+      if (response?.data?.success) {
+        form.setFieldValue(INSTITUTE_PROGRAM_CODE, instituteCode);
+      } else {
+        const error = response.error as IInstituteCodeErrorResponse;
+        form.setFields([
+          {
+            name: INSTITUTE_PROGRAM_CODE,
+            errors: [`${error.data.institute_program_code[0] || "Something went wrong"}`],
+          },
+        ]);
+      }
+    }
+  };
+
   //Handle on Education level change
   const handleOnEducationlevelChange = () => {
     form.setFieldsValue({
@@ -314,6 +338,7 @@ const InstituteProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, 
       handleOnEducationlevelChange={handleOnEducationlevelChange}
       handleOnCommencementYearChange={handleOnCommencementYearChange}
       handleOnManualProgramCode={handleOnManualProgramCode}
+      handleOnInstituteProgramCode={handleOnInstituteProgramCode}
       handleOnParentChange={handleOnParentChange}
       handleOnFacultyChange={handleOnFacultyChange}
       beforeUpload={beforeUpload}
@@ -327,6 +352,7 @@ const InstituteProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, 
       isEditMode={isActiveStatus || isInactiveStatus}
       isViewMode={isViewMode}
       isDepartment={false}
+      status={status}
     />
   );
 };

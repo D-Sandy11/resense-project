@@ -117,7 +117,7 @@ const QualificationModal: React.FC<any> = ({
                       //  [{ validator: validateDetails(fieldName) }]
                     }
                     hidden={radioValue === "b_no"}
-                    className="mb-0"
+                    className="mb-2"
                   >
                     <CustomEditableRowTable
                       initialDataSource={form.getFieldValue(fieldName)}
@@ -133,7 +133,7 @@ const QualificationModal: React.FC<any> = ({
                       isViewMode={isViewMode}
                     />
                   </AntdForm.Item>
-                  <AntdDivider />
+                  {!isLastIndex && <AntdDivider />}
                 </React.Fragment>
               );
             })}
