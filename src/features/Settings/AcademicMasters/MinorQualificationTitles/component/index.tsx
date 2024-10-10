@@ -73,6 +73,7 @@ const MinorQualificationTitleBody: React.FC<IMinorQualificationTitleBody> = ({
             title={translator("settings.academicMasters.minorQualTitle.createTitle")}
             isOpen={isModalOpen}
             closable={false}
+            centered={true}
             primaryButtonText={translator("settings.academicMasters.minorQualTitle.createB")}
             cancelText={translator("settings.boardOfStudies.cancelButton")}
             handleOnCancel={handleOnCancel}

@@ -37,11 +37,11 @@ const HonorsBody: React.FC<IHonorsBody> = ({
   return (
     <AntdFlex vertical className="flex-1 ovf-y">
       <AntdFlex className="ml-1 mt-1">{translator("programManagement.honors.title")}</AntdFlex>
-      <AntdFlex justify="end">
+      <AntdFlex justify="end" className="mr-1">
         <AntdButton onClick={toggleModalOpenHonors}> {translator("programManagement.honors.create")}</AntdButton>
       </AntdFlex>
 
-      <AntdFlex className="wp-100">
+      <AntdFlex className="wp-100 mx-1">
         <AntdCard className="wp-100" style={{ flexGrow: 1, flexBasis: "100%" }}>
           <CustomAsteriskMark value={translator("programManagement.honors.program")} />
           <AntdSelect
@@ -55,7 +55,7 @@ const HonorsBody: React.FC<IHonorsBody> = ({
       </AntdFlex>
 
       {/* Honors Table Section */}
-      <AntdFlex vertical>
+      <AntdFlex className="mx-1" vertical>
         <CustomTable
           scroll={{ x: true, y: "true" }}
           dataSource={honorsListData ?? []}
