@@ -22,3 +22,5 @@ export const NO = "No";
 export const B_UG = "b_ug";
 export const C_PG = "c_pg";
 export const UG_PG = "UG/PG";
+
+export const TIER_I = "Tier I";
