@@ -22,7 +22,6 @@ import dayjs from "dayjs";
 import { DELETE_BUTTON } from "@/assets/all-svg";
 import { PlusOutlined } from "@/core/AntdIconsWrappers";
 import { ICloneSchemeModalBody, IValueLabel } from "../CurriculumScheme";
-import { DevTool } from "antd-form-devtools";
 const { Text } = AntdTypography;
 const { Item } = AntdForm;
 
@@ -266,7 +265,6 @@ const CloneSchemeModalBody: React.FC<ICloneSchemeModalBody> = ({
           </AntdCol>
         </AntdRow>
       </AntdFlex>
-      <DevTool />
     </AntdForm>
   );
 };
