@@ -54,6 +54,8 @@ const CurriculumScheme: React.FC = () => {
       return true;
     } else if (location.pathname.includes(NON_BOS)) {
       return false;
+    } else {
+      return false;
     }
   }, [location]);
 
