@@ -29,11 +29,11 @@ const BOSMinorsBody: React.FC<IBOSMinorsBody> = ({
     <AntdFlex vertical className="flex-1 ovf-y">
       <AntdFlex className="ml-1 mt-1">{translator("programManagement.bos-minors.title")}</AntdFlex>
       {/* Create button */}
-      <AntdFlex justify="end">
+      <AntdFlex justify="end" className="mr-1">
         <AntdButton onClick={toggleModalOpen}> {translator("programManagement.bos-minors.createBOS")}</AntdButton>
       </AntdFlex>
       {/* Honors Table Section */}
-      <AntdFlex vertical>
+      <AntdFlex vertical className="mx-1">
         <CustomTable
           scroll={{ x: true, y: "true" }}
           dataSource={bosMinorsTableData || []}
