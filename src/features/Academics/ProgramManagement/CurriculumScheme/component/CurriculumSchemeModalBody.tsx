@@ -124,11 +124,7 @@ const CurriculumSchemeModalBody: React.FC<ICurriculumSchemeModalBody> = ({
                   {/* Curriculum Scheme Name */}
                   <AntdCol span={12}>
                     <CustomAsteriskMark value={translator("programManagement.curriculum-scheme.scheme-name")} />
-<<<<<<< HEAD
                     <Item initialValue={initialValues?.name} name="name" className="mb-0" rules={[{ required: true }]}>
-=======
-                    <Item initialValue={initialValues?.name} name="name" rules={[{ required: true }]} className="mb-0">
->>>>>>> 2aa10171 ([add]: bos minors after tabs change)
                       <AntdInput
                         placeholder={translator("programManagement.curriculum-scheme.placeholder.scheme-name")}
                       />
@@ -149,10 +145,6 @@ const CurriculumSchemeModalBody: React.FC<ICurriculumSchemeModalBody> = ({
                           message: translator("programManagement.curriculum-scheme.validation.schemeCode"), // Use this message for the validation
                         },
                       ]}
-<<<<<<< HEAD
-=======
-                      className="mb-0"
->>>>>>> 2aa10171 ([add]: bos minors after tabs change)
                     >
                       <AntdInput
                         placeholder={translator("programManagement.curriculum-scheme.placeholder.scheme-code")}
@@ -171,10 +163,6 @@ const CurriculumSchemeModalBody: React.FC<ICurriculumSchemeModalBody> = ({
                       className="mb-0"
                       initialValue={initialValues ? initialValues?.scheme_type : isUniversity && TIER_I}
                       rules={[{ required: true }]}
-<<<<<<< HEAD
-=======
-                      className="mb-0"
->>>>>>> 2aa10171 ([add]: bos minors after tabs change)
                     >
                       <AntdSelect
                         placeholder={translator("programManagement.curriculum-scheme.placeholder.scheme-type")}
@@ -194,10 +182,6 @@ const CurriculumSchemeModalBody: React.FC<ICurriculumSchemeModalBody> = ({
                       className="mb-0"
                       name="approval_date"
                       rules={[{ required: true }]}
-<<<<<<< HEAD
-=======
-                      className="mb-0"
->>>>>>> 2aa10171 ([add]: bos minors after tabs change)
                     >
                       <AntdDatePicker
                         className="wp100"

@@ -67,13 +67,6 @@ const curriculumSchemesApi = createApi({
         method: POST,
         data: { curriculum_scheme: data },
         showSuccesNotification: true,
-<<<<<<< HEAD
-<<<<<<< HEAD
-=======
-        // showFailureNotification: false,
->>>>>>> ef9fc16b ([add]: basic CRUD of curriculum scheme)
-=======
->>>>>>> 2aa10171 ([add]: bos minors after tabs change)
       }),
       invalidatesTags: [CURRICULUM_SCHEMES_API, FETCH_CURRICULUM_SCHEMES],
     }),
@@ -207,9 +200,9 @@ const curriculumSchemesApi = createApi({
       invalidatesTags: [FETCH_BOS_MINORS, BOS_MINORS, CURRICULUM_SCHEMES_API],
     }),
 
-    fetchOfferedByList: builder.query<IOfferedByResponse, { edu_unit_uid: string }>({
-      query: ({ edu_unit_uid }) => ({
-        url: `${OFFERED_BY}/?edu_unit_uid=${edu_unit_uid}`,
+    fetchOfferedByList: builder.query<IOfferedByResponse, { edu_unit_uid: string; scheme_uid: string }>({
+      query: ({ scheme_uid, edu_unit_uid }) => ({
+        url: `${OFFERED_BY}/?scheme_uid=${scheme_uid}&edu_unit_uid=${edu_unit_uid}`,
         method: GET,
       }),
     }),

@@ -280,8 +280,6 @@ const CurriculumScheme: React.FC = () => {
       is_bos_scheme: bosScheme === true,
       clone: true,
     };
-    // const new_values = { ...payload, scheme_uid: values.scheme_uid, clone: true, is_bos_scheme: bosScheme === true };
-    // payload["clone"] = true;
 
     const response = await createCurriculumScheme(payload);
 

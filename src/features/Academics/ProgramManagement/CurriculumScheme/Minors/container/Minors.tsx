@@ -102,7 +102,15 @@ const MinorsContainer: React.FC<IBOSMinorsContainer> = ({ curriculumSchemeData }
     }
   }, [educationalUnitOptions]);
 
-  const { data: offeredByListData } = useFetchOfferedByListQuery({ edu_unit_uid: selectedEducationUnitValue });
+  const { data: offeredByListData } = useFetchOfferedByListQuery(
+    {
+      edu_unit_uid: selectedEducationUnitValue,
+      scheme_uid: curriculumSchemeData?.uid || "",
+    },
+    {
+      skip: !selectedEducationUnitValue, // Skip API call if selectedEducationUnitValue is empty
+    },
+  );
   const offeredByListDataToSend = offeredByListData?.data?.department_data_list;
 
   const { data: minorQualList } = useFetchMinorQualificationTitlesQuery();
