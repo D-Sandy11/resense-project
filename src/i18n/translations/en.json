@@ -317,7 +317,7 @@
         "delete": "Delete",
         "addNew": "Add Minor Qualification Title",
         "nameValidation": "Please enter the qualification title",
-        "createB": "Configure Minor Qualification Title",
+        "createB": "Create",
         "editB": "Edit Minor Qualification Title"
       }
     },
@@ -1457,7 +1457,7 @@
       "validationName1": "Please enter the name",
       "validationCode1": "Please enter the code",
       "placeHolderCode": "Enter BOS Minor Code",
-      "addHonor": "Add Honors",
+      "addHonor": "Add Honor",
       "tier1": "Tier I",
       "tier2": "Tier II",
       "minorQualTitle": "Minor Qualification Title",
@@ -1482,7 +1482,8 @@
       "codeValidation1": "Code must be 0-10 alphanumeric characters",
       "placeholderName": "Enter BOS Minor",
       "editb": "Edit BOS Minor",
-      "deleteb": "Delete BOS Minor"
+      "deleteb": "Delete BOS Minor",
+      "add-bos-minor": "Add Minor"
     },
     "minors": {
       "title": "Minors",
@@ -1496,7 +1497,10 @@
       "minor_qual_title": "Minor Qualification Title",
       "compulsory": "Compulsory",
       "optional": "Optional",
-      "createModal": "Create Minor"
+      "createModal": "Create Minor",
+      "addMinor": "Add Minor",
+      "selMinorQualTitle": "Select Minor Qualification Title",
+      "plEntBOSMinorCode": "Please enter BOS Minor Code"
     }
   }
 }

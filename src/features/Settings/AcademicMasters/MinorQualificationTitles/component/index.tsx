@@ -77,7 +77,7 @@ const MinorQualificationTitleBody: React.FC<IMinorQualificationTitleBody> = ({
             primaryButtonText={translator("settings.academicMasters.minorQualTitle.createB")}
             cancelText={translator("settings.boardOfStudies.cancelButton")}
             handleOnCancel={handleOnCancel}
-            className="rs-org-modal rs-org-modal-md md scrollable-modal"
+            className="rs-org-modal rs-org-modal-md scrollable-modal"
           >
             <MinorQualificationTitleModalBody
               form={form}

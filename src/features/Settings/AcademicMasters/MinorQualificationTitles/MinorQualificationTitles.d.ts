@@ -79,7 +79,7 @@ export interface IMinorQualificationTitleModalBody {
   isDeleteAction?: boolean;
   isEditAction?: boolean;
   handleFormSubmit: (values) => void;
-  initialValues?;
+  initialValues?: IMinorQualificationTitleAttributes;
 
   qualificationList: IMinorQualificationList[];
   handleAddQualification?: () => void;

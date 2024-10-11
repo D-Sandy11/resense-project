@@ -29,6 +29,9 @@ const MinorsBody: React.FC<IMinorsBody> = ({
   minorQualificationTitles,
   handleCheckboxChange,
   minorsList,
+  bosMinorsList,
+  handleOfferedByDropdownChange,
+  isBosScheme,
 }) => {
   return (
     <AntdFlex vertical className="flex-1 ovf-y">
@@ -94,6 +97,9 @@ const MinorsBody: React.FC<IMinorsBody> = ({
             handleFieldChange={handleFieldChange}
             minorsList={minorsList}
             minorQualificationTitles={minorQualificationTitles}
+            bosMinorsList={bosMinorsList}
+            handleOfferedByDropdownChange={handleOfferedByDropdownChange}
+            isBosScheme={isBosScheme}
           />
         </NewCustomModal>
       )}

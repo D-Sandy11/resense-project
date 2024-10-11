@@ -7,6 +7,7 @@ import {
   OFFERED_BY,
   SCHEME_BOS_MINORS,
   SCHEME_HONORS,
+  MINORS_LIST,
   // SCHEME_MINORS,
 } from "@/utils/constants/urlConstant";
 import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
@@ -18,6 +19,7 @@ import {
   ICurriculumSchemeCreateResponse,
   ICurriculumSchemeFetchResponse,
   ICurriculumSchemeListResponse,
+  IFetchBOSMinorsListResponse,
   IFetchBOSMinorsMinorQualTitleResponse,
   IFetchHonorResponse,
   IFetchHonorsListResponse,
@@ -25,6 +27,7 @@ import {
   IGetBOSMinorResponse,
   IOfferedByResponse,
   IParamsData,
+  IParamsDataToFetchBOSMinors,
   ITransformedBOSMinorPayload,
 } from "./CurriculumScheme";
 import { CURRICULUM_SCHEME_LIST } from "./constants";
@@ -77,6 +80,11 @@ const curriculumSchemesApi = createApi({
         method: GET,
       }),
       providesTags: [CURRICULUM_SCHEMES_API],
+      // transformResponse(baseQueryReturnValue, meta, arg) {
+      //   debugger;
+      //   console.log(baseQueryReturnValue);
+      //   return baseQueryReturnValue;
+      // },
     }),
 
     deleteCurriculumScheme: builder.mutation<ICurriculumSchemeFetchResponse, string>({
@@ -85,7 +93,7 @@ const curriculumSchemesApi = createApi({
         method: DELETE,
         showSuccesNotification: true,
       }),
-      invalidatesTags: [FETCH_CURRICULUM_SCHEMES],
+      invalidatesTags: [FETCH_CURRICULUM_SCHEMES, CURRICULUM_SCHEMES_API],
     }),
 
     updateCurriculumScheme: builder.mutation<
@@ -100,7 +108,6 @@ const curriculumSchemesApi = createApi({
       }),
       invalidatesTags: [CURRICULUM_SCHEMES_API],
     }),
-
     fetchHonorsList: builder.query<IFetchHonorsListResponse, IFetchHonorsParams>({
       query: ({ scheme_uid, program_uid }) => ({
         url: `${SCHEME_HONORS}/?scheme_uid=${scheme_uid}&program_uid=${program_uid}`,
@@ -206,6 +213,13 @@ const curriculumSchemesApi = createApi({
         method: GET,
       }),
     }),
+
+    fetchBOSMinorsListForMinors: builder.query<IFetchBOSMinorsListResponse, IParamsDataToFetchBOSMinors>({
+      query: ({ scheme_uid, offered_by_uid, bos_scheme }) => ({
+        url: `${MINORS_LIST}/?scheme_uid=${scheme_uid}&offered_by_uid=${offered_by_uid}&bos_scheme=${bos_scheme}`,
+        method: GET,
+      }),
+    }),
   }),
 });
 
@@ -227,6 +241,7 @@ export const {
   useDeleteBOSMinorMutation,
   useUpdateBOSMinorMutation,
   useFetchOfferedByListQuery,
+  useFetchBOSMinorsListForMinorsQuery,
 } = curriculumSchemesApi;
 
 export default curriculumSchemesApi;

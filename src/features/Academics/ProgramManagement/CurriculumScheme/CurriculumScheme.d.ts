@@ -31,6 +31,7 @@ export interface ICurriculumSchemeComponent {
   handleSchemeSelection: (schemeUid: string) => Promise<void>;
   // setSelectedSchemeInfoFromList: (prevState: string) => string;
   handleOnCloneSubmit: (values: ICreateCurriculumScheme) => Promise<void>;
+  isBosScheme: boolean;
 }
 
 export interface ISchemeInfoBody {
@@ -354,6 +355,11 @@ export interface IBOSMinorsContainer {
   curriculumSchemeData?: ISingleCurriculumSchemeFetch;
 }
 
+export interface IMinorsContainer {
+  curriculumSchemeData?: ISingleCurriculumSchemeFetch;
+  isBosScheme: boolean;
+}
+
 export interface IBOSMinorModalBody {
   form: FormInstance;
   formName?: string;
@@ -472,6 +478,17 @@ export interface IMinorsBody {
   handleFieldChange: (uid: string, field: any, value: string) => void;
   minorsList: IMinorsList[];
   minorQualificationTitles?: IValueLabel[];
+
+  bosMinorsList?: IValueLabel[];
+  handleOfferedByDropdownChange: (value: string) => void;
+  isBosScheme: boolean;
+}
+
+export interface IMinorsEntry {
+  uid: string;
+  bos_minor: string;
+  minor_code: string;
+  minor_qualification_title: string;
 }
 
 export interface IMinorColumns {
@@ -558,6 +575,10 @@ export interface IMinorsModalBody {
   handleFieldChange: (uid: string, field: any, value: string) => void;
   minorsList: IMinorsList[];
   minorQualificationTitles?: IValueLabel[];
+  bosMinorsList?: IValueLabel[];
+  handleOfferedByDropdownChange: (value: string) => void;
+  isBosScheme: boolean;
+
   // !! TODO !!
   handleFormSubmit?;
   initialValues?;
@@ -613,4 +634,21 @@ export interface ISchemeContent {
   curriculumSchemeData?: ISingleCurriculumSchemeFetch;
   filteredActionItems: IAction[];
   dropDownProgramData: IValueLabel[];
+}
+
+export interface IFetchBOSMinorsListResponse {
+  success: boolean;
+  data: IBOSMinorsListData;
+  message: string;
+}
+
+// Interface for the data section of the response
+export interface IBOSMinorsListData {
+  bos_minor_list: IValueLabel[];
+}
+
+export interface IParamsDataToFetchBOSMinors {
+  offered_by_uid: string;
+  scheme_uid: string;
+  bos_scheme: boolean;
 }
