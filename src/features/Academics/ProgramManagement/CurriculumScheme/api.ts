@@ -80,11 +80,6 @@ const curriculumSchemesApi = createApi({
         method: GET,
       }),
       providesTags: [CURRICULUM_SCHEMES_API],
-      // transformResponse(baseQueryReturnValue, meta, arg) {
-      //   debugger;
-      //   console.log(baseQueryReturnValue);
-      //   return baseQueryReturnValue;
-      // },
     }),
 
     deleteCurriculumScheme: builder.mutation<ICurriculumSchemeFetchResponse, string>({
