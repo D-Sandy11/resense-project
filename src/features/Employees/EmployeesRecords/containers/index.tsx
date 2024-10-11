@@ -33,7 +33,15 @@ import {
   ASCEND,
   DESC,
   EDUCATIONAL_UNIT_UID,
+  FIRST_NAME,
+  FIRSTNAME_LASTNAME_MIDDLENAME,
   FREEZE,
+  INITIALS,
+  INITIALS_LASTNAME,
+  LAST_NAME,
+  LASTNAME_FIRSTNAME_MIDDLENAME,
+  LASTNAME_INITIALS,
+  MIDDLE_NAME,
   UNIVERSITY_VALUE,
 } from "@/features/Employees/EmployeesRecords/constants";
 import { UNIVERSITY } from "@/features/Settings/constants";
@@ -54,6 +62,15 @@ const EmployeeRecords: React.FC = () => {
 
   // state to manage form1 (employee information) Values
   const [employeeInformationValues, setEmployeeInformationValues] = useState<IEmployeeFormFields>(initialValues);
+
+  //store employee display name format
+  const [empDisplayNameFormat, setEmpDisplayNameFormat] = useState("");
+
+  // Handle change of display name
+  const handleDisplayNameChange = (value: string) => {
+    const selectedOption = displayNameOptions.find((option) => option.label === value);
+    setEmpDisplayNameFormat(selectedOption ? selectedOption.value : "");
+  };
 
   // Search Filter
   const [searchValue, setSearchValue] = useState<string>("");
@@ -103,6 +120,8 @@ const EmployeeRecords: React.FC = () => {
   const [sortString, setSortString] = useState<string>("");
 
   const [modifiedEmployeeList, setModifiedEmployeeList] = useState<IEmployeeApiResponseData[]>([]);
+  const [isDisplayNameEnabled, setIsDisplayNameEnabled] = useState(false);
+  const [displayNameOptions, setDisplayNameOptions] = useState<IDropdownValues[]>([]);
 
   // state to manage the bulk employee response data
   const [bulkEmployeeResponse, setBulkEmployeeResponse] = useState<IBulkUploadResponse | null>(null);
@@ -273,7 +292,7 @@ const EmployeeRecords: React.FC = () => {
         appointment_subtype: values.appointment_sub_type,
         employee_type: values.employee_type,
         appointment_type_uid: values.appointment_type_uid,
-        emp_display_name_format: employeeInformationValues.display_name,
+        emp_display_name_format: empDisplayNameFormat,
       },
     });
     const { data } = response;
@@ -384,6 +403,87 @@ const EmployeeRecords: React.FC = () => {
 
     setModifiedEmployeeList(modifiedFacultyListData || []);
   }, [employeeTypeOptions, employeeStatusOptions, employeesList]);
+  
+  //handle on Chnage Value
+  const handleValuesChange = () => {
+    const firstName = form.getFieldValue("first_name");
+    const middleName = form.getFieldValue("middle_name");
+    const lastName = form.getFieldValue("last_name");
+
+    const enableDisplayName = !!firstName && !!lastName;
+    setIsDisplayNameEnabled(enableDisplayName);
+
+    if (enableDisplayName) {
+      setDisplayNameOptions(generateDisplayNameOptions(firstName, middleName, lastName));
+    }
+  };
+
+  useEffect(() => {
+    const firstName = form.getFieldValue("first_name");
+    const middleName = form.getFieldValue("middle_name");
+    const lastName = form.getFieldValue("last_name");
+
+    const enableDisplayName = !!firstName && !!lastName;
+    setIsDisplayNameEnabled(enableDisplayName);
+
+    if (enableDisplayName) {
+      const displayNameOptions = generateDisplayNameOptions(firstName, middleName, lastName);
+      setDisplayNameOptions(displayNameOptions);
+
+      const defaultFormat = employeeDropdownList?.data.employee_display_name_format?.find(
+        (format: any) => format.value === employeeDropdownList?.data.display_name_format,
+      );
+
+      if (defaultFormat) {
+        let defaultDisplayName = defaultFormat.label;
+
+        defaultDisplayName = defaultDisplayName
+          .replace(FIRST_NAME, firstName)
+          .replace(MIDDLE_NAME, middleName || "")
+          .replace(LAST_NAME, lastName)
+          .replace(INITIALS, firstName.charAt(0) + (middleName ? middleName.charAt(0) : ""));
+
+        if (!middleName) {
+          if (defaultFormat.value === LASTNAME_FIRSTNAME_MIDDLENAME) {
+            defaultDisplayName = lastName + " " + firstName;
+          } else if (defaultFormat.value === FIRSTNAME_LASTNAME_MIDDLENAME) {
+            defaultDisplayName = firstName + " " + lastName;
+          } else if (defaultFormat.value === INITIALS_LASTNAME || defaultFormat.value === LASTNAME_INITIALS) {
+            const initials = firstName.charAt(0);
+            defaultDisplayName = defaultFormat.label.replace(INITIALS, initials).replace(LAST_NAME, lastName);
+          }
+        }
+
+        form.setFieldsValue({ display_name: defaultDisplayName });
+      }
+    }
+  }, [form.getFieldValue("first_name"), form.getFieldValue("middle_name"), form.getFieldValue("last_name")]);
+
+  //map display name key with Actual name and display the option
+  const generateDisplayNameOptions = (firstName = "", middleName = "", lastName = ""): IDropdownValues[] => {
+    const initials = firstName.charAt(0) + (middleName ? middleName.charAt(0) : "");
+
+    if (!employeeDropdownList || !employeeDropdownList?.data.employee_display_name_format) {
+      return [];
+    }
+
+    return employeeDropdownList?.data.employee_display_name_format
+      .filter((format: any) => {
+        if (!middleName && format.value.includes("middlename")) {
+          return false;
+        }
+        return true;
+      })
+      .map((format: any) => {
+        let label = format.label
+          .replace(FIRST_NAME, firstName)
+          .replace(MIDDLE_NAME, middleName)
+          .replace(LAST_NAME, lastName)
+          .replace(INITIALS, initials);
+
+        return { value: format.value, label };
+      });
+  };
 
   return (
     <EmployeeComponent
@@ -425,6 +525,10 @@ const EmployeeRecords: React.FC = () => {
       setPageSize={setPageSize}
       form={form}
       bulkCreateForm={bulkCreateForm}
+      handleValuesChange={handleValuesChange}
+      displayNameOptions={displayNameOptions}
+      isDisplayNameEnabled={isDisplayNameEnabled}
+      handleDisplayNameChange={handleDisplayNameChange}
     />
   );
 };

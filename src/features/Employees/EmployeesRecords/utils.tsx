@@ -13,6 +13,7 @@ import {
 } from "@/features/Employees/EmployeesRecords/employeeRecord";
 
 import {
+  ACCESS_RECORD,
   DEFAULT,
   FREEZE,
   LEFT,
@@ -20,7 +21,16 @@ import {
   SELECTABLE,
   UNIVERSITY,
   alphabetReg,
+  alphabetWithSpaceReg,
 } from "@/features/Employees/EmployeesRecords/constants";
+
+const onCellStyle = (minWidth: number) => ({
+  onCell: () => ({
+    style: {
+      minWidth: minWidth,
+    },
+  }),
+});
 
 export const columns: (orgType: string) => IEmployeeColumns[] = (orgType) => {
   const baseColumns: IEmployeeColumns[] = [
@@ -182,12 +192,12 @@ export const columns: (orgType: string) => IEmployeeColumns[] = (orgType) => {
       render: (text: string) => text || "_",
     },
     {
-      title: translator("employee.employeeRecord.columnTitle.action"),
+      title: "",
       key: "operation",
       fixed: RIGHT,
-      width: 150,
       visibility: FREEZE,
       checked: true,
+      ...onCellStyle(70),
       render: (item: IEmployeeApiResponseData) => <AccessRecordContainer item={item.attributes} />,
     },
   ];
@@ -231,7 +241,7 @@ export const validationSchema = (form?: FormInstance): { [key: string]: Rule[] }
   ],
   mother_name: [
     { required: true, message: translator("employee.employeeRecord.modal.validation.motherNameRequired") },
-    { pattern: alphabetReg, message: translator("employee.employeeRecord.modal.validation.alphabetOnly") },
+    { pattern: alphabetWithSpaceReg, message: translator("employee.employeeRecord.modal.validation.alphabetOnly") },
   ],
   last_name: [
     { required: true, message: translator("employee.employeeRecord.modal.validation.lastNameRequired") },
@@ -365,3 +375,14 @@ export const filterData = () => [
     items: "gender_list",
   },
 ];
+
+export const programActionList = () => {
+  const actions = [
+    {
+      key: ACCESS_RECORD,
+      value: "modal.accessRecord",
+      modalTitle: "employee.employeeRecord.modal.accessrecordTitle",
+    },
+  ];
+  return actions;
+};

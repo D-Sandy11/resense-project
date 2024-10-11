@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 
 import { IEmployeeInformationCreateModalBody } from "@/features/Employees/EmployeesRecords/employeeRecord";
 
@@ -12,10 +12,12 @@ import {
   AntdSelect,
   AntdTypography,
   Steps,
+  AntdAutoComplete,
 } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
 
 import { initialValues, validationSchema } from "@/features/Employees/EmployeesRecords/utils";
+import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 
 const { Title } = AntdTypography;
 const { Item } = AntdForm;
@@ -25,9 +27,36 @@ const CreateEmployeeInformationModalBody: React.FC<IEmployeeInformationCreateMod
   handleOnSubmit,
   employeeDropdownList,
   employeesFormFields,
+  handleValuesChange,
+  displayNameOptions,
+  isDisplayNameEnabled,
+  handleDisplayNameChange,
 }) => {
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+
+  const toggleDropdown = () => {
+    setDropdownOpen((prevState) => !prevState);
+  };
+
+  const handleInputChange = (value: string) => {
+    handleDisplayNameChange(value);
+    setDropdownOpen(false);
+  };
+
+  const handleDropdownVisibilityChange = (open: boolean) => {
+    if (!open) {
+      setDropdownOpen(false);
+    }
+  };
+
   return (
-    <AntdForm form={form} layout="vertical" initialValues={initialValues} onFinish={handleOnSubmit}>
+    <AntdForm
+      form={form}
+      layout="vertical"
+      initialValues={initialValues}
+      onFinish={handleOnSubmit}
+      onValuesChange={handleValuesChange}
+    >
       <AntdFlex vertical={true} gap={"middle"}>
         <AntdFlex className="rs-org-steps-wrap rs-org-fixed-steps bg-light">
           <Steps
@@ -46,14 +75,15 @@ const CreateEmployeeInformationModalBody: React.FC<IEmployeeInformationCreateMod
           <AntdRow gutter={50}>
             {employeesFormFields?.first_name?.is_include && (
               <AntdCol span={8}>
+                <CustomAsteriskMark value={translator("employee.employeeRecord.modal.firstNameField")} />
                 <Item
                   name="first_name"
-                  label={translator("employee.employeeRecord.modal.firstNameField")}
                   rules={[
                     ...(employeesFormFields.first_name.is_require
                       ? validationSchema().first_name
                       : [validationSchema().first_name[1]]),
                   ]}
+                  validateTrigger={["onChange", "onBlur"]}
                 >
                   <AntdInput placeholder={translator("employee.employeeRecord.modal.firstNamePlaceholder")} />
                 </Item>
@@ -76,14 +106,15 @@ const CreateEmployeeInformationModalBody: React.FC<IEmployeeInformationCreateMod
             )}
             {employeesFormFields?.last_name?.is_include && (
               <AntdCol span={8}>
+                <CustomAsteriskMark value={translator("employee.employeeRecord.modal.lastNameField")} />
                 <Item
                   name="last_name"
-                  label={translator("employee.employeeRecord.modal.lastNameField")}
                   rules={[
                     ...(employeesFormFields.last_name.is_require
                       ? validationSchema().last_name
                       : [validationSchema().last_name[1]]),
                   ]}
+                  validateTrigger={["onChange", "onBlur"]} // Trigger validation only on user interaction
                 >
                   <AntdInput placeholder={translator("employee.employeeRecord.modal.lastNamePlaceholder")} />
                 </Item>
@@ -106,24 +137,33 @@ const CreateEmployeeInformationModalBody: React.FC<IEmployeeInformationCreateMod
             )}
             {employeesFormFields?.display_name?.is_include && (
               <AntdCol span={8}>
+                <CustomAsteriskMark value={translator("employee.employeeRecord.modal.displayNameField")} />
                 <Item
                   name="display_name"
-                  label={translator("employee.employeeRecord.modal.displayNameField")}
                   rules={[...(employeesFormFields.display_name.is_require ? validationSchema().display_name : [])]}
                 >
-                  <AntdSelect
+                  <AntdAutoComplete
                     className="wp100"
+                    disabled={!isDisplayNameEnabled}
                     placeholder={translator("employee.employeeRecord.modal.displayNamePlaceholder")}
-                    options={employeeDropdownList?.employee_display_name_format}
+                    options={isDisplayNameEnabled ? displayNameOptions : []}
+                    onChange={handleInputChange}
+                    fieldNames={{ label: "label", value: "label" }}
+                    open={dropdownOpen}
+                    onClick={toggleDropdown}
+                    onFocus={() => setDropdownOpen(false)}
+                    onDropdownVisibleChange={handleDropdownVisibilityChange}
+                    allowClear
                   />
                 </Item>
               </AntdCol>
             )}
             {employeesFormFields?.gender_uid?.is_include && (
               <AntdCol span={8}>
+                <CustomAsteriskMark value={translator("employee.employeeRecord.modal.genderField")} />
+
                 <Item
                   name="gender_uid"
-                  label={translator("employee.employeeRecord.modal.genderField")}
                   rules={[...(employeesFormFields.gender_uid.is_require ? validationSchema().gender : [])]}
                 >
                   <AntdSelect
@@ -142,9 +182,10 @@ const CreateEmployeeInformationModalBody: React.FC<IEmployeeInformationCreateMod
           <AntdRow gutter={50}>
             {employeesFormFields?.personal_email?.is_include && (
               <AntdCol span={8}>
+                <CustomAsteriskMark value={translator("employee.employeeRecord.modal.personalEmailField")} />
+
                 <Item
                   name="personal_email"
-                  label={translator("employee.employeeRecord.modal.personalEmailField")}
                   rules={[
                     ...(employeesFormFields?.personal_email?.is_require
                       ? validationSchema().personal_email
@@ -172,9 +213,9 @@ const CreateEmployeeInformationModalBody: React.FC<IEmployeeInformationCreateMod
             )}
             {employeesFormFields?.mobile?.is_include && (
               <AntdCol span={8}>
+                <CustomAsteriskMark value={translator("employee.employeeRecord.modal.mobileNumberField")} />
                 <Item
                   name="mobile_no"
-                  label={translator("employee.employeeRecord.modal.mobileNumberField")}
                   rules={[
                     ...(employeesFormFields?.mobile?.is_require
                       ? validationSchema().mobile_no
