@@ -7,7 +7,6 @@ import {
   IMinorColumns,
   IProgram,
   ISchemeMinorResponse,
-  ISingleCurriculumSchemeFetch,
   ITransformedProgram,
 } from "./CurriculumScheme";
 import { LEFT, RIGHT } from "@/shared/CustomColumnSelector/constants";
@@ -16,11 +15,6 @@ import { DELETE, EDIT } from "@/features/Settings/constants";
 import HonorsActionPopoverContainer from "./Honors/container/HonorsActionPopoverContainer";
 import { FormInstance, RuleObject } from "antd/es/form";
 import BOSMinorsActionPopoverContainer from "./BOSMinor/container/BOSMinorsActionPopoverContainer";
-import HonorsContainer from "./Honors/container/Honors";
-import BOSMinorsContainer from "./BOSMinor/container/BOSMinors";
-import MinorsContainer from "./Minors/container/Minors";
-import SchemeInfoBody from "./component/SchemeInfoBody";
-import React from "react";
 
 // Function to generate unique IDs
 export const generateUID = () => Math.random().toString(36).substr(2, 9);
@@ -304,56 +298,4 @@ export const minorsColumns = (isUniversity: boolean): IMinorColumns[] => {
   ];
 
   return baseColumns;
-};
-
-export const useCurriculumSchemeItems = (
-  selectedSchemeInfoFromList: string,
-  honor_visible?: boolean,
-  bos_visible?: boolean,
-  minor_visible?: boolean,
-  curriculumSchemeData?: ISingleCurriculumSchemeFetch,
-) => {
-  return React.useMemo(() => {
-    const items = [
-      {
-        key: "scheme-info",
-        label: translator("programManagement.curriculum-scheme.scheme-info"),
-        children: <SchemeInfoBody curriculumSchemeData={curriculumSchemeData} />,
-      },
-      ...(honor_visible
-        ? [
-            {
-              key: "honors",
-              label: translator("programManagement.curriculum-scheme.honors"),
-              children: (
-                <HonorsContainer
-                  selectedSchemeInfoFromList={selectedSchemeInfoFromList}
-                  curriculumSchemeData={curriculumSchemeData}
-                />
-              ),
-            },
-          ]
-        : []),
-      ...(bos_visible
-        ? [
-            {
-              key: "bos-minors",
-              label: translator("programManagement.curriculum-scheme.bos-minors"),
-              children: <BOSMinorsContainer curriculumSchemeData={curriculumSchemeData} />,
-              isUniversityOnly: true,
-            },
-          ]
-        : []),
-      ...(minor_visible
-        ? [
-            {
-              key: "minors",
-              label: translator("programManagement.curriculum-scheme.minors"),
-              children: <MinorsContainer curriculumSchemeData={curriculumSchemeData} />,
-            },
-          ]
-        : []),
-    ];
-    return items;
-  }, [honor_visible, bos_visible, minor_visible, curriculumSchemeData, selectedSchemeInfoFromList, translator]);
 };
