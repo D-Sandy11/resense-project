@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
 
 import QuestionBankModalBody from "@/features/Academics/QuestionBank/components/QuestionBankModalBody.tsx";
 import DifficultyLevelContainer from "@/features/Academics/QuestionBank/DifficultyLevel/containers/index";
@@ -9,13 +8,7 @@ import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
 import { programActionList } from "@/features/Academics/QuestionBank/utils";
 
 import { IDropdownValues, ISubQuestion } from "@/features/Academics/QuestionBank/QuestionBank";
-import {
-  DELETE,
-  DIFFICULTY_LEVEL_ROUTE,
-  SUB_QUESTION_DELETE_FORM,
-  SUB_QUESTION_UPDATE_FORM,
-} from "@/features/Academics/QuestionBank/constant";
-import { ACADEMICS_ROUTES } from "@/utils/constants/routeConstants";
+import { DELETE, SUB_QUESTION_DELETE_FORM, SUB_QUESTION_UPDATE_FORM } from "@/features/Academics/QuestionBank/constant";
 
 interface IComprehensionQuestionActionPopoverContainer {
   item: ISubQuestion;
@@ -25,7 +18,6 @@ interface IComprehensionQuestionActionPopoverContainer {
   index: number;
 }
 
-const { DIFFICULTY_LEVEL } = ACADEMICS_ROUTES;
 const ComprehensionQuestionActionPopoverContainer: React.FC<IComprehensionQuestionActionPopoverContainer> = ({
   item,
   difficultyLevel,
@@ -33,9 +25,7 @@ const ComprehensionQuestionActionPopoverContainer: React.FC<IComprehensionQuesti
   handleDeleteSubQuestion,
   index,
 }) => {
-  const navigate = useNavigate();
-  const location = useLocation();
-  const currentPath: string = location.pathname.split("/").pop() ?? "";
+  const [openDifficultyLevel, setOpenDifficultyLevel] = useState<boolean>(false);
 
   const [form] = AntdForm.useForm();
 
@@ -64,7 +54,7 @@ const ComprehensionQuestionActionPopoverContainer: React.FC<IComprehensionQuesti
   };
 
   const handleButtonClick = () => {
-    navigate(DIFFICULTY_LEVEL);
+    setOpenDifficultyLevel(true);
   };
 
   const handleAddOptions = (isSubQuestion = false) => {
@@ -102,39 +92,38 @@ const ComprehensionQuestionActionPopoverContainer: React.FC<IComprehensionQuesti
 
   return (
     <>
-      {currentPath === DIFFICULTY_LEVEL_ROUTE ? (
-        <DifficultyLevelContainer />
-      ) : (
-        <NewCustomActionPopoverComponent
-          formName={`${formName}_${index}`}
-          actionListArray={programActionList}
+      <NewCustomActionPopoverComponent
+        formName={`${formName}_${index}`}
+        actionListArray={programActionList}
+        form={form}
+        isOpen={isOpen}
+        togglePopoverOpen={togglePopoverOpen}
+        isModalOpen={isModalOpen}
+        toggleModal={toggleModal}
+        selectedAction={selectedAction || ""}
+        setSelectedAction={setSelectedAction}
+        className={!isDeleteAction ? "rs-org-modal rs-org-modal-md scrollable-modal" : "rs-org-modal rs-org-modal-sm"}
+      >
+        {openDifficultyLevel === true && (
+          <DifficultyLevelContainer isModalOpen={openDifficultyLevel} toggleModalOpen={setOpenDifficultyLevel} />
+        )}
+        <QuestionBankModalBody
           form={form}
-          isOpen={isOpen}
-          togglePopoverOpen={togglePopoverOpen}
-          isModalOpen={isModalOpen}
-          toggleModal={toggleModal}
-          selectedAction={selectedAction || ""}
-          setSelectedAction={setSelectedAction}
-          className={!isDeleteAction ? "rs-org-modal rs-org-modal-md scrollable-modal" : "rs-org-modal rs-org-modal-sm"}
-        >
-          <QuestionBankModalBody
-            form={form}
-            formName={`${formName}_${index}`}
-            handleOnSubmitForm={isDeleteAction ? handleOnDelete : handleOnSubmitForm}
-            difficultyLevel={difficultyLevel}
-            options={options}
-            questionType={item?.question_type ?? ""}
-            isDeleteAction={isDeleteAction}
-            initialValues={item}
-            handleButtonClick={handleButtonClick}
-            isSubQuestion={true}
-            isEditSubQuestion={true}
-            handleRemoveOption={handleRemoveOption}
-            handleAddOptions={handleAddOptions}
-            handleOptionChange={handleOptionChange}
-          />
-        </NewCustomActionPopoverComponent>
-      )}
+          formName={`${formName}_${index}`}
+          handleOnSubmitForm={isDeleteAction ? handleOnDelete : handleOnSubmitForm}
+          difficultyLevel={difficultyLevel}
+          options={options}
+          questionType={item?.question_type ?? ""}
+          isDeleteAction={isDeleteAction}
+          initialValues={item}
+          handleButtonClick={handleButtonClick}
+          isSubQuestion={true}
+          isEditSubQuestion={true}
+          handleRemoveOption={handleRemoveOption}
+          handleAddOptions={handleAddOptions}
+          handleOptionChange={handleOptionChange}
+        />
+      </NewCustomActionPopoverComponent>
     </>
   );
 };

@@ -13,6 +13,7 @@ import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
 
 import {
   ICreateDifficultyLevelApiResponse,
+  IDifficultyLevelApiEditRequest,
   IDifficultyLevelApiRequestData,
   IDifficultyLevelApiResponse,
   IFetchQuestionBankRequest,
@@ -99,7 +100,7 @@ const questionBankApi = createApi({
         data,
         showSuccesNotification: true,
       }),
-      invalidatesTags: [DIFFICULTY_LEVEL],
+      invalidatesTags: [DIFFICULTY_LEVEL, QUESTION_BANK_DROPDOWN],
     }),
     deleteDifficultyLevel: builder.mutation<ICreateDifficultyLevelApiResponse, string | undefined>({
       query: (id) => ({
@@ -107,7 +108,22 @@ const questionBankApi = createApi({
         method: DELETE,
         showSuccesNotification: true,
       }),
-      invalidatesTags: [DIFFICULTY_LEVEL],
+      invalidatesTags: [DIFFICULTY_LEVEL, QUESTION_BANK_DROPDOWN],
+    }),
+    updateDifficultyLevel: builder.mutation<ICreateDifficultyLevelApiResponse, IDifficultyLevelApiEditRequest>({
+      query: ({ id, data }) => ({
+        url: `${DIFFICULTY_LEVEL_URL}/${id}`,
+        method: PUT,
+        data,
+        showSuccesNotification: true,
+      }),
+      invalidatesTags: [QUESTION_BANK_LIST, QUESTION_BANK_DROPDOWN, DIFFICULTY_LEVEL],
+    }),
+    showDifficultyLevel: builder.query<ICreateDifficultyLevelApiResponse, IFetchQuestionBankRequest>({
+      query: ({ uid }) => ({
+        url: `${DIFFICULTY_LEVEL_URL}/${uid}`,
+        method: GET,
+      }),
     }),
     fetchQuestionType: builder.query<IQuestionTypeListResponse, IQuestionTypeListRequest>({
       query: (data) => ({
@@ -129,6 +145,8 @@ export const {
   useFetchDifficultyLevelListQuery,
   useAddDifficultyLevelMutation,
   useDeleteDifficultyLevelMutation,
+  useUpdateDifficultyLevelMutation,
+  useShowDifficultyLevelQuery,
   useFetchQuestionTypeQuery,
 } = questionBankApi;
 

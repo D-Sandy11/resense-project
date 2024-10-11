@@ -17,7 +17,6 @@ import {
 } from "@/core/AntdWrappers";
 import Group from "antd/es/checkbox/Group";
 import translator from "@/i18n/translator";
-import CustomModal from "@/shared/CustomModal";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import CustomCkEditor from "@/shared/CustomCkEditor";
 
@@ -27,6 +26,7 @@ import { humanizeText } from "@/utils/textUtils";
 import { QUESTION_TYPE, SUB_QUESTION_FORM } from "@/features/Academics/QuestionBank/constant";
 import { IComprehensiveQuestionModalBody } from "@/features/Academics/QuestionBank/QuestionBank";
 import ComprehensionQuestionActionPopoverContainer from "@/features/Academics/QuestionBank/containers/ComprehensionQuestionActionPopoverContainer.tsx";
+import NewCustomModal from "@/shared/NewCustomModal";
 
 const { Text } = AntdTypography;
 const { Item } = AntdForm;
@@ -204,15 +204,14 @@ const ComprehensiveQuestionModalBody: React.FC<IComprehensiveQuestionModalBody> 
           </AntdFlex>
 
           {isSubModalOpen && (
-            <CustomModal
+            <NewCustomModal
+              form={sub_question_form}
+              formName={SUB_QUESTION_FORM}
               className="rs-org-modal rs-org-modal-md scrollable-modal"
               title={`${translator("questionBank.modal.subQuestionCreateTitle")} ${questionCount}`}
               isOpen={isSubModalOpen}
-              footer={null}
-              closable={false}
               primaryButtonText={translator("questionBank.modal.add")}
               cancelText={translator("questionBank.modal.cancelButton")}
-              handlePrimaryButtonClick={sub_question_form.submit}
               handleOnCancel={handleOnCancelSubModal}
             >
               <QuestionBankModalBody
@@ -233,7 +232,7 @@ const ComprehensiveQuestionModalBody: React.FC<IComprehensiveQuestionModalBody> 
                 handleRemoveOption={handleRemoveOption}
                 handleOptionChange={handleOptionChange}
               />
-            </CustomModal>
+            </NewCustomModal>
           )}
         </>
       )}

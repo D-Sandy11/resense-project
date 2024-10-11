@@ -254,9 +254,9 @@ export interface IDifficultyLevelApiResponseData {
 }
 
 export interface IDifficultyLevelApiResponseAttributes {
-  uid: string;
+  uid?: string;
   name: string;
-  is_deletable: boolean;
+  is_deletable?: boolean;
 }
 
 export interface IDifficultyLevelComponenet {
@@ -267,7 +267,6 @@ export interface IDifficultyLevelComponenet {
   toggleModalOpen: () => void;
   handleOnSubmit: (values: IDifficultyLevelApiResponseAttributes) => void;
   handleOnCancel: () => void;
-  handleArrowClick: () => void;
 }
 
 export interface IDifficultyLevelModalBody {
@@ -310,4 +309,18 @@ export interface IDifficultyLevelColumns {
   fixed?: "left" | "right" | boolean;
   width?: number;
   render?: (_: string, record: IDifficultyLevelApiResponseData) => JSX.Element;
+}
+export interface IDifficultyLevelContainer {
+  isModalOpen: boolean;
+  toggleModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
+}
+
+export interface IDifficultyLevelApiEditRequest {
+  id: string;
+  data: IDifficultyLevelEditApiRequestData;
+}
+export interface IDifficultyLevelEditApiRequestData {
+  difficulty_level: {
+    name: string;
+  };
 }

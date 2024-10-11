@@ -50,6 +50,7 @@ const {
   QUESTION_BANK_LIST,
   TOOLS_API,
   BOARD_OF_STUDY_DROPDOWN,
+  QUESTION_BANK_DROPDOWN,
   DIFFICULTY_LEVEL,
 } = API_TAG_TYPES;
 
@@ -99,6 +100,7 @@ const invalidateCacheMiddleware = (storeAPI: any) => (next: any) => (action: any
     storeAPI.dispatch(accessRightsEmployeeApi.util.invalidateTags(["multipleEmployeeList"]));
     storeAPI.dispatch(accessRightsPositionsApi.util.invalidateTags(["positionsList"]));
     storeAPI.dispatch(userAccessRightsUserTypesApi.util.invalidateTags(["getUserTypesAccessRights"]));
+    storeAPI.dispatch(questionBankApi.util.invalidateTags([QUESTION_BANK_DROPDOWN]));
   }
 
   return result;

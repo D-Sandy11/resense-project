@@ -56,7 +56,6 @@ export const questionBankColumns: () => IQuestionBankColumns[] = () => [
     title: translator("questionBank.titleName"),
     dataIndex: ["attributes", "question"],
     key: "question",
-    width: 150,
     checked: true,
     visibility: SELECTABLE,
     className: "custom-question-field",
@@ -81,7 +80,6 @@ export const questionBankColumns: () => IQuestionBankColumns[] = () => [
     title: translator("questionBank.course"),
     dataIndex: ["attributes", "course"],
     key: "course",
-    width: 150,
     checked: true,
     visibility: SELECTABLE,
     render: (text: string) => text || "_",
@@ -90,7 +88,6 @@ export const questionBankColumns: () => IQuestionBankColumns[] = () => [
     title: translator("questionBank.author"),
     dataIndex: ["attributes", "author"],
     key: "created_by",
-    width: 150,
     checked: true,
     visibility: SELECTABLE,
     render: (text: string) => text || "_",
@@ -99,8 +96,6 @@ export const questionBankColumns: () => IQuestionBankColumns[] = () => [
     title: translator("questionBank.questionType"),
     dataIndex: ["attributes", "question_type"],
     key: "question_type",
-
-    width: 150,
     checked: true,
     visibility: SELECTABLE,
     render: (text: string) => text || "_",
@@ -109,19 +104,17 @@ export const questionBankColumns: () => IQuestionBankColumns[] = () => [
     title: translator("questionBank.difficultyLevel"),
     dataIndex: ["attributes", "difficulty_level"],
     key: "difficulty_level_uid",
-    width: 150,
     checked: true,
     visibility: SELECTABLE,
     render: (text: string) => text || "_",
   },
   {
-    title: translator("employee.employeeRecord.columnTitle.action"),
+    title: "",
     key: "operation",
     fixed: RIGHT,
-    width: 150,
     visibility: FREEZE,
     checked: true,
-    ...onCellStyle(70),
+    ...onCellStyle(1),
     render: (item: IQuestionBankApiResponseData) => <ActionPopoverContainer item={item} />,
   },
 ];
@@ -173,10 +166,11 @@ export const difficultyLevelColumns: () => IDifficultyLevelColumns[] = () => [
     ...onCellStyle(980),
   },
   {
-    title: translator("questionBank.difficultyLevels.action"),
+    title: "",
     dataIndex: "action",
     key: "action",
     fixed: RIGHT,
+    align: "center",
     ...onCellStyle(60),
     render: (_: string, record: IDifficultyLevelApiResponseData) => <DifficultyLevelActionPopOver item={record} />,
   },
@@ -192,13 +186,16 @@ export const difficultyLevelActionList = (is_deletable: boolean): IAction[] => {
       modalTitle: "questionBank.modal.deleteModalTitle",
     });
   }
+  actions.push({
+    key: EDIT,
+    value: "modal.edit",
+    modalTitle: "questionBank.editModalTitle",
+  });
   return actions;
 };
 
 export const difficultyLevelnitialValue: IDifficultyLevelApiResponseAttributes = {
-  uid: "",
   name: "",
-  is_deletable: false,
 };
 
 export const extractPlainText = (htmlString: string): string => {
@@ -207,3 +204,7 @@ export const extractPlainText = (htmlString: string): string => {
   div.innerHTML = htmlString;
   return div.textContent || div.innerText || "";
 };
+
+export const updatedDifficultyLevelInitialValues = (difficultyLevel: IDifficultyLevelApiResponseAttributes) => ({
+  name: difficultyLevel?.name,
+});
