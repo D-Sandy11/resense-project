@@ -155,7 +155,7 @@ const CurriculumSchemeActionPopoverContainer: React.FC<ICurriculumSchemeActionPo
 
         // Set the first curriculum scheme ID as the selected scheme info
         // handleSchemeInfoClick(firstSchemeId);
-        navigate(CURR_SCHEME);
+        // navigate(CURR_SCHEME);
         // }
         // dispatch(curriculumSchemesApi.util.invalidateTags([CURRICULUM_SCHEMES_API]));
       }

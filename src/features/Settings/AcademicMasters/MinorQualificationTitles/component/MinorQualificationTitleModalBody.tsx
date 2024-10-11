@@ -77,7 +77,9 @@ const MinorQualificationTitleModalBody: React.FC<IMinorQualificationTitleModalBo
                           <AntdInput
                             placeholder="Enter Qualification Title"
                             value={initialValues?.title}
-                            onChange={(e) => handleEditQualification(initialValues?.uid, { title: e.target.value })}
+                            onChange={(e) =>
+                              handleEditQualification(initialValues?.uid || "", { title: e.target.value })
+                            }
                           />
                         </Item>
                       </AntdCol>

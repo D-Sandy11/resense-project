@@ -46,7 +46,9 @@ const MinorQualificationActionPopoverContainer: React.FC<IMinorQualificationActi
 
   const dispatch = useAppDispatch();
 
-  const { data } = useFetchMinorQualificationTitleQuery(isModalOpen ? { uid: item.attributes.uid } : skipToken);
+  const { data } = useFetchMinorQualificationTitleQuery(
+    isModalOpen && isEditAction ? { uid: item.attributes.uid } : skipToken,
+  );
   const minorQualificationTitle = data?.data?.attributes;
 
   const togglePopoverOpen = () => setIsOpen(!isOpen);

@@ -46,6 +46,7 @@ const minorQualificationTitlesApi = createApi({
         url: `${MINOR_QUALIFICATION_TITLE}/${uid}`,
         method: GET,
       }),
+      providesTags: [MINOR_QUAL_LIST],
     }),
 
     deleteMinorQualificationTitle: builder.mutation<IMinorQualificationTitleDeleteUpdateResponse, string>({

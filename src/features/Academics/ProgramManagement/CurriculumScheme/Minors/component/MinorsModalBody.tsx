@@ -41,7 +41,12 @@ const MinorsModalBody: React.FC<IMinorsModalBody> = ({
   minorsList,
   // handleCheckboxChange,
   minorQualificationTitles,
+  bosMinorsList,
+  // handleOfferedByDropdownChange,
+  isBosScheme,
 }) => {
+  console.log("mi kaye??", bosMinorsList);
+
   return (
     <AntdForm form={form} layout="vertical" name={formName} onFinish={handleFormSubmit}>
       {isDeleteAction ? (
@@ -103,7 +108,10 @@ const MinorsModalBody: React.FC<IMinorsModalBody> = ({
                   <AntdCol span={12}>
                     <CustomAsteriskMark value={translator("programManagement.minors.offered_by")} />
                     <Item className="mb-0" name="offered_by_uid" rules={[{ required: true }]}>
-                      <AntdSelect options={offeredByListData} />
+                      <AntdSelect
+                        options={offeredByListData}
+                        // onClick={(value: string) => handleOfferedByDropdownChange(value)}
+                      />
                     </Item>
                   </AntdCol>
                 )}
@@ -149,12 +157,14 @@ const MinorsModalBody: React.FC<IMinorsModalBody> = ({
                               name={`bos_minor_${minor.uid}`}
                               rules={[{ required: true, message: "Please enter BOS Minor" }]}
                             >
-                              {isUniversity ? (
+                              {isUniversity && isBosScheme ? (
                                 <AntdSelect
                                   placeholder="Select BOS Minor"
-                                  options={[]}
+                                  options={bosMinorsList}
                                   value={minor.bos_minor}
-                                  onChange={(value) => handleFieldChange(minor.uid, "bos_minor", value)}
+                                  onChange={(value) => {
+                                    handleFieldChange(minor.uid, "bos_minor", value);
+                                  }}
                                 />
                               ) : (
                                 <AntdInput
@@ -168,10 +178,14 @@ const MinorsModalBody: React.FC<IMinorsModalBody> = ({
 
                           {/* Minor Code Input */}
                           <AntdCol span={8} className="mb-0">
-                            {index === 0 && <CustomAsteriskMark value="Minor Code" />}
+                            {index === 0 && (
+                              <CustomAsteriskMark value={translator("programManagement.minors.minor_code")} />
+                            )}
                             <Item
                               name={`minor_code_${minor.uid}`}
-                              rules={[{ required: true, message: "Please enter BOS Minor Code" }]}
+                              rules={[
+                                { required: true, message: translator("programManagement.minors.plEntBOSMinorCode") },
+                              ]}
                             >
                               <AntdInput
                                 placeholder="Enter Minor Code"
@@ -186,7 +200,7 @@ const MinorsModalBody: React.FC<IMinorsModalBody> = ({
                             {index === 0 && <CustomAsteriskMark value="Minor Qualification Title" />}
                             <Item name={`minor_qualification_title_${minor.uid}`}>
                               <AntdSelect
-                                placeholder="Select Minor Qualification Title"
+                                placeholder={translator("programManagement.minors.selMinorQualTitle")}
                                 options={minorQualificationTitles}
                                 // value={minor.minor_qualification_title}
                               />
@@ -194,7 +208,7 @@ const MinorsModalBody: React.FC<IMinorsModalBody> = ({
                           </AntdCol>
 
                           {/* Delete Button */}
-                          {
+                          {minorsList.length > 1 && (
                             <AntdCol span={2}>
                               <AntdButton
                                 type="text"
@@ -204,7 +218,7 @@ const MinorsModalBody: React.FC<IMinorsModalBody> = ({
                                 <DELETE_BUTTON />
                               </AntdButton>
                             </AntdCol>
-                          }
+                          )}
                         </AntdRow>
                         <AntdDivider className="m-0" />
                       </>
@@ -219,7 +233,7 @@ const MinorsModalBody: React.FC<IMinorsModalBody> = ({
                           onClick={handleAddMinor}
                         />
                         <AntdTypography.Text className="fs-3 footer-text mx-0.1">
-                          {translator("settings.academicMasters.minorQualTitle.addNew")}
+                          {translator("programManagement.minors.addMinor")}
                         </AntdTypography.Text>
                       </AntdFlex>
                     )}

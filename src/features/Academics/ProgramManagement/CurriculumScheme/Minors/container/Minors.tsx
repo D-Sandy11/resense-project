@@ -5,18 +5,21 @@ import { useAppSelector } from "@/redux/reduxHooks";
 import { RootState } from "@/redux/store";
 import { AntdForm } from "@/core/AntdWrappers";
 import { UNIVERSITY } from "@/features/Settings/constants";
-import { IBOSMinorsContainer, IValueLabel } from "../../CurriculumScheme";
+import { IMinorsContainer, IValueLabel } from "../../CurriculumScheme";
 import { useFetchEducationalUnitListQuery } from "@/features/Settings/EducationalUnit/api";
 import { IEducationalUnitResponse } from "@/features/Settings/EducationalUnit/educational";
-import { useFetchOfferedByListQuery } from "../../api";
+import { useFetchBOSMinorsListForMinorsQuery, useFetchOfferedByListQuery } from "../../api";
 import { generateUID } from "../../utils";
 import { useFetchMinorQualificationTitlesQuery } from "@/features/Settings/AcademicMasters/MinorQualificationTitles/api";
 import MinorsBody from "../component/MinorsBody";
 
-const MinorsContainer: React.FC<IBOSMinorsContainer> = ({ curriculumSchemeData }) => {
+const MinorsContainer: React.FC<IMinorsContainer> = ({ curriculumSchemeData, isBosScheme }) => {
   const [minors_form] = AntdForm.useForm();
   const [selectedEducationUnitLabel, setSelectedEducationUnitLabel] = useState<string>("");
   const [selectedEducationUnitValue, setSelectedEducationUnitValue] = useState<string>("");
+
+  const [selectedOfferedByValue, setSelectedOfferedByValue] = useState<string>("");
+
   const [minorsList, setMinorsList] = useState([
     {
       uid: generateUID(),
@@ -31,6 +34,7 @@ const MinorsContainer: React.FC<IBOSMinorsContainer> = ({ curriculumSchemeData }
   const handleCheckboxChange = (e: ChangeEvent<HTMLInputElement>) => {
     setUseGlobalPrefix(e.target.checked);
   };
+
   // Handle adding a new BOS Minor
   const handleAddMinor = () => {
     const newMinor = {
@@ -82,15 +86,6 @@ const MinorsContainer: React.FC<IBOSMinorsContainer> = ({ curriculumSchemeData }
     setMinorsList([newMinor]);
   };
 
-  const handleEducationalUnitDropdownChange = (value: string, option: IValueLabel) => {
-    minors_form.setFieldValue("edu_unit", value);
-    setSelectedEducationUnitValue(option.value);
-    setSelectedEducationUnitLabel(option.label);
-
-    initialFetchHandled.current = true;
-    minors_form.setFieldValue("offered_by_uid", undefined);
-  };
-
   // Ref to handle the initial fetch logic
   const initialFetchHandled = useRef(false);
 
@@ -118,6 +113,55 @@ const MinorsContainer: React.FC<IBOSMinorsContainer> = ({ curriculumSchemeData }
     value: item.attributes.uid,
     label: item.attributes.title,
   }));
+
+  // Fetch BOS minors when offered by changes
+  const { data: bosMinorsData, refetch: refetchBosMinors } = useFetchBOSMinorsListForMinorsQuery(
+    {
+      offered_by_uid: selectedOfferedByValue,
+      scheme_uid: curriculumSchemeData?.uid || "",
+      bos_scheme: isBosScheme,
+    },
+    {
+      skip: !selectedOfferedByValue,
+    },
+  );
+
+  const handleEducationalUnitDropdownChange = (value: string, option: IValueLabel) => {
+    minors_form.setFieldValue("edu_unit", value);
+    setSelectedEducationUnitValue(option.value);
+    setSelectedEducationUnitLabel(option.label);
+    initialFetchHandled.current = true;
+
+    // Reset offered by selection and minors list when educational unit changes
+    minors_form.setFieldValue("offered_by_uid", undefined);
+    setSelectedOfferedByValue("");
+  };
+
+  const response = bosMinorsData;
+  console.log("maza respones kaye? ", response);
+  console.log(bosMinorsData?.data.bos_minor_list, "mi kay hyetoy");
+
+  // Fetch BOS Minors based on 'offered_by' change
+  const handleOfferedByDropdownChange = (value: string) => {
+    console.log(" ami i coming??", value);
+    setSelectedOfferedByValue(value);
+
+    // Refetch BOS minors when 'offered_by' is selected
+    if (value) {
+      refetchBosMinors();
+    } else {
+      // Reset BOS Minors list if 'offered_by' is cleared
+      setMinorsList([
+        {
+          uid: generateUID(),
+          bos_minor: "",
+          minor_code: "",
+          minor_qualification_title: "",
+        },
+      ]);
+    }
+  };
+
   return (
     <MinorsBody
       isUniversity={orgType === UNIVERSITY}
@@ -138,6 +182,9 @@ const MinorsContainer: React.FC<IBOSMinorsContainer> = ({ curriculumSchemeData }
       handleFieldChange={handleFieldChange}
       minorsList={minorsList}
       minorQualificationTitles={minorQualificationTitles}
+      bosMinorsList={bosMinorsData?.data.bos_minor_list}
+      handleOfferedByDropdownChange={handleOfferedByDropdownChange}
+      isBosScheme={isBosScheme}
     />
   );
 };

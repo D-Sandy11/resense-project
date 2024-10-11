@@ -62,6 +62,7 @@ const CurriculumSchemeComponent: React.FC<ICurriculumSchemeComponent> = ({
   // handleSchemeChange,
   // setSelectedSchemeInfoFromList,
   handleOnCloneSubmit,
+  isBosScheme,
 }) => {
   const { honor_visible, bos_visible, minor_visible } = selectedScheme || {};
   const isUniversity = orgType === UNIVERSITY;
@@ -101,7 +102,7 @@ const CurriculumSchemeComponent: React.FC<ICurriculumSchemeComponent> = ({
           {
             key: "minors",
             label: translator("programManagement.curriculum-scheme.minors"),
-            children: <MinorsContainer curriculumSchemeData={curriculumSchemeData} />,
+            children: <MinorsContainer curriculumSchemeData={curriculumSchemeData} isBosScheme={isBosScheme} />,
           },
         ]
       : []),

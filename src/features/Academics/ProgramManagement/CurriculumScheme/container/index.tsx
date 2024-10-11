@@ -49,6 +49,7 @@ const CurriculumScheme: React.FC = () => {
   const location = useLocation();
 
   // Define routes that require `bos_scheme=true`
+  // to check whether the university organisation has BOS level university / non-bos
   const bosScheme = useMemo(() => {
     if (location.pathname.includes(BOS_UNIVERSITY)) {
       return true;
@@ -329,6 +330,7 @@ const CurriculumScheme: React.FC = () => {
       selectedSchemePrograms={selectedSchemePrograms}
       handleSchemeSelection={handleSchemeSelection}
       handleOnCloneSubmit={handleOnCloneSubmit}
+      isBosScheme={bosScheme}
     />
   );
 };

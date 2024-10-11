@@ -265,7 +265,7 @@ const BOSMinorModalBody: React.FC<IBOSMinorModalBody> = ({
                           onClick={handleAddBOSMinor}
                         />
                         <AntdTypography.Text className="fs-3 footer-text mx-0.1">
-                          {translator("settings.academicMasters.minorQualTitle.addNew")}
+                          {translator("programManagement.bos-minors.add-bos-minor")}
                         </AntdTypography.Text>
                       </AntdFlex>
                     )}
