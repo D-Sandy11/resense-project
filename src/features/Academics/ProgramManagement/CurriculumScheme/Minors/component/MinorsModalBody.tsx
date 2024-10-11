@@ -42,11 +42,9 @@ const MinorsModalBody: React.FC<IMinorsModalBody> = ({
   // handleCheckboxChange,
   minorQualificationTitles,
   bosMinorsList,
-  // handleOfferedByDropdownChange,
+  handleOfferedByDropdownChange,
   isBosScheme,
 }) => {
-  console.log("mi kaye??", bosMinorsList);
-
   return (
     <AntdForm form={form} layout="vertical" name={formName} onFinish={handleFormSubmit}>
       {isDeleteAction ? (
@@ -97,7 +95,12 @@ const MinorsModalBody: React.FC<IMinorsModalBody> = ({
                     <AntdCol span={8}>
                       <CustomAsteriskMark value={translator("programManagement.minors.offered_by")} />
                       <Item className="mb-0" name="offered_by_uid" rules={[{ required: true }]}>
-                        <AntdSelect options={offeredByListData} />
+                        <AntdSelect
+                          options={offeredByListData}
+                          onSelect={(value) => {
+                            handleOfferedByDropdownChange(value);
+                          }}
+                        />
                       </Item>
                     </AntdCol>
                   </>
@@ -110,7 +113,9 @@ const MinorsModalBody: React.FC<IMinorsModalBody> = ({
                     <Item className="mb-0" name="offered_by_uid" rules={[{ required: true }]}>
                       <AntdSelect
                         options={offeredByListData}
-                        // onClick={(value: string) => handleOfferedByDropdownChange(value)}
+                        onSelect={(value) => {
+                          handleOfferedByDropdownChange(value);
+                        }}
                       />
                     </Item>
                   </AntdCol>

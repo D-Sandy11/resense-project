@@ -21,7 +21,7 @@ import { DELETE_FORM, UPDATE_FORM } from "@/features/Academics/ProgramManagement
 import { B_UG, C_PG, UG_PG } from "@/features/Academics/EvaluationTools/Tools/constants";
 import { DELETE } from "@/features/Academics/CourseManagement/constants";
 import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
-import { ACADEMICS_ROUTES } from "@/utils/constants/routeConstants";
+// import { ACADEMICS_ROUTES } from "@/utils/constants/routeConstants";
 
 import { generateUID, transformPrograms } from "@/features/Academics/ProgramManagement/CurriculumScheme/utils";
 
@@ -32,10 +32,10 @@ import {
   ICurriculumSchemeActionPopoverContainer,
   IErrorResponse,
 } from "@/features/Academics/ProgramManagement/CurriculumScheme/CurriculumScheme";
-import { useNavigate } from "react-router-dom";
+// import { useNavigate } from "react-router-dom";
 
 // const { CURRICULUM_SCHEMES_API } = API_TAG_TYPES;
-const { CURR_SCHEME } = ACADEMICS_ROUTES;
+// const { CURR_SCHEME } = ACADEMICS_ROUTES;
 
 const CurriculumSchemeActionPopoverContainer: React.FC<ICurriculumSchemeActionPopoverContainer> = ({
   item,
@@ -55,7 +55,7 @@ const CurriculumSchemeActionPopoverContainer: React.FC<ICurriculumSchemeActionPo
   const [deleteCurriculumScheme] = useDeleteCurriculumSchemeMutation();
   const [updateCurriculumScheme] = useUpdateCurriculumSchemeMutation();
 
-  const navigate = useNavigate();
+  // const navigate = useNavigate();
 
   // use to fetch the organisation type
   const {

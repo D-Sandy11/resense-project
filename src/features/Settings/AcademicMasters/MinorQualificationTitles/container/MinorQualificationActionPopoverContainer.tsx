@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 
 import { DELETE, EDIT } from "@/features/Academics/CourseManagement/constants";
 
@@ -46,8 +46,8 @@ const MinorQualificationActionPopoverContainer: React.FC<IMinorQualificationActi
 
   const dispatch = useAppDispatch();
 
-  const { data } = useFetchMinorQualificationTitleQuery(
-    isModalOpen && isEditAction ? { uid: item.attributes.uid } : skipToken,
+  const { data, refetch: refetchMinorQualificationTitles } = useFetchMinorQualificationTitleQuery(
+    isModalOpen ? { uid: item.attributes.uid } : skipToken,
   );
   const minorQualificationTitle = data?.data?.attributes;
 
@@ -110,6 +110,12 @@ const MinorQualificationActionPopoverContainer: React.FC<IMinorQualificationActi
       console.error("Error deleting honors", err);
     }
   };
+
+  useEffect(() => {
+    if (isModalOpen) {
+      refetchMinorQualificationTitles();
+    }
+  }, [isModalOpen, refetchMinorQualificationTitles]);
 
   return (
     <NewCustomActionPopoverComponent

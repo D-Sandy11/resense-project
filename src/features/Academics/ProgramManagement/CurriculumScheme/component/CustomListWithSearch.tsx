@@ -59,8 +59,8 @@ const CustomListWithSearch: React.FC<AcademicYearListProps> = ({ year, title, on
         <AntdFlex className="rs-org-custom-search-head flex-column">
           <AntdInput
             placeholder="Search"
-            className="custom-serach-box fs-5 px-0.5 py-0.75"
-            addonBefore={<SearchOutlined style={{ color: themeConfig.token.secondaryGrey }} className="p-0 mr-0.5" />}
+            className="custom-serach-box custom-search-clear-box fs-5"
+            addonBefore={<SearchOutlined style={{ color: themeConfig.token.secondaryGrey }} className="p-0.5" />}
             value={searchTerm}
             onChange={handleSearchChange}
             allowClear

@@ -137,13 +137,8 @@ const MinorsContainer: React.FC<IMinorsContainer> = ({ curriculumSchemeData, isB
     setSelectedOfferedByValue("");
   };
 
-  const response = bosMinorsData;
-  console.log("maza respones kaye? ", response);
-  console.log(bosMinorsData?.data.bos_minor_list, "mi kay hyetoy");
-
   // Fetch BOS Minors based on 'offered_by' change
   const handleOfferedByDropdownChange = (value: string) => {
-    console.log(" ami i coming??", value);
     setSelectedOfferedByValue(value);
 
     // Refetch BOS minors when 'offered_by' is selected
