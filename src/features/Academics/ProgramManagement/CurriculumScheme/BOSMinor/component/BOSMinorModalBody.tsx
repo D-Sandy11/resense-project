@@ -68,8 +68,8 @@ const BOSMinorModalBody: React.FC<IBOSMinorModalBody> = ({
                 <AntdCol span={12}>
                   <CustomAsteriskMark value={translator("programManagement.curriculum-scheme.scheme-name")} />
                   <Item
-                    style={{ marginBottom: "0px" }}
                     name="scheme_uid"
+                    className="mb-0"
                     initialValue={initialValues ? initialValues?.scheme_uid : curriculumSchemeData?.uid}
                     rules={[{ required: true }]}
                   >
@@ -84,7 +84,7 @@ const BOSMinorModalBody: React.FC<IBOSMinorModalBody> = ({
                     name="bos_uid"
                     initialValue={initialValues && initialValues?.bos_uid}
                     rules={[{ required: true }]}
-                    style={{ marginBottom: "0px" }}
+                    className="mb-0"
                   >
                     <AntdSelect options={bosMinorsListData} />
                   </Item>
@@ -98,7 +98,7 @@ const BOSMinorModalBody: React.FC<IBOSMinorModalBody> = ({
                 {/* Minor Type Dropdown */}
                 <AntdCol span={12}>
                   <CustomAsteriskMark value={translator("programManagement.bos-minors.minor-type")} />
-                  <Item name="minor_type" style={{ marginBottom: "0px" }} rules={[{ required: true }]}>
+                  <Item name="minor_type" className="mb-0" rules={[{ required: true }]}>
                     <AntdSelect options={getMinorTypeDropdownData()} />
                   </Item>
                 </AntdCol>
@@ -132,7 +132,7 @@ const BOSMinorModalBody: React.FC<IBOSMinorModalBody> = ({
 
                     {/* BOS Minor Code Input */}
                     <AntdCol span={8}>
-                      <CustomAsteriskMark value="BOS Minor Code" />
+                      <CustomAsteriskMark value={translator("programManagement.bos-minors.code")} />
                       <Item
                         name={`bos_minor_code_${initialValues?.uid}`}
                         rules={[
@@ -211,12 +211,12 @@ const BOSMinorModalBody: React.FC<IBOSMinorModalBody> = ({
                               { required: true, message: translator("programManagement.bos-minors.bosMinorVal2") },
                               {
                                 pattern: /^[a-zA-Z0-9]{0,10}$/,
-                                message: "Code must be 0-10 alphanumeric characters",
+                                message: translator("programManagement.bos-minors.codeValidation1"),
                               },
                             ]}
                           >
                             <AntdInput
-                              placeholder="Enter BOS Minor Code"
+                              placeholder={translator("programManagement.bos-minors.entBosMinorCode")}
                               value={minor.bos_minor_code}
                               onChange={(e) => handleFieldChange(minor.uid, "bos_minor_code", e.target.value)}
                             />
@@ -225,14 +225,22 @@ const BOSMinorModalBody: React.FC<IBOSMinorModalBody> = ({
 
                         {/* Minor Qualification Title Dropdown */}
                         <AntdCol span={6}>
-                          {/* -======================== */}
-                          {index === 0 ? <CustomAsteriskMark value="Minor Qualification Title" /> : <></>}
+                          {index === 0 ? (
+                            <CustomAsteriskMark value={translator("programManagement.bos-minors.minor_qual_title")} />
+                          ) : (
+                            <></>
+                          )}
                           <Item
                             name={`minor_qualification_title_${minor.uid}`}
-                            rules={[{ required: true, message: "Please select a qualification title" }]}
+                            rules={[
+                              {
+                                required: true,
+                                message: translator("programManagement.bos-minors.minorQualValidation1"),
+                              },
+                            ]}
                           >
                             <AntdSelect
-                              placeholder="Select Qualification Title"
+                              placeholder={translator("programManagement.bos-minors.selQualTitle")}
                               options={minorsQualificationListData}
                               value={minor.minor_qualification_title}
                               onChange={(value) => handleFieldChange(minor.uid, "minor_qualification_title", value)}

@@ -22,6 +22,7 @@ import {
   useFetchCurriculumSchemesListQuery,
   useCreateCurriculumSchemeMutation,
   useFetchCurriculumSchemesQuery,
+  useFetchProgramListQuery,
 } from "@/features/Academics/ProgramManagement/CurriculumScheme/api";
 import { generateUID } from "../utils";
 import { skipToken } from "@reduxjs/toolkit/query";
@@ -73,7 +74,7 @@ const CurriculumScheme: React.FC = () => {
     bos_scheme: bosScheme,
   });
 
-  const { data: selectedCurriculumSchemeData } = useFetchCurriculumSchemesQuery(
+  const { data: selectedCurriculumSchemeData, error: schemeError } = useFetchCurriculumSchemesQuery(
     selectedSchemeInfoFromList
       ? {
           uid: selectedSchemeInfoFromList,
@@ -161,18 +162,63 @@ const CurriculumScheme: React.FC = () => {
 
   // Fetch programs when curriculum scheme is selected
   const handleSchemeSelection = async (schemeUid: string) => {
-    setSelectedSchemeInfoFromList(schemeUid);
+    handleSchemeInfoClick(schemeUid);
 
     if (singleCurriculumSchemeDataToSend?.program_list) {
       const programs = singleCurriculumSchemeDataToSend?.program_list;
       const transformedProgramsToCloneScheme = transformPrograms(programs);
-      setModalPrograms(transformedProgramsToCloneScheme);
       setSelectedSchemePrograms(transformedProgramsToCloneScheme);
 
       transformedProgramsToCloneScheme.forEach((program) => {
         clone_form.setFieldValue(`program_${program.uid}`, program.programUid);
       });
     }
+  };
+
+  const handleCloneProgramChange = (uid: string, value: string) => {
+    const selectedProgram = dropDownProgramData?.find((item) => item.value === value);
+    if (selectedProgram) {
+      const updatedPrograms = selectedSchemePrograms.map((program) =>
+        program.uid === uid ? { ...program, programUid: value, programValue: selectedProgram.label } : program,
+      );
+
+      // setModalPrograms(updatedPrograms);
+
+      setSelectedSchemePrograms(updatedPrograms);
+      clone_form.setFieldValue(`program_${uid}`, value);
+    }
+  };
+
+  const handleRemoveCloneProgram = useCallback(
+    (uidToRemove: string) => {
+      const updatedModalPrograms = selectedSchemePrograms?.filter((program) => program.uid !== uidToRemove);
+      // setModalPrograms(updatedModalPrograms);
+      setSelectedSchemePrograms(updatedModalPrograms);
+
+      const formFields: { [key: string]: string } = {};
+      updatedModalPrograms.forEach((program) => {
+        formFields[`program_${program.uid}`] = program.programUid;
+      });
+
+      // Update form fields to reflect the removed program
+      clone_form.setFieldsValue(formFields);
+    },
+    [selectedSchemePrograms, clone_form], // Dependencies for useCallback
+  );
+
+  const handleAddCloneModalProgram = () => {
+    const newProgram = { uid: generateUID(), programUid: "", programValue: "" };
+    const newModalPrograms = [...selectedSchemePrograms, newProgram];
+    // setModalPrograms(newModalPrograms);
+    setSelectedSchemePrograms(newModalPrograms);
+
+    const formFields: { [key: string]: string } = {};
+    newModalPrograms.forEach((program) => {
+      formFields[`program_${program.uid}`] = program.programUid;
+    });
+
+    // Update form fields to reflect the added program
+    clone_form.setFieldsValue(formFields);
   };
 
   const handleSchemeInfoClick = (id: string) => {
@@ -205,8 +251,8 @@ const CurriculumScheme: React.FC = () => {
       setModalPrograms(updatedPrograms);
       form.setFieldsValue({ [`program_${uid}`]: value });
 
-      setSelectedSchemePrograms(updatedPrograms);
-      clone_form.setFieldValue(`program_${uid}`, value);
+      // setSelectedSchemePrograms(updatedPrograms);
+      // clone_form.setFieldValue(`program_${uid}`, value);
     }
   };
 
@@ -232,6 +278,27 @@ const CurriculumScheme: React.FC = () => {
   const handleTransformData = (values: ICreateCurriculumScheme) => {
     // Collect all programs from the form values into an array
     const program_uids = modalPrograms.map((program) => program.programUid);
+
+    // Format the approval date (using dayjs)
+    const approvalDate = dayjs(values.approval_date).toISOString();
+
+    // Prepare the payload object
+    const payload = {
+      edu_level: values.edu_level,
+      name: values.name,
+      code: values.code,
+      scheme_type: values.scheme_type,
+      approval_date: approvalDate,
+      program_uids,
+    };
+
+    return payload;
+  };
+
+  // Function to transform form data
+  const handleCloneTransformData = (values: ICreateCurriculumScheme) => {
+    // Collect all programs from the form values into an array
+    const program_uids = selectedSchemePrograms.map((program) => program.programUid);
 
     // Format the approval date (using dayjs)
     const approvalDate = dayjs(values.approval_date).toISOString();
@@ -278,7 +345,7 @@ const CurriculumScheme: React.FC = () => {
     // const payload = handleTransformData(values);
 
     const payload = {
-      ...handleTransformData(values),
+      ...handleCloneTransformData(values),
       scheme_uid: values.scheme_uid,
       is_bos_scheme: bosScheme === true,
       clone: true,
@@ -300,6 +367,59 @@ const CurriculumScheme: React.FC = () => {
       clone_form.setFields(fieldErrors);
     }
   };
+
+  const { data: programListData } = useFetchProgramListQuery(
+    {
+      program_uid: modalPrograms[0].programUid,
+      bos_scheme: bosScheme,
+    },
+    {
+      skip: !modalPrograms[0].programUid,
+    },
+  );
+  const programListDataToSend = programListData?.data?.programs_list;
+
+  const { data: cloneProgramListData } = useFetchProgramListQuery(
+    {
+      program_uid: selectedSchemePrograms[0].programUid,
+      bos_scheme: bosScheme,
+    },
+    {
+      skip: !selectedSchemePrograms[0].programUid,
+    },
+  );
+  const cloneProgramListDataToSend = cloneProgramListData?.data?.programs_list;
+
+  useEffect(() => {
+    if (selectedCurriculumSchemeData?.data?.attributes?.program_list) {
+      const programs = selectedCurriculumSchemeData.data.attributes.program_list;
+      const transformedProgramsToCloneScheme = transformPrograms(programs);
+      setSelectedSchemePrograms(transformedProgramsToCloneScheme);
+
+      // Define the type of acc to allow dynamic keys
+      const programFields: { [key: string]: string } = {};
+
+      // Populate the dynamic fields
+      transformedProgramsToCloneScheme.forEach((program) => {
+        programFields[`program_${program.uid}`] = program.programUid;
+      });
+
+      // Update form fields with dynamic keys
+      clone_form.setFieldsValue({
+        scheme_uid: selectedSchemeInfoFromList,
+        ...programFields, // Spread the dynamically created object
+      });
+    }
+
+    if (schemeError) {
+      // Handle error (e.g., show error message to user)
+      console.error("Error fetching scheme data:", schemeError);
+    }
+  }, [selectedCurriculumSchemeData, schemeError, selectedSchemeInfoFromList, clone_form]);
+
+  // useEffect(() => {
+  //   clone_form.setFieldValue("scheme_uid", selectedSchemeInfoFromList);
+  // }, [clone_form]);
 
   return (
     <CurriculumSchemeComponent
@@ -331,6 +451,12 @@ const CurriculumScheme: React.FC = () => {
       handleSchemeSelection={handleSchemeSelection}
       handleOnCloneSubmit={handleOnCloneSubmit}
       isBosScheme={bosScheme}
+      programListData={programListDataToSend}
+      // clone program props
+      handleCloneProgramChange={handleCloneProgramChange}
+      handleRemoveCloneProgram={handleRemoveCloneProgram}
+      handleAddCloneModalProgram={handleAddCloneModalProgram}
+      cloneProgramListDataToSend={cloneProgramListDataToSend}
     />
   );
 };

@@ -32,9 +32,17 @@ const MinorsBody: React.FC<IMinorsBody> = ({
   bosMinorsList,
   handleOfferedByDropdownChange,
   isBosScheme,
+  minorsData,
+  handleFormSubmit,
+  usePrefixCode,
+  setUsePrefixCode,
+  selectedDepartmentCode,
+  setSelectedDepartmentCode,
+  getPrefixCodeValue,
+  handleBOSMinorChange,
 }) => {
   return (
-    <AntdFlex vertical className="flex-1 ovf-y">
+    <AntdFlex vertical className="flex-1 ovf-auto">
       <AntdFlex className="ml-1 mt-1">{translator("programManagement.minors.title")}</AntdFlex>
       <AntdFlex justify="end" className="mx-1">
         <AntdButton onClick={toggleModalOpen}> {translator("programManagement.minors.create")}</AntdButton>
@@ -59,10 +67,11 @@ const MinorsBody: React.FC<IMinorsBody> = ({
       {/* Minors Table section */}
       <AntdFlex vertical className=" mx-1">
         <CustomTable
-          // scroll={minorsListData && minorsListData.length ? { x: true, y: "true" } : { x: true }}
-          dataSource={[]}
-          columns={minorsColumns(isUniversity)}
+          scroll={minorsData && minorsData.length ? { x: true, y: "true" } : { x: true }}
+          dataSource={minorsData || []}
+          columns={minorsColumns(isUniversity, isBosScheme, offeredByListData || [])}
           className="rs-org-scroll-table"
+          isPagination={false}
         />
       </AntdFlex>
 
@@ -78,7 +87,8 @@ const MinorsBody: React.FC<IMinorsBody> = ({
           handleOnCancel={handleOnCancel}
           primaryButtonText={translator("courseMaster.createButton")}
           cancelText={translator("courseMaster.cancelButton")}
-          className="rs-org-modal rs-org-modal-md scrollable-modal"
+          className="full-screen-modal"
+          // className="rs-org-modal rs-org-modal-md scrollable-modal"
           centered={true}
         >
           <MinorsModalBody
@@ -100,6 +110,13 @@ const MinorsBody: React.FC<IMinorsBody> = ({
             bosMinorsList={bosMinorsList}
             handleOfferedByDropdownChange={handleOfferedByDropdownChange}
             isBosScheme={isBosScheme}
+            handleFormSubmit={handleFormSubmit}
+            usePrefixCode={usePrefixCode}
+            setUsePrefixCode={setUsePrefixCode}
+            selectedDepartmentCode={selectedDepartmentCode}
+            setSelectedDepartmentCode={setSelectedDepartmentCode}
+            getPrefixCodeValue={getPrefixCodeValue}
+            handleBOSMinorChange={handleBOSMinorChange}
           />
         </NewCustomModal>
       )}

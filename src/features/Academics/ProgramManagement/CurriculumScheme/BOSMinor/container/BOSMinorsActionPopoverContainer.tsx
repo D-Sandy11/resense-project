@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { DELETE, EDIT } from "@/features/Academics/CourseManagement/constants";
 
 import {
@@ -47,7 +47,16 @@ const BOSMinorsActionPopoverContainer: React.FC<IBOSMinorsActionPopoverContainer
   const toggleModal = () => setIsModalOpen((status) => !status);
 
   const { data: fetchBOSMinors } = useFetchBOSMinorsListQuery({ scheme_uid: item.attributes.scheme_uid });
-  const { data: fetchBOSMinor } = useFetchBOSMinorQuery(isModalOpen ? { uid: item?.attributes?.uid || "" } : skipToken);
+  const { data: fetchBOSMinor, refetch: refetchBOSMinor } = useFetchBOSMinorQuery(
+    isModalOpen ? { uid: item?.attributes?.uid || "" } : skipToken,
+  );
+
+  // to make sure that whenever the modal is open, data should be refetched
+  useEffect(() => {
+    if (isModalOpen) {
+      refetchBOSMinor();
+    }
+  }, [isModalOpen, refetchBOSMinor]);
 
   const fetchBOSMinorsListData = fetchBOSMinors?.data?.bos_data_list;
   const fetchMinorsQualificationListData = fetchBOSMinors?.data?.minor_qual_title_list;

@@ -5,6 +5,7 @@ import { skipToken } from "@reduxjs/toolkit/query";
 import {
   useDeleteCurriculumSchemeMutation,
   useFetchCurriculumSchemesQuery,
+  useFetchProgramListQuery,
   useUpdateCurriculumSchemeMutation,
 } from "@/features/Academics/ProgramManagement/CurriculumScheme/api";
 import { useFetchEduLevelsQuery } from "@/features/Academics/EvaluationTools/Tools/api";
@@ -21,7 +22,7 @@ import { DELETE_FORM, UPDATE_FORM } from "@/features/Academics/ProgramManagement
 import { B_UG, C_PG, UG_PG } from "@/features/Academics/EvaluationTools/Tools/constants";
 import { DELETE } from "@/features/Academics/CourseManagement/constants";
 import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
-import { ACADEMICS_ROUTES } from "@/utils/constants/routeConstants";
+// import { ACADEMICS_ROUTES } from "@/utils/constants/routeConstants";
 
 import { generateUID, transformPrograms } from "@/features/Academics/ProgramManagement/CurriculumScheme/utils";
 
@@ -32,15 +33,16 @@ import {
   ICurriculumSchemeActionPopoverContainer,
   IErrorResponse,
 } from "@/features/Academics/ProgramManagement/CurriculumScheme/CurriculumScheme";
-import { useNavigate } from "react-router-dom";
+// import { useNavigate } from "react-router-dom";
 
 // const { CURRICULUM_SCHEMES_API } = API_TAG_TYPES;
-const { CURR_SCHEME } = ACADEMICS_ROUTES;
+// const { CURR_SCHEME } = ACADEMICS_ROUTES;
 
 const CurriculumSchemeActionPopoverContainer: React.FC<ICurriculumSchemeActionPopoverContainer> = ({
   item,
   actionList,
   dropDownProgramData,
+  isBosScheme,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -55,7 +57,7 @@ const CurriculumSchemeActionPopoverContainer: React.FC<ICurriculumSchemeActionPo
   const [deleteCurriculumScheme] = useDeleteCurriculumSchemeMutation();
   const [updateCurriculumScheme] = useUpdateCurriculumSchemeMutation();
 
-  const navigate = useNavigate();
+  // const navigate = useNavigate();
 
   // use to fetch the organisation type
   const {
@@ -69,9 +71,15 @@ const CurriculumSchemeActionPopoverContainer: React.FC<ICurriculumSchemeActionPo
 
   const { data: allEduLevels } = useFetchEduLevelsQuery();
 
-  const { data } = useFetchCurriculumSchemesQuery(
+  const { data, refetch: refetchSingleCurriculumScheme } = useFetchCurriculumSchemesQuery(
     isModalOpen && !isDeleteAction ? { uid: item?.uid || "" } : skipToken,
   );
+
+  useEffect(() => {
+    if (isModalOpen) {
+      refetchSingleCurriculumScheme();
+    }
+  }, [refetchSingleCurriculumScheme, isModalOpen]);
 
   const selectedCurriculumSchemeData = data?.data?.attributes;
 
@@ -149,15 +157,6 @@ const CurriculumSchemeActionPopoverContainer: React.FC<ICurriculumSchemeActionPo
       if (response?.data?.success) {
         toggleModal();
         form.resetFields();
-
-        // if (curriculumSchemesProgramListData?.data?.curriculum_scheme_list.length) {
-        // const firstSchemeId = curriculumSchemesProgramListData.data?.curriculum_scheme_list[0].value;
-
-        // Set the first curriculum scheme ID as the selected scheme info
-        // handleSchemeInfoClick(firstSchemeId);
-        // navigate(CURR_SCHEME);
-        // }
-        // dispatch(curriculumSchemesApi.util.invalidateTags([CURRICULUM_SCHEMES_API]));
       }
     } catch (error) {
       console.error("error during course curriculum deletion: ", error);
@@ -215,6 +214,17 @@ const CurriculumSchemeActionPopoverContainer: React.FC<ICurriculumSchemeActionPo
       return acc;
     }, []) || [];
 
+  const { data: programListData } = useFetchProgramListQuery(
+    {
+      program_uid: modalPrograms[0].programUid,
+      bos_scheme: isBosScheme,
+    },
+    {
+      skip: !modalPrograms[0].programUid,
+    },
+  );
+  const programListDataToSend = programListData?.data?.programs_list;
+
   useEffect(() => {
     if (selectedCurriculumSchemeData) {
       const modalPrograms1 = transformPrograms(selectedCurriculumSchemeData?.program_list);
@@ -259,6 +269,8 @@ const CurriculumSchemeActionPopoverContainer: React.FC<ICurriculumSchemeActionPo
           orgType={orgType}
           dropDownProgramData={dropDownProgramData}
           matchedEduLevel={matchedEduLevel}
+          programListData={programListDataToSend}
+          isBosScheme={isBosScheme}
         />
       )}
     </NewCustomActionPopoverComponent>

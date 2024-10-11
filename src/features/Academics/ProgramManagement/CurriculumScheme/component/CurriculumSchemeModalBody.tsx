@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useMemo } from "react";
 import dayjs from "dayjs";
 
 import { ICurriculumSchemeModalBody } from "@/features/Academics/ProgramManagement/CurriculumScheme/CurriculumScheme";
@@ -16,8 +16,11 @@ import {
   AntdDatePicker,
   AntdCard,
   AntdButton,
+  AntdTooltip,
 } from "@/core/AntdWrappers";
 import { PlusOutlined } from "@/core/AntdIconsWrappers";
+import { InfoCircleOutlined } from "@/core/AntdIconsWrappers";
+
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import translator from "@/i18n/translator";
 
@@ -27,6 +30,7 @@ import { ALPHANUMERIC_TWO_TO_SIX } from "@/utils/constants/validateConstant";
 import { UNIVERSITY } from "@/features/Settings/constants";
 import { TIER_I } from "@/features/Academics/EvaluationTools/Tools/constants";
 
+import { themeConfig } from "@/ThemeConfig";
 import { DELETE_BUTTON } from "@/assets/all-svg";
 
 const { Text } = AntdTypography;
@@ -50,8 +54,15 @@ const CurriculumSchemeModalBody: React.FC<ICurriculumSchemeModalBody> = ({
   initialValues,
   curriculumSchemeName,
   matchedEduLevel,
+  programListData,
+  isBosScheme,
 }) => {
   const isUniversity = orgType === UNIVERSITY;
+
+  // To check if an option should be disabled
+  const isOptionDisabled = useMemo(() => {
+    return (optionValue: string) => modalPrograms.some((program) => program.programUid === optionValue);
+  }, [modalPrograms]);
 
   useEffect(() => {
     if (modalPrograms) {
@@ -167,7 +178,7 @@ const CurriculumSchemeModalBody: React.FC<ICurriculumSchemeModalBody> = ({
                       <AntdSelect
                         placeholder={translator("programManagement.curriculum-scheme.placeholder.scheme-type")}
                         options={curriculumSchemeTypeDropdownData()}
-                        disabled={isUniversity}
+                        disabled={isUniversity && isBosScheme}
                       />
                     </Item>
                   </AntdCol>
@@ -194,14 +205,23 @@ const CurriculumSchemeModalBody: React.FC<ICurriculumSchemeModalBody> = ({
 
                 <AntdDivider className="mb-0" />
 
-                {/* Mapped Programs */}
-                <AntdRow gutter={152} className="px-0.5">
-                  <AntdCol span={9}>
-                    <Text className="fs-5 fw-medium">
-                      {translator("programManagement.curriculum-scheme.mapped-programs")}
-                    </Text>
-                  </AntdCol>
-                </AntdRow>
+                <AntdFlex className="px-0.5" gap="small">
+                  <Text className="fs-5 fw-medium">{translator("programManagement.curriculum-scheme.m-programs")}</Text>
+                  <AntdTooltip
+                    placement="right"
+                    title={
+                      <>
+                        a. Based on the selection of the first program, remaining programs can be mapped.
+                        <br />
+                        b. If the program type of the first program is Major-Minor, then programs having the same
+                        education levels, same duration, number of classes, academic pattern & terms, and exam pattern
+                        can be mapped.
+                      </>
+                    }
+                  >
+                    <InfoCircleOutlined style={{ color: themeConfig.token.secondaryGrey }} />
+                  </AntdTooltip>
+                </AntdFlex>
 
                 {/* Card */}
                 <AntdRow gutter={152} className="px-0.5">
@@ -242,8 +262,13 @@ const CurriculumSchemeModalBody: React.FC<ICurriculumSchemeModalBody> = ({
                                   <AntdSelect
                                     showSearch
                                     value={uid} // Use `uid` here
-                                    options={dropDownProgramData}
-                                    onChange={(value) => handleProgramChange(uid, value)} // Pass uid instead of index
+                                    // options={index == 0 ? dropDownProgramData : programListData}
+                                    options={(index === 0 ? dropDownProgramData : programListData)?.map((option) => ({
+                                      ...option,
+                                      disabled: isOptionDisabled(option.value) && option.value !== program.programUid,
+                                    }))}
+                                    onChange={(value) => handleProgramChange(uid, value)}
+                                    disabled={modalPrograms.length > 1 && index === 0 && !!modalPrograms[0]?.programUid}
                                   />
                                 </Item>
                               </AntdFlex>
@@ -272,6 +297,7 @@ const CurriculumSchemeModalBody: React.FC<ICurriculumSchemeModalBody> = ({
                           className="footer-action-btn mr-0.5 blue-hover-btn"
                           icon={<PlusOutlined />}
                           onClick={handleAddModalProgram}
+                          disabled={!modalPrograms[0]?.programUid}
                         />
                         <AntdTypography.Text className="fs-3 footer-text mx-0.1">
                           {translator("programManagement.curriculum-scheme.addProgram")}

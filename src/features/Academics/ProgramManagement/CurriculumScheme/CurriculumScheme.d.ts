@@ -32,6 +32,12 @@ export interface ICurriculumSchemeComponent {
   // setSelectedSchemeInfoFromList: (prevState: string) => string;
   handleOnCloneSubmit: (values: ICreateCurriculumScheme) => Promise<void>;
   isBosScheme: boolean;
+  programListData?: IValueLabel[];
+
+  handleCloneProgramChange: (uid: string, value: string) => void;
+  handleRemoveCloneProgram: (uidToRemove: string) => void;
+  handleAddCloneModalProgram: () => void;
+  cloneProgramListDataToSend?: IValueLabel[];
 }
 
 export interface ISchemeInfoBody {
@@ -56,6 +62,8 @@ export interface ICurriculumSchemeModalBody {
   initialValues?: ISingleCurriculumSchemeFetch;
   curriculumSchemeName?: string;
   matchedEduLevel?: string;
+  programListData?: IValueLabel[];
+  isBosScheme: boolean;
 }
 
 export interface IHonorsColumns {
@@ -175,6 +183,7 @@ export interface ICurriculumSchemeActionPopoverContainer {
   programListDataForEdit?: ITransformedProgram[];
   dropDownProgramData: dropDownProgramData;
   handleSchemeInfoClick: (id: string) => void;
+  isBosScheme: boolean;
 }
 
 export interface ITransformedProgram {
@@ -213,6 +222,7 @@ export interface IHonorsBody {
   curriculumSchemeData?: ISingleCurriculumSchemeFetch;
   useGlobalPrefix: boolean;
   handleGlobalPrefixChange: (e: CheckboxChangeEvent) => Promise<void>;
+  getPrefixCodeValue: () => string;
 }
 
 export interface IFetchHonorsParams {
@@ -294,6 +304,8 @@ export interface IHonorsModalBody {
   handleRemoveHonor?: (uid: string) => void;
   useGlobalPrefix?: boolean;
   handleGlobalPrefixChange?: (e: CheckboxChangeEvent) => Promise<void>;
+  handleProgramDropdownChange?: (value: string, option: IValueLabel) => void;
+  getPrefixCodeValue?: () => string;
 }
 
 export interface ICreateHonor {
@@ -478,10 +490,17 @@ export interface IMinorsBody {
   handleFieldChange: (uid: string, field: any, value: string) => void;
   minorsList: IMinorsList[];
   minorQualificationTitles?: IValueLabel[];
-
-  bosMinorsList?: IValueLabel[];
+  minorsData?: ISchemeMinorResponseData[];
+  bosMinorsList?: IBOSMinorsListData[];
   handleOfferedByDropdownChange: (value: string) => void;
   isBosScheme: boolean;
+  handleFormSubmit: function;
+  usePrefixCode: boolean;
+  setUsePrefixCode: React.Dispatch<React.SetStateAction<boolean>>;
+  selectedDepartmentCode: string;
+  setSelectedDepartmentCode: React.Dispatch<React.SetStateAction<string>>;
+  getPrefixCodeValue: () => string;
+  handleBOSMinorChange: (minorUid: string, value: string) => void;
 }
 
 export interface IMinorsEntry {
@@ -516,14 +535,14 @@ interface IMinorAttributes {
   minor_type: string;
   scheme_uid: string;
   edu_unit_uid: string;
-  bos_minor_uid: string;
+  bos_minor_uid?: string; // Make this optional to allow undefined
   minor_qual_title_uid: string;
   offered_by_uid: string;
   offered_by_name: string;
-  minor_name: string;
+  minor_name?: string;
   scheme_name: string;
   educational_unit_name: string;
-  bos_minor_name: string;
+  bos_minor_name?: string;
   minor_qual_title: string;
 }
 
@@ -557,6 +576,14 @@ export interface IBOSMinorColumns {
     | undefined;
 }
 
+export interface IBOSMinorsListData {
+  value: string;
+  label: string;
+  minor_qual_title: IValueLabel;
+  // minor_qual_title: string;
+  // minor_qual_title_uid: string;
+}
+
 export interface IMinorsModalBody {
   form: FormInstance;
   curriculumSchemeData?: ISingleCurriculumSchemeFetch;
@@ -568,20 +595,27 @@ export interface IMinorsModalBody {
   isEditAction?: boolean;
   isUniversity: boolean;
   offeredByListData?: IDepartmentData[];
-  useGlobalPrefix: boolean;
-  handleCheckboxChange: (e: ChangeEvent<HTMLInputElement>) => void;
-  handleAddMinor: () => void;
-  handleRemoveMinor: (uid: string) => void;
+  useGlobalPrefix?: boolean;
+  handleCheckboxChange?: (e: ChangeEvent<HTMLInputElement>) => void;
+  handleAddMinor?: () => void;
+  handleRemoveMinor?: (uid: string) => void;
   handleFieldChange: (uid: string, field: any, value: string) => void;
-  minorsList: IMinorsList[];
+  minorsList?: IMinorsList[];
   minorQualificationTitles?: IValueLabel[];
-  bosMinorsList?: IValueLabel[];
-  handleOfferedByDropdownChange: (value: string) => void;
+  bosMinorsList?: IBOSMinorsListData[];
+  handleOfferedByDropdownChange?: (value: string) => void;
   isBosScheme: boolean;
 
   // !! TODO !!
-  handleFormSubmit?;
-  initialValues?;
+  handleFormSubmit: function;
+  initialValues?: ISingleMinorFetchAttributes;
+  usePrefixCode?: boolean;
+  setUsePrefixCode?: React.Dispatch<React.SetStateAction<boolean>>;
+  selectedDepartmentCode?: string;
+  setSelectedDepartmentCode?: React.Dispatch<React.SetStateAction<string>>;
+  getPrefixCodeValue?: () => string;
+  selectedBOSMinor?: string;
+  handleBOSMinorChange?: (minorUid: string, value: string) => void;
 }
 
 export interface IMinorsList {
@@ -622,9 +656,10 @@ export interface ICloneSchemeModalBody {
   curriculumSchemeOptions?: IValueLabel[];
   handleFormSubmit: (values: ICreateCurriculumScheme) => Promise<void>;
   selectedEduLevelLabel?: string;
-  selectedSchemePrograms: ITransformedProgram[];
+  handleSchemeInfoClick: (id: string) => void;
   selectedSchemeInfoFromList: string;
   handleSchemeSelection: (schemeUid: string) => Promise<void>;
+  programListData?: IValueLabel[];
 }
 
 export interface ISchemeContent {
@@ -634,21 +669,142 @@ export interface ISchemeContent {
   curriculumSchemeData?: ISingleCurriculumSchemeFetch;
   filteredActionItems: IAction[];
   dropDownProgramData: IValueLabel[];
+  isBosScheme: boolean;
 }
 
 export interface IFetchBOSMinorsListResponse {
   success: boolean;
-  data: IBOSMinorsListData;
+  data: IBOSMinorsListDataResponse;
   message: string;
 }
 
 // Interface for the data section of the response
-export interface IBOSMinorsListData {
-  bos_minor_list: IValueLabel[];
+export interface IBOSMinorsListDataResponse {
+  bos_minor_list: IBOSMinorsListData[];
+  minor_qual_title_list?: IValueLabel[];
 }
 
 export interface IParamsDataToFetchBOSMinors {
   offered_by_uid: string;
   scheme_uid: string;
   bos_scheme: boolean;
+}
+
+export interface IFetchProgramsListResponse {
+  success: boolean;
+  data: {
+    programs_list: IValueLabel[];
+  };
+  message: string;
+}
+
+export interface IFetchOfferedByListRequest {
+  edu_unit_uid?: string;
+  scheme_uid: string;
+}
+
+export interface IMinorsCreateApiPayload {
+  minor: {
+    scheme_uid: string;
+    edu_unit_uid?: string;
+    offered_by_uid: string;
+    minor_type: string;
+    minors: {
+      bos_minor_uid?: string;
+      minor_name?: string;
+      minor_code: string;
+      minor_qual_title_uid: string;
+    }[];
+  };
+}
+
+export interface ISchemeMinorAttributes {
+  uid: string;
+  org_uid: string;
+  minor_code: string;
+  is_deleteable: boolean;
+  minor_type: string;
+  scheme_uid: string;
+  edu_unit_uid: string;
+  bos_minor_uid?: string;
+  minor_qual_title_uid: string;
+  offered_by_uid: string;
+  offered_by_name: string;
+  minor_name?: string;
+  scheme_name: string;
+  educational_unit_name: string;
+  bos_minor_name?: string;
+  minor_qual_title: string;
+}
+
+// Response data structure for a single scheme minor
+export interface ISchemeMinorResponseData {
+  id: string;
+  type: string;
+  attributes: ISchemeMinorAttributes;
+}
+
+// Main response structure
+
+export interface ICreateSchemeMinorResponse {
+  success: boolean;
+  data: ISchemeMinorResponseData;
+  message: string;
+}
+
+export interface IGetSchemeMinorsResponse {
+  success: boolean;
+  data: ISchemeMinorResponseData[]; // Array of scheme minors
+  message: string;
+}
+
+export interface ISchemeMinorPayload {
+  scheme_uid: string;
+  edu_unit_uid: string;
+  offered_by_uid: string;
+  minor_type: string;
+
+  // Allow dynamic keys with string values
+  [key: `bos_minor_${string}`]: string;
+  [key: `minor_code_${string}`]: string;
+  [key: `minor_qualification_title_${string}`]: string;
+}
+
+export interface IMinorsActionPopoverContainer {
+  item: ISchemeMinorResponse;
+  actionList: IAction[];
+}
+
+export interface IGetSingleMinorResponse {
+  success: boolean;
+  data: ISingleMinorFetch;
+  message: string;
+}
+
+export interface ISingleMinorFetch {
+  id: string;
+  type: string;
+  attributes: ISingleMinorFetchAttributes;
+}
+
+export interface ISingleMinorFetchAttributes {
+  uid: string;
+  org_uid: string;
+  minor_code: string;
+  is_deleteable: boolean;
+  minor_type: string;
+  scheme_uid: string;
+  edu_unit_uid: string;
+  bos_minor_uid: string;
+  minor_qual_title_uid: string;
+  offered_by_uid: string;
+  is_minor_name_editable: boolean;
+  is_minor_type_editable: boolean;
+  is_minor_qual_title_editable: boolean;
+  offered_by_name: string;
+  minor_name: string;
+  scheme_name: string;
+  educational_unit_name: string;
+  bos_minor_name: string;
+  minor_qual_title: string;
 }

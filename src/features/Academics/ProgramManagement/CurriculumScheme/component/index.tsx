@@ -11,10 +11,7 @@ import SchemeInfoBody from "@/features/Academics/ProgramManagement/CurriculumSch
 import CurriculumSchemeModalBody from "@/features/Academics/ProgramManagement/CurriculumScheme/component/CurriculumSchemeModalBody";
 import HonorsContainer from "@/features/Academics/ProgramManagement/CurriculumScheme/Honors/container/Honors";
 
-import {
-  getCurriculumSchemesActionList,
-  // useCurriculumSchemeItems,
-} from "@/features/Academics/ProgramManagement/CurriculumScheme/utils";
+import { getCurriculumSchemesActionList } from "@/features/Academics/ProgramManagement/CurriculumScheme/utils";
 import { IValueLabel } from "@/features/Academics/EvaluationTools/Tools/Tools";
 import {
   CLONE_CURRICULUM_SCHEME,
@@ -63,9 +60,17 @@ const CurriculumSchemeComponent: React.FC<ICurriculumSchemeComponent> = ({
   // setSelectedSchemeInfoFromList,
   handleOnCloneSubmit,
   isBosScheme,
+  programListData,
+
+  handleCloneProgramChange,
+  handleRemoveCloneProgram,
+  handleAddCloneModalProgram,
+  cloneProgramListDataToSend,
 }) => {
   const { honor_visible, bos_visible, minor_visible } = selectedScheme || {};
   const isUniversity = orgType === UNIVERSITY;
+
+  console.log("edulevels", eduLevels);
 
   const items = [
     {
@@ -126,6 +131,7 @@ const CurriculumSchemeComponent: React.FC<ICurriculumSchemeComponent> = ({
             curriculumSchemeData={curriculumSchemeData}
             filteredActionItems={filteredActionItems}
             dropDownProgramData={dropDownProgramData}
+            isBosScheme={isBosScheme}
           />
         ),
       },
@@ -140,6 +146,7 @@ const CurriculumSchemeComponent: React.FC<ICurriculumSchemeComponent> = ({
             curriculumSchemeData={curriculumSchemeData}
             filteredActionItems={filteredActionItems}
             dropDownProgramData={dropDownProgramData}
+            isBosScheme={isBosScheme}
           />
         ),
       },
@@ -204,10 +211,13 @@ const CurriculumSchemeComponent: React.FC<ICurriculumSchemeComponent> = ({
           {/* Right-aligned buttons */}
           <AntdFlex style={{ marginLeft: "auto" }} gap={8}>
             {/* Align buttons to the right */}
-            <AntdButton onClick={toggleModalOpenClone}>
+            <AntdButton
+              onClick={toggleModalOpenClone}
+              disabled={eduLevels.length === 0 || curriculumSchemeOptions.length === 0}
+            >
               {translator("programManagement.curriculum-scheme.cloneScheme")}
             </AntdButton>
-            <AntdButton type="primary" onClick={toggleModalOpen}>
+            <AntdButton type="primary" onClick={toggleModalOpen} disabled={eduLevels.length === 0}>
               {translator("programManagement.curriculum-scheme.newScheme")}
             </AntdButton>
           </AntdFlex>
@@ -218,13 +228,7 @@ const CurriculumSchemeComponent: React.FC<ICurriculumSchemeComponent> = ({
       {/* Searchable List with SchemeInfo, Honors, Minors  */}
       {isUniversity ? (
         <AntdFlex vertical className="mx-1 mt-0.5 flex-1 ovf-y">
-          <CustomTabs
-            className="rs-tab-level1 rs-tab-level-with-top-body-margin"
-            items={levelOneTabs}
-            tabLevel={2}
-
-            // key={`main-content-${selectedSchemeInfoFromList}-${selectedEduLevel}`}
-          />
+          <CustomTabs className="rs-tab-level1 rs-tab-level-with-top-body-margin" items={levelOneTabs} tabLevel={2} />
         </AntdFlex>
       ) : (
         <SchemeContent
@@ -234,6 +238,7 @@ const CurriculumSchemeComponent: React.FC<ICurriculumSchemeComponent> = ({
           curriculumSchemeData={curriculumSchemeData}
           filteredActionItems={filteredActionItems}
           dropDownProgramData={dropDownProgramData}
+          isBosScheme={isBosScheme}
         />
       )}
 
@@ -265,6 +270,8 @@ const CurriculumSchemeComponent: React.FC<ICurriculumSchemeComponent> = ({
             dropDownProgramData={dropDownProgramData}
             handleFormSubmit={handleFormSubmit}
             orgType={orgType}
+            programListData={programListData}
+            isBosScheme={isBosScheme}
           />
         </NewCustomModal>
       )}
@@ -285,23 +292,29 @@ const CurriculumSchemeComponent: React.FC<ICurriculumSchemeComponent> = ({
           <CloneSchemeModalBody
             isUniversity={isUniversity}
             // modalPrograms={transformedProgramsForCloneScheme}
-            handleRemoveProgram={handleRemoveProgram}
+            handleRemoveProgram={handleRemoveCloneProgram}
             handleEduLevelChange={handleEduLevelChange}
             eduLevels={eduLevels}
             form={clone_form}
             formName={cloneForm}
-            handleAddModalProgram={handleAddModalProgram}
-            handleProgramChange={handleProgramChange}
+            handleAddModalProgram={handleAddCloneModalProgram}
+            handleProgramChange={handleCloneProgramChange}
             dropDownProgramData={dropDownProgramData}
             selectedEduLevel={selectedEduLevel}
             selectedEduLevelLabel={selectedEduLevelLabel}
             curriculumSchemeOptions={curriculumSchemeOptions}
             selectedSchemeInfoFromList={selectedSchemeInfoFromList}
-            selectedSchemePrograms={selectedSchemePrograms}
+            // selectedSchemePrograms={selectedSchemePrograms}
+            modalPrograms={selectedSchemePrograms}
             handleSchemeSelection={handleSchemeSelection}
+            programListData={cloneProgramListDataToSend}
             // handleSchemeChange={handleSchemeChange}
             // setSelectedSchemeInfoFromList={setSelectedSchemeInfoFromList}
             handleFormSubmit={handleOnCloneSubmit}
+            handleSchemeInfoClick={handleSchemeInfoClick}
+            // handleCloneProgramChange={handleCloneProgramChange}
+            // handleRemoveCloneProgram={handleRemoveCloneProgram}
+            // handleAddCloneModalProgram={handleAddCloneModalProgram}
           />
         </NewCustomModal>
       )}

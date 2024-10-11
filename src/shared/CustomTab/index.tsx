@@ -42,6 +42,8 @@ const Tabs: React.FC<TabsComponentProps> = ({
 
     if (matchingItem) {
       setActiveKey(matchingItem.key);
+    } else {
+      setActiveKey(items[0].key);
     }
   }, [pathname, items]);
 

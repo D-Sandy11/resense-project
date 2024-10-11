@@ -1462,7 +1462,9 @@
       "tier2": "Tier II",
       "minorQualTitle": "Minor Qualification Title",
       "minorQualValidation1": "Please select a qualification title",
-      "selQualTitle": "Select Qualification Title"
+      "selQualTitle": "Select Qualification Title",
+      "entHonName": "Enter Honor Name",
+      "plEntHonorCode": "Please enter the honor code"
     },
     "bos-minors": {
       "title": "BOS Minors",
@@ -1483,7 +1485,10 @@
       "placeholderName": "Enter BOS Minor",
       "editb": "Edit BOS Minor",
       "deleteb": "Delete BOS Minor",
-      "add-bos-minor": "Add Minor"
+      "add-bos-minor": "Add Minor",
+      "entBosMinorCode": "Enter BOS Minor Code",
+      "minorQualValidation1": "Please select a qualification title",
+      "selQualTitle": "Select Qualification Title"
     },
     "minors": {
       "title": "Minors",
@@ -1500,7 +1505,16 @@
       "createModal": "Create Minor",
       "addMinor": "Add Minor",
       "selMinorQualTitle": "Select Minor Qualification Title",
-      "plEntBOSMinorCode": "Please enter BOS Minor Code"
-    }
+      "plEntBOSMinorCode": "Please enter BOS Minor Code",
+      "minor": "Minor",
+      "plEntBOSMinor": "Please enter BOS Minor",
+      "selBOSMinor": "Select BOS Minor",
+      "entBOSMinor": "Enter BOS Minor",
+      "prefixCodeDeptCode": "Prefix scheme code & department code",
+      "entMinCode": "Enter Minor Code",
+      "editM": "Edit Minor",
+      "deleteM": "Delete Minor"
+    },
+    "noCurriculumSchemesCreatedYet": "No Curriculum Schemes created yet!"
   }
 }
