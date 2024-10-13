@@ -1100,8 +1100,8 @@
     "edit": "Edit",
     "delete": "Delete",
     "verify": "Verify",
-    "freez": "Freez",
-    "unfreez": "Unfreez",
+    "freeze": "Freeze",
+    "unfreeze": "Unfreeze",
     "administrativeAccess": "Administrative Access",
     "morePermissions": "More Permissions"
   },
@@ -1341,8 +1341,8 @@
       "deptLevel": "Department-Level",
       "positionName": "Position Name",
       "placeholder": {
-        "name": "Enter position name",
-        "type": "Select position type"
+        "name": "Enter Position Name",
+        "type": "Select Position Type"
       },
       "positionNameRequired": "Position Name is required",
       "positionTypeRequired": "Position Type is required"
