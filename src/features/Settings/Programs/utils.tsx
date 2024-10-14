@@ -12,7 +12,7 @@ import ProgramStructureContainer from "./Shared/containers/ProgramStructureConta
 import QualificationContainer from "./Shared/containers/QualificationContainer";
 import BatchWiseInfoContainer from "@/features/Settings/Programs/Shared/containers/BatchWiseInfoContainer";
 
-import { IDeptProgramColumns, IProgramAttributes, IProgramList } from "./program";
+import { IColumnConfig, IDeptProgramColumns, IProgramAttributes, IProgramList } from "./program";
 import { ISelectOption } from "../settings";
 import { IStepItem } from "@/shared/CustomStepper";
 import { modifyArray } from "@/utils/mapKeyWithLabels";
@@ -199,7 +199,7 @@ export const fetchSelectedProgramType = (type: string) => {
 };
 
 // Action list configuration
-export const programActionList = (item: IProgramAttributes) => {
+export const programActionList = (item: IProgramAttributes, isDepartment: boolean) => {
   const actions = [];
 
   if (item.is_editable && item.status !== PROGRAM_STATUS.CLOSED) {
@@ -230,7 +230,9 @@ export const programActionList = (item: IProgramAttributes) => {
     actions.push({
       key: EDIT_CLOSE_PROGRAM,
       value: "modal.editCloseProgram",
-      modalTitle: "settings.program.modalTitle.editclosed",
+      modalTitle: isDepartment
+        ? "settings.program.modalTitle.editDepartmentClosed"
+        : "settings.program.modalTitle.editInstituteClosed",
     });
   }
   return actions;
@@ -487,7 +489,7 @@ export const updatedInitialValues = (programData: any | undefined, processedData
     [TERM_DISPLAY_PREFERENCE]: programData?.[TERM_DISPLAY_PREFERENCE],
 
     //Step 3
-    [MULTIPLE_EXIT]: programData?.[MULTIPLE_EXIT],
+    [MULTIPLE_EXIT]: programData?.[MULTIPLE_EXIT] == null ? "a_yes" : programData?.[MULTIPLE_EXIT],
     [HONORS]: [aqtInitialValues],
     [DOUBLE_MINOR]: [aqtInitialValues],
     [1]: [bqtInitialValues],
@@ -499,17 +501,24 @@ export const updatedInitialValues = (programData: any | undefined, processedData
     [PROGRAM_AFFILIATION]: [],
     [PROGRAM_INTAKE]: [],
     [YEARS_DATA]: [bqtInitialValues],
+    yearRadio1: "a_yes",
+    yearRadio2: "a_yes",
+    yearRadio3: "a_yes",
+    yearRadio4: "a_yes",
+    yearRadio5: "a_yes",
+    yearRadio6: "a_yes",
   };
-
-  //console.log("processedData", processedData);
 
   // Dynamically populate year data (1 to 6)
   processedData &&
     Object.keys(processedData).forEach((key) => {
-      // eslint-disable-next-line no-prototype-builtins
-      if (initialValues?.hasOwnProperty(key)) {
-        initialValues[key] = processedData[key];
-        initialValues[`yearRadio${key}`] = "a_yes";
+      const keyNum = parseInt(key);
+
+      if (keyNum >= 1 && keyNum <= 6) {
+        if (Object.prototype.hasOwnProperty.call(initialValues, key)) {
+          initialValues[key] = processedData[key];
+          initialValues[`yearRadio${key}`] = "a_yes";
+        }
       }
     });
 
@@ -788,10 +797,49 @@ export const validateDetails = (fieldName: string) => {
   };
 };
 
+export const validateDetailsWithRequiredVal = (fieldName: string, columns: IColumnConfig[]) => {
+  return (_: unknown, value: any[]) => {
+    return new Promise<void>((resolve, reject) => {
+      if (!value || !Array.isArray(value)) {
+        return reject(new Error(`${fieldName} must be an array.`));
+      }
+
+      // Get required field names from columns configuration
+      const requiredFields = columns
+        .filter((col) => col.validationRules?.some((rule) => rule.required))
+        .map((col) => col.dataIndex);
+
+      // Validate each row
+      const validationErrors = value.map((row, rowIndex) => {
+        const rowErrors: string[] = [];
+
+        // Check only required fields based on column configuration
+        requiredFields.forEach((field) => {
+          const fieldValue = row[field];
+          if (fieldValue === undefined || fieldValue === null || fieldValue === "") {
+            const column = columns.find((col) => col.dataIndex === field);
+            const errorMessage =
+              column?.validationRules?.find((rule) => rule.required)?.message || `${field} is required.`;
+            rowErrors.push(`Row ${rowIndex + 1}: ${errorMessage}`);
+          }
+        });
+        return rowErrors;
+      });
+
+      const allErrors = validationErrors.flat();
+
+      if (allErrors.length === 0) {
+        return resolve();
+      }
+
+      return reject(new Error(allErrors[0]));
+    });
+  };
+};
+
 export const validateDetails1 = (fieldName: string, radioValue: string = "b_no") => {
   return (_: unknown, value: any[]) => {
     return new Promise<void>((resolve, reject) => {
-      // Validate if the value is an array and all items are filled
       if (!value || !Array.isArray(value)) {
         return reject(new Error(`${fieldName} must be an array.`));
       }
@@ -802,7 +850,6 @@ export const validateDetails1 = (fieldName: string, radioValue: string = "b_no")
         return resolve();
       }
 
-      // If any item in the array has an empty value, reject with an error
       return reject(
         new Error(
           radioValue == "a_yes"

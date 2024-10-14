@@ -2,7 +2,11 @@
 import React from "react";
 import { AntdDivider, AntdFlex, AntdForm, AntdTypography } from "@/core/AntdWrappers";
 import { CustomEditableRowTable } from "@/shared/CustomEditableRowTable";
-import { affiliationTypeColumn, intakeInformationColumn, validateDetails } from "@/features/Settings/Programs/utils";
+import {
+  affiliationTypeColumn,
+  intakeInformationColumn,
+  validateDetailsWithRequiredVal,
+} from "@/features/Settings/Programs/utils";
 import { FORM_KEYS } from "../../constants";
 
 const { PROGRAM_AFFILIATION, PROGRAM_INTAKE } = FORM_KEYS;
@@ -22,7 +26,18 @@ const BatchWiseInfoModal: React.FC<any> = ({
         <AntdTypography.Text className="fs-5 fw-medium">Intake Information</AntdTypography.Text>
         <AntdForm.Item
           name={PROGRAM_INTAKE}
-          rules={isViewMode || isDraft ? [] : [{ validator: validateDetails(PROGRAM_INTAKE) }]}
+          rules={
+            isViewMode
+              ? []
+              : [
+                  {
+                    validator: validateDetailsWithRequiredVal(
+                      PROGRAM_INTAKE,
+                      intakeInformationColumn(commencementYearData),
+                    ),
+                  },
+                ]
+          } //isDraft
         >
           <CustomEditableRowTable
             initialDataSource={form.getFieldValue(PROGRAM_INTAKE)}
@@ -44,7 +59,18 @@ const BatchWiseInfoModal: React.FC<any> = ({
         <AntdTypography.Text className="fs-5 fw-medium">Affiliation Type</AntdTypography.Text>
         <AntdForm.Item
           name={PROGRAM_AFFILIATION}
-          rules={isViewMode || isDraft ? [] : [{ validator: validateDetails(PROGRAM_AFFILIATION) }]}
+          rules={
+            isViewMode || isDraft
+              ? []
+              : [
+                  {
+                    validator: validateDetailsWithRequiredVal(
+                      PROGRAM_AFFILIATION,
+                      affiliationTypeColumn(commencementYearData, affiliationTypeData),
+                    ),
+                  },
+                ]
+          }
         >
           <CustomEditableRowTable
             initialDataSource={form.getFieldValue(PROGRAM_AFFILIATION)}

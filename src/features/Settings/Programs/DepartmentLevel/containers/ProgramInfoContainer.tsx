@@ -248,21 +248,23 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
   //Handle on program change
   const handleOnInstituteProgramCode = async (event: { target: { value: string } }) => {
     const instituteCode = event.target.value;
-    const response = await validateProgramNameMutation({
-      column_name: INSTITUTE_PROGRAM_CODE,
-      column_value: instituteCode,
-    });
+    if (instituteCode !== "") {
+      const response = await validateProgramNameMutation({
+        column_name: INSTITUTE_PROGRAM_CODE,
+        column_value: instituteCode,
+      });
 
-    if (response?.data?.success) {
-      form.setFieldValue(INSTITUTE_PROGRAM_CODE, instituteCode);
-    } else {
-      const error = response.error as IInstituteCodeErrorResponse;
-      form.setFields([
-        {
-          name: INSTITUTE_PROGRAM_CODE,
-          errors: [`${error.data.institute_program_code[0] || "Something went wrong"}`],
-        },
-      ]);
+      if (response?.data?.success) {
+        form.setFieldValue(INSTITUTE_PROGRAM_CODE, instituteCode);
+      } else {
+        const error = response.error as IInstituteCodeErrorResponse;
+        form.setFields([
+          {
+            name: INSTITUTE_PROGRAM_CODE,
+            errors: [`${error.data.institute_program_code[0] || "Something went wrong"}`],
+          },
+        ]);
+      }
     }
   };
 
@@ -474,6 +476,10 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
     }
   };
 
+  const handleBlunodeProgramChanged = () => {
+    form.setFieldValue(BLUNODE_PROGRAM_CODE, "");
+  };
+
   // Effect to update form fields when facultyData is fetched
   useEffect(() => {
     if (facultyData && !isFetching) {
@@ -527,6 +533,7 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
       handleFetchBosProgramData={handleFetchBosProgramData}
       isDataFetched={isDataFetched}
       status={status}
+      handleBlunodeProgramChanged={handleBlunodeProgramChanged}
     />
   );
 };

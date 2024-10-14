@@ -91,6 +91,7 @@ interface IProgramInfoModal {
   handleFetchBosProgramData?: (uid: string) => void; // Accept a uid string
   isDataFetched?: boolean;
   status: string | undefined;
+  handleBlunodeProgramChanged: () => void;
 }
 const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
   programTypesOptions,
@@ -130,6 +131,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
   isDataFetched,
   handleOnInstituteProgramCode,
   status,
+  handleBlunodeProgramChanged,
 }) => {
   //To check if FyAcademicsApplicable applicable or not
   const location = useLocation();
@@ -512,9 +514,18 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                     },
                   ]}
                 >
-                  <AntdRadio.Group disabled={isEditMode || isViewMode}>
-                    <AntdRadio value={true}>{translator("settings.program.programInfo.newSystemGenerated")}</AntdRadio>
-                    <AntdRadio value={false}>{translator("settings.program.programInfo.newEnterManually")}</AntdRadio>
+                  <AntdRadio.Group
+                    disabled={isEditMode || isViewMode}
+                    onChange={() => {
+                      handleBlunodeProgramChanged();
+                    }}
+                  >
+                    <AntdRadio value={true} className="fw-bold">
+                      {translator("settings.program.programInfo.newSystemGenerated")}
+                    </AntdRadio>
+                    <AntdRadio value={false} className="fw-bold">
+                      {translator("settings.program.programInfo.newEnterManually")}
+                    </AntdRadio>
                   </AntdRadio.Group>
                 </AntdForm.Item>
               </AntdCol>
@@ -604,6 +615,8 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
             </AntdCol>
           </AntdRow>
         </AntdFlex>
+
+        <AntdDivider className="mt-0" />
       </AntdFlex>
 
       {/* Implementation of CBCS/ Elective Course Details */}

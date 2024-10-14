@@ -114,13 +114,14 @@ const InstituteLevel: React.FC = () => {
 
         if (isDraft) {
           if (documentValues && Object.keys(documentValues).length > 0) {
-            await uploadSingleDocumentToDigitalOcean(data?.data?.attributes?.uid, documentValues);
+            await uploadDocumentToDigitalOcean(data?.data?.attributes?.uid, documentValues);
           }
           handleCancel();
           setApiContextValue(null);
+          setInitialValues(null);
         } else {
           if (documentValues && Object.keys(documentValues).length > 0) {
-            await uploadSingleDocumentToDigitalOcean(data?.data?.attributes?.uid, documentValues);
+            await uploadDocumentToDigitalOcean(data?.data?.attributes?.uid, documentValues);
           }
           nextStep();
         }
@@ -155,6 +156,7 @@ const InstituteLevel: React.FC = () => {
       if (data?.success) {
         if (isDraft) {
           setApiContextValue(null);
+          setInitialValues(null);
           handleCancel();
         } else if (isLastStep) {
           nextStep();
@@ -177,11 +179,20 @@ const InstituteLevel: React.FC = () => {
       const { data } = response;
 
       if (data?.success) {
-        if (isLastStep) {
-          nextStep();
-        } else if (isDraft) {
-          setApiContextValue(null);
-          handleCancel();
+        if (data?.success) {
+          if (isLastStep) {
+            if (isDraft) {
+              setApiContextValue(null);
+              setInitialValues(null);
+              handleCancel();
+            } else {
+              nextStep();
+            }
+          } else {
+            setApiContextValue(null);
+            setInitialValues(null);
+            handleCancel();
+          }
         }
       }
     }
@@ -193,15 +204,44 @@ const InstituteLevel: React.FC = () => {
     setApiContextValue(null);
   };
 
-  //To handle the document upload to the digital ocean
-  const uploadSingleDocumentToDigitalOcean = async (programUid: string, file: any) => {
-    const documentsPathArray = [];
-    const filePath = `${s3ClientSingleton.bucketName}/${attributes?.org_uid}/${SCHEMA_NAMES.PROGRAM}/${programUid}/${file.name}`;
-    documentsPathArray.push({ documentName: file.name, documentPath: filePath });
+  // //To handle the document upload to the digital ocean
+  // const uploadSingleDocumentToDigitalOcean = async (programUid: string, file: any) => {
+  //   const documentsPathArray = [];
+  //   const filePath = `${s3ClientSingleton.bucketName}/${attributes?.org_uid}/${SCHEMA_NAMES.PROGRAM}/${programUid}/${file.name}`;
+  //   documentsPathArray.push({ documentName: file.name, documentPath: filePath });
 
-    const response = await s3ClientSingleton.uploadFile(filePath, file);
-    if (response) {
-      uploadFileApiCall(documentsPathArray, programUid);
+  //   const response = await s3ClientSingleton.uploadFile(filePath, file);
+  //   if (response) {
+  //     uploadFileApiCall(documentsPathArray, programUid);
+  //   }
+  // };
+
+  //To handle the document upload to the digital ocean
+
+  const uploadDocumentToDigitalOcean = async (programUid: string, filesArray: File[] = []) => {
+    const documentsPathArray: IDocumentsPathArray[] = [];
+    let results: boolean[];
+
+    //const filesArrayToIterate = filesArray.length > 0 ? filesArray : formik.values.documents;
+    const filesArrayToIterate = filesArray;
+
+    try {
+      const uploadPromises = filesArrayToIterate?.map(async (file: File) => {
+        const filePath = `${s3ClientSingleton.bucketName}/${attributes?.org_uid}/${SCHEMA_NAMES.VISION_AND_MISSION}/${programUid}/${file.name}`;
+        documentsPathArray.push({ documentName: file.name, documentPath: filePath });
+
+        const result = await s3ClientSingleton.uploadFile(filePath, file);
+        return result;
+      });
+
+      results = await Promise.all(uploadPromises);
+      const allUploadsSuccessful = results.every((result) => result === true);
+
+      if (allUploadsSuccessful) {
+        uploadFileApiCall(documentsPathArray, programUid);
+      }
+    } catch (error) {
+      console.error("One or more file uploads failed:", error);
     }
   };
 
@@ -268,13 +308,13 @@ const InstituteLevel: React.FC = () => {
         <AntdFlex className="rs-page-content flex-1 ovf-y flex-column">
           <AntdFlex className="flex-1 ovf-y">
             <AntdFlex className="flex-column p-rel flex-1 ovf-y" gap={12}>
-              <AntdFlex className="rs-card flex-column bg-light p-rel mh100 ovf-y">
-                <AntdFlex vertical gap="large" className="p-1 flex-1 ovf-y">
-                  <CustomTabs
-                    items={tabItems(programList?.data, isLoading, organisationType, [], programTypesList, false)}
-                  />
-                </AntdFlex>
+              {/* <AntdFlex className="rs-card flex-column bg-light p-rel mh100 ovf-y"> */}
+              <AntdFlex vertical gap="large" className="p-1 flex-1 ovf-y">
+                <CustomTabs
+                  items={tabItems(programList?.data, isLoading, organisationType, [], programTypesList, false)}
+                />
               </AntdFlex>
+              {/* </AntdFlex> */}
             </AntdFlex>
           </AntdFlex>
         </AntdFlex>
