@@ -45,8 +45,14 @@ const NewCustomModal: React.FC<CustomModalProps> = ({
   React.useEffect(() => {
     form
       .validateFields({ validateOnly: true })
-      .then(() => setSubmittable(true))
-      .catch(() => setSubmittable(false));
+      .then((values) => {
+        console.log("right right ", values);
+        setSubmittable(true);
+      })
+      .catch((values) => {
+        console.log("wrong wrong", values);
+        setSubmittable(false);
+      });
   }, [form, values]);
 
   return (

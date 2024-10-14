@@ -22,6 +22,7 @@ import {
   useFetchCurriculumSchemesListQuery,
   useCreateCurriculumSchemeMutation,
   useFetchCurriculumSchemesQuery,
+  useFetchProgramListQuery,
 } from "@/features/Academics/ProgramManagement/CurriculumScheme/api";
 import { generateUID } from "../utils";
 import { skipToken } from "@reduxjs/toolkit/query";
@@ -301,6 +302,17 @@ const CurriculumScheme: React.FC = () => {
     }
   };
 
+  const { data: programListData } = useFetchProgramListQuery(
+    {
+      program_uid: modalPrograms[0].programUid,
+      bos_scheme: bosScheme,
+    },
+    {
+      skip: !modalPrograms[0].programUid,
+    },
+  );
+  const programListDataToSend = programListData?.data?.programs_list;
+
   return (
     <CurriculumSchemeComponent
       eduLevels={modifiedEduLevelsList}
@@ -331,6 +343,7 @@ const CurriculumScheme: React.FC = () => {
       handleSchemeSelection={handleSchemeSelection}
       handleOnCloneSubmit={handleOnCloneSubmit}
       isBosScheme={bosScheme}
+      programListData={programListDataToSend}
     />
   );
 };

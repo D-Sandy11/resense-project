@@ -28,4 +28,5 @@ export const API_TAG_TYPES = {
   MINOR_QUAL: "minorQual",
   FETCH_BOS_MINORS: "fetchBOSMinors",
   BOS_MINORS: "bosMinors",
+  MINORS_API: "minors",
 };

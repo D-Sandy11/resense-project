@@ -32,6 +32,7 @@ export interface ICurriculumSchemeComponent {
   // setSelectedSchemeInfoFromList: (prevState: string) => string;
   handleOnCloneSubmit: (values: ICreateCurriculumScheme) => Promise<void>;
   isBosScheme: boolean;
+  programListData?: IValueLabel[];
 }
 
 export interface ISchemeInfoBody {
@@ -56,6 +57,7 @@ export interface ICurriculumSchemeModalBody {
   initialValues?: ISingleCurriculumSchemeFetch;
   curriculumSchemeName?: string;
   matchedEduLevel?: string;
+  programListData?: IValueLabel[];
 }
 
 export interface IHonorsColumns {
@@ -175,6 +177,7 @@ export interface ICurriculumSchemeActionPopoverContainer {
   programListDataForEdit?: ITransformedProgram[];
   dropDownProgramData: dropDownProgramData;
   handleSchemeInfoClick: (id: string) => void;
+  isBosScheme: boolean;
 }
 
 export interface ITransformedProgram {
@@ -478,10 +481,11 @@ export interface IMinorsBody {
   handleFieldChange: (uid: string, field: any, value: string) => void;
   minorsList: IMinorsList[];
   minorQualificationTitles?: IValueLabel[];
-
-  bosMinorsList?: IValueLabel[];
+  minorsData?: ISchemeMinorResponseData[];
+  bosMinorsList?: IBOSMinorsListData[];
   handleOfferedByDropdownChange: (value: string) => void;
   isBosScheme: boolean;
+  handleFormSubmit: function;
 }
 
 export interface IMinorsEntry {
@@ -557,6 +561,13 @@ export interface IBOSMinorColumns {
     | undefined;
 }
 
+export interface IBOSMinorsListData {
+  value: string;
+  label: string;
+  minor_qual_title: string;
+  minor_qual_title_uid: string;
+}
+
 export interface IMinorsModalBody {
   form: FormInstance;
   curriculumSchemeData?: ISingleCurriculumSchemeFetch;
@@ -575,7 +586,7 @@ export interface IMinorsModalBody {
   handleFieldChange: (uid: string, field: any, value: string) => void;
   minorsList: IMinorsList[];
   minorQualificationTitles?: IValueLabel[];
-  bosMinorsList?: IValueLabel[];
+  bosMinorsList?: IBOSMinorsListData[];
   handleOfferedByDropdownChange: (value: string) => void;
   isBosScheme: boolean;
 
@@ -634,21 +645,96 @@ export interface ISchemeContent {
   curriculumSchemeData?: ISingleCurriculumSchemeFetch;
   filteredActionItems: IAction[];
   dropDownProgramData: IValueLabel[];
+  isBosScheme: boolean;
 }
 
 export interface IFetchBOSMinorsListResponse {
   success: boolean;
-  data: IBOSMinorsListData;
+  data: IBOSMinorsListDataResponse;
   message: string;
 }
 
 // Interface for the data section of the response
-export interface IBOSMinorsListData {
-  bos_minor_list: IValueLabel[];
+export interface IBOSMinorsListDataResponse {
+  bos_minor_list: IBOSMinorsListData[];
+  minor_qual_title_list?: IValueLabel[];
 }
 
 export interface IParamsDataToFetchBOSMinors {
   offered_by_uid: string;
   scheme_uid: string;
   bos_scheme: boolean;
+}
+
+export interface IFetchProgramsListResponse {
+  success: boolean;
+  data: {
+    programs_list: IValueLabel[];
+  };
+  message: string;
+}
+
+export interface IFetchOfferedByListRequest {
+  edu_unit_uid?: string;
+  scheme_uid: string;
+}
+
+export interface IMinorsCreateApiPayload {
+  minor: {
+    scheme_uid: string;
+    edu_unit_uid?: string;
+    offered_by_uid: string;
+    minor_type: string;
+    minors: {
+      bos_minor_uid?: string;
+      minor_name?: string;
+      minor_code: string;
+      minor_qual_title_uid: string;
+    }[];
+  };
+}
+
+export interface ISchemeMinorAttributes {
+  uid: string;
+  org_uid: string;
+  minor_code: string;
+  is_deleteable: boolean;
+  minor_type: string;
+  scheme_uid: string;
+  edu_unit_uid: string;
+  bos_minor_uid?: string;
+  minor_qual_title_uid: string;
+  offered_by_uid: string;
+  offered_by_name: string;
+  minor_name?: string;
+  scheme_name: string;
+  educational_unit_name: string;
+  bos_minor_name?: string;
+  minor_qual_title: string;
+}
+
+// Response data structure for a single scheme minor
+export interface ISchemeMinorResponseData {
+  id: string;
+  type: string;
+  attributes: ISchemeMinorAttributes;
+}
+
+// Main response structure
+export interface ICreateSchemeMinorResponse {
+  success: boolean;
+  data: ISchemeMinorResponseData;
+  message: string;
+}
+
+export interface ICreateSchemeMinorResponse {
+  success: boolean;
+  data: ISchemeMinorResponseData;
+  message: string;
+}
+
+export interface IGetSchemeMinorsResponse {
+  success: boolean;
+  data: ISchemeMinorResponseData[]; // Array of scheme minors
+  message: string;
 }
