@@ -8,6 +8,7 @@ import {
   SCHEME_BOS_MINORS,
   SCHEME_HONORS,
   MINORS_LIST,
+  SCHEME_MINORS,
   // SCHEME_MINORS,
 } from "@/utils/constants/urlConstant";
 import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
@@ -23,12 +24,17 @@ import {
   IFetchBOSMinorsMinorQualTitleResponse,
   IFetchHonorResponse,
   IFetchHonorsListResponse,
+  IFetchOfferedByListRequest,
   IFetchHonorsParams,
+  IFetchProgramsListResponse,
   IGetBOSMinorResponse,
   IOfferedByResponse,
   IParamsData,
   IParamsDataToFetchBOSMinors,
   ITransformedBOSMinorPayload,
+  ICreateSchemeMinorResponse,
+  IMinorsCreateApiPayload,
+  IGetSchemeMinorsResponse,
 } from "./CurriculumScheme";
 import { CURRICULUM_SCHEME_LIST } from "./constants";
 
@@ -40,12 +46,13 @@ const {
   MINOR_QUAL,
   FETCH_BOS_MINORS,
   BOS_MINORS,
+  MINORS_API,
 } = API_TAG_TYPES;
 
 const curriculumSchemesApi = createApi({
   reducerPath: "curriculumSchemesApi",
   baseQuery: axiosBaseQuery(),
-  tagTypes: [CURRICULUM_SCHEMES_API, HONORS_API, FETCH_CURRICULUM_SCHEMES],
+  tagTypes: [CURRICULUM_SCHEMES_API, HONORS_API, FETCH_CURRICULUM_SCHEMES, MINORS_API],
   endpoints: (builder) => ({
     fetchCurriculumSchemesList: builder.query<ICurriculumSchemeListResponse, IParamsData>({
       query: ({ edu_level, bos_scheme }) => {
@@ -80,6 +87,13 @@ const curriculumSchemesApi = createApi({
         method: GET,
       }),
       providesTags: [CURRICULUM_SCHEMES_API],
+    }),
+
+    fetchProgramList: builder.query<IFetchProgramsListResponse, { program_uid: string; bos_scheme: boolean }>({
+      query: ({ program_uid, bos_scheme }) => ({
+        url: `${CURRICULUM_SCHEMES}/program_list?program_uid=${program_uid}&bos_scheme=${bos_scheme}`,
+        method: GET,
+      }),
     }),
 
     deleteCurriculumScheme: builder.mutation<ICurriculumSchemeFetchResponse, string>({
@@ -202,7 +216,7 @@ const curriculumSchemesApi = createApi({
       invalidatesTags: [FETCH_BOS_MINORS, BOS_MINORS, CURRICULUM_SCHEMES_API],
     }),
 
-    fetchOfferedByList: builder.query<IOfferedByResponse, { edu_unit_uid: string; scheme_uid: string }>({
+    fetchOfferedByList: builder.query<IOfferedByResponse, IFetchOfferedByListRequest>({
       query: ({ scheme_uid, edu_unit_uid }) => ({
         url: `${OFFERED_BY}/?scheme_uid=${scheme_uid}&edu_unit_uid=${edu_unit_uid}`,
         method: GET,
@@ -214,6 +228,26 @@ const curriculumSchemesApi = createApi({
         url: `${MINORS_LIST}/?scheme_uid=${scheme_uid}&offered_by_uid=${offered_by_uid}&bos_scheme=${bos_scheme}`,
         method: GET,
       }),
+    }),
+
+    createMinor: builder.mutation<ICreateSchemeMinorResponse, IMinorsCreateApiPayload>({
+      query: ({ minor }) => ({
+        url: `${SCHEME_MINORS}`,
+        method: POST,
+        data: {
+          minor: minor,
+        },
+        showSuccesNotification: true,
+      }),
+      invalidatesTags: [MINORS_API],
+    }),
+
+    fetchMinors: builder.query<IGetSchemeMinorsResponse, { scheme_uid: string; edu_unit_uid: string }>({
+      query: ({ scheme_uid, edu_unit_uid }) => ({
+        url: `${SCHEME_MINORS}/?scheme_uid=${scheme_uid}&edu_unit_uid=${edu_unit_uid}`,
+        method: GET,
+      }),
+      providesTags: [MINORS_API],
     }),
   }),
 });
@@ -237,6 +271,9 @@ export const {
   useUpdateBOSMinorMutation,
   useFetchOfferedByListQuery,
   useFetchBOSMinorsListForMinorsQuery,
+  useFetchProgramListQuery,
+  useCreateMinorMutation,
+  useFetchMinorsQuery,
 } = curriculumSchemesApi;
 
 export default curriculumSchemesApi;

@@ -5,6 +5,7 @@ import { skipToken } from "@reduxjs/toolkit/query";
 import {
   useDeleteCurriculumSchemeMutation,
   useFetchCurriculumSchemesQuery,
+  useFetchProgramListQuery,
   useUpdateCurriculumSchemeMutation,
 } from "@/features/Academics/ProgramManagement/CurriculumScheme/api";
 import { useFetchEduLevelsQuery } from "@/features/Academics/EvaluationTools/Tools/api";
@@ -41,6 +42,7 @@ const CurriculumSchemeActionPopoverContainer: React.FC<ICurriculumSchemeActionPo
   item,
   actionList,
   dropDownProgramData,
+  isBosScheme,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -215,6 +217,17 @@ const CurriculumSchemeActionPopoverContainer: React.FC<ICurriculumSchemeActionPo
       return acc;
     }, []) || [];
 
+  const { data: programListData } = useFetchProgramListQuery(
+    {
+      program_uid: modalPrograms[0].programUid,
+      bos_scheme: isBosScheme,
+    },
+    {
+      skip: !modalPrograms[0].programUid,
+    },
+  );
+  const programListDataToSend = programListData?.data?.programs_list;
+
   useEffect(() => {
     if (selectedCurriculumSchemeData) {
       const modalPrograms1 = transformPrograms(selectedCurriculumSchemeData?.program_list);
@@ -259,6 +272,7 @@ const CurriculumSchemeActionPopoverContainer: React.FC<ICurriculumSchemeActionPo
           orgType={orgType}
           dropDownProgramData={dropDownProgramData}
           matchedEduLevel={matchedEduLevel}
+          programListData={programListDataToSend}
         />
       )}
     </NewCustomActionPopoverComponent>

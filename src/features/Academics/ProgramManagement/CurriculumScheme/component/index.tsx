@@ -63,6 +63,7 @@ const CurriculumSchemeComponent: React.FC<ICurriculumSchemeComponent> = ({
   // setSelectedSchemeInfoFromList,
   handleOnCloneSubmit,
   isBosScheme,
+  programListData,
 }) => {
   const { honor_visible, bos_visible, minor_visible } = selectedScheme || {};
   const isUniversity = orgType === UNIVERSITY;
@@ -126,6 +127,7 @@ const CurriculumSchemeComponent: React.FC<ICurriculumSchemeComponent> = ({
             curriculumSchemeData={curriculumSchemeData}
             filteredActionItems={filteredActionItems}
             dropDownProgramData={dropDownProgramData}
+            isBosScheme={isBosScheme}
           />
         ),
       },
@@ -140,6 +142,7 @@ const CurriculumSchemeComponent: React.FC<ICurriculumSchemeComponent> = ({
             curriculumSchemeData={curriculumSchemeData}
             filteredActionItems={filteredActionItems}
             dropDownProgramData={dropDownProgramData}
+            isBosScheme={isBosScheme}
           />
         ),
       },
@@ -234,6 +237,7 @@ const CurriculumSchemeComponent: React.FC<ICurriculumSchemeComponent> = ({
           curriculumSchemeData={curriculumSchemeData}
           filteredActionItems={filteredActionItems}
           dropDownProgramData={dropDownProgramData}
+          isBosScheme={isBosScheme}
         />
       )}
 
@@ -265,6 +269,7 @@ const CurriculumSchemeComponent: React.FC<ICurriculumSchemeComponent> = ({
             dropDownProgramData={dropDownProgramData}
             handleFormSubmit={handleFormSubmit}
             orgType={orgType}
+            programListData={programListData}
           />
         </NewCustomModal>
       )}

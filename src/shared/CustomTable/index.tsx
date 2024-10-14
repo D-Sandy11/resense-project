@@ -53,7 +53,10 @@ import {
 } from "@/features/Academics/QuestionBank/QuestionBank";
 import { IToolColumns } from "@/features/Academics/EvaluationTools/Tools/Tools";
 import { IPositionColumnData } from "@/features/Settings/AccessRights/Positions/Positions";
-import { IHonorsColumns } from "@/features/Academics/ProgramManagement/CurriculumScheme/CurriculumScheme";
+import {
+  IHonorsColumns,
+  IMinorColumns,
+} from "@/features/Academics/ProgramManagement/CurriculumScheme/CurriculumScheme";
 
 type ICommonType =
   | IsubFacultyData
@@ -108,6 +111,7 @@ type ICommonType =
   | IDifficultyLevelApiResponseData
   | IToolColumns
   | IPositionColumnData
+  | IMinorColumns
   | IHonorsColumns;
 
 interface ISortTableProps<T extends ICommonType> {

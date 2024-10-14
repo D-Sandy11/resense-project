@@ -14,6 +14,7 @@ const SchemeContent: React.FC<ISchemeContent> = ({
   curriculumSchemeData,
   filteredActionItems,
   dropDownProgramData,
+  isBosScheme,
 }) => {
   return (
     <AntdFlex className="flex-1 ovf-y ml-1 mt-1" gap={12}>
@@ -31,7 +32,7 @@ const SchemeContent: React.FC<ISchemeContent> = ({
         className="flex-1 ovf-y mr-1"
         // key={`scheme-content-${selectedSchemeInfoFromList}`}
       >
-        <AntdCard className="flex-1 ovf-y">
+        <AntdCard className="flex-1 ovf-y" key={`${curriculumSchemeData?.name}`}>
           <AntdFlex justify="space-between">
             <AntdTypography.Title level={5}>{curriculumSchemeData?.name}</AntdTypography.Title>
             <AntdFlex>
@@ -40,6 +41,7 @@ const SchemeContent: React.FC<ISchemeContent> = ({
                 actionList={filteredActionItems}
                 handleSchemeInfoClick={handleSchemeInfoClick}
                 dropDownProgramData={dropDownProgramData}
+                isBosScheme={isBosScheme}
               />
             </AntdFlex>
           </AntdFlex>

@@ -1,8 +1,9 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { IMinorsModalBody, IValueLabel } from "../../CurriculumScheme";
 import {
   AntdButton,
   AntdCard,
+  AntdCheckbox,
   AntdCol,
   AntdDivider,
   AntdFlex,
@@ -14,7 +15,7 @@ import {
 } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
-import { getMinorTypeDropdownData } from "../../utils";
+import { getMinorTypeDropdownData, variableName } from "../../utils";
 import { DELETE_BUTTON } from "@/assets/all-svg";
 import { PlusOutlined } from "@/core/AntdIconsWrappers";
 
@@ -45,6 +46,40 @@ const MinorsModalBody: React.FC<IMinorsModalBody> = ({
   handleOfferedByDropdownChange,
   isBosScheme,
 }) => {
+  const [usePrefixCode, setUsePrefixCode] = useState(false);
+  const [selectedDepartmentCode, setSelectedDepartmentCode] = useState("");
+  // const [userInputPrefix, setUserInputPrefix] = useState("");
+
+  useEffect(() => {
+    const offeredByUid = form.getFieldValue("offered_by_uid");
+    if (offeredByListData && offeredByUid) {
+      const selectedOfferedBy = offeredByListData.find((item) => item.value === offeredByUid);
+      if (selectedOfferedBy) {
+        setSelectedDepartmentCode(selectedOfferedBy.code);
+      }
+    }
+  }, [offeredByListData, form.getFieldValue("offered_by_uid"), form]);
+
+  const getPrefixCodeValue = () => {
+    if (usePrefixCode) return `${curriculumSchemeData?.code || ""}${selectedDepartmentCode}`;
+    else return "";
+  };
+
+  useEffect(() => {
+    if (initialValues && form) {
+      form.setFieldsValue({
+        program_uid: initialValues?.program_uid,
+        scheme_uid: initialValues?.scheme_uid,
+        offered_by_uid: initialValues?.offered_by_uid,
+        minor_type: initialValues?.minor_type,
+        name: initialValues?.name,
+        code: initialValues?.code,
+        use_prefix_code: initialValues?.use_prefix_code,
+        department_code: initialValues?.department_code,
+      });
+    }
+  });
+
   return (
     <AntdForm form={form} layout="vertical" name={formName} onFinish={handleFormSubmit}>
       {isDeleteAction ? (
@@ -58,8 +93,8 @@ const MinorsModalBody: React.FC<IMinorsModalBody> = ({
           <AntdFlex vertical={true}>
             <Text className="fs-5 fw-medium">{translator("evaluationTools.basicInfo")}</Text>
             <AntdFlex vertical={true} gap={5}>
+              {/* Curriculum Scheme Name */}
               <AntdRow gutter={152} className="px-0.5">
-                {/* Curriculum Scheme Name */}
                 <AntdCol span={isUniversity ? 8 : 12}>
                   <CustomAsteriskMark value={translator("programManagement.curriculum-scheme.scheme-name")} />
                   <Item
@@ -157,23 +192,37 @@ const MinorsModalBody: React.FC<IMinorsModalBody> = ({
                         >
                           {/* Minor Input (Dropdown or Text Input) */}
                           <AntdCol span={8} className="mb-0">
-                            {index === 0 ? <CustomAsteriskMark value="Minor" /> : <></>}
+                            {index === 0 ? (
+                              <CustomAsteriskMark value={translator("programManagement.minors.minor")} />
+                            ) : (
+                              <></>
+                            )}
                             <Item
                               name={`bos_minor_${minor.uid}`}
-                              rules={[{ required: true, message: "Please enter BOS Minor" }]}
+                              rules={[
+                                { required: true, message: translator("programManagement.minors.plEntBOSMinor") },
+                              ]}
                             >
                               {isUniversity && isBosScheme ? (
                                 <AntdSelect
-                                  placeholder="Select BOS Minor"
-                                  options={bosMinorsList}
+                                  placeholder={translator("programManagement.minors.selBOSMinor")}
+                                  options={variableName}
                                   value={minor.bos_minor}
                                   onChange={(value) => {
+                                    const selectedMinor = variableName.find((item) => item.value === value);
                                     handleFieldChange(minor.uid, "bos_minor", value);
+                                    if (selectedMinor) {
+                                      handleFieldChange(
+                                        minor.uid,
+                                        "minor_qualification_title",
+                                        selectedMinor.minor_qual_title.value,
+                                      );
+                                    }
                                   }}
                                 />
                               ) : (
                                 <AntdInput
-                                  placeholder="Enter BOS Minor"
+                                  placeholder={translator("programManagement.minors.entBOSMinor")}
                                   value={minor.bos_minor}
                                   onChange={(e) => handleFieldChange(minor.uid, "bos_minor", e.target.value)}
                                 />
@@ -184,7 +233,21 @@ const MinorsModalBody: React.FC<IMinorsModalBody> = ({
                           {/* Minor Code Input */}
                           <AntdCol span={8} className="mb-0">
                             {index === 0 && (
-                              <CustomAsteriskMark value={translator("programManagement.minors.minor_code")} />
+                              <>
+                                <CustomAsteriskMark value={translator("programManagement.minors.minor_code")} />
+                                <AntdRow gutter={152} className="">
+                                  <AntdCol span={19} className="">
+                                    <AntdCheckbox
+                                      checked={usePrefixCode}
+                                      onChange={(e) => {
+                                        setUsePrefixCode(e.target.checked);
+                                      }}
+                                    >
+                                      {translator("programManagement.minors.prefixCodeDeptCode")}
+                                    </AntdCheckbox>
+                                  </AntdCol>
+                                </AntdRow>
+                              </>
                             )}
                             <Item
                               name={`minor_code_${minor.uid}`}
@@ -193,22 +256,50 @@ const MinorsModalBody: React.FC<IMinorsModalBody> = ({
                               ]}
                             >
                               <AntdInput
-                                placeholder="Enter Minor Code"
+                                placeholder={translator("programManagement.minors.entMinCode")}
                                 value={minor.minor_code}
-                                onChange={(e) => handleFieldChange(minor.uid, "minor_code", e.target.value)}
+                                addonBefore={usePrefixCode ? getPrefixCodeValue() : null}
+                                onChange={(e) => {
+                                  const inputValue = e.target.value.replace(getPrefixCodeValue(), "");
+                                  console.log("getprefixcodevalue   ", getPrefixCodeValue());
+                                  console.log(inputValue, "input value");
+                                  console.log(usePrefixCode ? getPrefixCodeValue() + inputValue : inputValue);
+                                  handleFieldChange(minor.uid, "minor_code", getPrefixCodeValue() + inputValue);
+                                }}
                               />
                             </Item>
                           </AntdCol>
 
                           {/* Minor Qualification Title (non-editable) */}
-                          <AntdCol span={6} className="mb-0">
-                            {index === 0 && <CustomAsteriskMark value="Minor Qualification Title" />}
-                            <Item name={`minor_qualification_title_${minor.uid}`}>
-                              <AntdSelect
-                                placeholder={translator("programManagement.minors.selMinorQualTitle")}
-                                options={minorQualificationTitles}
-                                // value={minor.minor_qualification_title}
-                              />
+                          <AntdCol span={8}>
+                            {index === 0 ? (
+                              <CustomAsteriskMark value={translator("programManagement.minors.minor_qual_title")} />
+                            ) : (
+                              <></>
+                            )}
+                            <Item name={`minor_qualification_title_${minor.uid}`} rules={[{ required: true }]}>
+                              {isUniversity && isBosScheme ? (
+                                // Non-editable field for BOS Minor qualification title
+                                <AntdSelect
+                                  value={minor.minor_qualification_title}
+                                  options={[
+                                    {
+                                      value: bosMinorsList?.find((bm) => bm.value === minor.bos_minor)
+                                        ?.minor_qual_title_uid,
+                                      label: bosMinorsList?.find((bm) => bm.value === minor.bos_minor)
+                                        ?.minor_qual_title,
+                                    },
+                                  ]}
+                                />
+                              ) : (
+                                // Dropdown for non-BOS scheme qualification titles
+                                <AntdSelect
+                                  placeholder={translator("programManagement.minors.selMinorQualTitle")}
+                                  options={minorQualificationTitles}
+                                  value={minor.minor_qualification_title}
+                                  onChange={(value) => handleFieldChange(minor.uid, "minor_qualification_title", value)}
+                                />
+                              )}
                             </Item>
                           </AntdCol>
 

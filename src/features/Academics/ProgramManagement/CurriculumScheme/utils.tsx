@@ -299,3 +299,21 @@ export const minorsColumns = (isUniversity: boolean): IMinorColumns[] => {
 
   return baseColumns;
 };
+
+export const variableName = [
+  {
+    value: "0152072e-8b9a-4f05-b54d-a3a059675b54",
+    label: "HSC - Hello 1",
+    minor_qual_title: { value: "e877f675-d636-47c5-af3a-93d467ca0478", label: "Title 4" },
+    // minor_qual_title: "Title 4",
+    // minor_qual_title_uid: "e877f675-d636-47c5-af3a-93d467ca0478",
+  },
+  {
+    value: "00409209-6741-4fb5-b548-550282d0f75d",
+    label: "BMC23 - BOS Minor 23",
+    minor_qual_title: { value: "e877f675-d636-47c5-af3a-93d467ca0478", label: "Title 4" },
+
+    // minor_qual_title: "Title 4",
+    // minor_qual_title_uid: "e877f675-d636-47c5-af3a-93d467ca0478",
+  },
+];
