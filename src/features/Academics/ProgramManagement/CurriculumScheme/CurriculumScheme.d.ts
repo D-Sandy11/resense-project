@@ -520,14 +520,14 @@ interface IMinorAttributes {
   minor_type: string;
   scheme_uid: string;
   edu_unit_uid: string;
-  bos_minor_uid: string;
+  bos_minor_uid?: string; // Make this optional to allow undefined
   minor_qual_title_uid: string;
   offered_by_uid: string;
   offered_by_name: string;
-  minor_name: string;
+  minor_name?: string;
   scheme_name: string;
   educational_unit_name: string;
-  bos_minor_name: string;
+  bos_minor_name?: string;
   minor_qual_title: string;
 }
 
@@ -737,4 +737,16 @@ export interface IGetSchemeMinorsResponse {
   success: boolean;
   data: ISchemeMinorResponseData[]; // Array of scheme minors
   message: string;
+}
+
+export interface ISchemeMinorPayload {
+  scheme_uid: string;
+  edu_unit_uid: string;
+  offered_by_uid: string;
+  minor_type: string;
+
+  // Allow dynamic keys with string values
+  [key: `bos_minor_${string}`]: string;
+  [key: `minor_code_${string}`]: string;
+  [key: `minor_qualification_title_${string}`]: string;
 }

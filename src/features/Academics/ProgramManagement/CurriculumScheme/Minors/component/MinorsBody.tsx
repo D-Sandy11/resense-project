@@ -34,7 +34,6 @@ const MinorsBody: React.FC<IMinorsBody> = ({
   isBosScheme,
   minorsData,
   handleFormSubmit,
-  isMinorsDataLoading,
 }) => {
   return (
     <AntdFlex vertical className="flex-1 ovf-y">
@@ -63,7 +62,7 @@ const MinorsBody: React.FC<IMinorsBody> = ({
       <AntdFlex vertical className=" mx-1">
         <CustomTable
           scroll={minorsData && minorsData.length ? { x: true, y: "true" } : { x: true }}
-          dataSource={!isMinorsDataLoading ? minorsData : []}
+          dataSource={minorsData || []}
           columns={minorsColumns(isUniversity)}
           className="rs-org-scroll-table"
           isPagination={false}

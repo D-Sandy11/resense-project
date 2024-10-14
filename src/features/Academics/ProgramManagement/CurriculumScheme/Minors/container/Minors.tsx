@@ -4,7 +4,13 @@ import { useAppSelector } from "@/redux/reduxHooks";
 import { RootState } from "@/redux/store";
 import { AntdForm } from "@/core/AntdWrappers";
 import { UNIVERSITY } from "@/features/Settings/constants";
-import { IErrorResponse, IMinorsContainer, IMinorsCreateApiPayload, IValueLabel } from "../../CurriculumScheme";
+import {
+  IErrorResponse,
+  IMinorsContainer,
+  IMinorsCreateApiPayload,
+  ISchemeMinorPayload,
+  IValueLabel,
+} from "../../CurriculumScheme";
 import { useFetchEducationalUnitListQuery } from "@/features/Settings/EducationalUnit/api";
 import { IEducationalUnitResponse } from "@/features/Settings/EducationalUnit/educational";
 import {
@@ -117,12 +123,6 @@ const MinorsContainer: React.FC<IMinorsContainer> = ({ curriculumSchemeData, isB
 
   const offeredByListDataToSend = offeredByListData?.data?.department_data_list;
 
-  // const { data: minorQualList } = useFetchMinorQualificationTitlesQuery();
-  // const minorQualificationTitles = minorQualList?.data.map((item) => ({
-  //   value: item.attributes.uid,
-  //   label: item.attributes.title,
-  // }));
-
   // Fetch BOS minors when offered by changes
   const { data: bosMinorsData } = useFetchBOSMinorsListForMinorsQuery(
     {
@@ -154,22 +154,23 @@ const MinorsContainer: React.FC<IMinorsContainer> = ({ curriculumSchemeData, isB
   }, [setMinorsList, setSelectedOfferedByValue]);
 
   const transformDataForApiCall = (
-    payload: { [key: string]: any },
+    payload: ISchemeMinorPayload,
     isUniversity: boolean,
     isBosScheme: boolean,
   ): IMinorsCreateApiPayload => {
     const { scheme_uid, edu_unit_uid, offered_by_uid, minor_type, ...rest } = payload;
 
-    // Extract all minor suffixes from the keys
-    const suffixes = Array.from(new Set(Object.keys(rest).map((key) => key.split("_").pop())));
+    // Ensure `rest` only includes dynamic keys, excluding `scheme_uid`, `edu_unit_uid`, etc.
+    const dynamicKeys = Object.keys(rest) as Array<keyof typeof rest>;
+
+    const suffixes = Array.from(new Set(dynamicKeys.map((key) => key.split("_").pop())));
 
     const minors = suffixes.map((suffix) => {
-      const bosMinorKey = `bos_minor_${suffix}`;
-      const minorCodeKey = `minor_code_${suffix}`;
-      const minorQualTitleKey = `minor_qualification_title_${suffix}`;
+      const bosMinorKey = `bos_minor_${suffix}` as keyof typeof rest;
+      const minorCodeKey = `minor_code_${suffix}` as keyof typeof rest;
+      const minorQualTitleKey = `minor_qualification_title_${suffix}` as keyof typeof rest;
 
       return {
-        // Dynamically include either bos_minor_uid or minor_name based on scheme type
         ...(isBosScheme ? { bos_minor_uid: rest[bosMinorKey] } : { minor_name: rest[bosMinorKey] }),
         minor_code: rest[minorCodeKey],
         minor_qual_title_uid: rest[minorQualTitleKey],
@@ -187,9 +188,8 @@ const MinorsContainer: React.FC<IMinorsContainer> = ({ curriculumSchemeData, isB
     };
   };
 
-  const handleFormSubmit = async (values) => {
+  const handleFormSubmit = async (values: ISchemeMinorPayload) => {
     // Submit the form values here
-    console.log("========> ", transformDataForApiCall(values, isUniversity, isBosScheme));
     const payload = transformDataForApiCall(values, isUniversity, isBosScheme);
 
     const response = await createMinor(payload);
@@ -212,23 +212,17 @@ const MinorsContainer: React.FC<IMinorsContainer> = ({ curriculumSchemeData, isB
       }));
       minors_form.setFields(fieldErrors);
     }
-    console.log("Form submitted:", values);
   };
 
-  const { data: minorsData, isLoading: isMinorsDataLoading } = useFetchMinorsQuery(
+  const { data: minorsData } = useFetchMinorsQuery(
     {
       scheme_uid: curriculumSchemeData?.uid || "",
       edu_unit_uid: isUniversity ? selectedEducationUnitValue : "", // Send edu_unit_uid only if it's a university, otherwise send an empty string
     },
-
     {
       skip: !selectedEducationUnitValue,
     },
   );
-
-  const minorsTableData = minorsData?.data;
-
-  console.log(minorsData?.data, "================");
 
   return (
     <MinorsBody
@@ -254,8 +248,7 @@ const MinorsContainer: React.FC<IMinorsContainer> = ({ curriculumSchemeData, isB
       handleOfferedByDropdownChange={handleOfferedByDropdownChange}
       isBosScheme={isBosScheme}
       handleFormSubmit={handleFormSubmit}
-      minorsData={minorsTableData}
-      isMinorsDataLoading={isMinorsDataLoading}
+      minorsData={minorsData?.data}
       // handlePrefixCodeChange={handlePrefixCodeChange}
       // getPrefixCodeValue={getPrefixCodeValue}
       // usePrefixCode={usePrefixCode}
