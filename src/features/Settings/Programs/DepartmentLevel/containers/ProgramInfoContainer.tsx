@@ -448,6 +448,10 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
     }
   };
 
+  const handleBlunodeProgramChanged = () => {
+    form.setFieldValue(BLUNODE_PROGRAM_CODE, "");
+  };
+
   // Effect to update form fields when facultyData is fetched
   useEffect(() => {
     if (facultyData && !isFetching) {
@@ -497,6 +501,7 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
       onConfirmDocumentDeleteClick={onConfirmDocumentDeleteClick}
       isDeleteDocModalOpen={isDeleteDocModalOpen}
       status={status}
+      handleBlunodeProgramChanged={handleBlunodeProgramChanged}
     />
   );
 };

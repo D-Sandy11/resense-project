@@ -75,3 +75,19 @@ interface IFileAttributes {
 interface IUploadedFile {
   attributes: IFileAttributes;
 }
+
+/* eslint-disable @typescript-eslint/no-explicit-any */
+interface IValidationRule {
+  required?: boolean;
+  message?: string;
+  validator?: (value: any) => Promise<void> | void;
+}
+
+export interface IColumnConfig {
+  title: React.ReactNode;
+  dataIndex: string;
+  editable?: boolean;
+  inputType?: string;
+  validationRules?: IValidationRule[];
+  selectOptions?: Array<{ value: string; label: string }>;
+}

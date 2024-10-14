@@ -188,7 +188,13 @@ const DepartmentLevel: React.FC = () => {
       const { data } = response;
       if (data?.success) {
         if (isLastStep) {
-          nextStep();
+          if (isDraft) {
+            setApiContextValue(null);
+            setInitialValues(null);
+            handleCancel();
+          } else {
+            nextStep();
+          }
         } else {
           setApiContextValue(null);
           setInitialValues(null);
@@ -296,23 +302,23 @@ const DepartmentLevel: React.FC = () => {
         <AntdFlex className="rs-page-content flex-1 ovf-y flex-column">
           <AntdFlex className="flex-1 ovf-y">
             <AntdFlex className="flex-column p-rel flex-1 ovf-y" gap={12}>
-              <AntdFlex className="rs-card flex-column bg-light p-rel mh100 ovf-y">
-                <AntdFlex vertical gap="large" className="p-1 flex-1 ovf-y">
-                  <CustomTabs
-                    items={tabItems(
-                      programList?.data,
-                      isLoading,
-                      organisationType,
-                      departmentsList,
-                      programTypesList,
-                      true,
-                    )}
-                  />
-                </AntdFlex>
+              {/* <AntdFlex className="rs-card flex-column bg-light p-rel mh100 ovf-y"> */}
+              <AntdFlex vertical gap="large" className="p-1 flex-1 ovf-y">
+                <CustomTabs
+                  items={tabItems(
+                    programList?.data,
+                    isLoading,
+                    organisationType,
+                    departmentsList,
+                    programTypesList,
+                    true,
+                  )}
+                />
               </AntdFlex>
             </AntdFlex>
           </AntdFlex>
         </AntdFlex>
+        {/* </AntdFlex> */}
       </AntdFlex>
     </APIContext.Provider>
   );

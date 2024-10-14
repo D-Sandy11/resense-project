@@ -6,6 +6,8 @@ import CustomStepper, { IStepItem } from "../CustomStepper";
 import CustomSpinner from "../CustomSpinner";
 import { PROGRAM_STATUS } from "@/features/Settings/Programs/constants";
 import ConfirmationModal from "../ConfirmationModal";
+import isEqual from "lodash/isEqual";
+import pick from "lodash/pick";
 
 const { Title } = Typography;
 
@@ -74,7 +76,7 @@ const CustomStepperModal: React.FC<ICustomStepperModal> = ({
 }) => {
   const [currentStep, setCurrentStep] = useState(0);
   const [isDraft, setIsDraft] = useState(false);
-  const [isDirty, setIsDirty] = useState(false); // Track if the form is dirty
+  //const [isDirty, setIsDirty] = useState(false); // Track if the form is dirty
   const [isConfirmationModalVisible, setIsConfirmationModalVisible] = useState(false);
   const toggleConfirmationModal = () => setIsConfirmationModalVisible(!isConfirmationModalVisible);
 
@@ -82,18 +84,22 @@ const CustomStepperModal: React.FC<ICustomStepperModal> = ({
 
   const isLastStep = currentStep !== steps(form, currentStep).length - 1;
 
+  //This is to check is we are on last step and view mode is not,wheather to show button or not
+  const isOnLastStep = currentStep === steps(form, currentStep).length - 1;
+  const shouldShowSubmitButton = !(isViewMode && isOnLastStep);
+
   const nextStep = () => setCurrentStep((prev) => prev + 1);
   const prevStep = () => {
     setCurrentStep((prev) => prev - 1);
-    setIsDirty(false);
+    //setIsDirty(false);
   };
 
   // Handle on Finish
   const handleFinish = () => {
-    //added console to avoid commit fail
-    console.log(isDirty);
-    // TODO- in the edit case to go api call when we continue . so code is commented.
-    if (!isDirty && !isDraft) {
+    const currentValues = form.getFieldsValue();
+    const isDirtyNew = checkIfDirty(currentValues);
+
+    if (!isDirtyNew && !isDraft) {
       // If no changes were made, skip the API call and go to the next step
       if (isLastStep) {
         nextStep();
@@ -111,7 +117,6 @@ const CustomStepperModal: React.FC<ICustomStepperModal> = ({
           return value !== undefined && value !== null && value !== "";
         })
         .map(([key]) => key); // Extract the keys of the fields that need to be validated
-
       form
         .validateFields(fieldsToValidate)
         .then((filteredValues) => {
@@ -138,7 +143,7 @@ const CustomStepperModal: React.FC<ICustomStepperModal> = ({
     handleOnCancel();
     setCurrentStep(0);
     form.resetFields();
-    setIsDirty(false);
+    //setIsDirty(false);
   };
 
   //Added confirmation modal in case of program creation or draft
@@ -150,9 +155,10 @@ const CustomStepperModal: React.FC<ICustomStepperModal> = ({
     }
   };
 
-  React.useEffect(() => {
-    form.setFieldsValue(initialValues);
-  }, [initialValues, form]);
+  const checkIfDirty = (currentValues: any) => {
+    const relevantInitialValues = pick(initialValues, Object.keys(currentValues));
+    return !isEqual(currentValues, relevantInitialValues);
+  };
 
   const handleDraftClick = () => {
     setIsDraft(true);
@@ -163,6 +169,10 @@ const CustomStepperModal: React.FC<ICustomStepperModal> = ({
     setIsDraft(false);
     form.submit();
   };
+
+  React.useEffect(() => {
+    form.setFieldsValue(initialValues);
+  }, [initialValues, form]);
 
   return (
     <>
@@ -188,13 +198,17 @@ const CustomStepperModal: React.FC<ICustomStepperModal> = ({
                   {"Save as Draft"}
                 </AntdButton>
               )}
-              <AntdButton form="wizardForm" danger={isDanger} type="primary" onClick={handleSubmitClick}>
-                {currentStep === steps(form, currentStep).length - 1
-                  ? formName == "editProgram"
-                    ? "Update"
-                    : "Create"
-                  : primaryButtonText}
-              </AntdButton>
+
+              {shouldShowSubmitButton && (
+                <AntdButton form="wizardForm" danger={isDanger} type="primary" onClick={handleSubmitClick}>
+                  {currentStep === steps(form, currentStep).length - 1
+                    ? formName == "editProgram"
+                      ? "Update"
+                      : "Create"
+                    : primaryButtonText}
+                </AntdButton>
+              )}
+
               <AntdButton onClick={handleOnConfirmationCancel}>{cancelText}</AntdButton>
             </AntdFlex>
           </AntdFlex>
@@ -213,7 +227,7 @@ const CustomStepperModal: React.FC<ICustomStepperModal> = ({
             layout="vertical"
             initialValues={initialValues}
             id="wizardForm"
-            onValuesChange={() => setIsDirty(true)}
+            //onValuesChange={() => setIsDirty(true)}
           >
             <CustomStepper
               steps={steps(form, currentStep, isDraft, status, isViewMode, uid)}

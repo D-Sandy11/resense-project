@@ -27,6 +27,10 @@ const QualificationModal: React.FC<any> = ({
   setMultipleExit,
   isDraft,
 }) => {
+  const getRadioValue = (fieldName: string): string => {
+    return yearRadioValues?.[fieldName] || "b_no"; // Default to 'b_no' if undefined
+  };
+
   return (
     <>
       <AntdFlex vertical>
@@ -52,7 +56,11 @@ const QualificationModal: React.FC<any> = ({
                     },
                   ]}
                 >
-                  <AntdRadio.Group value={multipleExit} onChange={(e) => setMultipleExit(e.target.value)}>
+                  <AntdRadio.Group
+                    value={multipleExit}
+                    onChange={(e) => setMultipleExit(e.target.value)}
+                    disabled={isViewMode}
+                  >
                     <AntdRadio value={"a_yes"}>{"Yes"}</AntdRadio>
                     <AntdRadio value={"b_no"}>{"No"}</AntdRadio>
                   </AntdRadio.Group>
@@ -83,7 +91,7 @@ const QualificationModal: React.FC<any> = ({
             {aePatternData?.map((item: any, index: any) => {
               const fieldName = `${index + 1}`;
               const radioFieldName = `yearRadio${index + 1}`;
-              const radioValue = yearRadioValues[radioFieldName];
+              const radioValue = getRadioValue(radioFieldName);
               const isLastIndex = index === aePatternData.length - 1;
 
               return (
@@ -98,6 +106,7 @@ const QualificationModal: React.FC<any> = ({
                           <AntdRadio.Group
                             value={radioValue}
                             onChange={(e) => handleYearRadioChange(index, e.target.value)}
+                            disabled={isViewMode}
                           >
                             <AntdRadio value={"a_yes"}>{"Yes"}</AntdRadio>
                             <AntdRadio value={"b_no"}>{"No"}</AntdRadio>

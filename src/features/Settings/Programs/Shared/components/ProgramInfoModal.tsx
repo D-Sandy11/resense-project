@@ -84,6 +84,7 @@ interface IProgramInfoModal {
   handleCancelDocModalClick?: () => void;
   isDeleteDocModalOpen?: boolean;
   status: string | undefined;
+  handleBlunodeProgramChanged: () => void;
 }
 const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
   programTypesOptions,
@@ -119,6 +120,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
   isDeleteDocModalOpen,
   handleOnInstituteProgramCode,
   status,
+  handleBlunodeProgramChanged,
 }) => {
   //To check if FyAcademicsApplicable applicable or not
   const isFyAcademicsApplicable = selectedEducationLevel === UG_KEY;
@@ -422,7 +424,12 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                   },
                 ]}
               >
-                <AntdRadio.Group disabled={isEditMode || isViewMode}>
+                <AntdRadio.Group
+                  disabled={isEditMode || isViewMode}
+                  onChange={() => {
+                    handleBlunodeProgramChanged();
+                  }}
+                >
                   <AntdRadio value={true} className="fw-bold">
                     {translator("settings.program.programInfo.newSystemGenerated")}
                   </AntdRadio>
@@ -517,6 +524,8 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
             </AntdCol>
           </AntdRow>
         </AntdFlex>
+
+        <AntdDivider className="mt-0" />
       </AntdFlex>
 
       {/* Implementation of CBCS/ Elective Course Details */}

@@ -32,9 +32,9 @@ const Programs: React.FC = () => {
         </AntdTypography.Title>
       </AntdFlex>
       <AntdFlex className="flex-1 ovf-y flex-column rs-page-content">
-        <AntdFlex className="flex-column bg-light p-rel flex-1 ovf-y">
-          <CustomTabs items={items} />
-        </AntdFlex>
+        <CustomTabs className="rs-tab-level1 rs-tab-level-with-top-body-margin" items={items} />
+        {/* <AntdFlex className="flex-column bg-light p-rel flex-1 ovf-y"> */}
+        {/* </AntdFlex> */}
       </AntdFlex>
     </AntdFlex>
   );

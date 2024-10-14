@@ -512,7 +512,9 @@
         "edit": "Edit Program",
         "delete": "Delete Program",
         "close": "Close Program",
-        "editclosed": "Edit Closed Program"
+        "editclosed": "Edit Closed Program",
+        "editDepartmentClosed": "Edit Department-level Closed Program",
+        "editInstituteClosed": "Edit Institute-level Closed Program"
       },
       "columns": {
         "programName": "Program Name",
@@ -671,7 +673,7 @@
     "cancelInvitation": "Cancel Invitation",
     "cancelButtonText": "Cancel",
     "closeProgram": "Close Program",
-    "editCloseProgram": "Edit Close Program",
+    "editCloseProgram": "Edit Closed Program",
     "create": "Create",
     "download": "Download Report",
     "setAywisePlacement": "Set Terms AY-wise",
