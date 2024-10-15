@@ -84,7 +84,7 @@ const programApi = createApi({
     }),
     fetchProgramStructureOptions: builder.query<any, any>({
       query: (data) => ({
-        url: `${PROGRAM_STRUCTURE_URL}?type=f`,
+        url: `${PROGRAM_STRUCTURE_URL}`,
         method: GET,
         data,
       }),

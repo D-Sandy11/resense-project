@@ -145,13 +145,14 @@ export const CustomTable = <T extends ICommonType>({
   rowSelection,
   onChange,
   bordered,
+  scroll = { x: true, y: "true" },
   ...otherProps
 }: ISortTableProps<T>) => {
   return (
     <AntdTable
       loading={{ indicator: <CustomSpinner />, spinning: isLoading }}
       className={`rs-org-table rs-org-scroll-table ${className}`}
-      scroll={{ x: true, y: "true" }}
+      scroll={scroll}
       components={components}
       rowClassName={rowClassName}
       rowSelection={rowSelection}

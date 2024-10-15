@@ -65,7 +65,10 @@ const ProgramStructureModal: React.FC<IProgramStructureModal> = ({
               <AntdForm.Item
                 name={PROGRAM_STRUCTURE}
                 rules={[
-                  { required: true, message: translator("settings.program.programStructure.message.programStructure") },
+                  {
+                    required: !isViewMode, //true
+                    message: translator("settings.program.programStructure.message.programStructure"),
+                  },
                 ]}
               >
                 <AntdSelect
@@ -86,7 +89,7 @@ const ProgramStructureModal: React.FC<IProgramStructureModal> = ({
                 name={TERM_DISPLAY_PREFERENCE}
                 rules={[
                   {
-                    required: isTermDisplayPreference,
+                    required: isTermDisplayPreference && !isViewMode,
                     message: translator("settings.program.programStructure.message.termDisplaypreference"),
                   },
                 ]}

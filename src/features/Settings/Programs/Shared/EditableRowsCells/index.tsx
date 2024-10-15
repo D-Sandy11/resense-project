@@ -91,6 +91,7 @@ export const EditableCell: React.FC<EditableCellProps> = ({
           <PlaceholderInput
             placeholders={placeholderOptions}
             onChange={(value) => form.setFieldsValue({ [dataIndex]: value })}
+            onBlur={save}
           />
         )}
       </AntdForm.Item>
@@ -101,5 +102,9 @@ export const EditableCell: React.FC<EditableCellProps> = ({
     );
   }
 
-  return <td {...restProps}>{childNode}</td>;
+  return (
+    <td {...restProps} style={{ verticalAlign: editable ? "" : "middle" }}>
+      {childNode}
+    </td>
+  );
 };

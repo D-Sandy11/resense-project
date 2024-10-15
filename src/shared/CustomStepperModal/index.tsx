@@ -209,7 +209,7 @@ const CustomStepperModal: React.FC<ICustomStepperModal> = ({
                 </AntdButton>
               )}
 
-              <AntdButton onClick={handleOnConfirmationCancel}>{cancelText}</AntdButton>
+              <AntdButton onClick={handleOnConfirmationCancel}>{isViewMode ? "Close" : cancelText}</AntdButton>
             </AntdFlex>
           </AntdFlex>
         }

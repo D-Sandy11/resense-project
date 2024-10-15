@@ -479,7 +479,7 @@ export const updatedInitialValues = (programData: any | undefined, processedData
     [LABEL_STUDENYT_ENROLL_NO]: programData?.[LABEL_STUDENYT_ENROLL_NO],
     [CBCS_OR_ELECTIVE_COURSE]: programData?.[CBCS_OR_ELECTIVE_COURSE],
     [YEAR_OF_IMPLEMENTATION]: programData?.[YEAR_OF_IMPLEMENTATION],
-    [DOCUMENT]: programData?.[DOCUMENT],
+    [DOCUMENT]: [], //programData?.[DOCUMENT],
 
     // Close program
     [CLOSURE_YEAR]: programData?.[CLOSURE_YEAR],
@@ -508,6 +508,14 @@ export const updatedInitialValues = (programData: any | undefined, processedData
     yearRadio5: "a_yes",
     yearRadio6: "a_yes",
   };
+
+  if (programData && Array.isArray(programData?.documents)) {
+    initialValues[DOCUMENT] = programData[DOCUMENT].map((doc: any) => ({
+      ...doc.data.attributes,
+      name: doc.data.attributes.file_name,
+      status: "done",
+    }));
+  }
 
   // Dynamically populate year data (1 to 6)
   processedData &&
@@ -584,7 +592,7 @@ export const qualificationTitlecolumns = (
       validationRules: [{ required: true, message: "Qualification Title is required." }],
     },
     {
-      title: "Additional Requirement",
+      title: "Additional Requirement (if any)",
       dataIndex: "additional_requirements",
       editable: true,
       inputType: "multiselect",
@@ -592,21 +600,21 @@ export const qualificationTitlecolumns = (
       validationRules: [],
     },
     {
-      title: "Min. Total Program Credits",
+      title: "Min. Total Program Credits (if any)",
       dataIndex: "total_program_credit",
       editable: true,
       inputType: "number",
       validationRules: [],
     },
     {
-      title: "Min. Credit of Major Courses",
+      title: "Min. Credit of Major Courses (if any)",
       dataIndex: "major_credit",
       editable: true,
       inputType: "number",
       validationRules: [],
     },
     {
-      title: "Min. Credit of Minor Courses",
+      title: "Min. Credit of Minor Courses (if any)",
       dataIndex: "minor_credit",
       editable: true,
       inputType: "number",
@@ -638,7 +646,7 @@ export const advanceQualificationTitleColumns = (type: string, additionalProgram
       validationRules: [{ required: true, message: "Qualification Title is required." }],
     },
     {
-      title: "Additional Requirement",
+      title: "Additional Requirement (if any)",
       dataIndex: "additional_requirements",
       editable: true,
       inputType: "multiselect",
@@ -646,7 +654,7 @@ export const advanceQualificationTitleColumns = (type: string, additionalProgram
       validationRules: [],
     },
     {
-      title: type !== "honors" ? "Min. Credit of 2nd Minor Courses" : "Min. Credit of Honor Courses",
+      title: type !== "honors" ? "Min. Credit of 2nd Minor Courses (if any)" : "Min. Credit of Honor Courses (if any)",
       dataIndex: "major_credit",
       editable: true,
       inputType: "number",
@@ -850,11 +858,19 @@ export const validateDetails1 = (fieldName: string, radioValue: string = "b_no")
         return resolve();
       }
 
+      let displayName = fieldName;
+      const yearNames = ["First Year", "Second Year", "Third Year", "Fourth Year", "Fifth Year", "Sixth Year"];
+      const fieldNumber = parseInt(fieldName);
+
+      if (fieldNumber >= 1 && fieldNumber <= 6) {
+        displayName = yearNames[fieldNumber - 1];
+      }
+
       return reject(
         new Error(
           radioValue == "a_yes"
-            ? `We need to fill details in ${fieldName} as we have selected 'Yes'.`
-            : `All details in ${fieldName} must be filled.`,
+            ? `We need to fill details in ${displayName} as we have selected 'Yes'.`
+            : `All details in ${displayName} must be filled.`,
         ),
       );
     });

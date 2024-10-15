@@ -169,7 +169,7 @@ const DepartmentLevel: React.FC = () => {
       };
 
       const response: any = await updateProgram({
-        data: { program: payLoad },
+        data: { program: payLoad, draft: isDraft },
         currentStep: currentStep,
         programId: apiContextValue?.uid || "",
       });
@@ -243,7 +243,7 @@ const DepartmentLevel: React.FC = () => {
 
     try {
       const uploadPromises = filesArrayToIterate?.map(async (file: File) => {
-        const filePath = `${s3ClientSingleton.bucketName}/${attributes?.org_uid}/${SCHEMA_NAMES.VISION_AND_MISSION}/${programUid}/${file.name}`;
+        const filePath = `${s3ClientSingleton.bucketName}/${attributes?.org_uid}/${SCHEMA_NAMES.PROGRAM}/${programUid}/${file.name}`;
         documentsPathArray.push({ documentName: file.name, documentPath: filePath });
 
         const result = await s3ClientSingleton.uploadFile(filePath, file);
