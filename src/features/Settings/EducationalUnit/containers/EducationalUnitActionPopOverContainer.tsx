@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 
 import { AntdForm } from "@/core/AntdWrappers";
 
-import { useAppDispatch } from "@/redux/reduxHooks";
+import { useAppDispatch, useAppSelector } from "@/redux/reduxHooks";
 import EducationalUnitModalBody from "@/features/Settings/EducationalUnit/components/EducationalUnitModalBody";
 import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
 import bankAccountApi from "@/features/Settings/BankAccounts/api";
@@ -25,9 +25,18 @@ import {
 import { DELETE } from "@/features/Settings/constants";
 import { IErrorResponse } from "@/features/Settings/settings";
 import { skipToken } from "@reduxjs/toolkit/query";
+import { RootState } from "@/redux/store";
+// import EducationalUnitModalBody from "../components/EducationalUnitModalBody";
+import { FORM_KEYS } from "@/features/Settings/EducationalUnit/constants";
+
+const { NAME } = FORM_KEYS;
 
 const EducationalUnitActionPopOverContainer: React.FC<IEducationalUnitActionPopOverContainer> = ({ item }) => {
   const dispatch = useAppDispatch();
+
+  const {
+    data: { attributes },
+  } = useAppSelector((state: RootState) => state.login);
 
   // Create new educational unit popover state and toggle function
   const [isOpen, setIsOpen] = useState(false);
@@ -52,6 +61,7 @@ const EducationalUnitActionPopOverContainer: React.FC<IEducationalUnitActionPopO
   // Create a form For Edit instance
   const [form] = AntdForm.useForm();
   const formName = "EditEducationalUnitForm";
+  AntdForm.useWatch(NAME, form);
 
   const isDeleteAction = selectedAction === DELETE;
 
@@ -128,6 +138,7 @@ const EducationalUnitActionPopOverContainer: React.FC<IEducationalUnitActionPopO
         handleOnSubmit={isDeleteAction ? handleOnDelete : handleOnUpdate}
         initialValues={initialValues}
         isDeleteAction={isDeleteAction}
+        orgName={attributes.organisation_name}
       />
     </NewCustomActionPopoverComponent>
   );

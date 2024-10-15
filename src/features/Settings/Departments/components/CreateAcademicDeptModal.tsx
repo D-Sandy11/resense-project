@@ -50,6 +50,10 @@ const CreateAcademicDeptModal: React.FC<ICreateAcademicModal> = ({
                     >
                       <Select
                         placeholder={translator("settings.selectHere")}
+                        showSearch
+                        filterOption={(input, option) =>
+                          typeof option?.label === "string" && option.label.toLowerCase().includes(input.toLowerCase())
+                        }
                         onChange={(value, option) => {
                           setFieldValue("eduUnit", value);
                           onEduUnitChanged((option as DefaultOptionType).label);
@@ -217,6 +221,10 @@ const CreateAcademicDeptModal: React.FC<ICreateAcademicModal> = ({
                 >
                   <Select
                     placeholder={translator("settings.selectHere")}
+                    showSearch
+                    filterOption={(input, option) =>
+                      typeof option?.label === "string" && option.label.toLowerCase().includes(input.toLowerCase())
+                    }
                     onChange={(value, option) => {
                       setFieldValue("eduUnit", value);
                       onEduUnitChanged((option as DefaultOptionType).label);
