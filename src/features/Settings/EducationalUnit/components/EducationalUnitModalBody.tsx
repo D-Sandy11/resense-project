@@ -18,6 +18,7 @@ const EducationalUnitModalBody: React.FC<IEducationalUnitModal> = ({
   handleOnSubmit,
   initialValues,
   isDeleteAction,
+  orgName,
 }) => {
   return (
     <AntdForm layout="vertical" initialValues={initialValues} form={form} name={formName} onFinish={handleOnSubmit}>
@@ -42,7 +43,10 @@ const EducationalUnitModalBody: React.FC<IEducationalUnitModal> = ({
                   },
                 ]}
               >
-                <AntdInput placeholder={translator("settings.educationalUnit.modal.namePlaceholder")} />
+                <AntdInput
+                  placeholder={translator("settings.educationalUnit.modal.namePlaceholder")}
+                  disabled={form.getFieldValue("name") === orgName}
+                />
               </AntdForm.Item>
             </AntdCol>
           </AntdRow>
