@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import React from "react";
 
 import {
@@ -85,6 +86,7 @@ interface IProgramInfoModal {
   isDeleteDocModalOpen?: boolean;
   status: string | undefined;
   handleBlunodeProgramChanged: () => void;
+  selectedDocument: any;
 }
 const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
   programTypesOptions,
@@ -121,6 +123,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
   handleOnInstituteProgramCode,
   status,
   handleBlunodeProgramChanged,
+  selectedDocument,
 }) => {
   //To check if FyAcademicsApplicable applicable or not
   const isFyAcademicsApplicable = selectedEducationLevel === UG_KEY;
@@ -203,7 +206,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 name={PROGRAM_TYPE}
                 rules={[
                   {
-                    required: !isDraft,
+                    required: !isDraft && !isViewMode,
                     message: translator("settings.program.programInfo.message.programType"),
                   },
                 ]}
@@ -223,7 +226,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 name={EDUCATION_LEVEL}
                 rules={[
                   {
-                    required: !isDraft,
+                    required: !isDraft && !isViewMode,
                     message: translator("settings.program.programInfo.message.educationLevel"),
                   },
                 ]}
@@ -247,7 +250,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 name={DEPARTMENT}
                 rules={[
                   {
-                    required: isDepartment && !isDraft,
+                    required: isDepartment && !isDraft && !isViewMode,
                     message: translator("settings.program.programInfo.message.department"),
                   },
                 ]}
@@ -267,7 +270,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 name={COMMENCEMENT_YEAR}
                 rules={[
                   {
-                    required: !isDraft,
+                    required: !isDraft && !isViewMode,
                     message: translator("settings.program.programInfo.message.commencementYear"),
                   },
                 ]}
@@ -292,7 +295,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 name={LABEL_STUDENYT_ENROLL_NO}
                 rules={[
                   {
-                    required: !isDraft,
+                    required: !isDraft && !isViewMode,
                     message: translator("settings.program.programInfo.message.enrollmentNumber"),
                   },
                   // {
@@ -332,7 +335,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 name={MAP_TO_PARENT_PROGRAM}
                 rules={[
                   {
-                    required: !isDraft,
+                    required: !isDraft && !isViewMode,
                     message: translator("settings.program.programInfo.message.parentProgram"),
                   },
                 ]}
@@ -352,7 +355,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 name={FACULTY_OF_STUDY}
                 rules={[
                   {
-                    required: !isDraft,
+                    required: !isDraft && !isViewMode,
                     message: translator("settings.program.programInfo.message.facultyOfStudy"),
                   },
                 ]}
@@ -372,7 +375,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 name={SUB_FACULTY_OF_STUDY}
                 rules={[
                   {
-                    required: !isDraft,
+                    required: !isDraft && !isViewMode,
                     message: translator("settings.program.programInfo.message.subFacultyOfStudy"),
                   },
                 ]}
@@ -414,12 +417,15 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
               </AntdForm.Item>
             </AntdCol>
             <AntdCol span={8}>
-              <CustomAsteriskMark value={translator("settings.program.programInfo.label.blunodeProgramCode")} />
+              <CustomAsteriskMark
+                value={translator("settings.program.programInfo.label.blunodeProgramCode")}
+                textClassName="fs-3 form-label-text mb-0"
+              />
               <AntdForm.Item
                 name={IS_BLUNODE_PROGRAM_CODE}
                 rules={[
                   {
-                    required: !isDraft,
+                    required: !isDraft && !isViewMode,
                     message: translator("settings.program.programInfo.message.blunodeProgramCode"),
                   },
                 ]}
@@ -446,12 +452,18 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 name={BLUNODE_PROGRAM_CODE}
                 rules={[
                   {
-                    required: !isDraft && selectedBlunodeProgramCode === false,
+                    required: !isDraft && !isViewMode && selectedBlunodeProgramCode === false,
                     message: translator("settings.program.programInfo.message.blunodeProgramCodeInput"),
                   },
                   {
-                    pattern: programCodeRegex,
-                    message: translator("settings.program.programInfo.message.blunodeProgramCodeRegex"),
+                    validator(_, value) {
+                      if (selectedBlunodeProgramCode === false && value && !programCodeRegex.test(value)) {
+                        return Promise.reject(
+                          new Error(translator("settings.program.programInfo.message.blunodeProgramCodeRegex")),
+                        );
+                      }
+                      return Promise.resolve();
+                    },
                   },
                 ]}
                 validateTrigger={["onBlur", "onChange"]}
@@ -484,13 +496,14 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
               <CustomAsteriskMark
                 value={translator("settings.program.programInfo.label.firstYearDepartmentApplicable")}
                 hidden={!isFyAcademicsApplicable}
+                textClassName="fs-3 form-label-text mb-0"
               />
               <AntdForm.Item
                 hidden={!isFyAcademicsApplicable}
                 name={FY_ACADEMICS_APPLICABLE}
                 rules={[
                   {
-                    required: isFyAcademicsApplicable && !isDraft && status === PROGRAM_STATUS.ACTIVE,
+                    required: isFyAcademicsApplicable && !isDraft && !isViewMode && status === PROGRAM_STATUS.ACTIVE,
                     message: translator("settings.program.programInfo.message.firstYearDepartmentApplicable"),
                   },
                 ]}
@@ -505,13 +518,14 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
               <CustomAsteriskMark
                 value={translator("settings.program.programInfo.label.branchTransferApplicable")}
                 hidden={!isBranchTransferApplicable}
+                textClassName="fs-3 form-label-text mb-0"
               />
               <AntdForm.Item
                 hidden={!isBranchTransferApplicable}
                 name={BRANCH_TRANSFER_APPLICABLE}
                 rules={[
                   {
-                    required: isBranchTransferApplicable && !isDraft && status === PROGRAM_STATUS.ACTIVE,
+                    required: isBranchTransferApplicable && !isDraft && !isViewMode && status === PROGRAM_STATUS.ACTIVE,
                     message: translator("settings.program.programInfo.message.branchTransferApplicable"),
                   },
                 ]}
@@ -537,12 +551,15 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
         <AntdFlex vertical className="px-0.5">
           <AntdRow gutter={152}>
             <AntdCol span={8}>
-              <CustomAsteriskMark value={translator("settings.program.programInfo.label.cbcsElectiveSystem")} />
+              <CustomAsteriskMark
+                value={translator("settings.program.programInfo.label.cbcsElectiveSystem")}
+                textClassName="fs-3 form-label-text mb-0"
+              />
               <AntdForm.Item
                 name={CBCS_OR_ELECTIVE_COURSE}
                 rules={[
                   {
-                    required: !isDraft,
+                    required: !isDraft && !isViewMode,
                     message: translator("settings.program.programInfo.message.cbcsElectiveSystem"),
                   },
                 ]}
@@ -560,7 +577,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 name={YEAR_OF_IMPLEMENTATION}
                 rules={[
                   {
-                    required: !isDraft,
+                    required: !isDraft && !isViewMode,
                     message: translator("settings.program.programInfo.message.yearOfImplementation"),
                   },
                 ]}
@@ -576,10 +593,11 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                   beforeUpload={beforeUpload}
                   accept=".pdf,.doc,.docx,.txt,"
                   onChange={onFileChange}
+                  fileList={selectedDocument}
                   multiple
                   itemRender={() => null}
                 >
-                  <AntdButton icon={<UploadOutlined />}>
+                  <AntdButton icon={<UploadOutlined />} disabled={isViewMode}>
                     {translator("settings.program.programInfo.button.uploadBtn")}
                   </AntdButton>
                 </AntdUpload>

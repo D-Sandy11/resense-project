@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import React, { useContext, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { skipToken } from "@reduxjs/toolkit/query";
 
 import { RootState } from "@/redux/store";
@@ -30,17 +30,17 @@ import programApi, {
   useValidateProgramNameMutation,
 } from "../../api";
 
-import { FORM_KEYS, INSTITUTE, MAX_FILE_SIZE, PROGRAM_STATUS, PROGRAM_TYPE } from "../../constants";
+import { FORM_KEYS, INSTITUTE, MAX_FILE_SIZE, PROGRAM_STATUS } from "../../constants";
 import { NA, PROGRAM_TYPES } from "@/features/Settings/constants";
 import { ERROR } from "@/utils/constants/appConstants";
 import { IErrorResponse, IInstituteCodeErrorResponse } from "@/features/Settings/settings";
 
 import translator from "@/i18n/translator";
-import { APIContext } from ".";
+//import { APIContext } from ".";
 import { DELETE_BUTTON } from "@/assets/all-svg";
 import { IUploadedFile } from "../../program";
 import { s3ClientSingleton } from "@/shared/DigitalOceanDocsUtils/Containers/S3Client";
-import { useDeleteDocumentsMutation, useListDocumentsQuery } from "@/shared/DigitalOceanDocsUtils/api";
+import { useDeleteDocumentsMutation } from "@/shared/DigitalOceanDocsUtils/api";
 
 const {
   PROGRAM_NAME,
@@ -67,7 +67,7 @@ interface IProgramInfoContainer {
 const InstituteProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, status, isViewMode }) => {
   const dispatch = useAppDispatch();
 
-  const apiData = useContext(APIContext);
+  //const apiData = useContext(APIContext);
 
   const isActiveStatus = status === PROGRAM_STATUS.ACTIVE;
   const isInactiveStatus = status === PROGRAM_STATUS.CLOSED;
@@ -136,15 +136,21 @@ const InstituteProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, 
   );
 
   //fetch docs
-  const { data: documentList } = useListDocumentsQuery(
-    apiData
-      ? {
-          org_uid: org_uid,
-          resourceable_type: PROGRAM_TYPE,
-          resourceable_id: apiData.uid,
-        }
-      : skipToken,
-  );
+  // const { data: documentList } = useListDocumentsQuery(
+  //   apiData
+  //     ? {
+  //         org_uid: org_uid,
+  //         resourceable_type: PROGRAM_TYPE,
+  //         resourceable_id: apiData.uid,
+  //       }
+  //     : skipToken,
+  // );
+
+  // useEffect(() => {
+  //   if (apiData) {
+  //     form.setFieldValue(DOCUMENT, documentList?.data);
+  //   }
+  // }, [documentList, form]); // Depend on `documentList` and `form` to update the form value when documentList changes
 
   const [deleteDocuments] = useDeleteDocumentsMutation();
 
@@ -305,12 +311,6 @@ const InstituteProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, 
     }
   };
 
-  useEffect(() => {
-    if (apiData) {
-      form.setFieldValue(DOCUMENT, documentList?.data);
-    }
-  }, [documentList, form]); // Depend on `documentList` and `form` to update the form value when documentList changes
-
   const deleteSingleDocumentFromDB = async (documentUid: string) => {
     try {
       const deleteApiCallResponse = await deleteDocuments(documentUid);
@@ -442,6 +442,7 @@ const InstituteProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, 
       isDeleteDocModalOpen={isDeleteDocModalOpen}
       status={status}
       handleBlunodeProgramChanged={handleBlunodeProgramChanged}
+      selectedDocument={selectedDocument}
     />
   );
 };

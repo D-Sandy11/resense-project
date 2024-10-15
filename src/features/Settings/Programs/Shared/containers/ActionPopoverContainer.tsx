@@ -152,9 +152,17 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, isDep
 
     if (currentStep === 2) {
       const mergedArray = [];
+
       for (const key in values) {
         if (Array.isArray(values[key])) {
-          mergedArray.push(...values[key]);
+          const yearRadioKey = `yearRadio${key}`;
+          if (key >= "1" && key <= "6" && values[yearRadioKey] === "b_no") {
+            continue; // Skip merging this array if yearRadio value is 'b_no'
+          }
+
+          if (Array.isArray(values[key])) {
+            mergedArray.push(...values[key]);
+          }
         }
       }
 
@@ -165,6 +173,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, isDep
             program_qual_title: mergedArray,
             sub_type: isDepartment ? DEPARTMENT : INSTITUTE,
           },
+          draft: isDraft,
         },
         currentStep: currentStep,
         programId: item.uid,

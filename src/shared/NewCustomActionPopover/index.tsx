@@ -64,7 +64,7 @@ const NewCustomActionPopoverComponent: React.FC<INewCustomActionPopoverComponent
           <AntdList.Item
             onClick={() => handleOnActionClick(item)}
             className={`fs-3 fw-medium py-1 cursor-pointer text-danger`}
-            style={{ color: item.key == "closeProgram" ? "red" : "" }}
+            style={{ color: item.key == "closeProgram" ? "#D32F2F" : "" }}
           >
             {translator(item.value)}
           </AntdList.Item>

@@ -13,6 +13,7 @@ interface ICustomAsteriskMark {
   hidden?: boolean;
   isTooltip?: boolean;
   toolipText?: string;
+  textClassName?: string;
 }
 
 // Here value will be translator name for Text that you want to show like 'settings.bankaccounts.branch'
@@ -24,10 +25,11 @@ const CustomAsteriskMark: React.FC<ICustomAsteriskMark> = ({
   hidden = false,
   isTooltip = false,
   toolipText,
+  textClassName = "fs-3 form-label-text mb-0.5",
 }) => {
   return (
     <AntdFlex gap={5}>
-      <Text className={`fs-3 form-label-text ${hidden ? "d-none" : "d-block"}  mb-0.5`}>
+      <Text className={`${textClassName} ${hidden ? "d-none" : "d-block"}`}>
         {translator(value)}
         <Text className="fs-2" style={{ color: themeConfig.token.colorError }}>
           {""} *
@@ -35,7 +37,7 @@ const CustomAsteriskMark: React.FC<ICustomAsteriskMark> = ({
       </Text>
       {isTooltip && (
         <AntdTooltip placement="right" title={toolipText}>
-          <InfoCircleOutlined className=" mb-0.5" style={{ color: themeConfig.token.secondaryGrey }} />
+          <InfoCircleOutlined className="mb-0.5" style={{ color: themeConfig.token.secondaryGrey }} />
         </AntdTooltip>
       )}
     </AntdFlex>

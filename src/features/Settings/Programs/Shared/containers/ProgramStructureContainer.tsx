@@ -16,7 +16,7 @@ import {
 import { yesOrNoSelectOptions } from "@/features/Settings/utils";
 import { getLabelFromValue } from "@/utils/mapKeyWithLabels";
 
-const { PROGRAM_STRUCTURE } = FORM_KEYS;
+const { PROGRAM_STRUCTURE, FY_ACADEMICS_APPLICABLE } = FORM_KEYS;
 
 interface IProgramStructureContainer {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -53,7 +53,11 @@ const ProgramStructureContainer: React.FC<IProgramStructureContainer> = ({ form,
   });
 
   // To fetch program structure options
-  const { data: programStructureOption } = useFetchProgramStructureOptionsQuery({});
+  const { data: programStructureOption } = useFetchProgramStructureOptionsQuery(
+    form.getFieldValue(FY_ACADEMICS_APPLICABLE)
+      ? { type: "f" }
+      : { with_ay_wise_placement_of_terms: "y", with_class_durations_one: "y" },
+  );
 
   const programStructureData = data?.data?.attributes;
   const programStructureOptionsList = programStructureOption?.data?.program_structure_list;

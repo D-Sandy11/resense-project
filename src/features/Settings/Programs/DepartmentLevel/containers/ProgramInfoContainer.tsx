@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import React, { useContext, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { skipToken } from "@reduxjs/toolkit/query";
 
 import { RootState } from "@/redux/store";
@@ -36,7 +36,6 @@ import {
   MAX_FILE_SIZE,
   DEPARTMENT as SUB_TYPE_DEPARTMENT,
   PROGRAM_STATUS,
-  PROGRAM_TYPE,
 } from "@/features/Settings/Programs/constants";
 import { NA, PROGRAM_TYPES } from "@/features/Settings/constants";
 import { ERROR } from "@/utils/constants/appConstants";
@@ -47,8 +46,8 @@ import {
 } from "@/features/Settings/settings";
 
 import translator from "@/i18n/translator";
-import { APIContext } from ".";
-import { useDeleteDocumentsMutation, useListDocumentsQuery } from "@/shared/DigitalOceanDocsUtils/api";
+//import { APIContext } from ".";
+import { useDeleteDocumentsMutation } from "@/shared/DigitalOceanDocsUtils/api";
 import { s3ClientSingleton } from "@/shared/DigitalOceanDocsUtils/Containers/S3Client";
 import { IUploadedFile } from "../../program";
 import { DELETE_BUTTON } from "@/assets/all-svg";
@@ -81,7 +80,7 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
   const dispatch = useAppDispatch();
   const [facultyDisabled, setFacultyDisabled] = useState(true);
 
-  const apiData = useContext(APIContext);
+  //const apiData = useContext(APIContext);
 
   const isActiveStatus = status === PROGRAM_STATUS.ACTIVE;
   const isInactiveStatus = status === PROGRAM_STATUS.CLOSED;
@@ -162,16 +161,22 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
     ? [...parentProgramOptionData.data.program_list, { value: NA, label: NA }]
     : [{ value: NA, label: NA }];
 
-  //fetch docs
-  const { data: documentList } = useListDocumentsQuery(
-    apiData
-      ? {
-          org_uid: org_uid,
-          resourceable_type: PROGRAM_TYPE,
-          resourceable_id: apiData.uid,
-        }
-      : skipToken,
-  );
+  //fetch docs // Keep this commented
+  // const { data: documentList } = useListDocumentsQuery(
+  //   apiData
+  //     ? {
+  //         org_uid: org_uid,
+  //         resourceable_type: PROGRAM_TYPE,
+  //         resourceable_id: apiData.uid,
+  //       }
+  //     : skipToken,
+  // );
+
+  // useEffect(() => {
+  //   if (apiData) {
+  //     form.setFieldValue(DOCUMENT, documentList?.data);
+  //   }
+  // }, [documentList, form]); // Depend on `documentList` and `form` to update the form value when documentList changes
 
   const [deleteDocuments] = useDeleteDocumentsMutation();
 
@@ -415,12 +420,6 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
     ));
   };
 
-  useEffect(() => {
-    if (apiData) {
-      form.setFieldValue(DOCUMENT, documentList?.data);
-    }
-  }, [documentList, form]); // Depend on `documentList` and `form` to update the form value when documentList changes
-
   // Delete Documents
 
   const deleteSingleDocumentFromDB = async (documentUid: string) => {
@@ -502,6 +501,7 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
       isDeleteDocModalOpen={isDeleteDocModalOpen}
       status={status}
       handleBlunodeProgramChanged={handleBlunodeProgramChanged}
+      selectedDocument={selectedDocument}
     />
   );
 };

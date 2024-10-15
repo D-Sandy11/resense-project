@@ -1,6 +1,9 @@
 import React, { useState, useEffect } from "react";
-import { AntdButton, AntdFlex, AntdTabs } from "@/core/AntdWrappers";
 import { Link, Navigate, Outlet, Route, Routes, useLocation } from "react-router-dom";
+
+import { AntdButton, AntdFlex, AntdInput, AntdTabs } from "@/core/AntdWrappers";
+import { SearchOutlined } from "@/core/AntdIconsWrappers";
+import { themeConfig } from "@/ThemeConfig";
 
 interface TabItem {
   key: string;
@@ -13,21 +16,36 @@ interface TabsComponentProps {
   items: TabItem[];
   primaryButtonText?: string;
   handlePrimaryButtonClick?: () => void;
+  searchPlaceHolderText?: string;
+  handleOnClickSearch?: (value: string) => void;
   className?: string;
+  tabLevel?: number;
 }
 
-const Tabs: React.FC<TabsComponentProps> = ({ items, primaryButtonText, handlePrimaryButtonClick, className }) => {
-  const location = useLocation();
+const Tabs: React.FC<TabsComponentProps> = ({
+  items,
+  primaryButtonText,
+  handlePrimaryButtonClick,
+  searchPlaceHolderText,
+  handleOnClickSearch,
+  className,
+  tabLevel = 1,
+}) => {
+  const { pathname } = useLocation();
   const [activeKey, setActiveKey] = useState<string>(items[0].key);
 
   useEffect(() => {
-    // Check the current URL and set the active tab accordingly
-    const currentPath = location.pathname.split("/").pop();
-    const matchingItem = items.find((item) => item.key === currentPath);
+    const pathSegments = pathname.split("/");
+    const currentPath = pathSegments[pathSegments.length - tabLevel];
+
+    const matchingItem = items.find((item) => item.key.split("/*")[0] === currentPath);
+
     if (matchingItem) {
       setActiveKey(matchingItem.key);
+    } else {
+      setActiveKey(items[0].key);
     }
-  }, [location.pathname, items]);
+  }, [pathname, items]);
 
   const handleTabChange = (key: string) => {
     setActiveKey(key);
@@ -35,9 +53,24 @@ const Tabs: React.FC<TabsComponentProps> = ({ items, primaryButtonText, handlePr
 
   const ExtraContent = {
     right: (
-      <AntdButton type="primary" onClick={handlePrimaryButtonClick}>
-        {primaryButtonText}
-      </AntdButton>
+      <>
+        <AntdFlex justify="space-between">
+          <AntdInput
+            className="rs-search-box mr-1 fs-2 py-0.5 rs-search-box-clear"
+            placeholder={searchPlaceHolderText}
+            prefix={<SearchOutlined style={{ color: themeConfig.token.secondaryGrey }} />}
+            onChange={(e) => {
+              if (handleOnClickSearch) {
+                handleOnClickSearch(e.target.value);
+              }
+            }}
+            allowClear
+          />
+          <AntdButton type="primary" onClick={handlePrimaryButtonClick}>
+            {primaryButtonText}
+          </AntdButton>
+        </AntdFlex>
+      </>
     ),
   };
 
