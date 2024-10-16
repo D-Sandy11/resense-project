@@ -35,26 +35,21 @@ const MinorsModalBody: React.FC<IMinorsModalBody> = ({
   isEditAction,
   isUniversity,
   offeredByListData,
-  // useGlobalPrefix,
   handleAddMinor,
   handleRemoveMinor,
   handleFieldChange,
   minorsList,
-  // handleCheckboxChange,
   minorQualificationTitles,
   bosMinorsList,
   handleOfferedByDropdownChange,
   isBosScheme,
   usePrefixCode,
   setUsePrefixCode,
-  // selectedDepartmentCode,
   setSelectedDepartmentCode,
   getPrefixCodeValue,
   handleBOSMinorChange,
   selectedBOSMinor,
 }) => {
-  // const [userInputPrefix, setUserInputPrefix] = useState("");
-
   useEffect(() => {
     const offeredByUid = form.getFieldValue("offered_by_uid");
     if (offeredByListData && offeredByUid && !isEditAction) {
@@ -316,6 +311,7 @@ const MinorsModalBody: React.FC<IMinorsModalBody> = ({
                                   rules={[
                                     { required: true, message: translator("programManagement.minors.plEntBOSMinor") },
                                   ]}
+                                  className={index === 0 ? `pt-2.5` : ``}
                                 >
                                   {isUniversity && isBosScheme ? (
                                     <AntdSelect
@@ -349,13 +345,14 @@ const MinorsModalBody: React.FC<IMinorsModalBody> = ({
                                 {index === 0 && (
                                   <>
                                     <CustomAsteriskMark value={translator("programManagement.minors.minor_code")} />
-                                    <AntdRow gutter={152} className="">
-                                      <AntdCol span={19} className="">
+                                    <AntdRow gutter={100} className="">
+                                      <AntdCol span={20} className="mr-3 mb-1">
                                         <AntdCheckbox
                                           checked={usePrefixCode}
                                           onChange={(e) => {
                                             setUsePrefixCode && setUsePrefixCode(e.target.checked);
                                           }}
+                                          className="fs-1"
                                         >
                                           {translator("programManagement.minors.prefixCodeDeptCode")}
                                         </AntdCheckbox>
@@ -380,7 +377,7 @@ const MinorsModalBody: React.FC<IMinorsModalBody> = ({
                                       handleFieldChange(
                                         minor.uid,
                                         "minor_code",
-                                        (getPrefixCodeValue && getPrefixCodeValue()) || "" + e.target.value,
+                                        (getPrefixCodeValue && getPrefixCodeValue()) + e.target.value,
                                       );
                                     }}
                                   />
@@ -388,13 +385,17 @@ const MinorsModalBody: React.FC<IMinorsModalBody> = ({
                               </AntdCol>
 
                               {/* Minor Qualification Title (non-editable) */}
-                              <AntdCol span={8}>
+                              <AntdCol span={6}>
                                 {index === 0 ? (
                                   <CustomAsteriskMark value={translator("programManagement.minors.minor_qual_title")} />
                                 ) : (
                                   <></>
                                 )}
-                                <Item name={`minor_qualification_title_${minor.uid}`} rules={[{ required: true }]}>
+                                <Item
+                                  name={`minor_qualification_title_${minor.uid}`}
+                                  rules={[{ required: true }]}
+                                  className={index === 0 ? `pt-2.5` : ``}
+                                >
                                   {isUniversity && isBosScheme ? (
                                     // Non-editable field for BOS Minor qualification title
                                     <AntdSelect

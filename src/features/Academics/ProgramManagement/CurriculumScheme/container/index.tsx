@@ -295,6 +295,27 @@ const CurriculumScheme: React.FC = () => {
     return payload;
   };
 
+  // Function to transform form data
+  const handleCloneTransformData = (values: ICreateCurriculumScheme) => {
+    // Collect all programs from the form values into an array
+    const program_uids = selectedSchemePrograms.map((program) => program.programUid);
+
+    // Format the approval date (using dayjs)
+    const approvalDate = dayjs(values.approval_date).toISOString();
+
+    // Prepare the payload object
+    const payload = {
+      edu_level: values.edu_level,
+      name: values.name,
+      code: values.code,
+      scheme_type: values.scheme_type,
+      approval_date: approvalDate,
+      program_uids,
+    };
+
+    return payload;
+  };
+
   const handleOnCreateSubmit = async (values: ICreateCurriculumScheme) => {
     // Transform the form data into the required payload
     const payload = {
@@ -324,7 +345,7 @@ const CurriculumScheme: React.FC = () => {
     // const payload = handleTransformData(values);
 
     const payload = {
-      ...handleTransformData(values),
+      ...handleCloneTransformData(values),
       scheme_uid: values.scheme_uid,
       is_bos_scheme: bosScheme === true,
       clone: true,

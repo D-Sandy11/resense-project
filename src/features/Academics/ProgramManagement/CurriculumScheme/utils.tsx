@@ -276,7 +276,7 @@ export const getMinorsActionList = (isDeleteable: boolean): Array<IAction> => {
   return actionList;
 };
 
-export const minorsColumns = (isUniversity: boolean): IMinorColumns[] => {
+export const minorsColumns = (isUniversity: boolean, isBosScheme: boolean): IMinorColumns[] => {
   const baseColumns: IMinorColumns[] = [
     {
       title: translator("programManagement.minors.minor_name"),
@@ -290,7 +290,7 @@ export const minorsColumns = (isUniversity: boolean): IMinorColumns[] => {
       key: "minor-code",
     },
     // Conditionally add the BOS Minor column if the organization is a university
-    ...(isUniversity
+    ...(isUniversity && isBosScheme
       ? [
           {
             title: translator("programManagement.minors.bos_minor"),

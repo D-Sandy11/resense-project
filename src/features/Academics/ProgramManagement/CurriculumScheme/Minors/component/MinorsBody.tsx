@@ -68,7 +68,7 @@ const MinorsBody: React.FC<IMinorsBody> = ({
         <CustomTable
           scroll={minorsData && minorsData.length ? { x: true, y: "true" } : { x: true }}
           dataSource={minorsData || []}
-          columns={minorsColumns(isUniversity)}
+          columns={minorsColumns(isUniversity, isBosScheme)}
           className="rs-org-scroll-table"
           isPagination={false}
         />

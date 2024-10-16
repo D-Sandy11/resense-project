@@ -26,6 +26,14 @@ const HonorsContainer: React.FC<IHonorsContainer> = ({ selectedSchemeInfoFromLis
     setSelectedProgramLabel(option.label);
     setSelectedProgramValue(option.value);
   };
+
+  const getPrefixCodeValue = () => {
+    if (useGlobalPrefix) {
+      return `${curriculumSchemeData?.code}${selectedProgramLabel.split(" - ")[0]}`;
+    }
+    return "";
+  };
+
   const [isModalOpenHonors, setIsModalOpenHonors] = useState(false);
   const [honorsList, setHonorsList] = useState([{ uid: generateUID(), name: "", code: "" }]);
 
@@ -66,15 +74,6 @@ const HonorsContainer: React.FC<IHonorsContainer> = ({ selectedSchemeInfoFromLis
 
   const handleGlobalPrefixChange = async (e: CheckboxChangeEvent) => {
     setUseGlobalPrefix(e.target.checked);
-
-    // Iterate through honors to validate the honor codes
-    honorsList.forEach(async (honor) => {
-      try {
-        await honors_form.validateFields([`honor_code_${honor.uid}`]);
-      } catch (errorInfo) {
-        console.log("Validation Failed for honor code:", errorInfo);
-      }
-    });
   };
 
   const toggleModalOpenHonors = () => setIsModalOpenHonors(!isModalOpenHonors);
@@ -120,29 +119,14 @@ const HonorsContainer: React.FC<IHonorsContainer> = ({ selectedSchemeInfoFromLis
   // Ref to handle the initial fetch logic
   const initialFetchHandled = useRef(false);
 
-  const transformHonorData = (formValues: ICreateHonor) => {
-    const { scheme_uid, program_uid, ...honorFields } = formValues;
+  const transformHonorData = (formValues: ICreateHonor, honorsList: { uid: string; name: string; code: string }[]) => {
+    const { scheme_uid, program_uid } = formValues;
 
-    // Initialize honors array
-    const honors: { name: string; code: string }[] = [];
-
-    // Iterate over form fields to extract honor name and code pairs
-    Object.keys(honorFields).forEach((key) => {
-      if (key.startsWith("honor_name_")) {
-        const honorId = key.replace("honor_name_", ""); // Extract ID from key
-
-        // Use type assertion only on the dynamic honor fields, not the entire object
-        const honorName = honorFields[key as keyof typeof honorFields] as unknown as string;
-        const honorCode = honorFields[`honor_code_${honorId}` as keyof typeof honorFields] as unknown as string;
-
-        if (honorName && honorCode) {
-          honors.push({
-            name: honorName,
-            code: honorCode,
-          });
-        }
-      }
-    });
+    // Initialize honors array by mapping the honorsList
+    const honors = honorsList.map((honor) => ({
+      name: honor.name,
+      code: honor.code,
+    }));
 
     // Build final object in the required format
     const honorPayload = {
@@ -155,7 +139,7 @@ const HonorsContainer: React.FC<IHonorsContainer> = ({ selectedSchemeInfoFromLis
   };
 
   const handleFormSubmit = async (values: ICreateHonor) => {
-    const payLoad = transformHonorData(values);
+    const payLoad = transformHonorData(values, honorsList);
 
     const response = await createHonor(payLoad);
     if (response?.data?.success) {
@@ -193,6 +177,7 @@ const HonorsContainer: React.FC<IHonorsContainer> = ({ selectedSchemeInfoFromLis
       handleProgramDropdownChange={handleProgramDropdownChange}
       useGlobalPrefix={useGlobalPrefix}
       handleGlobalPrefixChange={handleGlobalPrefixChange}
+      getPrefixCodeValue={getPrefixCodeValue}
     />
   );
 };
