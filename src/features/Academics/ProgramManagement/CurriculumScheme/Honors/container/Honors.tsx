@@ -82,6 +82,7 @@ const HonorsContainer: React.FC<IHonorsContainer> = ({ selectedSchemeInfoFromLis
     toggleModalOpenHonors();
     honors_form.resetFields();
     setHonorsList([{ uid: generateUID(), name: "", code: "" }]);
+    setUseGlobalPrefix(false);
   };
 
   useEffect(() => {
