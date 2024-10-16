@@ -33,6 +33,7 @@ const HonorsBody: React.FC<IHonorsBody> = ({
   handleRemoveHonor,
   useGlobalPrefix,
   handleGlobalPrefixChange,
+  getPrefixCodeValue,
 }) => {
   return (
     <AntdFlex vertical className="flex-1 ovf-y">
@@ -93,6 +94,8 @@ const HonorsBody: React.FC<IHonorsBody> = ({
             handleRemoveHonor={handleRemoveHonor}
             useGlobalPrefix={useGlobalPrefix}
             handleGlobalPrefixChange={handleGlobalPrefixChange}
+            handleProgramDropdownChange={handleProgramDropdownChange}
+            getPrefixCodeValue={getPrefixCodeValue}
           />
         </NewCustomModal>
       )}

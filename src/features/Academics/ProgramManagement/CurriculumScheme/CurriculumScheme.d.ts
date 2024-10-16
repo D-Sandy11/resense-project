@@ -222,6 +222,7 @@ export interface IHonorsBody {
   curriculumSchemeData?: ISingleCurriculumSchemeFetch;
   useGlobalPrefix: boolean;
   handleGlobalPrefixChange: (e: CheckboxChangeEvent) => Promise<void>;
+  getPrefixCodeValue: () => string;
 }
 
 export interface IFetchHonorsParams {
@@ -303,6 +304,8 @@ export interface IHonorsModalBody {
   handleRemoveHonor?: (uid: string) => void;
   useGlobalPrefix?: boolean;
   handleGlobalPrefixChange?: (e: CheckboxChangeEvent) => Promise<void>;
+  handleProgramDropdownChange?: (value: string, option: IValueLabel) => void;
+  getPrefixCodeValue?: () => string;
 }
 
 export interface ICreateHonor {

@@ -75,6 +75,8 @@ const MinorsContainer: React.FC<IMinorsContainer> = ({ curriculumSchemeData, isB
     setMinorsList((prevList) => prevList.map((minor) => (minor.uid === uid ? { ...minor, [field]: value } : minor)));
   };
 
+  console.log("minors list==>         ", minorsList);
+
   const [isModalOpenMinors, setIsModalOpenMinors] = useState(false);
 
   const { data, isSuccess: isEducationalUnitsFetchSuccess } = useFetchEducationalUnitListQuery();
@@ -105,6 +107,8 @@ const MinorsContainer: React.FC<IMinorsContainer> = ({ curriculumSchemeData, isB
     toggleModalOpenMinors();
     minors_form.resetFields();
     setMinorsList([newMinor]);
+    setUsePrefixCode(false);
+    setSelectedDepartmentCode("");
   };
 
   // Ref to handle the initial fetch logic
@@ -160,34 +164,64 @@ const MinorsContainer: React.FC<IMinorsContainer> = ({ curriculumSchemeData, isB
     };
   }, [setMinorsList, setSelectedOfferedByValue]);
 
-  const transformDataForApiCall = (
+  // const transformDataForApiCall = (
+  //   payload: ISchemeMinorPayload,
+  //   isUniversity: boolean,
+  //   isBosScheme: boolean,
+  // ): IMinorsCreateApiPayload => {
+  //   const { scheme_uid, edu_unit_uid, offered_by_uid, minor_type, ...rest } = payload;
+
+  //   // Ensure `rest` only includes dynamic keys, excluding `scheme_uid`, `edu_unit_uid`, etc.
+  //   const dynamicKeys = Object.keys(rest) as Array<keyof typeof rest>;
+
+  //   const suffixes = Array.from(new Set(dynamicKeys.map((key) => key.split("_").pop())));
+
+  //   const minors = suffixes.map((suffix) => {
+  //     const bosMinorKey = `bos_minor_${suffix}` as keyof typeof rest;
+  //     const minorCodeKey = `minor_code_${suffix}` as keyof typeof rest;
+  //     const minorQualTitleKey = `minor_qualification_title_${suffix}` as keyof typeof rest;
+
+  //     return {
+  //       ...(isBosScheme ? { bos_minor_uid: rest[bosMinorKey] } : { minor_name: rest[bosMinorKey] }),
+  //       minor_code: rest[minorCodeKey],
+  //       minor_qual_title_uid: rest[minorQualTitleKey],
+  //     };
+  //   });
+
+  //   return {
+  //     minor: {
+  //       scheme_uid,
+  //       ...(isUniversity && { edu_unit_uid }), // Include edu_unit_uid only if it's a university
+  //       offered_by_uid,
+  //       minor_type,
+  //       minors,
+  //     },
+  //   };
+  // };
+
+  const transformDataForApiCallUsingMinorsList = (
     payload: ISchemeMinorPayload,
+    minorsList: Array<{
+      uid: string;
+      bos_minor: string;
+      minor_code: string;
+      minor_qualification_title: string;
+    }>,
     isUniversity: boolean,
     isBosScheme: boolean,
   ): IMinorsCreateApiPayload => {
-    const { scheme_uid, edu_unit_uid, offered_by_uid, minor_type, ...rest } = payload;
+    const { scheme_uid, edu_unit_uid, offered_by_uid, minor_type } = payload;
 
-    // Ensure `rest` only includes dynamic keys, excluding `scheme_uid`, `edu_unit_uid`, etc.
-    const dynamicKeys = Object.keys(rest) as Array<keyof typeof rest>;
-
-    const suffixes = Array.from(new Set(dynamicKeys.map((key) => key.split("_").pop())));
-
-    const minors = suffixes.map((suffix) => {
-      const bosMinorKey = `bos_minor_${suffix}` as keyof typeof rest;
-      const minorCodeKey = `minor_code_${suffix}` as keyof typeof rest;
-      const minorQualTitleKey = `minor_qualification_title_${suffix}` as keyof typeof rest;
-
-      return {
-        ...(isBosScheme ? { bos_minor_uid: rest[bosMinorKey] } : { minor_name: rest[bosMinorKey] }),
-        minor_code: rest[minorCodeKey],
-        minor_qual_title_uid: rest[minorQualTitleKey],
-      };
-    });
+    const minors = minorsList.map((minor) => ({
+      ...(isBosScheme ? { bos_minor_uid: minor.bos_minor } : { minor_name: minor.bos_minor }),
+      minor_code: minor.minor_code,
+      minor_qual_title_uid: minor.minor_qualification_title,
+    }));
 
     return {
       minor: {
         scheme_uid,
-        ...(isUniversity && { edu_unit_uid }), // Include edu_unit_uid only if it's a university
+        ...(isUniversity && { edu_unit_uid }), // Include edu_unit_uid if it's a university
         offered_by_uid,
         minor_type,
         minors,
@@ -197,7 +231,10 @@ const MinorsContainer: React.FC<IMinorsContainer> = ({ curriculumSchemeData, isB
 
   const handleFormSubmit = async (values: ISchemeMinorPayload) => {
     // Submit the form values here
-    const payload = transformDataForApiCall(values, isUniversity, isBosScheme);
+    // const payload = transformDataForApiCall(values, isUniversity, isBosScheme);
+    const payload = transformDataForApiCallUsingMinorsList(values, minorsList, isUniversity, isBosScheme);
+
+    console.log(payload, "helu payload");
 
     const response = await createMinor(payload);
     if (response?.data?.success) {
