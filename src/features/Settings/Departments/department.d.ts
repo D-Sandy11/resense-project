@@ -38,6 +38,13 @@ export interface IEditDetails {
   deptCodePreFix?: string;
 }
 
+export interface IEducationalUnitOption extends DefaultOptionType {
+  label: string;
+  value: string;
+  code?: string;
+  type?: string;
+}
+
 export interface ICreateAcademicModal {
   handleChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
   values: IDetails;
@@ -54,7 +61,7 @@ export interface ICreateAcademicModal {
   handleEduLevelChange: (eduLevel: string) => void;
   activeView: string;
   organisationType: string;
-  onEduUnitChanged: (option: React.ReactNode) => void;
+  onEduUnitChanged: (option: IEducationalUnitOption) => void;
   selectedClubbedVal: string;
 }
 
@@ -74,7 +81,7 @@ export interface IEditAcademicModal {
   handleEduLevelChange: (eduLevel: string) => void;
   selectedAction: string;
   organisationType: string;
-  onEduUnitChanged: (option: React.ReactNode) => void;
+  onEduUnitChanged: (option: IEducationalUnitOption) => void;
   selectedClubbedVal: string;
 }
 
@@ -225,7 +232,7 @@ export interface IDepartmentComponent {
   activeView: string;
   setActiveView: (activeView: string) => void;
   organisationType: string;
-  onEduUnitChanged: (option: React.ReactNode) => void;
+  onEduUnitChanged: (option: IEducationalUnitOption) => void;
   selectedClubbedVal: string;
   handleOnSearch: (value: string) => void;
 }
@@ -368,7 +375,7 @@ export interface IDepartmentBodyProps {
   handleEduLevelChange: (eduLevel: string) => void;
   educationalUnitData: IOption[];
   organisationType: string;
-  onEduUnitChanged: (option: React.ReactNode) => void;
+  onEduUnitChanged: (option: IEducationalUnitOption) => void;
   selectedClubbedVal: string;
 }
 

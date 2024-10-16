@@ -14,7 +14,7 @@ import {
   useUpdateEducationalUnitMutation,
 } from "@/features/Settings/EducationalUnit/api";
 
-import { initialValues, educationalActionList } from "@/features/Settings/EducationalUnit/utils";
+import { educationalActionList } from "@/features/Settings/EducationalUnit/utils";
 
 import {
   IEducationalUnitActionPopOverContainer,
@@ -26,7 +26,6 @@ import { DELETE } from "@/features/Settings/constants";
 import { IErrorResponse } from "@/features/Settings/settings";
 import { skipToken } from "@reduxjs/toolkit/query";
 import { RootState } from "@/redux/store";
-// import EducationalUnitModalBody from "../components/EducationalUnitModalBody";
 import { FORM_KEYS } from "@/features/Settings/EducationalUnit/constants";
 
 const { NAME } = FORM_KEYS;
@@ -45,6 +44,8 @@ const EducationalUnitActionPopOverContainer: React.FC<IEducationalUnitActionPopO
   // Create new educational unit modal state and toggle function
   const [isModalOpen, setIsModalOpen] = useState(false);
   const toggleModal = () => setIsModalOpen(!isModalOpen);
+
+  const [initialValues, setInitialValues] = useState<IEducationalData>();
 
   //state to maintain selected action
   const [selectedAction, setSelectedAction] = useState("");
@@ -67,6 +68,10 @@ const EducationalUnitActionPopOverContainer: React.FC<IEducationalUnitActionPopO
 
   useEffect(() => {
     if (educationalUnit) {
+      setInitialValues({
+        name: educationalUnit.data.attributes.name,
+        code: educationalUnit.data.attributes.code,
+      });
       form.setFieldsValue({
         name: educationalUnit.data.attributes.name,
         code: educationalUnit.data.attributes.code,

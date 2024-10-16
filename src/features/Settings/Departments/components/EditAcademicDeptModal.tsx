@@ -17,8 +17,7 @@ import translator from "@/i18n/translator";
 import { closureYearArray, orgType } from "@/features/Settings/Departments/utils";
 
 import { ACADEMIC, CLOSE_PROGRAM } from "@/features/Settings/constants";
-import { IEditAcademicModal } from "@/features/Settings/Departments/department";
-import { DefaultOptionType } from "antd/es/select";
+import { IEditAcademicModal, IEducationalUnitOption } from "@/features/Settings/Departments/department";
 
 const { Title, Text } = Typography;
 
@@ -64,7 +63,7 @@ const EditAcademicDeptModal: React.FC<IEditAcademicModal> = ({
                 }
                 onChange={(value, option) => {
                   setFieldValue("eduUnit", value);
-                  onEduUnitChanged((option as DefaultOptionType).label);
+                  onEduUnitChanged(option as IEducationalUnitOption);
                 }}
                 value={values.eduUnit}
                 options={educationalUnitData}
