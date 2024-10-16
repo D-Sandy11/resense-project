@@ -1511,7 +1511,10 @@
       "selBOSMinor": "Select BOS Minor",
       "entBOSMinor": "Enter BOS Minor",
       "prefixCodeDeptCode": "Prefix scheme code & department code",
-      "entMinCode": "Enter Minor Code"
-    }
+      "entMinCode": "Enter Minor Code",
+      "editM": "Edit Minor",
+      "deleteM": "Delete Minor"
+    },
+    "noCurriculumSchemesCreatedYet": "No Curriculum Schemes created yet!"
   }
 }

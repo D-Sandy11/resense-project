@@ -11,10 +11,7 @@ import SchemeInfoBody from "@/features/Academics/ProgramManagement/CurriculumSch
 import CurriculumSchemeModalBody from "@/features/Academics/ProgramManagement/CurriculumScheme/component/CurriculumSchemeModalBody";
 import HonorsContainer from "@/features/Academics/ProgramManagement/CurriculumScheme/Honors/container/Honors";
 
-import {
-  getCurriculumSchemesActionList,
-  // useCurriculumSchemeItems,
-} from "@/features/Academics/ProgramManagement/CurriculumScheme/utils";
+import { getCurriculumSchemesActionList } from "@/features/Academics/ProgramManagement/CurriculumScheme/utils";
 import { IValueLabel } from "@/features/Academics/EvaluationTools/Tools/Tools";
 import {
   CLONE_CURRICULUM_SCHEME,
@@ -64,6 +61,11 @@ const CurriculumSchemeComponent: React.FC<ICurriculumSchemeComponent> = ({
   handleOnCloneSubmit,
   isBosScheme,
   programListData,
+
+  handleCloneProgramChange,
+  handleRemoveCloneProgram,
+  handleAddCloneModalProgram,
+  cloneProgramListDataToSend,
 }) => {
   const { honor_visible, bos_visible, minor_visible } = selectedScheme || {};
   const isUniversity = orgType === UNIVERSITY;
@@ -221,13 +223,7 @@ const CurriculumSchemeComponent: React.FC<ICurriculumSchemeComponent> = ({
       {/* Searchable List with SchemeInfo, Honors, Minors  */}
       {isUniversity ? (
         <AntdFlex vertical className="mx-1 mt-0.5 flex-1 ovf-y">
-          <CustomTabs
-            className="rs-tab-level1 rs-tab-level-with-top-body-margin"
-            items={levelOneTabs}
-            tabLevel={2}
-
-            // key={`main-content-${selectedSchemeInfoFromList}-${selectedEduLevel}`}
-          />
+          <CustomTabs className="rs-tab-level1 rs-tab-level-with-top-body-margin" items={levelOneTabs} tabLevel={2} />
         </AntdFlex>
       ) : (
         <SchemeContent
@@ -270,6 +266,7 @@ const CurriculumSchemeComponent: React.FC<ICurriculumSchemeComponent> = ({
             handleFormSubmit={handleFormSubmit}
             orgType={orgType}
             programListData={programListData}
+            isBosScheme={isBosScheme}
           />
         </NewCustomModal>
       )}
@@ -290,23 +287,29 @@ const CurriculumSchemeComponent: React.FC<ICurriculumSchemeComponent> = ({
           <CloneSchemeModalBody
             isUniversity={isUniversity}
             // modalPrograms={transformedProgramsForCloneScheme}
-            handleRemoveProgram={handleRemoveProgram}
+            handleRemoveProgram={handleRemoveCloneProgram}
             handleEduLevelChange={handleEduLevelChange}
             eduLevels={eduLevels}
             form={clone_form}
             formName={cloneForm}
-            handleAddModalProgram={handleAddModalProgram}
-            handleProgramChange={handleProgramChange}
+            handleAddModalProgram={handleAddCloneModalProgram}
+            handleProgramChange={handleCloneProgramChange}
             dropDownProgramData={dropDownProgramData}
             selectedEduLevel={selectedEduLevel}
             selectedEduLevelLabel={selectedEduLevelLabel}
             curriculumSchemeOptions={curriculumSchemeOptions}
             selectedSchemeInfoFromList={selectedSchemeInfoFromList}
-            selectedSchemePrograms={selectedSchemePrograms}
+            // selectedSchemePrograms={selectedSchemePrograms}
+            modalPrograms={selectedSchemePrograms}
             handleSchemeSelection={handleSchemeSelection}
+            programListData={cloneProgramListDataToSend}
             // handleSchemeChange={handleSchemeChange}
             // setSelectedSchemeInfoFromList={setSelectedSchemeInfoFromList}
             handleFormSubmit={handleOnCloneSubmit}
+            handleSchemeInfoClick={handleSchemeInfoClick}
+            // handleCloneProgramChange={handleCloneProgramChange}
+            // handleRemoveCloneProgram={handleRemoveCloneProgram}
+            // handleAddCloneModalProgram={handleAddCloneModalProgram}
           />
         </NewCustomModal>
       )}

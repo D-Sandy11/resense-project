@@ -71,9 +71,15 @@ const CurriculumSchemeActionPopoverContainer: React.FC<ICurriculumSchemeActionPo
 
   const { data: allEduLevels } = useFetchEduLevelsQuery();
 
-  const { data } = useFetchCurriculumSchemesQuery(
+  const { data, refetch: refetchSingleCurriculumScheme } = useFetchCurriculumSchemesQuery(
     isModalOpen && !isDeleteAction ? { uid: item?.uid || "" } : skipToken,
   );
+
+  useEffect(() => {
+    if (isModalOpen) {
+      refetchSingleCurriculumScheme();
+    }
+  }, [refetchSingleCurriculumScheme, isModalOpen]);
 
   const selectedCurriculumSchemeData = data?.data?.attributes;
 
@@ -151,15 +157,6 @@ const CurriculumSchemeActionPopoverContainer: React.FC<ICurriculumSchemeActionPo
       if (response?.data?.success) {
         toggleModal();
         form.resetFields();
-
-        // if (curriculumSchemesProgramListData?.data?.curriculum_scheme_list.length) {
-        // const firstSchemeId = curriculumSchemesProgramListData.data?.curriculum_scheme_list[0].value;
-
-        // Set the first curriculum scheme ID as the selected scheme info
-        // handleSchemeInfoClick(firstSchemeId);
-        // navigate(CURR_SCHEME);
-        // }
-        // dispatch(curriculumSchemesApi.util.invalidateTags([CURRICULUM_SCHEMES_API]));
       }
     } catch (error) {
       console.error("error during course curriculum deletion: ", error);
@@ -273,6 +270,7 @@ const CurriculumSchemeActionPopoverContainer: React.FC<ICurriculumSchemeActionPo
           dropDownProgramData={dropDownProgramData}
           matchedEduLevel={matchedEduLevel}
           programListData={programListDataToSend}
+          isBosScheme={isBosScheme}
         />
       )}
     </NewCustomActionPopoverComponent>

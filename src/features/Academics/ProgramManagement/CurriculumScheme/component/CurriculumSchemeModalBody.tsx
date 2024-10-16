@@ -55,6 +55,7 @@ const CurriculumSchemeModalBody: React.FC<ICurriculumSchemeModalBody> = ({
   curriculumSchemeName,
   matchedEduLevel,
   programListData,
+  isBosScheme,
 }) => {
   const isUniversity = orgType === UNIVERSITY;
 
@@ -177,7 +178,7 @@ const CurriculumSchemeModalBody: React.FC<ICurriculumSchemeModalBody> = ({
                       <AntdSelect
                         placeholder={translator("programManagement.curriculum-scheme.placeholder.scheme-type")}
                         options={curriculumSchemeTypeDropdownData()}
-                        disabled={isUniversity}
+                        disabled={isUniversity && isBosScheme}
                       />
                     </Item>
                   </AntdCol>
@@ -203,21 +204,6 @@ const CurriculumSchemeModalBody: React.FC<ICurriculumSchemeModalBody> = ({
                 </AntdRow>
 
                 <AntdDivider className="mb-0" />
-
-                {/* Mapped Programs */}
-                {/* <AntdRow gutter={152} className="px-0.5">
-                  <AntdCol>
-                    <Text className="fs-5 fw-medium">
-                      {translator("programManagement.curriculum-scheme.m-programs")}
-                    </Text>
-                  </AntdCol>
-
-                  <AntdCol span={5}>
-                    <AntdTooltip title={""}>
-                      <InfoCircleOutlined style={{ color: themeConfig.token.secondaryGrey }} />
-                    </AntdTooltip>
-                  </AntdCol>
-                </AntdRow> */}
 
                 <AntdFlex className="px-0.5" gap="small">
                   <Text className="fs-5 fw-medium">{translator("programManagement.curriculum-scheme.m-programs")}</Text>
