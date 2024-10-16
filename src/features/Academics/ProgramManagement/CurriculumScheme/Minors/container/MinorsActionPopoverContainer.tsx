@@ -147,7 +147,6 @@ const MinorsActionPopoverContainer: React.FC<IMinorsActionPopoverContainer> = ({
   const handleOnUpdate = async (values: ISchemeMinorPayload) => {
     try {
       const payLoad = transformDataForApiCall(values, isUniversity, isBosScheme);
-      console.log("kaye bhai payload, ", payLoad);
 
       const response = await updateMinor({ uid: item.attributes.uid, minor: payLoad });
       const { data } = response;
