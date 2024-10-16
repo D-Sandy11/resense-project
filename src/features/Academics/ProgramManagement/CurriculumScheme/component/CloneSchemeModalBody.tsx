@@ -12,7 +12,7 @@ import {
 } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
 import "../styles.scss";
-import React, { useEffect } from "react";
+import React, { useEffect, useMemo } from "react";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import { ALPHANUMERIC_TWO_TO_SIX } from "@/utils/constants/validateConstant";
 import { TIER_I } from "@/features/Academics/EvaluationTools/Tools/constants";
@@ -40,8 +40,10 @@ const CloneSchemeModalBody: React.FC<ICloneSchemeModalBody> = ({
   selectedEduLevelLabel,
   handleEduLevelChange,
   curriculumSchemeOptions,
-  selectedSchemePrograms,
-  handleSchemeSelection,
+  modalPrograms,
+  // handleSchemeSelection,
+  programListData,
+  handleSchemeInfoClick,
   // setSelectedSchemeInfoFromList,
   //   handleSchemeChange,
 }) => {
@@ -53,14 +55,19 @@ const CloneSchemeModalBody: React.FC<ICloneSchemeModalBody> = ({
   }, [selectedEduLevel, form]);
 
   useEffect(() => {
-    if (selectedSchemePrograms) {
-      selectedSchemePrograms.forEach((program) => {
+    if (modalPrograms) {
+      modalPrograms.forEach((program) => {
         form.setFieldsValue({
           [`program_${program.uid}`]: program.programUid,
         });
       });
     }
-  }, [selectedSchemePrograms]);
+  }, [modalPrograms, form, handleSchemeInfoClick]);
+
+  // To check if an option should be disabled
+  const isOptionDisabled = useMemo(() => {
+    return (optionValue: string) => modalPrograms?.some((program) => program.programUid === optionValue);
+  }, [modalPrograms]);
 
   return (
     <AntdForm form={form} layout="vertical" name={formName} onFinish={handleFormSubmit}>
@@ -89,13 +96,12 @@ const CloneSchemeModalBody: React.FC<ICloneSchemeModalBody> = ({
             <AntdCol span={12} className="mb-0">
               <AntdFlex vertical>
                 <CustomAsteriskMark value={translator("programManagement.curriculum-scheme.cs")} />
-                <Item name="scheme_uid">
+                <Item name="scheme_uid" initialValue={curriculumSchemeOptions && curriculumSchemeOptions[0].value}>
                   <AntdSelect
                     placeholder={translator("programManagement.curriculum-scheme.placeholder.curr-scheme")}
                     options={curriculumSchemeOptions}
                     onChange={(value) => {
-                      // setSelectedSchemeInfoFromList(value);
-                      handleSchemeSelection(value);
+                      handleSchemeInfoClick(value);
 
                       form.setFieldsValue({
                         scheme_uid: value,
@@ -107,6 +113,7 @@ const CloneSchemeModalBody: React.FC<ICloneSchemeModalBody> = ({
             </AntdCol>
           </AntdRow>
         </AntdFlex>
+
         {/* New Scheme Details */}
         <AntdFlex vertical={true} gap={5} className="custom-flex-background mb-1">
           <Text className="fw-bold primary-text">
@@ -198,7 +205,7 @@ const CloneSchemeModalBody: React.FC<ICloneSchemeModalBody> = ({
             >
               {/* Add mapped programs */}
               <AntdFlex vertical>
-                {selectedSchemePrograms?.map((program, index) => {
+                {modalPrograms?.map((program, index) => {
                   const { uid } = program;
                   return (
                     <AntdFlex
@@ -226,13 +233,20 @@ const CloneSchemeModalBody: React.FC<ICloneSchemeModalBody> = ({
                           <AntdSelect
                             showSearch
                             value={uid} // Use `uid` here
-                            options={dropDownProgramData}
+                            // options={dropDownProgramData}
+                            options={(index === 0 ? dropDownProgramData : programListData)?.map(
+                              (option: IValueLabel) => ({
+                                ...option,
+                                disabled: isOptionDisabled(option.value) && option.value !== program.programUid,
+                              }),
+                            )}
                             onChange={(value) => handleProgramChange(uid, value)} // Pass uid instead of index
+                            disabled={modalPrograms.length > 1 && index === 0 && !!modalPrograms[0]?.programUid}
                           />
                         </Item>
                       </AntdFlex>
                       <AntdFlex>
-                        {selectedSchemePrograms.length > 1 && index >= 1 && (
+                        {modalPrograms.length > 1 && index >= 1 && (
                           <AntdButton
                             type="text"
                             className="p-0.5 p-abs mr-16"

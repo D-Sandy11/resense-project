@@ -34,9 +34,14 @@ const MinorsBody: React.FC<IMinorsBody> = ({
   isBosScheme,
   minorsData,
   handleFormSubmit,
+  usePrefixCode,
+  setUsePrefixCode,
+  selectedDepartmentCode,
+  setSelectedDepartmentCode,
+  getPrefixCodeValue,
 }) => {
   return (
-    <AntdFlex vertical className="flex-1 ovf-y">
+    <AntdFlex vertical className="flex-1 ovf-auto">
       <AntdFlex className="ml-1 mt-1">{translator("programManagement.minors.title")}</AntdFlex>
       <AntdFlex justify="end" className="mx-1">
         <AntdButton onClick={toggleModalOpen}> {translator("programManagement.minors.create")}</AntdButton>
@@ -105,6 +110,11 @@ const MinorsBody: React.FC<IMinorsBody> = ({
             handleOfferedByDropdownChange={handleOfferedByDropdownChange}
             isBosScheme={isBosScheme}
             handleFormSubmit={handleFormSubmit}
+            usePrefixCode={usePrefixCode}
+            setUsePrefixCode={setUsePrefixCode}
+            selectedDepartmentCode={selectedDepartmentCode}
+            setSelectedDepartmentCode={setSelectedDepartmentCode}
+            getPrefixCodeValue={getPrefixCodeValue}
           />
         </NewCustomModal>
       )}

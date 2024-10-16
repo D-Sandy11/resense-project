@@ -20,7 +20,6 @@ import {
   useFetchOfferedByListQuery,
 } from "../../api";
 import { generateUID } from "../../utils";
-// import { useFetchMinorQualificationTitlesQuery } from "@/features/Settings/AcademicMasters/MinorQualificationTitles/api";
 import MinorsBody from "../component/MinorsBody";
 
 const MinorsContainer: React.FC<IMinorsContainer> = ({ curriculumSchemeData, isBosScheme }) => {
@@ -29,6 +28,14 @@ const MinorsContainer: React.FC<IMinorsContainer> = ({ curriculumSchemeData, isB
   const [selectedEducationUnitValue, setSelectedEducationUnitValue] = useState<string>("");
 
   const [selectedOfferedByValue, setSelectedOfferedByValue] = useState<string>("");
+  const [usePrefixCode, setUsePrefixCode] = useState(false);
+  const [selectedDepartmentCode, setSelectedDepartmentCode] = useState("");
+
+  const getPrefixCodeValue = () => {
+    if (usePrefixCode) return `${curriculumSchemeData?.code || ""}${selectedDepartmentCode}`;
+    else return "";
+  };
+
   const [createMinor] = useCreateMinorMutation();
 
   const [minorsList, setMinorsList] = useState([
@@ -249,6 +256,11 @@ const MinorsContainer: React.FC<IMinorsContainer> = ({ curriculumSchemeData, isB
       isBosScheme={isBosScheme}
       handleFormSubmit={handleFormSubmit}
       minorsData={minorsData?.data}
+      usePrefixCode={usePrefixCode}
+      setUsePrefixCode={setUsePrefixCode}
+      selectedDepartmentCode={selectedDepartmentCode}
+      setSelectedDepartmentCode={setSelectedDepartmentCode}
+      getPrefixCodeValue={getPrefixCodeValue}
       // handlePrefixCodeChange={handlePrefixCodeChange}
       // getPrefixCodeValue={getPrefixCodeValue}
       // usePrefixCode={usePrefixCode}

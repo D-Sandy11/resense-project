@@ -15,6 +15,7 @@ import { DELETE, EDIT } from "@/features/Settings/constants";
 import HonorsActionPopoverContainer from "./Honors/container/HonorsActionPopoverContainer";
 import { FormInstance, RuleObject } from "antd/es/form";
 import BOSMinorsActionPopoverContainer from "./BOSMinor/container/BOSMinorsActionPopoverContainer";
+import MinorsActionPopoverContainer from "./Minors/container/MinorsActionPopoverContainer";
 
 // Function to generate unique IDs
 export const generateUID = () => Math.random().toString(36).substr(2, 9);
@@ -134,6 +135,7 @@ export const getHonorsActionList = (isDeleteable: boolean): Array<IAction> => {
 
   return actionList;
 };
+
 export const transformPrograms = (programs: IProgram[]): ITransformedProgram[] => {
   return programs.map(({ value, label }) => ({
     uid: generateUID(),
@@ -251,6 +253,29 @@ export const minorTypeFilters = () => [
   },
 ];
 
+export const getMinorsActionList = (isDeleteable: boolean): Array<IAction> => {
+  const actionList: Array<IAction> = [
+    {
+      key: EDIT,
+      value: "modal.edit",
+      modalTitle: translator("programManagement.minors.editM"),
+    },
+
+    // Conditionally include the delete action
+    ...(isDeleteable
+      ? [
+          {
+            key: DELETE,
+            value: "modal.delete",
+            modalTitle: translator("programManagement.minors.deleteM"),
+          },
+        ]
+      : []),
+  ];
+
+  return actionList;
+};
+
 export const minorsColumns = (isUniversity: boolean): IMinorColumns[] => {
   const baseColumns: IMinorColumns[] = [
     {
@@ -295,25 +320,19 @@ export const minorsColumns = (isUniversity: boolean): IMinorColumns[] => {
       dataIndex: ["attributes", "minor_qual_title"],
       key: "minor-qual-title",
     },
+    {
+      title: "",
+      key: "operation",
+      fixed: RIGHT,
+      ...onCellStyle(70),
+
+      render: (item: ISchemeMinorResponse) => {
+        const isDeleteable = item?.attributes?.is_deleteable; // Get the is-deleteable flag
+        const actionList = getMinorsActionList(isDeleteable ?? false); // passing the flag
+        return <MinorsActionPopoverContainer item={item} actionList={actionList} />;
+      },
+    },
   ];
 
   return baseColumns;
 };
-
-export const variableName = [
-  {
-    value: "0152072e-8b9a-4f05-b54d-a3a059675b54",
-    label: "HSC - Hello 1",
-    minor_qual_title: { value: "e877f675-d636-47c5-af3a-93d467ca0478", label: "Title 4" },
-    // minor_qual_title: "Title 4",
-    // minor_qual_title_uid: "e877f675-d636-47c5-af3a-93d467ca0478",
-  },
-  {
-    value: "00409209-6741-4fb5-b548-550282d0f75d",
-    label: "BMC23 - BOS Minor 23",
-    minor_qual_title: { value: "e877f675-d636-47c5-af3a-93d467ca0478", label: "Title 4" },
-
-    // minor_qual_title: "Title 4",
-    // minor_qual_title_uid: "e877f675-d636-47c5-af3a-93d467ca0478",
-  },
-];

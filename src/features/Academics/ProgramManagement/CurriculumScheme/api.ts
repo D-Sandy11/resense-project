@@ -35,6 +35,7 @@ import {
   ICreateSchemeMinorResponse,
   IMinorsCreateApiPayload,
   IGetSchemeMinorsResponse,
+  IGetSingleMinorResponse,
 } from "./CurriculumScheme";
 import { CURRICULUM_SCHEME_LIST } from "./constants";
 
@@ -86,7 +87,6 @@ const curriculumSchemesApi = createApi({
         url: `${CURRICULUM_SCHEMES}/${uid}`,
         method: GET,
       }),
-      providesTags: [CURRICULUM_SCHEMES_API],
     }),
 
     fetchProgramList: builder.query<IFetchProgramsListResponse, { program_uid: string; bos_scheme: boolean }>({
@@ -249,6 +249,32 @@ const curriculumSchemesApi = createApi({
       }),
       providesTags: [MINORS_API],
     }),
+
+    fetchMinor: builder.query<IGetSingleMinorResponse, { uid: string }>({
+      query: ({ uid }) => ({
+        url: `${SCHEME_MINORS}/${uid}`,
+        method: GET,
+      }),
+    }),
+
+    deleteMinor: builder.mutation<IFetchHonorResponse, string>({
+      query: (uid) => ({
+        url: `${SCHEME_MINORS}/${uid}`,
+        method: DELETE,
+        showSuccesNotification: true,
+      }),
+      invalidatesTags: [MINORS_API],
+    }),
+
+    updateMinor: builder.mutation<ICreateSchemeMinorResponse, { uid: string; minor: IMinorsCreateApiPayload }>({
+      query: ({ uid, minor }) => ({
+        url: `${SCHEME_MINORS}/${uid}`,
+        method: PUT,
+        data: { minor: minor.minor },
+        showSuccesNotification: true,
+      }),
+      invalidatesTags: [MINORS_API],
+    }),
   }),
 });
 
@@ -274,6 +300,9 @@ export const {
   useFetchProgramListQuery,
   useCreateMinorMutation,
   useFetchMinorsQuery,
+  useFetchMinorQuery,
+  useDeleteMinorMutation,
+  useUpdateMinorMutation,
 } = curriculumSchemesApi;
 
 export default curriculumSchemesApi;
