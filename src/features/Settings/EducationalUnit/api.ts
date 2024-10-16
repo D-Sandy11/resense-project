@@ -12,7 +12,7 @@ import {
 const educationalUnitApi = createApi({
   reducerPath: "educationalUnitApi",
   baseQuery: axiosBaseQuery(),
-  tagTypes: ["educationalUnitList"],
+  tagTypes: ["educationalUnitList", "educationalUnit"],
   endpoints: (builder) => ({
     fetchEducationalUnitList: builder.query<IEducationalUnitApiResponse, void>({
       query: (data) => ({
@@ -46,7 +46,7 @@ const educationalUnitApi = createApi({
         method: GET,
         showSuccesNotification: false,
       }),
-      providesTags: ["educationalUnitList"],
+      providesTags: ["educationalUnit"],
     }),
     deleteEducationalUnit: builder.mutation<void, string>({
       query: (educationalId) => ({
