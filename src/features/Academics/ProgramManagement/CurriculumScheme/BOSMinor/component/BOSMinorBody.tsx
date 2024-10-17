@@ -24,6 +24,7 @@ const BOSMinorsBody: React.FC<IBOSMinorsBody> = ({
   curriculumSchemeData,
   minorsQualificationListData,
   bosMinorsTableData,
+  // handleTableChange,
 }) => {
   return (
     <AntdFlex vertical className="flex-1 ovf-y">
@@ -37,8 +38,11 @@ const BOSMinorsBody: React.FC<IBOSMinorsBody> = ({
         <CustomTable
           scroll={{ x: true, y: "true" }}
           dataSource={bosMinorsTableData || []}
-          columns={bosMinorsColumns()}
+          columns={bosMinorsColumns(bosMinorsListData || [])}
           className="rs-org-scroll-table"
+          // onChange={(_, filters: Record<string, string[]>) => {
+          //   handleTableChange(_, filters);
+          // }}
         />
       </AntdFlex>
       {isModalOpenBOSMinors && (
