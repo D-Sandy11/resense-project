@@ -54,9 +54,9 @@ const ProgramStructureContainer: React.FC<IProgramStructureContainer> = ({ form,
 
   // To fetch program structure options
   const { data: programStructureOption } = useFetchProgramStructureOptionsQuery(
-    form.getFieldValue(FY_ACADEMICS_APPLICABLE)
-      ? { type: "f" }
-      : { with_ay_wise_placement_of_terms: "y", with_class_durations_one: "y" },
+    form.getFieldValue(FY_ACADEMICS_APPLICABLE) !== null && form.getFieldValue(FY_ACADEMICS_APPLICABLE) == true
+      ? { with_ay_wise_placement_of_terms: "y", with_class_durations_one: "y", type: "f" }
+      : { type: "f" },
   );
 
   const programStructureData = data?.data?.attributes;

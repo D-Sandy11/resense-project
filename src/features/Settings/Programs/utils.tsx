@@ -785,6 +785,9 @@ export const validateDetailsWithRequiredVal = (fieldName: string, columns: IColu
   return (_: unknown, value: any[]) => {
     return new Promise<void>((resolve, reject) => {
       if (!value || !Array.isArray(value)) {
+        if (fieldName == YEARS_DATA) {
+          fieldName = "Multiple exit";
+        }
         return reject(new Error(`${fieldName} must be an array.`));
       }
 
