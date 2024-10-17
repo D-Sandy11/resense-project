@@ -521,14 +521,14 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
       <AntdFlex
         vertical
         gap={20}
-        style={{ display: isFyAcademicsApplicable || isBranchTransferApplicable ? "block" : "none" }}
+        style={{ display: isFyAcademicsApplicable || isBranchTransferApplicable ? "flex" : "none" }}
       >
         <AntdTypography.Text className="fs-5 fw-medium">
           {translator("settings.program.programInfo.applicabilitydetails")}
         </AntdTypography.Text>
         <AntdFlex vertical className="px-0.5">
           <AntdRow gutter={152}>
-            <AntdCol span={8} style={{ display: isFyAcademicsApplicable ? "block" : "none" }}>
+            <AntdCol span={8} style={{ display: isFyAcademicsApplicable ? "flex" : "none" }} className="flex-column">
               <CustomAsteriskMark
                 value={translator("settings.program.programInfo.label.firstYearDepartmentApplicable")}
                 hidden={!isFyAcademicsApplicable}
@@ -550,7 +550,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 </AntdRadio.Group>
               </AntdForm.Item>
             </AntdCol>
-            <AntdCol span={8} style={{ display: isBranchTransferApplicable ? "block" : "none" }}>
+            <AntdCol span={8} style={{ display: isBranchTransferApplicable ? "flex" : "none" }} className="flex-column">
               <CustomAsteriskMark
                 value={translator("settings.program.programInfo.label.branchTransferApplicable")}
                 hidden={!isBranchTransferApplicable}

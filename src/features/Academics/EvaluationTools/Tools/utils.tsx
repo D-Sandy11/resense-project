@@ -284,9 +284,9 @@ export const transformData = (
         : {
             [typeof values.choose_methods === "string" ? values.choose_methods : ""]:
               typeof values.choose_methods === "string"
-                ? chooseMethodValues?.data.tool_assessment_method_list.find(
+                ? (chooseMethodValues?.data.tool_assessment_method_list.find(
                     (item) => item.value === values.choose_methods,
-                  )?.label ?? values.choose_methods
+                  )?.label ?? values.choose_methods)
                 : "",
           },
       dependent_tools: dependentTools?.reduce((acc: Record<string, string>, tool) => {

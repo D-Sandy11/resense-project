@@ -19,7 +19,7 @@ import { useUploadDocumentMutation } from "@/shared/DigitalOceanDocsUtils/api";
 import { useFetchProgramStructureConstantsQuery } from "@/features/Settings/AcademicMasters/ProgramStructures/api";
 
 import { SCHEMA_NAMES } from "@/shared/DigitalOceanDocsUtils/constants";
-import { DEPARTMENT, FORM_KEYS, PROGRAM_STATUS, PROGRAM_TYPE } from "../../constants";
+import { CREATE, DEPARTMENT, FORM_KEYS, PROGRAM_STATUS, PROGRAM_TYPE, UPDATE } from "../../constants";
 import { SUCCESS } from "@/utils/constants/appConstants";
 import { PROGRAM_TYPES } from "@/features/Settings/constants";
 import { IDocumentsPathArray } from "@/features/Settings/ErpCoordinator/containers/ErpCoordinatorListing";
@@ -193,6 +193,7 @@ const DepartmentLevel: React.FC = () => {
       const updatedValues = {
         ...values,
         term_display_pref: values.term_display_pref === "" ? null : values.term_display_pref,
+        action_type: currentStep === 3 ? CREATE : UPDATE,
       };
 
       const response: any = await updateProgram({

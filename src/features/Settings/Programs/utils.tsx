@@ -539,6 +539,10 @@ export const updatedInitialValues = (programData: any | undefined, processedData
     initialValues[DOUBLE_MINOR] = processedData["double_minor"];
   }
 
+  if (processedData && processedData[YEARS_DATA]) {
+    initialValues[YEARS_DATA] = processedData[YEARS_DATA];
+  }
+
   if (processedData && processedData["program_intake"]) {
     initialValues[PROGRAM_INTAKE] =
       processedData["program_intake"] == ""
@@ -752,7 +756,7 @@ export const processProgramQualTitle = (data: any) => {
       const key = attributes.is_basic
         ? isMultipleExit
           ? attributes.applicable_for_class?.toString()
-          : "years_data"
+          : YEARS_DATA
         : attributes?.advanced_qual_title_type;
 
       if (!result[key]) {
