@@ -143,6 +143,7 @@ const CustomStepperModal: React.FC<ICustomStepperModal> = ({
     handleOnCancel();
     setCurrentStep(0);
     form.resetFields();
+    form.resetFields();
     //setIsDirty(false);
   };
 
