@@ -172,6 +172,7 @@ const ProgramStructureModal: React.FC<IProgramStructureModal> = ({
                   dataSource={classDetails}
                   columns={examPatterColumn()}
                   isPagination={false}
+                  scroll={{ x: true }}
                   className="table-with-footer class-details-table"
                 />
               </AntdRow>

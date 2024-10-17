@@ -148,19 +148,31 @@ export const CustomEditableRowTable = <T extends object>({
 
     return {
       ...col,
-      onCell: (record: T) => ({
-        record,
-        //editable: col.editable && (record as any).is_editable,
-        editable: col.editable,
-        dataIndex: col.dataIndex,
-        title: col.title,
-        handleSave,
-        inputType: col.inputType || "text",
-        selectOptions: col.selectOptions || [],
-        placeholderOptions: col.placeholderOptions || [],
-        onSelectChange: (value: string) => onSelectChange(value, record, col.dataIndex as string),
-        validationRules: col.validationRules || [],
-      }),
+      onCell: (record: T) => {
+        let selectOptions = col.selectOptions || [];
+
+        // Dynamically filter select options for 'applicable_till' based on 'applicable_from'
+        if (col.dataIndex === "applicable_till" && (record as any).applicable_from) {
+          const applicableFromYear = parseInt((record as any).applicable_from.split("-")[0], 10);
+          selectOptions = selectOptions.filter((year) => {
+            const yearStart = parseInt(year.value.split("-")[0], 10);
+            return yearStart > applicableFromYear; // only years greater than applicable_from
+          });
+        }
+
+        return {
+          record,
+          editable: col.editable,
+          dataIndex: col.dataIndex,
+          title: col.title,
+          handleSave,
+          inputType: col.inputType || "text",
+          selectOptions, // Use dynamically filtered options here
+          placeholderOptions: col.placeholderOptions || [],
+          onSelectChange: (value: string) => onSelectChange(value, record, col.dataIndex as string),
+          validationRules: col.validationRules || [],
+        };
+      },
     };
   });
 
