@@ -75,8 +75,6 @@ const MinorsContainer: React.FC<IMinorsContainer> = ({ curriculumSchemeData, isB
     setMinorsList((prevList) => prevList.map((minor) => (minor.uid === uid ? { ...minor, [field]: value } : minor)));
   };
 
-  console.log("minors list==>         ", minorsList);
-
   const [isModalOpenMinors, setIsModalOpenMinors] = useState(false);
 
   const { data, isSuccess: isEducationalUnitsFetchSuccess } = useFetchEducationalUnitListQuery();
@@ -233,8 +231,6 @@ const MinorsContainer: React.FC<IMinorsContainer> = ({ curriculumSchemeData, isB
     // Submit the form values here
     // const payload = transformDataForApiCall(values, isUniversity, isBosScheme);
     const payload = transformDataForApiCallUsingMinorsList(values, minorsList, isUniversity, isBosScheme);
-
-    console.log(payload, "helu payload");
 
     const response = await createMinor(payload);
     if (response?.data?.success) {

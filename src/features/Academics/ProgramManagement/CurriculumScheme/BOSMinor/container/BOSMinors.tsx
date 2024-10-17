@@ -14,6 +14,8 @@ import {
 const BOSMinorsContainer: React.FC<IBOSMinorsContainer> = ({ curriculumSchemeData }) => {
   const [bos_minors_form] = AntdForm.useForm();
   const [isModalOpenBOSMinors, setIsModalOpenBOSMinors] = useState(false);
+  // const [filters, setFilters] = useState<Record<string, string[]>>({});
+
   const [bosMinorsList, setBosMinorsList] = useState([
     { uid: generateUID(), bos_minor: "", bos_minor_code: "", minor_qualification_title: "" },
   ]);
@@ -28,8 +30,6 @@ const BOSMinorsContainer: React.FC<IBOSMinorsContainer> = ({ curriculumSchemeDat
   const fetchMinorsQualificationListData = data?.data?.minor_qual_title_list;
 
   const bosMinorsTableData = fetchBOSMinors?.data;
-
-  // Handle adding a new BOS Minor
   const handleAddBOSMinor = () => {
     const newBOSMinor = {
       uid: generateUID(),
