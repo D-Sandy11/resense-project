@@ -59,3 +59,5 @@ export const SELECTED_PROGRAM_TYPE = {
 
 //constants for file types
 export const PROGRAM = "Program";
+export const CREATE = "create";
+export const UPDATE = "update";

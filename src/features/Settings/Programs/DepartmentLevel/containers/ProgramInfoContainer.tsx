@@ -387,6 +387,13 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
     return false;
   };
 
+  // const handleViewFileClick = (file: any) => {
+  //   //console.log("filePath ---->", file);
+  //   const filePath = file?.originFileObj ? file?.originFileObj?.attributes.url : file?.attributes.url;
+
+  //   s3ClientSingleton.viewFile(filePath);
+  // };
+
   // Custom file list renderer for upload file field
   const customItemRender = () => {
     if (!selectedDocument || selectedDocument.length === 0) return null;
@@ -406,14 +413,17 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
         </AntdFlex>
         <AntdFlex>
           {!isViewMode && (
-            <AntdButton
-              type="text"
-              className="p-0.5"
-              style={{ position: "absolute", right: "16px" }}
-              onClick={() => handleRemoveFile(file)}
-            >
-              <DELETE_BUTTON />
-            </AntdButton>
+            <AntdFlex>
+              {/* <EyeOutlined onClick={() => handleViewFileClick(file)} /> */}
+              <AntdButton
+                type="text"
+                className="p-0.5"
+                style={{ position: "absolute", right: "16px" }}
+                onClick={() => handleRemoveFile(file)}
+              >
+                <DELETE_BUTTON />
+              </AntdButton>
+            </AntdFlex>
           )}
         </AntdFlex>
       </AntdFlex>

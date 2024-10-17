@@ -14,7 +14,7 @@ import { useUploadDocumentMutation } from "@/shared/DigitalOceanDocsUtils/api";
 import { useFetchProgramStructureConstantsQuery } from "@/features/Settings/AcademicMasters/ProgramStructures/api";
 
 import { SCHEMA_NAMES } from "@/shared/DigitalOceanDocsUtils/constants";
-import { FORM_KEYS, INSTITUTE, PROGRAM_STATUS, PROGRAM_TYPE } from "../../constants";
+import { CREATE, FORM_KEYS, INSTITUTE, PROGRAM_STATUS, PROGRAM_TYPE, UPDATE } from "../../constants";
 import { SUCCESS } from "@/utils/constants/appConstants";
 import { PROGRAM_TYPES } from "@/features/Settings/constants";
 import { IDocumentsPathArray } from "@/features/Settings/ErpCoordinator/containers/ErpCoordinatorListing";
@@ -166,6 +166,7 @@ const InstituteLevel: React.FC = () => {
             ...values,
             status: currentStep === 3 && !isDraft ? PROGRAM_STATUS.ACTIVE : "",
             sub_type: INSTITUTE,
+            action_type: currentStep === 3 ? CREATE : UPDATE,
           },
           draft: isDraft,
         },

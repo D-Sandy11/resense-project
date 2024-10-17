@@ -336,17 +336,19 @@ const InstituteProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, 
     }
   };
 
-  //Handle on file change
   const onFileChange = (info: UploadChangeParam<UploadFile<File>>) => {
-    const fileList: any = info.fileList;
+    const { fileList } = info;
+    // Map the fileList to an array of file objects that we want to store in the form
+    const formattedFileList = fileList.map((file) => ({
+      uid: file.uid,
+      name: file.name,
+      status: file.status ?? "done",
+      originFileObj: file.originFileObj as File,
+    }));
 
+    // Set the form field to the formatted file list
     form.setFieldsValue({
-      [DOCUMENT]: {
-        uid: fileList[0].uid,
-        name: fileList[0].name,
-        status: fileList[0].status ?? "done",
-        originFileObj: fileList[0].originFileObj as File,
-      },
+      [DOCUMENT]: formattedFileList,
     });
   };
 

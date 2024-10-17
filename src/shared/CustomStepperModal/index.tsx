@@ -193,7 +193,7 @@ const CustomStepperModal: React.FC<ICustomStepperModal> = ({
                   Back
                 </AntdButton>
               )}
-              {isDraftButton && (
+              {isDraftButton && status !== PROGRAM_STATUS.ACTIVE && (
                 <AntdButton form="wizardForm" danger={isDanger} type="default" onClick={handleDraftClick}>
                   {"Save as Draft"}
                 </AntdButton>
