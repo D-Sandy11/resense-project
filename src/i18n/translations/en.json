@@ -1228,6 +1228,32 @@
       }
     }
   },
+  "timetable":{
+    "title": "Timetable",
+    "parent": "Academics",
+    "childTitle1": "General Sessions",
+    "coulmnTitle": {
+      "generalSession": "General Session", 
+      "action": "Action"
+    },
+    "placeholder": {
+      "searchPlaceholder": "Search by Session Name",
+      "creategeneralSessionplaceholder": "Enter General Session"
+    },
+    "button": {
+      "create": "Create New Session",
+      "delete": "Delete",
+      "update": "Update",
+      "cancel": "cancel",
+      "downloadReport": "Download Report",
+      "bulkImport": "Bulk Import"
+    },
+    "modal": {
+        "editModalTitle": "Edit General Session!",
+        "deleteModalTitle": "Delete General Session!",
+        "createGeneralSession": "Create new General Session!"
+    }
+  }, 
   "evaluationTools": {
     "title": "Evaluation Tools",
     "parent": "Academics",
