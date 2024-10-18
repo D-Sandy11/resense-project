@@ -64,6 +64,7 @@ export const EMPLOYEES_ROUTES = {
   GENDER: "gender",
   APPOINTMENT_TYPE: "appointment-type",
   DESIGNATION: "designation",
+  SALUTATIONS: "salutation",
 
   //employee login
   EMPLOYEE_LOGINS: "employee-logins",

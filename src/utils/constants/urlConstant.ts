@@ -132,3 +132,7 @@ export const ACCESS_RIGHTS_API_ENDPOINTS = {
   CREATE_MULTIPLE_BY_EDU_LEVEL: "create_multiple_by_edu_level",
   DEFAULT_ACCESS_RIGHTS: "default_access_rights",
 };
+
+export const EMPLOYEE_MASTERS = {
+  EMP_SALUTATIONS: "salutations",
+};

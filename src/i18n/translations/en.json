@@ -740,6 +740,14 @@
       "addPlaceholder": "Enter Appointment Type",
       "editModalTitle": "Edit Appointment Type",
       "deleteModalTitle": "Delete Appointment Type"
+    },
+    "salutations": {
+      "title": "Salutations",
+      "addNewSalutation": "+ New Salutations",
+      "import": "Import",
+      "index": "Salutation",
+      "create": "Create Salutations",
+      "addSalutation": "Add New Salutation"
     }
   },
   "employeeFormFields": {

@@ -11,8 +11,9 @@ import { AntdFlex, AntdTypography } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
 
 import { EMPLOYEES_ROUTES } from "@/utils/constants/routeConstants";
+import SalutationsContainer from "@/features/Employees/EmployeesSettings/Masters/Salutations/container";
 
-const { GENDER, DESIGNATION, APPOINTMENT_TYPE } = EMPLOYEES_ROUTES;
+const { GENDER, DESIGNATION, APPOINTMENT_TYPE, SALUTATIONS } = EMPLOYEES_ROUTES;
 
 const EmployeeMastersContainer: React.FC = () => {
   const items = [
@@ -31,6 +32,12 @@ const EmployeeMastersContainer: React.FC = () => {
       key: APPOINTMENT_TYPE,
       label: "Appointment Types",
       children: <AppointmentTypesContainer />,
+    },
+
+    {
+      key: SALUTATIONS,
+      label: "Salutations",
+      children: <SalutationsContainer />,
     },
   ];
 

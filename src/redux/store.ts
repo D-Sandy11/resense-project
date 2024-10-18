@@ -42,6 +42,7 @@ import local from "@/utils/helpers/local";
 import { LOGGED_IN_USER } from "@/utils/constants/appConstants";
 import toolsApi from "@/features/Academics/EvaluationTools/Tools/api";
 import accessRightsApi from "@/shared/AccessRightsTable/api";
+// import salutationsApi from "@/features/Employees/EmployeesSettings/Masters/Salutations/api";
 
 const preloadedState = {
   login: local.getItem(LOGGED_IN_USER) || initialState,
@@ -88,6 +89,7 @@ const store = configureStore({
       accessRightsPositionsApi.middleware,
       accessRightsEmployeeApi.middleware,
       accessRightsApi.middleware,
+      // salutationsApi.middleware,
     ]),
   devTools: true,
 });
