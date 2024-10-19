@@ -403,7 +403,7 @@ const EmployeeRecords: React.FC = () => {
 
     setModifiedEmployeeList(modifiedFacultyListData || []);
   }, [employeeTypeOptions, employeeStatusOptions, employeesList]);
-  
+
   //handle on Chnage Value
   const handleValuesChange = () => {
     const firstName = form.getFieldValue("first_name");
@@ -431,7 +431,7 @@ const EmployeeRecords: React.FC = () => {
       setDisplayNameOptions(displayNameOptions);
 
       const defaultFormat = employeeDropdownList?.data.employee_display_name_format?.find(
-        (format: any) => format.value === employeeDropdownList?.data.display_name_format,
+        (format: IDropdownValues) => format.value === employeeDropdownList?.data.display_name_format,
       );
 
       if (defaultFormat) {
@@ -468,14 +468,14 @@ const EmployeeRecords: React.FC = () => {
     }
 
     return employeeDropdownList?.data.employee_display_name_format
-      .filter((format: any) => {
+      .filter((format: IDropdownValues) => {
         if (!middleName && format.value.includes("middlename")) {
           return false;
         }
         return true;
       })
-      .map((format: any) => {
-        let label = format.label
+      .map((format: IDropdownValues) => {
+        const label = format.label
           .replace(FIRST_NAME, firstName)
           .replace(MIDDLE_NAME, middleName)
           .replace(LAST_NAME, lastName)
