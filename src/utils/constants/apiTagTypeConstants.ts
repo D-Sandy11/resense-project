@@ -22,4 +22,7 @@ export const API_TAG_TYPES = {
   TOOLS_API: "toolsApi",
   ACCESS_RIGHTS_LIST: "accessRightList",
   SALUTATIONS: "salutations",
+  MARITAL_STATUS: "marital_status",
+  MOTHER_TONGUES: "mother_tongue",
+  RELIGIONS: "religion",
 };

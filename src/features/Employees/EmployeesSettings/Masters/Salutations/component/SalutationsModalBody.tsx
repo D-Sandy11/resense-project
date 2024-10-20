@@ -12,7 +12,7 @@ import {
 } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
 import React from "react";
-import { ISalutationsModalBody } from "../Salutations";
+import { ISalutationsModalBody } from "@/features/Employees/EmployeesSettings/Masters/Salutations/Salutations";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 
 const { Text } = AntdTypography;
@@ -98,7 +98,7 @@ const SalutationsModalBody: React.FC<ISalutationsModalBody> = ({
                   )}
                 </>
               )}
-            </List>{" "}
+            </List>
           </AntdCard>
         </>
       )}

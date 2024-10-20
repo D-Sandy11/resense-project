@@ -22,14 +22,14 @@ export const salutationsActionList = (is_deleteable: boolean): IAction[] => {
   actions.push({
     key: EDIT,
     value: "modal.edit",
-    modalTitle: "programManagement.bos-minors.editb",
+    modalTitle: "employeeMasters.salutations.editb",
   });
 
   if (is_deleteable) {
     actions.push({
       key: DELETE,
       value: "modal.delete",
-      modalTitle: "programManagement.bos-minors.deleteb",
+      modalTitle: "employeeMasters.salutations.deleteb",
     });
   }
 

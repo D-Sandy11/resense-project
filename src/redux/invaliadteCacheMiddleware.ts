@@ -32,6 +32,11 @@ import accessRightsEmployeeApi from "@/features/Settings/AccessRights/Employees/
 import accessRightsPositionsApi from "@/features/Settings/AccessRights/Positions/api";
 import userAccessRightsUserTypesApi from "@/features/Settings/AccessRights/UserTypes/api";
 
+// import salutationsApi from "@/features/Employees/EmployeesSettings/Masters/Salutations/api";
+// import maritalStatusApi from "@/features/Employees/EmployeesSettings/Masters/MaritalStatus/api";
+// import motherTonguesApi from "@/features/Employees/EmployeesSettings/Masters/MotherTongues/api";
+// import religionsApi from "@/features/Employees/EmployeesSettings/Masters/Religions/api";
+
 import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
 
 // TODO: just mismatching single type, if anyone can fix this just do it or we'll fix this after UAT deployment
@@ -52,6 +57,9 @@ const {
   BOARD_OF_STUDY_DROPDOWN,
   QUESTION_BANK_DROPDOWN,
   DIFFICULTY_LEVEL,
+  /*
+  SALUTATIONS, MARITAL_STATUS, MOTHER_TONGUES, RELIGIONS
+  */
 } = API_TAG_TYPES;
 
 // Middleware to watch for changes and invalidate cache
@@ -101,6 +109,11 @@ const invalidateCacheMiddleware = (storeAPI: any) => (next: any) => (action: any
     storeAPI.dispatch(accessRightsPositionsApi.util.invalidateTags(["positionsList"]));
     storeAPI.dispatch(userAccessRightsUserTypesApi.util.invalidateTags(["getUserTypesAccessRights"]));
     storeAPI.dispatch(questionBankApi.util.invalidateTags([QUESTION_BANK_DROPDOWN]));
+
+    // storeAPI.dispatch(salutationsApi.util.invalidateTags([SALUTATIONS]));
+    // storeAPI.dispatch(maritalStatusApi.util.invalidateTags([MARITAL_STATUS]));
+    // storeAPI.dispatch(motherTonguesApi.util.invalidateTags([MOTHER_TONGUES]));
+    // storeAPI.dispatch(religionsApi.util.invalidateTags([RELIGIONS]));
   }
 
   return result;

@@ -1,11 +1,14 @@
 import React, { useState } from "react";
-import SalutationsComponent from "../component";
+import SalutationsComponent from "@/features/Employees/EmployeesSettings/Masters/Salutations/component/index";
 import { AntdForm } from "@/core/AntdWrappers";
-import { ISalutationsPayload } from "../Salutations";
+import { ISalutationsPayload } from "@/features/Employees/EmployeesSettings/Masters/Salutations/Salutations";
 
 const SalutationsContainer: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [form] = AntdForm.useForm();
+
+  // Search state
+  // const [searchTerm, setSearchTerm] = useState<string>("");
 
   const toggleModalOpen = () => setIsModalOpen(!isModalOpen);
 
@@ -34,6 +37,11 @@ const SalutationsContainer: React.FC = () => {
     // handleOnCancel();
   };
 
+  // // Handle search input change
+  // const handleOnSearch = (value: string) => {
+  //   setSearchTerm(value.toLowerCase());
+  // };
+
   return (
     <SalutationsComponent
       form={form}
@@ -43,6 +51,7 @@ const SalutationsContainer: React.FC = () => {
       removeField={removeField}
       addNewField={addNewField}
       handleFormSubmit={handleFormSubmit}
+      // handleOnSearch={handleOnSearch}
     />
   );
 };

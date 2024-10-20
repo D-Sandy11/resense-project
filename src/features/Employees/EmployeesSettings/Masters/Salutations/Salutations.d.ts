@@ -7,6 +7,7 @@ export interface ISalutationsComponent {
   removeField: (index: number) => void;
   addNewField: () => void;
   handleFormSubmit: (values: any) => void;
+  handleOnSearch?: (value: string) => void;
 }
 
 export interface ISalutationAttributes {

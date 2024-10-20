@@ -12,35 +12,57 @@ import translator from "@/i18n/translator";
 
 import { EMPLOYEES_ROUTES } from "@/utils/constants/routeConstants";
 import SalutationsContainer from "@/features/Employees/EmployeesSettings/Masters/Salutations/container";
+import MaritalStatusContainer from "@/features/Employees/EmployeesSettings/Masters/MaritalStatus/container";
+import MotherTonguesContainer from "@/features/Employees/EmployeesSettings/Masters/MotherTongues/container";
+import ReligionsContainer from "@/features/Employees/EmployeesSettings/Masters/Religions/container";
 
-const { GENDER, DESIGNATION, APPOINTMENT_TYPE, SALUTATIONS } = EMPLOYEES_ROUTES;
+const { GENDER, DESIGNATION, APPOINTMENT_TYPE, SALUTATIONS, MARITAL_STATUS, MOTHER_TONGUES, RELIGIONS } =
+  EMPLOYEES_ROUTES;
+
+const items = [
+  {
+    key: GENDER,
+    label: "Genders",
+    children: <GenderContainer />,
+  },
+  {
+    key: DESIGNATION,
+    label: "Designations",
+    children: <DesignationContainer />,
+  },
+
+  {
+    key: APPOINTMENT_TYPE,
+    label: "Appointment Types",
+    children: <AppointmentTypesContainer />,
+  },
+
+  {
+    key: SALUTATIONS,
+    label: "Salutations",
+    children: <SalutationsContainer />,
+  },
+
+  {
+    key: MOTHER_TONGUES,
+    label: "Mother Tongues",
+    children: <MotherTonguesContainer />,
+  },
+
+  {
+    key: RELIGIONS,
+    label: "Religions",
+    children: <ReligionsContainer />,
+  },
+
+  {
+    key: MARITAL_STATUS,
+    label: "Marital Statuses",
+    children: <MaritalStatusContainer />,
+  },
+];
 
 const EmployeeMastersContainer: React.FC = () => {
-  const items = [
-    {
-      key: GENDER,
-      label: "Genders",
-      children: <GenderContainer />,
-    },
-    {
-      key: DESIGNATION,
-      label: "Designations",
-      children: <DesignationContainer />,
-    },
-
-    {
-      key: APPOINTMENT_TYPE,
-      label: "Appointment Types",
-      children: <AppointmentTypesContainer />,
-    },
-
-    {
-      key: SALUTATIONS,
-      label: "Salutations",
-      children: <SalutationsContainer />,
-    },
-  ];
-
   return (
     <AntdFlex vertical gap={20} className="flex-1 ovf-y">
       <AntdFlex justify="space-between" align="center">
@@ -50,7 +72,7 @@ const EmployeeMastersContainer: React.FC = () => {
       </AntdFlex>
       <AntdFlex className="flex-1 ovf-y flex-column rs-page-content">
         <AntdFlex className="flex-column p-rel mh100 ovf-y">
-          <CustomTabs items={items} className="rs-tab-level1" />
+          <CustomTabs items={items} className="rs-tab-level1 rs-tab-level-with-top-body-margin" />
         </AntdFlex>
       </AntdFlex>
     </AntdFlex>

@@ -1,0 +1,94 @@
+import { AntdButton, AntdCol, AntdFlex, AntdInput, AntdRow, AntdTypography } from "@/core/AntdWrappers";
+import translator from "@/i18n/translator";
+import React from "react";
+import { IMotherTonguesComponent } from "@/features/Employees/EmployeesSettings/Masters/MotherTongues/MotherTongues";
+import { CustomTable } from "@/shared/CustomTable";
+import { motherTongueColumns } from "@/features/Employees/EmployeesSettings/Masters/MotherTongues/utils";
+import { CREATE_MOTHER_TONGUES } from "@/features/Employees/EmployeesSettings/Masters/MotherTongues/constants";
+import NewCustomModal from "@/shared/NewCustomModal";
+import MotherTonguesModalBody from "@/features/Employees/EmployeesSettings/Masters/MotherTongues/component/MotherTonguesModalBody";
+import { SearchOutlined } from "@/core/AntdIconsWrappers";
+import { themeConfig } from "@/ThemeConfig";
+
+const { Text } = AntdTypography;
+const formName = CREATE_MOTHER_TONGUES;
+
+const MotherTonguesComponent: React.FC<IMotherTonguesComponent> = ({
+  toggleModalOpen,
+  isModalOpen,
+  form,
+  handleOnCancel,
+  handleFormSubmit,
+  removeField,
+  addNewField,
+  handleOnSearch,
+}) => {
+  return (
+    <AntdFlex vertical gap="middle" className="flex-1 ovf-y p-1">
+      <AntdFlex justify="space-between">
+        {/* Mother Tongue Title */}
+        <AntdFlex gap="small" align="center">
+          <AntdRow className="mb-0">
+            <AntdCol className="mr-1">
+              <Text className="fs-5 fw-bold">{translator("employeeMasters.motherTongues.title")}</Text>
+            </AntdCol>
+
+            <AntdCol>
+              {/* Search Bar */}
+              <AntdInput
+                className="rs-search-box fs-2 rs-search-box-clear wp-100"
+                placeholder={translator("employeeMasters.motherTongues.searchPlaceholder")}
+                prefix={<SearchOutlined style={{ color: themeConfig.token.secondaryGrey }} />}
+                onChange={(e) => handleOnSearch && handleOnSearch(e.target.value)}
+                allowClear
+              />
+            </AntdCol>
+          </AntdRow>
+        </AntdFlex>
+
+        <AntdFlex gap="small" align="center">
+          {/* Import button */}
+          <AntdButton disabled>{translator("employeeMasters.motherTongues.import")}</AntdButton>
+
+          {/* Add New Mother Tongue */}
+          <AntdButton onClick={toggleModalOpen} type="primary">
+            {translator("employeeMasters.motherTongues.addNewMotherTongue")}
+          </AntdButton>
+        </AntdFlex>
+      </AntdFlex>
+
+      <AntdFlex justify="space-between" className="flex-1 ovf-y">
+        <CustomTable dataSource={[]} columns={motherTongueColumns()} isPagination={false} className="wp100" />
+      </AntdFlex>
+
+      {isModalOpen && (
+        <NewCustomModal
+          form={form}
+          formName={formName}
+          isOpen={isModalOpen}
+          closable={false}
+          footer={null}
+          title={translator("employeeMasters.motherTongues.create")}
+          primaryButtonText={translator("courseMaster.createButton")}
+          cancelText={translator("courseMaster.cancelButton")}
+          handleOnCancel={handleOnCancel}
+          className="rs-org-modal rs-org-modal-md scrollable-modal"
+          centered={true}
+        >
+          <MotherTonguesModalBody
+            removeField={removeField}
+            addNewField={addNewField}
+            form={form}
+            formName={formName}
+            title={translator("employeeMasters.motherTongues.create")}
+            handleFormSubmit={handleFormSubmit}
+            // handleFormSubmit={handleFormSubmit}
+          />
+          {/* hell yeah */}
+        </NewCustomModal>
+      )}
+    </AntdFlex>
+  );
+};
+
+export default MotherTonguesComponent;

@@ -743,11 +743,63 @@
     },
     "salutations": {
       "title": "Salutations",
-      "addNewSalutation": "+ New Salutations",
+      "addNewSalutation": "+ New Salutation",
       "import": "Import",
       "index": "Salutation",
       "create": "Create Salutations",
-      "addSalutation": "Add New Salutation"
+      "addSalutation": "Add New Salutation",
+      "searchPlaceholder": "Search by Salutation",
+      "editb": "Edit Salutation",
+      "deleteb": "Delete Salutation",
+      "edit": "Edit Salutation"
+    },
+    "maritalStatus": {
+      "title": "Marital Statuses",
+      "addNewMaritalStatus": "+ New Marital Status",
+      "import": "Import",
+      "index": "Marital Status",
+      "create": "Create Marital Statuses",
+      "addMaritalStatus": "Add New Marital Status",
+      "searchPlaceholder": "Search by Marital Status",
+      "editb": "Edit Marital Status",
+      "deleteb": "Delete Marital Status",
+      "edit": "Edit Marital Status"
+    },
+    "motherTongues": {
+      "title": "Mother Tongues",
+      "addNewMotherTongue": "+ New Mother Tongues",
+      "import": "Import",
+      "index": "Mother Tongue",
+      "create": "Create Mother Tongues",
+      "addMotherTongue": "Add New Mother Tongue",
+      "searchPlaceholder": "Search by Mother Tongue",
+      "editb": "Edit Mother Tongue",
+      "deleteb": "Delete Mother Tongue",
+      "edit": "Edit Mother Tongue"
+    },
+    "religions": {
+      "title": "Religions",
+      "addNewReligion": "+ New Religions",
+      "import": "Import",
+      "index": "Religion",
+      "create": "Create Religions",
+      "addReligion": "Add New Religion",
+      "searchPlaceholder": "Search by Religion",
+      "editb": "Edit Religion",
+      "deleteb": "Delete Religion",
+      "edit": "Edit Religion"
+    },
+    "casteCategories": {
+      "title": "Caste Categories",
+      "addNewCasteCategories": "+ New Caste Categories",
+      "import": "Import",
+      "index": "Caste Category",
+      "create": "Create Caste Categories",
+      "addCasteCategory": "Add New Caste Category",
+      "searchPlaceholder": "Search by Caste Category",
+      "editb": "Edit Caste Category",
+      "deleteb": "Delete Caste Category",
+      "edit": "Edit Caste Category"
     }
   },
   "employeeFormFields": {

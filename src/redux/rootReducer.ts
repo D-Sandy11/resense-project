@@ -37,7 +37,11 @@ import userAccessRightsUserTypesApi from "@/features/Settings/AccessRights/UserT
 import accessRightsPositionsApi from "@/features/Settings/AccessRights/Positions/api";
 import accessRightsEmployeeApi from "@/features/Settings/AccessRights/Employees/api";
 import accessRightsApi from "@/shared/AccessRightsTable/api";
+
 // import salutationsApi from "@/features/Employees/EmployeesSettings/Masters/Salutations/api";
+// import maritalStatusApi from "@/features/Employees/EmployeesSettings/Masters/MaritalStatus/api";
+// import motherTonguesApi from "@/features/Employees/EmployeesSettings/Masters/MotherTongues/api";
+// import religionsApi from "@/features/Employees/EmployeesSettings/Masters/Religions/api";
 
 const rootReducer = combineReducers({
   login: loginReducer,
@@ -77,6 +81,9 @@ const rootReducer = combineReducers({
   [accessRightsEmployeeApi.reducerPath]: accessRightsEmployeeApi.reducer,
   [accessRightsApi.reducerPath]: accessRightsApi.reducer,
   // [salutationsApi.reducerPath]: salutationsApi.reducer,
+  // [maritalStatusApi.reducerPath]: maritalStatusApi.reducer,
+  // [motherTonguesApi.reducerPath]: motherTonguesApi.reducer,
+  // [religionsApi.reducerPath]: religionsApi.reducer,
 });
 
 export default rootReducer;

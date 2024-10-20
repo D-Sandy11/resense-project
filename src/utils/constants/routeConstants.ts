@@ -65,6 +65,9 @@ export const EMPLOYEES_ROUTES = {
   APPOINTMENT_TYPE: "appointment-type",
   DESIGNATION: "designation",
   SALUTATIONS: "salutation",
+  MARITAL_STATUS: "marital_status",
+  MOTHER_TONGUES: "mother_tongues",
+  RELIGIONS: "religions",
 
   //employee login
   EMPLOYEE_LOGINS: "employee-logins",

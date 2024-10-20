@@ -134,5 +134,8 @@ export const ACCESS_RIGHTS_API_ENDPOINTS = {
 };
 
 export const EMPLOYEE_MASTERS = {
-  EMP_SALUTATIONS: "salutations",
+  EMP_SALUTATIONS: "salutation",
+  EMP_MARITAL_STATUS: "marital_status",
+  EMP_MOTHER_TONGUES: "mother_tongue",
+  EMP_RELIGIONS: "religtion",
 };

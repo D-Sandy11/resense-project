@@ -1,4 +1,4 @@
-import { AntdButton, AntdFlex, AntdTypography } from "@/core/AntdWrappers";
+import { AntdButton, AntdCol, AntdFlex, AntdInput, AntdRow, AntdTypography } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
 import React from "react";
 import { ISalutationsComponent } from "@/features/Employees/EmployeesSettings/Masters/Salutations/Salutations";
@@ -6,7 +6,9 @@ import { CustomTable } from "@/shared/CustomTable";
 import { salutationsColumns } from "@/features/Employees/EmployeesSettings/Masters/Salutations/utils";
 import { CREATE_SALUTATIONS } from "@/features/Employees/EmployeesSettings/Masters/Salutations/constants";
 import NewCustomModal from "@/shared/NewCustomModal";
-import SalutationsModalBody from "./SalutationsModalBody";
+import SalutationsModalBody from "@/features/Employees/EmployeesSettings/Masters/Salutations/component/SalutationsModalBody";
+import { SearchOutlined } from "@/core/AntdIconsWrappers";
+import { themeConfig } from "@/ThemeConfig";
 
 const { Text } = AntdTypography;
 const formName = CREATE_SALUTATIONS;
@@ -19,13 +21,29 @@ const SalutationsComponent: React.FC<ISalutationsComponent> = ({
   handleFormSubmit,
   removeField,
   addNewField,
+  handleOnSearch,
 }) => {
   return (
     <AntdFlex vertical gap="middle" className="flex-1 ovf-y p-1">
       <AntdFlex justify="space-between">
         {/* Salutations Title */}
         <AntdFlex gap="small" align="center">
-          <Text className="fs-5 fw-bold">{translator("employeeMasters.salutations.title")}</Text>
+          <AntdRow className="mb-0">
+            <AntdCol className="mr-1">
+              <Text className="fs-5 fw-bold">{translator("employeeMasters.salutations.title")}</Text>
+            </AntdCol>
+
+            <AntdCol>
+              {/* Search Bar */}
+              <AntdInput
+                className="rs-search-box fs-2 rs-search-box-clear wp-100"
+                placeholder={translator("employeeMasters.salutations.searchPlaceholder")}
+                prefix={<SearchOutlined style={{ color: themeConfig.token.secondaryGrey }} />}
+                onChange={(e) => handleOnSearch && handleOnSearch(e.target.value)}
+                allowClear
+              />
+            </AntdCol>
+          </AntdRow>
         </AntdFlex>
 
         <AntdFlex gap="small" align="center">
