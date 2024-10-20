@@ -15,9 +15,18 @@ import SalutationsContainer from "@/features/Employees/EmployeesSettings/Masters
 import MaritalStatusContainer from "@/features/Employees/EmployeesSettings/Masters/MaritalStatus/container";
 import MotherTonguesContainer from "@/features/Employees/EmployeesSettings/Masters/MotherTongues/container";
 import ReligionsContainer from "@/features/Employees/EmployeesSettings/Masters/Religions/container";
+import CasteCategoriesContainer from "@/features/Employees/EmployeesSettings/Masters/CasteCategories/container";
 
-const { GENDER, DESIGNATION, APPOINTMENT_TYPE, SALUTATIONS, MARITAL_STATUS, MOTHER_TONGUES, RELIGIONS } =
-  EMPLOYEES_ROUTES;
+const {
+  GENDER,
+  DESIGNATION,
+  APPOINTMENT_TYPE,
+  SALUTATIONS,
+  MARITAL_STATUS,
+  MOTHER_TONGUES,
+  RELIGIONS,
+  CASTE_CATEGORIES,
+} = EMPLOYEES_ROUTES;
 
 const items = [
   {
@@ -53,6 +62,12 @@ const items = [
     key: RELIGIONS,
     label: "Religions",
     children: <ReligionsContainer />,
+  },
+
+  {
+    key: CASTE_CATEGORIES,
+    label: "Caste Categories",
+    children: <CasteCategoriesContainer />,
   },
 
   {

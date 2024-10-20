@@ -25,4 +25,5 @@ export const API_TAG_TYPES = {
   MARITAL_STATUS: "marital_status",
   MOTHER_TONGUES: "mother_tongue",
   RELIGIONS: "religion",
+  CASTE_CATEGORIES: "caste_categories",
 };

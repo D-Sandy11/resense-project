@@ -799,7 +799,9 @@
       "searchPlaceholder": "Search by Caste Category",
       "editb": "Edit Caste Category",
       "deleteb": "Delete Caste Category",
-      "edit": "Edit Caste Category"
+      "edit": "Edit Caste Category",
+      "validation": "Please enter a valid Caste Category.",
+      "entCasteCategory": "Enter Caste Category"
     }
   },
   "employeeFormFields": {

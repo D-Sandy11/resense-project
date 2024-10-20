@@ -6,7 +6,7 @@ import {
 } from "@/features/Employees/EmployeesSettings/Masters/Religions/Religions";
 import { DELETE, EDIT } from "@/features/Employees/EmployeesSettings/Masters/Religions/constants";
 import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
-import MotherTonguesActionPopoverContainer from "@/features/Employees/EmployeesSettings/Masters/MotherTongues/container/MotherTonguesActionPopoverContainer";
+import ReligionActionPopoverContainer from "@/features/Employees/EmployeesSettings/Masters/Religions/container/ReligionActionPopoverContainer";
 
 const onCellStyle = (minWidth: number) => ({
   onCell: () => ({
@@ -52,7 +52,7 @@ export const religionColumns = (): IReligionColumns[] => [
     render: (item: IReligionResponse) => {
       const isDeleteable = item.attributes.is_deleteable;
       const actionList = religionsActionList(isDeleteable ?? false);
-      return <MotherTonguesActionPopoverContainer item={item} actionList={actionList} />;
+      return <ReligionActionPopoverContainer item={item} actionList={actionList} />;
     },
   },
 ];

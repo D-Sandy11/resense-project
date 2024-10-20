@@ -46,6 +46,7 @@ import accessRightsApi from "@/shared/AccessRightsTable/api";
 // import maritalStatusApi from "@/features/Employees/EmployeesSettings/Masters/MaritalStatus/api";
 // import motherTonguesApi from "@/features/Employees/EmployeesSettings/Masters/MotherTongues/api";
 // import religionsApi from "@/features/Employees/EmployeesSettings/Masters/Religions/api";
+// import casteCategoriesApi from "@/features/Employees/EmployeesSettings/Masters/CasteCategories/api";
 
 const preloadedState = {
   login: local.getItem(LOGGED_IN_USER) || initialState,
@@ -96,6 +97,7 @@ const store = configureStore({
       // maritalStatusApi.middleware,
       // motherTonguesApi.middleware,
       // religionsApi.middleware,
+      // casteCategoriesApi.middleware,
     ]),
   devTools: true,
 });

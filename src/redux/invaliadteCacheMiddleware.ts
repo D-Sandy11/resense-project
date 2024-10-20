@@ -36,6 +36,7 @@ import userAccessRightsUserTypesApi from "@/features/Settings/AccessRights/UserT
 // import maritalStatusApi from "@/features/Employees/EmployeesSettings/Masters/MaritalStatus/api";
 // import motherTonguesApi from "@/features/Employees/EmployeesSettings/Masters/MotherTongues/api";
 // import religionsApi from "@/features/Employees/EmployeesSettings/Masters/Religions/api";
+// import casteCategoriesApi from "@/features/Employees/EmployeesSettings/Masters/CasteCategories/api";
 
 import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
 
@@ -58,7 +59,7 @@ const {
   QUESTION_BANK_DROPDOWN,
   DIFFICULTY_LEVEL,
   /*
-  SALUTATIONS, MARITAL_STATUS, MOTHER_TONGUES, RELIGIONS
+  SALUTATIONS, MARITAL_STATUS, MOTHER_TONGUES, RELIGIONS, CASTE_CATEGORIES
   */
 } = API_TAG_TYPES;
 
@@ -114,6 +115,7 @@ const invalidateCacheMiddleware = (storeAPI: any) => (next: any) => (action: any
     // storeAPI.dispatch(maritalStatusApi.util.invalidateTags([MARITAL_STATUS]));
     // storeAPI.dispatch(motherTonguesApi.util.invalidateTags([MOTHER_TONGUES]));
     // storeAPI.dispatch(religionsApi.util.invalidateTags([RELIGIONS]));
+    // storeAPI.dispatch(casteCategoriesApi.util.invalidateTags([CASTE_CATEGORIES]));
   }
 
   return result;

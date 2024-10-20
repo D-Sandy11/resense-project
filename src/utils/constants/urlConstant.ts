@@ -138,4 +138,5 @@ export const EMPLOYEE_MASTERS = {
   EMP_MARITAL_STATUS: "marital_status",
   EMP_MOTHER_TONGUES: "mother_tongue",
   EMP_RELIGIONS: "religtion",
+  EMP_CASTE_CATEGORIES: "caste_category",
 };

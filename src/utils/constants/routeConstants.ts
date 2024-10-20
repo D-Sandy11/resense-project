@@ -68,6 +68,7 @@ export const EMPLOYEES_ROUTES = {
   MARITAL_STATUS: "marital_status",
   MOTHER_TONGUES: "mother_tongues",
   RELIGIONS: "religions",
+  CASTE_CATEGORIES: "caste_categories",
 
   //employee login
   EMPLOYEE_LOGINS: "employee-logins",
