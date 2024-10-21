@@ -228,6 +228,7 @@ const CustomStepperModal: React.FC<ICustomStepperModal> = ({
             layout="vertical"
             initialValues={initialValues}
             id="wizardForm"
+            className="d-flex flex-column flex-1 ovf-y"
             //onValuesChange={() => setIsDirty(true)}
           >
             <CustomStepper
