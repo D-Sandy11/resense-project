@@ -3,8 +3,12 @@
 import React, { useEffect, useState } from "react";
 import { Table } from "antd";
 import { DownOutlined, RightOutlined } from "@ant-design/icons";
+
+import { AntdTypography } from "@/core/AntdWrappers";
+
+import translator from "@/i18n/translator";
+
 import { accessRightsColumns } from "./AccessRightsTypes";
-// import { initialAccessRightsData } from "./AccessRightsModules";
 import { AccessRightEnum } from "./FormatAccessRights";
 
 export const VIEW = "view";
@@ -109,23 +113,27 @@ const AccessRightsTable: React.FC<AccessRightsTableProps> = ({
   }, [data, getAccessRightsData]);
 
   return (
-    <Table
-      className="rs-org-table"
-      columns={accessRightsColumns(handleCheckboxChange, expandedKeys, mode)}
-      dataSource={dataSource}
-      expandable={{
-        expandedRowKeys: expandedKeys,
-        onExpand: (_expanded, record) => toggleExpand(record.key),
-        expandIcon: ({ expanded, onExpand, record }) =>
-          record.childModules ? (
-            <span onClick={(e) => onExpand(record, e)} style={{ cursor: "pointer", marginRight: 8 }}>
-              {expanded ? <DownOutlined /> : <RightOutlined />}
-            </span>
-          ) : null,
-      }}
-      pagination={false}
-      rowKey="key"
-    />
+    <>
+      <AntdTypography.Text className="pb-1">{translator("accessRights.permissionSettings")}</AntdTypography.Text>
+      <Table
+        className="rs-org-table rs-org-scroll-table"
+        scroll={{ x:true , y:"true" }}
+        columns={accessRightsColumns(handleCheckboxChange, expandedKeys, mode)}
+        dataSource={dataSource}
+        expandable={{
+          expandedRowKeys: expandedKeys,
+          onExpand: (_expanded, record) => toggleExpand(record.key),
+          expandIcon: ({ expanded, onExpand, record }) =>
+            record.childModules ? (
+              <span onClick={(e) => onExpand(record, e)} style={{ cursor: "pointer", marginRight: 8 }}>
+                {expanded ? <DownOutlined /> : <RightOutlined />}
+              </span>
+            ) : null,
+        }}
+        pagination={false}
+        rowKey="key"
+      />
+    </>
   );
 };
 

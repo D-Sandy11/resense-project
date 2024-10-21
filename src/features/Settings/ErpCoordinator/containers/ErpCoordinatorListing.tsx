@@ -233,7 +233,7 @@ const ErpCoordinatorsListing: React.FC = () => {
   // const formik = useFormik<IAddErpCoordinatorFormValues>({
   const formik = useFormik<any>({
     initialValues: addErpCoordinatorInitialValues,
-    validationSchema,
+    validationSchema: validationSchema(currentErpCoordinatorType === "academic_coordinator"),
     onSubmit: createErpCoordinatorClick,
   });
 

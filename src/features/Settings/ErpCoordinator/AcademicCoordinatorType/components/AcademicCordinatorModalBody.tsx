@@ -3,7 +3,7 @@ import React from "react";
 
 import translator from "@/i18n/translator";
 
-import { AntdInput, AntdCol, AntdRow, AntdForm, AntdTypography } from "@/core/AntdWrappers";
+import { AntdInput, AntdCol, AntdRow, AntdForm, AntdTypography, AntdDivider } from "@/core/AntdWrappers";
 import AccessRightsTable, { EDIT } from "@/shared/AccessRightsTable/AccessRightsTable";
 import { DELETE } from "@/utils/constants/apiConstants";
 import { IPositionData } from "../../ErpCoordinator";
@@ -28,7 +28,7 @@ const AcademicCordinatorModalBody: React.FC<CoordinatorTypeFormProps> = ({
   erpCoordinatorType,
 }) => {
   return (
-    <AntdForm layout="vertical" onFinish={formik.handleSubmit}>
+    <AntdForm className="d-flex flex-column ovf-y" layout="vertical" onFinish={formik.handleSubmit}>
       <AntdRow>
         <AntdCol span={6}>
           <AntdForm.Item
@@ -59,6 +59,8 @@ const AcademicCordinatorModalBody: React.FC<CoordinatorTypeFormProps> = ({
           </AntdForm.Item>
         </AntdCol>
       </AntdRow>
+
+      <AntdDivider />
       {accessRigthsData && (
         <AccessRightsTable
           accessRigthsData={accessRigthsData}

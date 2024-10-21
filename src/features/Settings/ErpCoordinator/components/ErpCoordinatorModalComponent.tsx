@@ -43,12 +43,18 @@ const ErpCoordinatorModalComponent: React.FC<IErpCoordinatorComponent> = ({
   handleViewFileClick,
   handleDeleteFile,
   academicCordinatorType,
+  erpCoordinatorsList,
 }) => {
   // const { onFileChange } = useContext(FileListContext);
 
   const { touched, errors, values, setFieldValue } = formik;
 
   const { data: usersList } = useGetErpCoordinatorsUsersListQuery();
+
+  // Filter employee_details array where erp coordinators will be filtered out
+  const filteredEmployeeDetails = usersList?.data?.employee_details.filter((employee: any) => {
+    return !erpCoordinatorsList?.data.some((record: any) => record.attributes.employee_uid === employee.value);
+  });
 
   // const onDeleteConfirm = () => {
   //   // setConfirmDelete?.(!confirmDelete);
@@ -117,6 +123,8 @@ const ErpCoordinatorModalComponent: React.FC<IErpCoordinatorComponent> = ({
     );
   };
 
+  // console.log("errors", errors);
+
   return (
     <>
       {selectedAction !== DELETE ? (
@@ -137,7 +145,8 @@ const ErpCoordinatorModalComponent: React.FC<IErpCoordinatorComponent> = ({
                     disabled={selectedAction === EDIT}
                     value={values.name || undefined}
                     onChange={(value: { value: string; label: string }) => setFieldValue("name", value)}
-                    options={usersList?.data?.employee_details || []}
+                    // options={usersList?.data?.employee_details || []}
+                    options={filteredEmployeeDetails || []}
                     filterOption={(input, option) => {
                       const label = option?.label as string;
                       return label.toLowerCase().includes(input.toLowerCase());
@@ -188,13 +197,6 @@ const ErpCoordinatorModalComponent: React.FC<IErpCoordinatorComponent> = ({
                       }
                     }}
                     value={values.from ? dayjs(values.from) : null}
-                    disabledDate={(current) => {
-                      const joiningDate = values.joiningDate ? dayjs(values.joiningDate).startOf("day") : null;
-                      if (joiningDate) {
-                        return current.isBefore(joiningDate) || false;
-                      }
-                      return false;
-                    }}
                   />
                 </AntdForm.Item>
               </AntdCol>
@@ -214,16 +216,6 @@ const ErpCoordinatorModalComponent: React.FC<IErpCoordinatorComponent> = ({
                     }}
                     value={values.to ? dayjs(values.to) : null}
                     disabled={!values.from}
-                    disabledDate={(current) => {
-                      const from = values.from ? dayjs(values.from).startOf("day") : null;
-                      const today = dayjs().startOf("day");
-                      if (!from) {
-                        // If 'from' date is not set, disable all dates in 'to' date picker
-                        return true;
-                      }
-                      // Disable dates less than or equal to 'from' date
-                      return current && (current <= from || current < today);
-                    }}
                   />
                 </AntdForm.Item>
               </AntdCol>
