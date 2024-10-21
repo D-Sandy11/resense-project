@@ -596,7 +596,7 @@ export const qualificationTitlecolumns = (
       validationRules: [{ required: true, message: "Qualification Title is required." }],
     },
     {
-      title: "Additional Requirement (if any)",
+      title: "Additional Requirements (if any)",
       dataIndex: "additional_requirements",
       editable: true,
       inputType: "multiselect",
@@ -650,7 +650,7 @@ export const advanceQualificationTitleColumns = (type: string, additionalProgram
       validationRules: [{ required: true, message: "Qualification Title is required." }],
     },
     {
-      title: "Additional Requirement (if any)",
+      title: "Additional Requirements (if any)",
       dataIndex: "additional_requirements",
       editable: true,
       inputType: "multiselect",
@@ -804,7 +804,8 @@ export const validateDetails = (fieldName: string) => {
         return resolve();
       }
 
-      return reject(new Error(`All details in ${fieldName} must be filled.`));
+      const message = "Please fill up the data in All the fields with mandatory sign"; //`All details in ${fieldName} must be filled.`
+      return reject(new Error(message));
     });
   };
 };
@@ -877,7 +878,7 @@ export const validateDetails1 = (fieldName: string, radioValue: string = "b_no")
         new Error(
           radioValue == "a_yes"
             ? `We need to fill details in ${displayName} as we have selected 'Yes'.`
-            : `All details in ${displayName} must be filled.`,
+            : `Please fill up the data in All the fields with mandatory sign`, // `All details in ${displayName} must be filled.`,
         ),
       );
     });

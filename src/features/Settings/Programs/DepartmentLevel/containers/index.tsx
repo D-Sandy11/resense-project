@@ -19,7 +19,7 @@ import { useUploadDocumentMutation } from "@/shared/DigitalOceanDocsUtils/api";
 import { useFetchProgramStructureConstantsQuery } from "@/features/Settings/AcademicMasters/ProgramStructures/api";
 
 import { SCHEMA_NAMES } from "@/shared/DigitalOceanDocsUtils/constants";
-import { CREATE, DEPARTMENT, FORM_KEYS, PROGRAM_STATUS, PROGRAM_TYPE, UPDATE } from "../../constants";
+import { CREATE, DEPARTMENT, DRAFT, FORM_KEYS, PROGRAM_STATUS, PROGRAM_TYPE, UPDATE } from "../../constants";
 import { SUCCESS } from "@/utils/constants/appConstants";
 import { PROGRAM_TYPES } from "@/features/Settings/constants";
 import { IDocumentsPathArray } from "@/features/Settings/ErpCoordinator/containers/ErpCoordinatorListing";
@@ -107,11 +107,8 @@ const DepartmentLevel: React.FC = () => {
       const response: any = await createProgram({
         data: {
           program: {
-            ...values, // Spread the `values` object to include all dynamic form inputs
-            ...(isBOSProgram && {
-              bos_program: true,
-              blunode_program_code: values.blunode_program_code === "" ? null : values.blunode_program_code, // Set to null if empty string
-            }),
+            ...values,
+            action_type: isDraft == true ? DRAFT : "",
           },
           draft: isDraft,
         },
@@ -161,11 +158,7 @@ const DepartmentLevel: React.FC = () => {
       const payLoad = {
         multiple_exit: values.multiple_exit,
         program_qual_title: mergedArray,
-        ...(isBOSProgram
-          ? {
-              status: currentStep === 2 && !isDraft ? PROGRAM_STATUS.ACTIVE : "",
-            }
-          : {}),
+        action_type: isDraft == true ? DRAFT : "",
       };
 
       const response: any = await updateProgram({
@@ -193,7 +186,7 @@ const DepartmentLevel: React.FC = () => {
       const updatedValues = {
         ...values,
         term_display_pref: values.term_display_pref === "" ? null : values.term_display_pref,
-        action_type: currentStep === 3 ? CREATE : UPDATE,
+        action_type: currentStep === 3 && !isDraft ? CREATE : currentStep === 3 && isDraft ? DRAFT : UPDATE,
       };
 
       const response: any = await updateProgram({

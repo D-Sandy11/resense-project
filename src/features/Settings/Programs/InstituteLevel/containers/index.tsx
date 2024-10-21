@@ -14,7 +14,7 @@ import { useUploadDocumentMutation } from "@/shared/DigitalOceanDocsUtils/api";
 import { useFetchProgramStructureConstantsQuery } from "@/features/Settings/AcademicMasters/ProgramStructures/api";
 
 import { SCHEMA_NAMES } from "@/shared/DigitalOceanDocsUtils/constants";
-import { CREATE, FORM_KEYS, INSTITUTE, PROGRAM_STATUS, PROGRAM_TYPE, UPDATE } from "../../constants";
+import { CREATE, DRAFT, FORM_KEYS, INSTITUTE, PROGRAM_STATUS, PROGRAM_TYPE, UPDATE } from "../../constants";
 import { SUCCESS } from "@/utils/constants/appConstants";
 import { PROGRAM_TYPES } from "@/features/Settings/constants";
 import { IDocumentsPathArray } from "@/features/Settings/ErpCoordinator/containers/ErpCoordinatorListing";
@@ -96,7 +96,10 @@ const InstituteLevel: React.FC = () => {
     //Make POST call If currentStep === 0 && apiContextValue === null else make PUT call
     if (currentStep === 0 && apiContextValue === null) {
       const response: any = await createProgram({
-        data: { program: { ...values, sub_type: INSTITUTE }, draft: isDraft },
+        data: {
+          program: { ...values, sub_type: INSTITUTE, action_type: isDraft == true ? DRAFT : "" },
+          draft: isDraft,
+        },
         currentStep: currentStep,
       });
 
@@ -144,6 +147,7 @@ const InstituteLevel: React.FC = () => {
       const payLoad = {
         multiple_exit: values.multiple_exit,
         program_qual_title: mergedArray,
+        action_type: isDraft == true ? DRAFT : "",
       };
 
       const response: any = await updateProgram({
@@ -169,7 +173,7 @@ const InstituteLevel: React.FC = () => {
             ...values,
             status: currentStep === 3 && !isDraft ? PROGRAM_STATUS.ACTIVE : "",
             sub_type: INSTITUTE,
-            action_type: currentStep === 3 ? CREATE : UPDATE,
+            action_type: currentStep === 3 && !isDraft ? CREATE : currentStep === 3 && isDraft ? DRAFT : UPDATE,
           },
           draft: isDraft,
         },

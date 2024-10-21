@@ -23,7 +23,7 @@ import programApi, {
 } from "@/features/Settings/Programs/api";
 import { useFetchProgramStructureConstantsQuery } from "@/features/Settings/AcademicMasters/ProgramStructures/api";
 
-import { DEPARTMENT, FORM_KEYS, INSTITUTE, PROGRAM_STATUS, PROGRAM_TYPE } from "../../constants";
+import { DEPARTMENT, DRAFT, FORM_KEYS, INSTITUTE, PROGRAM_STATUS, PROGRAM_TYPE, UPDATE } from "../../constants";
 import { CLOSE_PROGRAM, DELETE, EDIT, EDIT_CLOSE_PROGRAM, PROGRAM_TYPES } from "@/features/Settings/constants";
 import { instituteSteps, processProgramQualTitle, programActionList, steps, updatedInitialValues } from "../../utils";
 import translator from "@/i18n/translator";
@@ -172,6 +172,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, isDep
             multiple_exit: values.multiple_exit,
             program_qual_title: mergedArray,
             sub_type: isDepartment ? DEPARTMENT : INSTITUTE,
+            action_type: isDraft ? DRAFT : UPDATE,
           },
           draft: isDraft,
         },
@@ -196,6 +197,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, isDep
             ...values,
             sub_type: isDepartment ? DEPARTMENT : INSTITUTE,
             status: currentStep === 3 && !isDraft ? PROGRAM_STATUS.ACTIVE : "",
+            action_type: isDraft ? DRAFT : UPDATE,
           },
           draft: isDraft,
         },
