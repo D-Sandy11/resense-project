@@ -56,7 +56,9 @@ const CustomStepper: React.FC<ICustomStepper> = ({ steps, current, onStepChange,
           />
         </div>
       </div>
-      <div style={contentStyle}>{steps[current].content}</div>
+      <div className="ovf-y" style={contentStyle}>
+        {steps[current].content}
+      </div>
     </>
   );
 };
