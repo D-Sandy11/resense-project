@@ -61,3 +61,4 @@ export const SELECTED_PROGRAM_TYPE = {
 export const PROGRAM = "Program";
 export const CREATE = "create";
 export const UPDATE = "update";
+export const DRAFT = "draft";
