@@ -31,7 +31,6 @@ const CloneSchemeModalBody: React.FC<ICloneSchemeModalBody> = ({
   handleFormSubmit,
   isUniversity,
   eduLevels,
-  // modalPrograms,
   handleAddModalProgram,
   dropDownProgramData,
   handleProgramChange,
@@ -41,19 +40,9 @@ const CloneSchemeModalBody: React.FC<ICloneSchemeModalBody> = ({
   handleEduLevelChange,
   curriculumSchemeOptions,
   modalPrograms,
-  // handleSchemeSelection,
   programListData,
   handleSchemeInfoClick,
-  // setSelectedSchemeInfoFromList,
-  //   handleSchemeChange,
 }) => {
-  useEffect(() => {
-    // Reset curriculum scheme selection when education level changes
-    form.setFieldsValue({
-      scheme_uid: undefined,
-    });
-  }, [selectedEduLevel, form]);
-
   useEffect(() => {
     if (modalPrograms) {
       modalPrograms.forEach((program) => {
@@ -96,7 +85,7 @@ const CloneSchemeModalBody: React.FC<ICloneSchemeModalBody> = ({
             <AntdCol span={12} className="mb-0">
               <AntdFlex vertical>
                 <CustomAsteriskMark value={translator("programManagement.curriculum-scheme.cs")} />
-                <Item name="scheme_uid" initialValue={curriculumSchemeOptions && curriculumSchemeOptions[0].value}>
+                <Item name="scheme_uid" initialValue={curriculumSchemeOptions && curriculumSchemeOptions[0]?.value}>
                   <AntdSelect
                     placeholder={translator("programManagement.curriculum-scheme.placeholder.curr-scheme")}
                     options={curriculumSchemeOptions}

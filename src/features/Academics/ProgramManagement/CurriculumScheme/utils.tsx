@@ -72,7 +72,7 @@ export const honorsColumns = (curriculumSchemeProgramDropdown: IProgram[]): IHon
       title: "",
       key: "operation",
       fixed: RIGHT,
-      ...onCellStyle(70),
+      ...onCellStyle(10),
 
       render: (item: IHonor) => {
         const isDeleteable = item?.attributes?.is_deleteable; // Get the is_deleteable flag

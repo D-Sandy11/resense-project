@@ -60,6 +60,21 @@ const MinorsModalBody: React.FC<IMinorsModalBody> = ({
     }
   }, [offeredByListData, form.getFieldValue("offered_by_uid"), form]);
 
+  useEffect(() => {
+    if (initialValues && form) {
+      form.setFieldsValue({
+        scheme_uid: initialValues?.scheme_uid,
+        offered_by_uid: initialValues?.offered_by_uid,
+        minor_type: initialValues?.minor_type,
+        [`minor_code_${initialValues?.uid}`]: initialValues?.minor_code,
+        edu_unit_uid: initialValues?.edu_unit_uid,
+        [`bos_minor_${initialValues?.uid}`]:
+          isUniversity && isBosScheme ? initialValues?.bos_minor_uid : initialValues?.minor_name,
+        [`minor_qualification_title_${initialValues?.uid}`]: initialValues?.minor_qual_title_uid,
+      });
+    }
+  }, [form, initialValues]);
+
   const getMinorQualificationOptions = () => {
     if (isEditAction && isUniversity && isBosScheme && bosMinorsList) {
       const selectedMinorData = bosMinorsList.find((bm) => bm.value === selectedBOSMinor);
@@ -67,29 +82,6 @@ const MinorsModalBody: React.FC<IMinorsModalBody> = ({
     }
     return minorQualificationTitles;
   };
-
-  useEffect(() => {
-    if (initialValues && form) {
-      form.setFieldsValue({
-        // program_uid: initialValues?.program_uid,
-        scheme_uid: initialValues?.scheme_uid,
-        offered_by_uid: initialValues?.offered_by_uid,
-        minor_type: initialValues?.minor_type,
-        [`minor_code_${initialValues?.uid}`]: initialValues?.minor_code,
-        // name: isUniversity && isBosScheme ? initialValues?.bos_minor_name : initialValues?.minor_name,
-        // code: initialValues?.minor_code,
-        edu_unit_uid: initialValues?.edu_unit_uid,
-
-        [`bos_minor_${initialValues?.uid}`]:
-          isUniversity && isBosScheme ? initialValues?.bos_minor_uid : initialValues?.minor_name,
-        // minor_qual_title: initialValues?.minor_qual_title,
-        [`minor_qualification_title_${initialValues?.uid}`]: initialValues?.minor_qual_title_uid,
-        // minor_qualification_title_uid: initialValues?.minor_qual_title_uid,
-        // use_prefix_code: initialValues?.use_prefix_code,
-        // department_code: initialValues?.department_code,
-      });
-    }
-  }, [form, initialValues]);
 
   return (
     <AntdForm form={form} layout="vertical" name={formName} onFinish={handleFormSubmit}>
@@ -327,6 +319,8 @@ const MinorsModalBody: React.FC<IMinorsModalBody> = ({
                                             "minor_qualification_title",
                                             selectedMinor.minor_qual_title.value,
                                           );
+
+                                          handleBOSMinorChange && handleBOSMinorChange(minor.uid, value);
                                         }
                                       }}
                                     />
@@ -401,9 +395,14 @@ const MinorsModalBody: React.FC<IMinorsModalBody> = ({
                                     <AntdSelect
                                       value={minor.minor_qualification_title}
                                       options={[
-                                        bosMinorsList?.find((bm) => bm.value === minor.bos_minor)?.minor_qual_title ||
-                                          [],
+                                        {
+                                          value: minor.minor_qualification_title,
+                                          label:
+                                            bosMinorsList?.find((bm) => bm.value === minor.bos_minor)?.minor_qual_title
+                                              ?.label || "",
+                                        },
                                       ]}
+                                      disabled={true}
                                     />
                                   ) : (
                                     // Dropdown for non-BOS scheme qualification titles

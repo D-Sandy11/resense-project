@@ -500,6 +500,7 @@ export interface IMinorsBody {
   selectedDepartmentCode: string;
   setSelectedDepartmentCode: React.Dispatch<React.SetStateAction<string>>;
   getPrefixCodeValue: () => string;
+  handleBOSMinorChange: (minorUid: string, value: string) => void;
 }
 
 export interface IMinorsEntry {

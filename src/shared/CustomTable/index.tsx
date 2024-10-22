@@ -106,11 +106,6 @@ type ICommonType =
   | IToolColumns
   | IProgramListing
   | IPositionColumnData
-  | IProgramListing
-  | IQuestionBankApiResponseData
-  | IDifficultyLevelApiResponseData
-  | IToolColumns
-  | IPositionColumnData
   | IMinorColumns
   | IHonorsColumns;
 

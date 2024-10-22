@@ -120,6 +120,17 @@ const MinorsContainer: React.FC<IMinorsContainer> = ({ curriculumSchemeData, isB
     }
   }, [educationalUnitOptions]);
 
+  useEffect(() => {
+    const newMinor = {
+      uid: generateUID(),
+      bos_minor: "",
+      minor_code: "",
+      minor_qualification_title: "",
+    };
+
+    setMinorsList([newMinor]);
+  }, [selectedOfferedByValue]);
+
   // Determine the query params based on the organization type
   const offeredByQueryParams =
     orgType === UNIVERSITY
@@ -145,6 +156,13 @@ const MinorsContainer: React.FC<IMinorsContainer> = ({ curriculumSchemeData, isB
   );
 
   const handleEducationalUnitDropdownChange = (value: string, option: IValueLabel) => {
+    const newMinor = {
+      uid: generateUID(),
+      bos_minor: "",
+      minor_code: "",
+      minor_qualification_title: "",
+    };
+
     minors_form.setFieldValue("edu_unit", value);
     setSelectedEducationUnitValue(option.value);
     setSelectedEducationUnitLabel(option.label);
@@ -153,6 +171,7 @@ const MinorsContainer: React.FC<IMinorsContainer> = ({ curriculumSchemeData, isB
     // Reset offered by selection and minors list when educational unit changes
     minors_form.setFieldValue("offered_by_uid", undefined);
     setSelectedOfferedByValue("");
+    setMinorsList([newMinor]);
   };
 
   // Fetch BOS Minors based on 'offered_by' change
@@ -161,41 +180,6 @@ const MinorsContainer: React.FC<IMinorsContainer> = ({ curriculumSchemeData, isB
       setSelectedOfferedByValue(value);
     };
   }, [setMinorsList, setSelectedOfferedByValue]);
-
-  // const transformDataForApiCall = (
-  //   payload: ISchemeMinorPayload,
-  //   isUniversity: boolean,
-  //   isBosScheme: boolean,
-  // ): IMinorsCreateApiPayload => {
-  //   const { scheme_uid, edu_unit_uid, offered_by_uid, minor_type, ...rest } = payload;
-
-  //   // Ensure `rest` only includes dynamic keys, excluding `scheme_uid`, `edu_unit_uid`, etc.
-  //   const dynamicKeys = Object.keys(rest) as Array<keyof typeof rest>;
-
-  //   const suffixes = Array.from(new Set(dynamicKeys.map((key) => key.split("_").pop())));
-
-  //   const minors = suffixes.map((suffix) => {
-  //     const bosMinorKey = `bos_minor_${suffix}` as keyof typeof rest;
-  //     const minorCodeKey = `minor_code_${suffix}` as keyof typeof rest;
-  //     const minorQualTitleKey = `minor_qualification_title_${suffix}` as keyof typeof rest;
-
-  //     return {
-  //       ...(isBosScheme ? { bos_minor_uid: rest[bosMinorKey] } : { minor_name: rest[bosMinorKey] }),
-  //       minor_code: rest[minorCodeKey],
-  //       minor_qual_title_uid: rest[minorQualTitleKey],
-  //     };
-  //   });
-
-  //   return {
-  //     minor: {
-  //       scheme_uid,
-  //       ...(isUniversity && { edu_unit_uid }), // Include edu_unit_uid only if it's a university
-  //       offered_by_uid,
-  //       minor_type,
-  //       minors,
-  //     },
-  //   };
-  // };
 
   const transformDataForApiCallUsingMinorsList = (
     payload: ISchemeMinorPayload,
@@ -229,7 +213,6 @@ const MinorsContainer: React.FC<IMinorsContainer> = ({ curriculumSchemeData, isB
 
   const handleFormSubmit = async (values: ISchemeMinorPayload) => {
     // Submit the form values here
-    // const payload = transformDataForApiCall(values, isUniversity, isBosScheme);
     const payload = transformDataForApiCallUsingMinorsList(values, minorsList, isUniversity, isBosScheme);
 
     const response = await createMinor(payload);
@@ -264,6 +247,40 @@ const MinorsContainer: React.FC<IMinorsContainer> = ({ curriculumSchemeData, isB
     },
   );
 
+  const handleBOSMinorChange = (minorUid: string, value: string) => {
+    const selectedMinor = bosMinorsData?.data?.bos_minor_list?.find((item) => item.value === value);
+
+    if (selectedMinor) {
+      // Update the minorsList state
+      setMinorsList((prevList) =>
+        prevList.map((minor) =>
+          minor.uid === minorUid
+            ? {
+                ...minor,
+                bos_minor: value,
+                minor_qualification_title: selectedMinor.minor_qual_title.value,
+              }
+            : minor,
+        ),
+      );
+
+      // Update the form fields
+      minors_form.setFieldsValue({
+        [`bos_minor_${minorUid}`]: value,
+        [`minor_qualification_title_${minorUid}`]: selectedMinor.minor_qual_title.value,
+      });
+    }
+  };
+
+  useEffect(() => {
+    minorsList.forEach((minor) => {
+      minors_form.setFieldsValue({
+        [`bos_minor_${minor.uid}`]: minor.bos_minor,
+        [`minor_qualification_title_${minor.uid}`]: minor.minor_qualification_title,
+      });
+    });
+  }, [minorsList, minors_form]);
+
   return (
     <MinorsBody
       isUniversity={isUniversity}
@@ -294,10 +311,7 @@ const MinorsContainer: React.FC<IMinorsContainer> = ({ curriculumSchemeData, isB
       selectedDepartmentCode={selectedDepartmentCode}
       setSelectedDepartmentCode={setSelectedDepartmentCode}
       getPrefixCodeValue={getPrefixCodeValue}
-      // handlePrefixCodeChange={handlePrefixCodeChange}
-      // getPrefixCodeValue={getPrefixCodeValue}
-      // usePrefixCode={usePrefixCode}
-      // setUsePrefixCode={setUsePrefixCode}
+      handleBOSMinorChange={handleBOSMinorChange}
     />
   );
 };

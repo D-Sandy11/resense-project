@@ -39,6 +39,7 @@ const MinorsBody: React.FC<IMinorsBody> = ({
   selectedDepartmentCode,
   setSelectedDepartmentCode,
   getPrefixCodeValue,
+  handleBOSMinorChange,
 }) => {
   return (
     <AntdFlex vertical className="flex-1 ovf-auto">
@@ -115,6 +116,7 @@ const MinorsBody: React.FC<IMinorsBody> = ({
             selectedDepartmentCode={selectedDepartmentCode}
             setSelectedDepartmentCode={setSelectedDepartmentCode}
             getPrefixCodeValue={getPrefixCodeValue}
+            handleBOSMinorChange={handleBOSMinorChange}
           />
         </NewCustomModal>
       )}

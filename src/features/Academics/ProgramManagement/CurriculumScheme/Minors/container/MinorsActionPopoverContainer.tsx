@@ -219,7 +219,6 @@ const MinorsActionPopoverContainer: React.FC<IMinorsActionPopoverContainer> = ({
 
   useEffect(() => {
     if (isUniversity && isBosScheme && bosMinorsData?.data?.bos_minor_list && initialValues) {
-      // debugger;
       const initialBOSMinor = bosMinorsData.data.bos_minor_list.find(
         (minor) => minor.value === initialValues.bos_minor_uid,
       );
@@ -228,6 +227,12 @@ const MinorsActionPopoverContainer: React.FC<IMinorsActionPopoverContainer> = ({
       }
     }
   }, [isUniversity, isBosScheme, bosMinorsData, initialValues]);
+
+  useEffect(() => {
+    if (isUniversity && isBosScheme && initialValues) {
+      handleBOSMinorChange && handleBOSMinorChange(initialValues.uid, initialValues.bos_minor_uid);
+    }
+  }, [initialValues]);
 
   return (
     <NewCustomActionPopoverComponent

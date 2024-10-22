@@ -209,10 +209,13 @@ const CurriculumSchemeComponent: React.FC<ICurriculumSchemeComponent> = ({
           {/* Right-aligned buttons */}
           <AntdFlex style={{ marginLeft: "auto" }} gap={8}>
             {/* Align buttons to the right */}
-            <AntdButton onClick={toggleModalOpenClone}>
+            <AntdButton
+              onClick={toggleModalOpenClone}
+              disabled={eduLevels.length === 0 || curriculumSchemeOptions.length === 0}
+            >
               {translator("programManagement.curriculum-scheme.cloneScheme")}
             </AntdButton>
-            <AntdButton type="primary" onClick={toggleModalOpen}>
+            <AntdButton type="primary" onClick={toggleModalOpen} disabled={eduLevels.length === 0}>
               {translator("programManagement.curriculum-scheme.newScheme")}
             </AntdButton>
           </AntdFlex>
