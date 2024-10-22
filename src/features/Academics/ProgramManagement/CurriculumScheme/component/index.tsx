@@ -70,8 +70,6 @@ const CurriculumSchemeComponent: React.FC<ICurriculumSchemeComponent> = ({
   const { honor_visible, bos_visible, minor_visible } = selectedScheme || {};
   const isUniversity = orgType === UNIVERSITY;
 
-  console.log("edulevels", eduLevels);
-
   const items = [
     {
       key: "scheme-info",
