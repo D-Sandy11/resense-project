@@ -21,6 +21,7 @@ const SalutationsComponent: React.FC<ISalutationsComponent> = ({
   handleFormSubmit,
   removeField,
   addNewField,
+  fetchSalutationsData,
   handleOnSearch,
 }) => {
   return (
@@ -58,7 +59,12 @@ const SalutationsComponent: React.FC<ISalutationsComponent> = ({
       </AntdFlex>
 
       <AntdFlex justify="space-between" className="flex-1 ovf-y">
-        <CustomTable dataSource={[]} columns={salutationsColumns()} isPagination={false} className="wp100" />
+        <CustomTable
+          dataSource={fetchSalutationsData || []}
+          columns={salutationsColumns()}
+          isPagination={false}
+          className="wp100"
+        />
       </AntdFlex>
 
       {isModalOpen && (
@@ -84,7 +90,6 @@ const SalutationsComponent: React.FC<ISalutationsComponent> = ({
             handleFormSubmit={handleFormSubmit}
             // handleFormSubmit={handleFormSubmit}
           />
-          {/* hell yeah */}
         </NewCustomModal>
       )}
     </AntdFlex>

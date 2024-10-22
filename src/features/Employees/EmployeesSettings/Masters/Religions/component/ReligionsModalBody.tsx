@@ -58,9 +58,9 @@ const ReligionsModalBody: React.FC<IReligionsModalBody> = ({
                           key={field.key}
                           name={[field.name, "name"]}
                           validateTrigger={["onChange", "onBlur"]}
-                          rules={[{ required: true, message: "Please enter a valid Religion." }]}
+                          rules={[{ required: true, message: translator("employeeMasters.religions.entReligionVal") }]}
                         >
-                          <AntdInput placeholder="Enter Religion" />
+                          <AntdInput placeholder={translator("employeeMasters.religions.entReligion")} />
                         </Item>
                       </AntdCol>
 

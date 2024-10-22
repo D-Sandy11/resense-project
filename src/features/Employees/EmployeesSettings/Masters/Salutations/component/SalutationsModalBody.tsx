@@ -11,7 +11,7 @@ import {
   AntdTypography,
 } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
-import React from "react";
+import React, { useEffect } from "react";
 import { ISalutationsModalBody } from "@/features/Employees/EmployeesSettings/Masters/Salutations/Salutations";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 
@@ -28,20 +28,32 @@ const SalutationsModalBody: React.FC<ISalutationsModalBody> = ({
   removeField,
   addNewField,
 }) => {
+  useEffect(() => {
+    if (isEditAction || isDeleteAction) {
+      // Transform and set initial values using form.setFieldsValue
+      const transformedInitialValues = {
+        salutations: [{ name: initialValues?.attributes?.name || "" }],
+      };
+      form.setFieldsValue(transformedInitialValues);
+    } else {
+      // Set default initial values when not editing or deleting
+      form.setFieldsValue({ salutations: [""] });
+    }
+  }, [form, initialValues, isEditAction, isDeleteAction]);
+
   return (
     <AntdForm
       form={form}
       layout="vertical"
       name={formName}
       onFinish={handleFormSubmit}
-      initialValues={
-        isEditAction || isDeleteAction ? { salutations: [`${initialValues.name}`] } : { salutations: [""] }
-      }
+      // initialValues={initialValues={transformedInitialValues}}
+      // initialValues={transformedInitialValues}
     >
       {isDeleteAction ? (
         <AntdFlex>
           <Text>
-            {translator("deleteConfirmationModalMsg")} {initialValues?.name}
+            {translator("deleteConfirmationModalMsg")} {initialValues?.attributes?.name}
           </Text>
         </AntdFlex>
       ) : (

@@ -8,18 +8,33 @@ export interface ISalutationsComponent {
   addNewField: () => void;
   handleFormSubmit: (values: any) => void;
   handleOnSearch?: (value: string) => void;
+  fetchSalutationsData?: ISalutationResponse[];
 }
 
 export interface ISalutationAttributes {
   uid: string;
   name: string;
   is_deleteable: boolean;
+  is_seeded: false;
+  is_editable: true;
 }
 
 export interface ISalutationResponse {
   id: string;
   type: string;
   attributes: ISalutationAttributes;
+}
+
+export interface ISalutationResponseData {
+  success: boolean;
+  data: ISalutationAttributes;
+  message: string;
+}
+
+export interface ISalutationFetchData {
+  success: boolean;
+  data: ISalutationResponse[];
+  message: string;
 }
 
 export interface ISalutationActionPopoverContainer {
@@ -33,7 +48,7 @@ export interface ISalutationColumns {
   dataIndex?: string[] | string;
   fixed?: "left" | "right" | boolean;
   width?: number;
-  render?: (item: ISalutationResponse) => JSX.Element | string | undefined;
+  render?: (__: string, item: ISalutationResponse) => JSX.Element | string | undefined;
 }
 
 export interface ISalutationsModalBody {

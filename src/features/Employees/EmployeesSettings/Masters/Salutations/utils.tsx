@@ -39,17 +39,18 @@ export const salutationsActionList = (is_deleteable: boolean): IAction[] => {
 export const salutationsColumns = (): ISalutationColumns[] => [
   {
     title: translator("employeeMasters.salutations.index"),
-    dataIndex: ["attributes", "salutation"],
+    dataIndex: ["attributes", "name"],
     key: "salutations",
   },
 
   {
     title: "",
     key: "operation",
+    dataIndex: "action",
     fixed: RIGHT,
-    ...onCellStyle(70),
+    ...onCellStyle(10),
 
-    render: (item: ISalutationResponse) => {
+    render: (_: string, item: ISalutationResponse) => {
       const isDeleteable = item.attributes.is_deleteable;
       const actionList = salutationsActionList(isDeleteable ?? false);
       return <SalutationActionPopoverContainer item={item} actionList={actionList} />;

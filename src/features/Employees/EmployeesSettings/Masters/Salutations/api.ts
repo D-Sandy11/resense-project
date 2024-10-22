@@ -1,72 +1,74 @@
-// import { createApi } from "@reduxjs/toolkit/query/react";
-// import axiosBaseQuery from "@/axiosconfig/baseQuery";
+import { createApi } from "@reduxjs/toolkit/query/react";
+import axiosBaseQuery from "@/axiosconfig/baseQuery";
 
-// import { GET, POST, PUT, DELETE } from "@/utils/constants/apiConstants";
-// import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
-// import { EMPLOYEE_MASTERS } from "@/utils/constants/urlConstant";
+import { GET, POST, PUT, DELETE } from "@/utils/constants/apiConstants";
+import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
+import { EMPLOYEE_MASTERS } from "@/utils/constants/urlConstant";
+import { ISalutationFetchData, ISalutationResponseData, ISalutationsPayload } from "./Salutations";
 
-// const { SALUTATIONS } = API_TAG_TYPES;
-// const { EMP_SALUTATIONS } = EMPLOYEE_MASTERS;
+const { SALUTATIONS } = API_TAG_TYPES;
+const { EMP_SALUTATIONS } = EMPLOYEE_MASTERS;
 
-// const salutationsApi = createApi({
-//   reducerPath: "salutationsApi",
-//   baseQuery: axiosBaseQuery(),
-//   tagTypes: [SALUTATIONS],
+const salutationsApi = createApi({
+  reducerPath: "salutationsApi",
+  baseQuery: axiosBaseQuery(),
+  tagTypes: [SALUTATIONS],
 
-//   endpoints: (builder) => ({
-//     createSalutations: builder.mutation<>({
-//       query: (data) => ({
-//         url: EMP_SALUTATIONS,
-//         method: POST,
-//         data,
-//         showSuccesNotification: true,
-//       }),
-//       invalidatesTags: [SALUTATIONS],
-//     }),
+  endpoints: (builder) => ({
+    createSalutations: builder.mutation<ISalutationResponseData, ISalutationsPayload>({
+      query: (data) => ({
+        url: EMP_SALUTATIONS,
+        method: POST,
+        data: { salutation: data },
+        showSuccesNotification: true,
+      }),
+      invalidatesTags: [SALUTATIONS],
+    }),
 
-//     fetchSalutations: builder.query<>({
-//       query: () => ({
-//         url: EMP_SALUTATIONS,
-//         method: GET,
-//         showSuccesNotification: true,
-//       }),
-//       providesTags: [SALUTATIONS],
-//     }),
+    fetchSalutations: builder.query<ISalutationFetchData, void>({
+      query: () => ({
+        url: EMP_SALUTATIONS,
+        method: GET,
+      }),
+      providesTags: [SALUTATIONS],
+    }),
 
-//     fetchSingleSalutation: builder.query<>({
-//       query: ({ uid }) => ({
-//         url: `${EMP_SALUTATIONS}/${uid}`,
-//         method: GET,
-//       }),
-//     }),
+    fetchSingleSalutation: builder.query<ISalutationResponseData, { uid: string }>({
+      query: ({ uid }) => {
+        return {
+          url: `${EMP_SALUTATIONS}/${uid}`,
+          method: GET,
+        };
+      },
+    }),
 
-//     deleteSalutation: builder.mutation<, string>({
-//         query: (uid) => ({
-//             url: `${EMP_SALUTATIONS}/${uid}`,
-//             method: DELETE,
-//             showSuccesNotification: true,
-//           }),
-//           invalidatesTags: [SALUTATIONS],
-//     }),
+    deleteSalutation: builder.mutation<ISalutationResponseData, string>({
+      query: (uid) => ({
+        url: `${EMP_SALUTATIONS}/${uid}`,
+        method: DELETE,
+        showSuccesNotification: true,
+      }),
+      invalidatesTags: [SALUTATIONS],
+    }),
 
-//     updateSalutation: builder.mutation<>({
-//         query: (data) => ({
-//           url: `${EMP_SALUTATIONS}/${data?.uid}`,
-//           method: PUT,
-//         //   data: data?.params,
-//           showSuccesNotification: true,
-//         }),
-//         invalidatesTags: [SALUTATIONS],
-//       }),
-//     })
-// });
+    updateSalutation: builder.mutation<ISalutationResponseData, { uid: string; salutation: ISalutationsPayload }>({
+      query: (data) => ({
+        url: `${EMP_SALUTATIONS}/${data?.uid}`,
+        method: PUT,
+        data: { salutation: data.salutation },
+        showSuccesNotification: true,
+      }),
+      invalidatesTags: [SALUTATIONS],
+    }),
+  }),
+});
 
-// export const {
-//     useCreateSalutationsMutation,
-//     useFetchSalutationsQuery,
-//     useFetchSingleSalutationQuery,
-//     useDeleteSalutationMutation,
-//     useUpdateSalutationMutation,
-// } = salutationsApi;
+export const {
+  useCreateSalutationsMutation,
+  useFetchSalutationsQuery,
+  useFetchSingleSalutationQuery,
+  useDeleteSalutationMutation,
+  useUpdateSalutationMutation,
+} = salutationsApi;
 
-// export default salutationsApi;
+export default salutationsApi;

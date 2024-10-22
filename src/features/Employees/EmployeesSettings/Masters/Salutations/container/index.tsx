@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import SalutationsComponent from "@/features/Employees/EmployeesSettings/Masters/Salutations/component/index";
 import { AntdForm } from "@/core/AntdWrappers";
 import { ISalutationsPayload } from "@/features/Employees/EmployeesSettings/Masters/Salutations/Salutations";
+import { useCreateSalutationsMutation, useFetchSalutationsQuery } from "../api";
 
 const SalutationsContainer: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -11,6 +12,11 @@ const SalutationsContainer: React.FC = () => {
   // const [searchTerm, setSearchTerm] = useState<string>("");
 
   const toggleModalOpen = () => setIsModalOpen(!isModalOpen);
+
+  const [createSalutations] = useCreateSalutationsMutation();
+  const { data } = useFetchSalutationsQuery();
+
+  const fetchSalutationsData = data?.data;
 
   const handleOnCancel = () => {
     toggleModalOpen();
@@ -30,11 +36,14 @@ const SalutationsContainer: React.FC = () => {
     form.setFieldsValue({ salutations: filteredSalutations });
   };
 
-  const handleFormSubmit = (values: ISalutationsPayload) => {
+  const handleFormSubmit = async (values: ISalutationsPayload) => {
     console.log("Submitted values:", values);
 
-    // Handle form submission logic here
-    // handleOnCancel();
+    const response = await createSalutations(values);
+    if (response?.data?.success) {
+      toggleModalOpen();
+      form.resetFields();
+    }
   };
 
   // // Handle search input change
@@ -51,6 +60,7 @@ const SalutationsContainer: React.FC = () => {
       removeField={removeField}
       addNewField={addNewField}
       handleFormSubmit={handleFormSubmit}
+      fetchSalutationsData={fetchSalutationsData || []}
       // handleOnSearch={handleOnSearch}
     />
   );

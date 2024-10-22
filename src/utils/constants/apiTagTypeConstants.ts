@@ -26,4 +26,5 @@ export const API_TAG_TYPES = {
   MOTHER_TONGUES: "mother_tongue",
   RELIGIONS: "religion",
   CASTE_CATEGORIES: "caste_categories",
+  CASTES: "castes",
 };

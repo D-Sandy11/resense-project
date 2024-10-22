@@ -787,7 +787,9 @@
       "searchPlaceholder": "Search by Religion",
       "editb": "Edit Religion",
       "deleteb": "Delete Religion",
-      "edit": "Edit Religion"
+      "edit": "Edit Religion",
+      "entReligionVal": "Please enter a valid Religion.",
+      "entReligion": "Enter Religion"
     },
     "casteCategories": {
       "title": "Caste Categories",
@@ -802,6 +804,48 @@
       "edit": "Edit Caste Category",
       "validation": "Please enter a valid Caste Category.",
       "entCasteCategory": "Enter Caste Category"
+    },
+    "castes": {
+      "title": "Castes",
+      "addNewCaste": "+ New Castes",
+      "import": "Import",
+      "index": "Caste",
+      "create": "Create Castes",
+      "addCaste": "Add New Caste",
+      "searchPlaceholder": "Search by Caste",
+      "editb": "Edit Caste",
+      "deleteb": "Delete Caste",
+      "edit": "Edit Caste",
+      "religion": "Religion",
+      "caste": "Caste",
+      "entCaste": "Enter Caste",
+      "val1": "Please enter a valid Caste",
+      "val2": "Please select a Religion",
+      "selReligion": "Select Religion"
+    },
+    "employeeNumberSeries": {
+      "title": "Employee Number Series",
+      "addNewSeries": "+ New Series",
+      "searchPlaceholder": "Search by Employee Number Series",
+      "serName": "Series Name",
+      "prefix": "Prefix",
+      "nextNumber": "Next Number",
+      "status": "Status",
+      "create": "Create Employee Number Series",
+      "serVal": "Please Enter Series Name",
+      "statusVal": "Please set the Status",
+      "descVal": "Please Enter the Description",
+      "prefixVal": "Please Enter the Prefix",
+      "desc": "Description",
+      "entSerName": "Enter Series Name",
+      "entPrefix": "Enter Prefix",
+      "active": "Active",
+      "inactive": "Inactive",
+      "digits": "Digits in Number",
+      "selDigits": "Select Digits",
+      "digitsVal": "Please select the Digits",
+      "nextPreview": "Next Preview",
+      "nextNumberPlaceholder": "Next Number"
     }
   },
   "employeeFormFields": {
