@@ -1,29 +1,16 @@
 import React, { useEffect, useState } from "react";
 
 import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
-import CourseCategoryModalBody from "@/features/Academics/CourseManagement/CourseMasters/CourseCategory/components/CourseCategoryModelBody";
 
 import { skipToken } from "@reduxjs/toolkit/query";
 import { AntdForm } from "@/core/AntdWrappers";
-import {
-  useUpdateCourseCategoryMutation,
-  useDeleteCourseCategoryMutation,
-  useShowCourseCategoryQuery,
-} from "@/features/Academics/CourseManagement/CourseMasters/CourseCategory/api";
 
-import {
-  initialValue,
-  programActionList,
-  updatedInitialValues,
-} from "@/features/Academics/CourseManagement/CourseMasters/CourseCategory/utils";
-
-import {
-  IActionPopoverContainerCourseCategoryProps,
-  ICourseCategory,
-  ICourseCategoryType,
-} from "@/features/Academics/CourseManagement/CourseMasters/courseMaster";
-import { DELETE } from "@/features/Academics/CourseManagement/constants";
-import { DELETE_FORM, UPDATE_FORM } from "@/features/Academics/CourseManagement/CourseMasters/CourseCategory/constant";
+import GeneralSessionModalBody from "../components/EditDeleteSessionModal";
+import { IActionPopoverContainerCourseCategoryProps, ICourseCategory, ICourseCategoryType } from "../GeneralSession";
+import { DELETE, DELETE_FORM, NAME, UPDATE_FORM } from "../constants";
+import { useDeleteSessionMutation, useGetSessionQuery, useUpdateSessionMutation } from "../api";
+import { IErrorResponse } from "@/features/Settings/settings";
+import { initialValue, programActionList, updatedInitialValues } from "../utils";
 
 const CourseCategoryActionPopOver: React.FC<IActionPopoverContainerCourseCategoryProps> = ({ item }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -34,10 +21,10 @@ const CourseCategoryActionPopOver: React.FC<IActionPopoverContainerCourseCategor
   const isDeleteAction = selectedAction === DELETE;
   const formName = isDeleteAction ? DELETE_FORM : UPDATE_FORM;
 
-  const [updateCourseCategoryMutation] = useUpdateCourseCategoryMutation();
-  const [deleteCourseCategoryMutation] = useDeleteCourseCategoryMutation();
+  const [updateCourseCategoryMutation] = useUpdateSessionMutation();
+  const [deleteCourseCategoryMutation] = useDeleteSessionMutation();
 
-  const { data, refetch } = useShowCourseCategoryQuery(isModalOpen ? { uid: item.attributes.uid } : skipToken);
+  const { data, refetch } = useGetSessionQuery(isModalOpen ? { uid: item.attributes.uid } : skipToken);
 
   const showCourseCategory = data?.data?.attributes;
 
@@ -58,9 +45,8 @@ const CourseCategoryActionPopOver: React.FC<IActionPopoverContainerCourseCategor
 
   const handleOnUpdate = async (values: ICourseCategoryType) => {
     const courseCategoryData: ICourseCategory = {
-      course_category: {
+      general_sessions: {
         name: values.name,
-        subfaculty_key: values.subfaculty_key,
       },
     };
 
@@ -73,6 +59,14 @@ const CourseCategoryActionPopOver: React.FC<IActionPopoverContainerCourseCategor
     if (data?.success) {
       toggleModal();
       form.resetFields();
+    } else {
+      const error = response.error as IErrorResponse;
+
+      const fieldErrors = Object.entries(error.data).map(([field, errorMessages]) => ({
+        name: NAME,
+        errors: Array.isArray(errorMessages) ? errorMessages : [errorMessages as string],
+      }));
+      form.setFields(fieldErrors);
     }
   };
 
@@ -102,7 +96,7 @@ const CourseCategoryActionPopOver: React.FC<IActionPopoverContainerCourseCategor
       toggleModal={toggleModal}
       className={!isDeleteAction ? "rs-org-modal rs-org-modal-md" : "rs-org-modal rs-org-modal-sm"}
     >
-      <CourseCategoryModalBody
+      <GeneralSessionModalBody
         formName={formName}
         form={form}
         handleFormSubmit={isDeleteAction ? handleOnDelete : handleOnUpdate}

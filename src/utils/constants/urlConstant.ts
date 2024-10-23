@@ -96,6 +96,7 @@ export const COURSE_CATEGORY_URL = "course_categories";
 export const ELECTIVE_SPECIALIZATION_URL = "elective_specializations";
 export const RESULT_TOOL_TYPE_URL = "final_result_tool_types";
 export const DOWNLOAD_CATEGORY_REPORT = "course_categories/report";
+export const DOWNLOAD_GENERAL_SESSION_REPORT = "general_sessions/bulk_template/download_report";
 export const DOWNLOAD_ELECTIVE_SPECIALIZATION_REPORT = "elective_specializations/report";
 export const DOWNLOAD_RESULT_TOOL_TYPE_REPORT = "final_result_tool_types/report";
 
@@ -132,3 +133,5 @@ export const ACCESS_RIGHTS_API_ENDPOINTS = {
   CREATE_MULTIPLE_BY_EDU_LEVEL: "create_multiple_by_edu_level",
   DEFAULT_ACCESS_RIGHTS: "default_access_rights",
 };
+
+export const GENERAL_SESSION_URL = "general_sessions";

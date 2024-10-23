@@ -1,28 +1,36 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import GeneralSessionsComponent from "../components";
-import { data } from "../utils";
+import { generateUID } from "../utils";
+import { AntdForm } from "@/core/AntdWrappers";
+import { NAME } from "../constants";
+import { IFormValues, IToolAttributes } from "../GeneralSession";
+import { useCreateGeneralSessionMutation, useDownloadReportQuery, useGetSessionsQuery } from "../api";
+import { IErrorResponse } from "@/features/Settings/settings";
+import { API_URL } from "@/utils/constants/apiConstants";
 
 const GeneralSessionsContainer = () => {
+  const { data, isLoading } = useGetSessionsQuery();
+  const [createGeneralSession] = useCreateGeneralSessionMutation();
+  const { data: downloadReportData } = useDownloadReportQuery(data?.data.length);
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [pageSize, setPageSize] = useState<number>(10);
   const [isModalOpen, setIsModalOpen] = useState(false);
-
   // Search state
   const [searchTerm, setSearchTerm] = useState<string>("");
+  const [qualificationList, setQualificationList] = useState([{ uid: generateUID(), title: "" }]);
 
   // Filter State
   const [filters, setFilters] = useState<Record<string, string[]>>({});
+  const [form] = AntdForm.useForm();
+
+  const toggleModal = () => setIsModalOpen(!isModalOpen);
 
   const handleTableChange = (
-    pagination: { current?: number; pageSize?: number },
+    pagination: { current: number; pageSize: number },
     newFilters: Record<string, string[]>,
   ) => {
-    if (pagination.current) {
-      setCurrentPage(pagination.current);
-    }
-    if (pagination.pageSize) {
-      setPageSize(pagination.pageSize);
-    }
+    setCurrentPage(pagination.current);
+    setPageSize(pagination.pageSize);
     setFilters(newFilters);
   };
 
@@ -38,20 +46,99 @@ const GeneralSessionsContainer = () => {
     });
   };
 
-  const filteredData = data?.data ? applyFilters(data.data) : [];
+  const filteredData = data ? applyFilters(data.data) : [];
 
   // Paginate Filtered Data
   const paginatedData = filteredData.slice((currentPage - 1) * pageSize, currentPage * pageSize);
-  console.log(paginatedData);
-
-  const totalFiltered = filteredData.length;
 
   // Handle search input change
   const handleOnSearch = (value: string) => {
+    setCurrentPage(1); //avoiding a bug
     setSearchTerm(value.toLowerCase());
   };
 
-  return <GeneralSessionsComponent handleOnSearch={handleOnSearch} data={paginatedData} isModalOpen={isModalOpen} />;
+  const handleAddQualification = () => {
+    const newQualification = { uid: generateUID(), title: "" }; // Generate UID using Date.now()
+    setQualificationList((prevList) => [...prevList, newQualification]);
+  };
+
+  const handleOnCancel = () => {
+    toggleModal();
+    form.resetFields();
+    setQualificationList([{ uid: generateUID(), title: "" }]);
+  };
+
+  const transformFormDataForApi = (formValues: IFormValues) => {
+    return {
+      general_sessions: formValues, // Assign the array of title objects
+    };
+  };
+
+  const handleOnCreateSubmit = async (values: IFormValues) => {
+    const payload = transformFormDataForApi(values);
+
+    const response = await createGeneralSession(payload);
+    if (response?.data?.success) {
+      toggleModal();
+      form.resetFields();
+    } else {
+      const error = response.error as IErrorResponse;
+
+      const fieldErrors = Object.entries(error.data).map(([field, errorMessages]) => ({
+        name: NAME,
+        errors: Array.isArray(errorMessages) ? errorMessages : [errorMessages as string],
+      }));
+      form.setFields(fieldErrors);
+    }
+  };
+
+  // Edit qualification by uid
+  const handleEditQualification = (uid: string, updatedFields: { title?: string }) => {
+    setQualificationList((prevList) =>
+      prevList.map((qualification) =>
+        qualification.uid === uid ? { ...qualification, ...updatedFields } : qualification,
+      ),
+    );
+  };
+
+  // Remove qualification by uid
+  const handleRemoveQualification = (uid: string) => {
+    setQualificationList((prevList) => prevList.filter((qualification) => qualification.uid !== uid));
+  };
+
+  // need to change the approach
+  const handleOnDownload = async () => {
+    if (downloadReportData) {
+      const fileUrl = `${API_URL}/api/v1/general_sessions/bulk_template/download_report`;
+      const newTab = window.open(fileUrl);
+      if (newTab) {
+        newTab.focus();
+      }
+    }
+  };
+
+  return (
+    <GeneralSessionsComponent
+      form={form}
+      data={paginatedData}
+      handleOnSearch={handleOnSearch}
+      toggleModal={toggleModal}
+      isModalOpen={isModalOpen}
+      handleOnDownload={handleOnDownload}
+      setCurrentPage={setCurrentPage}
+      setPageSize={setPageSize}
+      handleTableChange={handleTableChange}
+      handleFormSubmit={handleOnCreateSubmit}
+      qualificationList={qualificationList}
+      handleAddQualification={handleAddQualification}
+      handleEditQualification={handleEditQualification}
+      handleRemoveQualification={handleRemoveQualification}
+      handleOnCancel={handleOnCancel}
+      isLoading={isLoading}
+      totalRecords={filteredData?.length}
+      pageSize={pageSize}
+    />
+  );
 };
 
 export default GeneralSessionsContainer;
