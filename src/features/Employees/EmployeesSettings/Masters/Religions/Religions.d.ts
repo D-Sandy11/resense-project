@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 export interface IReligionsComponent {
   form: FormInstance;
   toggleModalOpen: () => void;
@@ -6,7 +5,7 @@ export interface IReligionsComponent {
   handleOnCancel: () => void;
   removeField: (index: number) => void;
   addNewField: () => void;
-  handleFormSubmit: (values: any) => void;
+  handleFormSubmit: (values: IReligionsPayload) => void;
   handleOnSearch?: (value: string) => void;
 }
 
@@ -14,6 +13,33 @@ export interface IReligionAttributes {
   uid: string;
   name: string;
   is_deleteable: boolean;
+  is_seeded: boolean;
+  is_editable: boolean;
+}
+
+export interface IReligionResponseData {
+  success: boolean;
+  error?: IErrorResponse;
+  data: IReligionResponse;
+  message: string;
+}
+
+export interface IReligionsSingleFetchData {
+  success: boolean;
+  error?: IErrorResponse;
+  data: IReligionResponse;
+  message: string;
+}
+
+export interface IErrorResponse {
+  status: number;
+  data: Record<string, string[] | string>;
+}
+
+export interface IReligionFetchResponseData {
+  success: boolean;
+  data: IReligionResponse[];
+  message: string;
 }
 
 export interface IReligionResponse {
@@ -33,17 +59,17 @@ export interface IReligionColumns {
   dataIndex?: string[] | string;
   fixed?: "left" | "right" | boolean;
   width?: number;
-  render?: (item: IReligionResponse) => JSX.Element | string | undefined;
+  render?: (_: string, item: IReligionResponse) => JSX.Element | string | undefined;
 }
 
 export interface IReligionsModalBody {
   form: FormInstance;
   formName: string;
-  handleFormSubmit: (values: any) => void;
+  handleFormSubmit: (values: IReligionsPayload) => void;
   isDeleteAction?: boolean;
   isEditAction?: boolean;
   title: string;
-  initialValues?: any;
+  initialValues?: IReligionAttributes;
   removeField?: (index: number) => void;
   addNewField?: () => void;
 }

@@ -775,7 +775,8 @@
       "searchPlaceholder": "Search by Mother Tongue",
       "editb": "Edit Mother Tongue",
       "deleteb": "Delete Mother Tongue",
-      "edit": "Edit Mother Tongue"
+      "edit": "Edit Mother Tongue",
+      "valInput": "Please enter Mother Tongue."
     },
     "religions": {
       "title": "Religions",

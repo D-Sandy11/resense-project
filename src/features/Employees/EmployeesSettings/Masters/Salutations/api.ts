@@ -4,7 +4,12 @@ import axiosBaseQuery from "@/axiosconfig/baseQuery";
 import { GET, POST, PUT, DELETE } from "@/utils/constants/apiConstants";
 import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
 import { EMPLOYEE_MASTERS } from "@/utils/constants/urlConstant";
-import { ISalutationFetchData, ISalutationResponseData, ISalutationsPayload } from "./Salutations";
+import {
+  ISalutationFetchData,
+  ISalutationResponseData,
+  ISalutationsPayload,
+  ISalutationsSingleFetchData,
+} from "./Salutations";
 
 const { SALUTATIONS } = API_TAG_TYPES;
 const { EMP_SALUTATIONS } = EMPLOYEE_MASTERS;
@@ -33,7 +38,7 @@ const salutationsApi = createApi({
       providesTags: [SALUTATIONS],
     }),
 
-    fetchSingleSalutation: builder.query<ISalutationResponseData, { uid: string }>({
+    fetchSingleSalutation: builder.query<ISalutationsSingleFetchData, { uid: string }>({
       query: ({ uid }) => {
         return {
           url: `${EMP_SALUTATIONS}/${uid}`,
@@ -42,7 +47,7 @@ const salutationsApi = createApi({
       },
     }),
 
-    deleteSalutation: builder.mutation<ISalutationResponseData, string>({
+    deleteSalutation: builder.mutation<ISalutationsSingleFetchData, string>({
       query: (uid) => ({
         url: `${EMP_SALUTATIONS}/${uid}`,
         method: DELETE,
@@ -51,7 +56,7 @@ const salutationsApi = createApi({
       invalidatesTags: [SALUTATIONS],
     }),
 
-    updateSalutation: builder.mutation<ISalutationResponseData, { uid: string; salutation: ISalutationsPayload }>({
+    updateSalutation: builder.mutation<ISalutationsSingleFetchData, { uid: string; salutation: ISalutationsPayload }>({
       query: (data) => ({
         url: `${EMP_SALUTATIONS}/${data?.uid}`,
         method: PUT,

@@ -32,7 +32,7 @@ const SalutationsModalBody: React.FC<ISalutationsModalBody> = ({
     if (isEditAction || isDeleteAction) {
       // Transform and set initial values using form.setFieldsValue
       const transformedInitialValues = {
-        salutations: [{ name: initialValues?.attributes?.name || "" }],
+        salutations: [{ name: initialValues?.name || "" }],
       };
       form.setFieldsValue(transformedInitialValues);
     } else {
@@ -42,18 +42,11 @@ const SalutationsModalBody: React.FC<ISalutationsModalBody> = ({
   }, [form, initialValues, isEditAction, isDeleteAction]);
 
   return (
-    <AntdForm
-      form={form}
-      layout="vertical"
-      name={formName}
-      onFinish={handleFormSubmit}
-      // initialValues={initialValues={transformedInitialValues}}
-      // initialValues={transformedInitialValues}
-    >
+    <AntdForm form={form} layout="vertical" name={formName} onFinish={handleFormSubmit}>
       {isDeleteAction ? (
         <AntdFlex>
           <Text>
-            {translator("deleteConfirmationModalMsg")} {initialValues?.attributes?.name}
+            {translator("deleteConfirmationModalMsg")} {initialValues?.name}
           </Text>
         </AntdFlex>
       ) : (

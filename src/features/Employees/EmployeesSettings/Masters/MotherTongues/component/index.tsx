@@ -22,6 +22,7 @@ const MotherTonguesComponent: React.FC<IMotherTonguesComponent> = ({
   removeField,
   addNewField,
   handleOnSearch,
+  motherTonguesData,
 }) => {
   return (
     <AntdFlex vertical gap="middle" className="flex-1 ovf-y p-1">
@@ -58,7 +59,12 @@ const MotherTonguesComponent: React.FC<IMotherTonguesComponent> = ({
       </AntdFlex>
 
       <AntdFlex justify="space-between" className="flex-1 ovf-y">
-        <CustomTable dataSource={[]} columns={motherTongueColumns()} isPagination={false} className="wp100" />
+        <CustomTable
+          dataSource={motherTonguesData}
+          columns={motherTongueColumns()}
+          isPagination={false}
+          className="wp100"
+        />
       </AntdFlex>
 
       {isModalOpen && (

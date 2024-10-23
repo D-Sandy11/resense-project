@@ -135,9 +135,10 @@ export const ACCESS_RIGHTS_API_ENDPOINTS = {
 
 export const EMPLOYEE_MASTERS = {
   EMP_SALUTATIONS: "salutations",
-  EMP_MARITAL_STATUS: "marital_status",
-  EMP_MOTHER_TONGUES: "mother_tongue",
-  EMP_RELIGIONS: "religtion",
-  EMP_CASTE_CATEGORIES: "caste_category",
-  EMP_CASTES: "caste",
+  EMP_MARITAL_STATUS: "marital_statuses",
+  EMP_MOTHER_TONGUES: "mother_tongues",
+  EMP_RELIGIONS: "religions",
+  EMP_CASTE_CATEGORIES: "caste_categories",
+  EMP_CASTES: "castes",
+  EMP_NUMBER_SERIES: "employee_number_series",
 };

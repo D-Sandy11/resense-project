@@ -46,10 +46,11 @@ export const religionColumns = (): IReligionColumns[] => [
   {
     title: "",
     key: "operation",
+    dataIndex: "action",
     fixed: RIGHT,
     ...onCellStyle(70),
 
-    render: (item: IReligionResponse) => {
+    render: (_: string, item: IReligionResponse) => {
       const isDeleteable = item.attributes.is_deleteable;
       const actionList = religionsActionList(isDeleteable ?? false);
       return <ReligionActionPopoverContainer item={item} actionList={actionList} />;

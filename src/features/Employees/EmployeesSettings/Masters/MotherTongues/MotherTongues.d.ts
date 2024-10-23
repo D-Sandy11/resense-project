@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 export interface IMotherTonguesComponent {
   form: FormInstance;
   toggleModalOpen: () => void;
@@ -6,7 +5,7 @@ export interface IMotherTonguesComponent {
   handleOnCancel: () => void;
   removeField: (index: number) => void;
   addNewField: () => void;
-  handleFormSubmit: (values: any) => void;
+  handleFormSubmit: (values: IMotherTonguesPayload) => void;
   handleOnSearch?: (value: string) => void;
 }
 
@@ -14,12 +13,38 @@ export interface IMotherTongueAttributes {
   uid: string;
   name: string;
   is_deleteable: boolean;
+  is_seeded: boolean;
+  is_editable: boolean;
 }
 
 export interface IMotherTongueResponse {
   id: string;
   type: string;
   attributes: IMotherTongueAttributes;
+}
+
+export interface IMotherTongueResponseData {
+  success: boolean;
+  error?: IErrorResponse;
+  data: IMotherTongueResponse;
+  message: string;
+}
+
+export interface IMotherTongueSingleFetchData {
+  success: boolean;
+  error?: IErrorResponse;
+  data: IMotherTongueResponse;
+  message: string;
+}
+
+export interface IMotherTongueFetchData {
+  success: boolean;
+  data: IMotherTongueResponse[];
+  message: string;
+}
+export interface IErrorResponse {
+  status: number;
+  data: Record<string, string[] | string>;
 }
 
 export interface IMotherTongueActionPopoverContainer {
@@ -33,17 +58,17 @@ export interface IMotherTongueColumns {
   dataIndex?: string[] | string;
   fixed?: "left" | "right" | boolean;
   width?: number;
-  render?: (item: IMotherTongueResponse) => JSX.Element | string | undefined;
+  render?: (_: string, item: IMotherTongueResponse) => JSX.Element | string | undefined;
 }
 
 export interface IMotherTonguesModalBody {
   form: FormInstance;
   formName: string;
-  handleFormSubmit: (values: any) => void;
+  handleFormSubmit: (values: IMotherTonguesPayload) => void;
   isDeleteAction?: boolean;
   isEditAction?: boolean;
   title: string;
-  initialValues?: any;
+  initialValues?: IMotherTongueAttributes;
   removeField?: (index: number) => void;
   addNewField?: () => void;
 }
@@ -53,5 +78,5 @@ export interface IMotherTongue {
 }
 
 export interface IMotherTonguesPayload {
-  motherTongues: MotherTongue[];
+  mother_tongues: MotherTongue[];
 }

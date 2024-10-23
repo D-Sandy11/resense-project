@@ -22,6 +22,7 @@ const ReligionsComponent: React.FC<IReligionsComponent> = ({
   removeField,
   addNewField,
   handleOnSearch,
+  religionsData,
 }) => {
   return (
     <AntdFlex vertical gap="middle" className="flex-1 ovf-y p-1">
@@ -58,7 +59,12 @@ const ReligionsComponent: React.FC<IReligionsComponent> = ({
       </AntdFlex>
 
       <AntdFlex justify="space-between" className="flex-1 ovf-y">
-        <CustomTable dataSource={[]} columns={religionColumns()} isPagination={false} className="wp100" />
+        <CustomTable
+          dataSource={religionsData || []}
+          columns={religionColumns()}
+          isPagination={false}
+          className="wp100"
+        />
       </AntdFlex>
 
       {isModalOpen && (

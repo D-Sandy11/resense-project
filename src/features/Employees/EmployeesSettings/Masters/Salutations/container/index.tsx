@@ -1,7 +1,10 @@
 import React, { useState } from "react";
 import SalutationsComponent from "@/features/Employees/EmployeesSettings/Masters/Salutations/component/index";
 import { AntdForm } from "@/core/AntdWrappers";
-import { ISalutationsPayload } from "@/features/Employees/EmployeesSettings/Masters/Salutations/Salutations";
+import {
+  IErrorResponse,
+  ISalutationsPayload,
+} from "@/features/Employees/EmployeesSettings/Masters/Salutations/Salutations";
 import { useCreateSalutationsMutation, useFetchSalutationsQuery } from "../api";
 
 const SalutationsContainer: React.FC = () => {
@@ -37,12 +40,18 @@ const SalutationsContainer: React.FC = () => {
   };
 
   const handleFormSubmit = async (values: ISalutationsPayload) => {
-    console.log("Submitted values:", values);
-
     const response = await createSalutations(values);
     if (response?.data?.success) {
       toggleModalOpen();
       form.resetFields();
+    } else {
+      const error = response.error as IErrorResponse;
+
+      const fieldErrors = Object.entries(error.data).map(([field, errorMessages]) => ({
+        name: field,
+        errors: Array.isArray(errorMessages) ? errorMessages : [errorMessages as string],
+      }));
+      form.setFields(fieldErrors);
     }
   };
 

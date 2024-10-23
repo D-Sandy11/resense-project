@@ -1,5 +1,8 @@
-import React, { useState } from "react";
-import { IReligionActionPopoverContainer } from "@/features/Employees/EmployeesSettings/Masters/Religions/Religions";
+import React, { useEffect, useState } from "react";
+import {
+  IReligionActionPopoverContainer,
+  IReligionsPayload,
+} from "@/features/Employees/EmployeesSettings/Masters/Religions/Religions";
 import { AntdForm } from "@/core/AntdWrappers";
 import {
   DELETE,
@@ -10,6 +13,8 @@ import {
 import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
 import translator from "@/i18n/translator";
 import ReligionsModalBody from "@/features/Employees/EmployeesSettings/Masters/Religions/component/ReligionsModalBody";
+import { useDeleteReligionMutation, useFetchSingleReligionQuery, useUpdateReligionMutation } from "../api";
+import { skipToken } from "@reduxjs/toolkit/query";
 
 const ReligionActionPopoverContainer: React.FC<IReligionActionPopoverContainer> = ({ item, actionList }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -23,61 +28,62 @@ const ReligionActionPopoverContainer: React.FC<IReligionActionPopoverContainer> 
 
   const togglePopoverOpen = () => setIsOpen(!isOpen);
   const toggleModal = () => setIsModalOpen(!isModalOpen);
-  // const { data, refetch: refetchReligion } = useFetchSingleReligionQuery({ uid: item.attributes.uid });
+  const { data, refetch: refetchReligion } = useFetchSingleReligionQuery(
+    isModalOpen && item?.attributes?.uid ? { uid: item.attributes.uid } : skipToken,
+  );
 
-  // const [updateReligion] = useUpdateReligionMutation();
-  // const [deleteReligion] = useDeleteReligionMutation();
+  const initialValues = data?.data?.attributes;
 
-  // const initialValues = data?.attributes;
+  const [updateReligion] = useUpdateReligionMutation();
+  const [deleteReligion] = useDeleteReligionMutation();
 
   const [form] = AntdForm.useForm();
 
-  // useEffect(() => {
-  //   if (isModalOpen) {
-  //     refetchReligion();
-  //     // form.setFieldsValue(initialValues);
-  //   }
-  // }, [isModalOpen, refetchReligion]);
-
-  console.log(item, actionList);
-
-  const handleOnUpdate = () => {
-    console.log("update");
+  const handleOnUpdate = async (values: IReligionsPayload) => {
+    const response = await updateReligion({ uid: item?.attributes?.uid, religion: values });
+    const { data } = response;
+    if (data?.success) {
+      toggleModal();
+    }
   };
 
   const handleOnDelete = async () => {
-    console.log("delete");
-    // try {
-    //   // const response = await deleteReligion(item.attributes.uid || "");
+    try {
+      const response = await deleteReligion(item.attributes.uid);
 
-    //   if (response.data?.success) {
-    //     toggleModal();
-    //   }
-    // } catch (error) {
-    //   console.error("Error during tool deletion:", error);
-    // }
+      if (response.data?.success) {
+        toggleModal();
+      }
+    } catch (error) {
+      console.error("Error during tool deletion:", error);
+    }
   };
 
-  // return <div>ReligionActionPopoverContainer</div>;
+  useEffect(() => {
+    if (isModalOpen) {
+      refetchReligion();
+    }
+  }, [isModalOpen, refetchReligion]);
+
   return (
-    isModalOpen && (
-      <NewCustomActionPopoverComponent
-        formName={formName}
-        form={form}
-        isOpen={isOpen}
-        selectedAction={selectedAction}
-        togglePopoverOpen={togglePopoverOpen}
-        setSelectedAction={setSelectedAction}
-        width={700}
-        actionListArray={actionList}
-        isModalOpen={isModalOpen}
-        toggleModal={toggleModal}
-        className={
-          isDeleteAction
-            ? "rs-org-modal rs-org-modal-sm scrollable-modal"
-            : "rs-org-modal rs-org-modal-md scrollable-modal"
-        }
-      >
+    <NewCustomActionPopoverComponent
+      formName={formName}
+      form={form}
+      isOpen={isOpen}
+      selectedAction={selectedAction}
+      togglePopoverOpen={togglePopoverOpen}
+      setSelectedAction={setSelectedAction}
+      width={700}
+      actionListArray={actionList}
+      isModalOpen={isModalOpen}
+      toggleModal={toggleModal}
+      className={
+        isDeleteAction
+          ? "rs-org-modal rs-org-modal-sm scrollable-modal"
+          : "rs-org-modal rs-org-modal-md scrollable-modal"
+      }
+    >
+      {isModalOpen && (
         <ReligionsModalBody
           isEditAction={isEditAction}
           isDeleteAction={isDeleteAction}
@@ -85,9 +91,10 @@ const ReligionActionPopoverContainer: React.FC<IReligionActionPopoverContainer> 
           formName={formName}
           title={translator("employeeMasters.religions.edit")}
           handleFormSubmit={isDeleteAction ? handleOnDelete : handleOnUpdate}
+          initialValues={initialValues}
         />
-      </NewCustomActionPopoverComponent>
-    )
+      )}
+    </NewCustomActionPopoverComponent>
   );
 };
 

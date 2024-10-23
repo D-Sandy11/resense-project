@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 export interface ICasteCategoriesComponent {
   form: FormInstance;
   toggleModalOpen: () => void;
@@ -6,7 +5,7 @@ export interface ICasteCategoriesComponent {
   handleOnCancel: () => void;
   removeField: (index: number) => void;
   addNewField: () => void;
-  handleFormSubmit: (values: any) => void;
+  handleFormSubmit: (values: ICasteCategoriesPayload) => void;
   handleOnSearch?: (value: string) => void;
 }
 
@@ -14,12 +13,39 @@ export interface ICasteCategoryAttributes {
   uid: string;
   name: string;
   is_deleteable: boolean;
+  is_seeded: boolean;
+  is_editable: boolean;
 }
 
 export interface ICasteCategoryResponse {
   id: string;
   type: string;
   attributes: ICasteCategoryAttributes;
+}
+
+export interface ICasteCategoryResponseData {
+  success: boolean;
+  error?: IErrorResponse;
+  data: ICasteCategoryResponse;
+  message: string;
+}
+
+export interface ICasteCategorySingleFetchData {
+  success: boolean;
+  error?: IErrorResponse;
+  data: ICasteCategoryResponse;
+  message: string;
+}
+
+export interface ICasteCategoryFetchResponseData {
+  success: boolean;
+  data: ICasteCategoryResponse[];
+  message: string;
+}
+
+export interface IErrorResponse {
+  status: number;
+  data: Record<string, string[] | string>;
 }
 
 export interface ICasteCategoryActionPopoverContainer {
@@ -39,11 +65,11 @@ export interface ICasteCategoryColumns {
 export interface ICasteCategoriesModalBody {
   form: FormInstance;
   formName: string;
-  handleFormSubmit: (values: any) => void;
+  handleFormSubmit: (values: ICasteCategoriesPayload) => void;
   isDeleteAction?: boolean;
   isEditAction?: boolean;
   title: string;
-  initialValues?: any;
+  initialValues?: ICasteCategoryAttributes;
   removeField?: (index: number) => void;
   addNewField?: () => void;
 }
@@ -53,5 +79,5 @@ export interface ICasteCategory {
 }
 
 export interface ICasteCategoriesPayload {
-  casteCategories: CasteCategory[];
+  caste_categories: CasteCategory[];
 }

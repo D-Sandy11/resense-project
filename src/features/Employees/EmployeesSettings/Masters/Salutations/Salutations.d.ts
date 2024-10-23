@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 export interface ISalutationsComponent {
   form: FormInstance;
   toggleModalOpen: () => void;
@@ -6,7 +5,7 @@ export interface ISalutationsComponent {
   handleOnCancel: () => void;
   removeField: (index: number) => void;
   addNewField: () => void;
-  handleFormSubmit: (values: any) => void;
+  handleFormSubmit: (values: ISalutationsPayload) => void;
   handleOnSearch?: (value: string) => void;
   fetchSalutationsData?: ISalutationResponse[];
 }
@@ -15,8 +14,8 @@ export interface ISalutationAttributes {
   uid: string;
   name: string;
   is_deleteable: boolean;
-  is_seeded: false;
-  is_editable: true;
+  is_seeded: boolean;
+  is_editable: boolean;
 }
 
 export interface ISalutationResponse {
@@ -27,8 +26,21 @@ export interface ISalutationResponse {
 
 export interface ISalutationResponseData {
   success: boolean;
+  error?: IErrorResponse;
   data: ISalutationAttributes;
   message: string;
+}
+
+export interface ISalutationsSingleFetchData {
+  success: boolean;
+  error?: IErrorResponse;
+  data: ISalutationResponse;
+  message: string;
+}
+
+export interface IErrorResponse {
+  status: number;
+  data: Record<string, string[] | string>;
 }
 
 export interface ISalutationFetchData {
@@ -54,11 +66,11 @@ export interface ISalutationColumns {
 export interface ISalutationsModalBody {
   form: FormInstance;
   formName: string;
-  handleFormSubmit: (values: any) => void;
+  handleFormSubmit: (values: ISalutationsPayload) => void;
   isDeleteAction?: boolean;
   isEditAction?: boolean;
   title: string;
-  initialValues?: any;
+  initialValues?: ISalutationAttributes;
   removeField?: (index: number) => void;
   addNewField?: () => void;
 }

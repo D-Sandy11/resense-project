@@ -11,7 +11,7 @@ import {
   AntdTypography,
 } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
-import React from "react";
+import React, { useEffect } from "react";
 import { IReligionsModalBody } from "@/features/Employees/EmployeesSettings/Masters/Religions/Religions";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 
@@ -28,14 +28,20 @@ const ReligionsModalBody: React.FC<IReligionsModalBody> = ({
   removeField,
   addNewField,
 }) => {
+  useEffect(() => {
+    if (isEditAction || isDeleteAction) {
+      // Transform and set initial values using form.setFieldsValue
+      const transformedInitialValues = {
+        religions: [{ name: initialValues?.name || "" }],
+      };
+      form.setFieldsValue(transformedInitialValues);
+    } else {
+      form.setFieldsValue({ religions: [""] });
+    }
+  }, [form, initialValues, isEditAction, isDeleteAction]);
+
   return (
-    <AntdForm
-      form={form}
-      layout="vertical"
-      name={formName}
-      onFinish={handleFormSubmit}
-      initialValues={isEditAction || isDeleteAction ? { religion: [`${initialValues.name}`] } : { religion: [""] }}
-    >
+    <AntdForm form={form} layout="vertical" name={formName} onFinish={handleFormSubmit}>
       {isDeleteAction ? (
         <AntdFlex>
           <Text>
@@ -48,7 +54,7 @@ const ReligionsModalBody: React.FC<IReligionsModalBody> = ({
             <AntdFlex className="pt-1 px-1">
               <CustomAsteriskMark value={translator("employeeMasters.religions.index")} />
             </AntdFlex>
-            <List name="religion">
+            <List name="religions">
               {(fields) => (
                 <>
                   {fields.map((field, index) => (

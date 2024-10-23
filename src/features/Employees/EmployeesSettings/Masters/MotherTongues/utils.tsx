@@ -39,17 +39,18 @@ export const motherTonguesActionList = (is_deleteable: boolean): IAction[] => {
 export const motherTongueColumns = (): IMotherTongueColumns[] => [
   {
     title: translator("employeeMasters.motherTongues.index"),
-    dataIndex: ["attributes", "mother_tongues"],
+    dataIndex: ["attributes", "name"],
     key: "mother_tongues",
   },
 
   {
     title: "",
     key: "operation",
+    dataIndex: "action",
     fixed: RIGHT,
     ...onCellStyle(70),
 
-    render: (item: IMotherTongueResponse) => {
+    render: (_: string, item: IMotherTongueResponse) => {
       const isDeleteable = item.attributes.is_deleteable;
       const actionList = motherTonguesActionList(isDeleteable ?? false);
       return <MotherTonguesActionPopoverContainer item={item} actionList={actionList} />;

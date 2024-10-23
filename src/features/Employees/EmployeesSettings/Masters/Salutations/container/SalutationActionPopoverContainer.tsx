@@ -29,11 +29,9 @@ const SalutationActionPopoverContainer: React.FC<ISalutationActionPopoverContain
   const [updateSalutation] = useUpdateSalutationMutation();
   const [deleteSalutation] = useDeleteSalutationMutation();
 
-  const initialValues = data?.data;
+  const initialValues = data?.data.attributes;
 
   const handleOnUpdate = async (values: ISalutationsPayload) => {
-    console.log("update", values);
-
     const response = await updateSalutation({ uid: item?.attributes?.uid, salutation: values });
     const { data } = response;
     if (data?.success) {
@@ -42,7 +40,6 @@ const SalutationActionPopoverContainer: React.FC<ISalutationActionPopoverContain
   };
 
   const handleOnDelete = async () => {
-    console.log("delete");
     try {
       const response = await deleteSalutation(item.attributes.uid || "");
 

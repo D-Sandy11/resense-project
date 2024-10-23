@@ -11,7 +11,7 @@ import {
   AntdTypography,
 } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
-import React from "react";
+import React, { useEffect } from "react";
 import { IMotherTonguesModalBody } from "@/features/Employees/EmployeesSettings/Masters/MotherTongues/MotherTongues";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 
@@ -28,16 +28,20 @@ const MotherTonguesModalBody: React.FC<IMotherTonguesModalBody> = ({
   removeField,
   addNewField,
 }) => {
+  useEffect(() => {
+    if (isEditAction || isDeleteAction) {
+      // Transform and set initial values using form.setFieldsValue
+      const transformedInitialValues = {
+        mother_tongues: [{ name: initialValues?.name || "" }],
+      };
+      form.setFieldsValue(transformedInitialValues);
+    } else {
+      form.setFieldsValue({ mother_tongues: [""] });
+    }
+  }, [form, initialValues, isEditAction, isDeleteAction]);
+
   return (
-    <AntdForm
-      form={form}
-      layout="vertical"
-      name={formName}
-      onFinish={handleFormSubmit}
-      initialValues={
-        isEditAction || isDeleteAction ? { mother_tongues: [`${initialValues.name}`] } : { mother_tongues: [""] }
-      }
-    >
+    <AntdForm form={form} layout="vertical" name={formName} onFinish={handleFormSubmit}>
       {isDeleteAction ? (
         <AntdFlex>
           <Text>
@@ -60,7 +64,7 @@ const MotherTonguesModalBody: React.FC<IMotherTonguesModalBody> = ({
                           key={field.key}
                           name={[field.name, "name"]}
                           validateTrigger={["onChange", "onBlur"]}
-                          rules={[{ required: true, message: "Please enter a valid Mother Tongue." }]}
+                          rules={[{ required: true, message: translator("employeeMasters.motherTongues.valInput") }]}
                         >
                           <AntdInput placeholder="Enter Mother Tongue" />
                         </Item>

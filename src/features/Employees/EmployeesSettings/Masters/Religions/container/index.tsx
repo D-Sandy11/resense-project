@@ -1,12 +1,17 @@
 import React, { useState } from "react";
 import ReligionsComponent from "@/features/Employees/EmployeesSettings/Masters/Religions/component/index";
 import { AntdForm } from "@/core/AntdWrappers";
-import { IReligionsPayload } from "@/features/Employees/EmployeesSettings/Masters/Religions/Religions";
+import { IErrorResponse, IReligionsPayload } from "@/features/Employees/EmployeesSettings/Masters/Religions/Religions";
+import { useCreateReligionsMutation, useFetchReligionsQuery } from "../api";
 
 const ReligionsContainer: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [form] = AntdForm.useForm();
 
+  const [createReligions] = useCreateReligionsMutation();
+  const { data } = useFetchReligionsQuery();
+
+  const religionsData = data?.data;
   const toggleModalOpen = () => setIsModalOpen(!isModalOpen);
 
   const handleOnCancel = () => {
@@ -15,20 +20,34 @@ const ReligionsContainer: React.FC = () => {
   };
 
   const addNewField = () => {
-    const religions = form.getFieldValue("religion") || [];
+    const religions = form.getFieldValue("religions") || [];
     form.setFieldsValue({
-      religion: [...religions, ""],
+      religions: [...religions, ""],
     });
   };
 
   const removeField = (fieldKey: number) => {
-    const religions: string[] = form.getFieldValue("religion");
+    const religions: string[] = form.getFieldValue("religions");
     const filteredReligions = religions.filter((_, index) => index !== fieldKey);
-    form.setFieldsValue({ religion: filteredReligions });
+    form.setFieldsValue({ religions: filteredReligions });
   };
 
-  const handleFormSubmit = (values: IReligionsPayload) => {
+  const handleFormSubmit = async (values: IReligionsPayload) => {
     console.log("Submitted values:", values);
+    const response = await createReligions(values);
+
+    if (response?.data?.success) {
+      toggleModalOpen();
+      form.resetFields();
+    } else {
+      const error = response.error as IErrorResponse;
+
+      const fieldErrors = Object.entries(error.data).map(([field, errorMessages]) => ({
+        name: field,
+        errors: Array.isArray(errorMessages) ? errorMessages : [errorMessages as string],
+      }));
+      form.setFields(fieldErrors);
+    }
 
     // Handle form submission logic here
     // handleOnCancel();
@@ -43,6 +62,7 @@ const ReligionsContainer: React.FC = () => {
       removeField={removeField}
       addNewField={addNewField}
       handleFormSubmit={handleFormSubmit}
+      religionsData={religionsData}
       // handleOnSearch={handleOnSearch}
     />
   );
