@@ -5,7 +5,7 @@ import { GET, POST, DELETE, PUT } from "@/utils/constants/apiConstants";
 import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
 import {
   ICreateMinorQualificationTitle,
-  IDownloadReportResponse,
+  // IDownloadReportResponse,
   IMinorQualificationTitleDeleteUpdateResponse,
   IMinorQualificationTitleMultipleResponse,
   IMinorQualificationTitleSingleResponse,
@@ -67,10 +67,11 @@ const generalSessionApi = createApi({
       },
       invalidatesTags: [GENERAL_SESSION],
     }),
-    downloadReport: builder.query<void, IDownloadReportResponse>({
+    downloadReport: builder.mutation<Blob, void>({
       query: () => ({
         url: DOWNLOAD_GENERAL_SESSION_REPORT,
         method: GET,
+        responseType: "blob",
       }),
     }),
   }),
@@ -82,7 +83,7 @@ export const {
   useGetSessionQuery,
   useDeleteSessionMutation,
   useUpdateSessionMutation,
-  useDownloadReportQuery,
+  useDownloadReportMutation,
 } = generalSessionApi;
 
 export default generalSessionApi;
