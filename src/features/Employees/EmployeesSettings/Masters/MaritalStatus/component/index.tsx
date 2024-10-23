@@ -19,9 +19,8 @@ const MaritalStatusComponent: React.FC<IMaritalStatusComponent> = ({
   form,
   handleOnCancel,
   handleFormSubmit,
-  removeField,
-  addNewField,
   handleOnSearch,
+  maritalStatusData,
 }) => {
   return (
     <AntdFlex vertical gap="middle" className="flex-1 ovf-y p-1">
@@ -58,7 +57,12 @@ const MaritalStatusComponent: React.FC<IMaritalStatusComponent> = ({
       </AntdFlex>
 
       <AntdFlex justify="space-between" className="flex-1 ovf-y">
-        <CustomTable dataSource={[]} columns={maritalStatusColumns()} isPagination={false} className="wp100" />
+        <CustomTable
+          dataSource={maritalStatusData || []}
+          columns={maritalStatusColumns()}
+          isPagination={false}
+          className="wp100"
+        />
       </AntdFlex>
 
       {isModalOpen && (
@@ -76,8 +80,6 @@ const MaritalStatusComponent: React.FC<IMaritalStatusComponent> = ({
           centered={true}
         >
           <MaritalStatusModalBody
-            removeField={removeField}
-            addNewField={addNewField}
             form={form}
             formName={formName}
             title={translator("employeeMasters.maritalStatus.create")}

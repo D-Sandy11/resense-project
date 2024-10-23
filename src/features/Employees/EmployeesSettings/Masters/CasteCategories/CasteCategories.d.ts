@@ -3,10 +3,9 @@ export interface ICasteCategoriesComponent {
   toggleModalOpen: () => void;
   isModalOpen: boolean;
   handleOnCancel: () => void;
-  removeField: (index: number) => void;
-  addNewField: () => void;
   handleFormSubmit: (values: ICasteCategoriesPayload) => void;
   handleOnSearch?: (value: string) => void;
+  casteCategoriesData?: ICasteCategoryResponse[];
 }
 
 export interface ICasteCategoryAttributes {

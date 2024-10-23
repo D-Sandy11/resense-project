@@ -1,26 +1,25 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 export interface ICastesComponent {
   form: FormInstance;
   toggleModalOpen: () => void;
   isModalOpen: boolean;
   handleOnCancel: () => void;
-  handleFormSubmit: (values: any) => void;
+  handleFormSubmit: (values: ICastesPayload) => void;
   handleOnSearch?: (value: string) => void;
 }
 
-export interface IReligionAttributes {
+export interface ICastesAttributes {
   uid: string;
   name: string;
   is_deleteable: boolean;
 }
 
-export interface IReligionResponse {
+export interface ICastesResponse {
   id: string;
   type: string;
-  attributes: IReligionAttributes;
+  attributes: ICasteAttributes;
 }
 
-export interface IReligionActionPopoverContainer {
+export interface ICastesActionPopoverContainer {
   item: IReligionResponse;
   actionList: IAction[];
 }
@@ -31,23 +30,24 @@ export interface IReligionColumns {
   dataIndex?: string[] | string;
   fixed?: "left" | "right" | boolean;
   width?: number;
-  render?: (item: IReligionResponse) => JSX.Element | string | undefined;
+  render?: (_: string, item: IReligionResponse) => JSX.Element | string | undefined;
 }
 
 export interface ICastesModalBody {
   form: FormInstance;
   formName: string;
-  handleFormSubmit: (values: any) => void;
+  handleFormSubmit: (values: ICastesPayload) => void;
   isDeleteAction?: boolean;
   isEditAction?: boolean;
   title: string;
-  initialValues?: any;
+  initialValues?: ICastesAttributes;
   removeField?: (index: number) => void;
   addNewField?: () => void;
 }
 
 export interface IReligion {
   name: string;
+  religion_uid: string;
 }
 
 export interface ICastesPayload {

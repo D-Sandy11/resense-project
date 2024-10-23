@@ -48,9 +48,6 @@ const ReligionsContainer: React.FC = () => {
       }));
       form.setFields(fieldErrors);
     }
-
-    // Handle form submission logic here
-    // handleOnCancel();
   };
 
   return (

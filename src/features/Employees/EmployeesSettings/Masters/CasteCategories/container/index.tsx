@@ -1,11 +1,19 @@
 import React, { useState } from "react";
 import CasteCategoriesComponent from "@/features/Employees/EmployeesSettings/Masters/CasteCategories/component/index";
 import { AntdForm } from "@/core/AntdWrappers";
-import { ICasteCategoriesPayload } from "@/features/Employees/EmployeesSettings/Masters/CasteCategories/CasteCategories";
+import {
+  ICasteCategoriesPayload,
+  IErrorResponse,
+} from "@/features/Employees/EmployeesSettings/Masters/CasteCategories/CasteCategories";
+import { useCreateCasteCategoriesMutation, useFetchCasteCategoriesQuery } from "../api";
 
 const CasteCategoriesContainer: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [form] = AntdForm.useForm();
+
+  const [createCasteCategories] = useCreateCasteCategoriesMutation();
+  const { data } = useFetchCasteCategoriesQuery();
+  const casteCategoriesData = data?.data;
 
   const toggleModalOpen = () => setIsModalOpen(!isModalOpen);
 
@@ -14,24 +22,20 @@ const CasteCategoriesContainer: React.FC = () => {
     form.resetFields();
   };
 
-  const addNewField = () => {
-    const casteCategories = form.getFieldValue("caste_category") || [];
-    form.setFieldsValue({
-      caste_category: [...casteCategories, ""],
-    });
-  };
+  const handleFormSubmit = async (values: ICasteCategoriesPayload) => {
+    const response = await createCasteCategories(values);
+    if (response?.data?.success) {
+      toggleModalOpen();
+      form.resetFields();
+    } else {
+      const error = response.error as IErrorResponse;
 
-  const removeField = (fieldKey: number) => {
-    const casteCategories: string[] = form.getFieldValue("caste_category");
-    const filteredCasteCategories = casteCategories.filter((_, index) => index !== fieldKey);
-    form.setFieldsValue({ caste_category: filteredCasteCategories });
-  };
-
-  const handleFormSubmit = (values: ICasteCategoriesPayload) => {
-    console.log("Submitted values:", values);
-
-    // Handle form submission logic here
-    // handleOnCancel();
+      const fieldErrors = Object.entries(error.data).map(([field, errorMessages]) => ({
+        name: field,
+        errors: Array.isArray(errorMessages) ? errorMessages : [errorMessages as string],
+      }));
+      form.setFields(fieldErrors);
+    }
   };
 
   return (
@@ -40,9 +44,10 @@ const CasteCategoriesContainer: React.FC = () => {
       toggleModalOpen={toggleModalOpen}
       isModalOpen={isModalOpen}
       handleOnCancel={handleOnCancel}
-      removeField={removeField}
-      addNewField={addNewField}
+      // removeField={removeField}
+      // addNewField={addNewField}
       handleFormSubmit={handleFormSubmit}
+      casteCategoriesData={casteCategoriesData}
       // handleOnSearch={handleOnSearch}
     />
   );

@@ -1,25 +1,50 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 export interface IMaritalStatusComponent {
   form: FormInstance;
   toggleModalOpen: () => void;
   isModalOpen: boolean;
   handleOnCancel: () => void;
-  removeField: (index: number) => void;
-  addNewField: () => void;
-  handleFormSubmit: (values: any) => void;
+  handleFormSubmit: (values: IMaritalStatusPayload) => void;
   handleOnSearch?: (value: string) => void;
+  maritalStatusData?: IMaritalStatusResponse[];
 }
 
 export interface IMaritalStatusAttributes {
   uid: string;
   name: string;
   is_deleteable: boolean;
+  is_seeded: boolean;
+  is_editable: boolean;
+}
+
+export interface IMaritalStatusResponseData {
+  success: boolean;
+  error?: IErrorResponse;
+  data: IMaritalStatusResponse;
+  message: string;
+}
+
+export interface IMaritalStatusSingleFetchData {
+  success: boolean;
+  error?: IErrorResponse;
+  data: IMaritalStatusResponse;
+  message: string;
+}
+
+export interface IErrorResponse {
+  status: number;
+  data: Record<string, string[] | string>;
 }
 
 export interface IMaritalStatusResponse {
   id: string;
   type: string;
   attributes: IMaritalStatusAttributes;
+}
+
+export interface IMaritalStatusFetchData {
+  success: boolean;
+  data: IMaritalStatusResponse[];
+  message: string;
 }
 
 export interface IMaritalStatusActionPopoverContainer {
@@ -33,17 +58,17 @@ export interface IMaritalStatusColumns {
   dataIndex?: string[] | string;
   fixed?: "left" | "right" | boolean;
   width?: number;
-  render?: (item: IMaritalStatusResponse) => JSX.Element | string | undefined;
+  render?: (_: string, item: IMaritalStatusResponse) => JSX.Element | string | undefined;
 }
 
 export interface IMaritalStatusModalBody {
   form: FormInstance;
   formName: string;
-  handleFormSubmit: (values: any) => void;
+  handleFormSubmit: (values: IMaritalStatusPayload) => void;
   isDeleteAction?: boolean;
   isEditAction?: boolean;
   title: string;
-  initialValues?: any;
+  initialValues?: IMaritalStatusAttributes;
   removeField?: (index: number) => void;
   addNewField?: () => void;
 }
@@ -53,5 +78,5 @@ export interface IMaritalStatus {
 }
 
 export interface IMaritalStatusPayload {
-  maritalStatus: MaritalStatus[];
+  marital_status: MaritalStatus[];
 }

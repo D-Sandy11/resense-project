@@ -1,5 +1,8 @@
-import React, { useState } from "react";
-import { ICasteCategoryActionPopoverContainer } from "@/features/Employees/EmployeesSettings/Masters/CasteCategories/CasteCategories";
+import React, { useEffect, useState } from "react";
+import {
+  ICasteCategoriesPayload,
+  ICasteCategoryActionPopoverContainer,
+} from "@/features/Employees/EmployeesSettings/Masters/CasteCategories/CasteCategories";
 import { AntdForm } from "@/core/AntdWrappers";
 import {
   DELETE,
@@ -10,6 +13,12 @@ import {
 import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
 import translator from "@/i18n/translator";
 import CasteCategoriesModalBody from "@/features/Employees/EmployeesSettings/Masters/CasteCategories/component/CasteCategoriesModalBody";
+import {
+  useDeleteCasteCategoryMutation,
+  useFetchSingleCasteCategoryQuery,
+  useUpdateCasteCategoryMutation,
+} from "../api";
+import { skipToken } from "@reduxjs/toolkit/query";
 
 const CasteCategoryActionPopoverContainer: React.FC<ICasteCategoryActionPopoverContainer> = ({ item, actionList }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -23,61 +32,65 @@ const CasteCategoryActionPopoverContainer: React.FC<ICasteCategoryActionPopoverC
 
   const togglePopoverOpen = () => setIsOpen(!isOpen);
   const toggleModal = () => setIsModalOpen(!isModalOpen);
-  // const { data, refetch: refetchCasteCategory } = useFetchSingleCasteCategoryQuery({ uid: item.attributes.uid });
+  const { data, refetch: refetchCasteCategory } = useFetchSingleCasteCategoryQuery(
+    isModalOpen ? { uid: item.attributes.uid } : skipToken,
+  );
 
-  // const [updateCasteCategory] = useUpdateCasteCategoryMutation();
-  // const [deleteCasteCategory] = useDeleteCasteCategoryMutation();
+  const [updateCasteCategory] = useUpdateCasteCategoryMutation();
+  const [deleteCasteCategory] = useDeleteCasteCategoryMutation();
 
-  // const initialValues = data?.attributes;
+  const initialValues = data?.data?.attributes;
 
   const [form] = AntdForm.useForm();
 
-  // useEffect(() => {
-  //   if (isModalOpen) {
-  //     refetchCasteCategory();
-  //     // form.setFieldsValue(initialValues);
-  //   }
-  // }, [isModalOpen, refetchCasteCategory]);
+  useEffect(() => {
+    if (isModalOpen) {
+      refetchCasteCategory();
+    }
+  }, [isModalOpen, refetchCasteCategory]);
 
   console.log(item, actionList);
 
-  const handleOnUpdate = () => {
-    console.log("update");
+  const handleOnUpdate = async (values: ICasteCategoriesPayload) => {
+    const response = await updateCasteCategory({ uid: item?.attributes?.uid, caste_category: values });
+    const { data } = response;
+    if (data?.success) {
+      toggleModal();
+    }
   };
 
   const handleOnDelete = async () => {
-    console.log("delete");
-    // try {
-    //   // const response = await deleteCasteCategory(item.attributes.uid || "");
+    try {
+      const response = await deleteCasteCategory(item.attributes.uid || "");
 
-    //   if (response.data?.success) {
-    //     toggleModal();
-    //   }
-    // } catch (error) {
-    //   console.error("Error during tool deletion:", error);
-    // }
+      if (response.data?.success) {
+        toggleModal();
+      }
+    } catch (error) {
+      console.error("Error during tool deletion:", error);
+    }
   };
 
   // return <div>CasteCategoryActionPopoverContainer</div>;
   return (
-    isModalOpen && (
-      <NewCustomActionPopoverComponent
-        formName={formName}
-        form={form}
-        isOpen={isOpen}
-        selectedAction={selectedAction}
-        togglePopoverOpen={togglePopoverOpen}
-        setSelectedAction={setSelectedAction}
-        width={700}
-        actionListArray={actionList}
-        isModalOpen={isModalOpen}
-        toggleModal={toggleModal}
-        className={
-          isDeleteAction
-            ? "rs-org-modal rs-org-modal-sm scrollable-modal"
-            : "rs-org-modal rs-org-modal-md scrollable-modal"
-        }
-      >
+    <NewCustomActionPopoverComponent
+      formName={formName}
+      form={form}
+      isOpen={isOpen}
+      selectedAction={selectedAction}
+      togglePopoverOpen={togglePopoverOpen}
+      setSelectedAction={setSelectedAction}
+      width={700}
+      actionListArray={actionList}
+      isModalOpen={isModalOpen}
+      toggleModal={toggleModal}
+      className={
+        isDeleteAction
+          ? "rs-org-modal rs-org-modal-sm scrollable-modal"
+          : "rs-org-modal rs-org-modal-md scrollable-modal"
+      }
+    >
+      {isModalOpen && (
         <CasteCategoriesModalBody
           isEditAction={isEditAction}
           isDeleteAction={isDeleteAction}
@@ -85,9 +98,10 @@ const CasteCategoryActionPopoverContainer: React.FC<ICasteCategoryActionPopoverC
           formName={formName}
           title={translator("employeeMasters.casteCategories.edit")}
           handleFormSubmit={isDeleteAction ? handleOnDelete : handleOnUpdate}
+          initialValues={initialValues}
         />
-      </NewCustomActionPopoverComponent>
-    )
+      )}
+    </NewCustomActionPopoverComponent>
   );
 };
 

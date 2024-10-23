@@ -7,6 +7,7 @@ export interface IReligionsComponent {
   addNewField: () => void;
   handleFormSubmit: (values: IReligionsPayload) => void;
   handleOnSearch?: (value: string) => void;
+  religionsData?: IReligionResponse[];
 }
 
 export interface IReligionAttributes {

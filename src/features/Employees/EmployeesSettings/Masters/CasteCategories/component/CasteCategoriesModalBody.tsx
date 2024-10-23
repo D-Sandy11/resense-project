@@ -11,7 +11,7 @@ import {
   AntdTypography,
 } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
-import React from "react";
+import React, { useEffect } from "react";
 import { ICasteCategoriesModalBody } from "@/features/Employees/EmployeesSettings/Masters/CasteCategories/CasteCategories";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 
@@ -25,19 +25,21 @@ const CasteCategoriesModalBody: React.FC<ICasteCategoriesModalBody> = ({
   isDeleteAction,
   isEditAction,
   initialValues,
-  removeField,
-  addNewField,
 }) => {
+  useEffect(() => {
+    if (isEditAction || isDeleteAction) {
+      // Transform and set initial values using form.setFieldsValue
+      const transformedInitialValues = {
+        caste_categories: [{ name: initialValues?.name || "" }],
+      };
+      form.setFieldsValue(transformedInitialValues);
+    } else {
+      form.setFieldsValue({ caste_categories: [""] });
+    }
+  }, [form, initialValues, isEditAction, isDeleteAction]);
+
   return (
-    <AntdForm
-      form={form}
-      layout="vertical"
-      name={formName}
-      onFinish={handleFormSubmit}
-      initialValues={
-        isEditAction || isDeleteAction ? { caste_category: [`${initialValues.name}`] } : { caste_category: [""] }
-      }
-    >
+    <AntdForm form={form} layout="vertical" name={formName} onFinish={handleFormSubmit}>
       {isDeleteAction ? (
         <AntdFlex>
           <Text>
@@ -50,8 +52,8 @@ const CasteCategoriesModalBody: React.FC<ICasteCategoriesModalBody> = ({
             <AntdFlex className="pt-1 px-1">
               <CustomAsteriskMark value={translator("employeeMasters.casteCategories.index")} />
             </AntdFlex>
-            <List name="caste_category">
-              {(fields) => (
+            <List name="caste_categories">
+              {(fields, { add, remove }) => (
                 <>
                   {fields.map((field, index) => (
                     <AntdRow gutter={24} key={field.key} className="px-1 pt-1">
@@ -74,7 +76,7 @@ const CasteCategoriesModalBody: React.FC<ICasteCategoriesModalBody> = ({
                             type="text"
                             className="p-0.5"
                             onClick={() => {
-                              removeField && removeField(field.name);
+                              remove(field.name);
                             }}
                           >
                             <DELETE_BUTTON />
@@ -90,7 +92,7 @@ const CasteCategoriesModalBody: React.FC<ICasteCategoriesModalBody> = ({
                         type="primary"
                         className="footer-action-btn mr-0.5 blue-hover-btn"
                         icon={<PlusOutlined />}
-                        onClick={addNewField}
+                        onClick={() => add()}
                       />
                       <AntdTypography.Text className="fs-3 footer-text mx-0.1">
                         {translator("employeeMasters.casteCategories.addCasteCategory")}

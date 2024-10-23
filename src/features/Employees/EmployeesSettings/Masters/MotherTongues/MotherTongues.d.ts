@@ -7,6 +7,7 @@ export interface IMotherTonguesComponent {
   addNewField: () => void;
   handleFormSubmit: (values: IMotherTonguesPayload) => void;
   handleOnSearch?: (value: string) => void;
+  motherTonguesData?: IMotherTongueResponse[];
 }
 
 export interface IMotherTongueAttributes {

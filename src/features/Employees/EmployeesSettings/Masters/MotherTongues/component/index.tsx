@@ -60,7 +60,7 @@ const MotherTonguesComponent: React.FC<IMotherTonguesComponent> = ({
 
       <AntdFlex justify="space-between" className="flex-1 ovf-y">
         <CustomTable
-          dataSource={motherTonguesData}
+          dataSource={motherTonguesData || []}
           columns={motherTongueColumns()}
           isPagination={false}
           className="wp100"

@@ -11,7 +11,7 @@ import {
   AntdTypography,
 } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
-import React from "react";
+import React, { useEffect } from "react";
 import { IMaritalStatusModalBody } from "../MaritalStatus";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 
@@ -25,9 +25,19 @@ const MaritalStatusModalBody: React.FC<IMaritalStatusModalBody> = ({
   isDeleteAction,
   isEditAction,
   initialValues,
-  removeField,
-  addNewField,
 }) => {
+  useEffect(() => {
+    if (isEditAction || isDeleteAction) {
+      // Transform and set initial values using form.setFieldsValue
+      const transformedInitialValues = {
+        marital_status: [{ name: initialValues?.name || "" }],
+      };
+      form.setFieldsValue(transformedInitialValues);
+    } else {
+      form.setFieldsValue({ marital_status: [""] });
+    }
+  }, [form, initialValues, isEditAction, isDeleteAction]);
+
   return (
     <AntdForm
       form={form}
@@ -35,7 +45,7 @@ const MaritalStatusModalBody: React.FC<IMaritalStatusModalBody> = ({
       name={formName}
       onFinish={handleFormSubmit}
       initialValues={
-        isEditAction || isDeleteAction ? { maritalStatus: [`${initialValues.name}`] } : { maritalStatus: [""] }
+        isEditAction || isDeleteAction ? { marital_status: [`${initialValues?.name}`] } : { marital_status: [""] }
       }
     >
       {isDeleteAction ? (
@@ -50,8 +60,8 @@ const MaritalStatusModalBody: React.FC<IMaritalStatusModalBody> = ({
             <AntdFlex className="pt-1 px-1">
               <CustomAsteriskMark value={translator("employeeMasters.maritalStatus.index")} />
             </AntdFlex>
-            <List name="maritalStatus">
-              {(fields) => (
+            <List name="marital_status">
+              {(fields, { add, remove }) => (
                 <>
                   {fields.map((field, index) => (
                     <AntdRow gutter={24} key={field.key} className="px-1 pt-1">
@@ -72,7 +82,7 @@ const MaritalStatusModalBody: React.FC<IMaritalStatusModalBody> = ({
                             type="text"
                             className="p-0.5"
                             onClick={() => {
-                              removeField && removeField(field.name);
+                              remove(field.name);
                             }}
                           >
                             <DELETE_BUTTON />
@@ -88,7 +98,7 @@ const MaritalStatusModalBody: React.FC<IMaritalStatusModalBody> = ({
                         type="primary"
                         className="footer-action-btn mr-0.5 blue-hover-btn"
                         icon={<PlusOutlined />}
-                        onClick={addNewField}
+                        onClick={() => add()}
                       />
                       <AntdTypography.Text className="fs-3 footer-text mx-0.1">
                         {translator("employeeMasters.maritalStatus.addMaritalStatus")}

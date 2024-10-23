@@ -39,17 +39,18 @@ export const maritalStatusActionList = (is_deleteable: boolean): IAction[] => {
 export const maritalStatusColumns = (): IMaritalStatusColumns[] => [
   {
     title: translator("employeeMasters.maritalStatus.index"),
-    dataIndex: ["attributes", "maritalStatus"],
+    dataIndex: ["attributes", "name"],
     key: "marital_status",
   },
 
   {
     title: "",
     key: "operation",
+    dataIndex: "action",
     fixed: RIGHT,
     ...onCellStyle(70),
 
-    render: (item: IMaritalStatusResponse) => {
+    render: (_: string, item: IMaritalStatusResponse) => {
       const isDeleteable = item.attributes.is_deleteable;
       const actionList = maritalStatusActionList(isDeleteable ?? false);
       return <MaritalStatusActionPopoverContainer item={item} actionList={actionList} />;

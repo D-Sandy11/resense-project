@@ -1,12 +1,10 @@
 import translator from "@/i18n/translator";
 import { RIGHT } from "@/shared/CustomColumnSelector/constants";
-import {
-  IReligionColumns,
-  IReligionResponse,
-} from "@/features/Employees/EmployeesSettings/Masters/Religions/Religions";
+import { IReligionColumns } from "@/features/Employees/EmployeesSettings/Masters/Religions/Religions";
 import { DELETE, EDIT } from "@/features/Employees/EmployeesSettings/Masters/Religions/constants";
 import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
 import ReligionActionPopoverContainer from "@/features/Employees/EmployeesSettings/Masters/Religions/container/ReligionActionPopoverContainer";
+import { ICastesResponse } from "./Castes";
 
 const onCellStyle = (minWidth: number) => ({
   onCell: () => ({
@@ -49,7 +47,7 @@ export const castesColumns = (): IReligionColumns[] => [
     fixed: RIGHT,
     ...onCellStyle(70),
 
-    render: (item: IReligionResponse) => {
+    render: (_: string, item: ICastesResponse) => {
       const isDeleteable = item.attributes.is_deleteable;
       const actionList = castesActionList(isDeleteable ?? false);
       return <ReligionActionPopoverContainer item={item} actionList={actionList} />;

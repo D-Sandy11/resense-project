@@ -19,9 +19,10 @@ const CasteCategoriesComponent: React.FC<ICasteCategoriesComponent> = ({
   form,
   handleOnCancel,
   handleFormSubmit,
-  removeField,
-  addNewField,
+  // removeField,
+  // addNewField,
   handleOnSearch,
+  casteCategoriesData,
 }) => {
   return (
     <AntdFlex vertical gap="middle" className="flex-1 ovf-y p-1">
@@ -58,7 +59,12 @@ const CasteCategoriesComponent: React.FC<ICasteCategoriesComponent> = ({
       </AntdFlex>
 
       <AntdFlex justify="space-between" className="flex-1 ovf-y">
-        <CustomTable dataSource={[]} columns={casteCategoriesColumns()} isPagination={false} className="wp100" />
+        <CustomTable
+          dataSource={casteCategoriesData || []}
+          columns={casteCategoriesColumns()}
+          isPagination={false}
+          className="wp100"
+        />
       </AntdFlex>
 
       {isModalOpen && (
@@ -76,8 +82,6 @@ const CasteCategoriesComponent: React.FC<ICasteCategoriesComponent> = ({
           centered={true}
         >
           <CasteCategoriesModalBody
-            removeField={removeField}
-            addNewField={addNewField}
             form={form}
             formName={formName}
             title={translator("employeeMasters.casteCategories.create")}

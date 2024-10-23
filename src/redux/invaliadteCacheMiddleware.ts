@@ -33,10 +33,10 @@ import accessRightsPositionsApi from "@/features/Settings/AccessRights/Positions
 import userAccessRightsUserTypesApi from "@/features/Settings/AccessRights/UserTypes/api";
 
 import salutationsApi from "@/features/Employees/EmployeesSettings/Masters/Salutations/api";
-// import maritalStatusApi from "@/features/Employees/EmployeesSettings/Masters/MaritalStatus/api";
+import maritalStatusApi from "@/features/Employees/EmployeesSettings/Masters/MaritalStatus/api";
 import motherTonguesApi from "@/features/Employees/EmployeesSettings/Masters/MotherTongues/api";
 import religionsApi from "@/features/Employees/EmployeesSettings/Masters/Religions/api";
-// import casteCategoriesApi from "@/features/Employees/EmployeesSettings/Masters/CasteCategories/api";
+import casteCategoriesApi from "@/features/Employees/EmployeesSettings/Masters/CasteCategories/api";
 
 import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
 
@@ -60,10 +60,10 @@ const {
   DIFFICULTY_LEVEL,
 
   SALUTATIONS,
-  // MARITAL_STATUS,
+  MARITAL_STATUS,
   MOTHER_TONGUES,
   RELIGIONS,
-  // CASTE_CATEGORIES,
+  CASTE_CATEGORIES,
 } = API_TAG_TYPES;
 
 // Middleware to watch for changes and invalidate cache
@@ -115,10 +115,10 @@ const invalidateCacheMiddleware = (storeAPI: any) => (next: any) => (action: any
     storeAPI.dispatch(questionBankApi.util.invalidateTags([QUESTION_BANK_DROPDOWN]));
 
     storeAPI.dispatch(salutationsApi.util.invalidateTags([SALUTATIONS]));
-    // storeAPI.dispatch(maritalStatusApi.util.invalidateTags([MARITAL_STATUS]));
+    storeAPI.dispatch(maritalStatusApi.util.invalidateTags([MARITAL_STATUS]));
     storeAPI.dispatch(motherTonguesApi.util.invalidateTags([MOTHER_TONGUES]));
     storeAPI.dispatch(religionsApi.util.invalidateTags([RELIGIONS]));
-    // storeAPI.dispatch(casteCategoriesApi.util.invalidateTags([CASTE_CATEGORIES]));
+    storeAPI.dispatch(casteCategoriesApi.util.invalidateTags([CASTE_CATEGORIES]));
   }
 
   return result;
