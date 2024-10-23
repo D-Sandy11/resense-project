@@ -1,17 +1,16 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import GeneralSessionsComponent from "../components";
 import { generateUID } from "../utils";
 import { AntdForm } from "@/core/AntdWrappers";
 import { NAME } from "../constants";
 import { IFormValues, IToolAttributes } from "../GeneralSession";
-import { useCreateGeneralSessionMutation, useDownloadReportQuery, useGetSessionsQuery } from "../api";
+import { useCreateGeneralSessionMutation, useDownloadReportMutation, useGetSessionsQuery } from "../api";
 import { IErrorResponse } from "@/features/Settings/settings";
-import { API_URL } from "@/utils/constants/apiConstants";
 
 const GeneralSessionsContainer = () => {
   const { data, isLoading } = useGetSessionsQuery();
   const [createGeneralSession] = useCreateGeneralSessionMutation();
-  const { data: downloadReportData } = useDownloadReportQuery(data?.data.length);
+  const [downloadReport] = useDownloadReportMutation();
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [pageSize, setPageSize] = useState<number>(10);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -108,12 +107,34 @@ const GeneralSessionsContainer = () => {
 
   // need to change the approach
   const handleOnDownload = async () => {
-    if (downloadReportData) {
-      const fileUrl = `${API_URL}/api/v1/general_sessions/bulk_template/download_report`;
-      const newTab = window.open(fileUrl);
-      if (newTab) {
-        newTab.focus();
-      }
+    try {
+      // Call the mutation to download the report
+      const response = await downloadReport().unwrap(); // .unwrap() extracts the actual response
+
+      // If the response is a blob, process it for download
+      const blob = new Blob([response], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }); // Adjust the type based on your file type
+
+      // Create a URL for the blob object
+      const url = window.URL.createObjectURL(blob);
+
+      // Create a temporary <a> element to trigger the download
+      const a = document.createElement("a");
+      a.href = url;
+
+      // You can dynamically set the file name, or it can come from the backend as well
+      a.download = "report.xlsx"; // Specify the file name and extension
+
+      // Append the <a> element to the body (necessary for some browsers)
+      document.body.appendChild(a);
+
+      // Trigger the download by programmatically clicking the <a> element
+      a.click();
+
+      // Clean up by removing the <a> element and revoking the blob URL
+      document.body.removeChild(a);
+      window.URL.revokeObjectURL(url);
+    } catch (error) {
+      console.error("Error downloading the report:", error);
     }
   };
 

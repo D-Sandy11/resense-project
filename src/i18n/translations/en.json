@@ -1231,17 +1231,19 @@
   "timetable":{
     "title": "Timetable",
     "parent": "Academics",
-    "childTitle1": "General Sessions",
+    "childTitle1": "General Session",
+    "generalSessionTitle": "Create General Session",
     "coulmnTitle": {
       "generalSession": "General Session", 
       "action": "Action"
     },
     "placeholder": {
       "searchPlaceholder": "Search by Session Name",
-      "creategeneralSessionplaceholder": "Enter General Session"
+      "creategeneralSessionplaceholder": "Enter General Session",
+      "editgeneralSessionplaceholder": "Update General Session"
     },
     "button": {
-      "create": "Create New Session",
+      "create": "Create",
       "delete": "Delete",
       "update": "Update",
       "cancel": "cancel",
@@ -1249,9 +1251,15 @@
       "bulkImport": "Bulk Import"
     },
     "modal": {
-        "editModalTitle": "Edit General Session!",
-        "deleteModalTitle": "Delete General Session!",
-        "createGeneralSession": "Create new General Session!"
+        "editModalTitle": "Edit General Session",
+        "deleteModalTitle": "Delete General Session",
+        "createGeneralSession": "General Session"
+    },
+    "errorMessage": {
+      "generalSessionRequired": "General Session is a required Field"
+    },
+    "validationMessage": {
+      "edit": "Please enter a valid name"
     }
   }, 
   "evaluationTools": {
