@@ -27,6 +27,7 @@ import { DATE_FORMAT, UNIVERSITY } from "@/features/Employees/EmployeesRecords/c
 import { themeConfig } from "@/ThemeConfig";
 import HTMLReactParser from "html-react-parser/lib/index";
 import { LEFT_ANGLE_ARROW } from "@/assets/all-svg";
+import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 
 const { Title } = AntdTypography;
 const { Item } = AntdForm;
@@ -81,9 +82,9 @@ const JoiningInformationCreateModalBody: React.FC<ICreateJoiningInformationModal
             <AntdRow gutter={50}>
               {employeesFormFields?.appointment_date?.is_include && (
                 <AntdCol span={8}>
+                  <CustomAsteriskMark value={translator("employee.employeeRecord.modal.appointmentDateField")} />
                   <Item
                     name="appointment_date"
-                    label={translator("employee.employeeRecord.modal.appointmentDateField")}
                     rules={[
                       ...(employeesFormFields?.appointment_date?.is_require
                         ? validationSchema(form).appointment_date
@@ -100,9 +101,10 @@ const JoiningInformationCreateModalBody: React.FC<ICreateJoiningInformationModal
               )}
               {employeesFormFields?.joining_date?.is_include && (
                 <AntdCol span={8}>
+                  <CustomAsteriskMark value={translator("employee.employeeRecord.modal.joiningDateField")} />
+
                   <Item
                     name="joining_date"
-                    label={translator("employee.employeeRecord.modal.joiningDateField")}
                     rules={[
                       ...(employeesFormFields.joining_date.is_require ? validationSchema(form).joining_date : []),
                     ]}
@@ -117,11 +119,9 @@ const JoiningInformationCreateModalBody: React.FC<ICreateJoiningInformationModal
               )}
               {orgType === UNIVERSITY && (
                 <AntdCol span={8}>
-                  <Item
-                    name="edu_unit_uid"
-                    label={translator("employee.employeeRecord.modal.educationalUnitField")}
-                    rules={validationSchema().educational_unit}
-                  >
+                  <CustomAsteriskMark value={translator("employee.employeeRecord.modal.educationalUnitField")} />
+
+                  <Item name="edu_unit_uid" rules={validationSchema().educational_unit}>
                     <AntdSelect
                       className="wp100"
                       placeholder={translator("employee.employeeRecord.modal.educationalUnitPlaceholder")}
@@ -133,9 +133,9 @@ const JoiningInformationCreateModalBody: React.FC<ICreateJoiningInformationModal
               )}
               {employeesFormFields?.department_uid?.is_include && (
                 <AntdCol span={8}>
+                  <CustomAsteriskMark value={translator("employee.employeeRecord.modal.departmentField")} />
                   <Item
                     name="department_uid"
-                    label={translator("employee.employeeRecord.modal.departmentField")}
                     rules={[...(employeesFormFields.department_uid.is_require ? validationSchema().department : [])]}
                   >
                     <AntdSelect
@@ -164,9 +164,10 @@ const JoiningInformationCreateModalBody: React.FC<ICreateJoiningInformationModal
             <AntdRow gutter={50}>
               {employeesFormFields?.employee_type?.is_include && (
                 <AntdCol span={8}>
+                  <CustomAsteriskMark value={translator("employee.employeeRecord.modal.employeeTypeField")} />
+
                   <Item
                     name="employee_type"
-                    label={translator("employee.employeeRecord.modal.employeeTypeField")}
                     rules={[
                       ...(employeesFormFields?.employee_type?.is_require ? validationSchema().employee_type : []),
                     ]}
@@ -185,9 +186,9 @@ const JoiningInformationCreateModalBody: React.FC<ICreateJoiningInformationModal
               )}
               {employeesFormFields?.designation_uid?.is_include && (
                 <AntdCol span={8}>
+                  <CustomAsteriskMark value={translator("employee.employeeRecord.modal.designationField")} />
                   <Item
                     name="designation_uid"
-                    label={translator("employee.employeeRecord.modal.designationField")}
                     rules={[
                       ...(employeesFormFields.designation_uid.is_require ? validationSchema().designation_uid : []),
                     ]}
@@ -203,9 +204,9 @@ const JoiningInformationCreateModalBody: React.FC<ICreateJoiningInformationModal
               )}
               {selectedDesignation?.is_seeded && (
                 <AntdCol span={8}>
+                  <CustomAsteriskMark value={translator("employee.employeeRecord.modal.additionalDesignationField")} />
                   <Item
                     name="additional_designation_uid"
-                    label={translator("employee.employeeRecord.modal.additionalDesignationField")}
                     rules={[
                       ...(employeesFormFields?.designation_uid?.is_require ? validationSchema().designation_uid : []),
                     ]}
@@ -220,9 +221,10 @@ const JoiningInformationCreateModalBody: React.FC<ICreateJoiningInformationModal
               )}
               {employeesFormFields?.appointment_type_uid?.is_include && (
                 <AntdCol span={8}>
+                  <CustomAsteriskMark value={translator("employee.employeeRecord.modal.appointmentTypeField")} />
+
                   <Item
                     name="appointment_type_uid"
-                    label={translator("employee.employeeRecord.modal.appointmentTypeField")}
                     rules={[
                       ...(employeesFormFields.appointment_type_uid.is_require
                         ? validationSchema().appointment_type
@@ -239,9 +241,9 @@ const JoiningInformationCreateModalBody: React.FC<ICreateJoiningInformationModal
               )}
               {employeesFormFields?.appointment_subtype?.is_include && (
                 <AntdCol span={8}>
+                  <CustomAsteriskMark value={translator("employee.employeeRecord.modal.appointmentSubTypeField")} />
                   <Item
                     name="appointment_sub_type"
-                    label={translator("employee.employeeRecord.modal.appointmentSubTypeField")}
                     rules={[
                       ...(employeesFormFields.appointment_subtype.is_require
                         ? validationSchema().appointment_sub_type
@@ -257,11 +259,8 @@ const JoiningInformationCreateModalBody: React.FC<ICreateJoiningInformationModal
                 </AntdCol>
               )}
               <AntdCol span={8}>
-                <Item
-                  label={translator("employee.employeeRecord.modal.employeeNumberField")}
-                  name="employee_number"
-                  rules={validationSchema().employee_number}
-                >
+                <CustomAsteriskMark value={translator("employee.employeeRecord.modal.employeeNumberField")} />
+                <Item name="employee_number" rules={validationSchema().employee_number}>
                   <AntdInput
                     addonAfter={<SettingOutlined onClick={toggleCreateModal} />}
                     placeholder={translator("employee.employeeRecord.modal.employeeNumberPlaceholder")}
@@ -281,19 +280,17 @@ const JoiningInformationCreateModalBody: React.FC<ICreateJoiningInformationModal
             <AntdRow gutter={50}>
               {employeesFormFields?.employment_status?.is_include && (
                 <AntdCol span={8}>
+                  <AntdFlex gap={4}>
+                    <CustomAsteriskMark value={translator("employee.employeeRecord.modal.employmentStatusField")} />
+                    <AntdTooltip
+                      placement="right"
+                      title={translator("employee.employeeRecord.employmentStatusTooltip")}
+                    >
+                      <InfoCircleOutlined style={{ color: themeConfig.token.secondaryGrey, marginLeft: 4 }} />
+                    </AntdTooltip>
+                  </AntdFlex>
                   <Item
                     name="employment_status"
-                    label={
-                      <span>
-                        {translator("employee.employeeRecord.modal.employmentStatusField")}
-                        <AntdTooltip
-                          placement="right"
-                          title={translator("employee.employeeRecord.employmentStatusTooltip")}
-                        >
-                          <InfoCircleOutlined style={{ color: themeConfig.token.secondaryGrey, marginLeft: 4 }} />
-                        </AntdTooltip>
-                      </span>
-                    }
                     rules={[
                       ...(employeesFormFields.employment_status.is_require ? validationSchema().employment_status : []),
                     ]}

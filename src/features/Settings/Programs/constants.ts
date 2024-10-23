@@ -32,7 +32,7 @@ export const FORM_KEYS = {
   LABEL_STUDENYT_ENROLL_NO: "student_enroll_label",
   CBCS_OR_ELECTIVE_COURSE: "cbcs_implementation",
   YEAR_OF_IMPLEMENTATION: "cbcs_implementation_year",
-  DOCUMENT: "cbcs_doc_url",
+  DOCUMENT: "documents", //"cbcs_doc_url",
   CLOSURE_YEAR: "closure_year",
 
   // step 2
@@ -54,4 +54,11 @@ export const FORM_KEYS = {
 
 export const SELECTED_PROGRAM_TYPE = {
   MAJOR_MINOR: "major_minor",
+  NORMAL_WITHOUT_AQT: "normal_without_advanced_qualification",
 };
+
+//constants for file types
+export const PROGRAM = "Program";
+export const CREATE = "create";
+export const UPDATE = "update";
+export const DRAFT = "draft";

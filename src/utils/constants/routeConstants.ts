@@ -28,7 +28,7 @@ export const SETTINGS_ROUTES = {
   FACULTY_OF_STUDY: "faculty-of-studies",
   PROGRAM_STRUCTURE: "program-structure",
   PROGRAM_ADDITIONAL_REQUIREMENT: "program-additional-requirements",
-
+  MINOR_QUALIFICATION_TITLES: "minor-qualification-titles",
   //term duration
   TERM_DURATION: "term-duration" + "/*",
 
@@ -48,6 +48,7 @@ export const SETTINGS_ROUTES = {
   //board of studies
   BOARD_OF_STUDIES: "board-of-studies" + "/*",
   BOS: "bos",
+  BOS_PROGRAM: "BOSProgram" + "/*",
 
   // approval based module
   APPROVAL_BASED_MODULE: "approval",
@@ -107,6 +108,11 @@ export const ACADEMICS_ROUTES = {
   EVALUATION_TOOLS: "evaluation-tools" + "/*",
   TOOLS: "tools" + "/*",
   TOOLS_ROUTES: "/academics/evaluation-tools/tools",
+  PROGRAM_MANAGEMENT: "program-management" + "/*",
+  CURRICULUM_SCHEME: "curriculum-scheme" + "/*",
+  CURR_SCHEME: "/academics/program-management/curriculum-scheme/*",
+  BOS_UNIVERSITY: "bos-university" + "/*",
+  NON_BOS: "non-bos" + "/*",
 };
 
 export const ACCESS_RIGHTS_ROUTES = {

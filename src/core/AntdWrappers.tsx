@@ -37,6 +37,7 @@ import {
   Upload,
   Badge,
   Breadcrumb,
+  AutoComplete,
 } from "antd";
 
 import {
@@ -127,3 +128,4 @@ export { Breadcrumb };
 export type { UploadChangeParam };
 export type { UploadFile };
 export { Popover as AntdPopover };
+export { AutoComplete as AntdAutoComplete };

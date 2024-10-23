@@ -143,3 +143,19 @@ export const ACCESS_RIGHTS_API_ENDPOINTS = {
   CREATE_MULTIPLE_BY_EDU_LEVEL: "create_multiple_by_edu_level",
   DEFAULT_ACCESS_RIGHTS: "default_access_rights",
 };
+
+//BOS Program
+export const BOS_PROGRAM_API_ENDPOINTS = {
+  // PROGRAM_DROPDOWN_GETDATA: "programs/:uid",
+  PROGRAM_DROPDOWN: "programs?type=bos_program",
+  BOS_DROPDOWN: "board_of_studies?type=f",
+  GET_BOS_DATA: "programs",
+};
+// Curriculum Schemes
+export const CURRICULUM_SCHEMES = "curriculum_schemes";
+export const SCHEME_HONORS = "scheme_honors";
+export const MINOR_QUALIFICATION_TITLE = "minor_qual_titles";
+export const SCHEME_BOS_MINORS = "scheme_bos_minors";
+export const SCHEME_MINORS = "scheme_minors";
+export const OFFERED_BY = "scheme_minors/offered_by_list";
+export const MINORS_LIST = "scheme_minors/minor_list";

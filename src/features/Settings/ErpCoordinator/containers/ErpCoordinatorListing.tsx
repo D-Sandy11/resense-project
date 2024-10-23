@@ -235,6 +235,9 @@ const ErpCoordinatorsListing: React.FC = () => {
     initialValues: addErpCoordinatorInitialValues,
     validationSchema: validationSchema(currentErpCoordinatorType === "academic_coordinator"),
     onSubmit: createErpCoordinatorClick,
+    validateOnMount: false,
+    validateOnBlur: false,
+    validateOnChange: false,
   });
 
   // ---------------------------------------------------------------------------------------------------------------

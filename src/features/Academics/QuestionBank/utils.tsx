@@ -170,6 +170,7 @@ export const difficultyLevelColumns: () => IDifficultyLevelColumns[] = () => [
     dataIndex: "action",
     key: "action",
     fixed: RIGHT,
+    align: "center",
     ...onCellStyle(60),
     render: (_: string, record: IDifficultyLevelApiResponseData) => <DifficultyLevelActionPopOver item={record} />,
   },
@@ -185,13 +186,16 @@ export const difficultyLevelActionList = (is_deletable: boolean): IAction[] => {
       modalTitle: "questionBank.modal.deleteModalTitle",
     });
   }
+  actions.push({
+    key: EDIT,
+    value: "modal.edit",
+    modalTitle: "questionBank.editModalTitle",
+  });
   return actions;
 };
 
 export const difficultyLevelnitialValue: IDifficultyLevelApiResponseAttributes = {
-  uid: "",
   name: "",
-  is_deletable: false,
 };
 
 export const extractPlainText = (htmlString: string): string => {
@@ -200,3 +204,7 @@ export const extractPlainText = (htmlString: string): string => {
   div.innerHTML = htmlString;
   return div.textContent || div.innerText || "";
 };
+
+export const updatedDifficultyLevelInitialValues = (difficultyLevel: IDifficultyLevelApiResponseAttributes) => ({
+  name: difficultyLevel?.name,
+});

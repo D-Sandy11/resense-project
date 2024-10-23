@@ -1,11 +1,19 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import React, { useContext, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { skipToken } from "@reduxjs/toolkit/query";
 
 import { RootState } from "@/redux/store";
 import { useAppDispatch, useAppSelector } from "@/redux/reduxHooks";
-import { AntdFlex, AntdForm, AntdTypography, AntdUpload, UploadChangeParam, UploadFile } from "@/core/AntdWrappers";
-import { DeleteOutlined, PaperClipOutlined } from "@/core/AntdIconsWrappers";
+import {
+  AntdButton,
+  AntdFlex,
+  AntdForm,
+  AntdTypography,
+  AntdUpload,
+  UploadChangeParam,
+  UploadFile,
+} from "@/core/AntdWrappers";
+import { PaperClipOutlined } from "@/core/AntdIconsWrappers";
 import { setNotification } from "@/shared/Notification/slice";
 
 import ProgramInfoModal from "@/features/Settings/Programs/Shared/components/ProgramInfoModal";
@@ -21,6 +29,9 @@ import programApi, {
   useFetchProgramQuery,
   useFetchYearOfImplementationOptionsQuery,
   useValidateProgramNameMutation,
+  useBosListQuery,
+  useBosProgramListQuery,
+  useLazyBosProgramDataQuery,
 } from "@/features/Settings/Programs/api";
 
 import {
@@ -28,17 +39,21 @@ import {
   MAX_FILE_SIZE,
   DEPARTMENT as SUB_TYPE_DEPARTMENT,
   PROGRAM_STATUS,
-  PROGRAM_TYPE,
 } from "@/features/Settings/Programs/constants";
 import { NA, PROGRAM_TYPES } from "@/features/Settings/constants";
 import { ERROR } from "@/utils/constants/appConstants";
-import { IErrorResponse } from "@/features/Settings/settings";
+import {
+  IBluNodeCodeErrorResponse,
+  IInstituteCodeErrorResponse,
+  IProgramNameErrorResponse,
+} from "@/features/Settings/settings";
 
 import translator from "@/i18n/translator";
-import { APIContext } from ".";
-import { useDeleteDocumentsMutation, useListDocumentsQuery } from "@/shared/DigitalOceanDocsUtils/api";
+//import { APIContext } from ".";
+import { useDeleteDocumentsMutation } from "@/shared/DigitalOceanDocsUtils/api";
 import { s3ClientSingleton } from "@/shared/DigitalOceanDocsUtils/Containers/S3Client";
 import { IUploadedFile } from "../../program";
+import { DELETE_BUTTON } from "@/assets/all-svg";
 
 const {
   PROGRAM_NAME,
@@ -61,14 +76,14 @@ interface IProgramInfoContainer {
   isDraft: boolean | undefined;
   status: string | undefined;
   isViewMode: boolean;
-  uid: string | undefined;
+  uid?: string | undefined;
 }
 
-const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, status, isViewMode, uid }) => {
+const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, status, isViewMode }) => {
   const dispatch = useAppDispatch();
   const [facultyDisabled, setFacultyDisabled] = useState(true);
 
-  const apiData = useContext(APIContext);
+  //const apiData = useContext(APIContext);
 
   const isActiveStatus = status === PROGRAM_STATUS.ACTIVE;
   const isInactiveStatus = status === PROGRAM_STATUS.CLOSED;
@@ -84,6 +99,7 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
   const selectedParentProgram = AntdForm.useWatch(MAP_TO_PARENT_PROGRAM, form);
   const selectedCommencementYear = AntdForm.useWatch(COMMENCEMENT_YEAR, form);
   const selectedDocument = AntdForm.useWatch(DOCUMENT, form);
+  const [isDataFetched, setIsDataFetched] = useState(false); // Initial state is false
 
   // Fetch login details from reducer
   const {
@@ -99,6 +115,30 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
   const { data: systemConstantsData } = useFetchProgramStructureConstantsQuery({
     value: [PROGRAM_TYPES],
   });
+
+  // query to fetch of dropdown
+  // const { data: BosDropdownData } = useBosProgramDataQuery({});
+
+  const { data: BosListDropDown } = useBosListQuery({});
+
+  const { data: BosProgramListDropDown } = useBosProgramListQuery({});
+
+  const [fetchBosProgramData] = useLazyBosProgramDataQuery();
+
+  const handleFetchBosProgramData = (uid: string) => {
+    fetchBosProgramData({ uid })
+      .unwrap()
+      .then((response) => {
+        // Assuming the API response contains the necessary form fields data
+        const data = response.data.attributes;
+        form.setFieldsValue(data);
+        // Update state to true once data is set
+        setIsDataFetched(true);
+      })
+      .catch((error) => {
+        console.error("Failed to fetch approval data:", error);
+      });
+  };
 
   // Query to fetch Education level data
   const { data: educationLevelAndCommencementYear } = useFetchEduLevelFacultyCommYearOptionsQuery({});
@@ -149,16 +189,22 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
     ? [...parentProgramOptionData.data.program_list, { value: NA, label: NA }]
     : [{ value: NA, label: NA }];
 
-  //fetch docs
-  const { data: documentList } = useListDocumentsQuery(
-    apiData
-      ? {
-          org_uid: org_uid,
-          resourceable_type: PROGRAM_TYPE,
-          resourceable_id: apiData.uid,
-        }
-      : skipToken,
-  );
+  //fetch docs // Keep this commented
+  // const { data: documentList } = useListDocumentsQuery(
+  //   apiData
+  //     ? {
+  //         org_uid: org_uid,
+  //         resourceable_type: PROGRAM_TYPE,
+  //         resourceable_id: apiData.uid,
+  //       }
+  //     : skipToken,
+  // );
+
+  // useEffect(() => {
+  //   if (apiData) {
+  //     form.setFieldValue(DOCUMENT, documentList?.data);
+  //   }
+  // }, [documentList, form]); // Depend on `documentList` and `form` to update the form value when documentList changes
 
   const [deleteDocuments] = useDeleteDocumentsMutation();
 
@@ -173,11 +219,11 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
     if (response?.data?.success) {
       form.setFieldValue(PROGRAM_NAME, programName);
     } else {
-      const error = response.error as IErrorResponse;
+      const error = response.error as IProgramNameErrorResponse;
       form.setFields([
         {
           name: PROGRAM_NAME,
-          errors: [`${error.data.base[0] || "Something went wrong"}`],
+          errors: [`${error.data.name[0] || "Something went wrong"}`],
         },
       ]);
     }
@@ -194,13 +240,36 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
     if (response?.data?.success) {
       form.setFieldValue(BLUNODE_PROGRAM_CODE, programCode);
     } else {
-      const error = response.error as IErrorResponse;
+      const error = response.error as IBluNodeCodeErrorResponse;
       form.setFields([
         {
           name: BLUNODE_PROGRAM_CODE,
-          errors: [`${error.data.base[0] || "Something went wrong"}`],
+          errors: [`${error.data.blunode_program_code[0] || "Something went wrong"}`],
         },
       ]);
+    }
+  };
+
+  //Handle on program change
+  const handleOnInstituteProgramCode = async (event: { target: { value: string } }) => {
+    const instituteCode = event.target.value;
+    if (instituteCode !== "") {
+      const response = await validateProgramNameMutation({
+        column_name: INSTITUTE_PROGRAM_CODE,
+        column_value: instituteCode,
+      });
+
+      if (response?.data?.success) {
+        form.setFieldValue(INSTITUTE_PROGRAM_CODE, instituteCode);
+      } else {
+        const error = response.error as IInstituteCodeErrorResponse;
+        form.setFields([
+          {
+            name: INSTITUTE_PROGRAM_CODE,
+            errors: [`${error.data.institute_program_code[0] || "Something went wrong"}`],
+          },
+        ]);
+      }
     }
   };
 
@@ -295,25 +364,30 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
     }
   };
 
-  const handleRemoveFile = (file: IUploadedFile[]) => {
-    if (!apiData && !uid) {
-      form.setFieldsValue({ [DOCUMENT]: null });
+  // Then modify the function to use attributes:
+  const handleRemoveFile = (file: any) => {
+    if (file.name) {
+      const updatedDocuments = selectedDocument.filter((doc: any) => doc.uid !== file.uid);
+      form.setFieldValue(DOCUMENT, updatedDocuments);
     } else {
       setCurrentItem(file);
       toggleDeleteDocModal();
     }
   };
 
-  //Handle on file change
   const onFileChange = (info: UploadChangeParam<UploadFile<File>>) => {
-    const fileList: any = info.fileList;
+    const { fileList } = info;
+    // Map the fileList to an array of file objects that we want to store in the form
+    const formattedFileList = fileList.map((file) => ({
+      uid: file.uid,
+      name: file.name,
+      status: file.status ?? "done",
+      originFileObj: file.originFileObj as File,
+    }));
+
+    // Set the form field to the formatted file list
     form.setFieldsValue({
-      [DOCUMENT]: {
-        uid: fileList[0].uid,
-        name: fileList[0].name,
-        status: fileList[0].status ?? "done",
-        originFileObj: fileList[0].originFileObj as File,
-      },
+      [DOCUMENT]: formattedFileList,
     });
   };
 
@@ -341,44 +415,48 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
     return false;
   };
 
+  // const handleViewFileClick = (file: any) => {
+  //   //console.log("filePath ---->", file);
+  //   const filePath = file?.originFileObj ? file?.originFileObj?.attributes.url : file?.attributes.url;
+
+  //   s3ClientSingleton.viewFile(filePath);
+  // };
+
   // Custom file list renderer for upload file field
   const customItemRender = () => {
-    if (!selectedDocument || (Array.isArray(selectedDocument) && selectedDocument.length === 0)) return null;
+    if (!selectedDocument || selectedDocument.length === 0) return null;
 
-    const fileName = selectedDocument?.name || selectedDocument[0]?.attributes?.file_name;
-    return (
-      selectedDocument && (
-        <>
-          <AntdFlex
-            className="rs-upload-list ant-upload-list-item ant-upload-list-item-done p-0.5"
-            align="middle"
-            gap="middle"
-            key={fileName}
-          >
-            <AntdFlex className="flex-1">
-              <AntdFlex align="middle" gap="small">
-                <PaperClipOutlined style={{ marginRight: 8 }} />
-                <AntdTypography.Text className="fs-4">{fileName}</AntdTypography.Text>
-              </AntdFlex>
-            </AntdFlex>
-            <AntdFlex>
-              {!isViewMode && (
-                <AntdFlex align="middle" gap="small">
-                  <DeleteOutlined onClick={() => handleRemoveFile(selectedDocument)} />
-                </AntdFlex>
-              )}
-            </AntdFlex>
+    return selectedDocument.map((file: any) => (
+      <AntdFlex
+        className="rs-upload-list ant-upload-list-item ant-upload-list-item-done p-0.5"
+        align="middle"
+        gap="middle"
+        key={file.uid}
+      >
+        <AntdFlex className="flex-1">
+          <AntdFlex align="middle" gap="small">
+            <PaperClipOutlined style={{ marginRight: 8 }} />
+            <AntdTypography.Text className="fs-4">{file.name}</AntdTypography.Text>
           </AntdFlex>
-        </>
-      )
-    );
+        </AntdFlex>
+        <AntdFlex>
+          {!isViewMode && (
+            <AntdFlex>
+              {/* <EyeOutlined onClick={() => handleViewFileClick(file)} /> */}
+              <AntdButton
+                type="text"
+                className="p-0.5"
+                style={{ position: "absolute", right: "16px" }}
+                onClick={() => handleRemoveFile(file)}
+              >
+                <DELETE_BUTTON />
+              </AntdButton>
+            </AntdFlex>
+          )}
+        </AntdFlex>
+      </AntdFlex>
+    ));
   };
-
-  useEffect(() => {
-    if (apiData) {
-      form.setFieldValue(DOCUMENT, documentList?.data);
-    }
-  }, [documentList, form]); // Depend on `documentList` and `form` to update the form value when documentList changes
 
   // Delete Documents
 
@@ -405,6 +483,10 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
     if (deleteFromDigitalOceanResponse) {
       await deleteSingleDocumentFromDB(documentUid);
     }
+  };
+
+  const handleBlunodeProgramChanged = () => {
+    form.setFieldValue(BLUNODE_PROGRAM_CODE, "");
   };
 
   // Effect to update form fields when facultyData is fetched
@@ -437,6 +519,7 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
       handleOnDepartmentChange={handleOnDepartmentChange}
       handleOnCommencementYearChange={handleOnCommencementYearChange}
       handleOnManualProgramCode={handleOnManualProgramCode}
+      handleOnInstituteProgramCode={handleOnInstituteProgramCode}
       handleOnParentChange={handleOnParentChange}
       beforeUpload={beforeUpload}
       onFileChange={onFileChange}
@@ -454,6 +537,13 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
       handleCancelDocModalClick={handleCancelDocModalClick}
       onConfirmDocumentDeleteClick={onConfirmDocumentDeleteClick}
       isDeleteDocModalOpen={isDeleteDocModalOpen}
+      BosListDropDown={BosListDropDown}
+      BosProgramListDropDown={BosProgramListDropDown}
+      handleFetchBosProgramData={handleFetchBosProgramData}
+      isDataFetched={isDataFetched}
+      status={status}
+      handleBlunodeProgramChanged={handleBlunodeProgramChanged}
+      selectedDocument={selectedDocument}
     />
   );
 };

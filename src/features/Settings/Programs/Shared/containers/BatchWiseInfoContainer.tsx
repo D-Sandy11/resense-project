@@ -52,23 +52,47 @@ const BatchWiseInfoContainer: React.FC<any> = ({ form, current, isViewMode, isDr
     return item.value === currentAcademicYear ? { ...item, label: "Present" } : item;
   });
 
+  // Keeping this commented, Old handleSave Logic
+  // const handleSave = (row: any, fieldName: string) => {
+  //   const currentData = form.getFieldValue(fieldName) || [];
+
+  //   console.log("currentData", currentData);
+
+  //   const existingIndex = currentData.findIndex((item: any) => item.key === row.key);
+
+  //   debugger;
+  //   let updatedDataSource;
+  //   if (existingIndex >= 0) {
+  //     updatedDataSource = currentData.map((item: any, index: number) =>
+  //       index === existingIndex ? { ...item, ...row } : item,
+  //     );
+  //   } else {
+  //     updatedDataSource = [...currentData, row];
+  //   }
+
+  //   debugger;
+  //   form.setFieldValue(fieldName, updatedDataSource);
+  // };
+
+  // Using this for deleting data on handle save of Editable Table
+
   const handleSave = (row: any, fieldName: string) => {
     const currentData = form.getFieldValue(fieldName) || [];
     const existingIndex = currentData.findIndex((item: any) => item.key === row.key);
 
     let updatedDataSource;
+
     if (existingIndex >= 0) {
-      updatedDataSource = currentData.map((item: any, index: number) =>
-        index === existingIndex ? { ...item, ...row } : item,
-      );
+      // Include all items up to and including the existingIndex
+      updatedDataSource = currentData
+        .slice(0, existingIndex + 1)
+        .map((item: any, index: any) => (index === existingIndex ? { ...item, ...row } : item));
     } else {
+      // If the item doesn't exist, add it to the end
       updatedDataSource = [...currentData, row];
     }
-
     form.setFieldValue(fieldName, updatedDataSource);
   };
-
-  // Using this for deleting data on handle save of Editable Table
 
   const handleDelete = (row: any, fieldName: string) => {
     const currentData = form.getFieldValue(fieldName) || [];

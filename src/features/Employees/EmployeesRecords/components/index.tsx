@@ -67,6 +67,10 @@ const EmployeeComponent: React.FC<IEmployeeComponent> = ({
   pageSize,
   form,
   bulkCreateForm,
+  handleValuesChange,
+  displayNameOptions,
+  isDisplayNameEnabled,
+  handleDisplayNameChange,
 }) => {
   return (
     <AntdFlex vertical gap={12} className="flex-1 ovf-y">
@@ -165,7 +169,17 @@ const EmployeeComponent: React.FC<IEmployeeComponent> = ({
               showQuickJumper: true,
               pageSize: pageSize,
               total: employeeCount?.total_employees,
+              showTotal: (total, range) => (
+                <AntdFlex className="pagination-total" gap={15}>
+                  <AntdTypography.Text>
+                    {translator("employee.employeeRecord.showing")}
+                    <AntdTypography.Text strong>{range[1]}</AntdTypography.Text>{" "}
+                    {translator("employee.employeeRecord.of")} {total}
+                  </AntdTypography.Text>
+                </AntdFlex>
+              ),
               showSizeChanger: true,
+              pageSizeOptions: ["10", "20", "50", "100", "200", "500"],
               onChange: (page, pageSize) => {
                 setCurrentPage(page);
                 setPageSize(pageSize);
@@ -175,7 +189,7 @@ const EmployeeComponent: React.FC<IEmployeeComponent> = ({
             columns={filteredColumns}
             isLoading={isLoading}
             onChange={handleTableChange}
-            className="rs-org-scroll-table"
+            className="rs-org-scroll-table custom-pagination"
           />
         </AntdFlex>
 
@@ -202,6 +216,10 @@ const EmployeeComponent: React.FC<IEmployeeComponent> = ({
                 form={form}
                 handleOnSubmit={handleOnSubmitForm1}
                 employeesFormFields={employeesFormFields}
+                handleValuesChange={handleValuesChange}
+                displayNameOptions={displayNameOptions}
+                isDisplayNameEnabled={isDisplayNameEnabled}
+                handleDisplayNameChange={handleDisplayNameChange}
               />
             ) : (
               <CreateJoiningInformationContainer

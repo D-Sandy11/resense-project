@@ -1,18 +1,18 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 // import { IAction } from "@/shared/NewCustomActionPopover/newCustomActionPopover";
 import ActionPopoverContainer from "./Shared/containers/ActionPopoverContainer";
-import { DELETE, EDIT, CLOSE_PROGRAM } from "../constants";
+import { DELETE, EDIT, CLOSE_PROGRAM, EDIT_CLOSE_PROGRAM } from "../constants";
 import { SETTINGS_ROUTES } from "@/utils/constants/routeConstants";
 import { FORM_KEYS, PROGRAM_STATUS } from "./constants";
 import ProgramsListContainer from "./ProgramsListContainer";
-import getColumnSearchProps from "@/utils/helpers/columnHelper";
+//import getColumnSearchProps from "@/utils/helpers/columnHelper";
 import translator from "@/i18n/translator";
 import ProgramInfoContainer from "./DepartmentLevel/containers/ProgramInfoContainer";
 import ProgramStructureContainer from "./Shared/containers/ProgramStructureContainer";
 import QualificationContainer from "./Shared/containers/QualificationContainer";
 import BatchWiseInfoContainer from "@/features/Settings/Programs/Shared/containers/BatchWiseInfoContainer";
 
-import { IDeptProgramColumns, IProgramAttributes, IProgramList } from "./program";
+import { IColumnConfig, IDeptProgramColumns, IProgramAttributes, IProgramList } from "./program";
 import { ISelectOption } from "../settings";
 import { IStepItem } from "@/shared/CustomStepper";
 import { modifyArray } from "@/utils/mapKeyWithLabels";
@@ -55,9 +55,9 @@ const bqtInitialValues = {
   key: 1,
   qualification_title: "",
   additional_requirements: [],
-  total_program_credit: "",
-  major_credit: "",
-  minor_credit: "",
+  total_program_credit: null,
+  major_credit: null,
+  minor_credit: null,
   is_default: true,
 };
 
@@ -69,7 +69,24 @@ const aqtInitialValues = {
   is_default: true,
 };
 
+const programAffiliationInitialValues = {
+  key: 1,
+  applicable_from: "2002-03",
+  affiliation_type: "",
+  applicable_till: "",
+};
+
+const programIntakeInitialValues = {
+  key: 1,
+  applicable_from: "2002-03",
+  registration_year_intake: "",
+  lateral_entry_intake: "",
+  additional_div_intake: "",
+  applicable_till: "",
+};
+
 export const initialValues: any = {
+  //[DOCUMENT]: [],
   [PROGRAM_NAME]: "",
   [PROGRAM_TYPE]: "",
   [EDUCATION_LEVEL]: "",
@@ -88,7 +105,7 @@ export const initialValues: any = {
   [LABEL_STUDENYT_ENROLL_NO]: "",
   [CBCS_OR_ELECTIVE_COURSE]: "",
   [YEAR_OF_IMPLEMENTATION]: "",
-  [DOCUMENT]: "",
+  [DOCUMENT]: [],
   [PROGRAM_STRUCTURE]: "",
   [TERM_DISPLAY_PREFERENCE]: "",
   [MULTIPLE_EXIT]: "a_yes",
@@ -101,17 +118,14 @@ export const initialValues: any = {
   [5]: [bqtInitialValues],
   [6]: [bqtInitialValues],
   [YEARS_DATA]: [bqtInitialValues],
-  [PROGRAM_AFFILIATION]: [{ key: 1, applicable_from: "2002-03", affiliation_type: "", applicable_till: "" }],
-  [PROGRAM_INTAKE]: [
-    {
-      key: 1,
-      applicable_from: "2002-03",
-      registration_year_intake: "",
-      lateral_entry_intake: "",
-      additional_div_intake: "",
-      applicable_till: "",
-    },
-  ],
+  [PROGRAM_AFFILIATION]: [programAffiliationInitialValues],
+  [PROGRAM_INTAKE]: [programIntakeInitialValues],
+  yearRadio1: "a_yes",
+  yearRadio2: "a_yes",
+  yearRadio3: "a_yes",
+  yearRadio4: "a_yes",
+  yearRadio5: "a_yes",
+  yearRadio6: "a_yes",
 };
 
 //Keeping this in utils because its reusable
@@ -185,10 +199,10 @@ export const fetchSelectedProgramType = (type: string) => {
 };
 
 // Action list configuration
-export const programActionList = (status: string, item: IProgramAttributes) => {
+export const programActionList = (item: IProgramAttributes, isDepartment: boolean) => {
   const actions = [];
 
-  if (item.is_editable) {
+  if (item.is_editable && item.status !== PROGRAM_STATUS.CLOSED) {
     actions.push({
       key: EDIT,
       value: "modal.edit",
@@ -203,18 +217,24 @@ export const programActionList = (status: string, item: IProgramAttributes) => {
       modalTitle: "settings.program.modalTitle.delete",
     });
   }
-
-  if (item.status !== PROGRAM_STATUS.DRAFT) {
+  //&& item.status !== PROGRAM_STATUS.CLOSED
+  if (item.status === PROGRAM_STATUS.ACTIVE) {
     actions.push({
       key: CLOSE_PROGRAM,
       value: "modal.closeProgram",
-      modalTitle:
-        status === PROGRAM_STATUS.CLOSED
-          ? "settings.program.modalTitle.editclosed"
-          : "settings.program.modalTitle.close",
+      modalTitle: "settings.program.modalTitle.close",
     });
   }
 
+  if (item.status === PROGRAM_STATUS.CLOSED) {
+    actions.push({
+      key: EDIT_CLOSE_PROGRAM,
+      value: "modal.editCloseProgram",
+      modalTitle: isDepartment
+        ? "settings.program.modalTitle.editDepartmentClosed"
+        : "settings.program.modalTitle.editInstituteClosed",
+    });
+  }
   return actions;
 };
 
@@ -229,7 +249,7 @@ export const programColumns = (
   {
     title: translator("settings.program.columns.programName"),
     dataIndex: ["attributes", "name"],
-    ...getColumnSearchProps("attributes.name"),
+    //commenting this to remove search in column ...getColumnSearchProps("attributes.name"),
     key: "name",
   },
   {
@@ -250,8 +270,8 @@ export const programColumns = (
   },
   {
     title: translator("settings.program.columns.basicQualificationTitle"),
-    dataIndex: ["attributes", "name"],
-    ...getColumnSearchProps("attributes.name"),
+    dataIndex: ["attributes", "program_qual_title", "data", "0", "attributes", "qualification_title"],
+    //commenting this to remove search in column ...getColumnSearchProps("attributes.name"),
     key: "basicQualificationTitle",
   },
   {
@@ -291,7 +311,7 @@ export const programColumns = (
     hidden: type !== CLOSED_PROGRAMS,
   },
   {
-    title: "Action",
+    title: "",
     key: "action",
     fixed: "right",
     render: (value: { attributes: IProgramAttributes }) => (
@@ -303,6 +323,13 @@ export const programColumns = (
         <ActionPopoverContainer item={value.attributes} isDepartment={isDepartment} />
       </div>
     ),
+    onCell: () => {
+      return {
+        style: {
+          minWidth: 56,
+        },
+      };
+    },
   },
 ];
 
@@ -350,28 +377,37 @@ export const steps = (
   status: string | undefined,
   isViewMode: boolean = false,
   uid: string | undefined,
-): IStepItem[] => [
-  {
-    key: "0",
-    label: translator("settings.program.stepper.label.ProgramInfo"),
-    content: <ProgramInfoContainer form={form} isDraft={isDraft} status={status} isViewMode={isViewMode} uid={uid} />,
-  },
-  {
-    key: "1",
-    label: translator("settings.program.stepper.label.ProgramStructure"),
-    content: <ProgramStructureContainer form={form} status={status} isViewMode={isViewMode} />,
-  },
-  {
-    key: "2",
-    label: translator("settings.program.stepper.label.QualificationTitle"),
-    content: <QualificationContainer form={form} current={current} isViewMode={isViewMode} />,
-  },
-  {
-    key: "3",
-    label: translator("settings.program.stepper.label.BatchWiseInfo"),
-    content: <BatchWiseInfoContainer form={form} current={current} isViewMode={isViewMode} />,
-  },
-];
+): IStepItem[] => {
+  const location = window.location.pathname;
+  const showBatchWiseInfo = !location.includes("BOSProgram");
+
+  return [
+    {
+      key: "0",
+      label: translator("settings.program.stepper.label.ProgramInfo"),
+      content: <ProgramInfoContainer form={form} isDraft={isDraft} status={status} isViewMode={isViewMode} uid={uid} />,
+    },
+    {
+      key: "1",
+      label: translator("settings.program.stepper.label.ProgramStructure"),
+      content: <ProgramStructureContainer form={form} status={status} isViewMode={isViewMode} />,
+    },
+    {
+      key: "2",
+      label: translator("settings.program.stepper.label.QualificationTitle"),
+      content: <QualificationContainer form={form} current={current} isViewMode={isViewMode} />,
+    },
+    ...(showBatchWiseInfo
+      ? [
+          {
+            key: "3",
+            label: translator("settings.program.stepper.label.BatchWiseInfo"),
+            content: <BatchWiseInfoContainer form={form} current={current} isViewMode={isViewMode} />,
+          },
+        ]
+      : []),
+  ];
+};
 
 // Institute Steps
 export const instituteSteps = (
@@ -381,30 +417,45 @@ export const instituteSteps = (
   status: string | undefined,
   isViewMode: boolean = false,
   uid: string | undefined,
-): IStepItem[] => [
-  {
-    key: "0",
-    label: translator("settings.program.stepper.label.ProgramInfo"),
-    content: (
-      <InstituteProgramInfoContainer form={form} isDraft={isDraft} status={status} isViewMode={isViewMode} uid={uid} />
-    ),
-  },
-  {
-    key: "1",
-    label: translator("settings.program.stepper.label.ProgramStructure"),
-    content: <ProgramStructureContainer form={form} status={status} isViewMode={isViewMode} />,
-  },
-  {
-    key: "2",
-    label: translator("settings.program.stepper.label.QualificationTitle"),
-    content: <QualificationContainer form={form} current={current} isViewMode={isViewMode} />,
-  },
-  {
-    key: "3",
-    label: translator("settings.program.stepper.label.BatchWiseInfo"),
-    content: <BatchWiseInfoContainer form={form} current={current} isViewMode={isViewMode} />,
-  },
-];
+): IStepItem[] => {
+  const location = window.location.pathname;
+  const showBatchWiseInfo = !location.includes("BOSProgram");
+
+  return [
+    {
+      key: "0",
+      label: translator("settings.program.stepper.label.ProgramInfo"),
+      content: (
+        <InstituteProgramInfoContainer
+          form={form}
+          isDraft={isDraft}
+          status={status}
+          isViewMode={isViewMode}
+          uid={uid}
+        />
+      ),
+    },
+    {
+      key: "1",
+      label: translator("settings.program.stepper.label.ProgramStructure"),
+      content: <ProgramStructureContainer form={form} status={status} isViewMode={isViewMode} />,
+    },
+    {
+      key: "2",
+      label: translator("settings.program.stepper.label.QualificationTitle"),
+      content: <QualificationContainer form={form} current={current} isViewMode={isViewMode} />,
+    },
+    ...(showBatchWiseInfo
+      ? [
+          {
+            key: "3",
+            label: translator("settings.program.stepper.label.BatchWiseInfo"),
+            content: <BatchWiseInfoContainer form={form} current={current} isViewMode={isViewMode} />,
+          },
+        ]
+      : []),
+  ];
+};
 
 //Initial values of program Form
 export const updatedInitialValues = (programData: any | undefined, processedData: any | undefined) => {
@@ -428,7 +479,7 @@ export const updatedInitialValues = (programData: any | undefined, processedData
     [LABEL_STUDENYT_ENROLL_NO]: programData?.[LABEL_STUDENYT_ENROLL_NO],
     [CBCS_OR_ELECTIVE_COURSE]: programData?.[CBCS_OR_ELECTIVE_COURSE],
     [YEAR_OF_IMPLEMENTATION]: programData?.[YEAR_OF_IMPLEMENTATION],
-    [DOCUMENT]: programData?.[DOCUMENT],
+    [DOCUMENT]: [], //programData?.[DOCUMENT],
 
     // Close program
     [CLOSURE_YEAR]: programData?.[CLOSURE_YEAR],
@@ -438,26 +489,44 @@ export const updatedInitialValues = (programData: any | undefined, processedData
     [TERM_DISPLAY_PREFERENCE]: programData?.[TERM_DISPLAY_PREFERENCE],
 
     //Step 3
-    [MULTIPLE_EXIT]: programData?.[MULTIPLE_EXIT],
-    [HONORS]: [],
-    [DOUBLE_MINOR]: [],
-    [1]: [],
-    [2]: [],
-    [3]: [],
-    [4]: [],
-    [5]: [],
-    [6]: [],
+    [MULTIPLE_EXIT]: programData?.[MULTIPLE_EXIT] == null ? "a_yes" : programData?.[MULTIPLE_EXIT],
+    [HONORS]: [aqtInitialValues],
+    [DOUBLE_MINOR]: [aqtInitialValues],
+    [1]: [bqtInitialValues],
+    [2]: [bqtInitialValues],
+    [3]: [bqtInitialValues],
+    [4]: [bqtInitialValues],
+    [5]: [bqtInitialValues],
+    [6]: [bqtInitialValues],
     [PROGRAM_AFFILIATION]: [],
     [PROGRAM_INTAKE]: [],
+    [YEARS_DATA]: [bqtInitialValues],
+    yearRadio1: "a_yes",
+    yearRadio2: "a_yes",
+    yearRadio3: "a_yes",
+    yearRadio4: "a_yes",
+    yearRadio5: "a_yes",
+    yearRadio6: "a_yes",
   };
+
+  if (programData && Array.isArray(programData?.documents)) {
+    initialValues[DOCUMENT] = programData[DOCUMENT].map((doc: any) => ({
+      ...doc.data.attributes,
+      name: doc.data.attributes.file_name,
+      status: "done",
+    }));
+  }
 
   // Dynamically populate year data (1 to 6)
   processedData &&
     Object.keys(processedData).forEach((key) => {
-      // eslint-disable-next-line no-prototype-builtins
-      if (initialValues?.hasOwnProperty(key)) {
-        initialValues[key] = processedData[key];
-        initialValues[`yearRadio${key}`] = "a_yes";
+      const keyNum = parseInt(key);
+
+      if (keyNum >= 1 && keyNum <= 6) {
+        if (Object.prototype.hasOwnProperty.call(initialValues, key)) {
+          initialValues[key] = processedData[key];
+          initialValues[`yearRadio${key}`] = "a_yes";
+        }
       }
     });
 
@@ -470,12 +539,31 @@ export const updatedInitialValues = (programData: any | undefined, processedData
     initialValues[DOUBLE_MINOR] = processedData["double_minor"];
   }
 
+  if (processedData && processedData[YEARS_DATA]) {
+    initialValues[YEARS_DATA] = processedData[YEARS_DATA];
+  }
+
   if (processedData && processedData["program_intake"]) {
-    initialValues[PROGRAM_INTAKE] = processedData["program_intake"];
+    initialValues[PROGRAM_INTAKE] =
+      processedData["program_intake"] == ""
+        ? [
+            {
+              key: 1,
+              applicable_from: programData?.[COMMENCEMENT_YEAR],
+              registration_year_intake: "",
+              lateral_entry_intake: "",
+              additional_div_intake: "",
+              applicable_till: "",
+            },
+          ]
+        : processedData["program_intake"];
   }
 
   if (processedData && processedData["program_affiliation"]) {
-    initialValues[PROGRAM_AFFILIATION] = processedData["program_affiliation"];
+    initialValues[PROGRAM_AFFILIATION] =
+      processedData["program_affiliation"] == ""
+        ? [{ key: 1, applicable_from: programData?.[COMMENCEMENT_YEAR], affiliation_type: "", applicable_till: "" }]
+        : processedData["program_affiliation"];
   }
 
   return initialValues;
@@ -488,15 +576,16 @@ export const qualificationTitlecolumns = (
   isLastIndex?: boolean,
 ) => {
   let columns: Array<{
-    title: string;
+    title: string | any;
     dataIndex: string;
     editable: boolean;
     inputType: string;
     selectOptions?: { label: string; value: string | number }[];
     placeholderOptions?: { label: string; value: string | number }[];
+    validationRules?: { required: boolean; message: string }[];
   }> = [
     {
-      title: "Qualification Title",
+      title: <CustomAsteriskMark value="Qualification Title" />,
       dataIndex: "qualification_title",
       editable: true,
       inputType: selectedProgramType !== "major_minor" ? "text" : "placeholder",
@@ -504,17 +593,37 @@ export const qualificationTitlecolumns = (
         selectedProgramType === "major_minor"
           ? [{ label: "Compulsory Minor (%Compulsory-Minor%)", value: "%Compulsory-Minor%" }]
           : undefined,
+      validationRules: [{ required: true, message: "Qualification Title is required." }],
     },
     {
-      title: "Additional Requirement",
+      title: "Additional Requirements (if any)",
       dataIndex: "additional_requirements",
       editable: true,
       inputType: "multiselect",
       selectOptions: additionalProgramList,
+      validationRules: [],
     },
-    { title: "Min. Total Program Credits", dataIndex: "total_program_credit", editable: true, inputType: "number" },
-    { title: "Min. Credit of Major Courses", dataIndex: "major_credit", editable: true, inputType: "number" },
-    { title: "Min. Credit of Minor Courses", dataIndex: "minor_credit", editable: true, inputType: "number" },
+    {
+      title: "Min. Total Program Credits (if any)",
+      dataIndex: "total_program_credit",
+      editable: true,
+      inputType: "number",
+      validationRules: [],
+    },
+    {
+      title: "Min. Credit of Major Courses (if any)",
+      dataIndex: "major_credit",
+      editable: true,
+      inputType: "number",
+      validationRules: [],
+    },
+    {
+      title: "Min. Credit of Minor Courses (if any)",
+      dataIndex: "minor_credit",
+      editable: true,
+      inputType: "number",
+      validationRules: [],
+    },
   ];
 
   if (selectedProgramType !== "major_minor") {
@@ -530,7 +639,7 @@ export const qualificationTitlecolumns = (
 export const advanceQualificationTitleColumns = (type: string, additionalProgramList: any) => {
   const columns = [
     {
-      title: "Qualification Title",
+      title: <CustomAsteriskMark value="Qualification Title" />,
       dataIndex: "qualification_title",
       editable: true,
       inputType: "placeholder",
@@ -538,19 +647,22 @@ export const advanceQualificationTitleColumns = (type: string, additionalProgram
         { label: "Compulsory Minor (%Compulsory-Minor%)", value: "%Compulsory-Minor%" },
         { label: "Honors (%Honors%)", value: "%Honors%" },
       ],
+      validationRules: [{ required: true, message: "Qualification Title is required." }],
     },
     {
-      title: "Additional Requirement",
+      title: "Additional Requirements (if any)",
       dataIndex: "additional_requirements",
       editable: true,
       inputType: "multiselect",
       selectOptions: additionalProgramList,
+      validationRules: [],
     },
     {
-      title: type !== "honors" ? "Min. Credit of 2nd Minor Courses" : "Min. Credit of Honor Courses",
+      title: type !== "honors" ? "Min. Credit of 2nd Minor Courses (if any)" : "Min. Credit of Honor Courses (if any)",
       dataIndex: "major_credit",
       editable: true,
       inputType: "number",
+      validationRules: [],
     },
   ];
   return columns;
@@ -561,12 +673,14 @@ export const intakeInformationColumn = (commencementYearData: [{ value: string; 
     title: <CustomAsteriskMark value={translator("Applicable from Batch Starting Year")} />,
     dataIndex: "applicable_from",
     editable: false,
+    validationRules: [{ required: true, message: "Applicable from Batch Starting Year is required." }],
   },
   {
     title: <CustomAsteriskMark value={translator("Registration Year Batch Sanctioned Intake")} />,
     dataIndex: "registration_year_intake",
     editable: true,
     inputType: "number",
+    validationRules: [{ required: true, message: "Registration Year Batch Sanctioned Intake is required." }],
   },
   {
     title: "Lateral Entry Sactioned Intake(if any)",
@@ -584,8 +698,9 @@ export const intakeInformationColumn = (commencementYearData: [{ value: string; 
     title: <CustomAsteriskMark value={translator("Applicable till Batch Starting Year")} />,
     dataIndex: "applicable_till",
     editable: true,
-    inputType: "selectWithOnChangeLogic", //"select",
+    inputType: "selectWithOnChangeLogic",
     selectOptions: commencementYearData,
+    validationRules: [{ required: true, message: "Applicable till Batch Starting Year is required." }],
   },
 ];
 
@@ -597,6 +712,7 @@ export const affiliationTypeColumn = (
     title: <CustomAsteriskMark value={translator("Applicable from Batch Starting Year")} />,
     dataIndex: "applicable_from",
     editable: false,
+    validationRules: [{ required: true, message: "Applicable from Batch Starting Year is required." }],
   },
   {
     title: <CustomAsteriskMark value={translator("Affiliation Type")} />,
@@ -604,6 +720,7 @@ export const affiliationTypeColumn = (
     editable: true,
     inputType: "select",
     selectOptions: affiliationTypeData,
+    validationRules: [{ required: true, message: "Affiliation Type is required." }],
   },
   {
     title: <CustomAsteriskMark value={translator("Applicable till Batch Starting Year")} />,
@@ -611,6 +728,7 @@ export const affiliationTypeColumn = (
     editable: true,
     inputType: "selectWithOnChangeLogic", //"select",
     selectOptions: commencementYearData,
+    validationRules: [{ required: true, message: "Applicable till Batch Starting Year is required." }],
   },
 ];
 
@@ -638,7 +756,7 @@ export const processProgramQualTitle = (data: any) => {
       const key = attributes.is_basic
         ? isMultipleExit
           ? attributes.applicable_for_class?.toString()
-          : "years_data"
+          : YEARS_DATA
         : attributes?.advanced_qual_title_type;
 
       if (!result[key]) {
@@ -686,7 +804,83 @@ export const validateDetails = (fieldName: string) => {
         return resolve();
       }
 
-      return reject(new Error(`All details in ${fieldName} must be filled.`));
+      const message = "Please fill up the data in All the fields with mandatory sign"; //`All details in ${fieldName} must be filled.`
+      return reject(new Error(message));
+    });
+  };
+};
+
+export const validateDetailsWithRequiredVal = (fieldName: string, columns: IColumnConfig[]) => {
+  return (_: unknown, value: any[]) => {
+    return new Promise<void>((resolve, reject) => {
+      if (!value || !Array.isArray(value)) {
+        if (fieldName == YEARS_DATA) {
+          fieldName = "Multiple exit";
+        }
+        return reject(new Error(`${fieldName} must be an array.`));
+      }
+
+      // Get required field names from columns configuration
+      const requiredFields = columns
+        .filter((col) => col.validationRules?.some((rule) => rule.required))
+        .map((col) => col.dataIndex);
+
+      // Validate each row
+      const validationErrors = value.map((row, rowIndex) => {
+        const rowErrors: string[] = [];
+
+        // Check only required fields based on column configuration
+        requiredFields.forEach((field) => {
+          const fieldValue = row[field];
+          if (fieldValue === undefined || fieldValue === null || fieldValue === "") {
+            const column = columns.find((col) => col.dataIndex === field);
+            const errorMessage =
+              column?.validationRules?.find((rule) => rule.required)?.message || `${field} is required.`;
+            rowErrors.push(`Row ${rowIndex + 1}: ${errorMessage}`);
+          }
+        });
+        return rowErrors;
+      });
+
+      const allErrors = validationErrors.flat();
+
+      if (allErrors.length === 0) {
+        return resolve();
+      }
+
+      return reject(new Error(allErrors[0]));
+    });
+  };
+};
+
+export const validateDetails1 = (fieldName: string, radioValue: string = "b_no") => {
+  return (_: unknown, value: any[]) => {
+    return new Promise<void>((resolve, reject) => {
+      if (!value || !Array.isArray(value)) {
+        return reject(new Error(`${fieldName} must be an array.`));
+      }
+
+      const isEveryItemFilled = value.every((item) => item && Object.values(item).every((val) => val !== ""));
+
+      if (isEveryItemFilled) {
+        return resolve();
+      }
+
+      let displayName = fieldName;
+      const yearNames = ["First Year", "Second Year", "Third Year", "Fourth Year", "Fifth Year", "Sixth Year"];
+      const fieldNumber = parseInt(fieldName);
+
+      if (fieldNumber >= 1 && fieldNumber <= 6) {
+        displayName = yearNames[fieldNumber - 1];
+      }
+
+      return reject(
+        new Error(
+          radioValue == "a_yes"
+            ? `We need to fill details in ${displayName} as we have selected 'Yes'.`
+            : `Please fill up the data in All the fields with mandatory sign`, // `All details in ${displayName} must be filled.`,
+        ),
+      );
     });
   };
 };

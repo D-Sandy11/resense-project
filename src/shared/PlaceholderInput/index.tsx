@@ -3,18 +3,14 @@ import { DownloadOutlined } from "@/core/AntdIconsWrappers";
 import { Button, Dropdown, Input, Menu } from "antd";
 import React, { useRef, useState } from "react";
 
-// interface Placeholder {
-//   label: string;
-//   value: string;
-// }
-
 interface IPlaceholderInput {
   placeholders: any;
   value?: string;
   onChange?: (value: string) => void;
+  onBlur?: () => void;
 }
 
-export const PlaceholderInput: React.FC<IPlaceholderInput> = ({ placeholders, value = "", onChange }) => {
+export const PlaceholderInput: React.FC<IPlaceholderInput> = ({ placeholders, value = "", onChange, onBlur }) => {
   const [inputValue, setInputValue] = useState(value);
   const inputRef = useRef<any>(null);
 
@@ -23,6 +19,12 @@ export const PlaceholderInput: React.FC<IPlaceholderInput> = ({ placeholders, va
     setInputValue(newValue);
     if (onChange) {
       onChange(newValue);
+    }
+  };
+
+  const handleInputBlur = () => {
+    if (onBlur) {
+      onBlur();
     }
   };
 
@@ -58,7 +60,7 @@ export const PlaceholderInput: React.FC<IPlaceholderInput> = ({ placeholders, va
 
   return (
     <>
-      <Input ref={inputRef} value={inputValue} onChange={handleInputChange} />
+      <Input ref={inputRef} value={inputValue} onChange={handleInputChange} onBlur={handleInputBlur} />
       <Dropdown overlay={menu} trigger={["click"]}>
         <Button type="text">
           Insert Placeholder <DownloadOutlined />

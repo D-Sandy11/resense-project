@@ -23,8 +23,8 @@ import programApi, {
 } from "@/features/Settings/Programs/api";
 import { useFetchProgramStructureConstantsQuery } from "@/features/Settings/AcademicMasters/ProgramStructures/api";
 
-import { DEPARTMENT, FORM_KEYS, INSTITUTE, PROGRAM_STATUS, PROGRAM_TYPE } from "../../constants";
-import { CLOSE_PROGRAM, DELETE, EDIT, PROGRAM_TYPES } from "@/features/Settings/constants";
+import { DEPARTMENT, DRAFT, FORM_KEYS, INSTITUTE, PROGRAM_STATUS, PROGRAM_TYPE, UPDATE } from "../../constants";
+import { CLOSE_PROGRAM, DELETE, EDIT, EDIT_CLOSE_PROGRAM, PROGRAM_TYPES } from "@/features/Settings/constants";
 import { instituteSteps, processProgramQualTitle, programActionList, steps, updatedInitialValues } from "../../utils";
 import translator from "@/i18n/translator";
 import { IProgramAttributes } from "@/features/Settings/Programs/program";
@@ -63,6 +63,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, isDep
 
   const isEdit = selectedAction === EDIT;
   const isClose = selectedAction === CLOSE_PROGRAM;
+  const isEditClose = selectedAction === EDIT_CLOSE_PROGRAM;
   const isDelete = selectedAction === DELETE;
 
   const selectedCommencementYear = AntdForm.useWatch(COMMENCEMENT_YEAR, form);
@@ -115,7 +116,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, isDep
 
   //Query to fetch selected program  data
   const { data, refetch, isLoading } = useFetchProgramQuery(
-    (isClose || isEdit) && isModalOpen
+    (isClose || isEdit || isEditClose) && isModalOpen
       ? {
           uid: item.uid,
         }
@@ -151,9 +152,17 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, isDep
 
     if (currentStep === 2) {
       const mergedArray = [];
+
       for (const key in values) {
         if (Array.isArray(values[key])) {
-          mergedArray.push(...values[key]);
+          const yearRadioKey = `yearRadio${key}`;
+          if (key >= "1" && key <= "6" && values[yearRadioKey] === "b_no") {
+            continue; // Skip merging this array if yearRadio value is 'b_no'
+          }
+
+          if (Array.isArray(values[key])) {
+            mergedArray.push(...values[key]);
+          }
         }
       }
 
@@ -163,7 +172,9 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, isDep
             multiple_exit: values.multiple_exit,
             program_qual_title: mergedArray,
             sub_type: isDepartment ? DEPARTMENT : INSTITUTE,
+            action_type: isDraft ? DRAFT : UPDATE,
           },
+          draft: isDraft,
         },
         currentStep: currentStep,
         programId: item.uid,
@@ -181,7 +192,15 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, isDep
       }
     } else {
       const response: any = await updateProgram({
-        data: { program: { ...values, sub_type: isDepartment ? DEPARTMENT : INSTITUTE }, draft: isDraft },
+        data: {
+          program: {
+            ...values,
+            sub_type: isDepartment ? DEPARTMENT : INSTITUTE,
+            status: currentStep === 3 && !isDraft ? PROGRAM_STATUS.ACTIVE : "",
+            action_type: isDraft ? DRAFT : UPDATE,
+          },
+          draft: isDraft,
+        },
         currentStep: currentStep,
         programId: item.uid,
       });
@@ -191,13 +210,13 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, isDep
       if (data?.success) {
         if (isDraft) {
           if (documentValues && Object.keys(documentValues).length > 0) {
-            await uploadSingleDocumentToDigitalOcean(data?.data?.attributes?.uid, documentValues);
+            await uploadDocumentToDigitalOcean(data?.data?.attributes?.uid, documentValues);
           }
           handleCancel();
           refetch();
         } else {
           if (documentValues && Object.keys(documentValues).length > 0) {
-            await uploadSingleDocumentToDigitalOcean(data?.data?.attributes?.uid, documentValues);
+            await uploadDocumentToDigitalOcean(data?.data?.attributes?.uid, documentValues);
           }
           if (isLastStep) {
             refetch();
@@ -211,14 +230,30 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, isDep
   };
 
   //To handle the document upload to the digital ocean
-  const uploadSingleDocumentToDigitalOcean = async (programUid: string, file: any) => {
-    const documentsPathArray = [];
-    const filePath = `${s3ClientSingleton.bucketName}/${attributes?.org_uid}/${SCHEMA_NAMES.PROGRAM}/${programUid}/${file.name}`;
-    documentsPathArray.push({ documentName: file.name, documentPath: filePath });
+  const uploadDocumentToDigitalOcean = async (programUid: string, filesArray: File[] = []) => {
+    const documentsPathArray: IDocumentsPathArray[] = [];
+    let results: boolean[];
 
-    const response = await s3ClientSingleton.uploadFile(filePath, file);
-    if (response) {
-      uploadFileApiCall(documentsPathArray, programUid);
+    //const filesArrayToIterate = filesArray.length > 0 ? filesArray : formik.values.documents;
+    const filesArrayToIterate = filesArray;
+
+    try {
+      const uploadPromises = filesArrayToIterate?.map(async (file: File) => {
+        const filePath = `${s3ClientSingleton.bucketName}/${attributes?.org_uid}/${SCHEMA_NAMES.VISION_AND_MISSION}/${programUid}/${file.name}`;
+        documentsPathArray.push({ documentName: file.name, documentPath: filePath });
+
+        const result = await s3ClientSingleton.uploadFile(filePath, file);
+        return result;
+      });
+
+      results = await Promise.all(uploadPromises);
+      const allUploadsSuccessful = results.every((result) => result === true);
+
+      if (allUploadsSuccessful) {
+        uploadFileApiCall(documentsPathArray, programUid);
+      }
+    } catch (error) {
+      console.error("One or more file uploads failed:", error);
     }
   };
 
@@ -249,7 +284,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, isDep
   };
 
   const handleOnSubmit = async (values: any) => {
-    if (isClose) {
+    if (isClose || isEditClose) {
       const response = await closeProgram({
         data: {
           program: {
@@ -278,10 +313,10 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, isDep
 
   //Refetch data only if modal opened
   useEffect(() => {
-    if ((isEdit || isClose) && isModalOpen) {
+    if ((isEdit || isClose || isEditClose) && isModalOpen) {
       refetch();
     }
-  }, [refetch, isModalOpen, isEdit, isClose]);
+  }, [refetch, isModalOpen, isEdit, isClose, isEditClose]);
 
   //Update initialvalues of program
   useEffect(() => {
@@ -292,7 +327,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, isDep
   return (
     <NewCustomActionPopoverComponent
       formName={formName()}
-      actionListArray={programActionList(programData?.status, item)}
+      actionListArray={programActionList(item, isDepartment)}
       form={form}
       isOpen={isOpen}
       togglePopoverOpen={togglePopoverOpen}

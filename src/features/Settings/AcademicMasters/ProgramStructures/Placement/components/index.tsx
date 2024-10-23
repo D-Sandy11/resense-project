@@ -9,7 +9,7 @@ import translator from "@/i18n/translator";
 import {
   ayInitialValues,
   newColumns,
-} from "@/features/Settings/AcademicMasters/ProgramStructures/Placement.tsx/containers/index";
+} from "@/features/Settings/AcademicMasters/ProgramStructures/Placement/containers/index";
 
 import { STARTTERMNUMBER } from "@/features/Settings/AcademicMasters/ProgramStructures/constants";
 import { IPlacementProps } from "@/features/Settings/AcademicMasters/ProgramStructures/programStructure";

@@ -55,11 +55,13 @@ export const boardOfStudiesColumns: () => IBoardOfStudiesColumns[] = () => [
     ...onCellStyle(300),
     render: (subfaculty_of_study: string[]) => (
       <AntdFlex wrap gap="small">
-        {subfaculty_of_study.map((subFaculty, index) => (
+        {/* {subfaculty_of_study?.map((subFaculty, index) => (
           <AntdTag key={index} className="m-0">
             {subFaculty}
           </AntdTag>
-        ))}
+        ))} */}
+
+        <AntdTag className="m-0">{subfaculty_of_study}</AntdTag>
       </AntdFlex>
     ),
   },

@@ -75,3 +75,43 @@ interface IFileAttributes {
 interface IUploadedFile {
   attributes: IFileAttributes;
 }
+
+/* eslint-disable @typescript-eslint/no-explicit-any */
+interface IValidationRule {
+  required?: boolean;
+  message?: string;
+  validator?: (value: any) => Promise<void> | void;
+}
+
+export interface IColumnConfig {
+  title: React.ReactNode;
+  dataIndex: string;
+  editable?: boolean;
+  inputType?: string;
+  validationRules?: IValidationRule[];
+  selectOptions?: Array<{ value: string; label: string }>;
+}
+
+export interface IDocumentData {
+  data: {
+    id: string;
+    type: string;
+    attributes: {
+      uid: string;
+      file_name: string;
+      url: string;
+      resourceable_id: string;
+      resourceable_type: string;
+      org_uid: string;
+      created_at: string;
+      updated_at: string;
+    };
+  };
+}
+
+export interface IFormattedFile {
+  uid: string;
+  name: string;
+  status: string;
+  originFileObj?: File;
+}

@@ -18,8 +18,9 @@ import { ACADEMIC_PATTERN_CONSTANTS } from "../../../AcademicMasters/ProgramStru
 import { FORM_KEYS } from "../../constants";
 import { getLabelFromValue } from "@/utils/mapKeyWithLabels";
 import { yesOrNoSelectOptions } from "../../../utils";
-import { examPatterColumn, termTypesColumns } from "../../utils";
+import { examPatterColumn } from "../../utils";
 import translator from "@/i18n/translator";
+import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 
 const { Text } = Typography;
 
@@ -52,7 +53,7 @@ const ProgramStructureModal: React.FC<IProgramStructureModal> = ({
 
   return (
     <>
-      <AntdFlex vertical gap={22}>
+      <AntdFlex vertical gap={20}>
         <AntdTypography.Title level={5} className=" fw-medium left-align-title">
           {translator("settings.program.programStructure.title")}
         </AntdTypography.Title>
@@ -60,11 +61,14 @@ const ProgramStructureModal: React.FC<IProgramStructureModal> = ({
         <AntdFlex vertical className="px-0.5">
           <AntdRow gutter={152}>
             <AntdCol span={8}>
+              <CustomAsteriskMark value={translator("settings.program.programStructure.label.programStructureName")} />
               <AntdForm.Item
-                label={translator("settings.program.programStructure.label.programStructureName")}
                 name={PROGRAM_STRUCTURE}
                 rules={[
-                  { required: true, message: translator("settings.program.programStructure.message.programStructure") },
+                  {
+                    required: !isViewMode, //true
+                    message: translator("settings.program.programStructure.message.programStructure"),
+                  },
                 ]}
               >
                 <AntdSelect
@@ -75,13 +79,17 @@ const ProgramStructureModal: React.FC<IProgramStructureModal> = ({
               </AntdForm.Item>
             </AntdCol>
             <AntdCol span={8}>
+              {isTermDisplayPreference && (
+                <CustomAsteriskMark
+                  value={translator("settings.program.programStructure.label.termDisplaypreference")}
+                />
+              )}
               <AntdForm.Item
                 hidden={!isTermDisplayPreference}
-                label={translator("settings.program.programStructure.label.termDisplaypreference")}
                 name={TERM_DISPLAY_PREFERENCE}
                 rules={[
                   {
-                    required: isTermDisplayPreference,
+                    required: isTermDisplayPreference && !isViewMode,
                     message: translator("settings.program.programStructure.message.termDisplaypreference"),
                   },
                 ]}
@@ -98,7 +106,7 @@ const ProgramStructureModal: React.FC<IProgramStructureModal> = ({
       {selectedProgramStructure !== null && (
         <AntdFlex vertical>
           {/* Primary information */}
-          <AntdFlex vertical gap={22}>
+          <AntdFlex vertical gap={20}>
             <Text className="fs-5 fw-medium">
               {translator("settings.academicMasters.programStructure.primaryInformation")}
             </Text>
@@ -154,9 +162,9 @@ const ProgramStructureModal: React.FC<IProgramStructureModal> = ({
           <AntdDivider />
 
           {/* Class Details */}
-          <AntdFlex vertical={true} gap={22}>
+          <AntdFlex vertical={true} gap={20}>
             <AntdTypography.Text className="fs-5 fw-medium">
-              {translator("settings.academicMasters.programStructure.classDetails")}
+              {translator("settings.academicMasters.programStructure.academicAndExamPatternDetails")}
             </AntdTypography.Text>
             <AntdFlex vertical className="px-0.5">
               <AntdRow>
@@ -164,6 +172,7 @@ const ProgramStructureModal: React.FC<IProgramStructureModal> = ({
                   dataSource={classDetails}
                   columns={examPatterColumn()}
                   isPagination={false}
+                  scroll={{ x: true }}
                   className="table-with-footer class-details-table"
                 />
               </AntdRow>
@@ -172,7 +181,7 @@ const ProgramStructureModal: React.FC<IProgramStructureModal> = ({
           <AntdDivider />
 
           {/* Internship Details */}
-          <AntdFlex vertical gap={22}>
+          <AntdFlex vertical gap={20}>
             <AntdTypography.Text className="fs-5 fw-medium">
               {translator("settings.academicMasters.programStructure.internshipDetails")}
             </AntdTypography.Text>
@@ -195,7 +204,9 @@ const ProgramStructureModal: React.FC<IProgramStructureModal> = ({
                         {translator("settings.academicMasters.programStructure.internshipDuration")}{" "}
                       </Text>
 
-                      <Text className="fs-4 form-text">{programStructureData?.additional_internship_duration}</Text>
+                      <Text className="fs-4 form-text">
+                        {programStructureData?.additional_internship_duration} Years
+                      </Text>
                     </AntdCol>
                     {programStructureData?.internship_no_of_credits && (
                       <AntdCol span={8}>
@@ -214,7 +225,7 @@ const ProgramStructureModal: React.FC<IProgramStructureModal> = ({
           <AntdDivider />
 
           {/* Promotion Algorithm and Term Types */}
-          <AntdFlex vertical gap={22}>
+          <AntdFlex vertical gap={20}>
             <AntdTypography.Text className="fs-5 fw-medium">
               {translator("settings.academicMasters.programStructure.promotionAlgorithmAndTermTypes")}
             </AntdTypography.Text>
@@ -230,17 +241,15 @@ const ProgramStructureModal: React.FC<IProgramStructureModal> = ({
                     {getLabelFromValue(programStructureData?.apply_promotion_algo, yesOrNoSelectOptions)}
                   </Text>
                 </AntdCol>
-              </AntdRow>
-            </AntdFlex>
-            <AntdFlex vertical className="px-0.5">
-              <AntdRow gutter={152}>
+
                 <AntdCol span={8}>
-                  <CustomTable
-                    dataSource={programStructureData?.term_type}
-                    columns={termTypesColumns()}
-                    isPagination={false}
-                    className="rs-org-table-with-footer class-details-table"
-                  />
+                  <Text className="fs-3 form-label-text d-block mb-0.5">
+                    {translator("settings.academicMasters.programStructure.termType")}{" "}
+                  </Text>
+
+                  <Text className="fs-4 form-text">
+                    {programStructureData?.term_type.map((item: { term_item: string }) => item.term_item).join(", ")}
+                  </Text>
                 </AntdCol>
               </AntdRow>
             </AntdFlex>

@@ -16,7 +16,7 @@ import {
 import { yesOrNoSelectOptions } from "@/features/Settings/utils";
 import { getLabelFromValue } from "@/utils/mapKeyWithLabels";
 
-const { PROGRAM_STRUCTURE } = FORM_KEYS;
+const { PROGRAM_STRUCTURE, FY_ACADEMICS_APPLICABLE } = FORM_KEYS;
 
 interface IProgramStructureContainer {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -24,6 +24,7 @@ interface IProgramStructureContainer {
   status: string | undefined;
   isViewMode: boolean;
 }
+
 const ProgramStructureContainer: React.FC<IProgramStructureContainer> = ({ form, status, isViewMode }) => {
   const isActiveStatus = status === PROGRAM_STATUS.ACTIVE;
   const isInactiveStatus = status === PROGRAM_STATUS.CLOSED;
@@ -53,7 +54,13 @@ const ProgramStructureContainer: React.FC<IProgramStructureContainer> = ({ form,
   });
 
   // To fetch program structure options
-  const { data: programStructureOption } = useFetchProgramStructureOptionsQuery({});
+  const { data: programStructureOption } = useFetchProgramStructureOptionsQuery(
+    form.getFieldValue(FY_ACADEMICS_APPLICABLE) !== null && form.getFieldValue(FY_ACADEMICS_APPLICABLE) == true
+      ? { with_ay_wise_placement_of_terms: "y", with_class_durations_one: "y", type: "f" }
+      : { type: "f" },
+  );
+
+  // const { data: ProgramDropDownData } = useFetchProgramStructureOptionsQuery({});
 
   const programStructureData = data?.data?.attributes;
   const programStructureOptionsList = programStructureOption?.data?.program_structure_list;

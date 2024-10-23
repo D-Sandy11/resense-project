@@ -61,7 +61,11 @@ const NewCustomActionPopoverComponent: React.FC<INewCustomActionPopoverComponent
         bordered={false}
         dataSource={actionListArray}
         renderItem={(item: IAction) => (
-          <AntdList.Item onClick={() => handleOnActionClick(item)} className="fs-3 fw-medium py-1 cursor-pointer">
+          <AntdList.Item
+            onClick={() => handleOnActionClick(item)}
+            className={`fs-3 fw-medium py-1 cursor-pointer text-danger`}
+            style={{ color: item.key == "closeProgram" ? "#D32F2F" : "" }}
+          >
             {translator(item.value)}
           </AntdList.Item>
         )}
@@ -90,7 +94,7 @@ const NewCustomActionPopoverComponent: React.FC<INewCustomActionPopoverComponent
           formName={formName}
           width={1000}
           closable={false}
-          primaryButtonText={translator("settings.program.button.continue")}
+          primaryButtonText={translator("settings.program.button.saveAndnext")} //settings.program.button.continue
           cancelText={translator("settings.program.button.cancel")}
           handleOnCancel={toggleModal}
           handleOnSubmit={handleOnEditSubmit}

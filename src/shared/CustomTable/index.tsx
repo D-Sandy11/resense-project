@@ -53,6 +53,10 @@ import {
 } from "@/features/Academics/QuestionBank/QuestionBank";
 import { IToolColumns } from "@/features/Academics/EvaluationTools/Tools/Tools";
 import { IPositionColumnData } from "@/features/Settings/AccessRights/Positions/Positions";
+import {
+  IHonorsColumns,
+  IMinorColumns,
+} from "@/features/Academics/ProgramManagement/CurriculumScheme/CurriculumScheme";
 
 type ICommonType =
   | IsubFacultyData
@@ -102,11 +106,8 @@ type ICommonType =
   | IToolColumns
   | IProgramListing
   | IPositionColumnData
-  | IProgramListing
-  | IQuestionBankApiResponseData
-  | IDifficultyLevelApiResponseData
-  | IToolColumns
-  | IPositionColumnData;
+  | IMinorColumns
+  | IHonorsColumns;
 
 interface ISortTableProps<T extends ICommonType> {
   isLoading?: boolean;
@@ -133,19 +134,19 @@ export const CustomTable = <T extends ICommonType>({
   footer,
   dataSource,
   columns,
-  scroll,
   onRow,
   isPagination,
   tableTitle,
   rowSelection,
   onChange,
   bordered,
+  scroll = { x: true, y: "true" },
   ...otherProps
 }: ISortTableProps<T>) => {
   return (
     <AntdTable
       loading={{ indicator: <CustomSpinner />, spinning: isLoading }}
-      className={`rs-org-table wp100 ${className}`}
+      className={`rs-org-table rs-org-scroll-table ${className}`}
       scroll={scroll}
       components={components}
       rowClassName={rowClassName}

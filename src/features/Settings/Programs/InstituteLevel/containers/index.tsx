@@ -14,12 +14,13 @@ import { useUploadDocumentMutation } from "@/shared/DigitalOceanDocsUtils/api";
 import { useFetchProgramStructureConstantsQuery } from "@/features/Settings/AcademicMasters/ProgramStructures/api";
 
 import { SCHEMA_NAMES } from "@/shared/DigitalOceanDocsUtils/constants";
-import { FORM_KEYS, INSTITUTE, PROGRAM_STATUS, PROGRAM_TYPE } from "../../constants";
+import { CREATE, DRAFT, FORM_KEYS, INSTITUTE, PROGRAM_STATUS, PROGRAM_TYPE, UPDATE } from "../../constants";
 import { SUCCESS } from "@/utils/constants/appConstants";
 import { PROGRAM_TYPES } from "@/features/Settings/constants";
 import { IDocumentsPathArray } from "@/features/Settings/ErpCoordinator/containers/ErpCoordinatorListing";
-import { initialValues, instituteSteps, tabItems } from "../../utils";
+import { initialValues as defaultInitialValues, instituteSteps, tabItems } from "../../utils";
 import translator from "@/i18n/translator";
+import { useLocation } from "react-router-dom";
 
 interface IAPIContextType {
   uid: string;
@@ -29,6 +30,8 @@ export const APIContext = createContext<IAPIContextType | null>(null);
 
 const InstituteLevel: React.FC = () => {
   const dispatch = useAppDispatch();
+  const location = useLocation();
+  const isBOSProgram = location.pathname.includes("BOSProgram") || undefined;
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const toggleModal = () => setIsModalOpen(!isModalOpen);
@@ -61,6 +64,25 @@ const InstituteLevel: React.FC = () => {
   //Upload document mutation
   const [uploadDocument] = useUploadDocumentMutation();
 
+  const [initialValues, setInitialValues] = useState<any>(defaultInitialValues);
+
+  const updateValuesWithCommencementYear = (currentValues: any, commencementYear: string) => {
+    return {
+      ...currentValues, // Keep all current form values
+      [FORM_KEYS.COMMENCEMENT_YEAR]: commencementYear,
+      [FORM_KEYS.PROGRAM_AFFILIATION]:
+        initialValues[FORM_KEYS.PROGRAM_AFFILIATION]?.map((affiliation: any) => ({
+          ...affiliation,
+          applicable_from: commencementYear,
+        })) || [],
+      [FORM_KEYS.PROGRAM_INTAKE]:
+        initialValues[FORM_KEYS.PROGRAM_INTAKE]?.map((intake: any) => ({
+          ...intake,
+          applicable_from: commencementYear,
+        })) || [],
+    };
+  };
+
   //To handle on program submit
   const handleInstituteOnSubmit = async (
     values: { [key: string]: any },
@@ -74,7 +96,10 @@ const InstituteLevel: React.FC = () => {
     //Make POST call If currentStep === 0 && apiContextValue === null else make PUT call
     if (currentStep === 0 && apiContextValue === null) {
       const response: any = await createProgram({
-        data: { program: { ...values, sub_type: INSTITUTE }, draft: isDraft },
+        data: {
+          program: { ...values, sub_type: INSTITUTE, action_type: isDraft == true ? DRAFT : "" },
+          draft: isDraft,
+        },
         currentStep: currentStep,
       });
 
@@ -85,41 +110,61 @@ const InstituteLevel: React.FC = () => {
         const uid = response.data.data.attributes.uid;
         setApiContextValue({ uid: uid });
 
+        const commencementYear = values[FORM_KEYS.COMMENCEMENT_YEAR];
+        const updatedValues = updateValuesWithCommencementYear(values, commencementYear);
+
+        setInitialValues(updatedValues);
+
         if (isDraft) {
           if (documentValues && Object.keys(documentValues).length > 0) {
-            await uploadSingleDocumentToDigitalOcean(data?.data?.attributes?.uid, documentValues);
+            await uploadDocumentToDigitalOcean(data?.data?.attributes?.uid, documentValues);
           }
           handleCancel();
           setApiContextValue(null);
+          setInitialValues(null);
         } else {
           if (documentValues && Object.keys(documentValues).length > 0) {
-            await uploadSingleDocumentToDigitalOcean(data?.data?.attributes?.uid, documentValues);
+            await uploadDocumentToDigitalOcean(data?.data?.attributes?.uid, documentValues);
           }
           nextStep();
         }
       }
     } else if (currentStep === 2) {
       const mergedArray = [];
+
       for (const key in values) {
         if (Array.isArray(values[key])) {
-          mergedArray.push(...values[key]);
+          const yearRadioKey = `yearRadio${key}`;
+          if (key >= "1" && key <= "6" && values[yearRadioKey] === "b_no") {
+            continue; // Skip merging this array if yearRadio value is 'b_no'
+          }
+          if (Array.isArray(values[key])) {
+            mergedArray.push(...values[key]);
+          }
         }
       }
 
       const payLoad = {
         multiple_exit: values.multiple_exit,
         program_qual_title: mergedArray,
+        action_type: isDraft == true ? DRAFT : "",
       };
 
       const response: any = await updateProgram({
-        data: { program: { ...payLoad, sub_type: INSTITUTE } },
+        data: { program: { ...payLoad, sub_type: INSTITUTE, draft: isDraft } },
         currentStep: currentStep,
         programId: apiContextValue?.uid || "",
       });
 
       const { data } = response;
-      if (data?.success && isLastStep) {
-        nextStep();
+      if (data?.success) {
+        if (isDraft) {
+          setApiContextValue(null);
+          setInitialValues(null);
+          handleCancel();
+        } else if (isLastStep) {
+          nextStep();
+        }
       }
     } else {
       const response: any = await updateProgram({
@@ -128,6 +173,7 @@ const InstituteLevel: React.FC = () => {
             ...values,
             status: currentStep === 3 && !isDraft ? PROGRAM_STATUS.ACTIVE : "",
             sub_type: INSTITUTE,
+            action_type: currentStep === 3 && !isDraft ? CREATE : currentStep === 3 && isDraft ? DRAFT : UPDATE,
           },
           draft: isDraft,
         },
@@ -138,11 +184,20 @@ const InstituteLevel: React.FC = () => {
       const { data } = response;
 
       if (data?.success) {
-        if (isLastStep) {
-          nextStep();
-        } else if (isDraft) {
-          setApiContextValue(null);
-          handleCancel();
+        if (data?.success) {
+          if (isLastStep) {
+            if (isDraft) {
+              setApiContextValue(null);
+              setInitialValues(null);
+              handleCancel();
+            } else {
+              nextStep();
+            }
+          } else {
+            setApiContextValue(null);
+            setInitialValues(null);
+            handleCancel();
+          }
         }
       }
     }
@@ -154,15 +209,44 @@ const InstituteLevel: React.FC = () => {
     setApiContextValue(null);
   };
 
-  //To handle the document upload to the digital ocean
-  const uploadSingleDocumentToDigitalOcean = async (programUid: string, file: any) => {
-    const documentsPathArray = [];
-    const filePath = `${s3ClientSingleton.bucketName}/${attributes?.org_uid}/${SCHEMA_NAMES.PROGRAM}/${programUid}/${file.name}`;
-    documentsPathArray.push({ documentName: file.name, documentPath: filePath });
+  // //To handle the document upload to the digital ocean
+  // const uploadSingleDocumentToDigitalOcean = async (programUid: string, file: any) => {
+  //   const documentsPathArray = [];
+  //   const filePath = `${s3ClientSingleton.bucketName}/${attributes?.org_uid}/${SCHEMA_NAMES.PROGRAM}/${programUid}/${file.name}`;
+  //   documentsPathArray.push({ documentName: file.name, documentPath: filePath });
 
-    const response = await s3ClientSingleton.uploadFile(filePath, file);
-    if (response) {
-      uploadFileApiCall(documentsPathArray, programUid);
+  //   const response = await s3ClientSingleton.uploadFile(filePath, file);
+  //   if (response) {
+  //     uploadFileApiCall(documentsPathArray, programUid);
+  //   }
+  // };
+
+  //To handle the document upload to the digital ocean
+
+  const uploadDocumentToDigitalOcean = async (programUid: string, filesArray: File[] = []) => {
+    const documentsPathArray: IDocumentsPathArray[] = [];
+    let results: boolean[];
+
+    //const filesArrayToIterate = filesArray.length > 0 ? filesArray : formik.values.documents;
+    const filesArrayToIterate = filesArray;
+
+    try {
+      const uploadPromises = filesArrayToIterate?.map(async (file: File) => {
+        const filePath = `${s3ClientSingleton.bucketName}/${attributes?.org_uid}/${SCHEMA_NAMES.PROGRAM}/${programUid}/${file.name}`;
+        documentsPathArray.push({ documentName: file.name, documentPath: filePath });
+
+        const result = await s3ClientSingleton.uploadFile(filePath, file);
+        return result;
+      });
+
+      results = await Promise.all(uploadPromises);
+      const allUploadsSuccessful = results.every((result) => result === true);
+
+      if (allUploadsSuccessful) {
+        uploadFileApiCall(documentsPathArray, programUid);
+      }
+    } catch (error) {
+      console.error("One or more file uploads failed:", error);
     }
   };
 
@@ -204,8 +288,8 @@ const InstituteLevel: React.FC = () => {
             {translator("settings.program.instituteTitle")}
           </AntdTypography.Title>
 
-          <AntdButton type="primary" ghost onClick={toggleModal}>
-            {translator("settings.program.button.createProgram")}
+          <AntdButton type="primary" onClick={toggleModal}>
+            {isBOSProgram ? translator("Create BOS Program") : translator("settings.program.button.createProgram")}
           </AntdButton>
 
           <CustomStepperModal
@@ -229,13 +313,13 @@ const InstituteLevel: React.FC = () => {
         <AntdFlex className="rs-page-content flex-1 ovf-y flex-column">
           <AntdFlex className="flex-1 ovf-y">
             <AntdFlex className="flex-column p-rel flex-1 ovf-y" gap={12}>
-              <AntdFlex className="rs-card flex-column bg-light p-rel mh100 ovf-y">
-                <AntdFlex vertical gap="large" className="p-1 flex-1 ovf-y">
-                  <CustomTabs
-                    items={tabItems(programList?.data, isLoading, organisationType, [], programTypesList, false)}
-                  />
-                </AntdFlex>
+              {/* <AntdFlex className="rs-card flex-column bg-light p-rel mh100 ovf-y"> */}
+              <AntdFlex vertical gap="large" className="p-1 flex-1 ovf-y">
+                <CustomTabs
+                  items={tabItems(programList?.data, isLoading, organisationType, [], programTypesList, false)}
+                />
               </AntdFlex>
+              {/* </AntdFlex> */}
             </AntdFlex>
           </AntdFlex>
         </AntdFlex>

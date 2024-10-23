@@ -20,3 +20,24 @@ export interface IErrorResponse {
     base: string[];
   };
 }
+
+export interface IProgramNameErrorResponse {
+  status: number;
+  data: {
+    name: string[];
+  };
+}
+
+export interface IInstituteCodeErrorResponse {
+  status: number;
+  data: {
+    institute_program_code: string[];
+  };
+}
+
+export interface IBluNodeCodeErrorResponse {
+  status: number;
+  data: {
+    blunode_program_code: string[];
+  };
+}
