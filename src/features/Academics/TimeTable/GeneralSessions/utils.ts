@@ -1,9 +1,9 @@
 import { EDIT, DELETE } from "./constants";
 import translator from "@/i18n/translator";
 import { RIGHT } from "@/shared/CustomColumnSelector/constants";
-import CourseCategoryActionPopOver from "@/features/Academics/CourseManagement/CourseMasters/CourseCategory/containers/CourseCategoryActionPopOver";
 import React from "react";
 import { ICourseCategoryColumns, ICourseCategoryData } from "./GeneralSession";
+import CourseCategoryActionPopOver from "./containers/GeneralSessionActionPopOver";
 
 const onCellStyle = (minWidth: number) => ({
   onCell: () => ({
@@ -12,6 +12,8 @@ const onCellStyle = (minWidth: number) => ({
     },
   }),
 });
+
+export const generateUID = () => Math.random().toString(36).substr(2, 9);
 
 export const programActionList = () => [
   {
@@ -44,37 +46,10 @@ export const categoryColumns: () => ICourseCategoryColumns[] = () => [
   },
 ];
 
-export const data = {
-  data: [
-    {
-      id: "2",
-      type: "general_session",
-      attributes: {
-        uid: "748e5cb3-66a9-4f3a-b55a-cdbbc9957a18",
-        name: "java1",
-        subfaculty_key: "engineering",
-        is_deletable: true,
-      },
-    },
-    {
-      id: "3",
-      type: "general_session",
-      attributes: {
-        uid: "aa80bdd5-42f3-458e-afed-6f41f5c242ff",
-        name: "SQL",
-        subfaculty_key: "engineering",
-        is_deletable: true,
-      },
-    },
-    {
-      id: "6",
-      type: "general_session",
-      attributes: {
-        uid: "5f8823d6-0071-428c-953d-83fd268af3c4",
-        name: "xyz",
-        subfaculty_key: "engineering",
-        is_deletable: true,
-      },
-    },
-  ],
+export const updatedInitialValues = (generalSessionData: { name: string }) => ({
+  name: generalSessionData?.name,
+});
+
+export const initialValue = {
+  name: "",
 };

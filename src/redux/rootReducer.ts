@@ -37,6 +37,7 @@ import userAccessRightsUserTypesApi from "@/features/Settings/AccessRights/UserT
 import accessRightsPositionsApi from "@/features/Settings/AccessRights/Positions/api";
 import accessRightsEmployeeApi from "@/features/Settings/AccessRights/Employees/api";
 import accessRightsApi from "@/shared/AccessRightsTable/api";
+import generalSessionApi from "@/features/Academics/TimeTable/GeneralSessions/api";
 
 const rootReducer = combineReducers({
   login: loginReducer,
@@ -75,6 +76,7 @@ const rootReducer = combineReducers({
   [accessRightsPositionsApi.reducerPath]: accessRightsPositionsApi.reducer,
   [accessRightsEmployeeApi.reducerPath]: accessRightsEmployeeApi.reducer,
   [accessRightsApi.reducerPath]: accessRightsApi.reducer,
+  [generalSessionApi.reducerPath]: generalSessionApi.reducer
 });
 
 export default rootReducer;
