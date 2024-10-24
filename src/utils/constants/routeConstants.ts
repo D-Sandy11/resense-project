@@ -48,6 +48,7 @@ export const SETTINGS_ROUTES = {
   //board of studies
   BOARD_OF_STUDIES: "board-of-studies" + "/*",
   BOS: "bos",
+  BOS_PROGRAM: "BOSProgram" + "/*",
 
   // approval based module
   APPROVAL_BASED_MODULE: "approval",

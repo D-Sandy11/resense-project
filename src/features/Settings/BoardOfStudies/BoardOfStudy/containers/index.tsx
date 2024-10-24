@@ -11,7 +11,7 @@ import {
 } from "@/features/Settings/BoardOfStudies/BoardOfStudy/api";
 
 import { mapFaculty } from "@/features/Settings/BoardOfStudies/BoardOfStudy/utils";
-import { mapValuesWithLabels } from "@/utils/mapKeyWithLabels";
+// import { mapValuesWithLabels } from "@/utils/mapKeyWithLabels";
 
 import { IBoardOfStudies, IBoardOfStudyType, IFaculty } from "@/features/Settings/BoardOfStudies/BoardOfStudies";
 
@@ -39,20 +39,25 @@ const BoardOfStudy: React.FC = () => {
 
   const handleOnCancel = () => {
     form.resetFields();
+    setSubFacultyData([]);
     toggleModalOpen();
   };
 
   const handleOnSubmit = async (values: IBoardOfStudyType) => {
+    const subfacultyValue = Array.isArray(values.subfaculty_of_study)
+      ? values.subfaculty_of_study.join(", ") // Join if it's an array
+      : values.subfaculty_of_study; // Otherwise, use as is if already a string
     const response = await addBoardOfStudyMutation({
       board_of_study: {
         name: values.name,
         code: values.code,
         faculty_of_study_uid: values.faculty_of_study_uid,
-        subfaculty_of_study: values.subfaculty_of_study,
+        subfaculty_of_study: subfacultyValue,
       },
     });
     if (response.data?.success) {
       toggleModalOpen();
+      setSubFacultyData([]);
       form.resetFields();
     }
   };
@@ -72,17 +77,17 @@ const BoardOfStudy: React.FC = () => {
   };
 
   useEffect(() => {
-    const modifiedFacultyListData = fetchBoardOfStudyData?.data.map((data: IBoardOfStudies) => {
-      const subfacultyData = data?.attributes?.subfaculty_of_study?.map((subFaculty: string) => {
-        const labels = mapValuesWithLabels([subFaculty], subFacultyOptions);
-        return labels[0];
-      });
+    const modifiedFacultyListData = fetchBoardOfStudyData?.data?.map((data: IBoardOfStudies) => {
+      // // const subfacultyData = data?.attributes?.subfaculty_of_study?.map((subFaculty: string) => {
+      //   const labels = mapValuesWithLabels([subFaculty], subFacultyOptions);
+      //   // return labels[0];
+      // });
 
       return {
         ...data,
         attributes: {
           ...data.attributes,
-          subfaculty_of_study: subfacultyData,
+          subfaculty_of_study: data?.attributes?.subfaculty_of_study,
         },
       };
     });
