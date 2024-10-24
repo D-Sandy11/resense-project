@@ -1,10 +1,22 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import GeneralSessionsComponent from "../components";
 import { generateUID } from "../utils";
-import { AntdForm } from "@/core/AntdWrappers";
-import { NAME } from "../constants";
-import { IFormValues, IToolAttributes } from "../GeneralSession";
-import { useCreateGeneralSessionMutation, useDownloadReportMutation, useGetSessionsQuery } from "../api";
+import { AntdForm, UploadChangeParam, UploadFile } from "@/core/AntdWrappers";
+import {
+  IAttributes,
+  IBulkUploadResponse,
+  IFormValues,
+  IGeneralSessionCreateRequest,
+  IResponseData,
+} from "../GeneralSession";
+import {
+  useCreateGeneralSessionMutation,
+  useDownloadReportMutation,
+  useGetSessionsQuery,
+  useImportBulkGeneralSessionDataMutation,
+  useLazyDownloadBulkCreateTemplateQuery,
+  useUploadBulkEmployeeDataMutation,
+} from "../api";
 import { IErrorResponse } from "@/features/Settings/settings";
 
 const GeneralSessionsContainer = () => {
@@ -24,6 +36,19 @@ const GeneralSessionsContainer = () => {
 
   const toggleModal = () => setIsModalOpen(!isModalOpen);
 
+  // bulk statuses
+  const [isBulkCreateModalOpen, setIsBulkCreateModalOpen] = useState(false);
+  const toggleBulkCreateModal = () => setIsBulkCreateModalOpen(!isBulkCreateModalOpen);
+
+  const [isBulkCreateStep1, setIsBulkCreateStep1] = useState(true);
+  const handleBulkCreateSelectedStep = () => setIsBulkCreateStep1(!isBulkCreateStep1);
+
+  const [bulkEmployeeResponse, setBulkEmployeeResponse] = useState<IBulkUploadResponse | null>(null);
+  const [formData, setFormData] = useState<FormData | null>(null);
+
+  const [triggerDownload] = useLazyDownloadBulkCreateTemplateQuery();
+  const [uploadFileMutation] = useUploadBulkEmployeeDataMutation();
+  const [importBulkEmployeesMutation] = useImportBulkGeneralSessionDataMutation();
   const handleTableChange = (
     pagination: { current: number; pageSize: number },
     newFilters: Record<string, string[]>,
@@ -33,19 +58,19 @@ const GeneralSessionsContainer = () => {
     setFilters(newFilters);
   };
 
-  const applyFilters = (data: any) => {
-    return data.filter((item: any) => {
+  const applyFilters = (data: IResponseData[]) => {
+    return data.filter((item: IResponseData) => {
       const matchesSearch = item.attributes.name.toLowerCase().includes(searchTerm);
       const matchesFilters = Object.keys(filters).every((key) => {
         if (!filters[key] || filters[key].length === 0) return true;
-        const value = item.attributes[key as keyof IToolAttributes];
+        const value = item.attributes[key as keyof IAttributes];
         return filters[key].includes(String(value));
       });
       return matchesSearch && matchesFilters;
     });
   };
 
-  const filteredData = data ? applyFilters(data.data) : [];
+  const filteredData = data ? applyFilters(data.data as IResponseData[]) : [];
 
   // Paginate Filtered Data
   const paginatedData = filteredData.slice((currentPage - 1) * pageSize, currentPage * pageSize);
@@ -73,18 +98,16 @@ const GeneralSessionsContainer = () => {
     };
   };
 
-  const handleOnCreateSubmit = async (values: IFormValues) => {
+  const handleOnCreateSubmit = async (values: { name: string }) => {
     const payload = transformFormDataForApi(values);
-
-    const response = await createGeneralSession(payload);
+    const response = await createGeneralSession(payload as IGeneralSessionCreateRequest);
     if (response?.data?.success) {
       toggleModal();
       form.resetFields();
     } else {
       const error = response.error as IErrorResponse;
-
       const fieldErrors = Object.entries(error.data).map(([field, errorMessages]) => ({
-        name: NAME,
+        name: field,
         errors: Array.isArray(errorMessages) ? errorMessages : [errorMessages as string],
       }));
       form.setFields(fieldErrors);
@@ -106,7 +129,7 @@ const GeneralSessionsContainer = () => {
   };
 
   // need to change the approach
-  const handleOnDownload = async () => {
+  const handleOnDownloadReport = async () => {
     try {
       // Call the mutation to download the report
       const response = await downloadReport().unwrap(); // .unwrap() extracts the actual response
@@ -137,6 +160,51 @@ const GeneralSessionsContainer = () => {
       console.error("Error downloading the report:", error);
     }
   };
+  // Bulk operations
+  // handle on import bulk employees
+  const handleOnImportSubmit = async () => {
+    if (formData) {
+      const response = await importBulkEmployeesMutation(formData);
+      if (response?.data?.success) {
+        setIsBulkCreateStep1(true);
+        toggleBulkCreateModal();
+        setBulkEmployeeResponse(null);
+      }
+    }
+  };
+
+  const handleBulkCreateCancel = () => {
+    toggleBulkCreateModal();
+    setIsBulkCreateStep1(true);
+    setBulkEmployeeResponse(null);
+  };
+
+  const handleOnDownload = async () => {
+    const response = await triggerDownload().unwrap();
+    // Create a Blob URL and download the file
+    const url = window.URL.createObjectURL(new Blob([response]));
+    const link = document.createElement("a");
+    link.href = url;
+    link.setAttribute("download", "general_session_bulk_template.xlsx");
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    window.URL.revokeObjectURL(url);
+  };
+
+  const handleUpload = async (info: UploadChangeParam<UploadFile<File>>) => {
+    const file = info.fileList[0]?.originFileObj;
+    if (file) {
+      setIsBulkCreateStep1(false);
+      const formDataObj = new FormData();
+      formDataObj?.append("file", file);
+      setFormData(formDataObj);
+      const response: { data?: IBulkUploadResponse | void; error?: unknown } = await uploadFileMutation(formDataObj);
+      if (response?.data?.success) {
+        setBulkEmployeeResponse(response?.data);
+      }
+    }
+  };
 
   return (
     <GeneralSessionsComponent
@@ -145,7 +213,7 @@ const GeneralSessionsContainer = () => {
       handleOnSearch={handleOnSearch}
       toggleModal={toggleModal}
       isModalOpen={isModalOpen}
-      handleOnDownload={handleOnDownload}
+      handleOnDownloadReport={handleOnDownloadReport}
       setCurrentPage={setCurrentPage}
       setPageSize={setPageSize}
       handleTableChange={handleTableChange}
@@ -158,6 +226,15 @@ const GeneralSessionsContainer = () => {
       isLoading={isLoading}
       totalRecords={filteredData?.length}
       pageSize={pageSize}
+      isBulkCreateModalOpen={isBulkCreateModalOpen}
+      handleOnImportSubmit={handleOnImportSubmit}
+      toggleBulkCreateModal={toggleBulkCreateModal}
+      bulkEmployeeResponse={bulkEmployeeResponse}
+      handleBulkCreateCancel={handleBulkCreateCancel}
+      isBulkCreateStep1={isBulkCreateStep1}
+      handleOnDownload={handleOnDownload}
+      handleFileUpload={handleUpload}
+      handleBulkCreateSelectedStep={handleBulkCreateSelectedStep}
     />
   );
 };

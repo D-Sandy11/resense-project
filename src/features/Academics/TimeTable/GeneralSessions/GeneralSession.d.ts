@@ -141,29 +141,65 @@ export interface ICourseCategory {
   general_sessions: ICourseCategoryType | undefined;
 }
 
-export interface IToolAttributes {
-  uid: string;
-  edu_level: string;
-  tool_name: string;
-  tool_dependency: string;
-  assessment_level?: string;
-  co_attaint_applicability?: string;
-  publish: string;
-  end_exam_tool?: string;
-  tool_assessment_method?: string | string[];
-  choose_methods?: {
-    tool: string;
-  };
-  dependent_tools?: object;
-  is_active?: boolean;
-  is_co_attaint_applicability_editable?: boolean;
-  is_assessment_level_editable?: boolean;
-}
-
 interface IDownloadReportResponse {
   success: boolean;
   data: [];
   message?: string;
   file_path: string;
   file_name: string;
+}
+
+export interface DataEntity {
+  name: string;
+  remark?: string[] | null;
+  is_remarked: boolean;
+}
+
+export interface IAttributes {
+  name: string;
+  uid: string;
+  org_uid?: string;
+}
+
+interface IResponseData {
+  id: string;
+  type: string;
+  attributes: IAttributes;
+}
+
+export interface IGeneralSessionResponse {
+  success: boolean;
+  message: string;
+  data: IResponseData[] | IResponseData;
+}
+
+interface IGeneralSessionCreateRequest {
+  general_sessions: {
+    name: string;
+  };
+}
+export interface DataEntity {
+  name: string;
+  remark: string | null;
+  is_remarked: boolean;
+}
+
+export interface IBulkUploadResponse {
+  success: boolean;
+  data?: DataEntity | null;
+  can_import: boolean;
+  message: string;
+}
+
+export interface IBulkCreatePreviewAndImportDataModal {
+  tableColumns: IColumn[];
+  handleBulkCreateSelectedStep: () => void;
+  bulkEmployeeResponse: IBulkUploadResponse | undefined;
+  handleFileUpload: (file: UploadChangeParam<UploadFile<File>>) => void;
+}
+
+interface ICustomPreviewAndImportDataModalBody {
+  filteredColumns: IColumn[];
+  data: IBulkUploadResponse;
+  handleFileUpload: (file: UploadChangeParam<UploadFile<File>>) => void;
 }

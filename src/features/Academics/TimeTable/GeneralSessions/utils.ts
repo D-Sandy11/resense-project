@@ -53,3 +53,16 @@ export const updatedInitialValues = (generalSessionData: { name: string }) => ({
 export const initialValue = {
   name: "",
 };
+
+export const tableColumns = [
+  {
+    title: "Name",
+    dataIndex: ["name"],
+    key: "name",
+    fixed: "left",
+    width: 150,
+    checked: true,
+    visibility: "freeze",
+    render: (text: string) => text || "_",
+  },
+];
