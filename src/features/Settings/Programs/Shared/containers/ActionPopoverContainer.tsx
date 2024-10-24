@@ -43,6 +43,7 @@ interface IActionPopoverContainer {
 
 const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, isDepartment }) => {
   const isDraft = item?.status === PROGRAM_STATUS.DRAFT;
+  const isActive = item?.status === PROGRAM_STATUS.ACTIVE;
 
   //Fetch login details from the reducer
   const {
@@ -173,6 +174,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, isDep
             program_qual_title: mergedArray,
             sub_type: isDepartment ? DEPARTMENT : INSTITUTE,
             action_type: isDraft ? DRAFT : UPDATE,
+            status: isActive ? PROGRAM_STATUS.ACTIVE : "",
           },
           draft: isDraft,
         },
@@ -196,7 +198,9 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, isDep
           program: {
             ...values,
             sub_type: isDepartment ? DEPARTMENT : INSTITUTE,
-            status: currentStep === 3 && !isDraft ? PROGRAM_STATUS.ACTIVE : "",
+            //status: currentStep === 3 && !isDraft ? PROGRAM_STATUS.ACTIVE : "",
+            status: isActive ? PROGRAM_STATUS.ACTIVE : currentStep === 3 && !isDraft ? PROGRAM_STATUS.ACTIVE : "",
+
             action_type: isDraft ? DRAFT : UPDATE,
           },
           draft: isDraft,

@@ -7,6 +7,7 @@ import {
   advanceQualificationTitleColumns,
   validateDetails,
   validateDetails1,
+  validateDetailsWithRequiredVal,
 } from "@/features/Settings/Programs/utils";
 import { FORM_KEYS, SELECTED_PROGRAM_TYPE } from "@/features/Settings/Programs/constants";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
@@ -160,11 +161,22 @@ const QualificationModal: React.FC<any> = ({
             </AntdFlex>
 
             <AntdFlex vertical className="px-0.5" gap={20}>
-              <AntdTypography.Text className="fs-5 fw-medium">Honors </AntdTypography.Text>
+              <AntdTypography.Text className="fs-5 fw-medium">Honors</AntdTypography.Text>
 
               <AntdForm.Item
                 name={HONORS}
-                rules={isViewMode || isDraft ? [] : [{ validator: validateDetails(HONORS) }]}
+                rules={
+                  isViewMode || isDraft
+                    ? []
+                    : [
+                        {
+                          validator: validateDetailsWithRequiredVal(
+                            HONORS,
+                            advanceQualificationTitleColumns(HONORS, additionalProgramList),
+                          ),
+                        },
+                      ]
+                }
               >
                 <CustomEditableRowTable
                   initialDataSource={form.getFieldValue(HONORS)}
@@ -184,7 +196,21 @@ const QualificationModal: React.FC<any> = ({
                 <AntdFlex vertical gap={20} className="px-0.5">
                   <AntdTypography.Text className="fs-5 fw-medium">Double Minor </AntdTypography.Text>
 
-                  <AntdForm.Item name={DOUBLE_MINOR} rules={[]}>
+                  <AntdForm.Item
+                    name={DOUBLE_MINOR}
+                    rules={
+                      isViewMode || isDraft
+                        ? []
+                        : [
+                            {
+                              validator: validateDetailsWithRequiredVal(
+                                DOUBLE_MINOR,
+                                advanceQualificationTitleColumns(DOUBLE_MINOR, additionalProgramList),
+                              ),
+                            },
+                          ]
+                    }
+                  >
                     <CustomEditableRowTable
                       initialDataSource={form.getFieldValue(DOUBLE_MINOR)}
                       dataSource={form.getFieldValue(DOUBLE_MINOR)}
