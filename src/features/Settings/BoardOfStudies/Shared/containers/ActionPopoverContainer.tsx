@@ -23,7 +23,7 @@ import programApi, {
 } from "@/features/Settings/Programs/api";
 import { useFetchProgramStructureConstantsQuery } from "@/features/Settings/AcademicMasters/ProgramStructures/api";
 
-import { DEPARTMENT, FORM_KEYS, INSTITUTE, PROGRAM_STATUS, PROGRAM_TYPE } from "../../constants";
+import { DEPARTMENT, DRAFT, FORM_KEYS, INSTITUTE, PROGRAM_STATUS, PROGRAM_TYPE, UPDATE } from "../../constants";
 import { CLOSE_PROGRAM, DELETE, EDIT, EDIT_CLOSE_PROGRAM, PROGRAM_TYPES } from "@/features/Settings/constants";
 import { processProgramQualTitle, programActionList, steps, updatedInitialValues } from "../../utils";
 import translator from "@/i18n/translator";
@@ -43,6 +43,7 @@ interface IActionPopoverContainer {
 
 const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, isDepartment }) => {
   const isDraft = item?.status === PROGRAM_STATUS.DRAFT;
+  const isActive = item?.status === PROGRAM_STATUS.ACTIVE;
 
   //Fetch login details from the reducer
   const {
@@ -172,6 +173,8 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, isDep
             multiple_exit: values.multiple_exit,
             program_qual_title: mergedArray,
             sub_type: isDepartment ? DEPARTMENT : INSTITUTE,
+            action_type: isDraft ? DRAFT : UPDATE,
+            status: isActive ? PROGRAM_STATUS.ACTIVE : "",
           },
           draft: isDraft,
         },
@@ -195,7 +198,9 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, isDep
           program: {
             ...values,
             sub_type: isDepartment ? DEPARTMENT : INSTITUTE,
-            status: currentStep === 3 && !isDraft ? PROGRAM_STATUS.ACTIVE : "",
+            //status: currentStep === 3 && !isDraft ? PROGRAM_STATUS.ACTIVE : "",
+            status: isActive ? PROGRAM_STATUS.ACTIVE : currentStep === 3 && !isDraft ? PROGRAM_STATUS.ACTIVE : "",
+            action_type: isDraft ? DRAFT : UPDATE,
           },
           draft: isDraft,
         },

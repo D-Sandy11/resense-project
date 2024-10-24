@@ -19,7 +19,8 @@ import { useUploadDocumentMutation } from "@/shared/DigitalOceanDocsUtils/api";
 import { useFetchProgramStructureConstantsQuery } from "@/features/Settings/AcademicMasters/ProgramStructures/api";
 
 import { SCHEMA_NAMES } from "@/shared/DigitalOceanDocsUtils/constants";
-import { FORM_KEYS, PROGRAM_STATUS, PROGRAM_TYPE } from "../../constants";
+import { CREATE, DRAFT, FORM_KEYS, PROGRAM_STATUS, PROGRAM_TYPE, SAVEANDNEXT, UPDATE } from "../../constants";
+
 import { SUCCESS } from "@/utils/constants/appConstants";
 import { PROGRAM_TYPES } from "@/features/Settings/constants";
 import { IDocumentsPathArray } from "@/features/Settings/ErpCoordinator/containers/ErpCoordinatorListing";
@@ -77,18 +78,20 @@ const DepartmentLevel: React.FC = () => {
 
   const updateValuesWithCommencementYear = (currentValues: any, commencementYear: string) => {
     return {
-      ...currentValues, // Keep all current form values
+      ...currentValues,
       [FORM_KEYS.COMMENCEMENT_YEAR]: commencementYear,
-      [FORM_KEYS.PROGRAM_AFFILIATION]:
-        initialValues[FORM_KEYS.PROGRAM_AFFILIATION]?.map((affiliation: any) => ({
-          ...affiliation,
-          applicable_from: commencementYear,
-        })) || [],
-      [FORM_KEYS.PROGRAM_INTAKE]:
-        initialValues[FORM_KEYS.PROGRAM_INTAKE]?.map((intake: any) => ({
-          ...intake,
-          applicable_from: commencementYear,
-        })) || [],
+      [FORM_KEYS.PROGRAM_AFFILIATION]: Array.isArray(initialValues?.[FORM_KEYS.PROGRAM_AFFILIATION])
+        ? initialValues[FORM_KEYS.PROGRAM_AFFILIATION].map((affiliation: any) => ({
+            ...affiliation,
+            applicable_from: commencementYear,
+          }))
+        : [],
+      [FORM_KEYS.PROGRAM_INTAKE]: Array.isArray(initialValues?.[FORM_KEYS.PROGRAM_INTAKE])
+        ? initialValues[FORM_KEYS.PROGRAM_INTAKE].map((intake: any) => ({
+            ...intake,
+            applicable_from: commencementYear,
+          }))
+        : [],
     };
   };
 
@@ -110,6 +113,7 @@ const DepartmentLevel: React.FC = () => {
             ...values, // Spread the `values` object to include all dynamic form inputs
             is_bos_program: true,
             blunode_program_code: values.blunode_program_code === "" ? null : values.blunode_program_code, // Set to null if empty string
+            action_type: isDraft == true ? DRAFT : SAVEANDNEXT,
           },
           draft: isDraft,
         },
@@ -159,6 +163,7 @@ const DepartmentLevel: React.FC = () => {
       const payLoad = {
         multiple_exit: values.multiple_exit,
         program_qual_title: mergedArray,
+        action_type: isDraft == true ? DRAFT : SAVEANDNEXT,
         ...(isBOSProgram
           ? {
               status: currentStep === 2 && !isDraft ? PROGRAM_STATUS.ACTIVE : "",
@@ -198,6 +203,7 @@ const DepartmentLevel: React.FC = () => {
           program: {
             ...updatedValues,
             status: currentStep === 3 && !isDraft ? PROGRAM_STATUS.ACTIVE : "",
+            action_type: currentStep === 3 && !isDraft ? CREATE : currentStep === 3 && isDraft ? DRAFT : UPDATE,
           },
           draft: isDraft,
         },

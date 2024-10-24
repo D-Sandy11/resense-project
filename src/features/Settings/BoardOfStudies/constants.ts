@@ -58,3 +58,9 @@ export const SELECTED_PROGRAM_TYPE = {
   MAJOR_MINOR: "major_minor",
   NORMAL_WITHOUT_AQT: "normal_without_advanced_qualification",
 };
+
+export const PROGRAM = "Program";
+export const CREATE = "create";
+export const UPDATE = "update";
+export const DRAFT = "draft";
+export const SAVEANDNEXT = "save_and_next";

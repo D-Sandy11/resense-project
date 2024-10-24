@@ -74,18 +74,20 @@ const InstituteLevel: React.FC = () => {
 
   const updateValuesWithCommencementYear = (currentValues: any, commencementYear: string) => {
     return {
-      ...currentValues, // Keep all current form values
+      ...currentValues,
       [FORM_KEYS.COMMENCEMENT_YEAR]: commencementYear,
-      [FORM_KEYS.PROGRAM_AFFILIATION]:
-        initialValues[FORM_KEYS.PROGRAM_AFFILIATION]?.map((affiliation: any) => ({
-          ...affiliation,
-          applicable_from: commencementYear,
-        })) || [],
-      [FORM_KEYS.PROGRAM_INTAKE]:
-        initialValues[FORM_KEYS.PROGRAM_INTAKE]?.map((intake: any) => ({
-          ...intake,
-          applicable_from: commencementYear,
-        })) || [],
+      [FORM_KEYS.PROGRAM_AFFILIATION]: Array.isArray(initialValues?.[FORM_KEYS.PROGRAM_AFFILIATION])
+        ? initialValues[FORM_KEYS.PROGRAM_AFFILIATION].map((affiliation: any) => ({
+            ...affiliation,
+            applicable_from: commencementYear,
+          }))
+        : [],
+      [FORM_KEYS.PROGRAM_INTAKE]: Array.isArray(initialValues?.[FORM_KEYS.PROGRAM_INTAKE])
+        ? initialValues[FORM_KEYS.PROGRAM_INTAKE].map((intake: any) => ({
+            ...intake,
+            applicable_from: commencementYear,
+          }))
+        : [],
     };
   };
 
