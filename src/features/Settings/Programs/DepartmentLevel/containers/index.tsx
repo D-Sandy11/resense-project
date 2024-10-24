@@ -19,7 +19,16 @@ import { useUploadDocumentMutation } from "@/shared/DigitalOceanDocsUtils/api";
 import { useFetchProgramStructureConstantsQuery } from "@/features/Settings/AcademicMasters/ProgramStructures/api";
 
 import { SCHEMA_NAMES } from "@/shared/DigitalOceanDocsUtils/constants";
-import { CREATE, DEPARTMENT, DRAFT, FORM_KEYS, PROGRAM_STATUS, PROGRAM_TYPE, UPDATE } from "../../constants";
+import {
+  CREATE,
+  DEPARTMENT,
+  DRAFT,
+  FORM_KEYS,
+  PROGRAM_STATUS,
+  PROGRAM_TYPE,
+  SAVEANDNEXT,
+  UPDATE,
+} from "../../constants";
 import { SUCCESS } from "@/utils/constants/appConstants";
 import { PROGRAM_TYPES } from "@/features/Settings/constants";
 import { IDocumentsPathArray } from "@/features/Settings/ErpCoordinator/containers/ErpCoordinatorListing";
@@ -77,18 +86,20 @@ const DepartmentLevel: React.FC = () => {
 
   const updateValuesWithCommencementYear = (currentValues: any, commencementYear: string) => {
     return {
-      ...currentValues, // Keep all current form values
+      ...currentValues,
       [FORM_KEYS.COMMENCEMENT_YEAR]: commencementYear,
-      [FORM_KEYS.PROGRAM_AFFILIATION]:
-        initialValues[FORM_KEYS.PROGRAM_AFFILIATION]?.map((affiliation: any) => ({
-          ...affiliation,
-          applicable_from: commencementYear,
-        })) || [],
-      [FORM_KEYS.PROGRAM_INTAKE]:
-        initialValues[FORM_KEYS.PROGRAM_INTAKE]?.map((intake: any) => ({
-          ...intake,
-          applicable_from: commencementYear,
-        })) || [],
+      [FORM_KEYS.PROGRAM_AFFILIATION]: Array.isArray(initialValues?.[FORM_KEYS.PROGRAM_AFFILIATION])
+        ? initialValues[FORM_KEYS.PROGRAM_AFFILIATION].map((affiliation: any) => ({
+            ...affiliation,
+            applicable_from: commencementYear,
+          }))
+        : [],
+      [FORM_KEYS.PROGRAM_INTAKE]: Array.isArray(initialValues?.[FORM_KEYS.PROGRAM_INTAKE])
+        ? initialValues[FORM_KEYS.PROGRAM_INTAKE].map((intake: any) => ({
+            ...intake,
+            applicable_from: commencementYear,
+          }))
+        : [],
     };
   };
 
@@ -108,7 +119,7 @@ const DepartmentLevel: React.FC = () => {
         data: {
           program: {
             ...values,
-            action_type: isDraft == true ? DRAFT : "",
+            action_type: isDraft == true ? DRAFT : SAVEANDNEXT,
           },
           draft: isDraft,
         },
@@ -158,7 +169,7 @@ const DepartmentLevel: React.FC = () => {
       const payLoad = {
         multiple_exit: values.multiple_exit,
         program_qual_title: mergedArray,
-        action_type: isDraft == true ? DRAFT : "",
+        action_type: isDraft == true ? DRAFT : SAVEANDNEXT,
       };
 
       const response: any = await updateProgram({

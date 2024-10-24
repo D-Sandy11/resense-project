@@ -836,7 +836,8 @@ export const validateDetailsWithRequiredVal = (fieldName: string, columns: IColu
             const column = columns.find((col) => col.dataIndex === field);
             const errorMessage =
               column?.validationRules?.find((rule) => rule.required)?.message || `${field} is required.`;
-            rowErrors.push(`Row ${rowIndex + 1}: ${errorMessage}`);
+            //rowErrors.push(`Row ${rowIndex + 1}: ${errorMessage}`);
+            rowErrors.push(`For row ${rowIndex + 1}: ${errorMessage}`);
           }
         });
         return rowErrors;

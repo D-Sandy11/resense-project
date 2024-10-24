@@ -115,6 +115,62 @@ export const CustomEditableRowTable = <T extends object>({
   //   }
   // };
 
+  // const onSelectChange = (value: string, record: T, dataIndex: string) => {
+  //   const updatedRow = { ...record, [dataIndex]: value };
+  //   handleSave(updatedRow);
+
+  //   const currentYear = new Date().getFullYear();
+  //   const currentAcademicYear = `${currentYear}-${String(currentYear + 1).slice(-2)}`;
+
+  //   const rowIndex = data.findIndex((item) => (item as any)[rowKey] === (record as any)[rowKey]);
+  //   const isLastRow = rowIndex === data.length - 1;
+
+  //   // Delete logic: Remove rows after the current row if applicable_till is set to currentAcademicYear
+  //   if (dataIndex === "applicable_till" && value === currentAcademicYear) {
+  //     const rowsToRemoveOrMark = data.slice(rowIndex + 1); // Get all rows after the updated row
+
+  //     // Retain rows up to the updated row
+  //     const updatedDataSource = data.slice(0, rowIndex + 1);
+  //     setData(updatedDataSource);
+
+  //     // Call handleDelete for each row that needs to be deleted or marked
+  //     rowsToRemoveOrMark.forEach((row) => {
+  //       if (handleDelete) {
+  //         handleDelete(row); // Pass the relevant field name
+  //       }
+  //     });
+  //   }
+
+  //   // Update the next row's applicable_from if applicable
+  //   if (dataIndex === "applicable_till" && rowIndex < data.length - 1 && value !== currentAcademicYear) {
+  //     const nextRow = data[rowIndex + 1];
+
+  //     if (nextRow) {
+  //       // Extract the year from applicable_till (e.g., "2023-24" -> 2024)
+  //       const applicableTillYear = parseInt(value.split("-")[0], 10) + 1; // Increment the year
+  //       const newApplicableFrom = `${applicableTillYear}-${String(applicableTillYear + 1).slice(-2)}`; // Format as "2024-25"
+
+  //       const updatedNextRow = {
+  //         ...nextRow,
+  //         applicable_from: newApplicableFrom,
+  //       };
+
+  //       // Call handleSave for the next row to save the change
+  //       handleSave(updatedNextRow);
+
+  //       // Update the state
+  //       const updatedData = [...data];
+  //       updatedData[rowIndex + 1] = updatedNextRow;
+  //       setData(updatedData);
+  //     }
+  //   }
+
+  //   // Only add new row if updated row is the last row
+  //   if (value !== currentAcademicYear && dataIndex === "applicable_till" && isLastRow) {
+  //     handleAddBatchwiseInfo(updatedRow);
+  //   }
+  // };
+
   const onSelectChange = (value: string, record: T, dataIndex: string) => {
     const updatedRow = { ...record, [dataIndex]: value };
     handleSave(updatedRow);
@@ -125,48 +181,54 @@ export const CustomEditableRowTable = <T extends object>({
     const rowIndex = data.findIndex((item) => (item as any)[rowKey] === (record as any)[rowKey]);
     const isLastRow = rowIndex === data.length - 1;
 
-    // Delete logic: Remove rows after the current row if applicable_till is set to currentAcademicYear
+    // Delete logic remains the same
     if (dataIndex === "applicable_till" && value === currentAcademicYear) {
-      const rowsToRemoveOrMark = data.slice(rowIndex + 1); // Get all rows after the updated row
-
-      // Retain rows up to the updated row
+      const rowsToRemoveOrMark = data.slice(rowIndex + 1);
       const updatedDataSource = data.slice(0, rowIndex + 1);
       setData(updatedDataSource);
 
-      // Call handleDelete for each row that needs to be deleted or marked
       rowsToRemoveOrMark.forEach((row) => {
         if (handleDelete) {
-          handleDelete(row); // Pass the relevant field name
+          handleDelete(row);
         }
       });
     }
 
-    // Update the next row's applicable_from if applicable
+    // Update next row's applicable_from logic remains the same
     if (dataIndex === "applicable_till" && rowIndex < data.length - 1 && value !== currentAcademicYear) {
       const nextRow = data[rowIndex + 1];
 
       if (nextRow) {
-        // Extract the year from applicable_till (e.g., "2023-24" -> 2024)
-        const applicableTillYear = parseInt(value.split("-")[0], 10) + 1; // Increment the year
-        const newApplicableFrom = `${applicableTillYear}-${String(applicableTillYear + 1).slice(-2)}`; // Format as "2024-25"
+        const applicableTillYear = parseInt(value.split("-")[0], 10) + 1;
+        const newApplicableFrom = `${applicableTillYear}-${String(applicableTillYear + 1).slice(-2)}`;
 
         const updatedNextRow = {
           ...nextRow,
           applicable_from: newApplicableFrom,
         };
 
-        // Call handleSave for the next row to save the change
         handleSave(updatedNextRow);
 
-        // Update the state
         const updatedData = [...data];
         updatedData[rowIndex + 1] = updatedNextRow;
         setData(updatedData);
       }
     }
 
-    // Only add new row if updated row is the last row
+    // Modified logic for adding new row
     if (value !== currentAcademicYear && dataIndex === "applicable_till" && isLastRow) {
+      // Calculate the applicable_from for the potential new row
+      const applicableTillYear = parseInt(value.split("-")[0], 10) + 1;
+      const newApplicableFrom = `${applicableTillYear}-${String(applicableTillYear + 1).slice(-2)}`;
+
+      // Check if the calculated applicable_from matches currentAcademicYear
+      if (newApplicableFrom === currentAcademicYear) {
+        // You can either throw an error
+        throw new Error("Cannot add new row as the next academic year would be the current academic year");
+        return;
+      }
+
+      // If we get here, it's safe to add the new row
       handleAddBatchwiseInfo(updatedRow);
     }
   };

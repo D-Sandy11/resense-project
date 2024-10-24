@@ -7,7 +7,9 @@ import { AntdFlex, Typography } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
 
 import { SETTINGS_ROUTES } from "@/utils/constants/routeConstants";
-import PROGRAM_MODULE from "@/features/Settings/Programs";
+import BOS_PROGRAM_MODULE from "@/features/Settings/BoardOfStudies/BosProgram/container";
+// We are reusing Program Department Level module here, by handling conditions.
+//import BOS_PROGRAM_MODULE from "@/features/Settings/Programs/DepartmentLevel/containers";
 
 const { BOS, BOS_PROGRAM } = SETTINGS_ROUTES;
 const { Title } = Typography;
@@ -22,7 +24,7 @@ const BoardOfStudies: React.FC = () => {
     {
       key: BOS_PROGRAM,
       label: translator("settings.boardOfStudies.bosProgram"),
-      children: <PROGRAM_MODULE />,
+      children: <BOS_PROGRAM_MODULE />,
     },
   ];
 
@@ -35,7 +37,7 @@ const BoardOfStudies: React.FC = () => {
       </AntdFlex>
       <AntdFlex className="rs-page-content flex-1 ovf-y flex-column">
         <AntdFlex className="flex-column p-rel mh100 ovf-y">
-          <CustomTabs items={items} className="rs-tab-level1 rs-tab-level-with-top-body-margin" />
+          <CustomTabs items={items} className="rs-tab-level1 rs-tab-level-with-top-body-margin" tabLevel={2} />
         </AntdFlex>
       </AntdFlex>
     </AntdFlex>
