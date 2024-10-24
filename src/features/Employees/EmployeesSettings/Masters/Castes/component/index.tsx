@@ -1,12 +1,12 @@
 import { AntdButton, AntdCol, AntdFlex, AntdInput, AntdRow, AntdTypography } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
 import React from "react";
-import { ICastesComponent } from "../Castes"; // You'll need to create this interface
+import { ICastesComponent } from "@/features/Employees/EmployeesSettings/Masters/Castes/Castes";
 import { CustomTable } from "@/shared/CustomTable";
-import { castesColumns } from "../utils"; // You'll need to create this
-import { CREATE_CASTES } from "../constants"; // You'll need to create this
+import { castesColumns } from "@/features/Employees/EmployeesSettings/Masters/Castes/utils";
+import { CREATE_CASTES } from "@/features/Employees/EmployeesSettings/Masters/Castes/constants";
 import NewCustomModal from "@/shared/NewCustomModal";
-import CastesModalBody from "./CastesModalBody"; // You'll need to create this
+import CastesModalBody from "@/features/Employees/EmployeesSettings/Masters/Castes/component/CastesModalBody";
 import { SearchOutlined } from "@/core/AntdIconsWrappers";
 import { themeConfig } from "@/ThemeConfig";
 
@@ -20,6 +20,8 @@ const CastesComponent: React.FC<ICastesComponent> = ({
   handleOnCancel,
   handleFormSubmit,
   handleOnSearch,
+  castesData,
+  religionsValueLabelData,
 }) => {
   return (
     <AntdFlex vertical gap="middle" className="flex-1 ovf-y p-1">
@@ -56,7 +58,12 @@ const CastesComponent: React.FC<ICastesComponent> = ({
       </AntdFlex>
 
       <AntdFlex justify="space-between" className="flex-1 ovf-y">
-        <CustomTable dataSource={[]} columns={castesColumns()} isPagination={false} className="wp100" />
+        <CustomTable
+          dataSource={castesData || []}
+          columns={castesColumns(religionsValueLabelData || [])}
+          isPagination={false}
+          className="wp100"
+        />
       </AntdFlex>
 
       {isModalOpen && (
@@ -78,6 +85,7 @@ const CastesComponent: React.FC<ICastesComponent> = ({
             formName={formName}
             title={translator("employeeMasters.castes.create")}
             handleFormSubmit={handleFormSubmit}
+            religionsValueLabelData={religionsValueLabelData || []}
           />
         </NewCustomModal>
       )}

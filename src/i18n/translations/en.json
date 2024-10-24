@@ -803,7 +803,7 @@
       "editb": "Edit Caste Category",
       "deleteb": "Delete Caste Category",
       "edit": "Edit Caste Category",
-      "validation": "Please enter a valid Caste Category.",
+      "validation": "Please enter Caste Category.",
       "entCasteCategory": "Enter Caste Category"
     },
     "castes": {
@@ -820,7 +820,7 @@
       "religion": "Religion",
       "caste": "Caste",
       "entCaste": "Enter Caste",
-      "val1": "Please enter a valid Caste",
+      "val1": "Please enter Caste",
       "val2": "Please select a Religion",
       "selReligion": "Select Religion"
     },

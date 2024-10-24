@@ -1,10 +1,9 @@
 import translator from "@/i18n/translator";
 import { RIGHT } from "@/shared/CustomColumnSelector/constants";
-import { IReligionColumns } from "@/features/Employees/EmployeesSettings/Masters/Religions/Religions";
-import { DELETE, EDIT } from "@/features/Employees/EmployeesSettings/Masters/Religions/constants";
+import { DELETE, EDIT } from "@/features/Employees/EmployeesSettings/Masters/Castes/constants";
 import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
-import ReligionActionPopoverContainer from "@/features/Employees/EmployeesSettings/Masters/Religions/container/ReligionActionPopoverContainer";
-import { ICastesResponse } from "./Castes";
+import CastesActionPopoverContainer from "@/features/Employees/EmployeesSettings/Masters/Castes/container/CastesActionPopoverContainer";
+import { ICasteColumns, ICasteResponse, IValueLabel } from "./Castes";
 
 const onCellStyle = (minWidth: number) => ({
   onCell: () => ({
@@ -34,11 +33,30 @@ export const castesActionList = (is_deleteable: boolean): IAction[] => {
   return actions;
 };
 
-export const castesColumns = (): IReligionColumns[] => [
+export const religionDataTransformForFilters = (religionsData: IValueLabel[]) => {
+  return religionsData.map((religion) => ({
+    value: religion.value,
+    text: religion.label,
+  }));
+};
+
+export const castesColumns = (religionData: IValueLabel[]): ICasteColumns[] => [
   {
     title: translator("employeeMasters.castes.index"),
     dataIndex: ["attributes", "name"],
     key: "castes",
+    ...onCellStyle(30),
+  },
+
+  {
+    title: translator("employeeMasters.castes.religion"),
+    dataIndex: ["attributes", "religion_name"],
+    key: "religion_name",
+    filters: religionDataTransformForFilters(religionData),
+    onFilter: (value, record) => {
+      return record.attributes.religion_uid === value;
+    },
+    ...onCellStyle(30),
   },
 
   {
@@ -47,10 +65,10 @@ export const castesColumns = (): IReligionColumns[] => [
     fixed: RIGHT,
     ...onCellStyle(70),
 
-    render: (_: string, item: ICastesResponse) => {
+    render: (_: string, item: ICasteResponse) => {
       const isDeleteable = item.attributes.is_deleteable;
       const actionList = castesActionList(isDeleteable ?? false);
-      return <ReligionActionPopoverContainer item={item} actionList={actionList} />;
+      return <CastesActionPopoverContainer item={item} actionList={actionList} />;
     },
   },
 ];

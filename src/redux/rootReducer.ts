@@ -43,6 +43,7 @@ import maritalStatusApi from "@/features/Employees/EmployeesSettings/Masters/Mar
 import motherTonguesApi from "@/features/Employees/EmployeesSettings/Masters/MotherTongues/api";
 import religionsApi from "@/features/Employees/EmployeesSettings/Masters/Religions/api";
 import casteCategoriesApi from "@/features/Employees/EmployeesSettings/Masters/CasteCategories/api";
+import castesApi from "@/features/Employees/EmployeesSettings/Masters/Castes/api";
 
 const rootReducer = combineReducers({
   login: loginReducer,
@@ -86,6 +87,7 @@ const rootReducer = combineReducers({
   [motherTonguesApi.reducerPath]: motherTonguesApi.reducer,
   [religionsApi.reducerPath]: religionsApi.reducer,
   [casteCategoriesApi.reducerPath]: casteCategoriesApi.reducer,
+  [castesApi.reducerPath]: castesApi.reducer,
 });
 
 export default rootReducer;

@@ -52,6 +52,12 @@ import {
 } from "@/features/Academics/QuestionBank/QuestionBank";
 import { IToolColumns } from "@/features/Academics/EvaluationTools/Tools/Tools";
 import { IPositionColumnData } from "@/features/Settings/AccessRights/Positions/Positions";
+import { ICasteColumns } from "@/features/Employees/EmployeesSettings/Masters/Castes/Castes";
+import { ICasteCategoryColumns } from "@/features/Employees/EmployeesSettings/Masters/CasteCategories/CasteCategories";
+import { ISalutationColumns } from "@/features/Employees/EmployeesSettings/Masters/Salutations/Salutations";
+import { IMotherTongueColumns } from "@/features/Employees/EmployeesSettings/Masters/MotherTongues/MotherTongues";
+import { IReligionColumns } from "@/features/Employees/EmployeesSettings/Masters/Religions/Religions";
+import { IMaritalStatusColumns } from "@/features/Employees/EmployeesSettings/Masters/MaritalStatus/MaritalStatus";
 
 type ICommonType =
   | IsubFacultyData
@@ -99,7 +105,13 @@ type ICommonType =
   | IQuestionBankApiResponseData
   | IDifficultyLevelApiResponseData
   | IToolColumns
-  | IPositionColumnData;
+  | IPositionColumnData
+  | ISalutationColumns
+  | IMotherTongueColumns
+  | IReligionColumns
+  | ICasteColumns
+  | ICasteCategoryColumns
+  | IMaritalStatusColumns;
 
 interface ISortTableProps<T extends ICommonType> {
   isLoading?: boolean;

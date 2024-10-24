@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import {
   AntdCard,
   AntdCol,
@@ -12,7 +12,7 @@ import {
   AntdDivider,
 } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
-import { ICastesModalBody } from "../Castes";
+import { ICastesModalBody } from "@/features/Employees/EmployeesSettings/Masters/Castes/Castes";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import { DELETE_BUTTON } from "@/assets/all-svg";
 import { PlusOutlined } from "@/core/AntdIconsWrappers";
@@ -27,25 +27,23 @@ const CastesModalBody: React.FC<ICastesModalBody> = ({
   isDeleteAction,
   isEditAction,
   initialValues,
+  religionsValueLabelData,
 }) => {
   // Mock data for religions, replace with actual data source
-  const religions = [
-    { value: "hinduism", label: "Hinduism" },
-    { value: "islam", label: "Islam" },
-    { value: "christianity", label: "Christianity" },
-    // Add more religions as needed
-  ];
+  useEffect(() => {
+    if (isEditAction || isDeleteAction) {
+      // Transform and set initial values using form.setFieldsValue
+      const transformedInitialValues = {
+        castes: [{ name: initialValues?.name || "", religion_uid: initialValues?.religion_uid }],
+      };
+      form.setFieldsValue(transformedInitialValues);
+    } else {
+      form.setFieldsValue({ castes: [""] });
+    }
+  }, [form, initialValues, isEditAction, isDeleteAction]);
 
   return (
-    <AntdForm
-      form={form}
-      layout="vertical"
-      name={formName}
-      onFinish={handleFormSubmit}
-      initialValues={
-        isEditAction || isDeleteAction ? initialValues : { caste: [{ religion_uid: undefined, caste: "" }] }
-      }
-    >
+    <AntdForm form={form} layout="vertical" name={formName} onFinish={handleFormSubmit}>
       {isDeleteAction ? (
         <AntdFlex>
           <Text>
@@ -54,7 +52,7 @@ const CastesModalBody: React.FC<ICastesModalBody> = ({
         </AntdFlex>
       ) : (
         <AntdCard className="rs-ord-add-card-custom">
-          <List name="caste">
+          <List name="castes">
             {(fields, { add, remove }) => (
               <>
                 {fields.map((field, index) => (
@@ -64,6 +62,7 @@ const CastesModalBody: React.FC<ICastesModalBody> = ({
                         <Item
                           name={[field.name, "religion_uid"]}
                           rules={[{ required: true, message: translator("employeeMasters.castes.val2") }]}
+                          initialValue={isEditAction && initialValues?.religion_uid}
                           label={
                             index === 0 ? (
                               <CustomAsteriskMark value={translator("employeeMasters.castes.religion")} />
@@ -75,13 +74,13 @@ const CastesModalBody: React.FC<ICastesModalBody> = ({
                         >
                           <AntdSelect
                             placeholder={translator("employeeMasters.castes.selReligion")}
-                            options={religions}
+                            options={religionsValueLabelData}
                           />
                         </Item>
                       </AntdCol>
                       <AntdCol span={10}>
                         <Item
-                          name={[field.name, "caste"]}
+                          name={[field.name, "name"]}
                           rules={[{ required: true, message: translator("employeeMasters.castes.val1") }]}
                           label={
                             index === 0 ? (

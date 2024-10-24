@@ -5,32 +5,65 @@ export interface ICastesComponent {
   handleOnCancel: () => void;
   handleFormSubmit: (values: ICastesPayload) => void;
   handleOnSearch?: (value: string) => void;
+  castesData?: ICasteResponse[];
+  religionsValueLabelData?: IValueLabel[];
 }
 
-export interface ICastesAttributes {
+export interface ICasteAttributes {
   uid: string;
   name: string;
   is_deleteable: boolean;
+  is_seeded: boolean;
+  is_editable: boolean;
+  religion_name: string;
+  religion_uid: string;
 }
 
-export interface ICastesResponse {
+export interface ICasteResponse {
   id: string;
   type: string;
   attributes: ICasteAttributes;
 }
 
+export interface ICasteListResponse {
+  success: boolean;
+  data: ICasteResponse[];
+  message: string;
+}
+
+export interface ICasteResponseData {
+  success: boolean;
+  error?: IErrorResponse;
+  data: ICasteResponseData;
+  message: string;
+}
+
+export interface ICasteSingleFetchData {
+  success: boolean;
+  error?: IErrorResponse;
+  data: ICasteResponse;
+  message: string;
+}
+
+export interface IErrorResponse {
+  status: number;
+  data: Record<string, string[] | string>;
+}
+
 export interface ICastesActionPopoverContainer {
-  item: IReligionResponse;
+  item: ICasteResponse;
   actionList: IAction[];
 }
 
-export interface IReligionColumns {
+export interface ICasteColumns {
   key: string;
   title: string;
   dataIndex?: string[] | string;
   fixed?: "left" | "right" | boolean;
   width?: number;
-  render?: (_: string, item: IReligionResponse) => JSX.Element | string | undefined;
+  render?: (_: string, item: ICasteResponse) => JSX.Element | string | undefined;
+  filters?: { text: string; value: string }[];
+  onFilter?: (value: boolean | Key, record: ICasteResponse) => boolean;
 }
 
 export interface ICastesModalBody {
@@ -41,15 +74,19 @@ export interface ICastesModalBody {
   isEditAction?: boolean;
   title: string;
   initialValues?: ICastesAttributes;
-  removeField?: (index: number) => void;
-  addNewField?: () => void;
+  religionsValueLabelData: IValueLabel[];
 }
 
-export interface IReligion {
+export interface ICaste {
   name: string;
   religion_uid: string;
 }
 
 export interface ICastesPayload {
-  religions: Religion[];
+  castes: ICaste[];
+}
+
+export interface IValueLabel {
+  value: string;
+  label: string;
 }

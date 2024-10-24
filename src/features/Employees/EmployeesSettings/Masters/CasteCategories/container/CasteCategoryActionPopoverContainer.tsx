@@ -67,7 +67,7 @@ const CasteCategoryActionPopoverContainer: React.FC<ICasteCategoryActionPopoverC
         toggleModal();
       }
     } catch (error) {
-      console.error("Error during tool deletion:", error);
+      console.error("Error during caste category deletion:", error);
     }
   };
 
