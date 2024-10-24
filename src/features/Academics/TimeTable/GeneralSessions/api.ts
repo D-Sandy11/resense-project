@@ -3,14 +3,14 @@ import axiosBaseQuery from "@/axiosconfig/baseQuery";
 
 import { GET, POST, DELETE, PUT } from "@/utils/constants/apiConstants";
 import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
+import { IBulkUploadResponse, IGeneralSessionCreateRequest, IGeneralSessionResponse } from "./GeneralSession";
 import {
-  ICreateMinorQualificationTitle,
-  // IDownloadReportResponse,
-  IMinorQualificationTitleDeleteUpdateResponse,
-  IMinorQualificationTitleMultipleResponse,
-  IMinorQualificationTitleSingleResponse,
-} from "./GeneralSession";
-import { DOWNLOAD_GENERAL_SESSION_REPORT, GENERAL_SESSION_URL } from "@/utils/constants/urlConstant";
+  DOWNLOAD_BULK_GENERAL_SESSION_URL,
+  DOWNLOAD_GENERAL_SESSION_REPORT,
+  GENERAL_SESSION_URL,
+  IMPORT_BULK_GENERAL_SESSION_URL,
+  UPLOAD_BULK_GENERAL_SESSION_URL,
+} from "@/utils/constants/urlConstant";
 
 const { GENERAL_SESSION } = API_TAG_TYPES;
 
@@ -20,7 +20,7 @@ const generalSessionApi = createApi({
   tagTypes: [GENERAL_SESSION],
 
   endpoints: (builder) => ({
-    createGeneralSession: builder.mutation<IMinorQualificationTitleSingleResponse, ICreateMinorQualificationTitle>({
+    createGeneralSession: builder.mutation<IGeneralSessionResponse, IGeneralSessionCreateRequest>({
       query: (data) => ({
         url: GENERAL_SESSION_URL,
         method: POST,
@@ -30,7 +30,7 @@ const generalSessionApi = createApi({
       invalidatesTags: [GENERAL_SESSION],
     }),
 
-    getSessions: builder.query<IMinorQualificationTitleMultipleResponse, void>({
+    getSessions: builder.query<IGeneralSessionResponse, void>({
       query: () => ({
         url: GENERAL_SESSION_URL,
         method: GET,
@@ -38,14 +38,14 @@ const generalSessionApi = createApi({
       providesTags: [GENERAL_SESSION],
     }),
 
-    getSession: builder.query<IMinorQualificationTitleSingleResponse, { uid: string }>({
+    getSession: builder.query<IGeneralSessionResponse, { uid: string }>({
       query: ({ uid }) => ({
         url: `${GENERAL_SESSION_URL}/${uid}`,
         method: GET,
       }),
     }),
 
-    deleteSession: builder.mutation<IMinorQualificationTitleDeleteUpdateResponse, string>({
+    deleteSession: builder.mutation<IGeneralSessionResponse, string>({
       query: (uid) => ({
         url: `${GENERAL_SESSION_URL}/${uid}`,
         method: DELETE,
@@ -74,6 +74,30 @@ const generalSessionApi = createApi({
         responseType: "blob",
       }),
     }),
+    downloadBulkCreateTemplate: builder.query<Blob, void>({
+      query: () => ({
+        url: `${DOWNLOAD_BULK_GENERAL_SESSION_URL}`,
+        method: GET,
+        responseType: "blob",
+      }),
+    }),
+    uploadBulkEmployeeData: builder.mutation<IBulkUploadResponse, FormData>({
+      query: (formDataObj) => ({
+        url: UPLOAD_BULK_GENERAL_SESSION_URL,
+        method: POST,
+        data: formDataObj,
+        showSuccesNotification: true,
+      }),
+    }),
+    importBulkGeneralSessionData: builder.mutation<IBulkUploadResponse, FormData>({
+      query: (formData) => ({
+        url: IMPORT_BULK_GENERAL_SESSION_URL,
+        method: POST,
+        data: formData,
+        showSuccesNotification: true,
+      }),
+      invalidatesTags: [GENERAL_SESSION],
+    }),
   }),
 });
 
@@ -84,6 +108,9 @@ export const {
   useDeleteSessionMutation,
   useUpdateSessionMutation,
   useDownloadReportMutation,
+  useLazyDownloadBulkCreateTemplateQuery,
+  useUploadBulkEmployeeDataMutation,
+  useImportBulkGeneralSessionDataMutation,
 } = generalSessionApi;
 
 export default generalSessionApi;

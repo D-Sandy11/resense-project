@@ -2,15 +2,18 @@ import { ImportOutlined, DiffOutlined, DownloadOutlined, SearchOutlined } from "
 import { AntdFlex, AntdButton, AntdTypography, AntdInput } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
 import React from "react";
-import { categoryColumns } from "../utils";
+import { categoryColumns, tableColumns } from "../utils";
 import { CustomTable } from "@/shared/CustomTable";
 // import NewCustomModal from "@/shared/NewCustomModal";
 import { themeConfig } from "@/ThemeConfig";
 import NewCustomModal from "@/shared/NewCustomModal";
 import { CREATE_FORM } from "../constants";
 import CreateGeneralSessionModal from "./CreateSessionModal";
+import CustomModal from "@/shared/CustomModal";
+import BulkCreateUploadAndInstructionsModal from "./CreateBulkInstructions";
+import BulkCreatePreviewAndImportDataModal from "./BulkCreateAndPreview";
 
-const GeneralSessionsComponent: React.FC = ({
+const GeneralSessionsComponent: React.FC<any> = ({
   form,
   data,
   handleOnSearch,
@@ -24,7 +27,17 @@ const GeneralSessionsComponent: React.FC = ({
   isLoading,
   pageSize,
   totalRecords,
+  handleOnDownloadReport,
+  isBulkCreateModalOpen,
+  //
+  toggleBulkCreateModal,
+  handleOnImportSubmit,
+  bulkEmployeeResponse,
+  handleBulkCreateCancel,
+  isBulkCreateStep1,
   handleOnDownload,
+  handleFileUpload,
+  handleBulkCreateSelectedStep,
 }) => {
   return (
     <>
@@ -51,14 +64,14 @@ const GeneralSessionsComponent: React.FC = ({
                 type="link"
                 disabled={false}
                 icon={<DownloadOutlined />}
-                onClick={handleOnDownload}
+                onClick={handleOnDownloadReport}
               >
                 {translator("timetable.button.downloadReport")}
               </AntdButton>
               <AntdButton onClick={toggleModal} type="link" icon={<ImportOutlined />}>
                 {translator("timetable.generalSessionTitle")}
               </AntdButton>
-              <AntdButton type="link" disabled icon={<DiffOutlined />}>
+              <AntdButton type="link" onClick={toggleBulkCreateModal} icon={<DiffOutlined />}>
                 {translator("timetable.button.bulkImport")}
               </AntdButton>
             </AntdFlex>
@@ -107,6 +120,35 @@ const GeneralSessionsComponent: React.FC = ({
           )}
         </AntdFlex>
       </AntdFlex>
+      {isBulkCreateModalOpen && (
+        <CustomModal
+          className="full-screen-modal"
+          title={translator("employee.employeeRecord.modal.createBulkEmployeesTitle")}
+          isOpen={isBulkCreateModalOpen}
+          footer={null}
+          closable={true}
+          primaryButtonText={translator("employee.employeeRecord.modal.importButton")}
+          cancelText={translator("employee.employeeRecord.modal.cancelButton")}
+          handlePrimaryButtonClick={handleOnImportSubmit}
+          isPrimaryButtonDisabled={!bulkEmployeeResponse?.can_import}
+          handleOnCancel={handleBulkCreateCancel}
+        >
+          {isBulkCreateStep1 ? (
+            <BulkCreateUploadAndInstructionsModal
+              handleOnDownload={handleOnDownload}
+              handleFileUpload={handleFileUpload}
+            />
+          ) : (
+            // <h1>SOmething needed</h1>
+            <BulkCreatePreviewAndImportDataModal
+              tableColumns={tableColumns}
+              handleFileUpload={handleFileUpload}
+              bulkEmployeeResponse={bulkEmployeeResponse}
+              handleBulkCreateSelectedStep={handleBulkCreateSelectedStep}
+            />
+          )}
+        </CustomModal>
+      )}
     </>
   );
 };
