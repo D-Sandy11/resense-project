@@ -19,10 +19,15 @@ const ReligionsComponent: React.FC<IReligionsComponent> = ({
   form,
   handleOnCancel,
   handleFormSubmit,
-  removeField,
-  addNewField,
-  handleOnSearch,
   religionsData,
+
+  currentPage,
+  length,
+  setCurrentPage,
+  pageSize,
+  setPageSize,
+  handleTableChange,
+  handleOnSearch,
 }) => {
   return (
     <AntdFlex vertical gap="middle" className="flex-1 ovf-y p-1">
@@ -62,8 +67,21 @@ const ReligionsComponent: React.FC<IReligionsComponent> = ({
         <CustomTable
           dataSource={religionsData || []}
           columns={religionColumns()}
-          isPagination={false}
-          className="wp100"
+          isPagination={{
+            showQuickJumper: true,
+            showSizeChanger: true,
+            pageSize: pageSize,
+            current: currentPage,
+            total: length,
+            onChange: (page, pageSize) => {
+              setCurrentPage(page);
+              setPageSize(pageSize);
+            },
+          }}
+          onChange={(pagination: { current?: number; pageSize?: number }) => {
+            handleTableChange(pagination);
+          }}
+          className="rs-org-scroll-table"
         />
       </AntdFlex>
 
@@ -82,8 +100,6 @@ const ReligionsComponent: React.FC<IReligionsComponent> = ({
           centered={true}
         >
           <ReligionsModalBody
-            removeField={removeField}
-            addNewField={addNewField}
             form={form}
             formName={formName}
             title={translator("employeeMasters.religions.create")}

@@ -21,8 +21,14 @@ const MotherTonguesComponent: React.FC<IMotherTonguesComponent> = ({
   handleFormSubmit,
   removeField,
   addNewField,
-  handleOnSearch,
   motherTonguesData,
+  currentPage,
+  length,
+  setCurrentPage,
+  pageSize,
+  setPageSize,
+  handleTableChange,
+  handleOnSearch,
 }) => {
   return (
     <AntdFlex vertical gap="middle" className="flex-1 ovf-y p-1">
@@ -62,8 +68,21 @@ const MotherTonguesComponent: React.FC<IMotherTonguesComponent> = ({
         <CustomTable
           dataSource={motherTonguesData || []}
           columns={motherTongueColumns()}
-          isPagination={false}
-          className="wp100"
+          isPagination={{
+            showQuickJumper: true,
+            showSizeChanger: true,
+            current: currentPage,
+            pageSize: pageSize,
+            total: length,
+            onChange: (page, pageSize) => {
+              setCurrentPage(page);
+              setPageSize(pageSize);
+            },
+          }}
+          onChange={(pagination: { current?: number; pageSize?: number }) => {
+            handleTableChange(pagination);
+          }}
+          className="rs-org-scroll-table"
         />
       </AntdFlex>
 

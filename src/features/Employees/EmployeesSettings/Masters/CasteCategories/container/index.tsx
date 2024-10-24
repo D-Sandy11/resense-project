@@ -3,6 +3,7 @@ import CasteCategoriesComponent from "@/features/Employees/EmployeesSettings/Mas
 import { AntdForm } from "@/core/AntdWrappers";
 import {
   ICasteCategoriesPayload,
+  ICasteCategoryResponse,
   IErrorResponse,
 } from "@/features/Employees/EmployeesSettings/Masters/CasteCategories/CasteCategories";
 import { useCreateCasteCategoriesMutation, useFetchCasteCategoriesQuery } from "../api";
@@ -11,9 +12,46 @@ const CasteCategoriesContainer: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [form] = AntdForm.useForm();
 
+  // Pagination state
+  const [currentPage, setCurrentPage] = useState<number>(1);
+  const [pageSize, setPageSize] = useState<number>(10);
+
+  // Search state
+  const [searchTerm, setSearchTerm] = useState<string>("");
+
+  // table change function
+  const handleTableChange = (pagination: { current?: number; pageSize?: number }) => {
+    if (pagination.current) {
+      setCurrentPage(pagination.current);
+    }
+    if (pagination.pageSize) {
+      setPageSize(pagination.pageSize);
+    }
+  };
+
+  const applySearch = (religionData: ICasteCategoryResponse[]) => {
+    return religionData.filter((item: ICasteCategoryResponse) => {
+      const matchesSearch = item.attributes.name.toLowerCase().includes(searchTerm);
+      return matchesSearch;
+    });
+  };
+
   const [createCasteCategories] = useCreateCasteCategoriesMutation();
   const { data } = useFetchCasteCategoriesQuery();
   const casteCategoriesData = data?.data;
+
+  const filteredData = casteCategoriesData ? applySearch(casteCategoriesData) : [];
+
+  // Paginate Filtered Data
+  const paginatedData = filteredData.slice((currentPage - 1) * pageSize, currentPage * pageSize);
+
+  const totalFiltered = filteredData.length;
+
+  // Handle search input change
+  const handleOnSearch = (value: string) => {
+    setSearchTerm(value.toLowerCase());
+    setCurrentPage(1);
+  };
 
   const toggleModalOpen = () => setIsModalOpen(!isModalOpen);
 
@@ -47,7 +85,14 @@ const CasteCategoriesContainer: React.FC = () => {
       // removeField={removeField}
       // addNewField={addNewField}
       handleFormSubmit={handleFormSubmit}
-      casteCategoriesData={casteCategoriesData}
+      casteCategoriesData={paginatedData || []}
+      length={totalFiltered}
+      currentPage={currentPage}
+      setCurrentPage={setCurrentPage}
+      pageSize={pageSize}
+      setPageSize={setPageSize}
+      handleTableChange={handleTableChange}
+      handleOnSearch={handleOnSearch}
       // handleOnSearch={handleOnSearch}
     />
   );

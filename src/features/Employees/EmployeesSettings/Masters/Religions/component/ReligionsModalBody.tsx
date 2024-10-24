@@ -25,8 +25,6 @@ const ReligionsModalBody: React.FC<IReligionsModalBody> = ({
   isDeleteAction,
   isEditAction,
   initialValues,
-  removeField,
-  addNewField,
 }) => {
   useEffect(() => {
     if (isEditAction || isDeleteAction) {
@@ -55,7 +53,7 @@ const ReligionsModalBody: React.FC<IReligionsModalBody> = ({
               <CustomAsteriskMark value={translator("employeeMasters.religions.index")} />
             </AntdFlex>
             <List name="religions">
-              {(fields) => (
+              {(fields, { add, remove }) => (
                 <>
                   {fields.map((field, index) => (
                     <AntdRow gutter={24} key={field.key} className="px-1 pt-1">
@@ -76,7 +74,7 @@ const ReligionsModalBody: React.FC<IReligionsModalBody> = ({
                             type="text"
                             className="p-0.5"
                             onClick={() => {
-                              removeField && removeField(field.name);
+                              remove(field.name);
                             }}
                           >
                             <DELETE_BUTTON />
@@ -92,7 +90,7 @@ const ReligionsModalBody: React.FC<IReligionsModalBody> = ({
                         type="primary"
                         className="footer-action-btn mr-0.5 blue-hover-btn"
                         icon={<PlusOutlined />}
-                        onClick={addNewField}
+                        onClick={() => add()}
                       />
                       <AntdTypography.Text className="fs-3 footer-text mx-0.1">
                         {translator("employeeMasters.religions.addReligion")}

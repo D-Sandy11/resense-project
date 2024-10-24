@@ -7,6 +7,14 @@ export interface ICastesComponent {
   handleOnSearch?: (value: string) => void;
   castesData?: ICasteResponse[];
   religionsValueLabelData?: IValueLabel[];
+
+  length?: number;
+  currentPage: number;
+  setCurrentPage: (number) => void;
+  pageSize: number;
+  setPageSize: (number) => void;
+  handleTableChange: (pagination: { current?: number; pageSize?: number }) => void;
+  handleOnSearch: (value: string) => void;
 }
 
 export interface ICasteAttributes {

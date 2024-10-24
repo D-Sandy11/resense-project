@@ -1,7 +1,11 @@
 import React, { useState } from "react";
 import CastesComponent from "@/features/Employees/EmployeesSettings/Masters/Castes/component/index";
 import { AntdForm } from "@/core/AntdWrappers";
-import { ICastesPayload, IErrorResponse } from "@/features/Employees/EmployeesSettings/Masters/Castes/Castes";
+import {
+  ICasteResponse,
+  ICastesPayload,
+  IErrorResponse,
+} from "@/features/Employees/EmployeesSettings/Masters/Castes/Castes";
 import {
   useCreateCastesMutation,
   useFetchCastesQuery,
@@ -12,6 +16,31 @@ const CastesContainer: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [form] = AntdForm.useForm();
 
+  // Pagination state
+  const [currentPage, setCurrentPage] = useState<number>(1);
+  const [pageSize, setPageSize] = useState<number>(10);
+
+  // Search state
+  const [searchTerm, setSearchTerm] = useState<string>("");
+
+  // table change
+  const handleTableChange = (pagination: { current?: number; pageSize?: number }) => {
+    if (pagination.current) {
+      setCurrentPage(pagination.current);
+    }
+    if (pagination.pageSize) {
+      setPageSize(pagination.pageSize);
+    }
+  };
+
+  // apply search
+  const applySearch = (castesData: ICasteResponse[]) => {
+    return castesData.filter((item: ICasteResponse) => {
+      const matchesSearch = item.attributes.name.toLowerCase().includes(searchTerm);
+      return matchesSearch;
+    });
+  };
+
   const [createCastes] = useCreateCastesMutation();
   const { data } = useFetchCastesQuery();
   const { data: religionsData } = useFetchReligionsQuery();
@@ -21,6 +50,19 @@ const CastesContainer: React.FC = () => {
   });
 
   const castesData = data?.data;
+
+  const filteredData = castesData ? applySearch(castesData) : [];
+
+  // Paginate Filtered Data
+  const paginatedData = filteredData.slice((currentPage - 1) * pageSize, currentPage * pageSize);
+
+  const totalFiltered = filteredData.length;
+
+  // Handle search input change
+  const handleOnSearch = (value: string) => {
+    setSearchTerm(value.toLowerCase());
+    setCurrentPage(1);
+  };
 
   const toggleModalOpen = () => setIsModalOpen(!isModalOpen);
 
@@ -54,8 +96,15 @@ const CastesContainer: React.FC = () => {
       isModalOpen={isModalOpen}
       handleOnCancel={handleOnCancel}
       handleFormSubmit={handleFormSubmit}
-      castesData={castesData}
       religionsValueLabelData={religionsValueLabelData}
+      castesData={paginatedData || []}
+      length={totalFiltered}
+      currentPage={currentPage}
+      setCurrentPage={setCurrentPage}
+      pageSize={pageSize}
+      setPageSize={setPageSize}
+      handleTableChange={handleTableChange}
+      handleOnSearch={handleOnSearch}
     />
   );
 };

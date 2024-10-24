@@ -22,6 +22,12 @@ const SalutationsComponent: React.FC<ISalutationsComponent> = ({
   removeField,
   addNewField,
   fetchSalutationsData,
+  currentPage,
+  length,
+  setCurrentPage,
+  pageSize,
+  setPageSize,
+  handleTableChange,
   handleOnSearch,
 }) => {
   return (
@@ -62,8 +68,21 @@ const SalutationsComponent: React.FC<ISalutationsComponent> = ({
         <CustomTable
           dataSource={fetchSalutationsData || []}
           columns={salutationsColumns()}
-          isPagination={false}
-          className="wp100"
+          isPagination={{
+            showQuickJumper: true,
+            showSizeChanger: true,
+            pageSize: pageSize,
+            current: currentPage,
+            total: length,
+            onChange: (page, pageSize) => {
+              setCurrentPage(page);
+              setPageSize(pageSize);
+            },
+          }}
+          onChange={(pagination: { current?: number; pageSize?: number }) => {
+            handleTableChange(pagination);
+          }}
+          className="rs-org-scroll-table"
         />
       </AntdFlex>
 

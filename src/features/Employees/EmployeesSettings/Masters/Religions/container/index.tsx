@@ -1,17 +1,58 @@
 import React, { useState } from "react";
 import ReligionsComponent from "@/features/Employees/EmployeesSettings/Masters/Religions/component/index";
 import { AntdForm } from "@/core/AntdWrappers";
-import { IErrorResponse, IReligionsPayload } from "@/features/Employees/EmployeesSettings/Masters/Religions/Religions";
+import {
+  IErrorResponse,
+  IReligionResponse,
+  IReligionsPayload,
+} from "@/features/Employees/EmployeesSettings/Masters/Religions/Religions";
 import { useCreateReligionsMutation, useFetchReligionsQuery } from "../api";
 
 const ReligionsContainer: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [form] = AntdForm.useForm();
 
+  // Pagination state
+  const [currentPage, setCurrentPage] = useState<number>(1);
+  const [pageSize, setPageSize] = useState<number>(10);
+
+  // Search state
+  const [searchTerm, setSearchTerm] = useState<string>("");
+
+  // table change function
+  const handleTableChange = (pagination: { current?: number; pageSize?: number }) => {
+    if (pagination.current) {
+      setCurrentPage(pagination.current);
+    }
+    if (pagination.pageSize) {
+      setPageSize(pagination.pageSize);
+    }
+  };
+
+  const applySearch = (religionData: IReligionResponse[]) => {
+    return religionData.filter((item: IReligionResponse) => {
+      const matchesSearch = item.attributes.name.toLowerCase().includes(searchTerm);
+      return matchesSearch;
+    });
+  };
+
   const [createReligions] = useCreateReligionsMutation();
   const { data } = useFetchReligionsQuery();
 
   const religionsData = data?.data;
+  const filteredData = religionsData ? applySearch(religionsData) : [];
+
+  // Paginate Filtered Data
+  const paginatedData = filteredData.slice((currentPage - 1) * pageSize, currentPage * pageSize);
+
+  const totalFiltered = filteredData.length;
+
+  // Handle search input change
+  const handleOnSearch = (value: string) => {
+    setSearchTerm(value.toLowerCase());
+    setCurrentPage(1);
+  };
+
   const toggleModalOpen = () => setIsModalOpen(!isModalOpen);
 
   const handleOnCancel = () => {
@@ -19,21 +60,7 @@ const ReligionsContainer: React.FC = () => {
     form.resetFields();
   };
 
-  const addNewField = () => {
-    const religions = form.getFieldValue("religions") || [];
-    form.setFieldsValue({
-      religions: [...religions, ""],
-    });
-  };
-
-  const removeField = (fieldKey: number) => {
-    const religions: string[] = form.getFieldValue("religions");
-    const filteredReligions = religions.filter((_, index) => index !== fieldKey);
-    form.setFieldsValue({ religions: filteredReligions });
-  };
-
   const handleFormSubmit = async (values: IReligionsPayload) => {
-    console.log("Submitted values:", values);
     const response = await createReligions(values);
 
     if (response?.data?.success) {
@@ -56,11 +83,15 @@ const ReligionsContainer: React.FC = () => {
       toggleModalOpen={toggleModalOpen}
       isModalOpen={isModalOpen}
       handleOnCancel={handleOnCancel}
-      removeField={removeField}
-      addNewField={addNewField}
       handleFormSubmit={handleFormSubmit}
-      religionsData={religionsData}
-      // handleOnSearch={handleOnSearch}
+      religionsData={paginatedData || []}
+      length={totalFiltered}
+      currentPage={currentPage}
+      setCurrentPage={setCurrentPage}
+      pageSize={pageSize}
+      setPageSize={setPageSize}
+      handleTableChange={handleTableChange}
+      handleOnSearch={handleOnSearch}
     />
   );
 };

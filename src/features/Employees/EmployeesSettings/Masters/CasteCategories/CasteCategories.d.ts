@@ -6,6 +6,14 @@ export interface ICasteCategoriesComponent {
   handleFormSubmit: (values: ICasteCategoriesPayload) => void;
   handleOnSearch?: (value: string) => void;
   casteCategoriesData?: ICasteCategoryResponse[];
+
+  length?: number;
+  currentPage: number;
+  setCurrentPage: (number) => void;
+  pageSize: number;
+  setPageSize: (number) => void;
+  handleTableChange: (pagination: { current?: number; pageSize?: number }) => void;
+  handleOnSearch: (value: string) => void;
 }
 
 export interface ICasteCategoryAttributes {

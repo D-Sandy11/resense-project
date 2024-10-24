@@ -19,9 +19,15 @@ const CastesComponent: React.FC<ICastesComponent> = ({
   form,
   handleOnCancel,
   handleFormSubmit,
-  handleOnSearch,
   castesData,
   religionsValueLabelData,
+  currentPage,
+  length,
+  setCurrentPage,
+  pageSize,
+  setPageSize,
+  handleTableChange,
+  handleOnSearch,
 }) => {
   return (
     <AntdFlex vertical gap="middle" className="flex-1 ovf-y p-1">
@@ -61,8 +67,21 @@ const CastesComponent: React.FC<ICastesComponent> = ({
         <CustomTable
           dataSource={castesData || []}
           columns={castesColumns(religionsValueLabelData || [])}
-          isPagination={false}
-          className="wp100"
+          isPagination={{
+            showQuickJumper: true,
+            showSizeChanger: true,
+            current: currentPage,
+            pageSize: pageSize,
+            total: length,
+            onChange: (page, pageSize) => {
+              setCurrentPage(page);
+              setPageSize(pageSize);
+            },
+          }}
+          onChange={(pagination: { current?: number; pageSize?: number }) => {
+            handleTableChange(pagination);
+          }}
+          className="rs-org-scroll-table"
         />
       </AntdFlex>
 

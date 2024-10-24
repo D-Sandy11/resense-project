@@ -50,10 +50,10 @@ const MotherTonguesModalBody: React.FC<IMotherTonguesModalBody> = ({
         </AntdFlex>
       ) : (
         <>
-          <AntdCard className="rs-ord-add-card-custom">
-            <AntdFlex className="pt-1 px-1">
-              <CustomAsteriskMark value={translator("employeeMasters.motherTongues.index")} />
-            </AntdFlex>
+          <AntdCard
+            className="rs-ord-add-card-custom"
+            title={<CustomAsteriskMark value={translator("employeeMasters.motherTongues.index")} />}
+          >
             <List name="mother_tongues">
               {(fields) => (
                 <>

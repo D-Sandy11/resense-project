@@ -8,6 +8,14 @@ export interface IMotherTonguesComponent {
   handleFormSubmit: (values: IMotherTonguesPayload) => void;
   handleOnSearch?: (value: string) => void;
   motherTonguesData?: IMotherTongueResponse[];
+
+  length?: number;
+  currentPage: number;
+  setCurrentPage: (number) => void;
+  pageSize: number;
+  setPageSize: (number) => void;
+  handleTableChange: (pagination: { current?: number; pageSize?: number }) => void;
+  handleOnSearch: (value: string) => void;
 }
 
 export interface IMotherTongueAttributes {

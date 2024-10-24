@@ -3,11 +3,17 @@ export interface IReligionsComponent {
   toggleModalOpen: () => void;
   isModalOpen: boolean;
   handleOnCancel: () => void;
-  removeField: (index: number) => void;
-  addNewField: () => void;
   handleFormSubmit: (values: IReligionsPayload) => void;
   handleOnSearch?: (value: string) => void;
   religionsData?: IReligionResponse[];
+
+  length?: number;
+  currentPage: number;
+  setCurrentPage: (number) => void;
+  pageSize: number;
+  setPageSize: (number) => void;
+  handleTableChange: (pagination: { current?: number; pageSize?: number }) => void;
+  handleOnSearch: (value: string) => void;
 }
 
 export interface IReligionAttributes {

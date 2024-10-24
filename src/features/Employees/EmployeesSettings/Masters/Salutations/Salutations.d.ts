@@ -8,6 +8,14 @@ export interface ISalutationsComponent {
   handleFormSubmit: (values: ISalutationsPayload) => void;
   handleOnSearch?: (value: string) => void;
   fetchSalutationsData?: ISalutationResponse[];
+
+  length?: number;
+  currentPage: number;
+  setCurrentPage: (number) => void;
+  pageSize: number;
+  setPageSize: (number) => void;
+  handleTableChange: (pagination: { current?: number; pageSize?: number }) => void;
+  handleOnSearch: (value: string) => void;
 }
 
 export interface ISalutationAttributes {

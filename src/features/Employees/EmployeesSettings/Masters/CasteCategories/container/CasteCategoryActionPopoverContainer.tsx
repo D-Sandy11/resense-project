@@ -49,8 +49,6 @@ const CasteCategoryActionPopoverContainer: React.FC<ICasteCategoryActionPopoverC
     }
   }, [isModalOpen, refetchCasteCategory]);
 
-  console.log(item, actionList);
-
   const handleOnUpdate = async (values: ICasteCategoriesPayload) => {
     const response = await updateCasteCategory({ uid: item?.attributes?.uid, caste_category: values });
     const { data } = response;

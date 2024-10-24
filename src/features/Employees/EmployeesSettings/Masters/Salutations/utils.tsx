@@ -41,6 +41,7 @@ export const salutationsColumns = (): ISalutationColumns[] => [
     title: translator("employeeMasters.salutations.index"),
     dataIndex: ["attributes", "name"],
     key: "salutations",
+    ...onCellStyle(10),
   },
 
   {

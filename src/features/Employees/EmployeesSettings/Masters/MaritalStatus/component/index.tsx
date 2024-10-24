@@ -19,8 +19,14 @@ const MaritalStatusComponent: React.FC<IMaritalStatusComponent> = ({
   form,
   handleOnCancel,
   handleFormSubmit,
-  handleOnSearch,
   maritalStatusData,
+  currentPage,
+  length,
+  setCurrentPage,
+  pageSize,
+  setPageSize,
+  handleTableChange,
+  handleOnSearch,
 }) => {
   return (
     <AntdFlex vertical gap="middle" className="flex-1 ovf-y p-1">
@@ -60,8 +66,21 @@ const MaritalStatusComponent: React.FC<IMaritalStatusComponent> = ({
         <CustomTable
           dataSource={maritalStatusData || []}
           columns={maritalStatusColumns()}
-          isPagination={false}
-          className="wp100"
+          isPagination={{
+            showQuickJumper: true,
+            showSizeChanger: true,
+            current: currentPage,
+            pageSize: pageSize,
+            total: length,
+            onChange: (page, pageSize) => {
+              setCurrentPage(page);
+              setPageSize(pageSize);
+            },
+          }}
+          onChange={(pagination: { current?: number; pageSize?: number }) => {
+            handleTableChange(pagination);
+          }}
+          className="rs-org-scroll-table"
         />
       </AntdFlex>
 

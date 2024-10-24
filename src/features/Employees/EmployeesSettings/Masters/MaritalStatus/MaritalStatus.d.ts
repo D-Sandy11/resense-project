@@ -6,6 +6,14 @@ export interface IMaritalStatusComponent {
   handleFormSubmit: (values: IMaritalStatusPayload) => void;
   handleOnSearch?: (value: string) => void;
   maritalStatusData?: IMaritalStatusResponse[];
+
+  length?: number;
+  currentPage: number;
+  setCurrentPage: (number) => void;
+  pageSize: number;
+  setPageSize: (number) => void;
+  handleTableChange: (pagination: { current?: number; pageSize?: number }) => void;
+  handleOnSearch: (value: string) => void;
 }
 
 export interface IMaritalStatusAttributes {
