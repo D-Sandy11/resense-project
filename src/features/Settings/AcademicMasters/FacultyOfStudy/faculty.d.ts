@@ -46,6 +46,7 @@ export interface IFacultyOfStudyComponent {
   facultyOfStudyList: IFacultyData[];
   isLoading: boolean;
   subFacultyOptions: ISubFacultyOption[];
+  systemConstantsData: ISystemConstantsData;
 }
 
 interface ISubFacultyFlag {
