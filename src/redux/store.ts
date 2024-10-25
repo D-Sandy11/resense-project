@@ -45,6 +45,13 @@ import toolsApi from "@/features/Academics/EvaluationTools/Tools/api";
 import accessRightsApi from "@/shared/AccessRightsTable/api";
 import curriculumSchemesApi from "@/features/Academics/ProgramManagement/CurriculumScheme/api";
 import minorQualificationTitlesApi from "@/features/Settings/AcademicMasters/MinorQualificationTitles/api";
+import salutationsApi from "@/features/Employees/EmployeesSettings/Masters/Salutations/api";
+import maritalStatusApi from "@/features/Employees/EmployeesSettings/Masters/MaritalStatus/api";
+import motherTonguesApi from "@/features/Employees/EmployeesSettings/Masters/MotherTongues/api";
+import religionsApi from "@/features/Employees/EmployeesSettings/Masters/Religions/api";
+import casteCategoriesApi from "@/features/Employees/EmployeesSettings/Masters/CasteCategories/api";
+import castesApi from "@/features/Employees/EmployeesSettings/Masters/Castes/api";
+import employeeNumberSeriesApi from "@/features/Employees/EmployeesSettings/Masters/EmployeeNumberSeries/api";
 
 const preloadedState = {
   login: local.getItem(LOGGED_IN_USER) || initialState,
@@ -97,6 +104,13 @@ const store = configureStore({
       toolsApi.middleware,
       curriculumSchemesApi.middleware,
       minorQualificationTitlesApi.middleware,
+      salutationsApi.middleware,
+      maritalStatusApi.middleware,
+      motherTonguesApi.middleware,
+      religionsApi.middleware,
+      casteCategoriesApi.middleware,
+      castesApi.middleware,
+      employeeNumberSeriesApi.middleware,
     ]),
   devTools: true,
 });

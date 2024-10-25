@@ -151,6 +151,7 @@ export const BOS_PROGRAM_API_ENDPOINTS = {
   BOS_DROPDOWN: "board_of_studies?type=f",
   GET_BOS_DATA: "programs",
 };
+
 // Curriculum Schemes
 export const CURRICULUM_SCHEMES = "curriculum_schemes";
 export const SCHEME_HONORS = "scheme_honors";
@@ -159,3 +160,31 @@ export const SCHEME_BOS_MINORS = "scheme_bos_minors";
 export const SCHEME_MINORS = "scheme_minors";
 export const OFFERED_BY = "scheme_minors/offered_by_list";
 export const MINORS_LIST = "scheme_minors/minor_list";
+
+export const EMPLOYEE_MASTERS = {
+  EMP_SALUTATIONS: "salutations",
+  DOWNLOAD_BULK_SALUTATIONS: "salutations/bulk_template",
+  UPLOAD_BULK_SALUTATION: "salutations/bulk_create",
+
+  EMP_MARITAL_STATUS: "marital_statuses",
+  DOWNLOAD_BULK_MARITAL_STATUS: "marital_statuses/bulk_template",
+  UPLOAD_BULK_MARITAL_STATUS: "marital_statuses/bulk_create",
+
+  EMP_MOTHER_TONGUES: "mother_tongues",
+  DOWNLOAD_BULK_MOTHER_TONGUES: "mother_tongues/bulk_template",
+  UPLOAD_BULK_MOTHER_TONGUE: "mother_tongues/bulk_create",
+
+  EMP_RELIGIONS: "religions",
+  DOWNLOAD_BULK_RELIGIONS: "religions/bulk_template",
+  UPLOAD_BULK_RELIGIONS: "religions/bulk_create",
+
+  EMP_CASTE_CATEGORIES: "caste_categories",
+  DOWNLOAD_BULK_CASTE_CATEGORIES: "caste_categories/bulk_template",
+  UPLOAD_BULK_CASTE_CATEGORIES: "caste_categories/bulk_create",
+
+  EMP_CASTES: "castes",
+  DOWNLOAD_BULK_CASTES: "castes/bulk_template",
+  UPLOAD_BULK_CASTES: "castes/bulk_create",
+
+  EMP_NUMBER_SERIES: "employee_number_series",
+};

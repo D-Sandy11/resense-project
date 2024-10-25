@@ -29,4 +29,11 @@ export const API_TAG_TYPES = {
   FETCH_BOS_MINORS: "fetchBOSMinors",
   BOS_MINORS: "bosMinors",
   MINORS_API: "minors",
+  SALUTATIONS: "salutations",
+  MARITAL_STATUS: "marital_status",
+  MOTHER_TONGUES: "mother_tongue",
+  RELIGIONS: "religion",
+  CASTE_CATEGORIES: "caste_categories",
+  CASTES: "castes",
+  EMPLOYEE_NUMBER_SERIES: "emp_number_series",
 };

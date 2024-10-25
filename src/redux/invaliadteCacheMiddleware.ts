@@ -32,6 +32,14 @@ import accessRightsEmployeeApi from "@/features/Settings/AccessRights/Employees/
 import accessRightsPositionsApi from "@/features/Settings/AccessRights/Positions/api";
 import userAccessRightsUserTypesApi from "@/features/Settings/AccessRights/UserTypes/api";
 
+import salutationsApi from "@/features/Employees/EmployeesSettings/Masters/Salutations/api";
+import maritalStatusApi from "@/features/Employees/EmployeesSettings/Masters/MaritalStatus/api";
+import motherTonguesApi from "@/features/Employees/EmployeesSettings/Masters/MotherTongues/api";
+import religionsApi from "@/features/Employees/EmployeesSettings/Masters/Religions/api";
+import casteCategoriesApi from "@/features/Employees/EmployeesSettings/Masters/CasteCategories/api";
+import castesApi from "@/features/Employees/EmployeesSettings/Masters/Castes/api";
+import employeeNumberSeriesApi from "@/features/Employees/EmployeesSettings/Masters/EmployeeNumberSeries/api";
+
 import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
 import curriculumSchemesApi from "@/features/Academics/ProgramManagement/CurriculumScheme/api";
 import minorQualificationTitlesApi from "@/features/Settings/AcademicMasters/MinorQualificationTitles/api";
@@ -56,6 +64,14 @@ const {
   DIFFICULTY_LEVEL,
   MINOR_QUAL,
   MINOR_QUAL_LIST,
+
+  SALUTATIONS,
+  MARITAL_STATUS,
+  MOTHER_TONGUES,
+  RELIGIONS,
+  CASTE_CATEGORIES,
+  CASTES,
+  EMPLOYEE_NUMBER_SERIES,
 } = API_TAG_TYPES;
 
 // Middleware to watch for changes and invalidate cache
@@ -111,6 +127,15 @@ const invalidateCacheMiddleware = (storeAPI: any) => (next: any) => (action: any
     storeAPI.dispatch(curriculumSchemesApi.util.invalidateTags([FETCH_CURRICULUM_SCHEMES]));
     storeAPI.dispatch(minorQualificationTitlesApi.util.invalidateTags([MINOR_QUAL_LIST]));
     storeAPI.dispatch(minorQualificationTitlesApi.util.invalidateTags([MINOR_QUAL]));
+    storeAPI.dispatch(questionBankApi.util.invalidateTags([QUESTION_BANK_DROPDOWN]));
+
+    storeAPI.dispatch(salutationsApi.util.invalidateTags([SALUTATIONS]));
+    storeAPI.dispatch(maritalStatusApi.util.invalidateTags([MARITAL_STATUS]));
+    storeAPI.dispatch(motherTonguesApi.util.invalidateTags([MOTHER_TONGUES]));
+    storeAPI.dispatch(religionsApi.util.invalidateTags([RELIGIONS]));
+    storeAPI.dispatch(casteCategoriesApi.util.invalidateTags([CASTE_CATEGORIES]));
+    storeAPI.dispatch(castesApi.util.invalidateTags([CASTES]));
+    storeAPI.dispatch(employeeNumberSeriesApi.util.invalidateTags([EMPLOYEE_NUMBER_SERIES]));
   }
 
   return result;
