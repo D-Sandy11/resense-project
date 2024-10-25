@@ -6,7 +6,6 @@ import { AntdFlex, Steps } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
 
 import { IBulkCreatePreviewAndImportDataModal } from "@/features/Employees/EmployeesRecords/employeeRecord";
-import { RIGHT } from "@/features/Employees/EmployeesRecords/constants";
 
 const BulkCreatePreviewAndImportDataModal: React.FC<IBulkCreatePreviewAndImportDataModal> = ({
   tableColumns,
@@ -14,10 +13,10 @@ const BulkCreatePreviewAndImportDataModal: React.FC<IBulkCreatePreviewAndImportD
   handleFileUpload,
 }) => {
   const remarkColumn = {
-    title: translator("employee.employeeRecord.columnTitle.remark"),
+    title: translator("timetable.bulkModal.remark"),
     dataIndex: ["remark"],
     key: "remarks",
-    fixed: RIGHT,
+    fixed: "right",
     render: (text: string[] | string) => {
       if (Array.isArray(text)) {
         return text.length > 0 ? text.join(", ") : "_";
@@ -36,8 +35,8 @@ const BulkCreatePreviewAndImportDataModal: React.FC<IBulkCreatePreviewAndImportD
           size="small"
           current={1}
           items={[
-            { title: translator("employee.employeeRecord.modal.downloadAndUploadStep") },
-            { title: translator("employee.employeeRecord.modal.previewAndImportStep") },
+            { title: translator("timetable.bulkModal.downloadAndUploadStep") },
+            { title: translator("timetable.bulkModal.previewAndImportStep") },
           ]}
         />
       </AntdFlex>

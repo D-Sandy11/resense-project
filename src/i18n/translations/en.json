@@ -1261,6 +1261,11 @@
     },
     "validationMessage": {
       "edit": "Please enter a valid name"
+    },
+    "bulkModal": {
+      "remark": "Remark",
+      "downloadAndUploadStep": "Download the Template & Upload Excel",
+      "previewAndImportStep": "Preview and Import Data"
     }
   }, 
   "evaluationTools": {
