@@ -1,8 +1,11 @@
 import translator from "@/i18n/translator";
 import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
 import { RIGHT } from "@/shared/CustomColumnSelector/constants";
-import { DELETE, EDIT } from "./constants";
+import { /*DELETE,*/ EDIT } from "./constants";
 import { IEmployeeNumberSeriesColumns, IEmployeeNumberSeriesResponse } from "./EmployeeNumberSeries";
+import { FormInstance } from "antd";
+import { Rule } from "antd/es/form";
+import EmployeeNumberSeriesActionPopoverContainer from "./container/EmployeeNumberSeriesActionPopoverContainer";
 
 const onCellStyle = (minWidth: number) => ({
   onCell: () => ({
@@ -15,26 +18,26 @@ const onCellStyle = (minWidth: number) => ({
 export const digitsOptions = () => [
   {
     value: 2,
-    label: "2 digits",
+    label: translator("employeeMasters.employeeNumberSeries.2dig"),
   },
 
   {
     value: 3,
-    label: "3 digits",
+    label: translator("employeeMasters.employeeNumberSeries.3dig"),
   },
 
   {
     value: 4,
-    label: "4 digits",
+    label: translator("employeeMasters.employeeNumberSeries.4dig"),
   },
 
   {
     value: 5,
-    label: "5 digits",
+    label: translator("employeeMasters.employeeNumberSeries.5dig"),
   },
 ];
 
-export const religionsActionList = (is_deleteable: boolean): IAction[] => {
+export const religionsActionList = (/*is_deleteable: boolean*/): IAction[] => {
   const actions = [];
 
   actions.push({
@@ -43,13 +46,13 @@ export const religionsActionList = (is_deleteable: boolean): IAction[] => {
     modalTitle: "employeeMasters.religions.editb",
   });
 
-  if (is_deleteable) {
-    actions.push({
-      key: DELETE,
-      value: "modal.delete",
-      modalTitle: "employeeMasters.religions.deleteb",
-    });
-  }
+  // if (is_deleteable) {
+  // actions.push({
+  //   key: DELETE,
+  //   value: "modal.delete",
+  //   modalTitle: "employeeMasters.religions.deleteb",
+  // });
+  // }
 
   return actions;
 };
@@ -86,11 +89,32 @@ export const employeeNumberSeriesColumns = (): IEmployeeNumberSeriesColumns[] =>
     ...onCellStyle(10),
 
     render: (item: IEmployeeNumberSeriesResponse) => {
-      console.log(item);
+      // console.log(item);
       // const isDeleteable = item.attributes.is_deleteable;
-      // const actionList = religionsActionList(isDeleteable ?? false);
-      return <> </>;
-      // return <EmployeeNumberSeriesPopoverContainer item={item} actionList={actionList} />;
+      const actionList = religionsActionList(/*isDeleteable ?? false*/);
+      return <EmployeeNumberSeriesActionPopoverContainer item={item} actionList={actionList} />;
     },
   },
 ];
+
+export const validateNextNumber = (form: FormInstance, _: Rule, value: string) => {
+  const selectedDigits = form.getFieldValue("no_of_digits");
+
+  if (!value || !selectedDigits) {
+    return Promise.resolve();
+  }
+
+  // Remove any leading zeros to get actual digit count
+  const actualNumber = value.replace(/^0+/, "");
+
+  if (actualNumber.length > selectedDigits) {
+    return Promise.reject(`Number cannot exceed ${selectedDigits} digit${selectedDigits > 1 ? "s" : ""}`);
+  }
+
+  // Ensure only numbers are entered
+  if (!/^\d+$/.test(value)) {
+    return Promise.reject("Please enter only numbers");
+  }
+
+  return Promise.resolve();
+};

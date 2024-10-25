@@ -38,6 +38,7 @@ import motherTonguesApi from "@/features/Employees/EmployeesSettings/Masters/Mot
 import religionsApi from "@/features/Employees/EmployeesSettings/Masters/Religions/api";
 import casteCategoriesApi from "@/features/Employees/EmployeesSettings/Masters/CasteCategories/api";
 import castesApi from "@/features/Employees/EmployeesSettings/Masters/Castes/api";
+import employeeNumberSeriesApi from "@/features/Employees/EmployeesSettings/Masters/EmployeeNumberSeries/api";
 
 import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
 
@@ -66,6 +67,7 @@ const {
   RELIGIONS,
   CASTE_CATEGORIES,
   CASTES,
+  EMPLOYEE_NUMBER_SERIES,
 } = API_TAG_TYPES;
 
 // Middleware to watch for changes and invalidate cache
@@ -122,6 +124,7 @@ const invalidateCacheMiddleware = (storeAPI: any) => (next: any) => (action: any
     storeAPI.dispatch(religionsApi.util.invalidateTags([RELIGIONS]));
     storeAPI.dispatch(casteCategoriesApi.util.invalidateTags([CASTE_CATEGORIES]));
     storeAPI.dispatch(castesApi.util.invalidateTags([CASTES]));
+    storeAPI.dispatch(employeeNumberSeriesApi.util.invalidateTags([EMPLOYEE_NUMBER_SERIES]));
   }
 
   return result;

@@ -48,6 +48,7 @@ import motherTonguesApi from "@/features/Employees/EmployeesSettings/Masters/Mot
 import religionsApi from "@/features/Employees/EmployeesSettings/Masters/Religions/api";
 import casteCategoriesApi from "@/features/Employees/EmployeesSettings/Masters/CasteCategories/api";
 import castesApi from "@/features/Employees/EmployeesSettings/Masters/Castes/api";
+import employeeNumberSeriesApi from "@/features/Employees/EmployeesSettings/Masters/EmployeeNumberSeries/api";
 
 const preloadedState = {
   login: local.getItem(LOGGED_IN_USER) || initialState,
@@ -100,6 +101,7 @@ const store = configureStore({
       religionsApi.middleware,
       casteCategoriesApi.middleware,
       castesApi.middleware,
+      employeeNumberSeriesApi.middleware,
     ]),
   devTools: true,
 });

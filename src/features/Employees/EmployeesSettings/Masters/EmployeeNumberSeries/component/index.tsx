@@ -19,6 +19,13 @@ const EmployeeNumberSeriesComponent: React.FC<IEmployeeNumberSeriesComponent> = 
   form,
   handleOnCancel,
   handleFormSubmit,
+  employeeNumberSeriesData,
+  currentPage,
+  length,
+  setCurrentPage,
+  pageSize,
+  setPageSize,
+  handleTableChange,
   handleOnSearch,
 }) => {
   return (
@@ -54,7 +61,25 @@ const EmployeeNumberSeriesComponent: React.FC<IEmployeeNumberSeriesComponent> = 
 
       {/* Employee Number Series Table */}
       <AntdFlex justify="space-between" className="flex-1 ovf-y">
-        <CustomTable dataSource={[]} columns={employeeNumberSeriesColumns()} isPagination={false} className="wp100" />
+        <CustomTable
+          dataSource={employeeNumberSeriesData || []}
+          columns={employeeNumberSeriesColumns()}
+          isPagination={{
+            showQuickJumper: true,
+            showSizeChanger: true,
+            pageSize: pageSize,
+            current: currentPage,
+            total: length,
+            onChange: (page, pageSize) => {
+              setCurrentPage(page);
+              setPageSize(pageSize);
+            },
+          }}
+          onChange={(pagination: { current?: number; pageSize?: number }) => {
+            handleTableChange(pagination);
+          }}
+          className="rs-org-scroll-table"
+        />
       </AntdFlex>
 
       {isModalOpen && (

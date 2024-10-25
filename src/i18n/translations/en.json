@@ -845,8 +845,14 @@
       "digits": "Digits in Number",
       "selDigits": "Select Digits",
       "digitsVal": "Please select the Digits",
+      "nextNumberVal": "Please enter the Next Number",
       "nextPreview": "Next Preview",
-      "nextNumberPlaceholder": "Next Number"
+      "nextNumberPlaceholder": "Next Number",
+      "2dig": "2 digits",
+      "3dig": "3 digits",
+      "4dig": "4 digits",
+      "5dig": "5 digits",
+      "selDigitsFirst": "Please select digits first"
     }
   },
   "employeeFormFields": {

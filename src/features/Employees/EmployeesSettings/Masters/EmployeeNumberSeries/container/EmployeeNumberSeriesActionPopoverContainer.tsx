@@ -1,0 +1,114 @@
+import React, { useEffect, useState } from "react";
+import {
+  ICreateEmployeeNumberSeriesRequest,
+  IEmployeeNumberSeriesActionPopoverContainer,
+} from "../EmployeeNumberSeries";
+import { ACTIVE, DELETE, DELETE_FORM, EDIT, INACTIVE, UPDATE_FORM } from "../constants";
+import { AntdForm } from "@/core/AntdWrappers";
+import {
+  useDeleteEmployeeNumberSeriesMutation,
+  useFetchSingleEmployeeNumberSeriesQuery,
+  useUpdateEmployeeNumberSeriesMutation,
+} from "../api";
+import { skipToken } from "@reduxjs/toolkit/query";
+import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
+import EmployeeNumberSeriesModalBody from "../component/EmployeeNumberSeriesModalBody";
+
+const EmployeeNumberSeriesActionPopoverContainer: React.FC<IEmployeeNumberSeriesActionPopoverContainer> = ({
+  item,
+  actionList,
+}) => {
+  const [isOpen, setIsOpen] = useState(false);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [selectedAction, setSelectedAction] = useState("");
+
+  const isDeleteAction = selectedAction === DELETE;
+  const isEditAction = selectedAction === EDIT;
+
+  const formName = isDeleteAction ? DELETE_FORM : UPDATE_FORM;
+  const [form] = AntdForm.useForm();
+
+  const { data, refetch: refetchEmployeeNumberSeries } = useFetchSingleEmployeeNumberSeriesQuery(
+    isModalOpen
+      ? {
+          uid: item.attributes.uid,
+        }
+      : skipToken,
+  );
+
+  const togglePopoverOpen = () => setIsOpen(!isOpen);
+  const toggleModal = () => setIsModalOpen(!isModalOpen);
+
+  const [updateEmployeeNumberSeries] = useUpdateEmployeeNumberSeriesMutation();
+  const [deleteEmployeeNumberSeries] = useDeleteEmployeeNumberSeriesMutation();
+
+  const initialValues = data?.data.attributes;
+
+  const handleOnUpdate = async (values: ICreateEmployeeNumberSeriesRequest) => {
+    const transformedValues = {
+      ...values,
+      status: values.status ? ACTIVE : INACTIVE,
+    };
+
+    const response = await updateEmployeeNumberSeries({
+      uid: item?.attributes?.uid,
+      employee_num_series: transformedValues,
+    });
+    const { data } = response;
+    if (data?.success) {
+      toggleModal();
+    }
+  };
+
+  const handleOnDelete = async () => {
+    try {
+      const response = await deleteEmployeeNumberSeries(item.attributes.uid || "");
+
+      if (response.data?.success) {
+        toggleModal();
+      }
+    } catch (error) {
+      console.error("Error during tool deletion:", error);
+    }
+  };
+
+  useEffect(() => {
+    if (isModalOpen) {
+      refetchEmployeeNumberSeries();
+    }
+  }, [isModalOpen, refetchEmployeeNumberSeries]);
+
+  return (
+    <NewCustomActionPopoverComponent
+      formName={formName}
+      form={form}
+      isOpen={isOpen}
+      selectedAction={selectedAction}
+      togglePopoverOpen={togglePopoverOpen}
+      setSelectedAction={setSelectedAction}
+      width={700}
+      actionListArray={actionList}
+      isModalOpen={isModalOpen}
+      toggleModal={toggleModal}
+      className={
+        isDeleteAction
+          ? "rs-org-modal rs-org-modal-sm scrollable-modal"
+          : "rs-org-modal rs-org-modal-md scrollable-modal"
+      }
+    >
+      {isModalOpen && (
+        <EmployeeNumberSeriesModalBody
+          form={form}
+          formName={formName}
+          handleFormSubmit={isDeleteAction ? handleOnDelete : handleOnUpdate}
+          initialValues={initialValues}
+          isDeleteAction={isDeleteAction}
+          isEditAction={isEditAction}
+          //   title={translator("employeeMasters.salutations.create")}
+        />
+      )}
+    </NewCustomActionPopoverComponent>
+  );
+};
+
+export default EmployeeNumberSeriesActionPopoverContainer;
