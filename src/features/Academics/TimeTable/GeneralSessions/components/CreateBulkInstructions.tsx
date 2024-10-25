@@ -5,25 +5,15 @@ import {
   AntdButton,
   AntdCard,
   AntdCol,
-  AntdDivider,
   AntdFlex,
-  AntdForm,
   AntdRow,
-  AntdSelect,
   AntdTypography,
   AntdUpload,
   Steps,
 } from "@/core/AntdWrappers";
-import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import translator from "@/i18n/translator";
 
-import { IBulkCreateUploadAndInstructionsModal } from "@/features/Employees/EmployeesRecords/employeeRecord";
-import { validationSchema } from "@/features/Employees/EmployeesRecords/utils";
-
-import { UNIVERSITY } from "@/features/Employees/EmployeesRecords/constants";
-
 const { Text } = AntdTypography;
-const { Item } = AntdForm;
 
 const BulkCreateUploadAndInstructionsModal: React.FC<any> = ({ handleOnDownload, handleFileUpload }) => {
   const instructionsList = [

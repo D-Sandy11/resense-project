@@ -1253,7 +1253,8 @@
     "modal": {
         "editModalTitle": "Edit General Session",
         "deleteModalTitle": "Delete General Session",
-        "createGeneralSession": "General Session"
+        "createGeneralSession": "General Session",
+        "createBulkGeneralSession": "Create Bulk  General Sessions"
     },
     "errorMessage": {
       "generalSessionRequired": "General Session is a required Field"
