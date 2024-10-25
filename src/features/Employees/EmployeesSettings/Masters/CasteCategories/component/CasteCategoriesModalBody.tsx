@@ -1,5 +1,7 @@
-import { DELETE_BUTTON } from "@/assets/all-svg";
-import { PlusOutlined } from "@/core/AntdIconsWrappers";
+import React, { useEffect } from "react";
+
+import { ICasteCategoriesModalBody } from "@/features/Employees/EmployeesSettings/Masters/CasteCategories/CasteCategories";
+
 import {
   AntdButton,
   AntdCard,
@@ -10,10 +12,12 @@ import {
   AntdRow,
   AntdTypography,
 } from "@/core/AntdWrappers";
+import { PlusOutlined } from "@/core/AntdIconsWrappers";
 import translator from "@/i18n/translator";
-import React, { useEffect } from "react";
-import { ICasteCategoriesModalBody } from "@/features/Employees/EmployeesSettings/Masters/CasteCategories/CasteCategories";
+
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
+
+import { DELETE_BUTTON } from "@/assets/all-svg";
 
 const { Text } = AntdTypography;
 const { Item, List } = AntdForm;

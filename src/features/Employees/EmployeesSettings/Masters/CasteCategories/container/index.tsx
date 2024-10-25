@@ -1,12 +1,24 @@
 import React, { useState } from "react";
+
 import CasteCategoriesComponent from "@/features/Employees/EmployeesSettings/Masters/CasteCategories/component/index";
-import { AntdForm } from "@/core/AntdWrappers";
+
+import { AntdForm, UploadChangeParam, UploadFile } from "@/core/AntdWrappers";
+
 import {
   ICasteCategoriesPayload,
   ICasteCategoryResponse,
   IErrorResponse,
 } from "@/features/Employees/EmployeesSettings/Masters/CasteCategories/CasteCategories";
-import { useCreateCasteCategoriesMutation, useFetchCasteCategoriesQuery } from "../api";
+
+import {
+  useCreateCasteCategoriesMutation,
+  useFetchCasteCategoriesQuery,
+  useImportBulkCasteCategoriesDataMutation,
+  useLazyDownloadBulkCasteCategoriesCreateTemplateQuery,
+  useUploadBulkCasteCategoriesDataMutation,
+} from "@/features/Employees/EmployeesSettings/Masters/CasteCategories/api";
+
+import { IBulkUploadResponse } from "@/features/Employees/EmployeesSettings/Masters/Salutations/Salutations";
 
 const CasteCategoriesContainer: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -18,6 +30,20 @@ const CasteCategoriesContainer: React.FC = () => {
 
   // Search state
   const [searchTerm, setSearchTerm] = useState<string>("");
+
+  // bulk statuses
+  const [isBulkCreateModalOpen, setIsBulkCreateModalOpen] = useState(false);
+  const toggleBulkCreateModal = () => setIsBulkCreateModalOpen(!isBulkCreateModalOpen);
+
+  const [isBulkCreateStep1, setIsBulkCreateStep1] = useState(true);
+  const handleBulkCreateSelectedStep = () => setIsBulkCreateStep1(!isBulkCreateStep1);
+
+  const [bulkCasteCategoriesResponse, setBulkCasteCategoriesResponse] = useState<IBulkUploadResponse | null>(null);
+  const [formData, setFormData] = useState<FormData | null>(null);
+
+  const [triggerDownload] = useLazyDownloadBulkCasteCategoriesCreateTemplateQuery();
+  const [uploadFile] = useUploadBulkCasteCategoriesDataMutation();
+  const [importCasteCategoriesMutation] = useImportBulkCasteCategoriesDataMutation();
 
   // table change function
   const handleTableChange = (pagination: { current?: number; pageSize?: number }) => {
@@ -76,6 +102,52 @@ const CasteCategoriesContainer: React.FC = () => {
     }
   };
 
+  // Bulk operations
+  // handle on import bulk employees
+  const handleOnImportSubmit = async () => {
+    if (formData) {
+      const response = await importCasteCategoriesMutation(formData);
+      if (response?.data?.success) {
+        setIsBulkCreateStep1(true);
+        toggleBulkCreateModal();
+        setBulkCasteCategoriesResponse(null);
+      }
+    }
+  };
+
+  const handleOnDownload = async () => {
+    const response = await triggerDownload().unwrap();
+    // Create a Blob URL and download the file
+    const url = window.URL.createObjectURL(new Blob([response]));
+    const link = document.createElement("a");
+    link.href = url;
+    link.setAttribute("download", "casteCategories.xlsx");
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    window.URL.revokeObjectURL(url);
+  };
+
+  const handleFileUpload = async (info: UploadChangeParam<UploadFile<File>>) => {
+    const file = info.fileList[0]?.originFileObj;
+    if (file) {
+      setIsBulkCreateStep1(false);
+      const formDataObj = new FormData();
+      formDataObj?.append("file", file);
+      setFormData(formDataObj);
+      const response: { data?: IBulkUploadResponse | void; error?: unknown } = await uploadFile(formDataObj);
+      if (response?.data?.success) {
+        setBulkCasteCategoriesResponse(response?.data);
+      }
+    }
+  };
+
+  const handleBulkCreateCancel = () => {
+    toggleBulkCreateModal();
+    setIsBulkCreateStep1(true);
+    setBulkCasteCategoriesResponse(null);
+  };
+
   return (
     <CasteCategoriesComponent
       form={form}
@@ -94,6 +166,17 @@ const CasteCategoriesContainer: React.FC = () => {
       handleTableChange={handleTableChange}
       handleOnSearch={handleOnSearch}
       // handleOnSearch={handleOnSearch}
+
+      // ---------
+      handleBulkCreateSelectedStep={handleBulkCreateSelectedStep}
+      handleOnDownload={handleOnDownload}
+      handleFileUpload={handleFileUpload}
+      handleBulkCreateCancel={handleBulkCreateCancel}
+      bulkCasteCategoriesResponse={bulkCasteCategoriesResponse}
+      toggleBulkCreateModal={toggleBulkCreateModal}
+      handleOnImportSubmit={handleOnImportSubmit}
+      isBulkCreateModalOpen={isBulkCreateModalOpen}
+      isBulkCreateStep1={isBulkCreateStep1}
     />
   );
 };

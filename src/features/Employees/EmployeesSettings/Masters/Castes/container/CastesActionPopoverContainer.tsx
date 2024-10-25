@@ -1,13 +1,28 @@
 import React, { useEffect, useState } from "react";
-import { DELETE, DELETE_FORM, EDIT, UPDATE_FORM } from "../constants";
-import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
-import { useDeleteCasteMutation, useFetchSingleCasteQuery, useUpdateCasteMutation } from "../api";
-import { ICastesActionPopoverContainer, ICastesPayload } from "../Castes";
 import { skipToken } from "@reduxjs/toolkit/query";
+
+import {
+  ICastesActionPopoverContainer,
+  ICastesPayload,
+} from "@/features/Employees/EmployeesSettings/Masters/Castes/Castes";
+import CastesModalBody from "@/features/Employees/EmployeesSettings/Masters/Castes/component/CastesModalBody";
+
 import { AntdForm } from "@/core/AntdWrappers";
-import CastesModalBody from "../component/CastesModalBody";
+import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
+import {
+  useDeleteCasteMutation,
+  useFetchSingleCasteQuery,
+  useUpdateCasteMutation,
+} from "@/features/Employees/EmployeesSettings/Masters/Castes/api";
+import { useFetchReligionsQuery } from "@/features/Employees/EmployeesSettings/Masters/Religions/api";
 import translator from "@/i18n/translator";
-import { useFetchReligionsQuery } from "../../Religions/api";
+
+import {
+  DELETE,
+  DELETE_FORM,
+  EDIT,
+  UPDATE_FORM,
+} from "@/features/Employees/EmployeesSettings/Masters/Castes/constants";
 
 const CastesActionPopoverContainer: React.FC<ICastesActionPopoverContainer> = ({ item, actionList }) => {
   const [isOpen, setIsOpen] = useState(false);

@@ -1,16 +1,23 @@
 import React, { useState } from "react";
+
 import CastesComponent from "@/features/Employees/EmployeesSettings/Masters/Castes/component/index";
-import { AntdForm } from "@/core/AntdWrappers";
+import { IBulkUploadResponse } from "@/features/Employees/EmployeesSettings/Masters/Salutations/Salutations";
+
+import { AntdForm, UploadChangeParam, UploadFile } from "@/core/AntdWrappers";
+import {
+  useCreateCastesMutation,
+  useFetchCastesQuery,
+  useImportBulkCastesDataMutation,
+  useLazyDownloadBulkCasteCreateTemplateQuery,
+  useUploadBulkCastesDataMutation,
+} from "@/features/Employees/EmployeesSettings/Masters/Castes/api";
+import { useFetchReligionsQuery } from "@/features/Employees/EmployeesSettings/Masters/Religions/api";
+
 import {
   ICasteResponse,
   ICastesPayload,
   IErrorResponse,
 } from "@/features/Employees/EmployeesSettings/Masters/Castes/Castes";
-import {
-  useCreateCastesMutation,
-  useFetchCastesQuery,
-} from "@/features/Employees/EmployeesSettings/Masters/Castes/api";
-import { useFetchReligionsQuery } from "../../Religions/api";
 
 const CastesContainer: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -22,6 +29,20 @@ const CastesContainer: React.FC = () => {
 
   // Search state
   const [searchTerm, setSearchTerm] = useState<string>("");
+
+  // bulk statuses
+  const [isBulkCreateModalOpen, setIsBulkCreateModalOpen] = useState(false);
+  const toggleBulkCreateModal = () => setIsBulkCreateModalOpen(!isBulkCreateModalOpen);
+
+  const [isBulkCreateStep1, setIsBulkCreateStep1] = useState(true);
+  const handleBulkCreateSelectedStep = () => setIsBulkCreateStep1(!isBulkCreateStep1);
+
+  const [bulkCastesResponse, setBulkCastesResponse] = useState<IBulkUploadResponse | null>(null);
+  const [formData, setFormData] = useState<FormData | null>(null);
+
+  const [triggerDownload] = useLazyDownloadBulkCasteCreateTemplateQuery();
+  const [uploadFile] = useUploadBulkCastesDataMutation();
+  const [importCastesMutation] = useImportBulkCastesDataMutation();
 
   // table change
   const handleTableChange = (pagination: { current?: number; pageSize?: number }) => {
@@ -72,7 +93,6 @@ const CastesContainer: React.FC = () => {
   };
 
   const handleFormSubmit = async (values: ICastesPayload) => {
-    console.log("Submitted values:", values);
     const response = await createCastes(values);
 
     if (response?.data?.success) {
@@ -87,6 +107,51 @@ const CastesContainer: React.FC = () => {
       }));
       form.setFields(fieldErrors);
     }
+  };
+
+  // Bulk operations
+  const handleOnImportSubmit = async () => {
+    if (formData) {
+      const response = await importCastesMutation(formData);
+      if (response?.data?.success) {
+        setIsBulkCreateStep1(true);
+        toggleBulkCreateModal();
+        setBulkCastesResponse(null);
+      }
+    }
+  };
+
+  const handleOnDownload = async () => {
+    const response = await triggerDownload().unwrap();
+    // Create a Blob URL and download the file
+    const url = window.URL.createObjectURL(new Blob([response]));
+    const link = document.createElement("a");
+    link.href = url;
+    link.setAttribute("download", "castes.xlsx");
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    window.URL.revokeObjectURL(url);
+  };
+
+  const handleFileUpload = async (info: UploadChangeParam<UploadFile<File>>) => {
+    const file = info.fileList[0]?.originFileObj;
+    if (file) {
+      setIsBulkCreateStep1(false);
+      const formDataObj = new FormData();
+      formDataObj?.append("file", file);
+      setFormData(formDataObj);
+      const response: { data?: IBulkUploadResponse | void; error?: unknown } = await uploadFile(formDataObj);
+      if (response?.data?.success) {
+        setBulkCastesResponse(response?.data);
+      }
+    }
+  };
+
+  const handleBulkCreateCancel = () => {
+    toggleBulkCreateModal();
+    setIsBulkCreateStep1(true);
+    setBulkCastesResponse(null);
   };
 
   return (
@@ -105,6 +170,15 @@ const CastesContainer: React.FC = () => {
       setPageSize={setPageSize}
       handleTableChange={handleTableChange}
       handleOnSearch={handleOnSearch}
+      handleBulkCreateSelectedStep={handleBulkCreateSelectedStep}
+      handleOnDownload={handleOnDownload}
+      handleFileUpload={handleFileUpload}
+      handleBulkCreateCancel={handleBulkCreateCancel}
+      bulkCastesResponse={bulkCastesResponse}
+      toggleBulkCreateModal={toggleBulkCreateModal}
+      handleOnImportSubmit={handleOnImportSubmit}
+      isBulkCreateModalOpen={isBulkCreateModalOpen}
+      isBulkCreateStep1={isBulkCreateStep1}
     />
   );
 };

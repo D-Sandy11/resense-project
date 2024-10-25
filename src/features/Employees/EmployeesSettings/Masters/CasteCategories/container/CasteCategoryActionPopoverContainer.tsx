@@ -1,24 +1,27 @@
 import React, { useEffect, useState } from "react";
+import { skipToken } from "@reduxjs/toolkit/query";
+
 import {
   ICasteCategoriesPayload,
   ICasteCategoryActionPopoverContainer,
 } from "@/features/Employees/EmployeesSettings/Masters/CasteCategories/CasteCategories";
+import CasteCategoriesModalBody from "@/features/Employees/EmployeesSettings/Masters/CasteCategories/component/CasteCategoriesModalBody";
+import {
+  useDeleteCasteCategoryMutation,
+  useFetchSingleCasteCategoryQuery,
+  useUpdateCasteCategoryMutation,
+} from "@/features/Employees/EmployeesSettings/Masters/CasteCategories/api";
+
 import { AntdForm } from "@/core/AntdWrappers";
+import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
+import translator from "@/i18n/translator";
+
 import {
   DELETE,
   DELETE_FORM,
   EDIT,
   UPDATE_FORM,
 } from "@/features/Employees/EmployeesSettings/Masters/CasteCategories/constants";
-import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
-import translator from "@/i18n/translator";
-import CasteCategoriesModalBody from "@/features/Employees/EmployeesSettings/Masters/CasteCategories/component/CasteCategoriesModalBody";
-import {
-  useDeleteCasteCategoryMutation,
-  useFetchSingleCasteCategoryQuery,
-  useUpdateCasteCategoryMutation,
-} from "../api";
-import { skipToken } from "@reduxjs/toolkit/query";
 
 const CasteCategoryActionPopoverContainer: React.FC<ICasteCategoryActionPopoverContainer> = ({ item, actionList }) => {
   const [isOpen, setIsOpen] = useState(false);

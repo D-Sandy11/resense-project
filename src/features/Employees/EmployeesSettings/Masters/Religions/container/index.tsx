@@ -1,12 +1,19 @@
 import React, { useState } from "react";
 import ReligionsComponent from "@/features/Employees/EmployeesSettings/Masters/Religions/component/index";
-import { AntdForm } from "@/core/AntdWrappers";
+import { AntdForm, UploadChangeParam, UploadFile } from "@/core/AntdWrappers";
 import {
   IErrorResponse,
   IReligionResponse,
   IReligionsPayload,
 } from "@/features/Employees/EmployeesSettings/Masters/Religions/Religions";
-import { useCreateReligionsMutation, useFetchReligionsQuery } from "../api";
+import {
+  useCreateReligionsMutation,
+  useFetchReligionsQuery,
+  useImportBulkReligionDataMutation,
+  useLazyDownloadBulkCreateReligionTemplateQuery,
+  useUploadBulkReligionsDataMutation,
+} from "../api";
+import { IBulkUploadResponse } from "../../Salutations/Salutations";
 
 const ReligionsContainer: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -28,6 +35,20 @@ const ReligionsContainer: React.FC = () => {
       setPageSize(pagination.pageSize);
     }
   };
+
+  // bulk statuses
+  const [isBulkCreateModalOpen, setIsBulkCreateModalOpen] = useState(false);
+  const toggleBulkCreateModal = () => setIsBulkCreateModalOpen(!isBulkCreateModalOpen);
+
+  const [isBulkCreateStep1, setIsBulkCreateStep1] = useState(true);
+  const handleBulkCreateSelectedStep = () => setIsBulkCreateStep1(!isBulkCreateStep1);
+
+  const [bulkReligionResponse, setBulkReligionResponse] = useState<IBulkUploadResponse | null>(null);
+  const [formData, setFormData] = useState<FormData | null>(null);
+
+  const [triggerDownload] = useLazyDownloadBulkCreateReligionTemplateQuery();
+  const [uploadFile] = useUploadBulkReligionsDataMutation();
+  const [importReligionMutation] = useImportBulkReligionDataMutation();
 
   const applySearch = (religionData: IReligionResponse[]) => {
     return religionData.filter((item: IReligionResponse) => {
@@ -77,6 +98,52 @@ const ReligionsContainer: React.FC = () => {
     }
   };
 
+  // Bulk operations
+  // handle on import bulk employees
+  const handleOnImportSubmit = async () => {
+    if (formData) {
+      const response = await importReligionMutation(formData);
+      if (response?.data?.success) {
+        setIsBulkCreateStep1(true);
+        toggleBulkCreateModal();
+        setBulkReligionResponse(null);
+      }
+    }
+  };
+
+  const handleOnDownload = async () => {
+    const response = await triggerDownload().unwrap();
+    // Create a Blob URL and download the file
+    const url = window.URL.createObjectURL(new Blob([response]));
+    const link = document.createElement("a");
+    link.href = url;
+    link.setAttribute("download", "religions.xlsx");
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    window.URL.revokeObjectURL(url);
+  };
+
+  const handleFileUpload = async (info: UploadChangeParam<UploadFile<File>>) => {
+    const file = info.fileList[0]?.originFileObj;
+    if (file) {
+      setIsBulkCreateStep1(false);
+      const formDataObj = new FormData();
+      formDataObj?.append("file", file);
+      setFormData(formDataObj);
+      const response: { data?: IBulkUploadResponse | void; error?: unknown } = await uploadFile(formDataObj);
+      if (response?.data?.success) {
+        setBulkReligionResponse(response?.data);
+      }
+    }
+  };
+
+  const handleBulkCreateCancel = () => {
+    toggleBulkCreateModal();
+    setIsBulkCreateStep1(true);
+    setBulkReligionResponse(null);
+  };
+
   return (
     <ReligionsComponent
       form={form}
@@ -92,6 +159,16 @@ const ReligionsContainer: React.FC = () => {
       setPageSize={setPageSize}
       handleTableChange={handleTableChange}
       handleOnSearch={handleOnSearch}
+      //
+      handleBulkCreateSelectedStep={handleBulkCreateSelectedStep}
+      handleOnDownload={handleOnDownload}
+      handleFileUpload={handleFileUpload}
+      handleBulkCreateCancel={handleBulkCreateCancel}
+      bulkReligionResponse={bulkReligionResponse}
+      toggleBulkCreateModal={toggleBulkCreateModal}
+      handleOnImportSubmit={handleOnImportSubmit}
+      isBulkCreateModalOpen={isBulkCreateModalOpen}
+      isBulkCreateStep1={isBulkCreateStep1}
     />
   );
 };

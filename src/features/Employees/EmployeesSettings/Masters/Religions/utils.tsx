@@ -16,15 +16,24 @@ const onCellStyle = (minWidth: number) => ({
   }),
 });
 
-export const religionsActionList = (is_deleteable: boolean): IAction[] => {
-  const actions = [];
+export const religionsActionList = (is_editable: boolean, is_deleteable: boolean, is_seeded: boolean): IAction[] => {
+  const actions: IAction[] = [];
 
-  actions.push({
-    key: EDIT,
-    value: "modal.edit",
-    modalTitle: "employeeMasters.religions.editb",
-  });
+  // If seeded, return an empty action list
+  if (is_seeded) {
+    return actions;
+  }
 
+  // Add edit action if the item is editable
+  if (is_editable) {
+    actions.push({
+      key: EDIT,
+      value: "modal.edit",
+      modalTitle: "employeeMasters.castes.editb",
+    });
+  }
+
+  // Add delete action if the item is deleteable
   if (is_deleteable) {
     actions.push({
       key: DELETE,
@@ -51,8 +60,9 @@ export const religionColumns = (): IReligionColumns[] => [
     ...onCellStyle(70),
 
     render: (_: string, item: IReligionResponse) => {
-      const isDeleteable = item.attributes.is_deleteable;
-      const actionList = religionsActionList(isDeleteable ?? false);
+      const { is_editable, is_deleteable, is_seeded } = item.attributes;
+
+      const actionList = religionsActionList(is_editable ?? false, is_deleteable ?? false, is_seeded ?? false);
       return <ReligionActionPopoverContainer item={item} actionList={actionList} />;
     },
   },

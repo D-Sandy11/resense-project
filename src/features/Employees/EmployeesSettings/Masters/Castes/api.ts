@@ -1,13 +1,21 @@
 import { createApi } from "@reduxjs/toolkit/query/react";
+
 import axiosBaseQuery from "@/axiosconfig/baseQuery";
+
+import {
+  ICasteListResponse,
+  ICasteResponseData,
+  ICasteSingleFetchData,
+  ICastesPayload,
+} from "@/features/Employees/EmployeesSettings/Masters/Castes/Castes";
+import { IBulkUploadResponse } from "@/features/Employees/EmployeesSettings/Masters/Salutations/Salutations";
 
 import { GET, POST, PUT, DELETE } from "@/utils/constants/apiConstants";
 import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
 import { EMPLOYEE_MASTERS } from "@/utils/constants/urlConstant";
-import { ICasteListResponse, ICasteResponseData, ICasteSingleFetchData, ICastesPayload } from "./Castes";
 
 const { CASTES } = API_TAG_TYPES;
-const { EMP_CASTES } = EMPLOYEE_MASTERS;
+const { EMP_CASTES, DOWNLOAD_BULK_CASTES, UPLOAD_BULK_CASTES } = EMPLOYEE_MASTERS;
 
 const castesApi = createApi({
   reducerPath: "castesApi",
@@ -58,6 +66,33 @@ const castesApi = createApi({
       }),
       invalidatesTags: [CASTES],
     }),
+
+    downloadBulkCasteCreateTemplate: builder.query<Blob, void>({
+      query: () => ({
+        url: `${DOWNLOAD_BULK_CASTES}`,
+        method: GET,
+        responseType: "blob",
+      }),
+    }),
+
+    uploadBulkCastesData: builder.mutation<IBulkUploadResponse, FormData>({
+      query: (formDataObj) => ({
+        url: `${UPLOAD_BULK_CASTES}/upload`,
+        method: POST,
+        data: formDataObj,
+        showSuccesNotification: true,
+      }),
+    }),
+
+    importBulkCastesData: builder.mutation<IBulkUploadResponse, FormData>({
+      query: (formData) => ({
+        url: `${UPLOAD_BULK_CASTES}/import`,
+        method: POST,
+        data: formData,
+        showSuccesNotification: true,
+      }),
+      invalidatesTags: [CASTES],
+    }),
   }),
 });
 
@@ -67,6 +102,10 @@ export const {
   useFetchSingleCasteQuery,
   useDeleteCasteMutation,
   useUpdateCasteMutation,
+
+  useLazyDownloadBulkCasteCreateTemplateQuery,
+  useImportBulkCastesDataMutation,
+  useUploadBulkCastesDataMutation,
 } = castesApi;
 
 export default castesApi;

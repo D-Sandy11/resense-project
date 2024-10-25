@@ -1,12 +1,19 @@
 import React, { useState } from "react";
 import SalutationsComponent from "@/features/Employees/EmployeesSettings/Masters/Salutations/component/index";
-import { AntdForm } from "@/core/AntdWrappers";
+import { AntdForm, UploadChangeParam, UploadFile } from "@/core/AntdWrappers";
 import {
+  IBulkUploadResponse,
   IErrorResponse,
   ISalutationResponse,
   ISalutationsPayload,
 } from "@/features/Employees/EmployeesSettings/Masters/Salutations/Salutations";
-import { useCreateSalutationsMutation, useFetchSalutationsQuery } from "../api";
+import {
+  useCreateSalutationsMutation,
+  useFetchSalutationsQuery,
+  useImportBulkSalutationDataMutation,
+  useLazyDownloadBulkSalutationCreateTemplateQuery,
+  useUploadBulkSalutationsDataMutation,
+} from "../api";
 
 const SalutationsContainer: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -18,6 +25,20 @@ const SalutationsContainer: React.FC = () => {
 
   // Search state
   const [searchTerm, setSearchTerm] = useState<string>("");
+
+  // bulk statuses
+  const [isBulkCreateModalOpen, setIsBulkCreateModalOpen] = useState(false);
+  const toggleBulkCreateModal = () => setIsBulkCreateModalOpen(!isBulkCreateModalOpen);
+
+  const [isBulkCreateStep1, setIsBulkCreateStep1] = useState(true);
+  const handleBulkCreateSelectedStep = () => setIsBulkCreateStep1(!isBulkCreateStep1);
+
+  const [bulkSalutationResponse, setBulkSalutationResponse] = useState<IBulkUploadResponse | null>(null);
+  const [formData, setFormData] = useState<FormData | null>(null);
+
+  const [triggerDownload] = useLazyDownloadBulkSalutationCreateTemplateQuery();
+  const [uploadFile] = useUploadBulkSalutationsDataMutation();
+  const [importSalutationMutation] = useImportBulkSalutationDataMutation();
 
   // table change function
   const handleTableChange = (pagination: { current?: number; pageSize?: number }) => {
@@ -90,6 +111,51 @@ const SalutationsContainer: React.FC = () => {
     }
   };
 
+  // Bulk operations
+  const handleOnImportSubmit = async () => {
+    if (formData) {
+      const response = await importSalutationMutation(formData);
+      if (response?.data?.success) {
+        setIsBulkCreateStep1(true);
+        toggleBulkCreateModal();
+        setBulkSalutationResponse(null);
+      }
+    }
+  };
+
+  const handleOnDownload = async () => {
+    const response = await triggerDownload().unwrap();
+    // Create a Blob URL and download the file
+    const url = window.URL.createObjectURL(new Blob([response]));
+    const link = document.createElement("a");
+    link.href = url;
+    link.setAttribute("download", "salutations.xlsx");
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    window.URL.revokeObjectURL(url);
+  };
+
+  const handleFileUpload = async (info: UploadChangeParam<UploadFile<File>>) => {
+    const file = info.fileList[0]?.originFileObj;
+    if (file) {
+      setIsBulkCreateStep1(false);
+      const formDataObj = new FormData();
+      formDataObj?.append("file", file);
+      setFormData(formDataObj);
+      const response: { data?: IBulkUploadResponse | void; error?: unknown } = await uploadFile(formDataObj);
+      if (response?.data?.success) {
+        setBulkSalutationResponse(response?.data);
+      }
+    }
+  };
+
+  const handleBulkCreateCancel = () => {
+    toggleBulkCreateModal();
+    setIsBulkCreateStep1(true);
+    setBulkSalutationResponse(null);
+  };
+
   return (
     <SalutationsComponent
       form={form}
@@ -107,6 +173,16 @@ const SalutationsContainer: React.FC = () => {
       setPageSize={setPageSize}
       handleTableChange={handleTableChange}
       handleOnSearch={handleOnSearch}
+      //
+      handleBulkCreateSelectedStep={handleBulkCreateSelectedStep}
+      handleOnDownload={handleOnDownload}
+      handleFileUpload={handleFileUpload}
+      handleBulkCreateCancel={handleBulkCreateCancel}
+      bulkSalutationResponse={bulkSalutationResponse}
+      toggleBulkCreateModal={toggleBulkCreateModal}
+      handleOnImportSubmit={handleOnImportSubmit}
+      isBulkCreateModalOpen={isBulkCreateModalOpen}
+      isBulkCreateStep1={isBulkCreateStep1}
     />
   );
 };

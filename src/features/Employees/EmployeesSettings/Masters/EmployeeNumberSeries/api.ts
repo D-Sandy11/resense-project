@@ -4,12 +4,13 @@ import axiosBaseQuery from "@/axiosconfig/baseQuery";
 import { GET, POST, PUT, DELETE } from "@/utils/constants/apiConstants";
 import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
 import { EMPLOYEE_MASTERS } from "@/utils/constants/urlConstant";
+
 import {
   ICreateEmployeeNumberSeriesRequest,
   IEmployeeNumberSeriesFetchData,
   IEmployeeNumberSeriesResponseData,
   IEmployeeNumberSeriesSingleFetch,
-} from "./EmployeeNumberSeries";
+} from "@/features/Employees/EmployeesSettings/Masters/EmployeeNumberSeries/EmployeeNumberSeries";
 
 const { EMPLOYEE_NUMBER_SERIES } = API_TAG_TYPES;
 const { EMP_NUMBER_SERIES } = EMPLOYEE_MASTERS;

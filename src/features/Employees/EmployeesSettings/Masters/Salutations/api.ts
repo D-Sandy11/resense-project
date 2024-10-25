@@ -5,6 +5,7 @@ import { GET, POST, PUT, DELETE } from "@/utils/constants/apiConstants";
 import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
 import { EMPLOYEE_MASTERS } from "@/utils/constants/urlConstant";
 import {
+  IBulkUploadResponse,
   ISalutationFetchData,
   ISalutationResponseData,
   ISalutationsPayload,
@@ -12,7 +13,7 @@ import {
 } from "./Salutations";
 
 const { SALUTATIONS } = API_TAG_TYPES;
-const { EMP_SALUTATIONS } = EMPLOYEE_MASTERS;
+const { EMP_SALUTATIONS, DOWNLOAD_BULK_SALUTATIONS, UPLOAD_BULK_SALUTATION } = EMPLOYEE_MASTERS;
 
 const salutationsApi = createApi({
   reducerPath: "salutationsApi",
@@ -65,6 +66,33 @@ const salutationsApi = createApi({
       }),
       invalidatesTags: [SALUTATIONS],
     }),
+
+    downloadBulkSalutationCreateTemplate: builder.query<Blob, void>({
+      query: () => ({
+        url: `${DOWNLOAD_BULK_SALUTATIONS}`,
+        method: GET,
+        responseType: "blob",
+      }),
+    }),
+
+    uploadBulkSalutationsData: builder.mutation<IBulkUploadResponse, FormData>({
+      query: (formDataObj) => ({
+        url: `${UPLOAD_BULK_SALUTATION}/upload`,
+        method: POST,
+        data: formDataObj,
+        showSuccesNotification: true,
+      }),
+    }),
+
+    importBulkSalutationData: builder.mutation<IBulkUploadResponse, FormData>({
+      query: (formData) => ({
+        url: `${UPLOAD_BULK_SALUTATION}/import`,
+        method: POST,
+        data: formData,
+        showSuccesNotification: true,
+      }),
+      invalidatesTags: [SALUTATIONS],
+    }),
   }),
 });
 
@@ -74,6 +102,9 @@ export const {
   useFetchSingleSalutationQuery,
   useDeleteSalutationMutation,
   useUpdateSalutationMutation,
+  useLazyDownloadBulkSalutationCreateTemplateQuery,
+  useUploadBulkSalutationsDataMutation,
+  useImportBulkSalutationDataMutation,
 } = salutationsApi;
 
 export default salutationsApi;

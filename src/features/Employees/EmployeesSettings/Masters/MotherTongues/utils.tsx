@@ -16,15 +16,28 @@ const onCellStyle = (minWidth: number) => ({
   }),
 });
 
-export const motherTonguesActionList = (is_deleteable: boolean): IAction[] => {
-  const actions = [];
+export const motherTonguesActionList = (
+  is_editable: boolean,
+  is_deleteable: boolean,
+  is_seeded: boolean,
+): IAction[] => {
+  const actions: IAction[] = [];
 
-  actions.push({
-    key: EDIT,
-    value: "modal.edit",
-    modalTitle: "employeeMasters.motherTongues.editb",
-  });
+  // If seeded, return an empty action list
+  if (is_seeded) {
+    return actions;
+  }
 
+  // Add edit action if the item is editable
+  if (is_editable) {
+    actions.push({
+      key: EDIT,
+      value: "modal.edit",
+      modalTitle: "employeeMasters.motherTongues.editb",
+    });
+  }
+
+  // Add delete action if the item is deleteable
   if (is_deleteable) {
     actions.push({
       key: DELETE,
@@ -51,8 +64,9 @@ export const motherTongueColumns = (): IMotherTongueColumns[] => [
     ...onCellStyle(70),
 
     render: (_: string, item: IMotherTongueResponse) => {
-      const isDeleteable = item.attributes.is_deleteable;
-      const actionList = motherTonguesActionList(isDeleteable ?? false);
+      const { is_editable, is_deleteable, is_seeded } = item.attributes;
+
+      const actionList = motherTonguesActionList(is_editable ?? false, is_deleteable ?? false, is_seeded ?? false);
       return <MotherTonguesActionPopoverContainer item={item} actionList={actionList} />;
     },
   },

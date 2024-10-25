@@ -7,8 +7,12 @@ import { religionColumns } from "@/features/Employees/EmployeesSettings/Masters/
 import { CREATE_RELIGIONS } from "@/features/Employees/EmployeesSettings/Masters/Religions/constants";
 import NewCustomModal from "@/shared/NewCustomModal";
 import ReligionsModalBody from "@/features/Employees/EmployeesSettings/Masters/Religions/component/ReligionsModalBody";
-import { SearchOutlined } from "@/core/AntdIconsWrappers";
+import { DiffOutlined, SearchOutlined } from "@/core/AntdIconsWrappers";
 import { themeConfig } from "@/ThemeConfig";
+import CustomModal from "@/shared/CustomModal";
+import { tableColumns } from "../../Salutations/utils";
+import BulkCreateUploadAndInstructionsModal from "../../Salutations/component/BulkCreateUploadAndInstructionsModal";
+import BulkCreatePreviewAndImportDataModal from "../../Salutations/component/BulkCreateAndPreview";
 
 const { Text } = AntdTypography;
 const formName = CREATE_RELIGIONS;
@@ -28,6 +32,16 @@ const ReligionsComponent: React.FC<IReligionsComponent> = ({
   setPageSize,
   handleTableChange,
   handleOnSearch,
+
+  handleBulkCreateSelectedStep,
+  handleOnDownload,
+  handleFileUpload,
+  handleBulkCreateCancel,
+  bulkReligionResponse,
+  toggleBulkCreateModal,
+  handleOnImportSubmit,
+  isBulkCreateModalOpen,
+  isBulkCreateStep1,
 }) => {
   return (
     <AntdFlex vertical gap="middle" className="flex-1 ovf-y p-1">
@@ -54,7 +68,9 @@ const ReligionsComponent: React.FC<IReligionsComponent> = ({
 
         <AntdFlex gap="small" align="center">
           {/* Import button */}
-          <AntdButton disabled>{translator("employeeMasters.religions.import")}</AntdButton>
+          <AntdButton type="link" icon={<DiffOutlined />} onClick={toggleBulkCreateModal}>
+            {translator("employeeMasters.religions.import")}
+          </AntdButton>
 
           {/* Add Religion */}
           <AntdButton onClick={toggleModalOpen} type="primary">
@@ -106,6 +122,36 @@ const ReligionsComponent: React.FC<IReligionsComponent> = ({
             handleFormSubmit={handleFormSubmit}
           />
         </NewCustomModal>
+      )}
+
+      {isBulkCreateModalOpen && (
+        <CustomModal
+          className="full-screen-modal"
+          title={translator("employeeMasters.religions.createBulkReligionsTitle")}
+          isOpen={isBulkCreateModalOpen}
+          footer={null}
+          closable={true}
+          primaryButtonText={translator("employee.employeeRecord.modal.importButton")}
+          cancelText={translator("employee.employeeRecord.modal.cancelButton")}
+          handlePrimaryButtonClick={handleOnImportSubmit}
+          isPrimaryButtonDisabled={!bulkReligionResponse?.can_import}
+          handleOnCancel={handleBulkCreateCancel}
+        >
+          {isBulkCreateStep1 ? (
+            <BulkCreateUploadAndInstructionsModal
+              handleOnDownload={handleOnDownload}
+              handleFileUpload={handleFileUpload}
+            />
+          ) : (
+            <BulkCreatePreviewAndImportDataModal
+              tableColumns={tableColumns}
+              handleFileUpload={handleFileUpload}
+              bulkEmployeeResponse={bulkReligionResponse}
+              handleBulkCreateSelectedStep={handleBulkCreateSelectedStep}
+              employeesFormFields={undefined}
+            />
+          )}
+        </CustomModal>
       )}
     </AntdFlex>
   );

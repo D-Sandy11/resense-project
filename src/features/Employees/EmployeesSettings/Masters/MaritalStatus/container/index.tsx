@@ -1,13 +1,20 @@
 import React, { useState } from "react";
 
-import { AntdForm } from "@/core/AntdWrappers";
+import { AntdForm, UploadChangeParam, UploadFile } from "@/core/AntdWrappers";
 import {
   IErrorResponse,
   IMaritalStatusPayload,
   IMaritalStatusResponse,
 } from "@/features/Employees/EmployeesSettings/Masters/MaritalStatus/MaritalStatus";
 import MaritalStatusComponent from "@/features/Employees/EmployeesSettings/Masters/MaritalStatus/component";
-import { useCreateMaritalStatusesMutation, useFetchMaritalStatusesQuery } from "../api";
+import {
+  useCreateMaritalStatusesMutation,
+  useFetchMaritalStatusesQuery,
+  useImportBulkMaritalStatusDataMutation,
+  useLazyDownloadBulkMaritalStatusCreateTemplateQuery,
+  useUploadBulkMaritalStatusDataMutation,
+} from "../api";
+import { IBulkUploadResponse } from "../../Salutations/Salutations";
 
 const MaritalStatusContainer: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -19,6 +26,20 @@ const MaritalStatusContainer: React.FC = () => {
 
   // Search state
   const [searchTerm, setSearchTerm] = useState<string>("");
+
+  // bulk statuses
+  const [isBulkCreateModalOpen, setIsBulkCreateModalOpen] = useState(false);
+  const toggleBulkCreateModal = () => setIsBulkCreateModalOpen(!isBulkCreateModalOpen);
+
+  const [isBulkCreateStep1, setIsBulkCreateStep1] = useState(true);
+  const handleBulkCreateSelectedStep = () => setIsBulkCreateStep1(!isBulkCreateStep1);
+
+  const [bulkMaritalStatusResponse, setBulkMaritalStatusResponse] = useState<IBulkUploadResponse | null>(null);
+  const [formData, setFormData] = useState<FormData | null>(null);
+
+  const [triggerDownload] = useLazyDownloadBulkMaritalStatusCreateTemplateQuery();
+  const [uploadFile] = useUploadBulkMaritalStatusDataMutation();
+  const [importMaritalStatusMutation] = useImportBulkMaritalStatusDataMutation();
 
   // table change function
   const handleTableChange = (pagination: { current?: number; pageSize?: number }) => {
@@ -62,7 +83,6 @@ const MaritalStatusContainer: React.FC = () => {
   };
 
   const handleFormSubmit = async (values: IMaritalStatusPayload) => {
-    console.log("Submitted values:", values);
     const response = await createMaritalStatuses(values);
 
     if (response?.data?.success) {
@@ -79,10 +99,51 @@ const MaritalStatusContainer: React.FC = () => {
     }
   };
 
-  // // Handle search input change
-  // const handleOnSearch = (value: string) => {
-  //   setSearchTerm(value.toLowerCase());
-  // };
+  // Bulk operations
+  // handle on import bulk employees
+  const handleOnImportSubmit = async () => {
+    if (formData) {
+      const response = await importMaritalStatusMutation(formData);
+      if (response?.data?.success) {
+        setIsBulkCreateStep1(true);
+        toggleBulkCreateModal();
+        setBulkMaritalStatusResponse(null);
+      }
+    }
+  };
+
+  const handleOnDownload = async () => {
+    const response = await triggerDownload().unwrap();
+    // Create a Blob URL and download the file
+    const url = window.URL.createObjectURL(new Blob([response]));
+    const link = document.createElement("a");
+    link.href = url;
+    link.setAttribute("download", "maritalStatus.xlsx");
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    window.URL.revokeObjectURL(url);
+  };
+
+  const handleFileUpload = async (info: UploadChangeParam<UploadFile<File>>) => {
+    const file = info.fileList[0]?.originFileObj;
+    if (file) {
+      setIsBulkCreateStep1(false);
+      const formDataObj = new FormData();
+      formDataObj?.append("file", file);
+      setFormData(formDataObj);
+      const response: { data?: IBulkUploadResponse | void; error?: unknown } = await uploadFile(formDataObj);
+      if (response?.data?.success) {
+        setBulkMaritalStatusResponse(response?.data);
+      }
+    }
+  };
+
+  const handleBulkCreateCancel = () => {
+    toggleBulkCreateModal();
+    setIsBulkCreateStep1(true);
+    setBulkMaritalStatusResponse(null);
+  };
 
   return (
     <MaritalStatusComponent
@@ -99,6 +160,15 @@ const MaritalStatusContainer: React.FC = () => {
       setPageSize={setPageSize}
       handleTableChange={handleTableChange}
       handleOnSearch={handleOnSearch}
+      handleBulkCreateSelectedStep={handleBulkCreateSelectedStep}
+      handleOnDownload={handleOnDownload}
+      handleFileUpload={handleFileUpload}
+      handleBulkCreateCancel={handleBulkCreateCancel}
+      bulkMaritalStatusResponse={bulkMaritalStatusResponse}
+      toggleBulkCreateModal={toggleBulkCreateModal}
+      handleOnImportSubmit={handleOnImportSubmit}
+      isBulkCreateModalOpen={isBulkCreateModalOpen}
+      isBulkCreateStep1={isBulkCreateStep1}
     />
   );
 };

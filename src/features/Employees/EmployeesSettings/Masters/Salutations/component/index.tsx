@@ -3,12 +3,15 @@ import translator from "@/i18n/translator";
 import React from "react";
 import { ISalutationsComponent } from "@/features/Employees/EmployeesSettings/Masters/Salutations/Salutations";
 import { CustomTable } from "@/shared/CustomTable";
-import { salutationsColumns } from "@/features/Employees/EmployeesSettings/Masters/Salutations/utils";
+import { salutationsColumns, tableColumns } from "@/features/Employees/EmployeesSettings/Masters/Salutations/utils";
 import { CREATE_SALUTATIONS } from "@/features/Employees/EmployeesSettings/Masters/Salutations/constants";
 import NewCustomModal from "@/shared/NewCustomModal";
 import SalutationsModalBody from "@/features/Employees/EmployeesSettings/Masters/Salutations/component/SalutationsModalBody";
-import { SearchOutlined } from "@/core/AntdIconsWrappers";
+import { DiffOutlined, SearchOutlined } from "@/core/AntdIconsWrappers";
 import { themeConfig } from "@/ThemeConfig";
+import CustomModal from "@/shared/CustomModal";
+import BulkCreateUploadAndInstructionsModal from "@/features/Employees/EmployeesSettings/Masters/Salutations/component/BulkCreateUploadAndInstructionsModal";
+import BulkCreatePreviewAndImportDataModal from "@/features/Employees/EmployeesSettings/Masters/Salutations/component/BulkCreateAndPreview";
 
 const { Text } = AntdTypography;
 const formName = CREATE_SALUTATIONS;
@@ -29,6 +32,16 @@ const SalutationsComponent: React.FC<ISalutationsComponent> = ({
   setPageSize,
   handleTableChange,
   handleOnSearch,
+
+  handleBulkCreateSelectedStep,
+  handleOnDownload,
+  handleFileUpload,
+  handleBulkCreateCancel,
+  bulkSalutationResponse,
+  toggleBulkCreateModal,
+  handleOnImportSubmit,
+  isBulkCreateModalOpen,
+  isBulkCreateStep1,
 }) => {
   return (
     <AntdFlex vertical gap="middle" className="flex-1 ovf-y p-1">
@@ -55,7 +68,9 @@ const SalutationsComponent: React.FC<ISalutationsComponent> = ({
 
         <AntdFlex gap="small" align="center">
           {/* Import button */}
-          <AntdButton disabled>{translator("employeeMasters.salutations.import")}</AntdButton>
+          <AntdButton type="link" icon={<DiffOutlined />} onClick={toggleBulkCreateModal}>
+            {translator("employeeMasters.salutations.import")}
+          </AntdButton>
 
           {/* Add New Salutation */}
           <AntdButton onClick={toggleModalOpen} type="primary">
@@ -110,6 +125,36 @@ const SalutationsComponent: React.FC<ISalutationsComponent> = ({
             // handleFormSubmit={handleFormSubmit}
           />
         </NewCustomModal>
+      )}
+
+      {isBulkCreateModalOpen && (
+        <CustomModal
+          className="full-screen-modal"
+          title={translator("employeeMasters.salutations.createBulkSalutationsTitle")}
+          isOpen={isBulkCreateModalOpen}
+          footer={null}
+          closable={true}
+          primaryButtonText={translator("employee.employeeRecord.modal.importButton")}
+          cancelText={translator("employee.employeeRecord.modal.cancelButton")}
+          handlePrimaryButtonClick={handleOnImportSubmit}
+          isPrimaryButtonDisabled={!bulkSalutationResponse?.can_import}
+          handleOnCancel={handleBulkCreateCancel}
+        >
+          {isBulkCreateStep1 ? (
+            <BulkCreateUploadAndInstructionsModal
+              handleOnDownload={handleOnDownload}
+              handleFileUpload={handleFileUpload}
+            />
+          ) : (
+            <BulkCreatePreviewAndImportDataModal
+              tableColumns={tableColumns}
+              handleFileUpload={handleFileUpload}
+              bulkEmployeeResponse={bulkSalutationResponse}
+              handleBulkCreateSelectedStep={handleBulkCreateSelectedStep}
+              employeesFormFields={undefined}
+            />
+          )}
+        </CustomModal>
       )}
     </AntdFlex>
   );

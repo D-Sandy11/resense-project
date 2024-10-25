@@ -1,15 +1,21 @@
-import { AntdButton, AntdCol, AntdFlex, AntdInput, AntdRow, AntdTypography } from "@/core/AntdWrappers";
-import translator from "@/i18n/translator";
 import React from "react";
+
 import { ICastesComponent } from "@/features/Employees/EmployeesSettings/Masters/Castes/Castes";
-import { CustomTable } from "@/shared/CustomTable";
-import { castesColumns } from "@/features/Employees/EmployeesSettings/Masters/Castes/utils";
-import { CREATE_CASTES } from "@/features/Employees/EmployeesSettings/Masters/Castes/constants";
-import NewCustomModal from "@/shared/NewCustomModal";
 import CastesModalBody from "@/features/Employees/EmployeesSettings/Masters/Castes/component/CastesModalBody";
-import { SearchOutlined } from "@/core/AntdIconsWrappers";
+import BulkCreateUploadAndInstructionsModal from "@/features/Employees/EmployeesSettings/Masters/Salutations/component/BulkCreateUploadAndInstructionsModal";
+import BulkCreatePreviewAndImportDataModal from "@/features/Employees/EmployeesSettings/Masters/Salutations/component/BulkCreateAndPreview";
+
+import { AntdButton, AntdCol, AntdFlex, AntdInput, AntdRow, AntdTypography } from "@/core/AntdWrappers";
+import { DiffOutlined, SearchOutlined } from "@/core/AntdIconsWrappers";
+import { CustomTable } from "@/shared/CustomTable";
+import NewCustomModal from "@/shared/NewCustomModal";
+import CustomModal from "@/shared/CustomModal";
+import translator from "@/i18n/translator";
 import { themeConfig } from "@/ThemeConfig";
 
+import { castesColumns, casteTableColumns } from "@/features/Employees/EmployeesSettings/Masters/Castes/utils";
+
+import { CREATE_CASTES } from "@/features/Employees/EmployeesSettings/Masters/Castes/constants";
 const { Text } = AntdTypography;
 const formName = CREATE_CASTES;
 
@@ -28,6 +34,16 @@ const CastesComponent: React.FC<ICastesComponent> = ({
   setPageSize,
   handleTableChange,
   handleOnSearch,
+
+  handleBulkCreateSelectedStep,
+  handleOnDownload,
+  handleFileUpload,
+  handleBulkCreateCancel,
+  bulkCastesResponse,
+  toggleBulkCreateModal,
+  handleOnImportSubmit,
+  isBulkCreateModalOpen,
+  isBulkCreateStep1,
 }) => {
   return (
     <AntdFlex vertical gap="middle" className="flex-1 ovf-y p-1">
@@ -54,7 +70,9 @@ const CastesComponent: React.FC<ICastesComponent> = ({
 
         <AntdFlex gap="small" align="center">
           {/* Import button */}
-          <AntdButton disabled>{translator("employeeMasters.castes.import")}</AntdButton>
+          <AntdButton type="link" icon={<DiffOutlined />} onClick={toggleBulkCreateModal}>
+            {translator("employeeMasters.castes.import")}
+          </AntdButton>
 
           {/* Add Caste */}
           <AntdButton onClick={toggleModalOpen} type="primary">
@@ -107,6 +125,36 @@ const CastesComponent: React.FC<ICastesComponent> = ({
             religionsValueLabelData={religionsValueLabelData || []}
           />
         </NewCustomModal>
+      )}
+
+      {isBulkCreateModalOpen && (
+        <CustomModal
+          className="full-screen-modal"
+          title={translator("employeeMasters.castes.createBulkCastes")}
+          isOpen={isBulkCreateModalOpen}
+          footer={null}
+          closable={true}
+          primaryButtonText={translator("employee.employeeRecord.modal.importButton")}
+          cancelText={translator("employee.employeeRecord.modal.cancelButton")}
+          handlePrimaryButtonClick={handleOnImportSubmit}
+          isPrimaryButtonDisabled={!bulkCastesResponse?.can_import}
+          handleOnCancel={handleBulkCreateCancel}
+        >
+          {isBulkCreateStep1 ? (
+            <BulkCreateUploadAndInstructionsModal
+              handleOnDownload={handleOnDownload}
+              handleFileUpload={handleFileUpload}
+            />
+          ) : (
+            <BulkCreatePreviewAndImportDataModal
+              tableColumns={casteTableColumns}
+              handleFileUpload={handleFileUpload}
+              bulkEmployeeResponse={bulkCastesResponse}
+              handleBulkCreateSelectedStep={handleBulkCreateSelectedStep}
+              employeesFormFields={undefined}
+            />
+          )}
+        </CustomModal>
       )}
     </AntdFlex>
   );

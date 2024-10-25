@@ -10,9 +10,10 @@ import {
   IMaritalStatusResponseData,
   IMaritalStatusSingleFetchData,
 } from "./MaritalStatus";
+import { IBulkUploadResponse } from "../Salutations/Salutations";
 
 const { MARITAL_STATUS } = API_TAG_TYPES;
-const { EMP_MARITAL_STATUS } = EMPLOYEE_MASTERS;
+const { EMP_MARITAL_STATUS, DOWNLOAD_BULK_MARITAL_STATUS, UPLOAD_BULK_MARITAL_STATUS } = EMPLOYEE_MASTERS;
 
 const maritalStatusApi = createApi({
   reducerPath: "maritalStatusApi",
@@ -66,6 +67,33 @@ const maritalStatusApi = createApi({
       }),
       invalidatesTags: [MARITAL_STATUS],
     }),
+
+    downloadBulkMaritalStatusCreateTemplate: builder.query<Blob, void>({
+      query: () => ({
+        url: `${DOWNLOAD_BULK_MARITAL_STATUS}`,
+        method: GET,
+        responseType: "blob",
+      }),
+    }),
+
+    uploadBulkMaritalStatusData: builder.mutation<IBulkUploadResponse, FormData>({
+      query: (formDataObj) => ({
+        url: `${UPLOAD_BULK_MARITAL_STATUS}/upload`,
+        method: POST,
+        data: formDataObj,
+        showSuccesNotification: true,
+      }),
+    }),
+
+    importBulkMaritalStatusData: builder.mutation<IBulkUploadResponse, FormData>({
+      query: (formData) => ({
+        url: `${UPLOAD_BULK_MARITAL_STATUS}/import`,
+        method: POST,
+        data: formData,
+        showSuccesNotification: true,
+      }),
+      invalidatesTags: [MARITAL_STATUS],
+    }),
   }),
 });
 
@@ -75,6 +103,10 @@ export const {
   useFetchSingleMaritalStatusQuery,
   useDeleteMaritalStatusMutation,
   useUpdateMaritalStatusMutation,
+
+  useLazyDownloadBulkMaritalStatusCreateTemplateQuery,
+  useImportBulkMaritalStatusDataMutation,
+  useUploadBulkMaritalStatusDataMutation,
 } = maritalStatusApi;
 
 export default maritalStatusApi;

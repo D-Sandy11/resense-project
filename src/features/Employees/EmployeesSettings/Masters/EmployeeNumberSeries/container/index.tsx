@@ -1,16 +1,21 @@
-import { AntdForm } from "@/core/AntdWrappers";
 import React, { useState } from "react";
+
+import { AntdForm } from "@/core/AntdWrappers";
+
 import EmployeeNumberSeriesComponent from "@/features/Employees/EmployeesSettings/Masters/EmployeeNumberSeries/component";
+
 import {
   useCreateEmployeeNumberSeriesMutation,
   useFetchEmployeeNumberSeriesQuery,
 } from "@/features/Employees/EmployeesSettings/Masters/EmployeeNumberSeries/api";
+
 import {
   ICreateEmployeeNumberSeriesRequest,
   IEmployeeNumberSeriesResponse,
   IErrorResponse,
 } from "@/features/Employees/EmployeesSettings/Masters/EmployeeNumberSeries/EmployeeNumberSeries";
-import { ACTIVE, INACTIVE } from "../constants";
+
+import { ACTIVE, INACTIVE } from "@/features/Employees/EmployeesSettings/Masters/EmployeeNumberSeries/constants";
 
 const EmployeeNumberSeriesContainer: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -73,7 +78,6 @@ const EmployeeNumberSeriesContainer: React.FC = () => {
       description: values.description || "",
     };
 
-    console.log("Submitted values:", values);
     const response = await createEmployeeNumberSeries(transformedValues);
 
     if (response?.data?.success) {

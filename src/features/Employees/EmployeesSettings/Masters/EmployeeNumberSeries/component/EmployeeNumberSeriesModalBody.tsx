@@ -1,3 +1,6 @@
+import React, { useCallback, useEffect } from "react";
+import { Rule } from "antd/es/form";
+
 import {
   AntdCol,
   AntdFlex,
@@ -9,12 +12,15 @@ import {
   AntdTypography,
 } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
-import React, { useCallback, useEffect } from "react";
-import { IEmployeeNumberSeriesModalBody } from "../EmployeeNumberSeries";
+
+import {
+  digitsOptions,
+  validateNextNumber,
+} from "@/features/Employees/EmployeesSettings/Masters/EmployeeNumberSeries/utils";
+
+import { ACTIVE, INITIAL_VALUES } from "@/features/Employees/EmployeesSettings/Masters/EmployeeNumberSeries/constants";
+import { IEmployeeNumberSeriesModalBody } from "@/features/Employees/EmployeesSettings/Masters/EmployeeNumberSeries/EmployeeNumberSeries";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
-import { digitsOptions, validateNextNumber } from "../utils";
-import { Rule } from "antd/es/form";
-import { ACTIVE, INITIAL_VALUES } from "../constants";
 
 const { Text } = AntdTypography;
 const { Item } = AntdForm;

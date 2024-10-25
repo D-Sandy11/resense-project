@@ -1,4 +1,5 @@
 import React, { useEffect } from "react";
+
 import {
   AntdCard,
   AntdCol,
@@ -11,10 +12,15 @@ import {
   AntdButton,
   AntdDivider,
 } from "@/core/AntdWrappers";
+
 import translator from "@/i18n/translator";
+
 import { ICastesModalBody } from "@/features/Employees/EmployeesSettings/Masters/Castes/Castes";
+
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
+
 import { DELETE_BUTTON } from "@/assets/all-svg";
+
 import { PlusOutlined } from "@/core/AntdIconsWrappers";
 
 const { Text } = AntdTypography;

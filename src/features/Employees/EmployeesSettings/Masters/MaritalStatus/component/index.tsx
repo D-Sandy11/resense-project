@@ -7,8 +7,12 @@ import { maritalStatusColumns } from "@/features/Employees/EmployeesSettings/Mas
 import { CREATE_MARITAL_STATUS } from "@/features/Employees/EmployeesSettings/Masters/MaritalStatus/constants";
 import NewCustomModal from "@/shared/NewCustomModal";
 import MaritalStatusModalBody from "./MaritalStatusModalBody";
-import { SearchOutlined } from "@/core/AntdIconsWrappers";
+import { DiffOutlined, SearchOutlined } from "@/core/AntdIconsWrappers";
 import { themeConfig } from "@/ThemeConfig";
+import CustomModal from "@/shared/CustomModal";
+import BulkCreatePreviewAndImportDataModal from "../../Salutations/component/BulkCreateAndPreview";
+import BulkCreateUploadAndInstructionsModal from "../../Salutations/component/BulkCreateUploadAndInstructionsModal";
+import { tableColumns } from "../../Salutations/utils";
 
 const { Text } = AntdTypography;
 const formName = CREATE_MARITAL_STATUS;
@@ -27,6 +31,16 @@ const MaritalStatusComponent: React.FC<IMaritalStatusComponent> = ({
   setPageSize,
   handleTableChange,
   handleOnSearch,
+
+  handleBulkCreateSelectedStep,
+  handleOnDownload,
+  handleFileUpload,
+  handleBulkCreateCancel,
+  bulkMaritalStatusResponse,
+  toggleBulkCreateModal,
+  handleOnImportSubmit,
+  isBulkCreateModalOpen,
+  isBulkCreateStep1,
 }) => {
   return (
     <AntdFlex vertical gap="middle" className="flex-1 ovf-y p-1">
@@ -53,7 +67,9 @@ const MaritalStatusComponent: React.FC<IMaritalStatusComponent> = ({
 
         <AntdFlex gap="small" align="center">
           {/* Import button */}
-          <AntdButton disabled>{translator("employeeMasters.maritalStatus.import")}</AntdButton>
+          <AntdButton type="link" icon={<DiffOutlined />} onClick={toggleBulkCreateModal}>
+            {translator("employeeMasters.maritalStatus.import")}
+          </AntdButton>
 
           {/* Add New Marital Status */}
           <AntdButton onClick={toggleModalOpen} type="primary">
@@ -105,6 +121,36 @@ const MaritalStatusComponent: React.FC<IMaritalStatusComponent> = ({
             handleFormSubmit={handleFormSubmit}
           />
         </NewCustomModal>
+      )}
+
+      {isBulkCreateModalOpen && (
+        <CustomModal
+          className="full-screen-modal"
+          title={translator("employeeMasters.maritalStatus.createBulkMaritalStatus")}
+          isOpen={isBulkCreateModalOpen}
+          footer={null}
+          closable={true}
+          primaryButtonText={translator("employee.employeeRecord.modal.importButton")}
+          cancelText={translator("employee.employeeRecord.modal.cancelButton")}
+          handlePrimaryButtonClick={handleOnImportSubmit}
+          isPrimaryButtonDisabled={!bulkMaritalStatusResponse?.can_import}
+          handleOnCancel={handleBulkCreateCancel}
+        >
+          {isBulkCreateStep1 ? (
+            <BulkCreateUploadAndInstructionsModal
+              handleOnDownload={handleOnDownload}
+              handleFileUpload={handleFileUpload}
+            />
+          ) : (
+            <BulkCreatePreviewAndImportDataModal
+              tableColumns={tableColumns}
+              handleFileUpload={handleFileUpload}
+              bulkEmployeeResponse={bulkMaritalStatusResponse}
+              handleBulkCreateSelectedStep={handleBulkCreateSelectedStep}
+              employeesFormFields={undefined}
+            />
+          )}
+        </CustomModal>
       )}
     </AntdFlex>
   );

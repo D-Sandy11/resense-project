@@ -1,14 +1,16 @@
 import React from "react";
+
 import { IEmployeeNumberSeriesComponent } from "@/features/Employees/EmployeesSettings/Masters/EmployeeNumberSeries/EmployeeNumberSeries";
+
 import { AntdButton, AntdCol, AntdFlex, AntdInput, AntdRow, AntdTypography } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
 import { SearchOutlined } from "@/core/AntdIconsWrappers";
 import { themeConfig } from "@/ThemeConfig";
 import { CustomTable } from "@/shared/CustomTable";
-import { employeeNumberSeriesColumns } from "../utils";
+import { employeeNumberSeriesColumns } from "@/features/Employees/EmployeesSettings/Masters/EmployeeNumberSeries/utils";
 import NewCustomModal from "@/shared/NewCustomModal";
-import { CREATE_EMPLOYEE_NUMBER_SERIES } from "../constants";
-import EmployeeNumberSeriesModalBody from "./EmployeeNumberSeriesModalBody";
+import { CREATE_EMPLOYEE_NUMBER_SERIES } from "@/features/Employees/EmployeesSettings/Masters/EmployeeNumberSeries/constants";
+import EmployeeNumberSeriesModalBody from "@/features/Employees/EmployeesSettings/Masters/EmployeeNumberSeries/component/EmployeeNumberSeriesModalBody";
 
 const { Text } = AntdTypography;
 const formName = CREATE_EMPLOYEE_NUMBER_SERIES;

@@ -1,11 +1,17 @@
+import { FormInstance } from "antd";
+import { Rule } from "antd/es/form";
+
 import translator from "@/i18n/translator";
 import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
 import { RIGHT } from "@/shared/CustomColumnSelector/constants";
-import { /*DELETE,*/ EDIT } from "./constants";
-import { IEmployeeNumberSeriesColumns, IEmployeeNumberSeriesResponse } from "./EmployeeNumberSeries";
-import { FormInstance } from "antd";
-import { Rule } from "antd/es/form";
-import EmployeeNumberSeriesActionPopoverContainer from "./container/EmployeeNumberSeriesActionPopoverContainer";
+import { EDIT } from "@/features/Employees/EmployeesSettings/Masters/EmployeeNumberSeries/constants";
+
+import {
+  IEmployeeNumberSeriesColumns,
+  IEmployeeNumberSeriesResponse,
+} from "@/features/Employees/EmployeesSettings/Masters/EmployeeNumberSeries/EmployeeNumberSeries";
+
+import EmployeeNumberSeriesActionPopoverContainer from "@/features/Employees/EmployeesSettings/Masters/EmployeeNumberSeries/container/EmployeeNumberSeriesActionPopoverContainer";
 
 const onCellStyle = (minWidth: number) => ({
   onCell: () => ({
@@ -37,7 +43,7 @@ export const digitsOptions = () => [
   },
 ];
 
-export const religionsActionList = (/*is_deleteable: boolean*/): IAction[] => {
+export const religionsActionList = (): IAction[] => {
   const actions = [];
 
   actions.push({
@@ -45,14 +51,6 @@ export const religionsActionList = (/*is_deleteable: boolean*/): IAction[] => {
     value: "modal.edit",
     modalTitle: "employeeMasters.religions.editb",
   });
-
-  // if (is_deleteable) {
-  // actions.push({
-  //   key: DELETE,
-  //   value: "modal.delete",
-  //   modalTitle: "employeeMasters.religions.deleteb",
-  // });
-  // }
 
   return actions;
 };
@@ -89,9 +87,7 @@ export const employeeNumberSeriesColumns = (): IEmployeeNumberSeriesColumns[] =>
     ...onCellStyle(10),
 
     render: (item: IEmployeeNumberSeriesResponse) => {
-      // console.log(item);
-      // const isDeleteable = item.attributes.is_deleteable;
-      const actionList = religionsActionList(/*isDeleteable ?? false*/);
+      const actionList = religionsActionList();
       return <EmployeeNumberSeriesActionPopoverContainer item={item} actionList={actionList} />;
     },
   },

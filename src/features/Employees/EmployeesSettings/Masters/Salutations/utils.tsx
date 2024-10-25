@@ -16,15 +16,22 @@ const onCellStyle = (minWidth: number) => ({
   }),
 });
 
-export const salutationsActionList = (is_deleteable: boolean): IAction[] => {
-  const actions = [];
+export const salutationsActionList = (is_editable: boolean, is_deleteable: boolean, is_seeded: boolean): IAction[] => {
+  const actions: IAction[] = [];
 
-  actions.push({
-    key: EDIT,
-    value: "modal.edit",
-    modalTitle: "employeeMasters.salutations.editb",
-  });
+  // If seeded, return an empty action list
+  if (is_seeded) {
+    return actions;
+  }
 
+  // Add edit action if the item is editable
+  if (is_editable) {
+    actions.push({
+      key: EDIT,
+      value: "modal.edit",
+      modalTitle: "employeeMasters.salutations.editb",
+    });
+  }
   if (is_deleteable) {
     actions.push({
       key: DELETE,
@@ -52,9 +59,23 @@ export const salutationsColumns = (): ISalutationColumns[] => [
     ...onCellStyle(10),
 
     render: (_: string, item: ISalutationResponse) => {
-      const isDeleteable = item.attributes.is_deleteable;
-      const actionList = salutationsActionList(isDeleteable ?? false);
+      const { is_editable, is_deleteable, is_seeded } = item.attributes;
+
+      const actionList = salutationsActionList(is_editable ?? false, is_deleteable ?? false, is_seeded ?? false);
       return <SalutationActionPopoverContainer item={item} actionList={actionList} />;
     },
+  },
+];
+
+export const tableColumns = [
+  {
+    title: translator("employeeMasters.salutations.name"),
+    dataIndex: ["name"],
+    key: "name",
+    fixed: "left",
+    width: 150,
+    checked: true,
+    visibility: "freeze",
+    render: (text: string) => text || "_",
   },
 ];

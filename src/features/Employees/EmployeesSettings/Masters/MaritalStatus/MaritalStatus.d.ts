@@ -14,6 +14,16 @@ export interface IMaritalStatusComponent {
   setPageSize: (number) => void;
   handleTableChange: (pagination: { current?: number; pageSize?: number }) => void;
   handleOnSearch: (value: string) => void;
+
+  handleFileUpload: (info: UploadChangeParam<UploadFile<File>>) => Promise<void>;
+  handleBulkCreateSelectedStep: () => void;
+  handleOnDownload: () => Promise<void>;
+  handleBulkCreateCancel: () => void;
+  bulkMaritalStatusResponse: IBulkUploadResponse | null;
+  toggleBulkCreateModal: () => void;
+  handleOnImportSubmit: () => Promise<void>;
+  isBulkCreateModalOpen: boolean;
+  isBulkCreateStep1: boolean;
 }
 
 export interface IMaritalStatusAttributes {

@@ -1,14 +1,23 @@
-import { AntdButton, AntdCol, AntdFlex, AntdInput, AntdRow, AntdTypography } from "@/core/AntdWrappers";
-import translator from "@/i18n/translator";
 import React from "react";
+
 import { ICasteCategoriesComponent } from "@/features/Employees/EmployeesSettings/Masters/CasteCategories/CasteCategories";
-import { CustomTable } from "@/shared/CustomTable";
+import CasteCategoriesModalBody from "@/features/Employees/EmployeesSettings/Masters/CasteCategories/component/CasteCategoriesModalBody";
+
+import { AntdButton, AntdCol, AntdFlex, AntdInput, AntdRow, AntdTypography } from "@/core/AntdWrappers";
+import { DiffOutlined, SearchOutlined } from "@/core/AntdIconsWrappers";
+
+import translator from "@/i18n/translator";
+import { themeConfig } from "@/ThemeConfig";
+
 import { casteCategoriesColumns } from "@/features/Employees/EmployeesSettings/Masters/CasteCategories/utils";
 import { CREATE_CASTE_CATEGORIES } from "@/features/Employees/EmployeesSettings/Masters/CasteCategories/constants";
+import { CustomTable } from "@/shared/CustomTable";
+import CustomModal from "@/shared/CustomModal";
 import NewCustomModal from "@/shared/NewCustomModal";
-import CasteCategoriesModalBody from "@/features/Employees/EmployeesSettings/Masters/CasteCategories/component/CasteCategoriesModalBody";
-import { SearchOutlined } from "@/core/AntdIconsWrappers";
-import { themeConfig } from "@/ThemeConfig";
+
+import BulkCreatePreviewAndImportDataModal from "@/features/Employees/EmployeesSettings/Masters/Salutations/component/BulkCreateAndPreview";
+import BulkCreateUploadAndInstructionsModal from "@/features/Employees/EmployeesSettings/Masters/Salutations/component/BulkCreateUploadAndInstructionsModal";
+import { tableColumns } from "@/features/Employees/EmployeesSettings/Masters/Salutations/utils";
 
 const { Text } = AntdTypography;
 const formName = CREATE_CASTE_CATEGORIES;
@@ -27,6 +36,16 @@ const CasteCategoriesComponent: React.FC<ICasteCategoriesComponent> = ({
   setPageSize,
   handleTableChange,
   handleOnSearch,
+
+  handleBulkCreateSelectedStep,
+  handleOnDownload,
+  handleFileUpload,
+  handleBulkCreateCancel,
+  bulkCasteCategoriesResponse,
+  toggleBulkCreateModal,
+  handleOnImportSubmit,
+  isBulkCreateModalOpen,
+  isBulkCreateStep1,
 }) => {
   return (
     <AntdFlex vertical gap="middle" className="flex-1 ovf-y p-1">
@@ -53,7 +72,9 @@ const CasteCategoriesComponent: React.FC<ICasteCategoriesComponent> = ({
 
         <AntdFlex gap="small" align="center">
           {/* Import button */}
-          <AntdButton disabled>{translator("employeeMasters.casteCategories.import")}</AntdButton>
+          <AntdButton type="link" icon={<DiffOutlined />} onClick={toggleBulkCreateModal}>
+            {translator("employeeMasters.casteCategories.import")}
+          </AntdButton>
 
           {/* Add Caste Category */}
           <AntdButton onClick={toggleModalOpen} type="primary">
@@ -105,6 +126,36 @@ const CasteCategoriesComponent: React.FC<ICasteCategoriesComponent> = ({
             handleFormSubmit={handleFormSubmit}
           />
         </NewCustomModal>
+      )}
+
+      {isBulkCreateModalOpen && (
+        <CustomModal
+          className="full-screen-modal"
+          title={translator("employeeMasters.casteCategories.createBulkCasteCategories")}
+          isOpen={isBulkCreateModalOpen}
+          footer={null}
+          closable={true}
+          primaryButtonText={translator("employee.employeeRecord.modal.importButton")}
+          cancelText={translator("employee.employeeRecord.modal.cancelButton")}
+          handlePrimaryButtonClick={handleOnImportSubmit}
+          isPrimaryButtonDisabled={!bulkCasteCategoriesResponse?.can_import}
+          handleOnCancel={handleBulkCreateCancel}
+        >
+          {isBulkCreateStep1 ? (
+            <BulkCreateUploadAndInstructionsModal
+              handleOnDownload={handleOnDownload}
+              handleFileUpload={handleFileUpload}
+            />
+          ) : (
+            <BulkCreatePreviewAndImportDataModal
+              tableColumns={tableColumns}
+              handleFileUpload={handleFileUpload}
+              bulkEmployeeResponse={bulkCasteCategoriesResponse}
+              handleBulkCreateSelectedStep={handleBulkCreateSelectedStep}
+              employeesFormFields={undefined}
+            />
+          )}
+        </CustomModal>
       )}
     </AntdFlex>
   );

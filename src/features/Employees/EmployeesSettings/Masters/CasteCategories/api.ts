@@ -9,10 +9,11 @@ import {
   ICasteCategoryFetchResponseData,
   ICasteCategoryResponseData,
   ICasteCategorySingleFetchData,
-} from "./CasteCategories";
+} from "@/features/Employees/EmployeesSettings/Masters/CasteCategories/CasteCategories";
+import { IBulkUploadResponse } from "@/features/Employees/EmployeesSettings/Masters/Salutations/Salutations";
 
 const { CASTE_CATEGORIES } = API_TAG_TYPES;
-const { EMP_CASTE_CATEGORIES } = EMPLOYEE_MASTERS;
+const { EMP_CASTE_CATEGORIES, UPLOAD_BULK_CASTE_CATEGORIES, DOWNLOAD_BULK_CASTE_CATEGORIES } = EMPLOYEE_MASTERS;
 
 const casteCategoriesApi = createApi({
   reducerPath: "casteCategoriesApi",
@@ -66,6 +67,33 @@ const casteCategoriesApi = createApi({
       }),
       invalidatesTags: [CASTE_CATEGORIES],
     }),
+
+    downloadBulkCasteCategoriesCreateTemplate: builder.query<Blob, void>({
+      query: () => ({
+        url: `${DOWNLOAD_BULK_CASTE_CATEGORIES}`,
+        method: GET,
+        responseType: "blob",
+      }),
+    }),
+
+    uploadBulkCasteCategoriesData: builder.mutation<IBulkUploadResponse, FormData>({
+      query: (formDataObj) => ({
+        url: `${UPLOAD_BULK_CASTE_CATEGORIES}/upload`,
+        method: POST,
+        data: formDataObj,
+        showSuccesNotification: true,
+      }),
+    }),
+
+    importBulkCasteCategoriesData: builder.mutation<IBulkUploadResponse, FormData>({
+      query: (formData) => ({
+        url: `${UPLOAD_BULK_CASTE_CATEGORIES}/import`,
+        method: POST,
+        data: formData,
+        showSuccesNotification: true,
+      }),
+      invalidatesTags: [CASTE_CATEGORIES],
+    }),
   }),
 });
 
@@ -75,6 +103,10 @@ export const {
   useFetchSingleCasteCategoryQuery,
   useDeleteCasteCategoryMutation,
   useUpdateCasteCategoryMutation,
+
+  useLazyDownloadBulkCasteCategoriesCreateTemplateQuery,
+  useUploadBulkCasteCategoriesDataMutation,
+  useImportBulkCasteCategoriesDataMutation,
 } = casteCategoriesApi;
 
 export default casteCategoriesApi;

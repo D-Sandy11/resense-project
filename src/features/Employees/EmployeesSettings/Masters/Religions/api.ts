@@ -10,9 +10,10 @@ import {
   IReligionsPayload,
   IReligionsSingleFetchData,
 } from "./Religions";
+import { IBulkUploadResponse } from "../Salutations/Salutations";
 
 const { RELIGIONS } = API_TAG_TYPES;
-const { EMP_RELIGIONS } = EMPLOYEE_MASTERS;
+const { EMP_RELIGIONS, UPLOAD_BULK_RELIGIONS, DOWNLOAD_BULK_RELIGIONS } = EMPLOYEE_MASTERS;
 
 const religionsApi = createApi({
   reducerPath: "religionsApi",
@@ -63,6 +64,33 @@ const religionsApi = createApi({
       }),
       invalidatesTags: [RELIGIONS],
     }),
+
+    downloadBulkCreateReligionTemplate: builder.query<Blob, void>({
+      query: () => ({
+        url: `${DOWNLOAD_BULK_RELIGIONS}`,
+        method: GET,
+        responseType: "blob",
+      }),
+    }),
+
+    uploadBulkReligionsData: builder.mutation<IBulkUploadResponse, FormData>({
+      query: (formDataObj) => ({
+        url: `${UPLOAD_BULK_RELIGIONS}/upload`,
+        method: POST,
+        data: formDataObj,
+        showSuccesNotification: true,
+      }),
+    }),
+
+    importBulkReligionData: builder.mutation<IBulkUploadResponse, FormData>({
+      query: (formData) => ({
+        url: `${UPLOAD_BULK_RELIGIONS}/import`,
+        method: POST,
+        data: formData,
+        showSuccesNotification: true,
+      }),
+      invalidatesTags: [RELIGIONS],
+    }),
   }),
 });
 
@@ -72,6 +100,9 @@ export const {
   useFetchSingleReligionQuery,
   useDeleteReligionMutation,
   useUpdateReligionMutation,
+  useLazyDownloadBulkCreateReligionTemplateQuery,
+  useUploadBulkReligionsDataMutation,
+  useImportBulkReligionDataMutation,
 } = religionsApi;
 
 export default religionsApi;

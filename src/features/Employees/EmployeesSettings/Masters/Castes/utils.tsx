@@ -1,9 +1,16 @@
-import translator from "@/i18n/translator";
-import { RIGHT } from "@/shared/CustomColumnSelector/constants";
-import { DELETE, EDIT } from "@/features/Employees/EmployeesSettings/Masters/Castes/constants";
-import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
 import CastesActionPopoverContainer from "@/features/Employees/EmployeesSettings/Masters/Castes/container/CastesActionPopoverContainer";
-import { ICasteColumns, ICasteResponse, IValueLabel } from "./Castes";
+
+import translator from "@/i18n/translator";
+import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
+import { RIGHT } from "@/shared/CustomColumnSelector/constants";
+
+import { DELETE, EDIT } from "@/features/Employees/EmployeesSettings/Masters/Castes/constants";
+
+import {
+  ICasteColumns,
+  ICasteResponse,
+  IValueLabel,
+} from "@/features/Employees/EmployeesSettings/Masters/Castes/Castes";
 
 const onCellStyle = (minWidth: number) => ({
   onCell: () => ({
@@ -13,15 +20,24 @@ const onCellStyle = (minWidth: number) => ({
   }),
 });
 
-export const castesActionList = (is_deleteable: boolean): IAction[] => {
-  const actions = [];
+export const castesActionList = (is_editable: boolean, is_deleteable: boolean, is_seeded: boolean): IAction[] => {
+  const actions: IAction[] = [];
 
-  actions.push({
-    key: EDIT,
-    value: "modal.edit",
-    modalTitle: "employeeMasters.castes.editb",
-  });
+  // If seeded, return an empty action list
+  if (is_seeded) {
+    return actions;
+  }
 
+  // Add edit action if the item is editable
+  if (is_editable) {
+    actions.push({
+      key: EDIT,
+      value: "modal.edit",
+      modalTitle: "employeeMasters.castes.editb",
+    });
+  }
+
+  // Add delete action if the item is deleteable
   if (is_deleteable) {
     actions.push({
       key: DELETE,
@@ -66,9 +82,33 @@ export const castesColumns = (religionData: IValueLabel[]): ICasteColumns[] => [
     ...onCellStyle(70),
 
     render: (_: string, item: ICasteResponse) => {
-      const isDeleteable = item.attributes.is_deleteable;
-      const actionList = castesActionList(isDeleteable ?? false);
+      const { is_editable, is_deleteable, is_seeded } = item.attributes;
+      const actionList = castesActionList(is_editable ?? false, is_deleteable ?? false, is_seeded ?? false);
       return <CastesActionPopoverContainer item={item} actionList={actionList} />;
     },
+  },
+];
+
+export const casteTableColumns = [
+  {
+    title: "Name",
+    dataIndex: ["name"],
+    key: "name",
+    fixed: "left",
+    width: 150,
+    checked: true,
+    visibility: "freeze",
+    render: (text: string) => text || "_",
+  },
+
+  {
+    title: "Religion",
+    dataIndex: ["religion"],
+    key: "religion",
+    fixed: "left",
+    width: 150,
+    checked: true,
+    visibility: "freeze",
+    render: (text: string) => text || "_",
   },
 ];

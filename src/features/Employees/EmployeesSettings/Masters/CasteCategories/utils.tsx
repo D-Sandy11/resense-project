@@ -16,14 +16,26 @@ const onCellStyle = (minWidth: number) => ({
   }),
 });
 
-export const casteCategoriesActionList = (is_deleteable: boolean): IAction[] => {
-  const actions = [];
+export const casteCategoriesActionList = (
+  is_editable: boolean,
+  is_deleteable: boolean,
+  is_seeded: boolean,
+): IAction[] => {
+  const actions: IAction[] = [];
 
-  actions.push({
-    key: EDIT,
-    value: "modal.edit",
-    modalTitle: "employeeMasters.casteCategories.editb",
-  });
+  // If seeded, return an empty action list
+  if (is_seeded) {
+    return actions;
+  }
+
+  // Add edit action if the item is editable
+  if (is_editable) {
+    actions.push({
+      key: EDIT,
+      value: "modal.edit",
+      modalTitle: "employeeMasters.casteCategories.editb",
+    });
+  }
 
   if (is_deleteable) {
     actions.push({
@@ -50,8 +62,9 @@ export const casteCategoriesColumns = (): ICasteCategoryColumns[] => [
     ...onCellStyle(70),
 
     render: (item: ICasteCategoryResponse) => {
-      const isDeleteable = item.attributes.is_deleteable;
-      const actionList = casteCategoriesActionList(isDeleteable ?? false);
+      const { is_editable, is_deleteable, is_seeded } = item.attributes;
+
+      const actionList = casteCategoriesActionList(is_editable ?? false, is_deleteable ?? false, is_seeded ?? false);
       return <CasteCategoryActionPopoverContainer item={item} actionList={actionList} />;
     },
   },

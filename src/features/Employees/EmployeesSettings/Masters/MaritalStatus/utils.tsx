@@ -16,15 +16,28 @@ const onCellStyle = (minWidth: number) => ({
   }),
 });
 
-export const maritalStatusActionList = (is_deleteable: boolean): IAction[] => {
-  const actions = [];
+export const maritalStatusActionList = (
+  is_editable: boolean,
+  is_deleteable: boolean,
+  is_seeded: boolean,
+): IAction[] => {
+  const actions: IAction[] = [];
 
-  actions.push({
-    key: EDIT,
-    value: "modal.edit",
-    modalTitle: "employeeMasters.maritalStatus.editb",
-  });
+  // If seeded, return an empty action list
+  if (is_seeded) {
+    return actions;
+  }
 
+  // Add edit action if the item is editable
+  if (is_editable) {
+    actions.push({
+      key: EDIT,
+      value: "modal.edit",
+      modalTitle: "employeeMasters.maritalStatus.editb",
+    });
+  }
+
+  // Add delete action if the item is deleteable
   if (is_deleteable) {
     actions.push({
       key: DELETE,
@@ -51,8 +64,9 @@ export const maritalStatusColumns = (): IMaritalStatusColumns[] => [
     ...onCellStyle(70),
 
     render: (_: string, item: IMaritalStatusResponse) => {
-      const isDeleteable = item.attributes.is_deleteable;
-      const actionList = maritalStatusActionList(isDeleteable ?? false);
+      const { is_editable, is_deleteable, is_seeded } = item.attributes;
+
+      const actionList = maritalStatusActionList(is_editable ?? false, is_deleteable ?? false, is_seeded ?? false);
       return <MaritalStatusActionPopoverContainer item={item} actionList={actionList} />;
     },
   },

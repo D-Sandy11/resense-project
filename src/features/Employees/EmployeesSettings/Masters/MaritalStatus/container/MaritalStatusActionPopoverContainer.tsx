@@ -49,8 +49,6 @@ const MaritalStatusActionPopoverContainer: React.FC<IMaritalStatusActionPopoverC
     }
   }, [isModalOpen, refetchMaritalStatus]);
 
-  console.log(item, actionList);
-
   const handleOnUpdate = async (values: IMaritalStatusPayload) => {
     const response = await updateMaritalStatus({ uid: item?.attributes?.uid, marital_status: values });
     const { data } = response;

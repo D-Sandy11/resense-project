@@ -16,6 +16,15 @@ export interface ISalutationsComponent {
   setPageSize: (number) => void;
   handleTableChange: (pagination: { current?: number; pageSize?: number }) => void;
   handleOnSearch: (value: string) => void;
+  handleFileUpload: (info: UploadChangeParam<UploadFile<File>>) => Promise<void>;
+  handleBulkCreateSelectedStep: () => void;
+  handleOnDownload: () => Promise<void>;
+  handleBulkCreateCancel: () => void;
+  bulkSalutationResponse: IBulkUploadResponse | null;
+  toggleBulkCreateModal: () => void;
+  handleOnImportSubmit: () => Promise<void>;
+  isBulkCreateModalOpen: boolean;
+  isBulkCreateStep1: boolean;
 }
 
 export interface ISalutationAttributes {
@@ -89,4 +98,35 @@ export interface ISalutation {
 
 export interface ISalutationsPayload {
   salutations: Salutation[];
+}
+
+export interface DataEntity {
+  name: string;
+  remark: string | null;
+  is_remarked: boolean;
+}
+
+export interface IBulkUploadResponse {
+  success: boolean;
+  data?: DataEntity | null;
+  can_import: boolean;
+  message: string;
+}
+
+export interface IBulkCreatePreviewAndImportDataModal {
+  tableColumns: IColumn[];
+  handleBulkCreateSelectedStep: () => void;
+  bulkEmployeeResponse: IBulkUploadResponse | undefined;
+  handleFileUpload: (file: UploadChangeParam<UploadFile<File>>) => void;
+}
+
+interface ICustomPreviewAndImportDataModalBody {
+  filteredColumns: IColumn[];
+  data: IBulkUploadResponse;
+  handleFileUpload: (file: UploadChangeParam<UploadFile<File>>) => void;
+}
+
+export interface IBulkCreateUploadAndInstructionsModal {
+  handleOnDownload: () => Promise<void>;
+  handleFileUpload: (info: UploadChangeParam<UploadFile<File>>) => Promise<void>;
 }

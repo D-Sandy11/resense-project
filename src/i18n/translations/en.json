@@ -751,7 +751,9 @@
       "searchPlaceholder": "Search by Salutation",
       "editb": "Edit Salutation",
       "deleteb": "Delete Salutation",
-      "edit": "Edit Salutation"
+      "edit": "Edit Salutation",
+      "createBulkSalutationsTitle": "Create Bulk Salutations",
+      "name": "Name"
     },
     "maritalStatus": {
       "title": "Marital Statuses",
@@ -763,7 +765,8 @@
       "searchPlaceholder": "Search by Marital Status",
       "editb": "Edit Marital Status",
       "deleteb": "Delete Marital Status",
-      "edit": "Edit Marital Status"
+      "edit": "Edit Marital Status",
+      "createBulkMaritalStatus": "Create Bulk Marital Status"
     },
     "motherTongues": {
       "title": "Mother Tongues",
@@ -776,7 +779,8 @@
       "editb": "Edit Mother Tongue",
       "deleteb": "Delete Mother Tongue",
       "edit": "Edit Mother Tongue",
-      "valInput": "Please enter Mother Tongue."
+      "valInput": "Please enter Mother Tongue.",
+      "createBulkMotherTonguesTitle": "Create Bulk Mother Tongues"
     },
     "religions": {
       "title": "Religions",
@@ -790,7 +794,8 @@
       "deleteb": "Delete Religion",
       "edit": "Edit Religion",
       "entReligionVal": "Please enter a valid Religion.",
-      "entReligion": "Enter Religion"
+      "entReligion": "Enter Religion",
+      "createBulkReligionsTitle": "Create Bulk Religions"
     },
     "casteCategories": {
       "title": "Caste Categories",
@@ -804,7 +809,8 @@
       "deleteb": "Delete Caste Category",
       "edit": "Edit Caste Category",
       "validation": "Please enter Caste Category.",
-      "entCasteCategory": "Enter Caste Category"
+      "entCasteCategory": "Enter Caste Category",
+      "createBulkCasteCategories": "Create Bulk Caste Categories"
     },
     "castes": {
       "title": "Castes",
@@ -822,7 +828,8 @@
       "entCaste": "Enter Caste",
       "val1": "Please enter Caste",
       "val2": "Please select a Religion",
-      "selReligion": "Select Religion"
+      "selReligion": "Select Religion",
+      "createBulkCastes": "Create Bulk Castes"
     },
     "employeeNumberSeries": {
       "title": "Employee Number Series",

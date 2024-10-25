@@ -1,18 +1,31 @@
 import React, { useEffect, useState } from "react";
+
 import {
   ICreateEmployeeNumberSeriesRequest,
   IEmployeeNumberSeriesActionPopoverContainer,
-} from "../EmployeeNumberSeries";
-import { ACTIVE, DELETE, DELETE_FORM, EDIT, INACTIVE, UPDATE_FORM } from "../constants";
+} from "@/features/Employees/EmployeesSettings/Masters/EmployeeNumberSeries/EmployeeNumberSeries";
+
+import {
+  ACTIVE,
+  DELETE,
+  DELETE_FORM,
+  EDIT,
+  INACTIVE,
+  UPDATE_FORM,
+} from "@/features/Employees/EmployeesSettings/Masters/EmployeeNumberSeries/constants";
+
 import { AntdForm } from "@/core/AntdWrappers";
+
 import {
   useDeleteEmployeeNumberSeriesMutation,
   useFetchSingleEmployeeNumberSeriesQuery,
   useUpdateEmployeeNumberSeriesMutation,
-} from "../api";
+} from "@/features/Employees/EmployeesSettings/Masters/EmployeeNumberSeries/api";
+
 import { skipToken } from "@reduxjs/toolkit/query";
+
 import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
-import EmployeeNumberSeriesModalBody from "../component/EmployeeNumberSeriesModalBody";
+import EmployeeNumberSeriesModalBody from "@/features/Employees/EmployeesSettings/Masters/EmployeeNumberSeries/component/EmployeeNumberSeriesModalBody";
 
 const EmployeeNumberSeriesActionPopoverContainer: React.FC<IEmployeeNumberSeriesActionPopoverContainer> = ({
   item,

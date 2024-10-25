@@ -7,8 +7,12 @@ import { motherTongueColumns } from "@/features/Employees/EmployeesSettings/Mast
 import { CREATE_MOTHER_TONGUES } from "@/features/Employees/EmployeesSettings/Masters/MotherTongues/constants";
 import NewCustomModal from "@/shared/NewCustomModal";
 import MotherTonguesModalBody from "@/features/Employees/EmployeesSettings/Masters/MotherTongues/component/MotherTonguesModalBody";
-import { SearchOutlined } from "@/core/AntdIconsWrappers";
+import { DiffOutlined, SearchOutlined } from "@/core/AntdIconsWrappers";
 import { themeConfig } from "@/ThemeConfig";
+import CustomModal from "@/shared/CustomModal";
+import { tableColumns } from "../../Salutations/utils";
+import BulkCreatePreviewAndImportDataModal from "../../Salutations/component/BulkCreateAndPreview";
+import BulkCreateUploadAndInstructionsModal from "../../Salutations/component/BulkCreateUploadAndInstructionsModal";
 
 const { Text } = AntdTypography;
 const formName = CREATE_MOTHER_TONGUES;
@@ -29,6 +33,16 @@ const MotherTonguesComponent: React.FC<IMotherTonguesComponent> = ({
   setPageSize,
   handleTableChange,
   handleOnSearch,
+
+  handleBulkCreateSelectedStep,
+  handleOnDownload,
+  handleFileUpload,
+  handleBulkCreateCancel,
+  bulkMotherTongueResponse,
+  toggleBulkCreateModal,
+  handleOnImportSubmit,
+  isBulkCreateModalOpen,
+  isBulkCreateStep1,
 }) => {
   return (
     <AntdFlex vertical gap="middle" className="flex-1 ovf-y p-1">
@@ -55,7 +69,9 @@ const MotherTonguesComponent: React.FC<IMotherTonguesComponent> = ({
 
         <AntdFlex gap="small" align="center">
           {/* Import button */}
-          <AntdButton disabled>{translator("employeeMasters.motherTongues.import")}</AntdButton>
+          <AntdButton type="link" icon={<DiffOutlined />} onClick={toggleBulkCreateModal}>
+            {translator("employeeMasters.motherTongues.import")}
+          </AntdButton>
 
           {/* Add New Mother Tongue */}
           <AntdButton onClick={toggleModalOpen} type="primary">
@@ -107,10 +123,38 @@ const MotherTonguesComponent: React.FC<IMotherTonguesComponent> = ({
             formName={formName}
             title={translator("employeeMasters.motherTongues.create")}
             handleFormSubmit={handleFormSubmit}
-            // handleFormSubmit={handleFormSubmit}
           />
-          {/* hell yeah */}
         </NewCustomModal>
+      )}
+
+      {isBulkCreateModalOpen && (
+        <CustomModal
+          className="full-screen-modal"
+          title={translator("employeeMasters.motherTongues.createBulkMotherTonguesTitle")}
+          isOpen={isBulkCreateModalOpen}
+          footer={null}
+          closable={true}
+          primaryButtonText={translator("employee.employeeRecord.modal.importButton")}
+          cancelText={translator("employee.employeeRecord.modal.cancelButton")}
+          handlePrimaryButtonClick={handleOnImportSubmit}
+          isPrimaryButtonDisabled={!bulkMotherTongueResponse?.can_import}
+          handleOnCancel={handleBulkCreateCancel}
+        >
+          {isBulkCreateStep1 ? (
+            <BulkCreateUploadAndInstructionsModal
+              handleOnDownload={handleOnDownload}
+              handleFileUpload={handleFileUpload}
+            />
+          ) : (
+            <BulkCreatePreviewAndImportDataModal
+              tableColumns={tableColumns}
+              handleFileUpload={handleFileUpload}
+              bulkEmployeeResponse={bulkMotherTongueResponse}
+              handleBulkCreateSelectedStep={handleBulkCreateSelectedStep}
+              employeesFormFields={undefined}
+            />
+          )}
+        </CustomModal>
       )}
     </AntdFlex>
   );
