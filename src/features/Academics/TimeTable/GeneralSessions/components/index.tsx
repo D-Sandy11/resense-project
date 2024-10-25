@@ -123,7 +123,7 @@ const GeneralSessionsComponent: React.FC<any> = ({
       {isBulkCreateModalOpen && (
         <CustomModal
           className="full-screen-modal"
-          title={translator("employee.employeeRecord.modal.createBulkEmployeesTitle")}
+          title={translator("timetable.modal.createBulkGeneralSession")}
           isOpen={isBulkCreateModalOpen}
           footer={null}
           closable={true}
