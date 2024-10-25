@@ -24,7 +24,7 @@ import {
   formatAccessRightsToApiData,
   transformAccessRightsData,
 } from "@/shared/AccessRightsTable/FormatAccessRights";
-import { useSystemConstantsData } from "@/shared/SystemConstant/systemConstantsData";
+import useSystemConstantsData from "@/shared/SystemConstant/useSystemConstantsData";
 
 const Employees: React.FC = () => {
   // Search Filter

@@ -20,7 +20,7 @@ import {
   IfacultyAndSubFacultyDetails,
 } from "@/features/Settings/AcademicMasters/FacultyOfStudy/faculty";
 import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
-import { useSystemConstantsData } from "@/shared/SystemConstant/systemConstantsData";
+import useSystemConstantsData from "@/shared/SystemConstant/useSystemConstantsData";
 
 const { BOARD_OF_STUDY_DROPDOWN } = API_TAG_TYPES;
 
