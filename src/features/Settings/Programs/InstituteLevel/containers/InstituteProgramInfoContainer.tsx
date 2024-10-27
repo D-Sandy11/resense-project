@@ -19,7 +19,8 @@ import { setNotification } from "@/shared/Notification/slice";
 import ProgramInfoModal from "../../Shared/components/ProgramInfoModal";
 
 import { useFetchProgramStructureConstantsQuery } from "@/features/Settings/AcademicMasters/ProgramStructures/api";
-import programApi, {
+import {
+  //programApi
   useFetchCommYearOptionsQuery,
   useFetchEducationalUnitOptionsQuery,
   useFetchEduLevelFacultyCommYearOptionsQuery,
@@ -42,7 +43,7 @@ import {
 import translator from "@/i18n/translator";
 //import { APIContext } from ".";
 import { DELETE_BUTTON } from "@/assets/all-svg";
-import { IUploadedFile } from "../../program";
+//import { IUploadedFile } from "../../program";
 import { s3ClientSingleton } from "@/shared/DigitalOceanDocsUtils/Containers/S3Client";
 import { useDeleteDocumentsMutation } from "@/shared/DigitalOceanDocsUtils/api";
 
@@ -287,7 +288,7 @@ const InstituteProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, 
   };
 
   const [isDeleteDocModalOpen, setIsDeleteDocModalOpen] = useState(false);
-  const [currentItem, setCurrentItem] = useState<IUploadedFile[]>([]);
+  const [currentItem, setCurrentItem] = useState<any>(); //useState<any[]>([]);
 
   const handleCancelDocModalClick = () => {
     setIsDeleteDocModalOpen(!isDeleteDocModalOpen);
@@ -299,28 +300,30 @@ const InstituteProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, 
 
   const onConfirmDocumentDeleteClick = () => {
     if (currentItem) {
-      handleDeleteFile(currentItem[0]?.attributes?.url, currentItem[0]?.attributes?.uid);
+      handleDeleteFile(currentItem.url, currentItem.uid);
       toggleDeleteDocModal();
     }
   };
 
   // Then modify the function to use attributes:
   const handleRemoveFile = (file: any) => {
-    if (file.name) {
-      const updatedDocuments = selectedDocument.filter((doc: any) => doc.uid !== file.uid);
-      form.setFieldValue(DOCUMENT, updatedDocuments);
-    } else {
-      setCurrentItem(file);
-      toggleDeleteDocModal();
-    }
+    console.log("file", JSON.stringify(file));
+    // if (file.name) {
+    //   const updatedDocuments = selectedDocument.filter((doc: any) => doc.uid !== file.uid);
+    //   form.setFieldValue(DOCUMENT, updatedDocuments);
+    // } else {
+    setCurrentItem(file);
+    toggleDeleteDocModal();
+    // }
   };
 
   const deleteSingleDocumentFromDB = async (documentUid: string) => {
     try {
       const deleteApiCallResponse = await deleteDocuments(documentUid);
       if (deleteApiCallResponse) {
-        form.setFieldsValue({ [DOCUMENT]: null });
-        dispatch(programApi.util.invalidateTags(["programList"]));
+        form.setFieldsValue({
+          [DOCUMENT]: form.getFieldValue([DOCUMENT])?.filter((doc: any) => doc?.uid != documentUid),
+        });
       }
     } catch (error) {
       console.error("Document delete failed", error);

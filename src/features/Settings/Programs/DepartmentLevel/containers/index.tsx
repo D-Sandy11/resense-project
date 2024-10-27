@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import React, { createContext, useState } from "react";
+import React, { createContext, useCallback, useState } from "react";
 
 import { RootState } from "@/redux/store";
 import { useAppDispatch, useAppSelector } from "@/redux/reduxHooks";
@@ -19,16 +19,7 @@ import { useUploadDocumentMutation } from "@/shared/DigitalOceanDocsUtils/api";
 import { useFetchProgramStructureConstantsQuery } from "@/features/Settings/AcademicMasters/ProgramStructures/api";
 
 import { SCHEMA_NAMES } from "@/shared/DigitalOceanDocsUtils/constants";
-import {
-  CREATE,
-  DEPARTMENT,
-  DRAFT,
-  FORM_KEYS,
-  PROGRAM_STATUS,
-  PROGRAM_TYPE,
-  SAVEANDNEXT,
-  UPDATE,
-} from "../../constants";
+import { CREATE, DEPARTMENT, DRAFT, FORM_KEYS, PROGRAM_STATUS, PROGRAM_TYPE, SAVEANDNEXT } from "../../constants";
 import { SUCCESS } from "@/utils/constants/appConstants";
 import { PROGRAM_TYPES } from "@/features/Settings/constants";
 import { IDocumentsPathArray } from "@/features/Settings/ErpCoordinator/containers/ErpCoordinatorListing";
@@ -45,7 +36,15 @@ const DepartmentLevel: React.FC = () => {
   const dispatch = useAppDispatch();
 
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const toggleModal = () => setIsModalOpen(!isModalOpen);
+  //const toggleModal = () => setIsModalOpen(!isModalOpen);
+
+  const toggleModal = useCallback(() => {
+    if (!isModalOpen) {
+      setApiContextValue(null);
+      setInitialValues(defaultInitialValues);
+    }
+    setIsModalOpen(!isModalOpen);
+  }, [isModalOpen]);
 
   // Dynamic context value
   const [apiContextValue, setApiContextValue] = useState<IAPIContextType | null>(null);
@@ -138,9 +137,9 @@ const DepartmentLevel: React.FC = () => {
           if (documentValues && Object.keys(documentValues).length > 0) {
             await uploadDocumentToDigitalOcean(data?.data?.attributes?.uid, documentValues);
           }
+          setInitialValues(null);
           handleCancel();
           setApiContextValue(null);
-          setInitialValues(null);
         } else {
           if (documentValues && Object.keys(documentValues).length > 0) {
             await uploadDocumentToDigitalOcean(data?.data?.attributes?.uid, documentValues);
@@ -178,9 +177,9 @@ const DepartmentLevel: React.FC = () => {
       const { data } = response;
       if (data?.success) {
         if (isDraft) {
-          setApiContextValue(null);
           setInitialValues(null);
           handleCancel();
+          setApiContextValue(null);
         } else if (isLastStep) {
           nextStep();
         }
@@ -189,7 +188,7 @@ const DepartmentLevel: React.FC = () => {
       const updatedValues = {
         ...values,
         term_display_pref: values.term_display_pref === "" ? null : values.term_display_pref,
-        action_type: currentStep === 3 && !isDraft ? CREATE : currentStep === 3 && isDraft ? DRAFT : UPDATE,
+        action_type: currentStep === 3 && !isDraft ? CREATE : currentStep === 3 && isDraft ? DRAFT : SAVEANDNEXT, //UPDATE,
       };
 
       const response: any = await updateProgram({
@@ -208,27 +207,27 @@ const DepartmentLevel: React.FC = () => {
       if (data?.success) {
         if (isLastStep) {
           if (isDraft) {
-            setApiContextValue(null);
             setInitialValues(null);
             handleCancel();
+            setApiContextValue(null);
           } else {
             nextStep();
           }
         } else {
-          setApiContextValue(null);
           setInitialValues(null);
           handleCancel();
+          setApiContextValue(null);
         }
       }
     }
   };
 
   //To handle on stepper cancel
-  const handleonStepperCancel = () => {
-    toggleModal();
+  const handleonStepperCancel = useCallback(() => {
     setApiContextValue(null);
-    setInitialValues(null);
-  };
+    setInitialValues(defaultInitialValues);
+    setIsModalOpen(false);
+  }, []);
 
   //To handle the document upload to the digital ocean
   const uploadDocumentToDigitalOcean = async (programUid: string, filesArray: File[] = []) => {

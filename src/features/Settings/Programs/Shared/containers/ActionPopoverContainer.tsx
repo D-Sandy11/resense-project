@@ -148,9 +148,19 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, isDep
     isDraft: boolean,
     handleCancel: () => void,
   ) => {
-    // Need to handle conditon for step 2 explicitly as we need to format payload
     const documentValues = values[FORM_KEYS.DOCUMENT];
+    const initialDocuments = programData?.documents || [];
 
+    // Identify new or changed documents by filtering out unchanged ones
+    const newOrChangedDocuments = documentValues.filter(
+      (doc: any) =>
+        !initialDocuments.some(
+          (initialDoc: any) =>
+            initialDoc.data.attributes.file_name === doc.file_name && initialDoc.data.attributes.uid === doc.uid,
+        ),
+    );
+
+    //Condition for step 2
     if (currentStep === 2) {
       const mergedArray = [];
 
@@ -213,14 +223,14 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, isDep
 
       if (data?.success) {
         if (isDraft) {
-          if (documentValues && Object.keys(documentValues).length > 0) {
-            await uploadDocumentToDigitalOcean(data?.data?.attributes?.uid, documentValues);
+          if (newOrChangedDocuments.length > 0) {
+            await uploadDocumentToDigitalOcean(data?.data?.attributes?.uid, newOrChangedDocuments);
           }
           handleCancel();
           refetch();
         } else {
-          if (documentValues && Object.keys(documentValues).length > 0) {
-            await uploadDocumentToDigitalOcean(data?.data?.attributes?.uid, documentValues);
+          if (newOrChangedDocuments.length > 0) {
+            await uploadDocumentToDigitalOcean(data?.data?.attributes?.uid, newOrChangedDocuments);
           }
           if (isLastStep) {
             refetch();
