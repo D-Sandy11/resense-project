@@ -44,6 +44,7 @@ import { NA, PROGRAM_TYPES } from "@/features/Settings/constants";
 import { ERROR } from "@/utils/constants/appConstants";
 import {
   IBluNodeCodeErrorResponse,
+  IBosProgramCodeErrorResponse,
   IInstituteCodeErrorResponse,
   IProgramNameErrorResponse,
 } from "@/features/Settings/settings";
@@ -69,6 +70,7 @@ const {
   MAP_TO_PARENT_PROGRAM,
   INSTITUTE_PROGRAM_CODE,
   CBCS_OR_ELECTIVE_COURSE,
+  BOS_PROGRAM_CODE,
 } = FORM_KEYS;
 
 interface IProgramInfoContainer {
@@ -189,23 +191,6 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
     ? [...parentProgramOptionData.data.program_list, { value: NA, label: NA }]
     : [{ value: NA, label: NA }];
 
-  //fetch docs // Keep this commented
-  // const { data: documentList } = useListDocumentsQuery(
-  //   apiData
-  //     ? {
-  //         org_uid: org_uid,
-  //         resourceable_type: PROGRAM_TYPE,
-  //         resourceable_id: apiData.uid,
-  //       }
-  //     : skipToken,
-  // );
-
-  // useEffect(() => {
-  //   if (apiData) {
-  //     form.setFieldValue(DOCUMENT, documentList?.data);
-  //   }
-  // }, [documentList, form]); // Depend on `documentList` and `form` to update the form value when documentList changes
-
   const [deleteDocuments] = useDeleteDocumentsMutation();
 
   // validate program name
@@ -245,6 +230,27 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
         {
           name: BLUNODE_PROGRAM_CODE,
           errors: [`${error.data.blunode_program_code[0] || "Something went wrong"}`],
+        },
+      ]);
+    }
+  };
+
+  //Handle on program change
+  const handleOnBosProgramCode = async (event: { target: { value: string } }) => {
+    const programCode = event.target.value;
+    const response = await validateProgramNameMutation({
+      column_name: BOS_PROGRAM_CODE,
+      column_value: programCode,
+    });
+
+    if (response?.data?.success) {
+      form.setFieldValue(BOS_PROGRAM_CODE, programCode);
+    } else {
+      const error = response.error as IBosProgramCodeErrorResponse;
+      form.setFields([
+        {
+          name: BOS_PROGRAM_CODE,
+          errors: [`${error.data.bos_program_code[0] || "Something went wrong"}`],
         },
       ]);
     }
@@ -532,6 +538,7 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
       handleFetchBosProgramData={handleFetchBosProgramData}
       isDataFetched={isDataFetched}
       status={status}
+      handleOnBosProgramCode={handleOnBosProgramCode}
     />
   );
 };

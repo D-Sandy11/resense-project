@@ -351,11 +351,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, isDep
       handleOnEditSubmit={handleOnEditSubmit}
       isCustomStepperModal={isEdit}
       steps={steps}
-      customStepperTitle={
-        isDepartment
-          ? translator("settings.program.editDepartmentTitle")
-          : translator("settings.program.editInstituteTitle")
-      }
+      customStepperTitle={translator("settings.program.editBosTitle")}
       status={item?.status}
       isDraftButton={isDraft}
       className={isDelete ? "rs-org-modal rs-org-modal-sm" : "rs-org-modal rs-org-modal-md"}

@@ -22,8 +22,6 @@ import { clientIdExp } from "@/utils/constants/validateConstant";
 import { DIPLOMA_KEY, FORM_KEYS, PROGRAM_STATUS, UG_KEY } from "../../constants";
 import { ISelectOption } from "@/features/Settings/settings";
 
-import { useLocation } from "react-router-dom";
-
 const {
   PROGRAM_NAME,
   PROGRAM_TYPE,
@@ -52,6 +50,8 @@ interface IProgramInfoModal {
   handleOnDepartmentChange?: () => void;
   handleOnCommencementYearChange: () => void;
   handleOnManualProgramCode: (event: { target: { value: string } }) => void;
+  handleOnBosProgramCode: (event: { target: { value: string } }) => void;
+
   handleOnInstituteProgramCode?: (event: { target: { value: string } }) => void;
   handleOnParentChange: (value: string) => void;
   handleOnFacultyChange?: (value: string) => void;
@@ -93,6 +93,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
   // handleOnCommencementYearChange,
   // handleOnParentChange,
   // handleOnManualProgramCode,
+  handleOnBosProgramCode,
   // handleOnFacultyChange,
   // beforeUpload,
   // onFileChange,
@@ -115,16 +116,10 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
   isDataFetched,
   status,
 }) => {
-  //To check if FyAcademicsApplicable applicable or not
-  const location = useLocation();
-  const isBOSProgram = location.pathname.includes("BOSProgram") || location.search.includes("BOSProgram");
-
   const isFyAcademicsApplicable = selectedEducationLevel === UG_KEY;
-  //&& selectedSubFacultyOfStudy === ENGG_KEY; Removed conditon as per suggestion
 
   //To check if BranchTransferApplicable applicable or not
   const isBranchTransferApplicable = selectedEducationLevel === UG_KEY || selectedEducationLevel === DIPLOMA_KEY;
-  // && selectedSubFacultyOfStudy === ENGG_KEY;
 
   const BosListDropDownData = BosListDropDown?.data?.board_of_studies_list?.map((item: any) => ({
     value: item.value,
@@ -146,26 +141,25 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
 
         <AntdFlex vertical className="px-0.5">
           <AntdRow gutter={152}>
-            {isBOSProgram && (
-              <AntdCol span={8}>
-                <CustomAsteriskMark value="Bos" />
-                <AntdForm.Item
-                  required
-                  name={BOARD_OF_STUDY_UID} // Assuming this is your form field name
-                  rules={[
-                    {
-                      required: !isDraft,
-                      message: "Select BOS Field",
-                    },
-                  ]}
-                  validateTrigger={["onBlur", "onChange"]}
-                >
-                  <AntdSelect options={BosListDropDownData} />
-                  {/* onChange={handleOnParentChange} */}
-                  {/* onChange={handleFetchBosProgramData} */}
-                </AntdForm.Item>
-              </AntdCol>
-            )}
+            <AntdCol span={8}>
+              <CustomAsteriskMark value="BOS" />
+              <AntdForm.Item
+                required
+                name={BOARD_OF_STUDY_UID}
+                rules={[
+                  {
+                    required: !isDraft,
+                    message: "Select BOS Field",
+                  },
+                ]}
+                validateTrigger={["onBlur", "onChange"]}
+              >
+                <AntdSelect options={BosListDropDownData} />
+                {/* onChange={handleOnParentChange} */}
+                {/* onChange={handleFetchBosProgramData} */}
+              </AntdForm.Item>
+            </AntdCol>
+
             <AntdCol span={8}>
               <CustomAsteriskMark value={translator("settings.program.programInfo.label.programName")} />
               <AntdForm.Item
@@ -310,7 +304,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
               <CustomAsteriskMark
                 value="BOS Program Code"
                 isTooltip={true}
-                toolipText="BOS Program Should be unique and alpha numeric"
+                toolipText="This is program code defined by university authority"
               />
               <AntdForm.Item
                 className="mb-0"
@@ -323,41 +317,47 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                   },
                   {
                     pattern: clientIdExp,
-                    message: "BOS Program Should be alpha numeric",
+                    message: "BOS Program Should be 10 character alpha-numeric",
                   },
                 ]}
                 validateTrigger={["onBlur", "onChange"]}
               >
-                <AntdInput disabled={isEditMode || isViewMode} placeholder="BOS Program Code" />
+                <AntdInput
+                  disabled={isEditMode || isViewMode}
+                  placeholder="BOS Program Code"
+                  onBlur={handleOnBosProgramCode}
+                />
               </AntdForm.Item>
             </AntdCol>
           </AntdRow>
         </AntdFlex>
       </AntdFlex>
-      <AntdDivider className="mt-0" />
+
+      <AntdDivider />
 
       {/* Applicability Details */}
       <AntdFlex
         vertical
         gap={20}
-        style={{ display: isFyAcademicsApplicable || isBranchTransferApplicable ? "block" : "none" }}
+        style={{ display: isFyAcademicsApplicable || isBranchTransferApplicable ? "flex" : "none" }}
       >
         <AntdTypography.Text className="fs-5 fw-medium">
           {translator("settings.program.programInfo.applicabilitydetails")}
         </AntdTypography.Text>
         <AntdFlex vertical className="px-0.5">
           <AntdRow gutter={152}>
-            <AntdCol span={8} style={{ display: isFyAcademicsApplicable ? "block" : "none" }}>
+            <AntdCol span={8} style={{ display: isFyAcademicsApplicable ? "flex" : "none" }} className="flex-column">
               <CustomAsteriskMark
                 value={translator("settings.program.programInfo.label.firstYearDepartmentApplicable")}
                 hidden={!isFyAcademicsApplicable}
+                textClassName="fs-3 form-label-text mb-0"
               />
               <AntdForm.Item
                 hidden={!isFyAcademicsApplicable}
                 name={FY_ACADEMICS_APPLICABLE}
                 rules={[
                   {
-                    required: isFyAcademicsApplicable && !isDraft && status === PROGRAM_STATUS.ACTIVE,
+                    required: isFyAcademicsApplicable && !isDraft && !isViewMode && status === PROGRAM_STATUS.ACTIVE,
                     message: translator("settings.program.programInfo.message.firstYearDepartmentApplicable"),
                   },
                 ]}
@@ -368,17 +368,18 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 </AntdRadio.Group>
               </AntdForm.Item>
             </AntdCol>
-            <AntdCol span={8} style={{ display: isBranchTransferApplicable ? "block" : "none" }}>
+            <AntdCol span={8} style={{ display: isBranchTransferApplicable ? "flex" : "none" }} className="flex-column">
               <CustomAsteriskMark
                 value={translator("settings.program.programInfo.label.branchTransferApplicable")}
                 hidden={!isBranchTransferApplicable}
+                textClassName="fs-3 form-label-text mb-0"
               />
               <AntdForm.Item
                 hidden={!isBranchTransferApplicable}
                 name={BRANCH_TRANSFER_APPLICABLE}
                 rules={[
                   {
-                    required: isBranchTransferApplicable && !isDraft && status === PROGRAM_STATUS.ACTIVE,
+                    required: isBranchTransferApplicable && !isDraft && !isViewMode && status === PROGRAM_STATUS.ACTIVE,
                     message: translator("settings.program.programInfo.message.branchTransferApplicable"),
                   },
                 ]}
@@ -391,6 +392,8 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
             </AntdCol>
           </AntdRow>
         </AntdFlex>
+
+        <AntdDivider className="mt-0" />
       </AntdFlex>
     </AntdFlex>
   );
