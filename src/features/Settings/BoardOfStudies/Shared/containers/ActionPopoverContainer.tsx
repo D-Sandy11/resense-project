@@ -150,6 +150,16 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, isDep
   ) => {
     // Need to handle conditon for step 2 explicitly as we need to format payload
     const documentValues = values[FORM_KEYS.DOCUMENT];
+    const initialDocuments = programData?.documents || [];
+
+    // Identify new or changed documents by filtering out unchanged ones
+    const newOrChangedDocuments = documentValues.filter(
+      (doc: any) =>
+        !initialDocuments.some(
+          (initialDoc: any) =>
+            initialDoc.data.attributes.file_name === doc.file_name && initialDoc.data.attributes.uid === doc.uid,
+        ),
+    );
 
     if (currentStep === 2) {
       const mergedArray = [];
@@ -212,14 +222,14 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, isDep
 
       if (data?.success) {
         if (isDraft) {
-          if (documentValues && Object.keys(documentValues).length > 0) {
-            await uploadDocumentToDigitalOcean(data?.data?.attributes?.uid, documentValues);
+          if (newOrChangedDocuments.length > 0) {
+            await uploadDocumentToDigitalOcean(data?.data?.attributes?.uid, newOrChangedDocuments);
           }
           handleCancel();
           refetch();
         } else {
-          if (documentValues && Object.keys(documentValues).length > 0) {
-            await uploadDocumentToDigitalOcean(data?.data?.attributes?.uid, documentValues);
+          if (newOrChangedDocuments.length > 0) {
+            await uploadDocumentToDigitalOcean(data?.data?.attributes?.uid, newOrChangedDocuments);
           }
           if (isLastStep) {
             refetch();
@@ -341,11 +351,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, isDep
       handleOnEditSubmit={handleOnEditSubmit}
       isCustomStepperModal={isEdit}
       steps={steps}
-      customStepperTitle={
-        isDepartment
-          ? translator("settings.program.editDepartmentTitle")
-          : translator("settings.program.editInstituteTitle")
-      }
+      customStepperTitle={translator("settings.program.editBosTitle")}
       status={item?.status}
       isDraftButton={isDraft}
       className={isDelete ? "rs-org-modal rs-org-modal-sm" : "rs-org-modal rs-org-modal-md"}

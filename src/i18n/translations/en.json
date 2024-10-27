@@ -524,7 +524,10 @@
     },
     "program": {
       "departmentTitle": "Department-level Programs",
+      "bosProgramTitle": "BOS Programs",
       "createDepartmentTitle": "Create Department-level Program",
+      "createBosProgramTitle": "Create BOS Program",
+      "editBosTitle": "Edit BOS Program",
       "editDepartmentTitle": "Edit Department-level Program",
       "viewDepartmentTitle": "View Department-level Program",
       "instituteTitle": "Institute-level Programs",
@@ -564,7 +567,8 @@
         "programDuration": "Program Duration",
         "currentIntake": "Current Intake",
         "commencementYear": "Commencement Year",
-        "closureYear": "Closure Year"
+        "closureYear": "Closure Year",
+        "bos": "BOS"
       },
       "confirmModal": {
         "title": "Cancel Program Creation",

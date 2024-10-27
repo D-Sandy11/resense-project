@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import React, { createContext, useState } from "react";
+import React, { createContext, useCallback, useState } from "react";
 
 import { RootState } from "@/redux/store";
 import { useAppDispatch, useAppSelector } from "@/redux/reduxHooks";
@@ -19,7 +19,7 @@ import { useUploadDocumentMutation } from "@/shared/DigitalOceanDocsUtils/api";
 import { useFetchProgramStructureConstantsQuery } from "@/features/Settings/AcademicMasters/ProgramStructures/api";
 
 import { SCHEMA_NAMES } from "@/shared/DigitalOceanDocsUtils/constants";
-import { CREATE, DRAFT, FORM_KEYS, PROGRAM_STATUS, PROGRAM_TYPE, SAVEANDNEXT, UPDATE } from "../../constants";
+import { CREATE, DRAFT, FORM_KEYS, PROGRAM_STATUS, PROGRAM_TYPE, SAVEANDNEXT } from "../../constants";
 
 import { SUCCESS } from "@/utils/constants/appConstants";
 import { PROGRAM_TYPES } from "@/features/Settings/constants";
@@ -40,7 +40,15 @@ const DepartmentLevel: React.FC = () => {
   const dispatch = useAppDispatch();
 
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const toggleModal = () => setIsModalOpen(!isModalOpen);
+  //const toggleModal = () => setIsModalOpen(!isModalOpen);
+
+  const toggleModal = useCallback(() => {
+    if (!isModalOpen) {
+      setApiContextValue(null);
+      setInitialValues(defaultInitialValues);
+    }
+    setIsModalOpen(!isModalOpen);
+  }, [isModalOpen]);
 
   // Dynamic context value
   const [apiContextValue, setApiContextValue] = useState<IAPIContextType | null>(null);
@@ -203,7 +211,7 @@ const DepartmentLevel: React.FC = () => {
           program: {
             ...updatedValues,
             status: currentStep === 3 && !isDraft ? PROGRAM_STATUS.ACTIVE : "",
-            action_type: currentStep === 3 && !isDraft ? CREATE : currentStep === 3 && isDraft ? DRAFT : UPDATE,
+            action_type: currentStep === 3 && !isDraft ? CREATE : currentStep === 3 && isDraft ? DRAFT : SAVEANDNEXT, //UPDATE,
           },
           draft: isDraft,
         },
@@ -231,11 +239,17 @@ const DepartmentLevel: React.FC = () => {
   };
 
   //To handle on stepper cancel
-  const handleonStepperCancel = () => {
-    toggleModal();
+  // const handleonStepperCancel = () => {
+  //   toggleModal();
+  //   setApiContextValue(null);
+  //   setInitialValues(null);
+  // };
+
+  const handleonStepperCancel = useCallback(() => {
     setApiContextValue(null);
-    setInitialValues(null);
-  };
+    setInitialValues(defaultInitialValues);
+    setIsModalOpen(false);
+  }, []);
 
   //To handle the document upload to the digital ocean
   const uploadDocumentToDigitalOcean = async (programUid: string, filesArray: File[] = []) => {
@@ -300,7 +314,7 @@ const DepartmentLevel: React.FC = () => {
       <AntdFlex vertical gap="middle" className="flex-1 ovf-y p-1">
         <AntdFlex justify="space-between" gap="middle" align="center">
           <AntdTypography.Title level={5} className="fw-bold">
-            {translator("settings.program.departmentTitle")}
+            {translator("settings.program.bosProgramTitle")}
           </AntdTypography.Title>
 
           <AntdButton type="primary" onClick={toggleModal}>
@@ -309,7 +323,7 @@ const DepartmentLevel: React.FC = () => {
 
           <CustomStepperModal
             className="full-screen-modal"
-            title={translator("settings.program.createDepartmentTitle")}
+            title={translator("settings.program.createBosProgramTitle")}
             isOpen={isModalOpen}
             width={1000}
             formName={"createProgram"}

@@ -19,7 +19,8 @@ import { setNotification } from "@/shared/Notification/slice";
 import ProgramInfoModal from "@/features/Settings/Programs/Shared/components/ProgramInfoModal";
 
 import { useFetchProgramStructureConstantsQuery } from "@/features/Settings/AcademicMasters/ProgramStructures/api";
-import programApi, {
+import {
+  //programApi
   useFetchCommYearOptionsQuery,
   useFetchDepartmentsOptionsQuery,
   useFetchEducationalUnitOptionsQuery,
@@ -52,7 +53,7 @@ import translator from "@/i18n/translator";
 //import { APIContext } from ".";
 import { useDeleteDocumentsMutation } from "@/shared/DigitalOceanDocsUtils/api";
 import { s3ClientSingleton } from "@/shared/DigitalOceanDocsUtils/Containers/S3Client";
-import { IUploadedFile } from "../../program";
+//import { IUploadedFile } from "../../program";
 import { DELETE_BUTTON } from "@/assets/all-svg";
 
 const {
@@ -347,7 +348,7 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
   };
 
   const [isDeleteDocModalOpen, setIsDeleteDocModalOpen] = useState(false);
-  const [currentItem, setCurrentItem] = useState<IUploadedFile[]>([]);
+  const [currentItem, setCurrentItem] = useState<any>();
 
   const handleCancelDocModalClick = () => {
     setIsDeleteDocModalOpen(!isDeleteDocModalOpen);
@@ -359,20 +360,23 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
 
   const onConfirmDocumentDeleteClick = () => {
     if (currentItem) {
-      handleDeleteFile(currentItem[0]?.attributes?.url, currentItem[0]?.attributes?.uid);
+      handleDeleteFile(currentItem.url, currentItem.uid);
       toggleDeleteDocModal();
     }
   };
 
   // Then modify the function to use attributes:
   const handleRemoveFile = (file: any) => {
-    if (file.name) {
-      const updatedDocuments = selectedDocument.filter((doc: any) => doc.uid !== file.uid);
-      form.setFieldValue(DOCUMENT, updatedDocuments);
-    } else {
-      setCurrentItem(file);
-      toggleDeleteDocModal();
-    }
+    console.log("file", JSON.stringify(file));
+
+    // if (file.name) {
+    //   debugger;
+    //   const updatedDocuments = selectedDocument.filter((doc: any) => doc.uid !== file.uid);
+    //   form.setFieldValue(DOCUMENT, updatedDocuments);
+    // } else {
+    setCurrentItem(file);
+    toggleDeleteDocModal();
+    // }
   };
 
   const onFileChange = (info: UploadChangeParam<UploadFile<File>>) => {
@@ -464,8 +468,10 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
     try {
       const deleteApiCallResponse = await deleteDocuments(documentUid);
       if (deleteApiCallResponse) {
-        form.setFieldsValue({ [DOCUMENT]: null });
-        dispatch(programApi.util.invalidateTags(["programList"]));
+        form.setFieldsValue({
+          [DOCUMENT]: form.getFieldValue([DOCUMENT])?.filter((doc: any) => doc?.uid != documentUid),
+        });
+        //dispatch(programApi.util.invalidateTags(["programList"]));
       }
     } catch (error) {
       console.error("Document delete failed", error);

@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import React, { createContext, useState } from "react";
+import React, { createContext, useCallback, useState } from "react";
 
 import { RootState } from "@/redux/store";
 import { useAppDispatch, useAppSelector } from "@/redux/reduxHooks";
@@ -14,16 +14,7 @@ import { useUploadDocumentMutation } from "@/shared/DigitalOceanDocsUtils/api";
 import { useFetchProgramStructureConstantsQuery } from "@/features/Settings/AcademicMasters/ProgramStructures/api";
 
 import { SCHEMA_NAMES } from "@/shared/DigitalOceanDocsUtils/constants";
-import {
-  CREATE,
-  DRAFT,
-  FORM_KEYS,
-  INSTITUTE,
-  PROGRAM_STATUS,
-  PROGRAM_TYPE,
-  SAVEANDNEXT,
-  UPDATE,
-} from "../../constants";
+import { CREATE, DRAFT, FORM_KEYS, INSTITUTE, PROGRAM_STATUS, PROGRAM_TYPE, SAVEANDNEXT } from "../../constants";
 import { SUCCESS } from "@/utils/constants/appConstants";
 import { PROGRAM_TYPES } from "@/features/Settings/constants";
 import { IDocumentsPathArray } from "@/features/Settings/ErpCoordinator/containers/ErpCoordinatorListing";
@@ -43,7 +34,15 @@ const InstituteLevel: React.FC = () => {
   const isBOSProgram = location.pathname.includes("BOSProgram") || undefined;
 
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const toggleModal = () => setIsModalOpen(!isModalOpen);
+  //const toggleModal = () => setIsModalOpen(!isModalOpen);
+
+  const toggleModal = useCallback(() => {
+    if (!isModalOpen) {
+      setApiContextValue(null);
+      setInitialValues(defaultInitialValues);
+    }
+    setIsModalOpen(!isModalOpen);
+  }, [isModalOpen]);
 
   // Dynamic context value
   const [apiContextValue, setApiContextValue] = useState<IAPIContextType | null>(null);
@@ -184,7 +183,7 @@ const InstituteLevel: React.FC = () => {
             ...values,
             status: currentStep === 3 && !isDraft ? PROGRAM_STATUS.ACTIVE : "",
             sub_type: INSTITUTE,
-            action_type: currentStep === 3 && !isDraft ? CREATE : currentStep === 3 && isDraft ? DRAFT : UPDATE,
+            action_type: currentStep === 3 && !isDraft ? CREATE : currentStep === 3 && isDraft ? DRAFT : SAVEANDNEXT, //UPDATE,
           },
           draft: isDraft,
         },
@@ -215,22 +214,16 @@ const InstituteLevel: React.FC = () => {
   };
 
   //To handle on stepper cancel
-  const handleonStepperCancel = () => {
-    toggleModal();
-    setApiContextValue(null);
-  };
-
-  // //To handle the document upload to the digital ocean
-  // const uploadSingleDocumentToDigitalOcean = async (programUid: string, file: any) => {
-  //   const documentsPathArray = [];
-  //   const filePath = `${s3ClientSingleton.bucketName}/${attributes?.org_uid}/${SCHEMA_NAMES.PROGRAM}/${programUid}/${file.name}`;
-  //   documentsPathArray.push({ documentName: file.name, documentPath: filePath });
-
-  //   const response = await s3ClientSingleton.uploadFile(filePath, file);
-  //   if (response) {
-  //     uploadFileApiCall(documentsPathArray, programUid);
-  //   }
+  // const handleonStepperCancel = () => {
+  //   toggleModal();
+  //   setApiContextValue(null);
   // };
+
+  const handleonStepperCancel = useCallback(() => {
+    setApiContextValue(null);
+    setInitialValues(defaultInitialValues);
+    setIsModalOpen(false);
+  }, []);
 
   //To handle the document upload to the digital ocean
 

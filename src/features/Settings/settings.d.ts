@@ -41,3 +41,10 @@ export interface IBluNodeCodeErrorResponse {
     blunode_program_code: string[];
   };
 }
+
+export interface IBosProgramCodeErrorResponse {
+  status: number;
+  data: {
+    bos_program_code: string[];
+  };
+}
