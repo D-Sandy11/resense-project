@@ -1,23 +1,30 @@
 import React, { useEffect, useState } from "react";
+
 import {
   IMaritalStatusActionPopoverContainer,
   IMaritalStatusPayload,
 } from "@/features/Employees/EmployeesSettings/Masters/MaritalStatus/MaritalStatus";
+
 import { AntdForm } from "@/core/AntdWrappers";
+
 import {
   DELETE,
   DELETE_FORM,
   EDIT,
   UPDATE_FORM,
-} from "@/features/Employees/EmployeesSettings/Masters/MaritalStatus//constants";
+} from "@/features/Employees/EmployeesSettings/Masters/MaritalStatus/constants";
+
 import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
+
 import translator from "@/i18n/translator";
+
 import MaritalStatusModalBody from "@/features/Employees/EmployeesSettings/Masters/MaritalStatus/component/MaritalStatusModalBody";
 import {
   useDeleteMaritalStatusMutation,
   useFetchSingleMaritalStatusQuery,
   useUpdateMaritalStatusMutation,
-} from "../api";
+} from "@/features/Employees/EmployeesSettings/Masters/MaritalStatus/api";
+
 import { skipToken } from "@reduxjs/toolkit/query";
 
 const MaritalStatusActionPopoverContainer: React.FC<IMaritalStatusActionPopoverContainer> = ({ item, actionList }) => {
@@ -64,7 +71,7 @@ const MaritalStatusActionPopoverContainer: React.FC<IMaritalStatusActionPopoverC
         toggleModal();
       }
     } catch (error) {
-      console.error("Error during tool deletion:", error);
+      console.error("Error during marital status deletion:", error);
     }
   };
 

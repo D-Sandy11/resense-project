@@ -1,12 +1,12 @@
 import translator from "@/i18n/translator";
+import ReligionActionPopoverContainer from "@/features/Employees/EmployeesSettings/Masters/Religions/container/ReligionActionPopoverContainer";
+import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
 import { RIGHT } from "@/shared/CustomColumnSelector/constants";
+import { DELETE, EDIT } from "@/features/Employees/EmployeesSettings/Masters/Religions/constants";
 import {
   IReligionColumns,
   IReligionResponse,
 } from "@/features/Employees/EmployeesSettings/Masters/Religions/Religions";
-import { DELETE, EDIT } from "@/features/Employees/EmployeesSettings/Masters/Religions/constants";
-import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
-import ReligionActionPopoverContainer from "@/features/Employees/EmployeesSettings/Masters/Religions/container/ReligionActionPopoverContainer";
 
 const onCellStyle = (minWidth: number) => ({
   onCell: () => ({
@@ -29,7 +29,7 @@ export const religionsActionList = (is_editable: boolean, is_deleteable: boolean
     actions.push({
       key: EDIT,
       value: "modal.edit",
-      modalTitle: "employeeMasters.castes.editb",
+      modalTitle: "employeeMasters.religions.edit",
     });
   }
 

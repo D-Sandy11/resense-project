@@ -1,18 +1,22 @@
-import { AntdButton, AntdCol, AntdFlex, AntdInput, AntdRow, AntdTypography } from "@/core/AntdWrappers";
-import translator from "@/i18n/translator";
 import React from "react";
+
+import { AntdButton, AntdCol, AntdFlex, AntdInput, AntdRow, AntdTypography } from "@/core/AntdWrappers";
+import { DiffOutlined, SearchOutlined } from "@/core/AntdIconsWrappers";
+
 import { IMotherTonguesComponent } from "@/features/Employees/EmployeesSettings/Masters/MotherTongues/MotherTongues";
-import { CustomTable } from "@/shared/CustomTable";
+import MotherTonguesModalBody from "@/features/Employees/EmployeesSettings/Masters/MotherTongues/component/MotherTonguesModalBody";
 import { motherTongueColumns } from "@/features/Employees/EmployeesSettings/Masters/MotherTongues/utils";
 import { CREATE_MOTHER_TONGUES } from "@/features/Employees/EmployeesSettings/Masters/MotherTongues/constants";
-import NewCustomModal from "@/shared/NewCustomModal";
-import MotherTonguesModalBody from "@/features/Employees/EmployeesSettings/Masters/MotherTongues/component/MotherTonguesModalBody";
-import { DiffOutlined, SearchOutlined } from "@/core/AntdIconsWrappers";
+
+import BulkCreatePreviewAndImportDataModal from "@/features/Employees/EmployeesSettings/Masters/Salutations/component/BulkCreateAndPreview";
+import BulkCreateUploadAndInstructionsModal from "@/features/Employees/EmployeesSettings/Masters/Salutations/component/BulkCreateUploadAndInstructionsModal";
+
+import translator from "@/i18n/translator";
 import { themeConfig } from "@/ThemeConfig";
+import { CustomTable } from "@/shared/CustomTable";
+import NewCustomModal from "@/shared/NewCustomModal";
 import CustomModal from "@/shared/CustomModal";
-import { tableColumns } from "../../Salutations/utils";
-import BulkCreatePreviewAndImportDataModal from "../../Salutations/component/BulkCreateAndPreview";
-import BulkCreateUploadAndInstructionsModal from "../../Salutations/component/BulkCreateUploadAndInstructionsModal";
+import { tableColumns } from "@/features/Employees/EmployeesSettings/Masters/Salutations/utils";
 
 const { Text } = AntdTypography;
 const formName = CREATE_MOTHER_TONGUES;
@@ -33,7 +37,6 @@ const MotherTonguesComponent: React.FC<IMotherTonguesComponent> = ({
   setPageSize,
   handleTableChange,
   handleOnSearch,
-
   handleBulkCreateSelectedStep,
   handleOnDownload,
   handleFileUpload,

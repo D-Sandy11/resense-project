@@ -1,18 +1,25 @@
-import { AntdButton, AntdCol, AntdFlex, AntdInput, AntdRow, AntdTypography } from "@/core/AntdWrappers";
-import translator from "@/i18n/translator";
 import React from "react";
+
+import { AntdButton, AntdCol, AntdFlex, AntdInput, AntdRow, AntdTypography } from "@/core/AntdWrappers";
+import { DiffOutlined, SearchOutlined } from "@/core/AntdIconsWrappers";
+
+import translator from "@/i18n/translator";
+
 import { IMaritalStatusComponent } from "@/features/Employees/EmployeesSettings/Masters/MaritalStatus/MaritalStatus";
+
 import { CustomTable } from "@/shared/CustomTable";
+import NewCustomModal from "@/shared/NewCustomModal";
+import CustomModal from "@/shared/CustomModal";
+
 import { maritalStatusColumns } from "@/features/Employees/EmployeesSettings/Masters/MaritalStatus/utils";
 import { CREATE_MARITAL_STATUS } from "@/features/Employees/EmployeesSettings/Masters/MaritalStatus/constants";
-import NewCustomModal from "@/shared/NewCustomModal";
-import MaritalStatusModalBody from "./MaritalStatusModalBody";
-import { DiffOutlined, SearchOutlined } from "@/core/AntdIconsWrappers";
+import MaritalStatusModalBody from "@/features/Employees/EmployeesSettings/Masters/MaritalStatus/component/MaritalStatusModalBody";
+
+import BulkCreatePreviewAndImportDataModal from "@/features/Employees/EmployeesSettings/Masters/Salutations/component/BulkCreateAndPreview";
+import BulkCreateUploadAndInstructionsModal from "@/features/Employees/EmployeesSettings/Masters/Salutations/component/BulkCreateUploadAndInstructionsModal";
+import { tableColumns } from "@/features/Employees/EmployeesSettings/Masters/Salutations/utils";
+
 import { themeConfig } from "@/ThemeConfig";
-import CustomModal from "@/shared/CustomModal";
-import BulkCreatePreviewAndImportDataModal from "../../Salutations/component/BulkCreateAndPreview";
-import BulkCreateUploadAndInstructionsModal from "../../Salutations/component/BulkCreateUploadAndInstructionsModal";
-import { tableColumns } from "../../Salutations/utils";
 
 const { Text } = AntdTypography;
 const formName = CREATE_MARITAL_STATUS;

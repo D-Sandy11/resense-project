@@ -51,13 +51,6 @@ const EmployeeNumberSeriesModalBody: React.FC<IEmployeeNumberSeriesModalBody> = 
     }
   }, [form, initialValues]);
 
-  // useEffect(() => {
-  //   const noOfDigits = form.getFieldValue("no_of_digits");
-  //   if (!noOfDigits) {
-  //     form.setFieldsValue({ next_number: undefined }); // Clear next_number when no_of_digits is not selected
-  //   }
-  // }, [form]);
-
   const updatePreview = useCallback(() => {
     const values = form.getFieldsValue(["prefix", "no_of_digits", "next_number"]);
     const { prefix = "", no_of_digits = 0, next_number = "" } = values;
@@ -212,16 +205,11 @@ const EmployeeNumberSeriesModalBody: React.FC<IEmployeeNumberSeriesModalBody> = 
                     className="mb-0"
                   >
                     <AntdInput
-                      placeholder={
-                        // noOfDigitsSelected ?
-                        translator("employeeMasters.employeeNumberSeries.nextNumberPlaceholder")
-                        // : translator("employeeMasters.employeeNumberSeries.selDigitsFirst")
-                      }
+                      placeholder={translator("employeeMasters.employeeNumberSeries.nextNumberPlaceholder")}
                       onChange={() => {
                         updatePreview();
                         form.validateFields(["next_number"]);
                       }}
-                      // disabled={!noOfDigitsSelected}
                     />
                   </Item>
                 </AntdCol>
@@ -243,7 +231,7 @@ const EmployeeNumberSeriesModalBody: React.FC<IEmployeeNumberSeriesModalBody> = 
                   </Item>
                 </AntdCol>
               </AntdRow>
-            </AntdFlex>{" "}
+            </AntdFlex>
           </AntdFlex>
         </>
       )}

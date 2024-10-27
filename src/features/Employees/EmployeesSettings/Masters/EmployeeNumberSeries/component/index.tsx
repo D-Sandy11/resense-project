@@ -102,6 +102,7 @@ const EmployeeNumberSeriesComponent: React.FC<IEmployeeNumberSeriesComponent> = 
             form={form}
             formName={formName}
             handleFormSubmit={handleFormSubmit}
+            title={translator("employeeMasters.employeeNumberSeries.create")}
             // isDeleteAction={isDeleteAction}
           />
         </NewCustomModal>

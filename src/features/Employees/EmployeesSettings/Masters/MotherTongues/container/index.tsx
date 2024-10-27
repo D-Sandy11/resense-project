@@ -12,8 +12,8 @@ import {
   useImportBulkMotherTongueDataMutation,
   useLazyDownloadBulkCreateTemplateQuery,
   useUploadBulkMotherTonguesDataMutation,
-} from "../api";
-import { IBulkUploadResponse } from "../../Salutations/Salutations";
+} from "@/features/Employees/EmployeesSettings/Masters/MotherTongues/api";
+import { IBulkUploadResponse } from "@/features/Employees/EmployeesSettings/Masters/Salutations/Salutations";
 
 const MotherTonguesContainer: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -111,7 +111,6 @@ const MotherTonguesContainer: React.FC = () => {
   };
 
   // Bulk operations
-  // handle on import bulk employees
   const handleOnImportSubmit = async () => {
     if (formData) {
       const response = await importMotherTongueMutation(formData);
@@ -173,7 +172,6 @@ const MotherTonguesContainer: React.FC = () => {
       setPageSize={setPageSize}
       handleTableChange={handleTableChange}
       handleOnSearch={handleOnSearch}
-      //
       handleBulkCreateSelectedStep={handleBulkCreateSelectedStep}
       handleOnDownload={handleOnDownload}
       handleFileUpload={handleFileUpload}

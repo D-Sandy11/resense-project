@@ -1,12 +1,16 @@
 import translator from "@/i18n/translator";
-import { RIGHT } from "@/shared/CustomColumnSelector/constants";
+
 import MaritalStatusActionPopoverContainer from "@/features/Employees/EmployeesSettings/Masters/MaritalStatus/container/MaritalStatusActionPopoverContainer";
+
+import { RIGHT } from "@/shared/CustomColumnSelector/constants";
+import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
+
 import {
   IMaritalStatusColumns,
   IMaritalStatusResponse,
 } from "@/features/Employees/EmployeesSettings/Masters/MaritalStatus/MaritalStatus";
+
 import { DELETE, EDIT } from "@/features/Employees/EmployeesSettings/constants";
-import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
 
 const onCellStyle = (minWidth: number) => ({
   onCell: () => ({

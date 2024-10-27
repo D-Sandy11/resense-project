@@ -1,5 +1,9 @@
+import React, { useEffect } from "react";
+
 import { DELETE_BUTTON } from "@/assets/all-svg";
+
 import { PlusOutlined } from "@/core/AntdIconsWrappers";
+
 import {
   AntdButton,
   AntdCard,
@@ -10,9 +14,11 @@ import {
   AntdRow,
   AntdTypography,
 } from "@/core/AntdWrappers";
+
 import translator from "@/i18n/translator";
-import React, { useEffect } from "react";
+
 import { IReligionsModalBody } from "@/features/Employees/EmployeesSettings/Masters/Religions/Religions";
+
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 
 const { Text } = AntdTypography;

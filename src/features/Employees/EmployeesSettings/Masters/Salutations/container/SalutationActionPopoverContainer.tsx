@@ -1,12 +1,29 @@
 import React, { useEffect, useState } from "react";
-import { ISalutationActionPopoverContainer, ISalutationsPayload } from "../Salutations";
-import { AntdForm } from "@/core/AntdWrappers";
-import { DELETE, DELETE_FORM, EDIT, UPDATE_FORM } from "../constants";
-import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
-import SalutationsModalBody from "../component/SalutationsModalBody";
-import translator from "@/i18n/translator";
-import { useFetchSingleSalutationQuery, useDeleteSalutationMutation, useUpdateSalutationMutation } from "../api";
+
+import {
+  useFetchSingleSalutationQuery,
+  useDeleteSalutationMutation,
+  useUpdateSalutationMutation,
+} from "@/features/Employees/EmployeesSettings/Masters/Salutations/api";
+
 import { skipToken } from "@reduxjs/toolkit/query";
+import { AntdForm } from "@/core/AntdWrappers";
+
+import {
+  ISalutationActionPopoverContainer,
+  ISalutationsPayload,
+} from "@/features/Employees/EmployeesSettings/Masters/Salutations/Salutations";
+
+import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
+import SalutationsModalBody from "@/features/Employees/EmployeesSettings/Masters/Salutations/component/SalutationsModalBody";
+
+import {
+  DELETE,
+  DELETE_FORM,
+  EDIT,
+  UPDATE_FORM,
+} from "@/features/Employees/EmployeesSettings/Masters/Salutations/constants";
+import translator from "@/i18n/translator";
 
 const SalutationActionPopoverContainer: React.FC<ISalutationActionPopoverContainer> = ({ item, actionList }) => {
   const [isOpen, setIsOpen] = useState(false);

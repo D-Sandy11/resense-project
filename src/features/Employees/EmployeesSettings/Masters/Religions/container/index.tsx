@@ -1,19 +1,24 @@
 import React, { useState } from "react";
+
 import ReligionsComponent from "@/features/Employees/EmployeesSettings/Masters/Religions/component/index";
+
 import { AntdForm, UploadChangeParam, UploadFile } from "@/core/AntdWrappers";
+
 import {
   IErrorResponse,
   IReligionResponse,
   IReligionsPayload,
 } from "@/features/Employees/EmployeesSettings/Masters/Religions/Religions";
+
 import {
   useCreateReligionsMutation,
   useFetchReligionsQuery,
   useImportBulkReligionDataMutation,
   useLazyDownloadBulkCreateReligionTemplateQuery,
   useUploadBulkReligionsDataMutation,
-} from "../api";
-import { IBulkUploadResponse } from "../../Salutations/Salutations";
+} from "@/features/Employees/EmployeesSettings/Masters/Religions/api";
+
+import { IBulkUploadResponse } from "@/features/Employees/EmployeesSettings/Masters/Salutations/Salutations";
 
 const ReligionsContainer: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -159,7 +164,6 @@ const ReligionsContainer: React.FC = () => {
       setPageSize={setPageSize}
       handleTableChange={handleTableChange}
       handleOnSearch={handleOnSearch}
-      //
       handleBulkCreateSelectedStep={handleBulkCreateSelectedStep}
       handleOnDownload={handleOnDownload}
       handleFileUpload={handleFileUpload}

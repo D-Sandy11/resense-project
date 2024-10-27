@@ -5,7 +5,7 @@ import {
   ISalutationColumns,
   ISalutationResponse,
 } from "@/features/Employees/EmployeesSettings/Masters/Salutations/Salutations";
-import { DELETE, EDIT } from "../../constants";
+import { DELETE, EDIT } from "@/features/Employees/EmployeesSettings/Masters/Salutations/constants";
 import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
 
 const onCellStyle = (minWidth: number) => ({

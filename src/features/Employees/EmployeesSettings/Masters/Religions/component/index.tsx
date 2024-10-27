@@ -1,6 +1,6 @@
+import React from "react";
 import { AntdButton, AntdCol, AntdFlex, AntdInput, AntdRow, AntdTypography } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
-import React from "react";
 import { IReligionsComponent } from "@/features/Employees/EmployeesSettings/Masters/Religions/Religions";
 import { CustomTable } from "@/shared/CustomTable";
 import { religionColumns } from "@/features/Employees/EmployeesSettings/Masters/Religions/utils";
@@ -10,9 +10,9 @@ import ReligionsModalBody from "@/features/Employees/EmployeesSettings/Masters/R
 import { DiffOutlined, SearchOutlined } from "@/core/AntdIconsWrappers";
 import { themeConfig } from "@/ThemeConfig";
 import CustomModal from "@/shared/CustomModal";
-import { tableColumns } from "../../Salutations/utils";
-import BulkCreateUploadAndInstructionsModal from "../../Salutations/component/BulkCreateUploadAndInstructionsModal";
-import BulkCreatePreviewAndImportDataModal from "../../Salutations/component/BulkCreateAndPreview";
+import { tableColumns } from "@/features/Employees/EmployeesSettings/Masters/Salutations/utils";
+import BulkCreateUploadAndInstructionsModal from "@/features/Employees/EmployeesSettings/Masters/Salutations/component/BulkCreateUploadAndInstructionsModal";
+import BulkCreatePreviewAndImportDataModal from "@/features/Employees/EmployeesSettings/Masters/Salutations/component/BulkCreateAndPreview";
 
 const { Text } = AntdTypography;
 const formName = CREATE_RELIGIONS;
@@ -24,7 +24,6 @@ const ReligionsComponent: React.FC<IReligionsComponent> = ({
   handleOnCancel,
   handleFormSubmit,
   religionsData,
-
   currentPage,
   length,
   setCurrentPage,
@@ -32,7 +31,6 @@ const ReligionsComponent: React.FC<IReligionsComponent> = ({
   setPageSize,
   handleTableChange,
   handleOnSearch,
-
   handleBulkCreateSelectedStep,
   handleOnDownload,
   handleFileUpload,
