@@ -1,10 +1,9 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 export interface IEmployeeNumberSeriesComponent {
   form: FormInstance;
   toggleModalOpen: () => void;
   isModalOpen: boolean;
   handleOnCancel: () => void;
-  handleFormSubmit: (values: any) => void;
+  handleFormSubmit: (values: ICreateEmployeeNumberSeriesRequest) => void;
   handleOnSearch?: (value: string) => void;
   employeeNumberSeriesData: IEmployeeNumberSeriesResponse[];
 
@@ -40,17 +39,19 @@ export interface IEmployeeNumberSeriesAttributes {
   next_number: string;
   next_preview: string;
   status: string;
+  description: string;
   is_deleteable: boolean;
 }
 
 export interface IEmployeeNumberSeriesModalBody {
   form: FormInstance;
   formName: string;
-  handleFormSubmit: (values: any) => void;
+  handleFormSubmit: (values: ICreateEmployeeNumberSeriesRequest) => void;
   isDeleteAction?: boolean;
   isEditAction?: boolean;
   //   TODO ======= initial values bharaychet
-  initialValues?: any;
+  initialValues?: IEmployeeNumberSeriesAttributes;
+  title: string;
 }
 
 export interface ICreateEmployeeNumberSeriesRequest {

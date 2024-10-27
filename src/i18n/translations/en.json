@@ -812,7 +812,9 @@
       "deleteb": "Delete Salutation",
       "edit": "Edit Salutation",
       "createBulkSalutationsTitle": "Create Bulk Salutations",
-      "name": "Name"
+      "name": "Name",
+      "valSal": "Please enter a salutation.",
+      "salPlaceHolder": "Enter Salutation"
     },
     "maritalStatus": {
       "title": "Marital Statuses",
@@ -839,7 +841,8 @@
       "deleteb": "Delete Mother Tongue",
       "edit": "Edit Mother Tongue",
       "valInput": "Please enter Mother Tongue.",
-      "createBulkMotherTonguesTitle": "Create Bulk Mother Tongues"
+      "createBulkMotherTonguesTitle": "Create Bulk Mother Tongues",
+      "entMotTong": "Enter Mother Tongue"
     },
     "religions": {
       "title": "Religions",
@@ -918,7 +921,8 @@
       "3dig": "3 digits",
       "4dig": "4 digits",
       "5dig": "5 digits",
-      "selDigitsFirst": "Please select digits first"
+      "selDigitsFirst": "Please select digits first",
+      "edit": "Edit Employee Number Series"
     }
   },
   "employeeFormFields": {

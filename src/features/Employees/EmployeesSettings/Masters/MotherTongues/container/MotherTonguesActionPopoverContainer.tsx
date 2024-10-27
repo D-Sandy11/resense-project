@@ -4,11 +4,20 @@ import {
   IMotherTonguesPayload,
 } from "@/features/Employees/EmployeesSettings/Masters/MotherTongues/MotherTongues";
 import { AntdForm } from "@/core/AntdWrappers";
-import { DELETE, DELETE_FORM, EDIT, UPDATE_FORM } from "../constants";
+import {
+  DELETE,
+  DELETE_FORM,
+  EDIT,
+  UPDATE_FORM,
+} from "@/features/Employees/EmployeesSettings/Masters/MotherTongues/constants";
 import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
 import MotherTonguesModalBody from "@/features/Employees/EmployeesSettings/Masters/MotherTongues/component/MotherTonguesModalBody";
 import translator from "@/i18n/translator";
-import { useDeleteMotherTongueMutation, useFetchSingleMotherTongueQuery, useUpdateMotherTongueMutation } from "../api";
+import {
+  useDeleteMotherTongueMutation,
+  useFetchSingleMotherTongueQuery,
+  useUpdateMotherTongueMutation,
+} from "@/features/Employees/EmployeesSettings/Masters/MotherTongues/api";
 import { skipToken } from "@reduxjs/toolkit/query";
 
 const MotherTongueActionPopoverContainer: React.FC<IMotherTongueActionPopoverContainer> = ({ item, actionList }) => {

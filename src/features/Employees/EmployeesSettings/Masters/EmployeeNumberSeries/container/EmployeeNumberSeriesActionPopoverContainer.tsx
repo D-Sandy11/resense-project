@@ -26,6 +26,7 @@ import { skipToken } from "@reduxjs/toolkit/query";
 
 import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
 import EmployeeNumberSeriesModalBody from "@/features/Employees/EmployeesSettings/Masters/EmployeeNumberSeries/component/EmployeeNumberSeriesModalBody";
+import translator from "@/i18n/translator";
 
 const EmployeeNumberSeriesActionPopoverContainer: React.FC<IEmployeeNumberSeriesActionPopoverContainer> = ({
   item,
@@ -81,7 +82,7 @@ const EmployeeNumberSeriesActionPopoverContainer: React.FC<IEmployeeNumberSeries
         toggleModal();
       }
     } catch (error) {
-      console.error("Error during tool deletion:", error);
+      console.error("Error during employee number series deletion:", error);
     }
   };
 
@@ -117,7 +118,7 @@ const EmployeeNumberSeriesActionPopoverContainer: React.FC<IEmployeeNumberSeries
           initialValues={initialValues}
           isDeleteAction={isDeleteAction}
           isEditAction={isEditAction}
-          //   title={translator("employeeMasters.salutations.create")}
+          title={translator("employeeMasters.employeeNumberSeries.edit")}
         />
       )}
     </NewCustomActionPopoverComponent>

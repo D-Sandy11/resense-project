@@ -122,7 +122,6 @@ const SalutationsComponent: React.FC<ISalutationsComponent> = ({
             formName={formName}
             title={translator("employeeMasters.salutations.create")}
             handleFormSubmit={handleFormSubmit}
-            // handleFormSubmit={handleFormSubmit}
           />
         </NewCustomModal>
       )}

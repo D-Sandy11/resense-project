@@ -1,19 +1,22 @@
 import React, { useState } from "react";
-import SalutationsComponent from "@/features/Employees/EmployeesSettings/Masters/Salutations/component/index";
-import { AntdForm, UploadChangeParam, UploadFile } from "@/core/AntdWrappers";
-import {
-  IBulkUploadResponse,
-  IErrorResponse,
-  ISalutationResponse,
-  ISalutationsPayload,
-} from "@/features/Employees/EmployeesSettings/Masters/Salutations/Salutations";
+
 import {
   useCreateSalutationsMutation,
   useFetchSalutationsQuery,
   useImportBulkSalutationDataMutation,
   useLazyDownloadBulkSalutationCreateTemplateQuery,
   useUploadBulkSalutationsDataMutation,
-} from "../api";
+} from "@/features/Employees/EmployeesSettings/Masters/Salutations/api";
+
+import { AntdForm, UploadChangeParam, UploadFile } from "@/core/AntdWrappers";
+import SalutationsComponent from "@/features/Employees/EmployeesSettings/Masters/Salutations/component/index";
+
+import {
+  IBulkUploadResponse,
+  IErrorResponse,
+  ISalutationResponse,
+  ISalutationsPayload,
+} from "@/features/Employees/EmployeesSettings/Masters/Salutations/Salutations";
 
 const SalutationsContainer: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -173,7 +176,6 @@ const SalutationsContainer: React.FC = () => {
       setPageSize={setPageSize}
       handleTableChange={handleTableChange}
       handleOnSearch={handleOnSearch}
-      //
       handleBulkCreateSelectedStep={handleBulkCreateSelectedStep}
       handleOnDownload={handleOnDownload}
       handleFileUpload={handleFileUpload}

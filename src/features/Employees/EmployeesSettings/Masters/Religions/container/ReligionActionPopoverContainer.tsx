@@ -1,20 +1,28 @@
 import React, { useEffect, useState } from "react";
+import { skipToken } from "@reduxjs/toolkit/query";
+import { AntdForm } from "@/core/AntdWrappers";
+import {
+  useDeleteReligionMutation,
+  useFetchSingleReligionQuery,
+  useUpdateReligionMutation,
+} from "@/features/Employees/EmployeesSettings/Masters/Religions/api";
+
+import translator from "@/i18n/translator";
+
 import {
   IReligionActionPopoverContainer,
   IReligionsPayload,
 } from "@/features/Employees/EmployeesSettings/Masters/Religions/Religions";
-import { AntdForm } from "@/core/AntdWrappers";
+
 import {
   DELETE,
   DELETE_FORM,
   EDIT,
   UPDATE_FORM,
 } from "@/features/Employees/EmployeesSettings/Masters/Religions/constants";
+
 import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
-import translator from "@/i18n/translator";
 import ReligionsModalBody from "@/features/Employees/EmployeesSettings/Masters/Religions/component/ReligionsModalBody";
-import { useDeleteReligionMutation, useFetchSingleReligionQuery, useUpdateReligionMutation } from "../api";
-import { skipToken } from "@reduxjs/toolkit/query";
 
 const ReligionActionPopoverContainer: React.FC<IReligionActionPopoverContainer> = ({ item, actionList }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -89,7 +97,7 @@ const ReligionActionPopoverContainer: React.FC<IReligionActionPopoverContainer> 
           isDeleteAction={isDeleteAction}
           form={form}
           formName={formName}
-          title={translator("employeeMasters.religions.edit")}
+          title={translator("employeeMasters.religions.editb")}
           handleFormSubmit={isDeleteAction ? handleOnDelete : handleOnUpdate}
           initialValues={initialValues}
         />

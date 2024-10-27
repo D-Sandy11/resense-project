@@ -65,9 +65,9 @@ const SalutationsModalBody: React.FC<ISalutationsModalBody> = ({
                           key={field.key}
                           name={[field.name, "name"]}
                           validateTrigger={["onChange", "onBlur"]}
-                          rules={[{ required: true, message: "Please enter a valid salutation." }]}
+                          rules={[{ required: true, message: translator("employeeMasters.salutations.valSal") }]}
                         >
-                          <AntdInput placeholder="Enter Salutation" />
+                          <AntdInput placeholder={translator("employeeMasters.salutations.salPlaceHolder")} />
                         </Item>
                       </AntdCol>
 
@@ -77,7 +77,6 @@ const SalutationsModalBody: React.FC<ISalutationsModalBody> = ({
                             type="text"
                             className="p-0.5"
                             onClick={() => {
-                              // remove(field.name);
                               removeField && removeField(field.name);
                             }}
                           >

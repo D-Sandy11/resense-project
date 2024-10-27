@@ -92,8 +92,6 @@ const EmployeeNumberSeriesContainer: React.FC = () => {
       }));
       form.setFields(fieldErrors);
     }
-
-    // Handle form submission logic here
   };
 
   return (

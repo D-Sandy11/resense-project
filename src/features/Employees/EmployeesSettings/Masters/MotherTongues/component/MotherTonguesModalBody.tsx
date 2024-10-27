@@ -1,3 +1,5 @@
+import React, { useEffect } from "react";
+
 import { DELETE_BUTTON } from "@/assets/all-svg";
 import { PlusOutlined } from "@/core/AntdIconsWrappers";
 import {
@@ -11,7 +13,7 @@ import {
   AntdTypography,
 } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
-import React, { useEffect } from "react";
+
 import { IMotherTonguesModalBody } from "@/features/Employees/EmployeesSettings/Masters/MotherTongues/MotherTongues";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 
@@ -66,7 +68,7 @@ const MotherTonguesModalBody: React.FC<IMotherTonguesModalBody> = ({
                           validateTrigger={["onChange", "onBlur"]}
                           rules={[{ required: true, message: translator("employeeMasters.motherTongues.valInput") }]}
                         >
-                          <AntdInput placeholder="Enter Mother Tongue" />
+                          <AntdInput placeholder={translator("employeeMasters.motherTongues.entMotTong")} />
                         </Item>
                       </AntdCol>
 

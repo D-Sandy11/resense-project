@@ -1,20 +1,24 @@
 import React, { useState } from "react";
 
 import { AntdForm, UploadChangeParam, UploadFile } from "@/core/AntdWrappers";
+
 import {
   IErrorResponse,
   IMaritalStatusPayload,
   IMaritalStatusResponse,
 } from "@/features/Employees/EmployeesSettings/Masters/MaritalStatus/MaritalStatus";
+
 import MaritalStatusComponent from "@/features/Employees/EmployeesSettings/Masters/MaritalStatus/component";
+
 import {
   useCreateMaritalStatusesMutation,
   useFetchMaritalStatusesQuery,
   useImportBulkMaritalStatusDataMutation,
   useLazyDownloadBulkMaritalStatusCreateTemplateQuery,
   useUploadBulkMaritalStatusDataMutation,
-} from "../api";
-import { IBulkUploadResponse } from "../../Salutations/Salutations";
+} from "@/features/Employees/EmployeesSettings/Masters/MaritalStatus/api";
+
+import { IBulkUploadResponse } from "@/features/Employees/EmployeesSettings/Masters/Salutations/Salutations";
 
 const MaritalStatusContainer: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -100,7 +104,7 @@ const MaritalStatusContainer: React.FC = () => {
   };
 
   // Bulk operations
-  // handle on import bulk employees
+  // handle on import
   const handleOnImportSubmit = async () => {
     if (formData) {
       const response = await importMaritalStatusMutation(formData);
