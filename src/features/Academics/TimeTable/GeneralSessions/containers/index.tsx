@@ -1,6 +1,5 @@
 import { useState } from "react";
 import GeneralSessionsComponent from "../components";
-import { generateUID } from "../utils";
 import { AntdForm, UploadChangeParam, UploadFile } from "@/core/AntdWrappers";
 import {
   IAttributes,
@@ -28,7 +27,6 @@ const GeneralSessionsContainer = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   // Search state
   const [searchTerm, setSearchTerm] = useState<string>("");
-  const [qualificationList, setQualificationList] = useState([{ uid: generateUID(), title: "" }]);
 
   // Filter State
   const [filters, setFilters] = useState<Record<string, string[]>>({});
@@ -81,15 +79,9 @@ const GeneralSessionsContainer = () => {
     setSearchTerm(value.toLowerCase());
   };
 
-  const handleAddQualification = () => {
-    const newQualification = { uid: generateUID(), title: "" }; // Generate UID using Date.now()
-    setQualificationList((prevList) => [...prevList, newQualification]);
-  };
-
   const handleOnCancel = () => {
     toggleModal();
     form.resetFields();
-    setQualificationList([{ uid: generateUID(), title: "" }]);
   };
 
   const transformFormDataForApi = (formValues: IFormValues) => {
@@ -112,20 +104,6 @@ const GeneralSessionsContainer = () => {
       }));
       form.setFields(fieldErrors);
     }
-  };
-
-  // Edit qualification by uid
-  const handleEditQualification = (uid: string, updatedFields: { title?: string }) => {
-    setQualificationList((prevList) =>
-      prevList.map((qualification) =>
-        qualification.uid === uid ? { ...qualification, ...updatedFields } : qualification,
-      ),
-    );
-  };
-
-  // Remove qualification by uid
-  const handleRemoveQualification = (uid: string) => {
-    setQualificationList((prevList) => prevList.filter((qualification) => qualification.uid !== uid));
   };
 
   // need to change the approach
@@ -218,10 +196,6 @@ const GeneralSessionsContainer = () => {
       setPageSize={setPageSize}
       handleTableChange={handleTableChange}
       handleFormSubmit={handleOnCreateSubmit}
-      qualificationList={qualificationList}
-      handleAddQualification={handleAddQualification}
-      handleEditQualification={handleEditQualification}
-      handleRemoveQualification={handleRemoveQualification}
       handleOnCancel={handleOnCancel}
       isLoading={isLoading}
       totalRecords={filteredData?.length}

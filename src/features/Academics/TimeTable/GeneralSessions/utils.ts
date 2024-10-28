@@ -2,7 +2,7 @@ import { EDIT, DELETE } from "./constants";
 import translator from "@/i18n/translator";
 import { RIGHT } from "@/shared/CustomColumnSelector/constants";
 import React from "react";
-import { ICourseCategoryColumns, ICourseCategoryData } from "./GeneralSession";
+import { IResponseData, IGeneralSessionColumns } from "./GeneralSession";
 import CourseCategoryActionPopOver from "./containers/GeneralSessionActionPopOver";
 
 const onCellStyle = (minWidth: number) => ({
@@ -28,7 +28,7 @@ export const programActionList = () => [
   },
 ];
 
-export const categoryColumns: () => ICourseCategoryColumns[] = () => [
+export const categoryColumns: () => IGeneralSessionColumns[] = () => [
   {
     title: translator("timetable.coulmnTitle.generalSession"),
     dataIndex: ["attributes", "name"],
@@ -41,8 +41,7 @@ export const categoryColumns: () => ICourseCategoryColumns[] = () => [
     key: "action",
     fixed: RIGHT,
     ...onCellStyle(60),
-    render: (_: string, record: ICourseCategoryData) =>
-      React.createElement(CourseCategoryActionPopOver, { item: record }),
+    render: (_: string, record: IResponseData) => React.createElement(CourseCategoryActionPopOver, { item: record }),
   },
 ];
 
