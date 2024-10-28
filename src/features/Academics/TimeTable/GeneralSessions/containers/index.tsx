@@ -123,7 +123,7 @@ const GeneralSessionsContainer = () => {
       a.href = url;
 
       // You can dynamically set the file name, or it can come from the backend as well
-      a.download = "report.xlsx"; // Specify the file name and extension
+      a.download = "general_session_report.xlsx"; // Specify the file name and extension
 
       // Append the <a> element to the body (necessary for some browsers)
       document.body.appendChild(a);

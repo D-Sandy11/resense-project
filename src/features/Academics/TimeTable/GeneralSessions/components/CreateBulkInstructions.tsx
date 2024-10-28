@@ -21,8 +21,8 @@ const BulkCreateUploadAndInstructionsModal: React.FC<IBulkCreateUploadAndInstruc
   handleFileUpload,
 }) => {
   const instructionsList = [
-    translator("employee.employeeRecord.modal.instructionsList1"),
-    translator("employee.employeeRecord.modal.instructionsList2"),
+    translator("timetable.modal.instructionsList1"),
+    translator("timetable.modal.instructionsList2"),
   ];
   return (
     <AntdFlex vertical={true} gap={"middle"}>
@@ -32,8 +32,8 @@ const BulkCreateUploadAndInstructionsModal: React.FC<IBulkCreateUploadAndInstruc
           size="small"
           current={0}
           items={[
-            { title: translator("employee.employeeRecord.modal.downloadAndUploadStep") },
-            { title: translator("employee.employeeRecord.modal.previewAndImportStep") },
+            { title: translator("timetable.modal.downloadAndUploadStep") },
+            { title: translator("timetable.modal.previewAndImportStep") },
           ]}
         />
       </AntdFlex>
@@ -42,9 +42,7 @@ const BulkCreateUploadAndInstructionsModal: React.FC<IBulkCreateUploadAndInstruc
           <AntdCol span={12}>
             <AntdCard className="upload-card">
               <AntdRow>
-                <Text className="fw-bold upload-title">
-                  {translator("employee.employeeRecord.modal.uploadDataTitle")}
-                </Text>
+                <Text className="fw-bold upload-title">{translator("timetable.modal.uploadDataTitle")}</Text>
               </AntdRow>
               <AntdFlex vertical gap={12}>
                 <AntdRow>
@@ -60,9 +58,9 @@ const BulkCreateUploadAndInstructionsModal: React.FC<IBulkCreateUploadAndInstruc
                       showZero
                     />
                     <Text className="text-upload">
-                      {translator("employee.employeeRecord.modal.uploadDataListText1")}
+                      {translator("timetable.modal.uploadDataListText1")}
                       <AntdButton className="template" type="link" onClick={handleOnDownload}>
-                        {translator("employee.employeeRecord.modal.excelTemplateText")}
+                        {translator("timetable.modal.excelTemplateText")}
                       </AntdButton>
                     </Text>
                   </AntdFlex>
@@ -78,9 +76,7 @@ const BulkCreateUploadAndInstructionsModal: React.FC<IBulkCreateUploadAndInstruc
                       }}
                       showZero
                     />
-                    <Text className="text-upload">
-                      {translator("employee.employeeRecord.modal.uploadDataListText2")}
-                    </Text>
+                    <Text className="text-upload">{translator("timetable.modal.uploadDataListText2")}</Text>
                   </AntdFlex>
                 </AntdRow>
                 <AntdRow>
@@ -94,9 +90,7 @@ const BulkCreateUploadAndInstructionsModal: React.FC<IBulkCreateUploadAndInstruc
                       }}
                       showZero
                     />
-                    <Text className="text-upload">
-                      {translator("employee.employeeRecord.modal.uploadDataListText3")}
-                    </Text>
+                    <Text className="text-upload">{translator("timetable.modal.uploadDataListText3")}</Text>
                   </AntdFlex>
                 </AntdRow>
                 <AntdRow>
@@ -110,12 +104,10 @@ const BulkCreateUploadAndInstructionsModal: React.FC<IBulkCreateUploadAndInstruc
                       }}
                       showZero
                     />
-                    <Text className="text-upload">
-                      {translator("employee.employeeRecord.modal.uploadDataListText4")}
-                    </Text>
+                    <Text className="text-upload">{translator("timetable.modal.uploadDataListText4")}</Text>
                     <AntdUpload accept=".xlsx,.xls" beforeUpload={() => false} onChange={handleFileUpload} maxCount={1}>
                       <AntdButton className="upload-button" type="primary">
-                        {translator("employee.employeeRecord.modal.uploadExcelText")}
+                        {translator("timetable.modal.uploadExcelText")}
                       </AntdButton>
                     </AntdUpload>
                   </AntdFlex>
@@ -126,9 +118,7 @@ const BulkCreateUploadAndInstructionsModal: React.FC<IBulkCreateUploadAndInstruc
           <AntdCol span={12}>
             <AntdCard className="upload-card">
               <AntdRow>
-                <Text className="fw-bold upload-title">
-                  {translator("employee.employeeRecord.modal.instructionsTitle")}
-                </Text>
+                <Text className="fw-bold upload-title">{translator("timetable.modal.instructionsTitle")}</Text>
               </AntdRow>
               <AntdFlex vertical gap={12}>
                 {instructionsList.map((text, index) => (
