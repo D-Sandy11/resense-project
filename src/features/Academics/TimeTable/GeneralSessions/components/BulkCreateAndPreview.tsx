@@ -4,8 +4,7 @@ import CustomPreviewAndImportDataModalBody from "@/shared/CustomPreviewAndImport
 
 import { AntdFlex, Steps } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
-
-import { IBulkCreatePreviewAndImportDataModal } from "@/features/Employees/EmployeesRecords/employeeRecord";
+import { IBulkCreatePreviewAndImportDataModal } from "../GeneralSession";
 
 const BulkCreatePreviewAndImportDataModal: React.FC<IBulkCreatePreviewAndImportDataModal> = ({
   tableColumns,

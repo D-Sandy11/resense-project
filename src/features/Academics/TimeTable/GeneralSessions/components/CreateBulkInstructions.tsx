@@ -12,10 +12,14 @@ import {
   Steps,
 } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
+import { IBulkCreateUploadAndInstructionsModal } from "../GeneralSession";
 
 const { Text } = AntdTypography;
 
-const BulkCreateUploadAndInstructionsModal: React.FC<any> = ({ handleOnDownload, handleFileUpload }) => {
+const BulkCreateUploadAndInstructionsModal: React.FC<IBulkCreateUploadAndInstructionsModal> = ({
+  handleOnDownload,
+  handleFileUpload,
+}) => {
   const instructionsList = [
     translator("employee.employeeRecord.modal.instructionsList1"),
     translator("employee.employeeRecord.modal.instructionsList2"),

@@ -12,8 +12,9 @@ import CreateGeneralSessionModal from "./CreateSessionModal";
 import CustomModal from "@/shared/CustomModal";
 import BulkCreateUploadAndInstructionsModal from "./CreateBulkInstructions";
 import BulkCreatePreviewAndImportDataModal from "./BulkCreateAndPreview";
+import { IGeneralSessionsComponentProps } from "../GeneralSession";
 
-const GeneralSessionsComponent: React.FC<any> = ({
+const GeneralSessionsComponent: React.FC<IGeneralSessionsComponentProps> = ({
   form,
   data,
   handleOnSearch,
@@ -29,7 +30,6 @@ const GeneralSessionsComponent: React.FC<any> = ({
   totalRecords,
   handleOnDownloadReport,
   isBulkCreateModalOpen,
-  //
   toggleBulkCreateModal,
   handleOnImportSubmit,
   bulkEmployeeResponse,
@@ -95,7 +95,7 @@ const GeneralSessionsComponent: React.FC<any> = ({
                   setPageSize(pageSize);
                 },
               }}
-              onChange={(pagination: { current?: number; pageSize?: number }, filters: Record<string, string[]>) => {
+              onChange={(pagination: { current: number; pageSize: number }, filters: Record<string, string[]>) => {
                 handleTableChange(pagination, filters); // Handle pagination and filters
               }}
               className="rs-org-scroll-table custom-pagination"

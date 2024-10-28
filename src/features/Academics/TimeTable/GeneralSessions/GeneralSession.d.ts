@@ -1,66 +1,40 @@
-export interface ICourseCategoryColumns {
-  key: string;
-  title: string;
-  dataIndex?: string[] | string;
-  fixed?: "left" | "right" | boolean;
-  width?: number;
-  render?: (_: string, record: ICourseCategoryData) => JSX.Element;
-}
-
-export interface ICourseCategoryData {
-  id: string;
-  type: string;
-  attributes: ICourseCategoryAttributes;
-}
-
 import { FormInstance } from "antd";
+import { IResponseData, IBulkUploadResponse } from "../GeneralSession";
+import { UploadChangeParam, UploadFile } from "@/core/AntdWrappers";
 
-export interface IMinorQualificationTitlesColumns {
+export interface IGeneralSessionColumns {
   key: string;
   title: string;
   dataIndex?: string[] | string;
   fixed?: "left" | "right" | boolean;
   width?: number;
-  render?: (_: string, record: IMinorQualificationAttributes) => JSX.Element | string | undefined;
+  render?: (_: string, record: IResponseData) => JSX.Element;
 }
-
-interface IMinorQualificationTitleAttributes {
-  uid: string;
-  org_uid: string;
-  title: string;
-  is_deleteable: boolean;
+interface IGeneralSessionsComponentProps {
+  form: FormInstance;
+  data: IResponseData[];
+  handleOnSearch: (value: string) => void;
+  toggleModal: () => void;
+  isModalOpen: boolean;
+  handleOnDownloadReport: () => void;
+  setCurrentPage: (page: number) => void;
+  setPageSize: (size: number) => void;
+  handleTableChange: (pagination: { current: number; pageSize: number }, filters: Record<string, string[]>) => void;
+  handleFormSubmit: (values: { name: string }) => void;
+  handleOnCancel: () => void;
+  isLoading: boolean;
+  totalRecords: number;
+  pageSize: number;
+  isBulkCreateModalOpen: boolean;
+  handleOnImportSubmit: () => void;
+  toggleBulkCreateModal: () => void;
+  bulkEmployeeResponse: IBulkUploadResponse | null;
+  handleBulkCreateCancel: () => void;
+  isBulkCreateStep1: boolean;
+  handleOnDownload: () => void;
+  handleFileUpload: (info: UploadChangeParam<UploadFile<File>>) => void;
+  handleBulkCreateSelectedStep: () => void;
 }
-
-export interface IMinorQualificationAttributes {
-  id: string;
-  type: string;
-  attributes: IMinorQualificationTitleAttributes;
-}
-
-// Interface for a single Minor Qualification Title response (show single)
-interface IMinorQualificationTitleSingleResponse {
-  success: boolean;
-  data: IMinorQualificationAttributes;
-  message: string;
-}
-
-interface IMinorQualificationTitleSingleResponse {
-  success: boolean;
-  data: {
-    id: string;
-    type: string;
-    attributes: IMinorQualificationTitleAttributes;
-  };
-  message: string;
-}
-
-export interface IMinorQualificationTitleMultipleResponse {
-  success: boolean;
-  data: IMinorQualificationAttributes[];
-  message: string;
-}
-
-// Interface for creating or updating a Minor Qualification Title
 
 export interface IMinorQualificationTitleDeleteUpdateResponse {
   success: boolean;
@@ -68,48 +42,14 @@ export interface IMinorQualificationTitleDeleteUpdateResponse {
   message: string;
 }
 
-export interface IMinorQualificationTitleBody {
-  toggleModalOpen: () => void;
-  handleOnDownload?: () => void;
-  handleOnCancel: () => void;
-  form: FormInstance;
-  isModalOpen: boolean;
-
-  qualificationList: IMinorQualificationList[];
-  handleAddQualification: () => void;
-  handleEditQualification: (
-    uid: string,
-    updatedFields: {
-      title?: string;
-    },
-  ) => void;
-  handleRemoveQualification: (uid: string) => void;
-  handleFormSubmit: (values) => void;
-  minorQualificationTitles: IMinorQualificationAttributes[];
-}
-
-export interface IMinorQualificationTitleModalBody {
+export interface IGeneralSessionModalBody {
   form: FormInstance;
   formName: string;
   handleFormSubmit: (values) => void;
 }
 
-export interface IMinorQualificationList {
-  uid: string;
-  title: string;
-}
-
 export interface IFormValues {
   [key: string]: string;
-}
-
-// Interface for creating or updating a Minor Qualification Title
-export interface ICreateMinorQualificationTitle {
-  minor_qualification_title: {
-    minor_qualification_titles: {
-      title: string;
-    }[];
-  };
 }
 
 export interface IQualificationTitle {
@@ -130,7 +70,7 @@ export interface ICourseCategoryModalBody {
 }
 
 export interface IActionPopoverContainerCourseCategoryProps {
-  item: ICourseCategoryData;
+  item: IResponseData;
 }
 
 export interface ICourseCategoryType {
@@ -138,7 +78,7 @@ export interface ICourseCategoryType {
 }
 
 export interface ICourseCategory {
-  general_sessions: ICourseCategoryType | undefined;
+  general_sessions: ICourseCategoryType;
 }
 
 interface IDownloadReportResponse {
@@ -201,5 +141,10 @@ export interface IBulkCreatePreviewAndImportDataModal {
 interface ICustomPreviewAndImportDataModalBody {
   filteredColumns: IColumn[];
   data: IBulkUploadResponse;
+  handleFileUpload: (file: UploadChangeParam<UploadFile<File>>) => void;
+}
+
+export interface IBulkCreateUploadAndInstructionsModal {
+  handleOnDownload: () => void;
   handleFileUpload: (file: UploadChangeParam<UploadFile<File>>) => void;
 }
