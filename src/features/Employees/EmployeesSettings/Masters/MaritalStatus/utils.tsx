@@ -70,6 +70,10 @@ export const maritalStatusColumns = (): IMaritalStatusColumns[] => [
     render: (_: string, item: IMaritalStatusResponse) => {
       const { is_editable, is_deleteable, is_seeded } = item.attributes;
 
+      if (is_seeded) {
+        return <></>; // If seeded, return an empty cell
+      }
+
       const actionList = maritalStatusActionList(is_editable ?? false, is_deleteable ?? false, is_seeded ?? false);
       return <MaritalStatusActionPopoverContainer item={item} actionList={actionList} />;
     },

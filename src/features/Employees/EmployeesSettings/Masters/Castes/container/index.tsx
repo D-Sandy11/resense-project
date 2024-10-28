@@ -7,11 +7,11 @@ import { AntdForm, UploadChangeParam, UploadFile } from "@/core/AntdWrappers";
 import {
   useCreateCastesMutation,
   useFetchCastesQuery,
+  useFetchReligionsForCastesQuery,
   useImportBulkCastesDataMutation,
   useLazyDownloadBulkCasteCreateTemplateQuery,
   useUploadBulkCastesDataMutation,
 } from "@/features/Employees/EmployeesSettings/Masters/Castes/api";
-import { useFetchReligionsQuery } from "@/features/Employees/EmployeesSettings/Masters/Religions/api";
 
 import {
   ICasteResponse,
@@ -64,13 +64,13 @@ const CastesContainer: React.FC = () => {
 
   const [createCastes] = useCreateCastesMutation();
   const { data } = useFetchCastesQuery();
-  const { data: religionsData } = useFetchReligionsQuery();
+  const { data: religionsData } = useFetchReligionsForCastesQuery();
 
-  const religionsValueLabelData = religionsData?.data?.map((religion) => {
-    return { value: religion.attributes.uid, label: religion.attributes.name };
-  });
+  const religionsValueLabelData = religionsData?.data.religion_list;
+  console.log("religions data", religionsData);
 
   const castesData = data?.data;
+  console.log(castesData);
 
   const filteredData = castesData ? applySearch(castesData) : [];
 

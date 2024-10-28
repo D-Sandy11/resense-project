@@ -108,3 +108,9 @@ export interface IValueLabel {
   value: string;
   label: string;
 }
+
+export interface IReligionData {
+  success: boolean;
+  data: { religion_list: IValueLabel[] };
+  message: string;
+}

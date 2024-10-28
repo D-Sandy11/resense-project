@@ -61,6 +61,10 @@ export const salutationsColumns = (): ISalutationColumns[] => [
     render: (_: string, item: ISalutationResponse) => {
       const { is_editable, is_deleteable, is_seeded } = item.attributes;
 
+      if (is_seeded) {
+        return <></>;
+      }
+
       const actionList = salutationsActionList(is_editable ?? false, is_deleteable ?? false, is_seeded ?? false);
       return <SalutationActionPopoverContainer item={item} actionList={actionList} />;
     },
