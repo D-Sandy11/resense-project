@@ -61,8 +61,7 @@ const CourseCategoryActionPopOver: React.FC<IActionPopoverContainerCourseCategor
       form.resetFields();
     } else {
       const error = response.error as IErrorResponse;
-
-      const fieldErrors = Object.entries(error.data).map(([field, errorMessages]) => ({
+      const fieldErrors = Object.entries(error.data).map(([, errorMessages]) => ({
         name: NAME,
         errors: Array.isArray(errorMessages) ? errorMessages : [errorMessages as string],
       }));
