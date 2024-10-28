@@ -19,7 +19,7 @@ import {
 import translator from "@/i18n/translator";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import { clientIdExp } from "@/utils/constants/validateConstant";
-import { DIPLOMA_KEY, FORM_KEYS, PROGRAM_STATUS, UG_KEY } from "../../constants";
+import { DIPLOMA_KEY, FORM_KEYS, UG_KEY } from "../../constants";
 import { ISelectOption } from "@/features/Settings/settings";
 
 const {
@@ -114,7 +114,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
   //BosProgramListDropDown,
   //handleFetchBosProgramData,
   isDataFetched,
-  status,
+  //status,
 }) => {
   const isFyAcademicsApplicable = selectedEducationLevel === UG_KEY;
 
@@ -357,7 +357,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 name={FY_ACADEMICS_APPLICABLE}
                 rules={[
                   {
-                    required: isFyAcademicsApplicable && !isDraft && !isViewMode && status === PROGRAM_STATUS.ACTIVE,
+                    required: isFyAcademicsApplicable && !isDraft && !isViewMode, //&& status === PROGRAM_STATUS.ACTIVE,
                     message: translator("settings.program.programInfo.message.firstYearDepartmentApplicable"),
                   },
                 ]}
@@ -379,7 +379,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 name={BRANCH_TRANSFER_APPLICABLE}
                 rules={[
                   {
-                    required: isBranchTransferApplicable && !isDraft && !isViewMode && status === PROGRAM_STATUS.ACTIVE,
+                    required: isBranchTransferApplicable && !isDraft && !isViewMode, //&& status === PROGRAM_STATUS.ACTIVE,
                     message: translator("settings.program.programInfo.message.branchTransferApplicable"),
                   },
                 ]}
