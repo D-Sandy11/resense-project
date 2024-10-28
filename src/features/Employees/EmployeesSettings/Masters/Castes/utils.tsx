@@ -70,8 +70,6 @@ export const castesColumns = (religionData: IValueLabel[]): ICasteColumns[] => [
     key: "religion_name",
     filters: religionDataTransformForFilters(religionData),
     onFilter: (value, record) => {
-      console.log("value", value);
-      console.log("record", record);
       return record.attributes.religion_uid === value;
     },
   },
