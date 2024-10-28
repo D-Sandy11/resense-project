@@ -62,6 +62,10 @@ export const religionColumns = (): IReligionColumns[] => [
     render: (_: string, item: IReligionResponse) => {
       const { is_editable, is_deleteable, is_seeded } = item.attributes;
 
+      if (is_seeded) {
+        return <></>;
+      }
+
       const actionList = religionsActionList(is_editable ?? false, is_deleteable ?? false, is_seeded ?? false);
       return <ReligionActionPopoverContainer item={item} actionList={actionList} />;
     },
