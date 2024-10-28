@@ -61,7 +61,7 @@ export const castesColumns = (religionData: IValueLabel[]): ICasteColumns[] => [
     title: translator("employeeMasters.castes.index"),
     dataIndex: ["attributes", "name"],
     key: "castes",
-    ...onCellStyle(490),
+    // ...onCellStyle(490),
   },
 
   {
@@ -70,16 +70,17 @@ export const castesColumns = (religionData: IValueLabel[]): ICasteColumns[] => [
     key: "religion_name",
     filters: religionDataTransformForFilters(religionData),
     onFilter: (value, record) => {
+      console.log("value", value);
+      console.log("record", record);
       return record.attributes.religion_uid === value;
     },
-    ...onCellStyle(490),
   },
 
   {
     title: "",
     key: "operation",
     fixed: RIGHT,
-    ...onCellStyle(10),
+    ...onCellStyle(20),
 
     render: (_: string, item: ICasteResponse) => {
       const { is_editable, is_deleteable, is_seeded } = item.attributes;

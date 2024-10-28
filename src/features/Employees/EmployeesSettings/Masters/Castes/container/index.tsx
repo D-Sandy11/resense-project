@@ -67,10 +67,8 @@ const CastesContainer: React.FC = () => {
   const { data: religionsData } = useFetchReligionsForCastesQuery();
 
   const religionsValueLabelData = religionsData?.data.religion_list;
-  console.log("religions data", religionsData);
 
   const castesData = data?.data;
-  console.log(castesData);
 
   const filteredData = castesData ? applySearch(castesData) : [];
 
