@@ -61,7 +61,7 @@ export const castesColumns = (religionData: IValueLabel[]): ICasteColumns[] => [
     title: translator("employeeMasters.castes.index"),
     dataIndex: ["attributes", "name"],
     key: "castes",
-    ...onCellStyle(200),
+    ...onCellStyle(490),
   },
 
   {
@@ -72,7 +72,7 @@ export const castesColumns = (religionData: IValueLabel[]): ICasteColumns[] => [
     onFilter: (value, record) => {
       return record.attributes.religion_uid === value;
     },
-    ...onCellStyle(200),
+    ...onCellStyle(490),
   },
 
   {

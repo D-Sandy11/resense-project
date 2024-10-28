@@ -50,6 +50,7 @@ export const religionColumns = (): IReligionColumns[] => [
     title: translator("employeeMasters.religions.index"),
     dataIndex: ["attributes", "name"],
     key: "religions",
+    ...onCellStyle(980),
   },
 
   {
@@ -57,7 +58,7 @@ export const religionColumns = (): IReligionColumns[] => [
     key: "operation",
     dataIndex: "action",
     fixed: RIGHT,
-    ...onCellStyle(70),
+    ...onCellStyle(20),
 
     render: (_: string, item: IReligionResponse) => {
       const { is_editable, is_deleteable, is_seeded } = item.attributes;

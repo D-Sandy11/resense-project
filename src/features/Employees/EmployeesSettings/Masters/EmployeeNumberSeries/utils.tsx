@@ -60,24 +60,28 @@ export const employeeNumberSeriesColumns = (): IEmployeeNumberSeriesColumns[] =>
     title: translator("employeeMasters.employeeNumberSeries.serName"),
     dataIndex: ["attributes", "name"],
     key: "seriesName",
+    ...onCellStyle(245),
   },
 
   {
     title: translator("employeeMasters.employeeNumberSeries.prefix"),
     dataIndex: ["attributes", "prefix"],
     key: "seriesPrefix",
+    ...onCellStyle(245),
   },
 
   {
     title: translator("employeeMasters.employeeNumberSeries.nextNumber"),
     dataIndex: ["attributes", "next_number"],
     key: "nextNumber",
+    ...onCellStyle(245),
   },
 
   {
     title: translator("employeeMasters.employeeNumberSeries.status"),
     dataIndex: ["attributes", "status"],
     key: "status",
+    ...onCellStyle(245),
   },
 
   {

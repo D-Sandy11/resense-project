@@ -53,13 +53,14 @@ export const casteCategoriesColumns = (): ICasteCategoryColumns[] => [
     title: translator("employeeMasters.casteCategories.index"),
     dataIndex: ["attributes", "name"],
     key: "caste_categories",
+    ...onCellStyle(980),
   },
 
   {
     title: "",
     key: "operation",
     fixed: RIGHT,
-    ...onCellStyle(70),
+    ...onCellStyle(10),
 
     render: (item: ICasteCategoryResponse) => {
       const { is_editable, is_deleteable, is_seeded } = item.attributes;

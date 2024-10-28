@@ -58,6 +58,7 @@ export const maritalStatusColumns = (): IMaritalStatusColumns[] => [
     title: translator("employeeMasters.maritalStatus.index"),
     dataIndex: ["attributes", "name"],
     key: "marital_status",
+    ...onCellStyle(980),
   },
 
   {
@@ -65,7 +66,7 @@ export const maritalStatusColumns = (): IMaritalStatusColumns[] => [
     key: "operation",
     dataIndex: "action",
     fixed: RIGHT,
-    ...onCellStyle(70),
+    ...onCellStyle(10),
 
     render: (_: string, item: IMaritalStatusResponse) => {
       const { is_editable, is_deleteable, is_seeded } = item.attributes;
