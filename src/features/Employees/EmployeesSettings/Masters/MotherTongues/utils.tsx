@@ -54,6 +54,7 @@ export const motherTongueColumns = (): IMotherTongueColumns[] => [
     title: translator("employeeMasters.motherTongues.index"),
     dataIndex: ["attributes", "name"],
     key: "mother_tongues",
+    ...onCellStyle(980),
   },
 
   {
@@ -61,7 +62,7 @@ export const motherTongueColumns = (): IMotherTongueColumns[] => [
     key: "operation",
     dataIndex: "action",
     fixed: RIGHT,
-    ...onCellStyle(70),
+    ...onCellStyle(20),
 
     render: (_: string, item: IMotherTongueResponse) => {
       const { is_editable, is_deleteable, is_seeded } = item.attributes;
