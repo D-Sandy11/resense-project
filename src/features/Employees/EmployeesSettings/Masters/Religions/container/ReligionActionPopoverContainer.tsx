@@ -57,8 +57,8 @@ const ReligionActionPopoverContainer: React.FC<IReligionActionPopoverContainer> 
     const response = await updateReligion({ uid: item?.attributes?.uid, religion: values });
     const { data } = response;
     if (data?.success) {
-      toggleModal();
       dispatch(religionsApi.util.invalidateTags([RELIGIONS]));
+      toggleModal();
     }
   };
 
@@ -67,8 +67,8 @@ const ReligionActionPopoverContainer: React.FC<IReligionActionPopoverContainer> 
       const response = await deleteReligion(item.attributes.uid);
 
       if (response.data?.success) {
-        toggleModal();
         dispatch(religionsApi.util.invalidateTags([RELIGIONS]));
+        toggleModal();
       }
     } catch (error) {
       console.error("Error during tool deletion:", error);

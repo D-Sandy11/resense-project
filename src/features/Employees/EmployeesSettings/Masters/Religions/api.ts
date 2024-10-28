@@ -10,7 +10,8 @@ import {
   IReligionsPayload,
   IReligionsSingleFetchData,
 } from "./Religions";
-import { IBulkUploadResponse } from "../Salutations/Salutations";
+import { IBulkUploadResponse } from "@/features/Employees/EmployeesSettings/Masters/Salutations/Salutations";
+import { IReligionData } from "@/features/Employees/EmployeesSettings/Masters/Castes/Castes";
 
 const { RELIGIONS } = API_TAG_TYPES;
 const { EMP_RELIGIONS, UPLOAD_BULK_RELIGIONS, DOWNLOAD_BULK_RELIGIONS } = EMPLOYEE_MASTERS;
@@ -91,6 +92,14 @@ const religionsApi = createApi({
       }),
       invalidatesTags: [RELIGIONS],
     }),
+
+    fetchReligionsForCastes: builder.query<IReligionData, void>({
+      query: () => ({
+        url: `${EMP_RELIGIONS}/?type=f`,
+        method: GET,
+      }),
+      providesTags: [RELIGIONS],
+    }),
   }),
 });
 
@@ -103,6 +112,7 @@ export const {
   useLazyDownloadBulkCreateReligionTemplateQuery,
   useUploadBulkReligionsDataMutation,
   useImportBulkReligionDataMutation,
+  useFetchReligionsForCastesQuery,
 } = religionsApi;
 
 export default religionsApi;

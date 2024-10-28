@@ -7,11 +7,11 @@ import { AntdForm, UploadChangeParam, UploadFile } from "@/core/AntdWrappers";
 import {
   useCreateCastesMutation,
   useFetchCastesQuery,
-  useFetchReligionsForCastesQuery,
   useImportBulkCastesDataMutation,
   useLazyDownloadBulkCasteCreateTemplateQuery,
   useUploadBulkCastesDataMutation,
 } from "@/features/Employees/EmployeesSettings/Masters/Castes/api";
+import { useFetchReligionsForCastesQuery } from "@/features/Employees/EmployeesSettings/Masters/Religions/api";
 
 import {
   ICasteResponse,
