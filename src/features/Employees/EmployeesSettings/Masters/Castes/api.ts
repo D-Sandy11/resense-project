@@ -7,7 +7,6 @@ import {
   ICasteResponseData,
   ICasteSingleFetchData,
   ICastesPayload,
-  IReligionData,
 } from "@/features/Employees/EmployeesSettings/Masters/Castes/Castes";
 import { IBulkUploadResponse } from "@/features/Employees/EmployeesSettings/Masters/Salutations/Salutations";
 
@@ -16,7 +15,7 @@ import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
 import { EMPLOYEE_MASTERS } from "@/utils/constants/urlConstant";
 
 const { CASTES, RELIGIONS } = API_TAG_TYPES;
-const { EMP_CASTES, DOWNLOAD_BULK_CASTES, UPLOAD_BULK_CASTES, EMP_RELIGIONS } = EMPLOYEE_MASTERS;
+const { EMP_CASTES, DOWNLOAD_BULK_CASTES, UPLOAD_BULK_CASTES } = EMPLOYEE_MASTERS;
 
 const castesApi = createApi({
   reducerPath: "castesApi",
@@ -94,14 +93,6 @@ const castesApi = createApi({
       }),
       invalidatesTags: [CASTES],
     }),
-
-    fetchReligionsForCastes: builder.query<IReligionData, void>({
-      query: () => ({
-        url: `${EMP_RELIGIONS}/?type=f`,
-        method: GET,
-      }),
-      providesTags: [RELIGIONS],
-    }),
   }),
 });
 
@@ -115,7 +106,6 @@ export const {
   useLazyDownloadBulkCasteCreateTemplateQuery,
   useImportBulkCastesDataMutation,
   useUploadBulkCastesDataMutation,
-  useFetchReligionsForCastesQuery,
 } = castesApi;
 
 export default castesApi;
