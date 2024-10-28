@@ -58,6 +58,7 @@ export const maritalStatusColumns = (): IMaritalStatusColumns[] => [
     title: translator("employeeMasters.maritalStatus.index"),
     dataIndex: ["attributes", "name"],
     key: "marital_status",
+    ...onCellStyle(980),
   },
 
   {
@@ -65,10 +66,14 @@ export const maritalStatusColumns = (): IMaritalStatusColumns[] => [
     key: "operation",
     dataIndex: "action",
     fixed: RIGHT,
-    ...onCellStyle(70),
+    ...onCellStyle(10),
 
     render: (_: string, item: IMaritalStatusResponse) => {
       const { is_editable, is_deleteable, is_seeded } = item.attributes;
+
+      if (is_seeded) {
+        return <></>; // If seeded, return an empty cell
+      }
 
       const actionList = maritalStatusActionList(is_editable ?? false, is_deleteable ?? false, is_seeded ?? false);
       return <MaritalStatusActionPopoverContainer item={item} actionList={actionList} />;

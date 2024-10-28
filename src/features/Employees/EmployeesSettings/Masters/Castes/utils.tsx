@@ -61,28 +61,33 @@ export const castesColumns = (religionData: IValueLabel[]): ICasteColumns[] => [
     title: translator("employeeMasters.castes.index"),
     dataIndex: ["attributes", "name"],
     key: "castes",
-    ...onCellStyle(30),
+    // ...onCellStyle(490),
   },
 
   {
     title: translator("employeeMasters.castes.religion"),
     dataIndex: ["attributes", "religion_name"],
-    key: "religion_name",
+    key: "religion_uid",
     filters: religionDataTransformForFilters(religionData),
     onFilter: (value, record) => {
       return record.attributes.religion_uid === value;
     },
-    ...onCellStyle(30),
   },
 
   {
     title: "",
     key: "operation",
     fixed: RIGHT,
-    ...onCellStyle(70),
+    ...onCellStyle(20),
 
     render: (_: string, item: ICasteResponse) => {
       const { is_editable, is_deleteable, is_seeded } = item.attributes;
+
+      // Check if is_seeded is true, and return nothing if it is
+      if (is_seeded) {
+        return <></>;
+      }
+
       const actionList = castesActionList(is_editable ?? false, is_deleteable ?? false, is_seeded ?? false);
       return <CastesActionPopoverContainer item={item} actionList={actionList} />;
     },

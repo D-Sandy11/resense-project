@@ -34,7 +34,6 @@ const CastesComponent: React.FC<ICastesComponent> = ({
   setPageSize,
   handleTableChange,
   handleOnSearch,
-
   handleBulkCreateSelectedStep,
   handleOnDownload,
   handleFileUpload,
@@ -96,8 +95,8 @@ const CastesComponent: React.FC<ICastesComponent> = ({
               setPageSize(pageSize);
             },
           }}
-          onChange={(pagination: { current?: number; pageSize?: number }) => {
-            handleTableChange(pagination);
+          onChange={(pagination: { current?: number; pageSize?: number }, filters: Record<string, string[]>) => {
+            handleTableChange(pagination, filters);
           }}
           className="rs-org-scroll-table"
         />

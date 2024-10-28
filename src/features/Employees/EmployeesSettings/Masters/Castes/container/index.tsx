@@ -7,11 +7,11 @@ import { AntdForm, UploadChangeParam, UploadFile } from "@/core/AntdWrappers";
 import {
   useCreateCastesMutation,
   useFetchCastesQuery,
+  useFetchReligionsForCastesQuery,
   useImportBulkCastesDataMutation,
   useLazyDownloadBulkCasteCreateTemplateQuery,
   useUploadBulkCastesDataMutation,
 } from "@/features/Employees/EmployeesSettings/Masters/Castes/api";
-import { useFetchReligionsQuery } from "@/features/Employees/EmployeesSettings/Masters/Religions/api";
 
 import {
   ICasteResponse,
@@ -30,6 +30,9 @@ const CastesContainer: React.FC = () => {
   // Search state
   const [searchTerm, setSearchTerm] = useState<string>("");
 
+  // Filter State
+  const [filters, setFilters] = useState<Record<string, string[]>>({});
+
   // bulk statuses
   const [isBulkCreateModalOpen, setIsBulkCreateModalOpen] = useState(false);
   const toggleBulkCreateModal = () => setIsBulkCreateModalOpen(!isBulkCreateModalOpen);
@@ -45,34 +48,42 @@ const CastesContainer: React.FC = () => {
   const [importCastesMutation] = useImportBulkCastesDataMutation();
 
   // table change
-  const handleTableChange = (pagination: { current?: number; pageSize?: number }) => {
+  const handleTableChange = (
+    pagination: { current?: number; pageSize?: number },
+    newFilters: Record<string, string[]>,
+  ) => {
     if (pagination.current) {
       setCurrentPage(pagination.current);
     }
     if (pagination.pageSize) {
       setPageSize(pagination.pageSize);
     }
+    setFilters(newFilters);
   };
 
   // apply search
-  const applySearch = (castesData: ICasteResponse[]) => {
+  const applySearchAndFilters = (castesData: ICasteResponse[]) => {
     return castesData.filter((item: ICasteResponse) => {
       const matchesSearch = item.attributes.name.toLowerCase().includes(searchTerm);
-      return matchesSearch;
+
+      const matchesFilters = Object.keys(filters).every((key) => {
+        if (!filters[key] || filters[key].length === 0) return true;
+        const value = item.attributes[key as keyof ICasteResponse["attributes"]];
+        return filters[key].includes(String(value));
+      });
+      return matchesSearch && matchesFilters;
     });
   };
 
   const [createCastes] = useCreateCastesMutation();
   const { data } = useFetchCastesQuery();
-  const { data: religionsData } = useFetchReligionsQuery();
+  const { data: religionsData } = useFetchReligionsForCastesQuery();
 
-  const religionsValueLabelData = religionsData?.data?.map((religion) => {
-    return { value: religion.attributes.uid, label: religion.attributes.name };
-  });
+  const religionsValueLabelData = religionsData?.data.religion_list;
 
   const castesData = data?.data;
 
-  const filteredData = castesData ? applySearch(castesData) : [];
+  const filteredData = castesData ? applySearchAndFilters(castesData) : [];
 
   // Paginate Filtered Data
   const paginatedData = filteredData.slice((currentPage - 1) * pageSize, currentPage * pageSize);

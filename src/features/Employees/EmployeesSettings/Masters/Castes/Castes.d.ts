@@ -13,7 +13,10 @@ export interface ICastesComponent {
   setCurrentPage: (number) => void;
   pageSize: number;
   setPageSize: (number) => void;
-  handleTableChange: (pagination: { current?: number; pageSize?: number }) => void;
+  handleTableChange: (
+    pagination: { current?: number; pageSize?: number },
+    newFilters: Record<string, string[]>,
+  ) => void;
   handleOnSearch: (value: string) => void;
 
   handleFileUpload: (info: UploadChangeParam<UploadFile<File>>) => Promise<void>;
@@ -107,4 +110,10 @@ export interface ICastesPayload {
 export interface IValueLabel {
   value: string;
   label: string;
+}
+
+export interface IReligionData {
+  success: boolean;
+  data: { religion_list: IValueLabel[] };
+  message: string;
 }

@@ -81,6 +81,11 @@ const CastesModalBody: React.FC<ICastesModalBody> = ({
                           <AntdSelect
                             placeholder={translator("employeeMasters.castes.selReligion")}
                             options={religionsValueLabelData}
+                            filterOption={(input, option) => {
+                              const label = String(option?.label); // Cast to string
+                              return label.toLowerCase().includes(input.toLowerCase());
+                            }}
+                            showSearch
                           />
                         </Item>
                       </AntdCol>
