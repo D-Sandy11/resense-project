@@ -15,13 +15,13 @@ import { GET, POST, PUT, DELETE } from "@/utils/constants/apiConstants";
 import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
 import { EMPLOYEE_MASTERS } from "@/utils/constants/urlConstant";
 
-const { CASTES } = API_TAG_TYPES;
+const { CASTES, RELIGIONS } = API_TAG_TYPES;
 const { EMP_CASTES, DOWNLOAD_BULK_CASTES, UPLOAD_BULK_CASTES, EMP_RELIGIONS } = EMPLOYEE_MASTERS;
 
 const castesApi = createApi({
   reducerPath: "castesApi",
   baseQuery: axiosBaseQuery(),
-  tagTypes: [CASTES],
+  tagTypes: [CASTES, RELIGIONS],
 
   endpoints: (builder) => ({
     createCastes: builder.mutation<ICasteResponseData, ICastesPayload>({
@@ -100,6 +100,7 @@ const castesApi = createApi({
         url: `${EMP_RELIGIONS}/?type=f`,
         method: GET,
       }),
+      providesTags: [RELIGIONS],
     }),
   }),
 });

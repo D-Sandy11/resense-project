@@ -1,7 +1,7 @@
 import React, { useState } from "react";
+import { useAppDispatch } from "@/redux/reduxHooks";
 
 import ReligionsComponent from "@/features/Employees/EmployeesSettings/Masters/Religions/component/index";
-
 import { AntdForm, UploadChangeParam, UploadFile } from "@/core/AntdWrappers";
 
 import {
@@ -10,7 +10,7 @@ import {
   IReligionsPayload,
 } from "@/features/Employees/EmployeesSettings/Masters/Religions/Religions";
 
-import {
+import religionsApi, {
   useCreateReligionsMutation,
   useFetchReligionsQuery,
   useImportBulkReligionDataMutation,
@@ -19,10 +19,14 @@ import {
 } from "@/features/Employees/EmployeesSettings/Masters/Religions/api";
 
 import { IBulkUploadResponse } from "@/features/Employees/EmployeesSettings/Masters/Salutations/Salutations";
+import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
+
+const { RELIGIONS } = API_TAG_TYPES;
 
 const ReligionsContainer: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [form] = AntdForm.useForm();
+  const dispatch = useAppDispatch();
 
   // Pagination state
   const [currentPage, setCurrentPage] = useState<number>(1);
@@ -92,6 +96,7 @@ const ReligionsContainer: React.FC = () => {
     if (response?.data?.success) {
       toggleModalOpen();
       form.resetFields();
+      dispatch(religionsApi.util.invalidateTags([RELIGIONS]));
     } else {
       const error = response.error as IErrorResponse;
 

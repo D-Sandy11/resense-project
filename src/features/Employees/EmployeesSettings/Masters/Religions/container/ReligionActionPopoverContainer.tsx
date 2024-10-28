@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from "react";
 import { skipToken } from "@reduxjs/toolkit/query";
 import { AntdForm } from "@/core/AntdWrappers";
-import {
+import religionsApi, {
   useDeleteReligionMutation,
   useFetchSingleReligionQuery,
   useUpdateReligionMutation,
 } from "@/features/Employees/EmployeesSettings/Masters/Religions/api";
+import { useAppDispatch } from "@/redux/reduxHooks";
 
 import translator from "@/i18n/translator";
 
@@ -20,14 +21,19 @@ import {
   EDIT,
   UPDATE_FORM,
 } from "@/features/Employees/EmployeesSettings/Masters/Religions/constants";
+import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
 
 import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
 import ReligionsModalBody from "@/features/Employees/EmployeesSettings/Masters/Religions/component/ReligionsModalBody";
+
+const { RELIGIONS } = API_TAG_TYPES;
 
 const ReligionActionPopoverContainer: React.FC<IReligionActionPopoverContainer> = ({ item, actionList }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedAction, setSelectedAction] = useState("");
+
+  const dispatch = useAppDispatch();
 
   const isDeleteAction = selectedAction === DELETE;
   const isEditAction = selectedAction === EDIT;
@@ -52,6 +58,7 @@ const ReligionActionPopoverContainer: React.FC<IReligionActionPopoverContainer> 
     const { data } = response;
     if (data?.success) {
       toggleModal();
+      dispatch(religionsApi.util.invalidateTags([RELIGIONS]));
     }
   };
 
@@ -61,6 +68,7 @@ const ReligionActionPopoverContainer: React.FC<IReligionActionPopoverContainer> 
 
       if (response.data?.success) {
         toggleModal();
+        dispatch(religionsApi.util.invalidateTags([RELIGIONS]));
       }
     } catch (error) {
       console.error("Error during tool deletion:", error);
