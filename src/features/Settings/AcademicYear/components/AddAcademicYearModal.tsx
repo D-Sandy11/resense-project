@@ -18,7 +18,7 @@ const AddAcademicYearEditModel: React.FC<IAcademicYearAddFormProps> = ({
     <AntdForm layout="vertical">
       <AntdFlex vertical gap="small">
         <AntdRow>
-          <AntdCol span={8}>
+          <AntdCol span={12}>
             <AntdFlex vertical gap="small">
               <Text className="fs-3 form-label-text">{translator("settings.academicYear.selectAcademicYear")}</Text>
               <AntdForm.Item

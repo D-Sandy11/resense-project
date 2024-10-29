@@ -73,7 +73,7 @@ const CustomHeader: React.FC = () => {
 
   return (
     <AntdFlex align="center" justify="space-between">
-      <AntdFlex align="center" justify="center" className="mx-1">
+      <AntdFlex align="center" justify="center" className="mx-1" style= {{ backgroundColor: "#122751" }}>
         {!isSettingsPage && (
           <AntdButton type="text" onClick={handleOnCollapse}>
             <img src={toggleMenu} alt="toggle" />

@@ -62,7 +62,7 @@ const EducationalUnitComponent: React.FC<IEducationalUnitComponent> = ({
         primaryButtonText={translator("settings.educationalUnit.modal.createButton")}
         cancelText={translator("settings.educationalUnit.modal.cancelButton")}
         handleOnCancel={handleOnCancel}
-        className="rs-org-modal rs-org-modal-md"
+        className="rs-org-modal rs-org-modal-sm"
       >
         <EducationalUnitModalBody
           form={form}
