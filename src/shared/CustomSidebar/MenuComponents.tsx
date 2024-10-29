@@ -77,6 +77,9 @@ const MenuComponents: React.FC<IMenuComponents> = ({ activeKey }) => {
       case "timetable":
         navigate(TIME_TABLES);
         break;
+      case "generalSessions":
+        navigate(GENERAL_SESSIONS);
+        break;
       case "academicHolidays":
         navigate(ACADEMIC_HOLIDAYS);
         break;

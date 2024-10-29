@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import { useEffect, useState } from "react";
 import dayjs from "dayjs";
 
@@ -296,6 +297,12 @@ const AcademicHolidaysContainer = () => {
       isEstablishmentYearNull={isEstablishmentYearNull}
     />
   );
+=======
+import AcademicHolidaysComponent from "../components";
+
+const AcademicHolidaysContainer = () => {
+  return <AcademicHolidaysComponent />;
+>>>>>>> ab8ee6f6 (added basic routing)
 };
 
 export default AcademicHolidaysContainer;
