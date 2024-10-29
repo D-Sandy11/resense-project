@@ -1415,13 +1415,13 @@
       }
     }
   },
-  "timetable": {
+  "timetable":{
     "title": "Timetable",
     "parent": "Academics",
     "childTitle1": "General Session",
     "generalSessionTitle": "Create General Session",
     "coulmnTitle": {
-      "generalSession": "General Session",
+      "generalSession": "General Session", 
       "action": "Action"
     },
     "placeholder": {
@@ -1438,22 +1438,22 @@
       "bulkImport": "Bulk Import"
     },
     "modal": {
-      "editModalTitle": "Edit General Session",
-      "deleteModalTitle": "Delete General Session",
-      "createGeneralSession": "General Session",
-      "createBulkGeneralSession": "Create Bulk  General Sessions",
-      "downloadAndUploadStep": "Download the Template & Upload Excel",
-      "previewAndImportStep": "Preview and Import Data",
-      "instructionsList1": "Do not edit/remove any column or shuffle the columns",
-      "instructionsList2": "Fill data for all the mandatory columns (marked with * are mandatory)",
-      "uploadDataListText1": "Download the",
-      "uploadDataListText2": "Read the upload instructions on the right before uploading",
-      "uploadDataListText3": "Fill the information in excel template",
-      "uploadDataListText4": "Upload the Excel Sheet",
-      "uploadExcelText": "Upload Excel File",
-      "uploadDataTitle": "Upload Data",
-      "excelTemplateText": "Excel Template",
-      "instructionsTitle": "Instructions"
+        "editModalTitle": "Edit General Session",
+        "deleteModalTitle": "Delete General Session",
+        "createGeneralSession": "General Session",
+        "createBulkGeneralSession": "Create Bulk  General Sessions",
+        "downloadAndUploadStep": "Download the Template & Upload Excel",
+        "previewAndImportStep": "Preview and Import Data",
+        "instructionsList1": "Do not edit/remove any column or shuffle the columns",
+        "instructionsList2": "Fill data for all the mandatory columns (marked with * are mandatory)",
+        "uploadDataListText1": "Download the",
+        "uploadDataListText2": "Read the upload instructions on the right before uploading",
+        "uploadDataListText3": "Fill the information in excel template",
+        "uploadDataListText4": "Upload the Excel Sheet",
+        "uploadExcelText": "Upload Excel File",
+        "uploadDataTitle": "Upload Data",
+        "excelTemplateText": "Excel Template",
+        "instructionsTitle": "Instructions"
     },
     "errorMessage": {
       "generalSessionRequired": "General Session is a required Field"
@@ -1467,7 +1467,7 @@
       "downloadAndUploadStep": "Download the Template & Upload Excel",
       "previewAndImportStep": "Preview and Import Data"
     }
-  },
+  }, 
   "evaluationTools": {
     "title": "Evaluation Tools",
     "parent": "Academics",

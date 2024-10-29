@@ -192,4 +192,5 @@ export const EMPLOYEE_MASTERS = {
 
   EMP_NUMBER_SERIES: "employee_number_series",
 };
+
 export const GENERAL_SESSION_URL = "general_sessions";

@@ -11,7 +11,9 @@ import {
   AntdUpload,
   Steps,
 } from "@/core/AntdWrappers";
+
 import translator from "@/i18n/translator";
+
 import { IBulkCreateUploadAndInstructionsModal } from "../GeneralSession";
 
 const { Text } = AntdTypography;
@@ -49,7 +51,6 @@ const BulkCreateUploadAndInstructionsModal: React.FC<IBulkCreateUploadAndInstruc
                   <AntdFlex gap={8}>
                     <AntdBadge
                       count={1}
-                      // TODO: Add styles in style.scss
                       style={{
                         backgroundColor: "#ffffff",
                         color: "#0F63BD",
@@ -121,12 +122,11 @@ const BulkCreateUploadAndInstructionsModal: React.FC<IBulkCreateUploadAndInstruc
                 <Text className="fw-bold upload-title">{translator("timetable.modal.instructionsTitle")}</Text>
               </AntdRow>
               <AntdFlex vertical gap={12}>
-                {instructionsList.map((text, index) => (
+                {instructionsList?.map((text, index) => (
                   <AntdRow key={index}>
                     <AntdFlex gap={8}>
                       <AntdBadge
                         count={index + 1}
-                        // TODO: Add styles in style.scss
                         style={{
                           backgroundColor: "#ffffff",
                           color: "#0F63BD",

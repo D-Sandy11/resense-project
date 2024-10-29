@@ -1,17 +1,20 @@
-import { ImportOutlined, DiffOutlined, DownloadOutlined, SearchOutlined } from "@/core/AntdIconsWrappers";
-import { AntdFlex, AntdButton, AntdTypography, AntdInput } from "@/core/AntdWrappers";
-import translator from "@/i18n/translator";
 import React from "react";
-import { categoryColumns, tableColumns } from "../utils";
-import { CustomTable } from "@/shared/CustomTable";
-// import NewCustomModal from "@/shared/NewCustomModal";
-import { themeConfig } from "@/ThemeConfig";
-import NewCustomModal from "@/shared/NewCustomModal";
-import { CREATE_FORM } from "../constants";
+
 import CreateGeneralSessionModal from "./CreateSessionModal";
-import CustomModal from "@/shared/CustomModal";
 import BulkCreateUploadAndInstructionsModal from "./CreateBulkInstructions";
 import BulkCreatePreviewAndImportDataModal from "./BulkCreateAndPreview";
+
+import { ImportOutlined, DiffOutlined, DownloadOutlined, SearchOutlined } from "@/core/AntdIconsWrappers";
+import { AntdFlex, AntdButton, AntdTypography, AntdInput } from "@/core/AntdWrappers";
+import { CustomTable } from "@/shared/CustomTable";
+import NewCustomModal from "@/shared/NewCustomModal";
+import CustomModal from "@/shared/CustomModal";
+import { themeConfig } from "@/ThemeConfig";
+import translator from "@/i18n/translator";
+
+import { categoryColumns, tableColumns } from "../utils";
+
+import { CREATE_FORM } from "../constants";
 import { IGeneralSessionsComponentProps } from "../GeneralSession";
 
 const GeneralSessionsComponent: React.FC<IGeneralSessionsComponentProps> = ({
@@ -48,8 +51,6 @@ const GeneralSessionsComponent: React.FC<IGeneralSessionsComponentProps> = ({
           </AntdTypography.Title>
         </AntdFlex>
         <AntdFlex vertical gap="middle" className="rs-card bg-light flex-1 ovf-y px-1 pt-1">
-          {/* </AntdCol> */}
-
           <AntdFlex justify="space-between">
             <AntdInput
               allowClear
@@ -76,8 +77,6 @@ const GeneralSessionsComponent: React.FC<IGeneralSessionsComponentProps> = ({
               </AntdButton>
             </AntdFlex>
           </AntdFlex>
-
-          {/* Table Section */}
           <AntdFlex className="flex-1 ovf-auto mt-1 mx-1">
             <CustomTable
               scroll={{ x: true, y: "true" }}
@@ -96,12 +95,11 @@ const GeneralSessionsComponent: React.FC<IGeneralSessionsComponentProps> = ({
                 },
               }}
               onChange={(pagination: { current: number; pageSize: number }, filters: Record<string, string[]>) => {
-                handleTableChange(pagination, filters); // Handle pagination and filters
+                handleTableChange(pagination, filters);
               }}
               className="rs-org-scroll-table custom-pagination"
             />
           </AntdFlex>
-          {/* THIS IS FOR CREATE MODAL */}
           {isModalOpen && (
             <NewCustomModal
               form={form}
@@ -139,7 +137,6 @@ const GeneralSessionsComponent: React.FC<IGeneralSessionsComponentProps> = ({
               handleFileUpload={handleFileUpload}
             />
           ) : (
-            // <h1>SOmething needed</h1>
             <BulkCreatePreviewAndImportDataModal
               tableColumns={tableColumns}
               handleFileUpload={handleFileUpload}

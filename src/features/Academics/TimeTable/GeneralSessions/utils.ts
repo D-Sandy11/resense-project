@@ -1,9 +1,12 @@
-import { EDIT, DELETE } from "./constants";
-import translator from "@/i18n/translator";
-import { RIGHT } from "@/shared/CustomColumnSelector/constants";
 import React from "react";
-import { IResponseData, IGeneralSessionColumns } from "./GeneralSession";
+
 import CourseCategoryActionPopOver from "./containers/GeneralSessionActionPopOver";
+
+import { RIGHT } from "@/shared/CustomColumnSelector/constants";
+import translator from "@/i18n/translator";
+
+import { EDIT, DELETE } from "./constants";
+import { IResponseData, IGeneralSessionColumns } from "./GeneralSession";
 
 const onCellStyle = (minWidth: number) => ({
   onCell: () => ({
@@ -65,3 +68,18 @@ export const tableColumns = [
     render: (text: string) => text || "_",
   },
 ];
+
+export const remarkColumn = {
+  title: translator("timetable.bulkModal.remark"),
+  dataIndex: ["remark"],
+  key: "remarks",
+  fixed: "right",
+  render: (text: string[] | string) => {
+    if (Array.isArray(text)) {
+      return text.length > 0 ? text.join(", ") : "_";
+    }
+    return text || "_";
+  },
+};
+
+export const VALIDATE_START_WITH_NUMBER = /^[0-9]/;

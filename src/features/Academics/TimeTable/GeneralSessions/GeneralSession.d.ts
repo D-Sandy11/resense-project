@@ -1,6 +1,8 @@
 import { FormInstance } from "antd";
-import { IResponseData, IBulkUploadResponse } from "../GeneralSession";
+
 import { UploadChangeParam, UploadFile } from "@/core/AntdWrappers";
+
+import { IResponseData, IBulkUploadResponse } from "../GeneralSession";
 
 export interface IGeneralSessionColumns {
   key: string;
@@ -89,7 +91,7 @@ interface IDownloadReportResponse {
   file_name: string;
 }
 
-export interface DataEntity {
+export interface IDataEntity {
   name: string;
   remark?: string[] | null;
   is_remarked: boolean;
@@ -118,7 +120,7 @@ interface IGeneralSessionCreateRequest {
     name: string;
   };
 }
-export interface DataEntity {
+export interface IDataEntity {
   name: string;
   remark: string | null;
   is_remarked: boolean;
@@ -126,7 +128,7 @@ export interface DataEntity {
 
 export interface IBulkUploadResponse {
   success: boolean;
-  data?: DataEntity | null;
+  data?: IDataEntity | null;
   can_import: boolean;
   message: string;
 }
