@@ -44,7 +44,7 @@ const GeneralSessionEditModal: React.FC<ICourseCategoryModalBody> = ({
                             return Promise.resolve();
                           }
                           if (VALIDATE_START_WITH_NUMBER.test(value)) {
-                            return Promise.reject(translator("timetable.placeholder.startWithNumber"));
+                            return Promise.reject(translator("timetable.validationMessage.startWithNumber"));
                           }
                           return Promise.resolve();
                         },

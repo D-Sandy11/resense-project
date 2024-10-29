@@ -82,9 +82,4 @@ export const remarkColumn = {
   },
 };
 
-export const instructionsList = [
-  translator("timetable.modal.instructionsList1"),
-  translator("timetable.modal.instructionsList2"),
-];
-
 export const VALIDATE_START_WITH_NUMBER = /^[0-9]/;
