@@ -13,10 +13,10 @@ import {
 } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
-import { IBOSMinorModalBody } from "../../CurriculumScheme";
+import { IBOSMinorModalBody } from "@/features/Academics/ProgramManagement/CurriculumScheme/CurriculumScheme";
 import { DELETE_BUTTON } from "@/assets/all-svg";
 import { PlusOutlined } from "@/core/AntdIconsWrappers";
-import { getMinorTypeDropdownData } from "../../utils";
+import { getMinorTypeDropdownData } from "@/features/Academics/ProgramManagement/CurriculumScheme/utils";
 import { BOS_MINOR_CODE_PATTERN } from "@/utils/constants/validateConstant";
 
 const { Text } = AntdTypography;

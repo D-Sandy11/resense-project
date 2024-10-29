@@ -1,12 +1,12 @@
 import { AntdButton, AntdFlex } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
 import React from "react";
-import { IBOSMinorsBody } from "../../CurriculumScheme";
+import { IBOSMinorsBody } from "@/features/Academics/ProgramManagement/CurriculumScheme/CurriculumScheme";
 import { CustomTable } from "@/shared/CustomTable";
-import { bosMinorsColumns } from "../../utils";
+import { bosMinorsColumns } from "@/features/Academics/ProgramManagement/CurriculumScheme/utils";
 import NewCustomModal from "@/shared/NewCustomModal";
-import { CREATE_BOS_MINORS_FORM } from "../../constants";
-import BOSMinorModalBody from "./BOSMinorModalBody";
+import { CREATE_BOS_MINORS_FORM } from "@/features/Academics/ProgramManagement/CurriculumScheme/constants";
+import BOSMinorModalBody from "@/features/Academics/ProgramManagement/CurriculumScheme/BOSMinor/component/BOSMinorModalBody";
 
 const formName1 = CREATE_BOS_MINORS_FORM;
 
@@ -24,7 +24,6 @@ const BOSMinorsBody: React.FC<IBOSMinorsBody> = ({
   curriculumSchemeData,
   minorsQualificationListData,
   bosMinorsTableData,
-  // handleTableChange,
 }) => {
   return (
     <AntdFlex vertical className="flex-1 ovf-y">
@@ -40,11 +39,9 @@ const BOSMinorsBody: React.FC<IBOSMinorsBody> = ({
           dataSource={bosMinorsTableData || []}
           columns={bosMinorsColumns(bosMinorsListData || [])}
           className="rs-org-scroll-table"
-          // onChange={(_, filters: Record<string, string[]>) => {
-          //   handleTableChange(_, filters);
-          // }}
         />
       </AntdFlex>
+
       {isModalOpenBOSMinors && (
         <NewCustomModal
           form={form}

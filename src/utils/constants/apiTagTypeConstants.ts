@@ -37,4 +37,5 @@ export const API_TAG_TYPES = {
   CASTES: "castes",
   EMPLOYEE_NUMBER_SERIES: "emp_number_series",
   GENERAL_SESSION: "generalSession",
+  SINGLE_UPDATE_SCHEME: "singleUpdateScheme",
 };

@@ -29,7 +29,6 @@ export interface ICurriculumSchemeComponent {
   isModalOpenClone: boolean;
   selectedSchemePrograms: ITransformedProgram[];
   handleSchemeSelection: (schemeUid: string) => Promise<void>;
-  // setSelectedSchemeInfoFromList: (prevState: string) => string;
   handleOnCloneSubmit: (values: ICreateCurriculumScheme) => Promise<void>;
   isBosScheme: boolean;
   programListData?: IValueLabel[];

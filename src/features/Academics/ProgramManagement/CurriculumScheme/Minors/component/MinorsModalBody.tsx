@@ -1,5 +1,10 @@
 import React, { useEffect } from "react";
-import { IMinorsModalBody, IValueLabel } from "../../CurriculumScheme";
+
+import {
+  IMinorsModalBody,
+  IValueLabel,
+} from "@/features/Academics/ProgramManagement/CurriculumScheme/CurriculumScheme";
+
 import {
   AntdButton,
   AntdCard,
@@ -13,9 +18,12 @@ import {
   AntdSelect,
   AntdTypography,
 } from "@/core/AntdWrappers";
+
 import translator from "@/i18n/translator";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
-import { getMinorTypeDropdownData } from "../../utils";
+
+import { getMinorTypeDropdownData } from "@/features/Academics/ProgramManagement/CurriculumScheme/utils";
+
 import { DELETE_BUTTON } from "@/assets/all-svg";
 import { PlusOutlined } from "@/core/AntdIconsWrappers";
 

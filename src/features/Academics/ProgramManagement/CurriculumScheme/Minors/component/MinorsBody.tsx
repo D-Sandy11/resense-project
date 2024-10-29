@@ -1,13 +1,14 @@
+import React from "react";
 import { AntdButton, AntdCard, AntdFlex, AntdSelect } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
+
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
-import React from "react";
-import { IMinorsBody, IValueLabel } from "../../CurriculumScheme";
-import { minorsColumns } from "../../utils";
+import { IMinorsBody, IValueLabel } from "@/features/Academics/ProgramManagement/CurriculumScheme/CurriculumScheme";
+import { minorsColumns } from "@/features/Academics/ProgramManagement/CurriculumScheme/utils";
 import { CustomTable } from "@/shared/CustomTable";
 import NewCustomModal from "@/shared/NewCustomModal";
-import { CREATE_MINORS_FORM } from "../../constants";
-import MinorsModalBody from "./MinorsModalBody";
+import { CREATE_MINORS_FORM } from "@/features/Academics/ProgramManagement/CurriculumScheme/constants";
+import MinorsModalBody from "@/features/Academics/ProgramManagement/CurriculumScheme/Minors/component/MinorsModalBody";
 
 const formName = CREATE_MINORS_FORM;
 

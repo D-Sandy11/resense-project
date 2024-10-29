@@ -22,7 +22,6 @@ import { DELETE_FORM, UPDATE_FORM } from "@/features/Academics/ProgramManagement
 import { B_UG, C_PG, UG_PG } from "@/features/Academics/EvaluationTools/Tools/constants";
 import { DELETE } from "@/features/Academics/CourseManagement/constants";
 import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
-// import { ACADEMICS_ROUTES } from "@/utils/constants/routeConstants";
 
 import { generateUID, transformPrograms } from "@/features/Academics/ProgramManagement/CurriculumScheme/utils";
 
@@ -33,10 +32,8 @@ import {
   ICurriculumSchemeActionPopoverContainer,
   IErrorResponse,
 } from "@/features/Academics/ProgramManagement/CurriculumScheme/CurriculumScheme";
-// import { useNavigate } from "react-router-dom";
 
-// const { CURRICULUM_SCHEMES_API } = API_TAG_TYPES;
-// const { CURR_SCHEME } = ACADEMICS_ROUTES;
+const { CURRICULUM_SCHEMES_API } = API_TAG_TYPES;
 
 const CurriculumSchemeActionPopoverContainer: React.FC<ICurriculumSchemeActionPopoverContainer> = ({
   item,
@@ -57,8 +54,6 @@ const CurriculumSchemeActionPopoverContainer: React.FC<ICurriculumSchemeActionPo
   const [deleteCurriculumScheme] = useDeleteCurriculumSchemeMutation();
   const [updateCurriculumScheme] = useUpdateCurriculumSchemeMutation();
 
-  // const navigate = useNavigate();
-
   // use to fetch the organisation type
   const {
     data: { attributes },
@@ -72,7 +67,7 @@ const CurriculumSchemeActionPopoverContainer: React.FC<ICurriculumSchemeActionPo
   const { data: allEduLevels } = useFetchEduLevelsQuery();
 
   const { data, refetch: refetchSingleCurriculumScheme } = useFetchCurriculumSchemesQuery(
-    isModalOpen && !isDeleteAction ? { uid: item?.uid || "" } : skipToken,
+    isModalOpen ? { uid: item?.uid || "" } : skipToken,
   );
 
   useEffect(() => {
@@ -106,9 +101,6 @@ const CurriculumSchemeActionPopoverContainer: React.FC<ICurriculumSchemeActionPo
     setSelectedEduLevelLabel(label.label);
   };
 
-  // const { data: curriculumSchemesProgramListData } = useFetchCurriculumSchemesListQuery({
-  //   edu_level: item?.edu_level || "",
-  // });
   const handleAddModalProgram = () => {
     const newProgram = { uid: generateUID(), programUid: "", programValue: "" };
     const newModalPrograms = [...modalPrograms, newProgram];
@@ -147,8 +139,6 @@ const CurriculumSchemeActionPopoverContainer: React.FC<ICurriculumSchemeActionPo
     },
     [modalPrograms, form],
   );
-
-  const { CURRICULUM_SCHEMES_API } = API_TAG_TYPES;
 
   const handleOnDelete = async () => {
     try {

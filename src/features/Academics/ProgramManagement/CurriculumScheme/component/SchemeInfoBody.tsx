@@ -63,7 +63,7 @@ const SchemeInfoBody: React.FC<ISchemeInfoBody> = ({ curriculumSchemeData }) => 
           <AntdDivider />
 
           {/* Mapped Programs */}
-          <AntdFlex vertical>
+          {/* <AntdFlex vertical>
             <CustomAsteriskMark value={translator("programManagement.curriculum-scheme.mapped-programs")} />
             <AntdFlex wrap="wrap" justify="start" gap={16}>
               {curriculumSchemeData?.program_list.map((program) => (
@@ -79,6 +79,17 @@ const SchemeInfoBody: React.FC<ISchemeInfoBody> = ({ curriculumSchemeData }) => 
                 </AntdFlex>
               ))}
             </AntdFlex>
+          </AntdFlex> */}
+
+          <AntdFlex vertical>
+            <CustomAsteriskMark value={translator("programManagement.curriculum-scheme.mapped-programs")} />
+            <AntdRow gutter={[16, 16]}>
+              {curriculumSchemeData?.program_list.map((program) => (
+                <AntdCol key={program.value} xs={24} sm={12} md={8}>
+                  <AntdFlex align="center">{program.label}</AntdFlex>
+                </AntdCol>
+              ))}
+            </AntdRow>
           </AntdFlex>
         </AntdFlex>
       </AntdCard>
