@@ -11,9 +11,11 @@ import {
   AntdUpload,
   Steps,
 } from "@/core/AntdWrappers";
+
 import translator from "@/i18n/translator";
 
 import { IBulkCreateUploadAndInstructionsModal } from "../GeneralSession";
+import { instructionsList } from "../utils";
 
 const { Text } = AntdTypography;
 
@@ -21,10 +23,6 @@ const BulkCreateUploadAndInstructionsModal: React.FC<IBulkCreateUploadAndInstruc
   handleOnDownload,
   handleFileUpload,
 }) => {
-  const instructionsList = [
-    translator("timetable.modal.instructionsList1"),
-    translator("timetable.modal.instructionsList2"),
-  ];
   return (
     <AntdFlex vertical={true} gap={"middle"}>
       <AntdFlex className="rs-org-steps-wrap rs-org-fixed-steps bg-light">
@@ -50,7 +48,6 @@ const BulkCreateUploadAndInstructionsModal: React.FC<IBulkCreateUploadAndInstruc
                   <AntdFlex gap={8}>
                     <AntdBadge
                       count={1}
-                      // TODO: Add styles in style.scss
                       style={{
                         backgroundColor: "#ffffff",
                         color: "#0F63BD",
@@ -127,7 +124,6 @@ const BulkCreateUploadAndInstructionsModal: React.FC<IBulkCreateUploadAndInstruc
                     <AntdFlex gap={8}>
                       <AntdBadge
                         count={index + 1}
-                        // TODO: Add styles in style.scss
                         style={{
                           backgroundColor: "#ffffff",
                           color: "#0F63BD",

@@ -10,8 +10,6 @@ import { ROUTES } from "@/utils/constants/routeConstants";
 const { DASHBOARD } = ROUTES;
 
 const RoutesComponent: React.FC = () => {
-  console.log(routesConfig);
-
   const getRoutes = () =>
     routesConfig.map((route: IRoutesConfig) =>
       route.isProtected ? (
@@ -23,6 +21,7 @@ const RoutesComponent: React.FC = () => {
         <Route key={route.key} path={route.path} element={route.element} />
       ),
     );
+
   return (
     <BrowserRouter>
       <Routes>{getRoutes()}</Routes>

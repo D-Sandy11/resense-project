@@ -1,16 +1,17 @@
 import React, { useEffect, useState } from "react";
 
 import GeneralSessionModalBody from "../components/EditDeleteSessionModal";
+import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
 
-import { useDeleteSessionMutation, useGetSessionQuery, useUpdateSessionMutation } from "../api";
 import { skipToken } from "@reduxjs/toolkit/query";
 import { AntdForm } from "@/core/AntdWrappers";
-import { IErrorResponse } from "@/features/Settings/settings";
-import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
+
+import { useDeleteSessionMutation, useGetSessionQuery, useUpdateSessionMutation } from "../api";
 
 import { initialValue, programActionList, updatedInitialValues } from "../utils";
 
 import { DELETE, DELETE_FORM, NAME, UPDATE_FORM } from "../constants";
+import { IErrorResponse } from "@/features/Settings/settings";
 import { IActionPopoverContainerCourseCategoryProps, ICourseCategory, ICourseCategoryType } from "../GeneralSession";
 
 const CourseCategoryActionPopOver: React.FC<IActionPopoverContainerCourseCategoryProps> = ({ item }) => {

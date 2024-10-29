@@ -68,3 +68,23 @@ export const tableColumns = [
     render: (text: string) => text || "_",
   },
 ];
+
+export const remarkColumn = {
+  title: translator("timetable.bulkModal.remark"),
+  dataIndex: ["remark"],
+  key: "remarks",
+  fixed: "right",
+  render: (text: string[] | string) => {
+    if (Array.isArray(text)) {
+      return text.length > 0 ? text.join(", ") : "_";
+    }
+    return text || "_";
+  },
+};
+
+export const instructionsList = [
+  translator("timetable.modal.instructionsList1"),
+  translator("timetable.modal.instructionsList2"),
+];
+
+export const VALIDATE_START_WITH_NUMBER = /^[0-9]/;

@@ -5,25 +5,13 @@ import CustomPreviewAndImportDataModalBody from "@/shared/CustomPreviewAndImport
 import translator from "@/i18n/translator";
 
 import { IBulkCreatePreviewAndImportDataModal } from "../GeneralSession";
+import { remarkColumn } from "../utils";
 
 const BulkCreatePreviewAndImportDataModal: React.FC<IBulkCreatePreviewAndImportDataModal> = ({
   tableColumns,
   bulkEmployeeResponse,
   handleFileUpload,
 }) => {
-  const remarkColumn = {
-    title: translator("timetable.bulkModal.remark"),
-    dataIndex: ["remark"],
-    key: "remarks",
-    fixed: "right",
-    render: (text: string[] | string) => {
-      if (Array.isArray(text)) {
-        return text.length > 0 ? text.join(", ") : "_";
-      }
-      return text || "_";
-    },
-  };
-
   const filteredTableColumns = tableColumns.concat(remarkColumn);
 
   return (

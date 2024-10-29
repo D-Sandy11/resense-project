@@ -89,7 +89,7 @@ const GeneralSessionsContainer = () => {
 
   const transformFormDataForApi = (formValues: IFormValues) => {
     return {
-      general_sessions: formValues, // Assign the array of title objects
+      general_sessions: formValues,
     };
   };
 
@@ -114,7 +114,6 @@ const GeneralSessionsContainer = () => {
     try {
       // Call the mutation to download the report
       const response = await downloadReport().unwrap(); // .unwrap() extracts the actual response
-
       // If the response is a blob, process it for download
       const blob = new Blob([response], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }); // Adjust the type based on your file type
 

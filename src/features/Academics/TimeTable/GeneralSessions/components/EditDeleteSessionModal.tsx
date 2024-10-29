@@ -6,11 +6,12 @@ import translator from "@/i18n/translator";
 import { humanizeText } from "@/utils/textUtils";
 
 import { ICourseCategoryModalBody } from "../GeneralSession";
-import { NAME, VALIDATE_START_WITH_NUMBER } from "../constants";
+import { NAME } from "../constants";
+import { VALIDATE_START_WITH_NUMBER } from "../utils";
 
 const { Text } = AntdTypography;
 const { Item } = AntdForm;
-// edit form updation
+
 const GeneralSessionEditModal: React.FC<ICourseCategoryModalBody> = ({
   formName,
   form,
@@ -30,7 +31,6 @@ const GeneralSessionEditModal: React.FC<ICourseCategoryModalBody> = ({
         <>
           <AntdFlex vertical={true}>
             <AntdFlex vertical={true} gap={22}>
-              {/* <Text className="fs-5 fw-medium">{translator("timetable.modal.editModalTitle")}</Text> */}
               <AntdRow gutter={152} className="px-0.5">
                 <AntdCol span={9}>
                   <CustomAsteriskMark value={translator("timetable.childTitle1")} />

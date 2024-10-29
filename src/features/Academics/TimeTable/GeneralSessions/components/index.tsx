@@ -51,8 +51,6 @@ const GeneralSessionsComponent: React.FC<IGeneralSessionsComponentProps> = ({
           </AntdTypography.Title>
         </AntdFlex>
         <AntdFlex vertical gap="middle" className="rs-card bg-light flex-1 ovf-y px-1 pt-1">
-          {/* </AntdCol> */}
-
           <AntdFlex justify="space-between">
             <AntdInput
               allowClear
@@ -79,8 +77,6 @@ const GeneralSessionsComponent: React.FC<IGeneralSessionsComponentProps> = ({
               </AntdButton>
             </AntdFlex>
           </AntdFlex>
-
-          {/* Table Section */}
           <AntdFlex className="flex-1 ovf-auto mt-1 mx-1">
             <CustomTable
               scroll={{ x: true, y: "true" }}
@@ -99,12 +95,11 @@ const GeneralSessionsComponent: React.FC<IGeneralSessionsComponentProps> = ({
                 },
               }}
               onChange={(pagination: { current: number; pageSize: number }, filters: Record<string, string[]>) => {
-                handleTableChange(pagination, filters); // Handle pagination and filters
+                handleTableChange(pagination, filters);
               }}
               className="rs-org-scroll-table custom-pagination"
             />
           </AntdFlex>
-          {/* THIS IS FOR CREATE MODAL */}
           {isModalOpen && (
             <NewCustomModal
               form={form}
@@ -142,7 +137,6 @@ const GeneralSessionsComponent: React.FC<IGeneralSessionsComponentProps> = ({
               handleFileUpload={handleFileUpload}
             />
           ) : (
-            // <h1>SOmething needed</h1>
             <BulkCreatePreviewAndImportDataModal
               tableColumns={tableColumns}
               handleFileUpload={handleFileUpload}
