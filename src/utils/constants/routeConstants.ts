@@ -36,8 +36,11 @@ export const SETTINGS_ROUTES = {
 
   //Departments
   DEPARTMENTS: "departments/*",
+  ACADEMIC_DEPARTMENT : "academic-departments/*",
+  NON_ACADEMIC_DEPARTMENT : "non-academic-departments/*",
   ACTIVE_DEPARTMENTS: "active-Departments",
   CLOSED_DEPARTMENTS: "closed-Departments",
+
   //Bank Accounts
   BANK_ACCOUNTS: "bank-accounts",
 
