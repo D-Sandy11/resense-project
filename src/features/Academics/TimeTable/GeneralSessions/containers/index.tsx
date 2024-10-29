@@ -1,13 +1,9 @@
 import { useState } from "react";
+
 import GeneralSessionsComponent from "../components";
+
 import { AntdForm, UploadChangeParam, UploadFile } from "@/core/AntdWrappers";
-import {
-  IAttributes,
-  IBulkUploadResponse,
-  IFormValues,
-  IGeneralSessionCreateRequest,
-  IResponseData,
-} from "../GeneralSession";
+import { IErrorResponse } from "@/features/Settings/settings";
 import {
   useCreateGeneralSessionMutation,
   useDownloadReportMutation,
@@ -16,7 +12,14 @@ import {
   useLazyDownloadBulkCreateTemplateQuery,
   useUploadBulkEmployeeDataMutation,
 } from "../api";
-import { IErrorResponse } from "@/features/Settings/settings";
+
+import {
+  IAttributes,
+  IBulkUploadResponse,
+  IFormValues,
+  IGeneralSessionCreateRequest,
+  IResponseData,
+} from "../GeneralSession";
 
 const GeneralSessionsContainer = () => {
   const { data, isLoading } = useGetSessionsQuery();

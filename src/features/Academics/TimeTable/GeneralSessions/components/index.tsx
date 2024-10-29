@@ -1,17 +1,20 @@
-import { ImportOutlined, DiffOutlined, DownloadOutlined, SearchOutlined } from "@/core/AntdIconsWrappers";
-import { AntdFlex, AntdButton, AntdTypography, AntdInput } from "@/core/AntdWrappers";
-import translator from "@/i18n/translator";
 import React from "react";
-import { categoryColumns, tableColumns } from "../utils";
-import { CustomTable } from "@/shared/CustomTable";
-// import NewCustomModal from "@/shared/NewCustomModal";
-import { themeConfig } from "@/ThemeConfig";
-import NewCustomModal from "@/shared/NewCustomModal";
-import { CREATE_FORM } from "../constants";
+
 import CreateGeneralSessionModal from "./CreateSessionModal";
-import CustomModal from "@/shared/CustomModal";
 import BulkCreateUploadAndInstructionsModal from "./CreateBulkInstructions";
 import BulkCreatePreviewAndImportDataModal from "./BulkCreateAndPreview";
+
+import { ImportOutlined, DiffOutlined, DownloadOutlined, SearchOutlined } from "@/core/AntdIconsWrappers";
+import { AntdFlex, AntdButton, AntdTypography, AntdInput } from "@/core/AntdWrappers";
+import { CustomTable } from "@/shared/CustomTable";
+import NewCustomModal from "@/shared/NewCustomModal";
+import CustomModal from "@/shared/CustomModal";
+import { themeConfig } from "@/ThemeConfig";
+import translator from "@/i18n/translator";
+
+import { categoryColumns, tableColumns } from "../utils";
+
+import { CREATE_FORM } from "../constants";
 import { IGeneralSessionsComponentProps } from "../GeneralSession";
 
 const GeneralSessionsComponent: React.FC<IGeneralSessionsComponentProps> = ({

@@ -1,9 +1,9 @@
 import React from "react";
 
-import CustomPreviewAndImportDataModalBody from "@/shared/CustomPreviewAndImportDataModalBody";
-
 import { AntdFlex, Steps } from "@/core/AntdWrappers";
+import CustomPreviewAndImportDataModalBody from "@/shared/CustomPreviewAndImportDataModalBody";
 import translator from "@/i18n/translator";
+
 import { IBulkCreatePreviewAndImportDataModal } from "../GeneralSession";
 
 const BulkCreatePreviewAndImportDataModal: React.FC<IBulkCreatePreviewAndImportDataModal> = ({

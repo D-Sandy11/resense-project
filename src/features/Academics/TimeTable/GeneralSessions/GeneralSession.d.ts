@@ -1,6 +1,8 @@
 import { FormInstance } from "antd";
-import { IResponseData, IBulkUploadResponse } from "../GeneralSession";
+
 import { UploadChangeParam, UploadFile } from "@/core/AntdWrappers";
+
+import { IResponseData, IBulkUploadResponse } from "../GeneralSession";
 
 export interface IGeneralSessionColumns {
   key: string;

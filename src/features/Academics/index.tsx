@@ -7,7 +7,7 @@ import Tools from "@/features/Academics/EvaluationTools/Tools/index";
 import { AntdFlex } from "@/core/AntdWrappers";
 
 import { ACADEMICS_ROUTES } from "@/utils/constants/routeConstants";
-import TimeTable from "./TimeTable";
+// import TimeTable from "./TimeTable";
 import GeneralSessionsContainer from "./TimeTable/GeneralSessions/containers";
 
 const { COURSE_MANAGEMENT, QUESTION_BANK, EVALUATION_TOOLS, TIME_TABLES } = ACADEMICS_ROUTES;

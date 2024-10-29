@@ -1,16 +1,17 @@
 import React, { useEffect, useState } from "react";
 
-import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
+import GeneralSessionModalBody from "../components/EditDeleteSessionModal";
 
+import { useDeleteSessionMutation, useGetSessionQuery, useUpdateSessionMutation } from "../api";
 import { skipToken } from "@reduxjs/toolkit/query";
 import { AntdForm } from "@/core/AntdWrappers";
-
-import GeneralSessionModalBody from "../components/EditDeleteSessionModal";
-import { IActionPopoverContainerCourseCategoryProps, ICourseCategory, ICourseCategoryType } from "../GeneralSession";
-import { DELETE, DELETE_FORM, NAME, UPDATE_FORM } from "../constants";
-import { useDeleteSessionMutation, useGetSessionQuery, useUpdateSessionMutation } from "../api";
 import { IErrorResponse } from "@/features/Settings/settings";
+import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
+
 import { initialValue, programActionList, updatedInitialValues } from "../utils";
+
+import { DELETE, DELETE_FORM, NAME, UPDATE_FORM } from "../constants";
+import { IActionPopoverContainerCourseCategoryProps, ICourseCategory, ICourseCategoryType } from "../GeneralSession";
 
 const CourseCategoryActionPopOver: React.FC<IActionPopoverContainerCourseCategoryProps> = ({ item }) => {
   const [isOpen, setIsOpen] = useState(false);

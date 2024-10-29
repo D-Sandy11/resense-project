@@ -4,6 +4,7 @@ import { AntdCol, AntdForm, AntdInput, AntdRow, AntdFlex, AntdTypography } from 
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import translator from "@/i18n/translator";
 import { humanizeText } from "@/utils/textUtils";
+
 import { ICourseCategoryModalBody } from "../GeneralSession";
 import { NAME, VALIDATE_START_WITH_NUMBER } from "../constants";
 

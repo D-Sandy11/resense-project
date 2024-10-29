@@ -1,9 +1,12 @@
-import { EDIT, DELETE } from "./constants";
-import translator from "@/i18n/translator";
-import { RIGHT } from "@/shared/CustomColumnSelector/constants";
 import React from "react";
-import { IResponseData, IGeneralSessionColumns } from "./GeneralSession";
+
 import CourseCategoryActionPopOver from "./containers/GeneralSessionActionPopOver";
+
+import { RIGHT } from "@/shared/CustomColumnSelector/constants";
+import translator from "@/i18n/translator";
+
+import { EDIT, DELETE } from "./constants";
+import { IResponseData, IGeneralSessionColumns } from "./GeneralSession";
 
 const onCellStyle = (minWidth: number) => ({
   onCell: () => ({
