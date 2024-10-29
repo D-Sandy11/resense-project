@@ -9,7 +9,6 @@ import {
   SCHEME_HONORS,
   MINORS_LIST,
   SCHEME_MINORS,
-  // SCHEME_MINORS,
 } from "@/utils/constants/urlConstant";
 import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
 import {
@@ -36,8 +35,8 @@ import {
   IMinorsCreateApiPayload,
   IGetSchemeMinorsResponse,
   IGetSingleMinorResponse,
-} from "./CurriculumScheme";
-import { CURRICULUM_SCHEME_LIST } from "./constants";
+} from "@/features/Academics/ProgramManagement/CurriculumScheme/CurriculumScheme";
+import { CURRICULUM_SCHEME_LIST } from "@/features/Academics/ProgramManagement/CurriculumScheme/constants";
 
 const {
   CURRICULUM_SCHEMES_API,
@@ -48,24 +47,19 @@ const {
   FETCH_BOS_MINORS,
   BOS_MINORS,
   MINORS_API,
+  SINGLE_UPDATE_SCHEME,
 } = API_TAG_TYPES;
 
 const curriculumSchemesApi = createApi({
   reducerPath: "curriculumSchemesApi",
   baseQuery: axiosBaseQuery(),
-  tagTypes: [CURRICULUM_SCHEMES_API, HONORS_API, FETCH_CURRICULUM_SCHEMES, MINORS_API],
+  tagTypes: [CURRICULUM_SCHEMES_API, HONORS_API, FETCH_CURRICULUM_SCHEMES, MINORS_API, SINGLE_UPDATE_SCHEME],
   endpoints: (builder) => ({
     fetchCurriculumSchemesList: builder.query<ICurriculumSchemeListResponse, IParamsData>({
       query: ({ edu_level, bos_scheme }) => {
         // Construct the query parameters dynamically
-        // const queryParams = new URLSearchParams({ edu_level });
-        // if (bos_scheme !== undefined) {
-        //   queryParams.append("bos_scheme", String(bos_scheme));
-        // }
-
         return {
           url: `${CURRICULUM_SCHEMES}/${CURRICULUM_SCHEME_LIST}?bos_scheme=${bos_scheme}&edu_level=${edu_level}`,
-          // url: `${CURRICULUM_SCHEMES}/${CURRICULUM_SCHEME_LIST}?${queryParams.toString()}`,
           method: GET,
         };
       },
@@ -87,6 +81,7 @@ const curriculumSchemesApi = createApi({
         url: `${CURRICULUM_SCHEMES}/${uid}`,
         method: GET,
       }),
+      providesTags: [SINGLE_UPDATE_SCHEME],
     }),
 
     fetchProgramList: builder.query<IFetchProgramsListResponse, { program_uid: string; bos_scheme: boolean }>({
@@ -115,7 +110,7 @@ const curriculumSchemesApi = createApi({
         data: { curriculum_scheme: curriculum_scheme },
         showSuccesNotification: true,
       }),
-      invalidatesTags: [CURRICULUM_SCHEMES_API],
+      invalidatesTags: [CURRICULUM_SCHEMES_API, FETCH_CURRICULUM_SCHEMES, SINGLE_UPDATE_SCHEME],
     }),
     fetchHonorsList: builder.query<IFetchHonorsListResponse, IFetchHonorsParams>({
       query: ({ scheme_uid, program_uid }) => ({

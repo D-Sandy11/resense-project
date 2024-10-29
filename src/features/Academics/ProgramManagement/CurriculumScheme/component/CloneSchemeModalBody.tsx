@@ -11,18 +11,20 @@ import {
   AntdTypography,
 } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
-import "../styles.scss";
+import "@/features/Academics/ProgramManagement/CurriculumScheme/styles.scss";
 import React, { useEffect, useMemo } from "react";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import { ALPHANUMERIC_TWO_TO_SIX } from "@/utils/constants/validateConstant";
 import { TIER_I } from "@/features/Academics/EvaluationTools/Tools/constants";
-import { curriculumSchemeTypeDropdownData } from "../utils";
+import { curriculumSchemeTypeDropdownData } from "@/features/Academics/ProgramManagement/CurriculumScheme/utils";
 import { DATE_FORMAT } from "@/utils/constants/dateConstants";
 import dayjs from "dayjs";
 import { DELETE_BUTTON } from "@/assets/all-svg";
 import { PlusOutlined } from "@/core/AntdIconsWrappers";
-import { ICloneSchemeModalBody, IValueLabel } from "../CurriculumScheme";
-import { DevTool } from "antd-form-devtools";
+import {
+  ICloneSchemeModalBody,
+  IValueLabel,
+} from "@/features/Academics/ProgramManagement/CurriculumScheme/CurriculumScheme";
 const { Text } = AntdTypography;
 const { Item } = AntdForm;
 
@@ -269,7 +271,6 @@ const CloneSchemeModalBody: React.FC<ICloneSchemeModalBody> = ({
           </AntdCol>
         </AntdRow>
       </AntdFlex>
-      <DevTool />
     </AntdForm>
   );
 };

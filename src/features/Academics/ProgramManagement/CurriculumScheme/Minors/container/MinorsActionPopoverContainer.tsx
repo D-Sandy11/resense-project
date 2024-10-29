@@ -9,23 +9,31 @@ import {
   IMinorsCreateApiPayload,
   ISchemeMinorPayload,
   IValueLabel,
-} from "../../CurriculumScheme";
+} from "@/features/Academics/ProgramManagement/CurriculumScheme/CurriculumScheme";
+
 import { DELETE, EDIT } from "@/features/Academics/CourseManagement/constants";
-import { BOS_UNIVERSITY, DELETE_MINORS_FORM, NON_BOS, UPDATE_MINORS_FORM } from "../../constants";
+import {
+  BOS_UNIVERSITY,
+  DELETE_MINORS_FORM,
+  NON_BOS,
+  UPDATE_MINORS_FORM,
+} from "@/features/Academics/ProgramManagement/CurriculumScheme/constants";
 import { skipToken } from "@reduxjs/toolkit/query";
+
 import {
   useDeleteMinorMutation,
   useFetchBOSMinorsListForMinorsQuery,
   useFetchMinorQuery,
   useFetchOfferedByListQuery,
   useUpdateMinorMutation,
-} from "../../api";
+} from "@/features/Academics/ProgramManagement/CurriculumScheme/api";
 import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
-import MinorsModalBody from "../component/MinorsModalBody";
+import MinorsModalBody from "@/features/Academics/ProgramManagement/CurriculumScheme/Minors/component/MinorsModalBody";
 import { useFetchEducationalUnitListQuery } from "@/features/Settings/EducationalUnit/api";
+
 import { UNIVERSITY } from "@/features/Settings/constants";
 import { IEducationalUnitResponse } from "@/features/Settings/EducationalUnit/educational";
-import { generateUID } from "../../utils";
+import { generateUID } from "@/features/Academics/ProgramManagement/CurriculumScheme/utils";
 
 const MinorsActionPopoverContainer: React.FC<IMinorsActionPopoverContainer> = ({ item, actionList }) => {
   const [isOpen, setIsOpen] = useState(false);

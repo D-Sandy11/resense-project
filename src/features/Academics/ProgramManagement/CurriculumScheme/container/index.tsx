@@ -11,12 +11,11 @@ import { AntdForm } from "@/core/AntdWrappers";
 import { useFetchEduLevelsQuery } from "@/features/Academics/EvaluationTools/Tools/api";
 import { B_UG, C_PG, UG_PG } from "@/features/Academics/EvaluationTools/Tools/constants";
 import { IValueLabel } from "@/features/Academics/EvaluationTools/Tools/Tools";
-import { transformPrograms } from "../utils";
+import { transformPrograms } from "@/features/Academics/ProgramManagement/CurriculumScheme/utils";
 import {
   ICreateCurriculumScheme,
   IErrorResponse,
   ITransformedProgram,
-  // IModalProgramType,
 } from "@/features/Academics/ProgramManagement/CurriculumScheme/CurriculumScheme";
 import {
   useFetchCurriculumSchemesListQuery,
@@ -24,9 +23,9 @@ import {
   useFetchCurriculumSchemesQuery,
   useFetchProgramListQuery,
 } from "@/features/Academics/ProgramManagement/CurriculumScheme/api";
-import { generateUID } from "../utils";
+import { generateUID } from "@/features/Academics/ProgramManagement/CurriculumScheme/utils";
 import { skipToken } from "@reduxjs/toolkit/query";
-import { BOS_UNIVERSITY, NON_BOS } from "../constants";
+import { BOS_UNIVERSITY, NON_BOS } from "@/features/Academics/ProgramManagement/CurriculumScheme/constants";
 
 const CurriculumScheme: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -182,8 +181,6 @@ const CurriculumScheme: React.FC = () => {
         program.uid === uid ? { ...program, programUid: value, programValue: selectedProgram.label } : program,
       );
 
-      // setModalPrograms(updatedPrograms);
-
       setSelectedSchemePrograms(updatedPrograms);
       clone_form.setFieldValue(`program_${uid}`, value);
     }
@@ -192,7 +189,6 @@ const CurriculumScheme: React.FC = () => {
   const handleRemoveCloneProgram = useCallback(
     (uidToRemove: string) => {
       const updatedModalPrograms = selectedSchemePrograms?.filter((program) => program.uid !== uidToRemove);
-      // setModalPrograms(updatedModalPrograms);
       setSelectedSchemePrograms(updatedModalPrograms);
 
       const formFields: { [key: string]: string } = {};
@@ -209,7 +205,6 @@ const CurriculumScheme: React.FC = () => {
   const handleAddCloneModalProgram = () => {
     const newProgram = { uid: generateUID(), programUid: "", programValue: "" };
     const newModalPrograms = [...selectedSchemePrograms, newProgram];
-    // setModalPrograms(newModalPrograms);
     setSelectedSchemePrograms(newModalPrograms);
 
     const formFields: { [key: string]: string } = {};
@@ -250,9 +245,6 @@ const CurriculumScheme: React.FC = () => {
 
       setModalPrograms(updatedPrograms);
       form.setFieldsValue({ [`program_${uid}`]: value });
-
-      // setSelectedSchemePrograms(updatedPrograms);
-      // clone_form.setFieldValue(`program_${uid}`, value);
     }
   };
 

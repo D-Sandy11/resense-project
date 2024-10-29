@@ -10,7 +10,7 @@ import {
   IMinorsCreateApiPayload,
   ISchemeMinorPayload,
   IValueLabel,
-} from "../../CurriculumScheme";
+} from "@/features/Academics/ProgramManagement/CurriculumScheme/CurriculumScheme";
 import { useFetchEducationalUnitListQuery } from "@/features/Settings/EducationalUnit/api";
 import { IEducationalUnitResponse } from "@/features/Settings/EducationalUnit/educational";
 import {
@@ -18,9 +18,9 @@ import {
   useFetchBOSMinorsListForMinorsQuery,
   useFetchMinorsQuery,
   useFetchOfferedByListQuery,
-} from "../../api";
-import { generateUID } from "../../utils";
-import MinorsBody from "../component/MinorsBody";
+} from "@/features/Academics/ProgramManagement/CurriculumScheme/api";
+import { generateUID } from "@/features/Academics/ProgramManagement/CurriculumScheme/utils";
+import MinorsBody from "@/features/Academics/ProgramManagement/CurriculumScheme/Minors/component/MinorsBody";
 
 const MinorsContainer: React.FC<IMinorsContainer> = ({ curriculumSchemeData, isBosScheme }) => {
   const [minors_form] = AntdForm.useForm();

@@ -1,11 +1,11 @@
 import { AntdCard, AntdFlex, AntdTypography } from "@/core/AntdWrappers";
 import React from "react";
-import CustomListWithSearch from "./CustomListWithSearch";
+import CustomListWithSearch from "@/features/Academics/ProgramManagement/CurriculumScheme/component/CustomListWithSearch";
 import translator from "@/i18n/translator";
 import CustomTabs from "@/shared/CustomTab";
 
-import CurriculumSchemeActionPopoverContainer from "../container/CurriculumSchemeActionPopoverContainer";
-import { ISchemeContent } from "../CurriculumScheme";
+import CurriculumSchemeActionPopoverContainer from "@/features/Academics/ProgramManagement/CurriculumScheme/container/CurriculumSchemeActionPopoverContainer";
+import { ISchemeContent } from "@/features/Academics/ProgramManagement/CurriculumScheme/CurriculumScheme";
 
 const SchemeContent: React.FC<ISchemeContent> = ({
   items,

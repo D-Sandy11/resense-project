@@ -1,20 +1,23 @@
 import React, { useState } from "react";
-import BOSMinorsBody from "../component/BOSMinorBody";
+import BOSMinorsBody from "@/features/Academics/ProgramManagement/CurriculumScheme/BOSMinor/component/BOSMinorBody";
 import { AntdForm } from "@/core/AntdWrappers";
-import { generateUID } from "../../utils";
-import { useCreateBOSMinorMutation, useFetchBOSMinorsListQuery, useFetchBOSMinorsQuery } from "../../api";
+import { generateUID } from "@/features/Academics/ProgramManagement/CurriculumScheme/utils";
+import {
+  useCreateBOSMinorMutation,
+  useFetchBOSMinorsListQuery,
+  useFetchBOSMinorsQuery,
+} from "@/features/Academics/ProgramManagement/CurriculumScheme/api";
 import {
   IBOSMinorItem,
   IBOSMinorsContainer,
   ICreateBOSMinorPayload,
   IErrorResponse,
   IPayloadBOSMinors,
-} from "../../CurriculumScheme";
+} from "@/features/Academics/ProgramManagement/CurriculumScheme/CurriculumScheme";
 
 const BOSMinorsContainer: React.FC<IBOSMinorsContainer> = ({ curriculumSchemeData }) => {
   const [bos_minors_form] = AntdForm.useForm();
   const [isModalOpenBOSMinors, setIsModalOpenBOSMinors] = useState(false);
-  // const [filters, setFilters] = useState<Record<string, string[]>>({});
 
   const [bosMinorsList, setBosMinorsList] = useState([
     { uid: generateUID(), bos_minor: "", bos_minor_code: "", minor_qualification_title: "" },
