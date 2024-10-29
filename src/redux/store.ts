@@ -52,6 +52,7 @@ import religionsApi from "@/features/Employees/EmployeesSettings/Masters/Religio
 import casteCategoriesApi from "@/features/Employees/EmployeesSettings/Masters/CasteCategories/api";
 import castesApi from "@/features/Employees/EmployeesSettings/Masters/Castes/api";
 import employeeNumberSeriesApi from "@/features/Employees/EmployeesSettings/Masters/EmployeeNumberSeries/api";
+import generalSessionApi from "@/features/Academics/TimeTable/GeneralSessions/api";
 
 const preloadedState = {
   login: local.getItem(LOGGED_IN_USER) || initialState,
@@ -111,6 +112,7 @@ const store = configureStore({
       casteCategoriesApi.middleware,
       castesApi.middleware,
       employeeNumberSeriesApi.middleware,
+      generalSessionApi.middleware,
     ]),
   devTools: true,
 });

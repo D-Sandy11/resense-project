@@ -48,6 +48,7 @@ import religionsApi from "@/features/Employees/EmployeesSettings/Masters/Religio
 import casteCategoriesApi from "@/features/Employees/EmployeesSettings/Masters/CasteCategories/api";
 import castesApi from "@/features/Employees/EmployeesSettings/Masters/Castes/api";
 import employeeNumberSeriesApi from "@/features/Employees/EmployeesSettings/Masters/EmployeeNumberSeries/api";
+import generalSessionApi from "@/features/Academics/TimeTable/GeneralSessions/api";
 
 const rootReducer = combineReducers({
   login: loginReducer,
@@ -96,6 +97,7 @@ const rootReducer = combineReducers({
   [casteCategoriesApi.reducerPath]: casteCategoriesApi.reducer,
   [castesApi.reducerPath]: castesApi.reducer,
   [employeeNumberSeriesApi.reducerPath]: employeeNumberSeriesApi.reducer,
+  [generalSessionApi.reducerPath]: generalSessionApi.reducer,
 });
 
 export default rootReducer;

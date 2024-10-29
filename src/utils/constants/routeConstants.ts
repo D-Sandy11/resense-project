@@ -120,6 +120,8 @@ export const ACADEMICS_ROUTES = {
   CURR_SCHEME: "/academics/program-management/curriculum-scheme/*",
   BOS_UNIVERSITY: "bos-university" + "/*",
   NON_BOS: "non-bos" + "/*",
+  TIME_TABLES: "timetable" + "/*",
+  GENERAL_SESSIONS: "/academics/timetable/general-sessions",
 };
 
 export const ACCESS_RIGHTS_ROUTES = {

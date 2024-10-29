@@ -403,6 +403,7 @@ const EmployeeRecords: React.FC = () => {
 
     setModifiedEmployeeList(modifiedFacultyListData || []);
   }, [employeeTypeOptions, employeeStatusOptions, employeesList]);
+
   //handle on Chnage Value
   const handleValuesChange = () => {
     const firstName = form.getFieldValue("first_name");

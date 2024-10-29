@@ -80,7 +80,6 @@ const CourseCatgoriesComponent: React.FC<ICourseCatgoriesComponentProps> = ({
         <AntdFlex className="flex-1 ovf-y">
           <CustomTable dataSource={dataSource} columns={categoryColumns()} isPagination={false} />
         </AntdFlex>
-
         <NewCustomModal
           form={form}
           formName={formName}

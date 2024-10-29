@@ -95,7 +95,7 @@ export interface IEmployeeCount {
 
 export interface IBulkCreatePreviewAndImportDataModal {
   tableColumns: IColumn[];
-  employeesFormFields: IEmployeeFormFieldsResponse | undefined;
+  employeesFormFields?: IEmployeeFormFieldsResponse | undefined;
   handleBulkCreateSelectedStep: () => void;
   bulkEmployeeResponse: IBulkEmployeeResponse | undefined;
   handleFileUpload: (file: UploadChangeParam<UploadFile<File>>) => void;
