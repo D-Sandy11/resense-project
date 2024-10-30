@@ -1,9 +1,7 @@
 import React, { useEffect, useState } from "react";
 
-import { AntdTag } from "@/core/AntdWrappers";
-
 import { humanizeText } from "@/utils/textUtils";
-import { ACTIVE, BLUE, GREEN, INACTIVE, INVITATION_SENT, RED } from "@/features/Settings/constants";
+import { ACTIVE, GREEN, INACTIVE, INVITATION_SENT, RED, YELLOW } from "@/features/Settings/constants";
 
 interface IStatusTagComponent {
   item: string;
@@ -22,14 +20,14 @@ const StatusTagComponent: React.FC<IStatusTagComponent> = ({ item }) => {
         setStatus(RED);
         break;
       case INVITATION_SENT:
-        setStatus(BLUE);
+        setStatus(YELLOW);
         break;
       default:
         break;
     }
   }, [item]);
 
-  return <AntdTag color={status}>{humanizeText(item || "")}</AntdTag>;
+  return <div title={humanizeText(item || "")} className="status" style={{ backgroundColor:`${status}`}}></div>;
 };
 
 export default StatusTagComponent;

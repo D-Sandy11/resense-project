@@ -1,7 +1,7 @@
 //tag color constants
-export const GREEN = "green";
-export const RED = "red";
-export const BLUE = "blue";
+export const GREEN = "var(--green)";
+export const RED = "var(--red)";
+export const YELLOW = "var(--yellow)";
 
 //faculty action constants
 export const EDIT_FACULTY = "Edit";

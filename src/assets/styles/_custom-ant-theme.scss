@@ -567,3 +567,22 @@
     }
   }
 }
+
+.status {
+
+  height: 12px;
+  width: 12px;
+  border-radius: 6px;
+
+  &._green {
+    background-color: var(--green);
+  }
+
+  &._red {
+    background-color: var(--red);
+  }
+
+  &._yellow {
+    background-color: var(--yellow);
+  }
+}
