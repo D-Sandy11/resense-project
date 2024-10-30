@@ -262,44 +262,6 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
 
         <AntdFlex vertical className="px-0.5">
           <AntdRow gutter={152}>
-            {/* <AntdCol span={8}>
-              <CustomAsteriskMark value={translator("settings.program.programInfo.label.facultyOfStudy")} />
-              <AntdForm.Item
-                required
-                name={FACULTY_OF_STUDY}
-                rules={[
-                  {
-                    required: !isDraft,
-                    message: translator("settings.program.programInfo.message.facultyOfStudy"),
-                  },
-                ]}
-                validateTrigger={["onBlur", "onChange"]}
-              >
-                <AntdSelect
-                  disabled={facultyDisabled || isEditMode || isViewMode}
-                  options={facultiesOptions}
-                  onChange={handleOnFacultyChange}
-                />
-              </AntdForm.Item>
-            </AntdCol>
-
-            <AntdCol span={8}>
-              <CustomAsteriskMark value={translator("settings.program.programInfo.label.subFacultyOfStudy")} />
-              <AntdForm.Item
-                required
-                name={SUB_FACULTY_OF_STUDY}
-                rules={[
-                  {
-                    required: !isDraft,
-                    message: translator("settings.program.programInfo.message.subFacultyOfStudy"),
-                  },
-                ]}
-                validateTrigger={["onBlur", "onChange"]}
-              >
-                <AntdSelect disabled={isEditMode || isViewMode || isDataFetched} options={subFacultiesOptions} />
-              </AntdForm.Item>
-            </AntdCol> */}
-
             <AntdCol span={8}>
               <CustomAsteriskMark
                 value="BOS Program Code"
@@ -313,11 +275,11 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 rules={[
                   {
                     required: !isDraft,
-                    message: "Please Select Bos Program Code",
+                    message: "Please Select BOS Program Code",
                   },
                   {
                     pattern: clientIdExp,
-                    message: "BOS Program Should be 10 character alpha-numeric",
+                    message: "BOS Program Code should be 10 character alpha-numeric",
                   },
                 ]}
                 validateTrigger={["onBlur", "onChange"]}
@@ -333,14 +295,14 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
         </AntdFlex>
       </AntdFlex>
 
-      <AntdDivider />
-
       {/* Applicability Details */}
       <AntdFlex
         vertical
         gap={20}
         style={{ display: isFyAcademicsApplicable || isBranchTransferApplicable ? "flex" : "none" }}
       >
+        <AntdDivider />
+
         <AntdTypography.Text className="fs-5 fw-medium">
           {translator("settings.program.programInfo.applicabilitydetails")}
         </AntdTypography.Text>
@@ -392,8 +354,6 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
             </AntdCol>
           </AntdRow>
         </AntdFlex>
-
-        <AntdDivider className="mt-0" />
       </AntdFlex>
     </AntdFlex>
   );

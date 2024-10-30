@@ -530,6 +530,7 @@
       "editBosTitle": "Edit BOS Program",
       "editDepartmentTitle": "Edit Department-level Program",
       "viewDepartmentTitle": "View Department-level Program",
+      "viewBOSTitle": "View BOS Program",
       "instituteTitle": "Institute-level Programs",
       "createInstituteTitle": "Create Institute-level Program",
       "editInstituteTitle": "Edit Institute-level Program",
@@ -551,6 +552,7 @@
       "modalTitle": {
         "edit": "Edit Program",
         "delete": "Delete Program",
+        "bosDelete": "Delete BOS Program",
         "close": "Close Program",
         "editclosed": "Edit Closed Program",
         "editDepartmentClosed": "Edit Department-level Closed Program",
@@ -572,6 +574,7 @@
       },
       "confirmModal": {
         "title": "Cancel Program Creation",
+        "bosTitle": "Cancel BOS Program Creation",
         "message": "If you cancel, the added information will be lost. Are you sure you want to cancel Program Creation?"
       },
       "programInfo": {

@@ -4,14 +4,14 @@ import { skipToken } from "@reduxjs/toolkit/query";
 
 import { AntdForm } from "@/core/AntdWrappers";
 
-import { useAppDispatch, useAppSelector } from "@/redux/reduxHooks";
+import { useAppSelector } from "@/redux/reduxHooks";
 import { RootState } from "@/redux/store";
 import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
 import CustomConfirmDeleteModal from "@/shared/CustomConfirmDeleteModal";
 import CloseProgram from "../CloseProgram";
 import CustomSpinner from "@/shared/CustomSpinner";
 
-import programApi, {
+import {
   useCloseProgramMutation,
   useDeleteProgramMutation,
   useFetchCommYearOptionsQuery,
@@ -23,17 +23,11 @@ import programApi, {
 } from "@/features/Settings/Programs/api";
 import { useFetchProgramStructureConstantsQuery } from "@/features/Settings/AcademicMasters/ProgramStructures/api";
 
-import { DEPARTMENT, DRAFT, FORM_KEYS, INSTITUTE, PROGRAM_STATUS, PROGRAM_TYPE, UPDATE } from "../../constants";
+import { DEPARTMENT, DRAFT, FORM_KEYS, INSTITUTE, PROGRAM_STATUS, UPDATE } from "../../constants";
 import { CLOSE_PROGRAM, DELETE, EDIT, EDIT_CLOSE_PROGRAM, PROGRAM_TYPES } from "@/features/Settings/constants";
 import { processProgramQualTitle, programActionList, steps, updatedInitialValues } from "../../utils";
 import translator from "@/i18n/translator";
 import { IProgramAttributes } from "@/features/Settings/BoardOfStudies/program";
-import { s3ClientSingleton } from "@/shared/DigitalOceanDocsUtils/Containers/S3Client";
-import { SCHEMA_NAMES } from "@/shared/DigitalOceanDocsUtils/constants";
-import { IDocumentsPathArray } from "@/features/VisionAndMission/UniversityInstituteLevel/univerisity";
-import { SUCCESS } from "@/utils/constants/appConstants";
-import { useUploadDocumentMutation } from "@/shared/DigitalOceanDocsUtils/api";
-import { setNotification } from "@/shared/Notification/slice";
 
 const { COMMENCEMENT_YEAR, CLOSURE_YEAR, EDUCATION_LEVEL } = FORM_KEYS;
 interface IActionPopoverContainer {
@@ -44,11 +38,6 @@ interface IActionPopoverContainer {
 const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, isDepartment }) => {
   const isDraft = item?.status === PROGRAM_STATUS.DRAFT;
   const isActive = item?.status === PROGRAM_STATUS.ACTIVE;
-
-  //Fetch login details from the reducer
-  const {
-    data: { attributes },
-  } = useAppSelector((state: RootState) => state.login);
 
   const [isOpen, setIsOpen] = useState(false);
   const togglePopoverOpen = () => setIsOpen(!isOpen);
@@ -101,8 +90,6 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, isDep
       : skipToken,
   );
 
-  const dispatch = useAppDispatch();
-
   // Update program  mutation
   const [updateProgram] = useUpdateProgramMutation();
 
@@ -111,9 +98,6 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, isDep
 
   //delete program mutation
   const [closeProgram] = useCloseProgramMutation();
-
-  //Upload document mutation
-  const [uploadDocument] = useUploadDocumentMutation();
 
   //Query to fetch selected program  data
   const { data, refetch, isLoading } = useFetchProgramQuery(
@@ -148,19 +132,6 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, isDep
     isDraft: boolean,
     handleCancel: () => void,
   ) => {
-    // Need to handle conditon for step 2 explicitly as we need to format payload
-    const documentValues = values[FORM_KEYS.DOCUMENT];
-    const initialDocuments = programData?.documents || [];
-
-    // Identify new or changed documents by filtering out unchanged ones
-    const newOrChangedDocuments = documentValues.filter(
-      (doc: any) =>
-        !initialDocuments.some(
-          (initialDoc: any) =>
-            initialDoc.data.attributes.file_name === doc.file_name && initialDoc.data.attributes.uid === doc.uid,
-        ),
-    );
-
     if (currentStep === 2) {
       const mergedArray = [];
 
@@ -184,7 +155,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, isDep
             program_qual_title: mergedArray,
             sub_type: isDepartment ? DEPARTMENT : INSTITUTE,
             action_type: isDraft ? DRAFT : UPDATE,
-            status: isActive ? PROGRAM_STATUS.ACTIVE : "",
+            status: !isDraft ? PROGRAM_STATUS.ACTIVE : "", //isActive ? PROGRAM_STATUS.ACTIVE : "",
           },
           draft: isDraft,
         },
@@ -222,15 +193,9 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, isDep
 
       if (data?.success) {
         if (isDraft) {
-          if (newOrChangedDocuments.length > 0) {
-            await uploadDocumentToDigitalOcean(data?.data?.attributes?.uid, newOrChangedDocuments);
-          }
           handleCancel();
           refetch();
         } else {
-          if (newOrChangedDocuments.length > 0) {
-            await uploadDocumentToDigitalOcean(data?.data?.attributes?.uid, newOrChangedDocuments);
-          }
           if (isLastStep) {
             refetch();
             nextStep();
@@ -239,60 +204,6 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, isDep
           }
         }
       }
-    }
-  };
-
-  //To handle the document upload to the digital ocean
-  const uploadDocumentToDigitalOcean = async (programUid: string, filesArray: File[] = []) => {
-    const documentsPathArray: IDocumentsPathArray[] = [];
-    let results: boolean[];
-
-    //const filesArrayToIterate = filesArray.length > 0 ? filesArray : formik.values.documents;
-    const filesArrayToIterate = filesArray;
-
-    try {
-      const uploadPromises = filesArrayToIterate?.map(async (file: File) => {
-        const filePath = `${s3ClientSingleton.bucketName}/${attributes?.org_uid}/${SCHEMA_NAMES.VISION_AND_MISSION}/${programUid}/${file.name}`;
-        documentsPathArray.push({ documentName: file.name, documentPath: filePath });
-
-        const result = await s3ClientSingleton.uploadFile(filePath, file);
-        return result;
-      });
-
-      results = await Promise.all(uploadPromises);
-      const allUploadsSuccessful = results.every((result) => result === true);
-
-      if (allUploadsSuccessful) {
-        uploadFileApiCall(documentsPathArray, programUid);
-      }
-    } catch (error) {
-      console.error("One or more file uploads failed:", error);
-    }
-  };
-
-  //To upoload the document to the digital ocean
-  const uploadFileApiCall = async (documentsArray: IDocumentsPathArray[], programUid: string) => {
-    try {
-      const documentsRequestArray = documentsArray?.map((doc) => ({
-        file_name: doc.documentName,
-        url: doc.documentPath,
-        resourceable_id: programUid,
-        resourceable_type: PROGRAM_TYPE,
-        org_uid: attributes?.org_uid,
-      }));
-
-      const saveDocUrlsToBackendRequestParams = {
-        documents: documentsRequestArray,
-      };
-
-      const response = await uploadDocument(saveDocUrlsToBackendRequestParams);
-
-      if (response?.data) {
-        dispatch(programApi.util.invalidateTags(["programList"]));
-        dispatch(setNotification({ type: SUCCESS, message: translator("documents.documentsUploadSuccess") }));
-      }
-    } catch (error) {
-      console.error("Error while multiple files api call", error);
     }
   };
 
@@ -322,6 +233,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, isDep
       }
     } else return;
   };
+
   const processedData = processProgramQualTitle(data?.data);
 
   //Refetch data only if modal opened
