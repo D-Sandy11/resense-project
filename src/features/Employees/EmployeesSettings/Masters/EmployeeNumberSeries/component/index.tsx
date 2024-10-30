@@ -40,10 +40,10 @@ const EmployeeNumberSeriesComponent: React.FC<IEmployeeNumberSeriesComponent> = 
               <Text className="fs-5 fw-bold">{translator("employeeMasters.employeeNumberSeries.title")}</Text>
             </AntdCol>
 
-            <AntdCol>
+            <AntdCol flex="auto">
               {/* Search Bar */}
               <AntdInput
-                className="rs-search-box fs-2 rs-search-box-clear wp-100"
+                className="rs-search-box fs-2 rs-search-box-clear"
                 placeholder={translator("employeeMasters.employeeNumberSeries.searchPlaceholder")}
                 prefix={<SearchOutlined style={{ color: themeConfig.token.secondaryGrey }} />}
                 onChange={(e) => handleOnSearch && handleOnSearch(e.target.value)}

@@ -3,6 +3,7 @@ import React, { useEffect, useState } from "react";
 import {
   ICreateEmployeeNumberSeriesRequest,
   IEmployeeNumberSeriesActionPopoverContainer,
+  IErrorResponse,
 } from "@/features/Employees/EmployeesSettings/Masters/EmployeeNumberSeries/EmployeeNumberSeries";
 
 import {
@@ -71,6 +72,14 @@ const EmployeeNumberSeriesActionPopoverContainer: React.FC<IEmployeeNumberSeries
     const { data } = response;
     if (data?.success) {
       toggleModal();
+    } else {
+      const error = response.error as IErrorResponse;
+
+      const fieldErrors = Object.entries(error.data).map(([field, errorMessages]) => ({
+        name: field,
+        errors: Array.isArray(errorMessages) ? errorMessages : [errorMessages as string],
+      }));
+      form.setFields(fieldErrors);
     }
   };
 
