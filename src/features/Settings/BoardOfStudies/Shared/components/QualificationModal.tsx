@@ -2,12 +2,13 @@
 import React from "react";
 import { CustomEditableRowTable } from "@/shared/CustomEditableRowTable";
 import { AntdCol, AntdDivider, AntdFlex, AntdForm, AntdRadio, AntdRow, AntdTypography } from "@/core/AntdWrappers";
+import { qualificationTitlecolumns, advanceQualificationTitleColumns } from "@/features/Settings/Programs/utils";
+
 import {
-  qualificationTitlecolumns,
-  advanceQualificationTitleColumns,
   validateDetails,
   validateDetails1,
-} from "@/features/Settings/Programs/utils";
+  validateDetailsWithRequiredVal,
+} from "@/features/Settings/BoardOfStudies/utils";
 import { FORM_KEYS, SELECTED_PROGRAM_TYPE } from "@/features/Settings/Programs/constants";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 
@@ -123,7 +124,6 @@ const QualificationModal: React.FC<any> = ({
                       isViewMode || (radioValue !== "a_yes" && isDraft)
                         ? []
                         : [{ validator: validateDetails1(fieldName, radioValue) }]
-                      //  [{ validator: validateDetails(fieldName) }]
                     }
                     hidden={radioValue === "b_no"}
                     className="mb-2"
@@ -164,7 +164,18 @@ const QualificationModal: React.FC<any> = ({
 
               <AntdForm.Item
                 name={HONORS}
-                rules={isViewMode || isDraft ? [] : [{ validator: validateDetails(HONORS) }]}
+                rules={
+                  isViewMode || isDraft
+                    ? []
+                    : [
+                        {
+                          validator: validateDetailsWithRequiredVal(
+                            HONORS,
+                            advanceQualificationTitleColumns(HONORS, additionalProgramList),
+                          ),
+                        },
+                      ]
+                }
               >
                 <CustomEditableRowTable
                   initialDataSource={form.getFieldValue(HONORS)}
@@ -184,7 +195,21 @@ const QualificationModal: React.FC<any> = ({
                 <AntdFlex vertical gap={20} className="px-0.5">
                   <AntdTypography.Text className="fs-5 fw-medium">Double Minor </AntdTypography.Text>
 
-                  <AntdForm.Item name={DOUBLE_MINOR} rules={[]}>
+                  <AntdForm.Item
+                    name={DOUBLE_MINOR}
+                    rules={
+                      isViewMode || isDraft
+                        ? []
+                        : [
+                            {
+                              validator: validateDetailsWithRequiredVal(
+                                DOUBLE_MINOR,
+                                advanceQualificationTitleColumns(DOUBLE_MINOR, additionalProgramList),
+                              ),
+                            },
+                          ]
+                    }
+                  >
                     <CustomEditableRowTable
                       initialDataSource={form.getFieldValue(DOUBLE_MINOR)}
                       dataSource={form.getFieldValue(DOUBLE_MINOR)}

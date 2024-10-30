@@ -106,9 +106,7 @@ const ProgramsListContainer: React.FC<IProgramListContainer> = ({
       />
       <CustomStepperModal
         className="full-screen-modal"
-        title={translator(
-          isDepartment ? "settings.program.viewDepartmentTitle" : "settings.program.viewInstituteTitle",
-        )}
+        title={translator("settings.program.viewBOSTitle")}
         isOpen={isModalOpen}
         formName={"view program"}
         width={1000}

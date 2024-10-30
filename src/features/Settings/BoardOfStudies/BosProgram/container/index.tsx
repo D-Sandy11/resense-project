@@ -172,11 +172,7 @@ const DepartmentLevel: React.FC = () => {
         multiple_exit: values.multiple_exit,
         program_qual_title: mergedArray,
         action_type: isDraft == true ? DRAFT : SAVEANDNEXT,
-        ...(isBOSProgram
-          ? {
-              status: currentStep === 2 && !isDraft ? PROGRAM_STATUS.ACTIVE : "",
-            }
-          : {}),
+        status: currentStep === 2 && !isDraft ? PROGRAM_STATUS.ACTIVE : "",
       };
 
       const response: any = await updateProgram({
@@ -334,7 +330,7 @@ const DepartmentLevel: React.FC = () => {
             handleOnSubmit={handleOnSubmit}
             steps={steps}
             initialValues={initialValues}
-            confirmationTitle={translator("settings.program.confirmModal.title")}
+            confirmationTitle={translator("settings.program.confirmModal.bosTitle")}
             confirmationMsg={translator("settings.program.confirmModal.message")}
           />
         </AntdFlex>

@@ -11,7 +11,7 @@ import CustomConfirmDeleteModal from "@/shared/CustomConfirmDeleteModal";
 import CloseProgram from "../CloseProgram";
 import CustomSpinner from "@/shared/CustomSpinner";
 
-import programApi, {
+import {
   useCloseProgramMutation,
   useDeleteProgramMutation,
   useFetchCommYearOptionsQuery,
@@ -156,7 +156,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, isDep
       (doc: any) =>
         !initialDocuments.some(
           (initialDoc: any) =>
-            initialDoc.data.attributes.file_name === doc.file_name && initialDoc.data.attributes.uid === doc.uid,
+            initialDoc.data.attributes.file_name === doc.name && initialDoc.data.attributes.uid === doc.uid,
         ),
     );
 
@@ -289,7 +289,6 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, isDep
       const response = await uploadDocument(saveDocUrlsToBackendRequestParams);
 
       if (response?.data) {
-        dispatch(programApi.util.invalidateTags(["programList"]));
         dispatch(setNotification({ type: SUCCESS, message: translator("documents.documentsUploadSuccess") }));
       }
     } catch (error) {

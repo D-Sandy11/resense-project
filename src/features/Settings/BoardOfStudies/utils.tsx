@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import ActionPopoverContainer from "./Shared/containers/ActionPopoverContainer";
-import { DELETE, EDIT, CLOSE_PROGRAM, EDIT_CLOSE_PROGRAM } from "../constants";
+import { DELETE, EDIT } from "../constants";
 import { SETTINGS_ROUTES } from "@/utils/constants/routeConstants";
 import { FORM_KEYS, PROGRAM_STATUS } from "./constants";
 import ProgramsListContainer from "./ProgramsListContainer";
@@ -14,6 +14,7 @@ import { ISelectOption } from "../settings";
 import { IStepItem } from "@/shared/CustomStepper";
 import { modifyArray } from "@/utils/mapKeyWithLabels";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
+import { IColumnConfig } from "../Programs/program";
 
 const { ACTIVE_PROGRAMS, DRAFT_PROGRAMS, CLOSED_PROGRAMS } = SETTINGS_ROUTES;
 
@@ -199,23 +200,7 @@ export const programActionList = (item: IProgramAttributes) => {
     actions.push({
       key: DELETE,
       value: "modal.delete",
-      modalTitle: "settings.program.modalTitle.delete",
-    });
-  }
-  //&& item.status !== PROGRAM_STATUS.CLOSED
-  if (item.status === PROGRAM_STATUS.ACTIVE) {
-    actions.push({
-      key: CLOSE_PROGRAM,
-      value: "modal.closeProgram",
-      modalTitle: "settings.program.modalTitle.close",
-    });
-  }
-
-  if (item.status === PROGRAM_STATUS.CLOSED) {
-    actions.push({
-      key: EDIT_CLOSE_PROGRAM,
-      value: "modal.editCloseProgram",
-      modalTitle: "settings.program.modalTitle.editclosed",
+      modalTitle: "settings.program.modalTitle.bosDelete",
     });
   }
   return actions;
@@ -267,7 +252,7 @@ export const programColumns = (
     key: "program_duration",
   },
   {
-    title: "",
+    title: "Action",
     key: "action",
     fixed: "right",
     render: (value: { attributes: IProgramAttributes }) => (
@@ -282,7 +267,7 @@ export const programColumns = (
     onCell: () => {
       return {
         style: {
-          minWidth: 56,
+          minWidth: 70,
         },
       };
     },
@@ -683,7 +668,6 @@ export const processProgramQualTitle = (data: any) => {
   return result;
 };
 
-//Validate Class details
 export const validateDetails = (fieldName: string) => {
   return (_: unknown, value: any[]) => {
     return new Promise<void>((resolve, reject) => {
@@ -698,7 +682,52 @@ export const validateDetails = (fieldName: string) => {
         return resolve();
       }
 
-      return reject(new Error(`All details in ${fieldName} must be filled.`));
+      const message = "Please fill up the data in All the fields with mandatory sign"; //`All details in ${fieldName} must be filled.`
+      return reject(new Error(message));
+    });
+  };
+};
+
+export const validateDetailsWithRequiredVal = (fieldName: string, columns: IColumnConfig[]) => {
+  return (_: unknown, value: any[]) => {
+    return new Promise<void>((resolve, reject) => {
+      if (!value || !Array.isArray(value)) {
+        if (fieldName == YEARS_DATA) {
+          fieldName = "Multiple exit";
+        }
+        return reject(new Error(`${fieldName} must be an array.`));
+      }
+
+      // Get required field names from columns configuration
+      const requiredFields = columns
+        .filter((col) => col.validationRules?.some((rule) => rule.required))
+        .map((col) => col.dataIndex);
+
+      // Validate each row
+      const validationErrors = value.map((row, rowIndex) => {
+        const rowErrors: string[] = [];
+
+        // Check only required fields based on column configuration
+        requiredFields.forEach((field) => {
+          const fieldValue = row[field];
+          if (fieldValue === undefined || fieldValue === null || fieldValue === "") {
+            const column = columns.find((col) => col.dataIndex === field);
+            const errorMessage =
+              column?.validationRules?.find((rule) => rule.required)?.message || `${field} is required.`;
+            //rowErrors.push(`Row ${rowIndex + 1}: ${errorMessage}`);
+            rowErrors.push(`For row ${rowIndex + 1}: ${errorMessage}`);
+          }
+        });
+        return rowErrors;
+      });
+
+      const allErrors = validationErrors.flat();
+
+      if (allErrors.length === 0) {
+        return resolve();
+      }
+
+      return reject(new Error(allErrors[0]));
     });
   };
 };
@@ -728,7 +757,7 @@ export const validateDetails1 = (fieldName: string, radioValue: string = "b_no")
         new Error(
           radioValue == "a_yes"
             ? `We need to fill details in ${displayName} as we have selected 'Yes'.`
-            : `All details in ${displayName} must be filled.`,
+            : `Please fill up the data in All the fields with mandatory sign`, // `All details in ${displayName} must be filled.`,
         ),
       );
     });
