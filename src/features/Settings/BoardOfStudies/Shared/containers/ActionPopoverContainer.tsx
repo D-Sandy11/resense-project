@@ -172,6 +172,9 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, isDep
           nextStep();
           refetch();
         }
+      } else {
+        handleCancel();
+        refetch();
       }
     } else {
       const response: any = await updateProgram({

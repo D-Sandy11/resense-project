@@ -154,7 +154,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 ]}
                 validateTrigger={["onBlur", "onChange"]}
               >
-                <AntdSelect options={BosListDropDownData} />
+                <AntdSelect options={BosListDropDownData} disabled={isViewMode || isDataFetched} />
                 {/* onChange={handleOnParentChange} */}
                 {/* onChange={handleFetchBosProgramData} */}
               </AntdForm.Item>
