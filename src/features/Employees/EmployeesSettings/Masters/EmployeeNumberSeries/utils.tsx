@@ -49,7 +49,7 @@ export const religionsActionList = (): IAction[] => {
   actions.push({
     key: EDIT,
     value: "modal.edit",
-    modalTitle: "employeeMasters.religions.editb",
+    modalTitle: "employeeMasters.employeeNumberSeries.edit",
   });
 
   return actions;
