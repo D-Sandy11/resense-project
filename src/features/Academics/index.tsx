@@ -5,11 +5,11 @@ import GeneralSessionsContainer from "./TimeTable/GeneralSessions/containers";
 import CourseManagement from "@/features/Academics/CourseManagement/index";
 import QuestionBank from "@/features/Academics/QuestionBank/containers/index.tsx";
 import Tools from "@/features/Academics/EvaluationTools/Tools/index";
-import ProgramManagement from "@/features/Academics/ProgramManagement";
 
 import { AntdFlex } from "@/core/AntdWrappers";
 
 import { ACADEMICS_ROUTES } from "@/utils/constants/routeConstants";
+import ProgramManagement from "@/features/Academics/ProgramManagement";
 
 const { COURSE_MANAGEMENT, QUESTION_BANK, EVALUATION_TOOLS, TIME_TABLES, PROGRAM_MANAGEMENT } = ACADEMICS_ROUTES;
 

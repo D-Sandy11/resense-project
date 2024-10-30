@@ -113,6 +113,8 @@ const store = configureStore({
       castesApi.middleware,
       employeeNumberSeriesApi.middleware,
       generalSessionApi.middleware,
+      curriculumSchemesApi.middleware,
+      minorQualificationTitlesApi.middleware,
     ]),
   devTools: true,
 });

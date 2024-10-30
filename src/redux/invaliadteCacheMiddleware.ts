@@ -139,6 +139,11 @@ const invalidateCacheMiddleware = (storeAPI: any) => (next: any) => (action: any
     storeAPI.dispatch(casteCategoriesApi.util.invalidateTags([CASTE_CATEGORIES]));
     storeAPI.dispatch(castesApi.util.invalidateTags([CASTES]));
     storeAPI.dispatch(employeeNumberSeriesApi.util.invalidateTags([EMPLOYEE_NUMBER_SERIES]));
+    storeAPI.dispatch(curriculumSchemesApi.util.invalidateTags([CURRICULUM_SCHEMES_API]));
+    storeAPI.dispatch(curriculumSchemesApi.util.invalidateTags([HONORS_API]));
+    storeAPI.dispatch(curriculumSchemesApi.util.invalidateTags([FETCH_CURRICULUM_SCHEMES]));
+    storeAPI.dispatch(minorQualificationTitlesApi.util.invalidateTags([MINOR_QUAL_LIST]));
+    storeAPI.dispatch(minorQualificationTitlesApi.util.invalidateTags([MINOR_QUAL]));
   }
 
   return result;

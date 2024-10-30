@@ -112,15 +112,14 @@ type ICommonType =
   | IToolColumns
   | IProgramListing
   | IPositionColumnData
-  | IMinorColumns
-  | IHonorsColumns
-  | IPositionColumnData
   | ISalutationColumns
   | IMotherTongueColumns
   | IReligionColumns
   | ICasteColumns
   | ICasteCategoryColumns
-  | IMaritalStatusColumns;
+  | IMaritalStatusColumns
+  | IMinorColumns
+  | IHonorsColumns;
 
 interface ISortTableProps<T extends ICommonType> {
   isLoading?: boolean;
