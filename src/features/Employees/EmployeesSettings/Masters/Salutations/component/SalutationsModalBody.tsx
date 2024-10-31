@@ -46,7 +46,8 @@ const SalutationsModalBody: React.FC<ISalutationsModalBody> = ({
       {isDeleteAction ? (
         <AntdFlex>
           <Text>
-            {translator("deleteConfirmationModalMsg")} {initialValues?.name}
+            {translator("deleteConfirmationModalMsg")} <Text strong>{initialValues?.name} </Text>
+            {translator("employeeMasters.salutations.index")} ?
           </Text>
         </AntdFlex>
       ) : (

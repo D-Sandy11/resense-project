@@ -49,7 +49,8 @@ const ReligionsModalBody: React.FC<IReligionsModalBody> = ({
       {isDeleteAction ? (
         <AntdFlex>
           <Text>
-            {translator("deleteConfirmationModalMsg")} {initialValues?.name}
+            {translator("deleteConfirmationModalMsg")} <Text strong>{initialValues?.name} </Text>
+            {translator("employeeMasters.religions.index")} ?
           </Text>
         </AntdFlex>
       ) : (
