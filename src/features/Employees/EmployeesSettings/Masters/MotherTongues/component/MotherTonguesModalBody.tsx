@@ -47,7 +47,8 @@ const MotherTonguesModalBody: React.FC<IMotherTonguesModalBody> = ({
       {isDeleteAction ? (
         <AntdFlex>
           <Text>
-            {translator("deleteConfirmationModalMsg")} {initialValues?.name}
+            {translator("deleteConfirmationModalMsg")} <Text strong>{initialValues?.name} </Text>
+            {translator("employeeMasters.motherTongues.index")} ?
           </Text>
         </AntdFlex>
       ) : (

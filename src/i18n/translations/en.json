@@ -903,7 +903,7 @@
     "employeeNumberSeries": {
       "title": "Employee Number Series",
       "addNewSeries": "+ New Series",
-      "searchPlaceholder": "Search by Employee Number",
+      "searchPlaceholder": "Search by Series Name",
       "serName": "Series Name",
       "prefix": "Prefix",
       "nextNumber": "Next Number",

@@ -53,7 +53,8 @@ const CastesModalBody: React.FC<ICastesModalBody> = ({
       {isDeleteAction ? (
         <AntdFlex>
           <Text>
-            {translator("deleteConfirmationModalMsg")} {initialValues?.name}
+            {translator("deleteConfirmationModalMsg")} <Text strong>{initialValues?.name} </Text>
+            {translator("employeeMasters.castes.index")} ?
           </Text>
         </AntdFlex>
       ) : (
