@@ -206,11 +206,11 @@ const CurriculumSchemeActionPopoverContainer: React.FC<ICurriculumSchemeActionPo
 
   const { data: programListData } = useFetchProgramListQuery(
     {
-      program_uid: modalPrograms[0].programUid,
+      program_uid: modalPrograms[0]?.programUid,
       bos_scheme: isBosScheme,
     },
     {
-      skip: !modalPrograms[0].programUid,
+      skip: !modalPrograms[0]?.programUid,
     },
   );
   const programListDataToSend = programListData?.data?.programs_list;

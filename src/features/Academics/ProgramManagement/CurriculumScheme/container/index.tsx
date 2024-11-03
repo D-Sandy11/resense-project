@@ -373,11 +373,11 @@ const CurriculumScheme: React.FC = () => {
 
   const { data: cloneProgramListData } = useFetchProgramListQuery(
     {
-      program_uid: selectedSchemePrograms[0].programUid,
+      program_uid: selectedSchemePrograms[0]?.programUid,
       bos_scheme: bosScheme,
     },
     {
-      skip: !selectedSchemePrograms[0].programUid,
+      skip: !selectedSchemePrograms[0]?.programUid,
     },
   );
   const cloneProgramListDataToSend = cloneProgramListData?.data?.programs_list;
@@ -408,10 +408,6 @@ const CurriculumScheme: React.FC = () => {
       console.error("Error fetching scheme data:", schemeError);
     }
   }, [selectedCurriculumSchemeData, schemeError, selectedSchemeInfoFromList, clone_form]);
-
-  // useEffect(() => {
-  //   clone_form.setFieldValue("scheme_uid", selectedSchemeInfoFromList);
-  // }, [clone_form]);
 
   return (
     <CurriculumSchemeComponent
