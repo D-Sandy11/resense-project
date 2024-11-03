@@ -373,11 +373,11 @@ const CurriculumScheme: React.FC = () => {
 
   const { data: cloneProgramListData } = useFetchProgramListQuery(
     {
-      program_uid: selectedSchemePrograms[0].programUid,
+      program_uid: selectedSchemePrograms[0]?.programUid,
       bos_scheme: bosScheme,
     },
     {
-      skip: !selectedSchemePrograms[0].programUid,
+      skip: !selectedSchemePrograms[0]?.programUid,
     },
   );
   const cloneProgramListDataToSend = cloneProgramListData?.data?.programs_list;
