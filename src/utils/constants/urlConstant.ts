@@ -183,3 +183,5 @@ export const EMPLOYEE_MASTERS = {
   EMP_NUMBER_SERIES: "employee_number_series",
 };
 export const GENERAL_SESSION_URL = "general_sessions";
+export const ACADEMIC_HOLIDAYS_URL = "academic_holidays";
+export const ACADEMIC_HOLIDAYS_URL_POST = "academic_holiday";

@@ -1,5 +1,171 @@
-const AcademicHolidaysComponent = () => {
-  return <div>AcademicHolidaysComponent</div>;
+import { SearchOutlined, DownloadOutlined, ImportOutlined, DiffOutlined } from "@/core/AntdIconsWrappers";
+import { AntdFlex, AntdTypography, AntdInput, AntdButton, AntdSelect, AntdForm, AntdCol } from "@/core/AntdWrappers";
+import translator from "@/i18n/translator";
+import { CustomTable } from "@/shared/CustomTable";
+import NewCustomModal from "@/shared/NewCustomModal";
+import { themeConfig } from "@/ThemeConfig";
+import React from "react";
+import CreateGeneralSessionModal from "./CreateAcademicHolidays";
+import { CREATE_FORM } from "../constants";
+import { UNIVERSITY } from "@/features/Settings/constants";
+import { categoryColumns } from "../utils";
+import { AcademicHolidaysProps } from "../AcademicHolidays";
+
+const AcademicHolidaysComponent: React.FC<AcademicHolidaysProps> = ({
+  handleOnSearch,
+  data,
+  handleOnDownloadReport,
+  toggleModal,
+  toggleBulkCreateModal,
+  isLoading,
+  totalRecords,
+  pageSize,
+  setCurrentPage,
+  setPageSize,
+  handleTableChange,
+  isModalOpen,
+  handleOnCancel,
+  handleFormSubmit,
+  form,
+  educationalUnitData,
+  selectEducationalUnit,
+  handleEducationalUnit,
+  selectedEducationalUnit,
+  establishmentYearsOptions,
+  handleEstablishmentYearChange,
+  selectedCalendarYear,
+  setCalendarYear,
+  dateRange,
+}) => {
+  return (
+    <>
+      <AntdFlex vertical gap={12} className="flex-1 ovf-y" style={{ padding: "19px" }}>
+        <AntdFlex justify="space-between" align="center">
+          <AntdTypography.Title level={5} className="fw-bold">
+            {translator("academicHolidays.childTitle1")}
+          </AntdTypography.Title>
+          <AntdCol span={12}>
+            {selectEducationalUnit === UNIVERSITY && (
+              <AntdForm.Item
+                required={false}
+                label={translator("settings.bankaccounts.educationalUnit")}
+                // validateStatus={formik.touched.edu_unit_uid && formik.errors.edu_unit_uid ? "error" : ""}
+                // help={
+                //   formik.touched.edu_unit_uid && formik.errors.edu_unit_uid
+                //     ? translator(formik.errors.edu_unit_uid)
+                //     : ""
+                // }
+              >
+                <AntdSelect
+                  placeholder={translator("visiosnAndMission.universityOrInstitue.selectEducationaList")}
+                  onChange={handleEducationalUnit}
+                  value={selectedEducationalUnit}
+                  options={educationalUnitData}
+                  // onBlur={formik.handleBlur}
+                  className="wp100"
+                />
+              </AntdForm.Item>
+            )}
+          </AntdCol>
+        </AntdFlex>
+        <AntdFlex vertical gap="middle" className="rs-card bg-light pl-1">
+          <AntdCol>
+            <AntdForm.Item
+              label={translator("academicHolidays.calendarYear")}
+              required={false}
+              labelCol={{ span: 24 }} // Label spans the entire width, creating a new line
+              wrapperCol={{ span: 24 }} // Wrapper spans entire width as well
+              className="form-item"
+            >
+              <AntdSelect
+                placeholder={translator("visiosnAndMission.universityOrInstitue.selectEducationaList")}
+                onChange={handleEstablishmentYearChange}
+                value={selectedCalendarYear}
+                options={establishmentYearsOptions}
+                className="select-input wp10"
+                style={{ width: "300px" }} // Inline styling to set width
+              />
+            </AntdForm.Item>
+          </AntdCol>
+
+          <AntdFlex justify="space-between">
+            <AntdInput
+              allowClear
+              className="rs-search-box fs-3 py-0.5 rs-search-box-clear wp-100"
+              placeholder={translator("academicHolidays.placeholder.searchPlaceholder")}
+              prefix={<SearchOutlined style={{ color: themeConfig.token.secondaryGrey }} />}
+              onChange={(e) => handleOnSearch(e.target.value)}
+            />
+            <AntdFlex>
+              <AntdButton
+                className="rs-org-btn-icon"
+                type="link"
+                disabled={false}
+                icon={<DownloadOutlined />}
+                onClick={handleOnDownloadReport}
+              >
+                {translator("academicHolidays.button.downloadReport")}
+              </AntdButton>
+              <AntdButton onClick={toggleModal} type="link" icon={<ImportOutlined />}>
+                {translator("academicHolidays.button.createHolidays")}
+              </AntdButton>
+              <AntdButton type="link" disabled onClick={toggleBulkCreateModal} icon={<DiffOutlined />}>
+                {translator("academicHolidays.button.bulkImport")}
+              </AntdButton>
+            </AntdFlex>
+          </AntdFlex>
+          <AntdFlex className="flex-1 ovf-auto mt-1 mx-1">
+            <CustomTable
+              scroll={{ x: true, y: "true" }}
+              dataSource={data}
+              columns={categoryColumns()}
+              isLoading={isLoading}
+              isPagination={{
+                total: totalRecords,
+                showQuickJumper: true,
+                pageSize: pageSize,
+                showSizeChanger: true,
+                pageSizeOptions: ["10", "20", "50", "100", "200", "500"],
+                onChange: (page, pageSize) => {
+                  setCurrentPage(page);
+                  setPageSize(pageSize);
+                },
+              }}
+              onChange={(pagination: { current: number; pageSize: number }) => {
+                handleTableChange(pagination);
+              }}
+              className="rs-org-scroll-table custom-pagination"
+            />
+          </AntdFlex>
+          {isModalOpen && (
+            <NewCustomModal
+              form={form}
+              formName={CREATE_FORM}
+              title={translator("academicHolidays.generalSessionTitle")}
+              isOpen={isModalOpen}
+              closable={false}
+              centered={true}
+              primaryButtonText={translator("academicHolidays.button.create")}
+              cancelText={translator("academicHolidays.button.cancel")}
+              handleOnCancel={handleOnCancel}
+              className="rs-org-modal rs-org-modal-md scrollable-modal"
+            >
+              <CreateGeneralSessionModal
+                educationalUnitData={educationalUnitData}
+                establishmentYearsOptions={establishmentYearsOptions}
+                form={form}
+                formName={CREATE_FORM}
+                handleFormSubmit={handleFormSubmit}
+                setCalendarYear={setCalendarYear}
+                dateRange={dateRange}
+              />
+            </NewCustomModal>
+          )}
+        </AntdFlex>
+      </AntdFlex>
+      ;
+    </>
+  );
 };
 
 export default AcademicHolidaysComponent;
