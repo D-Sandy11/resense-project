@@ -152,7 +152,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, isDep
     const initialDocuments = programData?.documents || [];
 
     // Identify new or changed documents by filtering out unchanged ones
-    const newOrChangedDocuments = documentValues.filter(
+    const newOrChangedDocuments = documentValues?.filter(
       (doc: any) =>
         !initialDocuments.some(
           (initialDoc: any) =>
@@ -223,13 +223,13 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, isDep
 
       if (data?.success) {
         if (isDraft) {
-          if (newOrChangedDocuments.length > 0) {
+          if (newOrChangedDocuments?.length > 0) {
             await uploadDocumentToDigitalOcean(data?.data?.attributes?.uid, newOrChangedDocuments);
           }
           handleCancel();
           refetch();
         } else {
-          if (newOrChangedDocuments.length > 0) {
+          if (newOrChangedDocuments?.length > 0) {
             await uploadDocumentToDigitalOcean(data?.data?.attributes?.uid, newOrChangedDocuments);
           }
           if (isLastStep) {

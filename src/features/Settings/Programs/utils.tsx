@@ -501,12 +501,12 @@ export const updatedInitialValues = (programData: any | undefined, processedData
     [PROGRAM_AFFILIATION]: [],
     [PROGRAM_INTAKE]: [],
     [YEARS_DATA]: [bqtInitialValues],
-    yearRadio1: "a_yes",
-    yearRadio2: "a_yes",
-    yearRadio3: "a_yes",
-    yearRadio4: "a_yes",
-    yearRadio5: "a_yes",
-    yearRadio6: "a_yes",
+    yearRadio1: "b_no",
+    yearRadio2: "b_no",
+    yearRadio3: "b_no",
+    yearRadio4: "b_no",
+    yearRadio5: "b_no",
+    yearRadio6: "b_no",
   };
 
   if (programData && Array.isArray(programData?.documents)) {
@@ -857,6 +857,11 @@ export const validateDetailsWithRequiredVal = (fieldName: string, columns: IColu
 export const validateDetails1 = (fieldName: string, radioValue: string = "b_no") => {
   return (_: unknown, value: any[]) => {
     return new Promise<void>((resolve, reject) => {
+      // Added this condtion to avoid validation for radio button selected no
+      if (radioValue !== "a_yes") {
+        return resolve();
+      }
+
       if (!value || !Array.isArray(value)) {
         return reject(new Error(`${fieldName} must be an array.`));
       }

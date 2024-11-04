@@ -196,7 +196,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 name={EDUCATIONAL_UNIT}
                 rules={[
                   {
-                    required: isEducationalUnit,
+                    required: isEducationalUnit && !isViewMode,
                     message: translator("settings.program.programInfo.message.educationalUnit"),
                   },
                 ]}

@@ -190,23 +190,6 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
     ? [...parentProgramOptionData.data.program_list, { value: NA, label: NA }]
     : [{ value: NA, label: NA }];
 
-  //fetch docs // Keep this commented
-  // const { data: documentList } = useListDocumentsQuery(
-  //   apiData
-  //     ? {
-  //         org_uid: org_uid,
-  //         resourceable_type: PROGRAM_TYPE,
-  //         resourceable_id: apiData.uid,
-  //       }
-  //     : skipToken,
-  // );
-
-  // useEffect(() => {
-  //   if (apiData) {
-  //     form.setFieldValue(DOCUMENT, documentList?.data);
-  //   }
-  // }, [documentList, form]); // Depend on `documentList` and `form` to update the form value when documentList changes
-
   const [deleteDocuments] = useDeleteDocumentsMutation();
 
   // validate program name
