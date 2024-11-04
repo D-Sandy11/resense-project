@@ -289,7 +289,7 @@ const DepartmentLevel: React.FC = () => {
   return (
     //Added context provider if uid is necessary in all steps of the form
     <APIContext.Provider value={apiContextValue}>
-      <AntdFlex vertical gap="middle" className="flex-1 ovf-y p-1">
+      <AntdFlex vertical gap="middle" className="p-1">
         <AntdFlex justify="space-between" gap="middle" align="center">
           <AntdTypography.Title level={5} className="fw-bold">
             {translator("settings.program.departmentTitle")}
