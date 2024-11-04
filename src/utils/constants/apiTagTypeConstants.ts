@@ -29,4 +29,5 @@ export const API_TAG_TYPES = {
   CASTES: "castes",
   EMPLOYEE_NUMBER_SERIES: "emp_number_series",
   ACADEMIC_HOLIDAYS: "academicHoliday",
+  GENERAL_SESSION: "/academics/timetable/general-sessions",
 };

@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 import React from "react";
 
 import CreateGeneralSessionModal from "./CreateAcademicHolidays";
@@ -254,10 +253,6 @@ const AcademicHolidaysComponent: React.FC<AcademicHolidaysProps> = ({
       ;
     </>
   );
-=======
-const AcademicHolidaysComponent = () => {
-  return <div>AcademicHolidaysComponent</div>;
->>>>>>> ab8ee6f6 (added basic routing)
 };
 
 export default AcademicHolidaysComponent;

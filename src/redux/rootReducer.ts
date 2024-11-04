@@ -95,6 +95,7 @@ const rootReducer = combineReducers({
   [castesApi.reducerPath]: castesApi.reducer,
   [employeeNumberSeriesApi.reducerPath]: employeeNumberSeriesApi.reducer,
   [academicHolidaysApi.reducerPath]: academicHolidaysApi.reducer,
+  [generalSessionApi.reducerPath]: generalSessionApi.reducer,
 });
 
 export default rootReducer;
