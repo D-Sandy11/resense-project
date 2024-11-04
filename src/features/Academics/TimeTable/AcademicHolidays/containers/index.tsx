@@ -3,7 +3,12 @@ import AcademicHolidaysComponent from "../components";
 import { RootState } from "@/redux/store";
 import { useEffect, useState } from "react";
 import { AntdForm } from "@/core/AntdWrappers";
-import { useCreateHolidayMutation, useGetHolidaysQuery, useSelectEducationaUnitListQuery } from "../api";
+import {
+  useCreateHolidayMutation,
+  useDownloadReportMutation,
+  useGetHolidaysQuery,
+  useSelectEducationaUnitListQuery,
+} from "../api";
 import { getCalendarYearOptions, getMinMaxDateRangeBasedOnYear } from "../utils";
 import { IErrorResponse } from "@/features/Settings/settings";
 import dayjs from "dayjs";
@@ -17,6 +22,7 @@ const AcademicHolidaysContainer = () => {
   const orgType = attributes.organisation_type;
   const { queries } = useAppSelector((state: RootState) => state.universitesInstituteApi);
   const [createAcademicHoliday] = useCreateHolidayMutation();
+  const [downloadReport] = useDownloadReportMutation();
 
   const [establishmentYearsOptions, setEstablishmentYearsOptions] = useState<{ value: string; label: string }[]>([]);
   const [selectedCalendarYear, setSelectedCalendarYear] = useState("");
@@ -73,17 +79,16 @@ const AcademicHolidaysContainer = () => {
 
   const handleOnDownloadReport = async () => {
     try {
-      // const response = [];
-      // // const response = await downloadReport().unwrap(); // .unwrap() extracts the actual response
-      // const blob = new Blob([response], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }); // Adjust the type based on your file type
-      // const url = window.URL.createObjectURL(blob);
-      // const a = document.createElement("a");
-      // a.href = url;
-      // a.download = "academic_holidays_report.xlsx"; // Specify the file name and extension
-      // document.body.appendChild(a);
-      // a.click();
-      // document.body.removeChild(a);
-      // window.URL.revokeObjectURL(url);
+      const response = await downloadReport().unwrap(); // .unwrap() extracts the actual response
+      const blob = new Blob([response], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }); // Adjust the type based on your file type
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "academic_holidays_report.xlsx"; // Specify the file name and extension
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      window.URL.revokeObjectURL(url);
     } catch (error) {
       console.error("Error downloading the report:", error);
     }

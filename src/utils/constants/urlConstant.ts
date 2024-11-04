@@ -111,6 +111,7 @@ export const ELECTIVE_SPECIALIZATION_URL = "elective_specializations";
 export const RESULT_TOOL_TYPE_URL = "final_result_tool_types";
 export const DOWNLOAD_CATEGORY_REPORT = "course_categories/report";
 export const DOWNLOAD_GENERAL_SESSION_REPORT = "general_sessions/bulk_template/download_report";
+export const DOWNLOAD_ACADEMIC_HOLIDAYS_REPORT = "academic_holidays/bulk_template/download_report";
 export const DOWNLOAD_ELECTIVE_SPECIALIZATION_REPORT = "elective_specializations/report";
 export const DOWNLOAD_RESULT_TOOL_TYPE_REPORT = "final_result_tool_types/report";
 

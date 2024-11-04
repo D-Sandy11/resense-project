@@ -1,7 +1,7 @@
 import axiosBaseQuery from "@/axiosconfig/baseQuery";
 import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
 
-import { ACADEMIC_HOLIDAYS_URL } from "@/utils/constants/urlConstant";
+import { ACADEMIC_HOLIDAYS_URL, DOWNLOAD_ACADEMIC_HOLIDAYS_REPORT } from "@/utils/constants/urlConstant";
 import { DELETE, GET, POST, PUT } from "@/utils/constants/apiConstants";
 import { createApi } from "@reduxjs/toolkit/query/react";
 import { EDUCATIONAL_UNIT } from "./constants";
@@ -68,6 +68,13 @@ const academicHolidaysApi = createApi({
       },
       invalidatesTags: [ACADEMIC_HOLIDAYS],
     }),
+    downloadReport: builder.mutation<Blob, void>({
+      query: () => ({
+        url: DOWNLOAD_ACADEMIC_HOLIDAYS_REPORT,
+        method: GET,
+        responseType: "blob",
+      }),
+    }),
   }),
 });
 
@@ -78,6 +85,7 @@ export const {
   useDeleteHolidayMutation,
   useSelectEducationaUnitListQuery,
   useUpdateHolidayMutation,
+  useDownloadReportMutation,
 } = academicHolidaysApi;
 
 export default academicHolidaysApi;
