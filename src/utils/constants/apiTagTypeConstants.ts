@@ -22,4 +22,5 @@ export const API_TAG_TYPES = {
   TOOLS_API: "toolsApi",
   ACCESS_RIGHTS_LIST: "accessRightList",
   GENERAL_SESSION: "generalSession",
+  ACADEMIC_HOLIDAYS: "academicHoliday",
 };

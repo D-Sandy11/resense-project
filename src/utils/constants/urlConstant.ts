@@ -138,3 +138,5 @@ export const ACCESS_RIGHTS_API_ENDPOINTS = {
 };
 
 export const GENERAL_SESSION_URL = "general_sessions";
+export const ACADEMIC_HOLIDAYS_URL = "academic_holidays";
+export const ACADEMIC_HOLIDAYS_URL_POST = "academic_holiday";

@@ -1,0 +1,97 @@
+import dayjs from "dayjs";
+import {
+  IAcademicHolidaysColumns,
+  ISelctListProps,
+  IEducationalUnitResponse,
+  IEditResponseData,
+} from "./AcademicHolidays";
+import translator from "@/i18n/translator";
+import { RIGHT } from "@/shared/CustomColumnSelector/constants";
+import React from "react";
+import { DELETE, EDIT } from "./constants";
+import AcademicHolidaysActionPopover from "./containers/AcademicHolidaysActionPopOver";
+
+const onCellStyle = (minWidth: number) => ({
+  onCell: () => ({
+    style: {
+      minWidth: minWidth,
+    },
+  }),
+});
+
+export const initialValue = {
+  date: "",
+  name: "",
+  edu_unit_uid: "",
+  year: "",
+};
+
+export const updatedInitialValues = (
+  academicHolidaysData: { name: string; date: Date; edu_unit_uid: string; calender_year: string; year: Date },
+  educationalUnitsList: IEducationalUnitResponse | undefined,
+) => {
+  const edu_unit = educationalUnitsList?.data?.educational_unit_list?.find(
+    (ele: ISelctListProps) => ele.value === academicHolidaysData?.edu_unit_uid,
+  );
+  return {
+    name: academicHolidaysData?.name,
+    date: dayjs(academicHolidaysData?.date),
+    edu_unit_uid: edu_unit?.label,
+    year: academicHolidaysData?.calender_year,
+  };
+};
+
+export const programActionList = () => [
+  {
+    key: EDIT,
+    value: "modal.edit",
+    modalTitle: "timetable.modal.editModalTitle",
+  },
+  {
+    key: DELETE,
+
+    value: "modal.delete",
+    modalTitle: "timetable.modal.deleteModalTitle",
+  },
+];
+
+export const getCalendarYearOptions = (startYearString: string) => {
+  const currentYear = dayjs().year();
+  const yearsArray = [];
+  const startYear = parseInt(startYearString, 10); // Convert startYear to a number
+
+  for (let year = startYear; year <= currentYear; year++) {
+    yearsArray.push({ label: year.toString(), value: year.toString() });
+  }
+  return yearsArray;
+};
+
+export const categoryColumns: () => IAcademicHolidaysColumns[] = () => [
+  {
+    title: translator("academicHolidays.holidays"),
+    dataIndex: ["attributes", "name"],
+    key: "general_session",
+  },
+  {
+    title: translator("academicHolidays.date"),
+    dataIndex: ["attributes", "date"],
+    key: "date",
+  },
+  {
+    title: "",
+    dataIndex: "action",
+    key: "action",
+    fixed: RIGHT,
+    ...onCellStyle(60),
+    render: (_: string, record: IEditResponseData) =>
+      React.createElement(AcademicHolidaysActionPopover, { item: record }),
+  },
+];
+
+export const getMinMaxDateRangeBasedOnYear = (calendarYear: string) => {
+  const year = parseInt(calendarYear, 10);
+  const currentYear = dayjs().year();
+  const minDate = dayjs(`${year}-01-01`); // 1st Jan of the given year
+  const maxDate = year === currentYear ? dayjs() : dayjs(`${year}-12-31`); // Today if current year, otherwise Dec 31 of given year
+  return { minDate, maxDate };
+};

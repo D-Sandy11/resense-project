@@ -43,6 +43,7 @@ import { LOGGED_IN_USER } from "@/utils/constants/appConstants";
 import toolsApi from "@/features/Academics/EvaluationTools/Tools/api";
 import accessRightsApi from "@/shared/AccessRightsTable/api";
 import generalSessionApi from "@/features/Academics/TimeTable/GeneralSessions/api";
+import academicHolidaysApi from "@/features/Academics/TimeTable/AcademicHolidays/api";
 
 const preloadedState = {
   login: local.getItem(LOGGED_IN_USER) || initialState,
@@ -90,6 +91,7 @@ const store = configureStore({
       accessRightsEmployeeApi.middleware,
       accessRightsApi.middleware,
       generalSessionApi.middleware,
+      academicHolidaysApi.middleware,
     ]),
   devTools: true,
 });

@@ -38,6 +38,7 @@ import accessRightsPositionsApi from "@/features/Settings/AccessRights/Positions
 import accessRightsEmployeeApi from "@/features/Settings/AccessRights/Employees/api";
 import accessRightsApi from "@/shared/AccessRightsTable/api";
 import generalSessionApi from "@/features/Academics/TimeTable/GeneralSessions/api";
+import academicHolidaysApi from "@/features/Academics/TimeTable/AcademicHolidays/api";
 
 const rootReducer = combineReducers({
   login: loginReducer,
@@ -76,7 +77,8 @@ const rootReducer = combineReducers({
   [accessRightsPositionsApi.reducerPath]: accessRightsPositionsApi.reducer,
   [accessRightsEmployeeApi.reducerPath]: accessRightsEmployeeApi.reducer,
   [accessRightsApi.reducerPath]: accessRightsApi.reducer,
-  [generalSessionApi.reducerPath]: generalSessionApi.reducer
+  [generalSessionApi.reducerPath]: generalSessionApi.reducer,
+  [academicHolidaysApi.reducerPath]: academicHolidaysApi.reducer,
 });
 
 export default rootReducer;
