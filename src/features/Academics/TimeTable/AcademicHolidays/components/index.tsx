@@ -1,17 +1,21 @@
-import { SearchOutlined, DownloadOutlined, ImportOutlined, DiffOutlined } from "@/core/AntdIconsWrappers";
-import { AntdFlex, AntdTypography, AntdInput, AntdButton, AntdSelect, AntdForm, AntdCol } from "@/core/AntdWrappers";
-import translator from "@/i18n/translator";
-import { CustomTable } from "@/shared/CustomTable";
-import NewCustomModal from "@/shared/NewCustomModal";
-import { themeConfig } from "@/ThemeConfig";
 import React from "react";
+
 import CreateGeneralSessionModal from "./CreateAcademicHolidays";
-import { CREATE_FORM } from "../constants";
-import { UNIVERSITY } from "@/features/Settings/constants";
-import { AcademicHolidaysProps } from "../AcademicHolidays";
-import CustomModal from "@/shared/CustomModal";
 import BulkCreateUploadAndInstructionsModal from "./BulkCreateUploadAndInstructionsModal";
 import BulkCreatePreviewAndImportDataModal from "./BulkCreatePreviewAndImportDataModal";
+
+import NewCustomModal from "@/shared/NewCustomModal";
+import { CustomTable } from "@/shared/CustomTable";
+import { SearchOutlined, DownloadOutlined, ImportOutlined, DiffOutlined } from "@/core/AntdIconsWrappers";
+import { AntdFlex, AntdTypography, AntdInput, AntdButton, AntdSelect, AntdForm, AntdCol } from "@/core/AntdWrappers";
+import CustomModal from "@/shared/CustomModal";
+import translator from "@/i18n/translator";
+
+import { UNIVERSITY } from "@/features/Settings/constants";
+import { AcademicHolidaysProps } from "../AcademicHolidays";
+import { CREATE_FORM } from "../constants";
+
+import { themeConfig } from "@/ThemeConfig";
 
 const AcademicHolidaysComponent: React.FC<AcademicHolidaysProps> = ({
   handleOnSearch,

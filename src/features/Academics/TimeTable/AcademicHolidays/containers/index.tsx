@@ -1,8 +1,14 @@
-import { useAppSelector } from "@/redux/reduxHooks";
-import AcademicHolidaysComponent from "../components";
-import store, { RootState } from "@/redux/store";
 import { useEffect, useState } from "react";
+import dayjs from "dayjs";
+
+import store, { RootState } from "@/redux/store";
 import { AntdForm, UploadChangeParam, UploadFile } from "@/core/AntdWrappers";
+import { useAppSelector } from "@/redux/reduxHooks";
+import { skipToken } from "@reduxjs/toolkit/query";
+
+import AcademicHolidaysComponent from "../components";
+
+import { setNotification } from "@/shared/Notification/slice";
 import {
   useCreateHolidayMutation,
   useDownloadReportMutation,
@@ -12,6 +18,8 @@ import {
   useSelectEducationaUnitListQuery,
   useUploadBulkAcademicHolidaysDataMutation,
 } from "../api";
+import translator from "@/i18n/translator";
+
 import {
   academicHolidaysBukColumns,
   getCalendarYearOptions,
@@ -19,15 +27,12 @@ import {
   getMinMaxDateRangeBasedOnYear,
   tableColumns,
 } from "../utils";
+
 import { IErrorResponse } from "@/features/Settings/settings";
-import dayjs from "dayjs";
 import { IBulkUploadResponse, ICreateModalValues, IDateRange, IResponseData } from "../AcademicHolidays";
 import { dateRangeConstants } from "../constants";
-import { skipToken } from "@reduxjs/toolkit/query";
 import { UNIVERSITY } from "@/features/Settings/constants";
 import { ERROR } from "@/utils/constants/appConstants";
-import { setNotification } from "@/shared/Notification/slice";
-import translator from "@/i18n/translator";
 
 const AcademicHolidaysContainer = () => {
   const {
@@ -38,6 +43,9 @@ const AcademicHolidaysContainer = () => {
 
   const [createAcademicHoliday] = useCreateHolidayMutation();
   const [downloadReport] = useDownloadReportMutation();
+  const [triggerDownload] = useLazyDownloadBulkCreateTemplateQuery();
+  const [uploadFileMutation] = useUploadBulkAcademicHolidaysDataMutation();
+  const [importBulkEmployeesMutation] = useImportBulkAcademicHolidaysDataMutation();
 
   const [establishmentYearsOptions, setEstablishmentYearsOptions] = useState<{ value: string; label: string }[]>([]);
   const [selectedCalendarYear, setSelectedCalendarYear] = useState("");
@@ -48,51 +56,23 @@ const AcademicHolidaysContainer = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isBulkCreateModalOpen, setIsBulkCreateModalOpen] = useState(false);
   const [isImportButtonDisabled, setIsImportButtonDisabled] = useState(true);
-  const toggleBulkCreateModal = () => setIsBulkCreateModalOpen(!isBulkCreateModalOpen);
-
   const [isBulkCreateStep1, setIsBulkCreateStep1] = useState(true);
-  const handleBulkCreateSelectedStep = () => setIsBulkCreateStep1(!isBulkCreateStep1);
-
   const [bulkEmployeeResponse, setBulkEmployeeResponse] = useState<IBulkUploadResponse | null>(null);
   const [formData, setFormData] = useState<FormData | null>(null);
   const [bulkEducationalUnit, setBulkEducationalUnit] = useState<string | null>(null);
   const [bulkYear, setBulkYear] = useState<string | null>(null);
   const [isEstablishmentYearNull, setIsEstablishmentYearNull] = useState(false);
-  const [triggerDownload] = useLazyDownloadBulkCreateTemplateQuery();
-  const [uploadFileMutation] = useUploadBulkAcademicHolidaysDataMutation();
-  const [importBulkEmployeesMutation] = useImportBulkAcademicHolidaysDataMutation();
+  const [selectedEducationalUnit, setSelectedEducationalUnit] = useState("");
+  const [searchTerm, setSearchTerm] = useState<string>("");
 
   const toggleModal = () => setIsModalOpen(!isModalOpen);
-  const [selectedEducationalUnit, setSelectedEducationalUnit] = useState("");
   const { data: educationalUnitData } = useSelectEducationaUnitListQuery(orgType === UNIVERSITY ? null : skipToken);
   const { data, isLoading } = useGetHolidaysQuery({
     calendar_year: selectedCalendarYear,
     edu_unit_uid: selectedEducationalUnit,
   });
-
-  // Search state
-  const [searchTerm, setSearchTerm] = useState<string>("");
-
-  useEffect(() => {
-    const queryKeys = Object.keys(queries);
-    if (queryKeys.length > 0) {
-      const organisationQuery = queryKeys.find((key) => key.startsWith("fetchOrganisationDetails"));
-      const value = queries[organisationQuery as string];
-      if (value?.status === "fulfilled") {
-        const startYear = value.data?.data?.attributes?.establishment_year?.slice(0, 4);
-        if (startYear) {
-          setEstablishmentYearsOptions(getCalendarYearOptions(startYear));
-        } else {
-          setIsEstablishmentYearNull(true);
-          store.dispatch(setNotification({ type: ERROR, message: translator("academicHolidays.notAvailable") }));
-        }
-      }
-    }
-  }, [queries]);
-
-  useEffect(() => {
-    setDateRange(getMinMaxDateRangeBasedOnYear(calendarYear));
-  }, [calendarYear]);
+  const toggleBulkCreateModal = () => setIsBulkCreateModalOpen(!isBulkCreateModalOpen);
+  const handleBulkCreateSelectedStep = () => setIsBulkCreateStep1(!isBulkCreateStep1);
 
   const [form] = AntdForm.useForm();
   const [bulkCreateForm] = AntdForm.useForm();
@@ -249,6 +229,27 @@ const AcademicHolidaysContainer = () => {
   useEffect(() => {
     setIsImportButtonDisabled(getImportButtonDisabled(bulkCreateForm, orgType));
   }, [bulkCreateForm, bulkEducationalUnit, bulkYear]);
+
+  useEffect(() => {
+    const queryKeys = Object.keys(queries);
+    if (queryKeys.length > 0) {
+      const organisationQuery = queryKeys.find((key) => key.startsWith("fetchOrganisationDetails"));
+      const value = queries[organisationQuery as string];
+      if (value?.status === "fulfilled") {
+        const startYear = value.data?.data?.attributes?.establishment_year?.slice(0, 4);
+        if (startYear) {
+          setEstablishmentYearsOptions(getCalendarYearOptions(startYear));
+        } else {
+          setIsEstablishmentYearNull(true);
+          store.dispatch(setNotification({ type: ERROR, message: translator("academicHolidays.notAvailable") }));
+        }
+      }
+    }
+  }, [queries]);
+
+  useEffect(() => {
+    setDateRange(getMinMaxDateRangeBasedOnYear(calendarYear));
+  }, [calendarYear]);
 
   return (
     <AcademicHolidaysComponent

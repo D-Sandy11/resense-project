@@ -1,4 +1,14 @@
+import React from "react";
 import dayjs from "dayjs";
+import { FormInstance } from "antd";
+
+import AcademicHolidaysActionPopover from "./containers/AcademicHolidaysActionPopOver";
+
+import { Rule } from "antd/es/form";
+import translator from "@/i18n/translator";
+
+import { UNIVERSITY } from "@/features/Settings/constants";
+import { RIGHT } from "@/shared/CustomColumnSelector/constants";
 import {
   IAcademicHolidaysColumns,
   ISelctListProps,
@@ -6,14 +16,7 @@ import {
   IEditResponseData,
   IColumns,
 } from "./AcademicHolidays";
-import translator from "@/i18n/translator";
-import { RIGHT } from "@/shared/CustomColumnSelector/constants";
-import React from "react";
 import { DELETE, EDIT } from "./constants";
-import AcademicHolidaysActionPopover from "./containers/AcademicHolidaysActionPopOver";
-import { UNIVERSITY } from "@/features/Settings/constants";
-import { FormInstance } from "antd";
-import { Rule } from "antd/es/form";
 
 const onCellStyle = (minWidth: number) => ({
   onCell: () => ({

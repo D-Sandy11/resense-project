@@ -1,5 +1,5 @@
 import axiosBaseQuery from "@/axiosconfig/baseQuery";
-import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
+import { createApi, SkipToken } from "@reduxjs/toolkit/query/react";
 
 import {
   ACADEMIC_HOLIDAYS_URL,
@@ -9,7 +9,6 @@ import {
   UPLOAD_BULK_ACADEMIC_HOLIDAYS_URL,
 } from "@/utils/constants/urlConstant";
 import { DELETE, GET, POST, PUT } from "@/utils/constants/apiConstants";
-import { createApi, SkipToken } from "@reduxjs/toolkit/query/react";
 import { EDUCATIONAL_UNIT } from "./constants";
 import {
   IAcademicHolidaysActionResponseData,
@@ -20,6 +19,8 @@ import {
   IEducationalUnitResponse,
   IUpdateHolidayPayload,
 } from "./AcademicHolidays";
+import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
+
 const { ACADEMIC_HOLIDAYS } = API_TAG_TYPES;
 
 const academicHolidaysApi = createApi({

@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from "react";
+import dayjs from "dayjs";
 
 import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
+import AcademicHolidaysActionPopoverComponent from "../components/AcademicHolidaysActionspopover";
 
 import { skipToken } from "@reduxjs/toolkit/query";
 import { AntdForm } from "@/core/AntdWrappers";
@@ -12,17 +14,16 @@ import {
   useUpdateHolidayMutation,
 } from "../api";
 
-import { dateRangeConstants, DELETE, DELETE_FORM, NAME, UPDATE_FORM } from "../constants";
-import AcademicHolidaysActionPopoverComponent from "../components/AcademicHolidaysActionspopover";
-
 import { getMinMaxDateRangeBasedOnYear, initialValue, programActionList, updatedInitialValues } from "../utils";
+
+import { dateRangeConstants, DELETE, DELETE_FORM, NAME, UPDATE_FORM } from "../constants";
 import {
   IAcademicHolidaysActionPopOverContainerProps,
   IAttributes,
   ICreateModalValues,
   IDateRange,
 } from "../AcademicHolidays";
-import dayjs from "dayjs";
+
 import { IErrorResponse } from "@/features/Settings/settings";
 
 const AcademicHolidaysActionPopover: React.FC<IAcademicHolidaysActionPopOverContainerProps> = ({ item }) => {
@@ -31,31 +32,21 @@ const AcademicHolidaysActionPopover: React.FC<IAcademicHolidaysActionPopOverCont
   const [selectedAction, setSelectedAction] = useState("");
   const [initialValues, setInitialValues] = useState<ICreateModalValues>(initialValue);
   const [dateRange, setDateRange] = useState<IDateRange>(dateRangeConstants);
-  const { edu_unit_uid }: { edu_unit_uid: string | null } = item.attributes;
-  const isDeleteAction = selectedAction === DELETE;
-  const formName = isDeleteAction ? DELETE_FORM : UPDATE_FORM;
+
   const [updateCourseCategoryMutation] = useUpdateHolidayMutation();
   const [deleteCourseCategoryMutation] = useDeleteHolidayMutation();
-  const { data: educationalUnitData } = useSelectEducationaUnitListQuery(edu_unit_uid ? null : skipToken);
+  const { data: educationalUnitData } = useSelectEducationaUnitListQuery(
+    item.attributes.edu_unit_uid ? null : skipToken,
+  );
   const { data, refetch } = useGetHolidayQuery(isModalOpen ? { uid: item.attributes.uid } : skipToken);
+
+  const isDeleteAction = selectedAction === DELETE;
+  const formName = isDeleteAction ? DELETE_FORM : UPDATE_FORM;
 
   const [form] = AntdForm.useForm();
 
-  useEffect(() => {
-    if (isModalOpen) {
-      refetch();
-    }
-  }, [isModalOpen, refetch]);
-
-  useEffect(() => {
-    if (data?.data?.attributes) {
-      const updatedVals = data.data.attributes;
-      const newInitialValues = updatedInitialValues(updatedVals, educationalUnitData);
-      setDateRange(getMinMaxDateRangeBasedOnYear(newInitialValues?.year));
-      setInitialValues(newInitialValues);
-      form.setFieldsValue(newInitialValues);
-    }
-  }, [data, form]);
+  const togglePopoverOpen = () => setIsOpen(!isOpen);
+  const toggleModal = () => setIsModalOpen(!isModalOpen);
 
   const handleOnUpdate = async (values: IAttributes) => {
     const { name, date } = values;
@@ -93,8 +84,21 @@ const AcademicHolidaysActionPopover: React.FC<IAcademicHolidaysActionPopOverCont
     }
   };
 
-  const togglePopoverOpen = () => setIsOpen(!isOpen);
-  const toggleModal = () => setIsModalOpen(!isModalOpen);
+  useEffect(() => {
+    if (isModalOpen) {
+      refetch();
+    }
+  }, [isModalOpen, refetch]);
+
+  useEffect(() => {
+    if (data?.data?.attributes) {
+      const updatedVals = data.data.attributes;
+      const newInitialValues = updatedInitialValues(updatedVals, educationalUnitData);
+      setDateRange(getMinMaxDateRangeBasedOnYear(newInitialValues?.year));
+      setInitialValues(newInitialValues);
+      form.setFieldsValue(newInitialValues);
+    }
+  }, [data, form]);
 
   return (
     <NewCustomActionPopoverComponent
@@ -111,7 +115,7 @@ const AcademicHolidaysActionPopover: React.FC<IAcademicHolidaysActionPopOverCont
       className={!isDeleteAction ? "rs-org-modal rs-org-modal-md" : "rs-org-modal rs-org-modal-sm"}
     >
       <AcademicHolidaysActionPopoverComponent
-        isUniversity={edu_unit_uid}
+        isUniversity={item.attributes.edu_unit_uid}
         formName={formName}
         form={form}
         handleFormSubmit={isDeleteAction ? handleOnDelete : handleOnUpdate}
