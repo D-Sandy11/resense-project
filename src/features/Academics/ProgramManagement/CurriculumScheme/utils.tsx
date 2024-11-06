@@ -10,14 +10,14 @@ import {
   ISchemeMinorResponse,
   ITransformedProgram,
   IValueLabel,
-} from "./CurriculumScheme";
+} from "@/features/Academics/ProgramManagement/CurriculumScheme/CurriculumScheme";
 import { LEFT, RIGHT } from "@/shared/CustomColumnSelector/constants";
 import { IAction } from "@/shared/NewCustomActionPopover/newCustomActionPopover";
 import { DELETE, EDIT } from "@/features/Settings/constants";
-import HonorsActionPopoverContainer from "./Honors/container/HonorsActionPopoverContainer";
+import HonorsActionPopoverContainer from "@/features/Academics/ProgramManagement/CurriculumScheme/Honors/container/HonorsActionPopoverContainer";
 import { FormInstance, RuleObject } from "antd/es/form";
-import BOSMinorsActionPopoverContainer from "./BOSMinor/container/BOSMinorsActionPopoverContainer";
-import MinorsActionPopoverContainer from "./Minors/container/MinorsActionPopoverContainer";
+import BOSMinorsActionPopoverContainer from "@/features/Academics/ProgramManagement/CurriculumScheme/BOSMinor/container/BOSMinorsActionPopoverContainer";
+import MinorsActionPopoverContainer from "@/features/Academics/ProgramManagement/CurriculumScheme/Minors/container/MinorsActionPopoverContainer";
 
 // Function to generate unique IDs
 export const generateUID = () => Math.random().toString(36).substr(2, 9);
@@ -175,10 +175,6 @@ export const validateUniqueHonorCode = (_: RuleObject, value: string, honorUid: 
   }
   return Promise.resolve();
 };
-
-// export const bosMinorsFiltersForBOSMinors = (bosMinors: IValueLabel[]) => {
-//   return bosMinors.map((bosMinor) => {value: bosMinor.value, text: bosMinor.label});
-// };
 
 export const transformIValueLabelDataForFilters = (data: IValueLabel[]) => {
   return data.map((bosMinor) => ({ value: bosMinor.value, text: bosMinor.label }));
