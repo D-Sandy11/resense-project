@@ -45,6 +45,7 @@ interface AcademicHolidaysProps {
   tableColumns: () => IAcademicHolidaysColumns[];
   bulkTableColumns: IColumn[];
   isImportBtnDisabled: boolean;
+  isEstablishmentYearNull: boolean;
 }
 
 export interface ISelctListProps extends DefaultOptionType {

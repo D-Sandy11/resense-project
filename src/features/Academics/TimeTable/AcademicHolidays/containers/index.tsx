@@ -1,6 +1,6 @@
 import { useAppSelector } from "@/redux/reduxHooks";
 import AcademicHolidaysComponent from "../components";
-import { RootState } from "@/redux/store";
+import store, { RootState } from "@/redux/store";
 import { useEffect, useState } from "react";
 import { AntdForm, UploadChangeParam, UploadFile } from "@/core/AntdWrappers";
 import {
@@ -25,6 +25,9 @@ import { IBulkUploadResponse, ICreateModalValues, IDateRange, IResponseData } fr
 import { dateRangeConstants } from "../constants";
 import { skipToken } from "@reduxjs/toolkit/query";
 import { UNIVERSITY } from "@/features/Settings/constants";
+import { ERROR } from "@/utils/constants/appConstants";
+import { setNotification } from "@/shared/Notification/slice";
+import translator from "@/i18n/translator";
 
 const AcademicHolidaysContainer = () => {
   const {
@@ -32,6 +35,7 @@ const AcademicHolidaysContainer = () => {
   } = useAppSelector((state: RootState) => state.login);
   const orgType = attributes.organisation_type;
   const { queries } = useAppSelector((state: RootState) => state.universitesInstituteApi);
+
   const [createAcademicHoliday] = useCreateHolidayMutation();
   const [downloadReport] = useDownloadReportMutation();
 
@@ -53,6 +57,7 @@ const AcademicHolidaysContainer = () => {
   const [formData, setFormData] = useState<FormData | null>(null);
   const [bulkEducationalUnit, setBulkEducationalUnit] = useState<string | null>(null);
   const [bulkYear, setBulkYear] = useState<string | null>(null);
+  const [isEstablishmentYearNull, setIsEstablishmentYearNull] = useState(false);
   const [triggerDownload] = useLazyDownloadBulkCreateTemplateQuery();
   const [uploadFileMutation] = useUploadBulkAcademicHolidaysDataMutation();
   const [importBulkEmployeesMutation] = useImportBulkAcademicHolidaysDataMutation();
@@ -77,6 +82,9 @@ const AcademicHolidaysContainer = () => {
         const startYear = value.data?.data?.attributes?.establishment_year?.slice(0, 4);
         if (startYear) {
           setEstablishmentYearsOptions(getCalendarYearOptions(startYear));
+        } else {
+          setIsEstablishmentYearNull(true);
+          store.dispatch(setNotification({ type: ERROR, message: translator("academicHolidays.notAvailable") }));
         }
       }
     }
@@ -251,7 +259,7 @@ const AcademicHolidaysContainer = () => {
       handleOnDownloadReport={handleOnDownloadReport}
       toggleModal={toggleModal}
       toggleBulkCreateModal={toggleBulkCreateModal}
-      totalRecords={10}
+      totalRecords={filteredData?.length}
       pageSize={pageSize}
       setCurrentPage={setCurrentPage}
       setPageSize={setPageSize}
@@ -283,6 +291,7 @@ const AcademicHolidaysContainer = () => {
       tableColumns={academicHolidaysBukColumns}
       bulkTableColumns={tableColumns}
       isImportBtnDisabled={isImportButtonDisabled}
+      isEstablishmentYearNull={isEstablishmentYearNull}
     />
   );
 };

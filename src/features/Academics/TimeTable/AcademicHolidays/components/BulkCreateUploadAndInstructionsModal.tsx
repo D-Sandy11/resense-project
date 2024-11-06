@@ -17,10 +17,9 @@ import {
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import translator from "@/i18n/translator";
 
-import { validationSchema } from "@/features/Employees/EmployeesRecords/utils";
-
 import { UNIVERSITY } from "@/features/Employees/EmployeesRecords/constants";
 import { IBulkCreateUploadAndInstructionsModal } from "../AcademicHolidays";
+import { validationSchema } from "../utils";
 
 const { Text } = AntdTypography;
 const { Item } = AntdForm;
@@ -77,7 +76,7 @@ const BulkCreateUploadAndInstructionsModal: React.FC<IBulkCreateUploadAndInstruc
                 )}
                 <AntdCol span={8} className="edu-field">
                   <CustomAsteriskMark value={translator("academicHolidays.modal.year")} />
-                  <Item name="calendar_year" rules={validationSchema().educational_unit}>
+                  <Item name="calendar_year" rules={validationSchema().calendar_year}>
                     <AntdSelect
                       className="wp100"
                       placeholder={translator("academicHolidays.placeholder.selectCalendarYear")}

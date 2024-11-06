@@ -13,6 +13,7 @@ import { DELETE, EDIT } from "./constants";
 import AcademicHolidaysActionPopover from "./containers/AcademicHolidaysActionPopOver";
 import { UNIVERSITY } from "@/features/Settings/constants";
 import { FormInstance } from "antd";
+import { Rule } from "antd/es/form";
 
 const onCellStyle = (minWidth: number) => ({
   onCell: () => ({
@@ -128,3 +129,8 @@ export const getImportButtonDisabled = (bulkCreateForm: FormInstance, type: stri
   const allFieldsExist = fields.every((field) => fieldsValues[field] !== undefined && fieldsValues[field] !== "");
   return !allFieldsExist;
 };
+
+export const validationSchema = (): { [key: string]: Rule[] } => ({
+  educational_unit: [{ required: true, message: translator("academicHolidays.required.educationalUnit") }],
+  calendar_year: [{ required: true, message: translator("academicHolidays.required.year") }],
+});

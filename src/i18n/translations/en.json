@@ -1445,6 +1445,7 @@
   }, 
   "academicHolidays": {
     "title": "Academic Holidays",
+    "notAvailable": "Please set the Establishment Year in order to use this dashboard",
     "labels": {
       "educationalUnit": "Educational Unit",
       "calendarYear": "Calendar Year",
@@ -1460,7 +1461,7 @@
       "bulkImport":"Import Holidays"
     },
     "required": {
-      "educationalUnit": "Educational unit name is required",
+      "educationalUnit": "Educational unit is required",
       "year": "Calendar Year is required",
       "holidayName":"Holiday Name is required",
       "date": "Date is required" 
