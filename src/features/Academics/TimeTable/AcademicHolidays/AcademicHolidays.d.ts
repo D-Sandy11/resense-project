@@ -44,6 +44,7 @@ interface AcademicHolidaysProps {
   handleFileUpload: (info: UploadChangeParam<UploadFile<File>>) => void;
   tableColumns: () => IAcademicHolidaysColumns[];
   bulkTableColumns: IColumn[];
+  isImportBtnDisabled: boolean;
 }
 
 export interface ISelctListProps extends DefaultOptionType {
@@ -205,4 +206,5 @@ export interface IBulkCreateUploadAndInstructionsModal {
   bulkCreateForm: FormInstance;
   establishmentYearsOptions: ISelctListProps[];
   handleBulkYearChange: (string) => void;
+  isImportBtnDisabled: boolean;
 }

@@ -11,6 +11,8 @@ import { RIGHT } from "@/shared/CustomColumnSelector/constants";
 import React from "react";
 import { DELETE, EDIT } from "./constants";
 import AcademicHolidaysActionPopover from "./containers/AcademicHolidaysActionPopOver";
+import { UNIVERSITY } from "@/features/Settings/constants";
+import { FormInstance } from "antd";
 
 const onCellStyle = (minWidth: number) => ({
   onCell: () => ({
@@ -118,4 +120,11 @@ export const getMinMaxDateRangeBasedOnYear = (calendarYear: string) => {
   const minDate = dayjs(`${year}-01-01`); // 1st Jan of the given year
   const maxDate = year === currentYear ? dayjs() : dayjs(`${year}-12-31`); // Today if current year, otherwise Dec 31 of given year
   return { minDate, maxDate };
+};
+
+export const getImportButtonDisabled = (bulkCreateForm: FormInstance, type: string): boolean => {
+  const fields = type === UNIVERSITY ? ["calendar_year", "edu_unit_uid"] : ["calendar_year"];
+  const fieldsValues = bulkCreateForm.getFieldsValue(fields);
+  const allFieldsExist = fields.every((field) => fieldsValues[field] !== undefined && fieldsValues[field] !== "");
+  return !allFieldsExist;
 };

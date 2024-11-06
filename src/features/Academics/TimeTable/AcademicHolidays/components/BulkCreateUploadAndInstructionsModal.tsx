@@ -34,11 +34,13 @@ const BulkCreateUploadAndInstructionsModal: React.FC<IBulkCreateUploadAndInstruc
   bulkCreateForm,
   handleBulkYearChange,
   establishmentYearsOptions,
+  isImportBtnDisabled,
 }) => {
   const instructionsList = [
     translator("employee.employeeRecord.modal.instructionsList1"),
     translator("employee.employeeRecord.modal.instructionsList2"),
   ];
+
   return (
     <AntdFlex vertical={true} gap={"middle"}>
       <AntdFlex className="rs-org-steps-wrap rs-org-fixed-steps bg-light">
@@ -164,7 +166,7 @@ const BulkCreateUploadAndInstructionsModal: React.FC<IBulkCreateUploadAndInstruc
                       {translator("employee.employeeRecord.modal.uploadDataListText4")}
                     </Text>
                     <AntdUpload accept=".xlsx,.xls" beforeUpload={() => false} onChange={handleFileUpload} maxCount={1}>
-                      <AntdButton className="upload-button" type="primary">
+                      <AntdButton disabled={isImportBtnDisabled} className="upload-button" type="primary">
                         {translator("employee.employeeRecord.modal.uploadExcelText")}
                       </AntdButton>
                     </AntdUpload>

@@ -52,6 +52,7 @@ const AcademicHolidaysComponent: React.FC<AcademicHolidaysProps> = ({
   handleBulkYearChange,
   tableColumns,
   bulkTableColumns,
+  isImportBtnDisabled,
 }) => {
   return (
     <>
@@ -193,6 +194,7 @@ const AcademicHolidaysComponent: React.FC<AcademicHolidaysProps> = ({
                   handleEducationalUnitChange={handleEducationalUnitChange}
                   bulkCreateForm={bulkCreateForm}
                   handleBulkYearChange={handleBulkYearChange}
+                  isImportBtnDisabled={isImportBtnDisabled}
                 />
               ) : (
                 <BulkCreatePreviewAndImportDataModal
