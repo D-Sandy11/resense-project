@@ -337,11 +337,13 @@
         "createTitle": "Create Minor Qualification Titles",
         "create": "Create",
         "edit": "Edit",
-        "delete": "Delete",
+        "delete": "Delete Minor Qualification Title",
         "addNew": "Add Minor Qualification Title",
         "nameValidation": "Please enter the qualification title",
         "createB": "Create",
-        "editB": "Edit Minor Qualification Title"
+        "editB": "Edit Minor Qualification Title",
+        "placeholder": "Enter Minor Qualification Title",
+        "tit": "Title"
       }
     },
     "termDuration": {
@@ -1642,7 +1644,7 @@
     "curriculum-scheme": {
       "cs": "Curriculum Scheme",
       "ubs": "University BOS Schemes",
-      "non-bos": "NON-BOS / Institute Schemes",
+      "non-bos": "Non-BOS / Institute BOS Schemes",
       "scheme-info": "Scheme Info.",
       "honors": "Honors",
       "bos-minors": "BOS Minors",
@@ -1676,7 +1678,9 @@
       "schemeType": "Scheme Type",
       "schemeApprovalDate": "Scheme Approval Date",
       "programs": "Programs",
-      "addProgram": "Add Program"
+      "addProgram": "Add Program",
+      "createUnivBOSScheme": "Create University BOS Scheme",
+      "createNONBOSInstituteScheme": "Create Non-BOS/Institute BOS Scheme"
     },
     "honors": {
       "title": "Honors",

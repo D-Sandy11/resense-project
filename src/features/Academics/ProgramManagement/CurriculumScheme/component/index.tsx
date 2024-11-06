@@ -58,11 +58,11 @@ const CurriculumSchemeComponent: React.FC<ICurriculumSchemeComponent> = ({
   handleOnCloneSubmit,
   isBosScheme,
   programListData,
-
   handleCloneProgramChange,
   handleRemoveCloneProgram,
   handleAddCloneModalProgram,
   cloneProgramListDataToSend,
+  titleForModalBody,
 }) => {
   const { honor_visible, bos_visible, minor_visible } = selectedScheme || {};
   const isUniversity = orgType === UNIVERSITY;
@@ -236,7 +236,7 @@ const CurriculumSchemeComponent: React.FC<ICurriculumSchemeComponent> = ({
         <NewCustomModal
           form={form}
           formName={formName1}
-          title={translator("programManagement.curriculum-scheme.newCurrScheme")}
+          title={titleForModalBody}
           isOpen={isModalOpen}
           closable={false}
           footer={null}
