@@ -337,8 +337,6 @@ const CurriculumScheme: React.FC = () => {
   };
 
   const handleOnCloneSubmit = async (values: ICreateCurriculumScheme) => {
-    // const payload = handleTransformData(values);
-
     const payload = {
       ...handleCloneTransformData(values),
       scheme_uid: values.scheme_uid,

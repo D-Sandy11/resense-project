@@ -92,12 +92,26 @@ export const honorsColumns = (curriculumSchemeProgramDropdown: IProgram[]): IHon
   return baseColumns;
 };
 
-export const getCurriculumSchemesActionList = (isDeleteable: boolean): Array<IAction> => {
+const getTitle = (isUniversity: boolean, bosScheme: boolean) => {
+  if (isUniversity && bosScheme) {
+    return translator("programManagement.curriculum-scheme.editUnivBOSScheme");
+  } else if (isUniversity && !bosScheme) {
+    return translator("programManagement.curriculum-scheme.editNONBOSInstituteScheme");
+  } else {
+    return translator("programManagement.curriculum-scheme.edit");
+  }
+};
+
+export const getCurriculumSchemesActionList = (
+  isDeleteable: boolean,
+  isUniversity: boolean,
+  bosScheme: boolean,
+): Array<IAction> => {
   const actionList: Array<IAction> = [
     {
       key: EDIT,
       value: "modal.edit",
-      modalTitle: translator("programManagement.curriculum-scheme.edit"),
+      modalTitle: getTitle(isUniversity, bosScheme),
     },
 
     // Conditionally include the delete action
