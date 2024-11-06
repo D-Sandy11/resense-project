@@ -1,8 +1,10 @@
 import React from "react";
 
+import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
+
 import { AntdCol, AntdDatePicker, AntdForm, AntdInput, AntdRow, AntdSelect } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
-import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
+
 import { DATE, EDU_UNIT, NAME, YEAR } from "../constants";
 import { IAcademicHolidaysCreateModalBody } from "../AcademicHolidays";
 import { UNIVERSITY } from "@/features/Settings/constants";
@@ -54,7 +56,6 @@ const CreateGeneralSessionModal: React.FC<IAcademicHolidaysCreateModalBody> = ({
                 message: translator("academicHolidays.required.year"),
               },
             ]}
-            // normalize={(value) => value?.toUpperCase()}
           >
             <AntdSelect
               className="wp100"

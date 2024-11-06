@@ -17,9 +17,10 @@ import {
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import translator from "@/i18n/translator";
 
+import { validationSchema } from "../utils";
+
 import { UNIVERSITY } from "@/features/Employees/EmployeesRecords/constants";
 import { IBulkCreateUploadAndInstructionsModal } from "../AcademicHolidays";
-import { validationSchema } from "../utils";
 
 const { Text } = AntdTypography;
 const { Item } = AntdForm;

@@ -54,9 +54,6 @@ const AcademicHolidaysActionPopoverComponent: React.FC<IAcademicHolidaysActionsM
                             if (!value) {
                               return Promise.resolve();
                             }
-                            // if (VALIDATE_START_WITH_NUMBER.test(value)) {
-                            //   return Promise.reject(translator("timetable.validationMessage.startWithNumber"));
-                            // }
                             return Promise.resolve();
                           },
                         },
@@ -83,7 +80,6 @@ const AcademicHolidaysActionPopoverComponent: React.FC<IAcademicHolidaysActionsM
                         message: translator("timetable.errorMessage.generalSessionRequired"),
                       },
                     ]}
-                    // normalize={(value) => value?.toUpperCase()}
                   >
                     <AntdSelect
                       className="wp100"
@@ -106,9 +102,6 @@ const AcademicHolidaysActionPopoverComponent: React.FC<IAcademicHolidaysActionsM
                           if (!value) {
                             return Promise.resolve();
                           }
-                          // if (VALIDATE_START_WITH_NUMBER.test(value)) {
-                          //   return Promise.reject(translator("timetable.validationMessage.startWithNumber"));
-                          // }
                           return Promise.resolve();
                         },
                       },
