@@ -76,6 +76,7 @@ const CastesActionPopoverContainer: React.FC<ICastesActionPopoverContainer> = ({
 
       if (response.data?.success) {
         toggleModal();
+        dispatch(religionsApi.util.invalidateTags([RELIGIONS]));
       }
     } catch (error) {
       console.error("Error during caste deletion:", error);
