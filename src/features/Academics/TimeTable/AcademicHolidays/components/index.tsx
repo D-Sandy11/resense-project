@@ -8,8 +8,10 @@ import React from "react";
 import CreateGeneralSessionModal from "./CreateAcademicHolidays";
 import { CREATE_FORM } from "../constants";
 import { UNIVERSITY } from "@/features/Settings/constants";
-import { categoryColumns } from "../utils";
 import { AcademicHolidaysProps } from "../AcademicHolidays";
+import CustomModal from "@/shared/CustomModal";
+import BulkCreateUploadAndInstructionsModal from "./BulkCreateUploadAndInstructionsModal";
+import BulkCreatePreviewAndImportDataModal from "./BulkCreatePreviewAndImportDataModal";
 
 const AcademicHolidaysComponent: React.FC<AcademicHolidaysProps> = ({
   handleOnSearch,
@@ -36,6 +38,20 @@ const AcademicHolidaysComponent: React.FC<AcademicHolidaysProps> = ({
   selectedCalendarYear,
   setCalendarYear,
   dateRange,
+  isBulkCreateModalOpen,
+  handleOnImportSubmit,
+  bulkEmployeeResponse,
+  handleBulkCreateCancel,
+  isBulkCreateStep1,
+  orgType,
+  handleBulkCreateSelectedStep,
+  handleOnDownload,
+  handleFileUpload,
+  handleEducationalUnitChange,
+  bulkCreateForm,
+  handleBulkYearChange,
+  tableColumns,
+  bulkTableColumns,
 }) => {
   return (
     <>
@@ -46,16 +62,7 @@ const AcademicHolidaysComponent: React.FC<AcademicHolidaysProps> = ({
           </AntdTypography.Title>
           <AntdCol span={12}>
             {selectEducationalUnit === UNIVERSITY && (
-              <AntdForm.Item
-                required={false}
-                label={translator("settings.bankaccounts.educationalUnit")}
-                // validateStatus={formik.touched.edu_unit_uid && formik.errors.edu_unit_uid ? "error" : ""}
-                // help={
-                //   formik.touched.edu_unit_uid && formik.errors.edu_unit_uid
-                //     ? translator(formik.errors.edu_unit_uid)
-                //     : ""
-                // }
-              >
+              <AntdForm.Item required={false} label={translator("settings.bankaccounts.educationalUnit")}>
                 <AntdSelect
                   placeholder={translator("visiosnAndMission.universityOrInstitue.selectEducationaList")}
                   onChange={handleEducationalUnit}
@@ -109,7 +116,7 @@ const AcademicHolidaysComponent: React.FC<AcademicHolidaysProps> = ({
               <AntdButton onClick={toggleModal} type="link" icon={<ImportOutlined />}>
                 {translator("academicHolidays.button.createHolidays")}
               </AntdButton>
-              <AntdButton type="link" disabled onClick={toggleBulkCreateModal} icon={<DiffOutlined />}>
+              <AntdButton type="link" onClick={toggleBulkCreateModal} icon={<DiffOutlined />}>
                 {translator("academicHolidays.button.bulkImport")}
               </AntdButton>
             </AntdFlex>
@@ -118,7 +125,7 @@ const AcademicHolidaysComponent: React.FC<AcademicHolidaysProps> = ({
             <CustomTable
               scroll={{ x: true, y: "true" }}
               dataSource={data}
-              columns={categoryColumns()}
+              columns={tableColumns()}
               isLoading={isLoading}
               isPagination={{
                 total: totalRecords,
@@ -158,8 +165,44 @@ const AcademicHolidaysComponent: React.FC<AcademicHolidaysProps> = ({
                 handleFormSubmit={handleFormSubmit}
                 setCalendarYear={setCalendarYear}
                 dateRange={dateRange}
+                orgType={orgType}
               />
             </NewCustomModal>
+          )}
+          {isBulkCreateModalOpen && (
+            <CustomModal
+              className="full-screen-modal"
+              title={translator("employee.employeeRecord.modal.createBulkEmployeesTitle")}
+              isOpen={isBulkCreateModalOpen}
+              footer={null}
+              closable={true}
+              primaryButtonText={translator("employee.employeeRecord.modal.importButton")}
+              cancelText={translator("employee.employeeRecord.modal.cancelButton")}
+              handlePrimaryButtonClick={handleOnImportSubmit}
+              isPrimaryButtonDisabled={!bulkEmployeeResponse?.can_import}
+              handleOnCancel={handleBulkCreateCancel}
+            >
+              {isBulkCreateStep1 ? (
+                <BulkCreateUploadAndInstructionsModal
+                  orgType={orgType}
+                  employeeDropdownList={educationalUnitData}
+                  establishmentYearsOptions={establishmentYearsOptions}
+                  handleBulkCreateSelectedStep={handleBulkCreateSelectedStep}
+                  handleOnDownload={handleOnDownload}
+                  handleFileUpload={handleFileUpload}
+                  handleEducationalUnitChange={handleEducationalUnitChange}
+                  bulkCreateForm={bulkCreateForm}
+                  handleBulkYearChange={handleBulkYearChange}
+                />
+              ) : (
+                <BulkCreatePreviewAndImportDataModal
+                  tableColumns={bulkTableColumns}
+                  handleFileUpload={handleFileUpload}
+                  bulkEmployeeResponse={bulkEmployeeResponse}
+                  handleBulkCreateSelectedStep={handleBulkCreateSelectedStep}
+                />
+              )}
+            </CustomModal>
           )}
         </AntdFlex>
       </AntdFlex>

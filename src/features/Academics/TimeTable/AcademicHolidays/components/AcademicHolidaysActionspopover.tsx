@@ -27,6 +27,7 @@ const AcademicHolidaysActionPopoverComponent: React.FC<IAcademicHolidaysActionsM
   isDeleteAction,
   handleFormSubmit,
   dateRange,
+  isUniversity,
 }) => {
   return (
     <AntdForm form={form} layout="vertical" initialValues={initialValues} name={formName} onFinish={handleFormSubmit}>
@@ -40,33 +41,35 @@ const AcademicHolidaysActionPopoverComponent: React.FC<IAcademicHolidaysActionsM
         <>
           <AntdFlex vertical={true}>
             <AntdFlex vertical={true}>
-              <AntdRow>
-                <AntdCol span={12}>
-                  <CustomAsteriskMark value={translator("academicHolidays.modal.educationalUnit")} />
-                  <Item
-                    name={EDU_UNIT}
-                    rules={[
-                      { required: true, message: translator("timetable.validationMessage.edit") },
-                      {
-                        validator: (_, value) => {
-                          if (!value) {
+              {isUniversity && (
+                <AntdRow>
+                  <AntdCol span={12}>
+                    <CustomAsteriskMark value={translator("academicHolidays.modal.educationalUnit")} />
+                    <Item
+                      name={EDU_UNIT}
+                      rules={[
+                        { required: true, message: translator("timetable.validationMessage.edit") },
+                        {
+                          validator: (_, value) => {
+                            if (!value) {
+                              return Promise.resolve();
+                            }
+                            // if (VALIDATE_START_WITH_NUMBER.test(value)) {
+                            //   return Promise.reject(translator("timetable.validationMessage.startWithNumber"));
+                            // }
                             return Promise.resolve();
-                          }
-                          // if (VALIDATE_START_WITH_NUMBER.test(value)) {
-                          //   return Promise.reject(translator("timetable.validationMessage.startWithNumber"));
-                          // }
-                          return Promise.resolve();
+                          },
                         },
-                      },
-                    ]}
-                  >
-                    <AntdSelect
-                      disabled
-                      placeholder={translator("timetable.placeholder.editgeneralSessionplaceholder")}
-                    />
-                  </Item>
-                </AntdCol>
-              </AntdRow>
+                      ]}
+                    >
+                      <AntdSelect
+                        disabled
+                        placeholder={translator("timetable.placeholder.editgeneralSessionplaceholder")}
+                      />
+                    </Item>
+                  </AntdCol>
+                </AntdRow>
+              )}
 
               <AntdRow>
                 <AntdCol span={12}>

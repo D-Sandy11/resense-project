@@ -2,18 +2,28 @@ import { useAppSelector } from "@/redux/reduxHooks";
 import AcademicHolidaysComponent from "../components";
 import { RootState } from "@/redux/store";
 import { useEffect, useState } from "react";
-import { AntdForm } from "@/core/AntdWrappers";
+import { AntdForm, UploadChangeParam, UploadFile } from "@/core/AntdWrappers";
 import {
   useCreateHolidayMutation,
   useDownloadReportMutation,
   useGetHolidaysQuery,
+  useImportBulkAcademicHolidaysDataMutation,
+  useLazyDownloadBulkCreateTemplateQuery,
   useSelectEducationaUnitListQuery,
+  useUploadBulkAcademicHolidaysDataMutation,
 } from "../api";
-import { getCalendarYearOptions, getMinMaxDateRangeBasedOnYear } from "../utils";
+import {
+  academicHolidaysBukColumns,
+  getCalendarYearOptions,
+  getMinMaxDateRangeBasedOnYear,
+  tableColumns,
+} from "../utils";
 import { IErrorResponse } from "@/features/Settings/settings";
 import dayjs from "dayjs";
-import { ICreateModalValues, IDateRange, IResponseData } from "../AcademicHolidays";
+import { IBulkUploadResponse, ICreateModalValues, IDateRange, IResponseData } from "../AcademicHolidays";
 import { dateRangeConstants } from "../constants";
+import { skipToken } from "@reduxjs/toolkit/query";
+import { UNIVERSITY } from "@/features/Settings/constants";
 
 const AcademicHolidaysContainer = () => {
   const {
@@ -31,13 +41,28 @@ const AcademicHolidaysContainer = () => {
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [pageSize, setPageSize] = useState<number>(10);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isBulkCreateModalOpen, setIsBulkCreateModalOpen] = useState(false);
+  const toggleBulkCreateModal = () => setIsBulkCreateModalOpen(!isBulkCreateModalOpen);
+
+  const [isBulkCreateStep1, setIsBulkCreateStep1] = useState(true);
+  const handleBulkCreateSelectedStep = () => setIsBulkCreateStep1(!isBulkCreateStep1);
+
+  const [bulkEmployeeResponse, setBulkEmployeeResponse] = useState<IBulkUploadResponse | null>(null);
+  const [formData, setFormData] = useState<FormData | null>(null);
+  const [bulkEducationalUnit, setBulkEducationalUnit] = useState<string | null>(null);
+  const [bulkYear, setBulkYear] = useState<string | null>(null);
+  const [triggerDownload] = useLazyDownloadBulkCreateTemplateQuery();
+  const [uploadFileMutation] = useUploadBulkAcademicHolidaysDataMutation();
+  const [importBulkEmployeesMutation] = useImportBulkAcademicHolidaysDataMutation();
+
   const toggleModal = () => setIsModalOpen(!isModalOpen);
   const [selectedEducationalUnit, setSelectedEducationalUnit] = useState("");
-  const { data: educationalUnitData } = useSelectEducationaUnitListQuery();
+  const { data: educationalUnitData } = useSelectEducationaUnitListQuery(orgType === UNIVERSITY ? null : skipToken);
   const { data, isLoading } = useGetHolidaysQuery({
     calendar_year: selectedCalendarYear,
     edu_unit_uid: selectedEducationalUnit,
   });
+
   // Search state
   const [searchTerm, setSearchTerm] = useState<string>("");
 
@@ -60,6 +85,7 @@ const AcademicHolidaysContainer = () => {
   }, [calendarYear]);
 
   const [form] = AntdForm.useForm();
+  const [bulkCreateForm] = AntdForm.useForm();
 
   const handleOnSearch = (value: string) => {
     setCurrentPage(1); //avoiding a bug
@@ -142,6 +168,74 @@ const AcademicHolidaysContainer = () => {
     setSelectedCalendarYear(value);
   };
 
+  const handleOnImportSubmit = async () => {
+    if (formData) {
+      const response = await importBulkEmployeesMutation({
+        formDataObj: formData,
+        edu_unit_uid: bulkEducationalUnit,
+        calender_year: bulkYear,
+      });
+      if (response?.data?.success) {
+        setIsBulkCreateStep1(true);
+        bulkCreateForm.resetFields();
+        toggleBulkCreateModal();
+        setBulkEmployeeResponse(null);
+      }
+    }
+  };
+
+  const handleBulkCreateCancel = () => {
+    toggleBulkCreateModal();
+    handleEducationalUnitChange(null);
+    setBulkEducationalUnit(null);
+    setBulkYear(null);
+    setIsBulkCreateStep1(true);
+    setBulkEmployeeResponse(null);
+    bulkCreateForm.resetFields();
+  };
+
+  const handleOnDownload = async () => {
+    await bulkCreateForm.validateFields(["edu_unit_uid"]);
+    await bulkCreateForm.validateFields(["calendar_year"]);
+    // const edu_unit = educationalUnit ? `edu_unit=${educationalUnit}` : "";
+    const response = await triggerDownload().unwrap();
+    // Create a Blob URL and download the file
+    const url = window.URL.createObjectURL(new Blob([response]));
+    const link = document.createElement("a");
+    link.href = url;
+    link.setAttribute("download", "academic_holidays.xlsx");
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    window.URL.revokeObjectURL(url);
+  };
+
+  const handleUpload = async (info: UploadChangeParam<UploadFile<File>>) => {
+    const file = info.fileList[0]?.originFileObj;
+    if (file) {
+      setIsBulkCreateStep1(false);
+      const formDataObj = new FormData();
+      formDataObj?.append("file", file);
+      setFormData(formDataObj);
+      const response: { data?: IBulkUploadResponse | void; error?: unknown } = await uploadFileMutation({
+        formDataObj: formDataObj,
+        edu_unit_uid: bulkEducationalUnit,
+        calender_year: bulkYear,
+      });
+      if (response?.data?.success) {
+        setBulkEmployeeResponse(response?.data);
+      }
+    }
+  };
+
+  const handleEducationalUnitChange = (value: string | null) => {
+    setBulkEducationalUnit(value);
+  };
+
+  const handleBulkYearChange = (value: string | null) => {
+    setBulkYear(value);
+  };
+
   return (
     <AcademicHolidaysComponent
       form={form}
@@ -150,7 +244,7 @@ const AcademicHolidaysContainer = () => {
       isLoading={isLoading}
       handleOnDownloadReport={handleOnDownloadReport}
       toggleModal={toggleModal}
-      toggleBulkCreateModal={() => {}}
+      toggleBulkCreateModal={toggleBulkCreateModal}
       totalRecords={10}
       pageSize={pageSize}
       setCurrentPage={setCurrentPage}
@@ -168,6 +262,20 @@ const AcademicHolidaysContainer = () => {
       handleEstablishmentYearChange={handleEstablishmentYearChange}
       setCalendarYear={setCalendarYear}
       dateRange={dateRange}
+      isBulkCreateModalOpen={isBulkCreateModalOpen}
+      handleOnImportSubmit={handleOnImportSubmit}
+      bulkEmployeeResponse={bulkEmployeeResponse}
+      handleBulkCreateCancel={handleBulkCreateCancel}
+      isBulkCreateStep1={isBulkCreateStep1}
+      orgType={orgType}
+      handleBulkCreateSelectedStep={handleBulkCreateSelectedStep}
+      handleOnDownload={handleOnDownload}
+      handleFileUpload={handleUpload}
+      handleEducationalUnitChange={handleEducationalUnitChange}
+      bulkCreateForm={bulkCreateForm}
+      handleBulkYearChange={handleBulkYearChange}
+      tableColumns={academicHolidaysBukColumns}
+      bulkTableColumns={tableColumns}
     />
   );
 };

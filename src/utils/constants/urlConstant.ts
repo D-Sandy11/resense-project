@@ -98,8 +98,11 @@ export const SEND_INVITATION_URL = "employees/send_invitations";
 export const DOWNLOAD_BULK_CREATE_TEMPLATE_URL = "employees/bulk_template";
 export const DOWNLOAD_BULK_GENERAL_SESSION_URL = "general_sessions/bulk_template/download_template";
 export const UPLOAD_BULK_GENERAL_SESSION_URL = "general_sessions/bulk_create/upload";
+export const DOWNLOAD_BULK_ACADEMIC_HOLIDAYS_URL = "academic_holidays/bulk_template/download_template";
+export const UPLOAD_BULK_ACADEMIC_HOLIDAYS_URL = "academic_holidays/bulk_create/upload";
 export const IMPORT_BULK_GENERAL_SESSION_URL = "general_sessions/bulk_create/import";
 export const UPLOAD_BULK_CREATE_URL = "employees/bulk_create/upload";
+export const IMPORT_BULK_ACADEMIC_HOLIDAY_URL = "academic_holidays/bulk_create/import";
 export const IMPORT_BULK_CREATE_URL = "employees/bulk_create/import";
 
 //OrgSettings APIs

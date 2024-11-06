@@ -1,13 +1,21 @@
 import axiosBaseQuery from "@/axiosconfig/baseQuery";
 import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
 
-import { ACADEMIC_HOLIDAYS_URL, DOWNLOAD_ACADEMIC_HOLIDAYS_REPORT } from "@/utils/constants/urlConstant";
+import {
+  ACADEMIC_HOLIDAYS_URL,
+  DOWNLOAD_ACADEMIC_HOLIDAYS_REPORT,
+  DOWNLOAD_BULK_ACADEMIC_HOLIDAYS_URL,
+  IMPORT_BULK_ACADEMIC_HOLIDAY_URL,
+  UPLOAD_BULK_ACADEMIC_HOLIDAYS_URL,
+} from "@/utils/constants/urlConstant";
 import { DELETE, GET, POST, PUT } from "@/utils/constants/apiConstants";
-import { createApi } from "@reduxjs/toolkit/query/react";
+import { createApi, SkipToken } from "@reduxjs/toolkit/query/react";
 import { EDUCATIONAL_UNIT } from "./constants";
 import {
   IAcademicHolidaysActionResponseData,
   IAcademicHolidaysResponseData,
+  IBulkRequestParams,
+  IBulkUploadResponse,
   ICreateHolidayPayload,
   IEducationalUnitResponse,
   IUpdateHolidayPayload,
@@ -50,7 +58,7 @@ const academicHolidaysApi = createApi({
       }),
       invalidatesTags: [ACADEMIC_HOLIDAYS],
     }),
-    selectEducationaUnitList: builder.query<IEducationalUnitResponse, void>({
+    selectEducationaUnitList: builder.query<IEducationalUnitResponse, null | SkipToken>({
       query: () => ({
         url: EDUCATIONAL_UNIT,
         method: GET,
@@ -75,6 +83,30 @@ const academicHolidaysApi = createApi({
         responseType: "blob",
       }),
     }),
+    downloadBulkCreateTemplate: builder.query<Blob, void>({
+      query: () => ({
+        url: `${DOWNLOAD_BULK_ACADEMIC_HOLIDAYS_URL}`,
+        method: GET,
+        responseType: "blob",
+      }),
+    }),
+    uploadBulkAcademicHolidaysData: builder.mutation<IBulkUploadResponse, IBulkRequestParams>({
+      query: ({ formDataObj, edu_unit_uid, calender_year }) => ({
+        url: `${UPLOAD_BULK_ACADEMIC_HOLIDAYS_URL}?calender_year=${calender_year}&edu_unit_uid=${edu_unit_uid}`,
+        method: POST,
+        data: formDataObj,
+        showSuccesNotification: true,
+      }),
+    }),
+    importBulkAcademicHolidaysData: builder.mutation<IBulkUploadResponse, IBulkRequestParams>({
+      query: ({ formDataObj, edu_unit_uid, calender_year }) => ({
+        url: `${IMPORT_BULK_ACADEMIC_HOLIDAY_URL}?calender_year=${calender_year}&edu_unit_uid=${edu_unit_uid}`,
+        method: POST,
+        data: formDataObj,
+        showSuccesNotification: true,
+      }),
+      invalidatesTags: [ACADEMIC_HOLIDAYS],
+    }),
   }),
 });
 
@@ -86,6 +118,9 @@ export const {
   useSelectEducationaUnitListQuery,
   useUpdateHolidayMutation,
   useDownloadReportMutation,
+  useLazyDownloadBulkCreateTemplateQuery,
+  useUploadBulkAcademicHolidaysDataMutation,
+  useImportBulkAcademicHolidaysDataMutation,
 } = academicHolidaysApi;
 
 export default academicHolidaysApi;

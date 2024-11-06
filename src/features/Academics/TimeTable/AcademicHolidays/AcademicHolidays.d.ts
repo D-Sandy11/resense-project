@@ -1,11 +1,13 @@
 import { FormInstance } from "antd";
 import dayjs, { Dayjs } from "dayjs";
 import { DefaultOptionType } from "antd/es/select";
+import { UploadChangeParam, UploadFile } from "@/core/AntdWrappers";
 
 import { IDateRange, IResponseData } from "../AcademicHolidays";
 
 interface AcademicHolidaysProps {
   form: FormInstance;
+  bulkCreateForm: FormInstance;
   handleOnSearch: (value: string) => void;
   data: IResponseData[];
   isLoading: boolean;
@@ -29,11 +31,37 @@ interface AcademicHolidaysProps {
   handleEstablishmentYearChange: (value: string) => void;
   setCalendarYear: React.Dispatch<React.SetStateAction<string>>;
   dateRange: IDateRange;
+  isBulkCreateModalOpen: boolean;
+  handleOnImportSubmit: () => void;
+  bulkEmployeeResponse: IBulkUploadResponse | null;
+  handleBulkCreateCancel: () => void;
+  isBulkCreateStep1: boolean;
+  orgType: string;
+  handleBulkCreateSelectedStep: () => void;
+  handleOnDownload: () => void;
+  handleEducationalUnitChange: (value: string | null) => void;
+  handleBulkYearChange: (value: string | null) => void;
+  handleFileUpload: (info: UploadChangeParam<UploadFile<File>>) => void;
+  tableColumns: () => IAcademicHolidaysColumns[];
+  bulkTableColumns: IColumn[];
 }
 
 export interface ISelctListProps extends DefaultOptionType {
   value: string;
   label: string;
+}
+
+export interface IColumns {
+  key: string;
+  title: string;
+  dataIndex?: string[] | string;
+  fixed?: "left" | "right" | boolean;
+  sorter?: boolean;
+  width?: number;
+  checked?: boolean;
+  filters?: { text: string; value: string }[];
+  render?: unknown;
+  visibility?: "default" | "freeze" | "selectable";
 }
 
 export interface IEducationalUnitResponse {
@@ -97,14 +125,6 @@ export interface IAcademicHolidaysActionResponseData {
 export interface IAcademicHolidaysActionPopOverContainerProps {
   item: IEditResponseData;
 }
-// {
-//   "academic_holidays": {
-//       "edu_unit_uid": "f11e856f-4a7c-404c-8d32-7ec1c182f302",
-//       "name": "DSA",
-//       "calender_year": 2001,
-//       "date": "Tue, 01 Oct 2024"
-//   }
-// }
 
 interface IUpdateAcademicHolidays {
   name: string;
@@ -128,6 +148,7 @@ export interface IAcademicHolidaysCreateModalBody {
     minDate: Dayjs;
     maxDate: Dayjs;
   };
+  orgType: string;
 }
 
 export interface IDateRange {
@@ -145,4 +166,43 @@ export interface IAcademicHolidaysActionsModal {
   // establishmentYearsOptions: ISelctListProps;
   // setCalendarYear: (e: string) => void;
   dateRange: IDateRange;
+  isUniversity: string;
+}
+
+export interface IBulkUploadResponse {
+  success: boolean;
+  data?: IDataEntity | null;
+  can_import: boolean;
+  message: string;
+}
+
+export interface IBulkCreatePreviewAndImportDataModal {
+  tableColumns: IColumn[];
+  handleBulkCreateSelectedStep: () => void;
+  bulkEmployeeResponse: IBulkUploadResponse | undefined;
+  handleFileUpload: (file: UploadChangeParam<UploadFile<File>>) => void;
+}
+
+interface ICustomPreviewAndImportDataModalBody {
+  filteredColumns: IColumn[];
+  data: IBulkUploadResponse;
+  handleFileUpload: (file: UploadChangeParam<UploadFile<File>>) => void;
+}
+
+export interface IBulkRequestParams {
+  formDataObj: FormData;
+  edu_unit_uid: string | null;
+  calender_year: string | null;
+}
+
+export interface IBulkCreateUploadAndInstructionsModal {
+  orgType: string;
+  employeeDropdownList: IEmployeesDropdownApiResponseData | undefined;
+  handleBulkCreateSelectedStep: () => void;
+  handleEducationalUnitChange: (value: string | null) => void;
+  handleOnDownload: () => void;
+  handleFileUpload: (file: UploadChangeParam<UploadFile<File>>) => void;
+  bulkCreateForm: FormInstance;
+  establishmentYearsOptions: ISelctListProps[];
+  handleBulkYearChange: (string) => void;
 }

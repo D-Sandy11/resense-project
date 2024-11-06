@@ -4,6 +4,7 @@ import {
   ISelctListProps,
   IEducationalUnitResponse,
   IEditResponseData,
+  IColumns,
 } from "./AcademicHolidays";
 import translator from "@/i18n/translator";
 import { RIGHT } from "@/shared/CustomColumnSelector/constants";
@@ -55,6 +56,29 @@ export const programActionList = () => [
   },
 ];
 
+export const tableColumns: IColumns[] = [
+  {
+    title: "Name",
+    dataIndex: ["name"],
+    key: "name",
+    fixed: "left",
+    width: 150,
+    checked: true,
+    visibility: "freeze",
+    render: (text: string) => text || "_",
+  },
+  {
+    title: "date",
+    dataIndex: ["date"],
+    key: "date",
+    fixed: "left",
+    width: 150,
+    checked: true,
+    visibility: "freeze",
+    render: (text: string) => text || "_",
+  },
+];
+
 export const getCalendarYearOptions = (startYearString: string) => {
   const currentYear = dayjs().year();
   const yearsArray = [];
@@ -66,7 +90,7 @@ export const getCalendarYearOptions = (startYearString: string) => {
   return yearsArray;
 };
 
-export const categoryColumns: () => IAcademicHolidaysColumns[] = () => [
+export const academicHolidaysBukColumns: () => IAcademicHolidaysColumns[] = () => [
   {
     title: translator("academicHolidays.holidays"),
     dataIndex: ["attributes", "name"],
