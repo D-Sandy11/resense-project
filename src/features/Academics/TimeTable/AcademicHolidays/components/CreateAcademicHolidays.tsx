@@ -29,13 +29,13 @@ const CreateGeneralSessionModal: React.FC<IAcademicHolidaysCreateModalBody> = ({
               rules={[
                 {
                   required: true,
-                  message: translator("timetable.errorMessage.generalSessionRequired"),
+                  message: translator("academicHolidays.required.educationalUnit"),
                 },
               ]}
             >
               <AntdSelect
                 className="wp100"
-                placeholder={translator("employee.employeeRecord.modal.genderPlaceholder")}
+                placeholder={translator("academicHolidays.placeholder.selectEducationaList")}
                 options={educationalUnitData}
               />
             </AntdForm.Item>
@@ -44,21 +44,21 @@ const CreateGeneralSessionModal: React.FC<IAcademicHolidaysCreateModalBody> = ({
       </AntdRow>
       <AntdRow>
         <AntdCol span={12}>
-          <CustomAsteriskMark value={translator("academicHoliday.modal.year")} />
+          <CustomAsteriskMark value={translator("academicHolidays.modal.year")} />
           <AntdForm.Item
             required
             name={YEAR}
             rules={[
               {
                 required: true,
-                message: translator("timetable.errorMessage.generalSessionRequired"),
+                message: translator("academicHolidays.required.year"),
               },
             ]}
             // normalize={(value) => value?.toUpperCase()}
           >
             <AntdSelect
               className="wp100"
-              placeholder={translator("employee.employeeRecord.modal.genderPlaceholder")}
+              placeholder={translator("academicHolidays.placeholder.selectCalendarYear")}
               options={establishmentYearsOptions}
               onChange={(e) => {
                 setCalendarYear(e);
@@ -69,32 +69,32 @@ const CreateGeneralSessionModal: React.FC<IAcademicHolidaysCreateModalBody> = ({
       </AntdRow>
       <AntdRow>
         <AntdCol span={12}>
-          <CustomAsteriskMark value={translator("academicHoliday.modal.holidayName")} />
+          <CustomAsteriskMark value={translator("academicHolidays.modal.holidayName")} />
           <AntdForm.Item
             required
             name={NAME}
             rules={[
               {
                 required: true,
-                message: translator("timetable.errorMessage.generalSessionRequired"),
+                message: translator("academicHolidays.required.holidayName"),
               },
             ]}
             normalize={(value) => value?.toUpperCase()}
           >
-            <AntdInput placeholder={translator("academicholiday.placeholder.creategeneralSessionplaceholder")} />
+            <AntdInput placeholder={translator("academicHolidays.placeholder.holidayName")} />
           </AntdForm.Item>
         </AntdCol>
       </AntdRow>
       <AntdRow>
         <AntdCol span={12}>
-          <CustomAsteriskMark value={translator("academicholidays.modal.date")} />
+          <CustomAsteriskMark value={translator("academicHolidays.modal.date")} />
           <AntdForm.Item
             required
             name={DATE}
             rules={[
               {
                 required: true,
-                message: translator("timetable.errorMessage.generalSessionRequired"),
+                message: translator("academicHolidays.required.date"),
               },
             ]}
           >
@@ -103,7 +103,7 @@ const CreateGeneralSessionModal: React.FC<IAcademicHolidaysCreateModalBody> = ({
               format="DD-MM-YYYY"
               minDate={dateRange?.minDate}
               maxDate={dateRange?.maxDate}
-              placeholder={translator("employee.employeeRecord.modal.appointmentDatePlaceholder")}
+              placeholder={translator("academicHolidays.placeholder.date")}
             />
           </AntdForm.Item>
         </AntdCol>

@@ -64,11 +64,11 @@ const BulkCreateUploadAndInstructionsModal: React.FC<IBulkCreateUploadAndInstruc
               <AntdRow className="edu-field">
                 {orgType === UNIVERSITY && (
                   <AntdCol span={8} className="edu-field">
-                    <CustomAsteriskMark value={translator("employee.employeeRecord.modal.educationalUnitField")} />
+                    <CustomAsteriskMark value={translator("academicHolidays.modal.educationalUnit")} />
                     <Item name="edu_unit_uid" rules={validationSchema().educational_unit}>
                       <AntdSelect
                         className="wp100"
-                        placeholder={translator("employee.employeeRecord.modal.educationalUnitPlaceholder")}
+                        placeholder={translator("academicHolidays.placeholder.selectEducationaList")}
                         options={employeeDropdownList}
                         onChange={(value: string) => handleEducationalUnitChange(value)}
                       />
@@ -76,11 +76,11 @@ const BulkCreateUploadAndInstructionsModal: React.FC<IBulkCreateUploadAndInstruc
                   </AntdCol>
                 )}
                 <AntdCol span={8} className="edu-field">
-                  <CustomAsteriskMark value={translator("employee.employeeRecord.modal.educationalUnitField")} />
+                  <CustomAsteriskMark value={translator("academicHolidays.modal.year")} />
                   <Item name="calendar_year" rules={validationSchema().educational_unit}>
                     <AntdSelect
                       className="wp100"
-                      placeholder={translator("employee.employeeRecord.modal.educationalUnitPlaceholder")}
+                      placeholder={translator("academicHolidays.placeholder.selectCalendarYear")}
                       options={establishmentYearsOptions}
                       onChange={(value: string) => handleBulkYearChange(value)}
                     />

@@ -1384,13 +1384,13 @@
       }
     }
   },
-  "timetable": {
+  "timetable":{
     "title": "Timetable",
     "parent": "Academics",
     "childTitle1": "General Session",
     "generalSessionTitle": "Create General Session",
     "coulmnTitle": {
-      "generalSession": "General Session",
+      "generalSession": "General Session", 
       "action": "Action"
     },
     "placeholder": {
@@ -1441,6 +1441,45 @@
       "remark": "Remark",
       "downloadAndUploadStep": "Download the Template & Upload Excel",
       "previewAndImportStep": "Preview and Import Data"
+    }
+  }, 
+  "academicHolidays": {
+    "title": "Academic Holidays",
+    "labels": {
+      "educationalUnit": "Educational Unit",
+      "calendarYear": "Calendar Year",
+      "holiday": "Holidays",
+      "date": "Date"
+    },
+    "modal": {
+      "createAcademicHolidays": "Add Holiday",
+      "educationalUnit":"Educational Unit",
+      "year": "Calendar Year",
+      "holidayName": "Holiday Name",
+      "date": "Date",
+      "bulkImport":"Import Holidays"
+    },
+    "required": {
+      "educationalUnit": "Educational unit name is required",
+      "year": "Calendar Year is required",
+      "holidayName":"Holiday Name is required",
+      "date": "Date is required" 
+    },
+    "placeholder": {
+      "selectEducationaList":"Please select educational unit",
+      "selectCalendarYear":"Please select Calendar year",
+      "searchPlaceholder":"Search by Holiday Name",
+      "holidayName":"Enter Holiday Name",
+      "date": "Select Date"
+    },
+    "button": {
+      "downloadReport":"Download",
+      "createHolidays": "Add  Holiday",
+      "bulkImport": "Import Holidays",
+      "create": "Add",
+      "cancel": "Cancel",
+      "import": "Import"
+
     }
   },
   "evaluationTools": {
