@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 // import { IAction } from "@/shared/NewCustomActionPopover/newCustomActionPopover";
 import ActionPopoverContainer from "./Shared/containers/ActionPopoverContainer";
-import { DELETE, EDIT, CLOSE_PROGRAM, EDIT_CLOSE_PROGRAM } from "../constants";
+import { DELETE, EDIT, CLOSE_PROGRAM, EDIT_CLOSE_PROGRAM, UNIVERSITY } from "../constants";
 import { SETTINGS_ROUTES } from "@/utils/constants/routeConstants";
 import { FORM_KEYS, PROGRAM_STATUS } from "./constants";
 import ProgramsListContainer from "./ProgramsListContainer";
@@ -136,53 +136,60 @@ export const tabItems = (
   departmentsList: ISelectOption[] = [],
   programTypesList: ISelectOption[],
   isDepartment: boolean,
-) => [
-  {
-    key: ACTIVE_PROGRAMS,
-    label: `${translator("settings.program.activeProgram")} (${programList?.active?.length || 0})`,
-    children: (
-      <ProgramsListContainer
-        type={ACTIVE_PROGRAMS}
-        programList={programList?.active || []}
-        organisationType={organisationType}
-        departmentsList={departmentsList}
-        programTypesList={programTypesList}
-        isDepartment={isDepartment}
-        isLoading={isLoading}
-      />
-    ),
-  },
-  {
-    key: DRAFT_PROGRAMS,
-    label: `${translator("settings.program.draftProgram")} (${programList?.draft?.length || 0})`,
-    children: (
-      <ProgramsListContainer
-        type={DRAFT_PROGRAMS}
-        programList={programList?.draft || []}
-        organisationType={organisationType}
-        departmentsList={departmentsList}
-        programTypesList={programTypesList}
-        isDepartment={isDepartment}
-        isLoading={isLoading}
-      />
-    ),
-  },
-  {
-    key: CLOSED_PROGRAMS,
-    label: `${translator("settings.program.inactiveProgram")}(${programList?.inactive?.length || 0})`,
-    children: (
-      <ProgramsListContainer
-        type={CLOSED_PROGRAMS}
-        programList={programList?.inactive || []}
-        organisationType={organisationType}
-        departmentsList={departmentsList}
-        programTypesList={programTypesList}
-        isDepartment={isDepartment}
-        isLoading={isLoading}
-      />
-    ),
-  },
-];
+) => {
+  const tabs = [
+    {
+      key: ACTIVE_PROGRAMS,
+      label: `${translator("settings.program.activeProgram")} (${programList?.active?.length || 0})`,
+      children: (
+        <ProgramsListContainer
+          type={ACTIVE_PROGRAMS}
+          programList={programList?.active || []}
+          organisationType={organisationType}
+          departmentsList={departmentsList}
+          programTypesList={programTypesList}
+          isDepartment={isDepartment}
+          isLoading={isLoading}
+        />
+      ),
+    },
+    {
+      key: CLOSED_PROGRAMS,
+      label: `${translator("settings.program.inactiveProgram")}(${programList?.inactive?.length || 0})`,
+      children: (
+        <ProgramsListContainer
+          type={CLOSED_PROGRAMS}
+          programList={programList?.inactive || []}
+          organisationType={organisationType}
+          departmentsList={departmentsList}
+          programTypesList={programTypesList}
+          isDepartment={isDepartment}
+          isLoading={isLoading}
+        />
+      ),
+    },
+  ];
+
+  if (organisationType !== UNIVERSITY) {
+    tabs.splice(1, 0, {
+      key: DRAFT_PROGRAMS,
+      label: `${translator("settings.program.draftProgram")} (${programList?.draft?.length || 0})`,
+      children: (
+        <ProgramsListContainer
+          type={DRAFT_PROGRAMS}
+          programList={programList?.draft || []}
+          organisationType={organisationType}
+          departmentsList={departmentsList}
+          programTypesList={programTypesList}
+          isDepartment={isDepartment}
+          isLoading={isLoading}
+        />
+      ),
+    });
+  }
+
+  return tabs;
+};
 
 //To fetch selected program type
 export const fetchSelectedProgramType = (type: string) => {

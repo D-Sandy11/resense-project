@@ -45,7 +45,7 @@ const ProgramListComponent: React.FC<IProgramListComponent> = ({
         isLoading={isLoading}
         dataSource={programList}
         columns={programColumns(type, organisationType, departmentsList, programTypesList, isDepartment)}
-        scroll={programList.length == 0 ? { x: true } : { x: true, y: "false" }}
+        scroll={programList.length == 0 ? { x: "false" } : { x: true, y: "false" }}
         className="wp100 p-0.5"
         onRow={(record: IProgramListing) => ({
           onClick: () => handleRowClick(record),

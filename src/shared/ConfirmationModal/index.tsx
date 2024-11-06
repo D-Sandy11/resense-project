@@ -13,6 +13,7 @@ interface IConfirmationModalProps {
   confirmationCancelText: string;
   isDanger: boolean;
   className: string;
+  isDraftButton?: boolean;
 }
 
 const ConfirmationModal: React.FC<IConfirmationModalProps> = ({
@@ -25,6 +26,7 @@ const ConfirmationModal: React.FC<IConfirmationModalProps> = ({
   confirmationCancelText,
   isDanger,
   className,
+  isDraftButton,
 }) => {
   return (
     <AntdModal
@@ -42,9 +44,11 @@ const ConfirmationModal: React.FC<IConfirmationModalProps> = ({
             <AntdButton onClick={onConfirmCancel} danger={isDanger}>
               {confirmationCancelText}
             </AntdButton>
-            <AntdButton onClick={onConfirmOk} type="primary">
-              {confirmationPrimaryText}
-            </AntdButton>
+            {isDraftButton && (
+              <AntdButton onClick={onConfirmOk} type="primary">
+                {confirmationPrimaryText}
+              </AntdButton>
+            )}
           </AntdFlex>
         </AntdFlex>
       }
