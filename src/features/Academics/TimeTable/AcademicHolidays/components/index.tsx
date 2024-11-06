@@ -59,13 +59,13 @@ const AcademicHolidaysComponent: React.FC<AcademicHolidaysProps> = ({
       <AntdFlex vertical gap={12} className="flex-1 ovf-y" style={{ padding: "19px" }}>
         <AntdFlex justify="space-between" align="center">
           <AntdTypography.Title level={5} className="fw-bold">
-            {translator("academicHolidays.childTitle1")}
+            {translator("academicHolidays.title")}
           </AntdTypography.Title>
           <AntdCol span={12}>
             {selectEducationalUnit === UNIVERSITY && (
-              <AntdForm.Item required={false} label={translator("settings.bankaccounts.educationalUnit")}>
+              <AntdForm.Item required={false} label={translator("academicHolidays.labels.educationalUnit")}>
                 <AntdSelect
-                  placeholder={translator("visiosnAndMission.universityOrInstitue.selectEducationaList")}
+                  placeholder={translator("academicHolidays.labels.selectEducationaList")}
                   onChange={handleEducationalUnit}
                   value={selectedEducationalUnit}
                   options={educationalUnitData}
@@ -79,14 +79,14 @@ const AcademicHolidaysComponent: React.FC<AcademicHolidaysProps> = ({
         <AntdFlex vertical gap="middle" className="rs-card bg-light pl-1">
           <AntdCol>
             <AntdForm.Item
-              label={translator("academicHolidays.calendarYear")}
+              label={translator("academicHolidays.labels.calendarYear")}
               required={false}
               labelCol={{ span: 24 }} // Label spans the entire width, creating a new line
               wrapperCol={{ span: 24 }} // Wrapper spans entire width as well
               className="form-item"
             >
               <AntdSelect
-                placeholder={translator("visiosnAndMission.universityOrInstitue.selectEducationaList")}
+                placeholder={translator("academicHolidays.placeholder.selectCalendarYear")}
                 onChange={handleEstablishmentYearChange}
                 value={selectedCalendarYear}
                 options={establishmentYearsOptions}
@@ -149,7 +149,7 @@ const AcademicHolidaysComponent: React.FC<AcademicHolidaysProps> = ({
             <NewCustomModal
               form={form}
               formName={CREATE_FORM}
-              title={translator("academicHolidays.generalSessionTitle")}
+              title={translator("academicHolidays.modal.createAcademicHolidays")}
               isOpen={isModalOpen}
               closable={false}
               centered={true}
@@ -173,12 +173,12 @@ const AcademicHolidaysComponent: React.FC<AcademicHolidaysProps> = ({
           {isBulkCreateModalOpen && (
             <CustomModal
               className="full-screen-modal"
-              title={translator("employee.employeeRecord.modal.createBulkEmployeesTitle")}
+              title={translator("academicHolidays.button.bulkImport")}
               isOpen={isBulkCreateModalOpen}
               footer={null}
               closable={true}
-              primaryButtonText={translator("employee.employeeRecord.modal.importButton")}
-              cancelText={translator("employee.employeeRecord.modal.cancelButton")}
+              primaryButtonText={translator("academicHolidays.button.import")}
+              cancelText={translator("academicHolidays.button.cancel")}
               handlePrimaryButtonClick={handleOnImportSubmit}
               isPrimaryButtonDisabled={!bulkEmployeeResponse?.can_import}
               handleOnCancel={handleBulkCreateCancel}

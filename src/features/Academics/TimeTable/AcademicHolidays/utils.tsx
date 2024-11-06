@@ -94,12 +94,12 @@ export const getCalendarYearOptions = (startYearString: string) => {
 
 export const academicHolidaysBukColumns: () => IAcademicHolidaysColumns[] = () => [
   {
-    title: translator("academicHolidays.holidays"),
+    title: translator("academicHolidays.labels.calendarYear"),
     dataIndex: ["attributes", "name"],
     key: "general_session",
   },
   {
-    title: translator("academicHolidays.date"),
+    title: translator("academicHolidays.labels.date"),
     dataIndex: ["attributes", "date"],
     key: "date",
   },
