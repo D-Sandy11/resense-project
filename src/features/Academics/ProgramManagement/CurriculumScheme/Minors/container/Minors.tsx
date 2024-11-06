@@ -71,7 +71,6 @@ const MinorsContainer: React.FC<IMinorsContainer> = ({ curriculumSchemeData, isB
 
   // Handle field changes for BOS Minors
   const handleFieldChange = (uid: string, field: string, value: string) => {
-    // debugger;
     setMinorsList((prevList) => prevList.map((minor) => (minor.uid === uid ? { ...minor, [field]: value } : minor)));
   };
 

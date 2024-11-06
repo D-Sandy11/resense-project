@@ -26,6 +26,8 @@ import {
 import { generateUID } from "@/features/Academics/ProgramManagement/CurriculumScheme/utils";
 import { skipToken } from "@reduxjs/toolkit/query";
 import { BOS_UNIVERSITY, NON_BOS } from "@/features/Academics/ProgramManagement/CurriculumScheme/constants";
+import translator from "@/i18n/translator";
+import { UNIVERSITY } from "@/features/Settings/constants";
 
 const CurriculumScheme: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -65,6 +67,7 @@ const CurriculumScheme: React.FC = () => {
     data: { attributes },
   } = useAppSelector((state: RootState) => state.login);
   const orgType = attributes.organisation_type;
+  const isUniversity = orgType === UNIVERSITY;
 
   // Fetching education levels
   const { data: allEduLevels, isFetching: isEduLevelsFetching } = useFetchEduLevelsQuery();
@@ -409,6 +412,19 @@ const CurriculumScheme: React.FC = () => {
     }
   }, [selectedCurriculumSchemeData, schemeError, selectedSchemeInfoFromList, clone_form]);
 
+  // Function to get the modal title based on conditions
+  const getTitle = () => {
+    if (isUniversity && bosScheme) {
+      return translator("programManagement.curriculum-scheme.createUnivBOSScheme");
+    } else if (isUniversity && !bosScheme) {
+      return translator("programManagement.curriculum-scheme.createNONBOSInstituteScheme");
+    } else {
+      return translator("programManagement.curriculum-scheme.newCurrScheme");
+    }
+  };
+
+  const titleForModalBody = getTitle();
+
   return (
     <CurriculumSchemeComponent
       eduLevels={modifiedEduLevelsList}
@@ -445,6 +461,7 @@ const CurriculumScheme: React.FC = () => {
       handleRemoveCloneProgram={handleRemoveCloneProgram}
       handleAddCloneModalProgram={handleAddCloneModalProgram}
       cloneProgramListDataToSend={cloneProgramListDataToSend}
+      titleForModalBody={titleForModalBody}
     />
   );
 };

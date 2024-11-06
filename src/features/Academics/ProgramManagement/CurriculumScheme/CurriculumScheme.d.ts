@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 export interface ICurriculumSchemeComponent {
   form: FormInstance;
   eduLevels: Array;
@@ -37,6 +36,7 @@ export interface ICurriculumSchemeComponent {
   handleRemoveCloneProgram: (uidToRemove: string) => void;
   handleAddCloneModalProgram: () => void;
   cloneProgramListDataToSend?: IValueLabel[];
+  titleForModalBody: string;
 }
 
 export interface ISchemeInfoBody {
@@ -486,7 +486,7 @@ export interface IMinorsBody {
   handleCheckboxChange: (e: ChangeEvent<HTMLInputElement>) => void;
   handleAddMinor: () => void;
   handleRemoveMinor: (uid: string) => void;
-  handleFieldChange: (uid: string, field: any, value: string) => void;
+  handleFieldChange: (uid: string, field: string, value: string) => void;
   minorsList: IMinorsList[];
   minorQualificationTitles?: IValueLabel[];
   minorsData?: ISchemeMinorResponseData[];
@@ -598,7 +598,7 @@ export interface IMinorsModalBody {
   handleCheckboxChange?: (e: ChangeEvent<HTMLInputElement>) => void;
   handleAddMinor?: () => void;
   handleRemoveMinor?: (uid: string) => void;
-  handleFieldChange: (uid: string, field: any, value: string) => void;
+  handleFieldChange: (uid: string, field: string, value: string) => void;
   minorsList?: IMinorsList[];
   minorQualificationTitles?: IValueLabel[];
   bosMinorsList?: IBOSMinorsListData[];

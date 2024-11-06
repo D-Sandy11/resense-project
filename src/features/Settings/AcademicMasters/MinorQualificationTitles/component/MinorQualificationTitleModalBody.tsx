@@ -14,8 +14,6 @@ import { PlusOutlined } from "@/core/AntdIconsWrappers";
 import translator from "@/i18n/translator";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 
-import { humanizeText } from "@/utils/textUtils";
-
 import { DELETE_BUTTON } from "@/assets/all-svg";
 
 import { IMinorQualificationTitleModalBody } from "@/features/Settings/AcademicMasters/MinorQualificationTitles/MinorQualificationTitles";
@@ -49,7 +47,7 @@ const MinorQualificationTitleModalBody: React.FC<IMinorQualificationTitleModalBo
       {isDeleteAction ? (
         <AntdFlex>
           <Text>
-            {translator("deleteConfirmationModalMsg")} {humanizeText(initialValues?.title || "")}?
+            {translator("deleteConfirmationModalMsg")} <Text strong>{initialValues?.title || ""} </Text> ?
           </Text>
         </AntdFlex>
       ) : (
@@ -64,7 +62,7 @@ const MinorQualificationTitleModalBody: React.FC<IMinorQualificationTitleModalBo
                     <AntdRow gutter={24} className="px-1 pt-1">
                       {/* Qualification Title */}
                       <AntdCol span={11}>
-                        <CustomAsteriskMark value="Title" />
+                        <CustomAsteriskMark value={translator("settings.academicMasters.minorQualTitle.tit")} />
                         <Item
                           name={`qualification_title_${initialValues?.uid}`}
                           rules={[
@@ -75,7 +73,7 @@ const MinorQualificationTitleModalBody: React.FC<IMinorQualificationTitleModalBo
                           ]}
                         >
                           <AntdInput
-                            placeholder="Enter Qualification Title"
+                            placeholder={translator("settings.academicMasters.minorQualTitle.placeholder")}
                             value={initialValues?.title}
                             onChange={(e) =>
                               handleEditQualification(initialValues?.uid || "", { title: e.target.value })
@@ -105,7 +103,7 @@ const MinorQualificationTitleModalBody: React.FC<IMinorQualificationTitleModalBo
                               ]}
                             >
                               <AntdInput
-                                placeholder="Enter Qualification Title"
+                                placeholder={translator("settings.academicMasters.minorQualTitle.placeholder")}
                                 value={qualification.title}
                                 onChange={(e) => handleEditQualification(qualification.uid, { title: e.target.value })}
                               />
