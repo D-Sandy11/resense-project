@@ -53,6 +53,7 @@ const AcademicHolidaysComponent: React.FC<AcademicHolidaysProps> = ({
   tableColumns,
   bulkTableColumns,
   isImportBtnDisabled,
+  isEstablishmentYearNull,
 }) => {
   return (
     <>
@@ -71,6 +72,7 @@ const AcademicHolidaysComponent: React.FC<AcademicHolidaysProps> = ({
                   options={educationalUnitData}
                   // onBlur={formik.handleBlur}
                   className="wp100"
+                  disabled={isEstablishmentYearNull}
                 />
               </AntdForm.Item>
             )}
@@ -90,6 +92,7 @@ const AcademicHolidaysComponent: React.FC<AcademicHolidaysProps> = ({
                 onChange={handleEstablishmentYearChange}
                 value={selectedCalendarYear}
                 options={establishmentYearsOptions}
+                disabled={isEstablishmentYearNull}
                 className="select-input wp10"
                 style={{ width: "300px" }} // Inline styling to set width
               />
@@ -101,6 +104,7 @@ const AcademicHolidaysComponent: React.FC<AcademicHolidaysProps> = ({
               allowClear
               className="rs-search-box fs-3 py-0.5 rs-search-box-clear wp-100"
               placeholder={translator("academicHolidays.placeholder.searchPlaceholder")}
+              disabled={isEstablishmentYearNull}
               prefix={<SearchOutlined style={{ color: themeConfig.token.secondaryGrey }} />}
               onChange={(e) => handleOnSearch(e.target.value)}
             />
@@ -108,16 +112,26 @@ const AcademicHolidaysComponent: React.FC<AcademicHolidaysProps> = ({
               <AntdButton
                 className="rs-org-btn-icon"
                 type="link"
-                disabled={false}
+                disabled={isEstablishmentYearNull}
                 icon={<DownloadOutlined />}
                 onClick={handleOnDownloadReport}
               >
                 {translator("academicHolidays.button.downloadReport")}
               </AntdButton>
-              <AntdButton onClick={toggleModal} type="link" icon={<ImportOutlined />}>
+              <AntdButton
+                disabled={isEstablishmentYearNull}
+                onClick={toggleModal}
+                type="link"
+                icon={<ImportOutlined />}
+              >
                 {translator("academicHolidays.button.createHolidays")}
               </AntdButton>
-              <AntdButton type="link" onClick={toggleBulkCreateModal} icon={<DiffOutlined />}>
+              <AntdButton
+                disabled={isEstablishmentYearNull}
+                type="link"
+                onClick={toggleBulkCreateModal}
+                icon={<DiffOutlined />}
+              >
                 {translator("academicHolidays.button.bulkImport")}
               </AntdButton>
             </AntdFlex>
