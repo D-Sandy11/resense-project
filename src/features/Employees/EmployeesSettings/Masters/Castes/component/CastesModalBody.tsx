@@ -87,6 +87,7 @@ const CastesModalBody: React.FC<ICastesModalBody> = ({
                               return label.toLowerCase().includes(input.toLowerCase());
                             }}
                             showSearch
+                            disabled={isEditAction}
                           />
                         </Item>
                       </AntdCol>
