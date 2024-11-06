@@ -9,8 +9,8 @@ import {
   IMotherTongueResponseData,
   IMotherTongueSingleFetchData,
   IMotherTonguesPayload,
-} from "./MotherTongues";
-import { IBulkUploadResponse } from "../Salutations/Salutations";
+} from "@/features/Employees/EmployeesSettings/Masters/MotherTongues/MotherTongues";
+import { IBulkUploadResponse } from "@/features/Employees/EmployeesSettings/Masters/Salutations/Salutations";
 
 const { MOTHER_TONGUES } = API_TAG_TYPES;
 const { EMP_MOTHER_TONGUES, DOWNLOAD_BULK_MOTHER_TONGUES, UPLOAD_BULK_MOTHER_TONGUE } = EMPLOYEE_MASTERS;
