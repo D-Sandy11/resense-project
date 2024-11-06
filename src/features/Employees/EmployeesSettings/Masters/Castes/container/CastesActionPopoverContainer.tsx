@@ -14,7 +14,9 @@ import {
   useFetchSingleCasteQuery,
   useUpdateCasteMutation,
 } from "@/features/Employees/EmployeesSettings/Masters/Castes/api";
-import { useFetchReligionsQuery } from "@/features/Employees/EmployeesSettings/Masters/Religions/api";
+import religionsApi, { useFetchReligionsQuery } from "@/features/Employees/EmployeesSettings/Masters/Religions/api";
+import { useAppDispatch } from "@/redux/reduxHooks";
+
 import translator from "@/i18n/translator";
 
 import {
@@ -23,11 +25,16 @@ import {
   EDIT,
   UPDATE_FORM,
 } from "@/features/Employees/EmployeesSettings/Masters/Castes/constants";
+import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
+
+const { RELIGIONS } = API_TAG_TYPES;
 
 const CastesActionPopoverContainer: React.FC<ICastesActionPopoverContainer> = ({ item, actionList }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedAction, setSelectedAction] = useState("");
+
+  const dispatch = useAppDispatch();
 
   const isDeleteAction = selectedAction === DELETE;
   const isEditAction = selectedAction === EDIT;
@@ -59,6 +66,7 @@ const CastesActionPopoverContainer: React.FC<ICastesActionPopoverContainer> = ({
     const { data } = response;
     if (data?.success) {
       toggleModal();
+      dispatch(religionsApi.util.invalidateTags([RELIGIONS]));
     }
   };
 
