@@ -15,6 +15,7 @@ import {
 import {
   academicHolidaysBukColumns,
   getCalendarYearOptions,
+  getImportButtonDisabled,
   getMinMaxDateRangeBasedOnYear,
   tableColumns,
 } from "../utils";
@@ -42,6 +43,7 @@ const AcademicHolidaysContainer = () => {
   const [pageSize, setPageSize] = useState<number>(10);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isBulkCreateModalOpen, setIsBulkCreateModalOpen] = useState(false);
+  const [isImportButtonDisabled, setIsImportButtonDisabled] = useState(true);
   const toggleBulkCreateModal = () => setIsBulkCreateModalOpen(!isBulkCreateModalOpen);
 
   const [isBulkCreateStep1, setIsBulkCreateStep1] = useState(true);
@@ -236,6 +238,10 @@ const AcademicHolidaysContainer = () => {
     setBulkYear(value);
   };
 
+  useEffect(() => {
+    setIsImportButtonDisabled(getImportButtonDisabled(bulkCreateForm, orgType));
+  }, [bulkCreateForm, bulkEducationalUnit, bulkYear]);
+
   return (
     <AcademicHolidaysComponent
       form={form}
@@ -276,6 +282,7 @@ const AcademicHolidaysContainer = () => {
       handleBulkYearChange={handleBulkYearChange}
       tableColumns={academicHolidaysBukColumns}
       bulkTableColumns={tableColumns}
+      isImportBtnDisabled={isImportButtonDisabled}
     />
   );
 };
