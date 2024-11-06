@@ -10,7 +10,7 @@ import {
   ISalutationResponseData,
   ISalutationsPayload,
   ISalutationsSingleFetchData,
-} from "./Salutations";
+} from "@/features/Employees/EmployeesSettings/Masters/Salutations/Salutations";
 
 const { SALUTATIONS } = API_TAG_TYPES;
 const { EMP_SALUTATIONS, DOWNLOAD_BULK_SALUTATIONS, UPLOAD_BULK_SALUTATION } = EMPLOYEE_MASTERS;

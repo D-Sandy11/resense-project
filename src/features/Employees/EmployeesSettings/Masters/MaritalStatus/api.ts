@@ -9,8 +9,8 @@ import {
   IMaritalStatusPayload,
   IMaritalStatusResponseData,
   IMaritalStatusSingleFetchData,
-} from "./MaritalStatus";
-import { IBulkUploadResponse } from "../Salutations/Salutations";
+} from "@/features/Employees/EmployeesSettings/Masters/MaritalStatus/MaritalStatus";
+import { IBulkUploadResponse } from "@/features/Employees/EmployeesSettings/Masters/Salutations/Salutations";
 
 const { MARITAL_STATUS } = API_TAG_TYPES;
 const { EMP_MARITAL_STATUS, DOWNLOAD_BULK_MARITAL_STATUS, UPLOAD_BULK_MARITAL_STATUS } = EMPLOYEE_MASTERS;

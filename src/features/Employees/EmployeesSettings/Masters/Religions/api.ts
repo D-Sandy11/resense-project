@@ -9,7 +9,7 @@ import {
   IReligionResponseData,
   IReligionsPayload,
   IReligionsSingleFetchData,
-} from "./Religions";
+} from "@/features/Employees/EmployeesSettings/Masters/Religions/Religions";
 import { IBulkUploadResponse } from "@/features/Employees/EmployeesSettings/Masters/Salutations/Salutations";
 import { IReligionData } from "@/features/Employees/EmployeesSettings/Masters/Castes/Castes";
 
