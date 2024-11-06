@@ -25,8 +25,9 @@ import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
 
 import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
 import ReligionsModalBody from "@/features/Employees/EmployeesSettings/Masters/Religions/component/ReligionsModalBody";
+import castesApi from "@/features/Employees/EmployeesSettings/Masters/Castes/api";
 
-const { RELIGIONS } = API_TAG_TYPES;
+const { RELIGIONS, CASTES } = API_TAG_TYPES;
 
 const ReligionActionPopoverContainer: React.FC<IReligionActionPopoverContainer> = ({ item, actionList }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -58,6 +59,8 @@ const ReligionActionPopoverContainer: React.FC<IReligionActionPopoverContainer> 
     const { data } = response;
     if (data?.success) {
       dispatch(religionsApi.util.invalidateTags([RELIGIONS]));
+      dispatch(castesApi.util.invalidateTags([CASTES]));
+
       toggleModal();
     }
   };
@@ -68,6 +71,7 @@ const ReligionActionPopoverContainer: React.FC<IReligionActionPopoverContainer> 
 
       if (response.data?.success) {
         dispatch(religionsApi.util.invalidateTags([RELIGIONS]));
+        dispatch(castesApi.util.invalidateTags([CASTES]));
         toggleModal();
       }
     } catch (error) {

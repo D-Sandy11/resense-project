@@ -11,13 +11,19 @@ import {
   useLazyDownloadBulkCasteCreateTemplateQuery,
   useUploadBulkCastesDataMutation,
 } from "@/features/Employees/EmployeesSettings/Masters/Castes/api";
-import { useFetchReligionsForCastesQuery } from "@/features/Employees/EmployeesSettings/Masters/Religions/api";
+import religionsApi, {
+  useFetchReligionsForCastesQuery,
+} from "@/features/Employees/EmployeesSettings/Masters/Religions/api";
 
 import {
   ICasteResponse,
   ICastesPayload,
   IErrorResponse,
 } from "@/features/Employees/EmployeesSettings/Masters/Castes/Castes";
+import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
+import { useAppDispatch } from "@/redux/reduxHooks";
+
+const { RELIGIONS } = API_TAG_TYPES;
 
 const CastesContainer: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -90,6 +96,8 @@ const CastesContainer: React.FC = () => {
 
   const totalFiltered = filteredData.length;
 
+  const dispatch = useAppDispatch();
+
   // Handle search input change
   const handleOnSearch = (value: string) => {
     setSearchTerm(value.toLowerCase());
@@ -108,6 +116,7 @@ const CastesContainer: React.FC = () => {
 
     if (response?.data?.success) {
       toggleModalOpen();
+      dispatch(religionsApi.util.invalidateTags([RELIGIONS]));
       form.resetFields();
     } else {
       const error = response.error as IErrorResponse;
