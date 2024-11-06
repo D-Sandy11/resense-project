@@ -1,7 +1,10 @@
 import translator from "@/i18n/translator";
 import { RIGHT } from "@/shared/CustomColumnSelector/constants";
-import { IMinorQualificationAttributes, IMinorQualificationTitlesColumns } from "./MinorQualificationTitles";
-import MinorQualificationActionPopoverContainer from "./container/MinorQualificationActionPopoverContainer";
+import {
+  IMinorQualificationAttributes,
+  IMinorQualificationTitlesColumns,
+} from "@/features/Settings/AcademicMasters/MinorQualificationTitles/MinorQualificationTitles";
+import MinorQualificationActionPopoverContainer from "@/features/Settings/AcademicMasters/MinorQualificationTitles/container/MinorQualificationActionPopoverContainer";
 import { IAction } from "@/shared/NewCustomActionPopover/newCustomActionPopover";
 import { DELETE, EDIT } from "@/features/Settings/BoardOfStudies/BoardOfStudy/constant";
 

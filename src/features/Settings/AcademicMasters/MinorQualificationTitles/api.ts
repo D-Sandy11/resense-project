@@ -10,7 +10,7 @@ import {
   IMinorQualificationTitleDeleteUpdateResponse,
   IMinorQualificationTitleMultipleResponse,
   IMinorQualificationTitleSingleResponse,
-} from "./MinorQualificationTitles";
+} from "@/features/Settings/AcademicMasters/MinorQualificationTitles/MinorQualificationTitles";
 
 const { MINOR_QUAL, MINOR_QUAL_LIST } = API_TAG_TYPES;
 

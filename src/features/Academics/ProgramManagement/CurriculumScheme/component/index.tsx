@@ -109,8 +109,8 @@ const CurriculumSchemeComponent: React.FC<ICurriculumSchemeComponent> = ({
   ];
 
   const filteredActionItems = useMemo(
-    () => getCurriculumSchemesActionList(curriculumSchemeData?.is_deleteable ?? false),
-    [curriculumSchemeData?.is_deleteable],
+    () => getCurriculumSchemesActionList(curriculumSchemeData?.is_deleteable ?? false, isUniversity, isBosScheme),
+    [curriculumSchemeData?.is_deleteable, isUniversity, isBosScheme],
   );
 
   const levelOneTabs = useMemo(

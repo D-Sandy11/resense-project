@@ -1680,7 +1680,9 @@
       "programs": "Programs",
       "addProgram": "Add Program",
       "createUnivBOSScheme": "Create University BOS Scheme",
-      "createNONBOSInstituteScheme": "Create Non-BOS/Institute BOS Scheme"
+      "createNONBOSInstituteScheme": "Create Non-BOS/Institute BOS Scheme",
+      "editUnivBOSScheme": "Edit University BOS Scheme",
+      "editNONBOSInstituteScheme": "Edit Non-BOS/Institute BOS Scheme"
     },
     "honors": {
       "title": "Honors",

@@ -10,14 +10,14 @@ import {
   ISchemeMinorResponse,
   ITransformedProgram,
   IValueLabel,
-} from "./CurriculumScheme";
+} from "@/features/Academics/ProgramManagement/CurriculumScheme/CurriculumScheme";
 import { LEFT, RIGHT } from "@/shared/CustomColumnSelector/constants";
 import { IAction } from "@/shared/NewCustomActionPopover/newCustomActionPopover";
 import { DELETE, EDIT } from "@/features/Settings/constants";
-import HonorsActionPopoverContainer from "./Honors/container/HonorsActionPopoverContainer";
+import HonorsActionPopoverContainer from "@/features/Academics/ProgramManagement/CurriculumScheme/Honors/container/HonorsActionPopoverContainer";
 import { FormInstance, RuleObject } from "antd/es/form";
-import BOSMinorsActionPopoverContainer from "./BOSMinor/container/BOSMinorsActionPopoverContainer";
-import MinorsActionPopoverContainer from "./Minors/container/MinorsActionPopoverContainer";
+import BOSMinorsActionPopoverContainer from "@/features/Academics/ProgramManagement/CurriculumScheme/BOSMinor/container/BOSMinorsActionPopoverContainer";
+import MinorsActionPopoverContainer from "@/features/Academics/ProgramManagement/CurriculumScheme/Minors/container/MinorsActionPopoverContainer";
 
 // Function to generate unique IDs
 export const generateUID = () => Math.random().toString(36).substr(2, 9);
@@ -92,12 +92,26 @@ export const honorsColumns = (curriculumSchemeProgramDropdown: IProgram[]): IHon
   return baseColumns;
 };
 
-export const getCurriculumSchemesActionList = (isDeleteable: boolean): Array<IAction> => {
+const getTitle = (isUniversity: boolean, bosScheme: boolean) => {
+  if (isUniversity && bosScheme) {
+    return translator("programManagement.curriculum-scheme.editUnivBOSScheme");
+  } else if (isUniversity && !bosScheme) {
+    return translator("programManagement.curriculum-scheme.editNONBOSInstituteScheme");
+  } else {
+    return translator("programManagement.curriculum-scheme.edit");
+  }
+};
+
+export const getCurriculumSchemesActionList = (
+  isDeleteable: boolean,
+  isUniversity: boolean,
+  bosScheme: boolean,
+): Array<IAction> => {
   const actionList: Array<IAction> = [
     {
       key: EDIT,
       value: "modal.edit",
-      modalTitle: translator("programManagement.curriculum-scheme.edit"),
+      modalTitle: getTitle(isUniversity, bosScheme),
     },
 
     // Conditionally include the delete action
@@ -175,10 +189,6 @@ export const validateUniqueHonorCode = (_: RuleObject, value: string, honorUid: 
   }
   return Promise.resolve();
 };
-
-// export const bosMinorsFiltersForBOSMinors = (bosMinors: IValueLabel[]) => {
-//   return bosMinors.map((bosMinor) => {value: bosMinor.value, text: bosMinor.label});
-// };
 
 export const transformIValueLabelDataForFilters = (data: IValueLabel[]) => {
   return data.map((bosMinor) => ({ value: bosMinor.value, text: bosMinor.label }));
