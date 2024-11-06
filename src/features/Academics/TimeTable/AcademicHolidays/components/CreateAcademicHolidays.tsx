@@ -5,6 +5,7 @@ import translator from "@/i18n/translator";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import { DATE, EDU_UNIT, NAME, YEAR } from "../constants";
 import { IAcademicHolidaysCreateModalBody } from "../AcademicHolidays";
+import { UNIVERSITY } from "@/features/Settings/constants";
 
 const CreateGeneralSessionModal: React.FC<IAcademicHolidaysCreateModalBody> = ({
   form,
@@ -14,30 +15,32 @@ const CreateGeneralSessionModal: React.FC<IAcademicHolidaysCreateModalBody> = ({
   establishmentYearsOptions,
   setCalendarYear,
   dateRange,
+  orgType,
 }) => {
   return (
     <AntdForm form={form} layout="horizontal" name={formName} onFinish={handleFormSubmit}>
       <AntdRow>
-        <AntdCol span={12}>
-          <CustomAsteriskMark value={translator("academicHolidays.modal.educationalUnit")} />
-          <AntdForm.Item
-            required
-            name={EDU_UNIT}
-            rules={[
-              {
-                required: true,
-                message: translator("timetable.errorMessage.generalSessionRequired"),
-              },
-            ]}
-            // normalize={(value) => value?.toUpperCase()}
-          >
-            <AntdSelect
-              className="wp100"
-              placeholder={translator("employee.employeeRecord.modal.genderPlaceholder")}
-              options={educationalUnitData}
-            />
-          </AntdForm.Item>
-        </AntdCol>
+        {orgType === UNIVERSITY && (
+          <AntdCol span={12}>
+            <CustomAsteriskMark value={translator("academicHolidays.modal.educationalUnit")} />
+            <AntdForm.Item
+              required
+              name={EDU_UNIT}
+              rules={[
+                {
+                  required: true,
+                  message: translator("timetable.errorMessage.generalSessionRequired"),
+                },
+              ]}
+            >
+              <AntdSelect
+                className="wp100"
+                placeholder={translator("employee.employeeRecord.modal.genderPlaceholder")}
+                options={educationalUnitData}
+              />
+            </AntdForm.Item>
+          </AntdCol>
+        )}
       </AntdRow>
       <AntdRow>
         <AntdCol span={12}>

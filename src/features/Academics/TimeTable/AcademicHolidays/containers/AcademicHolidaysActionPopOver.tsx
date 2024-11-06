@@ -31,13 +31,12 @@ const AcademicHolidaysActionPopover: React.FC<IAcademicHolidaysActionPopOverCont
   const [selectedAction, setSelectedAction] = useState("");
   const [initialValues, setInitialValues] = useState<ICreateModalValues>(initialValue);
   const [dateRange, setDateRange] = useState<IDateRange>(dateRangeConstants);
-
+  const { edu_unit_uid }: { edu_unit_uid: string | null } = item.attributes;
   const isDeleteAction = selectedAction === DELETE;
   const formName = isDeleteAction ? DELETE_FORM : UPDATE_FORM;
-
   const [updateCourseCategoryMutation] = useUpdateHolidayMutation();
   const [deleteCourseCategoryMutation] = useDeleteHolidayMutation();
-  const { data: educationalUnitData } = useSelectEducationaUnitListQuery();
+  const { data: educationalUnitData } = useSelectEducationaUnitListQuery(edu_unit_uid ? null : skipToken);
   const { data, refetch } = useGetHolidayQuery(isModalOpen ? { uid: item.attributes.uid } : skipToken);
 
   const [form] = AntdForm.useForm();
@@ -112,6 +111,7 @@ const AcademicHolidaysActionPopover: React.FC<IAcademicHolidaysActionPopOverCont
       className={!isDeleteAction ? "rs-org-modal rs-org-modal-md" : "rs-org-modal rs-org-modal-sm"}
     >
       <AcademicHolidaysActionPopoverComponent
+        isUniversity={edu_unit_uid}
         formName={formName}
         form={form}
         handleFormSubmit={isDeleteAction ? handleOnDelete : handleOnUpdate}
