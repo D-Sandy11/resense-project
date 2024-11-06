@@ -24,7 +24,7 @@
         margin: 0;
       }
 
-      &.ant-tabs-tab-active {
+      &.ant-tabs-tab-active, &:hover {
         background-color: var(--dark-blue01);
         color: var(--light);
         box-shadow: -2px 0px 3px 0px rgba(70, 75, 87, 0.2);
@@ -73,14 +73,14 @@
         text-wrap: wrap;
       }
     }
-    &.ant-tabs-tab-active {
+    &.ant-tabs-tab-active, &:hover{
       border-right: none;
       .ant-tabs-tab-btn {
         color: unset;
         text-shadow: unset;
       }
       .ant-tabs-tab-icon {
-        color: var(--primary);
+        color: var(--light);
 
         > span {
           background: var(--pattens-blue);
