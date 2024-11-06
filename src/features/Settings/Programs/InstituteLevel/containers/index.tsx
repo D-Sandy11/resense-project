@@ -16,7 +16,7 @@ import { useFetchProgramStructureConstantsQuery } from "@/features/Settings/Acad
 import { SCHEMA_NAMES } from "@/shared/DigitalOceanDocsUtils/constants";
 import { CREATE, DRAFT, FORM_KEYS, INSTITUTE, PROGRAM_STATUS, PROGRAM_TYPE, SAVEANDNEXT } from "../../constants";
 import { SUCCESS } from "@/utils/constants/appConstants";
-import { PROGRAM_TYPES } from "@/features/Settings/constants";
+import { PROGRAM_TYPES, UNIVERSITY } from "@/features/Settings/constants";
 import { IDocumentsPathArray } from "@/features/Settings/ErpCoordinator/containers/ErpCoordinatorListing";
 import { initialValues as defaultInitialValues, instituteSteps, tabItems } from "../../utils";
 import translator from "@/i18n/translator";
@@ -308,6 +308,7 @@ const InstituteLevel: React.FC = () => {
             initialValues={initialValues}
             confirmationTitle={translator("settings.program.confirmModal.title")}
             confirmationMsg={translator("settings.program.confirmModal.message")}
+            isDraftButton={organisationType == UNIVERSITY ? false : true}
           />
         </AntdFlex>
 

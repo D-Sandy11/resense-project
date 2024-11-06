@@ -254,6 +254,7 @@ const CustomStepperModal: React.FC<ICustomStepperModal> = ({
         confirmationCancelText={confirmationCancelText}
         isDanger={false}
         className="rs-org-modal rs-org-modal-sm"
+        isDraftButton={isDraftButton}
       />
     </>
   );

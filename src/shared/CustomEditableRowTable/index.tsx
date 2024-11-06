@@ -49,6 +49,9 @@ export const CustomEditableRowTable = <T extends object>({
 
   const [selectedRowKey, setSelectedRowKey] = useState<React.Key | null>(null);
 
+  const currentYear = new Date().getFullYear();
+  const currentAcademicYear = `${currentYear}-${String(currentYear + 1).slice(-2)}`;
+
   useEffect(() => {
     setData(dataSource);
     const defaultRow = dataSource?.find((item: any) => item.is_default === true);
@@ -175,9 +178,6 @@ export const CustomEditableRowTable = <T extends object>({
     const updatedRow = { ...record, [dataIndex]: value };
     handleSave(updatedRow);
 
-    const currentYear = new Date().getFullYear();
-    const currentAcademicYear = `${currentYear}-${String(currentYear + 1).slice(-2)}`;
-
     const rowIndex = data.findIndex((item) => (item as any)[rowKey] === (record as any)[rowKey]);
     const isLastRow = rowIndex === data.length - 1;
 
@@ -215,14 +215,14 @@ export const CustomEditableRowTable = <T extends object>({
       }
     }
 
-    // Modified logic for adding new row
+    //Modified logic for adding new row
     if (value !== currentAcademicYear && dataIndex === "applicable_till" && isLastRow) {
       // Calculate the applicable_from for the potential new row
       const applicableTillYear = parseInt(value.split("-")[0], 10) + 1;
       const newApplicableFrom = `${applicableTillYear}-${String(applicableTillYear + 1).slice(-2)}`;
 
       // Check if the calculated applicable_from matches currentAcademicYear
-      if (newApplicableFrom === currentAcademicYear) {
+      if (newApplicableFrom > currentAcademicYear) {
         // You can either throw an error
         throw new Error("Cannot add new row as the next academic year would be the current academic year");
         return;
@@ -274,6 +274,11 @@ export const CustomEditableRowTable = <T extends object>({
           const applicableFromYear = parseInt((record as any).applicable_from.split("-")[0], 10);
           selectOptions = selectOptions.filter((year) => {
             const yearStart = parseInt(year.value.split("-")[0], 10);
+            const currentAcademicStartYear = parseInt(currentAcademicYear.split("-")[0], 10);
+
+            if (applicableFromYear === currentAcademicStartYear) {
+              return yearStart >= applicableFromYear;
+            }
             return yearStart > applicableFromYear; // only years greater than applicable_from
           });
         }
