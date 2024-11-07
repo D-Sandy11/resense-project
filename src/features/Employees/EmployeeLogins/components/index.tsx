@@ -72,7 +72,7 @@ const EmployeeLoginsComponent: React.FC<IEmployeeLoginsComponentProps> = ({
           </Text>
         </AntdFlex>
         {/* Filters Section */}
-        <AntdCard style={{ padding: "1px" }}>
+        <AntdCard className="rs-ord-add-card px-1">
           <AntdRow gutter={16}>
             <AntdRow>
               <AntdCol>
@@ -85,7 +85,7 @@ const EmployeeLoginsComponent: React.FC<IEmployeeLoginsComponentProps> = ({
               </AntdCol>
 
               <AntdCol>
-                <AntdDivider type="vertical" style={{ height: "100%" }} />
+                <AntdDivider type="vertical" className="p-1.5" style={{ height: "100%" }} />
               </AntdCol>
             </AntdRow>
           </AntdRow>

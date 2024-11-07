@@ -103,7 +103,7 @@ const EmployeeComponent: React.FC<IEmployeeComponent> = ({
 
         {/* Filters Section */}
         {availableFilterColumns.length > 0 && (
-          <AntdCard style={{ padding: "1px" }}>
+          <AntdCard className="rs-ord-add-card px-1">
             <AntdRow gutter={16}>
               {availableFilterColumns.map((data: { key: string; title: string; items: string }, index) => {
                 return (

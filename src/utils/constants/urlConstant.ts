@@ -132,3 +132,31 @@ export const ACCESS_RIGHTS_API_ENDPOINTS = {
   CREATE_MULTIPLE_BY_EDU_LEVEL: "create_multiple_by_edu_level",
   DEFAULT_ACCESS_RIGHTS: "default_access_rights",
 };
+
+export const EMPLOYEE_MASTERS = {
+  EMP_SALUTATIONS: "salutations",
+  DOWNLOAD_BULK_SALUTATIONS: "salutations/bulk_template",
+  UPLOAD_BULK_SALUTATION: "salutations/bulk_create",
+
+  EMP_MARITAL_STATUS: "marital_statuses",
+  DOWNLOAD_BULK_MARITAL_STATUS: "marital_statuses/bulk_template",
+  UPLOAD_BULK_MARITAL_STATUS: "marital_statuses/bulk_create",
+
+  EMP_MOTHER_TONGUES: "mother_tongues",
+  DOWNLOAD_BULK_MOTHER_TONGUES: "mother_tongues/bulk_template",
+  UPLOAD_BULK_MOTHER_TONGUE: "mother_tongues/bulk_create",
+
+  EMP_RELIGIONS: "religions",
+  DOWNLOAD_BULK_RELIGIONS: "religions/bulk_template",
+  UPLOAD_BULK_RELIGIONS: "religions/bulk_create",
+
+  EMP_CASTE_CATEGORIES: "caste_categories",
+  DOWNLOAD_BULK_CASTE_CATEGORIES: "caste_categories/bulk_template",
+  UPLOAD_BULK_CASTE_CATEGORIES: "caste_categories/bulk_create",
+
+  EMP_CASTES: "castes",
+  DOWNLOAD_BULK_CASTES: "castes/bulk_template",
+  UPLOAD_BULK_CASTES: "castes/bulk_create",
+
+  EMP_NUMBER_SERIES: "employee_number_series",
+};

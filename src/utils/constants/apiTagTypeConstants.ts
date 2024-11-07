@@ -21,4 +21,11 @@ export const API_TAG_TYPES = {
   DIFFICULTY_LEVEL: "difficultyLevelList",
   TOOLS_API: "toolsApi",
   ACCESS_RIGHTS_LIST: "accessRightList",
+  SALUTATIONS: "salutations",
+  MARITAL_STATUS: "marital_status",
+  MOTHER_TONGUES: "mother_tongue",
+  RELIGIONS: "religion",
+  CASTE_CATEGORIES: "caste_categories",
+  CASTES: "castes",
+  EMPLOYEE_NUMBER_SERIES: "emp_number_series",
 };
