@@ -234,7 +234,8 @@ const AcademicHolidaysContainer = () => {
     const queryKeys = Object.keys(queries);
     if (queryKeys.length > 0) {
       const organisationQuery = queryKeys.find((key) => key.startsWith("fetchOrganisationDetails"));
-      const value = queries[organisationQuery as string];
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const value: any = queries[organisationQuery as string];
       if (value?.status === "fulfilled") {
         const startYear = value.data?.data?.attributes?.establishment_year?.slice(0, 4);
         if (startYear) {
