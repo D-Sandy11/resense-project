@@ -28,6 +28,7 @@ export const SETTINGS_ROUTES = {
   FACULTY_OF_STUDY: "faculty-of-studies",
   PROGRAM_STRUCTURE: "program-structure",
   PROGRAM_ADDITIONAL_REQUIREMENT: "program-additional-requirements",
+  MINOR_QUALIFICATION_TITLES: "minor-qualification-titles",
   //term duration
   TERM_DURATION: "term-duration" + "/*",
 
@@ -47,8 +48,20 @@ export const SETTINGS_ROUTES = {
   //board of studies
   BOARD_OF_STUDIES: "board-of-studies" + "/*",
   BOS: "bos",
+  BOS_PROGRAM: "BOSProgram" + "/*",
+
   // approval based module
   APPROVAL_BASED_MODULE: "approval",
+
+  //programs
+  PROGRAMS: "programs" + "/*",
+
+  DEPARTMENT_LEVEL: "department-level" + "/*",
+  INSTITUTE_LEVEL: "institute-level" + "/*",
+
+  ACTIVE_PROGRAMS: "active-programs",
+  DRAFT_PROGRAMS: "draft-programs",
+  CLOSED_PROGRAMS: "closed-programs",
   // access rights
   ACCESS_RIGHTS: "access-rights/*",
 };
@@ -64,6 +77,13 @@ export const EMPLOYEES_ROUTES = {
   GENDER: "gender",
   APPOINTMENT_TYPE: "appointment-type",
   DESIGNATION: "designation",
+  SALUTATIONS: "salutation",
+  MARITAL_STATUS: "marital_status",
+  MOTHER_TONGUES: "mother_tongues",
+  RELIGIONS: "religions",
+  CASTE_CATEGORIES: "caste_categories",
+  CASTES: "castes",
+  EMPLOYEE_NUMBER_SERIES: "employee_number_series",
 
   //employee login
   EMPLOYEE_LOGINS: "employee-logins",
@@ -95,6 +115,11 @@ export const ACADEMICS_ROUTES = {
   EVALUATION_TOOLS: "evaluation-tools" + "/*",
   TOOLS: "tools" + "/*",
   TOOLS_ROUTES: "/academics/evaluation-tools/tools",
+  PROGRAM_MANAGEMENT: "program-management" + "/*",
+  CURRICULUM_SCHEME: "curriculum-scheme" + "/*",
+  CURR_SCHEME: "/academics/program-management/curriculum-scheme/*",
+  BOS_UNIVERSITY: "bos-university" + "/*",
+  NON_BOS: "non-bos" + "/*",
   TIME_TABLES: "timetable" + "/*",
   GENERAL_SESSIONS: "/academics/timetable/general-sessions",
   ACADEMIC_HOLIDAYS: "/academics/timetable/academic-hoildays",

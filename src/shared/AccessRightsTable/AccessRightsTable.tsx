@@ -116,7 +116,8 @@ const AccessRightsTable: React.FC<AccessRightsTableProps> = ({
     <>
       <AntdTypography.Text className="pb-1">{translator("accessRights.permissionSettings")}</AntdTypography.Text>
       <Table
-        className="rs-org-table"
+        className="rs-org-table rs-org-scroll-table"
+        scroll={{ x: true, y: "true" }}
         columns={accessRightsColumns(handleCheckboxChange, expandedKeys, mode)}
         dataSource={dataSource}
         expandable={{

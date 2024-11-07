@@ -141,7 +141,12 @@ const EditableCell: React.FC<React.PropsWithChildren<IEditableCell>> = ({
         validateTrigger={["onChange"]}
         initialValue={getInitialValue()}
       >
-        <AntdSelect disabled={isFieldDisabled} options={getOptions(dataIndex)} onChange={handleOnChange} />
+        <AntdSelect
+          disabled={isFieldDisabled}
+          options={getOptions(dataIndex)}
+          onChange={handleOnChange}
+          placeholder={translator("settings.academicMasters.programStructure.selectOption")}
+        />
       </AntdForm.Item>
     );
   }

@@ -64,7 +64,7 @@ import {
   EDIT_TERM,
 } from "@/features/Settings/constants";
 import { IErrorResponse } from "@/features/Settings/settings";
-import Placement from "../Placement.tsx/components";
+import Placement from "../Placement/components";
 
 const { ANNUAL } = ACADEMIC_PATTERN_CONSTANTS;
 
@@ -150,6 +150,9 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
 
   const [termData, setTermData] = useState<ITermDetail[]>();
 
+  // Confirmation modal for on cancel
+  const [isConfirmationModalVisible, setConfirmationModalVisible] = useState(false);
+
   // Store the data to display on the UI
   const [placementData, setPlacementData] = useState<IPlacementData[]>([]);
 
@@ -158,8 +161,8 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
     if (!isDeleteSelected && !isEditSelected && isModalOpen) {
       const extractedData = data?.data?.attributes?.ae_pattern?.map((item) => ({
         class_name: item.class_name,
-        class_duration: item.class_duration,
-        no_of_academic_terms: item.no_of_academic_terms,
+        class_duration: item.class_duration ?? "",
+        no_of_academic_terms: item.no_of_academic_terms ?? "",
       }));
 
       // Set the extracted data to state
@@ -220,6 +223,18 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
       toggleModal(); // Close the modal
       setTermData([]); // Clear the term data
     }
+  };
+
+  const toggleConfirmationModal = () => {
+    setConfirmationModalVisible(!isConfirmationModalVisible);
+  };
+
+  const handleCancel = () => {
+    toggleConfirmationModal(); // Close the confirmation modal
+    form.resetFields();
+    setTimeout(() => {
+      toggleModal(); // Close the main modal
+    }, 0);
   };
 
   const handleOnAywiseUpdate = async () => {
@@ -524,6 +539,20 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
     form.setFieldsValue(newInitialValues);
   }, [programStructureData, form]);
 
+  const handleOnCancel = () => {
+    const formValues = form.getFieldsValue(); // Get all the form values
+    const allFieldsEmpty = Object.values(formValues).every((value) => !value); // Check if all values are empty
+
+    if (allFieldsEmpty) {
+      // If all fields are empty, directly close the modal
+      toggleModal();
+      form.resetFields(); // Reset form fields if necessary
+    } else {
+      // Otherwise, show the confirmation modal
+      toggleConfirmationModal();
+    }
+  };
+
   return (
     <>
       <NewCustomActionPopoverComponent
@@ -533,7 +562,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
         isOpen={isOpen}
         togglePopoverOpen={togglePopoverOpen}
         isModalOpen={isModalOpen}
-        toggleModal={toggleModal}
+        toggleModal={handleOnCancel}
         selectedAction={selectedAction || ""}
         setSelectedAction={setSelectedAction}
         className={
@@ -549,6 +578,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
             item={item}
             formName={formName}
             isDeleteSelected={isDeleteSelected}
+            isEditSelected={isEditSelected}
             form={form}
             handleOnNameSubmit={handleOnNameSubmit}
             selectOptions={systemConstantsData?.data}
@@ -566,6 +596,9 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
             handleOnAcademicAndExamPatternChange={handleOnAcademicAndExamPatternChange}
             handleOnAdditionalMandatoryInternship={handleOnAdditionalMandatoryInternship}
             isPromotionAlgoDisabled={isPromotionAlgoDisabled}
+            handleCancel={handleCancel}
+            isConfirmationModalVisible={isConfirmationModalVisible}
+            toggleConfirmationModal={toggleConfirmationModal}
           />
         ) : (
           <Placement

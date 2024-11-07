@@ -11,29 +11,88 @@ import { AntdFlex, AntdTypography } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
 
 import { EMPLOYEES_ROUTES } from "@/utils/constants/routeConstants";
+import SalutationsContainer from "@/features/Employees/EmployeesSettings/Masters/Salutations/container";
+import MaritalStatusContainer from "@/features/Employees/EmployeesSettings/Masters/MaritalStatus/container";
+import MotherTonguesContainer from "@/features/Employees/EmployeesSettings/Masters/MotherTongues/container";
+import ReligionsContainer from "@/features/Employees/EmployeesSettings/Masters/Religions/container";
+import CasteCategoriesContainer from "@/features/Employees/EmployeesSettings/Masters/CasteCategories/container";
+import CastesContainer from "@/features/Employees/EmployeesSettings/Masters/Castes/container";
+import EmployeeNumberSeriesContainer from "@/features/Employees/EmployeesSettings/Masters/EmployeeNumberSeries/container";
 
-const { GENDER, DESIGNATION, APPOINTMENT_TYPE } = EMPLOYEES_ROUTES;
+const {
+  GENDER,
+  DESIGNATION,
+  APPOINTMENT_TYPE,
+  SALUTATIONS,
+  MARITAL_STATUS,
+  MOTHER_TONGUES,
+  RELIGIONS,
+  CASTE_CATEGORIES,
+  CASTES,
+  EMPLOYEE_NUMBER_SERIES,
+} = EMPLOYEES_ROUTES;
+
+const items = [
+  {
+    key: GENDER,
+    label: "Genders",
+    children: <GenderContainer />,
+  },
+  {
+    key: EMPLOYEE_NUMBER_SERIES,
+    label: "Employee Number Series",
+    children: <EmployeeNumberSeriesContainer />,
+  },
+  {
+    key: DESIGNATION,
+    label: "Designations",
+    children: <DesignationContainer />,
+  },
+
+  {
+    key: APPOINTMENT_TYPE,
+    label: "Appointment Types",
+    children: <AppointmentTypesContainer />,
+  },
+
+  {
+    key: SALUTATIONS,
+    label: "Salutations",
+    children: <SalutationsContainer />,
+  },
+
+  {
+    key: MOTHER_TONGUES,
+    label: "Mother Tongues",
+    children: <MotherTonguesContainer />,
+  },
+
+  {
+    key: RELIGIONS,
+    label: "Religions",
+    children: <ReligionsContainer />,
+  },
+
+  {
+    key: CASTES,
+    label: "Castes",
+    children: <CastesContainer />,
+  },
+
+  {
+    key: CASTE_CATEGORIES,
+    label: "Caste Categories",
+    children: <CasteCategoriesContainer />,
+  },
+
+  {
+    key: MARITAL_STATUS,
+    label: "Marital Statuses",
+    children: <MaritalStatusContainer />,
+  },
+];
 
 const EmployeeMastersContainer: React.FC = () => {
-  const items = [
-    {
-      key: GENDER,
-      label: "Genders",
-      children: <GenderContainer />,
-    },
-    {
-      key: DESIGNATION,
-      label: "Designations",
-      children: <DesignationContainer />,
-    },
-
-    {
-      key: APPOINTMENT_TYPE,
-      label: "Appointment Types",
-      children: <AppointmentTypesContainer />,
-    },
-  ];
-
   return (
     <AntdFlex vertical gap={20} className="flex-1 ovf-y">
       <AntdFlex justify="space-between" align="center">
@@ -43,7 +102,7 @@ const EmployeeMastersContainer: React.FC = () => {
       </AntdFlex>
       <AntdFlex className="flex-1 ovf-y flex-column rs-page-content">
         <AntdFlex className="flex-column p-rel mh100 ovf-y">
-          <CustomTabs items={items} className="rs-tab-level1" />
+          <CustomTabs items={items} className="rs-tab-level1 rs-tab-level-with-top-body-margin" />
         </AntdFlex>
       </AntdFlex>
     </AntdFlex>

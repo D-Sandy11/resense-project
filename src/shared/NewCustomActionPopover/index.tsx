@@ -10,6 +10,7 @@ import translator from "@/i18n/translator";
 import { modalConfig } from "@/shared/NewCustomActionPopover/util";
 
 import "./style.scss";
+import CustomStepperModal from "../CustomStepperModal";
 
 const NewCustomActionPopoverComponent: React.FC<INewCustomActionPopoverComponent> = ({
   formName,
@@ -21,9 +22,20 @@ const NewCustomActionPopoverComponent: React.FC<INewCustomActionPopoverComponent
   toggleModal,
   selectedAction = "",
   setSelectedAction,
+  steps,
   width,
   children,
   className,
+  handleOnEditSubmit,
+  isCustomStepperModal,
+  customStepperTitle,
+  initialValues,
+  isLoading = false,
+  status,
+  isDraftButton,
+  confirmationTitle,
+  confirmationMsg,
+  uid,
 }) => {
   //Find item from action list
   const findActionFromActionList = (item: string) => actionListArray.find((action: IAction) => action.key === item);
@@ -49,7 +61,11 @@ const NewCustomActionPopoverComponent: React.FC<INewCustomActionPopoverComponent
         bordered={false}
         dataSource={actionListArray}
         renderItem={(item: IAction) => (
-          <AntdList.Item onClick={() => handleOnActionClick(item)} className="fs-3 fw-medium py-1 cursor-pointer">
+          <AntdList.Item
+            onClick={() => handleOnActionClick(item)}
+            className={`fs-3 fw-medium py-1 cursor-pointer text-danger`}
+            style={{ color: item.key == "closeProgram" ? "#D32F2F" : "" }}
+          >
             {translator(item.value)}
           </AntdList.Item>
         )}
@@ -69,25 +85,47 @@ const NewCustomActionPopoverComponent: React.FC<INewCustomActionPopoverComponent
       >
         <MoreOutlined />
       </AntdPopver>
-
-      {isModalOpen && (
-        <NewCustomModal
-          form={form}
-          formName={formName}
-          title={translator(findActionFromActionList(selectedAction)?.modalTitle || "")}
+      {/* Added this conditional rendering in case of custom stepper modal form */}
+      {isCustomStepperModal ? (
+        <CustomStepperModal
+          className="full-screen-modal"
+          title={customStepperTitle}
           isOpen={isModalOpen}
+          formName={formName}
+          width={1000}
           closable={false}
-          footer={null}
-          width={width}
-          primaryButtonText={translator(modalConfig[selectedAction]?.primaryButtonText) || ""}
-          isDanger={modalConfig[selectedAction]?.primaryButtonType === "danger" || false}
-          cancelText={translator("modal.cancelButtonText")}
-          handleOnCancel={handleOnCancel}
-          className={className}
-          centered={true}
-        >
-          {children}
-        </NewCustomModal>
+          primaryButtonText={translator("settings.program.button.saveAndnext")} //settings.program.button.continue
+          cancelText={translator("settings.program.button.cancel")}
+          handleOnCancel={toggleModal}
+          handleOnSubmit={handleOnEditSubmit}
+          steps={steps}
+          isDraftButton={isDraftButton}
+          status={status}
+          initialValues={initialValues}
+          isLoading={isLoading}
+          confirmationTitle={confirmationTitle}
+          confirmationMsg={confirmationMsg}
+          uid={uid}
+        />
+      ) : (
+        isModalOpen && (
+          <NewCustomModal
+            form={form}
+            formName={formName}
+            title={translator(findActionFromActionList(selectedAction)?.modalTitle || "")}
+            isOpen={isModalOpen}
+            closable={false}
+            footer={null}
+            width={width}
+            primaryButtonText={translator(modalConfig[selectedAction]?.primaryButtonText) || ""}
+            isDanger={modalConfig[selectedAction]?.primaryButtonType === "danger" || false}
+            cancelText={translator("modal.cancelButtonText")}
+            handleOnCancel={handleOnCancel}
+            className={className}
+          >
+            {children}
+          </NewCustomModal>
+        )
       )}
     </>
   );

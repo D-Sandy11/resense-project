@@ -199,6 +199,13 @@ export const columns: (orgType: string) => IEmployeeColumns[] = (orgType) => {
       checked: true,
       ...onCellStyle(70),
       render: (item: IEmployeeApiResponseData) => <AccessRecordContainer item={item.attributes} />,
+      onCell: () => {
+        return {
+          style: {
+            minWidth: 56,
+          },
+        };
+      },
     },
   ];
 

@@ -17,6 +17,7 @@ import EducationalUnit from "@/features/Settings/EducationalUnit/containers";
 import ErpCoordinators from "./ErpCoordinator/containers";
 import BoardOfStudies from "@/features/Settings/BoardOfStudies";
 import ApprovalBasedModule from "@/features/Settings/ApprovalBasedModule/containers";
+import Programs from "./Programs";
 import AccessRights from "./AccessRights";
 
 import { settingsMenuOptions, universitySettingsMenuOptions } from "@/features/Settings/utils";
@@ -40,6 +41,7 @@ const {
   ERP_COORDINATOR,
   BOARD_OF_STUDIES,
   APPROVAL_BASED_MODULE,
+  PROGRAMS,
   ACCESS_RIGHTS,
 } = SETTINGS_ROUTES;
 
@@ -151,6 +153,7 @@ const Settings: React.FC = () => {
           <Route path={ERP_COORDINATOR} element={<ErpCoordinators />} />
           <Route path={BOARD_OF_STUDIES} element={<BoardOfStudies />} />
           <Route path={APPROVAL_BASED_MODULE} element={<ApprovalBasedModule />} />
+          <Route path={PROGRAMS} element={<Programs />} />
           <Route path={ACCESS_RIGHTS} element={<AccessRights />} />
           <Route path="*" element={<Navigate to={UNI_INSTITUTE_DETAILS} replace />} />
         </Routes>

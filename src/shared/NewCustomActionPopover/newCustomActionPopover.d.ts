@@ -31,4 +31,15 @@ export interface INewCustomActionPopoverComponent {
   width?: number;
   children: React.ReactNode;
   className?: string;
+  steps?: any;
+  isCustomStepperModal?: boolean;
+  customStepperTitle?: string;
+  handleOnEditSubmit?: any;
+  initialValues?: any;
+  status?: string;
+  isDraftButton?: boolean;
+  isLoading?: boolean;
+  confirmationTitle?: string;
+  confirmationMsg?: string;
+  uid?: string | undefined;
 }

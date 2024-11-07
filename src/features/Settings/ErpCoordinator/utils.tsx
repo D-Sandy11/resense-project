@@ -127,6 +127,13 @@ export const overallAndOfficeErpCoordinatorColumns = (): ColumnType<IErpCoordina
     key: "action",
     align: "center",
     render: (item: IErpCoordinatorData) => <ErpCoordinatorActionPopoverContainer rowData={item} />,
+    onCell: () => {
+      return {
+        style: {
+          minWidth: 56,
+        },
+      };
+    },
   },
 ];
 

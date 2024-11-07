@@ -6,6 +6,8 @@ import { CustomTable } from "@/shared/CustomTable";
 import ProgramStructureModalBody from "@/features/Settings/AcademicMasters/ProgramStructures/components/ProgramStructureModalBody";
 import NewCustomModal from "@/shared/NewCustomModal";
 
+import translator from "@/i18n/translator";
+
 import {
   IComponents,
   IProgramColumns,
@@ -14,7 +16,6 @@ import {
   ITermTypeData,
 } from "@/features/Settings/AcademicMasters/ProgramStructures/programStructure";
 import programColumns, { initialValues } from "@/features/Settings/AcademicMasters/ProgramStructures/utils";
-import translator from "@/i18n/translator";
 
 const { Text } = Typography;
 
@@ -41,6 +42,10 @@ export interface IProgramStructuresComponent {
   handleOnAcademicAndExamPatternChange?: (value: string) => void;
   handleOnAdditionalMandatoryInternship?: (value: string) => void;
   isPromotionAlgoDisabled: boolean;
+  isEditSelected: boolean;
+  handleCancel: () => void;
+  isConfirmationModalVisible: boolean;
+  toggleConfirmationModal: () => void;
 }
 
 const ProgramStructuresComponent: React.FC<IProgramStructuresComponent> = ({
@@ -65,6 +70,10 @@ const ProgramStructuresComponent: React.FC<IProgramStructuresComponent> = ({
   handleOnAcademicAndExamPatternChange,
   handleOnAdditionalMandatoryInternship,
   isPromotionAlgoDisabled,
+  isEditSelected,
+  handleCancel,
+  isConfirmationModalVisible,
+  toggleConfirmationModal,
 }) => {
   const formName = "programStructures";
 
@@ -82,7 +91,7 @@ const ProgramStructuresComponent: React.FC<IProgramStructuresComponent> = ({
           isPagination={{ showSizeChanger: true }}
           dataSource={programStructureList || []}
           columns={programColumns()}
-          scroll={{ x: true }}
+          scroll={{ x: true, y: "true" }}
         />
       </AntdFlex>
 
@@ -102,6 +111,7 @@ const ProgramStructuresComponent: React.FC<IProgramStructuresComponent> = ({
         <ProgramStructureModalBody
           formName={formName}
           isDeleteSelected={false}
+          isEditSelected={isEditSelected}
           form={form}
           handleOnNameSubmit={handleOnNameSubmit}
           selectOptions={selectOptions}
@@ -119,6 +129,9 @@ const ProgramStructuresComponent: React.FC<IProgramStructuresComponent> = ({
           handleOnAcademicAndExamPatternChange={handleOnAcademicAndExamPatternChange}
           handleOnAdditionalMandatoryInternship={handleOnAdditionalMandatoryInternship}
           isPromotionAlgoDisabled={isPromotionAlgoDisabled}
+          handleCancel={handleCancel}
+          isConfirmationModalVisible={isConfirmationModalVisible}
+          toggleConfirmationModal={toggleConfirmationModal}
         />
       </NewCustomModal>
     </AntdFlex>

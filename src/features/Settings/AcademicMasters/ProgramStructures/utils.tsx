@@ -138,10 +138,10 @@ export const classData = (
         key: existingClass ? existingClass.key : ele.key,
         uid: existingClass ? existingClass.uid : ele.key,
         class_name: ele.value,
-        class_duration: existingClass ? existingClass.class_duration : "",
-        no_of_academic_terms: existingClass ? existingClass.no_of_academic_terms : "",
-        final_exam_applicable: existingClass ? existingClass.final_exam_applicable : "",
-        final_exam_conduction: existingClass ? existingClass.final_exam_conduction : "",
+        class_duration: existingClass ? existingClass.class_duration : undefined,
+        no_of_academic_terms: existingClass ? existingClass.no_of_academic_terms : undefined,
+        final_exam_applicable: existingClass ? existingClass.final_exam_applicable : undefined,
+        final_exam_conduction: existingClass ? existingClass.final_exam_conduction : undefined,
       };
     });
 

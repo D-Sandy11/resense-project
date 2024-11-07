@@ -46,12 +46,23 @@ import {
   IResultToolTypeData,
 } from "@/features/Academics/CourseManagement/CourseMasters/courseMaster";
 import { IBoardOfStudies } from "@/features/Settings/BoardOfStudies/BoardOfStudies";
+import { IProgramListing } from "@/features/Settings/Programs/program";
 import {
   IDifficultyLevelApiResponseData,
   IQuestionBankApiResponseData,
 } from "@/features/Academics/QuestionBank/QuestionBank";
 import { IToolColumns } from "@/features/Academics/EvaluationTools/Tools/Tools";
 import { IPositionColumnData } from "@/features/Settings/AccessRights/Positions/Positions";
+import {
+  IHonorsColumns,
+  IMinorColumns,
+} from "@/features/Academics/ProgramManagement/CurriculumScheme/CurriculumScheme";
+import { ICasteColumns } from "@/features/Employees/EmployeesSettings/Masters/Castes/Castes";
+import { ICasteCategoryColumns } from "@/features/Employees/EmployeesSettings/Masters/CasteCategories/CasteCategories";
+import { ISalutationColumns } from "@/features/Employees/EmployeesSettings/Masters/Salutations/Salutations";
+import { IMotherTongueColumns } from "@/features/Employees/EmployeesSettings/Masters/MotherTongues/MotherTongues";
+import { IReligionColumns } from "@/features/Employees/EmployeesSettings/Masters/Religions/Religions";
+import { IMaritalStatusColumns } from "@/features/Employees/EmployeesSettings/Masters/MaritalStatus/MaritalStatus";
 
 type ICommonType =
   | IsubFacultyData
@@ -99,7 +110,16 @@ type ICommonType =
   | IQuestionBankApiResponseData
   | IDifficultyLevelApiResponseData
   | IToolColumns
-  | IPositionColumnData;
+  | IProgramListing
+  | IPositionColumnData
+  | ISalutationColumns
+  | IMotherTongueColumns
+  | IReligionColumns
+  | ICasteColumns
+  | ICasteCategoryColumns
+  | IMaritalStatusColumns
+  | IMinorColumns
+  | IHonorsColumns;
 
 interface ISortTableProps<T extends ICommonType> {
   isLoading?: boolean;
@@ -108,7 +128,7 @@ interface ISortTableProps<T extends ICommonType> {
   dataSource: T[];
   columns: ColumnsType<T>;
   scroll?: { y?: number | string; x?: number | true | string };
-  onRow?: () => { onClick: () => void };
+  onRow?: (record?: any) => { onClick: () => void };
   footer?: () => ReactNode;
   className?: string;
   isPagination?: false | TablePaginationConfig | undefined;
@@ -126,19 +146,19 @@ export const CustomTable = <T extends ICommonType>({
   footer,
   dataSource,
   columns,
-  scroll,
   onRow,
   isPagination,
   tableTitle,
   rowSelection,
   onChange,
   bordered,
+  scroll = { x: true, y: "true" },
   ...otherProps
 }: ISortTableProps<T>) => {
   return (
     <AntdTable
       loading={{ indicator: <CustomSpinner />, spinning: isLoading }}
-      className={`rs-org-table wp100 ${className}`}
+      className={`rs-org-table rs-org-scroll-table ${className}`}
       scroll={scroll}
       components={components}
       rowClassName={rowClassName}

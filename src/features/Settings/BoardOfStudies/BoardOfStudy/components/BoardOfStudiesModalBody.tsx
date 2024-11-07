@@ -107,7 +107,7 @@ const BoardOfStudiesModalBody: React.FC<IBoardOfStudiesModalBody> = ({
                       ]}
                     >
                       <Select
-                        mode="multiple"
+                        // mode="multiple"
                         placeholder={translator("settings.boardOfStudies.subFacultyPlaceHolder")}
                         options={subFacultyData}
                       />

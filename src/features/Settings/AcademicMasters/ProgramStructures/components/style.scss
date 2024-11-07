@@ -14,3 +14,8 @@
     }
   }
 }
+
+.custom-bordered-table .ant-table-tbody > tr > td:nth-last-child(2),
+.custom-bordered-table .ant-table-thead > tr > th:nth-last-child(2) {
+  border-right: 2px solid #f0f0f0; /* Adjust the border width and color as per your preference */
+}

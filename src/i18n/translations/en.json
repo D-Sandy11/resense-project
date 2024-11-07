@@ -52,12 +52,12 @@
       "bankDetails": "Bank Accounts",
       "educationalUnits": "Educational Units",
       "boardOfStudies": "Board of Studies",
-      "approvalBasedModule": "Approval Based Module"
+      "approvalBasedModule": "Approval Based Modules"
     },
     "approvalBasedModule": {
       "requesterName": "Student",
-      "noLabel": "no",
-      "yesLabel": "yes",
+      "noLabel": "No",
+      "yesLabel": "Yes",
       "positionEmployeeLabel": "position-employee",
       "PositionName": "Position",
       "EmployeeName": "Employee",
@@ -72,7 +72,7 @@
       "employeePlaceHolder": "Select Employee(s)",
       "approvername": "approver",
       "approverLabel": "Select Approver",
-      "saveBtn": "Save",
+      "saveBtn": "Update",
       "cancelBtn": "Cancel",
       "approverMessage": "For each Approval Level, you must select at least one value under any of Position or Employee columns.",
       "addApproverLabel": "Add Approver Level",
@@ -80,7 +80,16 @@
       "IssuerLabel": "You must select at least one value under any of Position or Employee fields",
       "setText": "Set ",
       "processText": " Process",
-      "editText": "Edit "
+      "editText": "Edit ",
+      "pendingReview": "Note: By updating approver levels,",
+      "pendingRewiewOne": " all pending requests will go to the first approver",
+      "approverLevelHeader": "Approver Level",
+      "positionHeader": "Position",
+      "employeeHeader": "Employee",
+      "RequesterText": "Requester",
+      "positionEmployee": "Position/Employee",
+      "approverName": "Approver",
+      "levelTxt": "Level "
     },
     "uniInstDetails": {
       "title": "University/Institute Details",
@@ -199,7 +208,7 @@
       "a_diploma": "Diploma",
       "b_ug": "UG",
       "c_pg": "PG",
-      "d_phd": "PhD",
+      "d_phd": "Ph.D.",
       "noEducationLevels": "Education levels are not present for the selected academic year"
     },
     "academicMasters": {
@@ -217,7 +226,7 @@
         "mapSubFaculty": "Map Sub-faculty of Study",
         "facultyRequired": "Faculty of study is required",
         "minCharactersRequired": "Faculty name must be at least 3 characters",
-        "subFacultyRequired": "Sub-Faculty of study is required",
+        "subFacultyRequired": "Sub-faculty of study is required",
         "subFacultyMinRequired": "Please select at least one sub-faculty",
         "facultyOfStudyPlaceholder": "Enter faculty of study",
         "subFacultyPlaceholder": "Select sub-faculty of study"
@@ -241,11 +250,15 @@
         "createTitle": "Create Program Structure",
         "editTitle": "Edit Program Structure",
         "deleteTitle": "Delete Program Structure",
-        "setTitle": "Set AY wise placement for academic terms",
-        "editTermTitle": "Edit AY wise placement for academic terms",
-        "viewTitle": "AY wise placement for academic terms",
+        "setTitle": "Set AY-wise Placement of Academic Terms",
+        "editTermTitle": "Edit AY-wise Placement of Academic Terms",
+        "viewTitle": "AY wise Placement of Academic Terms",
         "mustBeGreaterThanZero": "No. of Credits must be greater than zero",
         "twoDecimalPlacesError": "Must have exactly two decimal places",
+        "confirmationPrimaryText": "Yes, Cancel",
+        "confirmationCancelText": "No, Go Back",
+        "confirmationTitle": "Confirm Action",
+        "confirmationMsg": "Are you sure you want to cancel?",
         "classYears": {
           "firstYear": "First Year",
           "secondYear": "Second Year",
@@ -264,7 +277,7 @@
         },
         "columns": {
           "programStructureName": "Program Structure Name",
-          "programDuration": "Program duration (Years)",
+          "programDuration": "Program Duration (Years)",
           "noOfClasses": "No. of Classes",
           "academicPattern": "Academic Pattern",
           "academicAndExamPattern": "Academic & Exam Pattern",
@@ -274,25 +287,35 @@
           "action": "Action",
           "ayWisePlacementOfTerms": "Ay-wise Placement of Terms"
         },
+        "placeholders": {
+          "programDuration": "Select Program Duration",
+          "noOfClasses": "Select No. of Classes",
+          "academicPattern": "Select Academic Pattern",
+          "academicAndExamPattern": "Select Academic & Exam Pattern",
+          "additionalMandatoryInternship": "Select Internship Option",
+          "internshipDuration": "Select the Internship Duration",
+          "promotionAlgorithmn": "Select Promotion Algorithm"
+        },
         "primaryInformation": "Primary Information",
         "programStructureName": "Program Structure Name",
         "programDuration": "Program Duration (Years)",
         "noOfClasses": "No. of Classes",
         "academicPattern": "Academic Pattern",
         "academicAndExamPattern": "Academic & Exam Pattern",
+        "academicAndExamPatternDetails": "Academic & Exam Pattern Details",
         "classDetails": "Class Details",
         "internshipDetails": "Internship Details",
         "additionalMandatoryInternship": "Additional Mandatory Internship (apart from regular curriculum)",
         "internshipDuration": "Internship Duration (Years)",
         "noOfCredits": "No. of Credits (if any)",
         "noOfCreditsPlaceholder": "Enter Number of Credits",
-        "promotionAlgorithmAndTermTypes": "Promotion Algorithm and Term Type(s)",
+        "promotionAlgorithmAndTermTypes": "Promotion Algorithm and Term Type",
         "promotionAlgorithmn": "Promotion Algorithmn",
         "termType": "Term Type(s)",
         "termTypeTooltip": "Add only if there are parallel odd batch(es)",
         "addProgram": "Add Program",
         "programStructureNameRequired": "Please Enter Name",
-        "programStructureNameAlphabetOnly": "Please enter a valid name with only letters and spaces.",
+        "programStructureNameAlphabetOnly": "Please enter a valid name with only letters, numbers and spaces.",
         "nameErrorMin": "Name should be greater than 2 characters",
         "nameErrorMax": "Name should be less than 20 characters",
         "programDurationRequired": "Please Enter Duration",
@@ -306,6 +329,21 @@
         "promotionAlgorithmnRequired": "Please Enter Promotion Algorithm",
         "term": "Term",
         "selectOption": "Select Option"
+      },
+      "minorQualTitle": {
+        "title": "Minor Qualification Titles",
+        "createButton": "+ Create Minor Qualification Titles",
+        "tableHeader": "Minor Qualification Title",
+        "createTitle": "Create Minor Qualification Titles",
+        "create": "Create",
+        "edit": "Edit",
+        "delete": "Delete Minor Qualification Title",
+        "addNew": "Add Minor Qualification Title",
+        "nameValidation": "Please enter the qualification title",
+        "createB": "Create",
+        "editB": "Edit Minor Qualification Title",
+        "placeholder": "Enter Minor Qualification Title",
+        "tit": "Title"
       }
     },
     "termDuration": {
@@ -394,7 +432,7 @@
       "deleteTitle": "Delete Department",
       "editTitle": "Edit Department",
       "eduUnit": " Educational Unit",
-      "closePromgram": "Close Department",
+      "closeDepartment": "Close Department",
       "departmentRequired": "Department Name is required",
       "departmentCodeRequired": "Department Code is required",
       "departmentCodeCharacter": "Department Code must be Four alphanumeric characters",
@@ -488,16 +526,21 @@
     },
     "program": {
       "departmentTitle": "Department-level Programs",
+      "bosProgramTitle": "BOS Programs",
       "createDepartmentTitle": "Create Department-level Program",
-      "editDepartmentTitle": "Edit Department-level Programs",
+      "createBosProgramTitle": "Create BOS Program",
+      "editBosTitle": "Edit BOS Program",
+      "editDepartmentTitle": "Edit Department-level Program",
       "viewDepartmentTitle": "View Department-level Program",
+      "viewBOSTitle": "View BOS Program",
       "instituteTitle": "Institute-level Programs",
       "createInstituteTitle": "Create Institute-level Program",
-      "editInstituteTitle": "Edit Institute-level Programs",
+      "editInstituteTitle": "Edit Institute-level Program",
       "viewInstituteTitle": "View Institute-level Program",
       "activeProgram": "Active Programs",
       "draftProgram": "Draft Programs ",
       "inactiveProgram": "Closed Programs ",
+      "searchPlaceholder": "Search Program",
       "button": {
         "createProgram": "Create Program",
         "saveDraft": "Save As Draft",
@@ -505,13 +548,17 @@
         "cancel": "Cancel",
         "create": "Create",
         "upload": "Upload",
-        "continue": "Continue"
+        "continue": "Continue",
+        "saveAndnext": "Save & Next"
       },
       "modalTitle": {
         "edit": "Edit Program",
         "delete": "Delete Program",
+        "bosDelete": "Delete BOS Program",
         "close": "Close Program",
-        "editclosed": "Edit Closed Program"
+        "editclosed": "Edit Closed Program",
+        "editDepartmentClosed": "Edit Department-level Closed Program",
+        "editInstituteClosed": "Edit Institute-level Closed Program"
       },
       "columns": {
         "programName": "Program Name",
@@ -524,20 +571,23 @@
         "programDuration": "Program Duration",
         "currentIntake": "Current Intake",
         "commencementYear": "Commencement Year",
-        "closureYear": "Closure Year"
+        "closureYear": "Closure Year",
+        "bos": "BOS"
       },
       "confirmModal": {
-        "title": "Cancel Program",
-        "message": "If you cancel, the added information will be lost. Are you sure you want to cancel program?"
+        "title": "Cancel Program Creation",
+        "bosTitle": "Cancel BOS Program Creation",
+        "message": "If you cancel, the added information will be lost. Are you sure you want to cancel Program Creation?"
       },
       "programInfo": {
         "programPrimary": "Program Primary Details",
-        "parentProgramfacultyTitle": "Parent program faculty and code details",
+        "parentProgramfacultyTitle": "Parent Program, Faculty and Code Details",
         "newSystemGenerated": "New - System Generated",
         "newEnterManually": "New - Enter Manually",
         "yes": "Yes",
         "no": "No",
-        "applicabilitydetails": "Applicability details",
+        "applicabilitydetails": "Applicability Details",
+        "uploadButton": "Click to Upload",
         "cbcsElectiveSystem": "Implementation of CBCS / Elective Course System",
         "enrollmentNumber": "For University/Board Enrolment No. i.e., PRN, URN, etc.",
         "instituteProgramCode": "This is the program code defined by regulatory authority.",
@@ -555,7 +605,7 @@
           "subFacultyOfStudy": "Sub-faculty of Study",
           "instituteProgramCode": "Institute Program Code (if applicable)",
           "blunodeProgramCode": "BluNode Program Code",
-          "firstYearDepartmentApplicable": "First-Year Department Applicable",
+          "firstYearDepartmentApplicable": "First Year Department Applicable",
           "branchTransferApplicable": "Branch Transfer Applicable",
           "cbcsElectiveSystem": "Implementation of CBCS / Elective Course System",
           "yearOfImplementation": "Year of Implementation",
@@ -579,7 +629,7 @@
           "parentProgram": "Please select parent program",
           "facultyOfStudy": "Please select faculty of study",
           "subFacultyOfStudy": "Please select sub-faculty of study",
-          "instituteProgramCodeAlphanumeric": "Institute program code must be alphanumeric",
+          "instituteProgramCodeAlphanumeric": "Institute program code must be 10 digit alphanumeric.",
           "blunodeProgramCode": "Please select BluNode program code",
           "blunodeProgramCodeInput": "Please Enter BluNode program code",
           "blunodeProgramCodeRegex": "Program code must be alphanumeric and 2-4 characters long",
@@ -588,6 +638,9 @@
           "cbcsElectiveSystem": "Please select if CBCS / Elective Course System",
           "yearOfImplementation": "Please select Year of Implementation",
           "documentUpload": "Please upload a Document"
+        },
+        "button": {
+          "uploadBtn": "Click to Upload"
         }
       },
       "programStructure": {
@@ -601,22 +654,34 @@
           "termDisplaypreference": "Please select term display preference"
         }
       },
+      "qualification": {
+        "title1": "Section A - Basic Qualification Title",
+        "title2": "Section B - Advance Qualification Title",
+        "heading": {
+          "multipleExit": "Multiple Exit",
+          "honors": "Honors"
+        },
+        "errorMsg": {
+          "pleaseSelectMultipleExit": "Please select multiple Exit."
+        }
+      },
       "closeProgram": {
         "closureYearLabel": "Closure Year",
         "closureYearMsg": "Please select closure year"
       },
       "stepper": {
         "label": {
-          "ProgramInfo": "Program Info",
+          "ProgramInfo": "Program Info.",
           "ProgramStructure": "Program Structure",
-          "QualificationTitle": "Qualification Title(Degree)",
-          "BatchWiseInfo": "Batch-wise Info"
+          "QualificationTitle": "Qualification Title (Degree)",
+          "BatchWiseInfo": "Batch-wise Info."
         }
       }
     },
     "boardOfStudies": {
       "title": "Board of Studies",
       "bos": "BOS",
+      "bosProgram": "BOS Programs",
       "name": "BOS Name",
       "code": "BOS Code",
       "facultyOfStudy": "Faculty of Study",
@@ -654,8 +719,9 @@
     "resendInvitation": "Resend Invitation",
     "cancelInvitation": "Cancel Invitation",
     "cancelButtonText": "Cancel",
+    "closeProgram": "Close Program",
+    "editCloseProgram": "Edit Closed Program",
     "create": "Create",
-    "closeProgram": "Close Department",
     "download": "Download Report",
     "setAywisePlacement": "Set Terms AY-wise",
     "editAywisePlacement": "Edit Terms AY-wise",
@@ -676,8 +742,10 @@
       "create": "Create",
       "set": "Set",
       "done": "Done",
+      "closeProgram": "Close Program",
       "save": "Save",
-      "next": "Next"
+      "next": "Next",
+      "editCloseProgram": "Update"
     }
   },
   "deleteConfirmationModalMsg": "Are you sure you want to delete ",
@@ -740,6 +808,130 @@
       "addPlaceholder": "Enter Appointment Type",
       "editModalTitle": "Edit Appointment Type",
       "deleteModalTitle": "Delete Appointment Type"
+    },
+    "salutations": {
+      "title": "Salutations",
+      "addNewSalutation": "+ New Salutation",
+      "import": "Import",
+      "index": "Salutation",
+      "create": "Create Salutations",
+      "addSalutation": "Add New Salutation",
+      "searchPlaceholder": "Search by Salutation",
+      "editb": "Edit Salutation",
+      "deleteb": "Delete Salutation",
+      "edit": "Edit Salutation",
+      "createBulkSalutationsTitle": "Create Bulk Salutations",
+      "name": "Name",
+      "valSal": "Please enter a salutation.",
+      "salPlaceHolder": "Enter Salutation"
+    },
+    "maritalStatus": {
+      "title": "Marital Statuses",
+      "addNewMaritalStatus": "+ New Marital Status",
+      "import": "Import",
+      "index": "Marital Status",
+      "create": "Create Marital Statuses",
+      "addMaritalStatus": "Add New Marital Status",
+      "searchPlaceholder": "Search by Marital Status",
+      "editb": "Edit Marital Status",
+      "deleteb": "Delete Marital Status",
+      "edit": "Edit Marital Status",
+      "createBulkMaritalStatus": "Create Bulk Marital Status"
+    },
+    "motherTongues": {
+      "title": "Mother Tongues",
+      "addNewMotherTongue": "+ New Mother Tongues",
+      "import": "Import",
+      "index": "Mother Tongue",
+      "create": "Create Mother Tongues",
+      "addMotherTongue": "Add New Mother Tongue",
+      "searchPlaceholder": "Search by Mother Tongue",
+      "editb": "Edit Mother Tongue",
+      "deleteb": "Delete Mother Tongue",
+      "edit": "Edit Mother Tongue",
+      "valInput": "Please enter Mother Tongue.",
+      "createBulkMotherTonguesTitle": "Create Bulk Mother Tongues",
+      "entMotTong": "Enter Mother Tongue"
+    },
+    "religions": {
+      "title": "Religions",
+      "addNewReligion": "+ New Religions",
+      "import": "Import",
+      "index": "Religion",
+      "create": "Create Religions",
+      "addReligion": "Add New Religion",
+      "searchPlaceholder": "Search by Religion",
+      "editb": "Edit Religion",
+      "deleteb": "Delete Religion",
+      "edit": "Edit Religion",
+      "entReligionVal": "Please enter a valid Religion.",
+      "entReligion": "Enter Religion",
+      "createBulkReligionsTitle": "Create Bulk Religions"
+    },
+    "casteCategories": {
+      "title": "Caste Categories",
+      "addNewCasteCategories": "+ New Caste Categories",
+      "import": "Import",
+      "index": "Caste Category",
+      "create": "Create Caste Categories",
+      "addCasteCategory": "Add New Caste Category",
+      "searchPlaceholder": "Search by Caste Category",
+      "editb": "Edit Caste Category",
+      "deleteb": "Delete Caste Category",
+      "edit": "Edit Caste Category",
+      "validation": "Please enter Caste Category.",
+      "entCasteCategory": "Enter Caste Category",
+      "createBulkCasteCategories": "Create Bulk Caste Categories"
+    },
+    "castes": {
+      "title": "Castes",
+      "addNewCaste": "+ New Castes",
+      "import": "Import",
+      "index": "Caste",
+      "create": "Create Castes",
+      "addCaste": "Add New Caste",
+      "searchPlaceholder": "Search by Caste",
+      "editb": "Edit Caste",
+      "deleteb": "Delete Caste",
+      "edit": "Edit Caste",
+      "religion": "Religion",
+      "caste": "Caste",
+      "entCaste": "Enter Caste",
+      "val1": "Please enter Caste",
+      "val2": "Please select a Religion",
+      "selReligion": "Select Religion",
+      "createBulkCastes": "Create Bulk Castes"
+    },
+    "employeeNumberSeries": {
+      "title": "Employee Number Series",
+      "addNewSeries": "+ New Series",
+      "searchPlaceholder": "Search by Series Name",
+      "serName": "Series Name",
+      "prefix": "Prefix",
+      "nextNumber": "Next Number",
+      "status": "Status",
+      "create": "Create Employee Number Series",
+      "serVal": "Please Enter Series Name",
+      "statusVal": "Please set the Status",
+      "descVal": "Please Enter the Description",
+      "prefixVal": "Please Enter the Prefix",
+      "desc": "Description",
+      "entSerName": "Enter Series Name",
+      "entPrefix": "Enter Prefix",
+      "active": "Active",
+      "inactive": "Inactive",
+      "digits": "Digits in Number",
+      "selDigits": "Select Digits",
+      "digitsVal": "Please select the Digits",
+      "nextNumberVal": "Please enter the Next Number",
+      "nextPreview": "Next Preview",
+      "nextNumberPlaceholder": "Next Number",
+      "2dig": "2 digits",
+      "3dig": "3 digits",
+      "4dig": "4 digits",
+      "5dig": "5 digits",
+      "selDigitsFirst": "Please select digits first",
+      "edit": "Edit Employee Number Series"
     }
   },
   "employeeFormFields": {
@@ -862,7 +1054,7 @@
         "accessRecordTitle": "Employee Details",
         "selectionTitle": "Selections",
         "createButton": "Create",
-        "nextButton": "Next",
+        "nextButton": "Continue",
         "cancelButton": "Cancel",
         "importButton": "Import",
         "employeeInformationStep": "Employee Information",
@@ -913,7 +1105,7 @@
         "employeeStatusDetailsTitle": "Employee Status Details",
         "numberPreferenceTitle": "Employee Number Preference",
         "saveButtonText": "Save",
-        "personalInformationTitle": "Personal information",
+        "personalInformationTitle": "Personal Information",
         "contactInformationTitle": "Contact Information",
         "firstNameField": "First Name",
         "firstNamePlaceholder": "Enter First Name",
@@ -1027,7 +1219,7 @@
       "invalidEmail": "This email is invalid",
       "placeholder": {
         "search": "Search by Name or Employee No.",
-        "mail": "Enter new Email Id",
+        "mail": "Enter new Email ID",
         "msg": "This field is required"
       }
     }
@@ -1228,13 +1420,13 @@
       }
     }
   },
-  "timetable":{
+  "timetable": {
     "title": "Timetable",
     "parent": "Academics",
     "childTitle1": "General Session",
     "generalSessionTitle": "Create General Session",
     "coulmnTitle": {
-      "generalSession": "General Session", 
+      "generalSession": "General Session",
       "action": "Action"
     },
     "placeholder": {
@@ -1251,22 +1443,22 @@
       "bulkImport": "Bulk Import"
     },
     "modal": {
-        "editModalTitle": "Edit General Session",
-        "deleteModalTitle": "Delete General Session",
-        "createGeneralSession": "General Session",
-        "createBulkGeneralSession": "Create Bulk  General Sessions",
-        "downloadAndUploadStep": "Download the Template & Upload Excel",
-        "previewAndImportStep": "Preview and Import Data",
-        "instructionsList1": "Do not edit/remove any column or shuffle the columns",
-        "instructionsList2": "Fill data for all the mandatory columns (marked with * are mandatory)",
-        "uploadDataListText1": "Download the",
-        "uploadDataListText2": "Read the upload instructions on the right before uploading",
-        "uploadDataListText3": "Fill the information in excel template",
-        "uploadDataListText4": "Upload the Excel Sheet",
-        "uploadExcelText": "Upload Excel File",
-        "uploadDataTitle": "Upload Data",
-        "excelTemplateText": "Excel Template",
-        "instructionsTitle": "Instructions"
+      "editModalTitle": "Edit General Session",
+      "deleteModalTitle": "Delete General Session",
+      "createGeneralSession": "General Session",
+      "createBulkGeneralSession": "Create Bulk  General Sessions",
+      "downloadAndUploadStep": "Download the Template & Upload Excel",
+      "previewAndImportStep": "Preview and Import Data",
+      "instructionsList1": "Do not edit/remove any column or shuffle the columns",
+      "instructionsList2": "Fill data for all the mandatory columns (marked with * are mandatory)",
+      "uploadDataListText1": "Download the",
+      "uploadDataListText2": "Read the upload instructions on the right before uploading",
+      "uploadDataListText3": "Fill the information in excel template",
+      "uploadDataListText4": "Upload the Excel Sheet",
+      "uploadExcelText": "Upload Excel File",
+      "uploadDataTitle": "Upload Data",
+      "excelTemplateText": "Excel Template",
+      "instructionsTitle": "Instructions"
     },
     "errorMessage": {
       "generalSessionRequired": "General Session is a required Field"
@@ -1482,5 +1674,127 @@
     "edit": "Edit",
     "delete": "Delete",
     "markInactive": "Mark Inactive"
+  },
+  "programManagement": {
+    "title": "Program Management",
+    "childTitle1": "Curriculum Schemes",
+    "validations": {
+      "programSelection": "Please select a program"
+    },
+    "curriculum-scheme": {
+      "cs": "Curriculum Scheme",
+      "ubs": "University BOS Schemes",
+      "non-bos": "Non-BOS / Institute BOS Schemes",
+      "scheme-info": "Scheme Info.",
+      "honors": "Honors",
+      "bos-minors": "BOS Minors",
+      "minors": "Minors",
+      "cloneScheme": "Clone Scheme",
+      "newScheme": "+ New Scheme",
+      "edit": "Edit Curriculum Scheme",
+      "delete": "Delete Curriculum Scheme",
+      "scheme-name": "Curriculum Scheme Name",
+      "scheme-code": "Scheme Code",
+      "scheme-type": "Scheme Type",
+      "scheme-approval-date": "Scheme Approval Date",
+      "mapped-programs": "Mapped Program(s)",
+      "m-programs": "Map Program(s)",
+      "cloneUsing": "Clone Using",
+      "placeholder": {
+        "scheme-name": "Enter Scheme Name",
+        "scheme-code": "Enter Scheme Code",
+        "scheme-type": "Enter Scheme Type",
+        "approval-date": "Select Date",
+        "curr-scheme": "Select Curriculum Scheme"
+      },
+      "validation": {
+        "schemeCode": "Curriculum Scheme Code must be 2-6 alphanumeric characters"
+      },
+      "newSchemeDetails": "New Scheme Details",
+      "scheme-details": "Scheme Details",
+      "newCurrScheme": "New Curriculum Scheme",
+      "curriculumSchemeName": "Curriculum Scheme Name",
+      "schemeCode": "Scheme Code",
+      "schemeType": "Scheme Type",
+      "schemeApprovalDate": "Scheme Approval Date",
+      "programs": "Programs",
+      "addProgram": "Add Program",
+      "createUnivBOSScheme": "Create University BOS Scheme",
+      "createNONBOSInstituteScheme": "Create Non-BOS/Institute BOS Scheme",
+      "editUnivBOSScheme": "Edit University BOS Scheme",
+      "editNONBOSInstituteScheme": "Edit Non-BOS/Institute BOS Scheme"
+    },
+    "honors": {
+      "title": "Honors",
+      "code": "Honors Code",
+      "program": "Program",
+      "edit": "Edit Honors",
+      "delete": "Delete Honors",
+      "create": "Create Honors",
+      "programDetails": "Program Details",
+      "prefixCodeError": "Prefix Scheme Code & Program Code",
+      "name": "Name",
+      "validationName1": "Please enter the name",
+      "validationCode1": "Please enter the code",
+      "placeHolderCode": "Enter BOS Minor Code",
+      "addHonor": "Add Honor",
+      "tier1": "Tier I",
+      "tier2": "Tier II",
+      "minorQualTitle": "Minor Qualification Title",
+      "minorQualValidation1": "Please select a qualification title",
+      "selQualTitle": "Select Qualification Title",
+      "entHonName": "Enter Honor Name",
+      "plEntHonorCode": "Please enter the honor code"
+    },
+    "bos-minors": {
+      "title": "BOS Minors",
+      "name": "BOS Minor",
+      "code": "BOS Minor Code",
+      "bos": "BOS",
+      "minor-type": "Minor Type",
+      "minor_qual_title": "Minor Qualification Title",
+      "createBOS": "Create BOS Minors",
+      "createBOSModalTitle": "Create BOS Minor",
+      "programDetails": "Program Details",
+      "Compulsory": "Compulsory",
+      "Optional": "Optional",
+      "addMinors": "Add Minors",
+      "bosMinorVal1": "Please enter BOS Minor",
+      "bosMinorVal2": "Please enter BOS Minor Code",
+      "codeValidation1": "Code must be 0-10 alphanumeric characters",
+      "placeholderName": "Enter BOS Minor",
+      "editb": "Edit BOS Minor",
+      "deleteb": "Delete BOS Minor",
+      "add-bos-minor": "Add Minor",
+      "entBosMinorCode": "Enter BOS Minor Code",
+      "minorQualValidation1": "Please select a qualification title",
+      "selQualTitle": "Select Qualification Title"
+    },
+    "minors": {
+      "title": "Minors",
+      "create": "Create Minors",
+      "eduUnit": "Educational Unit",
+      "minor_name": "Minor Name",
+      "minor_code": "Minor Code",
+      "bos_minor": "BOS Minor",
+      "minor_type": "Minor Type",
+      "offered_by": "Offered By",
+      "minor_qual_title": "Minor Qualification Title",
+      "compulsory": "Compulsory",
+      "optional": "Optional",
+      "createModal": "Create Minor",
+      "addMinor": "Add Minor",
+      "selMinorQualTitle": "Select Minor Qualification Title",
+      "plEntBOSMinorCode": "Please enter BOS Minor Code",
+      "minor": "Minor",
+      "plEntBOSMinor": "Please enter BOS Minor",
+      "selBOSMinor": "Select BOS Minor",
+      "entBOSMinor": "Enter BOS Minor",
+      "prefixCodeDeptCode": "Prefix scheme code & department code",
+      "entMinCode": "Enter Minor Code",
+      "editM": "Edit Minor",
+      "deleteM": "Delete Minor"
+    },
+    "noCurriculumSchemesCreatedYet": "No Curriculum Schemes created yet!"
   }
 }

@@ -64,7 +64,7 @@ const ErpCoordinatorsTabComponent: React.FC = () => {
             </AntdFlex>
           </AntdFlex>
           <AntdFlex className="flex-1 ovf-y flex-column rs-page-content">
-            <AntdFlex vertical>
+            <AntdFlex vertical className="flex-1 ovf-y">
               <CustomTabs
                 items={erpCoordinatorTypesTabItems}
                 className="rs-tab-level1 rs-tab-level-with-top-body-margin"

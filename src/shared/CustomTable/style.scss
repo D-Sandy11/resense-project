@@ -75,6 +75,10 @@
         padding: 0.5rem 1rem;
         min-width: 9.25rem;
         width: fit-content;
+
+        &.ant-table-selection-column {
+          min-width: unset;
+        }
       }
 
       tr {
@@ -169,6 +173,9 @@
   }
 }
 
+.ant-table-row-selected > .ant-table-cell {
+  background-color: var(--light) !important;
+}
 .pagination-total {
   position: absolute;
   left: 10px;

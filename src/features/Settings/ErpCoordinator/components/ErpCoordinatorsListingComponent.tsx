@@ -194,12 +194,13 @@ const ErpCoordinatorsListingComponent: React.FC<IErpCoordinatorsListingComponent
           </AntdFlex>
         </AntdFlex>
       </AntdFlex>
-      <AntdFlex>
+      <AntdFlex className="flex-1 ovf-y">
         {isErpCoordinatorsListLoading ? (
           <CustomSpinner />
         ) : (
           <CustomTable
-            className="wp100"
+            className="rs-org-table rs-org-scroll-table"
+            scroll={{ x: true, y: "true" }}
             dataSource={erpCoordinatorsList?.data || []}
             columns={
               (currentPath === ACADEMIC

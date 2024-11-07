@@ -3,6 +3,10 @@ export const GREEN = "green";
 export const RED = "red";
 export const BLUE = "blue";
 
+export const NA = "NA";
+export const YES = "yes";
+export const NO = "no";
+
 //faculty action constants
 export const EDIT_FACULTY = "Edit";
 export const DELETE_FACULTY = "Delete";
@@ -21,6 +25,8 @@ export const DEACTIVATE = "deactivate";
 export const RESEND_INVITATION = "resendInvitation";
 export const CANCEL_INVITATION = "cancelInvitation";
 export const CLOSE_PROGRAM = "closeProgram";
+export const EDIT_CLOSE_PROGRAM = "editCloseProgram";
+
 export const SET = "set";
 export const VIEW = "view";
 export const EDIT_TERM = "editTerm";
@@ -54,6 +60,8 @@ export const ADDITIONAL_MANDATORY_INTERNSHIP_DURATIONS_CONSTANTS = "additional_m
 export const CLASS_DURATIONS_CONSTANTS = "class_durations";
 export const FINAL_EXAM_CONDUCTIONS_CONSTANTS = "final_exam_conductions";
 export const CUSTOM_ACADEMIC_EXAM_PATTERN_CONSTANTS = "custom_academic_exam_pattern";
+export const PROGRAM_TYPES = "program_types";
+export const TERM_DISPLAY_PREFERENCE = "term_display_pref";
 
 //Term Duration constants
 export const TERM_DURATION_LIST = "termDurationList";

@@ -37,7 +37,7 @@ const BasicDetailsEditModal: React.FC<IbasicDetailsEditModal> = ({
     <AntdForm layout="vertical">
       <AntdRow>
         <AntdCol span={24}>
-          <AntdFlex vertical gap={22}>
+          <AntdFlex vertical gap={20}>
             <AntdFlex>
               <Text className="fw-medium">{translator("settings.uniInstDetails.name")}</Text>
             </AntdFlex>
@@ -82,7 +82,7 @@ const BasicDetailsEditModal: React.FC<IbasicDetailsEditModal> = ({
 
           <AntdDivider className="m-0" />
 
-          <AntdFlex vertical gap={22} className="pt-1">
+          <AntdFlex vertical gap={20} className="pt-1">
             <AntdFlex>
               <Text className="fw-medium">{translator("settings.uniInstDetails.address")}</Text>
             </AntdFlex>
@@ -185,7 +185,7 @@ const BasicDetailsEditModal: React.FC<IbasicDetailsEditModal> = ({
 
           <AntdDivider className="m-0" />
 
-          <AntdFlex vertical className="pt-1" gap={22}>
+          <AntdFlex vertical className="pt-1" gap={20}>
             <AntdFlex>
               <Text className="fw-medium">{translator("settings.uniInstDetails.contact")}</Text>
             </AntdFlex>
@@ -223,7 +223,7 @@ const BasicDetailsEditModal: React.FC<IbasicDetailsEditModal> = ({
             </AntdFlex>
           </AntdFlex>
           <AntdDivider className="mt-0" />
-          <AntdFlex vertical gap={22}>
+          <AntdFlex vertical gap={20}>
             <AntdFlex>
               <Text className="fw-medium">{translator("settings.uniInstDetails.establishment")}</Text>
             </AntdFlex>
@@ -237,7 +237,7 @@ const BasicDetailsEditModal: React.FC<IbasicDetailsEditModal> = ({
 
           <AntdDivider />
 
-          <AntdFlex vertical className="pb-1" gap={22}>
+          <AntdFlex vertical className="pb-1" gap={20}>
             <AntdFlex>
               <Title level={5}>{translator("settings.uniInstDetails.orgLogo")}</Title>
             </AntdFlex>

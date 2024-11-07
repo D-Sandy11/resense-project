@@ -20,7 +20,6 @@ interface CustomModalProps {
   isDanger?: boolean;
   secondaryButtonText?: string;
   cancelText?: string;
-  handleSecondaryButtonClick?: () => void;
   handleOnCancel: () => void;
   className?: string;
   centered?: boolean;

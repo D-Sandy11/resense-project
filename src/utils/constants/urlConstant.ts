@@ -77,6 +77,17 @@ export const TERM_DURATION_URL = {
   FETCH_ACADEMIC_YEARS: "org_academic_years/added_unadded_years",
   ADD_UPDATE_ACADEMIC_PATTERN: "term_durations",
 };
+
+//programs
+export const PROGRAMS = "programs";
+export const VALIDATE_NAME_OF_PROGRAM = "programs/check_uniqueness";
+export const FETCH_DEPARTMENT_OPTIONS = "programs/list_of_departments";
+export const FETCH_ALL_DEPARTMENTS = "departments?type=f";
+
+export const FETCH_COMMENCEMENT_YRS = "academic_years";
+export const FETCH_FACULTY_SUBFACULTY_OPTIONS = "programs/list_of_faculty_sub_faculty";
+export const FETCH_AFFILIATION_TYPE_OPTIONS = "organisations/dropdown_data";
+
 // FormFields APIs
 export const FORMFIELDS = "employee_form_fields";
 
@@ -139,6 +150,51 @@ export const ACCESS_RIGHTS_API_ENDPOINTS = {
   CREATE_MULTIPLE: "create_multiple",
   CREATE_MULTIPLE_BY_EDU_LEVEL: "create_multiple_by_edu_level",
   DEFAULT_ACCESS_RIGHTS: "default_access_rights",
+};
+
+//BOS Program
+export const BOS_PROGRAM_API_ENDPOINTS = {
+  // PROGRAM_DROPDOWN_GETDATA: "programs/:uid",
+  PROGRAM_DROPDOWN: "programs?type=bos_program",
+  BOS_DROPDOWN: "board_of_studies?type=f",
+  GET_BOS_DATA: "programs",
+};
+
+// Curriculum Schemes
+export const CURRICULUM_SCHEMES = "curriculum_schemes";
+export const SCHEME_HONORS = "scheme_honors";
+export const MINOR_QUALIFICATION_TITLE = "minor_qual_titles";
+export const SCHEME_BOS_MINORS = "scheme_bos_minors";
+export const SCHEME_MINORS = "scheme_minors";
+export const OFFERED_BY = "scheme_minors/offered_by_list";
+export const MINORS_LIST = "scheme_minors/minor_list";
+
+export const EMPLOYEE_MASTERS = {
+  EMP_SALUTATIONS: "salutations",
+  DOWNLOAD_BULK_SALUTATIONS: "salutations/bulk_template",
+  UPLOAD_BULK_SALUTATION: "salutations/bulk_create",
+
+  EMP_MARITAL_STATUS: "marital_statuses",
+  DOWNLOAD_BULK_MARITAL_STATUS: "marital_statuses/bulk_template",
+  UPLOAD_BULK_MARITAL_STATUS: "marital_statuses/bulk_create",
+
+  EMP_MOTHER_TONGUES: "mother_tongues",
+  DOWNLOAD_BULK_MOTHER_TONGUES: "mother_tongues/bulk_template",
+  UPLOAD_BULK_MOTHER_TONGUE: "mother_tongues/bulk_create",
+
+  EMP_RELIGIONS: "religions",
+  DOWNLOAD_BULK_RELIGIONS: "religions/bulk_template",
+  UPLOAD_BULK_RELIGIONS: "religions/bulk_create",
+
+  EMP_CASTE_CATEGORIES: "caste_categories",
+  DOWNLOAD_BULK_CASTE_CATEGORIES: "caste_categories/bulk_template",
+  UPLOAD_BULK_CASTE_CATEGORIES: "caste_categories/bulk_create",
+
+  EMP_CASTES: "castes",
+  DOWNLOAD_BULK_CASTES: "castes/bulk_template",
+  UPLOAD_BULK_CASTES: "castes/bulk_create",
+
+  EMP_NUMBER_SERIES: "employee_number_series",
 };
 
 export const GENERAL_SESSION_URL = "general_sessions";

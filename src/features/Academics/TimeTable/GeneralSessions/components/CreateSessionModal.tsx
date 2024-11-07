@@ -6,7 +6,6 @@ import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 
 import { IGeneralSessionModalBody } from "../GeneralSession";
 import { NAME } from "../constants";
-
 const CreateGeneralSessionModal: React.FC<IGeneralSessionModalBody> = ({ form, formName, handleFormSubmit }) => {
   return (
     <AntdForm form={form} layout="vertical" name={formName} onFinish={handleFormSubmit}>

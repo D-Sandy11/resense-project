@@ -52,10 +52,10 @@ interface IClassDetailData {
   key?: string | number | undefined;
   uid: string | number;
   class_name: string;
-  class_duration: string | number;
-  no_of_academic_terms: string | number;
-  final_exam_applicable: string;
-  final_exam_conduction: string;
+  class_duration?: string | number;
+  no_of_academic_terms?: string | number;
+  final_exam_applicable?: string;
+  final_exam_conduction?: string;
 }
 
 interface ITermTypeData {
@@ -245,4 +245,56 @@ interface IFetchAcademicYearResponse {
   success: boolean;
   data: { attributes: IAcademicAttrivutes };
   message: string;
+}
+
+//update program structure
+
+interface IUpdateProgramStructureRequest {
+  uid: string | undefined;
+  params: {
+    program_structure: IProgramStructure;
+    academic_exam_pattern: IClassDetailData[];
+  };
+}
+interface IUpdatesProgramStructureResponse {
+  success: boolean;
+  data: IProgramStructure;
+  message: string;
+}
+
+//delete program structure
+interface IDeleteProgramStructureResponse {
+  success: boolean;
+  data: IProgramStructure;
+  message: string;
+}
+
+//validate program name
+
+interface IValidateProgramNameRequest {
+  program_structure: {
+    name: string;
+  };
+}
+interface IValidateProgramNameResponse {
+  success: boolean;
+  data: string;
+  message: string;
+}
+
+//Fetch program structure
+interface IFetchProgramStructurRequest {
+  uid: string | undefined;
+}
+
+interface IFetchProgramStructurResponse {
+  success: boolean;
+  data: { attributes: IProgramStructure };
+  message: string;
+}
+
+//fetch program structure constant
+
+interface IFetchProgramStructurConstantRequest {
+  value: string[];
 }

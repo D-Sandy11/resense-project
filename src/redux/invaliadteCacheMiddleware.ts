@@ -32,7 +32,17 @@ import accessRightsEmployeeApi from "@/features/Settings/AccessRights/Employees/
 import accessRightsPositionsApi from "@/features/Settings/AccessRights/Positions/api";
 import userAccessRightsUserTypesApi from "@/features/Settings/AccessRights/UserTypes/api";
 
+import salutationsApi from "@/features/Employees/EmployeesSettings/Masters/Salutations/api";
+import maritalStatusApi from "@/features/Employees/EmployeesSettings/Masters/MaritalStatus/api";
+import motherTonguesApi from "@/features/Employees/EmployeesSettings/Masters/MotherTongues/api";
+import religionsApi from "@/features/Employees/EmployeesSettings/Masters/Religions/api";
+import casteCategoriesApi from "@/features/Employees/EmployeesSettings/Masters/CasteCategories/api";
+import castesApi from "@/features/Employees/EmployeesSettings/Masters/Castes/api";
+import employeeNumberSeriesApi from "@/features/Employees/EmployeesSettings/Masters/EmployeeNumberSeries/api";
+
 import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
+import curriculumSchemesApi from "@/features/Academics/ProgramManagement/CurriculumScheme/api";
+import minorQualificationTitlesApi from "@/features/Settings/AcademicMasters/MinorQualificationTitles/api";
 import generalSessionApi from "@/features/Academics/TimeTable/GeneralSessions/api";
 import academicHolidaysApi from "@/features/Academics/TimeTable/AcademicHolidays/api";
 
@@ -54,13 +64,24 @@ const {
   BOARD_OF_STUDY_DROPDOWN,
   QUESTION_BANK_DROPDOWN,
   DIFFICULTY_LEVEL,
+  MINOR_QUAL,
+  MINOR_QUAL_LIST,
+
+  SALUTATIONS,
+  MARITAL_STATUS,
+  MOTHER_TONGUES,
+  RELIGIONS,
+  CASTE_CATEGORIES,
+  CASTES,
+  EMPLOYEE_NUMBER_SERIES,
   GENERAL_SESSION,
   ACADEMIC_HOLIDAYS,
 } = API_TAG_TYPES;
 
 // Middleware to watch for changes and invalidate cache
 
-const { DEPARTMENT, UNIVERSITY, ACCESS_RIGHTS_LIST } = API_TAG_TYPES;
+const { DEPARTMENT, UNIVERSITY, ACCESS_RIGHTS_LIST, CURRICULUM_SCHEMES_API, HONORS_API, FETCH_CURRICULUM_SCHEMES } =
+  API_TAG_TYPES;
 
 const invalidateCacheMiddleware = (storeAPI: any) => (next: any) => (action: any) => {
   const result = next(action);
@@ -97,6 +118,8 @@ const invalidateCacheMiddleware = (storeAPI: any) => (next: any) => (action: any
     storeAPI.dispatch(questionBankApi.util.invalidateTags([DIFFICULTY_LEVEL]));
     storeAPI.dispatch(toolsApi.util.invalidateTags([TOOLS_API]));
     storeAPI.dispatch(boardOfStudyApi.util.invalidateTags([BOARD_OF_STUDY_DROPDOWN]));
+    storeAPI.dispatch(questionBankApi.util.invalidateTags([QUESTION_BANK_DROPDOWN]));
+
     storeAPI.dispatch(generalSessionApi.util.invalidateTags([GENERAL_SESSION]));
     storeAPI.dispatch(academicHolidaysApi.util.invalidateTags([ACADEMIC_HOLIDAYS]));
     storeAPI.dispatch(accessRightsApi.util.invalidateTags([ACCESS_RIGHTS_LIST]));
@@ -105,7 +128,25 @@ const invalidateCacheMiddleware = (storeAPI: any) => (next: any) => (action: any
     storeAPI.dispatch(accessRightsEmployeeApi.util.invalidateTags(["multipleEmployeeList"]));
     storeAPI.dispatch(accessRightsPositionsApi.util.invalidateTags(["positionsList"]));
     storeAPI.dispatch(userAccessRightsUserTypesApi.util.invalidateTags(["getUserTypesAccessRights"]));
+    storeAPI.dispatch(curriculumSchemesApi.util.invalidateTags([CURRICULUM_SCHEMES_API]));
+    storeAPI.dispatch(curriculumSchemesApi.util.invalidateTags([HONORS_API]));
+    storeAPI.dispatch(curriculumSchemesApi.util.invalidateTags([FETCH_CURRICULUM_SCHEMES]));
+    storeAPI.dispatch(minorQualificationTitlesApi.util.invalidateTags([MINOR_QUAL_LIST]));
+    storeAPI.dispatch(minorQualificationTitlesApi.util.invalidateTags([MINOR_QUAL]));
     storeAPI.dispatch(questionBankApi.util.invalidateTags([QUESTION_BANK_DROPDOWN]));
+
+    storeAPI.dispatch(salutationsApi.util.invalidateTags([SALUTATIONS]));
+    storeAPI.dispatch(maritalStatusApi.util.invalidateTags([MARITAL_STATUS]));
+    storeAPI.dispatch(motherTonguesApi.util.invalidateTags([MOTHER_TONGUES]));
+    storeAPI.dispatch(religionsApi.util.invalidateTags([RELIGIONS]));
+    storeAPI.dispatch(casteCategoriesApi.util.invalidateTags([CASTE_CATEGORIES]));
+    storeAPI.dispatch(castesApi.util.invalidateTags([CASTES]));
+    storeAPI.dispatch(employeeNumberSeriesApi.util.invalidateTags([EMPLOYEE_NUMBER_SERIES]));
+    storeAPI.dispatch(curriculumSchemesApi.util.invalidateTags([CURRICULUM_SCHEMES_API]));
+    storeAPI.dispatch(curriculumSchemesApi.util.invalidateTags([HONORS_API]));
+    storeAPI.dispatch(curriculumSchemesApi.util.invalidateTags([FETCH_CURRICULUM_SCHEMES]));
+    storeAPI.dispatch(minorQualificationTitlesApi.util.invalidateTags([MINOR_QUAL_LIST]));
+    storeAPI.dispatch(minorQualificationTitlesApi.util.invalidateTags([MINOR_QUAL]));
   }
 
   return result;

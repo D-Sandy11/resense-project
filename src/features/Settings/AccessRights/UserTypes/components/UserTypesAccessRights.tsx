@@ -19,7 +19,7 @@ const UserTypesAccessRightsModal: React.FC<IUserTypesAccessRightsModal> = ({
   accessRightsData,
 }) => {
   return (
-    <AntdFlex vertical>
+    <AntdFlex vertical style={{ height: "100%" }}>
       <AntdFlex vertical gap="small" className="mb-0.5">
         <Text className="form-label-text fs-3">{translator("accessRights.userTypes.userType")}</Text>
         <Text className="form-text fs-4">{userType}</Text>
@@ -27,15 +27,14 @@ const UserTypesAccessRightsModal: React.FC<IUserTypesAccessRightsModal> = ({
 
       {/* edit mode */}
       <AntdDivider />
-      <AntdFlex vertical gap="small">
-        {accessRightsData && (
-          <AccessRightsTable
-            accessRigthsData={accessRightsData}
-            getAccessRightsData={getAccessRightsData}
-            mode={"edit"}
-          />
-        )}
-      </AntdFlex>
+
+      {accessRightsData && (
+        <AccessRightsTable
+          accessRigthsData={accessRightsData}
+          getAccessRightsData={getAccessRightsData}
+          mode={"edit"}
+        />
+      )}
     </AntdFlex>
   );
 };
