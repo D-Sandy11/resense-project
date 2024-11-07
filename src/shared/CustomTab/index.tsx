@@ -51,9 +51,9 @@ const Tabs: React.FC<TabsComponentProps> = ({
       <>
         <AntdFlex justify="space-between">
           <AntdInput
-            className="rs-search-box mr-1 fs-2 py-0.5 rs-search-box-clear"
+            className="rs-search-box mr-1 fs-3 py-0.5 rs-search-box-clear"
             placeholder={searchPlaceHolderText}
-            prefix={<SearchOutlined style={{ color: themeConfig.token.secondaryGrey }} />}
+            prefix={<SearchOutlined className="pr-0.5" style={{ color: themeConfig.token.secondaryGrey }} />}
             onChange={(e) => {
               if (handleOnClickSearch) {
                 handleOnClickSearch(e.target.value);

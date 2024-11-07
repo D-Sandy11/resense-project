@@ -106,9 +106,9 @@ const Settings: React.FC = () => {
                 {translator("settings.settingsSidebarTitle")}
               </AntdTypography.Title>
               <AntdInput
-                className="rs-search-box rs-search-box-sm fs-2 py-0.5 rs-search-box-clear"
+                className="rs-search-box rs-search-box-sm fs-3 p-0.5 rs-search-box-clear"
                 placeholder={translator("settings.searchInputText")}
-                prefix={<SearchOutlined style={{ color: themeConfig.token.secondaryGrey }} />}
+                prefix={<SearchOutlined className="pr-0.5" style={{ color: themeConfig.token.secondaryGrey }} />}
                 onBlur={(event) => handleOnSearch(event.target.value)}
                 onChange={(event) => handleOnSearch(event.target.value)}
                 allowClear

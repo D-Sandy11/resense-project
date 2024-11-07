@@ -54,10 +54,10 @@ const CustomFilterSelector: React.FC<ICustomFilterSelector> = ({ column, title, 
     <AntdMenu>
       <AntdMenu.Item>
         <AntdInput
-          className="rs-search-box fs-2 py-0.5 rs-search-box-clear"
+          className="rs-search-box fs-3 p-0.5 rs-search-box-clear"
           placeholder={translator("customColumnFilters.searchPlaceholder")}
           value={searchValue}
-          prefix={<SearchOutlined style={{ color: themeConfig.token.secondaryGrey }} />}
+          prefix={<SearchOutlined className="pr-0.5" style={{ color: themeConfig.token.secondaryGrey }} />}
           onChange={(e) => setSearchValue(e.target.value)}
           allowClear
         />
