@@ -31,7 +31,7 @@ const academicHolidaysApi = createApi({
   endpoints: (builder) => ({
     getHolidays: builder.query<IAcademicHolidaysResponseData, { calendar_year: string; edu_unit_uid: string }>({
       query: ({ calendar_year, edu_unit_uid }) => ({
-        url: `${ACADEMIC_HOLIDAYS_URL}?calendar_year=${calendar_year}&edu_unit_uid=${edu_unit_uid}`,
+        url: `${ACADEMIC_HOLIDAYS_URL}?calender_year=${calendar_year}&edu_unit_uid=${edu_unit_uid}`,
         method: "GET",
       }),
       providesTags: [ACADEMIC_HOLIDAYS],
