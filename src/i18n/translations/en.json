@@ -1445,12 +1445,12 @@
   }, 
   "academicHolidays": {
     "title": "Academic Holidays",
-    "notAvailable": "Please set the Establishment Year in order to use this dashboard",
     "breadcrumb": {
       "parent": "Academics",
       "child": "Timetable",
       "page": "Academic Holidays"
     },
+    "notAvailable": "Please set the Starting Academic Year in order to use this dashboard",
     "labels": {
       "educationalUnit": "Educational Unit",
       "calendarYear": "Calendar Year",
@@ -1463,7 +1463,9 @@
       "year": "Calendar Year",
       "holidayName": "Holiday Name",
       "date": "Date",
-      "bulkImport":"Bulk Operations"
+      "bulkImport":"Bulk Operations",
+      "editHoliday": "Edit Holiday",
+      "deleteHoliday": "Delete Holiday"
     },
     "required": {
       "educationalUnit": "Educational unit is required",

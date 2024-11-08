@@ -48,7 +48,7 @@ const AcademicHolidaysActionPopoverComponent: React.FC<IAcademicHolidaysActionsM
                     <Item
                       name={EDU_UNIT}
                       rules={[
-                        { required: true, message: translator("timetable.validationMessage.edit") },
+                        { required: true, message: translator("academicHolidays.required.educationalUnit") },
                         {
                           validator: (_, value) => {
                             if (!value) {
@@ -61,7 +61,7 @@ const AcademicHolidaysActionPopoverComponent: React.FC<IAcademicHolidaysActionsM
                     >
                       <AntdSelect
                         disabled
-                        placeholder={translator("timetable.placeholder.editgeneralSessionplaceholder")}
+                        placeholder={translator("academicHolidays.placeholder.selectEducationaList")}
                       />
                     </Item>
                   </AntdCol>
@@ -70,33 +70,33 @@ const AcademicHolidaysActionPopoverComponent: React.FC<IAcademicHolidaysActionsM
 
               <AntdRow>
                 <AntdCol span={12}>
-                  <CustomAsteriskMark value={translator("academicHoliday.modal.year")} />
+                  <CustomAsteriskMark value={translator("academicHolidays.modal.year")} />
                   <AntdForm.Item
                     required
                     name={YEAR}
                     rules={[
                       {
                         required: true,
-                        message: translator("timetable.errorMessage.generalSessionRequired"),
+                        message: translator("academicHolidays.required.year"),
                       },
                     ]}
                   >
                     <AntdSelect
                       className="wp100"
-                      placeholder={translator("employee.employeeRecord.modal.genderPlaceholder")}
+                      placeholder={translator("academicHolidays.placeholder.selectCalendarYear")}
                       disabled
                     />
                   </AntdForm.Item>
                 </AntdCol>
               </AntdRow>
 
-              <AntdRow className="px-0.5">
+              <AntdRow className="">
                 <AntdCol span={12}>
-                  <CustomAsteriskMark value={translator("academicHoliday.modal.holidayName")} />
+                  <CustomAsteriskMark value={translator("academicHolidays.modal.holidayName")} />
                   <Item
                     name={NAME}
                     rules={[
-                      { required: true, message: translator("timetable.validationMessage.edit") },
+                      { required: true, message: translator("academicHolidays.required.holidayName") },
                       {
                         validator: (_, value) => {
                           if (!value) {
@@ -107,20 +107,20 @@ const AcademicHolidaysActionPopoverComponent: React.FC<IAcademicHolidaysActionsM
                       },
                     ]}
                   >
-                    <AntdInput placeholder={translator("timetable.placeholder.editgeneralSessionplaceholder")} />
+                    <AntdInput placeholder={translator("academicHolidays.placeholder.holidayName")} />
                   </Item>
                 </AntdCol>
               </AntdRow>
               <AntdRow>
                 <AntdCol span={12}>
-                  <CustomAsteriskMark value={translator("academicholidays.modal.date")} />
+                  <CustomAsteriskMark value={translator("academicHolidays.modal.date")} />
                   <AntdForm.Item
                     required
                     name={DATE}
                     rules={[
                       {
                         required: true,
-                        message: translator("timetable.errorMessage.generalSessionRequired"),
+                        message: translator("academicHolidays.required.date"),
                       },
                     ]}
                   >
@@ -129,7 +129,7 @@ const AcademicHolidaysActionPopoverComponent: React.FC<IAcademicHolidaysActionsM
                       format="DD-MM-YYYY"
                       minDate={dateRange?.minDate}
                       maxDate={dateRange?.maxDate}
-                      placeholder={translator("employee.employeeRecord.modal.appointmentDatePlaceholder")}
+                      placeholder={translator("academicHolidays.placeholder.date")}
                     />
                   </AntdForm.Item>
                 </AntdCol>

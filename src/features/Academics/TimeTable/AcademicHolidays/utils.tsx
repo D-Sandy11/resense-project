@@ -52,13 +52,13 @@ export const programActionList = () => [
   {
     key: EDIT,
     value: "modal.edit",
-    modalTitle: "timetable.modal.editModalTitle",
+    modalTitle: "academicHolidays.modal.editHoliday",
   },
   {
     key: DELETE,
 
     value: "modal.delete",
-    modalTitle: "timetable.modal.deleteModalTitle",
+    modalTitle: "academicHolidays.modal.deleteHoliday",
   },
 ];
 
