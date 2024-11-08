@@ -28,6 +28,7 @@ export const SETTINGS_ROUTES = {
   FACULTY_OF_STUDY: "faculty-of-studies",
   PROGRAM_STRUCTURE: "program-structure",
   PROGRAM_ADDITIONAL_REQUIREMENT: "program-additional-requirements",
+
   //term duration
   TERM_DURATION: "term-duration" + "/*",
 
@@ -47,8 +48,20 @@ export const SETTINGS_ROUTES = {
   //board of studies
   BOARD_OF_STUDIES: "board-of-studies" + "/*",
   BOS: "bos",
+  BOS_PROGRAM: "BOSProgram" + "/*",
+
   // approval based module
   APPROVAL_BASED_MODULE: "approval",
+
+  //programs
+  PROGRAMS: "programs" + "/*",
+
+  DEPARTMENT_LEVEL: "department-level" + "/*",
+  INSTITUTE_LEVEL: "institute-level" + "/*",
+
+  ACTIVE_PROGRAMS: "active-programs",
+  DRAFT_PROGRAMS: "draft-programs",
+  CLOSED_PROGRAMS: "closed-programs",
   // access rights
   ACCESS_RIGHTS: "access-rights/*",
 };
@@ -104,12 +117,9 @@ export const ACADEMICS_ROUTES = {
   TOOLS_ROUTES: "/academics/evaluation-tools/tools",
   TIME_TABLES: "timetable" + "/*",
   GENERAL_SESSIONS: "/academics/timetable/general-sessions",
-  
 };
 
-export const TIMETABLE_ROUTES = {
-
-};
+export const TIMETABLE_ROUTES = {};
 
 export const ACCESS_RIGHTS_ROUTES = {
   USER_TYPES: "user-types/*",

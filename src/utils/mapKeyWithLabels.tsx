@@ -1,4 +1,5 @@
 import { UGPGPHD } from "@/features/Settings/constants";
+import { ISelectOption } from "@/features/Settings/settings";
 
 //TODO : To use this file for mapping const values to display values inplace of Key
 interface IOption {
@@ -11,6 +12,12 @@ export const mapValuesWithLabels = (values: string[], options: IOption[] | undef
     const matchingOption = options?.find((option) => option.value === value);
     return matchingOption ? matchingOption.label : value;
   });
+};
+
+//To fetch Label from Value
+export const getLabelFromValue = (value: string, options: IOption[]) => {
+  const option = options?.find((option) => option?.value === value);
+  return option ? option.label : null;
 };
 
 export const mapValuesWithLabelsForDeparments = (
@@ -36,4 +43,13 @@ export const mapValuesWithLabelsForDeparments = (
 export const mapSingleValueWithLabels = (level: string, options: IOption[] | undefined) => {
   const matchingOption = options?.find((option) => option.value === level);
   return matchingOption ? matchingOption.label : level;
+};
+
+//modify label value options to label text
+export const modifyArray = (arr: ISelectOption[]) => {
+  return arr?.map((item: ISelectOption) => ({
+    ...item,
+    text: item.label,
+    label: undefined, // Remove the 'label' property
+  }));
 };

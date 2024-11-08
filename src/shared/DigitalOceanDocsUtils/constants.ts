@@ -3,6 +3,7 @@
 export const SCHEMA_NAMES = {
   ERP_COORDINATOR: "erp-coordinator",
   VISION_AND_MISSION: "VisionAndMission",
+  PROGRAM: "program",
 };
 
 export const MAX_FILE_SIZE_IN_MB = 5;

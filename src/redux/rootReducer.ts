@@ -31,6 +31,7 @@ import resultToolTypeApi from "@/features/Academics/CourseManagement/CourseMaste
 import employeeLoginsApi from "@/features/Employees/EmployeeLogins/api";
 import boardOfStudyApi from "@/features/Settings/BoardOfStudies/BoardOfStudy/api";
 import approvalApi from "@/features/Settings/ApprovalBasedModule/api";
+import programApi from "@/features/Settings/Programs/api";
 import questionBankApi from "@/features/Academics/QuestionBank/api";
 import toolsApi from "@/features/Academics/EvaluationTools/Tools/api";
 import userAccessRightsUserTypesApi from "@/features/Settings/AccessRights/UserTypes/api";
@@ -78,6 +79,7 @@ const rootReducer = combineReducers({
   [employeeLoginsApi.reducerPath]: employeeLoginsApi.reducer,
   [boardOfStudyApi.reducerPath]: boardOfStudyApi.reducer,
   [approvalApi.reducerPath]: approvalApi.reducer,
+  [programApi.reducerPath]: programApi.reducer,
   [questionBankApi.reducerPath]: questionBankApi.reducer,
   [toolsApi.reducerPath]: toolsApi.reducer,
   [userAccessRightsUserTypesApi.reducerPath]: userAccessRightsUserTypesApi.reducer,

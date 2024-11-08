@@ -77,6 +77,17 @@ export const TERM_DURATION_URL = {
   FETCH_ACADEMIC_YEARS: "org_academic_years/added_unadded_years",
   ADD_UPDATE_ACADEMIC_PATTERN: "term_durations",
 };
+
+//programs
+export const PROGRAMS = "programs";
+export const VALIDATE_NAME_OF_PROGRAM = "programs/check_uniqueness";
+export const FETCH_DEPARTMENT_OPTIONS = "programs/list_of_departments";
+export const FETCH_ALL_DEPARTMENTS = "departments?type=f";
+
+export const FETCH_COMMENCEMENT_YRS = "academic_years";
+export const FETCH_FACULTY_SUBFACULTY_OPTIONS = "programs/list_of_faculty_sub_faculty";
+export const FETCH_AFFILIATION_TYPE_OPTIONS = "organisations/dropdown_data";
+
 // FormFields APIs
 export const FORMFIELDS = "employee_form_fields";
 
@@ -123,6 +134,13 @@ export const DIFFICULTY_LEVEL_URL = "difficulty_levels";
 // Tools
 export const TOOLS = "tools";
 
+//BOS Program
+export const BOS_PROGRAM_API_ENDPOINTS = {
+  // PROGRAM_DROPDOWN_GETDATA: "programs/:uid",
+  PROGRAM_DROPDOWN: "programs?type=bos_program",
+  BOS_DROPDOWN: "board_of_studies?type=f",
+  GET_BOS_DATA: "programs",
+};
 export const ACCESS_RIGHTS_API_ENDPOINTS = {
   ACCESS_RIGHTS: "access_rights",
   USER_TYPES: "user_type",

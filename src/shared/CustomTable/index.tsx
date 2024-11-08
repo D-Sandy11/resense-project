@@ -46,6 +46,7 @@ import {
   IResultToolTypeData,
 } from "@/features/Academics/CourseManagement/CourseMasters/courseMaster";
 import { IBoardOfStudies } from "@/features/Settings/BoardOfStudies/BoardOfStudies";
+import { IProgramListing } from "@/features/Settings/Programs/program";
 import {
   IDifficultyLevelApiResponseData,
   IQuestionBankApiResponseData,
@@ -102,6 +103,7 @@ type ICommonType =
   | IBoardOfStudies
   | IModuleData
   | IResultToolTypeData
+  | IProgramListing
   | IQuestionBankApiResponseData
   | IDifficultyLevelApiResponseData
   | IToolColumns
@@ -120,7 +122,7 @@ interface ISortTableProps<T extends ICommonType> {
   dataSource: T[];
   columns: ColumnsType<T>;
   scroll?: { y?: number | string; x?: number | true | string };
-  onRow?: () => { onClick: () => void };
+  onRow?: (record?: any) => { onClick: () => void };
   footer?: () => ReactNode;
   className?: string;
   isPagination?: false | TablePaginationConfig | undefined;
@@ -138,19 +140,19 @@ export const CustomTable = <T extends ICommonType>({
   footer,
   dataSource,
   columns,
-  scroll,
   onRow,
   isPagination,
   tableTitle,
   rowSelection,
   onChange,
   bordered,
+  scroll = { x: true, y: "true" },
   ...otherProps
 }: ISortTableProps<T>) => {
   return (
     <AntdTable
       loading={{ indicator: <CustomSpinner />, spinning: isLoading }}
-      className={`rs-org-table wp100 ${className}`}
+      className={`rs-org-table rs-org-scroll-table ${className}`}
       scroll={scroll}
       components={components}
       rowClassName={rowClassName}
