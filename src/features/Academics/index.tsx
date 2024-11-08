@@ -8,9 +8,10 @@ import { AntdFlex } from "@/core/AntdWrappers";
 
 import { ACADEMICS_ROUTES } from "@/utils/constants/routeConstants";
 import TimeTable from "./TimeTable";
+
 import ProgramManagement from "@/features/Academics/ProgramManagement";
 
-const { COURSE_MANAGEMENT, QUESTION_BANK, EVALUATION_TOOLS, TIME_TABLES, PROGRAM_MANAGEMENT } = ACADEMICS_ROUTES;
+const { COURSE_MANAGEMENT, QUESTION_BANK, EVALUATION_TOOLS, PROGRAM_MANAGEMENT, TIME_TABLES } = ACADEMICS_ROUTES;
 
 const Academics = () => {
   return (

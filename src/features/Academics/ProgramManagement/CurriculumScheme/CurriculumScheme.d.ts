@@ -274,7 +274,7 @@ export interface IFilterValues {
 export interface IHonorsActionPopoverContainer {
   item: IHonor;
   actionList: IAction[];
-  curriculumSchemeProgramDropdown?: IProgram[];
+  curriculumSchemeProgramDropdown?: IValueLabel[];
 }
 
 export interface IHonorsModalBody {
@@ -287,7 +287,7 @@ export interface IHonorsModalBody {
   isEditAction?: boolean;
   initialValues?: IHonorAttributes;
   curriculumSchemeName?: string;
-  programDropdown?: IProgram[];
+  programDropdown?: IValueLabel[];
   selectedProgramLabel?: string;
   selectedProgramValue?: string;
   honorsList: IHonorList[];
