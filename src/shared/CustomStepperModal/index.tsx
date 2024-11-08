@@ -76,6 +76,8 @@ const CustomStepperModal: React.FC<ICustomStepperModal> = ({
 }) => {
   const [currentStep, setCurrentStep] = useState(0);
   const [isDraft, setIsDraft] = useState(false);
+  const [savedStepValues, setSavedStepValues] = useState<{ [key: number]: any }>({});
+
   //const [isDirty, setIsDirty] = useState(false); // Track if the form is dirty
   const [isConfirmationModalVisible, setIsConfirmationModalVisible] = useState(false);
   const toggleConfirmationModal = () => setIsConfirmationModalVisible(!isConfirmationModalVisible);
@@ -88,7 +90,17 @@ const CustomStepperModal: React.FC<ICustomStepperModal> = ({
   const isOnLastStep = currentStep === steps(form, currentStep).length - 1;
   const shouldShowSubmitButton = !(isViewMode && isOnLastStep);
 
-  const nextStep = () => setCurrentStep((prev) => prev + 1);
+  //const nextStep = () => setCurrentStep((prev) => prev + 1);
+
+  const nextStep = () => {
+    const currentValues = form.getFieldsValue();
+    setSavedStepValues((prev) => ({
+      ...prev,
+      [currentStep]: currentValues,
+    }));
+    setCurrentStep((prev) => prev + 1);
+  };
+
   const prevStep = () => {
     setCurrentStep((prev) => prev - 1);
     //setIsDirty(false);
@@ -154,9 +166,20 @@ const CustomStepperModal: React.FC<ICustomStepperModal> = ({
     }
   };
 
+  // const checkIfDirty = (currentValues: any) => {
+  //   const relevantInitialValues = pick(initialValues, Object.keys(currentValues));
+  //   return !isEqual(currentValues, relevantInitialValues);
+  // };
+
   const checkIfDirty = (currentValues: any) => {
-    const relevantInitialValues = pick(initialValues, Object.keys(currentValues));
-    return !isEqual(currentValues, relevantInitialValues);
+    const savedValues = savedStepValues[currentStep];
+    if (savedValues) {
+      const relevantSavedValues = pick(savedValues, Object.keys(currentValues));
+      return !isEqual(currentValues, relevantSavedValues);
+    } else {
+      const relevantInitialValues = pick(initialValues, Object.keys(currentValues));
+      return !isEqual(currentValues, relevantInitialValues);
+    }
   };
 
   const handleDraftClick = () => {

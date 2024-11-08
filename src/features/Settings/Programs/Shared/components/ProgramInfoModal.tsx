@@ -386,37 +386,6 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
               </AntdForm.Item>
             </AntdCol>
 
-            {/* For Univwersity related things we are adding Map to bos program radio button  */}
-            {/* <AntdCol span={8}>
-              <CustomAsteriskMark
-                value={translator("settings.program.programInfo.label.blunodeProgramCode")}
-                textClassName="fs-3 form-label-text mb-0"
-              />
-              <AntdForm.Item
-                name={IS_MAP_TO_BOS_PROGRAM}
-                rules={[
-                  {
-                    required: !isDraft && !isViewMode,
-                    message: translator("settings.program.programInfo.message.mapToBosProgram"),
-                  },
-                ]}
-              >
-                <AntdRadio.Group
-                  disabled={isEditMode || isViewMode}
-                  onChange={() => {
-                    //handleMapToBosProgramChanged();
-                  }}
-                >
-                  <AntdRadio value={true} className="fw-bold">
-                    {translator("settings.program.programInfo.yes")}
-                  </AntdRadio>
-                  <AntdRadio value={false} className="fw-bold">
-                    {translator("settings.program.programInfo.no")}
-                  </AntdRadio>
-                </AntdRadio.Group>
-              </AntdForm.Item>
-            </AntdCol>
- */}
             <AntdCol span={8}>
               <CustomAsteriskMark value={translator("settings.program.programInfo.label.facultyOfStudy")} />
               <AntdForm.Item
