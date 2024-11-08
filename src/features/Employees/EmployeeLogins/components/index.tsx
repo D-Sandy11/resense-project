@@ -94,9 +94,9 @@ const EmployeeLoginsComponent: React.FC<IEmployeeLoginsComponentProps> = ({
         <AntdRow gutter={50}>
           <AntdCol span={7}>
             <AntdInput
-              className="rs-search-box fs-2 py-0.5 rs-search-box-clear"
+              className="rs-search-box fs-3 p-0.5 rs-search-box-clear"
               placeholder={translator("employee.employeeLogin.placeholder.search")}
-              prefix={<SearchOutlined style={{ color: themeConfig.token.secondaryGrey }} />}
+              prefix={<SearchOutlined className="pr-0.5" style={{ color: themeConfig.token.secondaryGrey }} />}
               onChange={(e) => handleOnSearch(e.target.value)}
               allowClear
             />

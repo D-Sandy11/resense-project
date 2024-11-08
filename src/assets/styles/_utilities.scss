@@ -12,9 +12,10 @@
   color: var(--light) !important;
 }
 
-.text-bg-light {
-  background: var(--alice-blue);
+.text-secondary {
+  color: var(--secondary);
 }
+
 .bg-light {
   background: var(--light) !important;
 }
@@ -124,6 +125,10 @@
 
 .text-pre-line {
   white-space: pre-line;
+}
+
+.text-wrap {
+  text-wrap: wrap;
 }
 
 .text-nowrap {

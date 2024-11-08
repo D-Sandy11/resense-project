@@ -40,9 +40,9 @@ const EmployeesComponent: React.FC<IEmployeeComponent> = ({
         <Text className="fs-5 fw-bold"> {translator("accessRights.employees.employees")}</Text>
         <AntdFlex gap={10}>
           <AntdInput
-            className="rs-search-box fs-2 py-0.5 rs-search-box-clear"
+            className="rs-search-box fs-3 p-0.5 rs-search-box-clear"
             placeholder={translator("employee.employeeRecord.searchEmployeePlaceholder")}
-            prefix={<SearchOutlined style={{ color: themeConfig.token.secondaryGrey }} />}
+            prefix={<SearchOutlined className="pr-0.5" style={{ color: themeConfig.token.secondaryGrey }} />}
             onBlur={(event) => handleOnSearch(event.target.value)}
             onChange={(event) => handleOnSearch(event.target.value)}
             allowClear

@@ -41,10 +41,10 @@ const FormFieldComponent: React.FC<IFormFieldProps> = ({
         <AntdRow>
           <AntdCol span={4}>
             <AntdInput
-              className="rs-search-box fs-2 py-0.5 rs-search-box-clear"
+              className="rs-search-box fs-3 p-0.5 rs-search-box-clear"
               value={searchText}
               placeholder={translator("employeeFormFields.searchInput")}
-              prefix={<SearchOutlined style={{ color: themeConfig.token.secondaryGrey }} />}
+              prefix={<SearchOutlined className="pr-0.5" style={{ color: themeConfig.token.secondaryGrey }} />}
               onChange={(e) => onSearch(e.target.value)}
               allowClear
             />
