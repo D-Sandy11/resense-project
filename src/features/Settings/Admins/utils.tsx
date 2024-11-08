@@ -225,19 +225,3 @@ const adminColumns: any = (activeAdminCount: number) => [
 
 export default adminColumns;
 
-
-export const StatusIndicators = () => {
-  return (
-    <AntdFlex align="center" gap={10}>
-      <div title={humanizeText("active")} className="status _green"></div>
-      <AntdTypography>{translator("settings.status.active")}</AntdTypography>
-
-      <div title={humanizeText("invitationExpired")} className="status _yellow"></div>
-      <AntdTypography>{translator("settings.status.invitationExpired")}</AntdTypography>
-
-      <div title={humanizeText("inactive")} className="status _red"></div>
-      <AntdTypography>{translator("settings.status.inactive")}</AntdTypography>
-    </AntdFlex>
-  );
-};
-

@@ -7,11 +7,11 @@ import AdminModalBody from "@/features/Settings/Admins/components/AdminModalBody
 import CustomModal from "@/shared/CustomModal";
 import { CustomTable } from "@/shared/CustomTable";
 
-import adminColumns, { StatusIndicators } from "@/features/Settings/Admins/utils";
+import adminColumns from "@/features/Settings/Admins/utils";
 import translator from "@/i18n/translator";
 
 import { themeConfig } from "@/ThemeConfig";
-import { humanizeText } from "@/utils/textUtils";
+import StatusIndicators from "@/shared/CustomFooter/index";
 
 import { IAdminItem, IFormValues } from "@/features/Settings/Admins/admins";
 
