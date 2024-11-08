@@ -102,6 +102,13 @@ export const ACADEMICS_ROUTES = {
   EVALUATION_TOOLS: "evaluation-tools" + "/*",
   TOOLS: "tools" + "/*",
   TOOLS_ROUTES: "/academics/evaluation-tools/tools",
+  TIME_TABLES: "timetable" + "/*",
+  GENERAL_SESSIONS: "/academics/timetable/general-sessions",
+  
+};
+
+export const TIMETABLE_ROUTES = {
+
 };
 
 export const ACCESS_RIGHTS_ROUTES = {

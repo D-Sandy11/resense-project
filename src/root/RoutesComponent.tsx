@@ -21,6 +21,7 @@ const RoutesComponent: React.FC = () => {
         <Route key={route.key} path={route.path} element={route.element} />
       ),
     );
+
   return (
     <BrowserRouter>
       <Routes>{getRoutes()}</Routes>

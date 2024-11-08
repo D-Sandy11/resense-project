@@ -37,6 +37,7 @@ import userAccessRightsUserTypesApi from "@/features/Settings/AccessRights/UserT
 import accessRightsPositionsApi from "@/features/Settings/AccessRights/Positions/api";
 import accessRightsEmployeeApi from "@/features/Settings/AccessRights/Employees/api";
 import accessRightsApi from "@/shared/AccessRightsTable/api";
+import generalSessionApi from "@/features/Academics/TimeTable/GeneralSessions/api";
 
 import salutationsApi from "@/features/Employees/EmployeesSettings/Masters/Salutations/api";
 import maritalStatusApi from "@/features/Employees/EmployeesSettings/Masters/MaritalStatus/api";
@@ -90,6 +91,7 @@ const rootReducer = combineReducers({
   [casteCategoriesApi.reducerPath]: casteCategoriesApi.reducer,
   [castesApi.reducerPath]: castesApi.reducer,
   [employeeNumberSeriesApi.reducerPath]: employeeNumberSeriesApi.reducer,
+  [generalSessionApi.reducerPath]: generalSessionApi.reducer,
 });
 
 export default rootReducer;

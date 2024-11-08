@@ -1,0 +1,41 @@
+import React from "react";
+
+import { AntdFlex, Steps } from "@/core/AntdWrappers";
+import CustomPreviewAndImportDataModalBody from "@/shared/CustomPreviewAndImportDataModalBody";
+import translator from "@/i18n/translator";
+
+import { IBulkCreatePreviewAndImportDataModal } from "../GeneralSession";
+import { remarkColumn } from "../utils";
+
+const BulkCreatePreviewAndImportDataModal: React.FC<IBulkCreatePreviewAndImportDataModal> = ({
+  tableColumns,
+  bulkEmployeeResponse,
+  handleFileUpload,
+}) => {
+  const filteredTableColumns = tableColumns.concat(remarkColumn);
+
+  return (
+    <AntdFlex vertical={true} gap={"middle"}>
+      <AntdFlex className="rs-org-steps-wrap rs-org-fixed-steps bg-light">
+        <Steps
+          className="rs-org-steps align-center"
+          size="small"
+          current={1}
+          items={[
+            { title: translator("timetable.bulkModal.downloadAndUploadStep") },
+            { title: translator("timetable.bulkModal.previewAndImportStep") },
+          ]}
+        />
+      </AntdFlex>
+      <AntdFlex className="pt-3.5">
+        <CustomPreviewAndImportDataModalBody
+          filteredColumns={filteredTableColumns}
+          data={bulkEmployeeResponse}
+          handleFileUpload={handleFileUpload}
+        />
+      </AntdFlex>
+    </AntdFlex>
+  );
+};
+
+export default BulkCreatePreviewAndImportDataModal;
