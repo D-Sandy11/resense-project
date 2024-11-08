@@ -50,7 +50,6 @@ import religionsApi from "@/features/Employees/EmployeesSettings/Masters/Religio
 import casteCategoriesApi from "@/features/Employees/EmployeesSettings/Masters/CasteCategories/api";
 import castesApi from "@/features/Employees/EmployeesSettings/Masters/Castes/api";
 import employeeNumberSeriesApi from "@/features/Employees/EmployeesSettings/Masters/EmployeeNumberSeries/api";
-import generalSessionApi from "@/features/Academics/TimeTable/GeneralSessions/api";
 import academicHolidaysApi from "@/features/Academics/TimeTable/AcademicHolidays/api";
 
 const preloadedState = {
@@ -106,7 +105,6 @@ const store = configureStore({
       casteCategoriesApi.middleware,
       castesApi.middleware,
       employeeNumberSeriesApi.middleware,
-      generalSessionApi.middleware,
       academicHolidaysApi.middleware,
     ]),
   devTools: true,

@@ -28,6 +28,5 @@ export const API_TAG_TYPES = {
   CASTE_CATEGORIES: "caste_categories",
   CASTES: "castes",
   EMPLOYEE_NUMBER_SERIES: "emp_number_series",
-  GENERAL_SESSION: "generalSession",
   ACADEMIC_HOLIDAYS: "academicHoliday",
 };
