@@ -38,19 +38,18 @@ const HonorsBody: React.FC<IHonorsBody> = ({
   return (
     <AntdFlex vertical className="flex-1 ovf-y">
       <AntdFlex className="ml-1 mt-1">{translator("programManagement.honors.title")}</AntdFlex>
-      <AntdFlex justify="end" className="mr-1">
+      <AntdFlex justify="end" className="mr-1 mb-1">
         <AntdButton onClick={toggleModalOpenHonors}> {translator("programManagement.honors.create")}</AntdButton>
       </AntdFlex>
 
-      <AntdFlex className="wp-100 mx-1">
-        <AntdCard className="wp-100" style={{ flexGrow: 1, flexBasis: "100%" }}>
+      <AntdFlex className="mx-1 mb-1">
+        <AntdCard className="rs-ord-add-card ant-card-body" style={{ width: "100%" }}>
           <CustomAsteriskMark value={translator("programManagement.honors.program")} />
           <AntdSelect
             className="my-0.5 mx-1"
             onChange={(value, option) => handleProgramDropdownChange(value, option as IValueLabel)}
-            value={selectedProgramLabel}
+            value={selectedProgramValue}
             options={curriculumSchemeProgramDropdown}
-            style={{ width: "13vw" }}
           />
         </AntdCard>
       </AntdFlex>

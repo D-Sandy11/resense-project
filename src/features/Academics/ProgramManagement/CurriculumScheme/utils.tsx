@@ -53,7 +53,7 @@ const onCellStyle = (minWidth: number) => ({
   }),
 });
 
-export const honorsColumns = (curriculumSchemeProgramDropdown: IProgram[]): IHonorsColumns[] => {
+export const honorsColumns = (curriculumSchemeProgramDropdown: IValueLabel[]): IHonorsColumns[] => {
   const baseColumns: IHonorsColumns[] = [
     {
       title: translator("programManagement.curriculum-scheme.honors"),

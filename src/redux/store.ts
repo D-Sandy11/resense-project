@@ -43,8 +43,6 @@ import local from "@/utils/helpers/local";
 import { LOGGED_IN_USER } from "@/utils/constants/appConstants";
 import toolsApi from "@/features/Academics/EvaluationTools/Tools/api";
 import accessRightsApi from "@/shared/AccessRightsTable/api";
-import curriculumSchemesApi from "@/features/Academics/ProgramManagement/CurriculumScheme/api";
-import minorQualificationTitlesApi from "@/features/Settings/AcademicMasters/MinorQualificationTitles/api";
 import salutationsApi from "@/features/Employees/EmployeesSettings/Masters/Salutations/api";
 import maritalStatusApi from "@/features/Employees/EmployeesSettings/Masters/MaritalStatus/api";
 import motherTonguesApi from "@/features/Employees/EmployeesSettings/Masters/MotherTongues/api";
@@ -54,6 +52,8 @@ import castesApi from "@/features/Employees/EmployeesSettings/Masters/Castes/api
 import employeeNumberSeriesApi from "@/features/Employees/EmployeesSettings/Masters/EmployeeNumberSeries/api";
 import generalSessionApi from "@/features/Academics/TimeTable/GeneralSessions/api";
 import academicHolidaysApi from "@/features/Academics/TimeTable/AcademicHolidays/api";
+import curriculumSchemesApi from "@/features/Academics/ProgramManagement/CurriculumScheme/api";
+import minorQualificationTitlesApi from "@/features/Settings/AcademicMasters/MinorQualificationTitles/api";
 
 const preloadedState = {
   login: local.getItem(LOGGED_IN_USER) || initialState,
