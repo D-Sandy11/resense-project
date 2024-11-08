@@ -77,7 +77,7 @@ const AcademicHolidaysComponent: React.FC<AcademicHolidaysProps> = ({
             {selectEducationalUnit === UNIVERSITY && (
               <AntdForm.Item required={false} label={translator("academicHolidays.labels.educationalUnit")}>
                 <AntdSelect
-                  placeholder={translator("academicHolidays.labels.selectEducationaList")}
+                  placeholder={translator("academicHolidays.placeholder.selectEducationaList")}
                   onChange={handleEducationalUnit}
                   value={selectedEducationalUnit}
                   options={educationalUnitData}
@@ -163,10 +163,10 @@ const AcademicHolidaysComponent: React.FC<AcademicHolidaysProps> = ({
             </AntdButton>
           </AntdFlex>
         </AntdFlex>
-        <AntdFlex className="rs-card bg-light pl-1">
+        <AntdFlex className="rs-card bg-light pl-1 pb-1 pr-1">
           <AntdFlex className="mt-1 mr-1">
             <CustomTable
-              scroll={{ x: true, y: "true" }}
+              scroll={{ x: "false", y: "true" }}
               dataSource={data}
               columns={tableColumns()}
               isLoading={isLoading}

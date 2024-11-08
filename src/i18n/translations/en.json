@@ -1483,7 +1483,7 @@
     "button": {
       "downloadReport":"Download",
       "createHolidays": "+ Add  Holiday",
-      "bulkImport": "Import Holidays",
+      "bulkImport": "Bulk Operations",
       "create": "Add",
       "cancel": "Cancel",
       "import": "Import"
