@@ -1,7 +1,7 @@
 //tag color constants
-export const GREEN = "green";
-export const RED = "red";
-export const BLUE = "blue";
+export const GREEN = "var(--green)";
+export const RED = "var(--red)";
+export const YELLOW = "var(--yellow)";
 
 export const NA = "NA";
 export const YES = "yes";
