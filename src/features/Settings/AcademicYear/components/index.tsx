@@ -73,7 +73,7 @@ const AcademicYearsComponent: React.FC<IAcademicProps> = ({
             isPrimaryButtonDisabled={!((autoFetchDates?.length ?? 0) > 0)}
             handlePrimaryButtonClick={() => addFormik.handleSubmit()}
             handleOnCancel={handleButtonClick}
-            className="rs-org-modal rs-org-modal-md"
+            className="rs-org-modal rs-org-modal-sm"
           >
             <AddAcademicYearEditModel
               values={addFormik.values}

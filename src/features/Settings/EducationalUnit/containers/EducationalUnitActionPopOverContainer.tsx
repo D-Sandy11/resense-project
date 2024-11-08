@@ -120,7 +120,7 @@ const EducationalUnitActionPopOverContainer: React.FC<IEducationalUnitActionPopO
       width={600}
       isModalOpen={isModalOpen}
       toggleModal={toggleModal}
-      className="rs-org-modal rs-org-modal-md"
+      className="rs-org-modal rs-org-modal-sm"
     >
       <EducationalUnitModalBody
         form={form}

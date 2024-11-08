@@ -13,9 +13,9 @@ import { RootState } from "@/redux/store";
 import { removeClientToken, removeDataAndAccessCount, resetLoginReducer } from "@/features/LandingPage/slice";
 import logo from "@/assets/images/blunoode-logo.svg";
 import orgLogo from "@/assets/images/org-icon.svg";
-import toggleMenu from "@/assets/images/toggle-menu-icon.svg";
+import "@/shared/CustomHeader/style.scss";
 import { ROUTES } from "@/utils/constants/routeConstants";
-import { ALERT, HELP, NOTIFICATION, SETTING } from "@/assets/all-svg";
+import { ALERT, HELP, NOTIFICATION, SETTING, TOGGLE } from "@/assets/all-svg";
 import { useFetchOrganisationDetailsQuery } from "@/features/Settings/UniversityOrInstitute/api";
 
 const { ACCESS_LIST, LANDING_PAGE, SETTINGS } = ROUTES;
@@ -73,14 +73,14 @@ const CustomHeader: React.FC = () => {
 
   return (
     <AntdFlex align="center" justify="space-between">
-      <AntdFlex align="center" justify="center" className="mx-1">
+      <AntdFlex align="center" justify="center" className="rs-org-toggle pr-1" >
         {!isSettingsPage && (
-          <AntdButton type="text" onClick={handleOnCollapse}>
-            <img src={toggleMenu} alt="toggle" />
+          <AntdButton type="text" onClick={handleOnCollapse} className="ml-0.5 px-1.5 py-1">
+            {HTMLReactParser(TOGGLE)}
           </AntdButton>
         )}
       </AntdFlex>
-      <AntdFlex justify="space-between" align="center" flex="1" className="py-0.5 px-1">
+      <AntdFlex justify="space-between" align="center" flex={1} className="py-0.5 px-1">
         <AntdButton type="link" className="p-0">
           <img src={logo} alt="Site logo" height={32} width="100%" />
         </AntdButton>

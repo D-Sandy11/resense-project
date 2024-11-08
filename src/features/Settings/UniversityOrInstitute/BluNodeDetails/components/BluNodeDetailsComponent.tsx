@@ -14,6 +14,8 @@ import { IEduLevelItem, IBluNodeDetailsProps } from "@/features/Settings/Univers
 
 import { themeConfig } from "@/ThemeConfig";
 import { UNIVERSITY } from "@/features/Settings/constants";
+import { EDIT } from "@/assets/all-svg";
+import HTMLReactParser from "html-react-parser/lib/index";
 
 const { Text } = Typography;
 
@@ -90,7 +92,7 @@ const BluNodeDetailsComponent: React.FC<IBluNodeDetailsProps> = ({
                       <Text className="fs-4 form-text">{data.attributes.active_from}</Text>
                       <AntdButton
                         type="text"
-                        icon={<EditOutlined />}
+                        icon={HTMLReactParser(EDIT)}
                         onClick={() => handleEditClick(data, bluNodeDetailsModifier.EduLevelOffer)}
                       />
                     </AntdFlex>
