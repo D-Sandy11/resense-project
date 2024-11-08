@@ -158,8 +158,6 @@ const CurriculumScheme: React.FC = () => {
   const handleOnCancelClone = () => {
     toggleModalOpenClone();
     clone_form.resetFields();
-    setModalPrograms([{ uid: generateUID(), programUid: "", programValue: "" }]);
-    setSelectedSchemePrograms([{ uid: generateUID(), programUid: "", programValue: "" }]);
   };
 
   // Fetch programs when curriculum scheme is selected

@@ -9,6 +9,7 @@ import {
   SCHEME_HONORS,
   MINORS_LIST,
   SCHEME_MINORS,
+  SCHEME_HONORS_PROGRAM_LIST,
 } from "@/utils/constants/urlConstant";
 import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
 import {
@@ -35,6 +36,7 @@ import {
   IMinorsCreateApiPayload,
   IGetSchemeMinorsResponse,
   IGetSingleMinorResponse,
+  IGetProgramListForCurriculumSchemeHonors,
 } from "@/features/Academics/ProgramManagement/CurriculumScheme/CurriculumScheme";
 import { CURRICULUM_SCHEME_LIST } from "@/features/Academics/ProgramManagement/CurriculumScheme/constants";
 
@@ -270,6 +272,16 @@ const curriculumSchemesApi = createApi({
       }),
       invalidatesTags: [MINORS_API],
     }),
+
+    getProgramListForCurriculumSchemeHonors: builder.query<
+      IGetProgramListForCurriculumSchemeHonors,
+      { scheme_uid: string }
+    >({
+      query: ({ scheme_uid }) => ({
+        url: `${SCHEME_HONORS_PROGRAM_LIST}/?scheme_uid=${scheme_uid}`,
+        method: GET,
+      }),
+    }),
   }),
 });
 
@@ -298,6 +310,7 @@ export const {
   useFetchMinorQuery,
   useDeleteMinorMutation,
   useUpdateMinorMutation,
+  useGetProgramListForCurriculumSchemeHonorsQuery,
 } = curriculumSchemesApi;
 
 export default curriculumSchemesApi;

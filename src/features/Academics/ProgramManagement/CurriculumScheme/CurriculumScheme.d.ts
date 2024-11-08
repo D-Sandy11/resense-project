@@ -197,7 +197,7 @@ export interface IMinorQualificationActionPopoverContainer {
 
 export interface IHonorsBody {
   honorsListData?: IHonor[];
-  curriculumSchemeProgramDropdown?: IProgram[];
+  curriculumSchemeProgramDropdown?: IValueLabel[];
   handleOnApply?: (keys: string[], column: string) => void;
   curriculumSchemeName?: string;
   isModalOpenHonors?: boolean;
@@ -806,4 +806,10 @@ export interface ISingleMinorFetchAttributes {
   educational_unit_name: string;
   bos_minor_name: string;
   minor_qual_title: string;
+}
+
+export interface IGetProgramListForCurriculumSchemeHonors {
+  success: boolean;
+  data: { programs_list: IValueLabel[] };
+  message: string;
 }
