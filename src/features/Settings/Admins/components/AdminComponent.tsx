@@ -8,10 +8,13 @@ import CustomModal from "@/shared/CustomModal";
 import { CustomTable } from "@/shared/CustomTable";
 
 import adminColumns from "@/features/Settings/Admins/utils";
-import { IAdminItem, IFormValues } from "@/features/Settings/Admins/admins";
 import translator from "@/i18n/translator";
+
 import { themeConfig } from "@/ThemeConfig";
 import { humanizeText } from "@/utils/textUtils";
+
+import { IAdminItem, IFormValues } from "@/features/Settings/Admins/admins";
+
 const { Title } = Typography;
 
 interface IAdminsComponent {

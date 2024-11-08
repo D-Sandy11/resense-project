@@ -27,7 +27,7 @@ const StatusTagComponent: React.FC<IStatusTagComponent> = ({ item }) => {
     }
   }, [item]);
 
-  return <div title={humanizeText(item || "")} className="status" style={{ backgroundColor:`${status}`}}></div>;
+  return <div title={humanizeText(item || "")} className="status" style={{ backgroundColor: status }}></div>;
 };
 
 export default StatusTagComponent;
