@@ -395,7 +395,7 @@ const InstituteProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, 
             <AntdButton
               type="text"
               className="p-0.5"
-              style={{ position: "absolute", right: "16px" }}
+              style={{ position: "absolute", right: "12px" }}
               onClick={() => handleRemoveFile(file)}
             >
               <DELETE_BUTTON />
