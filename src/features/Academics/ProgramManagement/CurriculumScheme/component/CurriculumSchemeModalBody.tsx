@@ -279,7 +279,6 @@ const CurriculumSchemeModalBody: React.FC<ICurriculumSchemeModalBody> = ({
                                     className="p-0.5 p-abs mr-16"
                                     style={{ right: "16px" }}
                                     onClick={() => handleRemoveProgram(uid)} // Pass uid to remove
-                                    // onClick={() => handleRemoveProgram(index)} // Handle removal with index
                                   >
                                     <DELETE_BUTTON />
                                   </AntdButton>

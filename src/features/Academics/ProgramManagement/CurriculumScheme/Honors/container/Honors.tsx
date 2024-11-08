@@ -9,6 +9,7 @@ import {
 import {
   useCreateHonorMutation,
   useFetchHonorsListQuery,
+  useGetProgramListForCurriculumSchemeHonorsQuery,
 } from "@/features/Academics/ProgramManagement/CurriculumScheme/api";
 import HonorsBody from "@/features/Academics/ProgramManagement/CurriculumScheme/Honors/component/HonorsBody";
 import { generateUID } from "@/features/Academics/ProgramManagement/CurriculumScheme/utils";
@@ -20,6 +21,14 @@ const HonorsContainer: React.FC<IHonorsContainer> = ({ selectedSchemeInfoFromLis
   const [selectedProgramValue, setSelectedProgramValue] = useState<string>("");
   const [useGlobalPrefix, setUseGlobalPrefix] = useState(false);
   const [createHonor] = useCreateHonorMutation();
+
+  const { data: curriculumSchemeProgramList } = useGetProgramListForCurriculumSchemeHonorsQuery(
+    {
+      scheme_uid: curriculumSchemeData?.uid || "",
+    },
+    { skip: !curriculumSchemeData?.uid },
+  );
+  const programListDataForHonorsDropdown = curriculumSchemeProgramList?.data.programs_list;
 
   const handleProgramDropdownChange = (value: string, option: IValueLabel) => {
     honors_form.setFieldValue("program", value);
@@ -167,7 +176,7 @@ const HonorsContainer: React.FC<IHonorsContainer> = ({ selectedSchemeInfoFromLis
       honorsListData={honorsListData}
       curriculumSchemeData={curriculumSchemeData}
       curriculumSchemeName={curriculumSchemeData?.name}
-      curriculumSchemeProgramDropdown={curriculumSchemeData?.program_list}
+      curriculumSchemeProgramDropdown={programListDataForHonorsDropdown}
       honors_form={honors_form}
       isModalOpenHonors={isModalOpenHonors}
       toggleModalOpenHonors={toggleModalOpenHonors}

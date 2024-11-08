@@ -225,14 +225,13 @@ const CloneSchemeModalBody: React.FC<ICloneSchemeModalBody> = ({
                           <AntdSelect
                             showSearch
                             value={uid} // Use `uid` here
-                            // options={dropDownProgramData}
                             options={(index === 0 ? dropDownProgramData : programListData)?.map(
                               (option: IValueLabel) => ({
                                 ...option,
                                 disabled: isOptionDisabled(option.value) && option.value !== program.programUid,
                               }),
                             )}
-                            onChange={(value) => handleProgramChange(uid, value)} // Pass uid instead of index
+                            onChange={(value) => handleProgramChange(uid, value)}
                             disabled={modalPrograms.length > 1 && index === 0 && !!modalPrograms[0]?.programUid}
                           />
                         </Item>
@@ -243,8 +242,7 @@ const CloneSchemeModalBody: React.FC<ICloneSchemeModalBody> = ({
                             type="text"
                             className="p-0.5 p-abs mr-16"
                             style={{ right: "16px" }}
-                            onClick={() => handleRemoveProgram(uid)} // Pass uid to remove
-                            // onClick={() => handleRemoveProgram(index)} // Handle removal with index
+                            onClick={() => handleRemoveProgram(uid)}
                           >
                             <DELETE_BUTTON />
                           </AntdButton>

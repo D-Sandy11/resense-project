@@ -5,7 +5,10 @@ import translator from "@/i18n/translator";
 import CustomTabs from "@/shared/CustomTab";
 
 import CurriculumSchemeActionPopoverContainer from "@/features/Academics/ProgramManagement/CurriculumScheme/container/CurriculumSchemeActionPopoverContainer";
-import { ISchemeContent } from "@/features/Academics/ProgramManagement/CurriculumScheme/CurriculumScheme";
+import {
+  ISchemeContent,
+  ISingleCurriculumSchemeFetch,
+} from "@/features/Academics/ProgramManagement/CurriculumScheme/CurriculumScheme";
 
 const SchemeContent: React.FC<ISchemeContent> = ({
   items,
@@ -16,6 +19,21 @@ const SchemeContent: React.FC<ISchemeContent> = ({
   dropDownProgramData,
   isBosScheme,
 }) => {
+  const defaultSchemeData = curriculumSchemeOptions.find((option) => option.value === curriculumSchemeData?.uid)
+    ? (curriculumSchemeData as ISingleCurriculumSchemeFetch)
+    : {
+        uid: curriculumSchemeOptions[0]?.value,
+        name: curriculumSchemeOptions[0]?.label,
+        org_uid: "",
+        code: "",
+        scheme_type: "",
+        edu_level: "",
+        is_deleteable: false,
+        approval_date: "",
+        is_scheme_type_editable: false,
+        program_list: [],
+      };
+
   return (
     <AntdFlex className="flex-1 ovf-y ml-1 mt-1" gap={12}>
       {curriculumSchemeOptions.length === 0 ? (
@@ -31,17 +49,17 @@ const SchemeContent: React.FC<ISchemeContent> = ({
               year={curriculumSchemeOptions}
               title={translator("programManagement.childTitle1")}
               onYearClick={handleSchemeInfoClick}
-              defaultSelectedYear={curriculumSchemeOptions?.[0]?.value}
+              defaultSelectedYear={defaultSchemeData?.uid}
             />
           </AntdFlex>
 
           <AntdFlex vertical gap="middle" className="flex-1 ovf-y mr-1">
-            <AntdCard className="flex-1 ovf-auto" key={`${curriculumSchemeData?.name}`}>
+            <AntdCard className="flex-1 ovf-auto" key={`${defaultSchemeData?.name}`}>
               <AntdFlex justify="space-between">
-                <AntdTypography.Title level={5}>{curriculumSchemeData?.name}</AntdTypography.Title>
+                <AntdTypography.Title level={5}>{defaultSchemeData?.name}</AntdTypography.Title>
                 <AntdFlex>
                   <CurriculumSchemeActionPopoverContainer
-                    item={curriculumSchemeData}
+                    item={defaultSchemeData}
                     actionList={filteredActionItems}
                     handleSchemeInfoClick={handleSchemeInfoClick}
                     dropDownProgramData={dropDownProgramData}

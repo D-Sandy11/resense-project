@@ -200,3 +200,4 @@ export const EMPLOYEE_MASTERS = {
 export const GENERAL_SESSION_URL = "general_sessions";
 export const ACADEMIC_HOLIDAYS_URL = "academic_holidays";
 export const ACADEMIC_HOLIDAYS_URL_POST = "academic_holiday";
+export const SCHEME_HONORS_PROGRAM_LIST = "scheme_honors/program_list";
