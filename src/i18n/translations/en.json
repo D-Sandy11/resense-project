@@ -37,10 +37,10 @@
     "searchInputText": "Quick search",
     "selectHere": "Select here",
     "status": {
-        "active": "Active",
-        "inactive": "Inactive",
-        "invitationExpired": "Invitation Expired"
-      },
+      "active": "Active",
+      "inactive": "Inactive",
+      "invitationExpired": "Invitation Expired"
+    },
     "menuOptions": {
       "universityInstituteDetails": "University/Institute Details",
       "academicYears": "Academic Years",
@@ -312,6 +312,21 @@
         "promotionAlgorithmnRequired": "Please Enter Promotion Algorithm",
         "term": "Term",
         "selectOption": "Select Option"
+      },
+      "minorQualTitle": {
+        "title": "Minor Qualification Titles",
+        "createButton": "+ Create Minor Qualification Titles",
+        "tableHeader": "Minor Qualification Title",
+        "createTitle": "Create Minor Qualification Titles",
+        "create": "Create",
+        "edit": "Edit",
+        "delete": "Delete Minor Qualification Title",
+        "addNew": "Add Minor Qualification Title",
+        "nameValidation": "Please enter the qualification title",
+        "createB": "Create",
+        "editB": "Edit Minor Qualification Title",
+        "placeholder": "Enter Minor Qualification Title",
+        "tit": "Title"
       }
     },
     "termDuration": {
@@ -714,7 +729,8 @@
       "closeProgram": "Close Program",
       "editCloseProgram": "Update",
       "save": "Save",
-      "next": "Next"
+      "next": "Next",
+      "mapScheme": "Map"
     }
   },
   "deleteConfirmationModalMsg": "Are you sure you want to delete ",
@@ -1389,13 +1405,13 @@
       }
     }
   },
-  "timetable":{
+  "timetable": {
     "title": "Timetable",
     "parent": "Academics",
     "childTitle1": "General Session",
     "generalSessionTitle": "Create General Session",
     "coulmnTitle": {
-      "generalSession": "General Session", 
+      "generalSession": "General Session",
       "action": "Action"
     },
     "placeholder": {
@@ -1447,7 +1463,7 @@
       "downloadAndUploadStep": "Download the Template & Upload Excel",
       "previewAndImportStep": "Preview and Import Data"
     }
-  }, 
+  },
   "academicHolidays": {
     "title": "Academic Holidays",
     "breadcrumb": {
@@ -1464,35 +1480,34 @@
     },
     "modal": {
       "createAcademicHolidays": "Add Holiday",
-      "educationalUnit":"Educational Unit",
+      "educationalUnit": "Educational Unit",
       "year": "Calendar Year",
       "holidayName": "Holiday Name",
       "date": "Date",
-      "bulkImport":"Bulk Operations",
+      "bulkImport": "Bulk Operations",
       "editHoliday": "Edit Holiday",
       "deleteHoliday": "Delete Holiday"
     },
     "required": {
       "educationalUnit": "Educational unit is required",
       "year": "Calendar Year is required",
-      "holidayName":"Holiday Name is required",
-      "date": "Date is required" 
+      "holidayName": "Holiday Name is required",
+      "date": "Date is required"
     },
     "placeholder": {
-      "selectEducationaList":"Please select educational unit",
-      "selectCalendarYear":"Please select Calendar year",
-      "searchPlaceholder":"Search by Holiday Name",
-      "holidayName":"Enter Holiday Name",
+      "selectEducationaList": "Please select educational unit",
+      "selectCalendarYear": "Please select Calendar year",
+      "searchPlaceholder": "Search by Holiday Name",
+      "holidayName": "Enter Holiday Name",
       "date": "Select Date"
     },
     "button": {
-      "downloadReport":"Download",
+      "downloadReport": "Download",
       "createHolidays": "+ Add  Holiday",
       "bulkImport": "Bulk Operations",
       "create": "Add",
       "cancel": "Cancel",
       "import": "Import"
-
     }
   },
   "academicHolidays": {
@@ -1702,5 +1717,137 @@
     "edit": "Edit",
     "delete": "Delete",
     "markInactive": "Mark Inactive"
+  },
+  "programManagement": {
+    "title": "Program Management",
+    "childTitle1": "Curriculum Schemes",
+    "validations": {
+      "programSelection": "Please select a program"
+    },
+    "curriculum-scheme": {
+      "cs": "Curriculum Scheme",
+      "ubs": "University BOS Schemes",
+      "non-bos": "Non-BOS / Institute BOS Schemes",
+      "scheme-info": "Scheme Info.",
+      "honors": "Honors",
+      "bos-minors": "BOS Minors",
+      "minors": "Minors",
+      "cloneScheme": "Clone Scheme",
+      "newScheme": "+ New Scheme",
+      "edit": "Edit Curriculum Scheme",
+      "delete": "Delete Curriculum Scheme",
+      "scheme-name": "Curriculum Scheme Name",
+      "scheme-code": "Scheme Code",
+      "scheme-type": "Scheme Type",
+      "scheme-approval-date": "Scheme Approval Date",
+      "mapped-programs": "Mapped Program(s)",
+      "m-programs": "Map Program(s)",
+      "cloneUsing": "Clone Using",
+      "placeholder": {
+        "scheme-name": "Enter Scheme Name",
+        "scheme-code": "Enter Scheme Code",
+        "scheme-type": "Enter Scheme Type",
+        "approval-date": "Select Date",
+        "curr-scheme": "Select Curriculum Scheme"
+      },
+      "validation": {
+        "schemeCode": "Curriculum Scheme Code must be 2-6 alphanumeric characters"
+      },
+      "newSchemeDetails": "New Scheme Details",
+      "scheme-details": "Scheme Details",
+      "newCurrScheme": "New Curriculum Scheme",
+      "curriculumSchemeName": "Curriculum Scheme Name",
+      "schemeCode": "Scheme Code",
+      "schemeType": "Scheme Type",
+      "schemeApprovalDate": "Scheme Approval Date",
+      "programs": "Programs",
+      "addProgram": "Add Program",
+      "createUnivBOSScheme": "Create University BOS Scheme",
+      "createNONBOSInstituteScheme": "Create Non-BOS/Institute BOS Scheme",
+      "editUnivBOSScheme": "Edit University BOS Scheme",
+      "editNONBOSInstituteScheme": "Edit Non-BOS/Institute BOS Scheme"
+    },
+    "honors": {
+      "title": "Honors",
+      "code": "Honors Code",
+      "program": "Program",
+      "edit": "Edit Honors",
+      "delete": "Delete Honors",
+      "create": "Create Honors",
+      "programDetails": "Program Details",
+      "prefixCodeError": "Prefix Scheme Code & Program Code",
+      "name": "Name",
+      "validationName1": "Please enter the name",
+      "validationCode1": "Please enter the code",
+      "placeHolderCode": "Enter BOS Minor Code",
+      "addHonor": "Add Honor",
+      "tier1": "Tier I",
+      "tier2": "Tier II",
+      "minorQualTitle": "Minor Qualification Title",
+      "minorQualValidation1": "Please select a qualification title",
+      "selQualTitle": "Select Qualification Title",
+      "entHonName": "Enter Honor Name",
+      "plEntHonorCode": "Please enter the honor code"
+    },
+    "bos-minors": {
+      "title": "BOS Minors",
+      "name": "BOS Minor",
+      "code": "BOS Minor Code",
+      "bos": "BOS",
+      "minor-type": "Minor Type",
+      "minor_qual_title": "Minor Qualification Title",
+      "createBOS": "Create BOS Minors",
+      "createBOSModalTitle": "Create BOS Minor",
+      "programDetails": "Program Details",
+      "Compulsory": "Compulsory",
+      "Optional": "Optional",
+      "addMinors": "Add Minors",
+      "bosMinorVal1": "Please enter BOS Minor",
+      "bosMinorVal2": "Please enter BOS Minor Code",
+      "codeValidation1": "Code must be 0-10 alphanumeric characters",
+      "placeholderName": "Enter BOS Minor",
+      "editb": "Edit BOS Minor",
+      "deleteb": "Delete BOS Minor",
+      "add-bos-minor": "Add Minor",
+      "entBosMinorCode": "Enter BOS Minor Code",
+      "minorQualValidation1": "Please select a qualification title",
+      "selQualTitle": "Select Qualification Title"
+    },
+    "minors": {
+      "title": "Minors",
+      "create": "Create Minors",
+      "eduUnit": "Educational Unit",
+      "minor_name": "Minor Name",
+      "minor_code": "Minor Code",
+      "bos_minor": "BOS Minor",
+      "minor_type": "Minor Type",
+      "offered_by": "Offered By",
+      "minor_qual_title": "Minor Qualification Title",
+      "compulsory": "Compulsory",
+      "optional": "Optional",
+      "createModal": "Create Minor",
+      "addMinor": "Add Minor",
+      "selMinorQualTitle": "Select Minor Qualification Title",
+      "plEntBOSMinorCode": "Please enter BOS Minor Code",
+      "minor": "Minor",
+      "plEntBOSMinor": "Please enter BOS Minor",
+      "selBOSMinor": "Select BOS Minor",
+      "entBOSMinor": "Enter BOS Minor",
+      "prefixCodeDeptCode": "Prefix scheme code & department code",
+      "entMinCode": "Enter Minor Code",
+      "editM": "Edit Minor",
+      "deleteM": "Delete Minor"
+    },
+    "noCurriculumSchemesCreatedYet": "No Curriculum Schemes created yet!",
+    "childTitle3": "Batch-Scheme Mapping",
+    "batch-scheme-mapping": {
+      "applicableTo": "Applicable only to programs with curriculum schemes",
+      "batch": "Batch",
+      "curriculumScheme": "Curriculum Scheme",
+      "schemeInfo": "Scheme Info",
+      "selectCurriculumScheme": "Select Curriculum Scheme",
+      "mapModalTitle": "Map Scheme",
+      "editModalTitle": "Edit Batch Scheme Mapping"
+    }
   }
 }

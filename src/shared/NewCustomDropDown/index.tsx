@@ -24,7 +24,7 @@ interface IFilterItem {
 
 interface ICustomFilterSelector {
   column?: string;
-  title: string;
+  title: React.ReactNode;
   options?: IFilterItem[];
   items?: IFilterItem[];
   onChange?: (value: string, option?: IEducationalProps | IDepartmentListProps) => void;

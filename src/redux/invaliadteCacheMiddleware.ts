@@ -42,6 +42,8 @@ import employeeNumberSeriesApi from "@/features/Employees/EmployeesSettings/Mast
 
 import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
 import academicHolidaysApi from "@/features/Academics/TimeTable/AcademicHolidays/api";
+import curriculumSchemesApi from "@/features/Academics/ProgramManagement/CurriculumScheme/api";
+import minorQualificationTitlesApi from "@/features/Settings/AcademicMasters/MinorQualificationTitles/api";
 
 // TODO: just mismatching single type, if anyone can fix this just do it or we'll fix this after UAT deployment
 
@@ -70,11 +72,14 @@ const {
   CASTES,
   EMPLOYEE_NUMBER_SERIES,
   ACADEMIC_HOLIDAYS,
+  MINOR_QUAL,
+  MINOR_QUAL_LIST,
 } = API_TAG_TYPES;
 
 // Middleware to watch for changes and invalidate cache
 
-const { DEPARTMENT, UNIVERSITY, ACCESS_RIGHTS_LIST } = API_TAG_TYPES;
+const { DEPARTMENT, UNIVERSITY, ACCESS_RIGHTS_LIST, CURRICULUM_SCHEMES_API, HONORS_API, FETCH_CURRICULUM_SCHEMES } =
+  API_TAG_TYPES;
 
 const invalidateCacheMiddleware = (storeAPI: any) => (next: any) => (action: any) => {
   const result = next(action);
@@ -128,6 +133,11 @@ const invalidateCacheMiddleware = (storeAPI: any) => (next: any) => (action: any
     storeAPI.dispatch(casteCategoriesApi.util.invalidateTags([CASTE_CATEGORIES]));
     storeAPI.dispatch(castesApi.util.invalidateTags([CASTES]));
     storeAPI.dispatch(employeeNumberSeriesApi.util.invalidateTags([EMPLOYEE_NUMBER_SERIES]));
+    storeAPI.dispatch(curriculumSchemesApi.util.invalidateTags([CURRICULUM_SCHEMES_API]));
+    storeAPI.dispatch(curriculumSchemesApi.util.invalidateTags([HONORS_API]));
+    storeAPI.dispatch(curriculumSchemesApi.util.invalidateTags([FETCH_CURRICULUM_SCHEMES]));
+    storeAPI.dispatch(minorQualificationTitlesApi.util.invalidateTags([MINOR_QUAL_LIST]));
+    storeAPI.dispatch(minorQualificationTitlesApi.util.invalidateTags([MINOR_QUAL]));
   }
 
   return result;

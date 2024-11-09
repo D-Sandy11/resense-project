@@ -21,8 +21,6 @@ import {
   ACTIVE,
   INACTIVE,
 } from "@/features/Settings/constants";
-import { AntdFlex, AntdTypography } from "@/core/AntdWrappers";
-import { humanizeText } from "@/utils/textUtils";
 
 export const updateAdmiValues = (item: IUpdateAdminFormData, inCancelInvitation: boolean) => {
   return inCancelInvitation
@@ -224,4 +222,3 @@ const adminColumns: any = (activeAdminCount: number) => [
 ];
 
 export default adminColumns;
-

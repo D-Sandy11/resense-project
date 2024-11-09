@@ -18,8 +18,6 @@ import { PlusOutlined } from "@/core/AntdIconsWrappers";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import translator from "@/i18n/translator";
 
-import { humanizeText } from "@/utils/textUtils";
-
 import { VALIDATE_START_WITH_NUMBER } from "@/features/Academics/CourseManagement/constants";
 import { IToolFormValues, ItoolsModalBody } from "@/features/Academics/EvaluationTools/Tools/Tools";
 import { dependencyOptions, getFilteredOptions, transformData } from "@/features/Academics/EvaluationTools/Tools/utils";
@@ -191,10 +189,10 @@ const ToolsModalBody: React.FC<ItoolsModalBody> = ({
         <AntdFlex>
           <Text>
             {isDeleteAction
-              ? `${translator("deleteConfirmationModalMsg")} ${humanizeText(toolName || "")} ?`
+              ? `${translator("deleteConfirmationModalMsg")} ${toolName || ""} ?`
               : isActivateAction
-                ? `${translator("activateConfirmationModalMsg")} ${humanizeText(toolName || "")} ?`
-                : `${translator("deactivateConfirmationModalMsg")} ${humanizeText(toolName || "")} ?`}
+                ? `${translator("activateConfirmationModalMsg")} ${toolName || ""} ?`
+                : `${translator("deactivateConfirmationModalMsg")} ${toolName || ""} ?`}
           </Text>
         </AntdFlex>
       ) : (

@@ -39,6 +39,9 @@ import accessRightsPositionsApi from "@/features/Settings/AccessRights/Positions
 import accessRightsEmployeeApi from "@/features/Settings/AccessRights/Employees/api";
 import accessRightsApi from "@/shared/AccessRightsTable/api";
 import generalSessionApi from "@/features/Academics/TimeTable/GeneralSessions/api";
+import curriculumSchemesApi from "@/features/Academics/ProgramManagement/CurriculumScheme/api";
+import minorQualificationTitlesApi from "@/features/Settings/AcademicMasters/MinorQualificationTitles/api";
+import batchSchemeMappingApi from "@/features/Academics/ProgramManagement/BatchSchemeMapping/api";
 
 import salutationsApi from "@/features/Employees/EmployeesSettings/Masters/Salutations/api";
 import maritalStatusApi from "@/features/Employees/EmployeesSettings/Masters/MaritalStatus/api";
@@ -96,6 +99,9 @@ const rootReducer = combineReducers({
   [employeeNumberSeriesApi.reducerPath]: employeeNumberSeriesApi.reducer,
   [academicHolidaysApi.reducerPath]: academicHolidaysApi.reducer,
   [generalSessionApi.reducerPath]: generalSessionApi.reducer,
+  [curriculumSchemesApi.reducerPath]: curriculumSchemesApi.reducer,
+  [minorQualificationTitlesApi.reducerPath]: minorQualificationTitlesApi.reducer,
+  [batchSchemeMappingApi.reducerPath]: batchSchemeMappingApi.reducer,
 });
 
 export default rootReducer;

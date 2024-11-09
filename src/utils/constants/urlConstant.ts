@@ -186,6 +186,22 @@ export const EMPLOYEE_MASTERS = {
 
   EMP_NUMBER_SERIES: "employee_number_series",
 };
+
 export const GENERAL_SESSION_URL = "general_sessions";
 export const ACADEMIC_HOLIDAYS_URL = "academic_holidays";
 export const ACADEMIC_HOLIDAYS_URL_POST = "academic_holiday";
+
+// Curriculum Schemes
+export const CURRICULUM_SCHEMES = "curriculum_schemes";
+export const SCHEME_HONORS = "scheme_honors";
+export const MINOR_QUALIFICATION_TITLE = "minor_qual_titles";
+export const SCHEME_BOS_MINORS = "scheme_bos_minors";
+export const SCHEME_MINORS = "scheme_minors";
+export const OFFERED_BY = "scheme_minors/offered_by_list";
+export const MINORS_LIST = "scheme_minors/minor_list";
+export const SCHEME_HONORS_PROGRAM_LIST = "scheme_honors/program_list";
+
+// Academics ==> Program Management ==> Batch Scheme Mapping
+export const BATCH_SCHEME_MAPPING_URL = "scheme_batches";
+export const PROGRAM_LIST_BATCH_SCHEME = "scheme_batches/program_list";
+export const CURRICULUM_SCHEME_LIST_BATCH_SCHEME = "scheme_batches/curriculum_schemes_list";

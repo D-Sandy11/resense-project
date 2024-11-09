@@ -46,4 +46,8 @@ export const modalConfig: IModalConfig = {
     primaryButtonText: "modal.buttons.editCloseProgram",
     primaryButtonType: "Primary",
   },
+  map: {
+    primaryButtonText: "modal.buttons.mapScheme",
+    primaryButtonType: "Primary",
+  },
 };

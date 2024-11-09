@@ -27,7 +27,8 @@ import {
 } from "@/shared/CustomSidebar/constants";
 import { ACADEMICS_ROUTES } from "@/utils/constants/routeConstants";
 
-const { COURSE_MASTER, TOOLS_ROUTES, GENERAL_SESSIONS, ACADEMIC_HOLIDAYS, TIME_TABLES } = ACADEMICS_ROUTES;
+const { COURSE_MASTER, TOOLS_ROUTES, GENERAL_SESSIONS, ACADEMIC_HOLIDAYS, TIME_TABLES, CURR_SCHEME, BATCH_SCHEME } =
+  ACADEMICS_ROUTES;
 import { EMPLOYEES_ROUTES, ROUTES } from "@/utils/constants/routeConstants";
 
 interface IMenuComponents {
@@ -82,6 +83,12 @@ const MenuComponents: React.FC<IMenuComponents> = ({ activeKey }) => {
         break;
       case "generalSessions":
         navigate(GENERAL_SESSIONS);
+        break;
+      case "curriculum-scheme":
+        navigate(CURR_SCHEME);
+        break;
+      case "batch-scheme-mapping":
+        navigate(BATCH_SCHEME);
         break;
       default:
         navigate("/dashboard");

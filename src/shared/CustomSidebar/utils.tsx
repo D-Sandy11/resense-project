@@ -131,8 +131,20 @@ export const vissionAndMissionMenu = (organisation_type: string): MenuItem[] => 
 
 export const academics = (): MenuItem[] => [
   {
+    key: "programManagement",
+    label: translator("programManagement.title"),
+    children: [
+      { key: "curriculum-scheme", label: translator("programManagement.childTitle1") },
+      { key: "batch-scheme-mapping", label: translator("programManagement.childTitle3") },
+    ],
+  },
+  {
     key: "courseManagement",
-    label: (<AntdTypography className="text-wrap text-secondary fs-3">{translator("courseMaster.courseManagment")}</AntdTypography>),
+    label: (
+      <AntdTypography className="text-wrap text-secondary fs-3">
+        {translator("courseMaster.courseManagment")}
+      </AntdTypography>
+    ),
     children: [{ key: "courseMasters", label: translator("courseMaster.masters") }],
   },
   {

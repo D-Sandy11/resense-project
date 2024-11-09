@@ -28,7 +28,7 @@ export const SETTINGS_ROUTES = {
   FACULTY_OF_STUDY: "faculty-of-studies",
   PROGRAM_STRUCTURE: "program-structure",
   PROGRAM_ADDITIONAL_REQUIREMENT: "program-additional-requirements",
-
+  MINOR_QUALIFICATION_TITLES: "minor-qualification-titles",
   //term duration
   TERM_DURATION: "term-duration" + "/*",
 
@@ -118,6 +118,13 @@ export const ACADEMICS_ROUTES = {
   TIME_TABLES: "timetable" + "/*",
   ACADEMIC_HOLIDAYS: "/academics/timetable/academic-hoildays",
   GENERAL_SESSIONS: "/academics/timetable/general-sessions",
+  PROGRAM_MANAGEMENT: "program-management" + "/*",
+  CURRICULUM_SCHEME: "curriculum-scheme" + "/*",
+  CURR_SCHEME: "/academics/program-management/curriculum-scheme/*",
+  BOS_UNIVERSITY: "bos-university" + "/*",
+  NON_BOS: "non-bos" + "/*",
+  BATCH_SCHEME: "/academics/program-management/batch-scheme-mapping/*",
+  BATCH_SCHEME_MAPPING: "batch-scheme-mapping/*",
 };
 
 export const TIMETABLE_ROUTES = {
