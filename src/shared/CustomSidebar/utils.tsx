@@ -147,7 +147,7 @@ export const academics = (): MenuItem[] => [
   {
     key: "timetable",
     label: translator("timetable.title"),
-    children: [{ key: "generalSessions", label: translator("timetable.childTitle1") }],
+    children: [{ key: "academicHolidays", label: translator("academicHolidays.title") }],
   },
 ];
 

@@ -41,7 +41,7 @@ import castesApi from "@/features/Employees/EmployeesSettings/Masters/Castes/api
 import employeeNumberSeriesApi from "@/features/Employees/EmployeesSettings/Masters/EmployeeNumberSeries/api";
 
 import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
-import generalSessionApi from "@/features/Academics/TimeTable/GeneralSessions/api";
+import academicHolidaysApi from "@/features/Academics/TimeTable/AcademicHolidays/api";
 
 // TODO: just mismatching single type, if anyone can fix this just do it or we'll fix this after UAT deployment
 
@@ -69,7 +69,7 @@ const {
   CASTE_CATEGORIES,
   CASTES,
   EMPLOYEE_NUMBER_SERIES,
-  GENERAL_SESSION,
+  ACADEMIC_HOLIDAYS,
 } = API_TAG_TYPES;
 
 // Middleware to watch for changes and invalidate cache
@@ -111,7 +111,8 @@ const invalidateCacheMiddleware = (storeAPI: any) => (next: any) => (action: any
     storeAPI.dispatch(questionBankApi.util.invalidateTags([DIFFICULTY_LEVEL]));
     storeAPI.dispatch(toolsApi.util.invalidateTags([TOOLS_API]));
     storeAPI.dispatch(boardOfStudyApi.util.invalidateTags([BOARD_OF_STUDY_DROPDOWN]));
-    storeAPI.dispatch(generalSessionApi.util.invalidateTags([GENERAL_SESSION]));
+
+    storeAPI.dispatch(academicHolidaysApi.util.invalidateTags([ACADEMIC_HOLIDAYS]));
     storeAPI.dispatch(accessRightsApi.util.invalidateTags([ACCESS_RIGHTS_LIST]));
     storeAPI.dispatch(accessRightsEmployeeApi.util.invalidateTags(["employeeList"]));
     storeAPI.dispatch(accessRightsEmployeeApi.util.invalidateTags(["employeeDropdownList"]));

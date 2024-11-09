@@ -1,0 +1,145 @@
+import React from "react";
+
+import {
+  AntdCol,
+  AntdForm,
+  AntdInput,
+  AntdRow,
+  AntdFlex,
+  AntdTypography,
+  AntdSelect,
+  AntdDatePicker,
+} from "@/core/AntdWrappers";
+import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
+import translator from "@/i18n/translator";
+import { humanizeText } from "@/utils/textUtils";
+
+import { DATE, EDU_UNIT, NAME, YEAR } from "../constants";
+import { IAcademicHolidaysActionsModal } from "../AcademicHolidays";
+
+const { Text } = AntdTypography;
+const { Item } = AntdForm;
+
+const AcademicHolidaysActionPopoverComponent: React.FC<IAcademicHolidaysActionsModal> = ({
+  formName,
+  form,
+  initialValues,
+  isDeleteAction,
+  handleFormSubmit,
+  dateRange,
+  isUniversity,
+}) => {
+  return (
+    <AntdForm form={form} layout="vertical" initialValues={initialValues} name={formName} onFinish={handleFormSubmit}>
+      {isDeleteAction ? (
+        <AntdFlex>
+          <Text>
+            {translator("deleteConfirmationModalMsg")} {humanizeText(initialValues?.name || "")} ?
+          </Text>
+        </AntdFlex>
+      ) : (
+        <>
+          <AntdFlex vertical={true}>
+            <AntdFlex vertical={true}>
+              {isUniversity && (
+                <AntdRow>
+                  <AntdCol span={12}>
+                    <CustomAsteriskMark value={translator("academicHolidays.modal.educationalUnit")} />
+                    <Item
+                      name={EDU_UNIT}
+                      rules={[
+                        { required: true, message: translator("academicHolidays.required.educationalUnit") },
+                        {
+                          validator: (_, value) => {
+                            if (!value) {
+                              return Promise.resolve();
+                            }
+                            return Promise.resolve();
+                          },
+                        },
+                      ]}
+                    >
+                      <AntdSelect
+                        disabled
+                        placeholder={translator("academicHolidays.placeholder.selectEducationaList")}
+                      />
+                    </Item>
+                  </AntdCol>
+                </AntdRow>
+              )}
+
+              <AntdRow>
+                <AntdCol span={12}>
+                  <CustomAsteriskMark value={translator("academicHolidays.modal.year")} />
+                  <AntdForm.Item
+                    required
+                    name={YEAR}
+                    rules={[
+                      {
+                        required: true,
+                        message: translator("academicHolidays.required.year"),
+                      },
+                    ]}
+                  >
+                    <AntdSelect
+                      className="wp100"
+                      placeholder={translator("academicHolidays.placeholder.selectCalendarYear")}
+                      disabled
+                    />
+                  </AntdForm.Item>
+                </AntdCol>
+              </AntdRow>
+
+              <AntdRow className="">
+                <AntdCol span={12}>
+                  <CustomAsteriskMark value={translator("academicHolidays.modal.holidayName")} />
+                  <Item
+                    name={NAME}
+                    rules={[
+                      { required: true, message: translator("academicHolidays.required.holidayName") },
+                      {
+                        validator: (_, value) => {
+                          if (!value) {
+                            return Promise.resolve();
+                          }
+                          return Promise.resolve();
+                        },
+                      },
+                    ]}
+                  >
+                    <AntdInput placeholder={translator("academicHolidays.placeholder.holidayName")} />
+                  </Item>
+                </AntdCol>
+              </AntdRow>
+              <AntdRow>
+                <AntdCol span={12}>
+                  <CustomAsteriskMark value={translator("academicHolidays.modal.date")} />
+                  <AntdForm.Item
+                    required
+                    name={DATE}
+                    rules={[
+                      {
+                        required: true,
+                        message: translator("academicHolidays.required.date"),
+                      },
+                    ]}
+                  >
+                    <AntdDatePicker
+                      className="wp100"
+                      format="DD-MM-YYYY"
+                      minDate={dateRange?.minDate}
+                      maxDate={dateRange?.maxDate}
+                      placeholder={translator("academicHolidays.placeholder.date")}
+                    />
+                  </AntdForm.Item>
+                </AntdCol>
+              </AntdRow>
+            </AntdFlex>
+          </AntdFlex>
+        </>
+      )}
+    </AntdForm>
+  );
+};
+
+export default AcademicHolidaysActionPopoverComponent;

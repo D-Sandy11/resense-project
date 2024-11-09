@@ -116,10 +116,12 @@ export const ACADEMICS_ROUTES = {
   TOOLS: "tools" + "/*",
   TOOLS_ROUTES: "/academics/evaluation-tools/tools",
   TIME_TABLES: "timetable" + "/*",
-  GENERAL_SESSIONS: "/academics/timetable/general-sessions",
+  ACADEMIC_HOLIDAYS: "/academics/timetable/academic-hoildays",
 };
 
-export const TIMETABLE_ROUTES = {};
+export const TIMETABLE_ROUTES = {
+  ACADEMIC_HOLIDAYS: "academic-hoildays",
+};
 
 export const ACCESS_RIGHTS_ROUTES = {
   USER_TYPES: "user-types/*",
