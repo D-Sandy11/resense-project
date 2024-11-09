@@ -80,6 +80,9 @@ const MenuComponents: React.FC<IMenuComponents> = ({ activeKey }) => {
       case "academicHolidays":
         navigate(ACADEMIC_HOLIDAYS);
         break;
+      case "generalSessions":
+        navigate(GENERAL_SESSIONS);
+        break;
       default:
         navigate("/dashboard");
         break;
