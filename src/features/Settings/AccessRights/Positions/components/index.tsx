@@ -97,9 +97,9 @@ const PositionsComponent: React.FC<IPositionsComponent> = ({
             {!isReordering ? (
               <>
                 <AntdInput
-                  className="rs-search-box rs-search-box-sm fs-2 py-0.5 rs-search-box-clear"
+                  className="rs-search-box rs-search-box-sm fs-3 p-0.5 rs-search-box-clear"
                   placeholder={translator("accessRights.positions.searchPositions")}
-                  prefix={<SearchOutlined style={{ color: themeConfig.token.secondaryGrey }} />}
+                  prefix={<SearchOutlined className="pr-0.5" style={{ color: themeConfig.token.secondaryGrey }} />}
                   onChange={(event) => handleOnSearch(event.target.value)}
                   allowClear
                 />

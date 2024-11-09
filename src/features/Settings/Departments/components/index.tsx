@@ -94,9 +94,9 @@ const DepartmentsComponent: React.FC<IDepartmentComponent> = ({
           <AntdFlex vertical gap="small" className="p-1 flex-1 ovf-y">
             <AntdFlex justify="flex-end">
               <AntdInput
-                className="rs-search-box mr-1 fs-2 py-0.5 rs-search-box-clear"
+                className="rs-search-box mr-1 fs-3 p-0.5 rs-search-box-clear"
                 placeholder={translator("settings.departments.searchPlaceholder")}
-                prefix={<SearchOutlined style={{ color: themeConfig.token.secondaryGrey }} />}
+                prefix={<SearchOutlined className="pr-0.5" style={{ color: themeConfig.token.secondaryGrey }} />}
                 onChange={(e) => handleOnSearch(e.target.value)} // Update search term on input
                 allowClear
               />

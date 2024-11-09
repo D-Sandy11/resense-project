@@ -20,7 +20,7 @@ import {
   VISIONANDMISSION,
 } from "@/shared/CustomSidebar/constants";
 import translator from "@/i18n/translator";
-import { AntdTooltip } from "@/core/AntdWrappers";
+import { AntdTooltip, AntdTypography } from "@/core/AntdWrappers";
 import { UNIVERSITY } from "@/features/VisionAndMission/contants";
 import { DASHBOARDICON } from "@/assets/all-svg";
 
@@ -132,7 +132,7 @@ export const vissionAndMissionMenu = (organisation_type: string): MenuItem[] => 
 export const academics = (): MenuItem[] => [
   {
     key: "courseManagement",
-    label: translator("courseMaster.courseManagment"),
+    label: (<AntdTypography className="text-wrap text-secondary fs-3">{translator("courseMaster.courseManagment")}</AntdTypography>),
     children: [{ key: "courseMasters", label: translator("courseMaster.masters") }],
   },
   {
