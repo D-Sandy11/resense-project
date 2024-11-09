@@ -1,16 +1,20 @@
 import React from "react";
 import { FormikProps } from "formik";
 
-import { AntdButton, AntdFlex, AntdTooltip, Typography } from "@/core/AntdWrappers";
+import { AntdButton, AntdFlex, AntdTooltip, AntdTypography, Typography } from "@/core/AntdWrappers";
 import { InfoCircleOutlined } from "@/core/AntdIconsWrappers";
 import AdminModalBody from "@/features/Settings/Admins/components/AdminModalBody";
 import CustomModal from "@/shared/CustomModal";
 import { CustomTable } from "@/shared/CustomTable";
 
 import adminColumns from "@/features/Settings/Admins/utils";
-import { IAdminItem, IFormValues } from "@/features/Settings/Admins/admins";
 import translator from "@/i18n/translator";
+
 import { themeConfig } from "@/ThemeConfig";
+import StatusIndicators from "@/shared/CustomFooter/index";
+
+import { IAdminItem, IFormValues } from "@/features/Settings/Admins/admins";
+
 const { Title } = Typography;
 
 interface IAdminsComponent {
@@ -54,6 +58,7 @@ const AdminsComponent: React.FC<IAdminsComponent> = ({
               isLoading={isLoading}
               dataSource={adminListData || []}
               columns={adminColumns(activeAdminCount)}
+              footer= {StatusIndicators}
             />
           </AntdFlex>
         </AntdFlex>
