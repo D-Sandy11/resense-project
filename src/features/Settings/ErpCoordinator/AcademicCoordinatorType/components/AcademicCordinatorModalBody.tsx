@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import React from "react";
 
-import { AntdInput, AntdCol, AntdRow, AntdForm, AntdTypography } from "@/core/AntdWrappers";
+import { AntdInput, AntdCol, AntdRow, AntdForm, AntdTypography, AntdDivider } from "@/core/AntdWrappers";
 import AccessRightsTable from "@/shared/AccessRightsTable/AccessRightsTable";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 
@@ -30,7 +30,7 @@ const AcademicCordinatorModalBody: React.FC<CoordinatorTypeFormProps> = ({
   erpCoordinatorType,
 }) => {
   return (
-    <AntdForm layout="vertical" onFinish={formik.handleSubmit}>
+    <AntdForm className="d-flex flex-column ovf-y" layout="vertical" onFinish={formik.handleSubmit}>
       <AntdRow>
         <AntdCol span={6}>
           <CustomAsteriskMark value={translator("erpCoordinator.coordinatorType")} />
@@ -61,6 +61,8 @@ const AcademicCordinatorModalBody: React.FC<CoordinatorTypeFormProps> = ({
           </AntdForm.Item>
         </AntdCol>
       </AntdRow>
+
+      <AntdDivider />
       {accessRigthsData && (
         <AccessRightsTable
           accessRigthsData={accessRigthsData}
