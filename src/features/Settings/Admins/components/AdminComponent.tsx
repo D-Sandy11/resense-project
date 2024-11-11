@@ -1,7 +1,7 @@
 import React from "react";
 import { FormikProps } from "formik";
 
-import { AntdButton, AntdFlex, AntdTooltip, AntdTypography, Typography } from "@/core/AntdWrappers";
+import { AntdButton, AntdFlex, AntdTooltip, Typography } from "@/core/AntdWrappers";
 import { InfoCircleOutlined } from "@/core/AntdIconsWrappers";
 import AdminModalBody from "@/features/Settings/Admins/components/AdminModalBody";
 import CustomModal from "@/shared/CustomModal";
@@ -58,7 +58,7 @@ const AdminsComponent: React.FC<IAdminsComponent> = ({
               isLoading={isLoading}
               dataSource={adminListData || []}
               columns={adminColumns(activeAdminCount)}
-              footer= {StatusIndicators}
+              footer={StatusIndicators}
             />
           </AntdFlex>
         </AntdFlex>

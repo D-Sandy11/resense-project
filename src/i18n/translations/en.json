@@ -37,10 +37,10 @@
     "searchInputText": "Quick search",
     "selectHere": "Select here",
     "status": {
-        "active": "Active",
-        "inactive": "Inactive",
-        "invitationExpired": "Invitation Expired"
-      },
+      "active": "Active",
+      "inactive": "Inactive",
+      "invitationExpired": "Invitation Expired"
+    },
     "menuOptions": {
       "universityInstituteDetails": "University/Institute Details",
       "academicYears": "Academic Years",

@@ -209,13 +209,15 @@ const ErpCoordinatorsListingComponent: React.FC<IErpCoordinatorsListingComponent
                 : overallAndOfficeErpCoordinatorColumns()) as any
             }
             isPagination={false}
-            footer={() => <AntdFlex align="center" gap={10}>
-              <div title={humanizeText("")} className="status _green"></div>
-              <AntdTypography>{translator("settings.status.active")}</AntdTypography>
+            footer={() => (
+              <AntdFlex align="center" gap={10}>
+                <div title={humanizeText("")} className="status _green"></div>
+                <AntdTypography>{translator("settings.status.active")}</AntdTypography>
 
-              <div title={humanizeText("")} className="status _red"></div>
-              <AntdTypography>{translator("settings.status.inactive")}</AntdTypography>
-              </AntdFlex> }
+                <div title={humanizeText("")} className="status _red"></div>
+                <AntdTypography>{translator("settings.status.inactive")}</AntdTypography>
+              </AntdFlex>
+            )}
           />
         )}
       </AntdFlex>
