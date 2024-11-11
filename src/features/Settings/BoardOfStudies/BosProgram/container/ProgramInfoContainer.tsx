@@ -502,7 +502,7 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
   return (
     <ProgramInfoModal
       programTypesOptions={programTypesOptions}
-      departmentOptions={departmentsData?.data}
+      departmentOptions={departmentsData?.data?.department_list}
       eduLevelOptions={educationLevelAndCommencementYear?.data?.edu_level}
       facultiesOptions={facultyData}
       subFacultiesOptions={facultyData[0]?.sub_faculties}

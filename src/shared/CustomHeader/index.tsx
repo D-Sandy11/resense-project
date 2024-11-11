@@ -73,7 +73,7 @@ const CustomHeader: React.FC = () => {
 
   return (
     <AntdFlex align="center" justify="space-between">
-      <AntdFlex align="center" justify="center" className="rs-org-toggle pr-1" >
+      <AntdFlex align="center" justify="center" className="rs-org-toggle pr-1">
         {!isSettingsPage && (
           <AntdButton type="text" onClick={handleOnCollapse} className="ml-0.5 px-1.5 py-1">
             {HTMLReactParser(TOGGLE)}

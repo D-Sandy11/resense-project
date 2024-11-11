@@ -137,7 +137,11 @@ export const academics = (): MenuItem[] => [
   },
   {
     key: "courseManagement",
-    label: (<AntdTypography className="text-wrap text-secondary fs-3">{translator("courseMaster.courseManagment")}</AntdTypography>),
+    label: (
+      <AntdTypography className="text-wrap text-secondary fs-3">
+        {translator("courseMaster.courseManagment")}
+      </AntdTypography>
+    ),
     children: [{ key: "courseMasters", label: translator("courseMaster.masters") }],
   },
   {
