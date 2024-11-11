@@ -6,10 +6,7 @@ import { CustomTable } from "@/shared/CustomTable";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import translator from "@/i18n/translator";
 
-import {
-  ayInitialValues,
-  newColumns,
-} from "@/features/Settings/AcademicMasters/ProgramStructures/Placement.tsx/containers/index";
+import { newColumns } from "@/features/Settings/AcademicMasters/ProgramStructures/Placement.tsx/containers/index";
 
 import { STARTTERMNUMBER } from "@/features/Settings/AcademicMasters/ProgramStructures/constants";
 import { IPlacementProps } from "@/features/Settings/AcademicMasters/ProgramStructures/programStructure";
@@ -26,7 +23,7 @@ const Placement: React.FC<IPlacementProps> = ({
 }) => {
   //  The startTermNumber doesnt increase when we pass the placementData to it
   const { columns, termData } = useMemo(
-    () => newColumns(STARTTERMNUMBER, aePattern, selctedAction),
+    () => newColumns(STARTTERMNUMBER, aePattern, selctedAction, onTermDataChange),
     [placementData, aePattern, selctedAction],
   );
 
@@ -35,16 +32,21 @@ const Placement: React.FC<IPlacementProps> = ({
   }, [termData, onTermDataChange]);
 
   return (
-    <AntdForm initialValues={ayInitialValues} form={form} name={formName} onFinish={handleOnSubmit}>
+    <AntdForm form={form} name={formName} onFinish={handleOnSubmit}>
       <AntdRow>
         <AntdCol>
           <CustomAsteriskMark value={translator("settings.academicMasters.programStructure.name")}></CustomAsteriskMark>
-          <AntdTypography>{name}</AntdTypography>
+          <AntdTypography className="pb-1.5">{name}</AntdTypography>
         </AntdCol>
       </AntdRow>
       <AntdRow>
         <AntdCol>
-          <CustomTable dataSource={placementData} columns={columns} isPagination={false} />
+          <CustomTable
+            dataSource={placementData}
+            columns={columns}
+            isPagination={false}
+            className="custom-bordered-table"
+          />
         </AntdCol>
       </AntdRow>
     </AntdForm>

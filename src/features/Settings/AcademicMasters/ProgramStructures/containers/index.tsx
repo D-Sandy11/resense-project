@@ -352,6 +352,7 @@ const ProgramStructures: React.FC = () => {
       isModalOpen={isModalOpen}
       toggleModal={toggleModal}
       form={form}
+      isEditSelected={false}
       handleOnCancel={handleOnCancel}
       programStructureList={modifiedProgramStructureList}
       isLoading={isLoading}

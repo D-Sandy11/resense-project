@@ -41,6 +41,7 @@ export interface IProgramStructuresComponent {
   handleOnAcademicAndExamPatternChange?: (value: string) => void;
   handleOnAdditionalMandatoryInternship?: (value: string) => void;
   isPromotionAlgoDisabled: boolean;
+  isEditSelected: boolean;
 }
 
 const ProgramStructuresComponent: React.FC<IProgramStructuresComponent> = ({
@@ -65,6 +66,7 @@ const ProgramStructuresComponent: React.FC<IProgramStructuresComponent> = ({
   handleOnAcademicAndExamPatternChange,
   handleOnAdditionalMandatoryInternship,
   isPromotionAlgoDisabled,
+  isEditSelected,
 }) => {
   const formName = "programStructures";
 
@@ -82,7 +84,8 @@ const ProgramStructuresComponent: React.FC<IProgramStructuresComponent> = ({
           isPagination={{ showSizeChanger: true }}
           dataSource={programStructureList || []}
           columns={programColumns()}
-          scroll={{ x: true }}
+          scroll={{ x: true, y: "true" }}
+          className="rs-org-scroll-table"
         />
       </AntdFlex>
 
@@ -102,6 +105,7 @@ const ProgramStructuresComponent: React.FC<IProgramStructuresComponent> = ({
         <ProgramStructureModalBody
           formName={formName}
           isDeleteSelected={false}
+          isEditSelected={isEditSelected}
           form={form}
           handleOnNameSubmit={handleOnNameSubmit}
           selectOptions={selectOptions}

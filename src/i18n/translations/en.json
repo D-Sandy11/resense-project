@@ -246,9 +246,9 @@
         "createTitle": "Create Program Structure",
         "editTitle": "Edit Program Structure",
         "deleteTitle": "Delete Program Structure",
-        "setTitle": "Set AY wise placement for academic terms",
-        "editTermTitle": "Edit AY wise placement for academic terms",
-        "viewTitle": "AY wise placement for academic terms",
+        "setTitle": "Set AY-wise Placement of Academic Terms",
+        "editTermTitle": "Edit AY-wise Placement of Academic Terms",
+        "viewTitle": "AY-wise Placement of Academic Terms",
         "mustBeGreaterThanZero": "No. of Credits must be greater than zero",
         "twoDecimalPlacesError": "Must have exactly two decimal places",
         "classYears": {
@@ -265,11 +265,11 @@
           "noOfAcademicTerms": "No. of Academic Terms",
           "finalExamApplicable": "Final Exam Applicable",
           "finalExamConduction": "Final Exam Conduction",
-          "ayWisePlacementOfAcademicTerms": "Ay-wise Placement of Academic Terms"
+          "ayWisePlacementOfAcademicTerms": "AY-wise Placement of Academic Terms"
         },
         "columns": {
           "programStructureName": "Program Structure Name",
-          "programDuration": "Program duration (Years)",
+          "programDuration": "Program Duration (Years)",
           "noOfClasses": "No. of Classes",
           "academicPattern": "Academic Pattern",
           "academicAndExamPattern": "Academic & Exam Pattern",
@@ -277,7 +277,16 @@
           "promotionalAlgorithmn": "Promotional Algorithm",
           "termTypes": "Term Type(s)",
           "action": "Action",
-          "ayWisePlacementOfTerms": "Ay-wise Placement of Terms"
+          "ayWisePlacementOfTerms": "AY-wise Placement of Terms"
+        },
+        "placeholders": {
+          "programDuration": "Select Program Duration",
+          "noOfClasses": "Select No. of Classes",
+          "academicPattern": "Select Academic Pattern",
+          "academicAndExamPattern": "Select Academic & Exam Pattern",
+          "additionalMandatoryInternship": "Select Internship Option",
+          "internshipDuration": "Select the Internship Duration",
+          "promotionAlgorithmn": "Select Promotion Algorithm"
         },
         "primaryInformation": "Primary Information",
         "programStructureName": "Program Structure Name",
@@ -298,7 +307,7 @@
         "termTypeTooltip": "Add only if there are parallel odd batch(es)",
         "addProgram": "Add Program",
         "programStructureNameRequired": "Please Enter Name",
-        "programStructureNameAlphabetOnly": "Please enter a valid name with only letters and spaces.",
+        "programStructureNameAlphabetOnly": "Please enter a valid name with only letters, numbers and spaces.",
         "nameErrorMin": "Name should be greater than 2 characters",
         "nameErrorMax": "Name should be less than 40 characters",
         "programDurationRequired": "Please Enter Duration",
