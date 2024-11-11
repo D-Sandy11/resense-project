@@ -39,7 +39,7 @@ export const columns = (): ColumnsType<IAcademicYearColumn> => [
     title: translator("settings.academicYear.educationLevel"),
     dataIndex: "edu_level",
     key: "edu_level",
-    render: (item: string[]) => <AntdTag>{item}</AntdTag>,
+    render: (item: string[]) => item,
   },
   {
     title: translator("settings.academicYear.startDateCol"),

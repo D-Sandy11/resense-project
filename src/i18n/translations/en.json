@@ -407,6 +407,8 @@
     },
     "departments": {
       "title": "Departments",
+      "academicDepartment": "Academic Departments",
+      "nonAcademicDepartment": "Non-Academic Departments",
       "createDepartmentModalTitle": "Create Academic Department",
       "createDepartment": "Create Academic Departments",
       "createNonDepartment": "Create Non-academic Departments",
