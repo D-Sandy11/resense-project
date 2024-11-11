@@ -24,7 +24,6 @@ interface IProgramStructureContainer {
   status: string | undefined;
   isViewMode: boolean;
 }
-
 const ProgramStructureContainer: React.FC<IProgramStructureContainer> = ({ form, status, isViewMode }) => {
   const isActiveStatus = status === PROGRAM_STATUS.ACTIVE;
   const isInactiveStatus = status === PROGRAM_STATUS.CLOSED;
@@ -59,8 +58,6 @@ const ProgramStructureContainer: React.FC<IProgramStructureContainer> = ({ form,
       ? { with_ay_wise_placement_of_terms: "y", with_class_durations_one: "y", type: "f" }
       : { type: "f" },
   );
-
-  // const { data: ProgramDropDownData } = useFetchProgramStructureOptionsQuery({});
 
   const programStructureData = data?.data?.attributes;
   const programStructureOptionsList = programStructureOption?.data?.program_structure_list;

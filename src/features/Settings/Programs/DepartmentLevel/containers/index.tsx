@@ -11,6 +11,7 @@ import CustomStepperModal from "@/shared/CustomStepperModal";
 import programApi, {
   useCreateProgramMutation,
   useFetchAllDepartmentsQuery,
+  useFetchEducationalUnitOptionsQuery,
   useFetchProgramListQuery,
   useUpdateProgramMutation,
 } from "../../api";
@@ -21,11 +22,10 @@ import { useFetchProgramStructureConstantsQuery } from "@/features/Settings/Acad
 import { SCHEMA_NAMES } from "@/shared/DigitalOceanDocsUtils/constants";
 import { CREATE, DEPARTMENT, DRAFT, FORM_KEYS, PROGRAM_STATUS, PROGRAM_TYPE, SAVEANDNEXT } from "../../constants";
 import { SUCCESS } from "@/utils/constants/appConstants";
-import { PROGRAM_TYPES, UNIVERSITY } from "@/features/Settings/constants";
+import { PROGRAM_TYPES } from "@/features/Settings/constants";
 import { IDocumentsPathArray } from "@/features/Settings/ErpCoordinator/containers/ErpCoordinatorListing";
 import { initialValues as defaultInitialValues, steps, tabItems } from "../../utils";
 import translator from "@/i18n/translator";
-import { useLocation } from "react-router-dom";
 
 interface IAPIContextType {
   uid: string;
@@ -34,8 +34,6 @@ interface IAPIContextType {
 export const APIContext = createContext<IAPIContextType | null>(null);
 
 const DepartmentLevel: React.FC = () => {
-  const location = useLocation();
-  const isBOSProgram = location.pathname.includes("BOSProgram") || undefined;
   const dispatch = useAppDispatch();
 
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -60,7 +58,9 @@ const DepartmentLevel: React.FC = () => {
   const organisationType = attributes?.organisation_type;
 
   // Query to fetch program list
-  const { data: programList, isLoading } = useFetchProgramListQuery({ filter: { sub_type: DEPARTMENT } });
+  const { data: programList, isLoading } = useFetchProgramListQuery({
+    filter: { sub_type: DEPARTMENT, is_bos_program: false },
+  });
 
   // Query to fetch system constants
   const { data: systemConstantsData } = useFetchProgramStructureConstantsQuery({
@@ -77,6 +77,9 @@ const DepartmentLevel: React.FC = () => {
 
   // Update program  mutation
   const [updateProgram] = useUpdateProgramMutation();
+
+  // API call to load educational unit
+  const { data: educationalUnits } = useFetchEducationalUnitOptionsQuery({ type: "f" });
 
   //Upload document mutation
   const [uploadDocument] = useUploadDocumentMutation();
@@ -186,11 +189,6 @@ const DepartmentLevel: React.FC = () => {
         } else if (isLastStep) {
           nextStep();
         }
-      }
-
-      if (data?.success && isBOSProgram) {
-        setApiContextValue(null);
-        handleCancel();
       }
     } else {
       const updatedValues = {
@@ -304,7 +302,7 @@ const DepartmentLevel: React.FC = () => {
           </AntdTypography.Title>
 
           <AntdButton type="primary" onClick={toggleModal}>
-            {isBOSProgram ? translator("Create BOS Program") : translator("settings.program.button.createProgram")}
+            {translator("settings.program.button.createProgram")}
           </AntdButton>
 
           <CustomStepperModal
@@ -322,7 +320,6 @@ const DepartmentLevel: React.FC = () => {
             initialValues={initialValues}
             confirmationTitle={translator("settings.program.confirmModal.title")}
             confirmationMsg={translator("settings.program.confirmModal.message")}
-            isDraftButton={organisationType == UNIVERSITY ? false : true}
           />
         </AntdFlex>
 
@@ -339,6 +336,7 @@ const DepartmentLevel: React.FC = () => {
                     departmentsList,
                     programTypesList,
                     true,
+                    educationalUnits?.data?.educational_unit_list,
                   )}
                 />
               </AntdFlex>

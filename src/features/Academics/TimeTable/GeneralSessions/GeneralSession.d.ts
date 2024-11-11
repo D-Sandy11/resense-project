@@ -36,6 +36,7 @@ interface IGeneralSessionsComponentProps {
   handleOnDownload: () => void;
   handleFileUpload: (info: UploadChangeParam<UploadFile<File>>) => void;
   handleBulkCreateSelectedStep: () => void;
+  menuData: MenuProps;
 }
 
 export interface IMinorQualificationTitleDeleteUpdateResponse {

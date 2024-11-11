@@ -6,8 +6,18 @@ import BulkCreatePreviewAndImportDataModal from "./BulkCreatePreviewAndImportDat
 
 import NewCustomModal from "@/shared/NewCustomModal";
 import { CustomTable } from "@/shared/CustomTable";
-import { SearchOutlined, DownloadOutlined, ImportOutlined, DiffOutlined } from "@/core/AntdIconsWrappers";
-import { AntdFlex, AntdTypography, AntdInput, AntdButton, AntdSelect, AntdForm, AntdCol } from "@/core/AntdWrappers";
+import { SearchOutlined, DownloadOutlined, DiffOutlined } from "@/core/AntdIconsWrappers";
+import {
+  AntdFlex,
+  AntdTypography,
+  AntdInput,
+  AntdButton,
+  AntdSelect,
+  AntdForm,
+  AntdCol,
+  Breadcrumb,
+  AntdRow,
+} from "@/core/AntdWrappers";
 import CustomModal from "@/shared/CustomModal";
 import translator from "@/i18n/translator";
 
@@ -62,15 +72,12 @@ const AcademicHolidaysComponent: React.FC<AcademicHolidaysProps> = ({
   return (
     <>
       <AntdFlex vertical gap={12} className="flex-1 ovf-y" style={{ padding: "19px" }}>
-        <AntdFlex justify="space-between" align="center">
-          <AntdTypography.Title level={5} className="fw-bold">
-            {translator("academicHolidays.title")}
-          </AntdTypography.Title>
-          <AntdCol span={12}>
+        <AntdRow style={{ display: "flex", flexDirection: "row", justifyContent: "flex-end" }}>
+          <AntdCol span={9}>
             {selectEducationalUnit === UNIVERSITY && (
               <AntdForm.Item required={false} label={translator("academicHolidays.labels.educationalUnit")}>
                 <AntdSelect
-                  placeholder={translator("academicHolidays.labels.selectEducationaList")}
+                  placeholder={translator("academicHolidays.placeholder.selectEducationaList")}
                   onChange={handleEducationalUnit}
                   value={selectedEducationalUnit}
                   options={educationalUnitData}
@@ -81,6 +88,30 @@ const AcademicHolidaysComponent: React.FC<AcademicHolidaysProps> = ({
               </AntdForm.Item>
             )}
           </AntdCol>
+        </AntdRow>
+        <AntdFlex justify="space-between" align="center">
+          <AntdFlex>
+            <AntdTypography.Title level={5} className="fw-bold">
+              {translator("academicHolidays.title")}
+            </AntdTypography.Title>
+            <Breadcrumb
+              style={{ fontSize: "12px", marginLeft: "8px", paddingTop: "3px", display: "flex", alignItems: "center" }} // Adjust margin and alignment
+              items={[
+                {
+                  title: translator("academicHolidays.breadcrumb.parent"),
+                },
+                {
+                  title: translator("academicHolidays.breadcrumb.child"),
+                },
+                {
+                  title: <span style={{ color: "blue" }}>{translator("academicHolidays.breadcrumb.page")}</span>,
+                },
+              ]}
+            />
+          </AntdFlex>
+          <AntdButton disabled={isEstablishmentYearNull} onClick={toggleModal} type="primary">
+            {translator("academicHolidays.button.createHolidays")}
+          </AntdButton>
         </AntdFlex>
         <AntdFlex vertical gap="middle" className="rs-card bg-light pl-1">
           <AntdCol>
@@ -102,47 +133,40 @@ const AcademicHolidaysComponent: React.FC<AcademicHolidaysProps> = ({
               />
             </AntdForm.Item>
           </AntdCol>
-
-          <AntdFlex justify="space-between">
-            <AntdInput
-              allowClear
-              className="rs-search-box fs-3 py-0.5 rs-search-box-clear wp-100"
-              placeholder={translator("academicHolidays.placeholder.searchPlaceholder")}
+        </AntdFlex>
+        <AntdFlex justify="space-between">
+          <AntdInput
+            allowClear
+            className="rs-search-box fs-3 py-0.5 rs-search-box-clear wp-100"
+            placeholder={translator("academicHolidays.placeholder.searchPlaceholder")}
+            disabled={isEstablishmentYearNull}
+            prefix={<SearchOutlined style={{ color: themeConfig.token.secondaryGrey }} />}
+            onChange={(e) => handleOnSearch(e.target.value)}
+          />
+          <AntdFlex>
+            <AntdButton
               disabled={isEstablishmentYearNull}
-              prefix={<SearchOutlined style={{ color: themeConfig.token.secondaryGrey }} />}
-              onChange={(e) => handleOnSearch(e.target.value)}
-            />
-            <AntdFlex>
-              <AntdButton
-                className="rs-org-btn-icon"
-                type="link"
-                disabled={isEstablishmentYearNull}
-                icon={<DownloadOutlined />}
-                onClick={handleOnDownloadReport}
-              >
-                {translator("academicHolidays.button.downloadReport")}
-              </AntdButton>
-              <AntdButton
-                disabled={isEstablishmentYearNull}
-                onClick={toggleModal}
-                type="link"
-                icon={<ImportOutlined />}
-              >
-                {translator("academicHolidays.button.createHolidays")}
-              </AntdButton>
-              <AntdButton
-                disabled={isEstablishmentYearNull}
-                type="link"
-                onClick={toggleBulkCreateModal}
-                icon={<DiffOutlined />}
-              >
-                {translator("academicHolidays.button.bulkImport")}
-              </AntdButton>
-            </AntdFlex>
+              type="link"
+              onClick={toggleBulkCreateModal}
+              icon={<DiffOutlined />}
+            >
+              {translator("academicHolidays.button.bulkImport")}
+            </AntdButton>
+            <AntdButton
+              className="rs-org-btn-icon"
+              type="link"
+              disabled={isEstablishmentYearNull}
+              icon={<DownloadOutlined />}
+              onClick={handleOnDownloadReport}
+            >
+              {translator("academicHolidays.button.downloadReport")}
+            </AntdButton>
           </AntdFlex>
-          <AntdFlex className="flex-1 ovf-auto mt-1 mx-1">
+        </AntdFlex>
+        <AntdFlex className="rs-card bg-light pl-1 pb-1 pr-1">
+          <AntdFlex className="mt-1 mr-1">
             <CustomTable
-              scroll={{ x: true, y: "true" }}
+              scroll={{ x: "false", y: "true" }}
               dataSource={data}
               columns={tableColumns()}
               isLoading={isLoading}

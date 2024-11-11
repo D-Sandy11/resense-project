@@ -322,7 +322,7 @@
         "programStructureNameRequired": "Please Enter Name",
         "programStructureNameAlphabetOnly": "Please enter a valid name with only letters, numbers and spaces.",
         "nameErrorMin": "Name should be greater than 2 characters",
-        "nameErrorMax": "Name should be less than 20 characters",
+        "nameErrorMax": "Name should be less than 40 characters",
         "programDurationRequired": "Please Enter Duration",
         "noOfClassesRequired": "Please Enter No. Of Classes",
         "academicPatternRequired": "Please Enter Academic Pattern",
@@ -579,7 +579,8 @@
         "currentIntake": "Current Intake",
         "commencementYear": "Commencement Year",
         "closureYear": "Closure Year",
-        "bos": "BOS"
+        "bos": "BOS",
+        "mapWithBos": "Mapped with BOS Program"
       },
       "confirmModal": {
         "title": "Cancel Program Creation",
@@ -1427,13 +1428,13 @@
       }
     }
   },
-  "timetable": {
+  "timetable":{
     "title": "Timetable",
     "parent": "Academics",
     "childTitle1": "General Session",
     "generalSessionTitle": "Create General Session",
     "coulmnTitle": {
-      "generalSession": "General Session",
+      "generalSession": "General Session", 
       "action": "Action"
     },
     "placeholder": {
@@ -1447,7 +1448,13 @@
       "update": "Update",
       "cancel": "cancel",
       "downloadReport": "Download Report",
-      "bulkImport": "Bulk Import"
+      "bulkImport": "Bulk Operations",
+      "createGeneralSession": "+ Create General Session"
+    },
+    "breadcrumb": {
+      "parent": "Academics",
+      "child": "Timetable",
+      "page": "General Session"
     },
     "modal": {
       "editModalTitle": "Edit General Session",
@@ -1479,10 +1486,62 @@
       "downloadAndUploadStep": "Download the Template & Upload Excel",
       "previewAndImportStep": "Preview and Import Data"
     }
+  }, 
+  "academicHolidays": {
+    "title": "Academic Holidays",
+    "breadcrumb": {
+      "parent": "Academics",
+      "child": "Timetable",
+      "page": "Academic Holidays"
+    },
+    "notAvailable": "Please set the Starting Academic Year in order to use this dashboard",
+    "labels": {
+      "educationalUnit": "Educational Unit",
+      "calendarYear": "Calendar Year",
+      "holiday": "Holidays",
+      "date": "Date"
+    },
+    "modal": {
+      "createAcademicHolidays": "Add Holiday",
+      "educationalUnit":"Educational Unit",
+      "year": "Calendar Year",
+      "holidayName": "Holiday Name",
+      "date": "Date",
+      "bulkImport":"Bulk Operations",
+      "editHoliday": "Edit Holiday",
+      "deleteHoliday": "Delete Holiday"
+    },
+    "required": {
+      "educationalUnit": "Educational unit is required",
+      "year": "Calendar Year is required",
+      "holidayName":"Holiday Name is required",
+      "date": "Date is required" 
+    },
+    "placeholder": {
+      "selectEducationaList":"Please select educational unit",
+      "selectCalendarYear":"Please select Calendar year",
+      "searchPlaceholder":"Search by Holiday Name",
+      "holidayName":"Enter Holiday Name",
+      "date": "Select Date"
+    },
+    "button": {
+      "downloadReport":"Download",
+      "createHolidays": "+ Add  Holiday",
+      "bulkImport": "Bulk Operations",
+      "create": "Add",
+      "cancel": "Cancel",
+      "import": "Import"
+
+    }
   },
   "academicHolidays": {
     "title": "Academic Holidays",
-    "notAvailable": "Please set the Establishment Year in order to use this dashboard",
+    "breadcrumb": {
+      "parent": "Academics",
+      "child": "Timetable",
+      "page": "Academic Holidays"
+    },
+    "notAvailable": "Please set the Starting Academic Year in order to use this dashboard",
     "labels": {
       "educationalUnit": "Educational Unit",
       "calendarYear": "Calendar Year",
@@ -1495,7 +1554,9 @@
       "year": "Calendar Year",
       "holidayName": "Holiday Name",
       "date": "Date",
-      "bulkImport": "Import Holidays"
+      "bulkImport": "Bulk Operations",
+      "editHoliday": "Edit Holiday",
+      "deleteHoliday": "Delete Holiday"
     },
     "required": {
       "educationalUnit": "Educational unit is required",
@@ -1512,8 +1573,8 @@
     },
     "button": {
       "downloadReport": "Download",
-      "createHolidays": "Add  Holiday",
-      "bulkImport": "Import Holidays",
+      "createHolidays": "+ Add  Holiday",
+      "bulkImport": "Bulk Operations",
       "create": "Add",
       "cancel": "Cancel",
       "import": "Import"

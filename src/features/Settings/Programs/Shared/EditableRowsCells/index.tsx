@@ -35,6 +35,7 @@ interface EditableCellProps {
   placeholderOptions?: string[];
   onSelectChange: any;
   validationRules?: { required: boolean; message: string }[];
+  isViewMode: any;
 }
 
 export const EditableCell: React.FC<EditableCellProps> = ({
@@ -49,6 +50,7 @@ export const EditableCell: React.FC<EditableCellProps> = ({
   placeholderOptions = [],
   onSelectChange,
   validationRules = [],
+  isViewMode,
   ...restProps
 }) => {
   const [editing, setEditing] = useState(true);
@@ -100,6 +102,10 @@ export const EditableCell: React.FC<EditableCellProps> = ({
         {children}
       </div>
     );
+  } else {
+    if (isViewMode == true) {
+      childNode = <span>{(childNode as (string | number | null)[]).flat().filter(Boolean).join(", ")}</span>;
+    }
   }
 
   return (

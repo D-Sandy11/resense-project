@@ -44,6 +44,7 @@ type IProgramAttributes = {
   is_editable: boolean;
   closure_year: string | null;
   edu_unit_uid_name: string | null;
+  edu_unit_uid: string | null;
   program_duration: number;
   current_intake: number;
   program_qual_title: {

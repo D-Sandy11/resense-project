@@ -2,7 +2,7 @@ import { useState } from "react";
 
 import GeneralSessionsComponent from "../components";
 
-import { AntdForm, UploadChangeParam, UploadFile } from "@/core/AntdWrappers";
+import { AntdForm, AntdMenu, UploadChangeParam, UploadFile } from "@/core/AntdWrappers";
 import { IErrorResponse } from "@/features/Settings/settings";
 import {
   useCreateGeneralSessionMutation,
@@ -20,6 +20,7 @@ import {
   IGeneralSessionCreateRequest,
   IResponseData,
 } from "../GeneralSession";
+import translator from "@/i18n/translator";
 
 const GeneralSessionsContainer = () => {
   const { data, isLoading } = useGetSessionsQuery();
@@ -186,6 +187,15 @@ const GeneralSessionsContainer = () => {
     }
   };
 
+  const menuData = (
+    <AntdMenu>
+      <AntdMenu.Item key="1" onClick={toggleBulkCreateModal}>
+        {translator("timetable.button.bulkImport")}
+      </AntdMenu.Item>
+      {/* TODO: Add Bulk Update Employees */}
+    </AntdMenu>
+  );
+
   return (
     <GeneralSessionsComponent
       form={form}
@@ -211,6 +221,7 @@ const GeneralSessionsContainer = () => {
       handleOnDownload={handleOnDownload}
       handleFileUpload={handleUpload}
       handleBulkCreateSelectedStep={handleBulkCreateSelectedStep}
+      menuData={menuData}
     />
   );
 };

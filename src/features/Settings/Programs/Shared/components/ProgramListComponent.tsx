@@ -19,6 +19,7 @@ interface IProgramListComponent {
   isDepartment: boolean;
   isLoading: boolean;
   handleonProgramSearch: (value: string) => void;
+  educationalUnitOptions: ISelectOption[];
 }
 
 const ProgramListComponent: React.FC<IProgramListComponent> = ({
@@ -31,6 +32,7 @@ const ProgramListComponent: React.FC<IProgramListComponent> = ({
   isDepartment,
   isLoading,
   handleonProgramSearch,
+  educationalUnitOptions,
 }) => {
   return (
     <>
@@ -44,7 +46,14 @@ const ProgramListComponent: React.FC<IProgramListComponent> = ({
       <CustomTable
         isLoading={isLoading}
         dataSource={programList}
-        columns={programColumns(type, organisationType, departmentsList, programTypesList, isDepartment)}
+        columns={programColumns(
+          type,
+          organisationType,
+          departmentsList,
+          programTypesList,
+          isDepartment,
+          educationalUnitOptions,
+        )}
         scroll={programList.length == 0 ? { x: "false" } : { x: true, y: "false" }}
         className="wp100 p-0.5"
         onRow={(record: IProgramListing) => ({

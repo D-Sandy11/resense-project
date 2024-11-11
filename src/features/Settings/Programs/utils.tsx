@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 // import { IAction } from "@/shared/NewCustomActionPopover/newCustomActionPopover";
 import ActionPopoverContainer from "./Shared/containers/ActionPopoverContainer";
-import { DELETE, EDIT, CLOSE_PROGRAM, EDIT_CLOSE_PROGRAM, UNIVERSITY } from "../constants";
+import { DELETE, EDIT, CLOSE_PROGRAM, EDIT_CLOSE_PROGRAM } from "../constants";
 import { SETTINGS_ROUTES } from "@/utils/constants/routeConstants";
 import { FORM_KEYS, PROGRAM_STATUS } from "./constants";
 import ProgramsListContainer from "./ProgramsListContainer";
@@ -136,60 +136,57 @@ export const tabItems = (
   departmentsList: ISelectOption[] = [],
   programTypesList: ISelectOption[],
   isDepartment: boolean,
-) => {
-  const tabs = [
-    {
-      key: ACTIVE_PROGRAMS,
-      label: `${translator("settings.program.activeProgram")} (${programList?.active?.length || 0})`,
-      children: (
-        <ProgramsListContainer
-          type={ACTIVE_PROGRAMS}
-          programList={programList?.active || []}
-          organisationType={organisationType}
-          departmentsList={departmentsList}
-          programTypesList={programTypesList}
-          isDepartment={isDepartment}
-          isLoading={isLoading}
-        />
-      ),
-    },
-    {
-      key: CLOSED_PROGRAMS,
-      label: `${translator("settings.program.inactiveProgram")}(${programList?.inactive?.length || 0})`,
-      children: (
-        <ProgramsListContainer
-          type={CLOSED_PROGRAMS}
-          programList={programList?.inactive || []}
-          organisationType={organisationType}
-          departmentsList={departmentsList}
-          programTypesList={programTypesList}
-          isDepartment={isDepartment}
-          isLoading={isLoading}
-        />
-      ),
-    },
-  ];
-
-  if (organisationType !== UNIVERSITY) {
-    tabs.splice(1, 0, {
-      key: DRAFT_PROGRAMS,
-      label: `${translator("settings.program.draftProgram")} (${programList?.draft?.length || 0})`,
-      children: (
-        <ProgramsListContainer
-          type={DRAFT_PROGRAMS}
-          programList={programList?.draft || []}
-          organisationType={organisationType}
-          departmentsList={departmentsList}
-          programTypesList={programTypesList}
-          isDepartment={isDepartment}
-          isLoading={isLoading}
-        />
-      ),
-    });
-  }
-
-  return tabs;
-};
+  educationalUnitOptions: ISelectOption[],
+) => [
+  {
+    key: ACTIVE_PROGRAMS,
+    label: `${translator("settings.program.activeProgram")} (${programList?.active?.length || 0})`,
+    children: (
+      <ProgramsListContainer
+        type={ACTIVE_PROGRAMS}
+        programList={programList?.active || []}
+        organisationType={organisationType}
+        departmentsList={departmentsList}
+        programTypesList={programTypesList}
+        isDepartment={isDepartment}
+        isLoading={isLoading}
+        educationalUnitOptions={educationalUnitOptions}
+      />
+    ),
+  },
+  {
+    key: DRAFT_PROGRAMS,
+    label: `${translator("settings.program.draftProgram")} (${programList?.draft?.length || 0})`,
+    children: (
+      <ProgramsListContainer
+        type={DRAFT_PROGRAMS}
+        programList={programList?.draft || []}
+        organisationType={organisationType}
+        departmentsList={departmentsList}
+        programTypesList={programTypesList}
+        isDepartment={isDepartment}
+        isLoading={isLoading}
+        educationalUnitOptions={educationalUnitOptions}
+      />
+    ),
+  },
+  {
+    key: CLOSED_PROGRAMS,
+    label: `${translator("settings.program.inactiveProgram")}(${programList?.inactive?.length || 0})`,
+    children: (
+      <ProgramsListContainer
+        type={CLOSED_PROGRAMS}
+        programList={programList?.inactive || []}
+        organisationType={organisationType}
+        departmentsList={departmentsList}
+        programTypesList={programTypesList}
+        isDepartment={isDepartment}
+        isLoading={isLoading}
+        educationalUnitOptions={educationalUnitOptions}
+      />
+    ),
+  },
+];
 
 //To fetch selected program type
 export const fetchSelectedProgramType = (type: string) => {
@@ -252,6 +249,7 @@ export const programColumns = (
   departmentsList: ISelectOption[] = [],
   programTypesList: ISelectOption[],
   isDepartment: boolean,
+  educationalUnitOptions: ISelectOption[],
 ): IDeptProgramColumns[] => [
   {
     title: translator("settings.program.columns.programName"),
@@ -272,8 +270,25 @@ export const programColumns = (
   {
     title: translator("settings.program.columns.educationUnit"),
     dataIndex: ["attributes", "edu_unit_uid_name"],
+    filters: modifyArray(educationalUnitOptions),
+    key: "edu_unit_uid_name",
+    onFilter: (value: string, record: { attributes: IProgramAttributes }) => record.attributes.edu_unit_uid === value,
+    hidden: organisationType !== "University",
+  },
+
+  {
+    title: translator("settings.program.columns.mapWithBos"),
+    dataIndex: ["attributes", "mapped_with_bos_program"],
     key: "edu_unit_uid_name",
     hidden: organisationType !== "University",
+    render: (item: boolean) => (item == null ? "-" : item === true ? "Yes" : "No"),
+  },
+  {
+    title: translator("settings.program.columns.bos"),
+    dataIndex: ["attributes", "bos"],
+    key: "edu_unit_uid_name",
+    hidden: organisationType !== "University",
+    render: (item: string) => (item == null ? "-" : item),
   },
   {
     title: translator("settings.program.columns.basicQualificationTitle"),
@@ -384,37 +399,28 @@ export const steps = (
   status: string | undefined,
   isViewMode: boolean = false,
   uid: string | undefined,
-): IStepItem[] => {
-  const location = window.location.pathname;
-  const showBatchWiseInfo = !location.includes("BOSProgram");
-
-  return [
-    {
-      key: "0",
-      label: translator("settings.program.stepper.label.ProgramInfo"),
-      content: <ProgramInfoContainer form={form} isDraft={isDraft} status={status} isViewMode={isViewMode} uid={uid} />,
-    },
-    {
-      key: "1",
-      label: translator("settings.program.stepper.label.ProgramStructure"),
-      content: <ProgramStructureContainer form={form} status={status} isViewMode={isViewMode} />,
-    },
-    {
-      key: "2",
-      label: translator("settings.program.stepper.label.QualificationTitle"),
-      content: <QualificationContainer form={form} current={current} isViewMode={isViewMode} />,
-    },
-    ...(showBatchWiseInfo
-      ? [
-          {
-            key: "3",
-            label: translator("settings.program.stepper.label.BatchWiseInfo"),
-            content: <BatchWiseInfoContainer form={form} current={current} isViewMode={isViewMode} />,
-          },
-        ]
-      : []),
-  ];
-};
+): IStepItem[] => [
+  {
+    key: "0",
+    label: translator("settings.program.stepper.label.ProgramInfo"),
+    content: <ProgramInfoContainer form={form} isDraft={isDraft} status={status} isViewMode={isViewMode} uid={uid} />,
+  },
+  {
+    key: "1",
+    label: translator("settings.program.stepper.label.ProgramStructure"),
+    content: <ProgramStructureContainer form={form} status={status} isViewMode={isViewMode} />,
+  },
+  {
+    key: "2",
+    label: translator("settings.program.stepper.label.QualificationTitle"),
+    content: <QualificationContainer form={form} current={current} isViewMode={isViewMode} isDraft={isDraft} />,
+  },
+  {
+    key: "3",
+    label: translator("settings.program.stepper.label.BatchWiseInfo"),
+    content: <BatchWiseInfoContainer form={form} current={current} isViewMode={isViewMode} isDraft={isDraft} />,
+  },
+];
 
 // Institute Steps
 export const instituteSteps = (
@@ -424,45 +430,30 @@ export const instituteSteps = (
   status: string | undefined,
   isViewMode: boolean = false,
   uid: string | undefined,
-): IStepItem[] => {
-  const location = window.location.pathname;
-  const showBatchWiseInfo = !location.includes("BOSProgram");
-
-  return [
-    {
-      key: "0",
-      label: translator("settings.program.stepper.label.ProgramInfo"),
-      content: (
-        <InstituteProgramInfoContainer
-          form={form}
-          isDraft={isDraft}
-          status={status}
-          isViewMode={isViewMode}
-          uid={uid}
-        />
-      ),
-    },
-    {
-      key: "1",
-      label: translator("settings.program.stepper.label.ProgramStructure"),
-      content: <ProgramStructureContainer form={form} status={status} isViewMode={isViewMode} />,
-    },
-    {
-      key: "2",
-      label: translator("settings.program.stepper.label.QualificationTitle"),
-      content: <QualificationContainer form={form} current={current} isViewMode={isViewMode} />,
-    },
-    ...(showBatchWiseInfo
-      ? [
-          {
-            key: "3",
-            label: translator("settings.program.stepper.label.BatchWiseInfo"),
-            content: <BatchWiseInfoContainer form={form} current={current} isViewMode={isViewMode} />,
-          },
-        ]
-      : []),
-  ];
-};
+): IStepItem[] => [
+  {
+    key: "0",
+    label: translator("settings.program.stepper.label.ProgramInfo"),
+    content: (
+      <InstituteProgramInfoContainer form={form} isDraft={isDraft} status={status} isViewMode={isViewMode} uid={uid} />
+    ),
+  },
+  {
+    key: "1",
+    label: translator("settings.program.stepper.label.ProgramStructure"),
+    content: <ProgramStructureContainer form={form} status={status} isViewMode={isViewMode} />,
+  },
+  {
+    key: "2",
+    label: translator("settings.program.stepper.label.QualificationTitle"),
+    content: <QualificationContainer form={form} current={current} isViewMode={isViewMode} />,
+  },
+  {
+    key: "3",
+    label: translator("settings.program.stepper.label.BatchWiseInfo"),
+    content: <BatchWiseInfoContainer form={form} current={current} isViewMode={isViewMode} />,
+  },
+];
 
 //Initial values of program Form
 export const updatedInitialValues = (programData: any | undefined, processedData: any | undefined) => {
@@ -508,12 +499,12 @@ export const updatedInitialValues = (programData: any | undefined, processedData
     [PROGRAM_AFFILIATION]: [],
     [PROGRAM_INTAKE]: [],
     [YEARS_DATA]: [bqtInitialValues],
-    yearRadio1: "b_no",
-    yearRadio2: "b_no",
-    yearRadio3: "b_no",
-    yearRadio4: "b_no",
-    yearRadio5: "b_no",
-    yearRadio6: "b_no",
+    yearRadio1: "a_yes",
+    yearRadio2: "a_yes",
+    yearRadio3: "a_yes",
+    yearRadio4: "a_yes",
+    yearRadio5: "a_yes",
+    yearRadio6: "a_yes",
   };
 
   if (programData && Array.isArray(programData?.documents)) {
@@ -525,6 +516,10 @@ export const updatedInitialValues = (programData: any | undefined, processedData
   }
 
   // Dynamically populate year data (1 to 6)
+  [1, 2, 3, 4, 5, 6].forEach((num) => {
+    initialValues[`yearRadio${num}`] = "b_no";
+  });
+
   processedData &&
     Object.keys(processedData).forEach((key) => {
       const keyNum = parseInt(key);

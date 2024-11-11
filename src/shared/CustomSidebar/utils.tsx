@@ -137,7 +137,11 @@ export const academics = (): MenuItem[] => [
   },
   {
     key: "courseManagement",
-    label: (<AntdTypography className="text-wrap text-secondary fs-3">{translator("courseMaster.courseManagment")}</AntdTypography>),
+    label: (
+      <AntdTypography className="text-wrap text-secondary fs-3">
+        {translator("courseMaster.courseManagment")}
+      </AntdTypography>
+    ),
     children: [{ key: "courseMasters", label: translator("courseMaster.masters") }],
   },
   {
@@ -153,8 +157,8 @@ export const academics = (): MenuItem[] => [
     key: "timetable",
     label: translator("timetable.title"),
     children: [
+      { key: "academicHolidays", label: translator("academicHolidays.title") },
       { key: "generalSessions", label: translator("timetable.childTitle1") },
-      { key: "academicHolidays", label: translator("academicHolidays.childTitle1") },
     ],
   },
 ];

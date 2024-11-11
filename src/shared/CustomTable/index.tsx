@@ -107,6 +107,7 @@ type ICommonType =
   | IBoardOfStudies
   | IModuleData
   | IResultToolTypeData
+  | IProgramListing
   | IQuestionBankApiResponseData
   | IDifficultyLevelApiResponseData
   | IToolColumns

@@ -80,7 +80,6 @@ const CreateGeneralSessionModal: React.FC<IAcademicHolidaysCreateModalBody> = ({
                 message: translator("academicHolidays.required.holidayName"),
               },
             ]}
-            normalize={(value) => value?.toUpperCase()}
           >
             <AntdInput placeholder={translator("academicHolidays.placeholder.holidayName")} />
           </AntdForm.Item>

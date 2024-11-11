@@ -237,7 +237,7 @@ const AcademicHolidaysContainer = () => {
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const value: any = queries[organisationQuery as string];
       if (value?.status === "fulfilled") {
-        const startYear = value.data?.data?.attributes?.establishment_year?.slice(0, 4);
+        const startYear = value.data?.data?.attributes?.starting_academic_year?.slice(0, 4);
         if (startYear) {
           setEstablishmentYearsOptions(getCalendarYearOptions(startYear));
         } else {

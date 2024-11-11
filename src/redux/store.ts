@@ -91,6 +91,7 @@ const store = configureStore({
       employeeLoginsApi.middleware,
       boardOfStudyApi.middleware,
       approvalApi.middleware,
+      programApi.middleware,
       questionBankApi.middleware,
       toolsApi.middleware,
       programApi.middleware,

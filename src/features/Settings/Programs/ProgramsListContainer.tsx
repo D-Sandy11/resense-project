@@ -19,6 +19,7 @@ interface IProgramListContainer {
   programTypesList: ISelectOption[];
   isDepartment: boolean;
   isLoading: boolean;
+  educationalUnitOptions: ISelectOption[];
 }
 
 const ProgramsListContainer: React.FC<IProgramListContainer> = ({
@@ -29,6 +30,7 @@ const ProgramsListContainer: React.FC<IProgramListContainer> = ({
   programTypesList,
   isDepartment,
   isLoading,
+  educationalUnitOptions,
 }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedRowUid, setSelectedRowUid] = useState("");
@@ -103,6 +105,7 @@ const ProgramsListContainer: React.FC<IProgramListContainer> = ({
         isDepartment={isDepartment}
         isLoading={isLoading}
         handleonProgramSearch={handleonProgramSearch}
+        educationalUnitOptions={educationalUnitOptions}
       />
       <CustomStepperModal
         className="full-screen-modal"

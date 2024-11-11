@@ -8,7 +8,12 @@ import { s3ClientSingleton } from "@/shared/DigitalOceanDocsUtils/Containers/S3C
 import CustomTabs from "@/shared/CustomTab";
 import CustomStepperModal from "@/shared/CustomStepperModal";
 
-import programApi, { useCreateProgramMutation, useFetchProgramListQuery, useUpdateProgramMutation } from "../../api";
+import programApi, {
+  useCreateProgramMutation,
+  useFetchEducationalUnitOptionsQuery,
+  useFetchProgramListQuery,
+  useUpdateProgramMutation,
+} from "../../api";
 import { setNotification } from "@/shared/Notification/slice";
 import { useUploadDocumentMutation } from "@/shared/DigitalOceanDocsUtils/api";
 import { useFetchProgramStructureConstantsQuery } from "@/features/Settings/AcademicMasters/ProgramStructures/api";
@@ -16,11 +21,10 @@ import { useFetchProgramStructureConstantsQuery } from "@/features/Settings/Acad
 import { SCHEMA_NAMES } from "@/shared/DigitalOceanDocsUtils/constants";
 import { CREATE, DRAFT, FORM_KEYS, INSTITUTE, PROGRAM_STATUS, PROGRAM_TYPE, SAVEANDNEXT } from "../../constants";
 import { SUCCESS } from "@/utils/constants/appConstants";
-import { PROGRAM_TYPES, UNIVERSITY } from "@/features/Settings/constants";
+import { PROGRAM_TYPES } from "@/features/Settings/constants";
 import { IDocumentsPathArray } from "@/features/Settings/ErpCoordinator/containers/ErpCoordinatorListing";
 import { initialValues as defaultInitialValues, instituteSteps, tabItems } from "../../utils";
 import translator from "@/i18n/translator";
-import { useLocation } from "react-router-dom";
 
 interface IAPIContextType {
   uid: string;
@@ -30,8 +34,6 @@ export const APIContext = createContext<IAPIContextType | null>(null);
 
 const InstituteLevel: React.FC = () => {
   const dispatch = useAppDispatch();
-  const location = useLocation();
-  const isBOSProgram = location.pathname.includes("BOSProgram") || undefined;
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   //const toggleModal = () => setIsModalOpen(!isModalOpen);
@@ -55,13 +57,18 @@ const InstituteLevel: React.FC = () => {
   const organisationType = attributes?.organisation_type;
 
   // Query to fetch program list
-  const { data: programList, isLoading } = useFetchProgramListQuery({ filter: { sub_type: INSTITUTE } });
+  const { data: programList, isLoading } = useFetchProgramListQuery({
+    filter: { sub_type: INSTITUTE, is_bos_program: false },
+  });
 
   // Query to fetch system constants
   const { data: systemConstantsData } = useFetchProgramStructureConstantsQuery({
     value: [PROGRAM_TYPES],
   });
   const programTypesList = systemConstantsData?.data?.program_types;
+
+  // API call to load educational unit
+  const { data: educationalUnits } = useFetchEducationalUnitOptionsQuery({ type: "f" });
 
   // Create program  mutation
   const [createProgram] = useCreateProgramMutation();
@@ -293,7 +300,7 @@ const InstituteLevel: React.FC = () => {
           </AntdTypography.Title>
 
           <AntdButton type="primary" onClick={toggleModal}>
-            {isBOSProgram ? translator("Create BOS Program") : translator("settings.program.button.createProgram")}
+            {translator("settings.program.button.createProgram")}
           </AntdButton>
 
           <CustomStepperModal
@@ -311,7 +318,6 @@ const InstituteLevel: React.FC = () => {
             initialValues={initialValues}
             confirmationTitle={translator("settings.program.confirmModal.title")}
             confirmationMsg={translator("settings.program.confirmModal.message")}
-            isDraftButton={organisationType == UNIVERSITY ? false : true}
           />
         </AntdFlex>
 
@@ -321,7 +327,15 @@ const InstituteLevel: React.FC = () => {
               {/* <AntdFlex className="rs-card flex-column bg-light p-rel mh100 ovf-y"> */}
               <AntdFlex vertical gap="large" className="p-1 flex-1 ovf-y">
                 <CustomTabs
-                  items={tabItems(programList?.data, isLoading, organisationType, [], programTypesList, false)}
+                  items={tabItems(
+                    programList?.data,
+                    isLoading,
+                    organisationType,
+                    [],
+                    programTypesList,
+                    false,
+                    educationalUnits?.data?.educational_unit_list,
+                  )}
                 />
               </AntdFlex>
               {/* </AntdFlex> */}

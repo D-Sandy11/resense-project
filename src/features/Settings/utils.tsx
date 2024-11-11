@@ -1,7 +1,9 @@
+import { SETTINGS_ROUTES } from "@/utils/constants/routeConstants";
+
+import { NO, UNIVERSITY, YES } from "@/features/Settings/constants";
+
 import translator from "@/i18n/translator";
 
-import { SETTINGS_ROUTES } from "@/utils/constants/routeConstants";
-import { NO, UNIVERSITY, YES } from "@/features/Settings/constants";
 import { IsubFacultyData } from "@/features/Settings/settings";
 
 const {

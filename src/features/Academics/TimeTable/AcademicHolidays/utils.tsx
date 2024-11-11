@@ -52,13 +52,12 @@ export const programActionList = () => [
   {
     key: EDIT,
     value: "modal.edit",
-    modalTitle: "timetable.modal.editModalTitle",
+    modalTitle: "academicHolidays.modal.editHoliday",
   },
   {
     key: DELETE,
-
     value: "modal.delete",
-    modalTitle: "timetable.modal.deleteModalTitle",
+    modalTitle: "academicHolidays.modal.deleteHoliday",
   },
 ];
 
@@ -113,8 +112,12 @@ export const academicHolidaysBukColumns: () => IAcademicHolidaysColumns[] = () =
     key: "action",
     fixed: RIGHT,
     ...onCellStyle(60),
-    render: (_: string, record: IEditResponseData) =>
-      React.createElement(AcademicHolidaysActionPopover, { item: record }),
+    render: (_: string, record: IEditResponseData) => {
+      if (record) {
+        return React.createElement(AcademicHolidaysActionPopover, { item: record });
+      }
+      return <></>;
+    },
   },
 ];
 
