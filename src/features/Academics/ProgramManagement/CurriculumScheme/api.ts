@@ -88,6 +88,7 @@ const curriculumSchemesApi = createApi({
         url: `${CURRICULUM_SCHEMES}/${uid}`,
         method: GET,
       }),
+      keepUnusedDataFor: 0,
       providesTags: [SINGLE_UPDATE_SCHEME],
     }),
 
