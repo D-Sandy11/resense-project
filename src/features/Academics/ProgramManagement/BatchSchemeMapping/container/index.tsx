@@ -3,13 +3,16 @@ import React, { useEffect, useRef, useState } from "react";
 import BatchSchemeMappingComponent from "@/features/Academics/ProgramManagement/BatchSchemeMapping/component";
 
 import { useFetchEduLevelsQuery } from "@/features/Academics/EvaluationTools/Tools/api";
-import { useFetchBatchSchemeMappingQuery, useFetchProgramListBatchSchemeQuery } from "../api";
+import {
+  useFetchBatchSchemeMappingQuery,
+  useFetchProgramListBatchSchemeQuery,
+} from "@/features/Academics/ProgramManagement/BatchSchemeMapping/api";
 import { useAppSelector } from "@/redux/reduxHooks";
 import { RootState } from "@/redux/store";
 
 import { B_UG, C_PG, UG_PG } from "@/features/Academics/EvaluationTools/Tools/constants";
 import { UNIVERSITY } from "@/features/Settings/constants";
-import { IValueLabel } from "../BatchSchemeMapping";
+import { IValueLabel } from "@/features/Academics/ProgramManagement/BatchSchemeMapping/BatchSchemeMapping";
 
 const BatchSchemeMappingContainer: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
