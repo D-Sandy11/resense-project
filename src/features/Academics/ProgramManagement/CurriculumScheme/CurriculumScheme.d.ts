@@ -37,6 +37,12 @@ export interface ICurriculumSchemeComponent {
   handleAddCloneModalProgram: () => void;
   cloneProgramListDataToSend?: IValueLabel[];
   titleForModalBody: string;
+  normalEduLevelList?: IValueLabel[];
+  handleEduLevelChangeOnIndex: (value: string, label: IValueLabel) => void;
+
+  selectedLevelForIndexPage: string;
+  selectedEduLevelLabelForIndexPage: string;
+  curriculumSchemeOptionsForCloneData: IValueLabel[];
 }
 
 export interface ISchemeInfoBody {
@@ -48,7 +54,7 @@ export interface ICurriculumSchemeModalBody {
   formName: string;
   selectedEduLevelValue: string;
   selectedEduLevelLabel: string;
-  eduLevels: Array;
+  eduLevels?: IValueLabel[];
   handleEduLevelChange: (value: string, label: IValueLabel) => void;
   handleProgramChange: (uid: string, value: string) => void;
   handleRemoveProgram: (uidToRemove: string) => void;

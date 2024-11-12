@@ -40,6 +40,7 @@ import accessRightsEmployeeApi from "@/features/Settings/AccessRights/Employees/
 import accessRightsApi from "@/shared/AccessRightsTable/api";
 import curriculumSchemesApi from "@/features/Academics/ProgramManagement/CurriculumScheme/api";
 import minorQualificationTitlesApi from "@/features/Settings/AcademicMasters/MinorQualificationTitles/api";
+import batchSchemeMappingApi from "@/features/Academics/ProgramManagement/BatchSchemeMapping/api";
 
 import salutationsApi from "@/features/Employees/EmployeesSettings/Masters/Salutations/api";
 import maritalStatusApi from "@/features/Employees/EmployeesSettings/Masters/MaritalStatus/api";
@@ -100,6 +101,7 @@ const rootReducer = combineReducers({
   [casteCategoriesApi.reducerPath]: casteCategoriesApi.reducer,
   [castesApi.reducerPath]: castesApi.reducer,
   [employeeNumberSeriesApi.reducerPath]: employeeNumberSeriesApi.reducer,
+  [batchSchemeMappingApi.reducerPath]: batchSchemeMappingApi.reducer,
 });
 
 export default rootReducer;

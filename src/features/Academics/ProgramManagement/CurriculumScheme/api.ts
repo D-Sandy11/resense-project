@@ -10,6 +10,7 @@ import {
   MINORS_LIST,
   SCHEME_MINORS,
   SCHEME_HONORS_PROGRAM_LIST,
+  CURRICULUM_SCHEME_LIST_BATCH_SCHEME,
 } from "@/utils/constants/urlConstant";
 import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
 import {
@@ -39,6 +40,10 @@ import {
   IGetProgramListForCurriculumSchemeHonors,
 } from "@/features/Academics/ProgramManagement/CurriculumScheme/CurriculumScheme";
 import { CURRICULUM_SCHEME_LIST } from "@/features/Academics/ProgramManagement/CurriculumScheme/constants";
+import {
+  IFetchCurriculumSchemesResponse,
+  IGetCurriculumSchemesPayload,
+} from "@/features/Academics/ProgramManagement/BatchSchemeMapping/BatchSchemeMapping";
 
 const {
   CURRICULUM_SCHEMES_API,
@@ -89,6 +94,13 @@ const curriculumSchemesApi = createApi({
     fetchProgramList: builder.query<IFetchProgramsListResponse, { program_uid: string; bos_scheme: boolean }>({
       query: ({ program_uid, bos_scheme }) => ({
         url: `${CURRICULUM_SCHEMES}/program_list?program_uid=${program_uid}&bos_scheme=${bos_scheme}`,
+        method: GET,
+      }),
+    }),
+
+    fetchFirstProgramList: builder.query<IFetchProgramsListResponse, { edu_level: string; bos_scheme: boolean }>({
+      query: ({ edu_level, bos_scheme }) => ({
+        url: `${CURRICULUM_SCHEMES}/program_list?bos_scheme=${bos_scheme}&edu_level=${edu_level}`,
         method: GET,
       }),
     }),
@@ -282,6 +294,14 @@ const curriculumSchemesApi = createApi({
         method: GET,
       }),
     }),
+
+    fetchCurriculumSchemesListForBatches: builder.query<IFetchCurriculumSchemesResponse, IGetCurriculumSchemesPayload>({
+      query: ({ edu_level, program_uid }) => ({
+        url: `${CURRICULUM_SCHEME_LIST_BATCH_SCHEME}/?edu_level=${edu_level}&program_uid=${program_uid}`,
+        method: GET,
+      }),
+      providesTags: [CURRICULUM_SCHEMES_API, FETCH_CURRICULUM_SCHEMES],
+    }),
   }),
 });
 
@@ -311,6 +331,8 @@ export const {
   useDeleteMinorMutation,
   useUpdateMinorMutation,
   useGetProgramListForCurriculumSchemeHonorsQuery,
+  useFetchFirstProgramListQuery,
+  useFetchCurriculumSchemesListForBatchesQuery,
 } = curriculumSchemesApi;
 
 export default curriculumSchemesApi;

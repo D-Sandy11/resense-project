@@ -24,8 +24,7 @@
         margin: 0;
       }
 
-      &.ant-tabs-tab-active,
-      &:hover {
+      &.ant-tabs-tab-active, &:hover {
         background-color: var(--dark-blue01);
         color: var(--light);
         box-shadow: -2px 0px 3px 0px rgba(70, 75, 87, 0.2);
@@ -74,8 +73,7 @@
         text-wrap: wrap;
       }
     }
-    &.ant-tabs-tab-active,
-    &:hover {
+    &.ant-tabs-tab-active, &:hover{
       border-right: none;
       .ant-tabs-tab-btn {
         color: unset;
@@ -386,7 +384,7 @@
 
   &.rs-org-modal-md {
     width: 54.625rem !important;
-    top: 20px;
+    top: 1.25rem;
 
     .ant-modal-header {
       padding: 1.125rem 1.875rem;

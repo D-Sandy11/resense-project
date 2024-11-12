@@ -1,10 +1,12 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import dayjs from "dayjs";
 import { skipToken } from "@reduxjs/toolkit/query";
+import { useLocation } from "react-router-dom";
 
 import {
   useDeleteCurriculumSchemeMutation,
   useFetchCurriculumSchemesQuery,
+  useFetchFirstProgramListQuery,
   useFetchProgramListQuery,
   useUpdateCurriculumSchemeMutation,
 } from "@/features/Academics/ProgramManagement/CurriculumScheme/api";
@@ -18,7 +20,12 @@ import CurriculumSchemeModalBody from "@/features/Academics/ProgramManagement/Cu
 import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
 import { AntdForm } from "@/core/AntdWrappers";
 
-import { DELETE_FORM, UPDATE_FORM } from "@/features/Academics/ProgramManagement/CurriculumScheme/constants";
+import {
+  BOS_UNIVERSITY,
+  DELETE_FORM,
+  NON_BOS,
+  UPDATE_FORM,
+} from "@/features/Academics/ProgramManagement/CurriculumScheme/constants";
 import { B_UG, C_PG, UG_PG } from "@/features/Academics/EvaluationTools/Tools/constants";
 import { DELETE } from "@/features/Academics/CourseManagement/constants";
 import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
@@ -38,7 +45,6 @@ const { CURRICULUM_SCHEMES_API } = API_TAG_TYPES;
 const CurriculumSchemeActionPopoverContainer: React.FC<ICurriculumSchemeActionPopoverContainer> = ({
   item,
   actionList,
-  dropDownProgramData,
   isBosScheme,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -69,6 +75,20 @@ const CurriculumSchemeActionPopoverContainer: React.FC<ICurriculumSchemeActionPo
   const { data, refetch: refetchSingleCurriculumScheme } = useFetchCurriculumSchemesQuery(
     isModalOpen ? { uid: item?.uid || "" } : skipToken,
   );
+
+  const location = useLocation();
+
+  // Define routes that require `bos_scheme=true`
+  // to check whether the university organisation has BOS level university / non-bos
+  const bosScheme = useMemo(() => {
+    if (location.pathname.includes(BOS_UNIVERSITY)) {
+      return true;
+    } else if (location.pathname.includes(NON_BOS)) {
+      return false;
+    } else {
+      return false;
+    }
+  }, [location]);
 
   useEffect(() => {
     if (isModalOpen) {
@@ -192,17 +212,17 @@ const CurriculumSchemeActionPopoverContainer: React.FC<ICurriculumSchemeActionPo
     }
   };
 
-  const modifiedEduLevelsList =
-    allEduLevels?.data?.edu_levels_list.reduce<Array<{ value: string; label: string }>>((acc, item) => {
-      if (item.value === B_UG || item.value === C_PG) {
-        if (!acc.some((el) => el.value === B_UG)) {
-          acc.push({ value: B_UG, label: UG_PG });
-        }
-      } else {
-        acc.push(item);
-      }
-      return acc;
-    }, []) || [];
+  const normalEduLevelList = allEduLevels?.data?.edu_levels_list;
+
+  const { data: firstProgramsListData } = useFetchFirstProgramListQuery(
+    {
+      edu_level: selectedCurriculumSchemeData?.edu_level || "",
+      bos_scheme: bosScheme,
+    },
+    { skip: !selectedCurriculumSchemeData?.edu_level },
+  );
+
+  const dropDownProgramData = firstProgramsListData?.data?.programs_list;
 
   const { data: programListData } = useFetchProgramListQuery(
     {
@@ -243,7 +263,7 @@ const CurriculumSchemeActionPopoverContainer: React.FC<ICurriculumSchemeActionPo
       {isModalOpen && (
         <CurriculumSchemeModalBody
           form={form}
-          eduLevels={modifiedEduLevelsList}
+          eduLevels={normalEduLevelList}
           selectedEduLevelValue={selectedEduLevel}
           selectedEduLevelLabel={selectedEduLevelLabel}
           formName={formName}
@@ -257,7 +277,7 @@ const CurriculumSchemeActionPopoverContainer: React.FC<ICurriculumSchemeActionPo
           handleRemoveProgram={handleRemoveProgram}
           modalPrograms={modalPrograms}
           orgType={orgType}
-          dropDownProgramData={dropDownProgramData}
+          dropDownProgramData={dropDownProgramData || []}
           matchedEduLevel={matchedEduLevel}
           programListData={programListDataToSend}
           isBosScheme={isBosScheme}

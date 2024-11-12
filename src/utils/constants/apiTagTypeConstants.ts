@@ -38,6 +38,6 @@ export const API_TAG_TYPES = {
   MINORS_API: "minors",
   GENERAL_SESSION: "generalSession",
   ACADEMIC_HOLIDAYS: "academicHoliday",
-
   SINGLE_UPDATE_SCHEME: "singleUpdateScheme",
+  BATCH_SCHEME_MAPPING_TAG: "batchSchemeMapping",
 };

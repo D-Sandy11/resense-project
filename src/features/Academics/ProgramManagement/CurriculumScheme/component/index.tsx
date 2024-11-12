@@ -63,6 +63,10 @@ const CurriculumSchemeComponent: React.FC<ICurriculumSchemeComponent> = ({
   handleAddCloneModalProgram,
   cloneProgramListDataToSend,
   titleForModalBody,
+  normalEduLevelList,
+  handleEduLevelChangeOnIndex,
+  selectedLevelForIndexPage,
+  curriculumSchemeOptionsForCloneData,
 }) => {
   const { honor_visible, bos_visible, minor_visible } = selectedScheme || {};
   const isUniversity = orgType === UNIVERSITY;
@@ -169,8 +173,8 @@ const CurriculumSchemeComponent: React.FC<ICurriculumSchemeComponent> = ({
               height: "24px",
             }}
             options={eduLevels}
-            value={selectedEduLevel}
-            onChange={(value, label) => handleEduLevelChange(value, label as IValueLabel)}
+            value={selectedLevelForIndexPage}
+            onChange={(value, label) => handleEduLevelChangeOnIndex(value, label as IValueLabel)}
           />
         </AntdFlex>
       </AntdFlex>
@@ -254,7 +258,7 @@ const CurriculumSchemeComponent: React.FC<ICurriculumSchemeComponent> = ({
             modalPrograms={modalPrograms}
             handleRemoveProgram={handleRemoveProgram}
             handleEduLevelChange={handleEduLevelChange}
-            eduLevels={eduLevels}
+            eduLevels={normalEduLevelList}
             handleAddModalProgram={handleAddModalProgram}
             handleProgramChange={handleProgramChange}
             dropDownProgramData={dropDownProgramData}
@@ -282,7 +286,7 @@ const CurriculumSchemeComponent: React.FC<ICurriculumSchemeComponent> = ({
             isUniversity={isUniversity}
             handleRemoveProgram={handleRemoveCloneProgram}
             handleEduLevelChange={handleEduLevelChange}
-            eduLevels={eduLevels}
+            eduLevels={normalEduLevelList}
             form={clone_form}
             formName={cloneForm}
             handleAddModalProgram={handleAddCloneModalProgram}
@@ -290,7 +294,7 @@ const CurriculumSchemeComponent: React.FC<ICurriculumSchemeComponent> = ({
             dropDownProgramData={dropDownProgramData}
             selectedEduLevel={selectedEduLevel}
             selectedEduLevelLabel={selectedEduLevelLabel}
-            curriculumSchemeOptions={curriculumSchemeOptions}
+            curriculumSchemeOptions={curriculumSchemeOptionsForCloneData}
             selectedSchemeInfoFromList={selectedSchemeInfoFromList}
             modalPrograms={selectedSchemePrograms}
             handleSchemeSelection={handleSchemeSelection}

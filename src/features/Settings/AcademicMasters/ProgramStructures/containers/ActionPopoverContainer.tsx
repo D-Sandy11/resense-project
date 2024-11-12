@@ -237,43 +237,51 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
     }, 0);
   };
 
+  // Callback function to update termData
+  const handleTermDataChange = useCallback((newTermData: ITermDetail[]) => {
+    setTermData(newTermData);
+  }, []);
+
   const handleOnAywiseUpdate = async () => {
+    // Create a copy of aePatternUids so the original array is not mutated
+    const aePatternUidsCopy = aePatternUids ? [...aePatternUids] : [];
+
+    // Group the term data by AY year
     const termDataGroups = termData?.reduce((acc: IAyWisePlacement[], current: ITermDetail) => {
+      // Check if this is the start of a new academic year (AY)
       if (current.term_name.startsWith(TERM1)) {
         acc.push({
-          ae_pattern_uid: aePatternUids?.shift(),
+          ae_pattern_uid: aePatternUidsCopy.shift(), // Assign a new UID from the copy
           term_details: [current], // Start a new group with the current term
         });
       } else {
+        // If not a new AY, push the term to the last group
         acc[acc.length - 1].term_details.push(current);
       }
-
-      return acc; // Return the accumulated groups
+      return acc;
     }, []);
+
+    // Check if the grouping is done correctly and there are no missing UIDs
+    if (termDataGroups?.some((group) => !group.ae_pattern_uid)) {
+      console.error("Error: Missing ae_pattern_uid for one or more groups");
+      return;
+    }
 
     // Prepare the data to be sent in the API call to add academic terms
     const response = await updateAcademicTerm({
       program_structure_uid: item?.uid, // The UID of the program structure
-      ay_wise_placements: termDataGroups, // The grouped term data
+      ay_wise_placements: termDataGroups, // The grouped term data with updated UIDs
     });
 
-    // Destructure the data from the API response
     const { data } = response;
 
     if (data?.success) {
       toggleModal();
       setTermData([]);
+    } else {
+      console.error("Error in API response:", data);
     }
   };
-
-  // Callback function to update termData
-  const handleTermDataChange = useCallback(
-    (newTermData: ITermDetail[]) => {
-      setTermData(newTermData);
-      // remove termdata from dependency if not needed
-    },
-    [termData],
-  );
 
   // Update faculty of study mutation
   const [validateNameMutation] = useValidateProgramNameMutation();
@@ -607,7 +615,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
             formName={formName}
             placementData={placementData}
             onTermDataChange={handleTermDataChange}
-            name={data?.data?.attributes?.name}
+            name={item?.name}
             aePattern={data?.data?.attributes?.ae_pattern?.length || 0}
             selctedAction={selectedAction}
           />

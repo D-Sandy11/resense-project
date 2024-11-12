@@ -1,12 +1,16 @@
-import { AntdButton, AntdFlex } from "@/core/AntdWrappers";
-import translator from "@/i18n/translator";
 import React from "react";
-import { IBOSMinorsBody } from "@/features/Academics/ProgramManagement/CurriculumScheme/CurriculumScheme";
-import { CustomTable } from "@/shared/CustomTable";
-import { bosMinorsColumns } from "@/features/Academics/ProgramManagement/CurriculumScheme/utils";
-import NewCustomModal from "@/shared/NewCustomModal";
-import { CREATE_BOS_MINORS_FORM } from "@/features/Academics/ProgramManagement/CurriculumScheme/constants";
+
 import BOSMinorModalBody from "@/features/Academics/ProgramManagement/CurriculumScheme/BOSMinor/component/BOSMinorModalBody";
+
+import { AntdButton, AntdFlex } from "@/core/AntdWrappers";
+import { CustomTable } from "@/shared/CustomTable";
+import NewCustomModal from "@/shared/NewCustomModal";
+import translator from "@/i18n/translator";
+
+import { bosMinorsColumns } from "@/features/Academics/ProgramManagement/CurriculumScheme/utils";
+
+import { CREATE_BOS_MINORS_FORM } from "@/features/Academics/ProgramManagement/CurriculumScheme/constants";
+import { IBOSMinorsBody } from "@/features/Academics/ProgramManagement/CurriculumScheme/CurriculumScheme";
 
 const formName1 = CREATE_BOS_MINORS_FORM;
 

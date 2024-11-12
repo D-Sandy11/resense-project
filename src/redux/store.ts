@@ -50,10 +50,11 @@ import religionsApi from "@/features/Employees/EmployeesSettings/Masters/Religio
 import casteCategoriesApi from "@/features/Employees/EmployeesSettings/Masters/CasteCategories/api";
 import castesApi from "@/features/Employees/EmployeesSettings/Masters/Castes/api";
 import employeeNumberSeriesApi from "@/features/Employees/EmployeesSettings/Masters/EmployeeNumberSeries/api";
-import generalSessionApi from "@/features/Academics/TimeTable/GeneralSessions/api";
 import academicHolidaysApi from "@/features/Academics/TimeTable/AcademicHolidays/api";
+import generalSessionApi from "@/features/Academics/TimeTable/GeneralSessions/api";
 import curriculumSchemesApi from "@/features/Academics/ProgramManagement/CurriculumScheme/api";
 import minorQualificationTitlesApi from "@/features/Settings/AcademicMasters/MinorQualificationTitles/api";
+import batchSchemeMappingApi from "@/features/Academics/ProgramManagement/BatchSchemeMapping/api";
 
 const preloadedState = {
   login: local.getItem(LOGGED_IN_USER) || initialState,
@@ -116,8 +117,7 @@ const store = configureStore({
       employeeNumberSeriesApi.middleware,
       generalSessionApi.middleware,
       academicHolidaysApi.middleware,
-      curriculumSchemesApi.middleware,
-      minorQualificationTitlesApi.middleware,
+      batchSchemeMappingApi.middleware,
     ]),
   devTools: true,
 });

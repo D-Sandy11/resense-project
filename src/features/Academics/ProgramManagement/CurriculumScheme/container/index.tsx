@@ -9,7 +9,7 @@ import { RootState } from "@/redux/store";
 
 import { AntdForm } from "@/core/AntdWrappers";
 import { useFetchEduLevelsQuery } from "@/features/Academics/EvaluationTools/Tools/api";
-import { B_UG, C_PG, UG_PG } from "@/features/Academics/EvaluationTools/Tools/constants";
+import { B_UG, C_PG, TIER_I, UG_PG } from "@/features/Academics/EvaluationTools/Tools/constants";
 import { IValueLabel } from "@/features/Academics/EvaluationTools/Tools/Tools";
 import { transformPrograms } from "@/features/Academics/ProgramManagement/CurriculumScheme/utils";
 import {
@@ -17,28 +17,36 @@ import {
   IErrorResponse,
   ITransformedProgram,
 } from "@/features/Academics/ProgramManagement/CurriculumScheme/CurriculumScheme";
-import {
+import curriculumSchemesApi, {
   useFetchCurriculumSchemesListQuery,
   useCreateCurriculumSchemeMutation,
   useFetchCurriculumSchemesQuery,
   useFetchProgramListQuery,
+  useFetchFirstProgramListQuery,
 } from "@/features/Academics/ProgramManagement/CurriculumScheme/api";
+import { useAppDispatch } from "@/redux/reduxHooks";
 import { generateUID } from "@/features/Academics/ProgramManagement/CurriculumScheme/utils";
 import { skipToken } from "@reduxjs/toolkit/query";
 import { BOS_UNIVERSITY, NON_BOS } from "@/features/Academics/ProgramManagement/CurriculumScheme/constants";
 import translator from "@/i18n/translator";
 import { UNIVERSITY } from "@/features/Settings/constants";
+import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
+
+const { CURRICULUM_SCHEMES_API } = API_TAG_TYPES;
 
 const CurriculumScheme: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isModalOpenClone, setIsModalOpenClone] = useState(false);
-  const [selectedEduLevel, setSelectedEduLevel] = useState<string>("");
   const [selectedSchemePrograms, setSelectedSchemePrograms] = useState<ITransformedProgram[]>([
     { uid: generateUID(), programUid: "", programValue: "" },
   ]);
 
-  const [selectedEduLevelLabel, setSelectedEduLevelLabel] = useState<string>("");
   const [selectedSchemeInfoFromList, setSelectedSchemeInfoFromList] = useState<string>("");
+
+  const [modalEduLevel, setModalEduLevel] = useState<string>("");
+  const [modalEduLevelLabel, setModalEduLevelLabel] = useState<string>("");
+  const [indexEduLevel, setIndexEduLevel] = useState<string>("");
+  const [indexEduLevelLabel, setIndexEduLevelLabel] = useState<string>("");
 
   const [modalPrograms, setModalPrograms] = useState<{ uid: string; programUid: string; programValue: string }[]>([
     { uid: generateUID(), programUid: "", programValue: "" },
@@ -72,7 +80,7 @@ const CurriculumScheme: React.FC = () => {
   // Fetching education levels
   const { data: allEduLevels, isFetching: isEduLevelsFetching } = useFetchEduLevelsQuery();
   const { data: curriculumSchemesProgramListData } = useFetchCurriculumSchemesListQuery({
-    edu_level: selectedEduLevel,
+    edu_level: indexEduLevel,
     bos_scheme: bosScheme,
   });
 
@@ -83,6 +91,21 @@ const CurriculumScheme: React.FC = () => {
         }
       : skipToken,
   );
+
+  // Curriculum Scheme Data for clone scheme
+  const { data: curriculumSchemesAndProgramsListDataForCloneScheme } = useFetchCurriculumSchemesListQuery({
+    edu_level: modalEduLevel,
+    bos_scheme: bosScheme,
+  });
+
+  const curriculumSchemeOptionsForCloneData = useMemo(() => {
+    return (
+      curriculumSchemesAndProgramsListDataForCloneScheme?.data?.curriculum_scheme_list.map((scheme) => ({
+        value: scheme.value,
+        label: scheme.label,
+      })) || []
+    );
+  }, [curriculumSchemesAndProgramsListDataForCloneScheme]);
 
   const singleCurriculumSchemeDataToSend = selectedCurriculumSchemeData?.data?.attributes;
   const curriculumSchemeList = curriculumSchemesProgramListData?.data?.curriculum_scheme_list;
@@ -98,7 +121,17 @@ const CurriculumScheme: React.FC = () => {
     );
   }, [curriculumSchemesProgramListData]);
 
-  const dropDownProgramData = curriculumSchemesProgramListData?.data?.programs_list;
+  const { data: firstProgramsListData } = useFetchFirstProgramListQuery(
+    {
+      edu_level: modalEduLevel,
+      bos_scheme: bosScheme,
+    },
+    { skip: !modalEduLevel },
+  );
+
+  const dropDownProgramData = firstProgramsListData?.data?.programs_list;
+
+  const normalEduLevelList = allEduLevels?.data?.edu_levels_list;
 
   const modifiedEduLevelsList =
     allEduLevels?.data?.edu_levels_list.reduce<Array<{ value: string; label: string }>>((acc, item) => {
@@ -115,18 +148,24 @@ const CurriculumScheme: React.FC = () => {
   // Ref to handle the initial fetch logic
   const initialFetchHandled = useRef(false);
 
+  const dispatch = useAppDispatch();
+
   // Set initial selected education level when the data is available
   useEffect(() => {
     if (!isEduLevelsFetching && allEduLevels?.data.edu_levels_list.length && !initialFetchHandled.current) {
       const firstEduLevel = allEduLevels.data.edu_levels_list[0];
 
       if (firstEduLevel.value === B_UG || firstEduLevel.value === C_PG) {
-        setSelectedEduLevel(B_UG);
-        setSelectedEduLevelLabel(UG_PG);
+        setIndexEduLevel(B_UG);
+        setIndexEduLevelLabel(UG_PG);
+        setModalEduLevel(B_UG);
+        setModalEduLevelLabel(UG_PG);
       } else {
         // Otherwise, set it normally
-        setSelectedEduLevel(firstEduLevel.value);
-        setSelectedEduLevelLabel(firstEduLevel.label);
+        setIndexEduLevel(firstEduLevel.value);
+        setIndexEduLevelLabel(firstEduLevel.label);
+        setModalEduLevel(firstEduLevel.value);
+        setModalEduLevelLabel(firstEduLevel.label);
       }
       // Mark initial fetch as handled to avoid resetting
       initialFetchHandled.current = true;
@@ -134,14 +173,19 @@ const CurriculumScheme: React.FC = () => {
   }, [isEduLevelsFetching, allEduLevels, modifiedEduLevelsList]);
 
   // Handle select change
-  const handleEduLevelChange = (value: string, label: IValueLabel) => {
-    form.setFieldValue("edu_level", value);
-    setSelectedEduLevel(label.value);
-    setSelectedEduLevelLabel(label.label);
+
+  const handleModalEduLevelChange = (value: string, label: IValueLabel) => {
+    setModalEduLevel(value);
+    setModalEduLevelLabel(label.label);
 
     clone_form.setFieldValue("scheme_uid", undefined);
     setModalPrograms([{ uid: generateUID(), programUid: "", programValue: "" }]);
     setSelectedSchemePrograms([{ uid: generateUID(), programUid: "", programValue: "" }]);
+  };
+
+  const handleIndexEduLevelChange = (value: string, label: IValueLabel) => {
+    setIndexEduLevel(value);
+    setIndexEduLevelLabel(label.label);
   };
 
   // Toggle modal visibility
@@ -313,6 +357,7 @@ const CurriculumScheme: React.FC = () => {
     // Transform the form data into the required payload
     const payload = {
       ...handleTransformData(values),
+      scheme_type: bosScheme === true && isUniversity === true ? TIER_I : values.scheme_type,
       is_bos_scheme: bosScheme === true,
       clone: false,
     };
@@ -323,6 +368,7 @@ const CurriculumScheme: React.FC = () => {
       toggleModalOpen();
       form.resetFields();
       setModalPrograms([{ uid: generateUID(), programUid: "", programValue: "" }]);
+      dispatch(curriculumSchemesApi.util.invalidateTags([CURRICULUM_SCHEMES_API]));
     } else {
       const error = response.error as IErrorResponse;
 
@@ -348,6 +394,7 @@ const CurriculumScheme: React.FC = () => {
       toggleModalOpenClone();
       clone_form.resetFields();
       setModalPrograms([{ uid: generateUID(), programUid: "", programValue: "" }]);
+      dispatch(curriculumSchemesApi.util.invalidateTags([CURRICULUM_SCHEMES_API]));
     } else {
       const error = response.error as IErrorResponse;
 
@@ -424,8 +471,8 @@ const CurriculumScheme: React.FC = () => {
   return (
     <CurriculumSchemeComponent
       eduLevels={modifiedEduLevelsList}
-      selectedEduLevel={selectedEduLevel}
-      selectedEduLevelLabel={selectedEduLevelLabel}
+      selectedEduLevel={modalEduLevel}
+      selectedEduLevelLabel={modalEduLevelLabel}
       form={form}
       isModalOpen={isModalOpen}
       toggleModalOpen={toggleModalOpen}
@@ -437,7 +484,7 @@ const CurriculumScheme: React.FC = () => {
       dropDownProgramData={dropDownProgramData || [{ value: "", label: "" }]}
       handleRemoveProgram={handleRemoveProgram}
       handleFormSubmit={handleOnCreateSubmit}
-      handleEduLevelChange={handleEduLevelChange}
+      handleEduLevelChange={handleModalEduLevelChange}
       handleSchemeInfoClick={handleSchemeInfoClick}
       selectedSchemeInfoFromList={selectedSchemeInfoFromList}
       curriculumSchemeData={singleCurriculumSchemeDataToSend}
@@ -458,6 +505,12 @@ const CurriculumScheme: React.FC = () => {
       handleAddCloneModalProgram={handleAddCloneModalProgram}
       cloneProgramListDataToSend={cloneProgramListDataToSend}
       titleForModalBody={titleForModalBody}
+      normalEduLevelList={normalEduLevelList}
+      handleEduLevelChangeOnIndex={handleIndexEduLevelChange}
+      // index page edu levels
+      selectedLevelForIndexPage={indexEduLevel}
+      selectedEduLevelLabelForIndexPage={indexEduLevelLabel}
+      curriculumSchemeOptionsForCloneData={curriculumSchemeOptionsForCloneData}
     />
   );
 };

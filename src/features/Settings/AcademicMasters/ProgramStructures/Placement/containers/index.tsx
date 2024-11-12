@@ -2,15 +2,18 @@ import EditableRow from "@/features/Settings/AcademicMasters/ProgramStructures/P
 
 import translator from "@/i18n/translator";
 
-import { IPlacementData } from "@/features/Settings/AcademicMasters/ProgramStructures/programStructure";
+import {
+  AYWisePlacement,
+  IPlacementData,
+} from "@/features/Settings/AcademicMasters/ProgramStructures/programStructure";
 import { VIEW } from "@/features/Settings/constants";
 
-export const ayInitialValues = {
-  term_name: "",
-  term_ay: 0,
-};
-
-export const newColumns = (initialStartTermNumber: number, aePattern: number, selctedAction: string | null) => {
+export const newColumns = (
+  initialStartTermNumber: number,
+  aePattern: number,
+  selctedAction: string | null,
+  onTermDataChange: (newTermData: AYWisePlacement[]) => void,
+) => {
   let startTermNumber = initialStartTermNumber;
   let lastUsedTerm = 0;
   let count = 1.5;
@@ -37,7 +40,7 @@ export const newColumns = (initialStartTermNumber: number, aePattern: number, se
       title: translator("settings.academicMasters.programStructure.classColumns.ayWisePlacementOfAcademicTerms"),
       dataIndex: "terms",
       key: "terms",
-      render: (_text: string, placementData: IPlacementData) => {
+      render: (_: string, placementData: IPlacementData) => {
         const terms: string[] = [];
         let options: string[] = [];
         const count1 = placementData.class_duration as number;
@@ -126,6 +129,7 @@ export const newColumns = (initialStartTermNumber: number, aePattern: number, se
         // Populate termData based on selected action
         if (selctedAction === VIEW) {
           // If viewing, populate termData with existing placement data
+          console.log(placementData.ay_wise_placement);
           termData.length = 0; // Clear previous data
           placementData.ay_wise_placement?.forEach((t) => {
             terms.push(`AY-${t.term_ay}`);
@@ -147,7 +151,9 @@ export const newColumns = (initialStartTermNumber: number, aePattern: number, se
         }
 
         const handleTermChange = (value: string, id: number) => {
-          termData[id].term_ay = parseInt(value.split("-")[1]);
+          const newTermData = [...termData];
+          newTermData[id].term_ay = parseInt(value.split("-")[1]);
+          onTermDataChange(newTermData);
         };
 
         return (

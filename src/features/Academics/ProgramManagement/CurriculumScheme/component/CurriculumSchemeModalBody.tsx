@@ -39,8 +39,6 @@ const { Item } = AntdForm;
 const CurriculumSchemeModalBody: React.FC<ICurriculumSchemeModalBody> = ({
   form,
   formName,
-  selectedEduLevelValue,
-  selectedEduLevelLabel,
   handleEduLevelChange,
   handleAddModalProgram,
   handleRemoveProgram,
@@ -53,7 +51,6 @@ const CurriculumSchemeModalBody: React.FC<ICurriculumSchemeModalBody> = ({
   isDeleteAction,
   initialValues,
   curriculumSchemeName,
-  matchedEduLevel,
   programListData,
   isBosScheme,
 }) => {
@@ -105,20 +102,13 @@ const CurriculumSchemeModalBody: React.FC<ICurriculumSchemeModalBody> = ({
                 <AntdCol span={12}>
                   <AntdFlex vertical>
                     <CustomAsteriskMark value={translator("evaluationTools.eduLevel")} />
-                    <Item
-                      name="edu_level"
-                      hidden
-                      initialValue={initialValues ? initialValues?.edu_level : selectedEduLevelValue}
-                    >
-                      <AntdInput type="hidden" />
-                    </Item>
 
-                    <Item className="mb-0">
+                    <Item name="edu_level" className="mb-0">
                       <AntdSelect
                         placeholder={translator("evaluationTools.selectEduLevel")}
-                        value={selectedEduLevelLabel ? selectedEduLevelLabel : matchedEduLevel}
                         options={eduLevels}
                         onChange={(value, label) => handleEduLevelChange(value, label as IValueLabel)}
+                        disabled={!!initialValues?.edu_level}
                       />
                     </Item>
                   </AntdFlex>

@@ -126,6 +126,8 @@ export const ACADEMICS_ROUTES = {
   TIME_TABLES: "timetable" + "/*",
   GENERAL_SESSIONS: "/academics/timetable/general-sessions",
   ACADEMIC_HOLIDAYS: "/academics/timetable/academic-hoildays",
+  BATCH_SCHEME: "/academics/program-management/batch-scheme-mapping/*",
+  BATCH_SCHEME_MAPPING: "batch-scheme-mapping/*",
 };
 
 export const TIMETABLE_ROUTES = {

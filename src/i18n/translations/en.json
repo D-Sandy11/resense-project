@@ -257,7 +257,7 @@
         "deleteTitle": "Delete Program Structure",
         "setTitle": "Set AY-wise Placement of Academic Terms",
         "editTermTitle": "Edit AY-wise Placement of Academic Terms",
-        "viewTitle": "AY wise Placement of Academic Terms",
+        "viewTitle": "AY-wise Placement of Academic Terms",
         "mustBeGreaterThanZero": "No. of Credits must be greater than zero",
         "twoDecimalPlacesError": "Must have exactly two decimal places",
         "confirmationPrimaryText": "Yes, Cancel",
@@ -278,7 +278,7 @@
           "noOfAcademicTerms": "No. of Academic Terms",
           "finalExamApplicable": "Final Exam Applicable",
           "finalExamConduction": "Final Exam Conduction",
-          "ayWisePlacementOfAcademicTerms": "Ay-wise Placement of Academic Terms"
+          "ayWisePlacementOfAcademicTerms": "AY-wise Placement of Academic Terms"
         },
         "columns": {
           "programStructureName": "Program Structure Name",
@@ -290,7 +290,7 @@
           "promotionalAlgorithmn": "Promotional Algorithm",
           "termTypes": "Term Type(s)",
           "action": "Action",
-          "ayWisePlacementOfTerms": "Ay-wise Placement of Terms"
+          "ayWisePlacementOfTerms": "AY-wise Placement of Terms"
         },
         "placeholders": {
           "programDuration": "Select Program Duration",
@@ -753,7 +753,8 @@
       "closeProgram": "Close Program",
       "save": "Save",
       "next": "Next",
-      "editCloseProgram": "Update"
+      "editCloseProgram": "Update",
+      "mapScheme": "Map"
     }
   },
   "deleteConfirmationModalMsg": "Are you sure you want to delete ",
@@ -1428,13 +1429,13 @@
       }
     }
   },
-  "timetable":{
+  "timetable": {
     "title": "Timetable",
     "parent": "Academics",
     "childTitle1": "General Session",
     "generalSessionTitle": "Create General Session",
     "coulmnTitle": {
-      "generalSession": "General Session", 
+      "generalSession": "General Session",
       "action": "Action"
     },
     "placeholder": {
@@ -1485,53 +1486,6 @@
       "remark": "Remark",
       "downloadAndUploadStep": "Download the Template & Upload Excel",
       "previewAndImportStep": "Preview and Import Data"
-    }
-  }, 
-  "academicHolidays": {
-    "title": "Academic Holidays",
-    "breadcrumb": {
-      "parent": "Academics",
-      "child": "Timetable",
-      "page": "Academic Holidays"
-    },
-    "notAvailable": "Please set the Starting Academic Year in order to use this dashboard",
-    "labels": {
-      "educationalUnit": "Educational Unit",
-      "calendarYear": "Calendar Year",
-      "holiday": "Holidays",
-      "date": "Date"
-    },
-    "modal": {
-      "createAcademicHolidays": "Add Holiday",
-      "educationalUnit":"Educational Unit",
-      "year": "Calendar Year",
-      "holidayName": "Holiday Name",
-      "date": "Date",
-      "bulkImport":"Bulk Operations",
-      "editHoliday": "Edit Holiday",
-      "deleteHoliday": "Delete Holiday"
-    },
-    "required": {
-      "educationalUnit": "Educational unit is required",
-      "year": "Calendar Year is required",
-      "holidayName":"Holiday Name is required",
-      "date": "Date is required" 
-    },
-    "placeholder": {
-      "selectEducationaList":"Please select educational unit",
-      "selectCalendarYear":"Please select Calendar year",
-      "searchPlaceholder":"Search by Holiday Name",
-      "holidayName":"Enter Holiday Name",
-      "date": "Select Date"
-    },
-    "button": {
-      "downloadReport":"Download",
-      "createHolidays": "+ Add  Holiday",
-      "bulkImport": "Bulk Operations",
-      "create": "Add",
-      "cancel": "Cancel",
-      "import": "Import"
-
     }
   },
   "academicHolidays": {
@@ -1862,6 +1816,16 @@
       "editM": "Edit Minor",
       "deleteM": "Delete Minor"
     },
-    "noCurriculumSchemesCreatedYet": "No Curriculum Schemes created yet!"
+    "noCurriculumSchemesCreatedYet": "No Curriculum Schemes created yet!",
+    "childTitle3": "Batch-Scheme Mapping",
+    "batch-scheme-mapping": {
+      "applicableTo": "Applicable only to programs with curriculum schemes",
+      "batch": "Batch",
+      "curriculumScheme": "Curriculum Scheme",
+      "schemeInfo": "Scheme Info",
+      "selectCurriculumScheme": "Select Curriculum Scheme",
+      "mapModalTitle": "Map Scheme",
+      "editModalTitle": "Edit Batch Scheme Mapping"
+    }
   }
 }

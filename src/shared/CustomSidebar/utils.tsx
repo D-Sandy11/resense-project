@@ -1,15 +1,7 @@
 import { MenuProps, TabsProps } from "antd";
 
-import {
-  AppstoreOutlined,
-  AuditOutlined,
-  UserOutlined,
-  CheckOutlined,
-  SettingOutlined,
-  MailOutlined,
-  RightCircleOutlined,
-  ReadOutlined,
-} from "@/core/AntdIconsWrappers";
+import { AppstoreOutlined, SettingOutlined, MailOutlined, ReadOutlined } from "@/core/AntdIconsWrappers";
+import { IADMISSION, IATTENDANCE, IEMPLOYEE, IVISION } from "@/assets/all-svg";
 
 import {
   ACADEMICS,
@@ -23,6 +15,7 @@ import translator from "@/i18n/translator";
 import { AntdTooltip, AntdTypography } from "@/core/AntdWrappers";
 import { UNIVERSITY } from "@/features/VisionAndMission/contants";
 import { DASHBOARDICON } from "@/assets/all-svg";
+import HTMLReactParser from "html-react-parser/lib/index";
 
 export type MenuItem = Required<MenuProps>["items"][number];
 
@@ -133,7 +126,10 @@ export const academics = (): MenuItem[] => [
   {
     key: "programManagement",
     label: translator("programManagement.title"),
-    children: [{ key: "curriculum-scheme", label: translator("programManagement.childTitle1") }],
+    children: [
+      { key: "curriculum-scheme", label: translator("programManagement.childTitle1") },
+      { key: "batch-scheme-mapping", label: translator("programManagement.childTitle3") },
+    ],
   },
   {
     key: "courseManagement",
@@ -181,7 +177,7 @@ export const tabItems: TabsProps["items"] = [
         <span>Employee</span>
       </AntdTooltip>
     ),
-    icon: <UserOutlined />,
+    icon: HTMLReactParser(IEMPLOYEE),
   },
   {
     key: ADMISSION,
@@ -190,7 +186,7 @@ export const tabItems: TabsProps["items"] = [
         <span>Admission</span>
       </AntdTooltip>
     ),
-    icon: <AuditOutlined />,
+    icon: HTMLReactParser(IADMISSION),
     disabled: true,
   },
   {
@@ -200,7 +196,7 @@ export const tabItems: TabsProps["items"] = [
         <span>Attendance</span>
       </AntdTooltip>
     ),
-    icon: <CheckOutlined />,
+    icon: HTMLReactParser(IATTENDANCE),
     disabled: true,
   },
   {
@@ -210,7 +206,7 @@ export const tabItems: TabsProps["items"] = [
         <span>Vision & Mission</span>
       </AntdTooltip>
     ),
-    icon: <RightCircleOutlined />,
+    icon: HTMLReactParser(IVISION),
   },
   {
     key: ACADEMICS,

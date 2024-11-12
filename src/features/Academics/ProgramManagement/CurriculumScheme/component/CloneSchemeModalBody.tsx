@@ -62,7 +62,7 @@ const CloneSchemeModalBody: React.FC<ICloneSchemeModalBody> = ({
   }, [modalPrograms]);
 
   return (
-    <AntdForm form={form} layout="vertical" name={formName} onFinish={handleFormSubmit}>
+    <AntdForm form={form} layout="vertical" name={formName} onFinish={handleFormSubmit} className="flex-1">
       <AntdFlex vertical={true}>
         {/* Clone Using */}
         <AntdFlex vertical={true} gap={5} className="custom-flex-background">

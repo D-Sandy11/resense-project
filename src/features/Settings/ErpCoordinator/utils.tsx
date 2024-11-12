@@ -135,6 +135,8 @@ export const overallAndOfficeErpCoordinatorColumns = (): ColumnType<IErpCoordina
       };
     },
   },
+  
+
 ];
 
 const { COORDINATOR_TYPE } = ACADEMIC_ROUTES;
