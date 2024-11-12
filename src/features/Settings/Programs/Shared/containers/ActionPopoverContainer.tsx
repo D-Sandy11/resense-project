@@ -44,6 +44,7 @@ interface IActionPopoverContainer {
 const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, isDepartment }) => {
   const isDraft = item?.status === PROGRAM_STATUS.DRAFT;
   const isActive = item?.status === PROGRAM_STATUS.ACTIVE;
+  const [loading, setLoading] = useState(false); // Add loading state
 
   //Fetch login details from the reducer
   const {
@@ -319,6 +320,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, isDep
       const { data } = response;
       if (data?.success) {
         toggleModal();
+        location.reload();
       }
     } else return;
   };
