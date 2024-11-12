@@ -24,25 +24,19 @@ export interface ICurriculumSchemeComponent {
   handleOnApply?: (keys: string[], column: string) => void;
   toggleModalOpenClone: () => void;
   handleOnCancelClone: () => void;
-  clone_form: FormInstance;
+  cloneForm: FormInstance;
   isModalOpenClone: boolean;
   selectedSchemePrograms: ITransformedProgram[];
   handleSchemeSelection: (schemeUid: string) => Promise<void>;
-  handleOnCloneSubmit: (values: ICreateCurriculumScheme) => Promise<void>;
+  handleOnCloneSubmit: (values: ICloneCurriculumSchemePayload) => Promise<void>;
   isBosScheme: boolean;
   programListData?: IValueLabel[];
-
-  handleCloneProgramChange: (uid: string, value: string) => void;
-  handleRemoveCloneProgram: (uidToRemove: string) => void;
-  handleAddCloneModalProgram: () => void;
   cloneProgramListDataToSend?: IValueLabel[];
   titleForModalBody: string;
   normalEduLevelList?: IValueLabel[];
   handleEduLevelChangeOnIndex: (value: string, label: IValueLabel) => void;
-
   selectedLevelForIndexPage: string;
   selectedEduLevelLabelForIndexPage: string;
-  curriculumSchemeOptionsForCloneData: IValueLabel[];
 }
 
 export interface ISchemeInfoBody {
@@ -122,6 +116,14 @@ export interface ICreateCurriculumScheme {
   scheme_uid?: string;
   is_bos_scheme?: boolean;
   clone?: boolean;
+}
+
+export interface IProgramValue {
+  program: string;
+  programValue: string;
+}
+export interface ICloneCurriculumSchemePayload extends ICreateCurriculumScheme {
+  program_uids: IProgramValue[];
 }
 
 export interface ICurriculumSchemeAttriutes {
@@ -650,21 +652,16 @@ export interface ICloneSchemeModalBody {
   form: FormInstance;
   formName: string;
   isUniversity: boolean;
-  modalPrograms?: ITransformedProgram[];
-  handleAddModalProgram: () => void;
-  dropDownProgramData: IValueLabel[];
-  handleProgramChange: (uid: string, value: string) => void;
-  handleRemoveProgram: (uidToRemove: string) => void;
+  dropDownProgramData?: IValueLabel[];
   eduLevels: Array;
   selectedEduLevel?: string;
   handleEduLevelChange: (value: string, label: IValueLabel) => void;
   curriculumSchemeOptions?: IValueLabel[];
-  handleFormSubmit: (values: ICreateCurriculumScheme) => Promise<void>;
+  handleFormSubmit: (values: ICloneCurriculumSchemePayload) => Promise<void>;
   selectedEduLevelLabel?: string;
-  handleSchemeInfoClick: (id: string) => void;
-  selectedSchemeInfoFromList: string;
-  handleSchemeSelection: (schemeUid: string) => Promise<void>;
   programListData?: IValueLabel[];
+  programsForCloneScheme?: IProgram[];
+  handleCloneEduLevelChange: (value: string) => void;
 }
 
 export interface ISchemeContent {
@@ -818,4 +815,19 @@ export interface IGetProgramListForCurriculumSchemeHonors {
   success: boolean;
   data: { programs_list: IValueLabel[] };
   message: string;
+}
+
+export interface ICloneCurriculumSchemeContainer {
+  isUniversity: boolean;
+  isBosScheme: boolean;
+  normalEduLevelList?: IValueLabel[];
+  isModalOpenClone: boolean;
+  handleOnCancelClone: () => void;
+  toggleModalOpenClone: () => void;
+  cloneForm: FormInstance;
+}
+
+interface IProgramField {
+  program: string;
+  programValue: string;
 }
