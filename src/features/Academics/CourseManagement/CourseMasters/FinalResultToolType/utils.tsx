@@ -8,18 +8,10 @@ import {
   IResultToolTypeColumns,
 } from "@/features/Academics/CourseManagement/CourseMasters/courseMaster";
 import { DELETE, EDIT } from "@/features/Academics/CourseManagement/constants";
-import { RIGHT } from "@/shared/CustomColumnSelector/constants";
+// import { RIGHT } from "@/shared/CustomColumnSelector/constants";
 
 export const updatedInitialValues = (resultToolTypeData: IResultToolTypeType | undefined) => ({
   name: resultToolTypeData?.name,
-});
-
-const onCellStyle = (minWidth: number) => ({
-  onCell: () => ({
-    style: {
-      minWidth: minWidth,
-    },
-  }),
 });
 
 export const categoryColumns: () => IResultToolTypeColumns[] = () => [
@@ -27,21 +19,14 @@ export const categoryColumns: () => IResultToolTypeColumns[] = () => [
     title: translator("courseMaster.result_tool_type.result_tool_type"),
     dataIndex: ["attributes", "name"],
     key: "result_tool_type",
-    ...onCellStyle(980),
   },
   {
     title: translator("courseMaster.action"),
     dataIndex: "action",
     key: "action",
-    fixed: RIGHT,
-    ...onCellStyle(60),
     render: (_: string, record: IResultToolTypeData) => <ResultToolTypeActionPopOver item={record} />,
   },
 ];
-
-export const initialValue: IResultToolTypeType = {
-  name: "",
-};
 
 export const programActionList = () => [
   {
@@ -53,5 +38,18 @@ export const programActionList = () => [
     key: DELETE,
     value: "modal.delete",
     modalTitle: "courseMaster.result_tool_type.deleteModalTitle",
+  },
+];
+
+export const tableColumns = [
+  {
+    title: "Final Result Tool Types",
+    dataIndex: ["name"],
+    key: "name",
+    fixed: "left",
+    width: 150,
+    checked: true,
+    visibility: "freeze",
+    render: (text: string) => text || "_",
   },
 ];

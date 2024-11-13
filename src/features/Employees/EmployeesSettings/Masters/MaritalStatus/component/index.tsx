@@ -1,7 +1,7 @@
 import React from "react";
 
 import { AntdButton, AntdCol, AntdFlex, AntdInput, AntdRow, AntdTypography } from "@/core/AntdWrappers";
-import { DiffOutlined, SearchOutlined } from "@/core/AntdIconsWrappers";
+import { DiffOutlined, DownloadOutlined, SearchOutlined } from "@/core/AntdIconsWrappers";
 
 import translator from "@/i18n/translator";
 
@@ -48,6 +48,7 @@ const MaritalStatusComponent: React.FC<IMaritalStatusComponent> = ({
   handleOnImportSubmit,
   isBulkCreateModalOpen,
   isBulkCreateStep1,
+  handleOnDownloadReport,
 }) => {
   return (
     <AntdFlex vertical gap="middle" className="flex-1 ovf-y p-1">
@@ -73,6 +74,11 @@ const MaritalStatusComponent: React.FC<IMaritalStatusComponent> = ({
         </AntdFlex>
 
         <AntdFlex gap="small" align="center">
+          {/* Download Report button */}
+          <AntdButton type="link" icon={<DownloadOutlined />} onClick={handleOnDownloadReport}>
+            {translator("timetable.button.downloadReport")}
+          </AntdButton>
+
           {/* Import button */}
           <AntdButton type="link" icon={<DiffOutlined />} onClick={toggleBulkCreateModal}>
             {translator("employeeMasters.maritalStatus.import")}

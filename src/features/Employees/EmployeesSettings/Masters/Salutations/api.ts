@@ -13,7 +13,8 @@ import {
 } from "@/features/Employees/EmployeesSettings/Masters/Salutations/Salutations";
 
 const { SALUTATIONS } = API_TAG_TYPES;
-const { EMP_SALUTATIONS, DOWNLOAD_BULK_SALUTATIONS, UPLOAD_BULK_SALUTATION } = EMPLOYEE_MASTERS;
+const { EMP_SALUTATIONS, DOWNLOAD_BULK_SALUTATIONS, UPLOAD_BULK_SALUTATION, DOWNLOAD_SALUTATIONS_REPORT } =
+  EMPLOYEE_MASTERS;
 
 const salutationsApi = createApi({
   reducerPath: "salutationsApi",
@@ -93,6 +94,14 @@ const salutationsApi = createApi({
       }),
       invalidatesTags: [SALUTATIONS],
     }),
+
+    downloadSalutationsReport: builder.mutation<Blob, void>({
+      query: () => ({
+        url: DOWNLOAD_SALUTATIONS_REPORT,
+        method: GET,
+        responseType: "blob",
+      }),
+    }),
   }),
 });
 
@@ -105,6 +114,7 @@ export const {
   useLazyDownloadBulkSalutationCreateTemplateQuery,
   useUploadBulkSalutationsDataMutation,
   useImportBulkSalutationDataMutation,
+  useDownloadSalutationsReportMutation,
 } = salutationsApi;
 
 export default salutationsApi;

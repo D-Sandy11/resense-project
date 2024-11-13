@@ -1,12 +1,11 @@
 import React from "react";
+import { Route, Routes, useNavigate } from "react-router-dom";
 
 import GenderContainer from "@/features/Employees/EmployeesSettings/Masters/Genders/containers/index";
 import DesignationContainer from "@/features/Employees/EmployeesSettings/Masters/Designation/containers/index";
 import AppointmentTypesContainer from "@/features/Employees/EmployeesSettings/Masters/AppointmentTypes/containers/index";
 
-import CustomTabs from "@/shared/CustomTab";
-
-import { AntdFlex, AntdTypography, Breadcrumb } from "@/core/AntdWrappers";
+import { AntdFlex, AntdTypography, Breadcrumb, AntdCard } from "@/core/AntdWrappers";
 
 import translator from "@/i18n/translator";
 
@@ -18,6 +17,7 @@ import ReligionsContainer from "@/features/Employees/EmployeesSettings/Masters/R
 import CasteCategoriesContainer from "@/features/Employees/EmployeesSettings/Masters/CasteCategories/container";
 import CastesContainer from "@/features/Employees/EmployeesSettings/Masters/Castes/container";
 import EmployeeNumberSeriesContainer from "@/features/Employees/EmployeesSettings/Masters/EmployeeNumberSeries/container";
+import CustomListWithSearch from "@/features/Academics/ProgramManagement/CurriculumScheme/component/CustomListWithSearch";
 
 const {
   GENDER,
@@ -32,67 +32,74 @@ const {
   EMPLOYEE_NUMBER_SERIES,
 } = EMPLOYEES_ROUTES;
 
-const items = [
-  {
-    key: GENDER,
-    label: "Genders",
-    children: <GenderContainer />,
-  },
-  {
-    key: EMPLOYEE_NUMBER_SERIES,
-    label: "Employee Number Series",
-    children: <EmployeeNumberSeriesContainer />,
-  },
-  {
-    key: DESIGNATION,
-    label: "Designations",
-    children: <DesignationContainer />,
-  },
-
-  {
-    key: APPOINTMENT_TYPE,
-    label: "Appointment Types",
-    children: <AppointmentTypesContainer />,
-  },
-
-  {
-    key: SALUTATIONS,
-    label: "Salutations",
-    children: <SalutationsContainer />,
-  },
-
-  {
-    key: MOTHER_TONGUES,
-    label: "Mother Tongues",
-    children: <MotherTonguesContainer />,
-  },
-
-  {
-    key: RELIGIONS,
-    label: "Religions",
-    children: <ReligionsContainer />,
-  },
-
-  {
-    key: CASTES,
-    label: "Castes",
-    children: <CastesContainer />,
-  },
-
-  {
-    key: CASTE_CATEGORIES,
-    label: "Caste Categories",
-    children: <CasteCategoriesContainer />,
-  },
-
-  {
-    key: MARITAL_STATUS,
-    label: "Marital Statuses",
-    children: <MaritalStatusContainer />,
-  },
-];
-
 const EmployeeMastersContainer: React.FC = () => {
+  const employeeItems = () => [
+    {
+      key: GENDER,
+      value: GENDER,
+      label: translator("employeeMasters.gender.title"),
+    },
+    {
+      key: EMPLOYEE_NUMBER_SERIES,
+      value: EMPLOYEE_NUMBER_SERIES,
+      label: translator("employeeMasters.employeeNumberSeries.title"),
+    },
+    {
+      key: DESIGNATION,
+      value: DESIGNATION,
+      label: translator("employeeMasters.designation.title"),
+    },
+
+    {
+      key: APPOINTMENT_TYPE,
+      value: APPOINTMENT_TYPE,
+      label: translator("employeeMasters.appointments.title"),
+    },
+
+    {
+      key: SALUTATIONS,
+      value: SALUTATIONS,
+      label: translator("employeeMasters.salutations.title"),
+    },
+
+    {
+      key: MOTHER_TONGUES,
+      value: MOTHER_TONGUES,
+      label: translator("employeeMasters.motherTongues.title"),
+    },
+
+    {
+      key: RELIGIONS,
+      value: RELIGIONS,
+      label: translator("employeeMasters.religions.title"),
+    },
+
+    {
+      key: CASTES,
+      value: CASTES,
+      label: translator("employeeMasters.castes.title"),
+    },
+
+    {
+      key: CASTE_CATEGORIES,
+      value: CASTE_CATEGORIES,
+      label: translator("employeeMasters.casteCategories.title"),
+    },
+
+    {
+      key: MARITAL_STATUS,
+      label: translator("employeeMasters.maritalStatus.title"),
+      value: MARITAL_STATUS,
+    },
+  ];
+
+  const navigate = useNavigate();
+
+  // Update route
+  const handleListingDataClick = (key: string) => {
+    navigate(`${key}`);
+  };
+
   return (
     <AntdFlex vertical gap={20} className="flex-1 ovf-y">
       <AntdFlex justify="space-between" align="center">
@@ -121,10 +128,35 @@ const EmployeeMastersContainer: React.FC = () => {
           />
         </AntdFlex>
       </AntdFlex>
-      <AntdFlex className="flex-1 ovf-y flex-column rs-page-content">
-        <AntdFlex className="flex-column p-rel mh100 ovf-y">
-          <CustomTabs items={items} className="rs-tab-level1 rs-tab-level-with-top-body-margin" />
-        </AntdFlex>
+
+      <AntdFlex className="flex-1 ovf-y rs-page-content">
+        {/* <AntdFlex className="p-rel mh100 ovf-y"> */}
+        {/* One component for showing the list items with search box */}
+        <CustomListWithSearch
+          year={employeeItems()}
+          title={translator("employeeMasters.title")}
+          onYearClick={handleListingDataClick}
+          defaultSelectedYear={GENDER}
+        />
+
+        {/* In the card, we will have routes which will be rendered 
+              based on the selected item from Custom List with search
+          */}
+
+        <AntdCard className="rs-ord-add-card-custom flex-1 mx-1 mr-10">
+          <Routes>
+            <Route path={GENDER} element={<GenderContainer />} />
+            <Route path={EMPLOYEE_NUMBER_SERIES} element={<EmployeeNumberSeriesContainer />} />
+            <Route path={DESIGNATION} element={<DesignationContainer />} />
+            <Route path={APPOINTMENT_TYPE} element={<AppointmentTypesContainer />} />
+            <Route path={SALUTATIONS} element={<SalutationsContainer />} />
+            <Route path={MOTHER_TONGUES} element={<MotherTonguesContainer />} />
+            <Route path={RELIGIONS} element={<ReligionsContainer />} />
+            <Route path={CASTES} element={<CastesContainer />} />
+            <Route path={CASTE_CATEGORIES} element={<CasteCategoriesContainer />} />
+            <Route path={MARITAL_STATUS} element={<MaritalStatusContainer />} />
+          </Routes>
+        </AntdCard>
       </AntdFlex>
     </AntdFlex>
   );

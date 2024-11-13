@@ -1,15 +1,17 @@
 import React, { useState } from "react";
 
+import { AntdForm, UploadChangeParam, UploadFile } from "@/core/AntdWrappers";
+
+import SalutationsComponent from "@/features/Employees/EmployeesSettings/Masters/Salutations/component/index";
+
 import {
   useCreateSalutationsMutation,
+  useDownloadSalutationsReportMutation,
   useFetchSalutationsQuery,
   useImportBulkSalutationDataMutation,
   useLazyDownloadBulkSalutationCreateTemplateQuery,
   useUploadBulkSalutationsDataMutation,
 } from "@/features/Employees/EmployeesSettings/Masters/Salutations/api";
-
-import { AntdForm, UploadChangeParam, UploadFile } from "@/core/AntdWrappers";
-import SalutationsComponent from "@/features/Employees/EmployeesSettings/Masters/Salutations/component/index";
 
 import {
   IBulkUploadResponse,
@@ -17,6 +19,11 @@ import {
   ISalutationResponse,
   ISalutationsPayload,
 } from "@/features/Employees/EmployeesSettings/Masters/Salutations/Salutations";
+
+import {
+  downloadFile,
+  generateFilenameWithDate,
+} from "@/features/Employees/EmployeesSettings/Masters/Designation/utils";
 
 const SalutationsContainer: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -42,6 +49,7 @@ const SalutationsContainer: React.FC = () => {
   const [triggerDownload] = useLazyDownloadBulkSalutationCreateTemplateQuery();
   const [uploadFile] = useUploadBulkSalutationsDataMutation();
   const [importSalutationMutation] = useImportBulkSalutationDataMutation();
+  const [downloadSalutationsReport] = useDownloadSalutationsReportMutation();
 
   // table change function
   const handleTableChange = (pagination: { current?: number; pageSize?: number }) => {
@@ -115,6 +123,16 @@ const SalutationsContainer: React.FC = () => {
   };
 
   // Bulk operations
+  const handleOnDownloadReport = async () => {
+    try {
+      const response = await downloadSalutationsReport().unwrap(); // .unwrap() extracts the actual response
+      const fileName = "Salutations Report";
+      downloadFile(response, fileName);
+    } catch (error) {
+      console.error("Error downloading the report:", error);
+    }
+  };
+
   const handleOnImportSubmit = async () => {
     if (formData) {
       const response = await importSalutationMutation(formData);
@@ -132,7 +150,7 @@ const SalutationsContainer: React.FC = () => {
     const url = window.URL.createObjectURL(new Blob([response]));
     const link = document.createElement("a");
     link.href = url;
-    link.setAttribute("download", "salutations.xlsx");
+    link.setAttribute("download", generateFilenameWithDate("Salutations Template"));
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -185,6 +203,7 @@ const SalutationsContainer: React.FC = () => {
       handleOnImportSubmit={handleOnImportSubmit}
       isBulkCreateModalOpen={isBulkCreateModalOpen}
       isBulkCreateStep1={isBulkCreateStep1}
+      handleOnDownloadReport={handleOnDownloadReport}
     />
   );
 };

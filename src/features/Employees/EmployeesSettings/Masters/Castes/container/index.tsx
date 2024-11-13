@@ -1,16 +1,17 @@
 import React, { useState } from "react";
 
 import CastesComponent from "@/features/Employees/EmployeesSettings/Masters/Castes/component/index";
-import { IBulkUploadResponse } from "@/features/Employees/EmployeesSettings/Masters/Salutations/Salutations";
-
 import { AntdForm, UploadChangeParam, UploadFile } from "@/core/AntdWrappers";
+
 import {
   useCreateCastesMutation,
   useFetchCastesQuery,
   useImportBulkCastesDataMutation,
   useLazyDownloadBulkCasteCreateTemplateQuery,
   useUploadBulkCastesDataMutation,
+  useDownloadCastesReportMutation,
 } from "@/features/Employees/EmployeesSettings/Masters/Castes/api";
+
 import religionsApi, {
   useFetchReligionsForCastesQuery,
 } from "@/features/Employees/EmployeesSettings/Masters/Religions/api";
@@ -20,8 +21,14 @@ import {
   ICastesPayload,
   IErrorResponse,
 } from "@/features/Employees/EmployeesSettings/Masters/Castes/Castes";
+import { IBulkUploadResponse } from "@/features/Employees/EmployeesSettings/Masters/Salutations/Salutations";
 import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
+
 import { useAppDispatch } from "@/redux/reduxHooks";
+import {
+  downloadFile,
+  generateFilenameWithDate,
+} from "@/features/Employees/EmployeesSettings/Masters/Designation/utils";
 
 const { RELIGIONS } = API_TAG_TYPES;
 
@@ -52,6 +59,7 @@ const CastesContainer: React.FC = () => {
   const [triggerDownload] = useLazyDownloadBulkCasteCreateTemplateQuery();
   const [uploadFile] = useUploadBulkCastesDataMutation();
   const [importCastesMutation] = useImportBulkCastesDataMutation();
+  const [downloadCastesMutation] = useDownloadCastesReportMutation();
 
   // table change
   const handleTableChange = (
@@ -130,6 +138,16 @@ const CastesContainer: React.FC = () => {
   };
 
   // Bulk operations
+  const handleOnDownloadReport = async () => {
+    try {
+      const response = await downloadCastesMutation().unwrap(); // .unwrap() extracts the actual response
+      const fileName = "Castes Report";
+      downloadFile(response, fileName);
+    } catch (error) {
+      console.error("Error downloading the report:", error);
+    }
+  };
+
   const handleOnImportSubmit = async () => {
     if (formData) {
       const response = await importCastesMutation(formData);
@@ -147,7 +165,7 @@ const CastesContainer: React.FC = () => {
     const url = window.URL.createObjectURL(new Blob([response]));
     const link = document.createElement("a");
     link.href = url;
-    link.setAttribute("download", "castes.xlsx");
+    link.setAttribute("download", generateFilenameWithDate("Castes Template"));
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -199,6 +217,7 @@ const CastesContainer: React.FC = () => {
       handleOnImportSubmit={handleOnImportSubmit}
       isBulkCreateModalOpen={isBulkCreateModalOpen}
       isBulkCreateStep1={isBulkCreateStep1}
+      handleOnDownloadReport={handleOnDownloadReport}
     />
   );
 };

@@ -152,7 +152,7 @@ export const CustomTable = <T extends ICommonType>({
   rowSelection,
   onChange,
   bordered,
-  scroll = { x: true, y: "true" },
+  scroll = { y: "true" },
   ...otherProps
 }: ISortTableProps<T>) => {
   return (

@@ -16,10 +16,15 @@ import religionsApi, {
   useImportBulkReligionDataMutation,
   useLazyDownloadBulkCreateReligionTemplateQuery,
   useUploadBulkReligionsDataMutation,
+  useDownloadReligionsReportMutation,
 } from "@/features/Employees/EmployeesSettings/Masters/Religions/api";
 
 import { IBulkUploadResponse } from "@/features/Employees/EmployeesSettings/Masters/Salutations/Salutations";
 import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
+import {
+  downloadFile,
+  generateFilenameWithDate,
+} from "@/features/Employees/EmployeesSettings/Masters/Designation/utils";
 
 const { RELIGIONS } = API_TAG_TYPES;
 
@@ -58,6 +63,7 @@ const ReligionsContainer: React.FC = () => {
   const [triggerDownload] = useLazyDownloadBulkCreateReligionTemplateQuery();
   const [uploadFile] = useUploadBulkReligionsDataMutation();
   const [importReligionMutation] = useImportBulkReligionDataMutation();
+  const [downloadReligionsReport] = useDownloadReligionsReportMutation();
 
   const applySearch = (religionData: IReligionResponse[]) => {
     return religionData.filter((item: IReligionResponse) => {
@@ -109,6 +115,16 @@ const ReligionsContainer: React.FC = () => {
   };
 
   // Bulk operations
+  const handleOnDownloadReport = async () => {
+    try {
+      const response = await downloadReligionsReport().unwrap(); // .unwrap() extracts the actual response
+      const fileName = "Religions Report";
+      downloadFile(response, fileName);
+    } catch (error) {
+      console.error("Error downloading the report:", error);
+    }
+  };
+
   // handle on import bulk employees
   const handleOnImportSubmit = async () => {
     if (formData) {
@@ -127,7 +143,7 @@ const ReligionsContainer: React.FC = () => {
     const url = window.URL.createObjectURL(new Blob([response]));
     const link = document.createElement("a");
     link.href = url;
-    link.setAttribute("download", "religions.xlsx");
+    link.setAttribute("download", generateFilenameWithDate("Religions Template"));
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -178,6 +194,7 @@ const ReligionsContainer: React.FC = () => {
       handleOnImportSubmit={handleOnImportSubmit}
       isBulkCreateModalOpen={isBulkCreateModalOpen}
       isBulkCreateStep1={isBulkCreateStep1}
+      handleOnDownloadReport={handleOnDownloadReport}
     />
   );
 };

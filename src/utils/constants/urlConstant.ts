@@ -116,8 +116,8 @@ export const RESULT_TOOL_TYPE_URL = "final_result_tool_types";
 export const DOWNLOAD_CATEGORY_REPORT = "course_categories/report";
 export const DOWNLOAD_GENERAL_SESSION_REPORT = "general_sessions/bulk_template/download_report";
 export const DOWNLOAD_ACADEMIC_HOLIDAYS_REPORT = "academic_holidays/bulk_template/download_report";
-export const DOWNLOAD_ELECTIVE_SPECIALIZATION_REPORT = "elective_specializations/report";
-export const DOWNLOAD_RESULT_TOOL_TYPE_REPORT = "final_result_tool_types/report";
+export const DOWNLOAD_ELECTIVE_SPECIALIZATION_REPORT = "elective_specializations/bulk_template";
+export const DOWNLOAD_RESULT_TOOL_TYPE_REPORT = "final_result_tool_types/bulk_template";
 
 export const SETTINGS = "/settings";
 //Board Of Studies
@@ -186,6 +186,25 @@ export const EMPLOYEE_MASTERS = {
   UPLOAD_BULK_CASTES: "castes/bulk_create",
 
   EMP_NUMBER_SERIES: "employee_number_series",
+
+  DOWNLOAD_BULK_GENDERS: "genders/bulk_template",
+  UPLOAD_BULK_GENDERS: "genders/bulk_create",
+  DOWNLOAD_GENDERS_REPORT: "genders/bulk_template/?type=download_report",
+
+  DOWNLOAD_BULK_DESIGNATIONS: "designations/bulk_template",
+  UPLOAD_BULK_DESIGNATIONS: "designations/bulk_create",
+  DOWNLOAD_DESIGNATIONS_REPORT: "designations/bulk_template/?type=download_report",
+
+  DOWNLOAD_BULK_APPOINTMENT_TYPES: "appointment_types/bulk_template",
+  UPLOAD_BULK_APPOINTMENT_TYPES: "appointment_types/bulk_create",
+  DOWNLOAD_APPOINTMENT_TYPES_REPORT: "appointment_types/bulk_template/?type=download_report",
+
+  DOWNLOAD_SALUTATIONS_REPORT: "salutations/bulk_template/?type=download_report",
+  DOWNLOAD_MARITAL_STATUS_REPORT: "marital_statuses/bulk_template/?type=download_report",
+  DOWNLOAD_MOTHER_TONGUES_REPORT: "mother_tongues/bulk_template/?type=download_report",
+  DOWNLOAD_RELIGIONS_REPORT: "religions/bulk_template/?type=download_report",
+  DOWNLOAD_CASTES_REPORT: "castes/bulk_template/?type=download_report",
+  DOWNLOAD_CASTE_CATEGORIES_REPORT: "caste_categories/bulk_template/?type=download_report",
 };
 
 export const GENERAL_SESSION_URL = "general_sessions";
@@ -206,3 +225,17 @@ export const SCHEME_HONORS_PROGRAM_LIST = "scheme_honors/program_list";
 export const BATCH_SCHEME_MAPPING_URL = "scheme_batches";
 export const PROGRAM_LIST_BATCH_SCHEME = "scheme_batches/program_list";
 export const CURRICULUM_SCHEME_LIST_BATCH_SCHEME = "scheme_batches/curriculum_schemes_list";
+
+export const COURSE_MASTERS = {
+  DOWNLOAD_FINAL_RESULT_TOOL_TYPES_REPORT: "final_result_tool_types/bulk_template/?type=download_report",
+  DOWNLOAD_BULK_FINAL_RESULT_TOOL_TYPES: "final_result_tool_types/bulk_template",
+  UPLOAD_BULK_FINAL_RESULT_TOOL_TYPES: "final_result_tool_types/bulk_create",
+
+  DOWNLOAD_ELECTIVE_SPECIALIZATION_REPORT: "elective_specializations/bulk_template/?type=download_report",
+  DOWNLOAD_BULK_ELECTIVE_SPECIALIZATION: "elective_specializations/bulk_template",
+  UPLOAD_BULK_ELECTIVE_SPECIALIZATION: "elective_specializations/bulk_create",
+
+  DOWNLOAD_COURSE_CATEGORIES_REPORT: "course_categories/bulk_template/?type=download_report",
+  DOWNLOAD_BULK_COURSE_CATEGORIES: "course_categories/bulk_template",
+  UPLOAD_BULK_COURSE_CATEGORIES: "course_categories/bulk_create",
+};

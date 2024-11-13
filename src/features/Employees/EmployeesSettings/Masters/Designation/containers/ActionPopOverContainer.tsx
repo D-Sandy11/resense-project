@@ -1,12 +1,8 @@
 import React, { useEffect } from "react";
-import { useFormik } from "formik";
 import { useState } from "react";
 import { skipToken } from "@reduxjs/toolkit/query";
 
 import DesignationModalBody from "@/features/Employees/EmployeesSettings/Masters/Designation/components/DesignationModalBody";
-
-import CustomActionPopoverComponent from "@/shared/CustomActionPopover";
-import ConfirmDeleteModal from "@/features/Employees/EmployeesSettings/Masters/ConfirmDeleteModal";
 
 import {
   useDeleteDesignationMutation,
@@ -14,24 +10,29 @@ import {
   useUpdateDesignationMutation,
 } from "@/features/Employees/EmployeesSettings/Masters/Designation/api";
 
-import {
-  designationInitialValues,
-  designationValidationSchemas,
-  programActionList,
-} from "@/features/Employees/EmployeesSettings/Masters/Designation/utils";
+import { programActionList } from "@/features/Employees/EmployeesSettings/Masters/Designation/utils";
 
-import { DELETE, DESIGNATION_TYPE, EDIT } from "@/features/Employees/EmployeesSettings/constants";
+import {
+  DELETE,
+  DELETE_DESIGNATION_FORM,
+  EDIT,
+  EDIT_DESIGNATION_FORM,
+} from "@/features/Employees/EmployeesSettings/constants";
 import {
   IActionPopoverContainerDesignationProps,
-  IDesignation,
-  IDesignationType,
+  IDesignationPayload,
+  IErrorResponse,
 } from "@/features/Employees/EmployeesSettings/Masters/employee_masters";
 import { useAppDispatch } from "@/redux/reduxHooks";
 import employeeApi from "@/features/Employees/EmployeesRecords/api";
+import { AntdForm } from "@/core/AntdWrappers";
+import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
+import translator from "@/i18n/translator";
 
 const ActionPopoverContainer: React.FC<IActionPopoverContainerDesignationProps> = ({ item }) => {
   const dispatch = useAppDispatch();
 
+  const [form] = AntdForm.useForm();
   const [isOpen, setIsOpen] = useState(false);
   const togglePopoverOpen = () => setIsOpen(!isOpen);
 
@@ -40,6 +41,9 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainerDesignationProps> 
   const [selectedAction, setSelectedAction] = useState("");
 
   const isDeleteAction = selectedAction === DELETE;
+  const isEditAction = selectedAction === EDIT;
+
+  const formName = isDeleteAction ? DELETE_DESIGNATION_FORM : EDIT_DESIGNATION_FORM;
 
   const [updateDesignationMutation] = useUpdateDesignationMutation();
   const [deleteDesignationMutation] = useDeleteDesignationMutation();
@@ -51,28 +55,27 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainerDesignationProps> 
       : skipToken,
   );
 
-  useEffect(() => {
-    if (isModalOpen) {
-      refetch();
-    }
-  }, [isModalOpen, refetch]);
+  const initialValues = showDesignation?.data.attributes;
 
-  const handleOnUpdate = async (values: IDesignationType) => {
-    const designationData: IDesignation = {
-      designation: {
-        designation: values.designation,
-      },
-    };
+  const handleOnUpdate = async (values: IDesignationPayload) => {
     const response = await updateDesignationMutation({
       id: item.attributes.uid,
-      data: designationData,
+      data: values,
     });
     const { data } = response;
 
     if (data?.success) {
       toggleModal();
-      formik.resetForm();
+      form.resetFields();
       dispatch(employeeApi.util.invalidateTags(["employeeDropdownList"]));
+    } else {
+      const error = response.error as IErrorResponse;
+
+      const fieldErrors = Object.entries(error.data).map(([field, errorMessages]) => ({
+        name: field,
+        errors: Array.isArray(errorMessages) ? errorMessages : [errorMessages as string],
+      }));
+      form.setFields(fieldErrors);
     }
   };
 
@@ -86,46 +89,42 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainerDesignationProps> 
     }
   };
 
-  const handleOnSubmit = (values: IDesignationType) => {
-    switch (selectedAction) {
-      case EDIT:
-        return handleOnUpdate(values);
-      case DELETE:
-        return handleOnDelete();
-      default:
-        break;
+  useEffect(() => {
+    if (isModalOpen) {
+      refetch();
     }
-  };
-
-  const formik = useFormik({
-    enableReinitialize: true,
-    initialValues: showDesignation
-      ? { designation: showDesignation?.data?.attributes?.designation }
-      : designationInitialValues,
-    validationSchema: designationValidationSchemas,
-    onSubmit: (values) => handleOnSubmit(values),
-  });
+  }, [isModalOpen, refetch]);
 
   return (
-    <CustomActionPopoverComponent
-      formik={formik}
-      actionListArray={programActionList(item.attributes.is_editable, item.attributes.is_deletable)}
+    <NewCustomActionPopoverComponent
+      formName={formName}
+      form={form}
       isOpen={isOpen}
       selectedAction={selectedAction}
       togglePopoverOpen={togglePopoverOpen}
       setSelectedAction={setSelectedAction}
       width={700}
+      actionListArray={programActionList(item.attributes.is_editable, item.attributes.is_deletable)}
       isModalOpen={isModalOpen}
-      isPrimaryButtonDisabled={!isDeleteAction && !(formik.isValid && formik.dirty)}
       toggleModal={toggleModal}
-      className="rs-org-modal rs-org-modal-md"
+      className={
+        isDeleteAction
+          ? "rs-org-modal rs-org-modal-sm scrollable-modal"
+          : "rs-org-modal rs-org-modal-md scrollable-modal"
+      }
     >
-      {isDeleteAction ? (
-        <ConfirmDeleteModal value={formik.values.designation} type={DESIGNATION_TYPE} />
-      ) : (
-        <DesignationModalBody formik={formik} />
+      {isModalOpen && (
+        <DesignationModalBody
+          isEditAction={isEditAction}
+          isDeleteAction={isDeleteAction}
+          form={form}
+          formName={formName}
+          title={translator("employeeMasters.casteCategories.edit")}
+          handleFormSubmit={isDeleteAction ? handleOnDelete : handleOnUpdate}
+          initialValues={initialValues}
+        />
       )}
-    </CustomActionPopoverComponent>
+    </NewCustomActionPopoverComponent>
   );
 };
 

@@ -1,5 +1,4 @@
 import React, { useEffect } from "react";
-import { useFormik } from "formik";
 import { useState } from "react";
 import { skipToken } from "@reduxjs/toolkit/query";
 
@@ -10,23 +9,20 @@ import {
   useShowGendersQuery,
   useUpdateGenderMutation,
 } from "@/features/Employees/EmployeesSettings/Masters/Genders/api";
-import CustomActionPopoverComponent from "@/shared/CustomActionPopover";
-import ConfirmDeleteModal from "@/features/Employees/EmployeesSettings/Masters/ConfirmDeleteModal";
+
 import employeeApi from "@/features/Employees/EmployeesRecords/api";
 import { useAppDispatch } from "@/redux/reduxHooks";
 
-import {
-  genderInitialValues,
-  genderValidationSchemas,
-  programActionList,
-} from "@/features/Employees/EmployeesSettings/Masters/Genders/utils";
+import { genderActionList } from "@/features/Employees/EmployeesSettings/Masters/Genders/utils";
 
-import { DELETE, EDIT, GENDER } from "@/features/Employees/EmployeesSettings/constants";
+import { DELETE, DELETE_GENDER_FORM, EDIT, EDIT_GENDER_FORM } from "@/features/Employees/EmployeesSettings/constants";
 import {
   IActionPopoverContainerGenderProps,
-  IGender,
-  IGenderType,
+  IGendersPayload,
 } from "@/features/Employees/EmployeesSettings/Masters/employee_masters";
+import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
+import { AntdForm } from "@/core/AntdWrappers";
+import translator from "@/i18n/translator";
 
 const GenderActionPopOver: React.FC<IActionPopoverContainerGenderProps> = ({ item }) => {
   const dispatch = useAppDispatch();
@@ -36,9 +32,13 @@ const GenderActionPopOver: React.FC<IActionPopoverContainerGenderProps> = ({ ite
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const toggleModal = () => setIsModalOpen(!isModalOpen);
+
   const [selectedAction, setSelectedAction] = useState("");
 
   const isDeleteAction = selectedAction === DELETE;
+  const isEditAction = selectedAction === EDIT;
+
+  const formName = isDeleteAction ? DELETE_GENDER_FORM : EDIT_GENDER_FORM;
 
   const [updateGenderMutation] = useUpdateGenderMutation();
   const [deleteGenderMutation] = useDeletegenderMutation();
@@ -50,27 +50,22 @@ const GenderActionPopOver: React.FC<IActionPopoverContainerGenderProps> = ({ ite
       : skipToken,
   );
 
+  const initialValues = showGender?.data?.attributes;
+  const [form] = AntdForm.useForm();
+
   useEffect(() => {
     if (isModalOpen) {
       refetch();
     }
   }, [isModalOpen, refetch]);
 
-  const handleOnUpdate = async (values: IGenderType) => {
-    const genderData: IGender = {
-      org_gender: {
-        gender: values.gender,
-      },
-    };
-    const response = await updateGenderMutation({
-      id: item.attributes.uid,
-      data: genderData,
-    });
+  const handleOnUpdate = async (values: IGendersPayload) => {
+    const response = await updateGenderMutation({ uid: item?.attributes.uid, genders: { org_gender: values } });
     const { data } = response;
 
     if (data?.success) {
       toggleModal();
-      formik.resetForm();
+      form.resetFields();
       dispatch(employeeApi.util.invalidateTags(["employeeDropdownList"]));
     }
   };
@@ -84,44 +79,36 @@ const GenderActionPopOver: React.FC<IActionPopoverContainerGenderProps> = ({ ite
     }
   };
 
-  const handleOnSubmit = (values: IGenderType) => {
-    switch (selectedAction) {
-      case EDIT:
-        return handleOnUpdate(values);
-      case DELETE:
-        return handleOnDelete();
-      default:
-        break;
-    }
-  };
-
-  const formik = useFormik({
-    enableReinitialize: true,
-    initialValues: showGender ? { gender: showGender?.data?.attributes?.gender } : genderInitialValues,
-    validationSchema: genderValidationSchemas,
-    onSubmit: (values) => handleOnSubmit(values),
-  });
-
   return (
-    <CustomActionPopoverComponent
-      formik={formik}
-      actionListArray={programActionList(item.attributes.is_editable, item.attributes.is_removable)}
+    <NewCustomActionPopoverComponent
+      formName={formName}
+      form={form}
       isOpen={isOpen}
       selectedAction={selectedAction}
       togglePopoverOpen={togglePopoverOpen}
       setSelectedAction={setSelectedAction}
       width={700}
+      actionListArray={genderActionList(item.attributes.is_editable ?? false, item.attributes.is_deleteable ?? false)}
       isModalOpen={isModalOpen}
-      isPrimaryButtonDisabled={!isDeleteAction && !(formik.isValid && formik.dirty)}
       toggleModal={toggleModal}
-      className="rs-org-modal rs-org-modal-md"
+      className={
+        isDeleteAction
+          ? "rs-org-modal rs-org-modal-sm scrollable-modal"
+          : "rs-org-modal rs-org-modal-md scrollable-modal"
+      }
     >
-      {isDeleteAction ? (
-        <ConfirmDeleteModal value={formik.values.gender} type={GENDER} />
-      ) : (
-        <GenderModalBody formik={formik} />
+      {isModalOpen && (
+        <GenderModalBody
+          isEditAction={isEditAction}
+          isDeleteAction={isDeleteAction}
+          form={form}
+          formName={formName}
+          title={translator("employeeMasters.casteCategories.edit")}
+          handleFormSubmit={isDeleteAction ? handleOnDelete : handleOnUpdate}
+          initialValues={initialValues}
+        />
       )}
-    </CustomActionPopoverComponent>
+    </NewCustomActionPopoverComponent>
   );
 };
 

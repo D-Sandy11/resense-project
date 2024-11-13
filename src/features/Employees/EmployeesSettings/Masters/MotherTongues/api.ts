@@ -13,7 +13,8 @@ import {
 import { IBulkUploadResponse } from "@/features/Employees/EmployeesSettings/Masters/Salutations/Salutations";
 
 const { MOTHER_TONGUES } = API_TAG_TYPES;
-const { EMP_MOTHER_TONGUES, DOWNLOAD_BULK_MOTHER_TONGUES, UPLOAD_BULK_MOTHER_TONGUE } = EMPLOYEE_MASTERS;
+const { EMP_MOTHER_TONGUES, DOWNLOAD_BULK_MOTHER_TONGUES, UPLOAD_BULK_MOTHER_TONGUE, DOWNLOAD_MOTHER_TONGUES_REPORT } =
+  EMPLOYEE_MASTERS;
 
 const motherTonguesApi = createApi({
   reducerPath: "motherTonguesApi",
@@ -95,6 +96,14 @@ const motherTonguesApi = createApi({
       }),
       invalidatesTags: [MOTHER_TONGUES],
     }),
+
+    downloadMotherTonguesReport: builder.mutation<Blob, void>({
+      query: () => ({
+        url: DOWNLOAD_MOTHER_TONGUES_REPORT,
+        method: GET,
+        responseType: "blob",
+      }),
+    }),
   }),
 });
 
@@ -108,6 +117,7 @@ export const {
   useLazyDownloadBulkCreateTemplateQuery,
   useUploadBulkMotherTonguesDataMutation,
   useImportBulkMotherTongueDataMutation,
+  useDownloadMotherTonguesReportMutation,
 } = motherTonguesApi;
 
 export default motherTonguesApi;

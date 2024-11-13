@@ -11,19 +11,51 @@ export interface IErrorResponse {
 
 // Gender Props
 
-export interface IGenderProps {
-  formik: FormikProps<FormValues>;
+export interface IGenderComponent {
+  form: FormInstance;
   isModalOpen: boolean;
   dataSource: IGenderData[];
   toggleModalOpen: () => void;
-  handleFormSubmit: () => void;
+  handleFormSubmit: (values: IGendersPayload) => void;
   handleOnCancel: () => void;
+  handleOnSearch?: (value: string) => void;
+  fetchGendersData: IGenderData[];
+
+  length?: number;
+  currentPage: number;
+  setCurrentPage: (number) => void;
+  pageSize: number;
+  setPageSize: (number) => void;
+  handleTableChange: (pagination: { current?: number; pageSize?: number }) => void;
+  handleOnSearch: (value: string) => void;
+  handleFileUpload: (info: UploadChangeParam<UploadFile<File>>) => Promise<void>;
+  handleBulkCreateSelectedStep: () => void;
+  handleOnDownload: () => Promise<void>;
+  handleBulkCreateCancel: () => void;
+
+  bulkGenderResponse: IBulkUploadResponse | null;
+  toggleBulkCreateModal: () => void;
+  handleOnImportSubmit: () => Promise<void>;
+  isBulkCreateModalOpen: boolean;
+  isBulkCreateStep1: boolean;
+  handleOnDownloadReport: () => Promise<void>;
 }
+
+export interface DataEntity {
+  name: string;
+  remark: string | null;
+  is_remarked: boolean;
+}
+
+export interface IBulkUploadResponse {
+  success: boolean;
+  data?: DataEntity | null;
+  can_import: boolean;
+  message: string;
+}
+
 export interface IGenderType {
   gender: string;
-}
-export interface IGender {
-  org_gender: IGenderType;
 }
 
 interface IGenderData {
@@ -36,7 +68,7 @@ interface IGenderAttributes {
   gender: string;
   uid: string;
   is_editable: boolean;
-  is_removable: boolean;
+  is_deleteable: boolean;
 }
 
 export interface IGenderResponse {
@@ -52,7 +84,13 @@ export interface IShowGenderResponse {
 }
 
 export interface IGenderModalProps {
-  formik: FormikProps<FormValues>;
+  form: FormInstance;
+  formName: string;
+  isDeleteAction?: boolean;
+  isEditAction?: boolean;
+  title: string;
+  handleFormSubmit: (values: IGendersPayload) => void;
+  initialValues?;
 }
 
 export interface IActionPopoverContainerGenderProps {
@@ -66,17 +104,31 @@ export interface IGenderColumn {
   render?: (text: string, item: IGenderData) => JSX.Element;
 }
 
+export interface IGendersPayload {
+  genders: Gender[];
+}
+
 export type ApiGendertResponse = IGenderResponse | IErrorResponse;
 
 // Designation Props
 
+export interface IDesignationModalBody {
+  form: FormInstance;
+  formName: string;
+  title: string;
+  handleFormSubmit: (values: IDesignationPayload) => void;
+  isEditAction?: boolean;
+  isDeleteAction?: boolean;
+  initialValues?: IDesignationAttributes;
+}
+
 export interface IDesignationProps {
-  formik: FormikProps<FormValues>;
+  form: FormInstance;
   data: IDataType[];
   isModalOpen: boolean;
   dataSource: IDesignationData[];
   toggleModalOpen: () => void;
-  handleFormSubmit: () => void;
+  handleFormSubmit: (values: IDesignationPayload) => void;
   isLoading: boolean;
   isReordering: boolean;
   handleRowReorder: (IDataType) => void;
@@ -84,6 +136,47 @@ export interface IDesignationProps {
   handleDoneButtonClick: () => void;
   handleCancelButtonClick: () => void;
   handleOnCancel: () => void;
+
+  fetchDesignationsData: IDesignationData[];
+  length?: number;
+  currentPage: number;
+  setCurrentPage: (number) => void;
+  pageSize: number;
+  setPageSize: (number) => void;
+  handleTableChange: (pagination: { current?: number; pageSize?: number }) => void;
+  handleOnSearch: (value: string) => void;
+  handleFileUpload: (info: UploadChangeParam<UploadFile<File>>) => Promise<void>;
+  handleBulkCreateSelectedStep: () => void;
+  handleOnDownload: () => Promise<void>;
+  handleBulkCreateCancel: () => void;
+
+  bulkDesignationResponse: IBulkUploadResponse | null;
+  toggleBulkCreateModal: () => void;
+  handleOnImportSubmit: () => Promise<void>;
+  isBulkCreateModalOpen: boolean;
+  isBulkCreateStep1: boolean;
+  handleOnDownloadReport: () => Promise<void>;
+}
+
+export interface DataEntity {
+  name: string;
+  remark: string | null;
+  is_remarked: boolean;
+}
+
+export interface IBulkUploadResponse {
+  success: boolean;
+  data?: DataEntity | null;
+  can_import: boolean;
+  message: string;
+}
+
+export interface IDesignationPayload {
+  designations: IDesingationToBeSent[];
+}
+
+export interface IDesingationToBeSent {
+  designation: string;
 }
 
 export interface IDesignationType {
@@ -140,25 +233,28 @@ export interface IActionPopoverContainerDesignationProps {
 
 export type ApiDesignationtResponse = IDesignationResponse | IErrorResponse;
 
-// Appointment Props --------------------
-
 interface ICommonType {
   // Common properties shared by all types
   id: string;
   type: string;
 }
 
+export interface IAppointmentTypePayload {
+  appointment_type: {
+    appointment_types: IAppointmentType[];
+  };
+}
+
 export interface IAppointmentType {
   appt_type: string;
-}
-export interface IAppointment {
-  appointment_type: IAppointmentType;
 }
 
 interface IAppointmentAttributes {
   appt_type: string;
   uid: string;
-  is_removable: boolean;
+  is: boolean;
+  is_editable: boolean;
+  is_deleteable: boolean;
 }
 
 interface IAppointmentData {
@@ -167,14 +263,44 @@ interface IAppointmentData {
   attributes: IAppointmentAttributes;
 }
 
-export interface IAppointmentProps {
-  formik: FormikProps<FormValues>;
+export interface IAppointmentTypeComponent {
+  form: FormInstance;
   isModalOpen: boolean;
   dataSource: IAppointmentData[];
   toggleModalOpen: () => void;
-  handleFormSubmit: () => void;
+  handleFormSubmit: (values: { appointment_types: IAppointmentType[] }) => Promise<void>;
   isLoading: boolean;
   handleOnCancel: () => void;
+
+  fetchAppointmentData: IAppointmentData[];
+  length?: number;
+  currentPage: number;
+  setCurrentPage: (number) => void;
+  pageSize: number;
+  setPageSize: (number) => void;
+  handleTableChange: (pagination: { current?: number; pageSize?: number }) => void;
+  handleOnSearch: (value: string) => void;
+  handleFileUpload: (info: UploadChangeParam<UploadFile<File>>) => Promise<void>;
+  handleBulkCreateSelectedStep: () => void;
+  handleOnDownload: () => Promise<void>;
+  handleBulkCreateCancel: () => void;
+
+  bulkAppointmentTypeResponse: IBulkUploadResponse | null;
+  toggleBulkCreateModal: () => void;
+  handleOnImportSubmit: () => Promise<void>;
+  isBulkCreateModalOpen: boolean;
+  isBulkCreateStep1: boolean;
+  handleOnDownloadReport: () => Promise<void>;
+}
+
+export interface IAppointmentModalBody {
+  handleFormSubmit: (values: { appointment_types: IAppointmentType[] }) => Promise<void>;
+  form: FormInstance;
+  formName: string;
+  isDeleteAction?: boolean;
+  isEditAction?: boolean;
+  title: string;
+  initialValues?: IAppointmentAttributes;
 }
 
 export interface IAppointmentColumnData {
@@ -202,7 +328,7 @@ export interface IShowAppointmentResponse {
 export type ApiAppointmentResponse = IAppointmentResponse | IErrorResponse;
 
 export interface IActionPopoverContainerAppointmentProps {
-  item: IAppointmentColumnData;
+  item: IAppointmentData;
 }
 
 export interface IAppointmentColumn {
@@ -215,4 +341,9 @@ export interface IAppointmentColumn {
 interface IConfirmDeleteModal {
   value: string;
   type: string;
+}
+
+export interface IErrorResponse {
+  status: number;
+  data: Record<string, string[] | string>;
 }

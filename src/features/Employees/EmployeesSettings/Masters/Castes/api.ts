@@ -15,7 +15,7 @@ import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
 import { EMPLOYEE_MASTERS } from "@/utils/constants/urlConstant";
 
 const { CASTES, RELIGIONS } = API_TAG_TYPES;
-const { EMP_CASTES, DOWNLOAD_BULK_CASTES, UPLOAD_BULK_CASTES } = EMPLOYEE_MASTERS;
+const { EMP_CASTES, DOWNLOAD_BULK_CASTES, UPLOAD_BULK_CASTES, DOWNLOAD_CASTES_REPORT } = EMPLOYEE_MASTERS;
 
 const castesApi = createApi({
   reducerPath: "castesApi",
@@ -93,6 +93,14 @@ const castesApi = createApi({
       }),
       invalidatesTags: [CASTES],
     }),
+
+    downloadCastesReport: builder.mutation<Blob, void>({
+      query: () => ({
+        url: DOWNLOAD_CASTES_REPORT,
+        method: GET,
+        responseType: "blob",
+      }),
+    }),
   }),
 });
 
@@ -106,6 +114,7 @@ export const {
   useLazyDownloadBulkCasteCreateTemplateQuery,
   useImportBulkCastesDataMutation,
   useUploadBulkCastesDataMutation,
+  useDownloadCastesReportMutation,
 } = castesApi;
 
 export default castesApi;
