@@ -1,12 +1,11 @@
 import React from "react";
+import { Route, Routes, useNavigate } from "react-router-dom";
 
 import GenderContainer from "@/features/Employees/EmployeesSettings/Masters/Genders/containers/index";
 import DesignationContainer from "@/features/Employees/EmployeesSettings/Masters/Designation/containers/index";
 import AppointmentTypesContainer from "@/features/Employees/EmployeesSettings/Masters/AppointmentTypes/containers/index";
 
-import CustomTabs from "@/shared/CustomTab";
-
-import { AntdFlex, AntdTypography } from "@/core/AntdWrappers";
+import { AntdCard, AntdFlex, AntdTypography } from "@/core/AntdWrappers";
 
 import translator from "@/i18n/translator";
 
@@ -18,6 +17,7 @@ import ReligionsContainer from "@/features/Employees/EmployeesSettings/Masters/R
 import CasteCategoriesContainer from "@/features/Employees/EmployeesSettings/Masters/CasteCategories/container";
 import CastesContainer from "@/features/Employees/EmployeesSettings/Masters/Castes/container";
 import EmployeeNumberSeriesContainer from "@/features/Employees/EmployeesSettings/Masters/EmployeeNumberSeries/container";
+import CustomListWithSearch from "@/features/Academics/ProgramManagement/CurriculumScheme/component/CustomListWithSearch";
 
 const {
   GENDER,
@@ -92,7 +92,19 @@ const items = [
   },
 ];
 
+const transformedItems = items.map(({ key, label }) => ({
+  value: key,
+  label: label,
+}));
+
 const EmployeeMastersContainer: React.FC = () => {
+  const navigate = useNavigate();
+
+  // Update route
+  const handleListingDataClick = (key: string) => {
+    navigate(`${key}`);
+  };
+
   return (
     <AntdFlex vertical gap={20} className="flex-1 ovf-y">
       <AntdFlex justify="space-between" align="center">
@@ -100,9 +112,34 @@ const EmployeeMastersContainer: React.FC = () => {
           {translator("employeeMasters.title")}
         </AntdTypography.Title>
       </AntdFlex>
+
       <AntdFlex className="flex-1 ovf-y flex-column rs-page-content">
-        <AntdFlex className="flex-column p-rel mh100 ovf-y">
-          <CustomTabs items={items} className="rs-tab-level1 rs-tab-level-with-top-body-margin" />
+        <AntdFlex className="p-rel mh100 ovf-y">
+          {/* One component for showing the list items with search box */}
+          <CustomListWithSearch
+            year={transformedItems}
+            title={translator("employeeMasters.title")}
+            onYearClick={handleListingDataClick}
+            defaultSelectedYear={GENDER}
+          />
+
+          {/* In the card, we will have routes which will be rendered 
+              based on the selected item from Custom List with search
+          */}
+          <AntdCard className="rs-ord-add-card mx-1">
+            <Routes>
+              <Route path={GENDER} element={<GenderContainer />} />
+              <Route path={EMPLOYEE_NUMBER_SERIES} element={<EmployeeNumberSeriesContainer />} />
+              <Route path={DESIGNATION} element={<DesignationContainer />} />
+              <Route path={APPOINTMENT_TYPE} element={<AppointmentTypesContainer />} />
+              <Route path={SALUTATIONS} element={<SalutationsContainer />} />
+              <Route path={MOTHER_TONGUES} element={<MotherTonguesContainer />} />
+              <Route path={RELIGIONS} element={<ReligionsContainer />} />
+              <Route path={CASTES} element={<CastesContainer />} />
+              <Route path={CASTE_CATEGORIES} element={<CasteCategoriesContainer />} />
+              <Route path={MARITAL_STATUS} element={<MaritalStatusContainer />} />
+            </Routes>
+          </AntdCard>
         </AntdFlex>
       </AntdFlex>
     </AntdFlex>
