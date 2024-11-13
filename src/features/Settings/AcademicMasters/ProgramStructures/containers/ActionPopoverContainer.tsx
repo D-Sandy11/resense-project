@@ -64,7 +64,7 @@ import {
   EDIT_TERM,
 } from "@/features/Settings/constants";
 import { IErrorResponse } from "@/features/Settings/settings";
-import Placement from "../Placement.tsx/components";
+import Placement from "../Placement/components";
 
 const { ANNUAL } = ACADEMIC_PATTERN_CONSTANTS;
 
@@ -150,6 +150,9 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
 
   const [termData, setTermData] = useState<ITermDetail[]>();
 
+  // Confirmation modal for on cancel
+  const [isConfirmationModalVisible, setConfirmationModalVisible] = useState(false);
+
   // Store the data to display on the UI
   const [placementData, setPlacementData] = useState<IPlacementData[]>([]);
 
@@ -222,84 +225,55 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
     }
   };
 
-  // Callback function to update termData
-  const handleTermDataChange = useCallback((newTermData: ITermDetail[]) => {
-    setTermData(newTermData);
-  }, []);
+  const toggleConfirmationModal = () => {
+    setConfirmationModalVisible(!isConfirmationModalVisible);
+  };
 
-  // CODE - Need for reference if any changes happens
-
-  // const handleOnAywiseUpdate = async () => {
-  //   console.log("termdata", termData);
-  //   debugger;
-  //   const termDataGroups = termData?.reduce((acc: IAyWisePlacement[], current: ITermDetail) => {
-  //     if (current.term_name.startsWith(TERM1)) {
-  //       acc.push({
-  //         ae_pattern_uid: aePatternUids?.shift(),
-  //         term_details: [current], // Start a new group with the current term
-  //       });
-  //     } else {
-  //       acc[acc.length - 1].term_details.push(current);
-  //     }
-
-  //     return acc; // Return the accumulated groups
-  //   }, []);
-
-  //   // Prepare the data to be sent in the API call to add academic terms
-  //   const response = await updateAcademicTerm({
-  //     program_structure_uid: item?.uid, // The UID of the program structure
-  //     ay_wise_placements: termDataGroups, // The grouped term data
-  //   });
-
-  //   // Destructure the data from the API response
-  //   const { data } = response;
-
-  //   if (data?.success) {
-  //     toggleModal();
-  //     setTermData([]);
-  //   }
-  // };
+  const handleCancel = () => {
+    toggleConfirmationModal(); // Close the confirmation modal
+    form.resetFields();
+    setTimeout(() => {
+      toggleModal(); // Close the main modal
+    }, 0);
+  };
 
   const handleOnAywiseUpdate = async () => {
-    // Create a copy of aePatternUids so the original array is not mutated
-    const aePatternUidsCopy = aePatternUids ? [...aePatternUids] : [];
-
-    // Group the term data by AY year
     const termDataGroups = termData?.reduce((acc: IAyWisePlacement[], current: ITermDetail) => {
-      // Check if this is the start of a new academic year (AY)
       if (current.term_name.startsWith(TERM1)) {
         acc.push({
-          ae_pattern_uid: aePatternUidsCopy.shift(), // Assign a new UID from the copy
+          ae_pattern_uid: aePatternUids?.shift(),
           term_details: [current], // Start a new group with the current term
         });
       } else {
-        // If not a new AY, push the term to the last group
         acc[acc.length - 1].term_details.push(current);
       }
-      return acc;
-    }, []);
 
-    // Check if the grouping is done correctly and there are no missing UIDs
-    if (termDataGroups?.some((group) => !group.ae_pattern_uid)) {
-      console.error("Error: Missing ae_pattern_uid for one or more groups");
-      return;
-    }
+      return acc; // Return the accumulated groups
+    }, []);
 
     // Prepare the data to be sent in the API call to add academic terms
     const response = await updateAcademicTerm({
       program_structure_uid: item?.uid, // The UID of the program structure
-      ay_wise_placements: termDataGroups, // The grouped term data with updated UIDs
+      ay_wise_placements: termDataGroups, // The grouped term data
     });
 
+    // Destructure the data from the API response
     const { data } = response;
 
     if (data?.success) {
       toggleModal();
       setTermData([]);
-    } else {
-      console.error("Error in API response:", data);
     }
   };
+
+  // Callback function to update termData
+  const handleTermDataChange = useCallback(
+    (newTermData: ITermDetail[]) => {
+      setTermData(newTermData);
+      // remove termdata from dependency if not needed
+    },
+    [termData],
+  );
 
   // Update faculty of study mutation
   const [validateNameMutation] = useValidateProgramNameMutation();
@@ -565,6 +539,20 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
     form.setFieldsValue(newInitialValues);
   }, [programStructureData, form]);
 
+  const handleOnCancel = () => {
+    const formValues = form.getFieldsValue(); // Get all the form values
+    const allFieldsEmpty = Object.values(formValues).every((value) => !value); // Check if all values are empty
+
+    if (allFieldsEmpty) {
+      // If all fields are empty, directly close the modal
+      toggleModal();
+      form.resetFields(); // Reset form fields if necessary
+    } else {
+      // Otherwise, show the confirmation modal
+      toggleConfirmationModal();
+    }
+  };
+
   return (
     <>
       <NewCustomActionPopoverComponent
@@ -574,7 +562,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
         isOpen={isOpen}
         togglePopoverOpen={togglePopoverOpen}
         isModalOpen={isModalOpen}
-        toggleModal={toggleModal}
+        toggleModal={handleOnCancel}
         selectedAction={selectedAction || ""}
         setSelectedAction={setSelectedAction}
         className={
@@ -608,6 +596,9 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
             handleOnAcademicAndExamPatternChange={handleOnAcademicAndExamPatternChange}
             handleOnAdditionalMandatoryInternship={handleOnAdditionalMandatoryInternship}
             isPromotionAlgoDisabled={isPromotionAlgoDisabled}
+            handleCancel={handleCancel}
+            isConfirmationModalVisible={isConfirmationModalVisible}
+            toggleConfirmationModal={toggleConfirmationModal}
           />
         ) : (
           <Placement
@@ -616,7 +607,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
             formName={formName}
             placementData={placementData}
             onTermDataChange={handleTermDataChange}
-            name={item?.name}
+            name={data?.data?.attributes?.name}
             aePattern={data?.data?.attributes?.ae_pattern?.length || 0}
             selctedAction={selectedAction}
           />

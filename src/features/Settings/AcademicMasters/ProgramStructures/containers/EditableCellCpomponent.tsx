@@ -132,10 +132,6 @@ const EditableCell: React.FC<React.PropsWithChildren<IEditableCell>> = ({
   if (finalExamApplicable === NO && isFinalExamConductions) {
     childNode = <span>{NA}</span>;
   } else if (editable) {
-    // Clear the field when switching
-    if (finalExamApplicable === YES && isFinalExamConductions) {
-      rowForm.setFieldsValue({ [dataIndex]: undefined });
-    }
     childNode = (
       <AntdForm.Item
         required

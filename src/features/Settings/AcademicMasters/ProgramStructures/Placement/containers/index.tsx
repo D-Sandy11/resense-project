@@ -1,11 +1,8 @@
-import EditableRow from "@/features/Settings/AcademicMasters/ProgramStructures/Placement.tsx/containers/EditableRow";
+import EditableRow from "@/features/Settings/AcademicMasters/ProgramStructures/Placement/containers/EditableRow";
 
 import translator from "@/i18n/translator";
 
-import {
-  AYWisePlacement,
-  IPlacementData,
-} from "@/features/Settings/AcademicMasters/ProgramStructures/programStructure";
+import { IPlacementData } from "@/features/Settings/AcademicMasters/ProgramStructures/programStructure";
 import { VIEW } from "@/features/Settings/constants";
 
 export const ayInitialValues = {
@@ -13,12 +10,7 @@ export const ayInitialValues = {
   term_ay: 0,
 };
 
-export const newColumns = (
-  initialStartTermNumber: number,
-  aePattern: number,
-  selctedAction: string | null,
-  onTermDataChange: (newTermData: AYWisePlacement[]) => void,
-) => {
+export const newColumns = (initialStartTermNumber: number, aePattern: number, selctedAction: string | null) => {
   let startTermNumber = initialStartTermNumber;
   let lastUsedTerm = 0;
   let count = 1.5;
@@ -45,11 +37,10 @@ export const newColumns = (
       title: translator("settings.academicMasters.programStructure.classColumns.ayWisePlacementOfAcademicTerms"),
       dataIndex: "terms",
       key: "terms",
-      render: (_: string, placementData: IPlacementData) => {
+      render: (_text: string, placementData: IPlacementData) => {
         const terms: string[] = [];
         let options: string[] = [];
         const count1 = placementData.class_duration as number;
-
         if (selctedAction !== VIEW) {
           switch (true) {
             case placementData.class_duration === 1 && placementData.no_of_academic_terms === 1:
@@ -135,7 +126,6 @@ export const newColumns = (
         // Populate termData based on selected action
         if (selctedAction === VIEW) {
           // If viewing, populate termData with existing placement data
-          console.log(placementData.ay_wise_placement);
           termData.length = 0; // Clear previous data
           placementData.ay_wise_placement?.forEach((t) => {
             terms.push(`AY-${t.term_ay}`);
@@ -157,9 +147,7 @@ export const newColumns = (
         }
 
         const handleTermChange = (value: string, id: number) => {
-          const newTermData = [...termData];
-          newTermData[id].term_ay = parseInt(value.split("-")[1]);
-          onTermDataChange(newTermData);
+          termData[id].term_ay = parseInt(value.split("-")[1]);
         };
 
         return (
