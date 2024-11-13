@@ -50,15 +50,12 @@ const ProgramsListContainer: React.FC<IProgramListContainer> = ({
     isLoading: isProgramLoadinng,
   } = useFetchProgramQuery(selectedRowUid ? { uid: selectedRowUid } : skipToken);
 
-  console.log("selectedRowUid", selectedRowUid);
-
   const programData = data?.data?.attributes;
   const processedData = processProgramQualTitle(data?.data);
 
   // Handle on row click
   const handleRowClick = (record: IProgramListing) => {
     toggleModal();
-    console.log("selectedRowUid", selectedRowUid);
     setSelectedRowUid(record.attributes.uid);
   };
 
