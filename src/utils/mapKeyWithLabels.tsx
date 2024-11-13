@@ -15,7 +15,7 @@ export const mapValuesWithLabels = (values: string[], options: IOption[] | undef
 };
 
 //To fetch Label from Value
-export const getLabelFromValue = (value: string, options: IOption[]) => {
+export const getLabelFromValue = (value: string | undefined, options: IOption[]) => {
   const option = options?.find((option) => option?.value === value);
   return option ? option.label : null;
 };
