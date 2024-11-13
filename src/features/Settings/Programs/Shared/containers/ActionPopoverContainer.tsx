@@ -44,7 +44,6 @@ interface IActionPopoverContainer {
 const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, isDepartment }) => {
   const isDraft = item?.status === PROGRAM_STATUS.DRAFT;
   const isActive = item?.status === PROGRAM_STATUS.ACTIVE;
-
   //Fetch login details from the reducer
   const {
     data: { attributes },

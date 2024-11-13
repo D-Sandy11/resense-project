@@ -324,14 +324,13 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
   const handleRemoveFile = (file: any) => {
     console.log("file", JSON.stringify(file));
 
-    // if (file.name) {
-    //   debugger;
-    //   const updatedDocuments = selectedDocument.filter((doc: any) => doc.uid !== file.uid);
-    //   form.setFieldValue(DOCUMENT, updatedDocuments);
-    // } else {
-    setCurrentItem(file);
-    toggleDeleteDocModal();
-    // }
+    if (file.name) {
+      const updatedDocuments = selectedDocument.filter((doc: any) => doc.uid !== file.uid);
+      form.setFieldValue(DOCUMENT, updatedDocuments);
+    } else {
+      setCurrentItem(file);
+      toggleDeleteDocModal();
+    }
   };
 
   const onFileChange = (info: UploadChangeParam<UploadFile<File>>) => {
@@ -395,7 +394,16 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
         <AntdFlex className="flex-1">
           <AntdFlex align="middle" gap="small">
             <PaperClipOutlined style={{ marginRight: 8 }} />
-            <AntdTypography.Text className="fs-4">{file.name}</AntdTypography.Text>
+            <AntdTypography.Text
+              className="fs-4"
+              style={{
+                whiteSpace: "normal",
+                maxWidth: "350px",
+                overflowWrap: "break-word",
+              }}
+            >
+              {file.name}
+            </AntdTypography.Text>
           </AntdFlex>
         </AntdFlex>
         <AntdFlex>

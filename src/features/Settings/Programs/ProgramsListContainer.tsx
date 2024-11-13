@@ -57,8 +57,14 @@ const ProgramsListContainer: React.FC<IProgramListContainer> = ({
   const handleRowClick = (record: IProgramListing) => {
     toggleModal();
     setSelectedRowUid(record.attributes.uid);
-    refetch();
   };
+
+  // Use useEffect to trigger refetch when selectedRowUid changes
+  useEffect(() => {
+    if (selectedRowUid) {
+      refetch(); // Refetch only when selectedRowUid changes
+    }
+  }, [selectedRowUid, refetch]);
 
   // Handle edit program on submit
   const handleOnNext = async (
