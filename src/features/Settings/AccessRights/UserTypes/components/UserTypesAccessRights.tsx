@@ -27,14 +27,14 @@ const UserTypesAccessRightsModal: React.FC<IUserTypesAccessRightsModal> = ({
 
       {/* edit mode */}
       <AntdDivider />
-      
-        {accessRightsData && (
-          <AccessRightsTable
-            accessRigthsData={accessRightsData}
-            getAccessRightsData={getAccessRightsData}
-            mode={"edit"}
-          />
-        )}
+
+      {accessRightsData && (
+        <AccessRightsTable
+          accessRigthsData={accessRightsData}
+          getAccessRightsData={getAccessRightsData}
+          mode={"edit"}
+        />
+      )}
     </AntdFlex>
   );
 };

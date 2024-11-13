@@ -318,7 +318,6 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item, isDep
       const { data } = response;
       if (data?.success) {
         toggleModal();
-        location.reload();
       }
     } else return;
   };
