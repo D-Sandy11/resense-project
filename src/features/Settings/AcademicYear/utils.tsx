@@ -10,7 +10,6 @@ import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
 import translator from "@/i18n/translator";
 
 import { IAcademicYearColumn } from "@/features/Settings/AcademicYear/academicYear";
-// import { AntdTag } from "@/core/AntdWrappers";
 import { convertToStandardFormat } from "@/utils/helpers/dateConverterHelper";
 
 export const programActionList = (): IAction[] => [
