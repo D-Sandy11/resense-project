@@ -8,11 +8,14 @@ import {
   IEducationalUnitApiResponse,
   IEducationalUnitShowResponse,
 } from "@/features/Settings/EducationalUnit/educational";
+import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
+
+const { EDUCATIONAL_UNIT_LIST, EDUCATIONAL_UNIT } = API_TAG_TYPES;
 
 const educationalUnitApi = createApi({
   reducerPath: "educationalUnitApi",
   baseQuery: axiosBaseQuery(),
-  tagTypes: ["educationalUnitList"],
+  tagTypes: [EDUCATIONAL_UNIT_LIST, EDUCATIONAL_UNIT],
   endpoints: (builder) => ({
     fetchEducationalUnitList: builder.query<IEducationalUnitApiResponse, void>({
       query: (data) => ({
@@ -20,7 +23,7 @@ const educationalUnitApi = createApi({
         method: GET,
         data,
       }),
-      providesTags: ["educationalUnitList"],
+      providesTags: [EDUCATIONAL_UNIT_LIST],
     }),
     createEducationalUnit: builder.mutation<void, IEducationalRequestData>({
       query: (data) => ({
@@ -29,7 +32,7 @@ const educationalUnitApi = createApi({
         data,
         showSuccesNotification: true,
       }),
-      invalidatesTags: ["educationalUnitList"],
+      invalidatesTags: [EDUCATIONAL_UNIT_LIST],
     }),
     updateEducationalUnit: builder.mutation<void, { educationalId: string; data: IEducationalRequestData }>({
       query: ({ educationalId, data }) => ({
@@ -38,7 +41,7 @@ const educationalUnitApi = createApi({
         data,
         showSuccesNotification: true,
       }),
-      invalidatesTags: ["educationalUnitList"],
+      invalidatesTags: [EDUCATIONAL_UNIT_LIST],
     }),
     showEducationalUnit: builder.query<IEducationalUnitShowResponse, { uid: string | undefined }>({
       query: ({ uid }) => ({
@@ -46,7 +49,7 @@ const educationalUnitApi = createApi({
         method: GET,
         showSuccesNotification: false,
       }),
-      providesTags: ["educationalUnitList"],
+      providesTags: [EDUCATIONAL_UNIT],
     }),
     deleteEducationalUnit: builder.mutation<void, string>({
       query: (educationalId) => ({
@@ -54,7 +57,7 @@ const educationalUnitApi = createApi({
         method: DELETE,
         showSuccesNotification: true,
       }),
-      invalidatesTags: ["educationalUnitList"],
+      invalidatesTags: [EDUCATIONAL_UNIT_LIST],
     }),
   }),
 });

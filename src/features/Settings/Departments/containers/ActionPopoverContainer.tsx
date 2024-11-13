@@ -29,6 +29,7 @@ import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
 import {
   IDepartment,
   IDepartmentAttributes,
+  IEducationalUnitOption,
   IEduLevel,
   IFaculty,
   IHandleEditApiResponse,
@@ -235,9 +236,12 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
   });
 
   // This is for changing preFix and  Clearing it.I
-  const onEduUnitChanged = (option: React.ReactNode) => {
-    const deptCodePreFix = option?.toString().substring(0, 2) || "";
-    formik.setFieldValue("deptCodePreFix", deptCodePreFix);
+  const onEduUnitChanged = (option: IEducationalUnitOption) => {
+    if (option?.type === "university") {
+      formik.setFieldValue("deptCodePreFix", "");
+    } else {
+      formik.setFieldValue("deptCodePreFix", option?.code);
+    }
   };
 
   return (

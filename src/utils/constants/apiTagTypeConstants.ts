@@ -40,4 +40,6 @@ export const API_TAG_TYPES = {
   ACADEMIC_HOLIDAYS: "academicHoliday",
   SINGLE_UPDATE_SCHEME: "singleUpdateScheme",
   BATCH_SCHEME_MAPPING_TAG: "batchSchemeMapping",
+  EDUCATIONAL_UNIT_LIST: "educationalUnitList",
+  EDUCATIONAL_UNIT: "educationalUnit",
 };

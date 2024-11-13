@@ -229,12 +229,12 @@
         "subFacultyColumn": "Sub-faculty of Study",
         "actionColumn": "Action",
         "mapSubFaculty": "Map Sub-faculty of Study",
-        "facultyRequired": "Faculty of study is required",
+        "facultyRequired": "Faculty of Study is required",
         "minCharactersRequired": "Faculty name must be at least 3 characters",
-        "subFacultyRequired": "Sub-faculty of study is required",
-        "subFacultyMinRequired": "Please select at least one sub-faculty",
-        "facultyOfStudyPlaceholder": "Enter faculty of study",
-        "subFacultyPlaceholder": "Select sub-faculty of study"
+        "subFacultyRequired": "Sub-faculty of Study is required",
+        "subFacultyMinRequired": "Please select at least one Sub-faculty",
+        "facultyOfStudyPlaceholder": "Enter Faculty of Study",
+        "subFacultyPlaceholder": "Select Sub-faculty of Study"
       },
       "additionalPrograms": {
         "title": "Program Additional Requirements",
