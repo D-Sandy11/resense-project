@@ -4,7 +4,6 @@ import { AntdForm, AntdSelect, AntdTypography, AntdFlex, AntdRow, AntdCol, AntdD
 import translator from "@/i18n/translator";
 import { IBatchSchemeMappingModalBody } from "@/features/Academics/ProgramManagement/BatchSchemeMapping/BatchSchemeMapping";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
-import { DevTool } from "antd-form-devtools";
 
 const { Text } = AntdTypography;
 const { Item } = AntdForm;
@@ -65,7 +64,7 @@ const BatchSchemeMappingModalBody: React.FC<IBatchSchemeMappingModalBody> = ({
 
       <AntdFlex vertical>
         <Text className="fs-4 fw-medium mt-1">{translator("programManagement.curriculum-scheme.scheme-details")}</Text>
-        <AntdRow gutter={152} className="px-0.5">
+        <AntdRow gutter={152} className="px-0.5 mt-1 mb-0">
           <AntdCol span={12} className="mb-0">
             <CustomAsteriskMark value={translator("programManagement.batch-scheme-mapping.schemeInfo")} />
             <Item name="scheme_uid" rules={[{ required: true }]}>
@@ -80,7 +79,6 @@ const BatchSchemeMappingModalBody: React.FC<IBatchSchemeMappingModalBody> = ({
           </AntdCol>
         </AntdRow>
       </AntdFlex>
-      <DevTool />
     </AntdForm>
   );
 };

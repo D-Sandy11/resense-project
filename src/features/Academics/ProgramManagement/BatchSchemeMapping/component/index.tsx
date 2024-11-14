@@ -6,6 +6,7 @@ import {
 import {
   AntdCard,
   AntdCol,
+  AntdDivider,
   AntdFlex,
   AntdRow,
   AntdSelect,
@@ -98,6 +99,10 @@ const BatchSchemeMappingComponent: React.FC<IBatchSchemeMappingComponent> = ({
                     defaultValue={selectedProgram ? selectedProgram : programListDropdownData[0]?.value}
                     onChange={handleProgramChange}
                   />
+                </AntdCol>
+
+                <AntdCol>
+                  <AntdDivider type="vertical" className="py-1.5" style={{ height: "100%" }} />
                 </AntdCol>
               </AntdRow>
             </AntdCard>

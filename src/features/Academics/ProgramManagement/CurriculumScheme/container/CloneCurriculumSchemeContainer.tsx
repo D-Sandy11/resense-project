@@ -21,7 +21,7 @@ import { useAppDispatch } from "@/redux/reduxHooks";
 
 import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
 
-const cloneForm = CLONE_CURRICULUM_SCHEME;
+const cloneFormName = CLONE_CURRICULUM_SCHEME;
 const { CURRICULUM_SCHEMES_API } = API_TAG_TYPES;
 
 const CloneCurriculumSchemeContainer: React.FC<ICloneCurriculumSchemeContainer> = ({
@@ -144,7 +144,7 @@ const CloneCurriculumSchemeContainer: React.FC<ICloneCurriculumSchemeContainer> 
     isModalOpenClone && (
       <NewCustomModal
         form={cloneForm}
-        formName={cloneForm}
+        formName={cloneFormName}
         title={translator("programManagement.curriculum-scheme.cloneScheme")}
         isOpen={isModalOpenClone}
         closable={false}
