@@ -129,7 +129,6 @@ const DepartmentLevel: React.FC = () => {
       });
 
       const { data } = response;
-
       //Handling after Successful API call
       if (data?.success) {
         const uid = response.data.data.attributes.uid;
@@ -249,10 +248,12 @@ const DepartmentLevel: React.FC = () => {
         documentsPathArray.push({ documentName: file.name, documentPath: filePath });
 
         const result = await s3ClientSingleton.uploadFile(filePath, file);
+
         return result;
       });
 
       results = await Promise.all(uploadPromises);
+
       const allUploadsSuccessful = results.every((result) => result === true);
 
       if (allUploadsSuccessful) {
@@ -284,8 +285,6 @@ const DepartmentLevel: React.FC = () => {
         dispatch(programApi.util.invalidateTags(["programList"]));
         dispatch(setNotification({ type: SUCCESS, message: translator("documents.documentsUploadSuccess") }));
       }
-
-      console.log("Upload files to backend api response", response);
     } catch (error) {
       // TODO: add console.error everywhere
       console.log("Error while multiple files api call", error);

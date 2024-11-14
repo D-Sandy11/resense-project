@@ -39,7 +39,7 @@ export const themeConfig = {
       headerBg: "var(--grey98Shade)",
       headerColor: "var(--light-slate-gray)",
       fontWeightStrong: 400,
-      stickyScrollBarBg: 'unset',
+      stickyScrollBarBg: "unset",
     },
     Layout: {
       headerBg: "var(--alice-blue)",

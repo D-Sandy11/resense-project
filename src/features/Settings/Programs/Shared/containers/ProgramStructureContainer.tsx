@@ -73,9 +73,9 @@ const ProgramStructureContainer: React.FC<IProgramStructureContainer> = ({ form,
   const updatedClasses = programStructureData?.ae_pattern?.map((classItem) => {
     return {
       ...classItem,
-      final_exam_applicable: getLabelFromValue(classItem.final_exam_applicable, yesOrNoSelectOptions),
+      final_exam_applicable: getLabelFromValue(classItem.final_exam_applicable ?? "", yesOrNoSelectOptions),
       final_exam_conduction: getLabelFromValue(
-        classItem?.final_exam_conduction,
+        classItem?.final_exam_conduction ?? "",
         systemConstantsData?.data?.final_exam_conductions,
       ),
     };

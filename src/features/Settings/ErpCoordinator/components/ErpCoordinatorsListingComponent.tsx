@@ -201,7 +201,7 @@ const ErpCoordinatorsListingComponent: React.FC<IErpCoordinatorsListingComponent
         ) : (
           <CustomTable
             className="rs-org-table rs-org-scroll-table"
-            scroll={{x:true, y:"true"}}
+            scroll={{ x: true, y: "true" }}
             dataSource={erpCoordinatorsList?.data || []}
             columns={
               (currentPath === ACADEMIC
