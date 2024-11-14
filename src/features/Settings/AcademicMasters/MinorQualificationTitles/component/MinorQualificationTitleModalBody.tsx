@@ -47,7 +47,7 @@ const MinorQualificationTitleModalBody: React.FC<IMinorQualificationTitleModalBo
       {isDeleteAction ? (
         <AntdFlex>
           <Text>
-            {translator("deleteConfirmationModalMsg")} <Text strong>{initialValues?.title || ""} </Text> ?
+            {translator("deleteConfirmationModalMsg")} <Text strong>{initialValues?.title || ""}</Text>?
           </Text>
         </AntdFlex>
       ) : (
