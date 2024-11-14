@@ -8,7 +8,6 @@ import translator from "@/i18n/translator";
 import { IEducationalUnitModal } from "@/features/Settings/EducationalUnit/educational";
 import { FORM_KEYS } from "@/features/Settings/EducationalUnit/constants";
 import { educationalUnitCodeRegex } from "@/utils/constants/validateConstant";
-import { humanizeText } from "@/utils/textUtils";
 
 const { NAME, CODE } = FORM_KEYS;
 
