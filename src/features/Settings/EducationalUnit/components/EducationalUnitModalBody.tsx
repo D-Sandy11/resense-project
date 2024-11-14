@@ -8,7 +8,6 @@ import translator from "@/i18n/translator";
 import { IEducationalUnitModal } from "@/features/Settings/EducationalUnit/educational";
 import { FORM_KEYS } from "@/features/Settings/EducationalUnit/constants";
 import { educationalUnitCodeRegex } from "@/utils/constants/validateConstant";
-import { humanizeText } from "@/utils/textUtils";
 
 const { NAME, CODE } = FORM_KEYS;
 
@@ -25,7 +24,8 @@ const EducationalUnitModalBody: React.FC<IEducationalUnitModal> = ({
       {isDeleteAction ? (
         <AntdFlex>
           <AntdTypography.Text>
-            {translator("deleteConfirmationModalMsg")} {humanizeText(initialValues?.name || "")} ?
+            {translator("deleteConfirmationModalMsg")}{" "}
+            <AntdTypography.Text strong>{initialValues?.name || ""}</AntdTypography.Text>?
           </AntdTypography.Text>
         </AntdFlex>
       ) : (

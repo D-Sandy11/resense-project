@@ -57,7 +57,9 @@ const EducationalUnitActionPopOverContainer: React.FC<IEducationalUnitActionPopO
   const [deleteEducationalUnitMutation] = useDeleteEducationalUnitMutation();
 
   //fetch particular Educational Unit data
-  const { data: educationalUnit } = useShowEducationalUnitQuery(isModalOpen ? { uid: item.attributes.uid } : skipToken);
+  const { data: educationalUnit, refetch: refetchEducationUnit } = useShowEducationalUnitQuery(
+    isModalOpen ? { uid: item.attributes.uid } : skipToken,
+  );
 
   // Create a form For Edit instance
   const [form] = AntdForm.useForm();
@@ -122,6 +124,12 @@ const EducationalUnitActionPopOverContainer: React.FC<IEducationalUnitActionPopO
       form.setFields(fieldErrors);
     }
   };
+
+  useEffect(() => {
+    if (isModalOpen) {
+      refetchEducationUnit();
+    }
+  }, [refetchEducationUnit, isModalOpen]);
 
   return (
     <NewCustomActionPopoverComponent
