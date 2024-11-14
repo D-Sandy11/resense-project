@@ -14,6 +14,7 @@ import {
   PROGRAM_STRUCTURE_URL,
   PROGRAMS,
   VALIDATE_NAME_OF_PROGRAM,
+  BOS_PROGRAM_API_ENDPOINTS,
 } from "@/utils/constants/urlConstant";
 import {
   IFetchProgramStructurRequest,
@@ -37,6 +38,20 @@ const programApi = createApi({
       query: (data) => ({
         url: `${PROGRAMS}/${data.uid}`,
         method: GET,
+      }),
+    }),
+    BosProgramList: builder.query<any, any>({
+      query: (data) => ({
+        url: BOS_PROGRAM_API_ENDPOINTS.PROGRAM_DROPDOWN,
+        method: GET,
+        data,
+      }),
+    }),
+    BosList: builder.query<any, any>({
+      query: (data) => ({
+        url: BOS_PROGRAM_API_ENDPOINTS.BOS_DROPDOWN,
+        method: GET,
+        data,
       }),
     }),
     validateProgramName: builder.mutation<any, any>({
@@ -178,6 +193,8 @@ export const {
   useFetchParentProgramOptionsQuery,
   useFetchEduLevelFacultyCommYearOptionsQuery,
   useFetchDepartmentsOptionsQuery,
+  useBosListQuery,
+  useBosProgramListQuery,
   useFetchAllDepartmentsQuery,
   useFetchFacultySubFacultyOptionsQuery,
   useFetchCommYearOptionsQuery,

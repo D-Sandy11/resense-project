@@ -1,9 +1,9 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import React, { useEffect, useState } from "react";
 import { skipToken } from "@reduxjs/toolkit/query";
-
 import { RootState } from "@/redux/store";
 import { useAppDispatch, useAppSelector } from "@/redux/reduxHooks";
+
 import {
   AntdButton,
   AntdFlex,
@@ -14,11 +14,13 @@ import {
   UploadFile,
 } from "@/core/AntdWrappers";
 import { PaperClipOutlined } from "@/core/AntdIconsWrappers";
-import { setNotification } from "@/shared/Notification/slice";
-
 import ProgramInfoModal from "@/features/Settings/BoardOfStudies/Shared/components/ProgramInfoModal";
 
+import { setNotification } from "@/shared/Notification/slice";
+import { s3ClientSingleton } from "@/shared/DigitalOceanDocsUtils/Containers/S3Client";
 import { useFetchProgramStructureConstantsQuery } from "@/features/Settings/AcademicMasters/ProgramStructures/api";
+import translator from "@/i18n/translator";
+import { useBosListQuery, useBosProgramListQuery } from "@/features/Settings/Programs/api";
 import programApi, {
   useFetchCommYearOptionsQuery,
   useFetchDepartmentsOptionsQuery,
@@ -29,10 +31,9 @@ import programApi, {
   useFetchProgramQuery,
   useFetchYearOfImplementationOptionsQuery,
   useValidateProgramNameMutation,
-  useBosListQuery,
-  useBosProgramListQuery,
   useLazyBosProgramDataQuery,
 } from "@/features/Settings/BoardOfStudies/BosProgram/api";
+import { useDeleteDocumentsMutation } from "@/shared/DigitalOceanDocsUtils/api";
 
 import {
   FORM_KEYS,
@@ -48,12 +49,8 @@ import {
   IInstituteCodeErrorResponse,
   IProgramNameErrorResponse,
 } from "@/features/Settings/settings";
-
-import translator from "@/i18n/translator";
-//import { APIContext } from ".";
-import { useDeleteDocumentsMutation } from "@/shared/DigitalOceanDocsUtils/api";
-import { s3ClientSingleton } from "@/shared/DigitalOceanDocsUtils/Containers/S3Client";
 import { IUploadedFile } from "../../program";
+
 import { DELETE_BUTTON } from "@/assets/all-svg";
 
 const {
