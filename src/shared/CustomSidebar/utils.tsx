@@ -1,7 +1,7 @@
 import { MenuProps, TabsProps } from "antd";
 
-import { AppstoreOutlined, SettingOutlined, MailOutlined, ReadOutlined } from "@/core/AntdIconsWrappers";
-import { IADMISSION, IATTENDANCE, IEMPLOYEE, IVISION } from "@/assets/all-svg";
+import { AppstoreOutlined, SettingOutlined, MailOutlined } from "@/core/AntdIconsWrappers";
+import { IACADEMICS, IADMISSION, IATTENDANCE, IEMPLOYEE, IVISION } from "@/assets/all-svg";
 
 import {
   ACADEMICS,
@@ -211,6 +211,6 @@ export const tabItems: TabsProps["items"] = [
   {
     key: ACADEMICS,
     label: "Academics",
-    icon: <ReadOutlined />,
+    icon: HTMLReactParser(IACADEMICS),
   },
 ];

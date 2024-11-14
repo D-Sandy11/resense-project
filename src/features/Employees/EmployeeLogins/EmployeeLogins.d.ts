@@ -19,7 +19,7 @@ export interface ISendInvitationsResponse {
 
 export interface IEmployeeLoginColumns {
   key: string;
-  title: string;
+  title?: string;
   dataIndex?: string[] | string;
   fixed?: "left" | "right" | boolean;
   sorter?: boolean;

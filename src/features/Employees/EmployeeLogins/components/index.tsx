@@ -73,7 +73,7 @@ const EmployeeLoginsComponent: React.FC<IEmployeeLoginsComponentProps> = ({
         </AntdFlex>
         {/* Filters Section */}
         <AntdCard className="rs-ord-add-card px-1">
-          <AntdRow gutter={16}>
+          <AntdRow gutter={16} align={"middle"}>
             <AntdRow>
               <AntdCol>
                 <CustomFilterSelector
@@ -85,7 +85,7 @@ const EmployeeLoginsComponent: React.FC<IEmployeeLoginsComponentProps> = ({
               </AntdCol>
 
               <AntdCol>
-                <AntdDivider type="vertical" className="p-1.5" style={{ height: "100%" }} />
+                <AntdDivider type="vertical" className="py-1.5" style={{ height: "100%" }} />
               </AntdCol>
             </AntdRow>
           </AntdRow>

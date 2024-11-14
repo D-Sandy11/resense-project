@@ -445,7 +445,7 @@
       "departmentCodeCharacter": "Department Code must be Four alphanumeric characters",
       "eduLevelRequired": "Education Level is required",
       "facultyRequired": "Faculty of Study is required",
-      "subFacultyRequired": "Sub Faculty of Study is required",
+      "subFacultyRequired": "Sub-faculty of Study is required",
       "commencementYearRequired": "Commencement Year is required",
       "eduUnitRequired": "Education Unit is required",
       "educationUnit": "Educational Unit",

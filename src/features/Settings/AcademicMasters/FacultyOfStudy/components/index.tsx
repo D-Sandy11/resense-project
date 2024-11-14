@@ -21,6 +21,7 @@ const FacultyOfStudyComponent: React.FC<IFacultyOfStudyComponent> = ({
   facultyOfStudyList,
   isLoading,
   subFacultyOptions,
+  systemConstantsData,
 }) => {
   return (
     <AntdFlex vertical className="flex-1 ovf-y p-1" gap="middle">
@@ -35,7 +36,7 @@ const FacultyOfStudyComponent: React.FC<IFacultyOfStudyComponent> = ({
           isLoading={isLoading}
           isPagination={false}
           dataSource={facultyOfStudyList || []}
-          columns={facultyColumns()}
+          columns={facultyColumns(systemConstantsData)}
         />
       </AntdFlex>
 

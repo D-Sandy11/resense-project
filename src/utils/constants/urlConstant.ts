@@ -5,6 +5,7 @@ export const ACCESS_LIST = "authentication/access_list";
 export const VALIDATE_INVITATION = "users/details";
 
 export const SYSTEM_CONSTANTS = "system_constant?type=f";
+export const SYSTEM_CONSTANT_URL = "system_constant";
 export const REGIONS_URL = "regions";
 
 //Admin APIs

@@ -42,4 +42,5 @@ export const API_TAG_TYPES = {
   BATCH_SCHEME_MAPPING_TAG: "batchSchemeMapping",
   EDUCATIONAL_UNIT_LIST: "educationalUnitList",
   EDUCATIONAL_UNIT: "educationalUnit",
+  SYSTEM_CONSTANT_LIST: "systemConstantList",
 };

@@ -9,6 +9,7 @@ import {
   AntdButton,
   AntdCard,
   AntdCol,
+  AntdDivider,
   AntdDropdown,
   AntdFlex,
   AntdInput,
@@ -104,10 +105,10 @@ const EmployeeComponent: React.FC<IEmployeeComponent> = ({
         {/* Filters Section */}
         {availableFilterColumns.length > 0 && (
           <AntdCard className="rs-ord-add-card px-1">
-            <AntdRow gutter={16}>
+            <AntdRow>
               {availableFilterColumns.map((data: { key: string; title: string; items: string }, index) => {
                 return (
-                  <AntdRow key={index}>
+                  <AntdRow key={index} align={"middle"}>
                     <AntdCol>
                       {/* In place of CustomFilterSelector we ued NewCustomeDropdown it is checked by the dinesh and me working properly  if any changes reuired need to change*/}
                       <NewCustomDropdown
@@ -116,6 +117,9 @@ const EmployeeComponent: React.FC<IEmployeeComponent> = ({
                         items={employeeDropdownList?.[data.items]}
                         onApply={handleOnApply}
                       />
+                    </AntdCol>
+                    <AntdCol>
+                      <AntdDivider type="vertical" className="py-1.5" style={{ height: "100%" }} />
                     </AntdCol>
                   </AntdRow>
                 );

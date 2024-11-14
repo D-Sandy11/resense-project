@@ -1,5 +1,4 @@
 import translator from "@/i18n/translator";
-import { RIGHT } from "@/shared/CustomColumnSelector/constants";
 import {
   IMotherTongueColumns,
   IMotherTongueResponse,
@@ -7,14 +6,6 @@ import {
 import { DELETE, EDIT } from "@/features/Employees/EmployeesSettings/Masters/MotherTongues/constants";
 import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
 import MotherTonguesActionPopoverContainer from "@/features/Employees/EmployeesSettings/Masters/MotherTongues/container/MotherTonguesActionPopoverContainer";
-
-const onCellStyle = (minWidth: number) => ({
-  onCell: () => ({
-    style: {
-      minWidth: minWidth,
-    },
-  }),
-});
 
 export const motherTonguesActionList = (
   is_editable: boolean,
@@ -54,15 +45,12 @@ export const motherTongueColumns = (): IMotherTongueColumns[] => [
     title: translator("employeeMasters.motherTongues.index"),
     dataIndex: ["attributes", "name"],
     key: "mother_tongues",
-    ...onCellStyle(980),
   },
 
   {
-    title: "",
+    title: translator("employeeMasters.action"),
     key: "operation",
     dataIndex: "action",
-    fixed: RIGHT,
-    ...onCellStyle(20),
 
     render: (_: string, item: IMotherTongueResponse) => {
       const { is_editable, is_deleteable, is_seeded } = item.attributes;

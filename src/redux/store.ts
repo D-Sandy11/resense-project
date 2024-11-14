@@ -55,6 +55,7 @@ import generalSessionApi from "@/features/Academics/TimeTable/GeneralSessions/ap
 import curriculumSchemesApi from "@/features/Academics/ProgramManagement/CurriculumScheme/api";
 import minorQualificationTitlesApi from "@/features/Settings/AcademicMasters/MinorQualificationTitles/api";
 import batchSchemeMappingApi from "@/features/Academics/ProgramManagement/BatchSchemeMapping/api";
+import systemConstantsApi from "@/shared/SystemConstant/api";
 
 const preloadedState = {
   login: local.getItem(LOGGED_IN_USER) || initialState,
@@ -118,6 +119,7 @@ const store = configureStore({
       generalSessionApi.middleware,
       academicHolidaysApi.middleware,
       batchSchemeMappingApi.middleware,
+      systemConstantsApi.middleware,
     ]),
   devTools: true,
 });
