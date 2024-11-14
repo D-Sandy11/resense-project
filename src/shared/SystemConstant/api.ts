@@ -14,7 +14,7 @@ const systemConstantsApi = createApi({
   baseQuery: axiosBaseQuery(),
   tagTypes: [SYSTEM_CONSTANT_LIST],
   endpoints: (builder) => ({
-    fetchSystemConstantList: builder.query<ISystemConstantApiResponse, void>({
+    fetchSystemConstantList: builder.query<ISystemConstantApiResponse, Record<string, never>>({
       query: (data) => ({
         url: SYSTEM_CONSTANT_URL,
         method: GET,
