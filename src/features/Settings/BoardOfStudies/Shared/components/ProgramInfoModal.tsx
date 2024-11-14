@@ -175,7 +175,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                     message: translator("settings.academicMasters.programStructure.nameErrorMin"),
                   },
                   {
-                    max: 20,
+                    max: 40,
                     message: translator("settings.academicMasters.programStructure.nameErrorMax"),
                   },
                 ]}
