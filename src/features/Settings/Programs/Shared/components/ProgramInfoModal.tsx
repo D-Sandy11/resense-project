@@ -588,7 +588,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 name={YEAR_OF_IMPLEMENTATION}
                 rules={[
                   {
-                    required: !isDraft && !isViewMode,
+                    required: !isDraft && !isViewMode && isCBCSCheck,
                     message: translator("settings.program.programInfo.message.yearOfImplementation"),
                   },
                 ]}
