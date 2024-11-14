@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import React, { useEffect, useState } from "react";
+import { skipToken } from "@reduxjs/toolkit/query";
 
 import EmployeesComponent from "@/features/Settings/AccessRights/Employees/components/index";
 
@@ -9,11 +10,6 @@ import {
   useGetMultipleEmployeesListQuery,
   useUpdateMultipleAccessRightsMutation,
 } from "@/features/Settings/AccessRights/Employees/api";
-import { skipToken } from "@reduxjs/toolkit/query";
-
-import { employeesColumns, filterData } from "@/features/Settings/AccessRights/Employees/utils";
-import { IDropdownValues } from "@/features/Employees/EmployeesRecords/employeeRecord";
-import { IFilterValues } from "@/features/Settings/AccessRights/Employees/employee";
 import {
   useGetAccessRightsQuery,
   useUpdateAccessRightsMutation,
@@ -24,7 +20,12 @@ import {
   formatAccessRightsToApiData,
   transformAccessRightsData,
 } from "@/shared/AccessRightsTable/FormatAccessRights";
+
+import { employeesColumns, filterData } from "@/features/Settings/AccessRights/Employees/utils";
 import useSystemConstantsData from "@/shared/SystemConstant/useSystemConstantsData";
+
+import { IDropdownValues } from "@/features/Employees/EmployeesRecords/employeeRecord";
+import { IFilterValues } from "@/features/Settings/AccessRights/Employees/employee";
 
 const Employees: React.FC = () => {
   // Search Filter

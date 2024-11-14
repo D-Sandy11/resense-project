@@ -1,7 +1,7 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
-import { ISystemConstantsData } from "./systemConstant";
 
-// TODO: add initial data as all fields not_allowed
+import { ISystemConstantsData } from "@/shared/SystemConstant/systemConstant";
+
 export const systemConstantsInitialState = {
   systemConstantsData: {},
   loading: false,

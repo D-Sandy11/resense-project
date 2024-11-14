@@ -1,13 +1,14 @@
 import React, { useEffect } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
-
-import local from "@/utils/helpers/local";
-import { removeClientToken, resetLoginReducer } from "@/features/LandingPage/slice";
 import { useAppDispatch, useAppSelector } from "@/redux/reduxHooks";
 import { RootState } from "@/redux/store";
 
-import { ROUTES } from "@/utils/constants/routeConstants";
 import AccessRightsRoutesComponent from "./AccessRightsRoutesComponent";
+
+import { removeClientToken, resetLoginReducer } from "@/features/LandingPage/slice";
+import local from "@/utils/helpers/local";
+import { ROUTES } from "@/utils/constants/routeConstants";
+
 import { IRoutesConfig } from "./routesConfig";
 
 const { LANDING_PAGE, ACCESS_LIST } = ROUTES;

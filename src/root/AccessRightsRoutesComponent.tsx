@@ -1,11 +1,12 @@
 import React, { useEffect } from "react";
+import { skipToken } from "@reduxjs/toolkit/query";
+import { useAppDispatch } from "@/redux/reduxHooks";
 
 import appLayout from "@/shared/HOC/appLayout";
 
-import { useAppDispatch } from "@/redux/reduxHooks";
-import { skipToken } from "@reduxjs/toolkit/query";
 import { useFetchSystemConstantListQuery } from "@/shared/SystemConstant/api";
 import { setSystemConstants } from "@/shared/SystemConstant/slice";
+
 import { IRoutesConfig } from "./routesConfig";
 
 const AccessRightsRoutesComponent: React.FC<{ route: IRoutesConfig }> = ({ route }) => {
