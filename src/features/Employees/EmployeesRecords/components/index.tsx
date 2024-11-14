@@ -9,6 +9,7 @@ import {
   AntdButton,
   AntdCard,
   AntdCol,
+  AntdDivider,
   AntdDropdown,
   AntdFlex,
   AntdInput,
@@ -104,10 +105,10 @@ const EmployeeComponent: React.FC<IEmployeeComponent> = ({
         {/* Filters Section */}
         {availableFilterColumns.length > 0 && (
           <AntdCard className="rs-ord-add-card px-1">
-            <AntdRow gutter={16}>
+            <AntdRow>
               {availableFilterColumns.map((data: { key: string; title: string; items: string }, index) => {
                 return (
-                  <AntdRow key={index}>
+                  <AntdRow key={index} align={"middle"}>
                     <AntdCol>
                       {/* In place of CustomFilterSelector we ued NewCustomeDropdown it is checked by the dinesh and me working properly  if any changes reuired need to change*/}
                       <NewCustomDropdown
@@ -116,6 +117,9 @@ const EmployeeComponent: React.FC<IEmployeeComponent> = ({
                         items={employeeDropdownList?.[data.items]}
                         onApply={handleOnApply}
                       />
+                    </AntdCol>
+                    <AntdCol>
+                      <AntdDivider type="vertical" className="py-1.5" style={{ height: "100%" }} />
                     </AntdCol>
                   </AntdRow>
                 );
@@ -144,14 +148,14 @@ const EmployeeComponent: React.FC<IEmployeeComponent> = ({
                 e.preventDefault();
               }}
             >
-              <AntdTypography.Text className="rs-org-btn-grey-text fs-0.75 fw-medium">
+              <AntdTypography.Text className="rs-org-btn-grey-text fs-3 fw-medium">
                 {translator("employee.employeeRecord.downloadReports")}{" "}
               </AntdTypography.Text>
               <CaretDownOutlined className="rs-org-btn-grey-right-icon" />
             </AntdButton>
             <AntdDropdown overlay={menuData} trigger={["click"]}>
               <AntdButton type="link" className="rs-org-btn-grey px-0.5" icon={<ProfileFilled />}>
-                <AntdTypography.Text className="rs-org-btn-grey-text fs-0.75 fw-medium">
+                <AntdTypography.Text className="rs-org-btn-grey-text fs-3 fw-medium">
                   {translator("employee.employeeRecord.bulkOperations")}
                 </AntdTypography.Text>
                 <CaretDownOutlined className="rs-org-btn-grey-right-icon" />

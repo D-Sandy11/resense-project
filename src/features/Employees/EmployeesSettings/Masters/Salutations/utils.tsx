@@ -1,5 +1,4 @@
 import translator from "@/i18n/translator";
-import { RIGHT } from "@/shared/CustomColumnSelector/constants";
 import SalutationActionPopoverContainer from "@/features/Employees/EmployeesSettings/Masters/Salutations/container/SalutationActionPopoverContainer";
 import {
   ISalutationColumns,
@@ -7,14 +6,6 @@ import {
 } from "@/features/Employees/EmployeesSettings/Masters/Salutations/Salutations";
 import { DELETE, EDIT } from "@/features/Employees/EmployeesSettings/Masters/Salutations/constants";
 import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
-
-const onCellStyle = (minWidth: number) => ({
-  onCell: () => ({
-    style: {
-      minWidth: minWidth,
-    },
-  }),
-});
 
 export const salutationsActionList = (is_editable: boolean, is_deleteable: boolean, is_seeded: boolean): IAction[] => {
   const actions: IAction[] = [];
@@ -48,15 +39,12 @@ export const salutationsColumns = (): ISalutationColumns[] => [
     title: translator("employeeMasters.salutations.index"),
     dataIndex: ["attributes", "name"],
     key: "salutations",
-    ...onCellStyle(980),
   },
 
   {
-    title: "",
+    title: translator("employeeMasters.action"),
     key: "operation",
     dataIndex: "action",
-    fixed: RIGHT,
-    ...onCellStyle(10),
 
     render: (_: string, item: ISalutationResponse) => {
       const { is_editable, is_deleteable, is_seeded } = item.attributes;

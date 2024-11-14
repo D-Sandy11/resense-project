@@ -1,6 +1,6 @@
-@import "@/assets/styles/core";
-@import "@/assets/styles/utilities";
-@import "@/assets/styles/custom-ant-theme";
+@use "@/assets/styles/variables" as *;
+@use "@/assets/styles/utilities" as *;
+@use "@/assets/styles/custom-ant-theme" as *;
 
 .ant-upload-wrapper {
   .ant-upload-list {

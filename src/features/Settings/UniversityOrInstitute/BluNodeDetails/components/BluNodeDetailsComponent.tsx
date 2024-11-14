@@ -1,7 +1,7 @@
 import React from "react";
 
 import { AntdDivider, AntdButton, Typography, AntdTooltip, AntdFlex, AntdRow, AntdCol } from "@/core/AntdWrappers";
-import { EditOutlined, InfoCircleOutlined } from "@/core/AntdIconsWrappers";
+import { InfoCircleOutlined } from "@/core/AntdIconsWrappers";
 
 import BluNodeDetailsEditPage from "@/features/Settings/UniversityOrInstitute/BluNodeDetails/components/BluNodeDetailsEditPage";
 import CustomModal from "@/shared/CustomModal";
@@ -60,7 +60,7 @@ const BluNodeDetailsComponent: React.FC<IBluNodeDetailsProps> = ({
                   <Text className="fs-4 form-text">{bluNodeDetailsInitialValues.startingYear}</Text>
                   <AntdButton
                     type="text"
-                    icon={<EditOutlined />}
+                    icon={HTMLReactParser(EDIT)}
                     onClick={() => handleEditClick(bluNodeDetailsInitialValues, bluNodeDetailsModifier.StartingYear)}
                   />
                 </AntdFlex>

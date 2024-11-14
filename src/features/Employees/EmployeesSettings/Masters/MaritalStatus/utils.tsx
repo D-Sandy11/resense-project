@@ -2,7 +2,6 @@ import translator from "@/i18n/translator";
 
 import MaritalStatusActionPopoverContainer from "@/features/Employees/EmployeesSettings/Masters/MaritalStatus/container/MaritalStatusActionPopoverContainer";
 
-import { RIGHT } from "@/shared/CustomColumnSelector/constants";
 import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
 
 import {
@@ -11,14 +10,6 @@ import {
 } from "@/features/Employees/EmployeesSettings/Masters/MaritalStatus/MaritalStatus";
 
 import { DELETE, EDIT } from "@/features/Employees/EmployeesSettings/constants";
-
-const onCellStyle = (minWidth: number) => ({
-  onCell: () => ({
-    style: {
-      minWidth: minWidth,
-    },
-  }),
-});
 
 export const maritalStatusActionList = (
   is_editable: boolean,
@@ -58,15 +49,12 @@ export const maritalStatusColumns = (): IMaritalStatusColumns[] => [
     title: translator("employeeMasters.maritalStatus.index"),
     dataIndex: ["attributes", "name"],
     key: "marital_status",
-    ...onCellStyle(980),
   },
 
   {
-    title: "",
+    title: translator("employeeMasters.action"),
     key: "operation",
     dataIndex: "action",
-    fixed: RIGHT,
-    ...onCellStyle(10),
 
     render: (_: string, item: IMaritalStatusResponse) => {
       const { is_editable, is_deleteable, is_seeded } = item.attributes;

@@ -1,6 +1,6 @@
-@import "@/assets/styles/core";
-@import "@/assets/styles/utilities";
-@import "@/assets/styles/custom-ant-theme";
+@use "@/assets/styles/variables" as *;
+@use "@/assets/styles/utilities" as *;
+@use "@/assets/styles/custom-ant-theme" as *;
 
 //Table
 
@@ -75,6 +75,10 @@
         padding: 0.5rem 1rem;
         min-width: 9.25rem;
         width: fit-content;
+
+        &.ant-table-selection-column {
+          min-width: unset;
+        }
       }
 
       tr {

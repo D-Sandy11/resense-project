@@ -106,7 +106,7 @@ const QuestionBankComponent: React.FC<IQuestionBankComponent> = ({
               }}
               icon={<ProfileFilled />}
             >
-              <Text className="rs-org-btn-grey-text fs-0.75 fw-medium">{translator("questionBank.bulkEdit")}</Text>
+              <Text className="rs-org-btn-grey-text fs-3 fw-medium">{translator("questionBank.bulkEdit")}</Text>
               <CaretDownOutlined className="rs-org-btn-grey-right-icon" />
             </AntdButton>
 
@@ -118,9 +118,7 @@ const QuestionBankComponent: React.FC<IQuestionBankComponent> = ({
                 e.preventDefault();
               }}
             >
-              <Text className="rs-org-btn-grey-text fs-0.75 fw-medium">
-                {translator("questionBank.importQuestion")}
-              </Text>
+              <Text className="rs-org-btn-grey-text fs-3 fw-medium">{translator("questionBank.importQuestion")}</Text>
             </AntdButton>
 
             <AntdButton
@@ -131,9 +129,7 @@ const QuestionBankComponent: React.FC<IQuestionBankComponent> = ({
                 e.preventDefault();
               }}
             >
-              <Text className="rs-org-btn-grey-text fs-0.75 fw-medium">
-                {translator("questionBank.assignToCourse")}
-              </Text>
+              <Text className="rs-org-btn-grey-text fs-3 fw-medium">{translator("questionBank.assignToCourse")}</Text>
             </AntdButton>
           </AntdFlex>
         </AntdFlex>

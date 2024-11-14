@@ -222,7 +222,7 @@
         "mapSubFaculty": "Map Sub-faculty of Study",
         "facultyRequired": "Faculty of study is required",
         "minCharactersRequired": "Faculty name must be at least 3 characters",
-        "subFacultyRequired": "Sub-Faculty of study is required",
+        "subFacultyRequired": "Sub-faculty of study is required",
         "subFacultyMinRequired": "Please select at least one sub-faculty",
         "facultyOfStudyPlaceholder": "Enter faculty of study",
         "subFacultyPlaceholder": "Select sub-faculty of study"
@@ -436,7 +436,7 @@
       "departmentCodeCharacter": "Department Code must be Four alphanumeric characters",
       "eduLevelRequired": "Education Level is required",
       "facultyRequired": "Faculty of Study is required",
-      "subFacultyRequired": "Sub Faculty of Study is required",
+      "subFacultyRequired": "Sub-faculty of Study is required",
       "commencementYearRequired": "Commencement Year is required",
       "eduUnitRequired": "Education Unit is required",
       "educationUnit": "Educational Unit",
@@ -1054,7 +1054,7 @@
         "accessRecordTitle": "Employee Details",
         "selectionTitle": "Selections",
         "createButton": "Create",
-        "nextButton": "Next",
+        "nextButton": "Continue",
         "cancelButton": "Cancel",
         "importButton": "Import",
         "employeeInformationStep": "Employee Information",
@@ -1105,7 +1105,7 @@
         "employeeStatusDetailsTitle": "Employee Status Details",
         "numberPreferenceTitle": "Employee Number Preference",
         "saveButtonText": "Save",
-        "personalInformationTitle": "Personal information",
+        "personalInformationTitle": "Personal Information",
         "contactInformationTitle": "Contact Information",
         "firstNameField": "First Name",
         "firstNamePlaceholder": "Enter First Name",
@@ -1219,7 +1219,7 @@
       "invalidEmail": "This email is invalid",
       "placeholder": {
         "search": "Search by Name or Employee No.",
-        "mail": "Enter new Email Id",
+        "mail": "Enter new Email ID",
         "msg": "This field is required"
       }
     }

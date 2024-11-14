@@ -69,10 +69,10 @@ const CreateEmployeeInformationModalBody: React.FC<IEmployeeInformationCreateMod
             ]}
           />
         </AntdFlex>
-        <AntdFlex vertical className="pt-3.5">
+        <AntdFlex vertical className="pt-3.5" gap={16}>
           {/* Personal information */}
           <Title level={5}>{translator("employee.employeeRecord.modal.personalInformationTitle")}</Title>
-          <AntdRow gutter={50}>
+          <AntdRow gutter={50} className="px-0.5">
             {employeesFormFields?.first_name?.is_include && (
               <AntdCol span={8}>
                 <CustomAsteriskMark value={translator("employee.employeeRecord.modal.firstNameField")} />
@@ -174,12 +174,12 @@ const CreateEmployeeInformationModalBody: React.FC<IEmployeeInformationCreateMod
                 </Item>
               </AntdCol>
             )}
+            <AntdDivider className="m-0" />
           </AntdRow>
-          <AntdDivider />
 
           {/* Contact Information */}
           <Title level={5}>{translator("employee.employeeRecord.modal.contactInformationTitle")}</Title>
-          <AntdRow gutter={50}>
+          <AntdRow gutter={50} className="px-0.5">
             {employeesFormFields?.personal_email?.is_include && (
               <AntdCol span={8}>
                 <CustomAsteriskMark value={translator("employee.employeeRecord.modal.personalEmailField")} />

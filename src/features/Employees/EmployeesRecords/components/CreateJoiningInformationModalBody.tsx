@@ -75,10 +75,10 @@ const JoiningInformationCreateModalBody: React.FC<ICreateJoiningInformationModal
             ]}
           />
         </AntdFlex>
-        <AntdFlex vertical className="pt-3.5">
+        <AntdFlex vertical className="pt-3.5" gap={16}>
           {/* Joining Details */}
           <Title level={5}>{translator("employee.employeeRecord.modal.joiningDetailsTitle")}</Title>
-          <AntdRow gutter={50}>
+          <AntdRow gutter={50} className="px-0.5">
             {employeesFormFields?.appointment_date?.is_include && (
               <AntdCol span={8}>
                 <CustomAsteriskMark value={translator("employee.employeeRecord.modal.appointmentDateField")} />
@@ -149,12 +149,12 @@ const JoiningInformationCreateModalBody: React.FC<ICreateJoiningInformationModal
                 </Item>
               </AntdCol>
             )}
+            <AntdDivider className="m-0" />
           </AntdRow>
-          <AntdDivider />
 
           {/* Appointment Details */}
           <Title level={5}>{translator("employee.employeeRecord.modal.appointmentDetailsTitle")}</Title>
-          <AntdRow gutter={50}>
+          <AntdRow gutter={50} className="px-0.5">
             {employeesFormFields?.employee_type?.is_include && (
               <AntdCol span={8}>
                 <CustomAsteriskMark value={translator("employee.employeeRecord.modal.employeeTypeField")} />
@@ -255,12 +255,12 @@ const JoiningInformationCreateModalBody: React.FC<ICreateJoiningInformationModal
                 />
               </Item>
             </AntdCol>
+            <AntdDivider className="m-0" />
           </AntdRow>
-          <AntdDivider />
 
           {/* Employee Status Details */}
           <Title level={5}>{translator("employee.employeeRecord.modal.employeeStatusDetailsTitle")}</Title>
-          <AntdRow gutter={50}>
+          <AntdRow gutter={50} className="px-0.5">
             {employeesFormFields?.employment_status?.is_include && (
               <AntdCol span={8}>
                 <AntdFlex gap={4}>

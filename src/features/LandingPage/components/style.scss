@@ -1,5 +1,5 @@
-@import "@/assets/styles/core";
-@import "@/assets/styles/utilities";
+@use "@/assets/styles/variables" as *;
+@use "@/assets/styles/utilities" as *;
 
 //Access List Page
 %bg-properties {
