@@ -117,6 +117,7 @@ const Settings: React.FC = () => {
               />
             </AntdFlex>
             <AntdList
+              className="flex-1 ovf-y"
               bordered={false}
               dataSource={menuOptions}
               renderItem={(item) => (
