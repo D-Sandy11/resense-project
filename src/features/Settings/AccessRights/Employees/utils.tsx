@@ -4,7 +4,9 @@ import EmployeeActionPopOverContainer from "./containers/EmployeeActionPopOverCo
 import { IAccessEmployeeColumns } from "./employee";
 import { ISystemConstantsData } from "@/shared/SystemConstant/systemConstant";
 
-export const employeesColumns = (systemConstants: ISystemConstantsData): IAccessEmployeeColumns[] => [
+export const employeesColumns = (
+  systemConstants: ISystemConstantsData | Record<string, never>,
+): IAccessEmployeeColumns[] => [
   {
     title: translator("employee.employeeRecord.columnTitle.employeeName"),
     dataIndex: ["attributes", "display_name"],
