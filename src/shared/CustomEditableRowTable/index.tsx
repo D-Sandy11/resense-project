@@ -169,12 +169,12 @@ export const CustomEditableRowTable = <T extends object>({
     handleSave({ ...record, is_default: true });
   };
 
-  // const components = {
-  //   body: {
-  //     row: EditableRow,
-  //     cell: EditableCell,
-  //   },
-  // };
+  const components = {
+    body: {
+      row: EditableRow,
+      cell: EditableCell,
+    },
+  };
 
   const mergedColumns = columns.map((col) => {
     if (!col.editable || isViewMode) {
@@ -233,6 +233,10 @@ export const CustomEditableRowTable = <T extends object>({
 
   const finalColumns = showActions && !isViewMode ? [...mergedColumns, actionColumn] : mergedColumns;
 
+  console.log("finalColumns", finalColumns);
+  console.log("mergedColumns", mergedColumns);
+  console.log("data", data);
+
   return (
     <CustomTable<T>
       rowSelection={
@@ -252,13 +256,13 @@ export const CustomEditableRowTable = <T extends object>({
           : undefined
       }
       className={`rs-org-table-with-footer class-details-table ${className}`}
-      //components={components}
-      components={{
-        body: {
-          row: EditableRow,
-          cell: (props: any) => <EditableCell {...props} isViewMode={isViewMode} />,
-        },
-      }}
+      components={components}
+      // components={{
+      //   body: {
+      //     row: EditableRow,
+      //     cell: (props: any) => <EditableCell {...props} isViewMode={isViewMode} />,
+      //   },
+      // }}
       dataSource={data}
       columns={finalColumns as any}
       {...otherProps}
