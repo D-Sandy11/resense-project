@@ -133,7 +133,7 @@ export const accessRightsColumns = (
     align: "center" as AlignType,
   },
   {
-    title: translator("accessTightsTable.freez"),
+    title: translator("accessTightsTable.freeze"),
     dataIndex: "can_freeze",
     key: "can_freeze",
     render: (value: AccessRightEnum, record: IModuleData) =>
@@ -154,7 +154,7 @@ export const accessRightsColumns = (
     align: "center" as AlignType,
   },
   {
-    title: translator("accessTightsTable.unfreez"),
+    title: translator("accessTightsTable.unfreeze"),
     dataIndex: "can_unfreeze",
     key: "can_unfreeze",
     render: (value: AccessRightEnum, record: IModuleData) =>
