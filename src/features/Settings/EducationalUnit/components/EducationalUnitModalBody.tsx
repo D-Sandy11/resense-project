@@ -25,7 +25,8 @@ const EducationalUnitModalBody: React.FC<IEducationalUnitModal> = ({
       {isDeleteAction ? (
         <AntdFlex>
           <AntdTypography.Text>
-            {translator("deleteConfirmationModalMsg")} {humanizeText(initialValues?.name || "")} ?
+            {translator("deleteConfirmationModalMsg")}{" "}
+            <AntdTypography.Text strong>{initialValues?.name || ""}</AntdTypography.Text>?
           </AntdTypography.Text>
         </AntdFlex>
       ) : (
