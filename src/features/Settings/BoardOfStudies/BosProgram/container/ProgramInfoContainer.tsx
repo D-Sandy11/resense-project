@@ -29,8 +29,6 @@ import programApi, {
   useFetchProgramQuery,
   useFetchYearOfImplementationOptionsQuery,
   useValidateProgramNameMutation,
-  useBosListQuery,
-  useBosProgramListQuery,
   useLazyBosProgramDataQuery,
 } from "@/features/Settings/BoardOfStudies/BosProgram/api";
 
@@ -55,6 +53,7 @@ import { useDeleteDocumentsMutation } from "@/shared/DigitalOceanDocsUtils/api";
 import { s3ClientSingleton } from "@/shared/DigitalOceanDocsUtils/Containers/S3Client";
 import { IUploadedFile } from "../../program";
 import { DELETE_BUTTON } from "@/assets/all-svg";
+import { useBosListQuery, useBosProgramListQuery } from "@/features/Settings/Programs/api";
 
 const {
   PROGRAM_NAME,
