@@ -88,7 +88,7 @@ interface IProgramInfoModal {
   status: string | undefined;
   handleBlunodeProgramChanged: () => void;
   selectedDocument: any;
-  isCBCSCheck: any;
+  isCBCSCheck: boolean;
 }
 const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
   programTypesOptions,
@@ -551,94 +551,97 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
       </AntdFlex>
 
       {/* Implementation of CBCS/ Elective Course Details */}
-      <AntdFlex vertical className="px-0.5">
-        <AntdRow gutter={152}>
-          <AntdCol span={8}>
-            <CustomAsteriskMark
-              value={translator("settings.program.programInfo.label.cbcsElectiveSystem")}
-              textClassName="fs-3 form-label-text mb-0"
-            />
-            <AntdForm.Item
-              name={CBCS_OR_ELECTIVE_COURSE}
-              rules={[
-                {
-                  required: !isDraft && !isViewMode,
-                  message: translator("settings.program.programInfo.message.cbcsElectiveSystem"),
-                },
-              ]}
-            >
-              <AntdRadio.Group disabled={isViewMode}>
-                <AntdRadio value={true}>{translator("settings.program.programInfo.yes")}</AntdRadio>
-                <AntdRadio value={false}>{translator("settings.program.programInfo.no")}</AntdRadio>
-              </AntdRadio.Group>
-            </AntdForm.Item>
-          </AntdCol>
+      <AntdFlex vertical gap={20}>
+        <AntdTypography.Text className="fs-5 fw-medium">
+          {translator("settings.program.programInfo.cbcsElectiveSystem")}
+        </AntdTypography.Text>
 
-          <AntdCol span={8}>
-            <CustomAsteriskMark
-              value={translator("settings.program.programInfo.label.yearOfImplementation")}
-              hidden={!isCBCSCheck}
-            />
-            <AntdForm.Item
-              required
-              name={YEAR_OF_IMPLEMENTATION}
-              rules={[
-                {
-                  required: !isDraft && !isViewMode,
-                  message: translator("settings.program.programInfo.message.yearOfImplementation"),
-                },
-              ]}
-              validateTrigger={["onBlur", "onChange"]}
-              hidden={!isCBCSCheck}
-            >
-              <AntdSelect disabled={isViewMode} options={yearOfImplementationOptions} />
-            </AntdForm.Item>
-          </AntdCol>
-
-          <AntdCol span={8} hidden={!isCBCSCheck}>
-            <AntdForm.Item
-              name={DOCUMENT}
-              label={translator("settings.program.programInfo.label.documentUpload")}
-              hidden={!isCBCSCheck}
-            >
-              <AntdUpload
-                disabled={isViewMode}
-                beforeUpload={beforeUpload}
-                accept=".pdf,.doc,.docx,.txt,"
-                onChange={onFileChange}
-                fileList={selectedDocument}
-                multiple
-                itemRender={() => null}
+        <AntdFlex vertical className="px-0.5">
+          <AntdRow gutter={152}>
+            <AntdCol span={8}>
+              <CustomAsteriskMark
+                value={translator("settings.program.programInfo.label.cbcsElectiveSystem")}
+                textClassName="fs-3 form-label-text mb-0"
+              />
+              <AntdForm.Item
+                name={CBCS_OR_ELECTIVE_COURSE}
+                rules={[
+                  {
+                    required: !isDraft && !isViewMode,
+                    message: translator("settings.program.programInfo.message.cbcsElectiveSystem"),
+                  },
+                ]}
               >
-                <AntdButton icon={<UploadOutlined />} disabled={isViewMode}>
-                  {translator("settings.program.programInfo.button.uploadBtn")}
-                </AntdButton>
-              </AntdUpload>
-              <AntdTypography.Text type="secondary" className="fs-3">
-                {translator("visiosnAndMission.universityOrInstitue.maximunupload")}{" "}
-              </AntdTypography.Text>
-              {customItemRender()}
-            </AntdForm.Item>
-          </AntdCol>
-
-          {isDeleteDocModalOpen && (
-            <CustomModal
-              title={translator("documents.deleteModalTitle")}
-              isOpen={isDeleteDocModalOpen}
-              closable={false}
-              footer={null}
-              width={700}
-              primaryButtonText={translator("documents.delete")}
-              cancelText={translator("documents.cancel")}
-              handlePrimaryButtonClick={onConfirmDocumentDeleteClick}
-              handleOnCancel={handleCancelDocModalClick}
-              isDanger={true}
-              className="rs-org-modal rs-org-modal-sm"
-            >
-              {translator("documents.deleteModalContent")}
-            </CustomModal>
-          )}
-        </AntdRow>
+                <AntdRadio.Group disabled={isViewMode}>
+                  <AntdRadio value={true}>{translator("settings.program.programInfo.yes")}</AntdRadio>
+                  <AntdRadio value={false}>{translator("settings.program.programInfo.no")}</AntdRadio>
+                </AntdRadio.Group>
+              </AntdForm.Item>
+            </AntdCol>
+            <AntdCol span={8}>
+              <CustomAsteriskMark
+                value={translator("settings.program.programInfo.label.yearOfImplementation")}
+                hidden={!isCBCSCheck}
+              />
+              <AntdForm.Item
+                required
+                name={YEAR_OF_IMPLEMENTATION}
+                rules={[
+                  {
+                    required: !isDraft && !isViewMode,
+                    message: translator("settings.program.programInfo.message.yearOfImplementation"),
+                  },
+                ]}
+                validateTrigger={["onBlur", "onChange"]}
+                hidden={!isCBCSCheck}
+              >
+                <AntdSelect disabled={isViewMode} options={yearOfImplementationOptions} />
+              </AntdForm.Item>
+            </AntdCol>
+            <AntdCol span={8}>
+              <AntdForm.Item
+                name={DOCUMENT}
+                label={translator("settings.program.programInfo.label.documentUpload")}
+                hidden={!isCBCSCheck}
+              >
+                <AntdUpload
+                  disabled={isViewMode}
+                  beforeUpload={beforeUpload}
+                  accept=".pdf,.doc,.docx,.txt,"
+                  onChange={onFileChange}
+                  fileList={selectedDocument}
+                  multiple
+                  itemRender={() => null}
+                >
+                  <AntdButton icon={<UploadOutlined />} disabled={isViewMode}>
+                    {translator("settings.program.programInfo.button.uploadBtn")}
+                  </AntdButton>
+                </AntdUpload>
+                <AntdTypography.Text type="secondary" className="fs-3">
+                  {translator("visiosnAndMission.universityOrInstitue.maximunupload")}{" "}
+                </AntdTypography.Text>
+                {customItemRender()}
+              </AntdForm.Item>
+            </AntdCol>
+            {isDeleteDocModalOpen && (
+              <CustomModal
+                title={translator("documents.deleteModalTitle")}
+                isOpen={isDeleteDocModalOpen}
+                closable={false}
+                footer={null}
+                width={700}
+                primaryButtonText={translator("documents.delete")}
+                cancelText={translator("documents.cancel")}
+                handlePrimaryButtonClick={onConfirmDocumentDeleteClick}
+                handleOnCancel={handleCancelDocModalClick}
+                isDanger={true}
+                className="rs-org-modal rs-org-modal-sm"
+              >
+                {translator("documents.deleteModalContent")}
+              </CustomModal>
+            )}
+          </AntdRow>
+        </AntdFlex>
       </AntdFlex>
     </AntdFlex>
   );
