@@ -233,10 +233,6 @@ export const CustomEditableRowTable = <T extends object>({
 
   const finalColumns = showActions && !isViewMode ? [...mergedColumns, actionColumn] : mergedColumns;
 
-  console.log("finalColumns", finalColumns);
-  console.log("mergedColumns", mergedColumns);
-  console.log("data", data);
-
   return (
     <CustomTable<T>
       rowSelection={
@@ -257,6 +253,7 @@ export const CustomEditableRowTable = <T extends object>({
       }
       className={`rs-org-table-with-footer class-details-table ${className}`}
       components={components}
+      // TODO: for future reference
       // components={{
       //   body: {
       //     row: EditableRow,

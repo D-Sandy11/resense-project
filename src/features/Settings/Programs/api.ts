@@ -50,8 +50,7 @@ const programApi = createApi({
     BosList: builder.query<any, any>({
       query: (data) => ({
         url: BOS_PROGRAM_API_ENDPOINTS.BOS_DROPDOWN,
-        method: GET, // const { data: BosDropdownData } = useBosProgramDataQuery({});
-
+        method: GET,
         data,
       }),
     }),
