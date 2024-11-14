@@ -178,21 +178,6 @@ const programApi = createApi({
         method: GET,
       }),
     }),
-    BosProgramList: builder.query<any, any>({
-      query: (data) => ({
-        url: BOS_PROGRAM_API_ENDPOINTS.PROGRAM_DROPDOWN,
-        method: GET,
-        data,
-      }),
-    }),
-    BosList: builder.query<any, any>({
-      query: (data) => ({
-        url: BOS_PROGRAM_API_ENDPOINTS.BOS_DROPDOWN,
-        method: GET, // const { data: BosDropdownData } = useBosProgramDataQuery({});
-
-        data,
-      }),
-    }),
     BosProgramData: builder.query<any, any>({
       query: (data) => ({
         url: `${BOS_PROGRAM_API_ENDPOINTS.GET_BOS_DATA}/${data?.uid}`,
@@ -225,8 +210,6 @@ export const {
   useValidateProgramNameMutation,
   useFetchAdditionalProgramDetailsQuery,
   useFetchAffiliationTypeOptionsQuery,
-  useBosProgramListQuery,
-  useBosListQuery,
   useBosProgramDataQuery,
   useLazyBosProgramDataQuery,
 } = programApi;
