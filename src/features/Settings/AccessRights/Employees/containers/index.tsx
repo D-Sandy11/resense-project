@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import React, { useEffect, useState } from "react";
+import { skipToken } from "@reduxjs/toolkit/query";
 
 import EmployeesComponent from "@/features/Settings/AccessRights/Employees/components/index";
 
@@ -9,11 +10,6 @@ import {
   useGetMultipleEmployeesListQuery,
   useUpdateMultipleAccessRightsMutation,
 } from "@/features/Settings/AccessRights/Employees/api";
-import { skipToken } from "@reduxjs/toolkit/query";
-
-import { employeesColumns, filterData } from "@/features/Settings/AccessRights/Employees/utils";
-import { IDropdownValues } from "@/features/Employees/EmployeesRecords/employeeRecord";
-import { IFilterValues } from "@/features/Settings/AccessRights/Employees/employee";
 import {
   useGetAccessRightsQuery,
   useUpdateAccessRightsMutation,
@@ -24,6 +20,12 @@ import {
   formatAccessRightsToApiData,
   transformAccessRightsData,
 } from "@/shared/AccessRightsTable/FormatAccessRights";
+
+import { employeesColumns, filterData } from "@/features/Settings/AccessRights/Employees/utils";
+import useSystemConstantsData from "@/shared/SystemConstant/useSystemConstantsData";
+
+import { IDropdownValues } from "@/features/Employees/EmployeesRecords/employeeRecord";
+import { IFilterValues } from "@/features/Settings/AccessRights/Employees/employee";
 
 const Employees: React.FC = () => {
   // Search Filter
@@ -58,6 +60,8 @@ const Employees: React.FC = () => {
     filterString,
   });
 
+  const systemConstantsData = useSystemConstantsData();
+
   //Query to fetch dropdown list
   const { data: employeeDropdownList } = useFetchEmployeeDropdownListQuery();
 
@@ -65,7 +69,7 @@ const Employees: React.FC = () => {
   const { data: multipleEmployeesList } = useGetMultipleEmployeesListQuery(isModalOpen ? { employeesUids } : skipToken);
 
   // function to handle the filtered columns for the table
-  const filteredColumns = employeesColumns().map((col) => {
+  const filteredColumns = employeesColumns(systemConstantsData).map((col) => {
     const filterInfo: { key: string; title: string; items?: string } | undefined = filterData().find(
       (filter) => filter.key === col.key,
     );

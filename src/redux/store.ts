@@ -56,6 +56,7 @@ import curriculumSchemesApi from "@/features/Academics/ProgramManagement/Curricu
 import minorQualificationTitlesApi from "@/features/Settings/AcademicMasters/MinorQualificationTitles/api";
 import batchSchemeMappingApi from "@/features/Academics/ProgramManagement/BatchSchemeMapping/api";
 import bosProgramApi from "@/features/Settings/BoardOfStudies/BosProgram/api";
+import systemConstantsApi from "@/shared/SystemConstant/api";
 
 const preloadedState = {
   login: local.getItem(LOGGED_IN_USER) || initialState,
@@ -116,6 +117,7 @@ const store = configureStore({
       minorQualificationTitlesApi.middleware,
       batchSchemeMappingApi.middleware,
       bosProgramApi.middleware,
+      systemConstantsApi.middleware,
     ]),
   devTools: true,
 });

@@ -52,12 +52,15 @@ import castesApi from "@/features/Employees/EmployeesSettings/Masters/Castes/api
 import employeeNumberSeriesApi from "@/features/Employees/EmployeesSettings/Masters/EmployeeNumberSeries/api";
 import academicHolidaysApi from "@/features/Academics/TimeTable/AcademicHolidays/api";
 import bosProgramApi from "@/features/Settings/BoardOfStudies/BosProgram/api";
+import systemConstantsApi from "@/shared/SystemConstant/api";
+import { systemConstantsReducer } from "@/shared/SystemConstant/slice";
 
 const rootReducer = combineReducers({
   login: loginReducer,
   sidebar: sidebarReducer,
   notification: notificationReducer,
   tools: toolsReducer,
+  systemConstants: systemConstantsReducer,
   [loginApi.reducerPath]: loginApi.reducer,
   [adminApi.reducerPath]: adminApi.reducer,
   [bankAccountApi.reducerPath]: bankAccountApi.reducer,
@@ -104,6 +107,7 @@ const rootReducer = combineReducers({
   [minorQualificationTitlesApi.reducerPath]: minorQualificationTitlesApi.reducer,
   [batchSchemeMappingApi.reducerPath]: batchSchemeMappingApi.reducer,
   [bosProgramApi.reducerPath]: bosProgramApi.reducer,
+  [systemConstantsApi.reducerPath]: systemConstantsApi.reducer,
 });
 
 export default rootReducer;
