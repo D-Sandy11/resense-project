@@ -33,7 +33,7 @@ const BOSMinorsBody: React.FC<IBOSMinorsBody> = ({
     <AntdFlex vertical className="flex-1 ovf-y">
       <AntdFlex className="ml-1 mt-1">{translator("programManagement.bos-minors.title")}</AntdFlex>
       {/* Create button */}
-      <AntdFlex justify="end" className="mr-1">
+      <AntdFlex justify="end" className="mr-1 mb-1">
         <AntdButton onClick={toggleModalOpen}> {translator("programManagement.bos-minors.createBOS")}</AntdButton>
       </AntdFlex>
       {/* Honors Table Section */}

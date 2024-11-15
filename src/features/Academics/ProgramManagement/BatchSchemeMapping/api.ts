@@ -18,7 +18,7 @@ import {
   IFetchProgramsResponseData,
   IGetCurriculumSchemesPayload,
   IUpdateBatchSchemeMappingPayload,
-} from "./BatchSchemeMapping";
+} from "@/features/Academics/ProgramManagement/BatchSchemeMapping/BatchSchemeMapping";
 
 const { BATCH_SCHEME_MAPPING_TAG } = API_TAG_TYPES;
 

@@ -1,11 +1,14 @@
 import translator from "@/i18n/translator";
 
-import BatchSchemeMappingActionPopoverContainer from "./container/BatchSchemeMappingActionPopoverContainer";
+import BatchSchemeMappingActionPopoverContainer from "@/features/Academics/ProgramManagement/BatchSchemeMapping/container/BatchSchemeMappingActionPopoverContainer";
 
-import { IBatchSchemeMappingColumns, IBatchSchemeMappingResponseData } from "./BatchSchemeMapping";
+import {
+  IBatchSchemeMappingColumns,
+  IBatchSchemeMappingResponseData,
+} from "@/features/Academics/ProgramManagement/BatchSchemeMapping/BatchSchemeMapping";
 
 import { LEFT, RIGHT } from "@/shared/CustomColumnSelector/constants";
-import { EDIT, UPDATE_BATCH_SCHEME } from "./constants";
+import { EDIT, UPDATE_BATCH_SCHEME } from "@/features/Academics/ProgramManagement/BatchSchemeMapping/constants";
 
 export const batchSchemeMappingList = (isCurriculumSchemePresent: boolean) => [
   {
