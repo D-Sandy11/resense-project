@@ -900,10 +900,10 @@ export const validateDetails1 = (fieldName: string, radioValue: string = "b_no")
 export const updatedFormValuesOnBosChange = (programData: any | undefined, processedData: any | undefined) => {
   const initialValues = {
     // Step 1
-    //[PROGRAM_NAME]: programData?.[PROGRAM_NAME],
+    // [PROGRAM_NAME]: programData?.[PROGRAM_NAME],
     [PROGRAM_TYPE]: programData?.[PROGRAM_TYPE],
-    //[EDUCATION_LEVEL]: programData?.[EDUCATION_LEVEL],
-    //[DEPARTMENT]: programData?.[DEPARTMENT],
+    [EDUCATION_LEVEL]: programData?.[EDUCATION_LEVEL],
+    [DEPARTMENT]: programData?.[DEPARTMENT],
     [BLUNODE_PROGRAM_CODE]: programData?.[BLUNODE_PROGRAM_CODE],
     [COMMENCEMENT_YEAR]: programData?.[COMMENCEMENT_YEAR],
     [CLOSURE_YEAR]: programData?.[CLOSURE_YEAR],

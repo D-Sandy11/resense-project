@@ -34,7 +34,8 @@ export const FORM_KEYS = {
   YEAR_OF_IMPLEMENTATION: "cbcs_implementation_year",
   DOCUMENT: "documents", //"cbcs_doc_url",
   CLOSURE_YEAR: "closure_year",
-  IS_MAP_TO_BOS_PROGRAM: "map_to_bos_program",
+  IS_MAP_TO_BOS_PROGRAM: "mapped_to_bos_program",
+  BOS_PROGRAM: "bos_program_uid", //"bos_program",
 
   // step 2
   PROGRAM_STRUCTURE: "program_structure_uid",

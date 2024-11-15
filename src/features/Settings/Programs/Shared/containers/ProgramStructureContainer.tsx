@@ -16,7 +16,7 @@ import {
 import { yesOrNoSelectOptions } from "@/features/Settings/utils";
 import { getLabelFromValue } from "@/utils/mapKeyWithLabels";
 
-const { PROGRAM_STRUCTURE, FY_ACADEMICS_APPLICABLE } = FORM_KEYS;
+const { PROGRAM_STRUCTURE, FY_ACADEMICS_APPLICABLE, IS_MAP_TO_BOS_PROGRAM, BOS_PROGRAM } = FORM_KEYS;
 
 interface IProgramStructureContainer {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -27,6 +27,11 @@ interface IProgramStructureContainer {
 const ProgramStructureContainer: React.FC<IProgramStructureContainer> = ({ form, status, isViewMode }) => {
   const isActiveStatus = status === PROGRAM_STATUS.ACTIVE;
   const isInactiveStatus = status === PROGRAM_STATUS.CLOSED;
+
+  const isMappedWithBosProgram =
+    form.getFieldValue(IS_MAP_TO_BOS_PROGRAM) == true && form.getFieldValue(BOS_PROGRAM) !== "";
+
+  console.log("ak isMappedWithBosProgram", isMappedWithBosProgram);
 
   // Selected field values
   const [selectedProgramStructure, setSelectedProgramStructure] = useState<string | null>(

@@ -117,6 +117,7 @@ const DepartmentLevel: React.FC = () => {
     const documentValues = values[FORM_KEYS.DOCUMENT];
     //Make POST call If currentStep === 0 && apiContextValue === null else make PUT call
     if (currentStep === 0 && apiContextValue === null) {
+      console.log("values of first step in program", values);
       const response: any = await createProgram({
         data: {
           program: {
