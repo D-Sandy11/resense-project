@@ -88,6 +88,7 @@ interface IProgramInfoModal {
   status: string | undefined;
   handleBlunodeProgramChanged: () => void;
   selectedDocument: any;
+  isCBCSCheck: boolean;
 }
 const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
   programTypesOptions,
@@ -125,6 +126,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
   status,
   handleBlunodeProgramChanged,
   selectedDocument,
+  isCBCSCheck,
 }) => {
   //To check if FyAcademicsApplicable applicable or not
   const isFyAcademicsApplicable = selectedEducationLevel === UG_KEY;
@@ -577,23 +579,31 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
               </AntdForm.Item>
             </AntdCol>
             <AntdCol span={8}>
-              <CustomAsteriskMark value={translator("settings.program.programInfo.label.yearOfImplementation")} />
+              <CustomAsteriskMark
+                value={translator("settings.program.programInfo.label.yearOfImplementation")}
+                hidden={!isCBCSCheck}
+              />
               <AntdForm.Item
                 required
                 name={YEAR_OF_IMPLEMENTATION}
                 rules={[
                   {
-                    required: !isDraft && !isViewMode,
+                    required: !isDraft && !isViewMode && isCBCSCheck,
                     message: translator("settings.program.programInfo.message.yearOfImplementation"),
                   },
                 ]}
                 validateTrigger={["onBlur", "onChange"]}
+                hidden={!isCBCSCheck}
               >
                 <AntdSelect disabled={isViewMode} options={yearOfImplementationOptions} />
               </AntdForm.Item>
             </AntdCol>
             <AntdCol span={8}>
-              <AntdForm.Item name={DOCUMENT} label={translator("settings.program.programInfo.label.documentUpload")}>
+              <AntdForm.Item
+                name={DOCUMENT}
+                label={translator("settings.program.programInfo.label.documentUpload")}
+                hidden={!isCBCSCheck}
+              >
                 <AntdUpload
                   disabled={isViewMode}
                   beforeUpload={beforeUpload}
