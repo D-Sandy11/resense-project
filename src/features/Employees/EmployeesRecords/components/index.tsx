@@ -15,6 +15,7 @@ import {
   AntdInput,
   AntdRow,
   AntdTypography,
+  Breadcrumb,
   Typography,
 } from "@/core/AntdWrappers";
 import { CaretDownOutlined, DownloadOutlined, ProfileFilled, SearchOutlined } from "@/core/AntdIconsWrappers";
@@ -77,9 +78,24 @@ const EmployeeComponent: React.FC<IEmployeeComponent> = ({
     <AntdFlex vertical gap={12} className="flex-1 ovf-y">
       {/* Header Section */}
       <AntdFlex justify="space-between" align="center">
-        <AntdTypography.Title level={5} className="fw-bold">
-          {translator("employee.employeeRecord.title")}
-        </AntdTypography.Title>
+        <AntdFlex>
+          <AntdTypography.Title level={5} className="fw-bold">
+            {translator("employee.employeeRecord.title")}
+          </AntdTypography.Title>
+          <Breadcrumb
+            className="ml-1 pt-0.25"
+            style={{ fontSize: "12px" }}
+            items={[
+              {
+                title: translator("employee.employeeRecord.parentTitle"),
+              },
+              {
+                title: <span style={{ color: "blue" }}>{translator("employee.employeeRecord.title")}</span>,
+              },
+            ]}
+          />
+        </AntdFlex>
+
         <AntdButton type="primary" onClick={handleCreateClick}>
           {translator("employee.employeeRecord.createButton")}
         </AntdButton>
