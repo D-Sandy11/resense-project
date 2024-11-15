@@ -1,5 +1,5 @@
 import React from "react";
-import { AntdCol, AntdFlex, AntdForm, AntdInput, AntdRow, AntdTypography } from "@/core/AntdWrappers";
+import { AntdCol, AntdFlex, AntdForm, AntdInput, AntdRow, AntdTypography, Breadcrumb } from "@/core/AntdWrappers";
 import { CustomTable } from "@/shared/CustomTable";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import translator from "@/i18n/translator";
@@ -27,9 +27,26 @@ const FormFieldComponent: React.FC<IFormFieldProps> = ({
   return (
     <AntdFlex vertical gap={20} className="flex-1 ovf-y">
       <AntdFlex justify="space-between" align="center" className="mb-0.25">
-        <AntdTypography.Title level={5} className="fw-bold">
-          {translator("employeeFormFields.title")}
-        </AntdTypography.Title>
+        <AntdFlex>
+          <AntdTypography.Title level={5} className="fw-bold">
+            {translator("employeeFormFields.title")}
+          </AntdTypography.Title>
+          <Breadcrumb
+            className="ml-1 pt-0.25"
+            style={{ fontSize: "12px" }}
+            items={[
+              {
+                title: translator("employee.employeeRecord.parentTitle"),
+              },
+              {
+                title: translator("employeeFormFields.settingTitle"),
+              },
+              {
+                title: <span style={{ color: "blue" }}>{translator("employeeFormFields.title")}</span>,
+              },
+            ]}
+          />
+        </AntdFlex>
       </AntdFlex>
       <AntdFlex vertical className="fs-2" gap="small">
         <Text className="fs-3" style={{ color: themeConfig.token.secondaryGrey }}>

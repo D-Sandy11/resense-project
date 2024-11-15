@@ -6,7 +6,7 @@ import AppointmentTypesContainer from "@/features/Employees/EmployeesSettings/Ma
 
 import CustomTabs from "@/shared/CustomTab";
 
-import { AntdFlex, AntdTypography } from "@/core/AntdWrappers";
+import { AntdFlex, AntdTypography, Breadcrumb } from "@/core/AntdWrappers";
 
 import translator from "@/i18n/translator";
 
@@ -96,9 +96,26 @@ const EmployeeMastersContainer: React.FC = () => {
   return (
     <AntdFlex vertical gap={20} className="flex-1 ovf-y">
       <AntdFlex justify="space-between" align="center">
-        <AntdTypography.Title level={5} className="fw-bold">
-          {translator("employeeMasters.title")}
-        </AntdTypography.Title>
+        <AntdFlex>
+          <AntdTypography.Title level={5} className="fw-bold">
+            {translator("employeeMasters.title")}
+          </AntdTypography.Title>
+          <Breadcrumb
+            className="ml-1 pt-0.25"
+            style={{ fontSize: "12px" }}
+            items={[
+              {
+                title: translator("employee.employeeRecord.parentTitle"),
+              },
+              {
+                title: translator("employeeFormFields.settingTitle"),
+              },
+              {
+                title: <span style={{ color: "blue" }}>{translator("employeeMasters.title")}</span>,
+              },
+            ]}
+          />
+        </AntdFlex>
       </AntdFlex>
       <AntdFlex className="flex-1 ovf-y flex-column rs-page-content">
         <AntdFlex className="flex-column p-rel mh100 ovf-y">
