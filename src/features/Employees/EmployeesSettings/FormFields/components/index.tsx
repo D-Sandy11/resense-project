@@ -42,7 +42,11 @@ const FormFieldComponent: React.FC<IFormFieldProps> = ({
                 title: translator("employeeFormFields.settingTitle"),
               },
               {
-                title: <span style={{ color: "blue" }}>{translator("employeeFormFields.title")}</span>,
+                title: (
+                  <Text className="fs-3" style={{ color: "blue" }}>
+                    {translator("employeeFormFields.title")}
+                  </Text>
+                ),
               },
             ]}
           />
