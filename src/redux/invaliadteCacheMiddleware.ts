@@ -44,6 +44,8 @@ import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
 import academicHolidaysApi from "@/features/Academics/TimeTable/AcademicHolidays/api";
 import curriculumSchemesApi from "@/features/Academics/ProgramManagement/CurriculumScheme/api";
 import minorQualificationTitlesApi from "@/features/Settings/AcademicMasters/MinorQualificationTitles/api";
+import programApi from "@/features/Settings/Programs/api";
+import bosProgramApi from "@/features/Settings/BoardOfStudies/BosProgram/api";
 
 // TODO: just mismatching single type, if anyone can fix this just do it or we'll fix this after UAT deployment
 
@@ -138,6 +140,8 @@ const invalidateCacheMiddleware = (storeAPI: any) => (next: any) => (action: any
     storeAPI.dispatch(curriculumSchemesApi.util.invalidateTags([FETCH_CURRICULUM_SCHEMES]));
     storeAPI.dispatch(minorQualificationTitlesApi.util.invalidateTags([MINOR_QUAL_LIST]));
     storeAPI.dispatch(minorQualificationTitlesApi.util.invalidateTags([MINOR_QUAL]));
+    storeAPI.dispatch(programApi.util.invalidateTags(["programList"]));
+    storeAPI.dispatch(bosProgramApi.util.invalidateTags(["bosProgramList"]));
   }
 
   return result;
