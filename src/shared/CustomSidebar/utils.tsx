@@ -173,8 +173,8 @@ export const tabItems: TabsProps["items"] = [
   {
     key: EMPLOYEE,
     label: (
-      <AntdTooltip title="Employee">
-        <span>Employee</span>
+      <AntdTooltip title="Employees">
+        <span>Employees</span>
       </AntdTooltip>
     ),
     icon: HTMLReactParser(IEMPLOYEE),
@@ -183,7 +183,7 @@ export const tabItems: TabsProps["items"] = [
     key: ADMISSION,
     label: (
       <AntdTooltip title="This page is currently under development !">
-        <span>Admission</span>
+        <span>Admissions</span>
       </AntdTooltip>
     ),
     icon: HTMLReactParser(IADMISSION),

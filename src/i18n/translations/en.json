@@ -27,8 +27,8 @@
   "employeeMenu": {
     "formFields": "Form Fields",
     "masters": "Masters",
-    "employeeSettings": "Employee Settings",
-    "employeeRecord": "Employee Record",
+    "employeeSettings": "Settings",
+    "employeeRecord": "Records",
     "employeeDashboard": "Dashboard"
   },
   "settings": {
@@ -775,7 +775,7 @@
     "documentsUploadSuccess": "Documents uploaded successfully"
   },
   "employeeMasters": {
-    "title": "Employee Masters",
+    "title": "Masters",
     "createButton": "Create",
     "cancelButton": "Cancel",
     "action": "Action",
@@ -944,7 +944,8 @@
     }
   },
   "employeeFormFields": {
-    "title": "New Employee Form fields",
+    "settingTitle": "Settings",
+    "title": "Form Fields",
     "noOfForms": "No of Form Fields",
     "searchInput": "Search by Label",
     "notEditable": "Not Editable",
@@ -1043,7 +1044,8 @@
   },
   "employee": {
     "employeeRecord": {
-      "title": "Employees Records",
+      "title": "Records",
+      "parentTitle": "Employees",
       "createButton": "Create New Employee",
       "activeStaff": "Active staff",
       "teachingStaff": "Number of active Teaching Staff",
@@ -1186,8 +1188,8 @@
       }
     },
     "employeeLogin": {
-      "title": "Employee - Logins",
-      "label": "Employee Logins",
+      "title": "Logins",
+      "label": "Logins",
       "nonEditableEmail": "Email",
       "editableEmail": "Email Id",
       "invitation": "Send Invitation",
