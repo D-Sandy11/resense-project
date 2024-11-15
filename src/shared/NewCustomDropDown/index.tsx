@@ -65,6 +65,13 @@ const CustomDropdown: React.FC<ICustomFilterSelector> = ({
     resetFilters();
   }, [combinedOptions]);
 
+  // Reset the search value when the dropdown is closed
+  useEffect(() => {
+    if (!dropdownVisible) {
+      setSearchValue("");
+    }
+  }, [dropdownVisible]);
+
   const applyFilters = () => {
     setCheckedList(tempCheckedList);
     onApply?.(tempCheckedList, column || "");
@@ -73,7 +80,7 @@ const CustomDropdown: React.FC<ICustomFilterSelector> = ({
 
   const resetFilters = () => {
     setTempCheckedList([]);
-    setSearchValue("");
+    setSearchValue(""); // Reset search value
     setDropdownVisible(false);
   };
 
