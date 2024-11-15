@@ -111,7 +111,11 @@ const EmployeeMastersContainer: React.FC = () => {
                 title: translator("employeeFormFields.settingTitle"),
               },
               {
-                title: <span style={{ color: "blue" }}>{translator("employeeMasters.title")}</span>,
+                title: (
+                  <AntdTypography.Text className="fs-3" style={{ color: "blue" }}>
+                    {translator("employeeMasters.title")}
+                  </AntdTypography.Text>
+                ),
               },
             ]}
           />

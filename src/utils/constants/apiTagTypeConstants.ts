@@ -43,4 +43,6 @@ export const API_TAG_TYPES = {
   EDUCATIONAL_UNIT_LIST: "educationalUnitList",
   EDUCATIONAL_UNIT: "educationalUnit",
   SYSTEM_CONSTANT_LIST: "systemConstantList",
+  EDUCATIONAL_UNIT_LIST: "educationalUnitList",
+  EDUCATIONAL_UNIT: "educationalUnit",
 };
