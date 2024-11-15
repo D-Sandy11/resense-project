@@ -145,6 +145,7 @@ export const BOS_PROGRAM_API_ENDPOINTS = {
   PROGRAM_DROPDOWN: "programs?type=bos_program",
   BOS_DROPDOWN: "board_of_studies?type=f",
   GET_BOS_DATA: "programs",
+  GET_BOS_DATA_DROPDOWN: "programs?type=f",
 };
 export const ACCESS_RIGHTS_API_ENDPOINTS = {
   ACCESS_RIGHTS: "access_rights",

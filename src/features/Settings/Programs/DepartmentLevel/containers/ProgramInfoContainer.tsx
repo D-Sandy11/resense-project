@@ -30,6 +30,8 @@ import {
   useFetchProgramQuery,
   useFetchYearOfImplementationOptionsQuery,
   useValidateProgramNameMutation,
+  useFetchProgramListQuery,
+  useFetchBosProgramDataQuery,
 } from "@/features/Settings/Programs/api";
 
 import {
@@ -52,6 +54,7 @@ import { useDeleteDocumentsMutation } from "@/shared/DigitalOceanDocsUtils/api";
 import { s3ClientSingleton } from "@/shared/DigitalOceanDocsUtils/Containers/S3Client";
 //import { IUploadedFile } from "../../program";
 import { DELETE_BUTTON } from "@/assets/all-svg";
+import { processProgramQualTitle, updatedFormValuesOnBosChange } from "../../utils";
 
 const {
   PROGRAM_NAME,
@@ -67,6 +70,8 @@ const {
   MAP_TO_PARENT_PROGRAM,
   INSTITUTE_PROGRAM_CODE,
   CBCS_OR_ELECTIVE_COURSE,
+  IS_MAP_TO_BOS_PROGRAM,
+  BOS_PROGRAM,
 } = FORM_KEYS;
 
 interface IProgramInfoContainer {
@@ -97,6 +102,8 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
   const selectedParentProgram = AntdForm.useWatch(MAP_TO_PARENT_PROGRAM, form);
   const selectedCommencementYear = AntdForm.useWatch(COMMENCEMENT_YEAR, form);
   const selectedDocument = AntdForm.useWatch(DOCUMENT, form);
+  const selectedIsMapToBosProgram = AntdForm.useWatch(IS_MAP_TO_BOS_PROGRAM, form);
+  const selectedBosProgram = AntdForm.useWatch(BOS_PROGRAM, form);
 
   // Fetch login details from reducer
   const {
@@ -115,6 +122,18 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
 
   // Query to fetch Education level data
   const { data: educationLevelAndCommencementYear } = useFetchEduLevelFacultyCommYearOptionsQuery({});
+
+  const { data: bosProgramDropdownList } = useFetchProgramListQuery({ all_bos_programs: true, type: "f" });
+
+  // Query to fetch BOS program data
+
+  const { data: selectedBosProgramData, isFetching: isBosProgramFetching } = useFetchBosProgramDataQuery(
+    selectedBosProgram
+      ? {
+          uid: selectedBosProgram,
+        }
+      : skipToken,
+  );
 
   // Query to fetch Departments data
   const { data: departmentsData } = useFetchDepartmentsOptionsQuery(
@@ -463,6 +482,22 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
     }
   }, [facultyData, isFetching]);
 
+  //Update faculty and subfaculty once department changes
+  const updateFormDataOnBosChange = (selectedBosProgramData: any) => {
+    const programData = selectedBosProgramData.data?.attributes;
+    const processedData = processProgramQualTitle(selectedBosProgramData?.data);
+
+    const newInitialValues = updatedFormValuesOnBosChange(programData, processedData);
+
+    form.setFieldsValue(newInitialValues);
+  };
+
+  useEffect(() => {
+    if (selectedBosProgramData && !isBosProgramFetching) {
+      updateFormDataOnBosChange(selectedBosProgramData);
+    }
+  }, [selectedBosProgramData, isBosProgramFetching]);
+
   // Effect to update dependent fields when parentProgramData is fetched
   useEffect(() => {
     if (parentProgramData && !isParentProgramFetching && selectedParentProgram !== NA) {
@@ -507,6 +542,9 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
       status={status}
       handleBlunodeProgramChanged={handleBlunodeProgramChanged}
       selectedDocument={selectedDocument}
+      selectedIsMapToBosProgram={selectedIsMapToBosProgram}
+      selectedBosProgram={selectedBosProgram}
+      bosProgramOptions={bosProgramDropdownList?.data?.program_list}
     />
   );
 };
