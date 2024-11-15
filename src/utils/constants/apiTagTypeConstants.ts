@@ -40,4 +40,5 @@ export const API_TAG_TYPES = {
   MINORS_API: "minors",
   SINGLE_UPDATE_SCHEME: "singleUpdateScheme",
   BATCH_SCHEME_MAPPING_TAG: "batchSchemeMapping",
+  SYSTEM_CONSTANT_LIST: "systemConstantList",
 };

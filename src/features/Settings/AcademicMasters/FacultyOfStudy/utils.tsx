@@ -12,6 +12,7 @@ import {
 } from "@/features/Settings/AcademicMasters/FacultyOfStudy/faculty";
 import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
 import { DELETE, EDIT } from "@/features/Settings/constants";
+import { ISystemConstantsData } from "@/shared/SystemConstant/systemConstant";
 
 export const facultyInitialValues: IfacultyAndSubFacultyDetails = {
   facultyOfStudy: "",
@@ -55,7 +56,7 @@ export const facultyActionList = (isDeletable: boolean = false): IAction[] => {
 };
 
 //Faculty columns
-const facultyColumns = () => [
+const facultyColumns = (systemConstants: ISystemConstantsData) => [
   {
     title: translator("settings.academicMasters.facultyOfStudy.facultyColumn"),
     dataIndex: ["attributes", "name"],
@@ -69,7 +70,7 @@ const facultyColumns = () => [
       <AntdFlex wrap gap="small">
         {record?.data?.map((subFaculty, index) => (
           <AntdTag key={index} className="m-0">
-            {subFaculty.attributes?.label}
+            {systemConstants.sub_faculties[subFaculty.attributes.subfaculty_key] || "_"}
           </AntdTag>
         ))}
       </AntdFlex>

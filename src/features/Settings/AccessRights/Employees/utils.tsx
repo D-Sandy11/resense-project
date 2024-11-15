@@ -2,8 +2,11 @@ import { IEmployeeApiResponseData } from "@/features/Employees/EmployeesRecords/
 import translator from "@/i18n/translator";
 import EmployeeActionPopOverContainer from "./containers/EmployeeActionPopOverContainer";
 import { IAccessEmployeeColumns } from "./employee";
+import { ISystemConstantsData } from "@/shared/SystemConstant/systemConstant";
 
-export const employeesColumns = (): IAccessEmployeeColumns[] => [
+export const employeesColumns = (
+  systemConstants: ISystemConstantsData | Record<string, never>,
+): IAccessEmployeeColumns[] => [
   {
     title: translator("employee.employeeRecord.columnTitle.employeeName"),
     dataIndex: ["attributes", "display_name"],
@@ -32,13 +35,13 @@ export const employeesColumns = (): IAccessEmployeeColumns[] => [
     title: translator("employee.employeeRecord.columnTitle.employeeType"),
     dataIndex: ["attributes", "employee_type"],
     key: "employee_type",
-    render: (text: string) => text || "_",
+    render: (text: string) => systemConstants.employee_types[text] || "_",
   },
   {
     title: translator("employee.employeeRecord.columnTitle.employmentStatus"),
     dataIndex: ["attributes", "employment_status"],
     key: "employment_status",
-    render: (text: string) => text || "_",
+    render: (text: string) => systemConstants.employment_status[text] || "_",
   },
   {
     title: "",
