@@ -104,6 +104,7 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
   const selectedDocument = AntdForm.useWatch(DOCUMENT, form);
   const selectedIsMapToBosProgram = AntdForm.useWatch(IS_MAP_TO_BOS_PROGRAM, form);
   const selectedBosProgram = AntdForm.useWatch(BOS_PROGRAM, form);
+  const isCBCSEnabled = AntdForm.useWatch(CBCS_OR_ELECTIVE_COURSE, form);
 
   // Fetch login details from reducer
   const {
@@ -545,6 +546,7 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
       selectedIsMapToBosProgram={selectedIsMapToBosProgram}
       selectedBosProgram={selectedBosProgram}
       bosProgramOptions={bosProgramDropdownList?.data?.program_list}
+      isCBCSCheck={isCBCSEnabled}
     />
   );
 };
