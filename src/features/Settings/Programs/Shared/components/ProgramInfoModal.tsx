@@ -676,14 +676,14 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 name={YEAR_OF_IMPLEMENTATION}
                 rules={[
                   {
-                    required: !isDraft && !isViewMode && !isMappedWithBosProgram && isCBCSCheck,
+                    required: !isDraft && !isViewMode && isCBCSCheck,
                     message: translator("settings.program.programInfo.message.yearOfImplementation"),
                   },
                 ]}
                 validateTrigger={["onBlur", "onChange"]}
                 hidden={!isCBCSCheck}
               >
-                <AntdSelect disabled={isViewMode || isMappedWithBosProgram} options={yearOfImplementationOptions} />
+                <AntdSelect disabled={isViewMode} options={yearOfImplementationOptions} />
               </AntdForm.Item>
             </AntdCol>
             <AntdCol span={8}>

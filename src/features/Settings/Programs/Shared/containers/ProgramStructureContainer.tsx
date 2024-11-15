@@ -96,6 +96,7 @@ const ProgramStructureContainer: React.FC<IProgramStructureContainer> = ({ form,
       classDetails={updatedClasses || []}
       isViewMode={isViewMode}
       isEditMode={isActiveStatus || isInactiveStatus}
+      isMappedWithBosProgram={isMappedWithBosProgram}
     />
   );
 };
