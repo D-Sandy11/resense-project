@@ -1,20 +1,27 @@
 import React, { useEffect, useState } from "react";
-import { useFormik } from "formik";
 import { useAppSelector } from "@/redux/reduxHooks";
 import { RootState } from "@/redux/store";
 
 import GenderComponent from "@/features/Employees/EmployeesSettings/Masters/Genders/components/index";
 
 import { useAppDispatch } from "@/redux/reduxHooks";
-import { useAddGenderMutation, useListGendersQuery } from "@/features/Employees/EmployeesSettings/Masters/Genders/api";
+import {
+  useAddGenderMutation,
+  useDownloadGendersReportMutation,
+  useImportBulkGenderDataMutation,
+  useLazyDownloadBulkGenderCreateTemplateQuery,
+  useListGendersQuery,
+  useUploadBulkGenderDataMutation,
+} from "@/features/Employees/EmployeesSettings/Masters/Genders/api";
 import employeeApi from "@/features/Employees/EmployeesRecords/api";
 
 import {
-  genderInitialValues,
-  genderValidationSchemas,
-} from "@/features/Employees/EmployeesSettings/Masters/Genders/utils";
-
-import { IGenderType } from "@/features/Employees/EmployeesSettings/Masters/employee_masters";
+  IErrorResponse,
+  IGenderData,
+  IGendersPayload,
+} from "@/features/Employees/EmployeesSettings/Masters/employee_masters";
+import { AntdForm, UploadChangeParam, UploadFile } from "@/core/AntdWrappers";
+import { IBulkUploadResponse } from "@/features/Employees/EmployeesSettings/Masters/Salutations/Salutations";
 
 const GenderContainer: React.FC = () => {
   const dispatch = useAppDispatch();
@@ -25,54 +32,186 @@ const GenderContainer: React.FC = () => {
   } = useAppSelector((state: RootState) => state.login);
 
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const toggleModalOpen = () => setIsModalOpen(!isModalOpen);
+  const [form] = AntdForm.useForm();
+
+  // Pagination state
+  const [currentPage, setCurrentPage] = useState<number>(1);
+  const [pageSize, setPageSize] = useState<number>(10);
+
+  // Search state
+  const [searchTerm, setSearchTerm] = useState<string>("");
+
+  // bulk statuses
+  const [isBulkCreateModalOpen, setIsBulkCreateModalOpen] = useState(false);
+  const toggleBulkCreateModal = () => setIsBulkCreateModalOpen(!isBulkCreateModalOpen);
+
+  const [isBulkCreateStep1, setIsBulkCreateStep1] = useState(true);
+  const handleBulkCreateSelectedStep = () => setIsBulkCreateStep1(!isBulkCreateStep1);
+
+  const [bulkGenderResponse, setBulkGenderResponse] = useState<IBulkUploadResponse | null>(null);
+  const [formData, setFormData] = useState<FormData | null>(null);
 
   const [addGenderMutation] = useAddGenderMutation();
+  const [triggerDownload] = useLazyDownloadBulkGenderCreateTemplateQuery();
+  const [uploadFile] = useUploadBulkGenderDataMutation();
+  const [importGenderMutation] = useImportBulkGenderDataMutation();
+  const [downloadGendersReport] = useDownloadGendersReportMutation();
+
+  const toggleModalOpen = () => setIsModalOpen(!isModalOpen);
+
+  // table change function
+  const handleTableChange = (pagination: { current?: number; pageSize?: number }) => {
+    if (pagination.current) {
+      setCurrentPage(pagination.current);
+    }
+    if (pagination.pageSize) {
+      setPageSize(pagination.pageSize);
+    }
+  };
+
+  const applySearch = (salutationData: IGenderData[]) => {
+    return salutationData.filter((item: IGenderData) => {
+      const matchesSearch = item.attributes.gender.toLowerCase().includes(searchTerm);
+      return matchesSearch;
+    });
+  };
 
   const { data: fetchGenderData, refetch: refetchData } = useListGendersQuery();
+
+  const fetchGendersData = fetchGenderData?.data;
+
+  const filteredData = fetchGendersData ? applySearch(fetchGendersData) : [];
+
+  // Paginate Filtered Data
+  const paginatedData = filteredData.slice((currentPage - 1) * pageSize, currentPage * pageSize);
+
+  const totalFiltered = filteredData.length;
+
+  // Handle search input change
+  const handleOnSearch = (value: string) => {
+    setSearchTerm(value.toLowerCase());
+    setCurrentPage(1);
+  };
 
   useEffect(() => {
     refetchData();
   }, [org_uid]);
 
-  const handleOnSubmit = async (values: IGenderType) => {
-    const response = await addGenderMutation({
-      org_gender: {
-        gender: values.gender,
-      },
-    });
+  const handleFormSubmit = async (values: IGendersPayload) => {
+    const response = await addGenderMutation({ org_gender: values });
     const { data } = response;
 
     if (data?.success) {
       toggleModalOpen();
-      formik.resetForm();
       dispatch(employeeApi.util.invalidateTags(["employeeDropdownList"]));
+    } else {
+      const error = response.error as IErrorResponse;
+
+      const fieldErrors = Object.entries(error.data).map(([field, errorMessages]) => ({
+        name: field,
+        errors: Array.isArray(errorMessages) ? errorMessages : [errorMessages as string],
+      }));
+      form.setFields(fieldErrors);
     }
   };
 
-  const handleFormSubmit = () => {
-    formik.handleSubmit();
-  };
-
-  const formik = useFormik({
-    initialValues: genderInitialValues,
-    validationSchema: genderValidationSchemas,
-    onSubmit: (values) => handleOnSubmit(values),
-  });
-
   const handleOnCancel = () => {
     toggleModalOpen();
-    formik.resetForm();
+    form.resetFields();
+  };
+
+  // Bulk operations
+  const handleOnDownloadReport = async () => {
+    try {
+      const response = await downloadGendersReport().unwrap(); // .unwrap() extracts the actual response
+      const blob = new Blob([response], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }); // Adjust the type based on your file type
+
+      const url = window.URL.createObjectURL(blob);
+
+      const a = document.createElement("a");
+      a.href = url;
+
+      a.download = "Genders Report.xlsx"; // Specify the file name and extension
+      document.body.appendChild(a);
+      a.click();
+
+      document.body.removeChild(a);
+      window.URL.revokeObjectURL(url);
+    } catch (error) {
+      console.error("Error downloading the report:", error);
+    }
+  };
+
+  const handleOnImportSubmit = async () => {
+    if (formData) {
+      const response = await importGenderMutation(formData);
+      if (response?.data?.success) {
+        setIsBulkCreateStep1(true);
+        toggleBulkCreateModal();
+        setBulkGenderResponse(null);
+      }
+    }
+  };
+
+  const handleOnDownload = async () => {
+    const response = await triggerDownload().unwrap();
+    // Create a Blob URL and download the file
+    const url = window.URL.createObjectURL(new Blob([response]));
+    const link = document.createElement("a");
+    link.href = url;
+    link.setAttribute("download", "Genders.xlsx");
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    window.URL.revokeObjectURL(url);
+  };
+
+  const handleFileUpload = async (info: UploadChangeParam<UploadFile<File>>) => {
+    const file = info.fileList[0]?.originFileObj;
+    if (file) {
+      setIsBulkCreateStep1(false);
+      const formDataObj = new FormData();
+      formDataObj?.append("file", file);
+      setFormData(formDataObj);
+      const response: { data?: IBulkUploadResponse | void; error?: unknown } = await uploadFile(formDataObj);
+      if (response?.data?.success) {
+        setBulkGenderResponse(response?.data);
+      }
+    }
+  };
+
+  const handleBulkCreateCancel = () => {
+    toggleBulkCreateModal();
+    setIsBulkCreateStep1(true);
+    setBulkGenderResponse(null);
   };
 
   return (
     <GenderComponent
-      formik={formik}
+      form={form}
       isModalOpen={isModalOpen}
       dataSource={fetchGenderData?.data || []}
       toggleModalOpen={toggleModalOpen}
       handleFormSubmit={handleFormSubmit}
       handleOnCancel={handleOnCancel}
+      fetchGendersData={paginatedData || []}
+      length={totalFiltered}
+      currentPage={currentPage}
+      setCurrentPage={setCurrentPage}
+      pageSize={pageSize}
+      setPageSize={setPageSize}
+      handleTableChange={handleTableChange}
+      handleOnSearch={handleOnSearch}
+      handleBulkCreateSelectedStep={handleBulkCreateSelectedStep}
+      handleOnDownload={handleOnDownload}
+      handleFileUpload={handleFileUpload}
+      handleBulkCreateCancel={handleBulkCreateCancel}
+      bulkGenderResponse={bulkGenderResponse}
+      toggleBulkCreateModal={toggleBulkCreateModal}
+      handleOnImportSubmit={handleOnImportSubmit}
+      isBulkCreateModalOpen={isBulkCreateModalOpen}
+      isBulkCreateStep1={isBulkCreateStep1}
+      handleOnDownloadReport={handleOnDownloadReport}
     />
   );
 };

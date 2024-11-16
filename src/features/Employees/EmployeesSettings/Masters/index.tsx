@@ -32,72 +32,67 @@ const {
   EMPLOYEE_NUMBER_SERIES,
 } = EMPLOYEES_ROUTES;
 
-const items = [
-  {
-    key: GENDER,
-    label: "Genders",
-    children: <GenderContainer />,
-  },
-  {
-    key: EMPLOYEE_NUMBER_SERIES,
-    label: "Employee Number Series",
-    children: <EmployeeNumberSeriesContainer />,
-  },
-  {
-    key: DESIGNATION,
-    label: "Designations",
-    children: <DesignationContainer />,
-  },
-
-  {
-    key: APPOINTMENT_TYPE,
-    label: "Appointment Types",
-    children: <AppointmentTypesContainer />,
-  },
-
-  {
-    key: SALUTATIONS,
-    label: "Salutations",
-    children: <SalutationsContainer />,
-  },
-
-  {
-    key: MOTHER_TONGUES,
-    label: "Mother Tongues",
-    children: <MotherTonguesContainer />,
-  },
-
-  {
-    key: RELIGIONS,
-    label: "Religions",
-    children: <ReligionsContainer />,
-  },
-
-  {
-    key: CASTES,
-    label: "Castes",
-    children: <CastesContainer />,
-  },
-
-  {
-    key: CASTE_CATEGORIES,
-    label: "Caste Categories",
-    children: <CasteCategoriesContainer />,
-  },
-
-  {
-    key: MARITAL_STATUS,
-    label: "Marital Statuses",
-    children: <MaritalStatusContainer />,
-  },
-];
-
-const transformedItems = items.map(({ key, label }) => ({
-  value: key,
-  label: label,
-}));
-
 const EmployeeMastersContainer: React.FC = () => {
+  const employeeItems = () => [
+    {
+      key: GENDER,
+      value: GENDER,
+      label: translator("employeeMasters.gender.title"),
+    },
+    {
+      key: EMPLOYEE_NUMBER_SERIES,
+      value: EMPLOYEE_NUMBER_SERIES,
+      label: translator("employeeMasters.employeeNumberSeries.title"),
+    },
+    {
+      key: DESIGNATION,
+      value: DESIGNATION,
+      label: translator("employeeMasters.designation.title"),
+    },
+
+    {
+      key: APPOINTMENT_TYPE,
+      value: APPOINTMENT_TYPE,
+      label: translator("employeeMasters.appointments.title"),
+    },
+
+    {
+      key: SALUTATIONS,
+      value: SALUTATIONS,
+      label: translator("employeeMasters.salutations.title"),
+    },
+
+    {
+      key: MOTHER_TONGUES,
+      value: MOTHER_TONGUES,
+      label: translator("employeeMasters.motherTongues.title"),
+    },
+
+    {
+      key: RELIGIONS,
+      value: RELIGIONS,
+      label: translator("employeeMasters.religions.title"),
+    },
+
+    {
+      key: CASTES,
+      value: CASTES,
+      label: translator("employeeMasters.castes.title"),
+    },
+
+    {
+      key: CASTE_CATEGORIES,
+      value: CASTE_CATEGORIES,
+      label: translator("employeeMasters.casteCategories.title"),
+    },
+
+    {
+      key: MARITAL_STATUS,
+      label: translator("employeeMasters.maritalStatus.title"),
+      value: MARITAL_STATUS,
+    },
+  ];
+
   const navigate = useNavigate();
 
   // Update route
@@ -117,7 +112,7 @@ const EmployeeMastersContainer: React.FC = () => {
         <AntdFlex className="p-rel mh100 ovf-y">
           {/* One component for showing the list items with search box */}
           <CustomListWithSearch
-            year={transformedItems}
+            year={employeeItems()}
             title={translator("employeeMasters.title")}
             onYearClick={handleListingDataClick}
             defaultSelectedYear={GENDER}
@@ -126,7 +121,7 @@ const EmployeeMastersContainer: React.FC = () => {
           {/* In the card, we will have routes which will be rendered 
               based on the selected item from Custom List with search
           */}
-          <AntdCard className="rs-ord-add-card mx-1">
+          <AntdCard className="rs-ord-add-card-custom mx-1">
             <Routes>
               <Route path={GENDER} element={<GenderContainer />} />
               <Route path={EMPLOYEE_NUMBER_SERIES} element={<EmployeeNumberSeriesContainer />} />

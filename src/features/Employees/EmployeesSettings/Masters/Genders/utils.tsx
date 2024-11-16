@@ -1,18 +1,8 @@
-import * as Yup from "yup";
-
 import GenderActionPopOver from "@/features/Employees/EmployeesSettings/Masters/Genders/containers/ActionPopOverContainer";
 import translator from "@/i18n/translator";
 
 import { DELETE, EDIT } from "@/features/Employees/EmployeesSettings/constants";
 import { IGenderData } from "@/features/Employees/EmployeesSettings/Masters/employee_masters";
-
-export const genderInitialValues = {
-  gender: "",
-};
-
-export const genderValidationSchemas = Yup.object().shape({
-  gender: Yup.string().required("employeeMasters.genderRequired"),
-});
 
 export const genderColumns = () => [
   {
@@ -26,19 +16,19 @@ export const genderColumns = () => [
     key: "action",
     render: (_: string, record: IGenderData) => {
       const attributes = record?.attributes;
+      const isRemovable = attributes?.is_deleteable;
       const isEditable = attributes?.is_editable;
-      const isRemovable = attributes?.is_removable;
 
-      if (isEditable || isRemovable) {
+      if (isRemovable || isEditable) {
         return <GenderActionPopOver item={record} />;
       }
-      return null;
     },
   },
 ];
 
-export const programActionList = (isEditable: boolean, isRemovable: boolean) => {
+export const genderActionList = (isEditable: boolean, isRemovable: boolean) => {
   const actions = [];
+
   if (isEditable) {
     actions.push({
       key: EDIT,
@@ -46,6 +36,7 @@ export const programActionList = (isEditable: boolean, isRemovable: boolean) => 
       modalTitle: "employeeMasters.gender.editModalTitle",
     });
   }
+
   if (isRemovable) {
     actions.push({
       key: DELETE,
@@ -55,3 +46,16 @@ export const programActionList = (isEditable: boolean, isRemovable: boolean) => 
   }
   return actions;
 };
+
+export const tableColumns = [
+  {
+    title: "Gender",
+    dataIndex: ["gender"],
+    key: "name",
+    fixed: "left",
+    width: 150,
+    checked: true,
+    visibility: "freeze",
+    render: (text: string) => text || "_",
+  },
+];

@@ -1,19 +1,9 @@
-import * as Yup from "yup";
-
 import ActionPopoverContainer from "@/features/Employees/EmployeesSettings/Masters/AppointmentTypes/containers/ActionPopoverContainer";
 
 import translator from "@/i18n/translator";
 
 import { DELETE, EDIT } from "@/features/Employees/EmployeesSettings/constants";
 import { IAppointmentData } from "@/features/Employees/EmployeesSettings/Masters/employee_masters";
-
-export const appointmentInitialValues = {
-  appt_type: "",
-};
-
-export const appointmentValidationSchemas = Yup.object().shape({
-  appt_type: Yup.string().required("employeeMasters.appointmentRequired"),
-});
 
 export const appointmentColumn = () => [
   {
@@ -25,18 +15,21 @@ export const appointmentColumn = () => [
     title: translator("employeeMasters.action"),
     dataIndex: "action",
     key: "action",
-    render: (_: string, item: IAppointmentData) => <ActionPopoverContainer item={item} />,
+    render: (_: string, item: IAppointmentData) => {
+      return <ActionPopoverContainer item={item} />;
+    },
   },
 ];
 
-export const programActionList = (isRemovable: boolean) => {
-  const actions = [
-    {
-      key: EDIT,
-      value: "modal.edit",
-      modalTitle: "employeeMasters.appointments.editModalTitle",
-    },
-  ];
+export const appointmentTypesActionList = (isRemovable: boolean) => {
+  const actions = [];
+
+  actions.push({
+    key: EDIT,
+    value: "modal.edit",
+    modalTitle: "employeeMasters.appointments.editModalTitle",
+  });
+
   if (isRemovable) {
     actions.push({
       key: DELETE,
@@ -46,3 +39,16 @@ export const programActionList = (isRemovable: boolean) => {
   }
   return actions;
 };
+
+export const tableColumns = () => [
+  {
+    title: "Appointment Types",
+    dataIndex: ["appt_type"],
+    key: "name",
+    fixed: "left",
+    width: 150,
+    checked: true,
+    visibility: "freeze",
+    render: (text: string) => text || "_",
+  },
+];
