@@ -9,6 +9,8 @@ import translator from "@/i18n/translator";
 import { DELETE, EDIT } from "@/features/Employees/EmployeesSettings/constants";
 import { IDataType, IDesignationData } from "@/features/Employees/EmployeesSettings/Masters/employee_masters";
 
+export const CREATE_DESIGNATION_FORM = "createDesignationForm";
+
 export const designationInitialValues = {
   designation: "",
 };
@@ -63,3 +65,16 @@ export const programActionList = (isEditable: boolean, isRemovable: boolean) => 
   }
   return actions;
 };
+
+export const tableColumns = [
+  {
+    title: "Designation",
+    dataIndex: ["designation"],
+    key: "name",
+    fixed: "left",
+    width: 150,
+    checked: true,
+    visibility: "freeze",
+    render: (text: string) => text || "_",
+  },
+];

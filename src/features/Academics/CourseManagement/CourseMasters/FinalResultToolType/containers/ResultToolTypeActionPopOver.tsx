@@ -11,13 +11,8 @@ import {
   useShowResultToolTypeQuery,
 } from "@/features/Academics/CourseManagement/CourseMasters/FinalResultToolType/api";
 
-import {
-  initialValue,
-  programActionList,
-  updatedInitialValues,
-} from "@/features/Academics/CourseManagement/CourseMasters/FinalResultToolType/utils";
+import { programActionList } from "@/features/Academics/CourseManagement/CourseMasters/FinalResultToolType/utils";
 
-import { DELETE } from "@/utils/constants/apiConstants";
 import {
   DELETE_FORM,
   UPDATE_FORM,
@@ -25,17 +20,17 @@ import {
 
 import {
   IActionPopoverContainerResultToolTypeProps,
-  IResultToolTypeType,
-  IResultToolType,
+  IResultToolTypePayload,
 } from "@/features/Academics/CourseManagement/CourseMasters/courseMaster";
+import { DELETE, EDIT } from "@/features/Settings/constants";
 
 const ResultToolTypeActionPopOver: React.FC<IActionPopoverContainerResultToolTypeProps> = ({ item }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedAction, setSelectedAction] = useState("");
-  const [initialValues, setInitialValues] = useState<IResultToolTypeType>(initialValue);
 
   const isDeleteAction = selectedAction === DELETE;
+  const isEditAction = selectedAction === EDIT;
   const formName = isDeleteAction ? DELETE_FORM : UPDATE_FORM;
 
   const [updateResultToolTypeMutation] = useUpdateResultToolTypeMutation();
@@ -43,33 +38,14 @@ const ResultToolTypeActionPopOver: React.FC<IActionPopoverContainerResultToolTyp
 
   const { data, refetch } = useShowResultToolTypeQuery(isModalOpen ? { uid: item.attributes.uid } : skipToken);
 
-  const showResultToolType = data?.data?.attributes;
+  const initialValues = data?.data?.attributes;
 
   const [form] = AntdForm.useForm();
 
-  useEffect(() => {
-    if (isModalOpen) {
-      refetch();
-    }
-  }, [isModalOpen, refetch]);
-
-  useEffect(() => {
-    const newInitialValues = updatedInitialValues(showResultToolType);
-    setInitialValues(newInitialValues);
-
-    form.setFieldsValue(newInitialValues);
-  }, [showResultToolType, form]);
-
-  const handleOnUpdate = async (values: IResultToolTypeType) => {
-    const resultToolTypeData: IResultToolType = {
-      tool_types: {
-        name: values.name,
-      },
-    };
-
+  const handleOnUpdate = async (values: IResultToolTypePayload) => {
     const response = await updateResultToolTypeMutation({
       id: item.attributes.uid,
-      data: resultToolTypeData,
+      data: values,
     });
 
     const { data } = response;
@@ -92,6 +68,12 @@ const ResultToolTypeActionPopOver: React.FC<IActionPopoverContainerResultToolTyp
   const togglePopoverOpen = () => setIsOpen(!isOpen);
   const toggleModal = () => setIsModalOpen(!isModalOpen);
 
+  useEffect(() => {
+    if (isModalOpen) {
+      refetch();
+    }
+  }, [isModalOpen, refetch]);
+
   return (
     <NewCustomActionPopoverComponent
       formName={formName}
@@ -112,6 +94,7 @@ const ResultToolTypeActionPopOver: React.FC<IActionPopoverContainerResultToolTyp
         handleFormSubmit={isDeleteAction ? handleOnDelete : handleOnUpdate}
         initialValues={initialValues}
         isDeleteAction={isDeleteAction}
+        isEditAction={isEditAction}
       />
     </NewCustomActionPopoverComponent>
   );

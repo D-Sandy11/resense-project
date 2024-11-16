@@ -79,8 +79,16 @@ const {
 
 // Middleware to watch for changes and invalidate cache
 
-const { DEPARTMENT, UNIVERSITY, ACCESS_RIGHTS_LIST, CURRICULUM_SCHEMES_API, HONORS_API, FETCH_CURRICULUM_SCHEMES } =
-  API_TAG_TYPES;
+const {
+  DEPARTMENT,
+  UNIVERSITY,
+  ACCESS_RIGHTS_LIST,
+  CURRICULUM_SCHEMES_API,
+  HONORS_API,
+  FETCH_CURRICULUM_SCHEMES,
+  DESIGNATIONS,
+  GENDERS,
+} = API_TAG_TYPES;
 
 const invalidateCacheMiddleware = (storeAPI: any) => (next: any) => (action: any) => {
   const result = next(action);
@@ -95,8 +103,8 @@ const invalidateCacheMiddleware = (storeAPI: any) => (next: any) => (action: any
     storeAPI.dispatch(bankAccountApi.util.invalidateTags(["bank_accounts"]));
     storeAPI.dispatch(bankAccountApi.util.invalidateTags(["educationalList"]));
     storeAPI.dispatch(appointmentApi.util.invalidateTags(["appointment"]));
-    storeAPI.dispatch(designationApi.util.invalidateTags(["designation"]));
-    storeAPI.dispatch(genderApi.util.invalidateTags(["gender"]));
+    storeAPI.dispatch(designationApi.util.invalidateTags([DESIGNATIONS]));
+    storeAPI.dispatch(genderApi.util.invalidateTags([GENDERS]));
     storeAPI.dispatch(formFieldsApi.util.invalidateTags(["form_fields"]));
     storeAPI.dispatch(programStructureApi.util.invalidateTags(["programStructureList"]));
     storeAPI.dispatch(academicYearApi.util.invalidateTags(["academicList"]));

@@ -790,33 +790,44 @@
     "gender": {
       "title": "Genders",
       "type": "gender",
-      "addGenderButton": "Add New Genders",
+      "addGenderButton": "+ New Gender",
       "createTitle": "Create Gender",
       "tooltip": "The master is common for employee and students",
       "addPlacholder": "Enter Gender",
       "editModalTitle": "Edit Gender",
-      "deleteModalTitle": "Delete Gender"
+      "deleteModalTitle": "Delete Gender",
+      "addNewGender": "Add New Gender",
+      "searchPlaceholder": "Search by Gender",
+      "createBulkGendersTitle": "Create Bulk Genders",
+      "val1": "Please enter Gender"
     },
     "designation": {
       "title": "Designations",
       "type": "designation",
-      "addDesignationButton": "Add New Designation",
+      "addDesignationButton": "+ New Designation",
       "createTitle": "Create Designation",
       "reOrder": "Reorder",
       "doneButton": "Done",
       "cancel": "Cancel",
       "addPlacholder": "Enter Designation",
       "editModalTitle": "Edit Designation",
-      "deleteModalTitle": "Delete Designation"
+      "deleteModalTitle": "Delete Designation",
+      "searchPlaceholder": "Search by Designation",
+      "val1": "Please enter Designation",
+      "addNewDesignation": "Add New Designation"
     },
     "appointments": {
       "title": "Appointment Types",
       "type": "appointment type",
-      "addAppointmentsButton": "Add New Appointment Types",
+      "addAppointmentsButton": "+ New Appointment Type",
       "createTitle": "Create Appointment Type",
       "addPlaceholder": "Enter Appointment Type",
       "editModalTitle": "Edit Appointment Type",
-      "deleteModalTitle": "Delete Appointment Type"
+      "deleteModalTitle": "Delete Appointment Type",
+      "createBulkAppointmentTypesTitle": "Create Bulk Appointment Types",
+      "searchPlaceholder": "Search by Appointment",
+      "addNewAppointmentType": "Add New Appointment Type",
+      "validation": "Please enter Appointment Type."
     },
     "salutations": {
       "title": "Salutations",
@@ -1335,7 +1346,9 @@
       "selectSubFaculty": "Please select sub faculty",
       "validation": {
         "name": "Please enter Course Category"
-      }
+      },
+      "addNewCourseCategory": "Add New Course Category",
+      "searchPlaceholder": "Search by Course Category"
     },
     "elective_specialization": {
       "sub_faculty": "Sub-faculty of Study",
@@ -1349,7 +1362,11 @@
       "selectSubFaculty": "Please select sub faculty",
       "validation": {
         "name": "Please enter Elective Specialization"
-      }
+      },
+      "selSubFaculty": "Select Sub-faculty",
+      "addNewElectiveSpecialization": "Add New Elective Specialization",
+      "createBulkTitle": "Create Bulk Elective Specialization",
+      "searchPlaceholder": "Search by Elective Specialization"
     },
     "result_tool_type": {
       "result_tool_type": "Final Result Tool Type",
@@ -1361,7 +1378,10 @@
       "deleteModalTitle": "Delete Final Result Tool Type",
       "validation": {
         "name": "Please enter Final Result Tool Type"
-      }
+      },
+      "addToolType": "Add Final Result Tool Type",
+      "searchPlaceholder": "Search by Result Tool Type",
+      "createBulkTitle": "Create Bulk Final Result Tool Type"
     },
     "validations": {
       "startWithNumber": "The input must start with an alphabet.",
