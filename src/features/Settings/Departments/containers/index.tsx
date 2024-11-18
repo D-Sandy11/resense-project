@@ -4,7 +4,7 @@ import { useFormik } from "formik";
 
 import DepartmentComponent from "@/features/Settings/Departments/components";
 
-import {
+import departmentsApi, {
   useCreateNewDepartmentMutation,
   useFetchDepartmentsQuery,
   useFetchEduLevelFacultyCommYearQuery,
@@ -177,6 +177,7 @@ const Departments: React.FC = () => {
       setSelectedClubbedVal("");
       formik.resetForm();
       dispatch(employeeApi.util.invalidateTags(["employeeDropdownList"]));
+      dispatch(departmentsApi.util.invalidateTags(["departmentList", "deparmentDropdownList"]));
     }
   };
 
