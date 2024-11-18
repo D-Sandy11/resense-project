@@ -156,7 +156,7 @@ const CourseCatgoriesComponent: React.FC<ICourseCatgoriesComponentProps> = ({
         {isBulkCreateModalOpen && (
           <CustomModal
             className="full-screen-modal"
-            title={translator("courseMaster.elective_specialization.createBulkTitle")}
+            title={translator("courseMaster.category.createBulkTitle")}
             isOpen={isBulkCreateModalOpen}
             closable={true}
             primaryButtonText={translator("employee.employeeRecord.modal.importButton")}

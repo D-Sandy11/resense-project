@@ -1349,7 +1349,8 @@
         "name": "Please enter Course Category"
       },
       "addNewCourseCategory": "Add New Course Category",
-      "searchPlaceholder": "Search by Course Category"
+      "searchPlaceholder": "Search by Course Category",
+      "createBulkTitle": "Create Bulk Course Categories"
     },
     "elective_specialization": {
       "sub_faculty": "Sub-faculty of Study",
@@ -1366,7 +1367,7 @@
       },
       "selSubFaculty": "Select Sub-faculty",
       "addNewElectiveSpecialization": "Add New Elective Specialization",
-      "createBulkTitle": "Create Bulk Elective Specialization",
+      "createBulkTitle": "Create Bulk Elective Specializations",
       "searchPlaceholder": "Search by Elective Specialization"
     },
     "result_tool_type": {
@@ -1382,7 +1383,7 @@
       },
       "addToolType": "Add Final Result Tool Type",
       "searchPlaceholder": "Search by Result Tool Type",
-      "createBulkTitle": "Create Bulk Final Result Tool Type"
+      "createBulkTitle": "Create Bulk Final Result Tool Types"
     },
     "validations": {
       "startWithNumber": "The input must start with an alphabet.",

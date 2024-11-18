@@ -18,6 +18,10 @@ import {
   IResultToolTypePayload,
 } from "@/features/Academics/CourseManagement/CourseMasters/courseMaster";
 import { IBulkUploadResponse } from "@/features/Employees/EmployeesRecords/employeeRecord";
+import {
+  downloadFile,
+  generateFilenameWithDate,
+} from "@/features/Employees/EmployeesSettings/Masters/Designation/utils";
 
 const FinalResultToolTypeContainer: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -104,19 +108,8 @@ const FinalResultToolTypeContainer: React.FC = () => {
   const handleOnDownloadReport = async () => {
     try {
       const response = await downloadFinalResultToolTypesReport().unwrap(); // .unwrap() extracts the actual response
-      const blob = new Blob([response], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }); // Adjust the type based on your file type
-
-      const url = window.URL.createObjectURL(blob);
-
-      const a = document.createElement("a");
-      a.href = url;
-
-      a.download = "Final Result Tool Type Report.xlsx"; // Specify the file name and extension
-      document.body.appendChild(a);
-      a.click();
-
-      document.body.removeChild(a);
-      window.URL.revokeObjectURL(url);
+      const filename = "Final Result Tool Types Report";
+      downloadFile(response, filename);
     } catch (error) {
       console.error("Error downloading the report:", error);
     }
@@ -139,7 +132,7 @@ const FinalResultToolTypeContainer: React.FC = () => {
     const url = window.URL.createObjectURL(new Blob([response]));
     const link = document.createElement("a");
     link.href = url;
-    link.setAttribute("download", "FinalResultToolTypes.xlsx");
+    link.setAttribute("download", generateFilenameWithDate("Final Result Tool Types Template"));
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
