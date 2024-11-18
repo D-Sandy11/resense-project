@@ -261,7 +261,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 validateTrigger={["onBlur", "onChange"]}
               >
                 <AntdSelect
-                  disabled={isEditMode || isViewMode}
+                  disabled={isEditMode || isViewMode || isMappedWithBosProgram}
                   options={eduLevelOptions}
                   onChange={handleOnEducationlevelChange}
                 />
@@ -385,7 +385,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 validateTrigger={["onBlur", "onChange"]}
               >
                 <AntdInput
-                  disabled={isViewMode} //isEditMode
+                  disabled={isViewMode || isMappedWithBosProgram} //isEditMode
                   placeholder={translator("settings.program.programInfo.placeholder.enrollmentNumber")}
                 />
               </AntdForm.Item>
@@ -513,7 +513,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 validateTrigger={["onBlur", "onChange"]}
               >
                 <AntdSelect
-                  disabled={isEditMode || isViewMode}
+                  disabled={isEditMode || isViewMode || isMappedWithBosProgram}
                   options={programTypesOptions}
                   placeholder={translator("settings.program.programInfo.label.programType")}
                 />
