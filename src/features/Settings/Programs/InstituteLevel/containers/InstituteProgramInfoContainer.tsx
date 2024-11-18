@@ -88,6 +88,7 @@ const InstituteProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, 
   const selectedParentProgram = AntdForm.useWatch(MAP_TO_PARENT_PROGRAM, form);
   const selectedCommencementYear = AntdForm.useWatch(COMMENCEMENT_YEAR, form);
   const selectedDocument = AntdForm.useWatch(DOCUMENT, form);
+  const isCBCSEnabled = AntdForm.useWatch(CBCS_OR_ELECTIVE_COURSE, form);
 
   // Fetch login details from reducer
   const {
@@ -452,6 +453,7 @@ const InstituteProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, 
       status={status}
       handleBlunodeProgramChanged={handleBlunodeProgramChanged}
       selectedDocument={selectedDocument}
+      isCBCSCheck={isCBCSEnabled}
     />
   );
 };
