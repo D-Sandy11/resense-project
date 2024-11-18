@@ -19,6 +19,8 @@ import HTMLReactParser from "html-react-parser/lib/index";
 
 export type MenuItem = Required<MenuProps>["items"][number];
 
+const { Text } = AntdTypography;
+
 export const dashboardMenu: MenuItem[] = [
   {
     key: "sub1",
@@ -164,7 +166,9 @@ export const tabItems: TabsProps["items"] = [
     key: DASHBOARD,
     label: (
       <AntdTooltip title="This page is currently under development !">
-        <span>My Dashboard</span>
+        <Text className="fs-2" style={{ color: "var(--grey77)" }}>
+          My Dashboard
+        </Text>
       </AntdTooltip>
     ),
     icon: <DASHBOARDICON />,
@@ -173,8 +177,10 @@ export const tabItems: TabsProps["items"] = [
   {
     key: EMPLOYEE,
     label: (
-      <AntdTooltip title="Employee">
-        <span>Employee</span>
+      <AntdTooltip title="Employees">
+        <Text className="fs-2" style={{ color: "var(--grey77)" }}>
+          Employees
+        </Text>
       </AntdTooltip>
     ),
     icon: HTMLReactParser(IEMPLOYEE),
@@ -183,7 +189,9 @@ export const tabItems: TabsProps["items"] = [
     key: ADMISSION,
     label: (
       <AntdTooltip title="This page is currently under development !">
-        <span>Admission</span>
+        <Text className="fs-2" style={{ color: "var(--grey77)" }}>
+          Admissions
+        </Text>
       </AntdTooltip>
     ),
     icon: HTMLReactParser(IADMISSION),
@@ -193,7 +201,9 @@ export const tabItems: TabsProps["items"] = [
     key: ATTENDANCE,
     label: (
       <AntdTooltip title="This page is currently under development !">
-        <span>Attendance</span>
+        <Text className="fs-2" style={{ color: "var(--grey77)" }}>
+          Attendance
+        </Text>
       </AntdTooltip>
     ),
     icon: HTMLReactParser(IATTENDANCE),
@@ -203,7 +213,9 @@ export const tabItems: TabsProps["items"] = [
     key: VISIONANDMISSION,
     label: (
       <AntdTooltip title={translator("visionAndMissionMenu.visionAndMission")}>
-        <span>Vision & Mission</span>
+        <Text className="fs-2" style={{ color: "var(--grey77)" }}>
+          Vision and Mission
+        </Text>
       </AntdTooltip>
     ),
     icon: HTMLReactParser(IVISION),

@@ -16,6 +16,9 @@ import {
 import { IEducationalData, IEducationalUnitResponseData } from "@/features/Settings/EducationalUnit/educational";
 import { IErrorResponse } from "@/features/Settings/settings";
 import { initialValues } from "@/features/Settings/EducationalUnit/utils";
+import { FORM_KEYS } from "@/features/Settings/EducationalUnit/constants";
+
+const { NAME } = FORM_KEYS;
 
 const EducationalUnit: React.FC = () => {
   const dispatch = useAppDispatch();
@@ -38,6 +41,7 @@ const EducationalUnit: React.FC = () => {
 
   // Create a form instance
   const [form] = AntdForm.useForm();
+  AntdForm.useWatch(NAME, form);
 
   useEffect(() => {
     refetchEduUnitList();

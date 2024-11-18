@@ -23,7 +23,13 @@ import {
 import { ACADEMIC, ACTIVE, CLOSED_DEPARMENTS, NONACADEMIC } from "@/features/Settings/constants";
 import { mapValuesWithLabelsForDeparments } from "@/utils/mapKeyWithLabels";
 
-import { ICreateDepartmentValues, IDepartment, IEduLevel, IFaculty } from "@/features/Settings/Departments/department";
+import {
+  ICreateDepartmentValues,
+  IDepartment,
+  IEduLevel,
+  IEducationalUnitOption,
+  IFaculty,
+} from "@/features/Settings/Departments/department";
 import { useAppDispatch, useAppSelector } from "@/redux/reduxHooks";
 import { RootState } from "@/redux/store";
 
@@ -181,8 +187,12 @@ const Departments: React.FC = () => {
   };
 
   // This is for changing preFix and  Clearing it.I
-  const onEduUnitChanged = (option: React.ReactNode) => {
-    formik.setFieldValue("deptCodePreFix", option?.toString().substring(0, 2));
+  const onEduUnitChanged = (option: IEducationalUnitOption) => {
+    if (option?.type === "university") {
+      formik.setFieldValue("deptCodePreFix", "");
+    } else {
+      formik.setFieldValue("deptCodePreFix", option?.code);
+    }
   };
 
   const handleOnSearch = (value: string) => {
