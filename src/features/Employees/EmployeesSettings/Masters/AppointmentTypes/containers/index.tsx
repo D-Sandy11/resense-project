@@ -22,7 +22,10 @@ import {
 } from "@/features/Employees/EmployeesSettings/Masters/employee_masters";
 
 import { AntdForm, UploadChangeParam, UploadFile } from "@/core/AntdWrappers";
-import { downloadFile } from "@/features/Employees/EmployeesSettings/Masters/Designation/utils";
+import {
+  downloadFile,
+  generateFilenameWithDate,
+} from "@/features/Employees/EmployeesSettings/Masters/Designation/utils";
 
 const AppointmentTypesContainer: React.FC = () => {
   const dispatch = useAppDispatch();
@@ -149,7 +152,7 @@ const AppointmentTypesContainer: React.FC = () => {
     const url = window.URL.createObjectURL(new Blob([response]));
     const link = document.createElement("a");
     link.href = url;
-    link.setAttribute("download", "Appointment Types.xlsx");
+    link.setAttribute("download", generateFilenameWithDate("Appointment Types Template"));
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
