@@ -307,7 +307,7 @@ const InstituteProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, 
 
   // Then modify the function to use attributes:
   const handleRemoveFile = (file: any) => {
-    console.log("file", JSON.stringify(file));
+    "file", JSON.stringify(file);
     // if (file.name) {
     //   const updatedDocuments = selectedDocument.filter((doc: any) => doc.uid !== file.uid);
     //   form.setFieldValue(DOCUMENT, updatedDocuments);

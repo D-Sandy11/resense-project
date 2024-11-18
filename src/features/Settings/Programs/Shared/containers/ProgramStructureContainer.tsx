@@ -31,8 +31,6 @@ const ProgramStructureContainer: React.FC<IProgramStructureContainer> = ({ form,
   const isMappedWithBosProgram =
     form.getFieldValue(IS_MAP_TO_BOS_PROGRAM) == true && form.getFieldValue(BOS_PROGRAM) !== "";
 
-  console.log("ak isMappedWithBosProgram", isMappedWithBosProgram);
-
   // Selected field values
   const [selectedProgramStructure, setSelectedProgramStructure] = useState<string | null>(
     form.getFieldValue(PROGRAM_STRUCTURE) || null,

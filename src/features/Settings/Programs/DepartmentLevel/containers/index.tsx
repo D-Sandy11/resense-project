@@ -136,7 +136,6 @@ const DepartmentLevel: React.FC = () => {
         setApiContextValue({ uid: uid });
         const commencementYear = values[FORM_KEYS.COMMENCEMENT_YEAR];
         const updatedValues = updateValuesWithCommencementYear(values, commencementYear);
-        console.log("updatedValues", updatedValues);
 
         setInitialValues(updatedValues);
 
@@ -170,15 +169,12 @@ const DepartmentLevel: React.FC = () => {
       }
 
       const updatedMergedArray =
-        organisationType == UNIVERSITY
+        organisationType === UNIVERSITY
           ? mergedArray.map((item) => ({
               ...item,
-              program_uid: apiContextValue?.uid, // Update program_uid
+              program_uid: apiContextValue?.uid,
             }))
           : mergedArray;
-
-      console.log("MergedArray", mergedArray);
-      console.log("Updated Merged Array", updatedMergedArray);
 
       const payLoad = {
         multiple_exit: values.multiple_exit,
