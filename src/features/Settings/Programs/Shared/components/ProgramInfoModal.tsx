@@ -227,6 +227,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 />
               </AntdForm.Item>
             </AntdCol>
+            {/* To DO :- Keeping commenting code for future reference */}
             {/* <AntdCol span={8}>
               <CustomAsteriskMark value={translator("settings.program.programInfo.label.programType")} />
               <AntdForm.Item

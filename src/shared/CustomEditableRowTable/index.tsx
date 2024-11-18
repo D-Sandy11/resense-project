@@ -179,7 +179,6 @@ export const CustomEditableRowTable = <T extends object>({
   };
 
   const mergedColumns = columns.map((col) => {
-    console.log("isMappedWithBosProgram", isMappedWithBosProgram);
     if (!col.editable || isViewMode || isMappedWithBosProgram) {
       return col;
     }
