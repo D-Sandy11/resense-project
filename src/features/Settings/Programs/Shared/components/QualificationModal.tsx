@@ -27,6 +27,7 @@ const QualificationModal: React.FC<any> = ({
   multipleExit,
   setMultipleExit,
   isDraft,
+  isMappedWithBosProgram,
 }) => {
   const getRadioValue = (fieldName: string): string => {
     return yearRadioValues?.[fieldName] || "b_no"; // Default to 'b_no' if undefined
@@ -60,7 +61,7 @@ const QualificationModal: React.FC<any> = ({
                   <AntdRadio.Group
                     value={multipleExit}
                     onChange={(e) => setMultipleExit(e.target.value)}
-                    disabled={isViewMode}
+                    disabled={isViewMode || isMappedWithBosProgram}
                   >
                     <AntdRadio value={"a_yes"}>{"Yes"}</AntdRadio>
                     <AntdRadio value={"b_no"}>{"No"}</AntdRadio>
@@ -107,7 +108,7 @@ const QualificationModal: React.FC<any> = ({
                           <AntdRadio.Group
                             value={radioValue}
                             onChange={(e) => handleYearRadioChange(index, e.target.value)}
-                            disabled={isViewMode}
+                            disabled={isViewMode || isMappedWithBosProgram}
                           >
                             <AntdRadio value={"a_yes"}>{"Yes"}</AntdRadio>
                             <AntdRadio value={"b_no"}>{"No"}</AntdRadio>
@@ -141,6 +142,7 @@ const QualificationModal: React.FC<any> = ({
                       handleSave={(row) => handleSave(row, fieldName)}
                       handleDelete={(row: any) => handleDelete(row, fieldName)}
                       isViewMode={isViewMode}
+                      isMappedWithBosProgram
                     />
                   </AntdForm.Item>
                   {!isLastIndex && <AntdDivider />}
@@ -185,6 +187,7 @@ const QualificationModal: React.FC<any> = ({
                   handleSave={(row) => handleSave(row, HONORS)}
                   handleDelete={(row: any) => handleDelete(row, HONORS)}
                   isViewMode={isViewMode}
+                  isMappedWithBosProgram
                 />
               </AntdForm.Item>
             </AntdFlex>
@@ -218,6 +221,7 @@ const QualificationModal: React.FC<any> = ({
                       handleSave={(row) => handleSave(row, DOUBLE_MINOR)}
                       handleDelete={(row: any) => handleDelete(row, DOUBLE_MINOR)}
                       isViewMode={isViewMode}
+                      isMappedWithBosProgram
                     />
                   </AntdForm.Item>
                 </AntdFlex>

@@ -22,7 +22,7 @@ import { useFetchProgramStructureConstantsQuery } from "@/features/Settings/Acad
 import { SCHEMA_NAMES } from "@/shared/DigitalOceanDocsUtils/constants";
 import { CREATE, DEPARTMENT, DRAFT, FORM_KEYS, PROGRAM_STATUS, PROGRAM_TYPE, SAVEANDNEXT } from "../../constants";
 import { SUCCESS } from "@/utils/constants/appConstants";
-import { PROGRAM_TYPES } from "@/features/Settings/constants";
+import { PROGRAM_TYPES, UNIVERSITY } from "@/features/Settings/constants";
 import { IDocumentsPathArray } from "@/features/Settings/ErpCoordinator/containers/ErpCoordinatorListing";
 import { initialValues as defaultInitialValues, steps, tabItems } from "../../utils";
 import translator from "@/i18n/translator";
@@ -136,6 +136,7 @@ const DepartmentLevel: React.FC = () => {
         setApiContextValue({ uid: uid });
         const commencementYear = values[FORM_KEYS.COMMENCEMENT_YEAR];
         const updatedValues = updateValuesWithCommencementYear(values, commencementYear);
+        console.log("updatedValues", updatedValues);
 
         setInitialValues(updatedValues);
 
@@ -168,9 +169,20 @@ const DepartmentLevel: React.FC = () => {
         }
       }
 
+      const updatedMergedArray =
+        organisationType == UNIVERSITY
+          ? mergedArray.map((item) => ({
+              ...item,
+              program_uid: apiContextValue?.uid, // Update program_uid
+            }))
+          : mergedArray;
+
+      console.log("MergedArray", mergedArray);
+      console.log("Updated Merged Array", updatedMergedArray);
+
       const payLoad = {
         multiple_exit: values.multiple_exit,
-        program_qual_title: mergedArray,
+        program_qual_title: updatedMergedArray,
         action_type: isDraft == true ? DRAFT : SAVEANDNEXT,
       };
 

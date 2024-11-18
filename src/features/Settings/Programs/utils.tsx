@@ -580,6 +580,7 @@ export const qualificationTitlecolumns = (
   additionalProgramList: { value: string; label: string }[],
   multipleExit: string,
   isLastIndex?: boolean,
+  isDisabled?: boolean, // Add this parameter
 ) => {
   let columns: Array<{
     title: string | any;
@@ -589,6 +590,7 @@ export const qualificationTitlecolumns = (
     selectOptions?: { label: string; value: string | number }[];
     placeholderOptions?: { label: string; value: string | number }[];
     validationRules?: { required: boolean; message: string }[];
+    disabled?: boolean;
   }> = [
     {
       title: <CustomAsteriskMark value="Qualification Title" />,
@@ -600,6 +602,7 @@ export const qualificationTitlecolumns = (
           ? [{ label: "Compulsory Minor (%Compulsory-Minor%)", value: "%Compulsory-Minor%" }]
           : undefined,
       validationRules: [{ required: true, message: "Qualification Title is required." }],
+      disabled: isDisabled, // Use isDisabled condition
     },
     {
       title: "Additional Requirements (if any)",
@@ -608,6 +611,7 @@ export const qualificationTitlecolumns = (
       inputType: "multiselect",
       selectOptions: additionalProgramList,
       validationRules: [],
+      disabled: isDisabled, // Use isDisabled condition
     },
     {
       title: "Min. Total Program Credits (if any)",
@@ -615,6 +619,7 @@ export const qualificationTitlecolumns = (
       editable: true,
       inputType: "number",
       validationRules: [],
+      disabled: isDisabled, // Use isDisabled condition
     },
     {
       title: "Min. Credit of Major Courses (if any)",
@@ -622,6 +627,7 @@ export const qualificationTitlecolumns = (
       editable: true,
       inputType: "number",
       validationRules: [],
+      disabled: isDisabled, // Use isDisabled condition
     },
     {
       title: "Min. Credit of Minor Courses (if any)",
@@ -629,6 +635,7 @@ export const qualificationTitlecolumns = (
       editable: true,
       inputType: "number",
       validationRules: [],
+      disabled: isDisabled, // Use isDisabled condition
     },
   ];
 

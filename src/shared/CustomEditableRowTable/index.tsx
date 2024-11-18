@@ -29,6 +29,7 @@ interface CustomEditableRowTableProps<T> {
   enableRowSelection?: boolean;
   showAddItem?: boolean;
   isViewMode?: boolean;
+  isMappedWithBosProgram?: boolean;
 }
 
 export const CustomEditableRowTable = <T extends object>({
@@ -43,6 +44,7 @@ export const CustomEditableRowTable = <T extends object>({
   enableRowSelection = true,
   showAddItem = true,
   isViewMode = false,
+  isMappedWithBosProgram = false,
   ...otherProps
 }: CustomEditableRowTableProps<T>) => {
   const [data, setData] = useState<T[]>(initialDataSource);
@@ -177,7 +179,8 @@ export const CustomEditableRowTable = <T extends object>({
   };
 
   const mergedColumns = columns.map((col) => {
-    if (!col.editable || isViewMode) {
+    console.log("isMappedWithBosProgram", isMappedWithBosProgram);
+    if (!col.editable || isViewMode || isMappedWithBosProgram) {
       return col;
     }
 
@@ -265,7 +268,7 @@ export const CustomEditableRowTable = <T extends object>({
       {...otherProps}
       isPagination={false}
       footer={
-        showAddItem && !isViewMode
+        showAddItem && !isViewMode && !isMappedWithBosProgram
           ? () => (
               <>
                 <AntdButton onClick={handleAdd} className="table-footer-btn px-0.25 py-0 mr-0.5 text-light">

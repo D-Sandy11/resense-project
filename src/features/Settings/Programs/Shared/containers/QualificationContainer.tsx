@@ -17,6 +17,9 @@ const QualificationContainer: React.FC<any> = ({ form, isViewMode, isDraft }) =>
 
   //const [qualificationTitleData, setQualificationTitleData] = useState([]);
 
+  const isMappedWithBosProgram =
+    form.getFieldValue(IS_MAP_TO_BOS_PROGRAM) == true && form.getFieldValue(BOS_PROGRAM) !== "";
+
   const { data } = useFetchProgramStructureQuery(
     form.getFieldValue(PROGRAM_STRUCTURE)
       ? {
@@ -25,11 +28,6 @@ const QualificationContainer: React.FC<any> = ({ form, isViewMode, isDraft }) =>
       : skipToken,
   );
   const aePatternData = data?.data?.attributes.ae_pattern;
-
-  const isMappedWithBosProgram =
-    form.getFieldValue(IS_MAP_TO_BOS_PROGRAM) == true && form.getFieldValue(BOS_PROGRAM) !== "";
-
-  console.log("isMappedWithBosProgram in third step", isMappedWithBosProgram);
 
   // Using this for Saving data on handle save of Editable Table
   const handleSave = (row: any, fieldName: string) => {
@@ -119,6 +117,7 @@ const QualificationContainer: React.FC<any> = ({ form, isViewMode, isDraft }) =>
       multipleExit={multipleExit}
       setMultipleExit={setMultipleExit}
       isDraft={isDraft}
+      isMappedWithBosProgram={isMappedWithBosProgram}
     />
   );
 };
