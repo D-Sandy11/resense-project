@@ -73,7 +73,7 @@ const electiveSpecializationApi = createApi({
 
     downloadBulkElectiveSpecializationCreateTemplate: builder.query<Blob, void>({
       query: () => ({
-        url: `${DOWNLOAD_BULK_ELECTIVE_SPECIALIZATION}`,
+        url: DOWNLOAD_BULK_ELECTIVE_SPECIALIZATION,
         method: GET,
         responseType: "blob",
       }),

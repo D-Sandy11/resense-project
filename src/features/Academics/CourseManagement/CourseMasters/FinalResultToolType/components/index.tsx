@@ -3,7 +3,7 @@ import React from "react";
 import ResultToolTypeModalBody from "@/features/Academics/CourseManagement/CourseMasters/FinalResultToolType/components/ResultToolTypeModalBody";
 
 import { AntdButton, AntdFlex, AntdInput, AntdTypography } from "@/core/AntdWrappers";
-import { ImportOutlined, DiffOutlined, DownloadOutlined, SearchOutlined } from "@/core/AntdIconsWrappers";
+import { ImportOutlined, DownloadOutlined, SearchOutlined } from "@/core/AntdIconsWrappers";
 import { CustomTable } from "@/shared/CustomTable";
 import NewCustomModal from "@/shared/NewCustomModal";
 import translator from "@/i18n/translator";
@@ -73,9 +73,6 @@ const ResultToolTypeComponent: React.FC<IResultToolTypeComponentProps> = ({
         <AntdFlex justify="flex-end">
           <AntdButton type="link" icon={<ImportOutlined />} onClick={toggleBulkCreateModal}>
             {translator("courseMaster.importData")}
-          </AntdButton>
-          <AntdButton type="link" disabled icon={<DiffOutlined />}>
-            {translator("courseMaster.bulkEdit")}
           </AntdButton>
           <AntdButton
             className="rs-org-btn-icon"

@@ -89,6 +89,7 @@ const GenderComponent: React.FC<IGenderComponent> = ({
           </AntdButton>
         </AntdFlex>
       </AntdFlex>
+
       <AntdFlex justify="space-between" className="flex-1 ovf-y">
         <CustomTable
           dataSource={fetchGendersData}
@@ -164,6 +165,7 @@ const GenderComponent: React.FC<IGenderComponent> = ({
         </CustomModal>
       )}
     </AntdFlex>
+    // </AntdCard>
   );
 };
 export default GenderComponent;

@@ -792,7 +792,7 @@
       "type": "gender",
       "addGenderButton": "+ New Gender",
       "createTitle": "Create Gender",
-      "tooltip": "The master is common for employee and students",
+      "tooltip": "This master is common for employee and students",
       "addPlacholder": "Enter Gender",
       "editModalTitle": "Edit Gender",
       "deleteModalTitle": "Delete Gender",
@@ -814,7 +814,8 @@
       "deleteModalTitle": "Delete Designation",
       "searchPlaceholder": "Search by Designation",
       "val1": "Please enter Designation",
-      "addNewDesignation": "Add New Designation"
+      "addNewDesignation": "Add New Designation",
+      "createBulkDesignation": "Create Bulk Designations"
     },
     "appointments": {
       "title": "Appointment Types",
@@ -856,7 +857,7 @@
       "editb": "Edit Marital Status",
       "deleteb": "Delete Marital Status",
       "edit": "Edit Marital Status",
-      "createBulkMaritalStatus": "Create Bulk Marital Status"
+      "createBulkMaritalStatus": "Create Bulk Marital Statuses"
     },
     "motherTongues": {
       "title": "Mother Tongues",

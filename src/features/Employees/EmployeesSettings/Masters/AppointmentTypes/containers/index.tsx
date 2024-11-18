@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
-import { useAppSelector } from "@/redux/reduxHooks";
+
+import { useAppSelector, useAppDispatch } from "@/redux/reduxHooks";
 import { RootState } from "@/redux/store";
-import { useAppDispatch } from "@/redux/reduxHooks";
 
 import AppointmentTypesComponent from "@/features/Employees/EmployeesSettings/Masters/AppointmentTypes/components";
 import {
@@ -22,6 +22,7 @@ import {
 } from "@/features/Employees/EmployeesSettings/Masters/employee_masters";
 
 import { AntdForm, UploadChangeParam, UploadFile } from "@/core/AntdWrappers";
+import { downloadFile } from "@/features/Employees/EmployeesSettings/Masters/Designation/utils";
 
 const AppointmentTypesContainer: React.FC = () => {
   const dispatch = useAppDispatch();
@@ -124,19 +125,8 @@ const AppointmentTypesContainer: React.FC = () => {
   const handleOnDownloadReport = async () => {
     try {
       const response = await downloadAppointmentTypesReport().unwrap();
-      const blob = new Blob([response], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }); // Adjust the type based on your file type
-
-      const url = window.URL.createObjectURL(blob);
-
-      const a = document.createElement("a");
-      a.href = url;
-
-      a.download = "Appointment Types Report.xlsx";
-      document.body.appendChild(a);
-      a.click();
-
-      document.body.removeChild(a);
-      window.URL.revokeObjectURL(url);
+      const fileName = "Appointment Types";
+      downloadFile(response, fileName);
     } catch (error) {
       console.error("Error downloading the report:", error);
     }

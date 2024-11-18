@@ -8,12 +8,17 @@ import {
 } from "@/features/Employees/EmployeesSettings/Masters/MotherTongues/MotherTongues";
 import {
   useCreateMotherTonguesMutation,
+  useDownloadMotherTonguesReportMutation,
   useFetchMotherTonguesQuery,
   useImportBulkMotherTongueDataMutation,
   useLazyDownloadBulkCreateTemplateQuery,
   useUploadBulkMotherTonguesDataMutation,
 } from "@/features/Employees/EmployeesSettings/Masters/MotherTongues/api";
 import { IBulkUploadResponse } from "@/features/Employees/EmployeesSettings/Masters/Salutations/Salutations";
+import {
+  downloadFile,
+  generateFilenameWithDate,
+} from "@/features/Employees/EmployeesSettings/Masters/Designation/utils";
 
 const MotherTonguesContainer: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -49,6 +54,7 @@ const MotherTonguesContainer: React.FC = () => {
   const [triggerDownload] = useLazyDownloadBulkCreateTemplateQuery();
   const [uploadFile] = useUploadBulkMotherTonguesDataMutation();
   const [importMotherTongueMutation] = useImportBulkMotherTongueDataMutation();
+  const [downloadMotherTonguesReport] = useDownloadMotherTonguesReportMutation();
 
   // apply search
   const applySearch = (motherTonguesData: IMotherTongueResponse[]) => {
@@ -111,6 +117,15 @@ const MotherTonguesContainer: React.FC = () => {
   };
 
   // Bulk operations
+  const handleOnDownloadReport = async () => {
+    try {
+      const response = await downloadMotherTonguesReport().unwrap(); // .unwrap() extracts the actual response
+      const fileName = "Mother Tongues Report";
+      downloadFile(response, fileName);
+    } catch (error) {
+      console.error("Error downloading the report:", error);
+    }
+  };
   const handleOnImportSubmit = async () => {
     if (formData) {
       const response = await importMotherTongueMutation(formData);
@@ -128,7 +143,7 @@ const MotherTonguesContainer: React.FC = () => {
     const url = window.URL.createObjectURL(new Blob([response]));
     const link = document.createElement("a");
     link.href = url;
-    link.setAttribute("download", "motherTongues.xlsx");
+    link.setAttribute("download", generateFilenameWithDate("Mother Tongues Template"));
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -181,6 +196,7 @@ const MotherTonguesContainer: React.FC = () => {
       handleOnImportSubmit={handleOnImportSubmit}
       isBulkCreateModalOpen={isBulkCreateModalOpen}
       isBulkCreateStep1={isBulkCreateStep1}
+      handleOnDownloadReport={handleOnDownloadReport}
     />
   );
 };

@@ -3,10 +3,11 @@ import React from "react";
 import ElectiveSpecializationModalBody from "@/features/Academics/CourseManagement/CourseMasters/ElectiveSpecialization/components/ElectiveSpecializationModalBody";
 
 import { AntdButton, AntdCol, AntdFlex, AntdInput, AntdRow, AntdSelect, AntdTypography } from "@/core/AntdWrappers";
+import { ImportOutlined, DownloadOutlined, SearchOutlined } from "@/core/AntdIconsWrappers";
 import { CustomTable } from "@/shared/CustomTable";
+import CustomModal from "@/shared/CustomModal";
 import NewCustomModal from "@/shared/NewCustomModal";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
-import { ImportOutlined, DiffOutlined, DownloadOutlined, SearchOutlined } from "@/core/AntdIconsWrappers";
 import translator from "@/i18n/translator";
 
 import {
@@ -21,7 +22,6 @@ import {
 import { CREATE_FORM } from "@/features/Academics/CourseManagement/CourseMasters/ElectiveSpecialization/constant";
 import { themeConfig } from "@/ThemeConfig";
 
-import CustomModal from "@/shared/CustomModal";
 import BulkCreateUploadAndInstructionsModal from "@/features/Employees/EmployeesSettings/Masters/Salutations/component/BulkCreateUploadAndInstructionsModal";
 import BulkCreatePreviewAndImportDataModal from "@/features/Employees/EmployeesSettings/Masters/Salutations/component/BulkCreateAndPreview";
 
@@ -94,9 +94,6 @@ const ElectiveSpecializationComponent: React.FC<IElectiveSpecializationComponent
         <AntdFlex justify="flex-end">
           <AntdButton type="link" icon={<ImportOutlined />} onClick={toggleBulkCreateModal}>
             {translator("courseMaster.importData")}
-          </AntdButton>
-          <AntdButton type="link" disabled icon={<DiffOutlined />}>
-            {translator("courseMaster.bulkEdit")}
           </AntdButton>
           <AntdButton
             className="rs-org-btn-icon"

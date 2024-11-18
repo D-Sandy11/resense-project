@@ -78,3 +78,26 @@ export const tableColumns = [
     render: (text: string) => text || "_",
   },
 ];
+
+export const generateFilenameWithDate = (name: string) => {
+  const today = new Date();
+  const day = String(today.getDate()).padStart(2, "0"); // Ensures 2-digit day
+  const month = String(today.getMonth() + 1).padStart(2, "0"); // Months are 0-based
+  const year = today.getFullYear();
+
+  return `${name} - ${day}-${month}-${year} .xlsx`;
+};
+
+export const downloadFile = (blobResponse: Blob, filename: string) => {
+  const blob = new Blob([blobResponse], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }); // Adjust type as needed
+  const url = window.URL.createObjectURL(blob);
+
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = generateFilenameWithDate(filename); // Use the provided filename
+  document.body.appendChild(a);
+  a.click();
+
+  document.body.removeChild(a);
+  window.URL.revokeObjectURL(url);
+};

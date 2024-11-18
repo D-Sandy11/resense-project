@@ -73,7 +73,7 @@ const DesignationComponent: React.FC<IDesignationProps> = ({
                 className="rs-search-box fs-2 rs-search-box-clear wp-100"
                 placeholder={translator("employeeMasters.designation.searchPlaceholder")}
                 prefix={<SearchOutlined style={{ color: themeConfig.token.secondaryGrey }} />}
-                onChange={(e) => handleOnSearch && handleOnSearch(e.target.value)}
+                onChange={(e) => handleOnSearch(e.target.value)}
                 allowClear
               />
             </AntdCol>
@@ -172,7 +172,7 @@ const DesignationComponent: React.FC<IDesignationProps> = ({
       {isBulkCreateModalOpen && (
         <CustomModal
           className="full-screen-modal"
-          title={translator("employeeMasters.gender.createBulkGendersTitle")}
+          title={translator("employeeMasters.designation.createBulkDesignation")}
           isOpen={isBulkCreateModalOpen}
           footer={null}
           closable={true}

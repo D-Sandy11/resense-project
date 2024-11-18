@@ -9,7 +9,7 @@ import { CustomTable } from "@/shared/CustomTable";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import NewCustomModal from "@/shared/NewCustomModal";
 import CustomModal from "@/shared/CustomModal";
-import { ImportOutlined, DiffOutlined, DownloadOutlined, SearchOutlined } from "@/core/AntdIconsWrappers";
+import { ImportOutlined, DownloadOutlined, SearchOutlined } from "@/core/AntdIconsWrappers";
 import translator from "@/i18n/translator";
 
 import {
@@ -69,7 +69,7 @@ const CourseCatgoriesComponent: React.FC<ICourseCatgoriesComponentProps> = ({
               className="mx-1 rs-search-box fs-2 rs-search-box-clear wp-100"
               placeholder={translator("courseMaster.category.searchPlaceholder")}
               prefix={<SearchOutlined style={{ color: themeConfig.token.secondaryGrey }} />}
-              onChange={(e) => handleOnSearch && handleOnSearch(e.target.value)}
+              onChange={(e) => handleOnSearch(e.target.value)}
               allowClear
             />
           </AntdFlex>
@@ -95,9 +95,6 @@ const CourseCatgoriesComponent: React.FC<ICourseCatgoriesComponentProps> = ({
         <AntdFlex justify="flex-end">
           <AntdButton type="link" icon={<ImportOutlined />} onClick={toggleBulkCreateModal}>
             {translator("courseMaster.importData")}
-          </AntdButton>
-          <AntdButton type="link" disabled icon={<DiffOutlined />}>
-            {translator("courseMaster.bulkEdit")}
           </AntdButton>
           <AntdButton
             className="rs-org-btn-icon"
@@ -139,7 +136,6 @@ const CourseCatgoriesComponent: React.FC<ICourseCatgoriesComponentProps> = ({
             title={translator("courseMaster.category.createTitle")}
             isOpen={isModalOpen}
             closable={false}
-            footer={null}
             primaryButtonText={translator("courseMaster.createButton")}
             cancelText={translator("courseMaster.cancelButton")}
             handleOnCancel={handleOnCancel}
@@ -162,7 +158,6 @@ const CourseCatgoriesComponent: React.FC<ICourseCatgoriesComponentProps> = ({
             className="full-screen-modal"
             title={translator("courseMaster.elective_specialization.createBulkTitle")}
             isOpen={isBulkCreateModalOpen}
-            footer={null}
             closable={true}
             primaryButtonText={translator("employee.employeeRecord.modal.importButton")}
             cancelText={translator("employee.employeeRecord.modal.cancelButton")}

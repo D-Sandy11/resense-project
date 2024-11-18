@@ -5,7 +5,7 @@ import GenderContainer from "@/features/Employees/EmployeesSettings/Masters/Gend
 import DesignationContainer from "@/features/Employees/EmployeesSettings/Masters/Designation/containers/index";
 import AppointmentTypesContainer from "@/features/Employees/EmployeesSettings/Masters/AppointmentTypes/containers/index";
 
-import { AntdCard, AntdFlex, AntdTypography, Breadcrumb } from "@/core/AntdWrappers";
+import { AntdFlex, AntdTypography, Breadcrumb, AntdCard } from "@/core/AntdWrappers";
 
 import translator from "@/i18n/translator";
 
@@ -129,34 +129,34 @@ const EmployeeMastersContainer: React.FC = () => {
         </AntdFlex>
       </AntdFlex>
 
-      <AntdFlex className="flex-1 ovf-y flex-column rs-page-content">
-        <AntdFlex className="p-rel mh100 ovf-y">
-          {/* One component for showing the list items with search box */}
-          <CustomListWithSearch
-            year={employeeItems()}
-            title={translator("employeeMasters.title")}
-            onYearClick={handleListingDataClick}
-            defaultSelectedYear={GENDER}
-          />
+      <AntdFlex className="flex-1 ovf-y rs-page-content">
+        {/* <AntdFlex className="p-rel mh100 ovf-y"> */}
+        {/* One component for showing the list items with search box */}
+        <CustomListWithSearch
+          year={employeeItems()}
+          title={translator("employeeMasters.title")}
+          onYearClick={handleListingDataClick}
+          defaultSelectedYear={GENDER}
+        />
 
-          {/* In the card, we will have routes which will be rendered 
+        {/* In the card, we will have routes which will be rendered 
               based on the selected item from Custom List with search
           */}
-          <AntdCard className="rs-ord-add-card-custom mx-1">
-            <Routes>
-              <Route path={GENDER} element={<GenderContainer />} />
-              <Route path={EMPLOYEE_NUMBER_SERIES} element={<EmployeeNumberSeriesContainer />} />
-              <Route path={DESIGNATION} element={<DesignationContainer />} />
-              <Route path={APPOINTMENT_TYPE} element={<AppointmentTypesContainer />} />
-              <Route path={SALUTATIONS} element={<SalutationsContainer />} />
-              <Route path={MOTHER_TONGUES} element={<MotherTonguesContainer />} />
-              <Route path={RELIGIONS} element={<ReligionsContainer />} />
-              <Route path={CASTES} element={<CastesContainer />} />
-              <Route path={CASTE_CATEGORIES} element={<CasteCategoriesContainer />} />
-              <Route path={MARITAL_STATUS} element={<MaritalStatusContainer />} />
-            </Routes>
-          </AntdCard>
-        </AntdFlex>
+
+        <AntdCard className="rs-ord-add-card-custom flex-1 mx-1 mr-10">
+          <Routes>
+            <Route path={GENDER} element={<GenderContainer />} />
+            <Route path={EMPLOYEE_NUMBER_SERIES} element={<EmployeeNumberSeriesContainer />} />
+            <Route path={DESIGNATION} element={<DesignationContainer />} />
+            <Route path={APPOINTMENT_TYPE} element={<AppointmentTypesContainer />} />
+            <Route path={SALUTATIONS} element={<SalutationsContainer />} />
+            <Route path={MOTHER_TONGUES} element={<MotherTonguesContainer />} />
+            <Route path={RELIGIONS} element={<ReligionsContainer />} />
+            <Route path={CASTES} element={<CastesContainer />} />
+            <Route path={CASTE_CATEGORIES} element={<CasteCategoriesContainer />} />
+            <Route path={MARITAL_STATUS} element={<MaritalStatusContainer />} />
+          </Routes>
+        </AntdCard>
       </AntdFlex>
     </AntdFlex>
   );

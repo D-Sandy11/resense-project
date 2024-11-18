@@ -24,6 +24,10 @@ import {
 } from "@/features/Employees/EmployeesSettings/Masters/employee_masters";
 import { IBulkUploadResponse } from "@/features/Employees/EmployeesSettings/Masters/Salutations/Salutations";
 import { AntdForm, UploadChangeParam, UploadFile } from "@/core/AntdWrappers";
+import {
+  downloadFile,
+  generateFilenameWithDate,
+} from "@/features/Employees/EmployeesSettings/Masters/Designation/utils";
 
 const DesignationContainer: React.FC = () => {
   const dispatch = useAppDispatch();
@@ -161,20 +165,9 @@ const DesignationContainer: React.FC = () => {
   // Bulk operations
   const handleOnDownloadReport = async () => {
     try {
-      const response = await downloadDesignationsReport().unwrap(); // .unwrap() extracts the actual response
-      const blob = new Blob([response], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }); // Adjust the type based on your file type
-
-      const url = window.URL.createObjectURL(blob);
-
-      const a = document.createElement("a");
-      a.href = url;
-
-      a.download = "Designations Report.xlsx"; // Specify the file name and extension
-      document.body.appendChild(a);
-      a.click();
-
-      document.body.removeChild(a);
-      window.URL.revokeObjectURL(url);
+      const response = await downloadDesignationsReport().unwrap();
+      const filename = "Designations Report";
+      downloadFile(response, filename);
     } catch (error) {
       console.error("Error downloading the report:", error);
     }
@@ -197,7 +190,7 @@ const DesignationContainer: React.FC = () => {
     const url = window.URL.createObjectURL(new Blob([response]));
     const link = document.createElement("a");
     link.href = url;
-    link.setAttribute("download", "Designations.xlsx");
+    link.setAttribute("download", generateFilenameWithDate("Designations Template"));
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);

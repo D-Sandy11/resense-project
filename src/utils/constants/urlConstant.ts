@@ -208,6 +208,13 @@ export const EMPLOYEE_MASTERS = {
   DOWNLOAD_BULK_APPOINTMENT_TYPES: "appointment_types/bulk_template",
   UPLOAD_BULK_APPOINTMENT_TYPES: "appointment_types/bulk_create",
   DOWNLOAD_APPOINTMENT_TYPES_REPORT: "appointment_types/bulk_template/?type=download_report",
+
+  DOWNLOAD_SALUTATIONS_REPORT: "salutations/bulk_template/?type=download_report",
+  DOWNLOAD_MARITAL_STATUS_REPORT: "marital_statuses/bulk_template/?type=download_report",
+  DOWNLOAD_MOTHER_TONGUES_REPORT: "mother_tongues/bulk_template/?type=download_report",
+  DOWNLOAD_RELIGIONS_REPORT: "religions/bulk_template/?type=download_report",
+  DOWNLOAD_CASTES_REPORT: "castes/bulk_template/?type=download_report",
+  DOWNLOAD_CASTE_CATEGORIES_REPORT: "caste_categories/bulk_template/?type=download_report",
 };
 
 export const GENERAL_SESSION_URL = "general_sessions";
