@@ -1,6 +1,7 @@
 import React, { useEffect } from "react";
 import { skipToken } from "@reduxjs/toolkit/query";
-import { useAppDispatch } from "@/redux/reduxHooks";
+import { useAppDispatch, useAppSelector } from "@/redux/reduxHooks";
+import { RootState } from "@/redux/store";
 
 import appLayout from "@/shared/HOC/appLayout";
 
@@ -12,7 +13,13 @@ import { IRoutesConfig } from "./routesConfig";
 const AccessRightsRoutesComponent: React.FC<{ route: IRoutesConfig }> = ({ route }) => {
   const dispatch = useAppDispatch();
 
-  const { data: systemConstantData } = useFetchSystemConstantListQuery(route ? {} : skipToken); //TODO : add route?.hasAccessRight
+  // TODO : remove this once access right is deployed
+  // use to fetch the organisation type
+  const {
+    data: { attributes },
+  } = useAppSelector((state: RootState) => state.login);
+
+  const { data: systemConstantData } = useFetchSystemConstantListQuery(attributes.organisation_type ? {} : skipToken); //TODO : add route?.hasAccessRight
 
   useEffect(() => {
     if (systemConstantData) {
