@@ -547,6 +547,7 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
       selectedBosProgram={selectedBosProgram}
       bosProgramOptions={bosProgramDropdownList?.data?.program_list}
       isCBCSCheck={isCBCSEnabled}
+      form={form}
     />
   );
 };

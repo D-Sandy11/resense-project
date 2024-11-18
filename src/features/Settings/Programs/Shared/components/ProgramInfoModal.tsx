@@ -18,6 +18,7 @@ import {
   AntdTooltip,
 } from "@/core/AntdWrappers";
 import { InfoCircleOutlined, UploadOutlined } from "@/core/AntdIconsWrappers";
+import { RadioChangeEvent } from "antd";
 
 import translator from "@/i18n/translator";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
@@ -94,6 +95,7 @@ interface IProgramInfoModal {
   selectedBosProgram?: any;
   bosProgramOptions?: ISelectOption[];
   isCBCSCheck: boolean;
+  form: any;
 }
 const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
   programTypesOptions,
@@ -135,6 +137,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
   selectedBosProgram,
   bosProgramOptions,
   isCBCSCheck,
+  form,
 }) => {
   //To check if FyAcademicsApplicable applicable or not
   const isFyAcademicsApplicable = selectedEducationLevel === UG_KEY;
@@ -150,6 +153,16 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
   //To check if IS_MAP_TO_BOS_PROGRAM is true and BOS_PROGRAM selected
 
   const isMappedWithBosProgram = selectedIsMapToBosProgram == true && selectedBosProgram !== "";
+
+  const handleRadioChange = (e: RadioChangeEvent) => {
+    if (e.target.value === false) {
+      const selectedValue = e.target.value;
+
+      form.resetFields();
+
+      form.setFieldsValue({ [IS_MAP_TO_BOS_PROGRAM]: selectedValue });
+    }
+  };
 
   return (
     <AntdFlex vertical>
@@ -273,9 +286,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
               >
                 <AntdRadio.Group
                   disabled={isEditMode || isViewMode}
-                  onChange={() => {
-                    //handleMapToBosProgramChanged();
-                  }}
+                  onChange={handleRadioChange} // Directly pass the function here
                 >
                   <AntdRadio value={true} className="fw-bold">
                     {translator("settings.program.programInfo.yes")}
