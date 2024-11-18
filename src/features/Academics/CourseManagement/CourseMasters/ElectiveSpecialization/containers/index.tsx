@@ -19,6 +19,10 @@ import {
 import { IBulkUploadResponse } from "@/features/Employees/EmployeesRecords/employeeRecord";
 
 import { AntdForm, UploadChangeParam, UploadFile } from "@/core/AntdWrappers";
+import {
+  downloadFile,
+  generateFilenameWithDate,
+} from "@/features/Employees/EmployeesSettings/Masters/Designation/utils";
 
 const ElectiveSpecializationContainer: React.FC = () => {
   const [selectedSubFacultyLabel, setSelectedSubFacultyLabel] = useState<string>("");
@@ -106,19 +110,8 @@ const ElectiveSpecializationContainer: React.FC = () => {
       const response = await downloadElectiveSpecializationsReport({
         sub_facultykey: selectedSubFacultyValue,
       }).unwrap(); // .unwrap() extracts the actual response
-      const blob = new Blob([response], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }); // Adjust the type based on your file type
-
-      const url = window.URL.createObjectURL(blob);
-
-      const a = document.createElement("a");
-      a.href = url;
-
-      a.download = "Elective Specializations Report.xlsx"; // Specify the file name and extension
-      document.body.appendChild(a);
-      a.click();
-
-      document.body.removeChild(a);
-      window.URL.revokeObjectURL(url);
+      const filename = `Elective Specializations - ${selectedSubFacultyLabel} - Report`.toString();
+      downloadFile(response, filename);
     } catch (error) {
       console.error("Error downloading the report:", error);
     }
@@ -144,7 +137,7 @@ const ElectiveSpecializationContainer: React.FC = () => {
     const url = window.URL.createObjectURL(new Blob([response]));
     const link = document.createElement("a");
     link.href = url;
-    link.setAttribute("download", "ElectiveSpecializations.xlsx");
+    link.setAttribute("download", generateFilenameWithDate("Elective Specializations Template"));
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
