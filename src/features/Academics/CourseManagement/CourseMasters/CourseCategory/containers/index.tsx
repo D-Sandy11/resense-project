@@ -18,6 +18,10 @@ import {
   ISubFaculty,
 } from "@/features/Academics/CourseManagement/CourseMasters/courseMaster";
 import { IBulkUploadResponse } from "@/features/Employees/EmployeesRecords/employeeRecord";
+import {
+  downloadFile,
+  generateFilenameWithDate,
+} from "@/features/Employees/EmployeesSettings/Masters/Designation/utils";
 
 const CourseCategoriesContainer: React.FC = () => {
   const [selectedSubFacultyLabel, setSelectedSubFacultyLabel] = useState<string>("");
@@ -114,19 +118,8 @@ const CourseCategoriesContainer: React.FC = () => {
       const response = await downloadCourseCategoriesReport({
         sub_facultykey: selectedSubFacultyValue,
       }).unwrap(); // .unwrap() extracts the actual response
-      const blob = new Blob([response], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }); // Adjust the type based on your file type
-
-      const url = window.URL.createObjectURL(blob);
-
-      const a = document.createElement("a");
-      a.href = url;
-
-      a.download = "Course Categories Report.xlsx"; // Specify the file name and extension
-      document.body.appendChild(a);
-      a.click();
-
-      document.body.removeChild(a);
-      window.URL.revokeObjectURL(url);
+      const filename = `Course Categories - ${selectedSubFacultyLabel} -  Report`;
+      downloadFile(response, filename);
     } catch (error) {
       console.error("Error downloading the report:", error);
     }
@@ -152,7 +145,7 @@ const CourseCategoriesContainer: React.FC = () => {
     const url = window.URL.createObjectURL(new Blob([response]));
     const link = document.createElement("a");
     link.href = url;
-    link.setAttribute("download", "CourseCategories.xlsx");
+    link.setAttribute("download", generateFilenameWithDate("Course Categories Template"));
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
