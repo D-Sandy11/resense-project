@@ -7,7 +7,7 @@ import { skipToken } from "@reduxjs/toolkit/query";
 
 import DepartmentModalBody from "@/features/Settings/Departments/components/DepartmentModalBody";
 import CustomActionPopoverComponent from "@/shared/CustomActionPopover";
-import {
+import departmentsApi, {
   useCloseDepartmentMutation,
   useDeleteDepartmentMutation,
   useFetchDepartmentDetailsQuery,
@@ -171,6 +171,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
       toggleModal();
       formik.resetForm();
       dispatch(employeeApi.util.invalidateTags(["employeeDropdownList"]));
+      dispatch(departmentsApi.util.invalidateTags(["departmentList", "deparmentDropdownList"]));
     }
     refetch();
   };
@@ -181,6 +182,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
 
     if (data?.success) {
       toggleModal();
+      dispatch(departmentsApi.util.invalidateTags(["departmentList", "deparmentDropdownList"]));
     }
   };
 

@@ -43,13 +43,13 @@ const HonorsBody: React.FC<IHonorsBody> = ({
       </AntdFlex>
 
       <AntdFlex className="mx-1 mb-1">
-        <AntdCard className="rs-ord-add-card ant-card-body" style={{ width: "100%" }}>
+        <AntdCard className="wp-100" style={{ flexGrow: 1, flexBasis: "100%" }}>
           <CustomAsteriskMark value={translator("programManagement.honors.program")} />
           <AntdSelect
-            className="my-0.5 mx-1"
             onChange={(value, option) => handleProgramDropdownChange(value, option as IValueLabel)}
             value={selectedProgramValue}
             options={curriculumSchemeProgramDropdown}
+            style={{ width: "20vw" }}
           />
         </AntdCard>
       </AntdFlex>

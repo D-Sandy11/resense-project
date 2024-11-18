@@ -55,7 +55,6 @@ const MinorsBody: React.FC<IMinorsBody> = ({
           <AntdCard className="wp-100" style={{ flexGrow: 1, flexBasis: "100%" }}>
             <CustomAsteriskMark value={translator("programManagement.minors.eduUnit")} />
             <AntdSelect
-              className="my-0.5 mx-1"
               onChange={(value, option) => handleEducationalUnitDropdownChange(value, option as IValueLabel)}
               value={selectedEducationUnitValue}
               options={educationUnitList}
