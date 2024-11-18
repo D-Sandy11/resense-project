@@ -74,7 +74,7 @@ const ProgramStructureModal: React.FC<IProgramStructureModal> = ({
                 ]}
               >
                 <AntdSelect
-                  disabled={isEditMode || (isViewMode && isMappedWithBosProgram)}
+                  disabled={isEditMode || isViewMode || isMappedWithBosProgram}
                   options={programStructureOptions}
                   onChange={handleOnProgramStructure}
                 />
