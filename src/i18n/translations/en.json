@@ -27,8 +27,8 @@
   "employeeMenu": {
     "formFields": "Form Fields",
     "masters": "Masters",
-    "employeeSettings": "Employee Settings",
-    "employeeRecord": "Employee Record",
+    "employeeSettings": "Settings",
+    "employeeRecord": "Records",
     "employeeDashboard": "Dashboard"
   },
   "settings": {
@@ -220,12 +220,12 @@
         "subFacultyColumn": "Sub-faculty of Study",
         "actionColumn": "Action",
         "mapSubFaculty": "Map Sub-faculty of Study",
-        "facultyRequired": "Faculty of study is required",
+        "facultyRequired": "Faculty of Study is required",
         "minCharactersRequired": "Faculty name must be at least 3 characters",
-        "subFacultyRequired": "Sub-faculty of study is required",
-        "subFacultyMinRequired": "Please select at least one sub-faculty",
-        "facultyOfStudyPlaceholder": "Enter faculty of study",
-        "subFacultyPlaceholder": "Select sub-faculty of study"
+        "subFacultyRequired": "Sub-faculty of Study is required",
+        "subFacultyMinRequired": "Please select at least one Sub-faculty",
+        "facultyOfStudyPlaceholder": "Enter Faculty of Study",
+        "subFacultyPlaceholder": "Select Sub-faculty of Study"
       },
       "additionalPrograms": {
         "title": "Program Additional Requirements",
@@ -635,7 +635,7 @@
           "subFacultyOfStudy": "Please select sub-faculty of study",
           "instituteProgramCodeAlphanumeric": "Institute program code must be 10 digit alphanumeric.",
           "blunodeProgramCode": "Please select BluNode program code",
-          "blunodeProgramCodeInput": "Please Enter BluNode program code",
+          "blunodeProgramCodeInput": "Please enter BluNode program code",
           "blunodeProgramCodeRegex": "Program code must be alphanumeric and 2-6 characters long",
           "firstYearDepartmentApplicable": "Please select first-year department applicable",
           "branchTransferApplicable": "Please select branch transfer applicable",
@@ -771,7 +771,7 @@
     "documentsUploadSuccess": "Documents uploaded successfully"
   },
   "employeeMasters": {
-    "title": "Employee Masters",
+    "title": "Masters",
     "createButton": "Create",
     "cancelButton": "Cancel",
     "action": "Action",
@@ -940,7 +940,8 @@
     }
   },
   "employeeFormFields": {
-    "title": "New Employee Form fields",
+    "settingTitle": "Settings",
+    "title": "Form Fields",
     "noOfForms": "No of Form Fields",
     "searchInput": "Search by Label",
     "notEditable": "Not Editable",
@@ -1039,7 +1040,8 @@
   },
   "employee": {
     "employeeRecord": {
-      "title": "Employees Records",
+      "title": "Records",
+      "parentTitle": "Employees",
       "createButton": "Create New Employee",
       "activeStaff": "Active staff",
       "teachingStaff": "Number of active Teaching Staff",
@@ -1182,8 +1184,8 @@
       }
     },
     "employeeLogin": {
-      "title": "Employee - Logins",
-      "label": "Employee Logins",
+      "title": "Logins",
+      "label": "Logins",
       "nonEditableEmail": "Email",
       "editableEmail": "Email Id",
       "invitation": "Send Invitation",

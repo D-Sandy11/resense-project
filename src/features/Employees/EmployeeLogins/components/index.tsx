@@ -10,6 +10,7 @@ import {
   AntdRow,
   AntdSpace,
   AntdTypography,
+  Breadcrumb,
   Typography,
 } from "@/core/AntdWrappers";
 
@@ -53,6 +54,22 @@ const EmployeeLoginsComponent: React.FC<IEmployeeLoginsComponentProps> = ({
             <AntdTypography.Title className="fw-bold" level={5}>
               {translator("employee.employeeLogin.title")}
             </AntdTypography.Title>
+            <Breadcrumb
+              className="ml-1 pt-0.25"
+              style={{ fontSize: "12px" }}
+              items={[
+                {
+                  title: translator("employee.employeeRecord.parentTitle"),
+                },
+                {
+                  title: (
+                    <Text className="fs-3" style={{ color: "blue" }}>
+                      {translator("employee.employeeLogin.title")}
+                    </Text>
+                  ),
+                },
+              ]}
+            />
           </AntdFlex>
         </AntdFlex>
 

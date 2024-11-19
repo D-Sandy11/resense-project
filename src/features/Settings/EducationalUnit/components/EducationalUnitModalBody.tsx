@@ -8,7 +8,6 @@ import translator from "@/i18n/translator";
 import { IEducationalUnitModal } from "@/features/Settings/EducationalUnit/educational";
 import { FORM_KEYS } from "@/features/Settings/EducationalUnit/constants";
 import { educationalUnitCodeRegex } from "@/utils/constants/validateConstant";
-import { humanizeText } from "@/utils/textUtils";
 
 const { NAME, CODE } = FORM_KEYS;
 
@@ -18,13 +17,15 @@ const EducationalUnitModalBody: React.FC<IEducationalUnitModal> = ({
   handleOnSubmit,
   initialValues,
   isDeleteAction,
+  orgName,
 }) => {
   return (
     <AntdForm layout="vertical" initialValues={initialValues} form={form} name={formName} onFinish={handleOnSubmit}>
       {isDeleteAction ? (
         <AntdFlex>
           <AntdTypography.Text>
-            {translator("deleteConfirmationModalMsg")} {humanizeText(initialValues?.name || "")} ?
+            {translator("deleteConfirmationModalMsg")}{" "}
+            <AntdTypography.Text strong>{initialValues?.name || ""}</AntdTypography.Text>?
           </AntdTypography.Text>
         </AntdFlex>
       ) : (
@@ -42,7 +43,10 @@ const EducationalUnitModalBody: React.FC<IEducationalUnitModal> = ({
                   },
                 ]}
               >
-                <AntdInput placeholder={translator("settings.educationalUnit.modal.namePlaceholder")} />
+                <AntdInput
+                  placeholder={translator("settings.educationalUnit.modal.namePlaceholder")}
+                  disabled={form.getFieldValue("name") === orgName}
+                />
               </AntdForm.Item>
             </AntdCol>
           </AntdRow>
