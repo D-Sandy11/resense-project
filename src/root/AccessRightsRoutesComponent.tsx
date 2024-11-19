@@ -15,11 +15,11 @@ const AccessRightsRoutesComponent: React.FC<{ route: IRoutesConfig }> = ({ route
 
   // TODO : remove this once access right is deployed
   // use to fetch the organisation type
-  const {
-    data: { attributes },
-  } = useAppSelector((state: RootState) => state.login);
+  const { data: sessionData } = useAppSelector((state: RootState) => state.login);
 
-  const { data: systemConstantData } = useFetchSystemConstantListQuery(attributes.organisation_type ? {} : skipToken); //TODO : add route?.hasAccessRight
+  const { data: systemConstantData } = useFetchSystemConstantListQuery(
+    sessionData?.attributes?.organisation_type ? {} : skipToken,
+  ); //TODO : add route?.hasAccessRight
 
   useEffect(() => {
     if (systemConstantData) {
