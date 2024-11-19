@@ -308,7 +308,6 @@ const InstituteProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, 
 
   // Then modify the function to use attributes:
   const handleRemoveFile = (file: any) => {
-    "file", JSON.stringify(file);
     // if (file.name) {
     //   const updatedDocuments = selectedDocument.filter((doc: any) => doc.uid !== file.uid);
     //   form.setFieldValue(DOCUMENT, updatedDocuments);
@@ -454,6 +453,7 @@ const InstituteProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, 
       handleBlunodeProgramChanged={handleBlunodeProgramChanged}
       selectedDocument={selectedDocument}
       isCBCSCheck={isCBCSEnabled}
+      form={form}
     />
   );
 };

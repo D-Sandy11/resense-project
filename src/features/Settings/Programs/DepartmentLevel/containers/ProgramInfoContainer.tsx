@@ -72,6 +72,7 @@ const {
   CBCS_OR_ELECTIVE_COURSE,
   IS_MAP_TO_BOS_PROGRAM,
   BOS_PROGRAM,
+  EDUCATIONAL_UNIT,
 } = FORM_KEYS;
 
 interface IProgramInfoContainer {
@@ -105,6 +106,7 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
   const selectedIsMapToBosProgram = AntdForm.useWatch(IS_MAP_TO_BOS_PROGRAM, form);
   const selectedBosProgram = AntdForm.useWatch(BOS_PROGRAM, form);
   const isCBCSEnabled = AntdForm.useWatch(CBCS_OR_ELECTIVE_COURSE, form);
+  const selectedEducationalUnit = AntdForm.useWatch(EDUCATIONAL_UNIT, form);
 
   // Fetch login details from reducer
   const {
@@ -138,7 +140,9 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
 
   // Query to fetch Departments data
   const { data: departmentsData } = useFetchDepartmentsOptionsQuery(
-    selectedEducationLevel ? { edu_level: selectedEducationLevel } : skipToken,
+    selectedEducationLevel && selectedEducationalUnit
+      ? { edu_level: selectedEducationLevel, edu_unit_uid: selectedEducationalUnit }
+      : skipToken,
   );
 
   // Query to fetch Commencement year  data
