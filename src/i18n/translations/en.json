@@ -630,7 +630,7 @@
           "subFacultyOfStudy": "Please select sub-faculty of study",
           "instituteProgramCodeAlphanumeric": "Institute program code must be 10 digit alphanumeric.",
           "blunodeProgramCode": "Please select BluNode program code",
-          "blunodeProgramCodeInput": "Please Enter BluNode program code",
+          "blunodeProgramCodeInput": "Please enter BluNode program code",
           "blunodeProgramCodeRegex": "Program code must be alphanumeric and 2-6 characters long",
           "firstYearDepartmentApplicable": "Please select first-year department applicable",
           "branchTransferApplicable": "Please select branch transfer applicable",
