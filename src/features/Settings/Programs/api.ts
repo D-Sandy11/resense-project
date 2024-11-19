@@ -158,6 +158,13 @@ const programApi = createApi({
         method: GET,
       }),
     }),
+    fetchBosProgramData: builder.query<any, any>({
+      query: (data) => ({
+        url: `${BOS_PROGRAM_API_ENDPOINTS.GET_BOS_DATA}/${data?.uid}`,
+        method: GET,
+        data,
+      }),
+    }),
     fetchProgramStructure: builder.query<IFetchProgramStructurResponse, IFetchProgramStructurRequest>({
       query: (data) => ({
         url: `${PROGRAM_STRUCTURE_URL}/${data.uid}`,
@@ -212,6 +219,7 @@ export const {
   useFetchAffiliationTypeOptionsQuery,
   useBosProgramDataQuery,
   useLazyBosProgramDataQuery,
+  useFetchBosProgramDataQuery,
 } = programApi;
 
 export default programApi;

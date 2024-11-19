@@ -49,6 +49,8 @@ const {
   PROGRAM_INTAKE,
   MULTIPLE_EXIT,
   YEARS_DATA,
+  BOS_PROGRAM,
+  IS_MAP_TO_BOS_PROGRAM,
 } = FORM_KEYS;
 
 const bqtInitialValues = {
@@ -126,6 +128,8 @@ export const initialValues: any = {
   yearRadio4: "a_yes",
   yearRadio5: "a_yes",
   yearRadio6: "a_yes",
+  [BOS_PROGRAM]: "",
+  [IS_MAP_TO_BOS_PROGRAM]: "",
 };
 
 //Keeping this in utils because its reusable
@@ -576,6 +580,7 @@ export const qualificationTitlecolumns = (
   additionalProgramList: { value: string; label: string }[],
   multipleExit: string,
   isLastIndex?: boolean,
+  isDisabled?: boolean, // Add this parameter
 ) => {
   let columns: Array<{
     title: string | any;
@@ -585,6 +590,7 @@ export const qualificationTitlecolumns = (
     selectOptions?: { label: string; value: string | number }[];
     placeholderOptions?: { label: string; value: string | number }[];
     validationRules?: { required: boolean; message: string }[];
+    disabled?: boolean;
   }> = [
     {
       title: <CustomAsteriskMark value="Qualification Title" />,
@@ -596,6 +602,7 @@ export const qualificationTitlecolumns = (
           ? [{ label: "Compulsory Minor (%Compulsory-Minor%)", value: "%Compulsory-Minor%" }]
           : undefined,
       validationRules: [{ required: true, message: "Qualification Title is required." }],
+      disabled: isDisabled, // Use isDisabled condition
     },
     {
       title: "Additional Requirements (if any)",
@@ -604,6 +611,7 @@ export const qualificationTitlecolumns = (
       inputType: "multiselect",
       selectOptions: additionalProgramList,
       validationRules: [],
+      disabled: isDisabled, // Use isDisabled condition
     },
     {
       title: "Min. Total Program Credits (if any)",
@@ -611,6 +619,7 @@ export const qualificationTitlecolumns = (
       editable: true,
       inputType: "number",
       validationRules: [],
+      disabled: isDisabled, // Use isDisabled condition
     },
     {
       title: "Min. Credit of Major Courses (if any)",
@@ -618,6 +627,7 @@ export const qualificationTitlecolumns = (
       editable: true,
       inputType: "number",
       validationRules: [],
+      disabled: isDisabled, // Use isDisabled condition
     },
     {
       title: "Min. Credit of Minor Courses (if any)",
@@ -625,6 +635,7 @@ export const qualificationTitlecolumns = (
       editable: true,
       inputType: "number",
       validationRules: [],
+      disabled: isDisabled, // Use isDisabled condition
     },
   ];
 
@@ -677,6 +688,7 @@ export const intakeInformationColumn = (commencementYearData: [{ value: string; 
     editable: false,
     validationRules: [{ required: true, message: "Applicable from Batch Starting Year is required." }],
   },
+  // TODO :- We have of add translator in this whole module
   {
     title: <CustomAsteriskMark value={translator("Registration Year Batch Sanctioned Intake")} />,
     dataIndex: "registration_year_intake",
@@ -891,4 +903,110 @@ export const validateDetails1 = (fieldName: string, radioValue: string = "b_no")
       );
     });
   };
+};
+
+export const updatedFormValuesOnBosChange = (programData: any | undefined, processedData: any | undefined) => {
+  const initialValues = {
+    // Step 1
+    [PROGRAM_TYPE]: programData?.[PROGRAM_TYPE],
+    [EDUCATION_LEVEL]: programData?.[EDUCATION_LEVEL],
+    [DEPARTMENT]: programData?.[DEPARTMENT],
+    [BLUNODE_PROGRAM_CODE]: programData?.[BLUNODE_PROGRAM_CODE],
+    [COMMENCEMENT_YEAR]: programData?.[COMMENCEMENT_YEAR],
+    [CLOSURE_YEAR]: programData?.[CLOSURE_YEAR],
+    [EDUCATIONAL_UNIT]: programData?.[EDUCATIONAL_UNIT],
+    [FACULTY_OF_STUDY]: programData?.[FACULTY_OF_STUDY],
+    [SUB_FACULTY_OF_STUDY]: programData?.[SUB_FACULTY_OF_STUDY],
+    [INSTITUTE_PROGRAM_CODE]: programData?.[INSTITUTE_PROGRAM_CODE],
+    [IS_BLUNODE_PROGRAM_CODE]: programData?.[IS_BLUNODE_PROGRAM_CODE],
+    [FY_ACADEMICS_APPLICABLE]: programData?.[FY_ACADEMICS_APPLICABLE],
+    [BRANCH_TRANSFER_APPLICABLE]: programData?.[BRANCH_TRANSFER_APPLICABLE],
+    [LABEL_STUDENYT_ENROLL_NO]: programData?.[LABEL_STUDENYT_ENROLL_NO],
+    [CBCS_OR_ELECTIVE_COURSE]: programData?.[CBCS_OR_ELECTIVE_COURSE],
+    [YEAR_OF_IMPLEMENTATION]: programData?.[YEAR_OF_IMPLEMENTATION],
+    [DOCUMENT]: [],
+
+    // Step 2
+    [PROGRAM_STRUCTURE]: programData?.[PROGRAM_STRUCTURE],
+    [TERM_DISPLAY_PREFERENCE]: programData?.[TERM_DISPLAY_PREFERENCE],
+
+    //Step 3
+    [MULTIPLE_EXIT]: programData?.[MULTIPLE_EXIT] == null ? "a_yes" : programData?.[MULTIPLE_EXIT],
+    [HONORS]: [aqtInitialValues],
+    [DOUBLE_MINOR]: [aqtInitialValues],
+    [1]: [bqtInitialValues],
+    [2]: [bqtInitialValues],
+    [3]: [bqtInitialValues],
+    [4]: [bqtInitialValues],
+    [5]: [bqtInitialValues],
+    [6]: [bqtInitialValues],
+    [PROGRAM_AFFILIATION]: [],
+    [PROGRAM_INTAKE]: [],
+    [YEARS_DATA]: [bqtInitialValues],
+    yearRadio1: "b_no",
+    yearRadio2: "b_no",
+    yearRadio3: "b_no",
+    yearRadio4: "b_no",
+    yearRadio5: "b_no",
+    yearRadio6: "b_no",
+  };
+
+  if (programData && Array.isArray(programData?.documents)) {
+    initialValues[DOCUMENT] = programData[DOCUMENT].map((doc: any) => ({
+      ...doc.data.attributes,
+      name: doc.data.attributes.file_name,
+      status: "done",
+    }));
+  }
+
+  // Dynamically populate year data (1 to 6)
+  processedData &&
+    Object.keys(processedData).forEach((key) => {
+      const keyNum = parseInt(key);
+
+      if (keyNum >= 1 && keyNum <= 6) {
+        if (Object.prototype.hasOwnProperty.call(initialValues, key)) {
+          initialValues[key] = processedData[key];
+          initialValues[`yearRadio${key}`] = "a_yes";
+        }
+      }
+    });
+
+  // Populate HONORS and DOUBLE_MINOR
+  if (processedData && processedData["honors"]) {
+    initialValues[HONORS] = processedData["honors"];
+  }
+
+  if (processedData && processedData["double_minor"]) {
+    initialValues[DOUBLE_MINOR] = processedData["double_minor"];
+  }
+
+  if (processedData && processedData[YEARS_DATA]) {
+    initialValues[YEARS_DATA] = processedData[YEARS_DATA];
+  }
+
+  if (processedData && processedData["program_intake"]) {
+    initialValues[PROGRAM_INTAKE] =
+      processedData["program_intake"] == ""
+        ? [
+            {
+              key: 1,
+              applicable_from: programData?.[COMMENCEMENT_YEAR],
+              registration_year_intake: "",
+              lateral_entry_intake: "",
+              additional_div_intake: "",
+              applicable_till: "",
+            },
+          ]
+        : processedData["program_intake"];
+  }
+
+  if (processedData && processedData["program_affiliation"]) {
+    initialValues[PROGRAM_AFFILIATION] =
+      processedData["program_affiliation"] == ""
+        ? [{ key: 1, applicable_from: programData?.[COMMENCEMENT_YEAR], affiliation_type: "", applicable_till: "" }]
+        : processedData["program_affiliation"];
+  }
+
+  return initialValues;
 };

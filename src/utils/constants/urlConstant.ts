@@ -139,6 +139,15 @@ export const DIFFICULTY_LEVEL_URL = "difficulty_levels";
 // Tools
 export const TOOLS = "tools";
 
+//BOS Program
+export const BOS_PROGRAM_API_ENDPOINTS = {
+  // PROGRAM_DROPDOWN_GETDATA: "programs/:uid",
+  PROGRAM_DROPDOWN: "programs?type=bos_program",
+  BOS_DROPDOWN: "board_of_studies?type=f",
+  GET_BOS_DATA: "programs",
+  GET_BOS_DATA_DROPDOWN: "programs?type=f",
+};
+
 export const ACCESS_RIGHTS_API_ENDPOINTS = {
   ACCESS_RIGHTS: "access_rights",
   USER_TYPES: "user_type",
@@ -151,14 +160,6 @@ export const ACCESS_RIGHTS_API_ENDPOINTS = {
   CREATE_MULTIPLE: "create_multiple",
   CREATE_MULTIPLE_BY_EDU_LEVEL: "create_multiple_by_edu_level",
   DEFAULT_ACCESS_RIGHTS: "default_access_rights",
-};
-
-//BOS Program
-export const BOS_PROGRAM_API_ENDPOINTS = {
-  // PROGRAM_DROPDOWN_GETDATA: "programs/:uid",
-  PROGRAM_DROPDOWN: "programs?type=bos_program",
-  BOS_DROPDOWN: "board_of_studies?type=f",
-  GET_BOS_DATA: "programs",
 };
 
 // Curriculum Schemes

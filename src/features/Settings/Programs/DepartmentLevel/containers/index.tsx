@@ -22,7 +22,7 @@ import { useFetchProgramStructureConstantsQuery } from "@/features/Settings/Acad
 import { SCHEMA_NAMES } from "@/shared/DigitalOceanDocsUtils/constants";
 import { CREATE, DEPARTMENT, DRAFT, FORM_KEYS, PROGRAM_STATUS, PROGRAM_TYPE, SAVEANDNEXT } from "../../constants";
 import { SUCCESS } from "@/utils/constants/appConstants";
-import { PROGRAM_TYPES } from "@/features/Settings/constants";
+import { PROGRAM_TYPES, UNIVERSITY } from "@/features/Settings/constants";
 import { IDocumentsPathArray } from "@/features/Settings/ErpCoordinator/containers/ErpCoordinatorListing";
 import { initialValues as defaultInitialValues, steps, tabItems } from "../../utils";
 import translator from "@/i18n/translator";
@@ -167,9 +167,21 @@ const DepartmentLevel: React.FC = () => {
         }
       }
 
+      const updatedMergedArray =
+        organisationType === UNIVERSITY
+          ? mergedArray.map(({ uid, ...item }) => {
+              //TODO :- For removing eslint error and futute reference
+              console.log(uid);
+              return {
+                ...item,
+                program_uid: apiContextValue?.uid,
+              };
+            })
+          : mergedArray;
+
       const payLoad = {
         multiple_exit: values.multiple_exit,
-        program_qual_title: mergedArray,
+        program_qual_title: updatedMergedArray,
         action_type: isDraft == true ? DRAFT : SAVEANDNEXT,
       };
 

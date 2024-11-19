@@ -36,6 +36,7 @@ interface IProgramStructureModal {
   systemConstantsData: any;
   classDetails: any;
   isViewMode: boolean;
+  isMappedWithBosProgram: boolean;
 }
 
 const ProgramStructureModal: React.FC<IProgramStructureModal> = ({
@@ -47,6 +48,7 @@ const ProgramStructureModal: React.FC<IProgramStructureModal> = ({
   systemConstantsData,
   classDetails,
   isViewMode,
+  isMappedWithBosProgram,
 }) => {
   const isTermDisplayPreference =
     programStructureData?.academic_pattern === SEMESTER || programStructureData?.academic_pattern === TRIMESTER;
@@ -72,7 +74,7 @@ const ProgramStructureModal: React.FC<IProgramStructureModal> = ({
                 ]}
               >
                 <AntdSelect
-                  disabled={isEditMode || isViewMode}
+                  disabled={isEditMode || isViewMode || isMappedWithBosProgram}
                   options={programStructureOptions}
                   onChange={handleOnProgramStructure}
                 />
@@ -94,7 +96,10 @@ const ProgramStructureModal: React.FC<IProgramStructureModal> = ({
                   },
                 ]}
               >
-                <AntdSelect disabled={isViewMode} options={systemConstantsData?.term_display_pref} />
+                <AntdSelect
+                  disabled={isViewMode || isMappedWithBosProgram}
+                  options={systemConstantsData?.term_display_pref}
+                />
               </AntdForm.Item>
             </AntdCol>
           </AntdRow>

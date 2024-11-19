@@ -617,13 +617,18 @@
           "branchTransferApplicable": "Branch Transfer Applicable",
           "cbcsElectiveSystem": "Implementation of CBCS / Elective Course System",
           "yearOfImplementation": "Year of Implementation",
-          "documentUpload": "Document"
+          "documentUpload": "Document",
+          "mapToBosRadio": "Map to BOS Program",
+          "selectBosProgram": "Select BOS Program"
         },
         "placeholder": {
           "programName": "Enter Program Name",
           "enrollmentNumber": "Enter Student Enrolment Number",
           "instituteProgramCode": "Enter Institute Program Code",
-          "programCode": "Enter Progrom Code"
+          "programCode": "Enter Progrom Code",
+          "documentUpload": "Please upload a Document",
+          "mapToBosProgram": "Please select Map to BOS Program",
+          "bosProgram": "Please select BOS Program"
         },
         "message": {
           "programName": "Please enter program name",

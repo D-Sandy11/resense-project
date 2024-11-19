@@ -5,7 +5,8 @@ import QualificationModal from "../components/QualificationModal";
 import { skipToken } from "@reduxjs/toolkit/query";
 import { FORM_KEYS } from "../../constants";
 
-const { PROGRAM_TYPE, PROGRAM_STRUCTURE, MULTIPLE_EXIT, HONORS, DOUBLE_MINOR } = FORM_KEYS;
+const { PROGRAM_TYPE, PROGRAM_STRUCTURE, MULTIPLE_EXIT, HONORS, DOUBLE_MINOR, IS_MAP_TO_BOS_PROGRAM, BOS_PROGRAM } =
+  FORM_KEYS;
 
 const QualificationContainer: React.FC<any> = ({ form, isViewMode, isDraft }) => {
   const { data: additionalProgramList } = useFetchAdditionalProgramDetailsQuery({});
@@ -15,6 +16,9 @@ const QualificationContainer: React.FC<any> = ({ form, isViewMode, isDraft }) =>
   const [multipleExit, setMultipleExit] = useState(form.getFieldValue(MULTIPLE_EXIT));
 
   //const [qualificationTitleData, setQualificationTitleData] = useState([]);
+
+  const isMappedWithBosProgram =
+    form.getFieldValue(IS_MAP_TO_BOS_PROGRAM) == true && form.getFieldValue(BOS_PROGRAM) !== "";
 
   const { data } = useFetchProgramStructureQuery(
     form.getFieldValue(PROGRAM_STRUCTURE)
@@ -113,6 +117,7 @@ const QualificationContainer: React.FC<any> = ({ form, isViewMode, isDraft }) =>
       multipleExit={multipleExit}
       setMultipleExit={setMultipleExit}
       isDraft={isDraft}
+      isMappedWithBosProgram={isMappedWithBosProgram}
     />
   );
 };
