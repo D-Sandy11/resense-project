@@ -275,7 +275,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 rules={[
                   {
                     required: !isDraft,
-                    message: "Please Select BOS Program Code",
+                    message: " Please enter BOS program code",
                   },
                   {
                     pattern: clientIdExp,

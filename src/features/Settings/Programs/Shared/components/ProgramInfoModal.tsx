@@ -227,27 +227,6 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 />
               </AntdForm.Item>
             </AntdCol>
-            {/* To DO :- Keeping commenting code for future reference */}
-            {/* <AntdCol span={8}>
-              <CustomAsteriskMark value={translator("settings.program.programInfo.label.programType")} />
-              <AntdForm.Item
-                required
-                name={PROGRAM_TYPE}
-                rules={[
-                  {
-                    required: !isDraft && !isViewMode,
-                    message: translator("settings.program.programInfo.message.programType"),
-                  },
-                ]}
-                validateTrigger={["onBlur", "onChange"]}
-              >
-                <AntdSelect
-                  disabled={isEditMode || isViewMode}
-                  options={programTypesOptions}
-                  placeholder={translator("settings.program.programInfo.label.programType")}
-                />
-              </AntdForm.Item>
-            </AntdCol> */}
             <AntdCol span={8}>
               <CustomAsteriskMark value={translator("settings.program.programInfo.label.educationLevel")} />
               <AntdForm.Item
@@ -262,9 +241,33 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 validateTrigger={["onBlur", "onChange"]}
               >
                 <AntdSelect
-                  disabled={isEditMode || isViewMode || isMappedWithBosProgram}
+                  disabled={isEditMode || isViewMode}
                   options={eduLevelOptions}
                   onChange={handleOnEducationlevelChange}
+                />
+              </AntdForm.Item>
+            </AntdCol>
+            <AntdCol span={8} style={{ display: isDepartment ? "block" : "none" }}>
+              <CustomAsteriskMark
+                value={translator("settings.program.programInfo.label.department")}
+                hidden={!isDepartment}
+              />
+              <AntdForm.Item
+                hidden={!isDepartment}
+                required
+                name={DEPARTMENT}
+                rules={[
+                  {
+                    required: isDepartment && !isDraft && !isViewMode,
+                    message: translator("settings.program.programInfo.message.department"),
+                  },
+                ]}
+                validateTrigger={["onBlur", "onChange"]}
+              >
+                <AntdSelect
+                  disabled={isEditMode || isViewMode}
+                  options={departmentOptions}
+                  onChange={handleOnDepartmentChange}
                 />
               </AntdForm.Item>
             </AntdCol>
@@ -319,30 +322,29 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 <AntdSelect disabled={isViewMode} options={bosProgramOptions} />
               </AntdForm.Item>
             </AntdCol>
-            <AntdCol span={8} style={{ display: isDepartment ? "block" : "none" }}>
-              <CustomAsteriskMark
-                value={translator("settings.program.programInfo.label.department")}
-                hidden={!isDepartment}
-              />
+
+            {/* To DO :- Keeping commenting code for future reference */}
+            {/* <AntdCol span={8}>
+              <CustomAsteriskMark value={translator("settings.program.programInfo.label.programType")} />
               <AntdForm.Item
-                hidden={!isDepartment}
                 required
-                name={DEPARTMENT}
+                name={PROGRAM_TYPE}
                 rules={[
                   {
-                    required: isDepartment && !isDraft && !isViewMode,
-                    message: translator("settings.program.programInfo.message.department"),
+                    required: !isDraft && !isViewMode,
+                    message: translator("settings.program.programInfo.message.programType"),
                   },
                 ]}
                 validateTrigger={["onBlur", "onChange"]}
               >
                 <AntdSelect
                   disabled={isEditMode || isViewMode}
-                  options={departmentOptions}
-                  onChange={handleOnDepartmentChange}
+                  options={programTypesOptions}
+                  placeholder={translator("settings.program.programInfo.label.programType")}
                 />
               </AntdForm.Item>
-            </AntdCol>
+            </AntdCol> */}
+
             <AntdCol span={8}>
               <CustomAsteriskMark value={translator("settings.program.programInfo.label.commencementYear")} />
               <AntdForm.Item
@@ -520,7 +522,8 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 />
               </AntdForm.Item>
             </AntdCol>
-
+          </AntdRow>
+          <AntdRow gutter={152}>
             <AntdCol span={8}>
               <CustomAsteriskMark
                 value={translator("settings.program.programInfo.label.blunodeProgramCode")}
