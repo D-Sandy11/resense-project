@@ -688,6 +688,7 @@ export const intakeInformationColumn = (commencementYearData: [{ value: string; 
     editable: false,
     validationRules: [{ required: true, message: "Applicable from Batch Starting Year is required." }],
   },
+  // TODO :- We have of add translator in this whole module
   {
     title: <CustomAsteriskMark value={translator("Registration Year Batch Sanctioned Intake")} />,
     dataIndex: "registration_year_intake",
@@ -907,7 +908,6 @@ export const validateDetails1 = (fieldName: string, radioValue: string = "b_no")
 export const updatedFormValuesOnBosChange = (programData: any | undefined, processedData: any | undefined) => {
   const initialValues = {
     // Step 1
-    // [PROGRAM_NAME]: programData?.[PROGRAM_NAME],
     [PROGRAM_TYPE]: programData?.[PROGRAM_TYPE],
     [EDUCATION_LEVEL]: programData?.[EDUCATION_LEVEL],
     [DEPARTMENT]: programData?.[DEPARTMENT],
@@ -915,7 +915,6 @@ export const updatedFormValuesOnBosChange = (programData: any | undefined, proce
     [COMMENCEMENT_YEAR]: programData?.[COMMENCEMENT_YEAR],
     [CLOSURE_YEAR]: programData?.[CLOSURE_YEAR],
     [EDUCATIONAL_UNIT]: programData?.[EDUCATIONAL_UNIT],
-    //[MAP_TO_PARENT_PROGRAM]: programData?.[MAP_TO_PARENT_PROGRAM],
     [FACULTY_OF_STUDY]: programData?.[FACULTY_OF_STUDY],
     [SUB_FACULTY_OF_STUDY]: programData?.[SUB_FACULTY_OF_STUDY],
     [INSTITUTE_PROGRAM_CODE]: programData?.[INSTITUTE_PROGRAM_CODE],
@@ -925,10 +924,7 @@ export const updatedFormValuesOnBosChange = (programData: any | undefined, proce
     [LABEL_STUDENYT_ENROLL_NO]: programData?.[LABEL_STUDENYT_ENROLL_NO],
     [CBCS_OR_ELECTIVE_COURSE]: programData?.[CBCS_OR_ELECTIVE_COURSE],
     [YEAR_OF_IMPLEMENTATION]: programData?.[YEAR_OF_IMPLEMENTATION],
-    [DOCUMENT]: [], //programData?.[DOCUMENT],
-
-    // Close program
-    //[CLOSURE_YEAR]: programData?.[CLOSURE_YEAR],
+    [DOCUMENT]: [],
 
     // Step 2
     [PROGRAM_STRUCTURE]: programData?.[PROGRAM_STRUCTURE],

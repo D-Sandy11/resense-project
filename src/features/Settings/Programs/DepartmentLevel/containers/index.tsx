@@ -169,12 +169,15 @@ const DepartmentLevel: React.FC = () => {
       }
 
       const updatedMergedArray =
-      organisationType === UNIVERSITY
-        ? mergedArray.map(({ uid, ...item }) => ({
-            ...item,
-            program_uid: apiContextValue?.uid, 
-          }))
-        : mergedArray;
+        organisationType === UNIVERSITY
+          ? mergedArray.map(({ uid, ...item }) => {
+              console.log(uid); // Log the uid
+              return {
+                ...item,
+                program_uid: apiContextValue?.uid,
+              };
+            })
+          : mergedArray;
 
       const payLoad = {
         multiple_exit: values.multiple_exit,
