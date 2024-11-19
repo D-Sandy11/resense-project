@@ -306,7 +306,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
               />
               <AntdForm.Item
                 hidden={selectedIsMapToBosProgram !== true || isDraft}
-                required
+                required={isMappedWithBosProgram}
                 name={BOS_PROGRAM}
                 rules={[
                   {

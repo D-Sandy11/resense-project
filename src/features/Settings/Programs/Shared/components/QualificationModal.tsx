@@ -142,7 +142,7 @@ const QualificationModal: React.FC<any> = ({
                       handleSave={(row) => handleSave(row, fieldName)}
                       handleDelete={(row: any) => handleDelete(row, fieldName)}
                       isViewMode={isViewMode}
-                      isMappedWithBosProgram
+                      isMappedWithBosProgram={isMappedWithBosProgram}
                     />
                   </AntdForm.Item>
                   {!isLastIndex && <AntdDivider />}
@@ -187,7 +187,7 @@ const QualificationModal: React.FC<any> = ({
                   handleSave={(row) => handleSave(row, HONORS)}
                   handleDelete={(row: any) => handleDelete(row, HONORS)}
                   isViewMode={isViewMode}
-                  isMappedWithBosProgram
+                  isMappedWithBosProgram={isMappedWithBosProgram}
                 />
               </AntdForm.Item>
             </AntdFlex>
@@ -221,7 +221,7 @@ const QualificationModal: React.FC<any> = ({
                       handleSave={(row) => handleSave(row, DOUBLE_MINOR)}
                       handleDelete={(row: any) => handleDelete(row, DOUBLE_MINOR)}
                       isViewMode={isViewMode}
-                      isMappedWithBosProgram
+                      isMappedWithBosProgram={isMappedWithBosProgram}
                     />
                   </AntdForm.Item>
                 </AntdFlex>
