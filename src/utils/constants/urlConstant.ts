@@ -206,3 +206,4 @@ export const SCHEME_HONORS_PROGRAM_LIST = "scheme_honors/program_list";
 export const BATCH_SCHEME_MAPPING_URL = "scheme_batches";
 export const PROGRAM_LIST_BATCH_SCHEME = "scheme_batches/program_list";
 export const CURRICULUM_SCHEME_LIST_BATCH_SCHEME = "scheme_batches/curriculum_schemes_list";
+export const DAYFORMAT_SETTINGS_URL = "day_formats";

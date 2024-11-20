@@ -1,0 +1,164 @@
+import React from "react";
+import { AntdButton, AntdCard, AntdFlex, AntdSwitch, AntdTypography } from "@/core/AntdWrappers";
+
+import CreateDayFormatModal from "./CreateDayFormatModal";
+import CustomListWithSearch from "@/features/Academics/ProgramManagement/CurriculumScheme/component/CustomListWithSearch";
+
+import translator from "@/i18n/translator";
+import { CustomTable } from "@/shared/CustomTable";
+import NewCustomModal from "@/shared/NewCustomModal";
+import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
+
+import { UNIVERSITY } from "@/features/Settings/constants";
+import { ISchemeContentProps } from "../DayformatSettings.d";
+import { tableColumns } from "../utils";
+
+const DayFormatComponent: React.FC<ISchemeContentProps> = ({
+  sideBarData,
+  handleDayFormatClick,
+  tableData,
+  heading,
+  footer,
+  handleToggleSwitch,
+  toggleSwitch,
+  isActiveDashboard,
+  isModalOpen,
+  toggleModal,
+  handleOnCancel,
+  form,
+  handleFormSubmit,
+  selectedEducationalUnit,
+  orgType,
+
+  formName,
+  actionListArray,
+  isEditDeleteModalOpen,
+  togglePopoverOpen,
+  setSelectedAction,
+  toggleEditDeleteModal,
+  selectedAction,
+  isOpen,
+  handleOnEditSubmit,
+  handleOnDeleteSubmit,
+  isDeleteAction,
+  dayFormatName,
+  handleAddSession,
+  handleAddRecess,
+  handleDeleteRow,
+  handleEndTimeChange,
+  handleStartTimeChange,
+}) => {
+  return (
+    <AntdFlex className="flex-1 ovf-y ml-1 mt-1" gap={12}>
+      <AntdFlex className="flex-1 ovf-y" style={{ display: "flex", flexDirection: "column" }}>
+        <AntdFlex
+          className="mr-1 mb-1"
+          style={{ display: "flex", flexDirection: "row", justifyContent: "space-between" }}
+        >
+          <AntdTypography.Title level={5}>
+            {isActiveDashboard ? "Active Day Formats" : "Inactive Day Formats"}
+          </AntdTypography.Title>
+          {isActiveDashboard && (
+            <AntdButton
+              onClick={toggleModal}
+              type="primary"
+              disabled={!selectedEducationalUnit?.label && orgType === UNIVERSITY}
+            >
+              Create Day Format
+            </AntdButton>
+          )}
+        </AntdFlex>
+        {sideBarData.length === 0 ? (
+          <AntdFlex justify="center" align="middle" className="flex-1">
+            <AntdTypography.Text>{translator("dayFormats.noFormatsCreatedYet")}</AntdTypography.Text>
+          </AntdFlex>
+        ) : (
+          <AntdFlex>
+            <AntdFlex vertical={true} className="ovf-y">
+              <CustomListWithSearch
+                year={sideBarData}
+                title={translator("dayFormats.sidebarheading")}
+                onYearClick={handleDayFormatClick}
+                defaultSelectedYear={sideBarData?.[0]?.value}
+              />
+            </AntdFlex>
+            <AntdFlex vertical gap="middle" className="flex-1 ovf-y mr-1 ml-1">
+              <AntdCard className="flex-1 ovf-auto">
+                <AntdFlex justify="space-between" className="pb-1">
+                  <AntdTypography.Title level={5}>{heading}</AntdTypography.Title>
+                  <AntdFlex style={{ display: "flex", alignItems: "center" }}>
+                    <AntdSwitch value={toggleSwitch} onChange={handleToggleSwitch} />
+                    <AntdFlex>
+                      <NewCustomActionPopoverComponent
+                        formName={formName}
+                        actionListArray={actionListArray}
+                        form={form}
+                        isOpen={isEditDeleteModalOpen}
+                        togglePopoverOpen={togglePopoverOpen}
+                        isModalOpen={isOpen}
+                        toggleModal={toggleEditDeleteModal}
+                        selectedAction={selectedAction}
+                        setSelectedAction={setSelectedAction}
+                        className="rs-org-modal rs-org-modal-md scrollable-modal"
+                      >
+                        <CreateDayFormatModal
+                          handleFormSubmit={isDeleteAction ? handleOnDeleteSubmit : handleOnEditSubmit}
+                          selectedEducationalUnit={selectedEducationalUnit}
+                          orgType={orgType}
+                          form={form}
+                          formName={formName}
+                          dayFormatName={dayFormatName}
+                          handleAddSession={handleAddSession}
+                          handleAddRecess={handleAddRecess}
+                          handleDeleteRow={handleDeleteRow}
+                          handleEndTimeChange={handleEndTimeChange}
+                          handleStartTimeChange={handleStartTimeChange}
+                        />
+                      </NewCustomActionPopoverComponent>
+                    </AntdFlex>
+                  </AntdFlex>
+                </AntdFlex>
+
+                <CustomTable
+                  dataSource={tableData}
+                  footer={() => <AntdTypography.Text disabled>{footer}</AntdTypography.Text>}
+                  columns={tableColumns}
+                />
+              </AntdCard>
+            </AntdFlex>
+          </AntdFlex>
+        )}
+      </AntdFlex>
+      {isModalOpen && (
+        <NewCustomModal
+          form={form}
+          formName={formName}
+          title={translator("dayFormats.modal.createFormat")}
+          isOpen={isModalOpen}
+          closable={false}
+          centered={true}
+          primaryButtonText={translator("dayFormats.button.create")}
+          cancelText={translator("dayFormats.button.cancel")}
+          handleOnCancel={handleOnCancel}
+          className="rs-org-modal rs-org-modal-md scrollable-modal"
+        >
+          <CreateDayFormatModal
+            form={form}
+            formName={formName}
+            handleFormSubmit={handleFormSubmit}
+            selectedEducationalUnit={selectedEducationalUnit}
+            orgType={orgType}
+            dayFormatName={dayFormatName}
+            handleAddSession={handleAddSession}
+            handleAddRecess={handleAddRecess}
+            handleDeleteRow={handleDeleteRow}
+            handleEndTimeChange={handleEndTimeChange}
+            handleStartTimeChange={handleStartTimeChange}
+          />
+        </NewCustomModal>
+      )}
+    </AntdFlex>
+  );
+};
+
+export default DayFormatComponent;

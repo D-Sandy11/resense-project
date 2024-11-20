@@ -44,6 +44,7 @@ import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
 import academicHolidaysApi from "@/features/Academics/TimeTable/AcademicHolidays/api";
 import curriculumSchemesApi from "@/features/Academics/ProgramManagement/CurriculumScheme/api";
 import minorQualificationTitlesApi from "@/features/Settings/AcademicMasters/MinorQualificationTitles/api";
+import dayFormatsApi from "@/features/Academics/TimeTable/DayFormatSettings/api";
 
 // TODO: just mismatching single type, if anyone can fix this just do it or we'll fix this after UAT deployment
 
@@ -74,6 +75,7 @@ const {
   ACADEMIC_HOLIDAYS,
   MINOR_QUAL,
   MINOR_QUAL_LIST,
+  DAYFORMAT_SETTINGS,
 } = API_TAG_TYPES;
 
 // Middleware to watch for changes and invalidate cache
@@ -118,6 +120,8 @@ const invalidateCacheMiddleware = (storeAPI: any) => (next: any) => (action: any
     storeAPI.dispatch(boardOfStudyApi.util.invalidateTags([BOARD_OF_STUDY_DROPDOWN]));
 
     storeAPI.dispatch(academicHolidaysApi.util.invalidateTags([ACADEMIC_HOLIDAYS]));
+    storeAPI.dispatch(dayFormatsApi.util.invalidateTags([DAYFORMAT_SETTINGS]));
+
     storeAPI.dispatch(accessRightsApi.util.invalidateTags([ACCESS_RIGHTS_LIST]));
     storeAPI.dispatch(accessRightsEmployeeApi.util.invalidateTags(["employeeList"]));
     storeAPI.dispatch(accessRightsEmployeeApi.util.invalidateTags(["employeeDropdownList"]));
