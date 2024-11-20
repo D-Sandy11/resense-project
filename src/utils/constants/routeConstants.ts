@@ -128,11 +128,14 @@ export const ACADEMICS_ROUTES = {
   ACADEMIC_HOLIDAYS: "/academics/timetable/academic-hoildays",
   BATCH_SCHEME: "/academics/program-management/batch-scheme-mapping/*",
   BATCH_SCHEME_MAPPING: "batch-scheme-mapping/*",
+  DAYFORMAT_SETTINGS: "/academics/timetable/dayformat-settings/*",
 };
 
 export const TIMETABLE_ROUTES = {
   GENERAL_SESSIONS: "general-sessions",
   ACADEMIC_HOLIDAYS: "academic-hoildays",
+  TIME_TABLES: "general-sessions",
+  DAYFORMAT_SETTINGS: "dayformat-settings/*",
 };
 
 export const ACCESS_RIGHTS_ROUTES = {

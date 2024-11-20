@@ -53,6 +53,7 @@ import generalSessionApi from "@/features/Academics/TimeTable/GeneralSessions/ap
 import academicHolidaysApi from "@/features/Academics/TimeTable/AcademicHolidays/api";
 import systemConstantsApi from "@/shared/SystemConstant/api";
 import { systemConstantsReducer } from "@/shared/SystemConstant/slice";
+import dayFormatsApi from "@/features/Academics/TimeTable/DayFormatSettings/api";
 
 const rootReducer = combineReducers({
   login: loginReducer,
@@ -95,6 +96,7 @@ const rootReducer = combineReducers({
   [accessRightsApi.reducerPath]: accessRightsApi.reducer,
   [generalSessionApi.reducerPath]: generalSessionApi.reducer,
   [academicHolidaysApi.reducerPath]: academicHolidaysApi.reducer,
+  [dayFormatsApi.reducerPath]: dayFormatsApi.reducer,
   [curriculumSchemesApi.reducerPath]: curriculumSchemesApi.reducer,
   [minorQualificationTitlesApi.reducerPath]: minorQualificationTitlesApi.reducer,
   [salutationsApi.reducerPath]: salutationsApi.reducer,
