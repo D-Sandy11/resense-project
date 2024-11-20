@@ -2,7 +2,7 @@ import React from "react";
 
 import QuestionTypeModalBody from "@/features/Academics/QuestionBank/components/QuestionTypeModalBodyComponent.tsx";
 
-import { AntdButton, AntdCard, AntdCol, AntdFlex, AntdInput, AntdRow, AntdTypography } from "@/core/AntdWrappers";
+import { AntdButton, AntdCard, AntdCol, AntdDivider, AntdFlex, AntdInput, AntdRow, AntdTypography } from "@/core/AntdWrappers";
 import { CustomTable } from "@/shared/CustomTable";
 import translator from "@/i18n/translator";
 import CustomFilterSelector from "@/shared/CustomFilterSelector";
@@ -62,9 +62,8 @@ const QuestionBankComponent: React.FC<IQuestionBankComponent> = ({
       </AntdFlex>
 
       <AntdFlex vertical gap="middle" className="rs-card bg-light flex-1 ovf-y px-1 pt-1">
-        <AntdCard style={{ padding: "1px" }}>
-          <AntdRow gutter={16}>
-            <AntdRow>
+        <AntdCard className="rs-ord-add-card px-1">
+            <AntdRow gutter={16}>
               <AntdCol>
                 <CustomFilterSelector
                   column={""}
@@ -73,8 +72,9 @@ const QuestionBankComponent: React.FC<IQuestionBankComponent> = ({
                   onApply={() => {}}
                 />
               </AntdCol>
-            </AntdRow>
-            <AntdRow>
+              <AntdCol>
+                <AntdDivider type="vertical" className="py-1.5" style={{ height: "100%" }} />
+              </AntdCol>
               <AntdCol>
                 <CustomFilterSelector
                   column={""}
@@ -84,7 +84,6 @@ const QuestionBankComponent: React.FC<IQuestionBankComponent> = ({
                 />
               </AntdCol>
             </AntdRow>
-          </AntdRow>
         </AntdCard>
 
         {/* Search and Actions Section */}

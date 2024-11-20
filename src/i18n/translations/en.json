@@ -785,7 +785,7 @@
     "gender": {
       "title": "Genders",
       "type": "gender",
-      "addGenderButton": "Add New Genders",
+      "addGenderButton": "+ Add New Genders",
       "createTitle": "Create Gender",
       "tooltip": "The master is common for employee and students",
       "addPlacholder": "Enter Gender",
@@ -795,7 +795,7 @@
     "designation": {
       "title": "Designations",
       "type": "designation",
-      "addDesignationButton": "Add New Designation",
+      "addDesignationButton": "+ Add New Designation",
       "createTitle": "Create Designation",
       "reOrder": "Reorder",
       "doneButton": "Done",
@@ -807,7 +807,7 @@
     "appointments": {
       "title": "Appointment Types",
       "type": "appointment type",
-      "addAppointmentsButton": "Add New Appointment Types",
+      "addAppointmentsButton": "+ Add New Appointment Types",
       "createTitle": "Create Appointment Type",
       "addPlaceholder": "Enter Appointment Type",
       "editModalTitle": "Edit Appointment Type",
@@ -1042,7 +1042,7 @@
     "employeeRecord": {
       "title": "Records",
       "parentTitle": "Employees",
-      "createButton": "Create New Employee",
+      "createButton": " + Create New Employee",
       "activeStaff": "Active staff",
       "teachingStaff": "Number of active Teaching Staff",
       "nonTeachingStaff": "Number of active Non-teaching Staff",

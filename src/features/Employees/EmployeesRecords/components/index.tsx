@@ -75,7 +75,7 @@ const EmployeeComponent: React.FC<IEmployeeComponent> = ({
   handleDisplayNameChange,
 }) => {
   return (
-    <AntdFlex vertical gap={12} className="flex-1 ovf-y">
+    <AntdFlex vertical gap={24} className="flex-1 ovf-y">
       {/* Header Section */}
       <AntdFlex justify="space-between" align="center">
         <AntdFlex>

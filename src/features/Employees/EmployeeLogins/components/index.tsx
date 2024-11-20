@@ -46,11 +46,11 @@ const EmployeeLoginsComponent: React.FC<IEmployeeLoginsComponentProps> = ({
   pageSize,
 }) => {
   return (
-    <AntdFlex vertical className="flex-1 ovf-y py-1 px-0.5">
+    <AntdFlex vertical className="flex-1 ovf-y">
       {/* Header Section */}
-      <AntdFlex vertical gap={20} className="flex-1 ovf-y pt-0.25 px-0.75">
+      <AntdFlex vertical gap={24} className="flex-1 ovf-y">
         <AntdFlex justify="space-between" align="center" className="mb-0.25">
-          <AntdFlex gap="small">
+          <AntdFlex>
             <AntdTypography.Title className="fw-bold" level={5}>
               {translator("employee.employeeLogin.title")}
             </AntdTypography.Title>
@@ -73,17 +73,18 @@ const EmployeeLoginsComponent: React.FC<IEmployeeLoginsComponentProps> = ({
           </AntdFlex>
         </AntdFlex>
 
+        <AntdFlex vertical gap="middle" className="rs-card bg-light flex-1 ovf-y px-1 pt-1">
         {/* Employee Counts Section */}
         <AntdFlex gap="small">
-          <Text>
+          <Text className="fs-2" style={{ color: themeConfig.token.secondaryGrey }}>
             {translator("employee.employeeRecord.activeStaff")} -{" "}
             <Text className="fw-semibold">{employeeCount?.total_active_employees}</Text>,
           </Text>
-          <Text>
+          <Text className="fs-2" style={{ color: themeConfig.token.secondaryGrey }}>
             {translator("employee.employeeRecord.teachingStaff")} -{" "}
             <Text className="fw-semibold">{employeeCount?.active_teaching_staff}</Text>,
           </Text>
-          <Text>
+          <Text className="fs-2" style={{ color: themeConfig.token.secondaryGrey }}>
             {translator("employee.employeeRecord.nonTeachingStaff")} -{" "}
             <Text className="fw-semibold">{employeeCount?.active_non_teaching_staff}</Text>
           </Text>
@@ -166,6 +167,7 @@ const EmployeeLoginsComponent: React.FC<IEmployeeLoginsComponentProps> = ({
             onChange={handleTableChange}
             className="rs-org-scroll-table"
           />
+          </AntdFlex>
         </AntdFlex>
       </AntdFlex>
     </AntdFlex>

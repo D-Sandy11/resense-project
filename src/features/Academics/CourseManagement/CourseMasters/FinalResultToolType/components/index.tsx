@@ -70,7 +70,7 @@ const ResultToolTypeComponent: React.FC<IResultToolTypeComponentProps> = ({
           primaryButtonText={translator("courseMaster.createButton")}
           cancelText={translator("courseMaster.cancelButton")}
           handleOnCancel={handleOnCancel}
-          className="rs-org-modal rs-org-modal-md"
+          className="rs-org-modal rs-org-modal-sm"
         >
           <ResultToolTypeModalBody
             formName={formName}

@@ -90,7 +90,7 @@ const CourseCatgoriesComponent: React.FC<ICourseCatgoriesComponentProps> = ({
           primaryButtonText={translator("courseMaster.createButton")}
           cancelText={translator("courseMaster.cancelButton")}
           handleOnCancel={handleOnCancel}
-          className="rs-org-modal rs-org-modal-md"
+          className="rs-org-modal rs-org-modal-sm"
         >
           <CourseCategoryModalBody
             formName={formName}

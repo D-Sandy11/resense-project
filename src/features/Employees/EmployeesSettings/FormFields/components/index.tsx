@@ -52,6 +52,8 @@ const FormFieldComponent: React.FC<IFormFieldProps> = ({
           />
         </AntdFlex>
       </AntdFlex>
+
+      <AntdFlex vertical gap="middle" className="rs-card bg-light flex-1 ovf-y px-1 pt-1">
       <AntdFlex vertical className="fs-2" gap="small">
         <Text className="fs-3" style={{ color: themeConfig.token.secondaryGrey }}>
           {translator("employeeFormFields.noOfForms")} -
@@ -107,6 +109,7 @@ const FormFieldComponent: React.FC<IFormFieldProps> = ({
           </AntdTypography.Text>
         </AntdForm>
       </AntdFlex>
+    </AntdFlex>
     </AntdFlex>
   );
 };
