@@ -11,6 +11,9 @@
     "logoutText": "Logout",
     "switchButtonText": "Switch Login"
   },
+  "head": {
+    "searchPlaceholder": "Quick Search"
+  },
   "landingPage": {
     "welcomeText": "Welcome to organisation platform",
     "welcomeSubtext": "This page is currently being developed. Thank you for your patience."
@@ -25,6 +28,7 @@
   },
   "underDevelopment": "This page is currently under development !",
   "employeeMenu": {
+    "employeeTitle": "EMPLOYEE",
     "formFields": "Form Fields",
     "masters": "Masters",
     "employeeSettings": "Settings",
@@ -960,6 +964,7 @@
     "visionAndMission": "Vision and Mission"
   },
   "visiosnAndMission": {
+    "title": "VISION & MISSION",
     "univeristy": "University",
     "institute": "Institute",
     "universityOrInstitue": {
@@ -1526,6 +1531,9 @@
       "cancel": "Cancel",
       "import": "Import"
     }
+  },
+  "academics": {
+    "title": "ACADEMICS"
   },
   "evaluationTools": {
     "title": "Evaluation Tools",

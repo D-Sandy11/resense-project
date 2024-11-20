@@ -107,11 +107,17 @@
   &.sidebar-sub-menu {
     background: var(--alice-blue1);
     border-inline-end: unset !important;
+    color: var(--dark-grey);
 
     .ant-menu-title-content {
       font-size: 0.75rem;
       font-weight: $fw-500;
-      color: var(--slate-gray);
+      color: var(--dark-grey);
+
+      & .ant-menu-title-content-active,
+      &:hover {
+        font-weight: $fw-700;
+      }
     }
 
     .ant-menu-item {
@@ -119,17 +125,26 @@
       margin: 0;
       width: 100%;
 
+      &.ant-menu-item-icon {
+        color: var(--dark-grey);
+      }
+
       &.ant-menu-item-selected {
         box-shadow: 0px 0px 4px 0px rgba(70, 75, 87, 0.2);
 
         .ant-menu-title-content {
-          color: var(--primary);
+          color: var(--dark-grey);
+          font-weight: $fw-700;
         }
 
         &::after {
           transition: unset;
-          border-right: 3px solid var(--portage-blue);
+          border-right: 6px solid var(--portage-blue);
         }
+      }
+
+      span {
+        text-wrap: wrap;
       }
     }
 
@@ -138,12 +153,17 @@
         border-radius: 0;
         margin: 0;
         width: 100%;
+
+        &.ant-menu-submenu-arrow {
+          color: var(--dark-grey);
+        }
       }
 
       &.ant-menu-submenu-selected {
         .ant-menu-submenu-title {
           .ant-menu-title-content {
-            color: var(--primary);
+            color: var(--dark-grey);
+            font-weight: $fw-700;
           }
         }
       }
