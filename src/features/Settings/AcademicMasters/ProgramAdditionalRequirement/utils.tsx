@@ -52,6 +52,6 @@ export const initialValues: IProgramData = {
 export const validationSchema = Yup.object({
   program: Yup.string()
     .min(2, "settings.academicMasters.additionalPrograms.additionalProgramErrorMin")
-    .max(60, "settings.academicMasters.additionalPrograms.additionalProgramErrorMax")
+    .max(200, "settings.academicMasters.additionalPrograms.additionalProgramErrorMax")
     .required("settings.academicMasters.additionalPrograms.additionalProgramRequired"),
 });
