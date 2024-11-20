@@ -38,6 +38,7 @@ export const API_TAG_TYPES = {
   MINORS_API: "minors",
   GENERAL_SESSION: "generalSession",
   ACADEMIC_HOLIDAYS: "academicHoliday",
+  DAYFORMAT_SETTINGS: "dayformatSettings",
   SINGLE_UPDATE_SCHEME: "singleUpdateScheme",
   BATCH_SCHEME_MAPPING_TAG: "batchSchemeMapping",
   EDUCATIONAL_UNIT_LIST: "educationalUnitList",
