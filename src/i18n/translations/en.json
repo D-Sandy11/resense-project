@@ -244,7 +244,7 @@
         "label": "Program Additional Requirement",
         "additionalProgramRequired": "Please enter additional program requirement ",
         "additionalProgramErrorMin": "Name should be greater than 2 characters",
-        "additionalProgramErrorMax": "Name should be less than 60 characters",
+        "additionalProgramErrorMax": "Name should be less than 200 characters",
         "additionalProgramTitle": "Program Additional Requirement",
         "actionColumn": "Action",
         "additionalProgramPlaceholder": "Enter additional program requirement"
