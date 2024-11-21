@@ -1579,9 +1579,7 @@
       "name": "Please enter Day Format Name",
       "weeklyoff": "Please Select Weekly Off"
     },
-    "label": {
-
-    },
+    "label": {},
     "modal": {
       "name": "Day Format Name",
       "weeklyoff": "Weekly Off",
