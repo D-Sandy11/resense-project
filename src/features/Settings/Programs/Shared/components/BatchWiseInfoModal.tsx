@@ -49,6 +49,7 @@ const BatchWiseInfoModal: React.FC<any> = ({
             enableRowSelection={false}
             showAddItem={false}
             isViewMode={isViewMode}
+            isMappedWithBosProgram={false}
           />
         </AntdForm.Item>
       </AntdFlex>
@@ -82,6 +83,7 @@ const BatchWiseInfoModal: React.FC<any> = ({
             enableRowSelection={false}
             showAddItem={false}
             isViewMode={isViewMode}
+            isMappedWithBosProgram={false}
           />
         </AntdForm.Item>
       </AntdFlex>
