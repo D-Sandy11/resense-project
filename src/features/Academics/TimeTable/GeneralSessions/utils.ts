@@ -2,19 +2,10 @@ import React from "react";
 
 import CourseCategoryActionPopOver from "./containers/GeneralSessionActionPopOver";
 
-import { RIGHT } from "@/shared/CustomColumnSelector/constants";
 import translator from "@/i18n/translator";
 
 import { EDIT, DELETE } from "./constants";
 import { IResponseData, IGeneralSessionColumns } from "./GeneralSession";
-
-const onCellStyle = (minWidth: number) => ({
-  onCell: () => ({
-    style: {
-      minWidth: minWidth,
-    },
-  }),
-});
 
 export const generateUID = () => Math.random().toString(36).substr(2, 9);
 
@@ -36,14 +27,11 @@ export const categoryColumns: () => IGeneralSessionColumns[] = () => [
     title: translator("timetable.coulmnTitle.generalSession"),
     dataIndex: ["attributes", "name"],
     key: "general_session",
-    ...onCellStyle(980),
   },
   {
     title: "",
     dataIndex: "action",
     key: "action",
-    fixed: RIGHT,
-    ...onCellStyle(60),
     render: (_: string, record: IResponseData) => React.createElement(CourseCategoryActionPopOver, { item: record }),
   },
 ];
