@@ -8,7 +8,6 @@ import {
   IResultToolTypeColumns,
 } from "@/features/Academics/CourseManagement/CourseMasters/courseMaster";
 import { DELETE, EDIT } from "@/features/Academics/CourseManagement/constants";
-// import { RIGHT } from "@/shared/CustomColumnSelector/constants";
 
 export const updatedInitialValues = (resultToolTypeData: IResultToolTypeType | undefined) => ({
   name: resultToolTypeData?.name,

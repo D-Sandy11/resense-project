@@ -198,7 +198,7 @@ const AcademicHolidaysComponent: React.FC<AcademicHolidaysProps> = ({
               primaryButtonText={translator("academicHolidays.button.create")}
               cancelText={translator("academicHolidays.button.cancel")}
               handleOnCancel={handleOnCancel}
-              className="rs-org-modal rs-org-modal-md scrollable-modal"
+              className="rs-org-modal rs-org-modal-sm scrollable-modal"
             >
               <CreateGeneralSessionModal
                 educationalUnitData={educationalUnitData}

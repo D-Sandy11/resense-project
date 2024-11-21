@@ -348,7 +348,7 @@
         "edit": "Edit",
         "delete": "Delete Minor Qualification Title",
         "addNew": "Add Minor Qualification Title",
-        "nameValidation": "Please enter the qualification title",
+        "nameValidation": "Please enter Minor Qualification title",
         "createB": "Create",
         "editB": "Edit Minor Qualification Title",
         "placeholder": "Enter Minor Qualification Title",
@@ -799,7 +799,7 @@
     "gender": {
       "title": "Genders",
       "type": "gender",
-      "addGenderButton": "+ New Gender",
+      "addGenderButton": "+ New Genders",
       "createTitle": "Create Gender",
       "tooltip": "This master is common for employee and students",
       "addPlacholder": "Enter Gender",
@@ -813,7 +813,7 @@
     "designation": {
       "title": "Designations",
       "type": "designation",
-      "addDesignationButton": "+ New Designation",
+      "addDesignationButton": "+ New Designations",
       "createTitle": "Create Designation",
       "reOrder": "Reorder",
       "doneButton": "Done",
@@ -829,7 +829,7 @@
     "appointments": {
       "title": "Appointment Types",
       "type": "appointment type",
-      "addAppointmentsButton": "+ New Appointment Type",
+      "addAppointmentsButton": "+ New Appointment Types",
       "createTitle": "Create Appointment Type",
       "addPlaceholder": "Enter Appointment Type",
       "editModalTitle": "Edit Appointment Type",
@@ -1068,7 +1068,7 @@
     "employeeRecord": {
       "title": "Records",
       "parentTitle": "Employees",
-      "createButton": "Create New Employee",
+      "createButton": " + Create New Employee",
       "activeStaff": "Active staff",
       "teachingStaff": "Number of active Teaching Staff",
       "nonTeachingStaff": "Number of active Non-teaching Staff",
@@ -1579,9 +1579,7 @@
       "name": "Please enter Day Format Name",
       "weeklyoff": "Please Select Weekly Off"
     },
-    "label": {
-
-    },
+    "label": {},
     "modal": {
       "name": "Day Format Name",
       "weeklyoff": "Weekly Off",

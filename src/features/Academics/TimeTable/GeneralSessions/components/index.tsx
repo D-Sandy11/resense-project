@@ -126,7 +126,7 @@ const GeneralSessionsComponent: React.FC<IGeneralSessionsComponentProps> = ({
             primaryButtonText={translator("timetable.button.create")}
             cancelText={translator("timetable.button.cancel")}
             handleOnCancel={handleOnCancel}
-            className="rs-org-modal rs-org-modal-md scrollable-modal"
+            className="rs-org-modal rs-org-modal-sm scrollable-modal"
           >
             <CreateGeneralSessionModal form={form} formName={CREATE_FORM} handleFormSubmit={handleFormSubmit} />
           </NewCustomModal>

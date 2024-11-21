@@ -2,7 +2,6 @@ import CourseCategoryActionPopOver from "@/features/Academics/CourseManagement/C
 
 import translator from "@/i18n/translator";
 import { DELETE, EDIT } from "@/features/Academics/CourseManagement/constants";
-import { RIGHT } from "@/shared/CustomColumnSelector/constants";
 
 import {
   ICourseCategoryColumns,
@@ -19,7 +18,6 @@ export const categoryColumns: () => ICourseCategoryColumns[] = () => [
     title: translator("courseMaster.action"),
     dataIndex: "action",
     key: "action",
-    fixed: RIGHT,
     render: (_: string, record: ICourseCategoryData) => <CourseCategoryActionPopOver item={record} />,
   },
 ];
