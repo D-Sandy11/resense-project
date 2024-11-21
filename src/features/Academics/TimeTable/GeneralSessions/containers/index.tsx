@@ -21,6 +21,7 @@ import {
   IResponseData,
 } from "../GeneralSession";
 import translator from "@/i18n/translator";
+import dayjs from "dayjs";
 
 const GeneralSessionsContainer = () => {
   const { data, isLoading } = useGetSessionsQuery();
@@ -120,13 +121,14 @@ const GeneralSessionsContainer = () => {
 
       // Create a URL for the blob object
       const url = window.URL.createObjectURL(blob);
+      const today = dayjs().format("DD-MM-YYYY");
 
       // Create a temporary <a> element to trigger the download
       const a = document.createElement("a");
       a.href = url;
 
       // You can dynamically set the file name, or it can come from the backend as well
-      a.download = "general_session_report.xlsx"; // Specify the file name and extension
+      a.download = `General Session Report - ${today}.xlsx`; // Specify the file name and extension
 
       // Append the <a> element to the body (necessary for some browsers)
       document.body.appendChild(a);
@@ -166,7 +168,8 @@ const GeneralSessionsContainer = () => {
     const url = window.URL.createObjectURL(new Blob([response]));
     const link = document.createElement("a");
     link.href = url;
-    link.setAttribute("download", "general_session_bulk_template.xlsx");
+    const today = dayjs().format("DD-MM-YYYY");
+    link.setAttribute("download", `General Session Template - ${today} .xlsx`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
