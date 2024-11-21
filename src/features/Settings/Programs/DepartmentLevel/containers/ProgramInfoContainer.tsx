@@ -40,7 +40,7 @@ import {
   DEPARTMENT as SUB_TYPE_DEPARTMENT,
   PROGRAM_STATUS,
 } from "@/features/Settings/Programs/constants";
-import { NA, PROGRAM_TYPES } from "@/features/Settings/constants";
+import { NA, PROGRAM_TYPES, UNIVERSITY } from "@/features/Settings/constants";
 import { ERROR } from "@/utils/constants/appConstants";
 import {
   IBluNodeCodeErrorResponse,
@@ -140,8 +140,14 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
 
   // Query to fetch Departments data
   const { data: departmentsData } = useFetchDepartmentsOptionsQuery(
-    selectedEducationLevel && selectedEducationalUnit
-      ? { edu_level: selectedEducationLevel, edu_unit_uid: selectedEducationalUnit }
+    selectedEducationLevel
+      ? {
+          edu_level: selectedEducationLevel,
+          ...(organisation_type === UNIVERSITY &&
+            selectedEducationalUnit && {
+              edu_unit_uid: selectedEducationalUnit,
+            }),
+        }
       : skipToken,
   );
 
