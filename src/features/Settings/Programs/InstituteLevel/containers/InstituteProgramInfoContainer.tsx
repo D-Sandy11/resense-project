@@ -26,6 +26,7 @@ import {
   useFetchEduLevelFacultyCommYearOptionsQuery,
   useFetchFacultySubFacultyOptionsQuery,
   useFetchParentProgramOptionsQuery,
+  useFetchProgramListQuery,
   useFetchProgramQuery,
   useFetchYearOfImplementationOptionsQuery,
   useValidateProgramNameMutation,
@@ -60,6 +61,8 @@ const {
   MAP_TO_PARENT_PROGRAM,
   INSTITUTE_PROGRAM_CODE,
   CBCS_OR_ELECTIVE_COURSE,
+  IS_MAP_TO_BOS_PROGRAM,
+  BOS_PROGRAM,
 } = FORM_KEYS;
 
 interface IProgramInfoContainer {
@@ -88,6 +91,9 @@ const InstituteProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, 
   const selectedParentProgram = AntdForm.useWatch(MAP_TO_PARENT_PROGRAM, form);
   const selectedCommencementYear = AntdForm.useWatch(COMMENCEMENT_YEAR, form);
   const selectedDocument = AntdForm.useWatch(DOCUMENT, form);
+  const selectedIsMapToBosProgram = AntdForm.useWatch(IS_MAP_TO_BOS_PROGRAM, form);
+  const selectedBosProgram = AntdForm.useWatch(BOS_PROGRAM, form);
+  const isCBCSEnabled = AntdForm.useWatch(CBCS_OR_ELECTIVE_COURSE, form);
 
   // Fetch login details from reducer
   const {
@@ -103,6 +109,8 @@ const InstituteProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, 
   const { data: systemConstantsData } = useFetchProgramStructureConstantsQuery({
     value: [PROGRAM_TYPES],
   });
+
+  const { data: bosProgramDropdownList } = useFetchProgramListQuery({ all_bos_programs: true, type: "f" });
 
   // Query to fetch Education level data
   const { data: educationLevelAndCommencementYear } = useFetchEduLevelFacultyCommYearOptionsQuery({});
@@ -307,7 +315,6 @@ const InstituteProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, 
 
   // Then modify the function to use attributes:
   const handleRemoveFile = (file: any) => {
-    "file", JSON.stringify(file);
     // if (file.name) {
     //   const updatedDocuments = selectedDocument.filter((doc: any) => doc.uid !== file.uid);
     //   form.setFieldValue(DOCUMENT, updatedDocuments);
@@ -452,6 +459,11 @@ const InstituteProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, 
       status={status}
       handleBlunodeProgramChanged={handleBlunodeProgramChanged}
       selectedDocument={selectedDocument}
+      selectedIsMapToBosProgram={selectedIsMapToBosProgram}
+      selectedBosProgram={selectedBosProgram}
+      bosProgramOptions={bosProgramDropdownList?.data?.program_list}
+      isCBCSCheck={isCBCSEnabled}
+      form={form}
     />
   );
 };

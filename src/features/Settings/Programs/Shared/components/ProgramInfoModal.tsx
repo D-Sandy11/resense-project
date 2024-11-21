@@ -275,6 +275,30 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 />
               </AntdForm.Item>
             </AntdCol>
+            <AntdCol span={8} style={{ display: isDepartment ? "block" : "none" }}>
+              <CustomAsteriskMark
+                value={translator("settings.program.programInfo.label.department")}
+                hidden={!isDepartment}
+              />
+              <AntdForm.Item
+                hidden={!isDepartment}
+                required
+                name={DEPARTMENT}
+                rules={[
+                  {
+                    required: isDepartment && !isDraft && !isViewMode,
+                    message: translator("settings.program.programInfo.message.department"),
+                  },
+                ]}
+                validateTrigger={["onBlur", "onChange"]}
+              >
+                <AntdSelect
+                  disabled={isEditMode || isViewMode}
+                  options={departmentOptions}
+                  onChange={handleOnDepartmentChange}
+                />
+              </AntdForm.Item>
+            </AntdCol>
             {/* For Univwersity related things we are adding Map to bos program radio button  */}
             {isUniversity && (
               <AntdCol span={8}>
@@ -324,31 +348,6 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 </AntdForm.Item>
               </AntdCol>
             )}
-
-            <AntdCol span={8} style={{ display: isDepartment ? "block" : "none" }}>
-              <CustomAsteriskMark
-                value={translator("settings.program.programInfo.label.department")}
-                hidden={!isDepartment}
-              />
-              <AntdForm.Item
-                hidden={!isDepartment}
-                required
-                name={DEPARTMENT}
-                rules={[
-                  {
-                    required: isDepartment && !isDraft && !isViewMode,
-                    message: translator("settings.program.programInfo.message.department"),
-                  },
-                ]}
-                validateTrigger={["onBlur", "onChange"]}
-              >
-                <AntdSelect
-                  disabled={isEditMode || isViewMode}
-                  options={departmentOptions}
-                  onChange={handleOnDepartmentChange}
-                />
-              </AntdForm.Item>
-            </AntdCol>
             <AntdCol span={8}>
               <CustomAsteriskMark value={translator("settings.program.programInfo.label.commencementYear")} />
               <AntdForm.Item
