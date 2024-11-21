@@ -154,13 +154,20 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
 
   const isMappedWithBosProgram = selectedIsMapToBosProgram == true && selectedBosProgram !== "";
 
+  const EXCLUDED_FIELDS = [EDUCATIONAL_UNIT, PROGRAM_NAME, EDUCATION_LEVEL];
+
   const handleRadioChange = (e: RadioChangeEvent) => {
-    if (e.target.value === false) {
-      const selectedValue = e.target.value;
+    const selectedValue = e.target.value;
 
-      form.resetFields();
+    if (selectedValue === "no") {
+      // Get current form values
+      const currentValues = form.getFieldsValue();
 
-      form.setFieldsValue({ [IS_MAP_TO_BOS_PROGRAM]: selectedValue });
+      // Get all fields except the excluded ones
+      const fieldsToReset = Object.keys(currentValues).filter((key) => !EXCLUDED_FIELDS.includes(key));
+
+      // Reset only the fields to be cleared
+      form.resetFields(fieldsToReset);
     }
   };
 
@@ -262,63 +269,62 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 validateTrigger={["onBlur", "onChange"]}
               >
                 <AntdSelect
-                  disabled={isEditMode || isViewMode || isMappedWithBosProgram}
+                  disabled={isEditMode || isViewMode}
                   options={eduLevelOptions}
                   onChange={handleOnEducationlevelChange}
                 />
               </AntdForm.Item>
             </AntdCol>
             {/* For Univwersity related things we are adding Map to bos program radio button  */}
-            <AntdCol span={8} style={{ display: isUniversity ? "block" : "none" }}>
-              <CustomAsteriskMark
-                value={translator("settings.program.programInfo.label.mapToBosRadio")}
-                textClassName="fs-3 form-label-text mb-0"
-                hidden={!isUniversity}
-              />
-              <AntdForm.Item
-                name={IS_MAP_TO_BOS_PROGRAM}
-                rules={[
-                  {
-                    required: !isDraft && !isViewMode && isUniversity,
-                    message: translator("settings.program.programInfo.message.mapToBosProgram"),
-                  },
-                ]}
-                hidden={!isUniversity}
-              >
-                <AntdRadio.Group
-                  disabled={isEditMode || isViewMode}
-                  onChange={handleRadioChange} // Directly pass the function here
+            {isUniversity && (
+              <AntdCol span={8}>
+                <CustomAsteriskMark
+                  value={translator("settings.program.programInfo.label.mapToBosRadio")}
+                  textClassName="fs-3 form-label-text mb-0"
+                />
+                <AntdForm.Item
+                  name={IS_MAP_TO_BOS_PROGRAM}
+                  rules={[
+                    {
+                      required: !isDraft && !isViewMode && isUniversity,
+                      message: translator("settings.program.programInfo.message.mapToBosProgram"),
+                    },
+                  ]}
                 >
-                  <AntdRadio value={true} className="fw-bold">
-                    {translator("settings.program.programInfo.yes")}
-                  </AntdRadio>
-                  <AntdRadio value={false} className="fw-bold">
-                    {translator("settings.program.programInfo.no")}
-                  </AntdRadio>
-                </AntdRadio.Group>
-              </AntdForm.Item>
-            </AntdCol>
+                  <AntdRadio.Group
+                    disabled={isEditMode || isViewMode}
+                    onChange={handleRadioChange} // Directly pass the function here
+                  >
+                    <AntdRadio value={true} className="fw-bold">
+                      {translator("settings.program.programInfo.yes")}
+                    </AntdRadio>
+                    <AntdRadio value={false} className="fw-bold">
+                      {translator("settings.program.programInfo.no")}
+                    </AntdRadio>
+                  </AntdRadio.Group>
+                </AntdForm.Item>
+              </AntdCol>
+            )}
 
-            <AntdCol span={8}>
-              <CustomAsteriskMark
-                value={translator("settings.program.programInfo.label.selectBosProgram")}
-                hidden={selectedIsMapToBosProgram !== true || isDraft}
-              />
-              <AntdForm.Item
-                hidden={selectedIsMapToBosProgram !== true || isDraft}
-                required={isMappedWithBosProgram}
-                name={BOS_PROGRAM}
-                rules={[
-                  {
-                    required: isUniversity && !isViewMode && selectedBlunodeProgramCode === true,
-                    message: translator("settings.program.programInfo.message.bosProgram"),
-                  },
-                ]}
-                validateTrigger={["onBlur", "onChange"]}
-              >
-                <AntdSelect disabled={isViewMode} options={bosProgramOptions} />
-              </AntdForm.Item>
-            </AntdCol>
+            {selectedIsMapToBosProgram === true && !isDraft && (
+              <AntdCol span={8}>
+                <CustomAsteriskMark value={translator("settings.program.programInfo.label.selectBosProgram")} />
+                <AntdForm.Item
+                  required={isMappedWithBosProgram}
+                  name={BOS_PROGRAM}
+                  rules={[
+                    {
+                      required: isUniversity && !isViewMode && selectedBlunodeProgramCode === true,
+                      message: translator("settings.program.programInfo.message.bosProgram"),
+                    },
+                  ]}
+                  validateTrigger={["onBlur", "onChange"]}
+                >
+                  <AntdSelect disabled={isViewMode} options={bosProgramOptions} />
+                </AntdForm.Item>
+              </AntdCol>
+            )}
+
             <AntdCol span={8} style={{ display: isDepartment ? "block" : "none" }}>
               <CustomAsteriskMark
                 value={translator("settings.program.programInfo.label.department")}
