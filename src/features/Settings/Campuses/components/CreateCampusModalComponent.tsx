@@ -1,10 +1,13 @@
-import { AntdCol, AntdFlex, AntdForm, AntdInput, AntdRow, AntdSelect, AntdTypography } from "@/core/AntdWrappers";
-import translator from "@/i18n/translator";
-import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import React from "react";
+import { AntdCol, AntdFlex, AntdForm, AntdInput, AntdRow, AntdSelect, AntdTypography } from "@/core/AntdWrappers";
+
+import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
+import translator from "@/i18n/translator";
+
 import { FORM_KEYS } from "../constants";
 import { bosCodeRegex } from "@/utils/constants/validateConstant";
 import { IEducationalUnitComponent } from "../campuses";
+
 const { NAME, CODE, ESTABLISHMENTYEAR } = FORM_KEYS;
 const CreateCampusModalComponent: React.FC<IEducationalUnitComponent> = ({
   form,
