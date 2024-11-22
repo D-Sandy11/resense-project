@@ -84,42 +84,42 @@ const BatchSchemeMappingComponent: React.FC<IBatchSchemeMappingComponent> = ({
         </AntdFlex>
       </AntdFlex>
 
-<AntdFlex vertical className="rs-card bg-light flex-1 ovf-y px-1 pt-1 m-1">
-      <AntdFlex className="wp-100">
-        <AntdFlex className="flex-1 px-1 pt-1">
-          {programListDropdownData.length > 0 && (
-            <AntdCard className="rs-ord-add-card ant-card-body p-0.5" style={{ width: "100%" }}>
-              <AntdRow>
-                <AntdCol span={6}>
-                  <CustomDropdown
-                    column={"program"}
-                    mandatory
-                    options={programListDropdownData}
-                    title={<CustomAsteriskMark value={translator("questionBank.program")} />}
-                    defaultValue={selectedProgram ? selectedProgram : programListDropdownData[0]?.value}
-                    onChange={handleProgramChange}
-                  />
-                </AntdCol>
-              </AntdRow>
-            </AntdCard>
-          )}
+      <AntdFlex vertical className="rs-card bg-light flex-1 ovf-y px-1 pt-1 m-1">
+        <AntdFlex className="wp-100">
+          <AntdFlex className="flex-1 px-1 pt-1">
+            {programListDropdownData.length > 0 && (
+              <AntdCard className="rs-ord-add-card ant-card-body p-0.5" style={{ width: "100%" }}>
+                <AntdRow>
+                  <AntdCol span={6}>
+                    <CustomDropdown
+                      column={"program"}
+                      mandatory
+                      options={programListDropdownData}
+                      title={<CustomAsteriskMark value={translator("questionBank.program")} />}
+                      defaultValue={selectedProgram ? selectedProgram : programListDropdownData[0]?.value}
+                      onChange={handleProgramChange}
+                    />
+                  </AntdCol>
+                </AntdRow>
+              </AntdCard>
+            )}
+          </AntdFlex>
         </AntdFlex>
-      </AntdFlex>
 
-      {programListDropdownData.length > 0 ? (
-        <AntdFlex className="flex-1 ovf-y m-1">
-          <CustomTable
-            scroll={batchSchemeMappingData && batchSchemeMappingData.length ? { x: true, y: "true" } : { x: true }}
-            dataSource={batchSchemeMappingData}
-            columns={batchSchemeMappingColumns()}
-            className="rs-org-scroll-table"
-          />
-        </AntdFlex>
-      ) : (
-        <AntdFlex vertical justify="center" align="center">
-          No programs created yet
-        </AntdFlex>
-      )}
+        {programListDropdownData.length > 0 ? (
+          <AntdFlex className="flex-1 ovf-y m-1">
+            <CustomTable
+              scroll={batchSchemeMappingData && batchSchemeMappingData.length ? { x: true, y: "true" } : { x: true }}
+              dataSource={batchSchemeMappingData}
+              columns={batchSchemeMappingColumns()}
+              className="rs-org-scroll-table"
+            />
+          </AntdFlex>
+        ) : (
+          <AntdFlex vertical justify="center" align="center">
+            No programs created yet
+          </AntdFlex>
+        )}
       </AntdFlex>
     </AntdFlex>
   );
