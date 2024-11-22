@@ -22,8 +22,9 @@ export interface IEducationalUnitModal {
   form: FormInstance;
   formName: string;
   handleOnSubmit: (values: ICourseCategoryType) => void;
-  initialValues: { name: string; code: string };
+  initialValues: IEducationalData | undefined;
   isDeleteAction?: boolean;
+  orgName?: string;
 }
 
 export interface IEducationalUnitActionPopOverContainer {

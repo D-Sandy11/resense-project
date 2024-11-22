@@ -19,6 +19,8 @@ import HTMLReactParser from "html-react-parser/lib/index";
 
 export type MenuItem = Required<MenuProps>["items"][number];
 
+const { Text } = AntdTypography;
+
 export const dashboardMenu: MenuItem[] = [
   {
     key: "sub1",
@@ -47,6 +49,10 @@ export const dashboardMenu: MenuItem[] = [
 ];
 
 export const employeeMenu = (): MenuItem[] => [
+  {
+    key: "employee-title",
+    label: translator("employeeMenu.employeeTitle"),
+  },
   {
     key: "employee-dashboard",
     label: translator("employeeMenu.employeeDashboard"),
@@ -110,6 +116,10 @@ export const attendanceMenu: MenuItem[] = [
 
 export const vissionAndMissionMenu = (organisation_type: string): MenuItem[] => [
   {
+    key: "VisionMission-Title",
+    label: translator("visiosnAndMission.title"),
+  },
+  {
     key: "univeristyInstitute",
     label:
       organisation_type === UNIVERSITY
@@ -124,8 +134,14 @@ export const vissionAndMissionMenu = (organisation_type: string): MenuItem[] => 
 
 export const academics = (): MenuItem[] => [
   {
+    key: "Academics-Title",
+    label: translator("academics.title"),
+  },
+  {
     key: "programManagement",
-    label: translator("programManagement.title"),
+    label: (
+      <AntdTypography className="text-wrap text-secondary fs-3">{translator("programManagement.title")}</AntdTypography>
+    ),
     children: [
       { key: "curriculum-scheme", label: translator("programManagement.childTitle1") },
       { key: "batch-scheme-mapping", label: translator("programManagement.childTitle3") },
@@ -164,7 +180,9 @@ export const tabItems: TabsProps["items"] = [
     key: DASHBOARD,
     label: (
       <AntdTooltip title="This page is currently under development !">
-        <span>My Dashboard</span>
+        <Text className="fs-2" style={{ color: "var(--grey77)" }}>
+          My Dashboard
+        </Text>
       </AntdTooltip>
     ),
     icon: <DASHBOARDICON />,
@@ -173,8 +191,10 @@ export const tabItems: TabsProps["items"] = [
   {
     key: EMPLOYEE,
     label: (
-      <AntdTooltip title="Employee">
-        <span>Employee</span>
+      <AntdTooltip title="Employees">
+        <Text className="fs-2" style={{ color: "var(--grey77)" }}>
+          Employees
+        </Text>
       </AntdTooltip>
     ),
     icon: HTMLReactParser(IEMPLOYEE),
@@ -183,7 +203,9 @@ export const tabItems: TabsProps["items"] = [
     key: ADMISSION,
     label: (
       <AntdTooltip title="This page is currently under development !">
-        <span>Admission</span>
+        <Text className="fs-2" style={{ color: "var(--grey77)" }}>
+          Admissions
+        </Text>
       </AntdTooltip>
     ),
     icon: HTMLReactParser(IADMISSION),
@@ -193,7 +215,9 @@ export const tabItems: TabsProps["items"] = [
     key: ATTENDANCE,
     label: (
       <AntdTooltip title="This page is currently under development !">
-        <span>Attendance</span>
+        <Text className="fs-2" style={{ color: "var(--grey77)" }}>
+          Attendance
+        </Text>
       </AntdTooltip>
     ),
     icon: HTMLReactParser(IATTENDANCE),
@@ -203,7 +227,9 @@ export const tabItems: TabsProps["items"] = [
     key: VISIONANDMISSION,
     label: (
       <AntdTooltip title={translator("visionAndMissionMenu.visionAndMission")}>
-        <span>Vision & Mission</span>
+        <Text className="fs-2" style={{ color: "var(--grey77)" }}>
+          Vision and Mission
+        </Text>
       </AntdTooltip>
     ),
     icon: HTMLReactParser(IVISION),

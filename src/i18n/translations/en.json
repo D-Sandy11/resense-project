@@ -11,6 +11,9 @@
     "logoutText": "Logout",
     "switchButtonText": "Switch Login"
   },
+  "head": {
+    "searchPlaceholder": "Quick Search"
+  },
   "landingPage": {
     "welcomeText": "Welcome to organisation platform",
     "welcomeSubtext": "This page is currently being developed. Thank you for your patience."
@@ -25,10 +28,11 @@
   },
   "underDevelopment": "This page is currently under development !",
   "employeeMenu": {
+    "employeeTitle": "EMPLOYEE",
     "formFields": "Form Fields",
     "masters": "Masters",
-    "employeeSettings": "Employee Settings",
-    "employeeRecord": "Employee Record",
+    "employeeSettings": "Settings",
+    "employeeRecord": "Records",
     "employeeDashboard": "Dashboard"
   },
   "settings": {
@@ -220,12 +224,12 @@
         "subFacultyColumn": "Sub-faculty of Study",
         "actionColumn": "Action",
         "mapSubFaculty": "Map Sub-faculty of Study",
-        "facultyRequired": "Faculty of study is required",
+        "facultyRequired": "Faculty of Study is required",
         "minCharactersRequired": "Faculty name must be at least 3 characters",
-        "subFacultyRequired": "Sub-faculty of study is required",
-        "subFacultyMinRequired": "Please select at least one sub-faculty",
-        "facultyOfStudyPlaceholder": "Enter faculty of study",
-        "subFacultyPlaceholder": "Select sub-faculty of study"
+        "subFacultyRequired": "Sub-faculty of Study is required",
+        "subFacultyMinRequired": "Please select at least one Sub-faculty",
+        "facultyOfStudyPlaceholder": "Enter Faculty of Study",
+        "subFacultyPlaceholder": "Select Sub-faculty of Study"
       },
       "additionalPrograms": {
         "title": "Program Additional Requirements",
@@ -235,7 +239,7 @@
         "label": "Program Additional Requirement",
         "additionalProgramRequired": "Please enter additional program requirement ",
         "additionalProgramErrorMin": "Name should be greater than 2 characters",
-        "additionalProgramErrorMax": "Name should be less than 60 characters",
+        "additionalProgramErrorMax": "Name should be less than 200 characters",
         "additionalProgramTitle": "Program Additional Requirement",
         "actionColumn": "Action",
         "additionalProgramPlaceholder": "Enter additional program requirement"
@@ -771,7 +775,7 @@
     "documentsUploadSuccess": "Documents uploaded successfully"
   },
   "employeeMasters": {
-    "title": "Employee Masters",
+    "title": "Masters",
     "createButton": "Create",
     "cancelButton": "Cancel",
     "action": "Action",
@@ -786,7 +790,7 @@
     "gender": {
       "title": "Genders",
       "type": "gender",
-      "addGenderButton": "Add New Genders",
+      "addGenderButton": "+ Add New Genders",
       "createTitle": "Create Gender",
       "tooltip": "The master is common for employee and students",
       "addPlacholder": "Enter Gender",
@@ -796,7 +800,7 @@
     "designation": {
       "title": "Designations",
       "type": "designation",
-      "addDesignationButton": "Add New Designation",
+      "addDesignationButton": "+ Add New Designation",
       "createTitle": "Create Designation",
       "reOrder": "Reorder",
       "doneButton": "Done",
@@ -808,7 +812,7 @@
     "appointments": {
       "title": "Appointment Types",
       "type": "appointment type",
-      "addAppointmentsButton": "Add New Appointment Types",
+      "addAppointmentsButton": "+ Add New Appointment Types",
       "createTitle": "Create Appointment Type",
       "addPlaceholder": "Enter Appointment Type",
       "editModalTitle": "Edit Appointment Type",
@@ -940,7 +944,8 @@
     }
   },
   "employeeFormFields": {
-    "title": "New Employee Form fields",
+    "settingTitle": "Settings",
+    "title": "Form Fields",
     "noOfForms": "No of Form Fields",
     "searchInput": "Search by Label",
     "notEditable": "Not Editable",
@@ -964,6 +969,7 @@
     "visionAndMission": "Vision and Mission"
   },
   "visiosnAndMission": {
+    "title": "VISION & MISSION",
     "univeristy": "University",
     "institute": "Institute",
     "universityOrInstitue": {
@@ -1039,8 +1045,9 @@
   },
   "employee": {
     "employeeRecord": {
-      "title": "Employees Records",
-      "createButton": "Create New Employee",
+      "title": "Records",
+      "parentTitle": "Employees",
+      "createButton": " + Create New Employee",
       "activeStaff": "Active staff",
       "teachingStaff": "Number of active Teaching Staff",
       "nonTeachingStaff": "Number of active Non-teaching Staff",
@@ -1182,8 +1189,8 @@
       }
     },
     "employeeLogin": {
-      "title": "Employee - Logins",
-      "label": "Employee Logins",
+      "title": "Logins",
+      "label": "Logins",
       "nonEditableEmail": "Email",
       "editableEmail": "Email Id",
       "invitation": "Send Invitation",
@@ -1529,6 +1536,9 @@
       "cancel": "Cancel",
       "import": "Import"
     }
+  },
+  "academics": {
+    "title": "ACADEMICS"
   },
   "evaluationTools": {
     "title": "Evaluation Tools",

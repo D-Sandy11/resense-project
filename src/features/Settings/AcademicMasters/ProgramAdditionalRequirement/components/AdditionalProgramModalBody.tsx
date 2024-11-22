@@ -22,7 +22,7 @@ const AdditionalProgramModalBody: React.FC<ICreateAdditionalProgramModal> = ({ f
             <AntdInput
               count={{
                 show: true,
-                max: 60,
+                max: 200,
               }}
               name="program"
               type="text"

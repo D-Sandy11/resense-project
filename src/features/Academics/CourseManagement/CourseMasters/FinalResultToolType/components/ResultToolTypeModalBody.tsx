@@ -30,7 +30,7 @@ const ResultToolTypeModalBody: React.FC<IResultToolTypeModalBody> = ({
           <AntdFlex vertical={true} gap={22}>
             <Text className="fs-5 fw-medium">{translator("courseMaster.result_tool_type.result_tool_type")} </Text>
             <AntdRow gutter={152} className="px-0.5">
-              <AntdCol span={9}>
+              <AntdCol span={20}>
                 <CustomAsteriskMark value={translator("courseMaster.result_tool_type.result_tool_type")} />
                 <AntdForm.Item
                   name="name"

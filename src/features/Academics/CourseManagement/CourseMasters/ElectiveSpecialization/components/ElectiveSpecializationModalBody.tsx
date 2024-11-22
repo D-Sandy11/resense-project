@@ -34,7 +34,7 @@ const ElectiveSpecializationModalBody: React.FC<IElectiveSpecializationModalBody
             <AntdFlex vertical={true} gap={22}>
               <Text className="fs-5 fw-medium">{translator("courseMaster.basicInfo")}</Text>
               <AntdRow gutter={152} className="px-0.5">
-                <AntdCol span={9}>
+                <AntdCol span={20}>
                   <AntdFlex vertical>
                     <Text className="fs-3 form-label-text d-block mb-0.5">
                       {translator("courseMaster.category.sub_faculty")}
@@ -60,7 +60,7 @@ const ElectiveSpecializationModalBody: React.FC<IElectiveSpecializationModalBody
                 {translator("courseMaster.elective_specialization.elective_specialization")}
               </Text>
               <AntdRow gutter={152} className="px-0.5">
-                <AntdCol span={9}>
+                <AntdCol span={20}>
                   <CustomAsteriskMark
                     value={translator("courseMaster.elective_specialization.elective_specialization")}
                   />

@@ -5,11 +5,10 @@ import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 
 import translator from "@/i18n/translator";
 
-import { ICreateAcademicModal } from "@/features/Settings/Departments/department";
+import { ICreateAcademicModal, IEducationalUnitOption } from "@/features/Settings/Departments/department";
 import { ACADEMIC } from "@/features/Settings/constants";
 
 import { orgType } from "@/features/Settings/Departments/utils";
-import { DefaultOptionType } from "antd/es/select";
 
 const { Text } = Typography;
 
@@ -50,9 +49,13 @@ const CreateAcademicDeptModal: React.FC<ICreateAcademicModal> = ({
                     >
                       <Select
                         placeholder={translator("settings.selectHere")}
+                        showSearch
+                        filterOption={(input, option) =>
+                          typeof option?.label === "string" && option.label.toLowerCase().includes(input.toLowerCase())
+                        }
                         onChange={(value, option) => {
                           setFieldValue("eduUnit", value);
-                          onEduUnitChanged((option as DefaultOptionType).label);
+                          onEduUnitChanged(option as IEducationalUnitOption);
                         }}
                         value={values.eduUnit || undefined}
                         options={educationalUnitData}
@@ -217,9 +220,13 @@ const CreateAcademicDeptModal: React.FC<ICreateAcademicModal> = ({
                 >
                   <Select
                     placeholder={translator("settings.selectHere")}
+                    showSearch
+                    filterOption={(input, option) =>
+                      typeof option?.label === "string" && option.label.toLowerCase().includes(input.toLowerCase())
+                    }
                     onChange={(value, option) => {
                       setFieldValue("eduUnit", value);
-                      onEduUnitChanged((option as DefaultOptionType).label);
+                      onEduUnitChanged(option as IEducationalUnitOption);
                     }}
                     value={values.eduUnit || undefined}
                     options={educationalUnitData}
