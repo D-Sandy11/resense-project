@@ -1,9 +1,12 @@
-import CreateCampusModalComponent from "../components/CreateCampusModalComponent";
-import { getCalendarYearOptions } from "../utils";
+import { useMemo } from "react";
 import { RootState } from "@/redux/store";
 import { useAppSelector } from "@/redux/reduxHooks";
-import { useMemo } from "react";
+
+import CreateCampusModalComponent from "../components/CreateCampusModalComponent";
+
 import { useCreateEducationalUnitMutation } from "../../EducationalUnit/api";
+import { getCalendarYearOptions } from "../utils";
+
 import { ICampusActionValues, ICampusModalProps } from "../campuses";
 import { IErrorResponse } from "../../settings";
 
