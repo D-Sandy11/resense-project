@@ -330,7 +330,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
               </AntdCol>
             )}
 
-            {selectedIsMapToBosProgram === true && !isDraft && (
+            {selectedIsMapToBosProgram === true && isUniversity && (
               <AntdCol span={8}>
                 <CustomAsteriskMark value={translator("settings.program.programInfo.label.selectBosProgram")} />
                 <AntdForm.Item
