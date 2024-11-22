@@ -22,6 +22,7 @@ const {
   APPROVAL_BASED_MODULE,
   PROGRAMS,
   ACCESS_RIGHTS,
+  CAMPUSES,
 } = SETTINGS_ROUTES;
 
 export const settingsMenuOptions = (orgType?: string) => [
@@ -43,6 +44,10 @@ export const settingsMenuOptions = (orgType?: string) => [
   {
     title: translator("settings.menuOptions.admins"),
     path: ADMINS,
+  },
+  {
+    title: translator("settings.menuOptions.campuses"),
+    path: CAMPUSES,
   },
   {
     title: translator("settings.menuOptions.erpCoordinators"),

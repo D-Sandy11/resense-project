@@ -1,0 +1,69 @@
+import translator from "@/i18n/translator";
+import dayjs from "dayjs";
+import { DELETE, EDIT } from "../constants";
+import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
+import CampusesActionPopOverContainer from "./containers/CampusesActionPopOverContainer";
+import { ICampusDataFormat } from "./campuses";
+
+export const columns = () => {
+  return [
+    {
+      title: translator("settings.campuses.table.name"),
+      dataIndex: ["attributes", "name"],
+      key: "name",
+    },
+    {
+      title: translator("settings.campuses.table.code"),
+      dataIndex: ["attributes", "code"],
+      key: "code",
+    },
+    {
+      title: translator("settings.campuses.table.establishmentYear"),
+      dataIndex: ["attributes", "establishment_year"],
+      key: "establishment_year",
+    },
+    {
+      title: "",
+      key: "action",
+      render: (item: ICampusDataFormat) => <CampusesActionPopOverContainer item={item} />,
+    },
+  ];
+};
+
+export const getCalendarYearOptions = (startYear: string, upto?: string | null) => {
+  const currentYear = dayjs().year();
+  const options = [];
+  for (let i = parseInt(startYear); i < currentYear + 1; i++) {
+    const nextYearSuffix = `${i + 1}`.slice(-2); // Extract last 2 digits of the next year
+    const yearRange = `${i}-${nextYearSuffix}`;
+    if (yearRange === upto) {
+      break;
+    }
+    options.push({
+      label: yearRange,
+      value: yearRange, // Optional: Use the same value as the label
+    });
+  }
+  return options;
+};
+
+export const CampusesActionList = (isDeletable: boolean = false): IAction[] => {
+  const actionList: IAction[] = [
+    {
+      key: EDIT,
+      value: "modal.edit",
+      modalTitle: "settings.campuses.modal.edit",
+    },
+    {
+      key: DELETE,
+      value: "modal.delete",
+      modalTitle: "settings.campuses.modal.delete",
+    },
+  ];
+
+  if (isDeletable) {
+    return actionList;
+  } else {
+    return actionList.filter((ele) => ele.key !== DELETE);
+  }
+};

@@ -43,6 +43,8 @@ export interface IEducationalUnitResponse {
   id: string;
   type: string;
   attributes: {
+    establishment_year: string;
+    update_establishment_year_upto: string | null;
     uid: string;
     name: string;
     code: string;
@@ -74,4 +76,11 @@ export interface IEducationalUnitResponseData {
 //Request
 export interface IEducationalRequestData {
   educational_unit: IEducationalData;
+}
+
+export interface ICampusesRequestData {
+  name: string;
+  code: string;
+  establishment_year: string;
+  edu_unit_type: string;
 }
