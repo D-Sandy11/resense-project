@@ -84,6 +84,7 @@ const BatchSchemeMappingComponent: React.FC<IBatchSchemeMappingComponent> = ({
         </AntdFlex>
       </AntdFlex>
 
+<AntdFlex vertical className="rs-card bg-light flex-1 ovf-y px-1 pt-1 m-1">
       <AntdFlex className="wp-100">
         <AntdFlex className="flex-1 px-1 pt-1">
           {programListDropdownData.length > 0 && (
@@ -119,6 +120,7 @@ const BatchSchemeMappingComponent: React.FC<IBatchSchemeMappingComponent> = ({
           No programs created yet
         </AntdFlex>
       )}
+      </AntdFlex>
     </AntdFlex>
   );
 };

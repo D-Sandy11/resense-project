@@ -73,9 +73,9 @@ const AcademicHolidaysComponent: React.FC<AcademicHolidaysProps> = ({
 }) => {
   return (
     <>
-      <AntdFlex vertical gap={12} className="flex-1 ovf-y" style={{ padding: "19px" }}>
-        <AntdRow style={{ display: "flex", flexDirection: "row", justifyContent: "flex-end" }}>
-          <AntdCol span={15}>
+      <AntdFlex vertical gap={12} className="flex-1 ovf-y">
+        <AntdFlex >
+        <AntdFlex justify="flex-end" align="center" flex={1} style={{ backgroundColor: "#F2F9FF" }}>
             {selectEducationalUnit === UNIVERSITY && (
               <Item required={false} label={translator("academicHolidays.labels.educationalUnit")}>
                 <AntdSelect
@@ -84,20 +84,26 @@ const AcademicHolidaysComponent: React.FC<AcademicHolidaysProps> = ({
                   value={selectedEducationalUnit}
                   options={educationalUnitData}
                   // onBlur={formik.handleBlur}
-                  className="wp100"
+                  className="my-0.5 mx-1"
+                  style={{
+                    width: "14vw",
+                    height: "24px",
+                  }}
                   disabled={isEstablishmentYearNull}
                 />
               </Item>
             )}
-          </AntdCol>
-        </AntdRow>
-        <AntdFlex justify="space-between" align="center">
+        </AntdFlex>
+        </AntdFlex>
+        <AntdFlex vertical className="px-1 pt-0.5 mb-1" gap={16}>
+          <AntdFlex justify="space-between" >
           <AntdFlex>
             <AntdTypography.Title level={5} className="fw-bold">
               {translator("academicHolidays.title")}
             </AntdTypography.Title>
             <Breadcrumb
-              style={{ fontSize: "12px", marginLeft: "8px", paddingTop: "3px", display: "flex", alignItems: "center" }} // Adjust margin and alignment
+              style={{ fontSize: "12px" }} // Adjust margin and alignment
+              className="ml-0.5 pt-0.25"
               items={[
                 {
                   title: translator("academicHolidays.breadcrumb.parent"),
@@ -111,10 +117,13 @@ const AcademicHolidaysComponent: React.FC<AcademicHolidaysProps> = ({
               ]}
             />
           </AntdFlex>
+          <AntdFlex>
           <AntdButton disabled={isEstablishmentYearNull} onClick={toggleModal} type="primary">
             {translator("academicHolidays.button.createHolidays")}
           </AntdButton>
-        </AntdFlex>
+          </AntdFlex>
+          </AntdFlex>
+        <AntdFlex vertical className="rs-card bg-light flex-1 ovf-y p-1" gap={16}>
         <AntdFlex vertical gap="middle" className="rs-card bg-light pl-1">
           <AntdCol>
             <Item
@@ -130,7 +139,7 @@ const AcademicHolidaysComponent: React.FC<AcademicHolidaysProps> = ({
                 value={selectedCalendarYear}
                 options={establishmentYearsOptions}
                 disabled={isEstablishmentYearNull}
-                className="select-input wp10"
+                className="wp100 mb-1"
                 style={{ width: "300px" }} // Inline styling to set width
               />
             </Item>
@@ -165,8 +174,7 @@ const AcademicHolidaysComponent: React.FC<AcademicHolidaysProps> = ({
             </AntdButton>
           </AntdFlex>
         </AntdFlex>
-        <AntdFlex className="rs-card bg-light pl-1 pb-1 pr-1">
-          <AntdFlex className="mt-1 mr-1">
+          <AntdFlex className="mt-1">
             <CustomTable
               scroll={{ x: "false", y: "true" }}
               dataSource={data}
@@ -260,7 +268,7 @@ const AcademicHolidaysComponent: React.FC<AcademicHolidaysProps> = ({
           )}
         </AntdFlex>
       </AntdFlex>
-      ;
+      </AntdFlex>
     </>
   );
 };
