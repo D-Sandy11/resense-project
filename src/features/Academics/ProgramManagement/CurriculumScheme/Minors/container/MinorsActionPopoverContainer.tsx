@@ -123,7 +123,7 @@ const MinorsActionPopoverContainer: React.FC<IMinorsActionPopoverContainer> = ({
   const togglePopoverOpen = () => setIsOpen(!isOpen);
   const toggleModal = () => setIsModalOpen((status) => !status);
 
-  const { data, isSuccess: isEducationalUnitsFetchSuccess } = useFetchEducationalUnitListQuery();
+  const { data, isSuccess: isEducationalUnitsFetchSuccess } = useFetchEducationalUnitListQuery({});
   const educationUnitList = isEducationalUnitsFetchSuccess ? data?.data : [];
 
   const educationalUnitOptions = educationUnitList?.map((unit: IEducationalUnitResponse) => ({

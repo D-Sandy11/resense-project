@@ -28,6 +28,7 @@ import { themeConfig } from "@/ThemeConfig";
 import { ROUTES, SETTINGS_ROUTES } from "@/utils/constants/routeConstants";
 
 import { LEFT_ARROW } from "@/assets/all-svg";
+import Campuses from "./Campuses/containers";
 
 const {
   UNI_INSTITUTE_DETAILS,
@@ -43,6 +44,7 @@ const {
   APPROVAL_BASED_MODULE,
   PROGRAMS,
   ACCESS_RIGHTS,
+  CAMPUSES,
 } = SETTINGS_ROUTES;
 
 const Settings: React.FC = () => {
@@ -148,6 +150,7 @@ const Settings: React.FC = () => {
           <Route path={ADMINS} element={<Admins />} />
           <Route path={ACADEMIC_MASTERS_DETAILS} element={<AcademicMasters />} />
           <Route path={TERM_DURATION} element={<TermDuration />} />
+          {orgType === UNIVERSITY && <Route path={CAMPUSES} element={<Campuses />} />}
           <Route path={DEPARTMENTS} element={<Departments />} />
           {orgType === UNIVERSITY && <Route path={EDUCATIONAL_UNIT} element={<EducationalUnit />} />}
           <Route path={BANK_ACCOUNTS} element={<BankAccounts />} />
