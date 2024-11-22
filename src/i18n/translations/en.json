@@ -1490,6 +1490,7 @@
     "inactive": "Inactive"
   },
   "courseMaster": {
+    "parent": "Academics",
     "download": "Download",
     "bulkEdit": " Bulk Edit",
     "importData": " Import Data",

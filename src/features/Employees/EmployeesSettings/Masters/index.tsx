@@ -101,35 +101,36 @@ const EmployeeMastersContainer: React.FC = () => {
   };
 
   return (
-    <AntdFlex vertical gap={20} className="flex-1 ovf-y">
-      <AntdFlex justify="space-between" align="center">
-        <AntdFlex>
-          <AntdTypography.Title level={5} className="fw-bold">
-            {translator("employeeMasters.title")}
-          </AntdTypography.Title>
-          <Breadcrumb
-            className="ml-1 pt-0.25"
-            style={{ fontSize: "12px" }}
-            items={[
-              {
-                title: translator("employee.employeeRecord.parentTitle"),
-              },
-              {
-                title: translator("employeeFormFields.settingTitle"),
-              },
-              {
-                title: (
-                  <AntdTypography.Text className="fs-3" style={{ color: "blue" }}>
-                    {translator("employeeMasters.title")}
-                  </AntdTypography.Text>
-                ),
-              },
-            ]}
-          />
+    <AntdFlex vertical className="flex-1 ovf-y">
+      <AntdFlex vertical gap={20} className="ovf-y">
+        <AntdFlex justify="space-between" align="center">
+          <AntdFlex>
+            <AntdTypography.Title level={5} className="fw-bold pb-1">
+              {translator("employeeMasters.title")}
+            </AntdTypography.Title>
+            <Breadcrumb
+              className="ml-1 pt-0.25 fs-3"
+              items={[
+                {
+                  title: translator("employee.employeeRecord.parentTitle"),
+                },
+                {
+                  title: translator("employeeFormFields.settingTitle"),
+                },
+                {
+                  title: (
+                    <AntdTypography.Text className="fs-3" style={{ color: "blue" }}>
+                      {translator("employeeMasters.title")}
+                    </AntdTypography.Text>
+                  ),
+                },
+              ]}
+            />
+          </AntdFlex>
         </AntdFlex>
       </AntdFlex>
 
-      <AntdFlex className="flex-1 ovf-y rs-page-content">
+      <AntdFlex className="ovf-y rs-page-content">
         {/* <AntdFlex className="p-rel mh100 ovf-y"> */}
         {/* One component for showing the list items with search box */}
         <CustomListWithSearch

@@ -189,7 +189,7 @@ const CurriculumSchemeComponent: React.FC<ICurriculumSchemeComponent> = ({
             </AntdTypography.Title>
 
             <Breadcrumb
-              className="ml-0.5 pt-0.5"
+              className="ml-0.5 pt-0.25"
               style={{ fontSize: "12px" }}
               items={[
                 {

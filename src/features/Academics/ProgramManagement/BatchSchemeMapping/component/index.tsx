@@ -69,7 +69,7 @@ const BatchSchemeMappingComponent: React.FC<IBatchSchemeMappingComponent> = ({
               </AntdTooltip>
             )}
             <Breadcrumb
-              className="ml-1 pt-0.25"
+              className="ml-0.5 pt-0.25"
               style={{ fontSize: "12px" }}
               items={[
                 {
