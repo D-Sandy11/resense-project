@@ -1,10 +1,12 @@
 import NewCustomModal from "@/shared/NewCustomModal";
 import { CustomTable } from "@/shared/CustomTable";
 
-import translator from "@/i18n/translator";
-import { AntdButton, AntdFlex, Typography } from "@/core/AntdWrappers";
-import { columns } from "../utils";
 import CreateCampusModalContainer from "../containers/CreateCampusModalContainer";
+
+import { AntdButton, AntdFlex, Typography } from "@/core/AntdWrappers";
+import translator from "@/i18n/translator";
+
+import { columns } from "../utils";
 import { createCampusForm } from "../constants";
 import { ICampusContainerProps } from "../campuses";
 
