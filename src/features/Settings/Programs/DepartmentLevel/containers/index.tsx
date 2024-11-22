@@ -114,6 +114,8 @@ const DepartmentLevel: React.FC = () => {
     isDraft: boolean,
     handleCancel: () => void,
   ) => {
+    console.log("RO values in first step", JSON.stringify(values));
+
     const documentValues = values[FORM_KEYS.DOCUMENT];
     //Make POST call If currentStep === 0 && apiContextValue === null else make PUT call
     if (currentStep === 0 && apiContextValue === null) {
@@ -302,6 +304,8 @@ const DepartmentLevel: React.FC = () => {
       console.log("Error while multiple files api call", error);
     }
   };
+
+  console.log(" RO initialValues", initialValues);
 
   return (
     //Added context provider if uid is necessary in all steps of the form
