@@ -34,7 +34,7 @@ const EducationalUnit: React.FC = () => {
   } = useAppSelector((state: RootState) => state.login);
 
   // Query to fetch Educational Unit list
-  const { data: educationalUnitList, isLoading, refetch: refetchEduUnitList } = useFetchEducationalUnitListQuery();
+  const { data: educationalUnitList, isLoading, refetch: refetchEduUnitList } = useFetchEducationalUnitListQuery({});
 
   // Mutation to create new admin
   const [createEducationalUnitMutation] = useCreateEducationalUnitMutation();
