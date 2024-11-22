@@ -4,6 +4,7 @@ import axiosBaseQuery from "@/axiosconfig/baseQuery";
 import { DELETE, GET, POST, PUT } from "@/utils/constants/apiConstants";
 import { EDUCATIONAL_UNIT_URL } from "@/utils/constants/urlConstant";
 import {
+  ICampusesRequestData,
   IEducationalRequestData,
   IEducationalUnitApiResponse,
   IEducationalUnitShowResponse,
@@ -17,15 +18,14 @@ const educationalUnitApi = createApi({
   baseQuery: axiosBaseQuery(),
   tagTypes: [EDUCATIONAL_UNIT_LIST, EDUCATIONAL_UNIT],
   endpoints: (builder) => ({
-    fetchEducationalUnitList: builder.query<IEducationalUnitApiResponse, void>({
-      query: (data) => ({
-        url: EDUCATIONAL_UNIT_URL,
+    fetchEducationalUnitList: builder.query<IEducationalUnitApiResponse, unknown>({
+      query: ({ campus_uid = "", type = "educational_unit" } = {}) => ({
+        url: `${EDUCATIONAL_UNIT_URL}?filter[edu_unit_type]=${type}&campus_uid=${campus_uid}`,
         method: GET,
-        data,
       }),
       providesTags: [EDUCATIONAL_UNIT_LIST],
     }),
-    createEducationalUnit: builder.mutation<void, IEducationalRequestData>({
+    createEducationalUnit: builder.mutation<void, IEducationalRequestData | ICampusesRequestData>({
       query: (data) => ({
         url: EDUCATIONAL_UNIT_URL,
         method: POST,

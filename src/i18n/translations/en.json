@@ -61,7 +61,8 @@
       "bankDetails": "Bank Accounts",
       "educationalUnits": "Educational Units",
       "boardOfStudies": "Board of Studies",
-      "approvalBasedModule": "Approval Based Module"
+      "approvalBasedModule": "Approval Based Module",
+      "campuses": "Campuses"
     },
     "approvalBasedModule": {
       "requesterName": "Student",
@@ -161,6 +162,40 @@
       "instAndYear": "Institute and Year",
       "instId": "Organisation ID",
       "emailValidRequired": "Please enter the valid email"
+    },
+    "campuses": {
+      "title": "Campuses",
+      "button": {
+        "create": "+ Create Campus",
+        "createBtn": "Create",
+        "cancelBtn": "Cancel"
+      },
+      "table": {
+        "name": "Campus Name",
+        "code": "Campus Code",
+        "establishmentYear": "Establishment Year"
+      },
+      "modal": {
+        "create": "Create Campus",
+        "edit": "Edit Campus",
+        "delete": "Delete Campus"
+      },
+      "placeholder": {
+        "name": "Enter Campus Name",
+        "code": "Enter Campus Code",
+        "year": "Select Establishment Year"
+      },
+      "label": {
+        "name": "Campus Name",
+        "code": "Campus Code",
+        "year": "Establishment Year"
+      },
+      "required": {
+        "name": "Campus Name is a required field",
+        "code": "Campus Code should not be empty",
+        "invalidBosCode": "Campus Code should be four alphanumeric characters",
+        "year":"Establishment Year is a required field"
+      }
     },
     "academicYear": {
       "title": "Academic Years",
