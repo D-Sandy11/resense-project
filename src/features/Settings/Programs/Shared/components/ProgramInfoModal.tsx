@@ -323,7 +323,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                   ]}
                   validateTrigger={["onBlur", "onChange"]}
                 >
-                  <AntdSelect disabled={isViewMode} options={bosProgramOptions} />
+                  <AntdSelect disabled={isEditMode || isViewMode} options={bosProgramOptions} />
                 </AntdForm.Item>
               </AntdCol>
             )}
