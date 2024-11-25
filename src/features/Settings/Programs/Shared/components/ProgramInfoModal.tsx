@@ -278,58 +278,6 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 />
               </AntdForm.Item>
             </AntdCol>
-            {/* For Univwersity related things we are adding Map to bos program radio button  */}
-            <AntdCol span={8} style={{ display: isUniversity ? "block" : "none" }}>
-              <CustomAsteriskMark
-                value={translator("settings.program.programInfo.label.mapToBosRadio")}
-                textClassName="fs-3 form-label-text mb-0"
-                hidden={!isUniversity}
-              />
-              <AntdForm.Item
-                name={IS_MAP_TO_BOS_PROGRAM}
-                rules={[
-                  {
-                    required: !isDraft && !isViewMode && isUniversity,
-                    message: translator("settings.program.programInfo.message.mapToBosProgram"),
-                  },
-                ]}
-                hidden={!isUniversity}
-              >
-                <AntdRadio.Group
-                  disabled={isEditMode || isViewMode}
-                  onChange={handleRadioChange} // Directly pass the function here
-                >
-                  <AntdRadio value={true} className="fw-bold">
-                    {translator("settings.program.programInfo.yes")}
-                  </AntdRadio>
-                  <AntdRadio value={false} className="fw-bold">
-                    {translator("settings.program.programInfo.no")}
-                  </AntdRadio>
-                </AntdRadio.Group>
-              </AntdForm.Item>
-            </AntdCol>
-
-            <AntdCol span={8}>
-              <CustomAsteriskMark
-                value={translator("settings.program.programInfo.label.selectBosProgram")}
-                hidden={selectedIsMapToBosProgram !== true || isDraft}
-              />
-              <AntdForm.Item
-                hidden={selectedIsMapToBosProgram !== true || isDraft}
-                required={isMappedWithBosProgram}
-                name={BOS_PROGRAM}
-                rules={[
-                  {
-                    required: isUniversity && !isViewMode && selectedBlunodeProgramCode === true,
-                    message: translator("settings.program.programInfo.message.bosProgram"),
-                  },
-                ]}
-                validateTrigger={["onBlur", "onChange"]}
-              >
-                <AntdSelect disabled={isViewMode} options={bosProgramOptions} />
-              </AntdForm.Item>
-            </AntdCol>
-
             {/* To DO :- Keeping commenting code for future reference */}
             {/* <AntdCol span={8}>
               <CustomAsteriskMark value={translator("settings.program.programInfo.label.programType")} />
