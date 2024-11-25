@@ -10,7 +10,7 @@ import { NAME } from "../constants";
 const CreateGeneralSessionModal: React.FC<IGeneralSessionModalBody> = ({ form, formName, handleFormSubmit }) => {
   return (
     <AntdForm form={form} layout="vertical" name={formName} onFinish={handleFormSubmit}>
-      <AntdCol span={12}>
+      <AntdCol span={18}>
         <CustomAsteriskMark value={translator("timetable.modal.createGeneralSession")} />
         <AntdForm.Item
           required

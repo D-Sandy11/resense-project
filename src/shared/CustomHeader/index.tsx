@@ -2,8 +2,8 @@ import React from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import HTMLReactParser from "html-react-parser/lib/index";
 
-import { AntdButton, AntdFlex, AntdPopver, AntdTypography } from "@/core/AntdWrappers";
-import { LogoutOutlined, UserSwitchOutlined } from "@/core/AntdIconsWrappers";
+import { AntdButton, AntdFlex, AntdInput, AntdPopver, AntdTypography } from "@/core/AntdWrappers";
+import { LogoutOutlined, SearchOutlined, UserSwitchOutlined } from "@/core/AntdIconsWrappers";
 
 import local from "@/utils/helpers/local";
 import translator from "@/i18n/translator";
@@ -15,8 +15,9 @@ import logo from "@/assets/images/blunoode-logo.svg";
 import orgLogo from "@/assets/images/org-icon.svg";
 import "@/shared/CustomHeader/style.scss";
 import { ROUTES } from "@/utils/constants/routeConstants";
-import { ALERT, HELP, NOTIFICATION, SETTING, TOGGLE } from "@/assets/all-svg";
+import { ALERT, HELP, NOTIFICATION, SETTING, TOGGLE_LEFT, TOGGLE_RIGHT } from "@/assets/all-svg";
 import { useFetchOrganisationDetailsQuery } from "@/features/Settings/UniversityOrInstitute/api";
+import { themeConfig } from "@/ThemeConfig";
 
 const { ACCESS_LIST, LANDING_PAGE, SETTINGS } = ROUTES;
 
@@ -73,17 +74,29 @@ const CustomHeader: React.FC = () => {
 
   return (
     <AntdFlex align="center" justify="space-between">
-      <AntdFlex align="center" justify="center" className="rs-org-toggle pr-1">
+      <AntdFlex align="center" justify="center" className="rs-org-toggle px-1 py-1">
         {!isSettingsPage && (
-          <AntdButton type="text" onClick={handleOnCollapse} className="ml-0.5 px-1.5 py-1">
-            {HTMLReactParser(TOGGLE)}
+          <AntdButton type="text" onClick={handleOnCollapse}>
+            {isMenuCollapsed ? HTMLReactParser(TOGGLE_LEFT) : HTMLReactParser(TOGGLE_RIGHT)}
           </AntdButton>
         )}
       </AntdFlex>
       <AntdFlex justify="space-between" align="center" flex={1} className="py-0.5 px-1">
-        <AntdButton type="link" className="p-0">
-          <img src={logo} alt="Site logo" height={32} width="100%" />
-        </AntdButton>
+        <AntdFlex justify="space-between">
+          <AntdFlex>
+            <AntdButton type="link" className="p-0 pr-3">
+              <img src={logo} alt="Site logo" height={32} width="100%" />
+            </AntdButton>
+          </AntdFlex>
+          <AntdFlex>
+            <AntdInput
+              className="rs-search-box fs-3 p-0.5 rs-search-box-clear"
+              placeholder={translator("head.searchPlaceholder")}
+              prefix={<SearchOutlined className="pr-0.5" style={{ color: themeConfig.token.secondaryGrey }} />}
+              allowClear
+            />
+          </AntdFlex>
+        </AntdFlex>
         <AntdFlex gap={20} align="center">
           <AntdTypography.Text className="organization-name">
             {organisationDetails?.data?.attributes?.display_name}

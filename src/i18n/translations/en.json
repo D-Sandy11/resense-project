@@ -11,6 +11,9 @@
     "logoutText": "Logout",
     "switchButtonText": "Switch Login"
   },
+  "head": {
+    "searchPlaceholder": "Quick Search"
+  },
   "landingPage": {
     "welcomeText": "Welcome to organisation platform",
     "welcomeSubtext": "This page is currently being developed. Thank you for your patience."
@@ -25,6 +28,7 @@
   },
   "underDevelopment": "This page is currently under development !",
   "employeeMenu": {
+    "employeeTitle": "EMPLOYEE",
     "formFields": "Form Fields",
     "masters": "Masters",
     "employeeSettings": "Settings",
@@ -235,7 +239,7 @@
         "label": "Program Additional Requirement",
         "additionalProgramRequired": "Please enter additional program requirement ",
         "additionalProgramErrorMin": "Name should be greater than 2 characters",
-        "additionalProgramErrorMax": "Name should be less than 60 characters",
+        "additionalProgramErrorMax": "Name should be less than 200 characters",
         "additionalProgramTitle": "Program Additional Requirement",
         "actionColumn": "Action",
         "additionalProgramPlaceholder": "Enter additional program requirement"
@@ -786,7 +790,7 @@
     "gender": {
       "title": "Genders",
       "type": "gender",
-      "addGenderButton": "Add New Genders",
+      "addGenderButton": "+ Add New Genders",
       "createTitle": "Create Gender",
       "tooltip": "The master is common for employee and students",
       "addPlacholder": "Enter Gender",
@@ -796,7 +800,7 @@
     "designation": {
       "title": "Designations",
       "type": "designation",
-      "addDesignationButton": "Add New Designation",
+      "addDesignationButton": "+ Add New Designation",
       "createTitle": "Create Designation",
       "reOrder": "Reorder",
       "doneButton": "Done",
@@ -808,7 +812,7 @@
     "appointments": {
       "title": "Appointment Types",
       "type": "appointment type",
-      "addAppointmentsButton": "Add New Appointment Types",
+      "addAppointmentsButton": "+ Add New Appointment Types",
       "createTitle": "Create Appointment Type",
       "addPlaceholder": "Enter Appointment Type",
       "editModalTitle": "Edit Appointment Type",
@@ -965,6 +969,7 @@
     "visionAndMission": "Vision and Mission"
   },
   "visiosnAndMission": {
+    "title": "VISION & MISSION",
     "univeristy": "University",
     "institute": "Institute",
     "universityOrInstitue": {
@@ -1042,7 +1047,7 @@
     "employeeRecord": {
       "title": "Records",
       "parentTitle": "Employees",
-      "createButton": "Create New Employee",
+      "createButton": " + Create New Employee",
       "activeStaff": "Active staff",
       "teachingStaff": "Number of active Teaching Staff",
       "nonTeachingStaff": "Number of active Non-teaching Staff",
@@ -1531,6 +1536,9 @@
       "cancel": "Cancel",
       "import": "Import"
     }
+  },
+  "academics": {
+    "title": "ACADEMICS"
   },
   "evaluationTools": {
     "title": "Evaluation Tools",

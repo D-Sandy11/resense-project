@@ -95,7 +95,7 @@ const ElectiveSpecializationComponent: React.FC<IElectiveSpecializationComponent
           primaryButtonText={translator("courseMaster.createButton")}
           cancelText={translator("courseMaster.cancelButton")}
           handleOnCancel={handleOnCancel}
-          className="rs-org-modal rs-org-modal-md"
+          className="rs-org-modal rs-org-modal-sm"
         >
           <ElectiveSpecializationModalBody
             formName={formName}

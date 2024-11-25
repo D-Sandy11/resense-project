@@ -50,6 +50,10 @@ export const dashboardMenu: MenuItem[] = [
 
 export const employeeMenu = (): MenuItem[] => [
   {
+    key: "employee-title",
+    label: translator("employeeMenu.employeeTitle"),
+  },
+  {
     key: "employee-dashboard",
     label: translator("employeeMenu.employeeDashboard"),
   },
@@ -112,6 +116,10 @@ export const attendanceMenu: MenuItem[] = [
 
 export const vissionAndMissionMenu = (organisation_type: string): MenuItem[] => [
   {
+    key: "VisionMission-Title",
+    label: translator("visiosnAndMission.title"),
+  },
+  {
     key: "univeristyInstitute",
     label:
       organisation_type === UNIVERSITY
@@ -126,8 +134,14 @@ export const vissionAndMissionMenu = (organisation_type: string): MenuItem[] => 
 
 export const academics = (): MenuItem[] => [
   {
+    key: "Academics-Title",
+    label: translator("academics.title"),
+  },
+  {
     key: "programManagement",
-    label: translator("programManagement.title"),
+    label: (
+      <AntdTypography className="text-wrap text-secondary fs-3">{translator("programManagement.title")}</AntdTypography>
+    ),
     children: [
       { key: "curriculum-scheme", label: translator("programManagement.childTitle1") },
       { key: "batch-scheme-mapping", label: translator("programManagement.childTitle3") },

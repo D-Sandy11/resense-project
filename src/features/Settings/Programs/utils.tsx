@@ -129,7 +129,7 @@ export const initialValues: any = {
   yearRadio5: "a_yes",
   yearRadio6: "a_yes",
   [BOS_PROGRAM]: "",
-  [IS_MAP_TO_BOS_PROGRAM]: "",
+  [IS_MAP_TO_BOS_PROGRAM]: false,
 };
 
 //Keeping this in utils because its reusable
@@ -509,6 +509,8 @@ export const updatedInitialValues = (programData: any | undefined, processedData
     yearRadio4: "a_yes",
     yearRadio5: "a_yes",
     yearRadio6: "a_yes",
+    [BOS_PROGRAM]: programData?.[BOS_PROGRAM] ?? null,
+    [IS_MAP_TO_BOS_PROGRAM]: programData?.[IS_MAP_TO_BOS_PROGRAM] ?? false,
   };
 
   if (programData && Array.isArray(programData?.documents)) {

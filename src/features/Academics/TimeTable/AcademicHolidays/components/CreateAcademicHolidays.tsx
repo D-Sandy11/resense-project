@@ -23,7 +23,7 @@ const CreateGeneralSessionModal: React.FC<IAcademicHolidaysCreateModalBody> = ({
     <AntdForm form={form} layout="horizontal" name={formName} onFinish={handleFormSubmit}>
       <AntdRow>
         {orgType === UNIVERSITY && (
-          <AntdCol span={12}>
+          <AntdCol span={18}>
             <CustomAsteriskMark value={translator("academicHolidays.modal.educationalUnit")} />
             <AntdForm.Item
               required
@@ -45,7 +45,7 @@ const CreateGeneralSessionModal: React.FC<IAcademicHolidaysCreateModalBody> = ({
         )}
       </AntdRow>
       <AntdRow>
-        <AntdCol span={12}>
+        <AntdCol span={18}>
           <CustomAsteriskMark value={translator("academicHolidays.modal.year")} />
           <AntdForm.Item
             required
@@ -69,7 +69,7 @@ const CreateGeneralSessionModal: React.FC<IAcademicHolidaysCreateModalBody> = ({
         </AntdCol>
       </AntdRow>
       <AntdRow>
-        <AntdCol span={12}>
+        <AntdCol span={18}>
           <CustomAsteriskMark value={translator("academicHolidays.modal.holidayName")} />
           <AntdForm.Item
             required
@@ -86,7 +86,7 @@ const CreateGeneralSessionModal: React.FC<IAcademicHolidaysCreateModalBody> = ({
         </AntdCol>
       </AntdRow>
       <AntdRow>
-        <AntdCol span={12}>
+        <AntdCol span={18}>
           <CustomAsteriskMark value={translator("academicHolidays.modal.date")} />
           <AntdForm.Item
             required
