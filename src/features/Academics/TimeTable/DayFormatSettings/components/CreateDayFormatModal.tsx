@@ -178,7 +178,6 @@ const CreateDayFormatModal: React.FC<ICreateDayFormatModal> = ({
                               danger
                             >
                               <DeleteFilled />
-                              Delete
                             </AntdButton>
                           </Item>
                         );
