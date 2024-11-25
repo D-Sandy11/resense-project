@@ -51,6 +51,7 @@ import casteCategoriesApi from "@/features/Employees/EmployeesSettings/Masters/C
 import castesApi from "@/features/Employees/EmployeesSettings/Masters/Castes/api";
 import employeeNumberSeriesApi from "@/features/Employees/EmployeesSettings/Masters/EmployeeNumberSeries/api";
 import academicHolidaysApi from "@/features/Academics/TimeTable/AcademicHolidays/api";
+import bosProgramApi from "@/features/Settings/BoardOfStudies/BosProgram/api";
 import systemConstantsApi from "@/shared/SystemConstant/api";
 import { systemConstantsReducer } from "@/shared/SystemConstant/slice";
 
@@ -105,6 +106,7 @@ const rootReducer = combineReducers({
   [curriculumSchemesApi.reducerPath]: curriculumSchemesApi.reducer,
   [minorQualificationTitlesApi.reducerPath]: minorQualificationTitlesApi.reducer,
   [batchSchemeMappingApi.reducerPath]: batchSchemeMappingApi.reducer,
+  [bosProgramApi.reducerPath]: bosProgramApi.reducer,
   [systemConstantsApi.reducerPath]: systemConstantsApi.reducer,
 });
 
