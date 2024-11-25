@@ -6,6 +6,7 @@ export const DELETE_FORM = "deleteDayFormatsForm";
 export const EDUCATIONAL_UNIT = "edu_unit_uid";
 export const NAME = "name";
 export const WEEKLYOFF = "weekly_off";
+
 export const weeklyOffOptions = [
   {
     label: "Monday",

@@ -8,7 +8,7 @@ import translator from "@/i18n/translator";
 
 import { getLabelFromUid } from "../../utils";
 import { UNIVERSITY } from "@/features/Settings/constants";
-import { IDayFormatSettingsComponent, Ilist } from "../DayformatSettings.d";
+import { IDayFormatSettingsComponent, Ilist } from "../DayformatSettings";
 
 const DayFormatSettingsComponent: React.FC<IDayFormatSettingsComponent> = ({
   selectedEducationalUnit,
@@ -66,7 +66,6 @@ const DayFormatSettingsComponent: React.FC<IDayFormatSettingsComponent> = ({
                 onChange={(val) => handleEducationalUnit(val)}
                 value={selectedEducationalUnit}
                 options={educationalUnitData}
-                // onBlur={formik.handleBlur}
                 className="wp100"
               />
             </AntdForm.Item>

@@ -1573,6 +1573,11 @@
     "label": {
 
     },
+    "tableHeadings": {
+      "type": "Session/Recess",
+      "startTime": "Start Time",
+      "endTime": "End Time"
+    },
     "modal": {
       "name": "Day Format Name",
       "weeklyoff": "Weekly Off",

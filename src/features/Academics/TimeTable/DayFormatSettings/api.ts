@@ -1,5 +1,6 @@
-import axiosBaseQuery from "@/axiosconfig/baseQuery";
 import { createApi, SkipToken } from "@reduxjs/toolkit/query/react";
+import axiosBaseQuery from "@/axiosconfig/baseQuery";
+
 import { GET, POST, PUT, DELETE } from "@/utils/constants/apiConstants";
 import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
 import { EDUCATIONAL_UNIT } from "../ constants";
@@ -87,4 +88,5 @@ export const {
   useUpdateDayFormatSettingsMutation,
   useDeleteDayFormatSettingMutation,
 } = dayFormatsApi;
+
 export default dayFormatsApi;

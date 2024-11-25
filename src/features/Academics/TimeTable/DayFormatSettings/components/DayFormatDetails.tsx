@@ -4,14 +4,14 @@ import { AntdButton, AntdCard, AntdFlex, AntdSwitch, AntdTypography } from "@/co
 import CreateDayFormatModal from "./CreateDayFormatModal";
 import CustomListWithSearch from "@/features/Academics/ProgramManagement/CurriculumScheme/component/CustomListWithSearch";
 
-import translator from "@/i18n/translator";
 import { CustomTable } from "@/shared/CustomTable";
 import NewCustomModal from "@/shared/NewCustomModal";
 import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
+import translator from "@/i18n/translator";
 
 import { UNIVERSITY } from "@/features/Settings/constants";
-import { ISchemeContentProps } from "../DayformatSettings.d";
 import { tableColumns } from "../utils";
+import { ISchemeContentProps } from "../DayformatSettings";
 
 const DayFormatComponent: React.FC<ISchemeContentProps> = ({
   sideBarData,
