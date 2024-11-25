@@ -31,7 +31,7 @@ import {
 
 import { IErrorResponse } from "@/features/Settings/settings";
 import { IBulkUploadResponse, ICreateModalValues, IDateRange, IResponseData } from "../AcademicHolidays";
-import { dateRangeConstants } from "../constants";
+import { DATEFORMAT, dateRangeConstants } from "../constants";
 import { UNIVERSITY } from "@/features/Settings/constants";
 import { ERROR } from "@/utils/constants/appConstants";
 
@@ -101,7 +101,7 @@ const AcademicHolidaysContainer = () => {
       const url = window.URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      const today = dayjs().format("DD-MM-YYYY");
+      const today = dayjs().format(DATEFORMAT);
       const fileNameParts = [
         "Academic Holidays ",
         selectedCalendarYear ? `- ${selectedCalendarYear}` : "",

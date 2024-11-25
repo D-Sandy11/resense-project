@@ -13,3 +13,4 @@ export const dateRangeConstants = {
   minDate: new Date(),
   maxDate: new Date(),
 };
+export const DATEFORMAT = "DD-MM-YYYY";

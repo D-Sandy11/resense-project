@@ -1,4 +1,5 @@
 import { useState } from "react";
+import dayjs from "dayjs";
 
 import GeneralSessionsComponent from "../components";
 
@@ -21,7 +22,6 @@ import {
   IResponseData,
 } from "../GeneralSession";
 import translator from "@/i18n/translator";
-import dayjs from "dayjs";
 
 const GeneralSessionsContainer = () => {
   const { data, isLoading } = useGetSessionsQuery();
