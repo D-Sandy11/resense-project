@@ -41,8 +41,6 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
 
   // API call to update Academic year
   const handleOnSubmit = async (values: IEditAcademicYear) => {
-    console.log("handleOnSubmit values" + JSON.stringify(values));
-
     try {
       const uid = item.uid;
       const payload = {
@@ -50,7 +48,6 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
         end_date: values.endDate,
       };
 
-      console.log(payload);
       const response = await updateAcademicYear({ uid: uid, payload: payload }).unwrap();
 
       if (response.success) {
