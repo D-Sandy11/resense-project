@@ -50,7 +50,7 @@ const DepartmentsComponent: React.FC<IDepartmentComponent> = ({
         dataSource={filteredDepartments}
         columns={departmentColumns(organisationType)}
         className="wp100 pt-1"
-        scroll={{ x: true }}
+        scroll={{ x: true, y: "true" }}
       />
     );
   };
@@ -62,7 +62,7 @@ const DepartmentsComponent: React.FC<IDepartmentComponent> = ({
         dataSource={filteredDepartments}
         columns={departmentColumns(organisationType, true)}
         className="wp100 pt-1"
-        scroll={{ x: true }}
+        scroll={{ x: true, y: "true" }}
       />
     );
   };
@@ -109,7 +109,7 @@ const DepartmentsComponent: React.FC<IDepartmentComponent> = ({
               dataSource={filteredDepartments} // Use filtered data here
               columns={nonAcaDepartmentColumns(organisationType)}
               className="wp100"
-              scroll={{ x: true }}
+              scroll={{ x: true, y: "true" }}
             />
           </AntdFlex>
         );
