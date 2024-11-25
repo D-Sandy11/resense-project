@@ -84,18 +84,13 @@ const EmployeeComponent: React.FC<IEmployeeComponent> = ({
             {translator("employee.employeeRecord.title")}
           </AntdTypography.Title>
           <Breadcrumb
-            className="ml-1 pt-0.25"
-            style={{ fontSize: "12px" }}
+            className="ml-0.5 pt-0.25 fs-3"
             items={[
               {
                 title: translator("employee.employeeRecord.parentTitle"),
               },
               {
-                title: (
-                  <Text className="fs-3" style={{ color: "blue" }}>
-                    {translator("employee.employeeRecord.title")}
-                  </Text>
-                ),
+                title: <span className="text-primary">{translator("employee.employeeRecord.title")}</span>,
               },
             ]}
           />

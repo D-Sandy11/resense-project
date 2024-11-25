@@ -119,12 +119,13 @@ const DepartmentComponent: React.FC<IDeaprtmentComponentProps> = ({
             {translator("visiosnAndMission.department.title")}
           </Title>
           <Breadcrumb
+            className="ml-0.5 pt-0.25 fs-3"
             items={[
               {
                 title: "Vision & Mission",
               },
               {
-                title: <a href="">Department-level</a>,
+                title: <span className="text-primary">{translator("visiosnAndMission.department.departLevel")}</span>,
               },
             ]}
           />

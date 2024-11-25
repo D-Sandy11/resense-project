@@ -16,7 +16,6 @@ import {
   AntdForm,
   AntdCol,
   Breadcrumb,
-  AntdRow,
 } from "@/core/AntdWrappers";
 import CustomModal from "@/shared/CustomModal";
 import translator from "@/i18n/translator";
@@ -111,7 +110,7 @@ const AcademicHolidaysComponent: React.FC<AcademicHolidaysProps> = ({
                     title: translator("academicHolidays.breadcrumb.child"),
                   },
                   {
-                    title: <span style={{ color: "blue" }}>{translator("academicHolidays.breadcrumb.page")}</span>,
+                    title: <span className="text-primary">{translator("academicHolidays.breadcrumb.page")}</span>,
                   },
                 ]}
               />

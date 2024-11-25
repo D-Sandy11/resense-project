@@ -109,7 +109,7 @@ const EmployeeMastersContainer: React.FC = () => {
               {translator("employeeMasters.title")}
             </AntdTypography.Title>
             <Breadcrumb
-              className="ml-1 pt-0.25 fs-3"
+              className="ml-0.5 pt-0.25 fs-3"
               items={[
                 {
                   title: translator("employee.employeeRecord.parentTitle"),
@@ -118,11 +118,7 @@ const EmployeeMastersContainer: React.FC = () => {
                   title: translator("employeeFormFields.settingTitle"),
                 },
                 {
-                  title: (
-                    <AntdTypography.Text className="fs-3" style={{ color: "blue" }}>
-                      {translator("employeeMasters.title")}
-                    </AntdTypography.Text>
-                  ),
+                  title: <span className="text-primary">{translator("employeeMasters.title")}</span>,
                 },
               ]}
             />

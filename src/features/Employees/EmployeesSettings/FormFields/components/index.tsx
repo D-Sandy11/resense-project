@@ -33,8 +33,7 @@ const FormFieldComponent: React.FC<IFormFieldProps> = ({
               {translator("employeeFormFields.title")}
             </AntdTypography.Title>
             <Breadcrumb
-              className="ml-1 pt-0.25"
-              style={{ fontSize: "12px" }}
+              className="ml-0.5 pt-0.25 fs-3"
               items={[
                 {
                   title: translator("employee.employeeRecord.parentTitle"),
@@ -43,7 +42,7 @@ const FormFieldComponent: React.FC<IFormFieldProps> = ({
                   title: translator("employeeFormFields.settingTitle"),
                 },
                 {
-                  title: <Text className="fs-3 text-primary">{translator("employeeFormFields.title")}</Text>,
+                  title: <span className="text-primary">{translator("employeeFormFields.title")}</span>,
                 },
               ]}
             />

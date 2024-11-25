@@ -68,14 +68,13 @@ const QuestionBankComponent: React.FC<IQuestionBankComponent> = ({
             {translator("questionBank.title")}
           </AntdTypography.Title>
           <Breadcrumb
-            className="ml-0.5 pt-0.25"
-            style={{ fontSize: "12px" }}
+            className="ml-0.5 pt-0.25 fs-3"
             items={[
               {
                 title: translator("evaluationTools.parent"),
               },
               {
-                title: <span style={{ color: "blue" }}>{translator("questionBank.title")}</span>,
+                title: <span className="text-primary">{translator("questionBank.title")}</span>,
               },
             ]}
           />
