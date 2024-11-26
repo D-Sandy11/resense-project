@@ -59,6 +59,14 @@ const educationalUnitApi = createApi({
       }),
       invalidatesTags: [EDUCATIONAL_UNIT_LIST],
     }),
+    getCampusDetail: builder.query<IEducationalUnitShowResponse, { uid: string | undefined }>({
+      query: ({ uid }) => ({
+        url: `${EDUCATIONAL_UNIT_URL}/${uid}`,
+        method: GET,
+        showSuccesNotification: false,
+      }),
+      providesTags: [EDUCATIONAL_UNIT],
+    }),
   }),
 });
 
@@ -68,6 +76,7 @@ export const {
   useUpdateEducationalUnitMutation,
   useDeleteEducationalUnitMutation,
   useShowEducationalUnitQuery,
+  useLazyGetCampusDetailQuery,
 } = educationalUnitApi;
 
 export default educationalUnitApi;
