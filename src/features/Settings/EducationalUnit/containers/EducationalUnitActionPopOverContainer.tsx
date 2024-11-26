@@ -1,20 +1,19 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 
 import { AntdForm } from "@/core/AntdWrappers";
 
-import { useAppDispatch, useAppSelector } from "@/redux/reduxHooks";
+import { useAppSelector } from "@/redux/reduxHooks";
 import EducationalUnitModalBody from "@/features/Settings/EducationalUnit/components/EducationalUnitModalBody";
 import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
-import bankAccountApi from "@/features/Settings/BankAccounts/api";
-import employeeApi from "@/features/Employees/EmployeesRecords/api";
-import departmentsApi from "@/features/Settings/Departments/api";
 import {
   useDeleteEducationalUnitMutation,
+  useFetchEducationalUnitListQuery,
+  useLazyGetCampusDetailQuery,
   useShowEducationalUnitQuery,
   useUpdateEducationalUnitMutation,
 } from "@/features/Settings/EducationalUnit/api";
 
-import { educationalActionList } from "@/features/Settings/EducationalUnit/utils";
+import { educationalActionList, getCampusList } from "@/features/Settings/EducationalUnit/utils";
 
 import {
   IEducationalUnitActionPopOverContainer,
@@ -22,17 +21,14 @@ import {
   IEducationalRequestData,
   IEducationalUnitResponseData,
 } from "@/features/Settings/EducationalUnit/educational";
-import { DELETE } from "@/features/Settings/constants";
+import { CAMPUS, DELETE } from "@/features/Settings/constants";
 import { IErrorResponse } from "@/features/Settings/settings";
 import { skipToken } from "@reduxjs/toolkit/query";
 import { RootState } from "@/redux/store";
-import { FORM_KEYS } from "@/features/Settings/EducationalUnit/constants";
-
-const { NAME } = FORM_KEYS;
+import { getCalendarYearOptions } from "../../Campuses/utils";
+import { ILabelValueProps } from "../../Campuses/campuses";
 
 const EducationalUnitActionPopOverContainer: React.FC<IEducationalUnitActionPopOverContainer> = ({ item }) => {
-  const dispatch = useAppDispatch();
-
   const {
     data: { attributes },
   } = useAppSelector((state: RootState) => state.login);
@@ -40,12 +36,20 @@ const EducationalUnitActionPopOverContainer: React.FC<IEducationalUnitActionPopO
   // Create new educational unit popover state and toggle function
   const [isOpen, setIsOpen] = useState(false);
   const togglePopoverOpen = () => setIsOpen(!isOpen);
+  const [AvailableCampuses, setAvailableCampuses] = useState<ILabelValueProps[]>([]);
 
   // Create new educational unit modal state and toggle function
   const [isModalOpen, setIsModalOpen] = useState(false);
   const toggleModal = () => setIsModalOpen(!isModalOpen);
 
-  const [initialValues, setInitialValues] = useState<IEducationalData>();
+  const { data: campusList } = useFetchEducationalUnitListQuery({ type: CAMPUS });
+
+  useEffect(() => {
+    if (campusList) {
+      const campuses = getCampusList(campusList.data);
+      setAvailableCampuses(campuses);
+    }
+  }, [campusList]);
 
   //state to maintain selected action
   const [selectedAction, setSelectedAction] = useState("");
@@ -57,29 +61,28 @@ const EducationalUnitActionPopOverContainer: React.FC<IEducationalUnitActionPopO
   const [deleteEducationalUnitMutation] = useDeleteEducationalUnitMutation();
 
   //fetch particular Educational Unit data
-  const { data: educationalUnit, refetch: refetchEducationUnit } = useShowEducationalUnitQuery(
-    isModalOpen ? { uid: item.attributes.uid } : skipToken,
-  );
+  const { data: educationalUnit } = useShowEducationalUnitQuery(isModalOpen ? { uid: item.attributes.uid } : skipToken);
+  const [triggerCampusFetch, campusData] = useLazyGetCampusDetailQuery();
 
   // Create a form For Edit instance
   const [form] = AntdForm.useForm();
   const formName = "EditEducationalUnitForm";
-  AntdForm.useWatch(NAME, form);
 
   const isDeleteAction = selectedAction === DELETE;
 
   useEffect(() => {
     if (educationalUnit) {
-      setInitialValues({
-        name: educationalUnit.data.attributes.name,
-        code: educationalUnit.data.attributes.code,
-      });
       form.setFieldsValue({
         name: educationalUnit.data.attributes.name,
         code: educationalUnit.data.attributes.code,
+        establishment_year: educationalUnit.data.attributes.establishment_year,
+        campus_uid: educationalUnit.data.attributes.campus_uid,
       });
+      if (isModalOpen) {
+        triggerCampusFetch({ uid: educationalUnit.data.attributes.campus_uid as string });
+      }
     }
-  }, [educationalUnit, form]);
+  }, [educationalUnit, form, isModalOpen]);
 
   //On Update Button Click Event
   const handleOnUpdate = async (values: IEducationalData) => {
@@ -87,6 +90,9 @@ const EducationalUnitActionPopOverContainer: React.FC<IEducationalUnitActionPopO
       educational_unit: {
         name: values.name,
         code: values.code,
+        edu_unit_type: "educational_unit",
+        establishment_year: values.establishment_year,
+        campus_uid: values.campus_uid,
       },
     };
     const response: IEducationalUnitResponseData = await updateEducationalUnitMutation({
@@ -98,9 +104,6 @@ const EducationalUnitActionPopOverContainer: React.FC<IEducationalUnitActionPopO
     if (data?.success) {
       toggleModal();
       form.resetFields();
-      dispatch(bankAccountApi.util.invalidateTags(["educationalList"]));
-      dispatch(employeeApi.util.invalidateTags(["employeeDropdownList"]));
-      dispatch(departmentsApi.util.invalidateTags(["deparmentDropdownList"]));
     }
   };
 
@@ -111,9 +114,6 @@ const EducationalUnitActionPopOverContainer: React.FC<IEducationalUnitActionPopO
 
     if (data?.success) {
       toggleModal();
-      dispatch(bankAccountApi.util.invalidateTags(["educationalList"]));
-      dispatch(employeeApi.util.invalidateTags(["employeeDropdownList"]));
-      dispatch(departmentsApi.util.invalidateTags(["deparmentDropdownList"]));
     } else {
       const error = response.error as IErrorResponse;
 
@@ -125,11 +125,22 @@ const EducationalUnitActionPopOverContainer: React.FC<IEducationalUnitActionPopO
     }
   };
 
-  useEffect(() => {
-    if (isModalOpen) {
-      refetchEducationUnit();
+  const handleCampusChange = (e: string) => {
+    triggerCampusFetch({ uid: e });
+    form.setFieldsValue({ establishment_year: "" });
+  };
+
+  const establishmentYearOptions = useMemo(() => {
+    let startDate = "";
+    let endDate = "";
+    if (campusData?.data?.data?.attributes) {
+      startDate = (campusData?.data?.data?.attributes?.establishment_year as string)?.slice(0, 4);
+      endDate = (campusData?.data?.data?.attributes?.update_establishment_year_upto as string) || "";
+    } else {
+      startDate = (item.attributes.establishment_year as string).slice(0, 4);
     }
-  }, [refetchEducationUnit, isModalOpen]);
+    return getCalendarYearOptions(startDate, endDate);
+  }, [campusData]);
 
   return (
     <NewCustomActionPopoverComponent
@@ -148,9 +159,12 @@ const EducationalUnitActionPopOverContainer: React.FC<IEducationalUnitActionPopO
       <EducationalUnitModalBody
         form={form}
         formName={formName}
+        establishmentYearList={establishmentYearOptions}
+        deleteEducationalUnitName={educationalUnit?.data?.attributes?.name || ""}
         handleOnSubmit={isDeleteAction ? handleOnDelete : handleOnUpdate}
-        initialValues={initialValues}
+        campusList={AvailableCampuses}
         isDeleteAction={isDeleteAction}
+        handleCampusChange={handleCampusChange}
         orgName={attributes.organisation_name}
       />
     </NewCustomActionPopoverComponent>
