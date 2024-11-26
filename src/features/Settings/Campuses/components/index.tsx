@@ -1,8 +1,7 @@
-import NewCustomModal from "@/shared/NewCustomModal";
-import { CustomTable } from "@/shared/CustomTable";
-
 import CreateCampusModalContainer from "../containers/CreateCampusModalContainer";
 
+import NewCustomModal from "@/shared/NewCustomModal";
+import { CustomTable } from "@/shared/CustomTable";
 import { AntdButton, AntdFlex, Typography } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
 

@@ -15,3 +15,6 @@ export const FORM_KEYS = {
 export const createCampusForm = "AddCampus";
 export const editForm = "editCampus";
 export const deleteForm = "deleteCampus";
+
+export const CAMPUS = "campus";
+export const FULFILLED= "fulfilled"
