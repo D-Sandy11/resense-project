@@ -4,9 +4,10 @@ import CampusesComponent from "../components";
 
 import { AntdForm } from "@/core/AntdWrappers";
 import { useFetchEducationalUnitListQuery } from "../../EducationalUnit/api";
+import { CAMPUS } from "../constants";
 
 const Campuses = () => {
-  const { data, isLoading } = useFetchEducationalUnitListQuery({ type: "campus" });
+  const { data, isLoading } = useFetchEducationalUnitListQuery({ type: CAMPUS });
 
   const [form] = AntdForm.useForm();
 
