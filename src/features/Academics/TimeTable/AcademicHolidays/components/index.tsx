@@ -74,23 +74,22 @@ const AcademicHolidaysComponent: React.FC<AcademicHolidaysProps> = ({
     <>
       <AntdFlex vertical gap={12} className="flex-1 ovf-y">
         <AntdFlex>
-          <AntdFlex justify="flex-end" align="center" flex={1} style={{ backgroundColor: "#F2F9FF" }}>
+          <AntdFlex justify="flex-end" align="center" flex={1} className="bg-light-blu p-0.25">
             {selectEducationalUnit === UNIVERSITY && (
-              <Item required={false} label={translator("academicHolidays.labels.educationalUnit")}>
+              <AntdForm.Item required={false} label={translator("academicHolidays.labels.educationalUnit")} className="mb-0">
                 <AntdSelect
                   placeholder={translator("academicHolidays.placeholder.selectEducationaList")}
                   onChange={handleEducationalUnit}
                   value={selectedEducationalUnit}
                   options={educationalUnitData}
                   // onBlur={formik.handleBlur}
-                  className="my-0.5 mx-1"
                   style={{
                     width: "14vw",
                     height: "24px",
                   }}
                   disabled={isEstablishmentYearNull}
                 />
-              </Item>
+              </AntdForm.Item>
             )}
           </AntdFlex>
         </AntdFlex>
