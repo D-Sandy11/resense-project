@@ -51,6 +51,7 @@ import castesApi from "@/features/Employees/EmployeesSettings/Masters/Castes/api
 import employeeNumberSeriesApi from "@/features/Employees/EmployeesSettings/Masters/EmployeeNumberSeries/api";
 import generalSessionApi from "@/features/Academics/TimeTable/GeneralSessions/api";
 import academicHolidaysApi from "@/features/Academics/TimeTable/AcademicHolidays/api";
+import bosProgramApi from "@/features/Settings/BoardOfStudies/BosProgram/api";
 import systemConstantsApi from "@/shared/SystemConstant/api";
 import { systemConstantsReducer } from "@/shared/SystemConstant/slice";
 import dayFormatsApi from "@/features/Academics/TimeTable/DayFormatSettings/api";
@@ -107,6 +108,7 @@ const rootReducer = combineReducers({
   [castesApi.reducerPath]: castesApi.reducer,
   [employeeNumberSeriesApi.reducerPath]: employeeNumberSeriesApi.reducer,
   [batchSchemeMappingApi.reducerPath]: batchSchemeMappingApi.reducer,
+  [bosProgramApi.reducerPath]: bosProgramApi.reducer,
   [systemConstantsApi.reducerPath]: systemConstantsApi.reducer,
 });
 

@@ -143,7 +143,7 @@ const EmployeeMastersContainer: React.FC = () => {
               based on the selected item from Custom List with search
           */}
 
-        <AntdCard className="rs-ord-add-card-custom flex-1 mx-1 mr-10">
+        <AntdCard className="rs-ord-add-card-custom flex-1 ovf-y mx-1 mr-10">
           <Routes>
             <Route path={GENDER} element={<GenderContainer />} />
             <Route path={EMPLOYEE_NUMBER_SERIES} element={<EmployeeNumberSeriesContainer />} />

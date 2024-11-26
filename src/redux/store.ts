@@ -55,6 +55,7 @@ import generalSessionApi from "@/features/Academics/TimeTable/GeneralSessions/ap
 import curriculumSchemesApi from "@/features/Academics/ProgramManagement/CurriculumScheme/api";
 import minorQualificationTitlesApi from "@/features/Settings/AcademicMasters/MinorQualificationTitles/api";
 import batchSchemeMappingApi from "@/features/Academics/ProgramManagement/BatchSchemeMapping/api";
+import bosProgramApi from "@/features/Settings/BoardOfStudies/BosProgram/api";
 import systemConstantsApi from "@/shared/SystemConstant/api";
 import dayFormatsApi from "@/features/Academics/TimeTable/DayFormatSettings/api";
 
@@ -123,6 +124,7 @@ const store = configureStore({
       curriculumSchemesApi.middleware,
       minorQualificationTitlesApi.middleware,
       batchSchemeMappingApi.middleware,
+      bosProgramApi.middleware,
       systemConstantsApi.middleware,
     ]),
   devTools: true,

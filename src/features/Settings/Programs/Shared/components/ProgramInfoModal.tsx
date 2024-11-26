@@ -278,6 +278,27 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 />
               </AntdForm.Item>
             </AntdCol>
+            {/* To DO :- Keeping commenting code for future reference */}
+            {/* <AntdCol span={8}>
+              <CustomAsteriskMark value={translator("settings.program.programInfo.label.programType")} />
+              <AntdForm.Item
+                required
+                name={PROGRAM_TYPE}
+                rules={[
+                  {
+                    required: !isDraft && !isViewMode,
+                    message: translator("settings.program.programInfo.message.programType"),
+                  },
+                ]}
+                validateTrigger={["onBlur", "onChange"]}
+              >
+                <AntdSelect
+                  disabled={isEditMode || isViewMode}
+                  options={programTypesOptions}
+                  placeholder={translator("settings.program.programInfo.label.programType")}
+                />
+              </AntdForm.Item>
+            </AntdCol>
             {/* For Univwersity related things we are adding Map to bos program radio button  */}
             {isUniversity && (
               <AntdCol span={8}>
@@ -309,7 +330,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
               </AntdCol>
             )}
 
-            {selectedIsMapToBosProgram === true && !isDraft && (
+            {selectedIsMapToBosProgram === true && isUniversity && (
               <AntdCol span={8}>
                 <CustomAsteriskMark value={translator("settings.program.programInfo.label.selectBosProgram")} />
                 <AntdForm.Item

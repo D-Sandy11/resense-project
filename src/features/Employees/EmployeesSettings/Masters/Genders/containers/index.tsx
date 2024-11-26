@@ -22,7 +22,6 @@ import {
 } from "@/features/Employees/EmployeesSettings/Masters/employee_masters";
 import { AntdForm, UploadChangeParam, UploadFile } from "@/core/AntdWrappers";
 import { IBulkUploadResponse } from "@/features/Employees/EmployeesSettings/Masters/Salutations/Salutations";
-
 import {
   downloadFile,
   generateFilenameWithDate,

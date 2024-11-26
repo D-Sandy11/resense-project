@@ -46,6 +46,8 @@ import academicHolidaysApi from "@/features/Academics/TimeTable/AcademicHolidays
 import curriculumSchemesApi from "@/features/Academics/ProgramManagement/CurriculumScheme/api";
 import minorQualificationTitlesApi from "@/features/Settings/AcademicMasters/MinorQualificationTitles/api";
 import dayFormatsApi from "@/features/Academics/TimeTable/DayFormatSettings/api";
+import programApi from "@/features/Settings/Programs/api";
+import bosProgramApi from "@/features/Settings/BoardOfStudies/BosProgram/api";
 
 // TODO: just mismatching single type, if anyone can fix this just do it or we'll fix this after UAT deployment
 
@@ -153,6 +155,8 @@ const invalidateCacheMiddleware = (storeAPI: any) => (next: any) => (action: any
     storeAPI.dispatch(casteCategoriesApi.util.invalidateTags([CASTE_CATEGORIES]));
     storeAPI.dispatch(castesApi.util.invalidateTags([CASTES]));
     storeAPI.dispatch(employeeNumberSeriesApi.util.invalidateTags([EMPLOYEE_NUMBER_SERIES]));
+    storeAPI.dispatch(programApi.util.invalidateTags(["programList"]));
+    storeAPI.dispatch(bosProgramApi.util.invalidateTags(["bosProgramList"]));
   }
 
   return result;

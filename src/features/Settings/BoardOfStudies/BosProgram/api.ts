@@ -21,10 +21,10 @@ import {
   IFetchProgramStructurResponse,
 } from "../../AcademicMasters/ProgramStructures/programStructure";
 
-const programApi = createApi({
-  reducerPath: "programApi",
+const bosProgramApi = createApi({
+  reducerPath: "bosProgramApi",
   baseQuery: axiosBaseQuery(),
-  tagTypes: ["programList"],
+  tagTypes: ["programList", "bosProgramList"],
   endpoints: (builder) => ({
     fetchProgramList: builder.query<any, any>({
       query: (data) => ({
@@ -196,6 +196,6 @@ export const {
   useFetchAffiliationTypeOptionsQuery,
   useBosProgramDataQuery,
   useLazyBosProgramDataQuery,
-} = programApi;
+} = bosProgramApi;
 
-export default programApi;
+export default bosProgramApi;

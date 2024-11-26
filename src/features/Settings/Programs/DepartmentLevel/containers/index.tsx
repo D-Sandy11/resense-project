@@ -305,8 +305,6 @@ const DepartmentLevel: React.FC = () => {
     }
   };
 
-  console.log(" RO initialValues", initialValues);
-
   return (
     //Added context provider if uid is necessary in all steps of the form
     <APIContext.Provider value={apiContextValue}>
