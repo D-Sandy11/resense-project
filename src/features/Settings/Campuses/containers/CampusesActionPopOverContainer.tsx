@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
+
 import { skipToken } from "@reduxjs/toolkit/query";
 import { RootState } from "@/redux/store";
-
 import CreateCampusModalComponent from "../components/CreateCampusModalComponent";
 
 import { AntdForm } from "@/core/AntdWrappers";
@@ -17,7 +17,7 @@ import { CampusesActionList, getCalendarYearOptions } from "../utils";
 
 import { DELETE } from "@/features/Settings/constants";
 import { IErrorResponse } from "@/features/Settings/settings";
-import { deleteForm, editForm } from "../constants";
+import { deleteForm, editForm, FULFILLED } from "../constants";
 import { ICampusActionPopOverProps, ICampusActionValues } from "../campuses";
 
 const CampusesActionPopOverContainer: React.FC<ICampusActionPopOverProps> = ({ item }) => {
@@ -29,7 +29,7 @@ const CampusesActionPopOverContainer: React.FC<ICampusActionPopOverProps> = ({ i
       const organisationQuery = queryKeys.find((key) => key.startsWith("fetchOrganisationDetails"));
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
       const value: any = queries[organisationQuery as string];
-      if (value?.status === "fulfilled") {
+      if (value?.status === FULFILLED) {
         const startYear = value.data?.data?.attributes?.starting_academic_year?.slice(0, 4);
         const endYear = item.attributes.update_establishment_year_upto;
 
@@ -98,9 +98,6 @@ const CampusesActionPopOverContainer: React.FC<ICampusActionPopOverProps> = ({ i
     if (data?.success) {
       toggleModal();
       form.resetFields();
-      // dispatch(bankAccountApi.util.invalidateTags(["educationalList"]));
-      // dispatch(employeeApi.util.invalidateTags(["employeeDropdownList"]));
-      // dispatch(departmentsApi.util.invalidateTags(["deparmentDropdownList"]));
     }
   };
 
@@ -112,9 +109,6 @@ const CampusesActionPopOverContainer: React.FC<ICampusActionPopOverProps> = ({ i
 
     if (data?.data?.success) {
       toggleModal();
-      // dispatch(bankAccountApi.util.invalidateTags(["educationalList"]));
-      // dispatch(employeeApi.util.invalidateTags(["employeeDropdownList"]));
-      // dispatch(departmentsApi.util.invalidateTags(["deparmentDropdownList"]));
     } else {
       const error = response.error as IErrorResponse;
 
