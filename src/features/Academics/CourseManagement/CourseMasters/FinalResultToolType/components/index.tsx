@@ -51,13 +51,13 @@ const ResultToolTypeComponent: React.FC<IResultToolTypeComponentProps> = ({
 }) => {
   return (
     <>
-      <AntdFlex vertical gap="middle" className="flex-1 ovf-y p-1">
+      <AntdFlex vertical gap="middle" className="flex-1 ovf-y p-1 wp100">
         <AntdFlex justify="space-between" align="center">
           <AntdFlex>
-            <Text className="fs-5 fw-bold">{translator("courseMaster.result_tool_type.title")}</Text>
+            <Text className="fs-5 fw-bold wp100">{translator("courseMaster.result_tool_type.title")}</Text>
             {/* Search Bar */}
             <AntdInput
-              className="mx-1 rs-search-box fs-2 rs-search-box-clear wp-100"
+              className="mx-1 rs-search-box fs-3 rs-search-box-clear wp100"
               placeholder={translator("courseMaster.result_tool_type.searchPlaceholder")}
               prefix={<SearchOutlined style={{ color: themeConfig.token.secondaryGrey }} />}
               onChange={(e) => handleOnSearch && handleOnSearch(e.target.value)}

@@ -62,11 +62,11 @@ const CourseCatgoriesComponent: React.FC<ICourseCatgoriesComponentProps> = ({
       <AntdFlex vertical gap="middle" className="flex-1 ovf-y p-1">
         <AntdFlex justify="space-between" align="center">
           <AntdFlex gap={3}>
-            <Text className="fs-5 fw-bold">{translator("courseMaster.category.title")}</Text>
+            <Text className="fs-5 fw-bold wp100">{translator("courseMaster.category.title")}</Text>
 
             {/* Search Box */}
             <AntdInput
-              className="mx-1 rs-search-box fs-2 rs-search-box-clear wp-100"
+              className="mx-1 rs-search-box fs-3 rs-search-box-clear wp100"
               placeholder={translator("courseMaster.category.searchPlaceholder")}
               prefix={<SearchOutlined style={{ color: themeConfig.token.secondaryGrey }} />}
               onChange={(e) => handleOnSearch(e.target.value)}
