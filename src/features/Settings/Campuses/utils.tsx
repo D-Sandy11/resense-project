@@ -30,21 +30,24 @@ export const columns = () => {
   ];
 };
 
-export const getCalendarYearOptions = (startYear: string, upto?: string | null) => {
-  const currentYear = dayjs().year();
-  const options = [];
-  for (let i = parseInt(startYear); i < currentYear + 1; i++) {
-    const nextYearSuffix = `${i + 1}`.slice(-2); // Extract last 2 digits of the next year
-    const yearRange = `${i}-${nextYearSuffix}`;
-    if (yearRange === upto) {
-      break;
+export const getCalendarYearOptions = (startYear: string | undefined, upto?: string | null) => {
+  if (startYear) {
+    const currentYear = dayjs().year();
+    const options = [];
+    for (let i = parseInt(startYear); i < currentYear + 1; i++) {
+      const nextYearSuffix = `${i + 1}`.slice(-2); // Extract last 2 digits of the next year
+      const yearRange = `${i}-${nextYearSuffix}`;
+      options.push({
+        label: yearRange,
+        value: yearRange, // Optional: Use the same value as the label
+      });
+      if (yearRange === upto) {
+        break;
+      }
     }
-    options.push({
-      label: yearRange,
-      value: yearRange, // Optional: Use the same value as the label
-    });
+    return options;
   }
-  return options;
+  return [];
 };
 
 export const CampusesActionList = (isDeletable: boolean = false): IAction[] => {
