@@ -1,72 +1,51 @@
 import React, { useEffect, useState } from "react";
+import { skipToken } from "@reduxjs/toolkit/query";
 
 import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
 import CourseCategoryModalBody from "@/features/Academics/CourseManagement/CourseMasters/CourseCategory/components/CourseCategoryModelBody";
 
-import { skipToken } from "@reduxjs/toolkit/query";
 import { AntdForm } from "@/core/AntdWrappers";
 import {
   useUpdateCourseCategoryMutation,
   useDeleteCourseCategoryMutation,
   useShowCourseCategoryQuery,
+  useListCourseCategoriesQuery,
 } from "@/features/Academics/CourseManagement/CourseMasters/CourseCategory/api";
 
-import {
-  initialValue,
-  programActionList,
-  updatedInitialValues,
-} from "@/features/Academics/CourseManagement/CourseMasters/CourseCategory/utils";
+import { programActionList } from "@/features/Academics/CourseManagement/CourseMasters/CourseCategory/utils";
 
 import {
   IActionPopoverContainerCourseCategoryProps,
-  ICourseCategory,
-  ICourseCategoryType,
+  ICourseCategoriesPayload,
 } from "@/features/Academics/CourseManagement/CourseMasters/courseMaster";
-import { DELETE } from "@/features/Academics/CourseManagement/constants";
+import { DELETE, EDIT } from "@/features/Academics/CourseManagement/constants";
 import { DELETE_FORM, UPDATE_FORM } from "@/features/Academics/CourseManagement/CourseMasters/CourseCategory/constant";
 
 const CourseCategoryActionPopOver: React.FC<IActionPopoverContainerCourseCategoryProps> = ({ item }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedAction, setSelectedAction] = useState("");
-  const [initialValues, setInitialValues] = useState<ICourseCategoryType | undefined>(initialValue);
 
   const isDeleteAction = selectedAction === DELETE;
+  const isEditAction = selectedAction === EDIT;
+
   const formName = isDeleteAction ? DELETE_FORM : UPDATE_FORM;
 
   const [updateCourseCategoryMutation] = useUpdateCourseCategoryMutation();
   const [deleteCourseCategoryMutation] = useDeleteCourseCategoryMutation();
 
+  const { data: fetchSubFacultiesDataFromCourseCategories } = useListCourseCategoriesQuery({});
+
   const { data, refetch } = useShowCourseCategoryQuery(isModalOpen ? { uid: item.attributes.uid } : skipToken);
 
-  const showCourseCategory = data?.data?.attributes;
+  const initialValues = data?.data?.attributes;
 
   const [form] = AntdForm.useForm();
 
-  useEffect(() => {
-    if (isModalOpen) {
-      refetch();
-    }
-  }, [isModalOpen, refetch]);
-
-  useEffect(() => {
-    const newInitialValues = updatedInitialValues(showCourseCategory);
-    setInitialValues(newInitialValues);
-
-    form.setFieldsValue(newInitialValues);
-  }, [showCourseCategory, form]);
-
-  const handleOnUpdate = async (values: ICourseCategoryType) => {
-    const courseCategoryData: ICourseCategory = {
-      course_category: {
-        name: values.name,
-        subfaculty_key: values.subfaculty_key,
-      },
-    };
-
+  const handleOnUpdate = async (values: ICourseCategoriesPayload) => {
     const response = await updateCourseCategoryMutation({
       id: item.attributes.uid,
-      data: courseCategoryData,
+      data: values,
     });
     const { data } = response;
 
@@ -88,6 +67,12 @@ const CourseCategoryActionPopOver: React.FC<IActionPopoverContainerCourseCategor
   const togglePopoverOpen = () => setIsOpen(!isOpen);
   const toggleModal = () => setIsModalOpen(!isModalOpen);
 
+  useEffect(() => {
+    if (isModalOpen) {
+      refetch();
+    }
+  }, [isModalOpen, refetch]);
+
   return (
     <NewCustomActionPopoverComponent
       formName={formName}
@@ -108,6 +93,8 @@ const CourseCategoryActionPopOver: React.FC<IActionPopoverContainerCourseCategor
         handleFormSubmit={isDeleteAction ? handleOnDelete : handleOnUpdate}
         initialValues={initialValues}
         isDeleteAction={isDeleteAction}
+        isEditAction={isEditAction}
+        subFaculties={fetchSubFacultiesDataFromCourseCategories?.sub_faculties}
       />
     </NewCustomActionPopoverComponent>
   );

@@ -5,27 +5,23 @@ import ElectiveSpecializationModalBody from "@/features/Academics/CourseManageme
 import { skipToken } from "@reduxjs/toolkit/query";
 import { AntdForm } from "@/core/AntdWrappers";
 import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
+
 import {
   useDeleteElectiveSpecializationMutation,
+  useListElectiveSpecializationQuery,
   useShowElectiveSpecializationQuery,
   useUpdateElectiveSpecializationMutation,
 } from "@/features/Academics/CourseManagement/CourseMasters/ElectiveSpecialization/api";
+import { programActionList } from "@/features/Academics/CourseManagement/CourseMasters/ElectiveSpecialization/utils";
 
-import {
-  initialValue,
-  programActionList,
-  updatedInitialValues,
-} from "@/features/Academics/CourseManagement/CourseMasters/ElectiveSpecialization/utils";
-
-import { DELETE } from "@/features/Employees/EmployeesSettings/constants";
+import { DELETE, EDIT } from "@/features/Employees/EmployeesSettings/constants";
 import {
   DELETE_FORM,
   UPDATE_FORM,
 } from "@/features/Academics/CourseManagement/CourseMasters/ElectiveSpecialization/constant";
 import {
   IActionPopoverContainerElectiveSpecializationProps,
-  IElectiveSpecializationType,
-  IElectiveSpecialization,
+  IElectiveSpecializationPayload,
 } from "@/features/Academics/CourseManagement/CourseMasters/courseMaster";
 
 const ElectiveSpecializationActionPopOver: React.FC<IActionPopoverContainerElectiveSpecializationProps> = ({
@@ -34,17 +30,19 @@ const ElectiveSpecializationActionPopOver: React.FC<IActionPopoverContainerElect
   const [isOpen, setIsOpen] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedAction, setSelectedAction] = useState("");
-  const [initialValues, setInitialValues] = useState<IElectiveSpecializationType | undefined>(initialValue);
 
   const isDeleteAction = selectedAction === DELETE;
+  const isEditAction = selectedAction === EDIT;
   const formName = isDeleteAction ? DELETE_FORM : UPDATE_FORM;
 
   const [updateElectiveSpecializationMutation] = useUpdateElectiveSpecializationMutation();
   const [deleteElectiveSpecializationMutation] = useDeleteElectiveSpecializationMutation();
 
+  const { data: fetchSubFacultiesDataFromElectiveSpecializationData } = useListElectiveSpecializationQuery({});
+
   const { data, refetch } = useShowElectiveSpecializationQuery(isModalOpen ? { uid: item.attributes.uid } : skipToken);
 
-  const showElectiveSpecialization = data?.data?.attributes;
+  const initialValues = data?.data?.attributes;
 
   const [form] = AntdForm.useForm();
 
@@ -54,24 +52,10 @@ const ElectiveSpecializationActionPopOver: React.FC<IActionPopoverContainerElect
     }
   }, [isModalOpen, refetch]);
 
-  useEffect(() => {
-    const newInitialValues = updatedInitialValues(showElectiveSpecialization);
-    setInitialValues(newInitialValues);
-
-    form.setFieldsValue(newInitialValues);
-  }, [showElectiveSpecialization, form]);
-
-  const handleOnUpdate = async (values: IElectiveSpecializationType) => {
-    const electiveSpecializationData: IElectiveSpecialization = {
-      elective_specialization: {
-        name: values.name,
-        subfaculty_key: values.subfaculty_key,
-      },
-    };
-
+  const handleOnUpdate = async (values: IElectiveSpecializationPayload) => {
     const response = await updateElectiveSpecializationMutation({
       id: item.attributes.uid,
-      data: electiveSpecializationData,
+      data: values,
     });
 
     const { data } = response;
@@ -113,9 +97,9 @@ const ElectiveSpecializationActionPopOver: React.FC<IActionPopoverContainerElect
         form={form}
         handleFormSubmit={isDeleteAction ? handleOnDelete : handleOnUpdate}
         initialValues={initialValues}
-        selectedSubFacultyValue=""
-        selectedSubFacultyLabel=""
+        sub_faculties={fetchSubFacultiesDataFromElectiveSpecializationData?.sub_faculties}
         isDeleteAction={isDeleteAction}
+        isEditAction={isEditAction}
       />
     </NewCustomActionPopoverComponent>
   );

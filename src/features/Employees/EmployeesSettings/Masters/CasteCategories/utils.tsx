@@ -62,3 +62,16 @@ export const casteCategoriesColumns = (): ICasteCategoryColumns[] => [
     },
   },
 ];
+
+export const tableColumns = [
+  {
+    title: "Caste Categories",
+    dataIndex: ["name"],
+    key: "name",
+    fixed: "left",
+    width: 150,
+    checked: true,
+    visibility: "freeze",
+    render: (text: string) => text || "_",
+  },
+];

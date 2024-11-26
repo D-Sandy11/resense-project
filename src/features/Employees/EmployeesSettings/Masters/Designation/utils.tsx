@@ -9,6 +9,8 @@ import translator from "@/i18n/translator";
 import { DELETE, EDIT } from "@/features/Employees/EmployeesSettings/constants";
 import { IDataType, IDesignationData } from "@/features/Employees/EmployeesSettings/Masters/employee_masters";
 
+export const CREATE_DESIGNATION_FORM = "createDesignationForm";
+
 export const designationInitialValues = {
   designation: "",
 };
@@ -62,4 +64,40 @@ export const programActionList = (isEditable: boolean, isRemovable: boolean) => 
     });
   }
   return actions;
+};
+
+export const tableColumns = [
+  {
+    title: "Designation",
+    dataIndex: ["designation"],
+    key: "name",
+    fixed: "left",
+    width: 150,
+    checked: true,
+    visibility: "freeze",
+    render: (text: string) => text || "_",
+  },
+];
+
+export const generateFilenameWithDate = (name: string) => {
+  const today = new Date();
+  const day = String(today.getDate()).padStart(2, "0"); // Ensures 2-digit day
+  const month = String(today.getMonth() + 1).padStart(2, "0"); // Months are 0-based
+  const year = today.getFullYear();
+
+  return `${name} - ${day}-${month}-${year} .xlsx`;
+};
+
+export const downloadFile = (blobResponse: Blob, filename: string) => {
+  const blob = new Blob([blobResponse], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }); // Adjust type as needed
+  const url = window.URL.createObjectURL(blob);
+
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = generateFilenameWithDate(filename); // Use the provided filename
+  document.body.appendChild(a);
+  a.click();
+
+  document.body.removeChild(a);
+  window.URL.revokeObjectURL(url);
 };

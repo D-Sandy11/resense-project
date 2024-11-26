@@ -16,9 +16,11 @@ import {
   useImportBulkMaritalStatusDataMutation,
   useLazyDownloadBulkMaritalStatusCreateTemplateQuery,
   useUploadBulkMaritalStatusDataMutation,
+  useDownloadMaritalStatusesReportMutation,
 } from "@/features/Employees/EmployeesSettings/Masters/MaritalStatus/api";
 
 import { IBulkUploadResponse } from "@/features/Employees/EmployeesSettings/Masters/Salutations/Salutations";
+import { downloadFile, generateFilenameWithDate } from "../../Designation/utils";
 
 const MaritalStatusContainer: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -44,6 +46,7 @@ const MaritalStatusContainer: React.FC = () => {
   const [triggerDownload] = useLazyDownloadBulkMaritalStatusCreateTemplateQuery();
   const [uploadFile] = useUploadBulkMaritalStatusDataMutation();
   const [importMaritalStatusMutation] = useImportBulkMaritalStatusDataMutation();
+  const [downloadMaritalStatusesMutation] = useDownloadMaritalStatusesReportMutation();
 
   // table change function
   const handleTableChange = (pagination: { current?: number; pageSize?: number }) => {
@@ -104,6 +107,16 @@ const MaritalStatusContainer: React.FC = () => {
   };
 
   // Bulk operations
+  const handleOnDownloadReport = async () => {
+    try {
+      const response = await downloadMaritalStatusesMutation().unwrap(); // .unwrap() extracts the actual response
+      const fileName = "Marital Statuses Report";
+      downloadFile(response, fileName);
+    } catch (error) {
+      console.error("Error downloading the report:", error);
+    }
+  };
+
   // handle on import
   const handleOnImportSubmit = async () => {
     if (formData) {
@@ -122,7 +135,7 @@ const MaritalStatusContainer: React.FC = () => {
     const url = window.URL.createObjectURL(new Blob([response]));
     const link = document.createElement("a");
     link.href = url;
-    link.setAttribute("download", "maritalStatus.xlsx");
+    link.setAttribute("download", generateFilenameWithDate("Marital Status Template"));
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -173,6 +186,7 @@ const MaritalStatusContainer: React.FC = () => {
       handleOnImportSubmit={handleOnImportSubmit}
       isBulkCreateModalOpen={isBulkCreateModalOpen}
       isBulkCreateStep1={isBulkCreateStep1}
+      handleOnDownloadReport={handleOnDownloadReport}
     />
   );
 };

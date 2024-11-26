@@ -11,8 +11,12 @@ export interface ICourseCategoryType {
   is_deletable?: boolean;
 }
 
-export interface ICourseCategory {
-  course_category: ICourseCategoryType | undefined;
+export interface ICourseCategoriesPayload {
+  course_categories: ICourseCategoryToBeSent[];
+}
+
+export interface ICourseCategoryToBeSent {
+  name: string;
 }
 
 export interface ICourseCategoryAttributes {
@@ -58,12 +62,14 @@ export interface IFetchSubFacultyRequest {
 
 interface ICourseCategoryModalBody {
   formName: string;
-  isDeleteAction: boolean;
   form: FormInstance;
-  handleFormSubmit: (values: ICourseCategoryType) => void;
+  handleFormSubmit: (values: ICourseCategoriesPayload) => void;
   selectedSubFacultyValue?: string;
   selectedSubFacultyLabel?: string;
-  initialValues: ICourseCategoryType | undefined;
+  initialValues?: ICourseCategoryType;
+  isEditAction?: boolean;
+  isDeleteAction?: boolean;
+  subFaculties?: IValueLabel[];
 }
 
 interface ICourseCatgoriesComponentProps {
@@ -72,22 +78,41 @@ interface ICourseCatgoriesComponentProps {
   sub_faculties: ISubFaculty[];
   dataSource: ICourseCategoryData[];
   toggleModalOpen: () => void;
-  handleFormSubmit: () => void;
+  handleFormSubmit: (values: ICourseCategoriesPayload) => void;
   handleOnCancel: () => void;
   handleSubfacultyChange: (value: string, option: ISubFaculty) => void;
   selectedSubFacultyLabel: string;
   selectedSubFacultyValue: string;
-  handleOnDownload: () => void;
+  handleOnDownload: () => Promise<void>;
+
+  fetchCourseCategoriesData?: IElectiveSpecializationData[];
+  length?: number;
+  currentPage: number;
+  setCurrentPage: (number) => void;
+  pageSize: number;
+  setPageSize: (number) => void;
+  handleTableChange: (pagination: { current?: number; pageSize?: number }) => void;
+  handleOnSearch: (value: string) => void;
+  handleFileUpload: (info: UploadChangeParam<UploadFile<File>>) => Promise<void>;
+  handleBulkCreateSelectedStep: () => void;
+  handleOnDownload: () => Promise<void>;
+  handleBulkCreateCancel: () => void;
+  bulkCourseCategoryResponse: IBulkUploadResponse | null;
+  toggleBulkCreateModal: () => void;
+  handleOnImportSubmit: () => Promise<void>;
+  isBulkCreateModalOpen: boolean;
+  isBulkCreateStep1: boolean;
+  handleOnDownloadReport: () => Promise<void>;
 }
 
 export interface ICourseCategoryRequest {
   id: string;
-  data: ICourseCategory;
+  data: ICourseCategoriesPayload;
 }
 
 export interface IElectiveSpecializationType {
-  name: string | undefined;
-  subfaculty_key: string | undefined;
+  name: string;
+  subfaculty_key: string;
   uid?: string;
   is_deletable?: boolean;
 }
@@ -128,20 +153,27 @@ export interface IActionPopoverContainerElectiveSpecializationProps {
 
 export type IApiElectiveSpecializationResponse = IElectiveSpecializationResponse;
 
-export interface IResultToolTypeType {
-  name: string | undefined;
-  uid?: string | undefined;
-  is_deletable?: boolean;
+export interface IValueLabel {
+  value: string;
+  label: string;
 }
 
 export interface IElectiveSpecializationModalBody {
-  formName: string;
-  isDeleteAction: boolean;
   form: FormInstance;
-  handleFormSubmit: (values: IElectiveSpecializationType) => void;
-  selectedSubFacultyValue?: string;
-  selectedSubFacultyLabel?: string;
-  initialValues: IElectiveSpecializationType | undefined;
+  formName: string;
+  isDeleteAction?: boolean;
+  isEditAction?: boolean;
+  handleFormSubmit: (values: IElectiveSpecializationPayload) => void;
+  initialValues?: IElectiveSpecializationType;
+  sub_faculties?: IValueLabel[];
+}
+
+export interface IElectiveSpecializationPayload {
+  elective_specializations: IElectiveSpecializationToBeSent[];
+}
+
+export interface IElectiveSpecializationToBeSent {
+  name: string;
 }
 
 export interface IElectiveSpecializationComponentProps {
@@ -150,21 +182,41 @@ export interface IElectiveSpecializationComponentProps {
   sub_faculties: ISubFaculty[];
   dataSource: IElectiveSpecializationData[];
   toggleModalOpen: () => void;
-  handleFormSubmit: () => void;
+  handleFormSubmit: (values: IElectiveSpecializationPayload) => void;
   handleOnCancel: () => void;
   handleSubfacultyChange: (value: string, option: ISubFaculty) => void;
   selectedSubFacultyLabel: string;
   selectedSubFacultyValue: string;
-  handleOnDownload: () => void;
+
+  fetchElectiveSpecializationsData?: IElectiveSpecializationData[];
+  length?: number;
+  currentPage: number;
+  setCurrentPage: (number) => void;
+  pageSize: number;
+  setPageSize: (number) => void;
+  handleTableChange: (pagination: { current?: number; pageSize?: number }) => void;
+  handleOnSearch: (value: string) => void;
+  handleFileUpload: (info: UploadChangeParam<UploadFile<File>>) => Promise<void>;
+  handleBulkCreateSelectedStep: () => void;
+  handleOnDownload: () => Promise<void>;
+  handleBulkCreateCancel: () => void;
+  bulkElectiveSpecializationResponse: IBulkUploadResponse | null;
+  toggleBulkCreateModal: () => void;
+  handleOnImportSubmit: () => Promise<void>;
+  isBulkCreateModalOpen: boolean;
+  isBulkCreateStep1: boolean;
+  handleOnDownloadReport: () => Promise<void>;
 }
 
 export interface IElectiveSpecializationRequest {
   id: string;
-  data: ElectiveSpecialization;
+  data: IElectiveSpecializationPayload;
 }
 
-export interface IResultToolType {
-  tool_types: IResultToolTypeType;
+export interface IResultToolTypeType {
+  name: string | undefined;
+  uid?: string | undefined;
+  is_deletable?: boolean;
 }
 
 export interface IResultToolTypeAttributes {
@@ -201,8 +253,9 @@ export interface IResultToolTypeModalBody {
   formName: string;
   isDeleteAction: boolean;
   form: FormInstance;
-  handleFormSubmit: (values: IResultToolTypeType) => void;
-  initialValues: IResultToolTypeType;
+  handleFormSubmit: (values: IResultToolTypePayload) => Promise<void>;
+  initialValues?: IResultToolTypeType;
+  isEditAction?: boolean;
 }
 
 export interface IResultToolTypeComponentProps {
@@ -210,14 +263,45 @@ export interface IResultToolTypeComponentProps {
   isModalOpen: boolean;
   dataSource: IResultToolTypeData[];
   toggleModalOpen: () => void;
-  handleFormSubmit: () => void;
+  handleFormSubmit: (values: IResultToolTypePayload) => Promise<void>;
   handleOnCancel: () => void;
+  handleOnDownload: () => Promise<void>;
+
+  fetchFinalResultToolTypesData?: IResultToolTypeData[];
+  length?: number;
+  currentPage: number;
+  setCurrentPage: (number) => void;
+  pageSize: number;
+  setPageSize: (number) => void;
+  handleTableChange: (pagination: { current?: number; pageSize?: number }) => void;
+  handleOnSearch: (value: string) => void;
+  handleFileUpload: (info: UploadChangeParam<UploadFile<File>>) => Promise<void>;
+  handleBulkCreateSelectedStep: () => void;
   handleOnDownload: () => void;
+  handleBulkCreateCancel: () => void;
+  bulkFinalResultToolTypeResponse: IBulkUploadResponse | null;
+  toggleBulkCreateModal: () => void;
+  handleOnImportSubmit: () => Promise<void>;
+  isBulkCreateModalOpen: boolean;
+  isBulkCreateStep1: boolean;
+  handleOnDownloadReport: () => Promise<void>;
+}
+
+export interface IBulkUploadResponse {
+  success: boolean;
+  data: BulkUploadEmployeeData[];
+  can_import: boolean;
+  message: string;
+}
+
+export interface IErrorResponse {
+  status: number;
+  data: Record<string, string[] | string>;
 }
 
 export interface IResultToolTypeRequest {
   id: string | undefined;
-  data: ResultToolType;
+  data: IResultToolTypePayload;
 }
 
 export interface IDownloadRequest {
@@ -257,4 +341,12 @@ export interface IResultToolTypeColumns {
   fixed?: "left" | "right" | boolean;
   width?: number;
   render?: (_: string, record: IResultToolTypeData) => JSX.Element;
+}
+
+export interface IResultToolTypePayload {
+  final_result_tool_types: IResultToolType[];
+}
+
+export interface IResultToolType {
+  name: string;
 }

@@ -1,18 +1,12 @@
 import CourseCategoryActionPopOver from "@/features/Academics/CourseManagement/CourseMasters/CourseCategory/containers/CourseCategoryActionPopOver";
 
 import translator from "@/i18n/translator";
-
 import { DELETE, EDIT } from "@/features/Academics/CourseManagement/constants";
+
 import {
   ICourseCategoryColumns,
   ICourseCategoryData,
-  ICourseCategoryType,
 } from "@/features/Academics/CourseManagement/CourseMasters/courseMaster";
-
-export const updatedInitialValues = (courseCategoryData: ICourseCategoryType | undefined) => ({
-  name: courseCategoryData?.name,
-  subfaculty_key: courseCategoryData?.subfaculty_key,
-});
 
 export const categoryColumns: () => ICourseCategoryColumns[] = () => [
   {
@@ -28,11 +22,6 @@ export const categoryColumns: () => ICourseCategoryColumns[] = () => [
   },
 ];
 
-export const initialValue: ICourseCategoryType = {
-  name: "",
-  subfaculty_key: "",
-};
-
 export const programActionList = () => [
   {
     key: EDIT,
@@ -43,5 +32,18 @@ export const programActionList = () => [
     key: DELETE,
     value: "modal.delete",
     modalTitle: "courseMaster.category.deleteModalTitle",
+  },
+];
+
+export const tableColumns = [
+  {
+    title: "Course Category",
+    dataIndex: ["name"],
+    key: "name",
+    fixed: "left",
+    width: 150,
+    checked: true,
+    visibility: "freeze",
+    render: (text: string) => text || "_",
   },
 ];

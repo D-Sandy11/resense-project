@@ -13,7 +13,12 @@ import {
 import { IBulkUploadResponse } from "@/features/Employees/EmployeesSettings/Masters/Salutations/Salutations";
 
 const { CASTE_CATEGORIES } = API_TAG_TYPES;
-const { EMP_CASTE_CATEGORIES, UPLOAD_BULK_CASTE_CATEGORIES, DOWNLOAD_BULK_CASTE_CATEGORIES } = EMPLOYEE_MASTERS;
+const {
+  EMP_CASTE_CATEGORIES,
+  UPLOAD_BULK_CASTE_CATEGORIES,
+  DOWNLOAD_BULK_CASTE_CATEGORIES,
+  DOWNLOAD_CASTE_CATEGORIES_REPORT,
+} = EMPLOYEE_MASTERS;
 
 const casteCategoriesApi = createApi({
   reducerPath: "casteCategoriesApi",
@@ -94,6 +99,14 @@ const casteCategoriesApi = createApi({
       }),
       invalidatesTags: [CASTE_CATEGORIES],
     }),
+
+    downloadCasteCategoriesReport: builder.mutation<Blob, void>({
+      query: () => ({
+        url: DOWNLOAD_CASTE_CATEGORIES_REPORT,
+        method: GET,
+        responseType: "blob",
+      }),
+    }),
   }),
 });
 
@@ -107,6 +120,7 @@ export const {
   useLazyDownloadBulkCasteCategoriesCreateTemplateQuery,
   useUploadBulkCasteCategoriesDataMutation,
   useImportBulkCasteCategoriesDataMutation,
+  useDownloadCasteCategoriesReportMutation,
 } = casteCategoriesApi;
 
 export default casteCategoriesApi;

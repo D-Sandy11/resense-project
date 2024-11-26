@@ -28,6 +28,7 @@ export interface ICastesComponent {
   handleOnImportSubmit: () => Promise<void>;
   isBulkCreateModalOpen: boolean;
   isBulkCreateStep1: boolean;
+  handleOnDownloadReport: () => Promise<void>;
 }
 
 export interface ICasteAttributes {

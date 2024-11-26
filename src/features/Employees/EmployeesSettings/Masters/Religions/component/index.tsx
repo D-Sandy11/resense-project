@@ -7,7 +7,7 @@ import { religionColumns } from "@/features/Employees/EmployeesSettings/Masters/
 import { CREATE_RELIGIONS } from "@/features/Employees/EmployeesSettings/Masters/Religions/constants";
 import NewCustomModal from "@/shared/NewCustomModal";
 import ReligionsModalBody from "@/features/Employees/EmployeesSettings/Masters/Religions/component/ReligionsModalBody";
-import { DiffOutlined, SearchOutlined } from "@/core/AntdIconsWrappers";
+import { DiffOutlined, DownloadOutlined, SearchOutlined } from "@/core/AntdIconsWrappers";
 import { themeConfig } from "@/ThemeConfig";
 import CustomModal from "@/shared/CustomModal";
 import { tableColumns } from "@/features/Employees/EmployeesSettings/Masters/Salutations/utils";
@@ -40,6 +40,7 @@ const ReligionsComponent: React.FC<IReligionsComponent> = ({
   handleOnImportSubmit,
   isBulkCreateModalOpen,
   isBulkCreateStep1,
+  handleOnDownloadReport,
 }) => {
   return (
     <AntdFlex vertical gap="middle" className="flex-1 ovf-y p-1">
@@ -65,6 +66,11 @@ const ReligionsComponent: React.FC<IReligionsComponent> = ({
         </AntdFlex>
 
         <AntdFlex gap="small" align="center">
+          {/* Download Report button */}
+          <AntdButton type="link" icon={<DownloadOutlined />} onClick={handleOnDownloadReport}>
+            {translator("timetable.button.downloadReport")}
+          </AntdButton>
+
           {/* Import button */}
           <AntdButton type="link" icon={<DiffOutlined />} onClick={toggleBulkCreateModal}>
             {translator("employeeMasters.religions.import")}

@@ -1,7 +1,7 @@
 import React from "react";
 
 import { AntdButton, AntdCol, AntdFlex, AntdInput, AntdRow, AntdTypography } from "@/core/AntdWrappers";
-import { DiffOutlined, SearchOutlined } from "@/core/AntdIconsWrappers";
+import { DiffOutlined, DownloadOutlined, SearchOutlined } from "@/core/AntdIconsWrappers";
 
 import { IMotherTonguesComponent } from "@/features/Employees/EmployeesSettings/Masters/MotherTongues/MotherTongues";
 import MotherTonguesModalBody from "@/features/Employees/EmployeesSettings/Masters/MotherTongues/component/MotherTonguesModalBody";
@@ -46,6 +46,7 @@ const MotherTonguesComponent: React.FC<IMotherTonguesComponent> = ({
   handleOnImportSubmit,
   isBulkCreateModalOpen,
   isBulkCreateStep1,
+  handleOnDownloadReport,
 }) => {
   return (
     <AntdFlex vertical gap="middle" className="flex-1 ovf-y p-1">
@@ -71,6 +72,11 @@ const MotherTonguesComponent: React.FC<IMotherTonguesComponent> = ({
         </AntdFlex>
 
         <AntdFlex gap="small" align="center">
+          {/* Download Report button */}
+          <AntdButton type="link" icon={<DownloadOutlined />} onClick={handleOnDownloadReport}>
+            {translator("timetable.button.downloadReport")}
+          </AntdButton>
+
           {/* Import button */}
           <AntdButton type="link" icon={<DiffOutlined />} onClick={toggleBulkCreateModal}>
             {translator("employeeMasters.motherTongues.import")}

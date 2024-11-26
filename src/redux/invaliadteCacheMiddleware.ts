@@ -76,6 +76,8 @@ const {
   ACADEMIC_HOLIDAYS,
   MINOR_QUAL,
   MINOR_QUAL_LIST,
+  GENDERS,
+  DESIGNATIONS,
 } = API_TAG_TYPES;
 
 // Middleware to watch for changes and invalidate cache
@@ -96,8 +98,8 @@ const invalidateCacheMiddleware = (storeAPI: any) => (next: any) => (action: any
     storeAPI.dispatch(bankAccountApi.util.invalidateTags(["bank_accounts"]));
     storeAPI.dispatch(bankAccountApi.util.invalidateTags(["educationalList"]));
     storeAPI.dispatch(appointmentApi.util.invalidateTags(["appointment"]));
-    storeAPI.dispatch(designationApi.util.invalidateTags(["designation"]));
-    storeAPI.dispatch(genderApi.util.invalidateTags(["gender"]));
+    storeAPI.dispatch(designationApi.util.invalidateTags([DESIGNATIONS]));
+    storeAPI.dispatch(genderApi.util.invalidateTags([GENDERS]));
     storeAPI.dispatch(formFieldsApi.util.invalidateTags(["form_fields"]));
     storeAPI.dispatch(programStructureApi.util.invalidateTags(["programStructureList"]));
     storeAPI.dispatch(academicYearApi.util.invalidateTags(["academicList"]));

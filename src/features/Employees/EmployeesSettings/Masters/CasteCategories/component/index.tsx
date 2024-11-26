@@ -4,7 +4,7 @@ import { ICasteCategoriesComponent } from "@/features/Employees/EmployeesSetting
 import CasteCategoriesModalBody from "@/features/Employees/EmployeesSettings/Masters/CasteCategories/component/CasteCategoriesModalBody";
 
 import { AntdButton, AntdCol, AntdFlex, AntdInput, AntdRow, AntdTypography } from "@/core/AntdWrappers";
-import { DiffOutlined, SearchOutlined } from "@/core/AntdIconsWrappers";
+import { DiffOutlined, DownloadOutlined, SearchOutlined } from "@/core/AntdIconsWrappers";
 
 import translator from "@/i18n/translator";
 import { themeConfig } from "@/ThemeConfig";
@@ -17,7 +17,7 @@ import NewCustomModal from "@/shared/NewCustomModal";
 
 import BulkCreatePreviewAndImportDataModal from "@/features/Employees/EmployeesSettings/Masters/Salutations/component/BulkCreateAndPreview";
 import BulkCreateUploadAndInstructionsModal from "@/features/Employees/EmployeesSettings/Masters/Salutations/component/BulkCreateUploadAndInstructionsModal";
-import { tableColumns } from "@/features/Employees/EmployeesSettings/Masters/Salutations/utils";
+import { tableColumns } from "@/features/Employees/EmployeesSettings/Masters/CasteCategories/utils";
 
 const { Text } = AntdTypography;
 const formName = CREATE_CASTE_CATEGORIES;
@@ -46,6 +46,7 @@ const CasteCategoriesComponent: React.FC<ICasteCategoriesComponent> = ({
   handleOnImportSubmit,
   isBulkCreateModalOpen,
   isBulkCreateStep1,
+  handleOnDownloadReport,
 }) => {
   return (
     <AntdFlex vertical gap="middle" className="flex-1 ovf-y p-1">
@@ -71,6 +72,11 @@ const CasteCategoriesComponent: React.FC<ICasteCategoriesComponent> = ({
         </AntdFlex>
 
         <AntdFlex gap="small" align="center">
+          {/* Download Report button */}
+          <AntdButton type="link" icon={<DownloadOutlined />} onClick={handleOnDownloadReport}>
+            {translator("timetable.button.downloadReport")}
+          </AntdButton>
+
           {/* Import button */}
           <AntdButton type="link" icon={<DiffOutlined />} onClick={toggleBulkCreateModal}>
             {translator("employeeMasters.casteCategories.import")}
