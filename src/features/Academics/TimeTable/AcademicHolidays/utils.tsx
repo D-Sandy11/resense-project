@@ -140,3 +140,8 @@ export const validationSchema = (): { [key: string]: Rule[] } => ({
   educational_unit: [{ required: true, message: translator("academicHolidays.required.educationalUnit") }],
   calendar_year: [{ required: true, message: translator("academicHolidays.required.year") }],
 });
+
+export const getLabelFromUid = (list: { label: string; value: string }[], uid: string) => {
+  const req_val = list?.find((ele) => ele.value === uid);
+  return req_val?.label;
+};
