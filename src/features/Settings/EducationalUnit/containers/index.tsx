@@ -90,7 +90,7 @@ const EducationalUnit: React.FC = () => {
     if (campusList) {
       const campuses = getCampusList(campusList.data);
       setAvailableCampuses(campuses);
-      setSelectedCampus(campuses[0].value);
+      setSelectedCampus(campuses[0]?.value);
     }
   }, [campusList]);
 
