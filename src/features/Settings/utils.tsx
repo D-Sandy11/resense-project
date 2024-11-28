@@ -46,10 +46,6 @@ export const settingsMenuOptions = (orgType?: string) => [
     path: ADMINS,
   },
   {
-    title: translator("settings.menuOptions.campuses"),
-    path: CAMPUSES,
-  },
-  {
     title: translator("settings.menuOptions.erpCoordinators"),
     path: ERP_COORDINATOR,
   },
@@ -87,10 +83,20 @@ export const universitySettingsMenuOptions = (orgType: string) => {
     const erpCoordinatorIndex = menuOptions.findIndex((option) => option.path === ERP_COORDINATOR);
 
     // Insert EDUCATIONAL_UNIT after ERP_COORDINATOR
-    menuOptions.splice(erpCoordinatorIndex + 1, 0, {
-      title: translator("settings.menuOptions.educationalUnits"),
-      path: EDUCATIONAL_UNIT,
-    });
+    menuOptions.splice(
+      erpCoordinatorIndex + 1,
+      0,
+      ...[
+        {
+          title: translator("settings.menuOptions.campuses"),
+          path: CAMPUSES,
+        },
+        {
+          title: translator("settings.menuOptions.educationalUnits"),
+          path: EDUCATIONAL_UNIT,
+        },
+      ],
+    );
 
     const departmentIndex = menuOptions.findIndex((option) => option.path === DEPARTMENTS);
 
