@@ -10,6 +10,7 @@ import {
   ISalutationResponseData,
   ISalutationsPayload,
   ISalutationsSingleFetchData,
+  ISalutationDropdownData,
 } from "@/features/Employees/EmployeesSettings/Masters/Salutations/Salutations";
 
 const { SALUTATIONS } = API_TAG_TYPES;
@@ -102,6 +103,14 @@ const salutationsApi = createApi({
         responseType: "blob",
       }),
     }),
+
+    fetchSalutationsDropdownData: builder.query<ISalutationDropdownData, void>({
+      query: () => ({
+        url: `${EMP_SALUTATIONS}/?type=f`,
+        method: GET,
+      }),
+      providesTags: [SALUTATIONS],
+    }),
   }),
 });
 
@@ -115,6 +124,7 @@ export const {
   useUploadBulkSalutationsDataMutation,
   useImportBulkSalutationDataMutation,
   useDownloadSalutationsReportMutation,
+  useFetchSalutationsDropdownDataQuery,
 } = salutationsApi;
 
 export default salutationsApi;
