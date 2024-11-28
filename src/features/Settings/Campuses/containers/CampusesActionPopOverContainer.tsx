@@ -18,22 +18,23 @@ import { CampusesActionList, getCalendarYearOptions } from "../utils";
 import { DELETE } from "@/features/Settings/constants";
 import { IErrorResponse } from "@/features/Settings/settings";
 import { deleteForm, editForm, FULFILLED } from "../constants";
-import { ICampusActionPopOverProps, ICampusActionValues } from "../campuses";
+import { ICampusActionPopOverProps, ICampusActionValues, IUpdateCampusResponse, Queries } from "../campuses";
 
 const CampusesActionPopOverContainer: React.FC<ICampusActionPopOverProps> = ({ item }) => {
-  const { queries } = useAppSelector((state: RootState) => state.universitesInstituteApi);
+  // const { queries } = useAppSelector((state: RootState) => state.universitesInstituteApi);
+  const { queries } = useAppSelector((state: RootState) => state.universitesInstituteApi) as { queries: Queries };
 
   const establishmentYearOptions = useMemo(() => {
     const queryKeys = Object.keys(queries);
     if (queryKeys.length > 0) {
       const organisationQuery = queryKeys.find((key) => key.startsWith("fetchOrganisationDetails"));
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      const value: any = queries[organisationQuery as string];
-      if (value?.status === FULFILLED) {
-        const startYear = value.data?.data?.attributes?.starting_academic_year?.slice(0, 4);
-        const endYear = item.attributes.update_establishment_year_upto;
-
-        return getCalendarYearOptions(startYear, endYear);
+      if (organisationQuery) {
+        const value = queries[organisationQuery];
+        if (value?.status === FULFILLED && value.data) {
+          const startYear = value.data.data.attributes.starting_academic_year?.slice(0, 4);
+          const endYear = value.data.data.attributes.update_establishment_year_upto;
+          return getCalendarYearOptions(startYear, endYear);
+        }
       }
     }
     return [];
@@ -87,8 +88,8 @@ const CampusesActionPopOverContainer: React.FC<ICampusActionPopOverProps> = ({ i
         establishment_year: values.establishment_year,
       },
     };
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const response: any = await updateEducationalUnitMutation({
+
+    const response: IUpdateCampusResponse = await updateEducationalUnitMutation({
       educationalId: item.attributes.uid,
       data: educationalData,
     });
@@ -103,8 +104,7 @@ const CampusesActionPopOverContainer: React.FC<ICampusActionPopOverProps> = ({ i
 
   //On Delete Button Click Event
   const handleOnDelete = async () => {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const response: any = await deleteEducationalUnitMutation(item.attributes.uid);
+    const response: IUpdateCampusResponse = await deleteEducationalUnitMutation(item.attributes.uid);
     const data = response;
 
     if (data?.data?.success) {

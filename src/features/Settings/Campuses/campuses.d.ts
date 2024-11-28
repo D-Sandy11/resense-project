@@ -23,6 +23,11 @@ export interface IResponseFormat {
   message: string;
 }
 
+export interface IUpdateCampusResponse {
+  data?: IResponseFormat | void;
+  error?: unknown;
+}
+
 export interface ICampusResponseFormat {
   data: IResponseFormat;
 }
@@ -72,3 +77,28 @@ export interface IColumn {
   key: string;
   render?: (item: ICampusActionPopOverProps) => JSX.Element;
 }
+
+export interface OrganisationAttributes {
+  starting_academic_year?: string;
+  update_establishment_year_upto?: string;
+  establishment_year?: string;
+  [key: string]: string | number | boolean | undefined | object;
+}
+
+export interface OrganisationData {
+  id: string;
+  type: string;
+  attributes: OrganisationAttributes;
+}
+
+export interface OrganisationResponse {
+  success: boolean;
+  data: OrganisationData;
+}
+
+export interface QueryData {
+  status: "fulfilled" | "pending" | "rejected"; // Enforce known statuses
+  data?: OrganisationResponse;
+}
+
+type Queries = Record<string, QueryData>;
