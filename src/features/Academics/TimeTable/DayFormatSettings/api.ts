@@ -2,16 +2,17 @@ import { createApi, SkipToken } from "@reduxjs/toolkit/query/react";
 import axiosBaseQuery from "@/axiosconfig/baseQuery";
 
 import { GET, POST, PUT, DELETE } from "@/utils/constants/apiConstants";
+import { DAYFORMAT_SETTINGS_URL } from "@/utils/constants/urlConstant";
 import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
+
 import { EDUCATIONAL_UNIT } from "../ constants";
 import { IEducationalUnitResponse } from "../Timetable";
-import { DAYFORMAT_SETTINGS_URL } from "@/utils/constants/urlConstant";
 import {
   ICreateDayFormatPayload,
   IDayFormatResponse,
   IDayFormatTogglePayload,
   IEditModalResponse,
-} from "./DayformatSettings.d";
+} from "./DayformatSettings";
 
 const { DAYFORMAT_SETTINGS } = API_TAG_TYPES;
 

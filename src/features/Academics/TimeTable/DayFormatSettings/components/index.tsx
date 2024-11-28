@@ -1,14 +1,15 @@
 import React from "react";
+
+import ActiveTab from "@/features/Academics/TimeTable/DayFormatSettings/containers/ActiveTab";
+
 import { AntdCol, AntdFlex, AntdForm, AntdSelect, AntdTypography } from "@/core/AntdWrappers";
-
-import ActiveTab from "../containers/ActiveTab";
-
 import CustomTabs from "@/shared/CustomTab";
 import translator from "@/i18n/translator";
 
-import { getLabelFromUid } from "../../utils";
+import { getLabelFromUid } from "@/features/Academics/TimeTable/utils";
+
 import { UNIVERSITY } from "@/features/Settings/constants";
-import { IDayFormatSettingsComponent, Ilist } from "../DayformatSettings";
+import { IDayFormatSettingsComponent, Ilist } from "@/features/Academics/TimeTable/DayFormatSettings/DayformatSettings";
 
 const DayFormatSettingsComponent: React.FC<IDayFormatSettingsComponent> = ({
   selectedEducationalUnit,

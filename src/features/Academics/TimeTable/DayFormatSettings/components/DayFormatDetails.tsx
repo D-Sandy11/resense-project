@@ -1,7 +1,7 @@
 import React from "react";
 import { AntdButton, AntdCard, AntdFlex, AntdSwitch, AntdTypography } from "@/core/AntdWrappers";
 
-import CreateDayFormatModal from "./CreateDayFormatModal";
+import CreateDayFormatModal from "@/features/Academics/TimeTable/DayFormatSettings/components/CreateDayFormatModal";
 import CustomListWithSearch from "@/features/Academics/ProgramManagement/CurriculumScheme/component/CustomListWithSearch";
 
 import { CustomTable } from "@/shared/CustomTable";
@@ -10,8 +10,8 @@ import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
 import translator from "@/i18n/translator";
 
 import { UNIVERSITY } from "@/features/Settings/constants";
-import { tableColumns } from "../utils";
-import { ISchemeContentProps } from "../DayformatSettings";
+import { tableColumns } from "@/features/Academics/TimeTable/DayFormatSettings/utils";
+import { ISchemeContentProps } from "@/features/Academics/TimeTable/DayFormatSettings/DayformatSettings";
 
 const DayFormatComponent: React.FC<ISchemeContentProps> = ({
   sideBarData,
@@ -64,7 +64,7 @@ const DayFormatComponent: React.FC<ISchemeContentProps> = ({
               type="primary"
               disabled={!selectedEducationalUnit?.label && orgType === UNIVERSITY}
             >
-              Create Day Format
+              {translator("dayFormats.modal.createFormat")}
             </AntdButton>
           )}
         </AntdFlex>

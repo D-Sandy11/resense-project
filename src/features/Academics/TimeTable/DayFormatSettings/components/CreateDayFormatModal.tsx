@@ -27,8 +27,8 @@ import {
   TimePickerFormat,
   WEEKLYOFF,
   weeklyOffOptions,
-} from "../constants";
-import { ICreateDayFormatModal, IRows } from "../DayformatSettings";
+} from "@/features/Academics/TimeTable/DayFormatSettings/constants";
+import { ICreateDayFormatModal, IRows } from "@/features/Academics/TimeTable/DayFormatSettings/DayformatSettings";
 
 const { Text } = AntdTypography;
 const { Item } = AntdForm;

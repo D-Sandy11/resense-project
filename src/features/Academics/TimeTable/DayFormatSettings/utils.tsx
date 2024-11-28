@@ -1,4 +1,4 @@
-import { ILabelValueProps, Ilist } from "./DayformatSettings.d";
+import { ILabelValueProps, Ilist } from "./DayformatSettings";
 import { DELETE, EDIT } from "../AcademicHolidays/constants";
 
 export const updateTabsDetails = ({ data }: { data: Ilist[] }) => {

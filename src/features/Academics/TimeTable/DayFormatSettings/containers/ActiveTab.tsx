@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import dayjs from "dayjs";
 
-import DayFormatComponent from "../components/DayFormatDetails";
+import DayFormatComponent from "@/features/Academics/TimeTable/DayFormatSettings/components/DayFormatDetails";
 
 import { AntdForm } from "@/core/AntdWrappers";
 import {
@@ -9,13 +9,27 @@ import {
   useDeleteDayFormatSettingMutation,
   useUpdateDayFormatSettingsMutation,
   useUpdateDayFormatSwitchMutation,
-} from "../api";
+} from "@/features/Academics/TimeTable/DayFormatSettings/api";
 
-import { actionListArray, getCurrentTabBasedOnUid, getFooterData, updateTabsDetails } from "../utils";
-import { CREATE_FORM, DELETE_FORM, TimePickerFormat, UPDATE_FORM } from "../constants";
-import { DELETE, EDIT } from "../../ constants";
-
-import { IActiveTabProps, IAttributes, IDayFormatCreatePayload, IRows } from "../DayformatSettings.d";
+import {
+  actionListArray,
+  getCurrentTabBasedOnUid,
+  getFooterData,
+  updateTabsDetails,
+} from "@/features/Academics/TimeTable/DayFormatSettings/utils";
+import {
+  CREATE_FORM,
+  DELETE_FORM,
+  TimePickerFormat,
+  UPDATE_FORM,
+} from "@/features/Academics/TimeTable/DayFormatSettings/constants";
+import { DELETE, EDIT } from "@/features/Academics/TimeTable/ constants";
+import {
+  IActiveTabProps,
+  IAttributes,
+  IDayFormatCreatePayload,
+  IRows,
+} from "@/features/Academics/TimeTable/DayFormatSettings/DayformatSettings";
 
 const ActiveTabComponent: React.FC<IActiveTabProps> = ({
   data,
