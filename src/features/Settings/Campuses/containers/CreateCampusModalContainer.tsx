@@ -2,13 +2,18 @@ import { useMemo } from "react";
 import { RootState } from "@/redux/store";
 import { useAppSelector } from "@/redux/reduxHooks";
 
-import CreateCampusModalComponent from "../components/CreateCampusModalComponent";
+import CreateCampusModalComponent from "@/features/Settings/Campuses/components/CreateCampusModalComponent";
 
-import { useCreateEducationalUnitMutation } from "../../EducationalUnit/api";
-import { getCalendarYearOptions } from "../utils";
+import { useCreateEducationalUnitMutation } from "@/features/Settings/EducationalUnit/api";
+import { getCalendarYearOptions } from "@/features/Settings/Campuses/utils";
 
-import { ICampusActionValues, ICampusModalProps, IUpdateCampusResponse, Queries } from "../campuses";
-import { IErrorResponse } from "../../settings";
+import {
+  ICampusActionValues,
+  ICampusModalProps,
+  IUpdateCampusResponse,
+  Queries,
+} from "@/features/Settings/Campuses/campuses";
+import { IErrorResponse } from "@/features/Settings/settings";
 
 const CreateCampusModalContainer: React.FC<ICampusModalProps> = ({
   form,

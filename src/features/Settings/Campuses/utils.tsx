@@ -1,9 +1,12 @@
-import translator from "@/i18n/translator";
 import dayjs from "dayjs";
-import { DELETE, EDIT } from "../constants";
+
+import CampusesActionPopOverContainer from "@/features/Settings/Campuses/containers/CampusesActionPopOverContainer";
+
+import translator from "@/i18n/translator";
+
+import { DELETE, EDIT } from "@/features/Settings/constants";
 import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
-import CampusesActionPopOverContainer from "./containers/CampusesActionPopOverContainer";
-import { ICampusDataFormat } from "./campuses";
+import { ICampusDataFormat } from "@/features/Settings/Campuses/campuses";
 
 export const columns = () => {
   return [
