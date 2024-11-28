@@ -14,6 +14,7 @@ export interface INonAcaDemicDepartmentColumn {
 }
 
 export interface IDetails {
+  showPrefix: boolean;
   departmentName: string;
   departmentCode: string;
   eduLevel: string;
@@ -23,6 +24,8 @@ export interface IDetails {
   eduUnit: string;
   selectedClubbedVal?: string;
   deptCodePreFix?: string;
+  is_this_first_year_ug_department: boolean;
+  run_programs_under_department: boolean;
 }
 
 export interface IEditDetails {
@@ -63,6 +66,9 @@ export interface ICreateAcademicModal {
   organisationType: string;
   onEduUnitChanged: (option: IEducationalUnitOption) => void;
   selectedClubbedVal: string;
+  handleShowPrefix: (e: boolean) => void;
+  handleRunProgram: (e: string) => void;
+  handleFirstYearUGDepartmentChanged: (e: string) => void;
 }
 
 export interface IEditAcademicModal {
@@ -235,6 +241,9 @@ export interface IDepartmentComponent {
   onEduUnitChanged: (option: IEducationalUnitOption) => void;
   selectedClubbedVal: string;
   handleOnSearch: (value: string) => void;
+  handleShowPrefix: (e: boolean) => void;
+  handleRunProgram: (e: string) => void;
+  handleFirstYearUGDepartmentChanged: (e: string) => void;
 }
 
 interface IRequestDepartment {
@@ -245,6 +254,9 @@ interface IRequestDepartment {
   subfaculty_of_study?: string[];
   edu_levels?: string[];
   commencement_year?: string;
+  deptCodePreFix?: string;
+  is_this_first_year_ug_department: boolean;
+  run_programs_under_department: boolean;
   type?: string;
   status?: string;
   closure_year?: string;
@@ -360,6 +372,9 @@ export interface ICreateDepartmentValues {
   commencementYear?: string;
   eduUnit?: string;
   deptCodePreFix: string;
+  showPrefix: boolean;
+  run_programs_under_department: boolean;
+  is_this_first_year_ug_department: boolean;
 }
 
 export interface IDepartmentBodyProps {

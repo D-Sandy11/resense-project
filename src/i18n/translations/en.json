@@ -484,7 +484,10 @@
       "closedDepartments": "Closed Departments",
       "create": "Create",
       "departmentUniversityCodeCharacter": "Department Code must be Two alphanumeric characters",
-      "searchPlaceholder": "Search Department"
+      "searchPlaceholder": "Search Department",
+      "prefixEducationalUnit": "Prefix Educational Unit",
+      "runUnderDepartment": "Run Program under this department",
+      "isFirstYearUg": "Is this First Year UG Department"
     },
     "educationalUnit": {
       "title": "Educational Units",

@@ -20,7 +20,7 @@ import { themeConfig } from "@/ThemeConfig";
 
 const { ACTIVE_DEPARTMENTS, CLOSED_DEPARTMENTS } = SETTINGS_ROUTES;
 const { Title } = Typography;
-
+let c = 0;
 const DepartmentsComponent: React.FC<IDepartmentComponent> = ({
   toggleCreateAcademicDept,
   isCreateAcademicModalOpen,
@@ -40,8 +40,14 @@ const DepartmentsComponent: React.FC<IDepartmentComponent> = ({
   onEduUnitChanged,
   selectedClubbedVal,
   handleOnSearch,
+  handleShowPrefix,
+  handleRunProgram,
+  handleFirstYearUGDepartmentChanged,
+  // handleDeptChange,
 }) => {
   // Update the search term state when the user types in the search bar
+  c += 1;
+  console.log(c, "Entire component");
 
   const ActiveDepartments = () => {
     return (
@@ -190,6 +196,10 @@ const DepartmentsComponent: React.FC<IDepartmentComponent> = ({
             organisationType={organisationType}
             onEduUnitChanged={onEduUnitChanged}
             selectedClubbedVal={selectedClubbedVal}
+            handleShowPrefix={handleShowPrefix}
+            handleRunProgram={handleRunProgram}
+            handleFirstYearUGDepartmentChanged={handleFirstYearUGDepartmentChanged}
+            // handleDeptChange={handleDeptChange}
           />
         </CustomModal>
       )}

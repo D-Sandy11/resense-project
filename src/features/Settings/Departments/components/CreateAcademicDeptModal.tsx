@@ -1,6 +1,17 @@
 import React from "react";
 
-import { AntdFlex, Typography, AntdDivider, AntdForm, AntdInput, Select, AntdCol, AntdRow } from "@/core/AntdWrappers";
+import {
+  AntdFlex,
+  Typography,
+  AntdDivider,
+  AntdForm,
+  AntdInput,
+  Select,
+  AntdCol,
+  AntdRow,
+  AntdCheckbox,
+  AntdRadio,
+} from "@/core/AntdWrappers";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 
 import translator from "@/i18n/translator";
@@ -9,9 +20,10 @@ import { ICreateAcademicModal, IEducationalUnitOption } from "@/features/Setting
 import { ACADEMIC } from "@/features/Settings/constants";
 
 import { orgType } from "@/features/Settings/Departments/utils";
+import { NO, YES } from "@/features/Academics/EvaluationTools/Tools/constants";
 
 const { Text } = Typography;
-
+// let k = 0;
 const CreateAcademicDeptModal: React.FC<ICreateAcademicModal> = ({
   setFieldValue,
   handleChange,
@@ -29,7 +41,14 @@ const CreateAcademicDeptModal: React.FC<ICreateAcademicModal> = ({
   organisationType,
   onEduUnitChanged,
   selectedClubbedVal,
+  handleShowPrefix,
+  handleRunProgram,
+  handleFirstYearUGDepartmentChanged,
+  // handleDeptChange,
 }) => {
+  // k = k + 1;
+  // console.log(k, "Modal component");
+
   return (
     <>
       {activeView == ACADEMIC ? (
@@ -92,22 +111,60 @@ const CreateAcademicDeptModal: React.FC<ICreateAcademicModal> = ({
                   help={touched.departmentCode && errors.departmentCode ? translator(errors.departmentCode) : ""}
                 >
                   <AntdFlex>
-                    {values.deptCodePreFix !== "" && (
-                      <AntdInput value={values.deptCodePreFix} disabled style={{ width: "50px", marginRight: "8px" }} />
+                    {values.showPrefix && (
+                      <AntdInput
+                        value={values.deptCodePreFix}
+                        disabled
+                        style={{ width: "50px", borderTopRightRadius: "0px", borderBottomRightRadius: "0px" }}
+                      />
                     )}
                     <AntdInput
                       name="departmentCode"
+                      style={values.showPrefix ? { borderTopLeftRadius: "0px", borderBottomLeftRadius: "0px" } : {}}
                       placeholder={translator("settings.departments.departmentCode")}
                       value={values.departmentCode}
+                      // onChange={(e) => {
+                      //   console.log(e.target.value);
+
+                      //   handleDeptChange(e.target.value);
+                      // }}
                       onChange={handleChange}
                     />
                   </AntdFlex>
+                  <AntdCheckbox
+                    style={{ marginTop: "6px" }}
+                    onChange={(e) => handleShowPrefix(e.target.checked)}
+                    checked={values.showPrefix}
+                  >
+                    {translator("settings.departments.prefixEducationalUnit")}
+                  </AntdCheckbox>
                 </AntdForm.Item>
               </AntdCol>
             </AntdRow>
           </AntdFlex>
 
           <AntdDivider />
+          <Text>{translator("settings.departments.runUnderDepartment")}</Text>
+          <AntdForm.Item>
+            <AntdRadio.Group
+              value={values.run_programs_under_department}
+              onChange={(e) => handleRunProgram(e.target.value)}
+            >
+              <AntdRadio value={true}>{YES}</AntdRadio>
+              <AntdRadio value={false}>{NO}</AntdRadio>
+            </AntdRadio.Group>
+          </AntdForm.Item>
+
+          <Text>{translator("settings.departments.isFirstYearUg")}</Text>
+          <AntdForm.Item>
+            <AntdRadio.Group
+              value={values.is_this_first_year_ug_department}
+              onChange={(e) => handleFirstYearUGDepartmentChanged(e.target.value)}
+            >
+              <AntdRadio value={true}>{YES}</AntdRadio>
+              <AntdRadio value={false}>{NO}</AntdRadio>
+            </AntdRadio.Group>
+          </AntdForm.Item>
 
           <AntdFlex vertical gap="small" align="flex-start">
             <Text className="fs-5 fw-medium">{translator("settings.departments.eduLevel")}</Text>
@@ -121,6 +178,7 @@ const CreateAcademicDeptModal: React.FC<ICreateAcademicModal> = ({
               >
                 <AntdFlex>
                   <Select
+                    disabled={values.is_this_first_year_ug_department}
                     placeholder={translator("settings.selectHere")}
                     onChange={(value) => {
                       setFieldValue("eduLevel", value);
@@ -140,48 +198,53 @@ const CreateAcademicDeptModal: React.FC<ICreateAcademicModal> = ({
 
           <AntdDivider />
 
-          <AntdFlex vertical gap="small" align="flex-start">
-            <Text className="fs-5 fw-medium">{translator("settings.departments.facultyOfStudy")}</Text>
+          {!values.is_this_first_year_ug_department && (
+            <>
+              <AntdFlex vertical gap="small" align="flex-start">
+                <Text className="fs-5 fw-medium">{translator("settings.departments.facultyOfStudy")}</Text>
 
-            <AntdRow className="wp100" gutter={40}>
-              <AntdCol span={8}>
-                <CustomAsteriskMark value={translator("settings.departments.facultyOfStudy")} />
-                <AntdForm.Item
-                  validateStatus={touched.facultyOfStudy && errors.facultyOfStudy ? "error" : ""}
-                  help={touched.facultyOfStudy && errors.facultyOfStudy ? translator(errors.facultyOfStudy) : ""}
-                >
-                  <Select
-                    placeholder={translator("settings.selectHere")}
-                    onChange={(value) => {
-                      setFieldValue("facultyOfStudy", value);
-                      handleFacultyChange(value);
-                    }}
-                    value={values.facultyOfStudy || undefined}
-                    options={facultyData}
-                  />
-                </AntdForm.Item>
-              </AntdCol>
-              <AntdCol span={8}>
-                <CustomAsteriskMark value={translator("settings.departments.subFacultyOfStudy")} />
-                <AntdForm.Item
-                  validateStatus={touched.subFacultyOfStudy && errors.subFacultyOfStudy ? "error" : ""}
-                  help={
-                    touched.subFacultyOfStudy && errors.subFacultyOfStudy ? translator(errors.subFacultyOfStudy) : ""
-                  }
-                >
-                  <Select
-                    mode="multiple"
-                    placeholder={translator("settings.selectHere")}
-                    value={values.subFacultyOfStudy || undefined}
-                    onChange={(value) => setFieldValue("subFacultyOfStudy", value)}
-                    options={subFacultyData}
-                  />
-                </AntdForm.Item>
-              </AntdCol>
-            </AntdRow>
-          </AntdFlex>
-
-          <AntdDivider />
+                <AntdRow className="wp100" gutter={40}>
+                  <AntdCol span={8}>
+                    <CustomAsteriskMark value={translator("settings.departments.facultyOfStudy")} />
+                    <AntdForm.Item
+                      validateStatus={touched.facultyOfStudy && errors.facultyOfStudy ? "error" : ""}
+                      help={touched.facultyOfStudy && errors.facultyOfStudy ? translator(errors.facultyOfStudy) : ""}
+                    >
+                      <Select
+                        placeholder={translator("settings.selectHere")}
+                        onChange={(value) => {
+                          setFieldValue("facultyOfStudy", value);
+                          handleFacultyChange(value);
+                        }}
+                        value={values.facultyOfStudy || undefined}
+                        options={facultyData}
+                      />
+                    </AntdForm.Item>
+                  </AntdCol>
+                  <AntdCol span={8}>
+                    <CustomAsteriskMark value={translator("settings.departments.subFacultyOfStudy")} />
+                    <AntdForm.Item
+                      validateStatus={touched.subFacultyOfStudy && errors.subFacultyOfStudy ? "error" : ""}
+                      help={
+                        touched.subFacultyOfStudy && errors.subFacultyOfStudy
+                          ? translator(errors.subFacultyOfStudy)
+                          : ""
+                      }
+                    >
+                      <Select
+                        mode="multiple"
+                        placeholder={translator("settings.selectHere")}
+                        value={values.subFacultyOfStudy || undefined}
+                        onChange={(value) => setFieldValue("subFacultyOfStudy", value)}
+                        options={subFacultyData}
+                      />
+                    </AntdForm.Item>
+                  </AntdCol>
+                </AntdRow>
+              </AntdFlex>
+              <AntdDivider />
+            </>
+          )}
 
           <AntdFlex vertical gap="small" align="flex-start">
             <Text className="fs-5 fw-medium">{translator("settings.departments.commencementYear")}</Text>
