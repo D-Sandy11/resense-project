@@ -1,0 +1,105 @@
+import { createApi } from "@reduxjs/toolkit/query/react";
+import axiosBaseQuery from "@/axiosconfig/baseQuery";
+
+import { GET, PUT } from "@/utils/constants/apiConstants";
+import { ADDRESSES_URLS, EMPLOYEES_URL, REGIONS_URL } from "@/utils/constants/urlConstant";
+import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
+import {
+  IEmployeeApiResponseData,
+  IUpdateEmployeeBasicDetailsPayload,
+  IParamsData,
+  IAddressParams,
+} from "./EmployeeDetails";
+import { ISalutationsSingleFetchData } from "../../EmployeesSettings/Masters/Salutations/Salutations";
+import { IEmployeeApiResponse } from "@/features/Employees/EmployeesRecords/employeeRecord";
+import { IFetchAddressApiResponse } from "./Address/Address";
+import {
+  IFetchRegionResponse,
+  IFetchStatesRequest,
+  IFetchStatesResponse,
+} from "@/features/Settings/UniversityOrInstitute/universityOrInstitute";
+// import { IAddressCreatePayload } from "./Address/Address";
+// import {ADDRESSES_URLS}
+
+const { EMPLOYEE_BASIC_DETAILS } = API_TAG_TYPES;
+const { ADDRESS_URL } = ADDRESSES_URLS;
+
+const employeeBasicDetailsApi = createApi({
+  reducerPath: "employeeBasicDetailsApi",
+  baseQuery: axiosBaseQuery(),
+  tagTypes: [EMPLOYEE_BASIC_DETAILS],
+  endpoints: (builder) => ({
+    fetchEmployeeBasicDetails: builder.query<IEmployeeApiResponseData, { employeeUId: string }>({
+      query: ({ employeeUId }) => ({
+        url: `${EMPLOYEES_URL}/${employeeUId}`,
+        method: GET,
+      }),
+      providesTags: [EMPLOYEE_BASIC_DETAILS],
+    }),
+
+    updateBasicDetails: builder.mutation<
+      ISalutationsSingleFetchData,
+      { uid: string; employee: IUpdateEmployeeBasicDetailsPayload }
+    >({
+      query: ({ uid, employee }) => ({
+        url: `${EMPLOYEES_URL}/${uid}`,
+        method: PUT,
+        data: { employee: employee },
+        showSuccesNotification: true,
+      }),
+      invalidatesTags: [EMPLOYEE_BASIC_DETAILS],
+    }),
+
+    getEmployeeListData: builder.query<IEmployeeApiResponse, IParamsData>({
+      query: ({ currentPage, pageSize }) => ({
+        url: `${EMPLOYEES_URL}?page=${currentPage}&per_page=${pageSize}`,
+        method: GET,
+      }),
+      providesTags: [EMPLOYEE_BASIC_DETAILS],
+    }),
+
+    fetchAddressesData: builder.query<IFetchAddressApiResponse, IAddressParams>({
+      query: ({ userOrgUid }) => ({
+        url: `${ADDRESS_URL}/${userOrgUid}?addressable_type=UserOrg`,
+        method: GET,
+      }),
+      providesTags: [EMPLOYEE_BASIC_DETAILS],
+    }),
+
+    fetchCountryData: builder.query<IFetchRegionResponse, void>({
+      query: () => ({
+        url: REGIONS_URL,
+        method: GET,
+      }),
+    }),
+
+    fetchStatesData: builder.query<IFetchStatesResponse, IFetchStatesRequest>({
+      query: (data) => ({
+        url: REGIONS_URL,
+        method: GET,
+        data,
+      }),
+    }),
+
+    // createAddressData: builder.mutation<, IAddressCreatePayload>({
+    //   query: (data) => ({
+    //     url: `${ADDRESS_URL}`,
+    //     method: POST,
+    //     data: {address: data},
+    //     showSuccesNotification: true,
+    //   }),
+    //   invalidatesTags: [EMPLOYEE_BASIC_DETAILS],
+    // })
+  }),
+});
+
+export const {
+  useFetchEmployeeBasicDetailsQuery,
+  useUpdateBasicDetailsMutation,
+  useGetEmployeeListDataQuery,
+  useFetchAddressesDataQuery,
+  useFetchCountryDataQuery,
+  useFetchStatesDataQuery,
+} = employeeBasicDetailsApi;
+
+export default employeeBasicDetailsApi;
