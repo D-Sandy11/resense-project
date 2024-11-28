@@ -58,6 +58,7 @@ import batchSchemeMappingApi from "@/features/Academics/ProgramManagement/BatchS
 import bosProgramApi from "@/features/Settings/BoardOfStudies/BosProgram/api";
 import systemConstantsApi from "@/shared/SystemConstant/api";
 import dayFormatsApi from "@/features/Academics/TimeTable/DayFormatSettings/api";
+import employeeBasicDetailsApi from "@/features/Employees/EmployeesRecords/EmployeeDetails/api";
 
 const preloadedState = {
   login: local.getItem(LOGGED_IN_USER) || initialState,
@@ -126,6 +127,7 @@ const store = configureStore({
       batchSchemeMappingApi.middleware,
       bosProgramApi.middleware,
       systemConstantsApi.middleware,
+      employeeBasicDetailsApi.middleware,
     ]),
   devTools: true,
 });

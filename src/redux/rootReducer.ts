@@ -53,6 +53,7 @@ import generalSessionApi from "@/features/Academics/TimeTable/GeneralSessions/ap
 import academicHolidaysApi from "@/features/Academics/TimeTable/AcademicHolidays/api";
 import bosProgramApi from "@/features/Settings/BoardOfStudies/BosProgram/api";
 import systemConstantsApi from "@/shared/SystemConstant/api";
+import employeeBasicDetailsApi from "@/features/Employees/EmployeesRecords/EmployeeDetails/api";
 import { systemConstantsReducer } from "@/shared/SystemConstant/slice";
 import dayFormatsApi from "@/features/Academics/TimeTable/DayFormatSettings/api";
 
@@ -110,6 +111,7 @@ const rootReducer = combineReducers({
   [batchSchemeMappingApi.reducerPath]: batchSchemeMappingApi.reducer,
   [bosProgramApi.reducerPath]: bosProgramApi.reducer,
   [systemConstantsApi.reducerPath]: systemConstantsApi.reducer,
+  [employeeBasicDetailsApi.reducerPath]: employeeBasicDetailsApi.reducer,
 });
 
 export default rootReducer;

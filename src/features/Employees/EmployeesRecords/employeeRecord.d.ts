@@ -85,6 +85,7 @@ export interface IEmployeeComponent {
   displayNameOptions: IDropdownValues[];
   isDisplayNameEnabled: boolean;
   handleDisplayNameChange: (value: string) => void;
+  handleOnRowClick: (record: IEmployeeApiResponseData) => void;
 }
 export interface IEmployeeCount {
   total_active_employees: number;

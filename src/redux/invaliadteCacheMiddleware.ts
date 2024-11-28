@@ -48,6 +48,7 @@ import minorQualificationTitlesApi from "@/features/Settings/AcademicMasters/Min
 import dayFormatsApi from "@/features/Academics/TimeTable/DayFormatSettings/api";
 import programApi from "@/features/Settings/Programs/api";
 import bosProgramApi from "@/features/Settings/BoardOfStudies/BosProgram/api";
+import employeeBasicDetailsApi from "@/features/Employees/EmployeesRecords/EmployeeDetails/api";
 
 // TODO: just mismatching single type, if anyone can fix this just do it or we'll fix this after UAT deployment
 
@@ -79,6 +80,7 @@ const {
   MINOR_QUAL,
   MINOR_QUAL_LIST,
   DAYFORMAT_SETTINGS,
+  EMPLOYEE_BASIC_DETAILS,
 } = API_TAG_TYPES;
 
 // Middleware to watch for changes and invalidate cache
@@ -157,6 +159,7 @@ const invalidateCacheMiddleware = (storeAPI: any) => (next: any) => (action: any
     storeAPI.dispatch(employeeNumberSeriesApi.util.invalidateTags([EMPLOYEE_NUMBER_SERIES]));
     storeAPI.dispatch(programApi.util.invalidateTags(["programList"]));
     storeAPI.dispatch(bosProgramApi.util.invalidateTags(["bosProgramList"]));
+    storeAPI.dispatch(employeeBasicDetailsApi.util.invalidateTags([EMPLOYEE_BASIC_DETAILS]));
   }
 
   return result;

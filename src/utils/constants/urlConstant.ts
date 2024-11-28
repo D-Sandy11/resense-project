@@ -216,6 +216,7 @@ export const EMPLOYEE_MASTERS = {
   DOWNLOAD_RELIGIONS_REPORT: "religions/bulk_template/?type=download_report",
   DOWNLOAD_CASTES_REPORT: "castes/bulk_template/?type=download_report",
   DOWNLOAD_CASTE_CATEGORIES_REPORT: "caste_categories/bulk_template/?type=download_report",
+  FETCH_CASTES_FOR_RELIGIONS: "castes/fetch_religions_caste",
 };
 
 export const GENERAL_SESSION_URL = "general_sessions";
@@ -244,3 +245,7 @@ export const COURSE_MASTERS = {
   UPLOAD_BULK_COURSE_CATEGORIES: "course_categories/bulk_create",
 };
 export const DAYFORMAT_SETTINGS_URL = "day_formats";
+
+export const ADDRESSES_URLS = {
+  ADDRESS_URL: "addresses",
+};

@@ -99,3 +99,9 @@ export interface IMaritalStatus {
 export interface IMaritalStatusPayload {
   marital_status: MaritalStatus[];
 }
+
+export interface IMaritalStatusDropdownData {
+  success: boolean;
+  data: { marital_status_list: IValueLabel[] };
+  message: string;
+}
