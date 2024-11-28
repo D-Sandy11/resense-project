@@ -2,7 +2,8 @@ import React, { useEffect, useMemo, useState } from "react";
 
 import { skipToken } from "@reduxjs/toolkit/query";
 import { RootState } from "@/redux/store";
-import CreateCampusModalComponent from "../components/CreateCampusModalComponent";
+
+import CreateCampusModalComponent from "@/features/Settings/Campuses/components/CreateCampusModalComponent";
 
 import { AntdForm } from "@/core/AntdWrappers";
 import { useAppSelector } from "@/redux/reduxHooks";
@@ -13,12 +14,17 @@ import {
   useShowEducationalUnitQuery,
   useUpdateEducationalUnitMutation,
 } from "@/features/Settings/EducationalUnit/api";
-import { CampusesActionList, getCalendarYearOptions } from "../utils";
+import { CampusesActionList, getCalendarYearOptions } from "@/features/Settings/Campuses/utils";
 
 import { DELETE } from "@/features/Settings/constants";
 import { IErrorResponse } from "@/features/Settings/settings";
-import { deleteForm, editForm, FULFILLED } from "../constants";
-import { ICampusActionPopOverProps, ICampusActionValues, IUpdateCampusResponse, Queries } from "../campuses";
+import { deleteForm, editForm, FULFILLED } from "@/features/Settings/Campuses/constants";
+import {
+  ICampusActionPopOverProps,
+  ICampusActionValues,
+  IUpdateCampusResponse,
+  Queries,
+} from "@/features/Settings/Campuses/campuses";
 
 const CampusesActionPopOverContainer: React.FC<ICampusActionPopOverProps> = ({ item }) => {
   // const { queries } = useAppSelector((state: RootState) => state.universitesInstituteApi);
