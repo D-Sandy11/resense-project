@@ -14,7 +14,6 @@ export interface IEmployeeAddressModalBody {
   formName: string;
   isModalOpen: boolean;
   // handleFormSubmit: (values: any) => void;
-  // initialValues?: any;
 }
 
 // export interface ICreateAddressesPayload {}
