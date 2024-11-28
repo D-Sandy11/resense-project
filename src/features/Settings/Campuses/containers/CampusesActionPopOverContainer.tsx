@@ -14,7 +14,7 @@ import {
   useShowEducationalUnitQuery,
   useUpdateEducationalUnitMutation,
 } from "@/features/Settings/EducationalUnit/api";
-import { CampusesActionList, getCalendarYearOptions } from "@/features/Settings/Campuses/utils";
+import { campusesActionList } from "@/features/Settings/Campuses/utils";
 
 import { DELETE } from "@/features/Settings/constants";
 import { IErrorResponse } from "@/features/Settings/settings";
@@ -25,6 +25,27 @@ import {
   IUpdateCampusResponse,
   Queries,
 } from "@/features/Settings/Campuses/campuses";
+import dayjs from "dayjs";
+
+const getCalendarYearOptions = (startYear: string | undefined, upto?: string | null) => {
+  if (startYear) {
+    const currentYear = dayjs().year();
+    const options = [];
+    for (let i = parseInt(startYear); i < currentYear + 1; i++) {
+      const nextYearSuffix = `${i + 1}`.slice(-2); // Extract last 2 digits of the next year
+      const yearRange = `${i}-${nextYearSuffix}`;
+      options.push({
+        label: yearRange,
+        value: yearRange, // Optional: Use the same value as the label
+      });
+      if (yearRange === upto) {
+        break;
+      }
+    }
+    return options;
+  }
+  return [];
+};
 
 const CampusesActionPopOverContainer: React.FC<ICampusActionPopOverProps> = ({ item }) => {
   // const { queries } = useAppSelector((state: RootState) => state.universitesInstituteApi);
@@ -138,7 +159,7 @@ const CampusesActionPopOverContainer: React.FC<ICampusActionPopOverProps> = ({ i
     <NewCustomActionPopoverComponent
       formName={isDeleteAction ? deleteForm : editForm}
       form={form}
-      actionListArray={CampusesActionList(item?.attributes?.is_deletable)}
+      actionListArray={campusesActionList(item?.attributes?.is_deletable)}
       isOpen={isOpen}
       selectedAction={selectedAction || ""}
       togglePopoverOpen={togglePopoverOpen}
