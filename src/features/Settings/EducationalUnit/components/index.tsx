@@ -6,11 +6,13 @@ import NewCustomModal from "@/shared/NewCustomModal";
 import { CustomTable } from "@/shared/CustomTable";
 
 import translator from "@/i18n/translator";
-import { AntdButton, AntdFlex, Typography } from "@/core/AntdWrappers";
+import { AntdButton, AntdFlex, AntdInput, AntdSelect, Typography } from "@/core/AntdWrappers";
 
 import { columns } from "@/features/Settings/EducationalUnit/utils";
 
 import { IEducationalUnitComponent } from "@/features/Settings/EducationalUnit/educational";
+import { SearchOutlined } from "@/core/AntdIconsWrappers";
+import { themeConfig } from "@/ThemeConfig";
 
 const { Title } = Typography;
 
@@ -19,33 +21,56 @@ const EducationalUnitComponent: React.FC<IEducationalUnitComponent> = ({
   handleCreateClick,
   handleOnCancel,
   educationalUnitList,
+  campusList,
+  onCampusSelect,
+  selectedCampus,
+  establishmentYearOptions,
   isLoading,
+  handleCampusChange,
   form,
+  formName,
   handleOnSubmit,
-  initialValues,
+  handleOnSearch,
 }) => {
-  const formName = "AddEduunitForm";
-
   return (
     <AntdFlex vertical gap={16} className="flex-1 ovf-y">
       <AntdFlex justify="space-between" className="rs-sub-page-head">
         <Title level={5} className="fw-bold">
           {translator("settings.educationalUnit.title")}
         </Title>
-        <AntdFlex>
-          <AntdButton type="primary" onClick={handleCreateClick}>
-            {translator("settings.educationalUnit.createButtonTitle")}
-          </AntdButton>
+        <AntdFlex className="wp25">
+          <AntdSelect
+            placeholder={translator("academicHolidays.placeholder.selectEducationaList")}
+            onChange={onCampusSelect}
+            value={selectedCampus}
+            options={campusList}
+            className="wp100"
+          />
         </AntdFlex>
       </AntdFlex>
+      <AntdFlex justify="space-between">
+        <AntdInput
+          allowClear
+          className="rs-search-box fs-3 py-0.5 rs-search-box-clear wp-100"
+          placeholder={translator("settings.educationalUnit.modal.searchPlaceholder")}
+          prefix={<SearchOutlined style={{ color: themeConfig.token.secondaryGrey }} />}
+          onChange={(e) => handleOnSearch(e.target.value)}
+        />
+        <AntdButton type="primary" onClick={handleCreateClick}>
+          {translator("settings.educationalUnit.createButtonTitle")}
+        </AntdButton>
+      </AntdFlex>
       <AntdFlex className="rs-page-content flex-1 ovf-y flex-column">
-        <AntdFlex className="flex-1 ovf-y">
-          <AntdFlex className="flex-column p-rel flex-1 ovf-y">
+        <AntdFlex className="rs-card bg-light">
+          <AntdFlex className="flex-1 ovf-auto">
             <CustomTable
               isLoading={isLoading}
-              isPagination={false}
+              isPagination={{
+                pageSize: 10,
+              }}
               dataSource={educationalUnitList}
               columns={columns()}
+              className="rs-org-scroll-table custom-pagination"
             />
           </AntdFlex>
         </AntdFlex>
@@ -57,18 +82,19 @@ const EducationalUnitComponent: React.FC<IEducationalUnitComponent> = ({
         title={translator("settings.educationalUnit.modalTitle.create")}
         isOpen={isModalOpen}
         footer={null}
-        width={1000}
         closable={false}
         primaryButtonText={translator("settings.educationalUnit.modal.createButton")}
         cancelText={translator("settings.educationalUnit.modal.cancelButton")}
         handleOnCancel={handleOnCancel}
-        className="rs-org-modal rs-org-modal-sm"
+        className="rs-org-modal rs-org-modal-sm scrollable-modal"
       >
         <EducationalUnitModalBody
           form={form}
           formName={formName}
           handleOnSubmit={handleOnSubmit}
-          initialValues={initialValues}
+          handleCampusChange={handleCampusChange}
+          campusList={campusList}
+          establishmentYearList={establishmentYearOptions}
         />
       </NewCustomModal>
     </AntdFlex>

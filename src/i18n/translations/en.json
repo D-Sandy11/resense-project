@@ -61,7 +61,8 @@
       "bankDetails": "Bank Accounts",
       "educationalUnits": "Educational Units",
       "boardOfStudies": "Board of Studies",
-      "approvalBasedModule": "Approval Based Modules"
+      "approvalBasedModule": "Approval Based Module",
+      "campuses": "Campuses"
     },
     "approvalBasedModule": {
       "requesterName": "Student",
@@ -170,6 +171,40 @@
       "instAndYear": "Institute and Year",
       "instId": "Organisation ID",
       "emailValidRequired": "Please enter the valid email"
+    },
+    "campuses": {
+      "title": "Campuses",
+      "button": {
+        "create": "+ Create Campus",
+        "createBtn": "Create",
+        "cancelBtn": "Cancel"
+      },
+      "table": {
+        "name": "Campus Name",
+        "code": "Campus Code",
+        "establishmentYear": "Establishment Year"
+      },
+      "modal": {
+        "create": "Create Campus",
+        "edit": "Edit Campus",
+        "delete": "Delete Campus"
+      },
+      "placeholder": {
+        "name": "Enter Campus Name",
+        "code": "Enter Campus Code",
+        "year": "Select Establishment Year"
+      },
+      "label": {
+        "name": "Campus Name",
+        "code": "Campus Code",
+        "year": "Establishment Year"
+      },
+      "required": {
+        "name": "Campus Name is a required field",
+        "code": "Campus Code should not be empty",
+        "invalidBosCode": "Campus Code should be four alphanumeric characters",
+        "year":"Establishment Year is a required field"
+      }
     },
     "academicYear": {
       "title": "Academic Years",
@@ -466,19 +501,27 @@
       "table": {
         "columnNameTitle": "Educational Unit",
         "columnCodeTitle": "Educational Unit Code",
+        "establishmentYearTitle": "Establishment Year",
         "columnActionTitle": "Action"
       },
       "modal": {
         "nameRequired": "Educational unit name is required",
         "codeRequired": "Educational unit code is required",
+        "EYRequired": "Establishment Year is required",
+        "campusRequired": "Campus is required",
         "codeInvalid": "Educational unit code should be two alphanumeric characters",
         "nameLabel": "Educational Unit Name",
         "codeLabel": "Educational Unit Code",
+        "campusLabel": "Campus",
+        "EYLabel": "Establishment Year" ,
         "namePlaceholder": "Enter Educational Unit Name",
         "codePlaceholder": "Enter Educational Unit Code",
+        "campusPlaceholder": "Select Campus",
+        "EYPlaceholder": "Select Establishment Year",
         "createButton": "Create",
         "cancelButton": "Cancel",
-        "closeProgram": "Close Program"
+        "closeProgram": "Close Program",
+        "searchPlaceholder": "Search by Educational Unit"
       },
       "modalTitle": {
         "create": "Create Educational Unit",
