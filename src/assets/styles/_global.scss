@@ -263,10 +263,11 @@ body {
       width: unset;
       padding-inline: unset;
       padding: 0.125rem;
+      background-color: var(--cadet-blue);
 
-      &:hover,
+      &.footer-action-btn:hover,
       &:focus {
-        background-color: rgba(#000, 0.15);
+        background-color: var(--cadet-gray);
       }
     }
     .footer-text {

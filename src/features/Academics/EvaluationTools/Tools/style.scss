@@ -16,11 +16,6 @@
     padding-inline: unset;
     padding: 0.125rem;
     background-color: grey; /* Default grey background */
-
-    &:hover,
-    &:focus {
-      background-color: #1890ff !important; /* Blue on hover */
-    }
   }
 
   .footer-text {
