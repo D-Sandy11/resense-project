@@ -5,6 +5,7 @@ import { GET, POST, PUT, DELETE } from "@/utils/constants/apiConstants";
 import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
 import { EMPLOYEE_MASTERS } from "@/utils/constants/urlConstant";
 import {
+  IMaritalStatusDropdownData,
   IMaritalStatusFetchData,
   IMaritalStatusPayload,
   IMaritalStatusResponseData,
@@ -103,6 +104,14 @@ const maritalStatusApi = createApi({
         responseType: "blob",
       }),
     }),
+
+    fetchMaritalStatusDropdownData: builder.query<IMaritalStatusDropdownData, void>({
+      query: () => ({
+        url: `${EMP_MARITAL_STATUS}/?type=f`,
+        method: GET,
+      }),
+      providesTags: [MARITAL_STATUS],
+    }),
   }),
 });
 
@@ -117,6 +126,7 @@ export const {
   useImportBulkMaritalStatusDataMutation,
   useUploadBulkMaritalStatusDataMutation,
   useDownloadMaritalStatusesReportMutation,
+  useFetchMaritalStatusDropdownDataQuery,
 } = maritalStatusApi;
 
 export default maritalStatusApi;

@@ -46,6 +46,7 @@ import curriculumSchemesApi from "@/features/Academics/ProgramManagement/Curricu
 import minorQualificationTitlesApi from "@/features/Settings/AcademicMasters/MinorQualificationTitles/api";
 import programApi from "@/features/Settings/Programs/api";
 import bosProgramApi from "@/features/Settings/BoardOfStudies/BosProgram/api";
+import employeeBasicDetailsApi from "@/features/Employees/EmployeesRecords/EmployeeDetails/api";
 
 // TODO: just mismatching single type, if anyone can fix this just do it or we'll fix this after UAT deployment
 
@@ -78,6 +79,7 @@ const {
   MINOR_QUAL_LIST,
   GENDERS,
   DESIGNATIONS,
+  EMPLOYEE_BASIC_DETAILS,
 } = API_TAG_TYPES;
 
 // Middleware to watch for changes and invalidate cache
@@ -144,6 +146,7 @@ const invalidateCacheMiddleware = (storeAPI: any) => (next: any) => (action: any
     storeAPI.dispatch(minorQualificationTitlesApi.util.invalidateTags([MINOR_QUAL]));
     storeAPI.dispatch(programApi.util.invalidateTags(["programList"]));
     storeAPI.dispatch(bosProgramApi.util.invalidateTags(["bosProgramList"]));
+    storeAPI.dispatch(employeeBasicDetailsApi.util.invalidateTags([EMPLOYEE_BASIC_DETAILS]));
   }
 
   return result;

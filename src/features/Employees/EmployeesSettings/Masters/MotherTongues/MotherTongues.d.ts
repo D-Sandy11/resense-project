@@ -1,3 +1,5 @@
+import { IValueLabel } from "../employee_masters";
+
 export interface IMotherTonguesComponent {
   form: FormInstance;
   toggleModalOpen: () => void;
@@ -99,4 +101,10 @@ export interface IMotherTongue {
 
 export interface IMotherTonguesPayload {
   mother_tongues: MotherTongue[];
+}
+
+export interface IMotherTonguesDropdownData {
+  success: boolean;
+  data: { mother_tongue_list: IValueLabel[] };
+  message: string;
 }

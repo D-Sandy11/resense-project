@@ -99,3 +99,9 @@ export interface ICasteCategory {
 export interface ICasteCategoriesPayload {
   caste_categories: CasteCategory[];
 }
+
+export interface ICasteCategoriesDropdownData {
+  success: boolean;
+  data: { caste_category_list: IValueLabel[] };
+  message: string;
+}
