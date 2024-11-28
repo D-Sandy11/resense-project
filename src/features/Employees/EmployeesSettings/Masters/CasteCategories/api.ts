@@ -5,6 +5,7 @@ import { GET, POST, PUT, DELETE } from "@/utils/constants/apiConstants";
 import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
 import { EMPLOYEE_MASTERS } from "@/utils/constants/urlConstant";
 import {
+  ICasteCategoriesDropdownData,
   ICasteCategoriesPayload,
   ICasteCategoryFetchResponseData,
   ICasteCategoryResponseData,
@@ -107,6 +108,14 @@ const casteCategoriesApi = createApi({
         responseType: "blob",
       }),
     }),
+
+    fetchCasteCategoriesDropdownData: builder.query<ICasteCategoriesDropdownData, void>({
+      query: () => ({
+        url: `${EMP_CASTE_CATEGORIES}/?type=f`,
+        method: GET,
+      }),
+      providesTags: [CASTE_CATEGORIES],
+    }),
   }),
 });
 
@@ -121,6 +130,7 @@ export const {
   useUploadBulkCasteCategoriesDataMutation,
   useImportBulkCasteCategoriesDataMutation,
   useDownloadCasteCategoriesReportMutation,
+  useFetchCasteCategoriesDropdownDataQuery,
 } = casteCategoriesApi;
 
 export default casteCategoriesApi;

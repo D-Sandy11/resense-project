@@ -73,6 +73,7 @@ const EmployeeComponent: React.FC<IEmployeeComponent> = ({
   displayNameOptions,
   isDisplayNameEnabled,
   handleDisplayNameChange,
+  handleOnRowClick,
 }) => {
   return (
     <AntdFlex vertical gap={24} className="flex-1 ovf-y">
@@ -189,6 +190,10 @@ const EmployeeComponent: React.FC<IEmployeeComponent> = ({
           <CustomTable
             scroll={{ x: true, y: "true" }}
             rowSelection={{ selectedRowKeys, onChange: onSelectChange }}
+            // onRow={handleOnRowClick}
+            onRow={(record) => ({
+              onClick: () => handleOnRowClick(record), // Attach row click event
+            })}
             isPagination={{
               showQuickJumper: true,
               pageSize: pageSize,

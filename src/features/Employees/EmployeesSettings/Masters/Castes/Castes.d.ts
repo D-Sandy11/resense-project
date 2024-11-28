@@ -118,3 +118,9 @@ export interface IReligionData {
   data: { religion_list: IValueLabel[] };
   message: string;
 }
+
+export interface ICastesDropdownData {
+  success: boolean;
+  data: { caste_list: IValueLabel[] };
+  message: string;
+}
