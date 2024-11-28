@@ -53,7 +53,7 @@ export const getCalendarYearOptions = (startYear: string | undefined, upto?: str
   return [];
 };
 
-export const CampusesActionList = (isDeletable: boolean = false): IAction[] => {
+export const campusesActionList = (isDeletable: boolean = false): IAction[] => {
   const actionList: IAction[] = [
     {
       key: EDIT,

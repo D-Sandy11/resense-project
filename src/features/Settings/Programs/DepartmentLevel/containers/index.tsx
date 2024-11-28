@@ -31,6 +31,7 @@ interface IAPIContextType {
   uid: string;
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const APIContext = createContext<IAPIContextType | null>(null);
 
 const DepartmentLevel: React.FC = () => {
