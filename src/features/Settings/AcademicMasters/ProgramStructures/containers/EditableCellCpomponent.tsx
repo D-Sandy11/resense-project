@@ -24,6 +24,7 @@ import {
 const { FINAL_EXAM_APPLICABLE, FINAL_EXAM_CONDUCTIONS, CLASS_DURATION, NO_OF_ACADEMIC_TERMS } = CLASS_DETAIL_FORM;
 const { ANNUAL, SEMESTER, TRIMESTER } = ACADEMIC_PATTERN_CONSTANTS;
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const EditableContext = React.createContext<ICreateContext>(null);
 
 const EditableCell: React.FC<React.PropsWithChildren<IEditableCell>> = ({
