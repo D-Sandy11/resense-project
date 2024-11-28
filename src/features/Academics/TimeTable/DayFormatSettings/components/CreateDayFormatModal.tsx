@@ -72,7 +72,6 @@ const CreateDayFormatModal: React.FC<ICreateDayFormatModal> = ({
                 <Item
                   required
                   name={EDUCATIONAL_UNIT}
-                  initialValue={selectedEducationalUnit}
                   rules={[{ required: true, message: translator("academicHolidays.required.educationalUnit") }]}
                 >
                   <AntdSelect

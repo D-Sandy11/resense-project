@@ -20,6 +20,7 @@ import {
 import {
   CREATE_FORM,
   DELETE_FORM,
+  EDUCATIONAL_UNIT,
   TimePickerFormat,
   UPDATE_FORM,
 } from "@/features/Academics/TimeTable/DayFormatSettings/constants";
@@ -131,6 +132,10 @@ const ActiveTabComponent: React.FC<IActiveTabProps> = ({
       form.setFieldsValue(obj);
     }
   }, [isEditDeleteModalOpen]);
+
+  useEffect(() => {
+    form.setFieldValue(EDUCATIONAL_UNIT, selectedEducationalUnit);
+  }, [selectedEducationalUnit]);
 
   const handleOnDeleteSubmit = async () => {
     if (tableData?.uid) {
