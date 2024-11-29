@@ -48,8 +48,6 @@ const DayFormatComponent: React.FC<ISchemeContentProps> = ({
   handleEndTimeChange,
   handleStartTimeChange,
 }) => {
-  console.log(selectedEducationalUnit);
-
   return (
     <AntdFlex className="flex-1 ovf-y ml-1 mt-1" gap={12}>
       <AntdFlex className="flex-1 ovf-y" style={{ display: "flex", flexDirection: "column" }}>

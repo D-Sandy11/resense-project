@@ -10,6 +10,7 @@ import { getLabelFromUid } from "@/features/Academics/TimeTable/utils";
 
 import { UNIVERSITY } from "@/features/Settings/constants";
 import { IDayFormatSettingsComponent, Ilist } from "@/features/Academics/TimeTable/DayFormatSettings/DayformatSettings";
+import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 
 const DayFormatSettingsComponent: React.FC<IDayFormatSettingsComponent> = ({
   selectedEducationalUnit,
@@ -21,7 +22,7 @@ const DayFormatSettingsComponent: React.FC<IDayFormatSettingsComponent> = ({
   const items = [
     {
       key: "active",
-      label: "Active",
+      label: "Active Formats",
       children: (
         <ActiveTab
           key="active"
@@ -37,7 +38,7 @@ const DayFormatSettingsComponent: React.FC<IDayFormatSettingsComponent> = ({
     },
     {
       key: "inactive",
-      label: "InActive",
+      label: "Inactive Formats",
       children: (
         <ActiveTab
           key="inactive"
@@ -55,20 +56,23 @@ const DayFormatSettingsComponent: React.FC<IDayFormatSettingsComponent> = ({
 
   return (
     <AntdFlex vertical gap={12} className="flex-1 ovf-y" style={{ padding: "19px" }}>
-      <AntdFlex justify="space-between" align="center">
+      <AntdFlex justify="space-between">
         <AntdTypography.Title level={5} className="fw-bold">
           {translator("dayFormats.title")}
         </AntdTypography.Title>
-        <AntdCol span={12}>
+        <AntdCol span={10}>
           {orgType === UNIVERSITY && (
-            <AntdForm.Item required={true} label={translator("academicHolidays.labels.educationalUnit")}>
-              <AntdSelect
-                placeholder={translator("academicHolidays.labels.selectEducationaList")}
-                onChange={(val) => handleEducationalUnit(val)}
-                value={selectedEducationalUnit}
-                options={educationalUnitData}
-                className="wp100"
-              />
+            <AntdForm.Item required={true}>
+              <AntdFlex justify="right">
+                <CustomAsteriskMark value={translator("academicHolidays.labels.educationalUnit")} />
+                <AntdSelect
+                  placeholder={translator("academicHolidays.labels.selectEducationaList")}
+                  onChange={(val) => handleEducationalUnit(val)}
+                  value={selectedEducationalUnit}
+                  options={educationalUnitData}
+                  style={{ width: "80%", marginLeft: "10px" }}
+                />
+              </AntdFlex>
             </AntdForm.Item>
           )}
         </AntdCol>

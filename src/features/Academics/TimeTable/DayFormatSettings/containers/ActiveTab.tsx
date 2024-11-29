@@ -178,7 +178,7 @@ const ActiveTabComponent: React.FC<IActiveTabProps> = ({
     const sessionCount = rows.filter((row, idx) => idx <= index && row.name.includes("Session"));
     const newRow = {
       key: rows.length + 1,
-      name: `Session-${sessionCount?.length + 1}`,
+      name: `Session ${sessionCount?.length + 1}`,
       start_time: dayjs(rows[index].end_time),
       end_time: dayjs(rows[index].end_time),
     };
@@ -194,7 +194,7 @@ const ActiveTabComponent: React.FC<IActiveTabProps> = ({
         }
         return {
           ...row,
-          name: row.name.includes("Session") ? `Session-${sessionCount?.length + c}` : row.name,
+          name: row.name.includes("Session") ? `Session ${sessionCount?.length + c}` : row.name,
         };
       }),
     ];
@@ -207,7 +207,7 @@ const ActiveTabComponent: React.FC<IActiveTabProps> = ({
     const sessionCount = rows.filter((row, idx) => idx <= index && row.name.includes("Recess"));
     const newRow = {
       key: rows.length + 1,
-      name: `Recess-${sessionCount?.length + 1}`,
+      name: `Recess ${sessionCount?.length + 1}`,
       start_time: dayjs(rows[index].end_time),
       end_time: dayjs(rows[index].end_time),
     };
@@ -221,7 +221,7 @@ const ActiveTabComponent: React.FC<IActiveTabProps> = ({
         }
         return {
           ...row,
-          name: row.name.includes("Recess") ? `Recess-${sessionCount?.length + c}` : row.name,
+          name: row.name.includes("Recess") ? `Recess ${sessionCount?.length + c}` : row.name,
         };
       }),
     ];
@@ -244,7 +244,7 @@ const ActiveTabComponent: React.FC<IActiveTabProps> = ({
         }
         if (isSession) {
           if (row.name.includes("Session")) {
-            return { ...row, name: `Session-${count + c - 1}` };
+            return { ...row, name: `Session ${count + c - 1}` };
           } else {
             return row;
           }
@@ -252,7 +252,7 @@ const ActiveTabComponent: React.FC<IActiveTabProps> = ({
           if (row.name.includes("Recess"))
             return {
               ...row,
-              name: `Recess-${count + c - 1}`,
+              name: `Recess ${count + c - 1}`,
             };
           else {
             return row;

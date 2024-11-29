@@ -43,7 +43,7 @@ export const TimePickerFormat = "HH:mm";
 export const TableInitialValue = [
   {
     key: 1,
-    name: "Session-1",
+    name: "Session 1",
     start_time: dayjs("08:00", TimePickerFormat),
     end_time: dayjs("09:00", TimePickerFormat),
   },
