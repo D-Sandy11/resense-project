@@ -52,11 +52,12 @@ const DepartmentsComponent: React.FC<IDepartmentComponent> = ({
   const ActiveDepartments = () => {
     return (
       <CustomTable
-        isPagination={false}
+        isPagination={{
+          pageSize: 10,
+        }}
         dataSource={filteredDepartments}
         columns={departmentColumns(organisationType)}
-        className="wp100 pt-1"
-        scroll={{ x: true }}
+        className="rs-org-scroll-table custom-pagination"
       />
     );
   };
@@ -64,11 +65,12 @@ const DepartmentsComponent: React.FC<IDepartmentComponent> = ({
   const ClosedDepartments = () => {
     return (
       <CustomTable
-        isPagination={false}
+        isPagination={{
+          pageSize: 10,
+        }}
         dataSource={filteredDepartments}
         columns={departmentColumns(organisationType, true)}
-        className="wp100 pt-1"
-        scroll={{ x: true }}
+        className="rs-org-scroll-table custom-pagination"
       />
     );
   };

@@ -262,6 +262,19 @@ interface IRequestDepartment {
   closure_year?: string;
 }
 
+export interface IUpdateDepartment {
+  name?: string;
+  code?: string;
+  edu_unit_uid?: string;
+  faculty_of_study_uid?: string;
+  subfaculty_of_study?: string[];
+  edu_levels?: string[];
+  commencement_year?: string;
+  type?: string;
+  status?: string;
+  closure_year?: string;
+}
+
 export interface ICreateNewDepartmentRequest {
   department: IRequestDepartment;
 }
@@ -271,7 +284,7 @@ export interface IFetchDepartmentDetailsRequest {
 }
 
 export interface IUpdateDepartmentRequest {
-  payload: { department?: IRequestDepartment };
+  payload: { department?: IUpdateDepartment };
   uid: string;
 }
 

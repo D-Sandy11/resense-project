@@ -189,7 +189,6 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
 
     const response: IHandleEditApiResponse = await closeDepartmentMutation({ uid: uid, payload: payload });
     const { data } = response;
-
     data?.success && toggleModal();
     data?.success && formik.resetForm();
   };
