@@ -539,8 +539,17 @@
 
 //Collapse Component
 .ant-collapse {
+  background-color: unset;
+  border: unset;
+  margin-bottom: 1rem;
+  border-radius: unset;
+
   &.rs-org-collapse {
     .ant-collapse-item {
+      background-color: var(--light);
+      border: 1px solid var(--grey86);
+      border-radius: 6px;
+
       &.ant-collapse-item-active {
         .ant-collapse-header {
           .ant-collapse-header-text {
@@ -598,6 +607,12 @@
         }
       }
     }
+  }
+}
+
+.ant-upload-drag-icon {
+  span {
+    width: 30px;
   }
 }
 

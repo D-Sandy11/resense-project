@@ -11,6 +11,22 @@
       }
     }
   }
+  .ant-upload-drag {
+    width: 50%;
+    border: 1px dashed var(--light-slate-gray);
+
+    &:hover {
+      border: 1px dashed var(--secondary) !important;
+    }
+
+    .ant-upload-drag-container {
+      .ant-upload-drag-icon {
+        span {
+          color: var(--light-slate-gray);
+        }
+      }
+    }
+  }
 }
 
 .rs-file-upload-wrapper {

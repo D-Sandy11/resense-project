@@ -15,7 +15,7 @@ import {
   AntdDivider,
   AntdCard,
 } from "@/core/AntdWrappers";
-import { DeleteOutlined, EyeOutlined, InboxOutlined, PlusOutlined, PaperClipOutlined } from "@/core/AntdIconsWrappers";
+import { DeleteOutlined, EyeOutlined, InboxOutlined, PaperClipOutlined } from "@/core/AntdIconsWrappers";
 
 import { useAppSelector } from "@/redux/reduxHooks";
 import { RootState } from "@/redux/store";
@@ -27,6 +27,7 @@ import { EDIT, UNIVERSITY } from "@/features/VisionAndMission/contants";
 import { IUniversityComponentProps } from "@/features/VisionAndMission/UniversityInstituteLevel/univerisity";
 import { IUploadedFile } from "@/features/VisionAndMission/DepartmentLevel/department";
 import CustomModal from "@/shared/CustomModal";
+import { DELETE_BUTTON, PLUSICON } from "@/assets/all-svg";
 
 const { Text } = AntdTypography;
 
@@ -129,7 +130,7 @@ const UniversityComponentModal: React.FC<IUniversityComponentProps> = ({
               <Text className="fs-5 fw-medium">
                 {translator("visiosnAndMission.universityOrInstitue.primaryInformation")}
               </Text>
-              <AntdRow gutter={16} className="px-0.5">
+              <AntdRow gutter={16} className="px-1">
                 <AntdCol span={8}>
                   <AntdForm.Item
                     label={translator("visiosnAndMission.universityOrInstitue.educationalUnit")}
@@ -142,7 +143,7 @@ const UniversityComponentModal: React.FC<IUniversityComponentProps> = ({
                     }
                   >
                     <AntdInput name="edu_unit_uid" type="hidden" value={selectedEducationalist} />
-                    <Text>{selectedEducationalistLabel}</Text>
+                    <Text className="px-0.5 fs-3">{selectedEducationalistLabel}</Text>
                   </AntdForm.Item>
                 </AntdCol>
               </AntdRow>
@@ -154,8 +155,8 @@ const UniversityComponentModal: React.FC<IUniversityComponentProps> = ({
             {translator("visiosnAndMission.universityOrInstitue.additionalInformation")}
           </Text>
           {selectedAction !== EDIT ? (
-            <AntdRow gutter={16} className="px-0.5">
-              <AntdCol span={4}>
+            <AntdRow gutter={360} className="px-1">
+              <AntdCol span={10}>
                 <AntdForm.Item
                   label={translator("visiosnAndMission.universityOrInstitue.fromYear")}
                   required
@@ -174,7 +175,7 @@ const UniversityComponentModal: React.FC<IUniversityComponentProps> = ({
                   />
                 </AntdForm.Item>
               </AntdCol>
-              <AntdCol span={4}>
+              <AntdCol span={10}>
                 <AntdForm.Item
                   label={translator("visiosnAndMission.universityOrInstitue.toYear")}
                   required
@@ -195,8 +196,8 @@ const UniversityComponentModal: React.FC<IUniversityComponentProps> = ({
               </AntdCol>
             </AntdRow>
           ) : (
-            <AntdRow gutter={16} className="px-0.5">
-              <AntdCol span={4}>
+            <AntdRow gutter={152} className="px-1">
+              <AntdCol span={10}>
                 <AntdForm.Item
                   label={translator("visiosnAndMission.universityOrInstitue.fromYear")}
                   required
@@ -211,10 +212,10 @@ const UniversityComponentModal: React.FC<IUniversityComponentProps> = ({
                     options={fromYearList?.map((year) => ({ value: year.value, label: year.label }))}
                     disabled
                   /> */}
-                  <Text>{formik.values.from_year}</Text>
+                  <Text className="px-0.5 fs-3">{formik.values.from_year}</Text>
                 </AntdForm.Item>
               </AntdCol>
-              <AntdCol span={4}>
+              <AntdCol span={10}>
                 <AntdForm.Item
                   label={translator("visiosnAndMission.universityOrInstitue.toYear")}
                   required
@@ -229,7 +230,7 @@ const UniversityComponentModal: React.FC<IUniversityComponentProps> = ({
                     options={toYearList?.map((year) => ({ value: year.value, label: year.label }))}
                     disabled
                   /> */}
-                  <Text>{formik.values.to_year}</Text>
+                  <Text className="px-0.5 fs-3">{formik.values.to_year}</Text>
                 </AntdForm.Item>
               </AntdCol>
             </AntdRow>
@@ -238,7 +239,7 @@ const UniversityComponentModal: React.FC<IUniversityComponentProps> = ({
         <AntdDivider />
         <AntdFlex vertical gap={22}>
           <Text className="fs-5 fw-medium">{translator("visiosnAndMission.universityOrInstitue.vision")}</Text>
-          <AntdRow gutter={160} className="px-0.5">
+          <AntdRow gutter={160} className="px-1">
             <AntdCol span={16}>
               <AntdForm.Item
                 label={translator("visiosnAndMission.universityOrInstitue.vision")}
@@ -280,7 +281,7 @@ const UniversityComponentModal: React.FC<IUniversityComponentProps> = ({
         </AntdFlex>
         <AntdFlex vertical gap={22}>
           <Text className="fs-5 fw-medium">{translator("visiosnAndMission.universityOrInstitue.mission")}</Text>
-          <AntdRow gutter={160} className="px-0.5">
+          <AntdRow gutter={160} className="px-1">
             <AntdCol span={16}>
               <AntdForm.Item
                 label={translator("visiosnAndMission.universityOrInstitue.mission")}
@@ -325,7 +326,7 @@ const UniversityComponentModal: React.FC<IUniversityComponentProps> = ({
             {translator("visiosnAndMission.universityOrInstitue.mission_components")}
           </Text>
           <AntdFlex vertical gap={22}>
-            <AntdRow gutter={160} className="px-0.5">
+            <AntdRow gutter={160} className="px-1 wp75">
               <AntdCol span={16}>
                 <AntdCard
                   className="rs-ord-add-card"
@@ -335,7 +336,9 @@ const UniversityComponentModal: React.FC<IUniversityComponentProps> = ({
                     {components.map((component, index) => (
                       <AntdFlex gap={60} key={component.uid} className="rs-ord-add-card-list px-1 py-0.75">
                         <AntdFlex gap={12} className="wp100 flex-1">
-                          <AntdFlex className="fs-5 fw-medium mt-0.25">M{component.label}</AntdFlex>
+                          <AntdFlex className="fs-3 fw-medium" align="center">
+                            M{component.label}
+                          </AntdFlex>
                           <AntdForm.Item
                             className="wp100 mb-0"
                             validateStatus={
@@ -363,7 +366,7 @@ const UniversityComponentModal: React.FC<IUniversityComponentProps> = ({
                         </AntdFlex>
                         {components.length > 1 && (
                           <AntdButton
-                            icon={<DeleteOutlined />}
+                            icon={<DELETE_BUTTON />}
                             onClick={() => handleRemoveComponent(component.label)}
                             disabled={component.is_removable}
                             type="text"
@@ -373,11 +376,11 @@ const UniversityComponentModal: React.FC<IUniversityComponentProps> = ({
                       </AntdFlex>
                     ))}
                   </AntdFlex>
-                  <AntdFlex className="rs-ord-add-card-footer px-1 py-0.25">
+                  <AntdFlex gap={8} className="rs-ord-add-card-footer px-1 py-0.5">
                     <AntdButton
                       type="primary"
-                      className="footer-action-btn mr-0.5 text-light"
-                      icon={<PlusOutlined />}
+                      className="footer-action-btn"
+                      icon={<PLUSICON />}
                       onClick={handleAddComponent}
                     />
                     <AntdTypography.Text className="fs-3 footer-text">Add</AntdTypography.Text>
@@ -388,31 +391,36 @@ const UniversityComponentModal: React.FC<IUniversityComponentProps> = ({
           </AntdFlex>
         </AntdFlex>
         <AntdDivider />
-        <AntdRow className="px-0.5">
-          <Text>{translator("visiosnAndMission.universityOrInstitue.documentForReference")}</Text>
-        </AntdRow>
-        <AntdRow className="px-0.5">
-          <AntdForm.Item
-            label={translator("erpCoordinator.documents")}
-            required
-            validateStatus={formik.touched.documents && formik.errors.documents ? "error" : ""}
-            help={formik.touched.documents && formik.errors.documents ? translator(formik.errors.documents) : ""}
-          >
-            <Dragger
-              beforeUpload={beforeUpload}
-              accept={ACCEPTED_FILE_TYPES}
-              onChange={onFileChange}
-              multiple
-              itemRender={() => null}
-            >
-              <p className="ant-upload-drag-icon">
-                <InboxOutlined />
-              </p>
-              <p className="ant-upload-text">{translator("erpCoordinator.dragDocumentsMessage")}</p>
-            </Dragger>
-            <Text>{translator("visiosnAndMission.universityOrInstitue.maximunupload")}</Text>
-          </AntdForm.Item>
-        </AntdRow>
+
+        <AntdFlex vertical gap={22}>
+          <AntdRow>
+            <Text>{translator("visiosnAndMission.universityOrInstitue.documentForReference")}</Text>
+          </AntdRow>
+          <AntdFlex>
+            <AntdRow className="px-1">
+              <AntdForm.Item
+                label={translator("erpCoordinator.documents")}
+                required
+                validateStatus={formik.touched.documents && formik.errors.documents ? "error" : ""}
+                help={formik.touched.documents && formik.errors.documents ? translator(formik.errors.documents) : ""}
+              >
+                <Dragger
+                  beforeUpload={beforeUpload}
+                  accept={ACCEPTED_FILE_TYPES}
+                  onChange={onFileChange}
+                  multiple
+                  itemRender={() => null}
+                >
+                  <p className="ant-upload-drag-icon">
+                    <InboxOutlined />
+                  </p>
+                  <Text className="ant-upload-text fs-3">{translator("erpCoordinator.dragDocumentsMessage")}</Text>
+                </Dragger>
+                <Text className="fs-3">{translator("visiosnAndMission.universityOrInstitue.maximunupload")}</Text>
+              </AntdForm.Item>
+            </AntdRow>
+          </AntdFlex>
+        </AntdFlex>
         <AntdRow>
           <AntdForm.Item>{customItemRender()}</AntdForm.Item>
         </AntdRow>

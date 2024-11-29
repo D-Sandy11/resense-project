@@ -205,6 +205,9 @@ const DepartmentComponent: React.FC<IDeaprtmentComponentProps> = ({
                   </AntdFlex>
                 }
                 key={index}
+                style={{
+                  marginTop: index != 0 ? "16px" : "", // Space before the first Panel
+                }}
               >
                 <AntdFlex vertical className="collapse-card-list">
                   <AntdFlex className="collapse-card-head" justify="space-between">

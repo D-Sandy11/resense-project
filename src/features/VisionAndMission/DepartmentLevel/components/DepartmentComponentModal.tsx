@@ -17,7 +17,7 @@ import {
   AntdDivider,
   AntdCard,
 } from "@/core/AntdWrappers";
-import { DeleteOutlined, EyeOutlined, InboxOutlined, PaperClipOutlined } from "@/core/AntdIconsWrappers";
+import { DeleteOutlined, EyeOutlined, PaperClipOutlined, UploadOutlined } from "@/core/AntdIconsWrappers";
 import translator from "@/i18n/translator";
 import { RootState } from "@/redux/store";
 import { useAppSelector } from "@/redux/reduxHooks";
@@ -131,7 +131,7 @@ const DepartmentComponentModal: React.FC<IDeaprtmentProps> = ({
       <AntdForm layout="vertical">
         <AntdRow>
           <AntdCol span={24}>
-            <AntdFlex vertical gap={22}>
+            <AntdFlex vertical gap={16}>
               <AntdFlex>
                 <Text className="fw-medium">
                   {translator("visiosnAndMission.universityOrInstitue.primaryInformation")}
@@ -140,7 +140,7 @@ const DepartmentComponentModal: React.FC<IDeaprtmentProps> = ({
               <AntdFlex vertical className="px-1">
                 <AntdRow gutter={152}>
                   {organisation_type === UNIVERSITY && (
-                    <AntdCol span={10}>
+                    <AntdCol span={8}>
                       <AntdForm.Item
                         label={translator("visiosnAndMission.universityOrInstitue.educationalUnit")}
                         required
@@ -156,7 +156,7 @@ const DepartmentComponentModal: React.FC<IDeaprtmentProps> = ({
                       </AntdForm.Item>
                     </AntdCol>
                   )}
-                  <AntdCol span={10}>
+                  <AntdCol span={8}>
                     <AntdForm.Item
                       label={translator("visiosnAndMission.department.departmentList")}
                       required
@@ -170,15 +170,16 @@ const DepartmentComponentModal: React.FC<IDeaprtmentProps> = ({
                 </AntdRow>
               </AntdFlex>
             </AntdFlex>
+            <AntdDivider className="m-0" />
 
-            <AntdFlex vertical gap={22} className="pt-1">
+            <AntdFlex vertical gap={16} className="pt-1">
               <Text className="fs-5 fw-medium">
                 {translator("visiosnAndMission.universityOrInstitue.additionalInformation")}
               </Text>
               {selectedAction !== EDIT ? (
                 <AntdFlex vertical className="px-1">
                   <AntdRow gutter={152}>
-                    <AntdCol span={10}>
+                    <AntdCol span={8}>
                       <AntdForm.Item
                         label={translator("visiosnAndMission.universityOrInstitue.fromYear")}
                         required
@@ -199,7 +200,7 @@ const DepartmentComponentModal: React.FC<IDeaprtmentProps> = ({
                         />
                       </AntdForm.Item>
                     </AntdCol>
-                    <AntdCol span={10}>
+                    <AntdCol span={8}>
                       <AntdForm.Item
                         label={translator("visiosnAndMission.universityOrInstitue.toYear")}
                         required
@@ -252,9 +253,9 @@ const DepartmentComponentModal: React.FC<IDeaprtmentProps> = ({
 
             <AntdDivider className="m-0" />
 
-            <AntdFlex vertical gap={20} className="pt-1">
-              <Text className="p-0.25 fs-5 fw-medium">
-                {translator("visiosnAndMission.universityOrInstitue.vision")}
+            <AntdFlex vertical gap={16} className="pt-1">
+              <Text className="fs-5 fw-medium">
+                {translator("visiosnAndMission.universityOrInstitue.visionMission")}
               </Text>
               <AntdFlex vertical className="px-1">
                 <AntdRow gutter={152}>
@@ -276,7 +277,7 @@ const DepartmentComponentModal: React.FC<IDeaprtmentProps> = ({
                       />
                     </AntdForm.Item>
                   </AntdCol>
-                  <AntdCol span={8}>
+                  <AntdCol span={6}>
                     <AntdForm.Item
                       label={translator("visiosnAndMission.universityOrInstitue.approvedBy")}
                       validateStatus={
@@ -299,12 +300,7 @@ const DepartmentComponentModal: React.FC<IDeaprtmentProps> = ({
                   </AntdCol>
                 </AntdRow>
               </AntdFlex>
-            </AntdFlex>
 
-            <AntdFlex vertical gap={22} className="pt-1">
-              <Text className="p-0.25 fs-5 fw-medium">
-                {translator("visiosnAndMission.universityOrInstitue.mission")}
-              </Text>
               <AntdFlex vertical className="px-1">
                 <AntdRow gutter={152}>
                   <AntdCol span={16}>
@@ -325,7 +321,7 @@ const DepartmentComponentModal: React.FC<IDeaprtmentProps> = ({
                       />
                     </AntdForm.Item>
                   </AntdCol>
-                  <AntdCol span={8}>
+                  <AntdCol span={6}>
                     <AntdForm.Item
                       label={translator("visiosnAndMission.universityOrInstitue.approvedBy")}
                       validateStatus={
@@ -349,12 +345,13 @@ const DepartmentComponentModal: React.FC<IDeaprtmentProps> = ({
                 </AntdRow>
               </AntdFlex>
             </AntdFlex>
+            <AntdDivider className="m-0" />
 
-            <AntdFlex vertical gap={22} className="pt-1 ">
-              <Text className="p-0.25 fs-5 fw-medium">
+            <AntdFlex vertical gap={16} className="pt-1 ">
+              <Text className="fs-5 fw-medium">
                 {translator("visiosnAndMission.universityOrInstitue.mission_components")}
               </Text>
-              <AntdFlex vertical className="px-1 pb-0.5 wp75">
+              <AntdFlex vertical className="px-1 wp75">
                 <AntdRow gutter={152}>
                   <AntdCol span={16}>
                     <AntdCard
@@ -407,7 +404,7 @@ const DepartmentComponentModal: React.FC<IDeaprtmentProps> = ({
                           </AntdFlex>
                         ))}
                       </AntdFlex>
-                      <AntdFlex gap={8} className="rs-ord-add-card-footer px-1 py-0.25">
+                      <AntdFlex gap={8} className="rs-ord-add-card-footer px-1 py-0.5">
                         <AntdButton
                           ghost
                           type="text"
@@ -415,7 +412,7 @@ const DepartmentComponentModal: React.FC<IDeaprtmentProps> = ({
                           icon={<PLUSICON />}
                           onClick={handleAddComponent}
                         />
-                        <AntdTypography.Text className="mt-0.25 fs-3 footer-text">Add</AntdTypography.Text>
+                        <AntdTypography.Text className="fs-3 footer-text">Add</AntdTypography.Text>
                       </AntdFlex>
                     </AntdCard>
                   </AntdCol>
@@ -425,12 +422,12 @@ const DepartmentComponentModal: React.FC<IDeaprtmentProps> = ({
 
             <AntdDivider />
 
-            <AntdFlex vertical gap={22}>
+            <AntdFlex vertical gap={16}>
               <Text className="fs-5 fw-medium">
                 {translator("visiosnAndMission.universityOrInstitue.documentForReference")}
               </Text>
 
-              <AntdFlex vertical className="px-0.5">
+              <AntdFlex vertical className="px-1">
                 <AntdRow>
                   <AntdForm.Item label={translator("erpCoordinator.documents")} required>
                     <Dragger
@@ -441,7 +438,7 @@ const DepartmentComponentModal: React.FC<IDeaprtmentProps> = ({
                       itemRender={() => null}
                     >
                       <p className="ant-upload-drag-icon">
-                        <InboxOutlined />
+                        <UploadOutlined />
                       </p>
                       <Text className="ant-upload-text fs-3">{translator("erpCoordinator.dragDocumentsMessage")}</Text>
                     </Dragger>
