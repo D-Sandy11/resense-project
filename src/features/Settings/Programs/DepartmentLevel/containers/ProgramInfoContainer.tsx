@@ -361,6 +361,21 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
     }
   };
 
+  // const handleOnBosProgramChange = (value: string) => {
+  //   console.log("RO value in function on BOS Program Change", value);
+  //   setBosProgram(value);
+  //   updateFormDataOnBosChange(selectedBosProgramData);
+  // };
+
+  // useEffect(() => {
+  //   if (selectedIsMapToBosProgram && selectedBosProgram) {
+  //     setBosProgram(selectedBosProgram);
+  //     if (selectedBosProgramData && !isBosProgramFetching) {
+  //     updateFormDataOnBosChange(selectedBosProgramData);
+  //     }
+  //   }
+  // }, [selectedIsMapToBosProgram, selectedBosProgram, form]);
+
   const onFileChange = (info: UploadChangeParam<UploadFile<File>>) => {
     const { fileList } = info;
     // Map the fileList to an array of file objects that we want to store in the form
@@ -495,26 +510,34 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
 
   //Update faculty and subfaculty once department changes
   const updateFormDataOnBosChange = (selectedBosProgramData: any) => {
+    const educationUnits = form.getFieldValue(EDUCATIONAL_UNIT);
+    const department = form.getFieldValue(DEPARTMENT);
+
     const programData = selectedBosProgramData.data?.attributes;
     const processedData = processProgramQualTitle(selectedBosProgramData?.data);
 
     const newInitialValues = updatedFormValuesOnBosChange(programData, processedData);
 
-    form.setFieldsValue(newInitialValues);
+    if (!isViewMode && !(isActiveStatus || isInactiveStatus)) {
+      form.setFieldsValue(newInitialValues);
+    }
+
+    form.setFieldValue(EDUCATIONAL_UNIT, educationUnits);
+    form.setFieldValue(DEPARTMENT, department);
   };
 
   useEffect(() => {
     if (selectedBosProgramData && !isBosProgramFetching) {
       updateFormDataOnBosChange(selectedBosProgramData);
     }
-  }, [selectedBosProgramData, isBosProgramFetching]);
+  }, [selectedBosProgramData, isBosProgramFetching, form]);
 
   // Effect to update dependent fields when parentProgramData is fetched
   useEffect(() => {
     if (parentProgramData && !isParentProgramFetching && selectedParentProgram !== NA) {
       handleOnParentChange(selectedParentProgram);
     }
-  }, [parentProgramData, isParentProgramFetching, selectedParentProgram]);
+  }, [parentProgramData, isParentProgramFetching, selectedParentProgram, form]);
 
   return (
     <ProgramInfoModal

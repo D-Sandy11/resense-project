@@ -8,6 +8,7 @@ import { PROGRAM_STATUS } from "@/features/Settings/Programs/constants";
 import ConfirmationModal from "../ConfirmationModal";
 import isEqual from "lodash/isEqual";
 import pick from "lodash/pick";
+import { FormInstance } from "antd";
 
 const { Title } = Typography;
 
@@ -36,6 +37,7 @@ interface ICustomStepperModal {
     nextStep: () => void,
     isDraft: boolean,
     handleCancel: () => void,
+    form: FormInstance,
   ) => void;
   isDraftButton?: boolean;
   initialValues?: any;
@@ -132,7 +134,7 @@ const CustomStepperModal: React.FC<ICustomStepperModal> = ({
       form
         .validateFields(fieldsToValidate)
         .then((filteredValues) => {
-          handleOnSubmit(filteredValues, currentStep, isLastStep, nextStep, isDraft, handleCancel);
+          handleOnSubmit(filteredValues, currentStep, isLastStep, nextStep, isDraft, handleCancel, form);
         })
         .catch((errorInfo) => {
           console.log("Validation Failed:", errorInfo);
@@ -142,7 +144,7 @@ const CustomStepperModal: React.FC<ICustomStepperModal> = ({
       form
         .validateFields()
         .then((values) => {
-          handleOnSubmit(values, currentStep, isLastStep, nextStep, isDraft, handleCancel);
+          handleOnSubmit(values, currentStep, isLastStep, nextStep, isDraft, handleCancel, form);
         })
         .catch((errorInfo) => {
           console.log("Validation Failed:", errorInfo);
