@@ -89,7 +89,7 @@ const ActiveTabComponent: React.FC<IActiveTabProps> = ({
   const handleFormSubmit = async (values: IDayFormatCreatePayload) => {
     const payload = {
       day_formats: {
-        edu_unit_uid: values.edu_unit_uid?.value || null,
+        edu_unit_uid: selectedEducationalUnit.value || null,
         name: values.name,
         weekly_off: values.weekly_off,
       },
@@ -116,7 +116,7 @@ const ActiveTabComponent: React.FC<IActiveTabProps> = ({
     // insert this data into antd formas format
     if (isEditModalOpened) {
       const obj = {
-        edu_unit_uid: selectedEducationalUnit,
+        edu_unit_uid: selectedEducationalUnit.label,
         name: tableData?.name,
         weekly_off: tableData?.weekly_off,
         rows: tableData?.day_format_sessions?.map((ele) => ({
@@ -134,7 +134,7 @@ const ActiveTabComponent: React.FC<IActiveTabProps> = ({
   }, [isEditDeleteModalOpen]);
 
   useEffect(() => {
-    form.setFieldValue(EDUCATIONAL_UNIT, selectedEducationalUnit);
+    form.setFieldValue(EDUCATIONAL_UNIT, selectedEducationalUnit.label);
   }, [selectedEducationalUnit]);
 
   const handleOnDeleteSubmit = async () => {
@@ -150,7 +150,7 @@ const ActiveTabComponent: React.FC<IActiveTabProps> = ({
   const handleOnEditSubmit = async (values: IDayFormatCreatePayload) => {
     const payload = {
       day_formats: {
-        edu_unit_uid: values.edu_unit_uid?.value || null,
+        edu_unit_uid: selectedEducationalUnit.value || null,
         name: values.name,
         weekly_off: values.weekly_off,
       },
