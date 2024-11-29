@@ -1,3 +1,5 @@
+import { ILabelValueProps } from "../Campuses/campuses";
+
 export interface IDepartmentColumn {
   departmentName: string;
   departmentCode: string;
@@ -89,6 +91,7 @@ export interface IEditAcademicModal {
   organisationType: string;
   onEduUnitChanged: (option: IEducationalUnitOption) => void;
   selectedClubbedVal: string;
+  closureYearDropdownValues: ILabelValueProps[];
 }
 
 export type IUpdateAdminRequest =
@@ -405,6 +408,7 @@ export interface IDepartmentBodyProps {
   organisationType: string;
   onEduUnitChanged: (option: IEducationalUnitOption) => void;
   selectedClubbedVal: string;
+  closureYearDropdownValues: ILabelValueProps[]
 }
 
 interface ICreateDepartmentResponce {

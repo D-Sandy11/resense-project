@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { useFormik } from "formik";
 
 import { useAppDispatch, useAppSelector } from "@/redux/reduxHooks";
@@ -34,6 +34,7 @@ import {
   IFaculty,
   IHandleEditApiResponse,
 } from "@/features/Settings/Departments/department";
+import { getCalendarYearOptions } from "../../Campuses/utils";
 
 interface IActionPopoverContainer {
   item: IDepartment;
@@ -242,6 +243,17 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
       formik.setFieldValue("deptCodePreFix", option?.code);
     }
   };
+  console.log(departmentData);
+
+  const closureYearDropdownValues = useMemo(() => {
+    const commencementYear = departmentData?.data?.attributes?.commencement_year;
+    const closure_year = departmentData?.data?.attributes?.closure_year_should_be;
+    if (closure_year) {
+      return getCalendarYearOptions(closure_year);
+    } else {
+      return getCalendarYearOptions(commencementYear);
+    }
+  }, [departmentData]);
 
   return (
     <CustomActionPopoverComponent
@@ -272,6 +284,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
         organisationType={attributes.organisation_type}
         onEduUnitChanged={onEduUnitChanged}
         selectedClubbedVal={selectedClubbedVal}
+        closureYearDropdownValues={closureYearDropdownValues}
       />
     </CustomActionPopoverComponent>
   );

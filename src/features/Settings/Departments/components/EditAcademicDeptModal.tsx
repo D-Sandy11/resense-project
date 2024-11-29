@@ -14,7 +14,7 @@ import {
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 
 import translator from "@/i18n/translator";
-import { closureYearArray, orgType } from "@/features/Settings/Departments/utils";
+import { orgType } from "@/features/Settings/Departments/utils";
 
 import { ACADEMIC, CLOSE_PROGRAM } from "@/features/Settings/constants";
 import { IEditAcademicModal, IEducationalUnitOption } from "@/features/Settings/Departments/department";
@@ -39,6 +39,7 @@ const EditAcademicDeptModal: React.FC<IEditAcademicModal> = ({
   organisationType,
   onEduUnitChanged,
   selectedClubbedVal,
+  closureYearDropdownValues,
 }) => {
   const departmentDetailData = departmentData?.data?.attributes;
 
@@ -260,7 +261,7 @@ const EditAcademicDeptModal: React.FC<IEditAcademicModal> = ({
                     placeholder={translator("settings.selectHere")}
                     onChange={(value) => setFieldValue("closureYear", value)}
                     value={departmentDetailData?.closureYear}
-                    options={closureYearArray}
+                    options={closureYearDropdownValues}
                   />
                 </AntdForm.Item>
               </AntdCol>
