@@ -1,9 +1,13 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 export interface IEmployeeDetailsAddressComponent {
   toggleModalOpen: () => void;
   form: FormInstance;
   isModalOpen: boolean;
   handleOnCancel: () => void;
   addressDetailsData?: IAddressItemResponse[];
+  countryDataDropdownData?: IValueLabel[];
+  permanentStatesDropdownData?: IValueLabel[];
+  presentStatesDropdownData?: IValueLabel[];
   // handleFormSubmit: (values: any) => void;
   // initialValues?: any;
 }
@@ -14,6 +18,10 @@ export interface IEmployeeAddressModalBody {
   formName: string;
   isModalOpen: boolean;
   // handleFormSubmit: (values: any) => void;
+  initialValues?: any;
+  countryDataDropdownData?: IValueLabel[];
+  permanentStatesDropdownData?: IValueLabel[];
+  presentStatesDropdownData?: IValueLabel[];
 }
 
 // export interface ICreateAddressesPayload {}
@@ -61,4 +69,9 @@ interface IFetchAddressApiResponse {
   success: boolean;
   data: IAddressItemResponse[];
   message: string;
+}
+
+interface IValueLabel {
+  value: string;
+  label: string;
 }

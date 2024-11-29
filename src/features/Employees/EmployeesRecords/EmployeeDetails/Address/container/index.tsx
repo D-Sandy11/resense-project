@@ -4,7 +4,13 @@ import { useParams } from "react-router-dom";
 
 import EmployeeDetailsAddressComponent from "../component";
 import { AntdForm } from "@/core/AntdWrappers";
-import { useFetchAddressesDataQuery, useFetchEmployeeBasicDetailsQuery } from "../../api";
+import {
+  useFetchAddressesDataQuery,
+  useFetchCountryDataQuery,
+  useFetchEmployeeBasicDetailsQuery,
+  useFetchStatesDataQuery,
+} from "../../api";
+// import { useFetchRegionQuery } from "@/features/Settings/UniversityOrInstitute/api";
 
 const EmployeeAddressContainer: React.FC = () => {
   const [form] = AntdForm.useForm();
@@ -24,6 +30,38 @@ const EmployeeAddressContainer: React.FC = () => {
     },
     { skip: !employeeDetailsData },
   );
+
+  const permanentCountryField = AntdForm.useWatch("permanentCountry", form);
+  const presentCountryField = AntdForm.useWatch("presentCountry", form);
+
+  const { data: countryData } = useFetchCountryDataQuery();
+
+  const countryDataDropdownData = countryData?.data?.country.map(
+    (option: { country_code: string; country_name: string }) => ({
+      value: option.country_code,
+      label: option.country_name,
+    }),
+  );
+
+  const { data: permanentStatesData } = useFetchStatesDataQuery(
+    { filter: { country: permanentCountryField } },
+    { skip: !permanentCountryField },
+  );
+
+  const { data: presentStatesData } = useFetchStatesDataQuery(
+    { filter: { country: presentCountryField } },
+    { skip: !presentCountryField },
+  );
+
+  const permanentStatesDropdownData = permanentStatesData?.data?.state?.map((option: string) => ({
+    value: option,
+    label: option,
+  }));
+
+  const presentStatesDropdownData = presentStatesData?.data?.state?.map((option: string) => ({
+    value: option,
+    label: option,
+  }));
 
   // const handleEditFormSubmit = async (values: any) => {
   // const response = await updateBasicDetails({ uid: uid || "", employee: values });
@@ -47,6 +85,9 @@ const EmployeeAddressContainer: React.FC = () => {
       toggleModalOpen={toggleModalOpen}
       isModalOpen={isModalOpen}
       addressDetailsData={addressDetailsData?.data}
+      countryDataDropdownData={countryDataDropdownData}
+      permanentStatesDropdownData={permanentStatesDropdownData}
+      presentStatesDropdownData={presentStatesDropdownData}
     />
   );
 };

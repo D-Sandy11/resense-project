@@ -2,7 +2,7 @@ import { createApi } from "@reduxjs/toolkit/query/react";
 import axiosBaseQuery from "@/axiosconfig/baseQuery";
 
 import { GET, PUT } from "@/utils/constants/apiConstants";
-import { ADDRESSES_URLS, EMPLOYEES_URL } from "@/utils/constants/urlConstant";
+import { ADDRESSES_URLS, EMPLOYEES_URL, REGIONS_URL } from "@/utils/constants/urlConstant";
 import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
 import {
   IEmployeeApiResponseData,
@@ -13,6 +13,11 @@ import {
 import { ISalutationsSingleFetchData } from "../../EmployeesSettings/Masters/Salutations/Salutations";
 import { IEmployeeApiResponse } from "@/features/Employees/EmployeesRecords/employeeRecord";
 import { IFetchAddressApiResponse } from "./Address/Address";
+import {
+  IFetchRegionResponse,
+  IFetchStatesRequest,
+  IFetchStatesResponse,
+} from "@/features/Settings/UniversityOrInstitute/universityOrInstitute";
 // import { IAddressCreatePayload } from "./Address/Address";
 // import {ADDRESSES_URLS}
 
@@ -61,6 +66,21 @@ const employeeBasicDetailsApi = createApi({
       providesTags: [EMPLOYEE_BASIC_DETAILS],
     }),
 
+    fetchCountryData: builder.query<IFetchRegionResponse, void>({
+      query: () => ({
+        url: REGIONS_URL,
+        method: GET,
+      }),
+    }),
+
+    fetchStatesData: builder.query<IFetchStatesResponse, IFetchStatesRequest>({
+      query: (data) => ({
+        url: REGIONS_URL,
+        method: GET,
+        data,
+      }),
+    }),
+
     // createAddressData: builder.mutation<, IAddressCreatePayload>({
     //   query: (data) => ({
     //     url: `${ADDRESS_URL}`,
@@ -78,6 +98,8 @@ export const {
   useUpdateBasicDetailsMutation,
   useGetEmployeeListDataQuery,
   useFetchAddressesDataQuery,
+  useFetchCountryDataQuery,
+  useFetchStatesDataQuery,
 } = employeeBasicDetailsApi;
 
 export default employeeBasicDetailsApi;

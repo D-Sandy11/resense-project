@@ -16,6 +16,9 @@ const EmployeeDetailsAddressComponent: React.FC<IEmployeeDetailsAddressComponent
   isModalOpen,
   toggleModalOpen,
   handleOnCancel,
+  countryDataDropdownData,
+  permanentStatesDropdownData,
+  presentStatesDropdownData,
   // handleFormSubmit,
   // initialValues,
 }) => {
@@ -33,7 +36,7 @@ const EmployeeDetailsAddressComponent: React.FC<IEmployeeDetailsAddressComponent
         <NewCustomModal
           form={form}
           formName={formName}
-          title={translator("employee.personalDetails.editPersonalDetails")}
+          title={"Create Addresses"}
           isOpen={isModalOpen}
           closable={false}
           footer={null}
@@ -48,6 +51,10 @@ const EmployeeDetailsAddressComponent: React.FC<IEmployeeDetailsAddressComponent
             form={form}
             isModalOpen={isModalOpen}
             toggleModalOpen={toggleModalOpen}
+            countryDataDropdownData={countryDataDropdownData}
+            permanentStatesDropdownData={permanentStatesDropdownData}
+            presentStatesDropdownData={presentStatesDropdownData}
+            // handleFormSubmit={}
           />
         </NewCustomModal>
       )}

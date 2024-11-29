@@ -1381,7 +1381,31 @@
       "update": "Update"
     },
     "address": {
-      "addressTab": "Address"
+      "addressTab": "Address",
+      "line1": "Address Line 1",
+      "line2": "Address Line 2",
+      "addReq": "Address is Required",
+      "entAddress": "Enter Address",
+      "entPinCode": "Enter PIN Code",
+      "entDistrict": "Enter District",
+      "distReq": "District is Required",
+      "district": "District",
+      "pinCode": "PIN Code",
+      "pinCodeRequired": "PIN Code is Required",
+      "pinCodeInvalid": "PIN Code is Invalid",
+      "rural": "Rural",
+      "urban": "Urban",
+      "semi-urban": "Semi-Urban",
+      "metroPolitan": "Metropolitan",
+      "selLocationCategory": "Select Location Category",
+      "locationCategory": "Location Category",
+      "locationCategoryReq": "Location Category is Required",
+      "country": "Country",
+      "selCountry": "Select Country",
+      "countryReq": "Please select a Country",
+      "state": "State",
+      "stateReq": "Please select a State",
+      "selState": "Select State"
     }
   },
   "customPreviewAndImport": {
