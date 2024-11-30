@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 export interface IEmployeeDetailsAddressComponent {
   toggleModalOpen: () => void;
   form: FormInstance;
@@ -8,8 +7,11 @@ export interface IEmployeeDetailsAddressComponent {
   countryDataDropdownData?: IValueLabel[];
   permanentStatesDropdownData?: IValueLabel[];
   presentStatesDropdownData?: IValueLabel[];
-  // handleFormSubmit: (values: any) => void;
-  // initialValues?: any;
+  handleOnCreateSubmit: (values: IAddressFormPayload) => Promise<void>;
+  handleOnEditSubmit: (values: IAddressFormPayload) => Promise<void>;
+  handleOnCancelEdit: () => void;
+  permanentAddressData?: IAddressItemResponse;
+  presentAddressData?: IAddressItemResponse;
 }
 
 export interface IEmployeeAddressModalBody {
@@ -17,16 +19,14 @@ export interface IEmployeeAddressModalBody {
   form: FormInstance;
   formName: string;
   isModalOpen: boolean;
-  // handleFormSubmit: (values: any) => void;
-  initialValues?: any;
+  handleFormSubmit: (values: IAddressFormPayload) => void;
   countryDataDropdownData?: IValueLabel[];
   permanentStatesDropdownData?: IValueLabel[];
   presentStatesDropdownData?: IValueLabel[];
 }
 
-// export interface ICreateAddressesPayload {}
-
 interface IAddress {
+  uid?: string;
   line1: string;
   line2: string;
   state: string;
@@ -38,6 +38,8 @@ interface IAddress {
 }
 
 interface IAddressCreatePayload {
+  addressable_type: string;
+  addressable_uid: string;
   addresses: IAddress[];
 }
 
@@ -74,4 +76,32 @@ interface IFetchAddressApiResponse {
 interface IValueLabel {
   value: string;
   label: string;
+}
+
+export interface ICreateAddressResponse {
+  success: boolean;
+  data: IAddressItemResponse;
+  message: string;
+}
+
+export interface IAddressFormPayload {
+  permanentLine1: string;
+  permanentLine2: string;
+  permanentDistrict: string;
+  permanentPinCode: string;
+  permanentLocationCategory: string;
+  permanentCountry: string;
+  permanentState: string;
+  sameAsPermanent: boolean;
+  presentLine1: string;
+  presentLine2: string;
+  presentDistrict: string;
+  presentPinCode: string;
+  presentLocationCategory: string;
+  presentCountry: string;
+  presentState: string;
+}
+
+export interface IAddressUpdatePayload {
+  addresses: IAddress[];
 }

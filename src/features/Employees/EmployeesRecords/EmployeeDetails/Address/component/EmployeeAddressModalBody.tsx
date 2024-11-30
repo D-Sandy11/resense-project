@@ -2,6 +2,7 @@ import React from "react";
 import { IEmployeeAddressModalBody } from "../Address";
 import {
   AntdCard,
+  AntdCheckbox,
   AntdCol,
   AntdFlex,
   AntdForm,
@@ -22,19 +23,37 @@ const { TextArea } = AntdInput;
 const EmployeeAddressModalBody: React.FC<IEmployeeAddressModalBody> = ({
   form,
   formName,
-  // handleFormSubmit,
-  initialValues,
+  handleFormSubmit,
   countryDataDropdownData,
   permanentStatesDropdownData,
   presentStatesDropdownData,
 }) => {
+  const syncPresentAddress = () => {
+    const isChecked = form.getFieldValue("sameAsPermanent");
+    if (isChecked) {
+      const permanentAddressFields = [
+        "permanentLine1",
+        "permanentLine2",
+        "permanentDistrict",
+        "permanentPinCode",
+        "permanentLocationCategory",
+        "permanentCountry",
+        "permanentState",
+      ];
+      const permanentValues = form.getFieldsValue(permanentAddressFields);
+      const presentAddressFields = permanentAddressFields.map((field) => field.replace("permanent", "present"));
+      const presentValues = Object.fromEntries(
+        presentAddressFields.map((key, index) => [key, permanentValues[permanentAddressFields[index]]]),
+      );
+      form.setFieldsValue(presentValues);
+    }
+  };
+
+  // Get the current value of "sameAsPermanent" checkbox
+  const isSameAsPermanent = AntdForm.useWatch("sameAsPermanent", form);
+
   return (
-    <AntdForm
-      form={form}
-      layout="vertical"
-      name={formName}
-      /*onFinish={handleFormSubmit}*/ initialValues={initialValues}
-    >
+    <AntdForm form={form} layout="vertical" name={formName} onFinish={handleFormSubmit}>
       <AntdFlex vertical={true}>
         <AntdCard className="rs-ord-add-card-custom">
           <AntdFlex vertical={true} gap={5} className="mt-1 mb-0">
@@ -45,19 +64,29 @@ const EmployeeAddressModalBody: React.FC<IEmployeeAddressModalBody> = ({
                 <CustomAsteriskMark value={translator("employee.address.line1")} />
                 <Item
                   name="permanentLine1"
-                  initialValue={initialValues?.permanentLine1}
                   rules={[{ required: true, message: translator("employee.address.addReq") }]}
                   validateTrigger={["onChange", "onBlur"]}
                 >
-                  <TextArea placeholder={translator("employee.address.entAddress")} />
+                  <TextArea
+                    placeholder={translator("employee.address.entAddress")}
+                    onChange={() => {
+                      syncPresentAddress();
+                    }}
+                  />
                 </Item>
               </AntdCol>
 
               {/* Address Line 2 */}
               <AntdCol span={12} className="mb-0">
                 <Text className="fs-3 form-label-text d-block mb-0.25">{translator("employee.address.line2")}</Text>
-                <Item name="permanentLine2" initialValue={initialValues?.permanentLine2}>
-                  <TextArea placeholder={translator("employee.address.entAddress")} />
+                <Item name="permanentLine2">
+                  <TextArea
+                    placeholder={translator("employee.address.entAddress")}
+                    onChange={() => {
+                      syncPresentAddress();
+                    }}
+                    // onChange={handlePermanentAddressChange}
+                  />
                 </Item>
               </AntdCol>
             </AntdRow>
@@ -68,11 +97,15 @@ const EmployeeAddressModalBody: React.FC<IEmployeeAddressModalBody> = ({
                 <CustomAsteriskMark value={translator("employee.address.district")} />
                 <Item
                   name="permanentDistrict"
-                  initialValue={initialValues?.permanentDistrict}
                   validateTrigger={["onChange", "onBlur"]}
                   rules={[{ required: true, message: translator("employee.address.distReq") }]}
                 >
-                  <AntdInput placeholder={translator("employee.address.entDistrict")} />
+                  <AntdInput
+                    placeholder={translator("employee.address.entDistrict")}
+                    onChange={() => {
+                      syncPresentAddress();
+                    }}
+                  />
                 </Item>
               </AntdCol>
 
@@ -92,9 +125,13 @@ const EmployeeAddressModalBody: React.FC<IEmployeeAddressModalBody> = ({
                       message: translator("employee.address.pinCodeInvalid"),
                     },
                   ]}
-                  initialValue={initialValues?.permanentLine2}
                 >
-                  <AntdInput placeholder={translator("employee.address.entPinCode")} />
+                  <AntdInput
+                    placeholder={translator("employee.address.entPinCode")}
+                    onChange={() => {
+                      syncPresentAddress();
+                    }}
+                  />
                 </Item>
               </AntdCol>
             </AntdRow>
@@ -105,7 +142,6 @@ const EmployeeAddressModalBody: React.FC<IEmployeeAddressModalBody> = ({
                 <CustomAsteriskMark value={translator("employee.address.locationCategory")} />
                 <Item
                   name="permanentLocationCategory"
-                  initialValue={initialValues?.permanentLocationCategory}
                   rules={[{ required: true, message: translator("employee.address.locationCategoryReq") }]}
                   validateTrigger={["onChange", "onBlur"]}
                 >
@@ -115,6 +151,9 @@ const EmployeeAddressModalBody: React.FC<IEmployeeAddressModalBody> = ({
                     filterOption={(input, option) => {
                       const label = String(option?.label);
                       return label.toLowerCase().includes(input.toLowerCase());
+                    }}
+                    onChange={() => {
+                      syncPresentAddress();
                     }}
                     showSearch
                   />
@@ -128,7 +167,6 @@ const EmployeeAddressModalBody: React.FC<IEmployeeAddressModalBody> = ({
                 <CustomAsteriskMark value={translator("employee.address.country")} />
                 <Item
                   name="permanentCountry"
-                  initialValue={initialValues?.permanentCountry}
                   rules={[{ required: true, message: translator("employee.address.countryReq") }]}
                   validateTrigger={["onChange", "onBlur"]}
                 >
@@ -141,6 +179,7 @@ const EmployeeAddressModalBody: React.FC<IEmployeeAddressModalBody> = ({
                     }}
                     onChange={() => {
                       form.setFieldsValue({ permanentState: undefined });
+                      syncPresentAddress();
                     }}
                     showSearch
                   />
@@ -151,7 +190,6 @@ const EmployeeAddressModalBody: React.FC<IEmployeeAddressModalBody> = ({
                 <CustomAsteriskMark value={translator("employee.address.state")} />
                 <Item
                   name="permanentState"
-                  initialValue={initialValues?.permanentState}
                   rules={[{ required: true, message: translator("employee.address.stateReq") }]}
                   validateTrigger={["onChange", "onBlur"]}
                 >
@@ -163,12 +201,25 @@ const EmployeeAddressModalBody: React.FC<IEmployeeAddressModalBody> = ({
                       return label.toLowerCase().includes(input.toLowerCase());
                     }}
                     showSearch
+                    onChange={() => {
+                      syncPresentAddress();
+                    }}
                   />
                 </Item>
               </AntdCol>
             </AntdRow>
           </AntdFlex>
         </AntdCard>
+
+        <Item name="sameAsPermanent" valuePropName="checked">
+          <AntdCheckbox
+            onChange={() => {
+              syncPresentAddress();
+            }}
+          >
+            {translator("employee.address.sameAsPermanent")}
+          </AntdCheckbox>
+        </Item>
 
         <AntdCard className="rs-ord-add-card-custom">
           {/* Present Address */}
@@ -179,19 +230,18 @@ const EmployeeAddressModalBody: React.FC<IEmployeeAddressModalBody> = ({
                 <CustomAsteriskMark value={translator("employee.address.line1")} />
                 <Item
                   name="presentLine1"
-                  initialValue={initialValues?.presentLine1}
                   rules={[{ required: true, message: translator("employee.address.addReq") }]}
                   validateTrigger={["onChange", "onBlur"]}
                 >
-                  <TextArea placeholder={translator("employee.address.entAddress")} />
+                  <TextArea placeholder={translator("employee.address.entAddress")} disabled={isSameAsPermanent} />
                 </Item>
               </AntdCol>
               {/* Address Line 2 */}
               <AntdCol span={12} className="mb-0">
                 {/* <CustomAsteriskMark value={translator("employee.address.line2")} /> */}
                 <Text className="fs-3 form-label-text d-block mb-0.25">{translator("employee.address.line2")}</Text>
-                <Item name="presentLine2" initialValue={initialValues?.permanentLine2}>
-                  <TextArea placeholder={translator("employee.address.entAddress")} />
+                <Item name="presentLine2">
+                  <TextArea placeholder={translator("employee.address.entAddress")} disabled={isSameAsPermanent} />
                 </Item>
               </AntdCol>
             </AntdRow>
@@ -202,11 +252,10 @@ const EmployeeAddressModalBody: React.FC<IEmployeeAddressModalBody> = ({
                 <CustomAsteriskMark value={translator("employee.address.district")} />
                 <Item
                   name="presentDistrict"
-                  initialValue={initialValues?.permanentDistrict}
                   rules={[{ required: true, message: translator("employee.address.distReq") }]}
                   validateTrigger={["onChange", "onBlur"]}
                 >
-                  <AntdInput placeholder={translator("employee.address.entDistrict")} />
+                  <AntdInput placeholder={translator("employee.address.entDistrict")} disabled={isSameAsPermanent} />
                 </Item>
               </AntdCol>
 
@@ -215,7 +264,6 @@ const EmployeeAddressModalBody: React.FC<IEmployeeAddressModalBody> = ({
                 <CustomAsteriskMark value={translator("employee.address.pinCode")} />
                 <Item
                   name="presentPinCode"
-                  initialValue={initialValues?.permanentLine2}
                   validateTrigger={["onChange", "onBlur"]}
                   rules={[
                     {
@@ -228,7 +276,7 @@ const EmployeeAddressModalBody: React.FC<IEmployeeAddressModalBody> = ({
                     },
                   ]}
                 >
-                  <AntdInput placeholder={translator("employee.address.entPinCode")} />
+                  <AntdInput placeholder={translator("employee.address.entPinCode")} disabled={isSameAsPermanent} />
                 </Item>
               </AntdCol>
             </AntdRow>
@@ -239,7 +287,6 @@ const EmployeeAddressModalBody: React.FC<IEmployeeAddressModalBody> = ({
                 <CustomAsteriskMark value={translator("employee.address.locationCategory")} />
                 <Item
                   name="presentLocationCategory"
-                  initialValue={initialValues?.permanentLocationCategory}
                   rules={[{ required: true, message: translator("employee.address.locationCategoryReq") }]}
                   validateTrigger={["onChange", "onBlur"]}
                 >
@@ -251,6 +298,7 @@ const EmployeeAddressModalBody: React.FC<IEmployeeAddressModalBody> = ({
                       return label.toLowerCase().includes(input.toLowerCase());
                     }}
                     showSearch
+                    disabled={isSameAsPermanent}
                   />
                 </Item>
               </AntdCol>
@@ -262,7 +310,6 @@ const EmployeeAddressModalBody: React.FC<IEmployeeAddressModalBody> = ({
                 <CustomAsteriskMark value={translator("employee.address.country")} />
                 <Item
                   name="presentCountry"
-                  initialValue={initialValues?.presentCountry}
                   rules={[{ required: true, message: translator("employee.address.countryReq") }]}
                   validateTrigger={["onChange", "onBlur"]}
                 >
@@ -277,6 +324,7 @@ const EmployeeAddressModalBody: React.FC<IEmployeeAddressModalBody> = ({
                       form.setFieldsValue({ presentState: undefined });
                     }}
                     showSearch
+                    disabled={isSameAsPermanent}
                   />
                 </Item>
               </AntdCol>
@@ -285,7 +333,6 @@ const EmployeeAddressModalBody: React.FC<IEmployeeAddressModalBody> = ({
                 <CustomAsteriskMark value={translator("employee.address.state")} />
                 <Item
                   name="presentState"
-                  initialValue={initialValues?.presentCountry}
                   rules={[{ required: true, message: translator("employee.address.stateReq") }]}
                   validateTrigger={["onChange", "onBlur"]}
                 >
@@ -297,6 +344,7 @@ const EmployeeAddressModalBody: React.FC<IEmployeeAddressModalBody> = ({
                       return label.toLowerCase().includes(input.toLowerCase());
                     }}
                     showSearch
+                    disabled={isSameAsPermanent}
                   />
                 </Item>
               </AntdCol>

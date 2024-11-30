@@ -1405,7 +1405,10 @@
       "countryReq": "Please select a Country",
       "state": "State",
       "stateReq": "Please select a State",
-      "selState": "Select State"
+      "selState": "Select State",
+      "sameAsPermanent": "Same as Permanent",
+      "permanentAddress": "Permanent Address",
+      "presentAddress": "Present Address"
     }
   },
   "customPreviewAndImport": {

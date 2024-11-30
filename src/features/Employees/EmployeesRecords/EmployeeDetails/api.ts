@@ -1,7 +1,7 @@
 import { createApi } from "@reduxjs/toolkit/query/react";
 import axiosBaseQuery from "@/axiosconfig/baseQuery";
 
-import { GET, PUT } from "@/utils/constants/apiConstants";
+import { GET, POST, PUT } from "@/utils/constants/apiConstants";
 import { ADDRESSES_URLS, EMPLOYEES_URL, REGIONS_URL } from "@/utils/constants/urlConstant";
 import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
 import {
@@ -12,7 +12,12 @@ import {
 } from "./EmployeeDetails";
 import { ISalutationsSingleFetchData } from "../../EmployeesSettings/Masters/Salutations/Salutations";
 import { IEmployeeApiResponse } from "@/features/Employees/EmployeesRecords/employeeRecord";
-import { IFetchAddressApiResponse } from "./Address/Address";
+import {
+  IAddressCreatePayload,
+  IAddressUpdatePayload,
+  ICreateAddressResponse,
+  IFetchAddressApiResponse,
+} from "./Address/Address";
 import {
   IFetchRegionResponse,
   IFetchStatesRequest,
@@ -81,15 +86,35 @@ const employeeBasicDetailsApi = createApi({
       }),
     }),
 
-    // createAddressData: builder.mutation<, IAddressCreatePayload>({
-    //   query: (data) => ({
-    //     url: `${ADDRESS_URL}`,
-    //     method: POST,
-    //     data: {address: data},
+    createAddressData: builder.mutation<ICreateAddressResponse, IAddressCreatePayload>({
+      query: (data) => ({
+        url: `${ADDRESS_URL}`,
+        method: POST,
+        data: { address: data },
+        showSuccesNotification: true,
+      }),
+      invalidatesTags: [EMPLOYEE_BASIC_DETAILS],
+    }),
+
+    updateAddressData: builder.mutation<ICreateAddressResponse, { uid: string; addressData: IAddressUpdatePayload }>({
+      query: ({ uid, addressData }) => ({
+        url: `${ADDRESS_URL}/${uid}`,
+        method: PUT,
+        data: { address: addressData },
+        showSuccesNotification: true,
+      }),
+      invalidatesTags: [EMPLOYEE_BASIC_DETAILS],
+    }),
+
+    // updateAddressData: builder.mutation<IAddressUpdatePayload, { uid: string; address: IAddressUpdatePayload }>,({
+    //   query: ({ uid, employee }) => ({
+    //     url: `${EMPLOYEES_URL}/${uid}`,
+    //     method: PUT,
+    //     data: { employee: employee },
     //     showSuccesNotification: true,
     //   }),
     //   invalidatesTags: [EMPLOYEE_BASIC_DETAILS],
-    // })
+    // }),
   }),
 });
 
@@ -100,6 +125,8 @@ export const {
   useFetchAddressesDataQuery,
   useFetchCountryDataQuery,
   useFetchStatesDataQuery,
+  useCreateAddressDataMutation,
+  useUpdateAddressDataMutation,
 } = employeeBasicDetailsApi;
 
 export default employeeBasicDetailsApi;

@@ -49,7 +49,7 @@ const EmployeeBasicDetailsModalBody: React.FC<IEmployeeBasicDetailsModalBody> = 
         <AntdFlex vertical={true} gap={5} className="mt-1 mb-0">
           <AntdRow gutter={152} className="px-0.5 mb-0">
             <AntdCol span={12} className="mb-0">
-              {employeeFormFields?.salutation_uid.is_require ? (
+              {employeeFormFields?.salutation_uid?.is_require ? (
                 <CustomAsteriskMark value={translator("employee.basicDetails.salutation")} />
               ) : (
                 <Text className="fs-3 form-label-text d-block mb-0.25">
@@ -60,7 +60,7 @@ const EmployeeBasicDetailsModalBody: React.FC<IEmployeeBasicDetailsModalBody> = 
                 name="salutation_uid"
                 initialValue={initialValues?.salutation}
                 rules={[
-                  ...(employeeFormFields?.salutation_uid.is_require
+                  ...(employeeFormFields?.salutation_uid?.is_require
                     ? validationSchema().salutation_uid
                     : [validationSchema().salutation_uid[1]]),
                 ]}
@@ -74,7 +74,7 @@ const EmployeeBasicDetailsModalBody: React.FC<IEmployeeBasicDetailsModalBody> = 
 
             <AntdCol span={12} className="mb-0">
               {/* First Name */}
-              {employeeFormFields?.first_name.is_require ? (
+              {employeeFormFields?.first_name?.is_require ? (
                 <CustomAsteriskMark value={translator("employee.basicDetails.firstName")} />
               ) : (
                 <Text className="fs-3 form-label-text d-block mb-0.25">
@@ -85,7 +85,7 @@ const EmployeeBasicDetailsModalBody: React.FC<IEmployeeBasicDetailsModalBody> = 
                 name="first_name"
                 initialValue={initialValues?.first_name}
                 rules={[
-                  ...(employeeFormFields?.first_name.is_require
+                  ...(employeeFormFields?.first_name?.is_require
                     ? validationSchema().first_name
                     : [validationSchema().first_name[1]]),
                 ]}
@@ -99,7 +99,7 @@ const EmployeeBasicDetailsModalBody: React.FC<IEmployeeBasicDetailsModalBody> = 
           <AntdRow gutter={152} className="px-0.5 mb-0">
             {/* Middle Name */}
             <AntdCol span={12} className="mb-0">
-              {employeeFormFields?.middle_name.is_require ? (
+              {employeeFormFields?.middle_name?.is_require ? (
                 <CustomAsteriskMark value={translator("employee.basicDetails.middleName")} />
               ) : (
                 <Text className="fs-3 form-label-text d-block mb-0.25">
@@ -110,7 +110,7 @@ const EmployeeBasicDetailsModalBody: React.FC<IEmployeeBasicDetailsModalBody> = 
                 name="middle_name"
                 initialValue={initialValues?.middle_name}
                 rules={[
-                  ...(employeeFormFields?.middle_name.is_require
+                  ...(employeeFormFields?.middle_name?.is_require
                     ? validationSchema().middle_name
                     : [validationSchema().middle_name[1]]),
                 ]}
@@ -121,7 +121,7 @@ const EmployeeBasicDetailsModalBody: React.FC<IEmployeeBasicDetailsModalBody> = 
 
             {/* Last Name */}
             <AntdCol span={12} className="mb-0">
-              {employeeFormFields?.last_name.is_require ? (
+              {employeeFormFields?.last_name?.is_require ? (
                 <CustomAsteriskMark value={translator("employee.basicDetails.lastName")} />
               ) : (
                 <Text className="fs-3 form-label-text d-block mb-0.25">
@@ -132,7 +132,7 @@ const EmployeeBasicDetailsModalBody: React.FC<IEmployeeBasicDetailsModalBody> = 
                 name="last_name"
                 initialValue={initialValues?.last_name}
                 rules={[
-                  ...(employeeFormFields?.last_name.is_require
+                  ...(employeeFormFields?.last_name?.is_require
                     ? validationSchema().last_name
                     : [validationSchema().last_name[1]]),
                 ]}
@@ -145,7 +145,7 @@ const EmployeeBasicDetailsModalBody: React.FC<IEmployeeBasicDetailsModalBody> = 
           {/* Gender */}
           <AntdRow gutter={152} className="px-0.5 mb-0">
             <AntdCol span={12} className="mb-0">
-              {employeeFormFields?.gender_uid.is_require ? (
+              {employeeFormFields?.gender_uid?.is_require ? (
                 <CustomAsteriskMark value={translator("employee.basicDetails.gender")} />
               ) : (
                 <Text className="fs-3 form-label-text d-block mb-0.25">
@@ -156,7 +156,7 @@ const EmployeeBasicDetailsModalBody: React.FC<IEmployeeBasicDetailsModalBody> = 
                 name="gender_uid"
                 initialValue={initialValues?.gender_uid}
                 rules={[
-                  ...(employeeFormFields?.gender_uid.is_require
+                  ...(employeeFormFields?.gender_uid?.is_require
                     ? validationSchema().gender
                     : [validationSchema().gender[1]]),
                 ]}
@@ -167,7 +167,7 @@ const EmployeeBasicDetailsModalBody: React.FC<IEmployeeBasicDetailsModalBody> = 
 
             {/* Display Name */}
             <AntdCol span={12} className="mb-0">
-              {employeeFormFields?.display_name.is_require ? (
+              {employeeFormFields?.display_name?.is_require ? (
                 <CustomAsteriskMark value={translator("employee.basicDetails.displayName")} />
               ) : (
                 <Text className="fs-3 form-label-text d-block mb-0.25">
@@ -177,7 +177,7 @@ const EmployeeBasicDetailsModalBody: React.FC<IEmployeeBasicDetailsModalBody> = 
               <Item
                 name="display_name"
                 rules={[
-                  ...(employeeFormFields?.display_name.is_require
+                  ...(employeeFormFields?.display_name?.is_require
                     ? validationSchema().display_name
                     : [validationSchema().display_name[1]]),
                 ]}
@@ -201,7 +201,7 @@ const EmployeeBasicDetailsModalBody: React.FC<IEmployeeBasicDetailsModalBody> = 
           <AntdRow gutter={152} className="px-0.5 mb-0.25">
             {/* Mobile Number */}
             <AntdCol span={12} className="mb-0">
-              {employeeFormFields?.mobile.is_require ? (
+              {employeeFormFields?.mobile?.is_require ? (
                 <CustomAsteriskMark value={translator("employee.basicDetails.mobNum")} />
               ) : (
                 <Text className="fs-3 form-label-text d-block">{translator("employee.basicDetails.mobNum")}</Text>
@@ -210,7 +210,7 @@ const EmployeeBasicDetailsModalBody: React.FC<IEmployeeBasicDetailsModalBody> = 
                 name="mobile"
                 initialValue={initialValues?.mobile}
                 rules={[
-                  ...(employeeFormFields?.mobile.is_require
+                  ...(employeeFormFields?.mobile?.is_require
                     ? validationSchema().mobile_no
                     : [validationSchema().mobile_no[1]]),
                 ]}
@@ -222,7 +222,7 @@ const EmployeeBasicDetailsModalBody: React.FC<IEmployeeBasicDetailsModalBody> = 
             {/* Alternate Mobile Number */}
             {/* alternative_mobile_no */}
             <AntdCol span={12} className="mb-0">
-              {employeeFormFields?.alternate_mobile.is_require ? (
+              {employeeFormFields?.alternate_mobile?.is_require ? (
                 <CustomAsteriskMark value={translator("employee.basicDetails.altMobNum")} />
               ) : (
                 <Text className="fs-3 form-label-text d-block">{translator("employee.basicDetails.altMobNum")}</Text>
@@ -231,7 +231,7 @@ const EmployeeBasicDetailsModalBody: React.FC<IEmployeeBasicDetailsModalBody> = 
                 name="alternate_mobile"
                 initialValue={initialValues?.alternate_mobile}
                 rules={[
-                  ...(employeeFormFields?.alternate_mobile.is_require
+                  ...(employeeFormFields?.alternate_mobile?.is_require
                     ? validationSchema().alternative_mobile_no
                     : [validationSchema().alternative_mobile_no[1]]),
                 ]}
@@ -244,7 +244,7 @@ const EmployeeBasicDetailsModalBody: React.FC<IEmployeeBasicDetailsModalBody> = 
           <AntdRow gutter={152} className="px-0.5 mb-0.25">
             {/* Personal Email Id */}
             <AntdCol span={12} className="mb-0">
-              {employeeFormFields?.personal_email.is_require ? (
+              {employeeFormFields?.personal_email?.is_require ? (
                 <CustomAsteriskMark value={translator("employee.basicDetails.personalEmail")} />
               ) : (
                 <Text className="fs-3 form-label-text d-block">
@@ -256,7 +256,7 @@ const EmployeeBasicDetailsModalBody: React.FC<IEmployeeBasicDetailsModalBody> = 
                 className="mb-0"
                 initialValue={initialValues?.personal_email}
                 rules={[
-                  ...(employeeFormFields?.personal_email.is_require
+                  ...(employeeFormFields?.personal_email?.is_require
                     ? validationSchema().personal_email
                     : [validationSchema().personal_email[1]]),
                 ]}
@@ -267,7 +267,7 @@ const EmployeeBasicDetailsModalBody: React.FC<IEmployeeBasicDetailsModalBody> = 
 
             {/* Official Email id */}
             <AntdCol span={12} className="mb-0">
-              {employeeFormFields?.official_email.is_require ? (
+              {employeeFormFields?.official_email?.is_require ? (
                 <CustomAsteriskMark value={translator("employee.basicDetails.personalEmail")} />
               ) : (
                 <Text className="fs-3 form-label-text d-block">
@@ -279,7 +279,7 @@ const EmployeeBasicDetailsModalBody: React.FC<IEmployeeBasicDetailsModalBody> = 
                 className="mb-0"
                 initialValue={initialValues?.official_email}
                 rules={[
-                  ...(employeeFormFields?.official_email.is_require
+                  ...(employeeFormFields?.official_email?.is_require
                     ? validationSchema().official_email
                     : [validationSchema().official_email[1]]),
                 ]}

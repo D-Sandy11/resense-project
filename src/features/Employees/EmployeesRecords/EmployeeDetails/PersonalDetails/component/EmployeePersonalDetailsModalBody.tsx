@@ -106,7 +106,7 @@ const EmployeePersonalDetailsModalBody: React.FC<IEmployeePersonalDetailsModalBo
           <AntdRow gutter={152} className="px-0.5 mb-0">
             {/* Birth Date */}
             <AntdCol span={12} className="mb-0">
-              {employeeFormFields?.birth_date.is_require ? (
+              {employeeFormFields?.birth_date?.is_require ? (
                 <CustomAsteriskMark value={translator("employee.personalDetails.dateOfBirth")} />
               ) : (
                 <Text className="fs-3 form-label-text d-block mb-0.25">
@@ -128,7 +128,7 @@ const EmployeePersonalDetailsModalBody: React.FC<IEmployeePersonalDetailsModalBo
 
             {/* Mother Tongue */}
             <AntdCol span={12} className="mb-0">
-              {employeeFormFields?.mother_tongue_uid.is_require ? (
+              {employeeFormFields?.mother_tongue_uid?.is_require ? (
                 <CustomAsteriskMark value={translator("employee.personalDetails.motherTongue")} />
               ) : (
                 <Text className="fs-3 form-label-text d-block mb-0.25">
@@ -139,7 +139,7 @@ const EmployeePersonalDetailsModalBody: React.FC<IEmployeePersonalDetailsModalBo
                 name="mother_tongue_uid"
                 initialValue={initialValues?.mother_tongue_uid}
                 rules={[
-                  ...(employeeFormFields?.mother_tongue_uid.is_require
+                  ...(employeeFormFields?.mother_tongue_uid?.is_require
                     ? validationSchema().mother_tongue
                     : [validationSchema().mother_tongue[1]]),
                 ]}
@@ -161,7 +161,7 @@ const EmployeePersonalDetailsModalBody: React.FC<IEmployeePersonalDetailsModalBo
           <AntdRow gutter={152} className="px-0.5 mb-0">
             {/* Place Of birth */}
             <AntdCol span={12} className="mb-0">
-              {employeeFormFields?.birth_place.is_require ? (
+              {employeeFormFields?.birth_place?.is_require ? (
                 <CustomAsteriskMark value={translator("employee.personalDetails.placeOfBirth")} />
               ) : (
                 <Text className="fs-3 form-label-text d-block mb-0.25">
@@ -172,7 +172,7 @@ const EmployeePersonalDetailsModalBody: React.FC<IEmployeePersonalDetailsModalBo
                 name="birth_place"
                 initialValue={initialValues?.birth_place}
                 rules={[
-                  ...(employeeFormFields?.birth_place.is_require
+                  ...(employeeFormFields?.birth_place?.is_require
                     ? validationSchema().birth_place
                     : [validationSchema().birth_place[1]]),
                 ]}
@@ -183,7 +183,7 @@ const EmployeePersonalDetailsModalBody: React.FC<IEmployeePersonalDetailsModalBo
 
             {/* Religion */}
             <AntdCol span={12} className="mb-0">
-              {employeeFormFields?.religion_uid.is_require ? (
+              {employeeFormFields?.religion_uid?.is_require ? (
                 <CustomAsteriskMark value={translator("employee.personalDetails.religion")} />
               ) : (
                 <Text className="fs-3 form-label-text d-block mb-0.25">
@@ -194,7 +194,7 @@ const EmployeePersonalDetailsModalBody: React.FC<IEmployeePersonalDetailsModalBo
                 name="religion_uid"
                 initialValue={initialValues?.religion_uid}
                 rules={[
-                  ...(employeeFormFields?.religion_uid.is_require
+                  ...(employeeFormFields?.religion_uid?.is_require
                     ? validationSchema().religion
                     : [validationSchema().religion[1]]),
                 ]}
@@ -216,7 +216,7 @@ const EmployeePersonalDetailsModalBody: React.FC<IEmployeePersonalDetailsModalBo
           <AntdRow gutter={152} className="px-0.5 mb-0">
             {/* Nationality */}
             <AntdCol span={12} className="mb-0">
-              {employeeFormFields?.nationality.is_require ? (
+              {employeeFormFields?.nationality?.is_require ? (
                 <CustomAsteriskMark value={translator("employee.personalDetails.nationality")} />
               ) : (
                 <Text className="fs-3 form-label-text d-block mb-0.25">
@@ -227,7 +227,7 @@ const EmployeePersonalDetailsModalBody: React.FC<IEmployeePersonalDetailsModalBo
                 name="nationality"
                 initialValue={initialValues?.nationality}
                 rules={[
-                  ...(employeeFormFields?.nationality.is_require
+                  ...(employeeFormFields?.nationality?.is_require
                     ? validationSchema().nationality
                     : [validationSchema().nationality[1]]),
                 ]}
@@ -238,7 +238,7 @@ const EmployeePersonalDetailsModalBody: React.FC<IEmployeePersonalDetailsModalBo
 
             {/* Caste */}
             <AntdCol span={12} className="mb-0">
-              {employeeFormFields?.caste_uid.is_require ? (
+              {employeeFormFields?.caste_uid?.is_require ? (
                 <CustomAsteriskMark value={translator("employee.personalDetails.caste")} />
               ) : (
                 <Text className="fs-3 form-label-text d-block mb-0.25">
@@ -249,7 +249,7 @@ const EmployeePersonalDetailsModalBody: React.FC<IEmployeePersonalDetailsModalBo
                 name="caste_uid"
                 initialValue={initialValues?.caste_uid}
                 rules={[
-                  ...(employeeFormFields?.caste_uid.is_require
+                  ...(employeeFormFields?.caste_uid?.is_require
                     ? validationSchema().caste
                     : [validationSchema().caste[1]]),
                 ]}
@@ -271,7 +271,7 @@ const EmployeePersonalDetailsModalBody: React.FC<IEmployeePersonalDetailsModalBo
           <AntdRow gutter={152} className="px-0.5 mb-0">
             {/* Father's Name */}
             <AntdCol span={12} className="mb-0">
-              {employeeFormFields?.father_name.is_require ? (
+              {employeeFormFields?.father_name?.is_require ? (
                 <CustomAsteriskMark value={translator("employee.personalDetails.fathersName")} />
               ) : (
                 <Text className="fs-3 form-label-text d-block mb-0.25">
@@ -282,7 +282,7 @@ const EmployeePersonalDetailsModalBody: React.FC<IEmployeePersonalDetailsModalBo
                 name="father_name"
                 initialValue={initialValues?.father_name}
                 rules={[
-                  ...(employeeFormFields?.father_name.is_require
+                  ...(employeeFormFields?.father_name?.is_require
                     ? validationSchema().father_name
                     : [validationSchema().father_name[1]]),
                 ]}
@@ -293,7 +293,7 @@ const EmployeePersonalDetailsModalBody: React.FC<IEmployeePersonalDetailsModalBo
 
             {/* Caste Category */}
             <AntdCol span={12} className="mb-0">
-              {employeeFormFields?.caste_category_uid.is_require ? (
+              {employeeFormFields?.caste_category_uid?.is_require ? (
                 <CustomAsteriskMark value={translator("employee.personalDetails.casteCategory")} />
               ) : (
                 <Text className="fs-3 form-label-text d-block mb-0.25">
@@ -304,7 +304,7 @@ const EmployeePersonalDetailsModalBody: React.FC<IEmployeePersonalDetailsModalBo
                 name="caste_category_uid"
                 initialValue={initialValues?.caste_category_uid}
                 rules={[
-                  ...(employeeFormFields?.caste_category_uid.is_require
+                  ...(employeeFormFields?.caste_category_uid?.is_require
                     ? validationSchema().caste_category
                     : [validationSchema().caste_category[1]]),
                 ]}
@@ -326,7 +326,7 @@ const EmployeePersonalDetailsModalBody: React.FC<IEmployeePersonalDetailsModalBo
           <AntdRow gutter={152} className="px-0.5 mb-0">
             {/* Mother's Name */}
             <AntdCol span={12} className="mb-0">
-              {employeeFormFields?.mother_name.is_require ? (
+              {employeeFormFields?.mother_name?.is_require ? (
                 <CustomAsteriskMark value={translator("employee.personalDetails.mothersName")} />
               ) : (
                 <Text className="fs-3 form-label-text d-block mb-0.25">
@@ -337,7 +337,7 @@ const EmployeePersonalDetailsModalBody: React.FC<IEmployeePersonalDetailsModalBo
                 name="mother_name"
                 initialValue={initialValues?.mother_name}
                 rules={[
-                  ...(employeeFormFields?.mother_name.is_require
+                  ...(employeeFormFields?.mother_name?.is_require
                     ? validationSchema().mother_name
                     : [validationSchema().mother_name[1]]),
                 ]}
@@ -348,7 +348,7 @@ const EmployeePersonalDetailsModalBody: React.FC<IEmployeePersonalDetailsModalBo
 
             {/* Sub-caste */}
             <AntdCol span={12} className="mb-0">
-              {employeeFormFields?.sub_caste.is_require ? (
+              {employeeFormFields?.sub_caste?.is_require ? (
                 <CustomAsteriskMark value={translator("employee.personalDetails.subCaste")} />
               ) : (
                 <Text className="fs-3 form-label-text d-block mb-0.25">
@@ -359,7 +359,7 @@ const EmployeePersonalDetailsModalBody: React.FC<IEmployeePersonalDetailsModalBo
                 name="sub_caste"
                 initialValue={initialValues?.sub_caste}
                 rules={[
-                  ...(employeeFormFields?.sub_caste.is_require
+                  ...(employeeFormFields?.sub_caste?.is_require
                     ? validationSchema().sub_caste
                     : [validationSchema().sub_caste[1]]),
                 ]}
@@ -373,7 +373,7 @@ const EmployeePersonalDetailsModalBody: React.FC<IEmployeePersonalDetailsModalBo
           <AntdRow gutter={152} className="px-0.5 mb-0">
             {/* Spouse's Name */}
             <AntdCol span={12} className="mb-0">
-              {employeeFormFields?.spouse_name.is_require ? (
+              {employeeFormFields?.spouse_name?.is_require ? (
                 <CustomAsteriskMark value={translator("employee.personalDetails.spousesName")} />
               ) : (
                 <Text className="fs-3 form-label-text d-block mb-0.25">
@@ -384,7 +384,7 @@ const EmployeePersonalDetailsModalBody: React.FC<IEmployeePersonalDetailsModalBo
                 name="spouse_name"
                 initialValue={initialValues?.spouse_name}
                 rules={[
-                  ...(employeeFormFields?.spouse_name.is_require
+                  ...(employeeFormFields?.spouse_name?.is_require
                     ? validationSchema().spouse_name
                     : [validationSchema().spouse_name[1]]),
                 ]}
@@ -395,7 +395,7 @@ const EmployeePersonalDetailsModalBody: React.FC<IEmployeePersonalDetailsModalBo
 
             {/* Height in cm */}
             <AntdCol span={12} className="mb-0">
-              {employeeFormFields?.height_in_cm.is_require ? (
+              {employeeFormFields?.height_in_cm?.is_require ? (
                 <CustomAsteriskMark value={translator("employee.personalDetails.heightInCm")} />
               ) : (
                 <Text className="fs-3 form-label-text d-block mb-0.25">
@@ -406,7 +406,7 @@ const EmployeePersonalDetailsModalBody: React.FC<IEmployeePersonalDetailsModalBo
                 name="height_in_cm"
                 initialValue={initialValues?.height_in_cm}
                 rules={[
-                  ...(employeeFormFields?.height_in_cm.is_require
+                  ...(employeeFormFields?.height_in_cm?.is_require
                     ? validationSchema().height_in_cm
                     : [validationSchema().height_in_cm[1]]),
                 ]}
@@ -420,7 +420,7 @@ const EmployeePersonalDetailsModalBody: React.FC<IEmployeePersonalDetailsModalBo
           <AntdRow gutter={152} className="px-0.5 mb-0">
             {/* Marital Status dropdown */}
             <AntdCol span={12} className="mb-0">
-              {employeeFormFields?.marital_status_uid.is_require ? (
+              {employeeFormFields?.marital_status_uid?.is_require ? (
                 <CustomAsteriskMark value={translator("employee.personalDetails.maritalStatus")} />
               ) : (
                 <Text className="fs-3 form-label-text d-block mb-0.25">
@@ -431,7 +431,7 @@ const EmployeePersonalDetailsModalBody: React.FC<IEmployeePersonalDetailsModalBo
                 name="marital_status_uid"
                 initialValue={initialValues?.marital_status_uid}
                 rules={[
-                  ...(employeeFormFields?.marital_status_uid.is_require
+                  ...(employeeFormFields?.marital_status_uid?.is_require
                     ? validationSchema().marital_status
                     : [validationSchema().marital_status[1]]),
                 ]}
@@ -450,7 +450,7 @@ const EmployeePersonalDetailsModalBody: React.FC<IEmployeePersonalDetailsModalBo
 
             {/* Handicapped */}
             <AntdCol span={12} className="mb-0">
-              {employeeFormFields?.handicapped.is_require ? (
+              {employeeFormFields?.handicapped?.is_require ? (
                 <CustomAsteriskMark value={translator("employee.personalDetails.handicapped")} />
               ) : (
                 <Text className="fs-3 form-label-text d-block mb-0.25">
@@ -461,7 +461,7 @@ const EmployeePersonalDetailsModalBody: React.FC<IEmployeePersonalDetailsModalBo
                 name="handicapped"
                 initialValue={initialValues?.handicapped}
                 rules={[
-                  ...(employeeFormFields?.handicapped.is_require
+                  ...(employeeFormFields?.handicapped?.is_require
                     ? validationSchema().handicapped
                     : [validationSchema().handicapped[1]]),
                 ]}
@@ -477,7 +477,7 @@ const EmployeePersonalDetailsModalBody: React.FC<IEmployeePersonalDetailsModalBo
           <AntdRow gutter={152} className="px-0.5 mb-0">
             {/* Anniversary Date */}
             <AntdCol span={12} className="mb-0">
-              {employeeFormFields?.anniversary_date.is_require ? (
+              {employeeFormFields?.anniversary_date?.is_require ? (
                 <CustomAsteriskMark value={translator("employee.personalDetails.anniversaryDate")} />
               ) : (
                 <Text className="fs-3 form-label-text d-block mb-0.25">
