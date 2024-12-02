@@ -13,7 +13,7 @@ import {
   ISubFacultyListRequest,
   ISubFacultyListResponse,
   IUpdateDepartmentRequest,
-} from "@/features/Settings/Departments/department";
+} from "@/features/Settings/Departments/department2";
 
 const {
   FETCH_DEPARTMENTS_URL,

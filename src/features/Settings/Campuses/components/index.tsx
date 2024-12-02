@@ -39,6 +39,7 @@ const CampusesComponent: React.FC<ICampusContainerProps> = ({
               isPagination={false}
               dataSource={educationalUnitList}
               columns={columns()}
+              className="rs-org-scroll-table custom-pagination"
             />
           </AntdFlex>
         </AntdFlex>

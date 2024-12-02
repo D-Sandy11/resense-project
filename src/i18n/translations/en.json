@@ -493,8 +493,11 @@
       "activeDepartments": "Active Departments",
       "closedDepartments": "Closed Departments",
       "create": "Create",
-      "departmentUniversityCodeCharacter": "Department Code must be Two alphanumeric characters",
-      "searchPlaceholder": "Search Department"
+      "departmentUniversityCodeCharacter": "Department Code must be Ten alphanumeric characters",
+      "searchPlaceholder": "Search Department",
+      "prefixEducationalUnit": "Prefix Educational Unit",
+      "runUnderDepartment": "Run Program under this department",
+      "isFirstYearUg": "Is this First Year UG Department"
     },
     "educationalUnit": {
       "title": "Educational Units",
@@ -1734,9 +1737,7 @@
       "name": "Please enter Day Format Name",
       "weeklyoff": "Please Select Weekly Off"
     },
-    "label": {
-
-    },
+    "label": {},
     "tableHeadings": {
       "type": "Session/ Recess",
       "startTime": "Start Time",
