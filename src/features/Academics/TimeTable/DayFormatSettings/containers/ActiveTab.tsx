@@ -21,6 +21,7 @@ import {
   CREATE_FORM,
   DELETE_FORM,
   EDUCATIONAL_UNIT,
+  TableInitialValue,
   TimePickerFormat,
   UPDATE_FORM,
 } from "@/features/Academics/TimeTable/DayFormatSettings/constants";
@@ -179,8 +180,8 @@ const ActiveTabComponent: React.FC<IActiveTabProps> = ({
     const newRow = {
       key: rows.length + 1,
       name: `Session ${sessionCount?.length + 1}`,
-      start_time: dayjs(rows[index].end_time),
-      end_time: dayjs(rows[index].end_time),
+      start_time: dayjs(rows[index].end_time ?? TableInitialValue[0].start_time),
+      end_time: dayjs(rows[index].end_time ?? TableInitialValue[0].end_time),
     };
 
     // Insert new row at the specified index and shift subsequent rows down

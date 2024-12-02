@@ -1565,7 +1565,8 @@
   "dayFormats": {
     "title": "Day Formats",
     "noFormatsCreatedYet": "No Day Formats available",
-    "sidebarheading": "Available Day Formats",
+    "sidebarheading": "Active Formats",
+    "sidebarheadingInactive": "Inactive Formats",
     "placeholder": {
       "name": "Please enter Day Format Name",
       "weeklyoff": "Please Select Weekly Off"
@@ -1574,7 +1575,7 @@
 
     },
     "tableHeadings": {
-      "type": "Session/Recess",
+      "type": "Session/ Recess",
       "startTime": "Start Time",
       "endTime": "End Time"
     },

@@ -2,7 +2,7 @@ import React from "react";
 
 import ActiveTab from "@/features/Academics/TimeTable/DayFormatSettings/containers/ActiveTab";
 
-import { AntdCol, AntdFlex, AntdForm, AntdSelect, AntdTypography } from "@/core/AntdWrappers";
+import { AntdCol, AntdFlex, AntdForm, AntdSelect, AntdTypography, Breadcrumb } from "@/core/AntdWrappers";
 import CustomTabs from "@/shared/CustomTab";
 import translator from "@/i18n/translator";
 
@@ -55,15 +55,32 @@ const DayFormatSettingsComponent: React.FC<IDayFormatSettingsComponent> = ({
   ];
 
   return (
-    <AntdFlex vertical gap={12} className="flex-1 ovf-y" style={{ padding: "19px" }}>
+    <AntdFlex vertical gap={1} className="flex-1 ovf-y" style={{ padding: "19px" }}>
       <AntdFlex justify="space-between">
-        <AntdTypography.Title level={5} className="fw-bold">
-          {translator("dayFormats.title")}
-        </AntdTypography.Title>
+        <AntdFlex align="center">
+          <AntdTypography.Title level={5} className="fw-bold">
+            {translator("dayFormats.title")}
+          </AntdTypography.Title>
+          <Breadcrumb
+            style={{ fontSize: "12px", marginLeft: "8px", marginTop: "5px" }}
+            items={[
+              {
+                title: translator("timetable.breadcrumb.parent"),
+              },
+              {
+                title: translator("timetable.breadcrumb.child"),
+              },
+              {
+                title: <span style={{ color: "blue" }}>{translator("dayFormats.title")}</span>,
+              },
+            ]}
+          />
+        </AntdFlex>
+
         <AntdCol span={10}>
           {orgType === UNIVERSITY && (
             <AntdForm.Item required={true}>
-              <AntdFlex justify="right">
+              <AntdFlex style={{ alignItems: "center", justifyContent: "center" }} justify="right">
                 <CustomAsteriskMark value={translator("academicHolidays.labels.educationalUnit")} />
                 <AntdSelect
                   placeholder={translator("academicHolidays.labels.selectEducationaList")}

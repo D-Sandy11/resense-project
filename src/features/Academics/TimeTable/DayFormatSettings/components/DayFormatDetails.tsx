@@ -77,7 +77,9 @@ const DayFormatComponent: React.FC<ISchemeContentProps> = ({
             <AntdFlex vertical={true} className="ovf-y">
               <CustomListWithSearch
                 year={sideBarData}
-                title={translator("dayFormats.sidebarheading")}
+                title={translator(
+                  isActiveDashboard ? "dayFormats.sidebarheading" : "dayFormats.sidebarheadingInactive",
+                )}
                 onYearClick={handleDayFormatClick}
                 defaultSelectedYear={sideBarData?.[0]?.value}
               />
@@ -87,7 +89,11 @@ const DayFormatComponent: React.FC<ISchemeContentProps> = ({
                 <AntdFlex justify="space-between" className="pb-1">
                   <AntdTypography.Title level={5}>{heading}</AntdTypography.Title>
                   <AntdFlex style={{ display: "flex", alignItems: "center" }}>
-                    <AntdSwitch value={toggleSwitch} onChange={handleToggleSwitch} />
+                    <AntdSwitch
+                      style={{ backgroundColor: toggleSwitch ? "green" : "red" }}
+                      value={toggleSwitch}
+                      onChange={handleToggleSwitch}
+                    />
                     <AntdFlex>
                       <NewCustomActionPopoverComponent
                         formName={formName}
@@ -121,8 +127,16 @@ const DayFormatComponent: React.FC<ISchemeContentProps> = ({
 
                 <CustomTable
                   dataSource={tableData}
-                  footer={() => <AntdTypography.Text disabled>{footer}</AntdTypography.Text>}
+                  footer={() => (
+                    <AntdTypography.Text
+                      style={{ fontWeight: 400, color: "#6b7484", fontSize: "11px" }}
+                      className="fs-3 footer-text mx-0.1"
+                    >
+                      {footer}
+                    </AntdTypography.Text>
+                  )}
                   columns={tableColumns}
+                  isPagination={false}
                 />
               </AntdCard>
             </AntdFlex>
