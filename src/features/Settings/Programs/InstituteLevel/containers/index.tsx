@@ -19,12 +19,22 @@ import { useUploadDocumentMutation } from "@/shared/DigitalOceanDocsUtils/api";
 import { useFetchProgramStructureConstantsQuery } from "@/features/Settings/AcademicMasters/ProgramStructures/api";
 
 import { SCHEMA_NAMES } from "@/shared/DigitalOceanDocsUtils/constants";
-import { CREATE, DRAFT, FORM_KEYS, INSTITUTE, PROGRAM_STATUS, PROGRAM_TYPE, SAVEANDNEXT } from "../../constants";
+import {
+  CREATE,
+  DATA_KEYS,
+  DRAFT,
+  FORM_KEYS,
+  INSTITUTE,
+  PROGRAM_STATUS,
+  PROGRAM_TYPE,
+  SAVEANDNEXT,
+} from "../../constants";
 import { SUCCESS } from "@/utils/constants/appConstants";
 import { PROGRAM_TYPES } from "@/features/Settings/constants";
 import { IDocumentsPathArray } from "@/features/Settings/ErpCoordinator/containers/ErpCoordinatorListing";
 import { initialValues as defaultInitialValues, instituteSteps, tabItems } from "../../utils";
 import translator from "@/i18n/translator";
+import { FormInstance } from "antd";
 
 interface IAPIContextType {
   uid: string;
@@ -81,6 +91,18 @@ const InstituteLevel: React.FC = () => {
 
   const [initialValues, setInitialValues] = useState<any>(defaultInitialValues);
 
+  const createPayload = (form: FormInstance) => {
+    const program: Record<string, any> = {};
+
+    // Loop through FORM_KEYS and set them directly at the root of the payload
+    Object.values(DATA_KEYS).forEach((key) => {
+      const fieldValue = form.getFieldValue(key);
+      program[key] = fieldValue !== undefined ? fieldValue : null;
+    });
+
+    return program; // Return the payload with flattened structure
+  };
+
   const updateValuesWithCommencementYear = (currentValues: any, commencementYear: string) => {
     return {
       ...currentValues,
@@ -108,13 +130,22 @@ const InstituteLevel: React.FC = () => {
     nextStep: () => void,
     isDraft: boolean,
     handleCancel: () => void,
+    form: FormInstance,
   ) => {
+    const payload = createPayload(form);
+    const mapToBos = values[FORM_KEYS.IS_MAP_TO_BOS_PROGRAM];
     const documentValues = values[FORM_KEYS.DOCUMENT];
     //Make POST call If currentStep === 0 && apiContextValue === null else make PUT call
     if (currentStep === 0 && apiContextValue === null) {
       const response: any = await createProgram({
         data: {
-          program: { ...values, sub_type: INSTITUTE, action_type: isDraft == true ? DRAFT : SAVEANDNEXT },
+          // program: { ...values, sub_type: INSTITUTE, action_type: isDraft == true ? DRAFT : SAVEANDNEXT },
+          program: {
+            sub_type: INSTITUTE,
+            action_type: isDraft ? DRAFT : SAVEANDNEXT,
+            ...(isDraft && mapToBos ? payload : values),
+          },
+
           draft: isDraft,
         },
         currentStep: currentStep,
@@ -187,7 +218,8 @@ const InstituteLevel: React.FC = () => {
       const response: any = await updateProgram({
         data: {
           program: {
-            ...values,
+            // ...values,
+            ...(isDraft && mapToBos && currentStep === 1 ? payload : values),
             status: currentStep === 3 && !isDraft ? PROGRAM_STATUS.ACTIVE : "",
             sub_type: INSTITUTE,
             action_type: currentStep === 3 && !isDraft ? CREATE : currentStep === 3 && isDraft ? DRAFT : SAVEANDNEXT, //UPDATE,
