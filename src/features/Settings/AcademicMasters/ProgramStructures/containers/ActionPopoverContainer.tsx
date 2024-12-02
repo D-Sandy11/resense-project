@@ -8,6 +8,8 @@ import EditableCell, {
   EditableContext,
 } from "@/features/Settings/AcademicMasters/ProgramStructures/containers/EditableCellCpomponent";
 import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
+import { ISystemConstantsData } from "@/shared/SystemConstant/systemConstant";
+import useSystemConstantsData from "@/shared/SystemConstant/useSystemConstantsData";
 
 import {
   IAyWisePlacement,
@@ -62,6 +64,7 @@ import {
   SET,
   VIEW,
   EDIT_TERM,
+  PROGRAM_CLASS_CONSTANTS,
 } from "@/features/Settings/constants";
 import { IErrorResponse } from "@/features/Settings/settings";
 import Placement from "../Placement/components";
@@ -78,6 +81,8 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const toggleModal = () => setIsModalOpen(!isModalOpen);
+
+  const systemConstants: ISystemConstantsData = useSystemConstantsData();
 
   // Term Type table data
   const [termTypeDataSource, setTermTypeDataSource] = useState<ITermTypeData[]>([]);
@@ -104,6 +109,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
             CLASS_DURATIONS_CONSTANTS,
             FINAL_EXAM_CONDUCTIONS_CONSTANTS,
             CUSTOM_ACADEMIC_EXAM_PATTERN_CONSTANTS,
+            PROGRAM_CLASS_CONSTANTS,
           ],
         }
       : skipToken,
@@ -160,7 +166,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
   useEffect(() => {
     if (!isDeleteSelected && !isEditSelected && isModalOpen) {
       const extractedData = data?.data?.attributes?.ae_pattern?.map((item) => ({
-        class_name: item.class_name,
+        class_name: systemConstants?.program_classes?.[item.class_name] || item.class_name,
         class_duration: item.class_duration ?? "",
         no_of_academic_terms: item.no_of_academic_terms ?? "",
       }));
@@ -176,14 +182,14 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
       // Process the fetched academic term data when available and the modal is open
 
       const requiredData = fetchAcademicTermData?.data?.attributes?.ae_pattern?.map((item) => ({
-        class_name: item.class_name,
+        class_name: systemConstants?.program_classes?.[item.class_name] || item.class_name,
         class_duration: item.class_duration,
         no_of_academic_terms: item.no_of_academic_terms,
         ay_wise_placement: item.ay_wise_placement,
       }));
       setPlacementData(requiredData || []);
     }
-  }, [fetchAcademicTermData, isModalOpen]);
+  }, [fetchAcademicTermData, isModalOpen, systemConstants]);
 
   useEffect(() => {
     if (isModalOpen && isViewSelected) refetchPlacementData();
@@ -439,7 +445,11 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
   const handleOnNoClassesChange = (value: number) => {
     const formValues = form.getFieldsValue();
 
-    const selectedClassData = classData(value, formValues.class_details);
+    const selectedClassData = classData(
+      value,
+      formValues.class_details,
+      systemConstantsData?.data[PROGRAM_CLASS_CONSTANTS],
+    );
     form.setFieldValue(FORM_KEYS.CLASS_DETAILS, selectedClassData);
   };
 
@@ -535,6 +545,10 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
   //set dynamic initial values of the form, because form does not re-render even if initial values changed
   useEffect(() => {
     const newInitialValues = updatedInitialValues(programStructureData);
+    newInitialValues.class_details = newInitialValues?.class_details?.map((detail) => ({
+      ...detail,
+      class_name_label: systemConstants?.program_classes?.[detail.class_name] || detail.class_name,
+    }));
     setInitialValues(newInitialValues);
     form.setFieldsValue(newInitialValues);
   }, [programStructureData, form]);

@@ -114,36 +114,25 @@ export const yesOrNoSelectOptions = [
   { value: NO, label: "No" },
 ];
 
-//No of classes config objects
-const classYears = () => [
-  { key: 1, value: translator("settings.academicMasters.programStructure.classYears.firstYear") },
-  { key: 2, value: translator("settings.academicMasters.programStructure.classYears.secondYear") },
-  { key: 3, value: translator("settings.academicMasters.programStructure.classYears.thirdYear") },
-  { key: 4, value: translator("settings.academicMasters.programStructure.classYears.fourthYear") },
-  { key: 5, value: translator("settings.academicMasters.programStructure.classYears.fifthYear") },
-  { key: 6, value: translator("settings.academicMasters.programStructure.classYears.sixthYear") },
-];
-
 //Creating data source for class details table
 export const classData = (
   selectedNumberOfClasses: number,
   existingData: IClassDetailData[] = [],
+  programClasses: { value: string; label: string }[],
 ): IClassDetailData[] => {
-  const generateClassData = classYears()
-    .slice(0, selectedNumberOfClasses)
-    .map((ele) => {
-      const existingClass: IClassDetailData = existingData.find((item: IClassDetailData) => item.key === ele.key)!;
-
-      return {
-        key: existingClass ? existingClass.key : ele.key,
-        uid: existingClass ? existingClass.uid : ele.key,
-        class_name: ele.value,
-        class_duration: existingClass ? existingClass.class_duration : undefined,
-        no_of_academic_terms: existingClass ? existingClass.no_of_academic_terms : undefined,
-        final_exam_applicable: existingClass ? existingClass.final_exam_applicable : undefined,
-        final_exam_conduction: existingClass ? existingClass.final_exam_conduction : undefined,
-      };
-    });
+  const generateClassData = programClasses.slice(0, selectedNumberOfClasses).map((ele, index) => {
+    const existingClass: IClassDetailData = existingData.find((item: IClassDetailData) => item.key === index + 1)!;
+    return {
+      key: existingClass ? existingClass.key : index + 1,
+      uid: existingClass ? existingClass.uid : index + 1,
+      class_name: ele.value,
+      class_name_label: ele.label,
+      class_duration: existingClass ? existingClass.class_duration : "",
+      no_of_academic_terms: existingClass ? existingClass.no_of_academic_terms : "",
+      final_exam_applicable: existingClass ? existingClass.final_exam_applicable : "",
+      final_exam_conduction: existingClass ? existingClass.final_exam_conduction : "",
+    };
+  });
 
   return generateClassData;
 };
@@ -152,7 +141,7 @@ export const classData = (
 export const classColumns = (): IClassColumns[] => [
   {
     title: <CustomAsteriskMark value={"settings.academicMasters.programStructure.classColumns.class"} />,
-    dataIndex: "class_name",
+    dataIndex: "class_name_label",
     key: "class_name",
     width: "20%",
   },

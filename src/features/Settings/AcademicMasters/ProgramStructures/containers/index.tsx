@@ -40,6 +40,7 @@ import {
   CLASS_DURATIONS_CONSTANTS,
   FINAL_EXAM_CONDUCTIONS_CONSTANTS,
   CUSTOM_ACADEMIC_EXAM_PATTERN_CONSTANTS,
+  PROGRAM_CLASS_CONSTANTS,
 } from "@/features/Settings/constants";
 import { IErrorResponse, ISelectOption } from "@/features/Settings/settings";
 const { ANNUAL } = ACADEMIC_PATTERN_CONSTANTS;
@@ -80,6 +81,7 @@ const ProgramStructures: React.FC = () => {
       CLASS_DURATIONS_CONSTANTS,
       FINAL_EXAM_CONDUCTIONS_CONSTANTS,
       CUSTOM_ACADEMIC_EXAM_PATTERN_CONSTANTS,
+      PROGRAM_CLASS_CONSTANTS,
     ],
   });
 
@@ -260,7 +262,11 @@ const ProgramStructures: React.FC = () => {
   const handleOnNoClassesChange = (value: number) => {
     const formValues = form.getFieldsValue();
 
-    const selectedClassData = classData(value, formValues.class_details);
+    const selectedClassData = classData(
+      value,
+      formValues.class_details,
+      systemConstantsData?.data[PROGRAM_CLASS_CONSTANTS],
+    );
     form.setFieldValue(FORM_KEYS.CLASS_DETAILS, selectedClassData);
   };
 
