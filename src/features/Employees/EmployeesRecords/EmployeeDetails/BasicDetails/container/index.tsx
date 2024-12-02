@@ -22,6 +22,8 @@ import employeeBasicDetailsApi, {
   useUpdateBasicDetailsMutation,
   useGetEmployeeListDataQuery,
   useFetchEmployeeBasicDetailsQuery,
+  useUpdateToggleVerifiedDataMutation,
+  useUpdateToggleFreezeDataMutation,
 } from "../../api";
 
 import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
@@ -40,6 +42,8 @@ const EmployeeBasicDetailsContainer: React.FC = () => {
 
   // update mutations
   const [updateBasicDetails] = useUpdateBasicDetailsMutation();
+  const [updateToggleVerifiedData] = useUpdateToggleVerifiedDataMutation();
+  const [updateToggleFreezeData] = useUpdateToggleFreezeDataMutation();
 
   //store employee display name format
   const [empDisplayNameFormat, setEmpDisplayNameFormat] = useState("");
@@ -94,6 +98,32 @@ const EmployeeBasicDetailsContainer: React.FC = () => {
   const handleOnCancel = () => {
     toggleModalOpen();
     form.resetFields();
+  };
+
+  const handleToggleVerifiedButton = async (keyForVerifiedHash: string, value: boolean) => {
+    const response = await updateToggleVerifiedData({
+      uid: uid || "", // Example UID
+      employee: {
+        new_approvals_hash: { [keyForVerifiedHash]: value },
+      },
+    });
+
+    if (response?.data) {
+      dispatch(employeeBasicDetailsApi.util.invalidateTags([EMPLOYEE_BASIC_DETAILS]));
+    }
+  };
+
+  const handleToggleLockButton = async (keyForVerifiedHash: string, value: boolean) => {
+    const response = await updateToggleFreezeData({
+      uid: uid || "", // Example UID
+      employee: {
+        new_freeze_hash: { [keyForVerifiedHash]: value },
+      },
+    });
+
+    if (response?.data) {
+      dispatch(employeeBasicDetailsApi.util.invalidateTags([EMPLOYEE_BASIC_DETAILS]));
+    }
   };
 
   const handleEditFormSubmit = async (values: IUpdateEmployeeBasicDetailsPayload) => {
@@ -228,6 +258,8 @@ const EmployeeBasicDetailsContainer: React.FC = () => {
       onValuesChange={handleValuesChange}
       employeeFormFields={employeeFormFields}
       initialValues={employeeBasicDetailsInitialValues}
+      handleToggleVerifiedButton={handleToggleVerifiedButton}
+      handleToggleLockButton={handleToggleLockButton}
     />
   );
 };

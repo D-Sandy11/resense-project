@@ -29,8 +29,6 @@ const EmployeeDetailsAddressComponent: React.FC<IEmployeeDetailsAddressComponent
   // handleFormSubmit,
   // initialValues,
 }) => {
-  console.log("addressDetailsData  ", addressDetailsData?.length);
-
   const isEditAction = addressDetailsData?.length;
 
   return (
@@ -182,7 +180,9 @@ const EmployeeDetailsAddressComponent: React.FC<IEmployeeDetailsAddressComponent
         <NewCustomModal
           form={form}
           formName={formName}
-          title={"Create Addresses"}
+          title={
+            isEditAction ? translator("employee.address.editAddress") : translator("employee.address.createAddress")
+          }
           isOpen={isModalOpen}
           closable={false}
           footer={null}
