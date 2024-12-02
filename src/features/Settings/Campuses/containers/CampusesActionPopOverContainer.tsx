@@ -13,7 +13,7 @@ import {
   useShowEducationalUnitQuery,
   useUpdateEducationalUnitMutation,
 } from "@/features/Settings/EducationalUnit/api";
-import { CampusesActionList, getCalendarYearOptions } from "../utils";
+import { campusesActionList, getCalendarYearOptions } from "../utils";
 
 import { DELETE } from "@/features/Settings/constants";
 import { IErrorResponse } from "@/features/Settings/settings";
@@ -132,7 +132,7 @@ const CampusesActionPopOverContainer: React.FC<ICampusActionPopOverProps> = ({ i
     <NewCustomActionPopoverComponent
       formName={isDeleteAction ? deleteForm : editForm}
       form={form}
-      actionListArray={CampusesActionList(item?.attributes?.is_deletable)}
+      actionListArray={campusesActionList(item?.attributes?.is_deletable)}
       isOpen={isOpen}
       selectedAction={selectedAction || ""}
       togglePopoverOpen={togglePopoverOpen}

@@ -194,7 +194,7 @@
         "name": "Campus Name is a required field",
         "code": "Campus Code should not be empty",
         "invalidBosCode": "Campus Code should be four alphanumeric characters",
-        "year":"Establishment Year is a required field"
+        "year": "Establishment Year is a required field"
       }
     },
     "academicYear": {
@@ -507,7 +507,7 @@
         "nameLabel": "Educational Unit Name",
         "codeLabel": "Educational Unit Code",
         "campusLabel": "Campus",
-        "EYLabel": "Establishment Year" ,
+        "EYLabel": "Establishment Year",
         "namePlaceholder": "Enter Educational Unit Name",
         "codePlaceholder": "Enter Educational Unit Code",
         "campusPlaceholder": "Select Campus",

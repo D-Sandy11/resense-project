@@ -408,7 +408,7 @@ export interface IDepartmentBodyProps {
   organisationType: string;
   onEduUnitChanged: (option: IEducationalUnitOption) => void;
   selectedClubbedVal: string;
-  closureYearDropdownValues: ILabelValueProps[]
+  closureYearDropdownValues: ILabelValueProps[];
 }
 
 interface ICreateDepartmentResponce {
