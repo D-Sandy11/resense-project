@@ -1,6 +1,4 @@
-import React from "react";
-
-import ActiveTab from "@/features/Academics/TimeTable/DayFormatSettings/containers/ActiveTab";
+import React, { lazy, Suspense } from "react";
 
 import { AntdCol, AntdFlex, AntdForm, AntdSelect, AntdTypography, Breadcrumb } from "@/core/AntdWrappers";
 import CustomTabs from "@/shared/CustomTab";
@@ -11,6 +9,9 @@ import { getLabelFromUid } from "@/features/Academics/TimeTable/utils";
 import { UNIVERSITY } from "@/features/Settings/constants";
 import { IDayFormatSettingsComponent, Ilist } from "@/features/Academics/TimeTable/DayFormatSettings/DayformatSettings";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
+import CustomSpinner from "@/shared/CustomSpinner";
+
+const ActiveTab = lazy(() => import("@/features/Academics/TimeTable/DayFormatSettings/containers/ActiveTab"));
 
 const DayFormatSettingsComponent: React.FC<IDayFormatSettingsComponent> = ({
   selectedEducationalUnit,
@@ -24,32 +25,36 @@ const DayFormatSettingsComponent: React.FC<IDayFormatSettingsComponent> = ({
       key: "active",
       label: "Active Formats",
       children: (
-        <ActiveTab
-          key="active"
-          isActiveDashboard={true}
-          data={dayFormatDetails?.active as Ilist[]}
-          selectedEducationalUnit={{
-            label: getLabelFromUid(educationalUnitData, selectedEducationalUnit) as string,
-            value: selectedEducationalUnit,
-          }}
-          orgType={orgType}
-        />
+        <Suspense fallback={<CustomSpinner />}>
+          <ActiveTab
+            key="active"
+            isActiveDashboard={true}
+            data={dayFormatDetails?.active as Ilist[]}
+            selectedEducationalUnit={{
+              label: getLabelFromUid(educationalUnitData, selectedEducationalUnit) as string,
+              value: selectedEducationalUnit,
+            }}
+            orgType={orgType}
+          />
+        </Suspense>
       ),
     },
     {
       key: "inactive",
       label: "Inactive Formats",
       children: (
-        <ActiveTab
-          key="inactive"
-          isActiveDashboard={false}
-          data={dayFormatDetails?.inactive as Ilist[]}
-          selectedEducationalUnit={{
-            label: getLabelFromUid(educationalUnitData, selectedEducationalUnit) as string,
-            value: selectedEducationalUnit,
-          }}
-          orgType={orgType}
-        />
+        <Suspense fallback={<CustomSpinner />}>
+          <ActiveTab
+            key="inactive"
+            isActiveDashboard={false}
+            data={dayFormatDetails?.inactive as Ilist[]}
+            selectedEducationalUnit={{
+              label: getLabelFromUid(educationalUnitData, selectedEducationalUnit) as string,
+              value: selectedEducationalUnit,
+            }}
+            orgType={orgType}
+          />
+        </Suspense>
       ),
     },
   ];
