@@ -126,7 +126,7 @@ const UniversityComponentModal: React.FC<IUniversityComponentProps> = ({
       <AntdForm layout="vertical">
         {organisation_type === UNIVERSITY && (
           <>
-            <AntdFlex vertical gap={22}>
+            <AntdFlex vertical gap={16}>
               <Text className="fs-5 fw-medium">
                 {translator("visiosnAndMission.universityOrInstitue.primaryInformation")}
               </Text>
@@ -148,15 +148,16 @@ const UniversityComponentModal: React.FC<IUniversityComponentProps> = ({
                 </AntdCol>
               </AntdRow>
             </AntdFlex>
+            <AntdDivider className="m-0" />
           </>
         )}
-        <AntdFlex vertical gap={22}>
+        <AntdFlex vertical gap={16} className="pt-1">
           <Text className="fs-5 fw-medium">
             {translator("visiosnAndMission.universityOrInstitue.additionalInformation")}
           </Text>
           {selectedAction !== EDIT ? (
-            <AntdRow gutter={360} className="px-1">
-              <AntdCol span={10}>
+            <AntdRow gutter={152} className="px-1">
+              <AntdCol span={8}>
                 <AntdForm.Item
                   label={translator("visiosnAndMission.universityOrInstitue.fromYear")}
                   required
@@ -175,7 +176,7 @@ const UniversityComponentModal: React.FC<IUniversityComponentProps> = ({
                   />
                 </AntdForm.Item>
               </AntdCol>
-              <AntdCol span={10}>
+              <AntdCol span={8}>
                 <AntdForm.Item
                   label={translator("visiosnAndMission.universityOrInstitue.toYear")}
                   required
@@ -197,7 +198,7 @@ const UniversityComponentModal: React.FC<IUniversityComponentProps> = ({
             </AntdRow>
           ) : (
             <AntdRow gutter={152} className="px-1">
-              <AntdCol span={10}>
+              <AntdCol span={8}>
                 <AntdForm.Item
                   label={translator("visiosnAndMission.universityOrInstitue.fromYear")}
                   required
@@ -215,7 +216,7 @@ const UniversityComponentModal: React.FC<IUniversityComponentProps> = ({
                   <Text className="px-0.5 fs-3">{formik.values.from_year}</Text>
                 </AntdForm.Item>
               </AntdCol>
-              <AntdCol span={10}>
+              <AntdCol span={8}>
                 <AntdForm.Item
                   label={translator("visiosnAndMission.universityOrInstitue.toYear")}
                   required
@@ -237,9 +238,9 @@ const UniversityComponentModal: React.FC<IUniversityComponentProps> = ({
           )}
         </AntdFlex>
         <AntdDivider />
-        <AntdFlex vertical gap={22}>
+        <AntdFlex vertical gap={16}>
           <Text className="fs-5 fw-medium">{translator("visiosnAndMission.universityOrInstitue.vision")}</Text>
-          <AntdRow gutter={160} className="px-1">
+          <AntdRow gutter={152} className="px-1">
             <AntdCol span={16}>
               <AntdForm.Item
                 label={translator("visiosnAndMission.universityOrInstitue.vision")}
@@ -258,7 +259,7 @@ const UniversityComponentModal: React.FC<IUniversityComponentProps> = ({
                 />
               </AntdForm.Item>
             </AntdCol>
-            <AntdCol span={8}>
+            <AntdCol span={6}>
               <AntdForm.Item
                 label={translator("visiosnAndMission.universityOrInstitue.approvedBy")}
                 validateStatus={formik.touched.vision_approved_in && formik.errors.vision_approved_in ? "error" : ""}
@@ -279,9 +280,9 @@ const UniversityComponentModal: React.FC<IUniversityComponentProps> = ({
             </AntdCol>
           </AntdRow>
         </AntdFlex>
-        <AntdFlex vertical gap={22}>
-          <Text className="fs-5 fw-medium">{translator("visiosnAndMission.universityOrInstitue.mission")}</Text>
-          <AntdRow gutter={160} className="px-1">
+
+        <AntdFlex vertical className="px-1">
+          <AntdRow gutter={152}>
             <AntdCol span={16}>
               <AntdForm.Item
                 label={translator("visiosnAndMission.universityOrInstitue.mission")}
@@ -300,7 +301,7 @@ const UniversityComponentModal: React.FC<IUniversityComponentProps> = ({
                 />
               </AntdForm.Item>
             </AntdCol>
-            <AntdCol span={8}>
+            <AntdCol span={6}>
               <AntdForm.Item
                 label={translator("visiosnAndMission.universityOrInstitue.approvedBy")}
                 validateStatus={formik.touched.mission_approved_in && formik.errors.mission_approved_in ? "error" : ""}
@@ -321,12 +322,14 @@ const UniversityComponentModal: React.FC<IUniversityComponentProps> = ({
             </AntdCol>
           </AntdRow>
         </AntdFlex>
-        <AntdFlex vertical gap={22}>
+        <AntdDivider className="m-0" />
+
+        <AntdFlex vertical gap={16} className="pt-1">
           <Text className="fs-5 fw-medium">
             {translator("visiosnAndMission.universityOrInstitue.mission_components")}
           </Text>
-          <AntdFlex vertical gap={22}>
-            <AntdRow gutter={160} className="px-1 wp75">
+          <AntdFlex vertical className="px-1 wp75">
+            <AntdRow gutter={152}>
               <AntdCol span={16}>
                 <AntdCard
                   className="rs-ord-add-card"
@@ -335,7 +338,7 @@ const UniversityComponentModal: React.FC<IUniversityComponentProps> = ({
                   <AntdFlex vertical>
                     {components.map((component, index) => (
                       <AntdFlex gap={60} key={component.uid} className="rs-ord-add-card-list px-1 py-0.75">
-                        <AntdFlex gap={12} className="wp100 flex-1">
+                        <AntdFlex gap={12} className="wp100">
                           <AntdFlex className="fs-3 fw-medium" align="center">
                             M{component.label}
                           </AntdFlex>
@@ -392,7 +395,7 @@ const UniversityComponentModal: React.FC<IUniversityComponentProps> = ({
         </AntdFlex>
         <AntdDivider />
 
-        <AntdFlex vertical gap={22}>
+        <AntdFlex vertical gap={16}>
           <AntdRow>
             <Text>{translator("visiosnAndMission.universityOrInstitue.documentForReference")}</Text>
           </AntdRow>

@@ -224,7 +224,7 @@ const DepartmentComponentModal: React.FC<IDeaprtmentProps> = ({
               ) : (
                 <AntdFlex vertical className="px-1">
                   <AntdRow gutter={152}>
-                    <AntdCol span={10}>
+                    <AntdCol span={8}>
                       <AntdForm.Item
                         label={translator("visiosnAndMission.universityOrInstitue.fromYear")}
                         required
@@ -236,7 +236,7 @@ const DepartmentComponentModal: React.FC<IDeaprtmentProps> = ({
                         <Text className="px-0.5 fs-3">{formik.values.from_year}</Text>
                       </AntdForm.Item>
                     </AntdCol>
-                    <AntdCol span={10}>
+                    <AntdCol span={8}>
                       <AntdForm.Item
                         label={translator("visiosnAndMission.universityOrInstitue.toYear")}
                         required
