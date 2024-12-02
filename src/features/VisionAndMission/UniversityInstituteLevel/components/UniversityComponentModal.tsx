@@ -15,7 +15,7 @@ import {
   AntdDivider,
   AntdCard,
 } from "@/core/AntdWrappers";
-import { DeleteOutlined, EyeOutlined, InboxOutlined, PaperClipOutlined } from "@/core/AntdIconsWrappers";
+import { DeleteOutlined, EyeOutlined, PaperClipOutlined, UploadOutlined } from "@/core/AntdIconsWrappers";
 
 import { useAppSelector } from "@/redux/reduxHooks";
 import { RootState } from "@/redux/store";
@@ -412,7 +412,7 @@ const UniversityComponentModal: React.FC<IUniversityComponentProps> = ({
                   itemRender={() => null}
                 >
                   <p className="ant-upload-drag-icon">
-                    <InboxOutlined />
+                    <UploadOutlined />
                   </p>
                   <Text className="ant-upload-text fs-3">{translator("erpCoordinator.dragDocumentsMessage")}</Text>
                 </Dragger>
