@@ -361,21 +361,6 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
     }
   };
 
-  // const handleOnBosProgramChange = (value: string) => {
-  //   console.log("RO value in function on BOS Program Change", value);
-  //   setBosProgram(value);
-  //   updateFormDataOnBosChange(selectedBosProgramData);
-  // };
-
-  // useEffect(() => {
-  //   if (selectedIsMapToBosProgram && selectedBosProgram) {
-  //     setBosProgram(selectedBosProgram);
-  //     if (selectedBosProgramData && !isBosProgramFetching) {
-  //     updateFormDataOnBosChange(selectedBosProgramData);
-  //     }
-  //   }
-  // }, [selectedIsMapToBosProgram, selectedBosProgram, form]);
-
   const onFileChange = (info: UploadChangeParam<UploadFile<File>>) => {
     const { fileList } = info;
     // Map the fileList to an array of file objects that we want to store in the form

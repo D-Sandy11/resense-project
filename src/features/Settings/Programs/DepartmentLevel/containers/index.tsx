@@ -139,14 +139,9 @@ const DepartmentLevel: React.FC = () => {
   ) => {
     const payload = createPayload(form);
 
-    console.log("isDraft", isDraft);
-
     const documentValues = values[FORM_KEYS.DOCUMENT];
     const mapToBos = values[FORM_KEYS.IS_MAP_TO_BOS_PROGRAM];
-    const bosProgramUid = values[FORM_KEYS.BOS_PROGRAM];
 
-    console.log("BOS mapToBos", mapToBos);
-    console.log("BOS bosProgramUid", bosProgramUid);
     //Make POST call If currentStep === 0 && apiContextValue === null else make PUT call
     if (currentStep === 0 && apiContextValue === null) {
       const response: any = await createProgram({

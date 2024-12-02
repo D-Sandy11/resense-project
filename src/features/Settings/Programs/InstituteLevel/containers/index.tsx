@@ -139,6 +139,7 @@ const InstituteLevel: React.FC = () => {
     if (currentStep === 0 && apiContextValue === null) {
       const response: any = await createProgram({
         data: {
+          // TODO: will remove this code if every thing will work fine in uat
           // program: { ...values, sub_type: INSTITUTE, action_type: isDraft == true ? DRAFT : SAVEANDNEXT },
           program: {
             sub_type: INSTITUTE,
@@ -218,6 +219,7 @@ const InstituteLevel: React.FC = () => {
       const response: any = await updateProgram({
         data: {
           program: {
+            // TODO: will remove this code if every thing will work fine in uat
             // ...values,
             ...(isDraft && mapToBos && currentStep === 1 ? payload : values),
             status: currentStep === 3 && !isDraft ? PROGRAM_STATUS.ACTIVE : "",
