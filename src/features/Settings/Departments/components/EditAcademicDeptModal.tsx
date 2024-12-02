@@ -187,7 +187,8 @@ const EditAcademicDeptModal: React.FC<IEditAcademicModal> = ({
                   disabled={
                     departmentDetailData?.has_program ||
                     selectedAction == CLOSE_PROGRAM ||
-                    departmentDetailData?.is_seeded
+                    departmentDetailData?.is_seeded ||
+                    values.is_this_first_year_ug_department
                   }
                 />
                 {/* As per requirement I am adding this condition to show "UG/PG/PHD" selected in disabled input */}
