@@ -9,8 +9,10 @@ import {
   IUpdateEmployeeBasicDetailsPayload,
   IParamsData,
   IAddressParams,
+  IUpdateApprovalsHashPayload,
+  IUpdateFreezeUnfreezeHashPayload,
 } from "./EmployeeDetails";
-import { ISalutationsSingleFetchData } from "../../EmployeesSettings/Masters/Salutations/Salutations";
+
 import { IEmployeeApiResponse } from "@/features/Employees/EmployeesRecords/employeeRecord";
 import {
   IAddressCreatePayload,
@@ -23,8 +25,6 @@ import {
   IFetchStatesRequest,
   IFetchStatesResponse,
 } from "@/features/Settings/UniversityOrInstitute/universityOrInstitute";
-// import { IAddressCreatePayload } from "./Address/Address";
-// import {ADDRESSES_URLS}
 
 const { EMPLOYEE_BASIC_DETAILS } = API_TAG_TYPES;
 const { ADDRESS_URL } = ADDRESSES_URLS;
@@ -43,7 +43,7 @@ const employeeBasicDetailsApi = createApi({
     }),
 
     updateBasicDetails: builder.mutation<
-      ISalutationsSingleFetchData,
+      IEmployeeApiResponseData,
       { uid: string; employee: IUpdateEmployeeBasicDetailsPayload }
     >({
       query: ({ uid, employee }) => ({
@@ -106,6 +106,26 @@ const employeeBasicDetailsApi = createApi({
       invalidatesTags: [EMPLOYEE_BASIC_DETAILS],
     }),
 
+    updateToggleVerifiedData: builder.mutation<IEmployeeApiResponseData, IUpdateApprovalsHashPayload>({
+      query: ({ uid, employee }) => ({
+        url: `${EMPLOYEES_URL}/${uid}`,
+        method: PUT,
+        data: { employee: employee },
+        showSuccesNotification: true,
+      }),
+      invalidatesTags: [EMPLOYEE_BASIC_DETAILS],
+    }),
+
+    updateToggleFreezeData: builder.mutation<IEmployeeApiResponseData, IUpdateFreezeUnfreezeHashPayload>({
+      query: ({ uid, employee }) => ({
+        url: `${EMPLOYEES_URL}/${uid}`,
+        method: PUT,
+        data: { employee: employee },
+        showSuccesNotification: true,
+      }),
+      invalidatesTags: [EMPLOYEE_BASIC_DETAILS],
+    }),
+
     // updateAddressData: builder.mutation<IAddressUpdatePayload, { uid: string; address: IAddressUpdatePayload }>,({
     //   query: ({ uid, employee }) => ({
     //     url: `${EMPLOYEES_URL}/${uid}`,
@@ -127,6 +147,8 @@ export const {
   useFetchStatesDataQuery,
   useCreateAddressDataMutation,
   useUpdateAddressDataMutation,
+  useUpdateToggleVerifiedDataMutation,
+  useUpdateToggleFreezeDataMutation,
 } = employeeBasicDetailsApi;
 
 export default employeeBasicDetailsApi;

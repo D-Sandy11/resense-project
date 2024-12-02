@@ -9,6 +9,7 @@ import CustomTabs from "@/shared/CustomTab";
 import { ArrowLeftOutlined } from "@/core/AntdIconsWrappers";
 import { AntdButton, AntdFlex, AntdTypography } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
+import CustomSpinner from "@/shared/CustomSpinner";
 // import EmployeePersonalDetailsContainer from "../PersonalDetails/container";
 
 const { Title } = AntdTypography;
@@ -29,7 +30,7 @@ const EmployeeDetailsComponent: React.FC = () => {
       label: translator("employee.basicDetails.basicDetailsTab"),
       children: (
         <>
-          <Suspense fallback={<div>Loading...</div>}>
+          <Suspense fallback={<CustomSpinner />}>
             <LazyEmployeeBasicDetailsContainer />
           </Suspense>
         </>
@@ -42,7 +43,7 @@ const EmployeeDetailsComponent: React.FC = () => {
       // children: <LazyEmployeePersonalDetailsContainer />,
       children: (
         <>
-          <Suspense fallback={<div>Loading...</div>}>
+          <Suspense fallback={<CustomSpinner />}>
             <LazyEmployeePersonalDetailsContainer />
           </Suspense>
         </>
@@ -53,7 +54,7 @@ const EmployeeDetailsComponent: React.FC = () => {
       label: translator("employee.address.addressTab"),
       children: (
         <>
-          <Suspense fallback={<div>Loading...</div>}>
+          <Suspense fallback={<CustomSpinner />}>
             <LazyEmployeeAddressContainer />
           </Suspense>
         </>
