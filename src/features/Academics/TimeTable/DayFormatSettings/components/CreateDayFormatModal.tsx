@@ -1,18 +1,19 @@
 import React, { useEffect } from "react";
 
-import { Form, TimePicker } from "antd/lib";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 
 import {
   AntdCol,
   AntdForm,
   AntdInput,
-  AntdRow,
   AntdSelect,
   AntdTable,
   AntdButton,
   AntdFlex,
   AntdTypography,
+  AntdTimePicker,
+  AntdDivider,
+  AntdTooltip,
 } from "@/core/AntdWrappers";
 import { DeleteFilled } from "@/core/AntdIconsWrappers";
 import translator from "@/i18n/translator";
@@ -27,9 +28,11 @@ import {
   TimePickerFormat,
   WEEKLYOFF,
   weeklyOffOptions,
-} from "../constants";
-import { ICreateDayFormatModal, IRows } from "../DayformatSettings.d";
+} from "@/features/Academics/TimeTable/DayFormatSettings/constants";
+import { ICreateDayFormatModal, IRows } from "@/features/Academics/TimeTable/DayFormatSettings/DayformatSettings";
+
 const { Text } = AntdTypography;
+const { Item } = AntdForm;
 
 const CreateDayFormatModal: React.FC<ICreateDayFormatModal> = ({
   form,
@@ -54,51 +57,47 @@ const CreateDayFormatModal: React.FC<ICreateDayFormatModal> = ({
     <AntdForm form={form} layout="horizontal" name={formName} onFinish={handleFormSubmit}>
       {formName === DELETE_FORM ? (
         <AntdFlex>
-          <AntdForm.Item>
+          <Item>
             <Text>
               {translator("deleteConfirmationModalMsg")}
               <Text strong>{dayFormatName}</Text>?
             </Text>
-          </AntdForm.Item>
+          </Item>
         </AntdFlex>
       ) : (
         <>
-          <AntdRow>
+          <AntdFlex gap="small" wrap>
             {orgType === UNIVERSITY && (
-              <AntdCol span={12}>
-                <CustomAsteriskMark value={translator("academicHolidays.modal.educationalUnit")} />
-                <AntdForm.Item
+              <AntdCol span={10}>
+                <AntdTooltip className="mb-0.25">
+                  <Text className="fs-3 form-label-text mb-0.5 d-block">
+                    {translator("academicHolidays.modal.educationalUnit")}{" "}
+                  </Text>
+                </AntdTooltip>
+                <Item
                   required
                   name={EDUCATIONAL_UNIT}
-                  initialValue={selectedEducationalUnit}
                   rules={[{ required: true, message: translator("academicHolidays.required.educationalUnit") }]}
                 >
-                  <AntdSelect
+                  <AntdInput
                     className="wp100"
+                    style={{ backgroundColor: "#FFF", border: "0px", color: "#000" }}
                     placeholder={translator("academicHolidays.placeholder.selectEducationaList")}
-                    value={selectedEducationalUnit}
+                    value={selectedEducationalUnit.label}
                     disabled
                   />
-                </AntdForm.Item>
+                </Item>
               </AntdCol>
             )}
-          </AntdRow>
-          <AntdRow>
-            <AntdCol span={12}>
+            <AntdCol span={10}>
               <CustomAsteriskMark value={translator("dayFormats.modal.name")} />
-              <AntdForm.Item
-                required
-                name={NAME}
-                rules={[{ required: true, message: translator("dayFormats.required.name") }]}
-              >
-                <AntdInput placeholder={translator("dayFormats.placeholder.name")} />
-              </AntdForm.Item>
+              <Item required name={NAME} rules={[{ required: true, message: translator("dayFormats.required.name") }]}>
+                <AntdInput className="wp100" placeholder={translator("dayFormats.placeholder.name")} />
+              </Item>
             </AntdCol>
-          </AntdRow>
-          <AntdRow>
-            <AntdCol span={12}>
+            <AntdCol span={10}>
               <CustomAsteriskMark value={translator("dayFormats.modal.weeklyoff")} />
-              <AntdForm.Item
+              <Item
                 required
                 name={WEEKLYOFF}
                 rules={[{ required: true, message: translator("dayFormats.required.weeklyoff") }]}
@@ -110,53 +109,55 @@ const CreateDayFormatModal: React.FC<ICreateDayFormatModal> = ({
                   mode="multiple"
                   maxCount={6}
                 />
-              </AntdForm.Item>
+              </Item>
             </AntdCol>
-          </AntdRow>
-          <Form.List name="rows">
+          </AntdFlex>
+
+          <AntdDivider style={{ padding: "0px", marginBottom: "5px", marginTop: "5px" }} />
+          <AntdTypography.Title style={{ paddingBottom: "10px" }} level={5}>
+            Day Format
+          </AntdTypography.Title>
+          <AntdForm.List name="rows">
             {(fields) => (
               <>
                 <AntdTable
                   dataSource={fields}
                   columns={[
                     {
-                      title: "Session/Recess",
+                      title: <CustomAsteriskMark value={translator("dayFormats.tableHeadings.type")} />,
                       key: "name",
                       dataIndex: "name",
                       width: "20%",
                       render: (_, record) => (
-                        <Form.Item name={[record.name, "name"]}>
-                          <span>{form.getFieldValue(["rows", record.name, "name"])}</span> {/* Non-editable field */}
-                        </Form.Item>
+                        <Item name={[record.name, "name"]}>{form.getFieldValue(["rows", record.name, "name"])}</Item>
                       ),
                     },
                     {
-                      title: "Start Time",
+                      title: <CustomAsteriskMark value={translator("dayFormats.tableHeadings.startTime")} />,
                       key: "start_time",
-                      width: "15%",
-
+                      width: "20%",
                       dataIndex: "start_time",
                       render: (_, record, index) => (
-                        <Form.Item
+                        <Item
                           name={[record.name, "start_time"]}
                           rules={[{ required: true, message: "Please enter a start time" }]}
                         >
-                          <TimePicker onChange={() => handleStartTimeChange(index)} format={TimePickerFormat} />
-                        </Form.Item>
+                          <AntdTimePicker onChange={() => handleStartTimeChange(index)} format={TimePickerFormat} />
+                        </Item>
                       ),
                     },
                     {
-                      title: "End Time",
+                      title: <CustomAsteriskMark value={translator("dayFormats.tableHeadings.endTime")} />,
                       key: "end_time",
-                      width: "15%",
+                      width: "20%",
                       dataIndex: "end_time",
                       render: (_, record, index) => (
-                        <Form.Item
+                        <Item
                           name={[record.name, "end_time"]}
                           rules={[{ required: true, message: "Please enter an end time" }]}
                         >
-                          <TimePicker onChange={() => handleEndTimeChange(index)} format={TimePickerFormat} />
-                        </Form.Item>
+                          <AntdTimePicker onChange={() => handleEndTimeChange(index)} format={TimePickerFormat} />
+                        </Item>
                       ),
                     },
                     {
@@ -166,7 +167,7 @@ const CreateDayFormatModal: React.FC<ICreateDayFormatModal> = ({
 
                       render: (_v, _record, index) => {
                         return (
-                          <Form.Item>
+                          <Item>
                             <AntdButton onClick={() => handleAddSession(index)}>
                               {translator("dayFormats.button.addSession")}
                             </AntdButton>
@@ -180,12 +181,12 @@ const CreateDayFormatModal: React.FC<ICreateDayFormatModal> = ({
                                 form.getFieldValue("rows").filter((ele: IRows) => ele.name.includes("Session"))
                                   .length === 1
                               }
+                              style={{ backgroundColor: "inherit", border: "0px" }}
                               danger
                             >
                               <DeleteFilled />
-                              Delete
                             </AntdButton>
-                          </Form.Item>
+                          </Item>
                         );
                       },
                     },
@@ -195,7 +196,7 @@ const CreateDayFormatModal: React.FC<ICreateDayFormatModal> = ({
                 />
               </>
             )}
-          </Form.List>
+          </AntdForm.List>
         </>
       )}
     </AntdForm>

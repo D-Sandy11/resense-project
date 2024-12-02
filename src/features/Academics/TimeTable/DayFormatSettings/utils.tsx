@@ -1,4 +1,4 @@
-import { ILabelValueProps, Ilist } from "./DayformatSettings.d";
+import { ILabelValueProps, Ilist } from "./DayformatSettings";
 import { DELETE, EDIT } from "../AcademicHolidays/constants";
 
 export const updateTabsDetails = ({ data }: { data: Ilist[] }) => {
@@ -20,7 +20,8 @@ export const getCurrentTabBasedOnUid = (data: Ilist[], uid: string) => {
 export const getFooterData = (data: string[]) => {
   const footer = "Weekly Off: ";
   if (data?.length) {
-    return footer + data?.join(", ");
+    const capitalizedData = data.map((str) => str.charAt(0).toUpperCase() + str.slice(1).toLowerCase());
+    return footer + capitalizedData.join(", ");
   }
   return "";
 };

@@ -136,6 +136,7 @@ const invalidateCacheMiddleware = (storeAPI: any) => (next: any) => (action: any
     storeAPI.dispatch(generalSessionApi.util.invalidateTags([GENERAL_SESSION]));
     storeAPI.dispatch(academicHolidaysApi.util.invalidateTags([ACADEMIC_HOLIDAYS]));
     storeAPI.dispatch(dayFormatsApi.util.invalidateTags([DAYFORMAT_SETTINGS]));
+    storeAPI.dispatch(dayFormatsApi.util.invalidateTags(["educationalList"]));
 
     storeAPI.dispatch(accessRightsApi.util.invalidateTags([ACCESS_RIGHTS_LIST]));
     storeAPI.dispatch(accessRightsEmployeeApi.util.invalidateTags(["employeeList"]));

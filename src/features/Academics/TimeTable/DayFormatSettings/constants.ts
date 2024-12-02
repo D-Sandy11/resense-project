@@ -6,6 +6,7 @@ export const DELETE_FORM = "deleteDayFormatsForm";
 export const EDUCATIONAL_UNIT = "edu_unit_uid";
 export const NAME = "name";
 export const WEEKLYOFF = "weekly_off";
+
 export const weeklyOffOptions = [
   {
     label: "Monday",
@@ -42,7 +43,7 @@ export const TimePickerFormat = "HH:mm";
 export const TableInitialValue = [
   {
     key: 1,
-    name: "Session-1",
+    name: "Session 1",
     start_time: dayjs("08:00", TimePickerFormat),
     end_time: dayjs("09:00", TimePickerFormat),
   },

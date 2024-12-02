@@ -1,4 +1,4 @@
-import { ILabelValueProps } from "./DayFormatSettings/DayformatSettings.d";
+import { ILabelValueProps } from "./DayFormatSettings/DayformatSettings";
 
 export const getLabelFromUid = (list: ILabelValueProps[], uid: string) => {
   const req_val = list?.find((ele) => ele.value === uid);

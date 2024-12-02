@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import dayjs from "dayjs";
 
-import DayFormatComponent from "../components/DayFormatDetails";
+import DayFormatComponent from "@/features/Academics/TimeTable/DayFormatSettings/components/DayFormatDetails";
 
 import { AntdForm } from "@/core/AntdWrappers";
 import {
@@ -9,13 +9,29 @@ import {
   useDeleteDayFormatSettingMutation,
   useUpdateDayFormatSettingsMutation,
   useUpdateDayFormatSwitchMutation,
-} from "../api";
+} from "@/features/Academics/TimeTable/DayFormatSettings/api";
 
-import { actionListArray, getCurrentTabBasedOnUid, getFooterData, updateTabsDetails } from "../utils";
-import { CREATE_FORM, DELETE_FORM, TimePickerFormat, UPDATE_FORM } from "../constants";
-import { DELETE, EDIT } from "../../ constants";
-
-import { IActiveTabProps, IAttributes, IDayFormatCreatePayload, IRows } from "../DayformatSettings.d";
+import {
+  actionListArray,
+  getCurrentTabBasedOnUid,
+  getFooterData,
+  updateTabsDetails,
+} from "@/features/Academics/TimeTable/DayFormatSettings/utils";
+import {
+  CREATE_FORM,
+  DELETE_FORM,
+  EDUCATIONAL_UNIT,
+  TableInitialValue,
+  TimePickerFormat,
+  UPDATE_FORM,
+} from "@/features/Academics/TimeTable/DayFormatSettings/constants";
+import { DELETE, EDIT } from "@/features/Academics/TimeTable/ constants";
+import {
+  IActiveTabProps,
+  IAttributes,
+  IDayFormatCreatePayload,
+  IRows,
+} from "@/features/Academics/TimeTable/DayFormatSettings/DayformatSettings";
 
 const ActiveTabComponent: React.FC<IActiveTabProps> = ({
   data,
@@ -74,7 +90,7 @@ const ActiveTabComponent: React.FC<IActiveTabProps> = ({
   const handleFormSubmit = async (values: IDayFormatCreatePayload) => {
     const payload = {
       day_formats: {
-        edu_unit_uid: values.edu_unit_uid?.value || null,
+        edu_unit_uid: selectedEducationalUnit.value || null,
         name: values.name,
         weekly_off: values.weekly_off,
       },
@@ -101,7 +117,7 @@ const ActiveTabComponent: React.FC<IActiveTabProps> = ({
     // insert this data into antd formas format
     if (isEditModalOpened) {
       const obj = {
-        edu_unit_uid: selectedEducationalUnit,
+        edu_unit_uid: selectedEducationalUnit.label,
         name: tableData?.name,
         weekly_off: tableData?.weekly_off,
         rows: tableData?.day_format_sessions?.map((ele) => ({
@@ -118,6 +134,10 @@ const ActiveTabComponent: React.FC<IActiveTabProps> = ({
     }
   }, [isEditDeleteModalOpen]);
 
+  useEffect(() => {
+    form.setFieldValue(EDUCATIONAL_UNIT, selectedEducationalUnit.label);
+  }, [selectedEducationalUnit]);
+
   const handleOnDeleteSubmit = async () => {
     if (tableData?.uid) {
       const response = await deleteDayFormat(tableData?.uid);
@@ -131,7 +151,7 @@ const ActiveTabComponent: React.FC<IActiveTabProps> = ({
   const handleOnEditSubmit = async (values: IDayFormatCreatePayload) => {
     const payload = {
       day_formats: {
-        edu_unit_uid: values.edu_unit_uid?.value || null,
+        edu_unit_uid: selectedEducationalUnit.value || null,
         name: values.name,
         weekly_off: values.weekly_off,
       },
@@ -159,9 +179,9 @@ const ActiveTabComponent: React.FC<IActiveTabProps> = ({
     const sessionCount = rows.filter((row, idx) => idx <= index && row.name.includes("Session"));
     const newRow = {
       key: rows.length + 1,
-      name: `Session-${sessionCount?.length + 1}`,
-      start_time: dayjs(rows[index].end_time),
-      end_time: dayjs(rows[index].end_time),
+      name: `Session ${sessionCount?.length + 1}`,
+      start_time: dayjs(rows[index].end_time ?? TableInitialValue[0].start_time),
+      end_time: dayjs(rows[index].end_time ?? TableInitialValue[0].end_time),
     };
 
     // Insert new row at the specified index and shift subsequent rows down
@@ -175,7 +195,7 @@ const ActiveTabComponent: React.FC<IActiveTabProps> = ({
         }
         return {
           ...row,
-          name: row.name.includes("Session") ? `Session-${sessionCount?.length + c}` : row.name,
+          name: row.name.includes("Session") ? `Session ${sessionCount?.length + c}` : row.name,
         };
       }),
     ];
@@ -188,7 +208,7 @@ const ActiveTabComponent: React.FC<IActiveTabProps> = ({
     const sessionCount = rows.filter((row, idx) => idx <= index && row.name.includes("Recess"));
     const newRow = {
       key: rows.length + 1,
-      name: `Recess-${sessionCount?.length + 1}`,
+      name: `Recess ${sessionCount?.length + 1}`,
       start_time: dayjs(rows[index].end_time),
       end_time: dayjs(rows[index].end_time),
     };
@@ -202,7 +222,7 @@ const ActiveTabComponent: React.FC<IActiveTabProps> = ({
         }
         return {
           ...row,
-          name: row.name.includes("Recess") ? `Recess-${sessionCount?.length + c}` : row.name,
+          name: row.name.includes("Recess") ? `Recess ${sessionCount?.length + c}` : row.name,
         };
       }),
     ];
@@ -225,7 +245,7 @@ const ActiveTabComponent: React.FC<IActiveTabProps> = ({
         }
         if (isSession) {
           if (row.name.includes("Session")) {
-            return { ...row, name: `Session-${count + c - 1}` };
+            return { ...row, name: `Session ${count + c - 1}` };
           } else {
             return row;
           }
@@ -233,7 +253,7 @@ const ActiveTabComponent: React.FC<IActiveTabProps> = ({
           if (row.name.includes("Recess"))
             return {
               ...row,
-              name: `Recess-${count + c - 1}`,
+              name: `Recess ${count + c - 1}`,
             };
           else {
             return row;

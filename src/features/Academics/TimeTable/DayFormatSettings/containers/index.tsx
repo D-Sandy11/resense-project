@@ -3,12 +3,15 @@ import { skipToken } from "@reduxjs/toolkit/query";
 import { RootState } from "@/redux/store";
 import { useAppSelector } from "@/redux/reduxHooks";
 
-import DayFormatSettingsComponent from "../components";
+import DayFormatSettingsComponent from "@/features/Academics/TimeTable/DayFormatSettings/components/index";
 
-import { useGetDayFormatsListQuery, useSelectEducationaUnitListQuery } from "../api";
+import {
+  useGetDayFormatsListQuery,
+  useSelectEducationaUnitListQuery,
+} from "@/features/Academics/TimeTable/DayFormatSettings/api";
 
 import { UNIVERSITY } from "@/features/Settings/constants";
-import { ILabelValueProps } from "../DayformatSettings.d";
+import { ILabelValueProps } from "@/features/Academics/TimeTable/DayFormatSettings/DayformatSettings";
 
 const DayFormatSettingsContainer = () => {
   const [selectedEducationalUnit, setSelectedEducationalUnit] = useState("");

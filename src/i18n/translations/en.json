@@ -1728,12 +1728,20 @@
   "dayFormats": {
     "title": "Day Formats",
     "noFormatsCreatedYet": "No Day Formats available",
-    "sidebarheading": "Available Day Formats",
+    "sidebarheading": "Active Formats",
+    "sidebarheadingInactive": "Inactive Formats",
     "placeholder": {
       "name": "Please enter Day Format Name",
       "weeklyoff": "Please Select Weekly Off"
     },
-    "label": {},
+    "label": {
+
+    },
+    "tableHeadings": {
+      "type": "Session/ Recess",
+      "startTime": "Start Time",
+      "endTime": "End Time"
+    },
     "modal": {
       "name": "Day Format Name",
       "weeklyoff": "Weekly Off",

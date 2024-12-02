@@ -1,17 +1,17 @@
 import React from "react";
 import { AntdButton, AntdCard, AntdFlex, AntdSwitch, AntdTypography } from "@/core/AntdWrappers";
 
-import CreateDayFormatModal from "./CreateDayFormatModal";
+import CreateDayFormatModal from "@/features/Academics/TimeTable/DayFormatSettings/components/CreateDayFormatModal";
 import CustomListWithSearch from "@/features/Academics/ProgramManagement/CurriculumScheme/component/CustomListWithSearch";
 
-import translator from "@/i18n/translator";
 import { CustomTable } from "@/shared/CustomTable";
 import NewCustomModal from "@/shared/NewCustomModal";
 import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
+import translator from "@/i18n/translator";
 
 import { UNIVERSITY } from "@/features/Settings/constants";
-import { ISchemeContentProps } from "../DayformatSettings.d";
-import { tableColumns } from "../utils";
+import { tableColumns } from "@/features/Academics/TimeTable/DayFormatSettings/utils";
+import { ISchemeContentProps } from "@/features/Academics/TimeTable/DayFormatSettings/DayformatSettings";
 
 const DayFormatComponent: React.FC<ISchemeContentProps> = ({
   sideBarData,
@@ -64,7 +64,7 @@ const DayFormatComponent: React.FC<ISchemeContentProps> = ({
               type="primary"
               disabled={!selectedEducationalUnit?.label && orgType === UNIVERSITY}
             >
-              Create Day Format
+              {translator("dayFormats.modal.createFormat")}
             </AntdButton>
           )}
         </AntdFlex>
@@ -77,7 +77,9 @@ const DayFormatComponent: React.FC<ISchemeContentProps> = ({
             <AntdFlex vertical={true} className="ovf-y">
               <CustomListWithSearch
                 year={sideBarData}
-                title={translator("dayFormats.sidebarheading")}
+                title={translator(
+                  isActiveDashboard ? "dayFormats.sidebarheading" : "dayFormats.sidebarheadingInactive",
+                )}
                 onYearClick={handleDayFormatClick}
                 defaultSelectedYear={sideBarData?.[0]?.value}
               />
@@ -87,7 +89,11 @@ const DayFormatComponent: React.FC<ISchemeContentProps> = ({
                 <AntdFlex justify="space-between" className="pb-1">
                   <AntdTypography.Title level={5}>{heading}</AntdTypography.Title>
                   <AntdFlex style={{ display: "flex", alignItems: "center" }}>
-                    <AntdSwitch value={toggleSwitch} onChange={handleToggleSwitch} />
+                    <AntdSwitch
+                      style={{ backgroundColor: toggleSwitch ? "green" : "red" }}
+                      value={toggleSwitch}
+                      onChange={handleToggleSwitch}
+                    />
                     <AntdFlex>
                       <NewCustomActionPopoverComponent
                         formName={formName}
@@ -121,8 +127,16 @@ const DayFormatComponent: React.FC<ISchemeContentProps> = ({
 
                 <CustomTable
                   dataSource={tableData}
-                  footer={() => <AntdTypography.Text disabled>{footer}</AntdTypography.Text>}
+                  footer={() => (
+                    <AntdTypography.Text
+                      style={{ fontWeight: 400, color: "#6b7484", fontSize: "11px" }}
+                      className="fs-3 footer-text mx-0.1"
+                    >
+                      {footer}
+                    </AntdTypography.Text>
+                  )}
                   columns={tableColumns}
+                  isPagination={false}
                 />
               </AntdCard>
             </AntdFlex>
