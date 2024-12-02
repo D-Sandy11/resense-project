@@ -29,7 +29,7 @@ import {
   IEduLevel,
   IEducationalUnitOption,
   IFaculty,
-} from "@/features/Settings/Departments/department";
+} from "@/features/Settings/Departments/department2";
 import { useAppDispatch, useAppSelector } from "@/redux/reduxHooks";
 import { RootState } from "@/redux/store";
 
@@ -139,6 +139,7 @@ const Departments: React.FC = () => {
 
   const handleFacultyChange = (selectedFacultyValue: string) => {
     const selectedLevel = dropdownData?.data?.faculty?.find((level: IFaculty) => level.value === selectedFacultyValue);
+    formik.setFieldValue("subFacultyOfStudy", []);
     if (selectedLevel) {
       setSubFacultyData(selectedLevel.sub_faculty || []);
     }
@@ -178,6 +179,7 @@ const Departments: React.FC = () => {
         status: ACTIVE,
         run_programs_under_department: values.run_programs_under_department,
         is_this_first_year_ug_department: values.is_this_first_year_ug_department,
+        is_code_prefixed_with_edu_unit: values.showPrefix,
       },
     });
 
@@ -236,14 +238,13 @@ const Departments: React.FC = () => {
     if (e) {
       const UGObject = eduLevelData.find((ele) => ele.label === "UG");
       formik.setFieldValue("eduLevel", (UGObject?.value || "") as string);
+      formik.setFieldValue("facultyOfStudy", "");
+      formik.setFieldValue("subFacultyOfStudy", []);
+
       handleEduLevelChange((UGObject?.value || "") as string);
     }
     formik.setFieldValue("is_this_first_year_ug_department", e);
   };
-
-  // const handleDeptChange = (e) => {
-  //   formik.setFieldValue("departmentCode", e);
-  // };
 
   return (
     <>
@@ -271,7 +272,6 @@ const Departments: React.FC = () => {
           handleShowPrefix={handleShowPrefix}
           handleRunProgram={handleRunProgram}
           handleFirstYearUGDepartmentChanged={handleFirstYearUGDepartmentChanged}
-          // handleDeptChange={handleDeptChange}
         />
       )}
     </>

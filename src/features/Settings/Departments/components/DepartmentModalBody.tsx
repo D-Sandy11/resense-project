@@ -7,7 +7,7 @@ import CustomConfirmDeleteModal from "@/shared/CustomConfirmDeleteModal";
 
 import { CLOSE_PROGRAM, DELETE, EDIT } from "@/features/Settings/constants";
 
-import { IDepartmentBodyProps } from "../department";
+import { IDepartmentBodyProps } from "../department2";
 
 const DepartmentModalBody: React.FC<IDepartmentBodyProps> = ({
   formik,
@@ -25,11 +25,17 @@ const DepartmentModalBody: React.FC<IDepartmentBodyProps> = ({
   onEduUnitChanged,
   selectedClubbedVal,
   closureYearDropdownValues,
+  handleShowPrefix,
+  handleRunProgram,
+  handleFirstYearUGDepartmentChanged,
 }) => {
   return (
     <AntdForm layout="vertical">
       {(selectedAction == EDIT || selectedAction == CLOSE_PROGRAM) && (
         <EditAcademicDeptModal
+          handleShowPrefix={handleShowPrefix}
+          handleRunProgram={handleRunProgram}
+          handleFirstYearUGDepartmentChanged={handleFirstYearUGDepartmentChanged}
           setFieldValue={formik.setFieldValue}
           values={formik.values}
           errors={formik.errors}

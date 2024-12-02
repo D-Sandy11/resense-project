@@ -16,14 +16,14 @@ import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 
 import translator from "@/i18n/translator";
 
-import { ICreateAcademicModal, IEducationalUnitOption } from "@/features/Settings/Departments/department";
+import { ICreateAcademicModal, IEducationalUnitOption } from "@/features/Settings/Departments/department2";
 import { ACADEMIC } from "@/features/Settings/constants";
 
 import { orgType } from "@/features/Settings/Departments/utils";
 import { NO, YES } from "@/features/Academics/EvaluationTools/Tools/constants";
 
 const { Text } = Typography;
-// let k = 0;
+
 const CreateAcademicDeptModal: React.FC<ICreateAcademicModal> = ({
   setFieldValue,
   handleChange,
@@ -44,11 +44,7 @@ const CreateAcademicDeptModal: React.FC<ICreateAcademicModal> = ({
   handleShowPrefix,
   handleRunProgram,
   handleFirstYearUGDepartmentChanged,
-  // handleDeptChange,
 }) => {
-  // k = k + 1;
-  // console.log(k, "Modal component");
-
   return (
     <>
       {activeView == ACADEMIC ? (
@@ -104,6 +100,7 @@ const CreateAcademicDeptModal: React.FC<ICreateAcademicModal> = ({
                   />
                 </AntdForm.Item>
               </AntdCol>
+
               <AntdCol span={8}>
                 <CustomAsteriskMark value={translator("settings.departments.departmentCode")} />
                 <AntdForm.Item
@@ -123,11 +120,6 @@ const CreateAcademicDeptModal: React.FC<ICreateAcademicModal> = ({
                       style={values.showPrefix ? { borderTopLeftRadius: "0px", borderBottomLeftRadius: "0px" } : {}}
                       placeholder={translator("settings.departments.departmentCode")}
                       value={values.departmentCode}
-                      // onChange={(e) => {
-                      //   console.log(e.target.value);
-
-                      //   handleDeptChange(e.target.value);
-                      // }}
                       onChange={handleChange}
                     />
                   </AntdFlex>
@@ -323,16 +315,28 @@ const CreateAcademicDeptModal: React.FC<ICreateAcademicModal> = ({
                   help={touched.departmentCode && errors.departmentCode ? translator(errors.departmentCode) : ""}
                 >
                   <AntdFlex>
-                    {values.deptCodePreFix !== "" && (
-                      <AntdInput value={values.deptCodePreFix} disabled style={{ width: "50px", marginRight: "8px" }} />
+                    {values.showPrefix && (
+                      <AntdInput
+                        value={values.deptCodePreFix}
+                        disabled
+                        style={{ width: "50px", borderTopRightRadius: "0px", borderBottomRightRadius: "0px" }}
+                      />
                     )}
                     <AntdInput
                       name="departmentCode"
+                      style={values.showPrefix ? { borderTopLeftRadius: "0px", borderBottomLeftRadius: "0px" } : {}}
                       placeholder={translator("settings.departments.departmentCode")}
                       value={values.departmentCode}
                       onChange={handleChange}
                     />
                   </AntdFlex>
+                  <AntdCheckbox
+                    style={{ marginTop: "6px" }}
+                    onChange={(e) => handleShowPrefix(e.target.checked)}
+                    checked={values.showPrefix}
+                  >
+                    {translator("settings.departments.prefixEducationalUnit")}
+                  </AntdCheckbox>
                 </AntdForm.Item>
               </AntdCol>
             </AntdRow>

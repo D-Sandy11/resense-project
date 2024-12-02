@@ -1,6 +1,6 @@
 import React from "react";
 
-import { AntdButton, AntdFlex, AntdInput, Typography } from "@/core/AntdWrappers";
+import { AntdButton, AntdFlex, AntdInput, AntdTypography, Typography } from "@/core/AntdWrappers";
 
 import CustomModal from "@/shared/CustomModal";
 import { CustomTable } from "@/shared/CustomTable";
@@ -12,7 +12,7 @@ import { ACADEMIC, NONACADEMIC } from "@/features/Settings/constants";
 
 import translator from "@/i18n/translator";
 
-import { IDepartmentComponent } from "@/features/Settings/Departments/department";
+import { IDepartmentComponent } from "@/features/Settings/Departments/department2";
 
 import { SETTINGS_ROUTES } from "@/utils/constants/routeConstants";
 import { SearchOutlined } from "@/core/AntdIconsWrappers";
@@ -20,7 +20,7 @@ import { themeConfig } from "@/ThemeConfig";
 
 const { ACTIVE_DEPARTMENTS, CLOSED_DEPARTMENTS } = SETTINGS_ROUTES;
 const { Title } = Typography;
-let c = 0;
+
 const DepartmentsComponent: React.FC<IDepartmentComponent> = ({
   toggleCreateAcademicDept,
   isCreateAcademicModalOpen,
@@ -43,21 +43,26 @@ const DepartmentsComponent: React.FC<IDepartmentComponent> = ({
   handleShowPrefix,
   handleRunProgram,
   handleFirstYearUGDepartmentChanged,
-  // handleDeptChange,
 }) => {
-  // Update the search term state when the user types in the search bar
-  c += 1;
-  console.log(c, "Entire component");
-
   const ActiveDepartments = () => {
     return (
       <CustomTable
         isPagination={{
           pageSize: 10,
+          showQuickJumper: true,
+          showTotal: (total, range) => (
+            <AntdFlex className="pagination-total" gap={15}>
+              <AntdTypography.Text>
+                {translator("employee.employeeRecord.showing")}
+                <AntdTypography.Text strong>{range[1]}</AntdTypography.Text> {translator("employee.employeeRecord.of")}{" "}
+                {total}
+              </AntdTypography.Text>
+            </AntdFlex>
+          ),
         }}
         dataSource={filteredDepartments}
         columns={departmentColumns(organisationType)}
-        className="rs-org-scroll-table custom-pagination"
+        className="rs-org-scroll-table custom-pagination pt-1"
       />
     );
   };
@@ -67,10 +72,20 @@ const DepartmentsComponent: React.FC<IDepartmentComponent> = ({
       <CustomTable
         isPagination={{
           pageSize: 10,
+          showQuickJumper: true,
+          showTotal: (total, range) => (
+            <AntdFlex className="pagination-total" gap={15}>
+              <AntdTypography.Text>
+                {translator("employee.employeeRecord.showing")}
+                <AntdTypography.Text strong>{range[1]}</AntdTypography.Text> {translator("employee.employeeRecord.of")}{" "}
+                {total}
+              </AntdTypography.Text>
+            </AntdFlex>
+          ),
         }}
         dataSource={filteredDepartments}
         columns={departmentColumns(organisationType, true)}
-        className="rs-org-scroll-table custom-pagination"
+        className="rs-org-scroll-table custom-pagination pt-1"
       />
     );
   };
@@ -201,7 +216,6 @@ const DepartmentsComponent: React.FC<IDepartmentComponent> = ({
             handleShowPrefix={handleShowPrefix}
             handleRunProgram={handleRunProgram}
             handleFirstYearUGDepartmentChanged={handleFirstYearUGDepartmentChanged}
-            // handleDeptChange={handleDeptChange}
           />
         </CustomModal>
       )}

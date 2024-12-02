@@ -4,7 +4,7 @@ import { AntdTag } from "@/core/AntdWrappers";
 
 import ActionPopoverContainer from "@/features/Settings/Departments/containers/ActionPopoverContainer";
 
-import { IDepartment, IDropdownDataResponse, IEduLevel, IFaculty } from "@/features/Settings/Departments/department";
+import { IDepartment, IDropdownDataResponse, IEduLevel, IFaculty } from "@/features/Settings/Departments/department2";
 import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
 
 import { EDIT, DELETE, CLOSE_PROGRAM, ACADEMIC, CLOSED_DEPARMENTS } from "@/features/Settings/constants";
