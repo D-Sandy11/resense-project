@@ -8,6 +8,8 @@ import employeeBasicDetailsApi, {
   useFetchEmployeeBasicDetailsQuery,
   useGetEmployeeListDataQuery,
   useUpdateBasicDetailsMutation,
+  useUpdateToggleFreezeDataMutation,
+  useUpdateToggleVerifiedDataMutation,
 } from "../../api";
 import { useFetchReligionsForCastesQuery } from "@/features/Employees/EmployeesSettings/Masters/Religions/api";
 
@@ -29,6 +31,8 @@ const EmployeePersonalDetailsContainer: React.FC = () => {
 
   // update mutations
   const [updateBasicDetails] = useUpdateBasicDetailsMutation();
+  const [updateToggleVerifiedData] = useUpdateToggleVerifiedDataMutation();
+  const [updateToggleFreezeData] = useUpdateToggleFreezeDataMutation();
 
   const { uid } = useParams<{ uid: string }>();
   const dispatch = useAppDispatch();
@@ -68,6 +72,32 @@ const EmployeePersonalDetailsContainer: React.FC = () => {
   const casteCategoriesDropdownData = casteCategoriesData?.data.caste_category_list;
   const castesDropdownData = castesData?.data?.caste_list;
   const maritalStatusDropdownData = maritalStatusData?.data?.marital_status_list;
+
+  const handleToggleVerifiedButton = async (keyForVerifiedHash: string, value: boolean) => {
+    const response = await updateToggleVerifiedData({
+      uid: uid || "", // Example UID
+      employee: {
+        new_approvals_hash: { [keyForVerifiedHash]: value },
+      },
+    });
+
+    if (response?.data) {
+      dispatch(employeeBasicDetailsApi.util.invalidateTags([EMPLOYEE_BASIC_DETAILS]));
+    }
+  };
+
+  const handleToggleLockButton = async (keyForVerifiedHash: string, value: boolean) => {
+    const response = await updateToggleFreezeData({
+      uid: uid || "", // Example UID
+      employee: {
+        new_freeze_hash: { [keyForVerifiedHash]: value },
+      },
+    });
+
+    if (response?.data) {
+      dispatch(employeeBasicDetailsApi.util.invalidateTags([EMPLOYEE_BASIC_DETAILS]));
+    }
+  };
 
   const handleEditFormSubmit = async (values: IUpdateEmployeeBasicDetailsPayload) => {
     const response = await updateBasicDetails({ uid: uid || "", employee: values });
@@ -138,6 +168,8 @@ const EmployeePersonalDetailsContainer: React.FC = () => {
       casteCategoriesDropdownData={casteCategoriesDropdownData}
       castesDropdownData={castesDropdownData}
       maritalStatusDropdownData={maritalStatusDropdownData}
+      handleToggleVerifiedButton={handleToggleVerifiedButton}
+      handleToggleLockButton={handleToggleLockButton}
     />
   );
 };

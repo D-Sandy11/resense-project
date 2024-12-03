@@ -26,8 +26,8 @@ export interface IEmployeeApiResponseAttributes {
   salutation_uid: string;
   gender_uid: string;
   remark: string | null;
-  approvals_hash: string | null;
-  freeze_hash: string | null;
+  approvals_hash: IApprovalsHash | null;
+  freeze_hash: IFreezeHash | null;
   birth_date: string | null;
   birth_place: string | null;
   father_name: string | null;
@@ -87,6 +87,8 @@ export interface IEmployeeBasicDetailsComponent {
   employeeFormFields?: IEmployeeFormFieldsResponse;
   empDisplayNameFormat?: string;
   initialValues?: IEmployeeApiResponseAttributes;
+  handleToggleVerifiedButton: (keyForVerifiedHash: string, value: boolean) => Promise<void>;
+  handleToggleLockButton: (keyForVerifiedHash: string, value: boolean) => Promise<void>;
 }
 
 export interface IEmployeeBasicDetailsModalBody {
@@ -145,4 +147,61 @@ export interface IValueLabel {
 
 export interface IAddressParams {
   userOrgUid: string;
+}
+
+export interface IApprovalsHash {
+  caste_approved: boolean;
+  gender_approved: boolean;
+  religion_approved: boolean;
+  last_name_approved: boolean;
+  sub_caste_approved: boolean;
+  birth_date_approved: boolean;
+  first_name_approved: boolean;
+  birth_place_approved: boolean;
+  father_name_approved: boolean;
+  handicapped_approved: boolean;
+  middle_name_approved: boolean;
+  mother_name_approved: boolean;
+  nationality_approved: boolean;
+  spouse_name_approved: boolean;
+  display_name_approved: boolean;
+  caste_category_approved: boolean;
+}
+
+export interface IFreezeHash {
+  first_name_freezed: boolean;
+  last_name_freezed: boolean;
+  middle_name_freezed: boolean;
+  display_name_freezed: boolean;
+  gender_freezed: boolean;
+  birth_date_freezed: boolean;
+  birth_place_freezed: boolean;
+  nationality_freezed: boolean;
+  father_name_freezed: boolean;
+  mother_name_freezed: boolean;
+  spouse_name_freezed: boolean;
+  religion_freezed: boolean;
+  caste_freezed: boolean;
+  caste_category_freezed: boolean;
+  sub_caste_freezed: boolean;
+  handicapped_freezed: boolean;
+}
+
+// Define the type for updating a single key in approvals_hash
+export interface IUpdateApprovalsHashPayload {
+  uid: string; // Employee UID
+  employee: {
+    new_approvals_hash: {
+      [key: string]: boolean; // Dynamic key with boolean value
+    };
+  };
+}
+
+export interface IUpdateFreezeUnfreezeHashPayload {
+  uid: string; // Employee UID
+  employee: {
+    new_freeze_hash: {
+      [key: string]: boolean; // Dynamic key with boolean value
+    };
+  };
 }
