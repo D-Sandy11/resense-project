@@ -116,17 +116,70 @@ const DepartmentLevel: React.FC = () => {
   };
 
   // Function to create the payload using FORM_KEYS
+  // const createPayload = (form: FormInstance) => {
+  //   const program: Record<string, any> = {};
+
+  //   // Loop through FORM_KEYS and set them directly at the root of the payload
+  //   Object.values(DATA_KEYS).forEach((key) => {
+  //     const fieldValue = form.getFieldValue(key);
+  //     program[key] = fieldValue !== undefined ? fieldValue : null;
+  //   });
+
+  //   return program; // Return the payload with flattened structure
+  // };
+
   const createPayload = (form: FormInstance) => {
     const program: Record<string, any> = {};
 
+    // List of specific fields you want to retrieve
+    const specificFields = ["honors", "double_minor"];
+
     // Loop through FORM_KEYS and set them directly at the root of the payload
     Object.values(DATA_KEYS).forEach((key) => {
-      const fieldValue = form.getFieldValue(key);
-      program[key] = fieldValue !== undefined ? fieldValue : null;
+      if (!specificFields.includes(key)) {
+        const fieldValue = form.getFieldValue(key);
+        program[key] = fieldValue !== undefined ? fieldValue : null;
+      }
     });
+
+    // Additional logic for handling specific fields like MULTIPLE_EXIT, AE_PATTERN, HONORS, DOUBLE_MINOR, YEARS_DATA
+    const mergedArray: any[] = [];
+
+    // Handle the merging logic for arrays in specific fields
+    const values = form.getFieldsValue(specificFields); // Get only the specific fields
+
+    console.log("values in specified fields", values);
+
+    // Handle merging logic for arrays in these fields
+    Object.keys(values).forEach((key) => {
+      if (Array.isArray(values[key])) {
+        const yearRadioKey = `yearRadio${key}`;
+        if (key >= "1" && key <= "6" && values[yearRadioKey] === "b_no") {
+          return; // Skip merging this array if yearRadio value is 'b_no'
+        }
+        mergedArray.push(...values[key]);
+      }
+    });
+
+    const updatedMergedArray =
+      organisationType === UNIVERSITY
+        ? mergedArray.map(({ uid, program_uid, ...rest }) => {
+            //TODO :- for removing eslint error
+            console.log("program_uid", program_uid), console.log("uid", uid);
+            return {
+              ...rest,
+            };
+          })
+        : mergedArray;
+
+    // Add specific fields to the payload
+    program.multiple_exit = values.multiple_exit;
+    program.program_qual_title = updatedMergedArray;
+    // program.action_type = isDraft ? DRAFT : SAVEANDNEXT;
 
     return program; // Return the payload with flattened structure
   };
+
   //To handle on program submit
   const handleOnSubmit = async (
     values: { [key: string]: any },
