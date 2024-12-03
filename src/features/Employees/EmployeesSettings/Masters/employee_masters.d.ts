@@ -199,7 +199,7 @@ interface IDesignationAttributes {
   updated_by: string | null;
   created_at: string;
   updated_at: string;
-  is_deletable: boolean;
+  is_deleteable: boolean;
   is_editable: boolean;
 }
 
