@@ -3,7 +3,7 @@ import { Dayjs } from "dayjs";
 
 export interface IDayFormatResponse {
   success: boolean;
-  data: IListProps[];
+  data: IListProps;
   message: string;
 }
 
@@ -123,7 +123,9 @@ export interface IListProps {
 }
 
 export interface IEditModalResponse {
-  data: { data: Ilist; success: boolean; message: string };
+  data: Ilist;
+  success: boolean;
+  message: string;
 }
 
 export interface IAttributes {

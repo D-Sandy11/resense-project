@@ -11,7 +11,7 @@ import {
 } from "@/features/Academics/TimeTable/DayFormatSettings/api";
 
 import { UNIVERSITY } from "@/features/Settings/constants";
-import { ILabelValueProps } from "@/features/Academics/TimeTable/DayFormatSettings/DayformatSettings";
+import { ILabelValueProps, IListProps } from "@/features/Academics/TimeTable/DayFormatSettings/DayformatSettings";
 
 const DayFormatSettingsContainer = () => {
   const [selectedEducationalUnit, setSelectedEducationalUnit] = useState("");
@@ -22,7 +22,9 @@ const DayFormatSettingsContainer = () => {
   const {
     data: { attributes },
   } = useAppSelector((state: RootState) => state.login);
-  const { data: dayFormatDetails } = useGetDayFormatsListQuery({ uid: selectedEducationalUnit });
+  const { data: dayFormatDetails } = useGetDayFormatsListQuery({
+    uid: selectedEducationalUnit,
+  });
   const orgType = attributes.organisation_type;
 
   const { data: educationalUnitData } = useSelectEducationaUnitListQuery(orgType === UNIVERSITY ? null : skipToken);
@@ -32,8 +34,7 @@ const DayFormatSettingsContainer = () => {
       selectedEducationalUnit={selectedEducationalUnit}
       handleEducationalUnit={handleEducationalUnit}
       educationalUnitData={educationalUnitData?.data?.educational_unit_list as ILabelValueProps[]}
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      dayFormatDetails={dayFormatDetails?.data as any}
+      dayFormatDetails={dayFormatDetails?.data as IListProps}
       orgType={orgType}
     />
   );

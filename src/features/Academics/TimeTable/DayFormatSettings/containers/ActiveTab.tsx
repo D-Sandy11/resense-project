@@ -164,11 +164,9 @@ const ActiveTabComponent: React.FC<IActiveTabProps> = ({
         };
       }),
     };
-
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const response: any = await updateDayFormat({ uid: tableData?.uid, payload });
+    const response = await updateDayFormat({ uid: tableData?.uid, payload });
     if (response?.data?.success) {
-      setTableData(response.data.data.attributes);
+      setTableData(response?.data?.data?.attributes);
       toggleEditDeletePopOverOpen();
       form.resetFields();
     }

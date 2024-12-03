@@ -1,12 +1,13 @@
 import React, { useState, useEffect } from "react";
+
 import { AntdMenu, AntdDivider, AntdInput, AntdFlex, Typography } from "@/core/AntdWrappers";
 import { SearchOutlined } from "@/core/AntdIconsWrappers";
-
-const { Text } = Typography;
 
 import { themeConfig } from "@/ThemeConfig";
 
 import "@/shared/CustomListWithSearch/style.scss";
+
+const { Text } = Typography;
 
 interface AcademicYearListProps {
   year: Array<{ value: string; label: string }>;
@@ -64,7 +65,7 @@ const CustomListWithSearch: React.FC<AcademicYearListProps> = ({
     } else {
       setIsSearchEmpty(false);
     }
-  }, [searchTerm]);
+  }, [searchTerm, year]);
   console.log(filteredData);
 
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
