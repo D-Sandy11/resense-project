@@ -41,7 +41,7 @@ export const actionListArray = [
 
 export const tableColumns = [
   {
-    title: "Session/Recess",
+    title: "Session/ Recess",
     key: "name",
     dataIndex: "name",
   },
