@@ -121,7 +121,7 @@ const EmployeePersonalDetailsComponent: React.FC<IEmployeePersonalDetailsCompone
               <AntdButton
                 onClick={() =>
                   handleToggleVerifiedButton(
-                    "birth_date_approved",
+                    "birth_place_approved",
                     !employeeBasicDetails?.approvals_hash?.birth_place_approved,
                   )
                 }

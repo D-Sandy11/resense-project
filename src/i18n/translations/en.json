@@ -1341,7 +1341,8 @@
       "altMobNum": "Alternate Mobile Number",
       "personalEmail": "Personal Email ID",
       "officialEmail": "Official Email ID",
-      "personalDetailsTab": "Personal Details"
+      "personalDetailsTab": "Personal Details",
+      "updateProfilePicture": "Update Profile Picture"
     },
     "personalDetails": {
       "editPersonalDetails": "Edit Personal Details",
@@ -1381,7 +1382,8 @@
       "entHeightInCm": "Enter Height (in cm)",
       "handicapped": "Handicapped",
       "entHandicapped": "Select Handicapped",
-      "update": "Update"
+      "update": "Update",
+      "create": "Create"
     },
     "address": {
       "addressTab": "Address",
@@ -1411,7 +1413,9 @@
       "selState": "Select State",
       "sameAsPermanent": "Same as Permanent",
       "permanentAddress": "Permanent Address",
-      "presentAddress": "Present Address"
+      "presentAddress": "Present Address",
+      "createAddress": "Create Address",
+      "editAddress": "Edit Address"
     }
   },
   "customPreviewAndImport": {

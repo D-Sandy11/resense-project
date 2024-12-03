@@ -94,10 +94,9 @@ const EmployeeAddressContainer: React.FC = () => {
   );
 
   const handleOnCreateSubmit = async (values: IAddressFormPayload) => {
-    console.log("get fields value ", form.getFieldsValue());
     const transformedPayload = transformAddressPayload(values, userOrgUid || "");
-    console.log(transformedPayload);
     const response = await createAddress(transformedPayload);
+
     if (response?.data) {
       toggleModalOpen();
       form.resetFields();
@@ -111,10 +110,8 @@ const EmployeeAddressContainer: React.FC = () => {
       permanentAddressData?.attributes?.uid || "",
       presentAddressData?.attributes.uid || "",
     );
-
-    console.log("updatedPayload kaye??", updatedPayload);
-
     const response = await updateAddress({ uid: uid || "", addressData: updatedPayload });
+
     if (response?.data) {
       toggleModalOpen();
       form.resetFields();
@@ -204,7 +201,6 @@ const EmployeeAddressContainer: React.FC = () => {
       handleOnCancelEdit={handleOnCancelEdit}
       permanentAddressData={permanentAddressData}
       presentAddressData={presentAddressData}
-      // isEditAction={addressDetailsData?.data?.length === 0}
     />
   );
 };
