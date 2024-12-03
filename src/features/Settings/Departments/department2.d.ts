@@ -461,3 +461,9 @@ interface ICreateDepartmentResponce {
 export interface ISubFacultyListRequest {
   value: string[];
 }
+
+export interface ICommencementYearDetails {
+  data: {
+    commencement_year: string;
+  };
+}
