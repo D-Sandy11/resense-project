@@ -45,7 +45,7 @@ const ActiveTabComponent: React.FC<IActiveTabProps> = ({
   const [isEditDeleteModalOpen, setIsEditDeleteModalOpen] = useState(false);
   const [isEditModalOpened, setIsEditModalOpen] = useState(false);
   const [selectedAction, setSelectedAction] = useState("");
-
+  const [isSearchEmpty, setIsSearchEmpty] = useState(false);
   const isDeleteAction = selectedAction === DELETE;
   const formName = isDeleteAction ? DELETE_FORM : selectedAction === EDIT ? UPDATE_FORM : CREATE_FORM;
 
@@ -322,6 +322,8 @@ const ActiveTabComponent: React.FC<IActiveTabProps> = ({
       handleDeleteRow={handleDeleteRow}
       handleEndTimeChange={handleEndTimeChange}
       handleStartTimeChange={handleStartTimeChange}
+      isSearchEmpty={isSearchEmpty}
+      setIsSearchEmpty={setIsSearchEmpty}
     />
   );
 };

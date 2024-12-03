@@ -84,6 +84,8 @@ export interface ISchemeContentProps {
   handleDeleteRow: (index: number) => void;
   handleEndTimeChange: (index: number) => void;
   handleStartTimeChange: (index: number) => void;
+  setIsSearchEmpty: React.Dispatch<React.SetStateAction<boolean>>;
+  isSearchEmpty: boolean;
 }
 
 export interface ICreateDayFormatModal {
