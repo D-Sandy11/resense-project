@@ -147,6 +147,7 @@ export const BOS_PROGRAM_API_ENDPOINTS = {
   GET_BOS_DATA: "programs",
   GET_BOS_DATA_DROPDOWN: "programs?type=f",
 };
+
 export const ACCESS_RIGHTS_API_ENDPOINTS = {
   ACCESS_RIGHTS: "access_rights",
   USER_TYPES: "user_type",
@@ -160,6 +161,15 @@ export const ACCESS_RIGHTS_API_ENDPOINTS = {
   CREATE_MULTIPLE_BY_EDU_LEVEL: "create_multiple_by_edu_level",
   DEFAULT_ACCESS_RIGHTS: "default_access_rights",
 };
+
+// Curriculum Schemes
+export const CURRICULUM_SCHEMES = "curriculum_schemes";
+export const SCHEME_HONORS = "scheme_honors";
+export const MINOR_QUALIFICATION_TITLE = "minor_qual_titles";
+export const SCHEME_BOS_MINORS = "scheme_bos_minors";
+export const SCHEME_MINORS = "scheme_minors";
+export const OFFERED_BY = "scheme_minors/offered_by_list";
+export const MINORS_LIST = "scheme_minors/minor_list";
 
 export const EMPLOYEE_MASTERS = {
   EMP_SALUTATIONS: "salutations",
@@ -206,6 +216,7 @@ export const EMPLOYEE_MASTERS = {
   DOWNLOAD_RELIGIONS_REPORT: "religions/bulk_template/?type=download_report",
   DOWNLOAD_CASTES_REPORT: "castes/bulk_template/?type=download_report",
   DOWNLOAD_CASTE_CATEGORIES_REPORT: "caste_categories/bulk_template/?type=download_report",
+  FETCH_CASTES_FOR_RELIGIONS: "castes/fetch_religions_caste",
 };
 
 export const GENERAL_SESSION_URL = "general_sessions";
@@ -213,13 +224,6 @@ export const ACADEMIC_HOLIDAYS_URL = "academic_holidays";
 export const ACADEMIC_HOLIDAYS_URL_POST = "academic_holiday";
 
 // Curriculum Schemes
-export const CURRICULUM_SCHEMES = "curriculum_schemes";
-export const SCHEME_HONORS = "scheme_honors";
-export const MINOR_QUALIFICATION_TITLE = "minor_qual_titles";
-export const SCHEME_BOS_MINORS = "scheme_bos_minors";
-export const SCHEME_MINORS = "scheme_minors";
-export const OFFERED_BY = "scheme_minors/offered_by_list";
-export const MINORS_LIST = "scheme_minors/minor_list";
 export const SCHEME_HONORS_PROGRAM_LIST = "scheme_honors/program_list";
 
 // Academics ==> Program Management ==> Batch Scheme Mapping
@@ -239,4 +243,9 @@ export const COURSE_MASTERS = {
   DOWNLOAD_COURSE_CATEGORIES_REPORT: "course_categories/bulk_template/?type=download_report",
   DOWNLOAD_BULK_COURSE_CATEGORIES: "course_categories/bulk_template",
   UPLOAD_BULK_COURSE_CATEGORIES: "course_categories/bulk_create",
+};
+export const DAYFORMAT_SETTINGS_URL = "day_formats";
+
+export const ADDRESSES_URLS = {
+  ADDRESS_URL: "addresses",
 };

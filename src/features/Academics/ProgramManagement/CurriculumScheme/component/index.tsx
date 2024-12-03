@@ -10,22 +10,18 @@ import NewCustomModal from "@/shared/NewCustomModal";
 import SchemeInfoBody from "@/features/Academics/ProgramManagement/CurriculumScheme/component/SchemeInfoBody";
 import CurriculumSchemeModalBody from "@/features/Academics/ProgramManagement/CurriculumScheme/component/CurriculumSchemeModalBody";
 import HonorsContainer from "@/features/Academics/ProgramManagement/CurriculumScheme/Honors/container/Honors";
+import CloneCurriculumSchemeContainer from "@/features/Academics/ProgramManagement/CurriculumScheme/container/CloneCurriculumSchemeContainer";
 
 import { getCurriculumSchemesActionList } from "@/features/Academics/ProgramManagement/CurriculumScheme/utils";
 import { IValueLabel } from "@/features/Academics/EvaluationTools/Tools/Tools";
-import {
-  CLONE_CURRICULUM_SCHEME,
-  CREATE_CURRICULUM_SCHEME,
-} from "@/features/Academics/ProgramManagement/CurriculumScheme/constants";
+import { CREATE_CURRICULUM_SCHEME } from "@/features/Academics/ProgramManagement/CurriculumScheme/constants";
 import BOSMinorsContainer from "@/features/Academics/ProgramManagement/CurriculumScheme/BOSMinor/container/BOSMinors";
 import MinorsContainer from "@/features/Academics/ProgramManagement/CurriculumScheme/Minors/container/Minors";
 import { UNIVERSITY } from "@/features/Settings/constants";
 import SchemeContent from "@/features/Academics/ProgramManagement/CurriculumScheme/component/SchemeContent";
 import { ACADEMICS_ROUTES } from "@/utils/constants/routeConstants";
-import CloneSchemeModalBody from "@/features/Academics/ProgramManagement/CurriculumScheme/component/CloneSchemeModalBody";
 
 const formName1 = CREATE_CURRICULUM_SCHEME;
-const cloneForm = CLONE_CURRICULUM_SCHEME;
 const { BOS_UNIVERSITY, NON_BOS } = ACADEMICS_ROUTES;
 
 const CurriculumSchemeComponent: React.FC<ICurriculumSchemeComponent> = ({
@@ -50,23 +46,15 @@ const CurriculumSchemeComponent: React.FC<ICurriculumSchemeComponent> = ({
   curriculumSchemeData,
   selectedSchemeInfoFromList,
   toggleModalOpenClone,
-  clone_form,
+  cloneForm,
   isModalOpenClone,
   handleOnCancelClone,
-  selectedSchemePrograms,
-  handleSchemeSelection,
-  handleOnCloneSubmit,
   isBosScheme,
   programListData,
-  handleCloneProgramChange,
-  handleRemoveCloneProgram,
-  handleAddCloneModalProgram,
-  cloneProgramListDataToSend,
   titleForModalBody,
   normalEduLevelList,
   handleEduLevelChangeOnIndex,
   selectedLevelForIndexPage,
-  curriculumSchemeOptionsForCloneData,
 }) => {
   const { honor_visible, bos_visible, minor_visible } = selectedScheme || {};
   const isUniversity = orgType === UNIVERSITY;
@@ -271,38 +259,15 @@ const CurriculumSchemeComponent: React.FC<ICurriculumSchemeComponent> = ({
       )}
 
       {isModalOpenClone && (
-        <NewCustomModal
-          form={clone_form}
-          formName={cloneForm}
-          title={translator("programManagement.curriculum-scheme.cloneScheme")}
-          isOpen={isModalOpenClone}
-          closable={false}
-          primaryButtonText={translator("courseMaster.createButton")}
-          cancelText={translator("courseMaster.cancelButton")}
-          className="full-screen-modal"
-          handleOnCancel={handleOnCancelClone}
-        >
-          <CloneSchemeModalBody
-            isUniversity={isUniversity}
-            handleRemoveProgram={handleRemoveCloneProgram}
-            handleEduLevelChange={handleEduLevelChange}
-            eduLevels={normalEduLevelList}
-            form={clone_form}
-            formName={cloneForm}
-            handleAddModalProgram={handleAddCloneModalProgram}
-            handleProgramChange={handleCloneProgramChange}
-            dropDownProgramData={dropDownProgramData}
-            selectedEduLevel={selectedEduLevel}
-            selectedEduLevelLabel={selectedEduLevelLabel}
-            curriculumSchemeOptions={curriculumSchemeOptionsForCloneData}
-            selectedSchemeInfoFromList={selectedSchemeInfoFromList}
-            modalPrograms={selectedSchemePrograms}
-            handleSchemeSelection={handleSchemeSelection}
-            programListData={cloneProgramListDataToSend}
-            handleFormSubmit={handleOnCloneSubmit}
-            handleSchemeInfoClick={handleSchemeInfoClick}
-          />
-        </NewCustomModal>
+        <CloneCurriculumSchemeContainer
+          isUniversity={isUniversity}
+          isBosScheme={isBosScheme}
+          normalEduLevelList={normalEduLevelList}
+          isModalOpenClone={isModalOpenClone}
+          handleOnCancelClone={handleOnCancelClone}
+          toggleModalOpenClone={toggleModalOpenClone}
+          cloneForm={cloneForm}
+        />
       )}
     </AntdFlex>
   );

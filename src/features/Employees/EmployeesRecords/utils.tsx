@@ -199,6 +199,13 @@ export const columns: (orgType: string) => IEmployeeColumns[] = (orgType) => {
       checked: true,
       ...onCellStyle(70),
       render: (item: IEmployeeApiResponseData) => <AccessRecordContainer item={item.attributes} />,
+      onCell: () => {
+        return {
+          style: {
+            minWidth: 56,
+          },
+        };
+      },
     },
   ];
 
@@ -317,6 +324,38 @@ export const validationSchema = (form?: FormInstance): { [key: string]: Rule[] }
   employment_status: [
     { required: true, message: translator("employee.employeeRecord.modal.validation.employmentStatusRequired") },
   ],
+  salutation_uid: [
+    { required: true, message: translator("employee.employeeRecord.modal.validation.salutationRequired") },
+  ],
+  dental_council_reg_no: [
+    { required: true, message: translator("employee.employeeRecord.modal.validation.dentalCouncilRegNoRequired") },
+  ],
+  medical_council_reg_no: [
+    { required: true, message: translator("employee.employeeRecord.modal.validation.medicalCouncilRegNoRequired") },
+  ],
+  mcimRegNoRequired: [
+    { required: true, message: translator("employee.employeeRecord.modal.validation.mcimRegNoRequired") },
+  ],
+  ncism_reg_no: [{ required: true, message: translator("employee.employeeRecord.modal.validation.ncism_reg_no") }],
+  birth_date: [{ required: true, message: translator("employee.employeeRecord.modal.validation.birth_date") }],
+  birth_place: [{ required: true, message: translator("employee.employeeRecord.modal.validation.birth_place") }],
+  father_name: [{ required: true, message: translator("employee.employeeRecord.modal.validation.father_name") }],
+  spouse_name: [{ required: true, message: translator("employee.employeeRecord.modal.validation.spouse_name") }],
+  marital_status: [{ required: true, message: translator("employee.employeeRecord.modal.validation.marital_status") }],
+  anniversary_date: [
+    { required: true, message: translator("employee.employeeRecord.modal.validation.anniversary_date") },
+  ],
+  no_of_dependents: [
+    { required: true, message: translator("employee.employeeRecord.modal.validation.no_of_dependents") },
+  ],
+  nationality: [{ required: true, message: translator("employee.employeeRecord.modal.validation.nationality") }],
+  mother_tongue: [{ required: true, message: translator("employee.employeeRecord.modal.validation.mother_tongue") }],
+  religion: [{ required: true, message: translator("employee.employeeRecord.modal.validation.religion") }],
+  caste: [{ required: true, message: translator("employee.employeeRecord.modal.validation.caste") }],
+  caste_category: [{ required: true, message: translator("employee.employeeRecord.modal.validation.caste_category") }],
+  sub_caste: [{ required: true, message: translator("employee.employeeRecord.modal.validation.sub_caste") }],
+  height_in_cm: [{ required: true, message: translator("employee.employeeRecord.modal.validation.height_in_cm") }],
+  handicapped: [{ required: true, message: translator("employee.employeeRecord.modal.validation.handicapped") }],
 });
 
 //Employee Number Preference

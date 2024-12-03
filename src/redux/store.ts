@@ -57,6 +57,8 @@ import minorQualificationTitlesApi from "@/features/Settings/AcademicMasters/Min
 import batchSchemeMappingApi from "@/features/Academics/ProgramManagement/BatchSchemeMapping/api";
 import bosProgramApi from "@/features/Settings/BoardOfStudies/BosProgram/api";
 import systemConstantsApi from "@/shared/SystemConstant/api";
+import dayFormatsApi from "@/features/Academics/TimeTable/DayFormatSettings/api";
+import employeeBasicDetailsApi from "@/features/Employees/EmployeesRecords/EmployeeDetails/api";
 
 const preloadedState = {
   login: local.getItem(LOGGED_IN_USER) || initialState,
@@ -97,6 +99,7 @@ const store = configureStore({
       programApi.middleware,
       questionBankApi.middleware,
       toolsApi.middleware,
+      programApi.middleware,
       adminApi.middleware,
       documentsApi.middleware,
       erpCoordinatorsApi.middleware,
@@ -104,6 +107,11 @@ const store = configureStore({
       accessRightsPositionsApi.middleware,
       accessRightsEmployeeApi.middleware,
       accessRightsApi.middleware,
+      programApi.middleware,
+      questionBankApi.middleware,
+      toolsApi.middleware,
+      curriculumSchemesApi.middleware,
+      minorQualificationTitlesApi.middleware,
       salutationsApi.middleware,
       maritalStatusApi.middleware,
       motherTonguesApi.middleware,
@@ -111,13 +119,15 @@ const store = configureStore({
       casteCategoriesApi.middleware,
       castesApi.middleware,
       employeeNumberSeriesApi.middleware,
-      academicHolidaysApi.middleware,
       generalSessionApi.middleware,
+      academicHolidaysApi.middleware,
+      dayFormatsApi.middleware,
       curriculumSchemesApi.middleware,
       minorQualificationTitlesApi.middleware,
       batchSchemeMappingApi.middleware,
       bosProgramApi.middleware,
       systemConstantsApi.middleware,
+      employeeBasicDetailsApi.middleware,
     ]),
   devTools: true,
 });

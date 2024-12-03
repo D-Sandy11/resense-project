@@ -31,6 +31,7 @@ export const SETTINGS_ROUTES = {
   MINOR_QUALIFICATION_TITLES: "minor-qualification-titles",
   //term duration
   TERM_DURATION: "term-duration" + "/*",
+  CAMPUSES: "campuses",
 
   // erp coordinator
   ERP_COORDINATOR: "erp-coordinator/*",
@@ -90,6 +91,7 @@ export const EMPLOYEES_ROUTES = {
 
   //employee login
   EMPLOYEE_LOGINS: "employee-logins",
+  EMPLOYEE_DETAILS: ":uid/employeeDetails/*",
 };
 
 export const VISION_AND_MISSION_ROUTES = {
@@ -118,21 +120,24 @@ export const ACADEMICS_ROUTES = {
   EVALUATION_TOOLS: "evaluation-tools" + "/*",
   TOOLS: "tools" + "/*",
   TOOLS_ROUTES: "/academics/evaluation-tools/tools",
-  TIME_TABLES: "timetable" + "/*",
-  ACADEMIC_HOLIDAYS: "/academics/timetable/academic-hoildays",
-  GENERAL_SESSIONS: "/academics/timetable/general-sessions",
   PROGRAM_MANAGEMENT: "program-management" + "/*",
   CURRICULUM_SCHEME: "curriculum-scheme" + "/*",
   CURR_SCHEME: "/academics/program-management/curriculum-scheme/*",
   BOS_UNIVERSITY: "bos-university" + "/*",
   NON_BOS: "non-bos" + "/*",
+  TIME_TABLES: "timetable" + "/*",
+  GENERAL_SESSIONS: "/academics/timetable/general-sessions",
+  ACADEMIC_HOLIDAYS: "/academics/timetable/academic-hoildays",
   BATCH_SCHEME: "/academics/program-management/batch-scheme-mapping/*",
   BATCH_SCHEME_MAPPING: "batch-scheme-mapping/*",
+  DAYFORMAT_SETTINGS: "/academics/timetable/dayformat-settings/*",
 };
 
 export const TIMETABLE_ROUTES = {
+  GENERAL_SESSIONS: "general-sessions",
   ACADEMIC_HOLIDAYS: "academic-hoildays",
   TIME_TABLES: "general-sessions",
+  DAYFORMAT_SETTINGS: "dayformat-settings/*",
 };
 
 export const ACCESS_RIGHTS_ROUTES = {

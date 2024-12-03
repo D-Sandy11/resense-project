@@ -161,16 +161,14 @@ const ErpCoordinatorModalComponent: React.FC<IErpCoordinatorComponent> = ({
                       {translator("erpCoordinator.academicCoordinatorType")} <Text className="error-message">*</Text>
                     </Text>
                     <AntdForm.Item
-                      // required
                       validateStatus={touched.coordinatorType && errors.coordinatorType ? "error" : ""}
                       help={touched.coordinatorType && errors.coordinatorType ? translator(errors.coordinatorType) : ""}
                     >
                       <AntdSelect
                         showSearch
                         placeholder={translator("erpCoordinator.placeholder.coordinatorType")}
-                        // optionFilterProp="children"
+                        value={values.coordinatorType || undefined}
                         onChange={(value: { value: string; label: string }) => setFieldValue("coordinatorType", value)}
-                        // options={coordinatorTypesList}
                         options={academicCordinatorType}
                       />
                     </AntdForm.Item>

@@ -108,23 +108,24 @@ const NewCustomActionPopoverComponent: React.FC<INewCustomActionPopoverComponent
           uid={uid}
         />
       ) : (
-        <NewCustomModal
-          form={form}
-          formName={formName}
-          title={translator(findActionFromActionList(selectedAction)?.modalTitle || "")}
-          isOpen={isModalOpen}
-          closable={false}
-          footer={null}
-          width={width}
-          primaryButtonText={translator(modalConfig[selectedAction]?.primaryButtonText) || ""}
-          isDanger={modalConfig[selectedAction]?.primaryButtonType === "danger" || false}
-          cancelText={translator("modal.cancelButtonText")}
-          handleOnCancel={handleOnCancel}
-          className={className}
-          centered={true}
-        >
-          {children}
-        </NewCustomModal>
+        isModalOpen && (
+          <NewCustomModal
+            form={form}
+            formName={formName}
+            title={translator(findActionFromActionList(selectedAction)?.modalTitle || "")}
+            isOpen={isModalOpen}
+            closable={false}
+            footer={null}
+            width={width}
+            primaryButtonText={translator(modalConfig[selectedAction]?.primaryButtonText) || ""}
+            isDanger={modalConfig[selectedAction]?.primaryButtonType === "danger" || false}
+            cancelText={translator("modal.cancelButtonText")}
+            handleOnCancel={handleOnCancel}
+            className={className}
+          >
+            {children}
+          </NewCustomModal>
+        )
       )}
     </>
   );

@@ -53,16 +53,16 @@ import {
 } from "@/features/Academics/QuestionBank/QuestionBank";
 import { IToolColumns } from "@/features/Academics/EvaluationTools/Tools/Tools";
 import { IPositionColumnData } from "@/features/Settings/AccessRights/Positions/Positions";
+import {
+  IHonorsColumns,
+  IMinorColumns,
+} from "@/features/Academics/ProgramManagement/CurriculumScheme/CurriculumScheme";
 import { ICasteColumns } from "@/features/Employees/EmployeesSettings/Masters/Castes/Castes";
 import { ICasteCategoryColumns } from "@/features/Employees/EmployeesSettings/Masters/CasteCategories/CasteCategories";
 import { ISalutationColumns } from "@/features/Employees/EmployeesSettings/Masters/Salutations/Salutations";
 import { IMotherTongueColumns } from "@/features/Employees/EmployeesSettings/Masters/MotherTongues/MotherTongues";
 import { IReligionColumns } from "@/features/Employees/EmployeesSettings/Masters/Religions/Religions";
 import { IMaritalStatusColumns } from "@/features/Employees/EmployeesSettings/Masters/MaritalStatus/MaritalStatus";
-import {
-  IHonorsColumns,
-  IMinorColumns,
-} from "@/features/Academics/ProgramManagement/CurriculumScheme/CurriculumScheme";
 
 type ICommonType =
   | IsubFacultyData
@@ -111,6 +111,7 @@ type ICommonType =
   | IQuestionBankApiResponseData
   | IDifficultyLevelApiResponseData
   | IToolColumns
+  | IProgramListing
   | IPositionColumnData
   | ISalutationColumns
   | IMotherTongueColumns

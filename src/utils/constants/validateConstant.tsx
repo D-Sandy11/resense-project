@@ -34,7 +34,7 @@ export const numberExp = /^[0-9]+$/;
 export const ifscExp = /^[A-Z]{4}0[A-Z0-9]{6}$/;
 
 // alphanumeric 2 char
-export const departmentCodeRegex = /^[a-zA-Z0-9]{2}$/;
+export const departmentCodeRegex = /^[a-zA-Z0-9]{1,10}$/;
 
 //alphanumeric up-to 4 characters.
 export const bosCodeRegex = /^[a-zA-Z0-9]{1,4}$/;
@@ -48,3 +48,5 @@ export const TWO_DECIMAL_PLACES = /^\d+(\.\d{1,2})?$/;
 export const ALPHANUMERIC_TWO_TO_SIX = /^[a-zA-Z0-9]{2,6}$/;
 
 export const BOS_MINOR_CODE_PATTERN = /^[a-zA-Z0-9]{0,10}$/;
+
+export const PIN_CODE_VALIDATION = /^[1-9]{1}[0-9]{2}\s{0,1}[0-9]{3}$/;

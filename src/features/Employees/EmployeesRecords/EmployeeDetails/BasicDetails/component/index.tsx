@@ -1,0 +1,303 @@
+import React, { useContext } from "react";
+import { EmployeeDetailsContext } from "../../container";
+import { AntdButton, AntdCol, AntdFlex, AntdRow, AntdTypography } from "@/core/AntdWrappers";
+import { employeeDetailsForm } from "../../constants";
+import NewCustomModal from "@/shared/NewCustomModal";
+import translator from "@/i18n/translator";
+import { IEmployeeBasicDetailsComponent } from "../../EmployeeDetails";
+import EmployeeBasicDetailsModalBody from "./EmployeeBasicDetailsModalBody";
+import { LOCK_ICON, NOT_VERIFIED_ICON, UNLOCK_ICON, VERIFIED_ICON } from "@/assets/component-icons";
+const { Text, Title } = AntdTypography;
+const formName = employeeDetailsForm;
+
+const EmployeeBasicDetailsComponent: React.FC<IEmployeeBasicDetailsComponent> = ({
+  form,
+  handleOnCancel,
+  toggleModalOpen,
+  isModalOpen,
+  handleFormSubmit,
+  salutationsDropdown,
+  gendersDropdown,
+  onValuesChange,
+  displayNameOptions,
+  isDisplayNameEnabled,
+  dropdownOpen,
+  toggleDropdown,
+  handleInputChange,
+  handleDropdownVisibilityChange,
+  setDropdownOpen,
+  employeeFormFields,
+  initialValues,
+  handleToggleVerifiedButton,
+  handleToggleLockButton,
+}) => {
+  const employeeBasicDetails = useContext(EmployeeDetailsContext);
+
+  return (
+    <AntdFlex vertical className="wp100">
+      <AntdFlex align="center" justify="space-between" className="">
+        <Title level={5} className="py-1.5 px-0.75">
+          Basic Details
+        </Title>
+
+        <AntdButton onClick={toggleModalOpen}>Edit</AntdButton>
+      </AntdFlex>
+
+      <AntdFlex vertical={true} className="mx-2">
+        {/* Salutation, Display Name, Official Email Id */}
+        <AntdRow gutter={47}>
+          <AntdCol span={8}>
+            <Text type="secondary" className="rs-card-label">
+              {translator("employee.basicDetails.salutation")}
+            </Text>
+            <AntdFlex>{employeeBasicDetails?.salutation}</AntdFlex>
+          </AntdCol>
+
+          <AntdCol span={8}>
+            <AntdFlex>
+              {/* first name with tick */}
+              <Text type="secondary" className="rs-card-label">
+                {translator("employee.basicDetails.firstName")}
+              </Text>
+
+              {/* Tick - untick */}
+              <AntdButton
+                onClick={() =>
+                  handleToggleVerifiedButton(
+                    "first_name_approved",
+                    !employeeBasicDetails?.approvals_hash?.first_name_approved,
+                  )
+                }
+                type="text"
+                className="px-0.5 mb-0.5 mr-16"
+              >
+                {employeeBasicDetails?.approvals_hash?.first_name_approved ? <VERIFIED_ICON /> : <NOT_VERIFIED_ICON />}
+              </AntdButton>
+
+              <AntdButton
+                onClick={() =>
+                  handleToggleLockButton("first_name_freezed", !employeeBasicDetails?.freeze_hash?.first_name_freezed)
+                }
+                type="text"
+                className="px-0.5 mb-0.5 mr-16"
+              >
+                {employeeBasicDetails?.freeze_hash?.first_name_freezed ? <LOCK_ICON /> : <UNLOCK_ICON />}
+              </AntdButton>
+            </AntdFlex>
+            <AntdFlex>{employeeBasicDetails?.first_name}</AntdFlex>
+          </AntdCol>
+
+          <AntdCol span={8}>
+            <AntdFlex>
+              {/* middle name with tick */}
+              <Text type="secondary" className="rs-card-label">
+                {translator("employee.basicDetails.middleName")}
+              </Text>
+
+              <AntdButton
+                onClick={() =>
+                  handleToggleVerifiedButton(
+                    "middle_name_approved",
+                    !employeeBasicDetails?.approvals_hash?.middle_name_approved,
+                  )
+                }
+                type="text"
+                className="px-0.5 mb-0.5 mr-16"
+              >
+                {employeeBasicDetails?.approvals_hash?.middle_name_approved ? <VERIFIED_ICON /> : <NOT_VERIFIED_ICON />}
+              </AntdButton>
+
+              {/* lock icon */}
+              <AntdButton
+                onClick={() =>
+                  handleToggleLockButton("middle_name_freezed", !employeeBasicDetails?.freeze_hash?.middle_name_freezed)
+                }
+                type="text"
+                className="px-0.5 mb-0.5 mr-16"
+              >
+                {employeeBasicDetails?.freeze_hash?.middle_name_freezed ? <LOCK_ICON /> : <UNLOCK_ICON />}
+              </AntdButton>
+            </AntdFlex>
+            <AntdFlex>{employeeBasicDetails?.middle_name}</AntdFlex>
+          </AntdCol>
+        </AntdRow>
+
+        {/* Last name, display name, Gender */}
+        <AntdRow gutter={47} className="my-1">
+          <AntdCol span={8}>
+            <AntdFlex>
+              {/* Last name with tick */}
+              <Text type="secondary" className="rs-card-label">
+                {translator("employee.basicDetails.lastName")}
+              </Text>
+
+              <AntdButton
+                onClick={() =>
+                  handleToggleVerifiedButton(
+                    "last_name_approved",
+                    !employeeBasicDetails?.approvals_hash?.last_name_approved,
+                  )
+                }
+                type="text"
+                className="px-0.5 mb-0.5 mr-16"
+              >
+                {employeeBasicDetails?.approvals_hash?.last_name_approved ? <VERIFIED_ICON /> : <NOT_VERIFIED_ICON />}
+              </AntdButton>
+
+              {/* lock icon */}
+              <AntdButton
+                onClick={() =>
+                  handleToggleLockButton("last_name_freezed", !employeeBasicDetails?.freeze_hash?.last_name_freezed)
+                }
+                type="text"
+                className="px-0.5 mb-0.5 mr-16"
+              >
+                {employeeBasicDetails?.freeze_hash?.last_name_freezed ? <LOCK_ICON /> : <UNLOCK_ICON />}
+              </AntdButton>
+            </AntdFlex>
+            <AntdFlex>{employeeBasicDetails?.last_name}</AntdFlex>
+          </AntdCol>
+
+          {/* Display name with tick */}
+          <AntdCol span={8}>
+            <AntdFlex>
+              <Text type="secondary" className="rs-card-label">
+                {translator("employee.basicDetails.displayName")}
+              </Text>
+
+              <AntdButton
+                onClick={() =>
+                  handleToggleVerifiedButton(
+                    "display_name_approved",
+                    !employeeBasicDetails?.approvals_hash?.display_name_approved,
+                  )
+                }
+                type="text"
+                className="px-0.5 mb-0.5 mr-16"
+              >
+                {employeeBasicDetails?.approvals_hash?.display_name_approved ? (
+                  <VERIFIED_ICON />
+                ) : (
+                  <NOT_VERIFIED_ICON />
+                )}
+              </AntdButton>
+
+              {/* lock icon */}
+              <AntdButton
+                onClick={() =>
+                  handleToggleLockButton(
+                    "display_name_freezed",
+                    !employeeBasicDetails?.freeze_hash?.display_name_freezed,
+                  )
+                }
+                type="text"
+                className="px-0.5 mb-0.5 mr-16"
+              >
+                {employeeBasicDetails?.freeze_hash?.display_name_freezed ? <LOCK_ICON /> : <UNLOCK_ICON />}
+              </AntdButton>
+            </AntdFlex>
+            <AntdFlex>{employeeBasicDetails?.display_name}</AntdFlex>
+          </AntdCol>
+
+          <AntdCol span={8}>
+            <AntdFlex>
+              <Text type="secondary" className="rs-card-label">
+                {translator("employee.basicDetails.gender")}
+              </Text>
+
+              <AntdButton
+                onClick={() =>
+                  handleToggleVerifiedButton("gender_approved", !employeeBasicDetails?.approvals_hash?.gender_approved)
+                }
+                type="text"
+                className="px-0.5 mb-0.5 mr-16"
+              >
+                {employeeBasicDetails?.approvals_hash?.gender_approved ? <VERIFIED_ICON /> : <NOT_VERIFIED_ICON />}
+              </AntdButton>
+
+              {/* lock icon */}
+              <AntdButton
+                onClick={() =>
+                  handleToggleLockButton("gender_freezed", !employeeBasicDetails?.freeze_hash?.gender_freezed)
+                }
+                type="text"
+                className="px-0.5 mb-0.5 mr-16"
+              >
+                {employeeBasicDetails?.freeze_hash?.gender_freezed ? <LOCK_ICON /> : <UNLOCK_ICON />}
+              </AntdButton>
+            </AntdFlex>
+            <AntdFlex>{employeeBasicDetails?.gender}</AntdFlex>
+          </AntdCol>
+        </AntdRow>
+
+        {/* Mobile number */}
+        <AntdRow gutter={47} className="my-1">
+          <AntdCol span={8}>
+            <Text type="secondary" className="rs-card-label">
+              {translator("employee.basicDetails.mobNum")}
+            </Text>
+            <AntdFlex>{employeeBasicDetails?.mobile}</AntdFlex>
+          </AntdCol>
+
+          <AntdCol span={8}>
+            <Text type="secondary" className="rs-card-label">
+              {translator("employee.basicDetails.altMobNum")}
+            </Text>
+            <AntdFlex>{employeeBasicDetails?.alternate_mobile}</AntdFlex>
+          </AntdCol>
+          <AntdCol span={8}>
+            <Text type="secondary" className="rs-card-label">
+              {translator("employee.basicDetails.personalEmail")}
+            </Text>
+            <AntdFlex>{employeeBasicDetails?.personal_email}</AntdFlex>
+          </AntdCol>
+        </AntdRow>
+
+        <AntdRow gutter={47} className="my-1">
+          <AntdCol span={8}>
+            <Text type="secondary" className="rs-card-label">
+              {translator("employee.basicDetails.officialEmail")}
+            </Text>
+            <AntdFlex>{employeeBasicDetails?.official_email}</AntdFlex>
+          </AntdCol>
+        </AntdRow>
+      </AntdFlex>
+
+      {isModalOpen && (
+        <NewCustomModal
+          form={form}
+          formName={formName}
+          title={translator("employee.basicDetails.editBasicDetails")}
+          isOpen={isModalOpen}
+          closable={false}
+          footer={null}
+          primaryButtonText={translator("employee.basicDetails.update")}
+          cancelText={translator("courseMaster.cancelButton")}
+          handleOnCancel={handleOnCancel}
+          className="rs-org-modal rs-org-modal-md scrollable-modal"
+          centered={true}
+        >
+          <EmployeeBasicDetailsModalBody
+            formName={formName}
+            form={form}
+            handleFormSubmit={handleFormSubmit}
+            initialValues={initialValues}
+            salutationsDropdown={salutationsDropdown}
+            gendersDropdown={gendersDropdown}
+            isDisplayNameEnabled={isDisplayNameEnabled}
+            displayNameOptions={displayNameOptions}
+            handleInputChange={handleInputChange}
+            dropdownOpen={dropdownOpen}
+            toggleDropdown={toggleDropdown}
+            handleDropdownVisibilityChange={handleDropdownVisibilityChange}
+            setDropdownOpen={setDropdownOpen}
+            onValuesChange={onValuesChange}
+            employeeFormFields={employeeFormFields}
+          />
+        </NewCustomModal>
+      )}
+    </AntdFlex>
+  );
+};
+
+export default EmployeeBasicDetailsComponent;

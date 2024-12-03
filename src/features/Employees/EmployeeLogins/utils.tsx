@@ -133,6 +133,7 @@ export const employeeLoginsColumns: (orgType: string) => IEmployeeLoginColumns[]
           },
         };
       },
+      title: "",
     },
   ];
 

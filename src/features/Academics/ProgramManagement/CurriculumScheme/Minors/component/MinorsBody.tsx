@@ -45,17 +45,16 @@ const MinorsBody: React.FC<IMinorsBody> = ({
   return (
     <AntdFlex vertical className="flex-1 ovf-auto">
       <AntdFlex className="ml-1 mt-1">{translator("programManagement.minors.title")}</AntdFlex>
-      <AntdFlex justify="end" className="mx-1">
+      <AntdFlex justify="end" className="mr-1 mb-1">
         <AntdButton onClick={toggleModalOpen}> {translator("programManagement.minors.create")}</AntdButton>
       </AntdFlex>
 
       {/* Selection card on basis of whether the org is University */}
       {isUniversity && (
-        <AntdFlex className="wp-100 mx-1">
+        <AntdFlex className="mx-1 mb-1">
           <AntdCard className="wp-100" style={{ flexGrow: 1, flexBasis: "100%" }}>
             <CustomAsteriskMark value={translator("programManagement.minors.eduUnit")} />
             <AntdSelect
-              className="my-0.5 mx-1"
               onChange={(value, option) => handleEducationalUnitDropdownChange(value, option as IValueLabel)}
               value={selectedEducationUnitValue}
               options={educationUnitList}

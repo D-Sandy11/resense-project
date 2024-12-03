@@ -13,6 +13,7 @@ import { B_UG, C_PG, TIER_I, UG_PG } from "@/features/Academics/EvaluationTools/
 import { IValueLabel } from "@/features/Academics/EvaluationTools/Tools/Tools";
 import { transformPrograms } from "@/features/Academics/ProgramManagement/CurriculumScheme/utils";
 import {
+  ICloneCurriculumSchemePayload,
   ICreateCurriculumScheme,
   IErrorResponse,
   ITransformedProgram,
@@ -54,7 +55,7 @@ const CurriculumScheme: React.FC = () => {
   const [createCurriculumScheme] = useCreateCurriculumSchemeMutation();
 
   const [form] = AntdForm.useForm();
-  const [clone_form] = AntdForm.useForm();
+  const [cloneForm] = AntdForm.useForm();
 
   const location = useLocation();
 
@@ -80,33 +81,17 @@ const CurriculumScheme: React.FC = () => {
   // Fetching education levels
   const { data: allEduLevels, isFetching: isEduLevelsFetching } = useFetchEduLevelsQuery();
   const { data: curriculumSchemesProgramListData } = useFetchCurriculumSchemesListQuery({
-    // edu_level: selectedEduLevel,
     edu_level: indexEduLevel,
     bos_scheme: bosScheme,
   });
 
-  const { data: selectedCurriculumSchemeData, error: schemeError } = useFetchCurriculumSchemesQuery(
+  const { data: selectedCurriculumSchemeData } = useFetchCurriculumSchemesQuery(
     selectedSchemeInfoFromList
       ? {
           uid: selectedSchemeInfoFromList,
         }
       : skipToken,
   );
-
-  // Curriculum Scheme Data for clone scheme
-  const { data: curriculumSchemesAndProgramsListDataForCloneScheme } = useFetchCurriculumSchemesListQuery({
-    edu_level: modalEduLevel,
-    bos_scheme: bosScheme,
-  });
-
-  const curriculumSchemeOptionsForCloneData = useMemo(() => {
-    return (
-      curriculumSchemesAndProgramsListDataForCloneScheme?.data?.curriculum_scheme_list.map((scheme) => ({
-        value: scheme.value,
-        label: scheme.label,
-      })) || []
-    );
-  }, [curriculumSchemesAndProgramsListDataForCloneScheme]);
 
   const singleCurriculumSchemeDataToSend = selectedCurriculumSchemeData?.data?.attributes;
   const curriculumSchemeList = curriculumSchemesProgramListData?.data?.curriculum_scheme_list;
@@ -179,7 +164,7 @@ const CurriculumScheme: React.FC = () => {
     setModalEduLevel(value);
     setModalEduLevelLabel(label.label);
 
-    clone_form.setFieldValue("scheme_uid", undefined);
+    cloneForm.setFieldValue("scheme_uid", undefined);
     setModalPrograms([{ uid: generateUID(), programUid: "", programValue: "" }]);
     setSelectedSchemePrograms([{ uid: generateUID(), programUid: "", programValue: "" }]);
   };
@@ -202,7 +187,9 @@ const CurriculumScheme: React.FC = () => {
 
   const handleOnCancelClone = () => {
     toggleModalOpenClone();
-    clone_form.resetFields();
+    cloneForm.resetFields();
+    dispatch(curriculumSchemesApi.util.resetApiState());
+    cloneForm.setFieldsValue({ program_uids: [] });
   };
 
   // Fetch programs when curriculum scheme is selected
@@ -215,51 +202,9 @@ const CurriculumScheme: React.FC = () => {
       setSelectedSchemePrograms(transformedProgramsToCloneScheme);
 
       transformedProgramsToCloneScheme.forEach((program) => {
-        clone_form.setFieldValue(`program_${program.uid}`, program.programUid);
+        cloneForm.setFieldValue(`program_${program.uid}`, program.programUid);
       });
     }
-  };
-
-  const handleCloneProgramChange = (uid: string, value: string) => {
-    const selectedProgram = dropDownProgramData?.find((item) => item.value === value);
-    if (selectedProgram) {
-      const updatedPrograms = selectedSchemePrograms.map((program) =>
-        program.uid === uid ? { ...program, programUid: value, programValue: selectedProgram.label } : program,
-      );
-
-      setSelectedSchemePrograms(updatedPrograms);
-      clone_form.setFieldValue(`program_${uid}`, value);
-    }
-  };
-
-  const handleRemoveCloneProgram = useCallback(
-    (uidToRemove: string) => {
-      const updatedModalPrograms = selectedSchemePrograms?.filter((program) => program.uid !== uidToRemove);
-      setSelectedSchemePrograms(updatedModalPrograms);
-
-      const formFields: { [key: string]: string } = {};
-      updatedModalPrograms.forEach((program) => {
-        formFields[`program_${program.uid}`] = program.programUid;
-      });
-
-      // Update form fields to reflect the removed program
-      clone_form.setFieldsValue(formFields);
-    },
-    [selectedSchemePrograms, clone_form], // Dependencies for useCallback
-  );
-
-  const handleAddCloneModalProgram = () => {
-    const newProgram = { uid: generateUID(), programUid: "", programValue: "" };
-    const newModalPrograms = [...selectedSchemePrograms, newProgram];
-    setSelectedSchemePrograms(newModalPrograms);
-
-    const formFields: { [key: string]: string } = {};
-    newModalPrograms.forEach((program) => {
-      formFields[`program_${program.uid}`] = program.programUid;
-    });
-
-    // Update form fields to reflect the added program
-    clone_form.setFieldsValue(formFields);
   };
 
   const handleSchemeInfoClick = (id: string) => {
@@ -279,7 +224,7 @@ const CurriculumScheme: React.FC = () => {
 
     // Update form fields to reflect the added program
     form.setFieldsValue(formFields);
-    clone_form.setFieldsValue(formFields);
+    cloneForm.setFieldsValue(formFields);
   };
 
   const handleProgramChange = (uid: string, value: string) => {
@@ -307,9 +252,9 @@ const CurriculumScheme: React.FC = () => {
 
       // Update form fields to reflect the removed program
       form.setFieldsValue(formFields);
-      clone_form.setFieldsValue(formFields);
+      cloneForm.setFieldsValue(formFields);
     },
-    [modalPrograms, form, clone_form], // Dependencies for useCallback
+    [modalPrograms, form, cloneForm], // Dependencies for useCallback
   );
 
   // Function to transform form data
@@ -334,9 +279,9 @@ const CurriculumScheme: React.FC = () => {
   };
 
   // Function to transform form data
-  const handleCloneTransformData = (values: ICreateCurriculumScheme) => {
+  const handleCloneTransformData = (values: ICloneCurriculumSchemePayload) => {
     // Collect all programs from the form values into an array
-    const program_uids = selectedSchemePrograms.map((program) => program.programUid);
+    const program_uids = values.program_uids.map((item) => item.program);
 
     // Format the approval date (using dayjs)
     const approvalDate = dayjs(values.approval_date).toISOString();
@@ -381,8 +326,9 @@ const CurriculumScheme: React.FC = () => {
     }
   };
 
-  const handleOnCloneSubmit = async (values: ICreateCurriculumScheme) => {
+  const handleOnCloneSubmit = async (values: ICloneCurriculumSchemePayload) => {
     const payload = {
+      ...values,
       ...handleCloneTransformData(values),
       scheme_uid: values.scheme_uid,
       is_bos_scheme: bosScheme === true,
@@ -393,8 +339,8 @@ const CurriculumScheme: React.FC = () => {
 
     if (response?.data?.success) {
       toggleModalOpenClone();
-      clone_form.resetFields();
-      setModalPrograms([{ uid: generateUID(), programUid: "", programValue: "" }]);
+      cloneForm.resetFields();
+      cloneForm.setFieldsValue({ program_uids: [] });
       dispatch(curriculumSchemesApi.util.invalidateTags([CURRICULUM_SCHEMES_API]));
     } else {
       const error = response.error as IErrorResponse;
@@ -403,7 +349,7 @@ const CurriculumScheme: React.FC = () => {
         name: field,
         errors: Array.isArray(errorMessages) ? errorMessages : [errorMessages as string],
       }));
-      clone_form.setFields(fieldErrors);
+      cloneForm.setFields(fieldErrors);
     }
   };
 
@@ -418,45 +364,6 @@ const CurriculumScheme: React.FC = () => {
   );
   const programListDataToSend = programListData?.data?.programs_list;
 
-  const { data: cloneProgramListData } = useFetchProgramListQuery(
-    {
-      program_uid: selectedSchemePrograms[0]?.programUid,
-      bos_scheme: bosScheme,
-    },
-    {
-      skip: !selectedSchemePrograms[0]?.programUid,
-    },
-  );
-  const cloneProgramListDataToSend = cloneProgramListData?.data?.programs_list;
-
-  useEffect(() => {
-    if (selectedCurriculumSchemeData?.data?.attributes?.program_list) {
-      const programs = selectedCurriculumSchemeData.data.attributes.program_list;
-      const transformedProgramsToCloneScheme = transformPrograms(programs);
-      setSelectedSchemePrograms(transformedProgramsToCloneScheme);
-
-      // Define the type of acc to allow dynamic keys
-      const programFields: { [key: string]: string } = {};
-
-      // Populate the dynamic fields
-      transformedProgramsToCloneScheme.forEach((program) => {
-        programFields[`program_${program.uid}`] = program.programUid;
-      });
-
-      // Update form fields with dynamic keys
-      clone_form.setFieldsValue({
-        scheme_uid: selectedSchemeInfoFromList,
-        ...programFields, // Spread the dynamically created object
-      });
-    }
-
-    if (schemeError) {
-      // Handle error (e.g., show error message to user)
-      console.error("Error fetching scheme data:", schemeError);
-    }
-  }, [selectedCurriculumSchemeData, schemeError, selectedSchemeInfoFromList, clone_form]);
-
-  // Function to get the modal title based on conditions
   const getTitle = () => {
     if (isUniversity && bosScheme) {
       return translator("programManagement.curriculum-scheme.createUnivBOSScheme");
@@ -493,25 +400,19 @@ const CurriculumScheme: React.FC = () => {
       orgType={orgType}
       toggleModalOpenClone={toggleModalOpenClone}
       handleOnCancelClone={handleOnCancelClone}
-      clone_form={clone_form}
+      cloneForm={cloneForm}
       isModalOpenClone={isModalOpenClone}
       selectedSchemePrograms={selectedSchemePrograms}
       handleSchemeSelection={handleSchemeSelection}
       handleOnCloneSubmit={handleOnCloneSubmit}
       isBosScheme={bosScheme}
       programListData={programListDataToSend}
-      // clone program props
-      handleCloneProgramChange={handleCloneProgramChange}
-      handleRemoveCloneProgram={handleRemoveCloneProgram}
-      handleAddCloneModalProgram={handleAddCloneModalProgram}
-      cloneProgramListDataToSend={cloneProgramListDataToSend}
       titleForModalBody={titleForModalBody}
       normalEduLevelList={normalEduLevelList}
       handleEduLevelChangeOnIndex={handleIndexEduLevelChange}
       // index page edu levels
       selectedLevelForIndexPage={indexEduLevel}
       selectedEduLevelLabelForIndexPage={indexEduLevelLabel}
-      curriculumSchemeOptionsForCloneData={curriculumSchemeOptionsForCloneData}
     />
   );
 };

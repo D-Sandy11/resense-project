@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+
 import React, { useState, useEffect } from "react";
 
 import { AntdForm } from "@/core/AntdWrappers";
@@ -72,6 +74,8 @@ const ApprovalBasedModuleContainer: React.FC = () => {
       await updateApprovalBasedModule({ uid: selectedRecord?.key, payload }).unwrap();
       setIsModalOpen(false);
       setSelectedRecord(null);
+      form.resetFields();
+      window.location.reload();
     } catch (error) {
       console.error("API Error:", error);
     }
@@ -80,71 +84,81 @@ const ApprovalBasedModuleContainer: React.FC = () => {
   const handleCancel = () => {
     setIsModalOpen(false);
     setSelectedRecord(null);
+    form.resetFields();
+    window.location.reload();
   };
 
   //TODO make up N
-  const approverLevels = ["1", "2", "3"];
 
+  const findMaxOrder = (existingApproverRoles: any) => {
+    const orders = existingApproverRoles.map((item: any) => item.attributes.order);
+    // Find the maximum order value
+    const maxOrder = Math.max(...orders);
+
+    return maxOrder;
+  };
   const getDeletedRoleableIds = (newValues: IValueResponse) => {
-    // Determine which roleable IDs need to be deleted
-    const to_delete = [];
+    const to_delete: string[] = [];
 
-    // If requester is Student or Employee, delete all existing requester roleable IDs
-    if (
-      newValues.requester === translator("settings.approvalBasedModule.requesterName") ||
-      newValues.requester === translator("settings.approvalBasedModule.EmployeeName")
-    ) {
+    // Handling requester role
+    const existingRequesterRoles = approvalListData?.data?.attributes?.requester?.data ?? [];
+    if (newValues.requester === "Student") {
+      // Fetch existing requester roles from the approvalListData
       const existingRequesterRoles = approvalListData?.data?.attributes?.requester?.data ?? [];
-      to_delete.push(...existingRequesterRoles.map((item: Iitem) => item.attributes.uid));
+
+      // Iterate over the existing requester roles
+      existingRequesterRoles.forEach((item: any) => {
+        // Check if the roleable_id of the existing requester is not in the newRequesterIds set
+        if (item.attributes.roleable_id) {
+          // Push the uid to to_delete array for requesters to be deleted
+          to_delete.push(item.attributes.uid);
+        }
+      });
+    } else {
+      const newRequesterIds = new Set([...(newValues.requesterPosition || []), ...(newValues.requesterEmployee || [])]);
+      existingRequesterRoles.forEach((item: any) => {
+        if (!newRequesterIds.has(item.attributes.roleable_id)) {
+          to_delete.push(item.attributes.uid);
+        }
+      });
     }
 
-    // If approver is No, delete all existing approver roleable IDs
-    if (newValues.approver === translator("settings.approvalBasedModule.noLabel")) {
-      const existingApproverRoles = approvalListData?.data?.attributes?.approver?.data ?? [];
+    // Handling approver role
+    const existingApproverRoles = approvalListData?.data?.attributes?.approver?.data ?? [];
+    if (newValues.approver === "no") {
+      // Adjust this condition based on your actual logic
       to_delete.push(...existingApproverRoles.map((item: Iitem) => item.attributes.uid));
+    } else {
+      const maxOrder = findMaxOrder(existingApproverRoles); // Get max order
+
+      // Iterate through levels from 1 to maxOrder
+      for (let level = 1; level <= maxOrder; level++) {
+        const newApproverIds = new Set([
+          ...(newValues[`approverPosition${level}`] || []),
+          ...(newValues[`approverEmployee${level}`] || []),
+        ]);
+
+        // Filter and iterate over existing approvers of the current level
+        const existingApproverRoles = approvalListData?.data?.attributes?.approver?.data ?? [];
+        existingApproverRoles
+          .filter((item: any) => item.attributes.order === level) // Filter by current level
+          .forEach((item: any) => {
+            if (!newApproverIds.has(item.attributes.roleable_id)) {
+              // Push uid to to_delete if roleable_id not present in newApproverIds
+              to_delete.push(item.attributes.uid);
+            }
+          });
+      }
     }
 
-    // Consolidate all existing roleable_ids from the approvalListData
-    const existingRoles = [
-      ...(approvalListData?.data?.attributes?.requester?.data ?? []),
-      ...(approvalListData?.data?.attributes?.approver?.data ?? []),
-      ...(approvalListData?.data?.attributes?.issuer?.data ?? []),
-    ];
-
-    // Determine which roleable_ids are no longer present in new values
-    const newApproverIds = new Set(
-      newValues.approver === translator("settings.approvalBasedModule.noLabel")
-        ? []
-        : approverLevels.flatMap((level) => [
-            ...(newValues[`approverPosition${level}`] ?? []),
-            ...(newValues[`approverEmployee${level}`] ?? []),
-          ]),
-    );
-
-    const newIssuerIds = new Set(newValues.issuer ?? []);
-
-    // Add issuer roleable IDs that are no longer present in new values
-    existingRoles.forEach((item) => {
-      if (
-        item.attributes.roleable_id &&
-        !newIssuerIds.has(item.attributes.roleable_id) &&
-        item.attributes.role === "issuer"
-      ) {
+    // Handling issuer role
+    const existingIssuerRoles = approvalListData?.data?.attributes?.issuer?.data ?? [];
+    const newIssuerIds = new Set([...(newValues.issuerPosition || []), ...(newValues.issuerEmployee || [])]);
+    existingIssuerRoles.forEach((item: any) => {
+      if (!newIssuerIds.has(item.attributes.roleable_id)) {
         to_delete.push(item.attributes.uid);
       }
     });
-
-    // Add approver roleable IDs that are no longer present in new values
-    existingRoles.forEach((item) => {
-      if (
-        item.attributes.roleable_id &&
-        !newApproverIds.has(item.attributes.roleable_id) &&
-        item.attributes.role === "approver"
-      ) {
-        to_delete.push(item.attributes.uid);
-      }
-    });
-
     return to_delete;
   };
 
@@ -194,10 +208,33 @@ const ApprovalBasedModuleContainer: React.FC = () => {
           })),
         );
       }
-    } else {
-      requester.push({ user_type: values.requester });
     }
 
+    if (values.requester === "Student" || values.requester === "Employee") {
+      // Retrieve existing requester roles
+      const existingRequesterRoles = approvalListData?.data?.attributes?.requester?.data ?? [];
+
+      // Check if existing requester is not a Student before pushing
+      if (values.requester !== "Student") {
+        // Only push to requester if the requester is not a Student
+        const isRequesterStudent = existingRequesterRoles.some((role: any) => role.attributes?.user_type === "Student");
+
+        if (!isRequesterStudent) {
+          requester.push({ user_type: values.requester });
+        }
+      }
+    } else {
+      // If not the case, extract requester roleable_id match with current and push it
+      const existingRequesterRoles = approvalListData?.data?.attributes?.requester?.data ?? [];
+      const newRequesterIds = new Set([...(values.requesterPosition || []), ...(values.requesterEmployee || [])]);
+      const matchedRequesterIds = existingRequesterRoles
+        .filter((item: any) => newRequesterIds.has(item.attributes.roleable_id))
+        .map((item: any) => item.attributes.roleable_id);
+
+      requester.push(...matchedRequesterIds);
+    }
+    console.log("values", values);
+    const approverLevels = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"];
     const approver: IApproverOrIssuerRole[] = [];
     if (values.approver === translator("settings.approvalBasedModule.yesLabel")) {
       approverLevels.forEach((level) => {
@@ -243,9 +280,9 @@ const ApprovalBasedModuleContainer: React.FC = () => {
     }
 
     // Step 3: Determine newly added roleable_ids
-    const newRequester = requester.filter(
-      (item: IRequester) => item.roleable_id && !existingRequesterIds.has(item.roleable_id),
-    );
+    const newRequester = requester.some((item: IRequester) => item.roleable_id)
+      ? requester.filter((item: IRequester) => item.roleable_id && !existingRequesterIds.has(item.roleable_id))
+      : requester;
 
     const newApprover = approver.filter((item) => item.roleable_id && !existingApproverIds.has(item.roleable_id));
 

@@ -45,7 +45,6 @@ const { CURRICULUM_SCHEMES_API } = API_TAG_TYPES;
 const CurriculumSchemeActionPopoverContainer: React.FC<ICurriculumSchemeActionPopoverContainer> = ({
   item,
   actionList,
-  // dropDownProgramData,
   isBosScheme,
 }) => {
   const [isOpen, setIsOpen] = useState(false);

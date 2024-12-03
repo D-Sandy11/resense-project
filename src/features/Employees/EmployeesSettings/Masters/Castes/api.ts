@@ -5,6 +5,7 @@ import axiosBaseQuery from "@/axiosconfig/baseQuery";
 import {
   ICasteListResponse,
   ICasteResponseData,
+  ICastesDropdownData,
   ICasteSingleFetchData,
   ICastesPayload,
 } from "@/features/Employees/EmployeesSettings/Masters/Castes/Castes";
@@ -15,7 +16,8 @@ import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
 import { EMPLOYEE_MASTERS } from "@/utils/constants/urlConstant";
 
 const { CASTES, RELIGIONS } = API_TAG_TYPES;
-const { EMP_CASTES, DOWNLOAD_BULK_CASTES, UPLOAD_BULK_CASTES, DOWNLOAD_CASTES_REPORT } = EMPLOYEE_MASTERS;
+const { EMP_CASTES, DOWNLOAD_BULK_CASTES, UPLOAD_BULK_CASTES, DOWNLOAD_CASTES_REPORT, FETCH_CASTES_FOR_RELIGIONS } =
+  EMPLOYEE_MASTERS;
 
 const castesApi = createApi({
   reducerPath: "castesApi",
@@ -101,6 +103,14 @@ const castesApi = createApi({
         responseType: "blob",
       }),
     }),
+
+    fetchCastesForReligion: builder.query<ICastesDropdownData, { religionUid: string }>({
+      query: ({ religionUid }) => ({
+        url: `${FETCH_CASTES_FOR_RELIGIONS}/?religion_uid=${religionUid}`,
+        method: GET,
+      }),
+      providesTags: [CASTES],
+    }),
   }),
 });
 
@@ -115,6 +125,7 @@ export const {
   useImportBulkCastesDataMutation,
   useUploadBulkCastesDataMutation,
   useDownloadCastesReportMutation,
+  useFetchCastesForReligionQuery,
 } = castesApi;
 
 export default castesApi;

@@ -46,6 +46,7 @@ import {
 } from "@/features/Employees/EmployeesRecords/constants";
 import { UNIVERSITY } from "@/features/Settings/constants";
 import { mapValuesWithLabels } from "@/utils/mapKeyWithLabels";
+import { useNavigate } from "react-router-dom";
 
 const EmployeeRecords: React.FC = () => {
   // use to fetch the organisation type
@@ -65,6 +66,13 @@ const EmployeeRecords: React.FC = () => {
 
   //store employee display name format
   const [empDisplayNameFormat, setEmpDisplayNameFormat] = useState("");
+
+  const navigate = useNavigate();
+
+  const handleOnRowClick = (record: IEmployeeApiResponseData) => {
+    const { uid } = record.attributes; // Assuming the record contains the `uid`
+    navigate(`/employees/employee-records/${uid}/employeeDetails`);
+  };
 
   // Handle change of display name
   const handleDisplayNameChange = (value: string) => {
@@ -529,6 +537,7 @@ const EmployeeRecords: React.FC = () => {
       displayNameOptions={displayNameOptions}
       isDisplayNameEnabled={isDisplayNameEnabled}
       handleDisplayNameChange={handleDisplayNameChange}
+      handleOnRowClick={handleOnRowClick}
     />
   );
 };

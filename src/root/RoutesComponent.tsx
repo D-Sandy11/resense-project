@@ -10,6 +10,8 @@ import { ROUTES } from "@/utils/constants/routeConstants";
 const { DASHBOARD } = ROUTES;
 
 const RoutesComponent: React.FC = () => {
+  console.log(routesConfig);
+
   const getRoutes = () =>
     routesConfig.map((route: IRoutesConfig) =>
       route.isProtected ? (

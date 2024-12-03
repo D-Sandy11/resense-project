@@ -33,7 +33,8 @@
     "masters": "Masters",
     "employeeSettings": "Settings",
     "employeeRecord": "Records",
-    "employeeDashboard": "Dashboard"
+    "employeeDashboard": "Dashboard",
+    "basicDetails": "Basic Details"
   },
   "settings": {
     "backToApplication": "Back To Application",
@@ -61,12 +62,13 @@
       "bankDetails": "Bank Accounts",
       "educationalUnits": "Educational Units",
       "boardOfStudies": "Board of Studies",
-      "approvalBasedModule": "Approval Based Module"
+      "approvalBasedModule": "Approval Based Module",
+      "campuses": "Campuses"
     },
     "approvalBasedModule": {
       "requesterName": "Student",
-      "noLabel": "no",
-      "yesLabel": "yes",
+      "noLabel": "No",
+      "yesLabel": "Yes",
       "positionEmployeeLabel": "position-employee",
       "PositionName": "Position",
       "EmployeeName": "Employee",
@@ -81,7 +83,7 @@
       "employeePlaceHolder": "Select Employee(s)",
       "approvername": "approver",
       "approverLabel": "Select Approver",
-      "saveBtn": "Save",
+      "saveBtn": "Update",
       "cancelBtn": "Cancel",
       "approverMessage": "For each Approval Level, you must select at least one value under any of Position or Employee columns.",
       "addApproverLabel": "Add Approver Level",
@@ -89,7 +91,16 @@
       "IssuerLabel": "You must select at least one value under any of Position or Employee fields",
       "setText": "Set ",
       "processText": " Process",
-      "editText": "Edit "
+      "editText": "Edit ",
+      "pendingReview": "Note: By updating approver levels,",
+      "pendingRewiewOne": " all pending requests will go to the first approver",
+      "approverLevelHeader": "Approver Level",
+      "positionHeader": "Position",
+      "employeeHeader": "Employee",
+      "RequesterText": "Requester",
+      "positionEmployee": "Position/Employee",
+      "approverName": "Approver",
+      "levelTxt": "Level "
     },
     "uniInstDetails": {
       "title": "University/Institute Details",
@@ -162,6 +173,40 @@
       "instId": "Organisation ID",
       "emailValidRequired": "Please enter the valid email"
     },
+    "campuses": {
+      "title": "Campuses",
+      "button": {
+        "create": "+ Create Campus",
+        "createBtn": "Create",
+        "cancelBtn": "Cancel"
+      },
+      "table": {
+        "name": "Campus Name",
+        "code": "Campus Code",
+        "establishmentYear": "Establishment Year"
+      },
+      "modal": {
+        "create": "Create Campus",
+        "edit": "Edit Campus",
+        "delete": "Delete Campus"
+      },
+      "placeholder": {
+        "name": "Enter Campus Name",
+        "code": "Enter Campus Code",
+        "year": "Select Establishment Year"
+      },
+      "label": {
+        "name": "Campus Name",
+        "code": "Campus Code",
+        "year": "Establishment Year"
+      },
+      "required": {
+        "name": "Campus Name is a required field",
+        "code": "Campus Code should not be empty",
+        "invalidBosCode": "Campus Code should be four alphanumeric characters",
+        "year": "Establishment Year is a required field"
+      }
+    },
     "academicYear": {
       "title": "Academic Years",
       "academicYearButton": "Add Academic Year",
@@ -208,7 +253,7 @@
       "a_diploma": "Diploma",
       "b_ug": "UG",
       "c_pg": "PG",
-      "d_phd": "PhD",
+      "d_phd": "Ph.D.",
       "noEducationLevels": "Education levels are not present for the selected academic year"
     },
     "academicMasters": {
@@ -339,7 +384,7 @@
         "edit": "Edit",
         "delete": "Delete Minor Qualification Title",
         "addNew": "Add Minor Qualification Title",
-        "nameValidation": "Please enter the qualification title",
+        "nameValidation": "Please enter Minor Qualification title",
         "createB": "Create",
         "editB": "Edit Minor Qualification Title",
         "placeholder": "Enter Minor Qualification Title",
@@ -448,8 +493,11 @@
       "activeDepartments": "Active Departments",
       "closedDepartments": "Closed Departments",
       "create": "Create",
-      "departmentUniversityCodeCharacter": "Department Code must be Two alphanumeric characters",
-      "searchPlaceholder": "Search Department"
+      "departmentUniversityCodeCharacter": "Department Code must be Ten alphanumeric characters",
+      "searchPlaceholder": "Search Department",
+      "prefixEducationalUnit": "Prefix Educational Unit",
+      "runUnderDepartment": "Run Program under this department",
+      "isFirstYearUg": "Is this First Year UG Department"
     },
     "educationalUnit": {
       "title": "Educational Units",
@@ -457,19 +505,27 @@
       "table": {
         "columnNameTitle": "Educational Unit",
         "columnCodeTitle": "Educational Unit Code",
+        "establishmentYearTitle": "Establishment Year",
         "columnActionTitle": "Action"
       },
       "modal": {
         "nameRequired": "Educational unit name is required",
         "codeRequired": "Educational unit code is required",
+        "EYRequired": "Establishment Year is required",
+        "campusRequired": "Campus is required",
         "codeInvalid": "Educational unit code should be two alphanumeric characters",
         "nameLabel": "Educational Unit Name",
         "codeLabel": "Educational Unit Code",
+        "campusLabel": "Campus",
+        "EYLabel": "Establishment Year",
         "namePlaceholder": "Enter Educational Unit Name",
         "codePlaceholder": "Enter Educational Unit Code",
+        "campusPlaceholder": "Select Campus",
+        "EYPlaceholder": "Select Establishment Year",
         "createButton": "Create",
         "cancelButton": "Cancel",
-        "closeProgram": "Close Program"
+        "closeProgram": "Close Program",
+        "searchPlaceholder": "Search by Educational Unit"
       },
       "modalTitle": {
         "create": "Create Educational Unit",
@@ -751,9 +807,9 @@
       "set": "Set",
       "done": "Done",
       "closeProgram": "Close Program",
-      "editCloseProgram": "Update",
       "save": "Save",
       "next": "Next",
+      "editCloseProgram": "Update",
       "mapScheme": "Map"
     }
   },
@@ -1177,7 +1233,28 @@
           "appointmentTypeRequired": "Select Appointment Type",
           "appointmentSubTypeRequired": "Select Appointement Sub-type",
           "employeeNumberRequired": "Enter Employee Number",
-          "employmentStatusRequired": "Select Employment Status"
+          "employmentStatusRequired": "Select Employment Status",
+          "salutationRequired": "Select Salutation",
+          "dentalCouncilRegNoRequired": "Enter Dental Council Registration Number",
+          "medicalCouncilRegNoRequired": "Enter Medical Council Registration Number",
+          "mcimRegNoRequired": "Enter MCIM Registration No.",
+          "ncism_reg_no": "Enter NCIM Registration No.",
+          "birth_date": "Select Date Of Birth",
+          "birth_place": "Enter Place of Birth",
+          "father_name": "Enter Father's Name",
+          "mother_name": "Enter Mother's Name",
+          "spouse_name": "Enter Spouse's Name",
+          "marital_status": "Select Marital Status",
+          "anniversary_date": "Select Anniversary Date",
+          "no_of_dependents": "Enter No. of Dependants",
+          "nationality": "Enter Nationality",
+          "mother_tongue": "Select Mother's Tongue",
+          "religion": "Select Religion",
+          "caste": "Select Caste",
+          "caste_category": "Select Caste Category",
+          "sub_caste": "Select Sub Caste",
+          "height_in_cm": "Enter Height",
+          "handicapped": "Select Handicapped"
         }
       },
       "columnTitle": {
@@ -1247,6 +1324,95 @@
         "mail": "Enter new Email ID",
         "msg": "This field is required"
       }
+    },
+    "basicDetails": {
+      "employeeDetails": "Employee Details",
+      "basicDetailsTab": "Basic Details",
+      "editBasicDetails": "Edit Basic Details",
+      "update": "Update",
+      "salutation": "Salutation",
+      "selectSalutation": "Select Salutation",
+      "firstName": "First Name",
+      "middleName": "Middle Name",
+      "lastName": "Last Name",
+      "gender": "Gender",
+      "selectGender": "Select Gender",
+      "mobNum": "Mobile Number",
+      "displayName": "Display Name",
+      "altMobNum": "Alternate Mobile Number",
+      "personalEmail": "Personal Email ID",
+      "officialEmail": "Official Email ID",
+      "personalDetailsTab": "Personal Details"
+    },
+    "personalDetails": {
+      "editPersonalDetails": "Edit Personal Details",
+      "maharashtraStateDentalCouncilRegistrationNo": "Maharashtra State Dental Council Registration No.",
+      "maharashtraMedicalCouncilRegistrationNo": "Maharashtra Medical Council Registration No.",
+      "entMaharashtraStateDentalCouncilRegistrationNo": "Enter Maharashtra State Dental Council Registration No.",
+      "entMaharashtraMedicalCouncilRegistrationNo": "Enter Maharashtra State Dental Council Registration No.",
+      "mcimRegistrationNo": "MCIM Registration No.",
+      "entMcimRegistrationNo": "Enter MCIM Registration No.",
+      "ncismTeacherCodeNo": "NCISM Teacher Code No.",
+      "entNcismTeacherCodeNo": "Enter NCISM Teacher Code No.",
+      "dateOfBirth": "Date of Birth",
+      "selDateOfBirth": "Select Date Of Birth",
+      "placeOfBirth": "Place of Birth",
+      "fathersName": "Father’s Name",
+      "entFathersName": "Enter Father’s Name",
+      "mothersName": "Mother’s Name",
+      "entMothersName": "Enter Mother's Name",
+      "spousesName": "Spouse’s Name",
+      "maritalStatus": "Marital Status",
+      "selMaritalStatus": "Select Marital Status",
+      "anniversaryDate": "Anniversary Date",
+      "noOfDependants": "No. of Dependants",
+      "nationality": "Nationality",
+      "entNationality": "Enter Nationality",
+      "motherTongue": "Mother Tongue",
+      "selMotherTongue": "Select Mother Tongue",
+      "religion": "Religion",
+      "selReligion": "Select Religion",
+      "caste": "Caste",
+      "selCaste": "Select Caste",
+      "casteCategory": "Caste Category",
+      "selCasteCategory": "Select Caste Category",
+      "subCaste": "Sub Caste",
+      "entSubCaste": "Enter Sub Caste",
+      "heightInCm": "Height (in cm)",
+      "entHeightInCm": "Enter Height (in cm)",
+      "handicapped": "Handicapped",
+      "entHandicapped": "Select Handicapped",
+      "update": "Update"
+    },
+    "address": {
+      "addressTab": "Address",
+      "line1": "Address Line 1",
+      "line2": "Address Line 2",
+      "addReq": "Address is Required",
+      "entAddress": "Enter Address",
+      "entPinCode": "Enter PIN Code",
+      "entDistrict": "Enter District",
+      "distReq": "District is Required",
+      "district": "District",
+      "pinCode": "PIN Code",
+      "pinCodeRequired": "PIN Code is Required",
+      "pinCodeInvalid": "PIN Code is Invalid",
+      "rural": "Rural",
+      "urban": "Urban",
+      "semi-urban": "Semi-Urban",
+      "metroPolitan": "Metropolitan",
+      "selLocationCategory": "Select Location Category",
+      "locationCategory": "Location Category",
+      "locationCategoryReq": "Location Category is Required",
+      "country": "Country",
+      "selCountry": "Select Country",
+      "countryReq": "Please select a Country",
+      "state": "State",
+      "stateReq": "Please select a State",
+      "selState": "Select State",
+      "sameAsPermanent": "Same as Permanent",
+      "permanentAddress": "Permanent Address",
+      "presentAddress": "Present Address"
     }
   },
   "customPreviewAndImport": {
@@ -1563,6 +1729,41 @@
   "academics": {
     "title": "ACADEMICS"
   },
+  "dayFormats": {
+    "title": "Day Formats",
+    "noFormatsCreatedYet": "No Day Formats available",
+    "sidebarheading": "Active Formats",
+    "sidebarheadingInactive": "Inactive Formats",
+    "placeholder": {
+      "name": "Please enter Day Format Name",
+      "weeklyoff": "Please Select Weekly Off"
+    },
+    "label": {},
+    "tableHeadings": {
+      "type": "Session/ Recess",
+      "startTime": "Start Time",
+      "endTime": "End Time"
+    },
+    "modal": {
+      "name": "Day Format Name",
+      "weeklyoff": "Weekly Off",
+      "createFormat": "Create Day Format",
+      "editFormat": "Edit Day Format",
+      "deleteDayFormat": "Delete Day Format",
+      "editModalTitle": "Edit Day Format",
+      "deleteModalTitle": "Delete Day Format"
+    },
+    "required": {
+      "name": "Day Format Name is required",
+      "weeklyoff": "Weekly Off is required"
+    },
+    "button": {
+      "create": "Create",
+      "cancel": "Cancel",
+      "addSession": "+ Add Session",
+      "addRecess": "+ Add Recess"
+    }
+  },
   "evaluationTools": {
     "title": "Evaluation Tools",
     "parent": "Academics",
@@ -1770,9 +1971,9 @@
       "programs": "Programs",
       "addProgram": "Add Program",
       "createUnivBOSScheme": "Create University BOS Scheme",
-      "createNONBOSInstituteScheme": "Create Non-BOS/Institute BOS Scheme",
+      "createNONBOSInstituteScheme": "Create Non-BOS / Institute BOS Scheme",
       "editUnivBOSScheme": "Edit University BOS Scheme",
-      "editNONBOSInstituteScheme": "Edit Non-BOS/Institute BOS Scheme"
+      "editNONBOSInstituteScheme": "Edit Non-BOS / Institute BOS Scheme"
     },
     "honors": {
       "title": "Honors",

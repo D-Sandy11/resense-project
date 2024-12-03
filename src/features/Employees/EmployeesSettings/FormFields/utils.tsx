@@ -55,7 +55,6 @@ export const getColumns = (
     ],
   },
   {
-    title: "",
     dataIndex: "action",
     render: (_: string, record: ITableData) => {
       const editable = isEditing(record);
@@ -87,6 +86,7 @@ export const getColumns = (
         },
       };
     },
+    title: "",
   },
 ];
 

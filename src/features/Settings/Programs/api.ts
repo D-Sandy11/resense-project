@@ -185,6 +185,13 @@ const programApi = createApi({
         method: GET,
       }),
     }),
+    BosProgramData: builder.query<any, any>({
+      query: (data) => ({
+        url: `${BOS_PROGRAM_API_ENDPOINTS.GET_BOS_DATA}/${data?.uid}`,
+        method: GET,
+        data,
+      }),
+    }),
   }),
 });
 
@@ -210,6 +217,8 @@ export const {
   useValidateProgramNameMutation,
   useFetchAdditionalProgramDetailsQuery,
   useFetchAffiliationTypeOptionsQuery,
+  useBosProgramDataQuery,
+  useLazyBosProgramDataQuery,
   useFetchBosProgramDataQuery,
 } = programApi;
 

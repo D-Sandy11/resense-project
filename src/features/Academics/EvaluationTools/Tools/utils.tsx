@@ -90,8 +90,6 @@ export const toolsColumns: () => IToolColumns[] = () => {
       fixed: LEFT,
       ...onCellStyle(150),
       sorter: (a: IToolResponse, b: IToolResponse) => sortByToolName(a, b),
-      // sorter: (a: IToolResponse, b: IToolResponse) =>
-      //   a.attributes.tool_name.localeCompare(b.attributes.tool_name, "en", { sensitivity: "base" }),
     },
     {
       title: translator("evaluationTools.columnTitle.toolDependency"),

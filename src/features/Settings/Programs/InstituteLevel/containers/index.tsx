@@ -19,17 +19,28 @@ import { useUploadDocumentMutation } from "@/shared/DigitalOceanDocsUtils/api";
 import { useFetchProgramStructureConstantsQuery } from "@/features/Settings/AcademicMasters/ProgramStructures/api";
 
 import { SCHEMA_NAMES } from "@/shared/DigitalOceanDocsUtils/constants";
-import { CREATE, DRAFT, FORM_KEYS, INSTITUTE, PROGRAM_STATUS, PROGRAM_TYPE, SAVEANDNEXT } from "../../constants";
+import {
+  CREATE,
+  DATA_KEYS,
+  DRAFT,
+  FORM_KEYS,
+  INSTITUTE,
+  PROGRAM_STATUS,
+  PROGRAM_TYPE,
+  SAVEANDNEXT,
+} from "../../constants";
 import { SUCCESS } from "@/utils/constants/appConstants";
-import { PROGRAM_TYPES } from "@/features/Settings/constants";
+import { PROGRAM_TYPES, UNIVERSITY } from "@/features/Settings/constants";
 import { IDocumentsPathArray } from "@/features/Settings/ErpCoordinator/containers/ErpCoordinatorListing";
 import { initialValues as defaultInitialValues, instituteSteps, tabItems } from "../../utils";
 import translator from "@/i18n/translator";
+import { FormInstance } from "antd";
 
 interface IAPIContextType {
   uid: string;
 }
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const APIContext = createContext<IAPIContextType | null>(null);
 
 const InstituteLevel: React.FC = () => {
@@ -81,6 +92,63 @@ const InstituteLevel: React.FC = () => {
 
   const [initialValues, setInitialValues] = useState<any>(defaultInitialValues);
 
+  const filterValuesWithUID = (values: Record<string, any[]>) => {
+    const filteredValues = Object.fromEntries(
+      Object.entries(values).filter(([_key, array]) => Array.isArray(array) && array.some((item) => item?.uid)),
+    );
+
+    return filteredValues;
+  };
+
+  const createPayload = (form: FormInstance) => {
+    const program: Record<string, any> = {};
+
+    // List of specific fields you want to retrieve
+    const specificFields = ["multiple_exit", "ae_pattern", "honors", "double_minor", "1", "2", "3", "4", "5", "6"];
+
+    // Loop through FORM_KEYS and set them directly at the root of the payload
+    Object.values(DATA_KEYS).forEach((key) => {
+      if (!specificFields.includes(key)) {
+        const fieldValue = form.getFieldValue(key);
+        program[key] = fieldValue !== undefined ? fieldValue : null;
+      }
+    });
+
+    const mergedArray: any[] = [];
+
+    const values = form.getFieldsValue(specificFields);
+
+    const cleanedValues = filterValuesWithUID(values);
+
+    // Handle merging logic for arrays in these fields
+    Object.keys(cleanedValues).forEach((key) => {
+      if (Array.isArray(cleanedValues[key])) {
+        const yearRadioKey = `yearRadio${key}`;
+        if (key >= "1" && key <= "6" && cleanedValues[yearRadioKey]?.includes("b_no")) {
+          return;
+        }
+        mergedArray.push(...cleanedValues[key]);
+      }
+    });
+
+    const updatedMergedArray =
+      organisationType === UNIVERSITY
+        ? mergedArray.map(({ uid, program_uid, ...rest }) => {
+            //TODO :- for removing eslint error
+            console.log("program_uid", program_uid), console.log("uid", uid);
+            return {
+              ...rest,
+            };
+          })
+        : mergedArray;
+
+    program.multiple_exit = values.multiple_exit;
+    program.program_qual_title = updatedMergedArray;
+    // program.action_type = isDraft ? DRAFT : SAVEANDNEXT;
+
+    return program;
+  };
+
   const updateValuesWithCommencementYear = (currentValues: any, commencementYear: string) => {
     return {
       ...currentValues,
@@ -108,13 +176,23 @@ const InstituteLevel: React.FC = () => {
     nextStep: () => void,
     isDraft: boolean,
     handleCancel: () => void,
+    form: FormInstance,
   ) => {
+    const payload = createPayload(form);
+    const mapToBos = values[FORM_KEYS.IS_MAP_TO_BOS_PROGRAM];
     const documentValues = values[FORM_KEYS.DOCUMENT];
     //Make POST call If currentStep === 0 && apiContextValue === null else make PUT call
     if (currentStep === 0 && apiContextValue === null) {
       const response: any = await createProgram({
         data: {
-          program: { ...values, sub_type: INSTITUTE, action_type: isDraft == true ? DRAFT : SAVEANDNEXT },
+          // TODO: will remove this code if every thing will work fine in uat
+          // program: { ...values, sub_type: INSTITUTE, action_type: isDraft == true ? DRAFT : SAVEANDNEXT },
+          program: {
+            sub_type: INSTITUTE,
+            action_type: isDraft ? DRAFT : SAVEANDNEXT,
+            ...(isDraft && mapToBos ? payload : values),
+          },
+
           draft: isDraft,
         },
         currentStep: currentStep,
@@ -187,7 +265,9 @@ const InstituteLevel: React.FC = () => {
       const response: any = await updateProgram({
         data: {
           program: {
-            ...values,
+            // TODO: will remove this code if every thing will work fine in uat
+            // ...values,
+            ...(isDraft && mapToBos && currentStep === 1 ? payload : values),
             status: currentStep === 3 && !isDraft ? PROGRAM_STATUS.ACTIVE : "",
             sub_type: INSTITUTE,
             action_type: currentStep === 3 && !isDraft ? CREATE : currentStep === 3 && isDraft ? DRAFT : SAVEANDNEXT, //UPDATE,

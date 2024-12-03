@@ -27,6 +27,7 @@ export interface IEmployeeColumns {
   visibility?: "default" | "freeze" | "selectable";
   filters?: { text: string; value: string }[];
   render?: unknown;
+  onCell?: () => any;
 }
 
 export interface IParamsData {
@@ -84,6 +85,7 @@ export interface IEmployeeComponent {
   displayNameOptions: IDropdownValues[];
   isDisplayNameEnabled: boolean;
   handleDisplayNameChange: (value: string) => void;
+  handleOnRowClick: (record: IEmployeeApiResponseData) => void;
 }
 export interface IEmployeeCount {
   total_active_employees: number;

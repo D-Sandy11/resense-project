@@ -4,7 +4,7 @@ import { AntdTag } from "@/core/AntdWrappers";
 
 import ActionPopoverContainer from "@/features/Settings/Departments/containers/ActionPopoverContainer";
 
-import { IDepartment, IDropdownDataResponse, IEduLevel, IFaculty } from "@/features/Settings/Departments/department";
+import { IDepartment, IDropdownDataResponse, IEduLevel, IFaculty } from "@/features/Settings/Departments/department2";
 import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
 
 import { EDIT, DELETE, CLOSE_PROGRAM, ACADEMIC, CLOSED_DEPARMENTS } from "@/features/Settings/constants";
@@ -124,6 +124,9 @@ export const createAcademicInitialValues = {
   eduUnit: "",
   deptCodePreFix: "",
   selectedClubbedVal: "",
+  run_programs_under_department: "",
+  is_this_first_year_ug_department: false,
+  showPrefix: false,
 };
 
 export const createNonAcademicInitialValues = {
@@ -149,15 +152,19 @@ export const createAcademicValidationSchema = (organisationType: string, is_seed
           .required("settings.departments.departmentCodeRequired")
           .matches(departmentCodeRegex, "settings.departments.departmentUniversityCodeCharacter"),
         eduLevel: Yup.string().required("settings.departments.eduLevelRequired"),
-        facultyOfStudy: Yup.string().required("settings.departments.facultyRequired"),
-        subFacultyOfStudy: Yup.array().test(
-          "subFacultyOfStudy",
-          "settings.departments.subFacultyRequired",
-          (subFacultyOfStudy, { parent }) => {
-            if (parent.facultyOfStudy) {
-              return subFacultyOfStudy && subFacultyOfStudy.length > 0;
+        is_this_first_year_ug_department: Yup.string().required(),
+        facultyOfStudy: Yup.string().when("is_this_first_year_ug_department", {
+          is: "false",
+          then: (schema) => schema.required("settings.departments.facultyRequired"),
+          otherwise: (schema) => schema,
+        }),
+        subFacultyOfStudy: Yup.array().when(
+          ["facultyOfStudy", "is_this_first_year_ug_department"],
+          ([facultyOfStudy, is_this_first_year_ug_department], schema) => {
+            if (facultyOfStudy && is_this_first_year_ug_department === "false") {
+              return schema.min(1, "settings.departments.subFacultyRequired");
             }
-            return true;
+            return schema.default([]); // Always provide a default array to avoid type errors
           },
         ),
         commencementYear: Yup.string().required("settings.departments.commencementYearRequired"),

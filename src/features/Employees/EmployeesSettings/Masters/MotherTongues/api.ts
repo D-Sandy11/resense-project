@@ -7,6 +7,7 @@ import { EMPLOYEE_MASTERS } from "@/utils/constants/urlConstant";
 import {
   IMotherTongueFetchData,
   IMotherTongueResponseData,
+  IMotherTonguesDropdownData,
   IMotherTongueSingleFetchData,
   IMotherTonguesPayload,
 } from "@/features/Employees/EmployeesSettings/Masters/MotherTongues/MotherTongues";
@@ -104,6 +105,14 @@ const motherTonguesApi = createApi({
         responseType: "blob",
       }),
     }),
+
+    fetchMotherTonguesDropdownData: builder.query<IMotherTonguesDropdownData, void>({
+      query: () => ({
+        url: `${EMP_MOTHER_TONGUES}/?type=f`,
+        method: GET,
+      }),
+      providesTags: [MOTHER_TONGUES],
+    }),
   }),
 });
 
@@ -118,6 +127,7 @@ export const {
   useUploadBulkMotherTonguesDataMutation,
   useImportBulkMotherTongueDataMutation,
   useDownloadMotherTonguesReportMutation,
+  useFetchMotherTonguesDropdownDataQuery,
 } = motherTonguesApi;
 
 export default motherTonguesApi;
