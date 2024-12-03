@@ -7,7 +7,7 @@ import NewCustomModal from "@/shared/NewCustomModal";
 import { addressesForm } from "../constants";
 import EmployeeAddressModalBody from "./EmployeeAddressModalBody";
 
-const { Text, Title } = AntdTypography;
+const { Text } = AntdTypography;
 
 const formName = addressesForm;
 
@@ -25,83 +25,86 @@ const EmployeeDetailsAddressComponent: React.FC<IEmployeeDetailsAddressComponent
   handleOnCancelEdit,
   permanentAddressData,
   presentAddressData,
-  // isEditAction,
-  // handleFormSubmit,
-  // initialValues,
 }) => {
   const isEditAction = addressDetailsData?.length;
 
   return (
     <AntdFlex vertical className="wp100">
-      <AntdFlex align="center" justify="space-between" className="">
-        <Title level={4} className="py-1 px-0.75">
-          {translator("employee.address.addressTab")}
-        </Title>
+      <AntdFlex align="center" justify="space-between">
+        <Text className="py-1 px-0.75 fs-6 fw-bold mb-0">{translator("employee.address.addressTab")}</Text>
 
         <AntdButton onClick={toggleModalOpen}>{isEditAction ? "Edit" : "Create"}</AntdButton>
       </AntdFlex>
 
       <AntdFlex vertical={true} className="mx-2">
+        {!permanentAddressData && !presentAddressData && (
+          <>
+            <AntdFlex justify="center" align="middle" className="wp100">
+              <Text className="fs-5 mb-0.25">{translator("employee.address.noAddressPresent")}</Text>
+            </AntdFlex>
+          </>
+        )}
+
         {permanentAddressData && (
           <>
             <AntdFlex>
-              <Title level={5}>{translator("employee.address.permanentAddress")}</Title>
+              <Text className="fs-5 fw-bold mb-0.25">{translator("employee.address.permanentAddress")}</Text>
             </AntdFlex>
             <AntdRow gutter={47} className="mb-0.5">
               {/* Address Line 1 */}
               <AntdCol span={8}>
-                <Text type="secondary" className="rs-card-label">
+                <Text type="secondary" className="fs-3 rs-card-label">
                   {translator("employee.address.line1")}
                 </Text>
-                <AntdFlex>{permanentAddressData?.attributes?.line1}</AntdFlex>
+                <AntdFlex className="fs-3">{permanentAddressData?.attributes?.line1}</AntdFlex>
               </AntdCol>
 
               {/* Address Line 2 */}
               <AntdCol span={8}>
-                <Text type="secondary" className="rs-card-label">
+                <Text type="secondary" className="fs-3 rs-card-label">
                   {translator("employee.address.line2")}
                 </Text>
-                <AntdFlex>{permanentAddressData?.attributes?.line2}</AntdFlex>
+                <AntdFlex className="fs-3">{permanentAddressData?.attributes?.line2}</AntdFlex>
               </AntdCol>
             </AntdRow>
 
             <AntdRow gutter={47} className="mb-0.5">
               <AntdCol span={8}>
-                <Text type="secondary" className="rs-card-label">
+                <Text type="secondary" className="fs-3 rs-card-label">
                   {translator("employee.address.district")}
                 </Text>
-                <AntdFlex>{permanentAddressData?.attributes?.city}</AntdFlex>
+                <AntdFlex className="fs-3">{permanentAddressData?.attributes?.city}</AntdFlex>
               </AntdCol>
 
               <AntdCol span={8}>
-                <Text type="secondary" className="rs-card-label">
+                <Text type="secondary" className="fs-3 rs-card-label">
                   {translator("employee.address.pinCode")}
                 </Text>
-                <AntdFlex>{permanentAddressData?.attributes?.pincode}</AntdFlex>
+                <AntdFlex className="fs-3">{permanentAddressData?.attributes?.pincode}</AntdFlex>
               </AntdCol>
 
               <AntdCol span={8}>
-                <Text type="secondary" className="rs-card-label">
+                <Text type="secondary" className="fs-3 rs-card-label">
                   {translator("employee.address.locationCategory")}
                 </Text>
-                <AntdFlex>{permanentAddressData?.attributes?.location_category}</AntdFlex>
+                <AntdFlex className="fs-3">{permanentAddressData?.attributes?.location_category}</AntdFlex>
               </AntdCol>
             </AntdRow>
 
             {/* Country, State */}
             <AntdRow gutter={47} className="mb-0.5">
               <AntdCol span={8}>
-                <Text type="secondary" className="rs-card-label">
+                <Text type="secondary" className="fs-3 rs-card-label">
                   {translator("employee.address.country")}
                 </Text>
-                <AntdFlex>{permanentAddressData?.attributes?.country}</AntdFlex>
+                <AntdFlex className="fs-3">{permanentAddressData?.attributes?.country}</AntdFlex>
               </AntdCol>
 
               <AntdCol span={8}>
-                <Text type="secondary" className="rs-card-label">
+                <Text type="secondary" className="fs-3 rs-card-label">
                   {translator("employee.address.state")}
                 </Text>
-                <AntdFlex>{permanentAddressData?.attributes?.state}</AntdFlex>
+                <AntdFlex className="fs-3">{permanentAddressData?.attributes?.state}</AntdFlex>
               </AntdCol>
             </AntdRow>
           </>
@@ -113,63 +116,64 @@ const EmployeeDetailsAddressComponent: React.FC<IEmployeeDetailsAddressComponent
         {presentAddressData && (
           <>
             <AntdFlex>
-              <Title level={5}>{translator("employee.address.presentAddress")}</Title>
+              {/* fs-5 */}
+              <Text className="fs-5 fw-bold mb-0.25">{translator("employee.address.presentAddress")}</Text>
             </AntdFlex>
             <AntdRow gutter={47} className="mb-0.5">
               {/* Address Line 1 */}
               <AntdCol span={8}>
-                <Text type="secondary" className="rs-card-label">
+                <Text type="secondary" className="fs-3 rs-card-label">
                   {translator("employee.address.line1")}
                 </Text>
-                <AntdFlex>{presentAddressData?.attributes?.line1}</AntdFlex>
+                <AntdFlex className="fs-3">{presentAddressData?.attributes?.line1}</AntdFlex>
               </AntdCol>
 
               {/* Address Line 2 */}
               <AntdCol span={8}>
-                <Text type="secondary" className="rs-card-label">
+                <Text type="secondary" className="fs-3 rs-card-label">
                   {translator("employee.address.line2")}
                 </Text>
-                <AntdFlex>{presentAddressData?.attributes?.line2}</AntdFlex>
+                <AntdFlex className="fs-3">{presentAddressData?.attributes?.line2}</AntdFlex>
               </AntdCol>
             </AntdRow>
 
             <AntdRow gutter={47} className="mb-0.5">
               <AntdCol span={8}>
-                <Text type="secondary" className="rs-card-label">
+                <Text type="secondary" className="fs-3 rs-card-label">
                   {translator("employee.address.district")}
                 </Text>
-                <AntdFlex>{presentAddressData?.attributes?.city}</AntdFlex>
+                <AntdFlex className="fs-3">{presentAddressData?.attributes?.city}</AntdFlex>
               </AntdCol>
 
               <AntdCol span={8}>
-                <Text type="secondary" className="rs-card-label">
+                <Text type="secondary" className="fs-3 rs-card-label">
                   {translator("employee.address.pinCode")}
                 </Text>
-                <AntdFlex>{presentAddressData?.attributes?.pincode}</AntdFlex>
+                <AntdFlex className="fs-3">{presentAddressData?.attributes?.pincode}</AntdFlex>
               </AntdCol>
 
               <AntdCol span={8}>
-                <Text type="secondary" className="rs-card-label">
+                <Text type="secondary" className="fs-3 rs-card-label">
                   {translator("employee.address.locationCategory")}
                 </Text>
-                <AntdFlex>{presentAddressData?.attributes?.location_category}</AntdFlex>
+                <AntdFlex className="fs-3">{presentAddressData?.attributes?.location_category}</AntdFlex>
               </AntdCol>
             </AntdRow>
 
             {/* Country, State */}
             <AntdRow gutter={47} className="mb-0.5">
               <AntdCol span={8}>
-                <Text type="secondary" className="rs-card-label">
+                <Text type="secondary" className="fs-3 rs-card-label">
                   {translator("employee.address.country")}
                 </Text>
-                <AntdFlex>{presentAddressData?.attributes?.country}</AntdFlex>
+                <AntdFlex className="fs-3">{presentAddressData?.attributes?.country}</AntdFlex>
               </AntdCol>
 
               <AntdCol span={8}>
-                <Text type="secondary" className="rs-card-label">
+                <Text type="secondary" className="fs-3 rs-card-label">
                   {translator("employee.address.state")}
                 </Text>
-                <AntdFlex>{presentAddressData?.attributes?.state}</AntdFlex>
+                <AntdFlex className="fs-3">{presentAddressData?.attributes?.state}</AntdFlex>
               </AntdCol>
             </AntdRow>
           </>
