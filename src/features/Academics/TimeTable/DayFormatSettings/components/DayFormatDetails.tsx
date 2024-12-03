@@ -2,7 +2,6 @@ import React from "react";
 import { AntdButton, AntdCard, AntdFlex, AntdSwitch, AntdTypography } from "@/core/AntdWrappers";
 
 import CreateDayFormatModal from "@/features/Academics/TimeTable/DayFormatSettings/components/CreateDayFormatModal";
-import CustomListWithSearch from "@/features/Academics/ProgramManagement/CurriculumScheme/component/CustomListWithSearch";
 
 import { CustomTable } from "@/shared/CustomTable";
 import NewCustomModal from "@/shared/NewCustomModal";
@@ -12,6 +11,7 @@ import translator from "@/i18n/translator";
 import { UNIVERSITY } from "@/features/Settings/constants";
 import { tableColumns } from "@/features/Academics/TimeTable/DayFormatSettings/utils";
 import { ISchemeContentProps } from "@/features/Academics/TimeTable/DayFormatSettings/DayformatSettings";
+import CustomListWithSearch from "@/features/Academics/TimeTable/DayFormatSettings/containers/CustomListWithSearch";
 
 const DayFormatComponent: React.FC<ISchemeContentProps> = ({
   sideBarData,
@@ -47,6 +47,8 @@ const DayFormatComponent: React.FC<ISchemeContentProps> = ({
   handleDeleteRow,
   handleEndTimeChange,
   handleStartTimeChange,
+  isSearchEmpty,
+  setIsSearchEmpty,
 }) => {
   return (
     <AntdFlex className="flex-1 ovf-y ml-1 mt-1" gap={12}>
@@ -82,64 +84,73 @@ const DayFormatComponent: React.FC<ISchemeContentProps> = ({
                 )}
                 onYearClick={handleDayFormatClick}
                 defaultSelectedYear={sideBarData?.[0]?.value}
+                setIsSearchEmpty={setIsSearchEmpty}
               />
             </AntdFlex>
-            <AntdFlex vertical gap="middle" className="flex-1 ovf-y mr-1 ml-1">
-              <AntdCard className="flex-1 ovf-auto">
-                <AntdFlex justify="space-between" className="pb-1">
-                  <AntdTypography.Title level={5}>{heading}</AntdTypography.Title>
-                  <AntdFlex style={{ display: "flex", alignItems: "center" }}>
-                    <AntdSwitch
-                      style={{ backgroundColor: toggleSwitch ? "green" : "red" }}
-                      value={toggleSwitch}
-                      onChange={handleToggleSwitch}
-                    />
-                    <AntdFlex>
-                      <NewCustomActionPopoverComponent
-                        formName={formName}
-                        actionListArray={actionListArray}
-                        form={form}
-                        isOpen={isEditDeleteModalOpen}
-                        togglePopoverOpen={togglePopoverOpen}
-                        isModalOpen={isOpen}
-                        toggleModal={toggleEditDeleteModal}
-                        selectedAction={selectedAction}
-                        setSelectedAction={setSelectedAction}
-                        className="rs-org-modal rs-org-modal-md scrollable-modal"
-                      >
-                        <CreateDayFormatModal
-                          handleFormSubmit={isDeleteAction ? handleOnDeleteSubmit : handleOnEditSubmit}
-                          selectedEducationalUnit={selectedEducationalUnit}
-                          orgType={orgType}
-                          form={form}
+            {isSearchEmpty ? (
+              <AntdFlex justify="center" align="center" style={{ paddingBottom: "200px" }} className="flex-1">
+                <AntdTypography.Text style={{ fontSize: "14px" }}>
+                  {translator("dayFormats.noFormatsCreatedYet")}
+                </AntdTypography.Text>
+              </AntdFlex>
+            ) : (
+              <AntdFlex vertical gap="middle" className="flex-1 ovf-y mr-1 ml-1">
+                <AntdCard className="flex-1 ovf-auto">
+                  <AntdFlex justify="space-between" className="pb-1">
+                    <AntdTypography.Title level={5}>{heading}</AntdTypography.Title>
+                    <AntdFlex style={{ display: "flex", alignItems: "center" }}>
+                      <AntdSwitch
+                        style={{ backgroundColor: toggleSwitch ? "green" : "red" }}
+                        value={toggleSwitch}
+                        onChange={handleToggleSwitch}
+                      />
+                      <AntdFlex>
+                        <NewCustomActionPopoverComponent
                           formName={formName}
-                          dayFormatName={dayFormatName}
-                          handleAddSession={handleAddSession}
-                          handleAddRecess={handleAddRecess}
-                          handleDeleteRow={handleDeleteRow}
-                          handleEndTimeChange={handleEndTimeChange}
-                          handleStartTimeChange={handleStartTimeChange}
-                        />
-                      </NewCustomActionPopoverComponent>
+                          actionListArray={actionListArray}
+                          form={form}
+                          isOpen={isEditDeleteModalOpen}
+                          togglePopoverOpen={togglePopoverOpen}
+                          isModalOpen={isOpen}
+                          toggleModal={toggleEditDeleteModal}
+                          selectedAction={selectedAction}
+                          setSelectedAction={setSelectedAction}
+                          className="rs-org-modal rs-org-modal-md scrollable-modal"
+                        >
+                          <CreateDayFormatModal
+                            handleFormSubmit={isDeleteAction ? handleOnDeleteSubmit : handleOnEditSubmit}
+                            selectedEducationalUnit={selectedEducationalUnit}
+                            orgType={orgType}
+                            form={form}
+                            formName={formName}
+                            dayFormatName={dayFormatName}
+                            handleAddSession={handleAddSession}
+                            handleAddRecess={handleAddRecess}
+                            handleDeleteRow={handleDeleteRow}
+                            handleEndTimeChange={handleEndTimeChange}
+                            handleStartTimeChange={handleStartTimeChange}
+                          />
+                        </NewCustomActionPopoverComponent>
+                      </AntdFlex>
                     </AntdFlex>
                   </AntdFlex>
-                </AntdFlex>
 
-                <CustomTable
-                  dataSource={tableData}
-                  footer={() => (
-                    <AntdTypography.Text
-                      style={{ fontWeight: 400, color: "#6b7484", fontSize: "11px" }}
-                      className="fs-3 footer-text mx-0.1"
-                    >
-                      {footer}
-                    </AntdTypography.Text>
-                  )}
-                  columns={tableColumns}
-                  isPagination={false}
-                />
-              </AntdCard>
-            </AntdFlex>
+                  <CustomTable
+                    dataSource={tableData}
+                    footer={() => (
+                      <AntdTypography.Text
+                        style={{ fontWeight: 400, color: "#6b7484", fontSize: "11px" }}
+                        className="fs-3 footer-text mx-0.1"
+                      >
+                        {footer}
+                      </AntdTypography.Text>
+                    )}
+                    columns={tableColumns}
+                    isPagination={false}
+                  />
+                </AntdCard>
+              </AntdFlex>
+            )}
           </AntdFlex>
         )}
       </AntdFlex>
