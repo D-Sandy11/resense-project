@@ -2,29 +2,34 @@ import { createApi } from "@reduxjs/toolkit/query/react";
 import axiosBaseQuery from "@/axiosconfig/baseQuery";
 
 import { GET, POST, PUT, DELETE } from "@/utils/constants/apiConstants";
-import { DESIGNATION_REORDER_URL, DESIGNATION_URL } from "@/utils/constants/urlConstant";
+import { DESIGNATION_REORDER_URL, DESIGNATION_URL, EMPLOYEE_MASTERS } from "@/utils/constants/urlConstant";
 
 import {
-  IDesignation,
   IDesignationResponse,
   IFetchEmployeeRequest,
   ApiDesignationtResponse,
   IDesignationReOrder,
+  IDesignationPayload,
+  IBulkUploadResponse,
 } from "@/features/Employees/EmployeesSettings/Masters/employee_masters";
+import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
+
+const { DESIGNATIONS } = API_TAG_TYPES;
+const { DOWNLOAD_BULK_DESIGNATIONS, UPLOAD_BULK_DESIGNATIONS, DOWNLOAD_DESIGNATIONS_REPORT } = EMPLOYEE_MASTERS;
 
 const designationApi = createApi({
   reducerPath: "designationApi",
   baseQuery: axiosBaseQuery(),
-  tagTypes: ["designation"],
+  tagTypes: [DESIGNATIONS],
   endpoints: (builder) => ({
-    addDesignation: builder.mutation<ApiDesignationtResponse, IDesignation>({
+    addDesignation: builder.mutation<ApiDesignationtResponse, IDesignationPayload>({
       query: (data) => ({
         url: DESIGNATION_URL,
         method: POST,
-        data,
+        data: { designation: data },
         showSuccesNotification: true,
       }),
-      invalidatesTags: ["designation"],
+      invalidatesTags: [DESIGNATIONS],
     }),
     updateDesignationOrder: builder.mutation<ApiDesignationtResponse, IDesignationReOrder>({
       query: (data) => ({
@@ -33,16 +38,16 @@ const designationApi = createApi({
         data,
         showSuccesNotification: true,
       }),
-      invalidatesTags: ["designation"],
+      invalidatesTags: [DESIGNATIONS],
     }),
-    updateDesignation: builder.mutation<ApiDesignationtResponse, { id: string; data: IDesignation }>({
+    updateDesignation: builder.mutation<ApiDesignationtResponse, { id: string; data: IDesignationPayload }>({
       query: ({ id, data }) => ({
         url: `${DESIGNATION_URL}/${id}`,
         method: PUT,
-        data,
+        data: { designation: data },
         showSuccesNotification: true,
       }),
-      invalidatesTags: ["designation"],
+      invalidatesTags: [DESIGNATIONS],
     }),
     listDesignation: builder.query<IDesignationResponse, void>({
       query: (data) => ({
@@ -50,7 +55,7 @@ const designationApi = createApi({
         method: GET,
         data,
       }),
-      providesTags: ["designation"],
+      providesTags: [DESIGNATIONS],
     }),
     showDesignation: builder.query<IDesignationResponse, IFetchEmployeeRequest>({
       query: (data) => ({
@@ -65,10 +70,44 @@ const designationApi = createApi({
         method: DELETE,
         showSuccesNotification: true,
       }),
-      invalidatesTags: ["designation"],
+      invalidatesTags: [DESIGNATIONS],
+    }),
+
+    downloadBulkDesignationCreateTemplate: builder.query<Blob, void>({
+      query: () => ({
+        url: `${DOWNLOAD_BULK_DESIGNATIONS}`,
+        method: GET,
+        responseType: "blob",
+      }),
+    }),
+
+    uploadBulkDesignationData: builder.mutation<IBulkUploadResponse, FormData>({
+      query: (formDataObj) => ({
+        url: `${UPLOAD_BULK_DESIGNATIONS}/upload`,
+        method: POST,
+        data: formDataObj,
+        showSuccesNotification: true,
+      }),
+    }),
+
+    importBulkDesignationData: builder.mutation<IBulkUploadResponse, FormData>({
+      query: (formData) => ({
+        url: `${UPLOAD_BULK_DESIGNATIONS}/import`,
+        method: POST,
+        data: formData,
+        showSuccesNotification: true,
+      }),
+      invalidatesTags: [DESIGNATIONS],
+    }),
+
+    downloadDesignationsReport: builder.mutation<Blob, void>({
+      query: () => ({
+        url: DOWNLOAD_DESIGNATIONS_REPORT,
+        method: GET,
+        responseType: "blob",
+      }),
     }),
   }),
-  refetchOnFocus: true,
 });
 
 export const {
@@ -78,6 +117,10 @@ export const {
   useShowDesignationQuery,
   useUpdateDesignationMutation,
   useUpdateDesignationOrderMutation,
+  useLazyDownloadBulkDesignationCreateTemplateQuery,
+  useUploadBulkDesignationDataMutation,
+  useImportBulkDesignationDataMutation,
+  useDownloadDesignationsReportMutation,
 } = designationApi;
 
 export default designationApi;

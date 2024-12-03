@@ -27,10 +27,6 @@ export const categoryColumns: () => IResultToolTypeColumns[] = () => [
   },
 ];
 
-export const initialValue: IResultToolTypeType = {
-  name: "",
-};
-
 export const programActionList = () => [
   {
     key: EDIT,
@@ -41,5 +37,18 @@ export const programActionList = () => [
     key: DELETE,
     value: "modal.delete",
     modalTitle: "courseMaster.result_tool_type.deleteModalTitle",
+  },
+];
+
+export const tableColumns = [
+  {
+    title: "Final Result Tool Types",
+    dataIndex: ["name"],
+    key: "name",
+    fixed: "left",
+    width: 150,
+    checked: true,
+    visibility: "freeze",
+    render: (text: string) => text || "_",
   },
 ];

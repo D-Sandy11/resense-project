@@ -13,7 +13,8 @@ import {
 import { IBulkUploadResponse } from "@/features/Employees/EmployeesSettings/Masters/Salutations/Salutations";
 
 const { MARITAL_STATUS } = API_TAG_TYPES;
-const { EMP_MARITAL_STATUS, DOWNLOAD_BULK_MARITAL_STATUS, UPLOAD_BULK_MARITAL_STATUS } = EMPLOYEE_MASTERS;
+const { EMP_MARITAL_STATUS, DOWNLOAD_BULK_MARITAL_STATUS, UPLOAD_BULK_MARITAL_STATUS, DOWNLOAD_MARITAL_STATUS_REPORT } =
+  EMPLOYEE_MASTERS;
 
 const maritalStatusApi = createApi({
   reducerPath: "maritalStatusApi",
@@ -94,6 +95,14 @@ const maritalStatusApi = createApi({
       }),
       invalidatesTags: [MARITAL_STATUS],
     }),
+
+    downloadMaritalStatusesReport: builder.mutation<Blob, void>({
+      query: () => ({
+        url: DOWNLOAD_MARITAL_STATUS_REPORT,
+        method: GET,
+        responseType: "blob",
+      }),
+    }),
   }),
 });
 
@@ -107,6 +116,7 @@ export const {
   useLazyDownloadBulkMaritalStatusCreateTemplateQuery,
   useImportBulkMaritalStatusDataMutation,
   useUploadBulkMaritalStatusDataMutation,
+  useDownloadMaritalStatusesReportMutation,
 } = maritalStatusApi;
 
 export default maritalStatusApi;

@@ -24,6 +24,7 @@ export interface IMaritalStatusComponent {
   handleOnImportSubmit: () => Promise<void>;
   isBulkCreateModalOpen: boolean;
   isBulkCreateStep1: boolean;
+  handleOnDownloadReport: () => Promise<void>;
 }
 
 export interface IMaritalStatusAttributes {

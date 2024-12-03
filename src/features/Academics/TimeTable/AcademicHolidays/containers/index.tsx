@@ -24,13 +24,14 @@ import {
   academicHolidaysBukColumns,
   getCalendarYearOptions,
   getImportButtonDisabled,
+  getLabelFromUid,
   getMinMaxDateRangeBasedOnYear,
   tableColumns,
 } from "../utils";
 
 import { IErrorResponse } from "@/features/Settings/settings";
 import { IBulkUploadResponse, ICreateModalValues, IDateRange, IResponseData } from "../AcademicHolidays";
-import { dateRangeConstants } from "../constants";
+import { DATEFORMAT, dateRangeConstants } from "../constants";
 import { UNIVERSITY } from "@/features/Settings/constants";
 import { ERROR } from "@/utils/constants/appConstants";
 
@@ -100,7 +101,19 @@ const AcademicHolidaysContainer = () => {
       const url = window.URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "academic_holidays_report.xlsx"; // Specify the file name and extension
+      const today = dayjs().format(DATEFORMAT);
+      const fileNameParts = [
+        "Academic Holidays ",
+        selectedCalendarYear ? `- ${selectedCalendarYear}` : "",
+        selectedEducationalUnit
+          ? ` - ${getLabelFromUid(educationalUnitData!.data.educational_unit_list, selectedEducationalUnit)}`
+          : "",
+        " - Report ",
+        ` - ${today}`,
+      ];
+
+      a.download = `${fileNameParts.join("")}.xlsx`;
+      // Specify the file name and extension
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -193,7 +206,9 @@ const AcademicHolidaysContainer = () => {
     const url = window.URL.createObjectURL(new Blob([response]));
     const link = document.createElement("a");
     link.href = url;
-    link.setAttribute("download", "academic_holidays.xlsx");
+    const today = dayjs().format("DD-MM-YYYY");
+    const fileNameParts = ["Academic Holidays ", "- Template", ` - ${today}`, ".xlsx"];
+    link.setAttribute("download", fileNameParts.join(""));
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);

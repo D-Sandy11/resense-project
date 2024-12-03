@@ -14,7 +14,7 @@ import { IBulkUploadResponse } from "@/features/Employees/EmployeesSettings/Mast
 import { IReligionData } from "@/features/Employees/EmployeesSettings/Masters/Castes/Castes";
 
 const { RELIGIONS } = API_TAG_TYPES;
-const { EMP_RELIGIONS, UPLOAD_BULK_RELIGIONS, DOWNLOAD_BULK_RELIGIONS } = EMPLOYEE_MASTERS;
+const { EMP_RELIGIONS, UPLOAD_BULK_RELIGIONS, DOWNLOAD_BULK_RELIGIONS, DOWNLOAD_RELIGIONS_REPORT } = EMPLOYEE_MASTERS;
 
 const religionsApi = createApi({
   reducerPath: "religionsApi",
@@ -100,6 +100,14 @@ const religionsApi = createApi({
       }),
       providesTags: [RELIGIONS],
     }),
+
+    downloadReligionsReport: builder.mutation<Blob, void>({
+      query: () => ({
+        url: DOWNLOAD_RELIGIONS_REPORT,
+        method: GET,
+        responseType: "blob",
+      }),
+    }),
   }),
 });
 
@@ -113,6 +121,7 @@ export const {
   useUploadBulkReligionsDataMutation,
   useImportBulkReligionDataMutation,
   useFetchReligionsForCastesQuery,
+  useDownloadReligionsReportMutation,
 } = religionsApi;
 
 export default religionsApi;

@@ -16,9 +16,14 @@ import {
   useImportBulkCasteCategoriesDataMutation,
   useLazyDownloadBulkCasteCategoriesCreateTemplateQuery,
   useUploadBulkCasteCategoriesDataMutation,
+  useDownloadCasteCategoriesReportMutation,
 } from "@/features/Employees/EmployeesSettings/Masters/CasteCategories/api";
 
 import { IBulkUploadResponse } from "@/features/Employees/EmployeesSettings/Masters/Salutations/Salutations";
+import {
+  downloadFile,
+  generateFilenameWithDate,
+} from "@/features/Employees/EmployeesSettings/Masters/Designation/utils";
 
 const CasteCategoriesContainer: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -44,6 +49,7 @@ const CasteCategoriesContainer: React.FC = () => {
   const [triggerDownload] = useLazyDownloadBulkCasteCategoriesCreateTemplateQuery();
   const [uploadFile] = useUploadBulkCasteCategoriesDataMutation();
   const [importCasteCategoriesMutation] = useImportBulkCasteCategoriesDataMutation();
+  const [downloadCasteCategories] = useDownloadCasteCategoriesReportMutation();
 
   // table change function
   const handleTableChange = (pagination: { current?: number; pageSize?: number }) => {
@@ -103,6 +109,16 @@ const CasteCategoriesContainer: React.FC = () => {
   };
 
   // Bulk operations
+  const handleOnDownloadReport = async () => {
+    try {
+      const response = await downloadCasteCategories().unwrap(); // .unwrap() extracts the actual response
+      const fileName = "Caste Categories Report";
+      downloadFile(response, fileName);
+    } catch (error) {
+      console.error("Error downloading the report:", error);
+    }
+  };
+
   // handle on import bulk employees
   const handleOnImportSubmit = async () => {
     if (formData) {
@@ -121,7 +137,7 @@ const CasteCategoriesContainer: React.FC = () => {
     const url = window.URL.createObjectURL(new Blob([response]));
     const link = document.createElement("a");
     link.href = url;
-    link.setAttribute("download", "casteCategories.xlsx");
+    link.setAttribute("download", generateFilenameWithDate("Caste Categories Template"));
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -154,8 +170,6 @@ const CasteCategoriesContainer: React.FC = () => {
       toggleModalOpen={toggleModalOpen}
       isModalOpen={isModalOpen}
       handleOnCancel={handleOnCancel}
-      // removeField={removeField}
-      // addNewField={addNewField}
       handleFormSubmit={handleFormSubmit}
       casteCategoriesData={paginatedData || []}
       length={totalFiltered}
@@ -165,9 +179,6 @@ const CasteCategoriesContainer: React.FC = () => {
       setPageSize={setPageSize}
       handleTableChange={handleTableChange}
       handleOnSearch={handleOnSearch}
-      // handleOnSearch={handleOnSearch}
-
-      // ---------
       handleBulkCreateSelectedStep={handleBulkCreateSelectedStep}
       handleOnDownload={handleOnDownload}
       handleFileUpload={handleFileUpload}
@@ -177,6 +188,7 @@ const CasteCategoriesContainer: React.FC = () => {
       handleOnImportSubmit={handleOnImportSubmit}
       isBulkCreateModalOpen={isBulkCreateModalOpen}
       isBulkCreateStep1={isBulkCreateStep1}
+      handleOnDownloadReport={handleOnDownloadReport}
     />
   );
 };
