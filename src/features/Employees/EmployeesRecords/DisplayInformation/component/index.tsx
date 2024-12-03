@@ -1,5 +1,14 @@
 import React, { useContext } from "react";
-import { AntdButton, AntdCol, AntdFlex, AntdRow, AntdTypography, AntdImage } from "@/core/AntdWrappers";
+import {
+  AntdButton,
+  AntdCol,
+  AntdFlex,
+  AntdRow,
+  AntdTypography,
+  AntdImage,
+  AntdTooltip,
+  AntdDivider,
+} from "@/core/AntdWrappers";
 import { EmployeeDetailsContext } from "../../EmployeeDetails/container";
 import { CONTACT, DEPARTMENT, DESIGNATION, EMAIL, INSTITUTE } from "@/assets/all-svg";
 import NewCustomModal from "@/shared/NewCustomModal";
@@ -8,7 +17,7 @@ import EmployeeImageUploadModalBody from "./EmployeeImageUploadModalBody";
 import { IEmployeeDisplayInformationComponent } from "../../EmployeeDetails/EmployeeDetails";
 import { imageUploadForm } from "../../EmployeeDetails/constants";
 
-const { Title } = AntdTypography;
+const { Text } = AntdTypography;
 const formName = imageUploadForm;
 
 const EmployeeDisplayInformationComponent: React.FC<IEmployeeDisplayInformationComponent> = ({
@@ -45,11 +54,11 @@ const EmployeeDisplayInformationComponent: React.FC<IEmployeeDisplayInformationC
           <AntdRow gutter={[0, 16]}>
             <AntdCol xs={24} md={24}>
               <AntdFlex align="center" justify="space-between">
-                <Title level={5} className="">
+                <Text className="fs-5 fw-bold mb-0">
                   {employeeBasicDetails?.display_name ||
                     `${employeeBasicDetails?.first_name} ${employeeBasicDetails?.middle_name || ""} ${employeeBasicDetails?.last_name}`.trim()}
-                </Title>
-                <AntdFlex gap={8}>
+                </Text>
+                <AntdFlex gap={12}>
                   <AntdButton type="text" className="status-button">
                     {employeeBasicDetails?.employment_status}
                   </AntdButton>
@@ -61,34 +70,44 @@ const EmployeeDisplayInformationComponent: React.FC<IEmployeeDisplayInformationC
             </AntdCol>
 
             <AntdCol span={8}>
-              <AntdFlex>
-                <DESIGNATION /> {employeeBasicDetails?.designation}
+              <AntdFlex gap={12}>
+                <DESIGNATION />
+                <AntdFlex className="fs-3">{employeeBasicDetails?.designation}</AntdFlex>
               </AntdFlex>
             </AntdCol>
             <AntdCol span={8}>
-              <AntdFlex>
+              <AntdFlex className="fs-3" gap={12}>
                 <DEPARTMENT /> {employeeBasicDetails?.department}
               </AntdFlex>
             </AntdCol>
             <AntdCol span={8}>
-              <AntdFlex>
+              <AntdFlex className="fs-3" gap={12}>
                 <INSTITUTE /> {employeeBasicDetails?.educational_name}
               </AntdFlex>
             </AntdCol>
+
             <AntdCol span={16}>
-              <AntdFlex className="">
-                <EMAIL /> <a href="">{employeeBasicDetails?.official_email}</a> |
-                <a href="">{employeeBasicDetails?.personal_email}</a>
+              <AntdFlex className="fs-3" align="center" gap={12}>
+                <EMAIL />
+                <AntdTooltip title="Official email">
+                  <a href="mailto:{employeeBasicDetails?.official_email}">{employeeBasicDetails?.official_email}</a>
+                </AntdTooltip>
+                <AntdDivider type="vertical" />
+                <AntdTooltip title="Personal email">
+                  <a href="mailto:{employeeBasicDetails?.personal_email}">{employeeBasicDetails?.personal_email}</a>
+                </AntdTooltip>
               </AntdFlex>
             </AntdCol>
+
             <AntdCol span={8}>
-              <AntdFlex>
+              <AntdFlex className="fs-3" gap={12}>
                 <CONTACT /> {employeeBasicDetails?.mobile}
               </AntdFlex>
             </AntdCol>
           </AntdRow>
         </AntdCol>
       </AntdRow>
+
       {isModalOpen && (
         <NewCustomModal
           form={form}
@@ -98,7 +117,7 @@ const EmployeeDisplayInformationComponent: React.FC<IEmployeeDisplayInformationC
           closable={false}
           footer={null}
           primaryButtonText={
-            "Create"
+            "Update"
             // isEditAction ? translator("employee.personalDetails.update") : translator("employee.personalDetails.create")
           }
           cancelText={translator("courseMaster.cancelButton")}

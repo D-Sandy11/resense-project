@@ -1383,7 +1383,8 @@
       "handicapped": "Handicapped",
       "entHandicapped": "Select Handicapped",
       "update": "Update",
-      "create": "Create"
+      "create": "Create",
+      "heightInCmValidation": "Height should be in cm"
     },
     "address": {
       "addressTab": "Address",
@@ -1415,7 +1416,8 @@
       "permanentAddress": "Permanent Address",
       "presentAddress": "Present Address",
       "createAddress": "Create Address",
-      "editAddress": "Edit Address"
+      "editAddress": "Edit Address",
+      "noAddressPresent": "No address found. Add one to proceed."
     }
   },
   "customPreviewAndImport": {

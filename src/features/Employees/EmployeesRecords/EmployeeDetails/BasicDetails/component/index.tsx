@@ -7,7 +7,8 @@ import translator from "@/i18n/translator";
 import { IEmployeeBasicDetailsComponent } from "../../EmployeeDetails";
 import EmployeeBasicDetailsModalBody from "./EmployeeBasicDetailsModalBody";
 import { LOCK_ICON, NOT_VERIFIED_ICON, UNLOCK_ICON, VERIFIED_ICON } from "@/assets/component-icons";
-const { Text, Title } = AntdTypography;
+
+const { Text } = AntdTypography;
 const formName = employeeDetailsForm;
 
 const EmployeeBasicDetailsComponent: React.FC<IEmployeeBasicDetailsComponent> = ({
@@ -36,9 +37,7 @@ const EmployeeBasicDetailsComponent: React.FC<IEmployeeBasicDetailsComponent> = 
   return (
     <AntdFlex vertical className="wp100">
       <AntdFlex align="center" justify="space-between" className="">
-        <Title level={5} className="py-1.5 px-0.75">
-          Basic Details
-        </Title>
+        <Text className="py-1 px-0.75 fs-6 fw-bold mb-0">{translator("employeeMenu.basicDetails")}</Text>
 
         <AntdButton onClick={toggleModalOpen}>Edit</AntdButton>
       </AntdFlex>
@@ -47,16 +46,16 @@ const EmployeeBasicDetailsComponent: React.FC<IEmployeeBasicDetailsComponent> = 
         {/* Salutation, Display Name, Official Email Id */}
         <AntdRow gutter={47}>
           <AntdCol span={8}>
-            <Text type="secondary" className="rs-card-label">
+            <Text type="secondary" className="fs-3 rs-card-label">
               {translator("employee.basicDetails.salutation")}
             </Text>
-            <AntdFlex>{employeeBasicDetails?.salutation}</AntdFlex>
+            <AntdFlex className="fs-3">{employeeBasicDetails?.salutation}</AntdFlex>
           </AntdCol>
 
           <AntdCol span={8}>
             <AntdFlex>
               {/* first name with tick */}
-              <Text type="secondary" className="rs-card-label">
+              <Text type="secondary" className="fs-3 rs-card-label">
                 {translator("employee.basicDetails.firstName")}
               </Text>
 
@@ -84,13 +83,13 @@ const EmployeeBasicDetailsComponent: React.FC<IEmployeeBasicDetailsComponent> = 
                 {employeeBasicDetails?.freeze_hash?.first_name_freezed ? <LOCK_ICON /> : <UNLOCK_ICON />}
               </AntdButton>
             </AntdFlex>
-            <AntdFlex>{employeeBasicDetails?.first_name}</AntdFlex>
+            <AntdFlex className="fs-3">{employeeBasicDetails?.first_name}</AntdFlex>
           </AntdCol>
 
           <AntdCol span={8}>
             <AntdFlex>
               {/* middle name with tick */}
-              <Text type="secondary" className="rs-card-label">
+              <Text type="secondary" className="fs-3 rs-card-label">
                 {translator("employee.basicDetails.middleName")}
               </Text>
 
@@ -118,7 +117,7 @@ const EmployeeBasicDetailsComponent: React.FC<IEmployeeBasicDetailsComponent> = 
                 {employeeBasicDetails?.freeze_hash?.middle_name_freezed ? <LOCK_ICON /> : <UNLOCK_ICON />}
               </AntdButton>
             </AntdFlex>
-            <AntdFlex>{employeeBasicDetails?.middle_name}</AntdFlex>
+            <AntdFlex className="fs-3">{employeeBasicDetails?.middle_name}</AntdFlex>
           </AntdCol>
         </AntdRow>
 
@@ -127,7 +126,7 @@ const EmployeeBasicDetailsComponent: React.FC<IEmployeeBasicDetailsComponent> = 
           <AntdCol span={8}>
             <AntdFlex>
               {/* Last name with tick */}
-              <Text type="secondary" className="rs-card-label">
+              <Text type="secondary" className="fs-3 rs-card-label">
                 {translator("employee.basicDetails.lastName")}
               </Text>
 
@@ -155,13 +154,13 @@ const EmployeeBasicDetailsComponent: React.FC<IEmployeeBasicDetailsComponent> = 
                 {employeeBasicDetails?.freeze_hash?.last_name_freezed ? <LOCK_ICON /> : <UNLOCK_ICON />}
               </AntdButton>
             </AntdFlex>
-            <AntdFlex>{employeeBasicDetails?.last_name}</AntdFlex>
+            <AntdFlex className="fs-3">{employeeBasicDetails?.last_name}</AntdFlex>
           </AntdCol>
 
           {/* Display name with tick */}
           <AntdCol span={8}>
             <AntdFlex>
-              <Text type="secondary" className="rs-card-label">
+              <Text type="secondary" className="fs-3 rs-card-label">
                 {translator("employee.basicDetails.displayName")}
               </Text>
 
@@ -196,12 +195,12 @@ const EmployeeBasicDetailsComponent: React.FC<IEmployeeBasicDetailsComponent> = 
                 {employeeBasicDetails?.freeze_hash?.display_name_freezed ? <LOCK_ICON /> : <UNLOCK_ICON />}
               </AntdButton>
             </AntdFlex>
-            <AntdFlex>{employeeBasicDetails?.display_name}</AntdFlex>
+            <AntdFlex className="fs-3">{employeeBasicDetails?.display_name}</AntdFlex>
           </AntdCol>
 
           <AntdCol span={8}>
             <AntdFlex>
-              <Text type="secondary" className="rs-card-label">
+              <Text type="secondary" className="fs-3 rs-card-label">
                 {translator("employee.basicDetails.gender")}
               </Text>
 
@@ -226,39 +225,39 @@ const EmployeeBasicDetailsComponent: React.FC<IEmployeeBasicDetailsComponent> = 
                 {employeeBasicDetails?.freeze_hash?.gender_freezed ? <LOCK_ICON /> : <UNLOCK_ICON />}
               </AntdButton>
             </AntdFlex>
-            <AntdFlex>{employeeBasicDetails?.gender}</AntdFlex>
+            <AntdFlex className="fs-3">{employeeBasicDetails?.gender}</AntdFlex>
           </AntdCol>
         </AntdRow>
 
         {/* Mobile number */}
         <AntdRow gutter={47} className="my-1">
           <AntdCol span={8}>
-            <Text type="secondary" className="rs-card-label">
+            <Text type="secondary" className="fs-3 rs-card-label">
               {translator("employee.basicDetails.mobNum")}
             </Text>
-            <AntdFlex>{employeeBasicDetails?.mobile}</AntdFlex>
+            <AntdFlex className="fs-3">{employeeBasicDetails?.mobile}</AntdFlex>
           </AntdCol>
 
           <AntdCol span={8}>
-            <Text type="secondary" className="rs-card-label">
+            <Text type="secondary" className="fs-3 rs-card-label">
               {translator("employee.basicDetails.altMobNum")}
             </Text>
-            <AntdFlex>{employeeBasicDetails?.alternate_mobile}</AntdFlex>
+            <AntdFlex className="fs-3">{employeeBasicDetails?.alternate_mobile}</AntdFlex>
           </AntdCol>
           <AntdCol span={8}>
-            <Text type="secondary" className="rs-card-label">
+            <Text type="secondary" className="fs-3 rs-card-label">
               {translator("employee.basicDetails.personalEmail")}
             </Text>
-            <AntdFlex>{employeeBasicDetails?.personal_email}</AntdFlex>
+            <AntdFlex className="fs-3">{employeeBasicDetails?.personal_email}</AntdFlex>
           </AntdCol>
         </AntdRow>
 
         <AntdRow gutter={47} className="my-1">
           <AntdCol span={8}>
-            <Text type="secondary" className="rs-card-label">
+            <Text type="secondary" className="fs-3 rs-card-label">
               {translator("employee.basicDetails.officialEmail")}
             </Text>
-            <AntdFlex>{employeeBasicDetails?.official_email}</AntdFlex>
+            <AntdFlex className="fs-3">{employeeBasicDetails?.official_email}</AntdFlex>
           </AntdCol>
         </AntdRow>
       </AntdFlex>
