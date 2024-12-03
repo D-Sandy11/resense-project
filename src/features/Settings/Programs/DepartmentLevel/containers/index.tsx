@@ -20,12 +20,22 @@ import { useUploadDocumentMutation } from "@/shared/DigitalOceanDocsUtils/api";
 import { useFetchProgramStructureConstantsQuery } from "@/features/Settings/AcademicMasters/ProgramStructures/api";
 
 import { SCHEMA_NAMES } from "@/shared/DigitalOceanDocsUtils/constants";
-import { CREATE, DEPARTMENT, DRAFT, FORM_KEYS, PROGRAM_STATUS, PROGRAM_TYPE, SAVEANDNEXT } from "../../constants";
+import {
+  CREATE,
+  DEPARTMENT,
+  DRAFT,
+  FORM_KEYS,
+  PROGRAM_STATUS,
+  PROGRAM_TYPE,
+  SAVEANDNEXT,
+  DATA_KEYS,
+} from "../../constants";
 import { SUCCESS } from "@/utils/constants/appConstants";
 import { PROGRAM_TYPES, UNIVERSITY } from "@/features/Settings/constants";
 import { IDocumentsPathArray } from "@/features/Settings/ErpCoordinator/containers/ErpCoordinatorListing";
 import { initialValues as defaultInitialValues, steps, tabItems } from "../../utils";
 import translator from "@/i18n/translator";
+import { FormInstance } from "antd";
 
 interface IAPIContextType {
   uid: string;
@@ -106,6 +116,71 @@ const DepartmentLevel: React.FC = () => {
     };
   };
 
+  // Function to create the payload using FORM_KEYS
+  // const createPayload = (form: FormInstance) => {
+  //   const program: Record<string, any> = {};
+
+  //   // Loop through FORM_KEYS and set them directly at the root of the payload
+  //   Object.values(DATA_KEYS).forEach((key) => {
+  //     const fieldValue = form.getFieldValue(key);
+  //     program[key] = fieldValue !== undefined ? fieldValue : null;
+  //   });
+
+  //   return program; // Return the payload with flattened structure
+  // };
+
+  const createPayload = (form: FormInstance) => {
+    const program: Record<string, any> = {};
+
+    // List of specific fields you want to retrieve
+    const specificFields = ["honors", "double_minor"];
+
+    // Loop through FORM_KEYS and set them directly at the root of the payload
+    Object.values(DATA_KEYS).forEach((key) => {
+      if (!specificFields.includes(key)) {
+        const fieldValue = form.getFieldValue(key);
+        program[key] = fieldValue !== undefined ? fieldValue : null;
+      }
+    });
+
+    // Additional logic for handling specific fields like MULTIPLE_EXIT, AE_PATTERN, HONORS, DOUBLE_MINOR, YEARS_DATA
+    const mergedArray: any[] = [];
+
+    // Handle the merging logic for arrays in specific fields
+    const values = form.getFieldsValue(specificFields); // Get only the specific fields
+
+    console.log("values in specified fields", values);
+
+    // Handle merging logic for arrays in these fields
+    Object.keys(values).forEach((key) => {
+      if (Array.isArray(values[key])) {
+        const yearRadioKey = `yearRadio${key}`;
+        if (key >= "1" && key <= "6" && values[yearRadioKey] === "b_no") {
+          return; // Skip merging this array if yearRadio value is 'b_no'
+        }
+        mergedArray.push(...values[key]);
+      }
+    });
+
+    const updatedMergedArray =
+      organisationType === UNIVERSITY
+        ? mergedArray.map(({ uid, program_uid, ...rest }) => {
+            //TODO :- for removing eslint error
+            console.log("program_uid", program_uid), console.log("uid", uid);
+            return {
+              ...rest,
+            };
+          })
+        : mergedArray;
+
+    // Add specific fields to the payload
+    program.multiple_exit = values.multiple_exit;
+    program.program_qual_title = updatedMergedArray;
+    // program.action_type = isDraft ? DRAFT : SAVEANDNEXT;
+
+    return program; // Return the payload with flattened structure
+  };
+
   //To handle on program submit
   const handleOnSubmit = async (
     values: { [key: string]: any },
@@ -114,16 +189,19 @@ const DepartmentLevel: React.FC = () => {
     nextStep: () => void,
     isDraft: boolean,
     handleCancel: () => void,
+    form: FormInstance,
   ) => {
-    console.log("RO values in first step", JSON.stringify(values));
+    const payload = createPayload(form);
 
     const documentValues = values[FORM_KEYS.DOCUMENT];
+    const mapToBos = values[FORM_KEYS.IS_MAP_TO_BOS_PROGRAM];
+
     //Make POST call If currentStep === 0 && apiContextValue === null else make PUT call
     if (currentStep === 0 && apiContextValue === null) {
       const response: any = await createProgram({
         data: {
           program: {
-            ...values,
+            ...(isDraft && mapToBos ? payload : values),
             action_type: isDraft == true ? DRAFT : SAVEANDNEXT,
           },
           draft: isDraft,
@@ -206,7 +284,7 @@ const DepartmentLevel: React.FC = () => {
       }
     } else {
       const updatedValues = {
-        ...values,
+        ...(isDraft && mapToBos && currentStep === 1 ? payload : values),
         term_display_pref: values.term_display_pref === "" ? null : values.term_display_pref,
         action_type: currentStep === 3 && !isDraft ? CREATE : currentStep === 3 && isDraft ? DRAFT : SAVEANDNEXT, //UPDATE,
       };
