@@ -116,24 +116,19 @@ const DepartmentLevel: React.FC = () => {
     };
   };
 
-  // Function to create the payload using FORM_KEYS
-  // const createPayload = (form: FormInstance) => {
-  //   const program: Record<string, any> = {};
+  const filterValuesWithUID = (values: Record<string, any[]>) => {
+    const filteredValues = Object.fromEntries(
+      Object.entries(values).filter(([_key, array]) => Array.isArray(array) && array.some((item) => item?.uid)),
+    );
 
-  //   // Loop through FORM_KEYS and set them directly at the root of the payload
-  //   Object.values(DATA_KEYS).forEach((key) => {
-  //     const fieldValue = form.getFieldValue(key);
-  //     program[key] = fieldValue !== undefined ? fieldValue : null;
-  //   });
-
-  //   return program; // Return the payload with flattened structure
-  // };
+    return filteredValues;
+  };
 
   const createPayload = (form: FormInstance) => {
     const program: Record<string, any> = {};
 
     // List of specific fields you want to retrieve
-    const specificFields = ["honors", "double_minor"];
+    const specificFields = ["multiple_exit", "ae_pattern", "honors", "double_minor", "1", "2", "3", "4", "5", "6"];
 
     // Loop through FORM_KEYS and set them directly at the root of the payload
     Object.values(DATA_KEYS).forEach((key) => {
@@ -143,22 +138,21 @@ const DepartmentLevel: React.FC = () => {
       }
     });
 
-    // Additional logic for handling specific fields like MULTIPLE_EXIT, AE_PATTERN, HONORS, DOUBLE_MINOR, YEARS_DATA
     const mergedArray: any[] = [];
 
-    // Handle the merging logic for arrays in specific fields
-    const values = form.getFieldsValue(specificFields); // Get only the specific fields
+    const values = form.getFieldsValue(specificFields);
 
-    console.log("values in specified fields", values);
+    const cleanedValues = filterValuesWithUID(values);
+    console.log("cleaned Values", cleanedValues);
 
     // Handle merging logic for arrays in these fields
-    Object.keys(values).forEach((key) => {
-      if (Array.isArray(values[key])) {
+    Object.keys(cleanedValues).forEach((key) => {
+      if (Array.isArray(cleanedValues[key])) {
         const yearRadioKey = `yearRadio${key}`;
-        if (key >= "1" && key <= "6" && values[yearRadioKey] === "b_no") {
-          return; // Skip merging this array if yearRadio value is 'b_no'
+        if (key >= "1" && key <= "6" && cleanedValues[yearRadioKey]?.includes("b_no")) {
+          return;
         }
-        mergedArray.push(...values[key]);
+        mergedArray.push(...cleanedValues[key]);
       }
     });
 
@@ -173,12 +167,11 @@ const DepartmentLevel: React.FC = () => {
           })
         : mergedArray;
 
-    // Add specific fields to the payload
     program.multiple_exit = values.multiple_exit;
     program.program_qual_title = updatedMergedArray;
     // program.action_type = isDraft ? DRAFT : SAVEANDNEXT;
 
-    return program; // Return the payload with flattened structure
+    return program;
   };
 
   //To handle on program submit
