@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { useFormik } from "formik";
 
@@ -6,6 +6,7 @@ import DepartmentComponent from "@/features/Settings/Departments/components";
 
 import departmentsApi, {
   useCreateNewDepartmentMutation,
+  useFetchCommencementYearQuery,
   useFetchDepartmentsQuery,
   useFetchEduLevelFacultyCommYearQuery,
   useFetchSubFacultyListQuery,
@@ -26,12 +27,13 @@ import { mapValuesWithLabelsForDeparments } from "@/utils/mapKeyWithLabels";
 import {
   ICreateDepartmentValues,
   IDepartment,
-  IEduLevel,
   IEducationalUnitOption,
   IFaculty,
 } from "@/features/Settings/Departments/department2";
 import { useAppDispatch, useAppSelector } from "@/redux/reduxHooks";
 import { RootState } from "@/redux/store";
+import { skipToken } from "@reduxjs/toolkit/query";
+import { getCalendarYearOptions } from "@/features/Settings/Campuses/utils";
 
 const Departments: React.FC = () => {
   const dispatch = useAppDispatch();
@@ -46,7 +48,7 @@ const Departments: React.FC = () => {
   const [closedDepatList, setClosedDepatList] = useState<IDepartment[]>([]);
   const [nonAcademicDeptList, setNonAcademicDeptList] = useState<IDepartment[]>([]);
 
-  const [commencementYearData, setcommencementYearData] = useState<Array<{ value: string; label: string }>>([]);
+  const [eduLevel, setEduLevel] = useState("");
   const [eduLevelData, seteduLevelData] = useState<Array<{ value: string; label: string }>>([]);
   const [educationalUnitData, setEducationalUnitData] = useState<Array<{ value: string; label: string }>>([]);
   const [facultyData, setFacultyData] = useState<Array<{ value: string; label: string }>>([]);
@@ -70,6 +72,22 @@ const Departments: React.FC = () => {
   const { data: departmentData, isSuccess: isDepartmentDataSucess } = useFetchDepartmentsQuery();
 
   const { data: listData } = useFetchSubFacultyListQuery({ value: ["sub_faculties", "edu_levels"] });
+
+  // query to load commencement data
+  const { data: commencementYearDetails } = useFetchCommencementYearQuery(
+    eduLevel
+      ? {
+          uid: eduLevel,
+        }
+      : skipToken,
+  );
+
+  const commencementYear = useMemo(() => {
+    if (commencementYearDetails) {
+      return getCalendarYearOptions(commencementYearDetails?.data?.commencement_year);
+    }
+    return [];
+  }, [commencementYearDetails]);
 
   const subFacultyOptions = listData?.data?.sub_faculties;
   const facultyOptions = listData?.data?.edu_levels;
@@ -125,16 +143,10 @@ const Departments: React.FC = () => {
   }, [dropdownData, isDropdownDataSucess, attributes]);
 
   const handleEduLevelChange = (selectedEduLevelValue: string) => {
+    setEduLevel(selectedEduLevelValue);
     // Checked with conststants
     const validValues = ["b_ug", "c_pg", "d_phd"];
     validValues?.includes(selectedEduLevelValue) ? setSelectedClubbedVal("UG/PG/PHD") : setSelectedClubbedVal("");
-
-    const selectedLevel = dropdownData?.data?.edu_level?.find(
-      (level: IEduLevel) => level.value === selectedEduLevelValue,
-    );
-    if (selectedLevel) {
-      setcommencementYearData(selectedLevel.commencement_years || []);
-    }
   };
 
   const handleFacultyChange = (selectedFacultyValue: string) => {
@@ -258,7 +270,7 @@ const Departments: React.FC = () => {
           formik={formik}
           filteredDepartments={filteredDepartments}
           eduLevelData={eduLevelData}
-          commencementYearData={commencementYearData}
+          commencementYearData={commencementYear}
           educationalUnitData={educationalUnitData}
           facultyData={facultyData}
           subFacultyData={subFacultyData}
