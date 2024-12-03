@@ -14,7 +14,7 @@ import {
   useShowEducationalUnitQuery,
   useUpdateEducationalUnitMutation,
 } from "@/features/Settings/EducationalUnit/api";
-import { campusesActionList } from "@/features/Settings/Campuses/utils";
+import { campusesActionList, getCalendarYearOptions } from "@/features/Settings/Campuses/utils";
 
 import { DELETE } from "@/features/Settings/constants";
 import { IErrorResponse } from "@/features/Settings/settings";
@@ -25,43 +25,20 @@ import {
   IUpdateCampusResponse,
   Queries,
 } from "@/features/Settings/Campuses/campuses";
-import dayjs from "dayjs";
-
-const getCalendarYearOptions = (startYear: string | undefined, upto?: string | null) => {
-  if (startYear) {
-    const currentYear = dayjs().year();
-    const options = [];
-    for (let i = parseInt(startYear); i < currentYear + 1; i++) {
-      const nextYearSuffix = `${i + 1}`.slice(-2); // Extract last 2 digits of the next year
-      const yearRange = `${i}-${nextYearSuffix}`;
-      options.push({
-        label: yearRange,
-        value: yearRange, // Optional: Use the same value as the label
-      });
-      if (yearRange === upto) {
-        break;
-      }
-    }
-    return options;
-  }
-  return [];
-};
 
 const CampusesActionPopOverContainer: React.FC<ICampusActionPopOverProps> = ({ item }) => {
-  // const { queries } = useAppSelector((state: RootState) => state.universitesInstituteApi);
   const { queries } = useAppSelector((state: RootState) => state.universitesInstituteApi) as { queries: Queries };
 
   const establishmentYearOptions = useMemo(() => {
     const queryKeys = Object.keys(queries);
     if (queryKeys.length > 0) {
       const organisationQuery = queryKeys.find((key) => key.startsWith("fetchOrganisationDetails"));
-      if (organisationQuery) {
-        const value = queries[organisationQuery];
-        if (value?.status === FULFILLED && value.data) {
-          const startYear = value.data.data.attributes.starting_academic_year?.slice(0, 4);
-          const endYear = value.data.data.attributes.update_establishment_year_upto;
-          return getCalendarYearOptions(startYear, endYear);
-        }
+      const value = queries[organisationQuery as string];
+      if (value?.status === FULFILLED) {
+        const startYear = value.data?.data?.attributes?.starting_academic_year?.slice(0, 4);
+        const endYear = item.attributes.update_establishment_year_upto;
+
+        return getCalendarYearOptions(startYear, endYear);
       }
     }
     return [];
