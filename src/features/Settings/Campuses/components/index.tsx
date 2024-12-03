@@ -3,8 +3,8 @@ import CreateCampusModalContainer from "../containers/CreateCampusModalContainer
 import NewCustomModal from "@/shared/NewCustomModal";
 import { CustomTable } from "@/shared/CustomTable";
 import { AntdButton, AntdFlex, Typography } from "@/core/AntdWrappers";
-
 import translator from "@/i18n/translator";
+
 import { columns } from "@/features/Settings/Campuses/utils";
 import { createCampusForm } from "@/features/Settings/Campuses/constants";
 import { ICampusContainerProps } from "@/features/Settings/Campuses/campuses";
