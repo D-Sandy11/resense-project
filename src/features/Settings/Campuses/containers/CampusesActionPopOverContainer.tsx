@@ -33,13 +33,12 @@ const CampusesActionPopOverContainer: React.FC<ICampusActionPopOverProps> = ({ i
     const queryKeys = Object.keys(queries);
     if (queryKeys.length > 0) {
       const organisationQuery = queryKeys.find((key) => key.startsWith("fetchOrganisationDetails"));
-      if (organisationQuery) {
-        const value = queries[organisationQuery];
-        if (value?.status === FULFILLED && value.data) {
-          const startYear = value.data?.data?.attributes?.starting_academic_year?.slice(0, 4);
-          const endYear = value.data?.data?.attributes?.update_establishment_year_upto;
-          return getCalendarYearOptions(startYear, endYear);
-        }
+      const value = queries[organisationQuery as string];
+      if (value?.status === FULFILLED) {
+        const startYear = value.data?.data?.attributes?.starting_academic_year?.slice(0, 4);
+        const endYear = item.attributes.update_establishment_year_upto;
+
+        return getCalendarYearOptions(startYear, endYear);
       }
     }
     return [];
