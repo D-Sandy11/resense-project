@@ -93,7 +93,7 @@ const InstituteLevel: React.FC = () => {
 
   const filterValuesWithUID = (values: Record<string, any[]>) => {
     const filteredValues = Object.fromEntries(
-      Object.entries(values).filter(([array]) => Array.isArray(array) && array.some((item) => item?.uid)),
+      Object.entries(values).filter(([_key, array]) => Array.isArray(array) && array.some((item) => item?.uid)),
     );
 
     return filteredValues;
