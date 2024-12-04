@@ -12,6 +12,7 @@ import { columns } from "@/features/Settings/EducationalUnit/utils";
 
 import { IEducationalUnitComponent } from "@/features/Settings/EducationalUnit/educational";
 import { SearchOutlined } from "@/core/AntdIconsWrappers";
+
 import { themeConfig } from "@/ThemeConfig";
 
 const { Title } = Typography;
@@ -44,6 +45,10 @@ const EducationalUnitComponent: React.FC<IEducationalUnitComponent> = ({
             onChange={onCampusSelect}
             value={selectedCampus}
             options={campusList}
+            showSearch
+            filterOption={(input, option) =>
+              typeof option?.label === "string" && option.label.toLowerCase().includes(input.toLowerCase())
+            }
             className="wp100"
           />
         </AntdFlex>
