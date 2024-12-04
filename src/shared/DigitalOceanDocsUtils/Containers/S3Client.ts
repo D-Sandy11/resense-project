@@ -189,7 +189,7 @@ class S3ClientSingleton {
 
   public async generateSecureDocumentUrl(keyName: string): Promise<string> {
     return this.generateSecurePresignedUrl(keyName, {
-      expiresIn: 60, // Short-lived URL
+      expiresIn: 5, // Short-lived URL
       additionalChecks: async () => true,
     });
   }
