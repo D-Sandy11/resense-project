@@ -96,12 +96,13 @@ class S3ClientSingleton {
   //   }
   // }
 
-  public async uploadFile(path: string, file: File): Promise<boolean> {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  public async uploadFile(path: string, file: File | any): Promise<boolean> {
     const params = {
       ACL: "private" as ObjectCannedACL,
       Bucket: this.bucketName,
       Key: path,
-      Body: file,
+      Body: (file.originFileObj || file) as File,
       ContentType: file.type, // Set the correct content type of the file
     };
 
@@ -140,6 +141,57 @@ class S3ClientSingleton {
     const url = await getSignedUrl(this.s3Client, getCommand, { expiresIn: 3600 });
 
     return url;
+  }
+
+  private async generateSecurePresignedUrl(
+    keyName: string,
+    options: {
+      disposition?: "inline" | "attachment";
+      expiresIn?: number;
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      additionalChecks?: (metadata: any) => Promise<boolean>;
+    } = {},
+  ): Promise<string> {
+    try {
+      const { disposition = "inline", expiresIn = 60, additionalChecks } = options;
+
+      // Fetch object metadata first
+      const headParams = {
+        Bucket: this.bucketName,
+        Key: keyName,
+      };
+      const headCommand = new HeadObjectCommand(headParams);
+      const metadata = await this.s3Client.send(headCommand);
+
+      // Optional additional security checks
+      if (additionalChecks) {
+        const passedChecks = await additionalChecks(metadata);
+        if (!passedChecks) {
+          throw new Error("Additional security checks failed");
+        }
+      }
+
+      // Generate pre-signed URL
+      const getParams = {
+        Bucket: this.bucketName,
+        Key: keyName,
+        ResponseContentDisposition: disposition,
+        ResponseContentType: metadata.ContentType,
+      };
+      const getCommand = new GetObjectCommand(getParams);
+
+      return await getSignedUrl(this.s3Client, getCommand, { expiresIn });
+    } catch (error) {
+      console.error("Secure URL generation failed", error);
+      throw error;
+    }
+  }
+
+  public async generateSecureDocumentUrl(keyName: string): Promise<string> {
+    return this.generateSecurePresignedUrl(keyName, {
+      expiresIn: 60, // Short-lived URL
+      additionalChecks: async () => true,
+    });
   }
 
   private getFileName(filePath: string) {
