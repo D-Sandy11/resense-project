@@ -6,7 +6,7 @@ import NewCustomModal from "@/shared/NewCustomModal";
 import { CustomTable } from "@/shared/CustomTable";
 
 import translator from "@/i18n/translator";
-import { AntdButton, AntdFlex, AntdInput, AntdSelect, Typography } from "@/core/AntdWrappers";
+import { AntdButton, AntdFlex, AntdInput, AntdSelect, AntdTypography, Typography } from "@/core/AntdWrappers";
 
 import { columns } from "@/features/Settings/EducationalUnit/utils";
 
@@ -67,6 +67,17 @@ const EducationalUnitComponent: React.FC<IEducationalUnitComponent> = ({
               isLoading={isLoading}
               isPagination={{
                 pageSize: 10,
+                showQuickJumper: true,
+                showSizeChanger: true,
+                showTotal: (total, range) => (
+                  <AntdFlex className="pagination-total" gap={15}>
+                    <AntdTypography.Text>
+                      {translator("employee.employeeRecord.showing")}
+                      <AntdTypography.Text strong>{range[1]}</AntdTypography.Text>{" "}
+                      {translator("employee.employeeRecord.of")} {total}
+                    </AntdTypography.Text>
+                  </AntdFlex>
+                ),
               }}
               dataSource={educationalUnitList}
               columns={columns()}
