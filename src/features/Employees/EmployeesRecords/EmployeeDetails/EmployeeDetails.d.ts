@@ -214,6 +214,7 @@ export interface IEmployeeDisplayInformationComponent {
   beforeUpload: (file: File) => string | false;
   onFileChange: (info: UploadChangeParam<UploadFile<File>>) => void;
   handleFormSubmit: () => void;
+  profilePhotoUrl?: string;
   // handleFormSubmit: (values: IUpdateEmployeeBasicDetailsPayload) => void;
 }
 

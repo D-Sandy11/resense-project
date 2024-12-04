@@ -53,7 +53,7 @@ const EmployeeBasicDetailsComponent: React.FC<IEmployeeBasicDetailsComponent> = 
           </AntdCol>
 
           <AntdCol span={8}>
-            <AntdFlex>
+            <AntdFlex gap={4} className="my-0.5">
               {/* first name with tick */}
               <Text type="secondary" className="fs-3 rs-card-label">
                 {translator("employee.basicDetails.firstName")}
@@ -68,7 +68,7 @@ const EmployeeBasicDetailsComponent: React.FC<IEmployeeBasicDetailsComponent> = 
                   )
                 }
                 type="text"
-                className="px-0.5 mb-0.5 mr-16"
+                className="p-0"
               >
                 {employeeBasicDetails?.approvals_hash?.first_name_approved ? <VERIFIED_ICON /> : <NOT_VERIFIED_ICON />}
               </AntdButton>
@@ -78,7 +78,7 @@ const EmployeeBasicDetailsComponent: React.FC<IEmployeeBasicDetailsComponent> = 
                   handleToggleLockButton("first_name_freezed", !employeeBasicDetails?.freeze_hash?.first_name_freezed)
                 }
                 type="text"
-                className="px-0.5 mb-0.5 mr-16"
+                className="p-0"
               >
                 {employeeBasicDetails?.freeze_hash?.first_name_freezed ? <LOCK_ICON /> : <UNLOCK_ICON />}
               </AntdButton>
@@ -87,7 +87,7 @@ const EmployeeBasicDetailsComponent: React.FC<IEmployeeBasicDetailsComponent> = 
           </AntdCol>
 
           <AntdCol span={8}>
-            <AntdFlex>
+            <AntdFlex gap={4} className="my-0.5">
               {/* middle name with tick */}
               <Text type="secondary" className="fs-3 rs-card-label">
                 {translator("employee.basicDetails.middleName")}
@@ -101,7 +101,7 @@ const EmployeeBasicDetailsComponent: React.FC<IEmployeeBasicDetailsComponent> = 
                   )
                 }
                 type="text"
-                className="px-0.5 mb-0.5 mr-16"
+                className="p-0"
               >
                 {employeeBasicDetails?.approvals_hash?.middle_name_approved ? <VERIFIED_ICON /> : <NOT_VERIFIED_ICON />}
               </AntdButton>
@@ -112,7 +112,7 @@ const EmployeeBasicDetailsComponent: React.FC<IEmployeeBasicDetailsComponent> = 
                   handleToggleLockButton("middle_name_freezed", !employeeBasicDetails?.freeze_hash?.middle_name_freezed)
                 }
                 type="text"
-                className="px-0.5 mb-0.5 mr-16"
+                className="p-0"
               >
                 {employeeBasicDetails?.freeze_hash?.middle_name_freezed ? <LOCK_ICON /> : <UNLOCK_ICON />}
               </AntdButton>
@@ -124,7 +124,7 @@ const EmployeeBasicDetailsComponent: React.FC<IEmployeeBasicDetailsComponent> = 
         {/* Last name, display name, Gender */}
         <AntdRow gutter={47} className="my-1">
           <AntdCol span={8}>
-            <AntdFlex>
+            <AntdFlex gap={4} className="my-0.5">
               {/* Last name with tick */}
               <Text type="secondary" className="fs-3 rs-card-label">
                 {translator("employee.basicDetails.lastName")}
@@ -138,7 +138,7 @@ const EmployeeBasicDetailsComponent: React.FC<IEmployeeBasicDetailsComponent> = 
                   )
                 }
                 type="text"
-                className="px-0.5 mb-0.5 mr-16"
+                className="p-0"
               >
                 {employeeBasicDetails?.approvals_hash?.last_name_approved ? <VERIFIED_ICON /> : <NOT_VERIFIED_ICON />}
               </AntdButton>
@@ -149,7 +149,7 @@ const EmployeeBasicDetailsComponent: React.FC<IEmployeeBasicDetailsComponent> = 
                   handleToggleLockButton("last_name_freezed", !employeeBasicDetails?.freeze_hash?.last_name_freezed)
                 }
                 type="text"
-                className="px-0.5 mb-0.5 mr-16"
+                className="p-0"
               >
                 {employeeBasicDetails?.freeze_hash?.last_name_freezed ? <LOCK_ICON /> : <UNLOCK_ICON />}
               </AntdButton>
@@ -172,7 +172,7 @@ const EmployeeBasicDetailsComponent: React.FC<IEmployeeBasicDetailsComponent> = 
                   )
                 }
                 type="text"
-                className="px-0.5 mb-0.5 mr-16"
+                className="p-0"
               >
                 {employeeBasicDetails?.approvals_hash?.display_name_approved ? (
                   <VERIFIED_ICON />
@@ -190,7 +190,7 @@ const EmployeeBasicDetailsComponent: React.FC<IEmployeeBasicDetailsComponent> = 
                   )
                 }
                 type="text"
-                className="px-0.5 mb-0.5 mr-16"
+                className="p-0"
               >
                 {employeeBasicDetails?.freeze_hash?.display_name_freezed ? <LOCK_ICON /> : <UNLOCK_ICON />}
               </AntdButton>
@@ -209,7 +209,7 @@ const EmployeeBasicDetailsComponent: React.FC<IEmployeeBasicDetailsComponent> = 
                   handleToggleVerifiedButton("gender_approved", !employeeBasicDetails?.approvals_hash?.gender_approved)
                 }
                 type="text"
-                className="px-0.5 mb-0.5 mr-16"
+                className="p-0"
               >
                 {employeeBasicDetails?.approvals_hash?.gender_approved ? <VERIFIED_ICON /> : <NOT_VERIFIED_ICON />}
               </AntdButton>
@@ -220,7 +220,7 @@ const EmployeeBasicDetailsComponent: React.FC<IEmployeeBasicDetailsComponent> = 
                   handleToggleLockButton("gender_freezed", !employeeBasicDetails?.freeze_hash?.gender_freezed)
                 }
                 type="text"
-                className="px-0.5 mb-0.5 mr-16"
+                className="p-0"
               >
                 {employeeBasicDetails?.freeze_hash?.gender_freezed ? <LOCK_ICON /> : <UNLOCK_ICON />}
               </AntdButton>

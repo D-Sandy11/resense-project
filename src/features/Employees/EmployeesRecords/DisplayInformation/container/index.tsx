@@ -1,8 +1,12 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import EmployeeDisplayInformationComponent from "../component";
 import { s3ClientSingleton } from "@/shared/DigitalOceanDocsUtils/Containers/S3Client";
 import { useAppDispatch, useAppSelector } from "@/redux/reduxHooks";
-import { useUploadDocumentMutation } from "@/shared/DigitalOceanDocsUtils/api";
+import {
+  useDeleteDocumentsMutation,
+  useListDocumentsQuery,
+  useUploadDocumentMutation,
+} from "@/shared/DigitalOceanDocsUtils/api";
 
 import { AntdForm } from "@/core/AntdWrappers";
 import { IDocumentsPathArray } from "@/features/Settings/ErpCoordinator/containers/ErpCoordinatorListing";
@@ -16,7 +20,7 @@ import translator from "@/i18n/translator";
 import employeeBasicDetailsApi from "../../EmployeeDetails/api";
 
 import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
-import { SUCCESS } from "@/utils/constants/appConstants";
+import { ERROR, SUCCESS } from "@/utils/constants/appConstants";
 import { useParams } from "react-router-dom";
 
 const { EMPLOYEE_BASIC_DETAILS } = API_TAG_TYPES;
@@ -24,11 +28,15 @@ const { EMPLOYEE_BASIC_DETAILS } = API_TAG_TYPES;
 const EmployeeDisplayInformationContainer: React.FC = () => {
   const dispatch = useAppDispatch();
   const [form] = AntdForm.useForm();
+
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [profilePhotoUrl, setProfilePhotoUrl] = useState<string | undefined>(undefined);
 
   //Upload document mutation
   const [uploadDocument] = useUploadDocumentMutation();
+  const [deleteDocuments] = useDeleteDocumentsMutation();
 
+  // toggle modal functionality
   const toggleModalOpen = () => setIsModalOpen(!isModalOpen);
 
   const handleOnCancel = () => {
@@ -42,13 +50,24 @@ const EmployeeDisplayInformationContainer: React.FC = () => {
     data: { attributes },
   } = useAppSelector((state: RootState) => state.login);
 
+  // Employee uid fetch
   const { uid: employeeParamsUid } = useParams<{ uid: string }>();
+
+  // Get 1st image data...
+  const { data: imageList } = useListDocumentsQuery({
+    org_uid: attributes?.org_uid,
+    resourceable_type: EMPLOYEE_TYPE,
+    resourceable_id: employeeParamsUid || "",
+  });
 
   //To handle the document upload to the digital ocean
   const uploadDocumentToDigitalOcean = async (employeeUid: string, file: File) => {
     const documentsPathArray: IDocumentsPathArray[] = [];
 
     try {
+      // Delete existing profile photo first
+      await deleteExistingProfilePhoto();
+
       const filePath = `${s3ClientSingleton.bucketName}/${attributes?.org_uid}/${SCHEMA_NAMES.EMPLOYEE}/${employeeUid}/${file.name}`;
       documentsPathArray.push({ documentName: file.name, documentPath: filePath });
 
@@ -59,6 +78,25 @@ const EmployeeDisplayInformationContainer: React.FC = () => {
       }
     } catch (error) {
       console.error("File upload failed:", error);
+      dispatch(setNotification({ type: ERROR, message: translator("documents.uploadFailed") }));
+    }
+  };
+
+  // Function to delete existing profile photo
+  const deleteExistingProfilePhoto = async () => {
+    try {
+      const existingImageData = imageList?.data?.[0]?.attributes;
+
+      if (existingImageData) {
+        const result = await deleteDocuments(existingImageData.uid);
+
+        // Also delete from Digital Ocean
+        if (result) {
+          await s3ClientSingleton.deleteFile(existingImageData.url);
+        }
+      }
+    } catch (error) {
+      console.error("Error deleting existing profile photo:", error);
     }
   };
 
@@ -83,8 +121,6 @@ const EmployeeDisplayInformationContainer: React.FC = () => {
         dispatch(employeeBasicDetailsApi.util.invalidateTags([EMPLOYEE_BASIC_DETAILS]));
         dispatch(setNotification({ type: SUCCESS, message: translator("documents.documentsUploadSuccess") }));
       }
-
-      console.log("Upload files to backend api response", response);
     } catch (error) {
       // TODO: add console.error everywhere
       console.log("Error while multiple files api call", error);
@@ -122,20 +158,35 @@ const EmployeeDisplayInformationContainer: React.FC = () => {
         return;
       }
 
-      // Simulate getting employee UID (replace with actual logic)
-      const employeeUid = employeeParamsUid; // Replace with real employee UID
-
       // Upload the file to Digital Ocean
-      await uploadDocumentToDigitalOcean(employeeUid || "", document[0]);
+      await uploadDocumentToDigitalOcean(employeeParamsUid || "", document[0]);
 
       // Reset form fields and close modal
       form.resetFields();
       toggleModalOpen();
     } catch (error) {
       console.error("Error in form submission:", error);
-      dispatch(setNotification({ type: "error", message: translator("documents.uploadFailed") }));
+      dispatch(setNotification({ type: ERROR, message: translator("documents.uploadFailed") }));
     }
   };
+
+  // Fetch pre-signed URL when image list changes
+  useEffect(() => {
+    const fetchPresignedUrl = async () => {
+      try {
+        const existingImageData = imageList?.data?.[0]?.attributes;
+
+        if (existingImageData?.url) {
+          const presignedUrl = await s3ClientSingleton.generateSecureDocumentUrl(existingImageData.url);
+          setProfilePhotoUrl(presignedUrl);
+        }
+      } catch (error) {
+        console.error("Error fetching pre-signed URL", error);
+      }
+    };
+
+    fetchPresignedUrl();
+  }, [imageList]);
 
   return (
     <EmployeeDisplayInformationComponent
@@ -146,6 +197,7 @@ const EmployeeDisplayInformationContainer: React.FC = () => {
       beforeUpload={beforeUpload}
       onFileChange={onFileChange}
       handleFormSubmit={handleFormSubmit}
+      profilePhotoUrl={profilePhotoUrl}
     />
   );
 };

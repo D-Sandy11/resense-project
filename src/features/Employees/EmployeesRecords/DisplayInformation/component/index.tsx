@@ -28,8 +28,11 @@ const EmployeeDisplayInformationComponent: React.FC<IEmployeeDisplayInformationC
   beforeUpload,
   onFileChange,
   handleFormSubmit,
+  profilePhotoUrl,
 }) => {
   const employeeBasicDetails = useContext(EmployeeDetailsContext);
+
+  console.log("profilePhotoUrl", profilePhotoUrl);
 
   return (
     <AntdFlex vertical className="wp100 flex-1 ovf-y rs-ord-add-card bg-light p-1 m-1">
@@ -40,7 +43,7 @@ const EmployeeDisplayInformationComponent: React.FC<IEmployeeDisplayInformationC
           <AntdImage
             width={130}
             height={130}
-            src="https://upload.wikimedia.org/wikipedia/commons/1/1e/Prime_Minister_Of_Bharat_Shri_Narendra_Damodardas_Modi_with_Shri_Rohit_Gurunath_Sharma_%28Cropped%29.jpg"
+            src={profilePhotoUrl}
             alt="Employee"
             className="rounded"
             onClick={toggleModalOpen}
