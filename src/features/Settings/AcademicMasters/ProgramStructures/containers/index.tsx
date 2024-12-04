@@ -261,7 +261,11 @@ const ProgramStructures: React.FC = () => {
     const formValues = form.getFieldsValue();
 
     const selectedClassData = classData(value, formValues.class_details);
-    form.setFieldValue(FORM_KEYS.CLASS_DETAILS, selectedClassData);
+    const updatedClassData = selectedClassData.map((classItem) => ({
+      ...classItem,
+      class_duration: classItem.class_duration ?? "1",
+    }));
+    form.setFieldValue(FORM_KEYS.CLASS_DETAILS, updatedClassData);
   };
 
   //Handle on Academic Pattern change
@@ -274,7 +278,7 @@ const ProgramStructures: React.FC = () => {
     const updatedDataSource: IClassDetailData[] = formValues.class_details?.map((record: IClassDetailData) => {
       return {
         ...record,
-        class_duration: isAcademicPatternAnnual ? "1" : "",
+        class_duration: isAcademicPatternAnnual ? "1" : "1",
         no_of_academic_terms: isAcademicPatternAnnual ? 1 : "",
       };
     });

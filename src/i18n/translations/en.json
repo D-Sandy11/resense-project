@@ -757,7 +757,7 @@
       "mapScheme": "Map"
     }
   },
-  "deleteConfirmationModalMsg": "Are you sure you want to delete ",
+  "deleteConfirmationModalMsg": "Are you sure you want to delete",
   "activateConfirmationModalMsg": "Are you sure you want to activate ",
   "deactivateConfirmationModalMsg": "Are you sure you want to deactivate ",
   "yes": "Yes",
