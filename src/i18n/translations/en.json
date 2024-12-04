@@ -500,7 +500,7 @@
         "codeRequired": "Educational unit code is required",
         "EYRequired": "Establishment Year is required",
         "campusRequired": "Campus is required",
-        "codeInvalid": "Educational unit code should be two alphanumeric characters",
+        "codeInvalid": "Educational Unit Code must be between 2 and 6 alphanumeric characters",
         "nameLabel": "Educational Unit Name",
         "codeLabel": "Educational Unit Code",
         "campusLabel": "Campus",

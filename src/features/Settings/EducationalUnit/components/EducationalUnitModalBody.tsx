@@ -7,7 +7,7 @@ import translator from "@/i18n/translator";
 
 import { IEducationalUnitModal } from "@/features/Settings/EducationalUnit/educational";
 import { FORM_KEYS } from "@/features/Settings/EducationalUnit/constants";
-import { educationalUnitCodeRegex } from "@/utils/constants/validateConstant";
+import { programCodeRegex } from "@/utils/constants/validateConstant";
 
 const { NAME, CODE, ESTABLISHMENT_YEAR, CAMPUS } = FORM_KEYS;
 
@@ -64,7 +64,7 @@ const EducationalUnitModalBody: React.FC<IEducationalUnitModal> = ({
                     message: translator("settings.educationalUnit.modal.codeRequired"),
                   },
                   {
-                    pattern: educationalUnitCodeRegex,
+                    pattern: programCodeRegex,
                     message: translator("settings.educationalUnit.modal.codeInvalid"),
                   },
                 ]}
