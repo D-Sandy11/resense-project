@@ -397,7 +397,7 @@ const DepartmentLevel: React.FC = () => {
             width={1000}
             formName={"createProgram"}
             closable={false}
-            primaryButtonText={translator("settings.program.button.saveAndnext")}
+            primaryButtonText={translator("settings.program.button.continue")}
             cancelText={translator("settings.program.button.cancel")}
             handleOnCancel={handleonStepperCancel}
             handleOnSubmit={handleOnSubmit}
