@@ -39,3 +39,5 @@ export const LASTNAME_FIRSTNAME_MIDDLENAME = "lastname_firstname_middlename";
 export const FIRSTNAME_LASTNAME_MIDDLENAME = "firstname_middlename_lastname";
 export const INITIALS_LASTNAME = "initials_lastname";
 export const LASTNAME_INITIALS = "lastname_initials";
+
+export const EMPLOYEE_TYPE = "employee";

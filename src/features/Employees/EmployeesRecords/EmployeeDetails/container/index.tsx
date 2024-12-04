@@ -7,7 +7,6 @@ import { useFetchEmployeeBasicDetailsQuery } from "@/features/Employees/Employee
 import { IEmployeeApiResponseAttributes } from "../EmployeeDetails";
 
 // Create the context
-// eslint-disable-next-line react-refresh/only-export-components
 export const EmployeeDetailsContext = createContext<IEmployeeApiResponseAttributes | undefined>(undefined);
 
 const EmployeeDetailsContainer: React.FC = () => {

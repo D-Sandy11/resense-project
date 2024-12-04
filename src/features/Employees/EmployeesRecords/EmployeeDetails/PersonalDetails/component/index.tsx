@@ -8,7 +8,7 @@ import EmployeePersonalDetailsModalBody from "./EmployeePersonalDetailsModalBody
 import { IEmployeePersonalDetailsComponent } from "../PersonalDetails";
 import { LOCK_ICON, NOT_VERIFIED_ICON, UNLOCK_ICON, VERIFIED_ICON } from "@/assets/component-icons";
 
-const { Text, Title } = AntdTypography;
+const { Text } = AntdTypography;
 const formName = employeePersonalDetailsForm;
 
 const EmployeePersonalDetailsComponent: React.FC<IEmployeePersonalDetailsComponent> = ({
@@ -32,9 +32,7 @@ const EmployeePersonalDetailsComponent: React.FC<IEmployeePersonalDetailsCompone
   return (
     <AntdFlex vertical className="wp100">
       <AntdFlex align="center" justify="space-between" className="">
-        <Title level={5} className="py-1.5 px-0.75">
-          Personal Details
-        </Title>
+        <Text className="py-1 px-0.75 fs-6 fw-bold mb-0">{translator("employee.basicDetails.personalDetailsTab")}</Text>
 
         <AntdButton onClick={toggleModalOpen}>Edit</AntdButton>
       </AntdFlex>
@@ -44,17 +42,17 @@ const EmployeePersonalDetailsComponent: React.FC<IEmployeePersonalDetailsCompone
           <AntdRow gutter={47}>
             <AntdCol span={12}>
               <AntdFlex>
-                <Text type="secondary" className="rs-card-label">
+                <Text type="secondary" className="fs-3 rs-card-label">
                   {translator("employee.personalDetails.maharashtraStateDentalCouncilRegistrationNo")}
                 </Text>
               </AntdFlex>
-              <AntdFlex>{employeeBasicDetails?.dental_council_reg_no}</AntdFlex>
+              <AntdFlex className="fs-3">{employeeBasicDetails?.dental_council_reg_no}</AntdFlex>
             </AntdCol>
             <AntdCol span={12}>
-              <Text type="secondary" className="rs-card-label">
+              <Text type="secondary" className="fs-3 rs-card-label">
                 {translator("employee.personalDetails.maharashtraMedicalCouncilRegistrationNo")}
               </Text>
-              <AntdFlex>{employeeBasicDetails?.medical_council_reg_no}</AntdFlex>
+              <AntdFlex className="fs-3">{employeeBasicDetails?.medical_council_reg_no}</AntdFlex>
             </AntdCol>
           </AntdRow>
         )}
@@ -63,18 +61,18 @@ const EmployeePersonalDetailsComponent: React.FC<IEmployeePersonalDetailsCompone
           <AntdRow gutter={47}>
             <AntdCol span={12}>
               <AntdFlex>
-                <Text type="secondary" className="rs-card-label">
+                <Text type="secondary" className="fs-3 rs-card-label">
                   {translator("employee.personalDetails.mcimRegistrationNo")}
                 </Text>
               </AntdFlex>
-              <AntdFlex>{employeeBasicDetails?.mcim_reg_no}</AntdFlex>
+              <AntdFlex className="fs-3">{employeeBasicDetails?.mcim_reg_no}</AntdFlex>
             </AntdCol>
 
             <AntdCol span={12}>
-              <Text type="secondary" className="rs-card-label">
+              <Text type="secondary" className="fs-3 rs-card-label">
                 {translator("employee.personalDetails.ncismTeacherCodeNo")}
               </Text>
-              <AntdFlex>{employeeBasicDetails?.ncism_reg_no}</AntdFlex>
+              <AntdFlex className="fs-3">{employeeBasicDetails?.ncism_reg_no}</AntdFlex>
             </AntdCol>
           </AntdRow>
         )}
@@ -82,7 +80,7 @@ const EmployeePersonalDetailsComponent: React.FC<IEmployeePersonalDetailsCompone
         <AntdRow gutter={47} className="my-1">
           <AntdCol span={8}>
             <AntdFlex>
-              <Text type="secondary" className="rs-card-label">
+              <Text type="secondary" className="fs-3 rs-card-label">
                 {translator("employee.personalDetails.dateOfBirth")}
               </Text>
 
@@ -109,19 +107,19 @@ const EmployeePersonalDetailsComponent: React.FC<IEmployeePersonalDetailsCompone
                 {employeeBasicDetails?.freeze_hash?.birth_date_freezed ? <LOCK_ICON /> : <UNLOCK_ICON />}
               </AntdButton>
             </AntdFlex>
-            <AntdFlex>{employeeBasicDetails?.birth_date}</AntdFlex>
+            <AntdFlex className="fs-3">{employeeBasicDetails?.birth_date}</AntdFlex>
           </AntdCol>
 
           <AntdCol span={8}>
             <AntdFlex>
-              <Text type="secondary" className="rs-card-label">
+              <Text type="secondary" className="fs-3 rs-card-label">
                 {translator("employee.personalDetails.placeOfBirth")}
               </Text>
 
               <AntdButton
                 onClick={() =>
                   handleToggleVerifiedButton(
-                    "birth_date_approved",
+                    "birth_place_approved",
                     !employeeBasicDetails?.approvals_hash?.birth_place_approved,
                   )
                 }
@@ -141,12 +139,13 @@ const EmployeePersonalDetailsComponent: React.FC<IEmployeePersonalDetailsCompone
                 {employeeBasicDetails?.freeze_hash?.birth_place_freezed ? <LOCK_ICON /> : <UNLOCK_ICON />}
               </AntdButton>
             </AntdFlex>
-            <AntdFlex>{employeeBasicDetails?.birth_place}</AntdFlex>
+
+            <AntdFlex className="fs-3">{employeeBasicDetails?.birth_place}</AntdFlex>
           </AntdCol>
 
           <AntdCol span={8}>
             <AntdFlex>
-              <Text type="secondary" className="rs-card-label">
+              <Text type="secondary" className="fs-3 rs-card-label">
                 {translator("employee.personalDetails.fathersName")}
               </Text>
 
@@ -173,14 +172,15 @@ const EmployeePersonalDetailsComponent: React.FC<IEmployeePersonalDetailsCompone
                 {employeeBasicDetails?.freeze_hash?.father_name_freezed ? <LOCK_ICON /> : <UNLOCK_ICON />}
               </AntdButton>
             </AntdFlex>
-            <AntdFlex>{employeeBasicDetails?.father_name}</AntdFlex>
+
+            <AntdFlex className="fs-3">{employeeBasicDetails?.father_name}</AntdFlex>
           </AntdCol>
         </AntdRow>
 
         <AntdRow gutter={47} className="my-1">
           <AntdCol span={8}>
             <AntdFlex>
-              <Text type="secondary" className="rs-card-label">
+              <Text type="secondary" className="fs-3 rs-card-label">
                 {translator("employee.personalDetails.mothersName")}
               </Text>
 
@@ -207,12 +207,13 @@ const EmployeePersonalDetailsComponent: React.FC<IEmployeePersonalDetailsCompone
                 {employeeBasicDetails?.freeze_hash?.mother_name_freezed ? <LOCK_ICON /> : <UNLOCK_ICON />}
               </AntdButton>
             </AntdFlex>
-            <AntdFlex>{employeeBasicDetails?.mother_name}</AntdFlex>
+
+            <AntdFlex className="fs-3">{employeeBasicDetails?.mother_name}</AntdFlex>
           </AntdCol>
 
           <AntdCol span={8}>
             <AntdFlex>
-              <Text type="secondary" className="rs-card-label">
+              <Text type="secondary" className="fs-3 rs-card-label">
                 {translator("employee.personalDetails.spousesName")}
               </Text>
 
@@ -239,39 +240,40 @@ const EmployeePersonalDetailsComponent: React.FC<IEmployeePersonalDetailsCompone
                 {employeeBasicDetails?.freeze_hash?.spouse_name_freezed ? <LOCK_ICON /> : <UNLOCK_ICON />}
               </AntdButton>
             </AntdFlex>
-            <AntdFlex>{employeeBasicDetails?.spouse_name}</AntdFlex>
+
+            <AntdFlex className="fs-3">{employeeBasicDetails?.spouse_name}</AntdFlex>
           </AntdCol>
 
           <AntdCol span={8}>
             <AntdFlex>
-              <Text type="secondary" className="rs-card-label">
+              <Text type="secondary" className="fs-3 rs-card-label">
                 {translator("employee.personalDetails.maritalStatus")}
               </Text>
             </AntdFlex>
-            <AntdFlex>{employeeBasicDetails?.marital_status}</AntdFlex>
+
+            <AntdFlex className="fs-3">{employeeBasicDetails?.marital_status}</AntdFlex>
           </AntdCol>
         </AntdRow>
 
         <AntdRow gutter={47} className="my-1">
           <AntdCol span={8}>
-            <Text type="secondary" className="rs-card-label">
+            <Text type="secondary" className="fs-3 rs-card-label">
               {translator("employee.personalDetails.nationality")}
             </Text>
-            <AntdFlex>{employeeBasicDetails?.nationality}</AntdFlex>
-          </AntdCol>
-        </AntdRow>
 
-        <AntdRow gutter={47} className="my-1">
+            <AntdFlex className="fs-3">{employeeBasicDetails?.nationality}</AntdFlex>
+          </AntdCol>
+
           <AntdCol span={8}>
-            <Text type="secondary" className="rs-card-label">
+            <Text type="secondary" className="fs-3 rs-card-label">
               {translator("employee.personalDetails.motherTongue")}
             </Text>
-            <AntdFlex>{employeeBasicDetails?.mother_tongue}</AntdFlex>
+            <AntdFlex className="fs-3">{employeeBasicDetails?.mother_tongue}</AntdFlex>
           </AntdCol>
 
           <AntdCol span={8}>
             <AntdFlex>
-              <Text type="secondary" className="rs-card-label">
+              <Text type="secondary" className="fs-3 rs-card-label">
                 {translator("employee.personalDetails.religion")}
               </Text>
 
@@ -298,12 +300,15 @@ const EmployeePersonalDetailsComponent: React.FC<IEmployeePersonalDetailsCompone
                 {employeeBasicDetails?.freeze_hash?.religion_freezed ? <LOCK_ICON /> : <UNLOCK_ICON />}
               </AntdButton>
             </AntdFlex>
-            <AntdFlex>{employeeBasicDetails?.religion}</AntdFlex>
+            <AntdFlex className="fs-3">{employeeBasicDetails?.religion}</AntdFlex>
           </AntdCol>
+        </AntdRow>
 
+        <AntdRow gutter={47} className="my-1">
+          {/* Caste */}
           <AntdCol span={8}>
             <AntdFlex>
-              <Text type="secondary" className="rs-card-label">
+              <Text type="secondary" className="fs-3 rs-card-label">
                 {translator("employee.personalDetails.caste")}
               </Text>
 
@@ -327,14 +332,14 @@ const EmployeePersonalDetailsComponent: React.FC<IEmployeePersonalDetailsCompone
                 {employeeBasicDetails?.freeze_hash?.caste_freezed ? <LOCK_ICON /> : <UNLOCK_ICON />}
               </AntdButton>
             </AntdFlex>
-            <AntdFlex>{employeeBasicDetails?.caste}</AntdFlex>
-          </AntdCol>
-        </AntdRow>
 
-        <AntdRow gutter={47} className="my-1">
+            <AntdFlex className="fs-3">{employeeBasicDetails?.caste}</AntdFlex>
+          </AntdCol>
+
+          {/* Caste Category */}
           <AntdCol span={8}>
             <AntdFlex>
-              <Text type="secondary" className="rs-card-label">
+              <Text type="secondary" className="fs-3 rs-card-label">
                 {translator("employee.personalDetails.casteCategory")}
               </Text>
 
@@ -368,12 +373,14 @@ const EmployeePersonalDetailsComponent: React.FC<IEmployeePersonalDetailsCompone
                 {employeeBasicDetails?.freeze_hash?.caste_category_freezed ? <LOCK_ICON /> : <UNLOCK_ICON />}
               </AntdButton>
             </AntdFlex>
-            <AntdFlex>{employeeBasicDetails?.caste_category}</AntdFlex>
+
+            <AntdFlex className="fs-3">{employeeBasicDetails?.caste_category}</AntdFlex>
           </AntdCol>
 
+          {/* Sub caste */}
           <AntdCol span={8}>
             <AntdFlex>
-              <Text type="secondary" className="rs-card-label">
+              <Text type="secondary" className="fs-3 rs-card-label">
                 {translator("employee.personalDetails.subCaste")}
               </Text>
 
@@ -400,21 +407,23 @@ const EmployeePersonalDetailsComponent: React.FC<IEmployeePersonalDetailsCompone
                 {employeeBasicDetails?.freeze_hash?.sub_caste_freezed ? <LOCK_ICON /> : <UNLOCK_ICON />}
               </AntdButton>
             </AntdFlex>
-            <AntdFlex>{employeeBasicDetails?.sub_caste}</AntdFlex>
-          </AntdCol>
 
-          <AntdCol span={8}>
-            <Text type="secondary" className="rs-card-label">
-              {translator("employee.personalDetails.heightInCm")}
-            </Text>
-            <AntdFlex>{employeeBasicDetails?.height_in_cm}</AntdFlex>
+            <AntdFlex className="fs-3">{employeeBasicDetails?.sub_caste}</AntdFlex>
           </AntdCol>
         </AntdRow>
 
         <AntdRow gutter={47} className="my-1">
           <AntdCol span={8}>
+            <Text type="secondary" className="fs-3 rs-card-label">
+              {translator("employee.personalDetails.heightInCm")}
+            </Text>
+            <AntdFlex className="fs-3">{employeeBasicDetails?.height_in_cm}</AntdFlex>
+          </AntdCol>
+
+          {/* Handicapped */}
+          <AntdCol span={8}>
             <AntdFlex>
-              <Text type="secondary" className="rs-card-label">
+              <Text type="secondary" className="fs-3 rs-card-label">
                 {translator("employee.personalDetails.handicapped")}
               </Text>
 
@@ -441,14 +450,17 @@ const EmployeePersonalDetailsComponent: React.FC<IEmployeePersonalDetailsCompone
                 {employeeBasicDetails?.freeze_hash?.handicapped_freezed ? <LOCK_ICON /> : <UNLOCK_ICON />}
               </AntdButton>
             </AntdFlex>
-            <AntdFlex>{employeeBasicDetails?.handicapped}</AntdFlex>
+
+            <AntdFlex className="fs-3">{employeeBasicDetails?.handicapped}</AntdFlex>
           </AntdCol>
 
+          {/* Anniversary date */}
           <AntdCol span={8}>
-            <Text type="secondary" className="rs-card-label">
+            <Text type="secondary" className="fs-3 rs-card-label">
               {translator("employee.personalDetails.anniversaryDate")}
             </Text>
-            <AntdFlex>{employeeBasicDetails?.anniversary_date}</AntdFlex>
+
+            <AntdFlex className="fs-3">{employeeBasicDetails?.anniversary_date}</AntdFlex>
           </AntdCol>
         </AntdRow>
       </AntdFlex>
