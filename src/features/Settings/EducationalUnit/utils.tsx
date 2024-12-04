@@ -64,7 +64,7 @@ export const educationalActionList = (isDeletable: boolean = false): IAction[] =
 export const getCampusList = (data: IEducationalUnitResponse[]) => {
   const options: { label: string; value: string }[] = [];
   data.map((ele) => {
-    const label = ele.attributes.name + " - " + ele.attributes.code;
+    const label = ele.attributes.code + " - " + ele.attributes.name;
     options.push({ label, value: ele.attributes.uid });
   });
   return options;
