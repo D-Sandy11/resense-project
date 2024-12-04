@@ -14,6 +14,7 @@ import {
 import { classColumns, classData, termTypesData } from "@/features/Settings/AcademicMasters/ProgramStructures/utils";
 import {
   IClassColumns,
+  IClassDetail,
   IClassDetailData,
   IEditableRow,
   IProgramStructure,
@@ -95,6 +96,19 @@ const ProgramStructures: React.FC = () => {
   const academicPattern = AntdForm.useWatch(FORM_KEYS.ACADEMIC_PATTERN, form);
   const promotionAlgo = AntdForm.useWatch(FORM_KEYS.APPLY_PROMOTION_ALGO, form);
   const classDetails = AntdForm.useWatch(FORM_KEYS.CLASS_DETAILS, form);
+
+  if (classDetails) {
+    const updatedClassDetails = classDetails.map((classItem: IClassDetail) => {
+      if (classItem.final_exam_applicable === "yes" && classItem.final_exam_conduction === "NA") {
+        return {
+          ...classItem,
+          final_exam_conduction: "",
+        };
+      }
+      return classItem;
+    });
+    form.setFieldValue(FORM_KEYS.CLASS_DETAILS, updatedClassDetails);
+  }
 
   const isPromotionAlgoNo = promotionAlgo === NO;
 
