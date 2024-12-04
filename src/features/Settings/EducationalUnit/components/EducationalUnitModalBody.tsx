@@ -90,7 +90,15 @@ const EducationalUnitModalBody: React.FC<IEducationalUnitModal> = ({
                   },
                 ]}
               >
-                <AntdSelect className="wp100" onChange={handleCampusChange} options={campusList} />
+                <AntdSelect
+                  showSearch
+                  filterOption={(input, option) =>
+                    typeof option?.label === "string" && option.label.toLowerCase().includes(input.toLowerCase())
+                  }
+                  className="wp100"
+                  onChange={handleCampusChange}
+                  options={campusList}
+                />
               </AntdForm.Item>
             </AntdCol>
           </AntdRow>
