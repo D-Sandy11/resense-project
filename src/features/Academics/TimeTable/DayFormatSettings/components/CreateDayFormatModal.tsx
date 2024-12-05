@@ -30,7 +30,6 @@ import {
   weeklyOffOptions,
 } from "@/features/Academics/TimeTable/DayFormatSettings/constants";
 import { ICreateDayFormatModal, IRows } from "@/features/Academics/TimeTable/DayFormatSettings/DayformatSettings";
-import { nameRegx } from "@/utils/constants/validateConstant";
 
 const { Text } = AntdTypography;
 const { Item } = AntdForm;
@@ -82,7 +81,7 @@ const CreateDayFormatModal: React.FC<ICreateDayFormatModal> = ({
                 >
                   <AntdInput
                     className="wp100"
-                    style={{ backgroundColor: "#FFF", border: "0px", color: "#000" }}
+                    style={{ backgroundColor: "#FFF", border: "0px", color: "#000", padding: "0px" }}
                     placeholder={translator("academicHolidays.placeholder.selectEducationaList")}
                     value={selectedEducationalUnit.label}
                     disabled
@@ -98,8 +97,8 @@ const CreateDayFormatModal: React.FC<ICreateDayFormatModal> = ({
                 rules={[
                   { required: true, message: translator("dayFormats.required.name") },
                   {
-                    pattern: nameRegx,
-                    message: translator("settings.academicMasters.programStructure.programStructureNameAlphabetOnly"),
+                    max: 40,
+                    message: translator("dayFormats.required.nameErrorMax"),
                   },
                 ]}
               >

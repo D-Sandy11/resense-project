@@ -85,6 +85,7 @@ const DayFormatComponent: React.FC<ISchemeContentProps> = ({
                 onYearClick={handleDayFormatClick}
                 defaultSelectedYear={sideBarData?.[0]?.value}
                 setIsSearchEmpty={setIsSearchEmpty}
+                isModalOpen={isModalOpen || isOpen}
               />
             </AntdFlex>
             {isSearchEmpty ? (
@@ -100,7 +101,7 @@ const DayFormatComponent: React.FC<ISchemeContentProps> = ({
                     <AntdTypography.Title level={5}>{heading}</AntdTypography.Title>
                     <AntdFlex style={{ display: "flex", alignItems: "center" }}>
                       <AntdSwitch
-                        style={{ backgroundColor: toggleSwitch ? "green" : "red" }}
+                        style={{ backgroundColor: toggleSwitch ? "green" : "red", marginRight: "10px" }}
                         value={toggleSwitch}
                         onChange={handleToggleSwitch}
                       />

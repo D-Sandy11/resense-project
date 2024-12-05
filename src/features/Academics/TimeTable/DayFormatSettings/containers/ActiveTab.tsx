@@ -53,8 +53,8 @@ const ActiveTabComponent: React.FC<IActiveTabProps> = ({
 
   const toggleModal = () => {
     setIsModalOpen(!isModalOpen);
+    form.setFieldsValue({ edu_unit_uid: selectedEducationalUnit.label });
     if (isModalOpen) {
-      /*  */
       setSelectedAction("create");
     }
   };

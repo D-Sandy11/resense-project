@@ -83,15 +83,20 @@ const DayFormatSettingsComponent: React.FC<IDayFormatSettingsComponent> = ({
 
         <AntdCol span={10}>
           {orgType === UNIVERSITY && (
-            <AntdForm.Item required={true}>
-              <AntdFlex style={{ alignItems: "center", justifyContent: "center" }} justify="right">
-                <CustomAsteriskMark value={translator("academicHolidays.labels.educationalUnit")} />
+            <AntdForm.Item required={true} style={{}}>
+              <AntdFlex style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+                <AntdFlex className="text-nowrap pr-1">
+                  <CustomAsteriskMark value={translator("academicHolidays.labels.educationalUnit")} />
+                </AntdFlex>
                 <AntdSelect
                   placeholder={translator("academicHolidays.labels.selectEducationaList")}
-                  onChange={(val) => handleEducationalUnit(val)}
+                  onChange={handleEducationalUnit}
                   value={selectedEducationalUnit}
                   options={educationalUnitData}
-                  style={{ width: "80%", marginLeft: "10px" }}
+                  showSearch
+                  filterOption={(input, option) =>
+                    typeof option?.label === "string" && option.label.toLowerCase().includes(input.toLowerCase())
+                  }
                 />
               </AntdFlex>
             </AntdForm.Item>

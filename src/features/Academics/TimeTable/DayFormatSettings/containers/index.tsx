@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { skipToken } from "@reduxjs/toolkit/query";
 import { RootState } from "@/redux/store";
 import { useAppSelector } from "@/redux/reduxHooks";
@@ -28,6 +28,12 @@ const DayFormatSettingsContainer = () => {
   const orgType = attributes.organisation_type;
 
   const { data: educationalUnitData } = useSelectEducationaUnitListQuery(orgType === UNIVERSITY ? null : skipToken);
+
+  useEffect(() => {
+    if (educationalUnitData) {
+      setSelectedEducationalUnit(educationalUnitData?.data?.educational_unit_list[0].value);
+    }
+  }, [educationalUnitData]);
 
   return (
     <DayFormatSettingsComponent
