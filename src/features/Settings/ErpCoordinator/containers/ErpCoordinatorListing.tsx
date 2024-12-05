@@ -321,7 +321,7 @@ const ErpCoordinatorsListing: React.FC = () => {
       uid: file.uid,
       name: file.name,
       status: file.status ?? "done",
-      originFileObj: file.originFileObj as File,
+      originFileObj: (file.originFileObj || file) as File,
     };
     uploadSingleDocumentToDigitalOcean(erpCoordinatorUid, fileObj);
   };
