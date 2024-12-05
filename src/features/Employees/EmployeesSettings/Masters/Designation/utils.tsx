@@ -32,7 +32,7 @@ export const designationColumn = () => [
     render: (_: string, record: IDesignationData) => {
       const attributes = record?.attributes;
       const isEditable = attributes?.is_editable;
-      const isRemovable = attributes?.is_deletable;
+      const isRemovable = attributes?.is_deleteable;
 
       if (isEditable || isRemovable) {
         return <ActionPopoverContainer item={record} />;

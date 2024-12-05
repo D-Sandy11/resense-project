@@ -104,7 +104,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainerDesignationProps> 
       togglePopoverOpen={togglePopoverOpen}
       setSelectedAction={setSelectedAction}
       width={700}
-      actionListArray={programActionList(item.attributes.is_editable, item.attributes.is_deletable)}
+      actionListArray={programActionList(item.attributes.is_editable, item.attributes.is_deleteable)}
       isModalOpen={isModalOpen}
       toggleModal={toggleModal}
       className={
