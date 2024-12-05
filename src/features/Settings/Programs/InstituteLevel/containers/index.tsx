@@ -94,7 +94,8 @@ const InstituteLevel: React.FC = () => {
   const filterValuesWithUID = (values: Record<string, any[]>) => {
     const filteredValues = Object.fromEntries(
       Object.entries(values).filter(([key, array]) => {
-        console.log(`Inspecting key: ${key}`); // Use the key in a log
+        // TODO : For Removing Eslint Error
+        console.log(key);
         return Array.isArray(array) && array.some((item) => item?.uid);
       }),
     );
@@ -392,7 +393,7 @@ const InstituteLevel: React.FC = () => {
             width={1000}
             formName={"instituteCreateProgram"}
             closable={false}
-            primaryButtonText={translator("settings.program.button.saveAndnext")}
+            primaryButtonText={translator("settings.program.button.continue")}
             cancelText={translator("settings.program.button.cancel")}
             handleOnCancel={handleonStepperCancel}
             handleOnSubmit={handleInstituteOnSubmit}

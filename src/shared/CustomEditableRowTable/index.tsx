@@ -220,7 +220,7 @@ export const CustomEditableRowTable = <T extends object>({
   });
 
   const actionColumn = {
-    title: "Actions",
+    title: "Action",
     dataIndex: "actions",
     render: (_: any, record: T) => {
       if (isViewMode || (record as any).is_deletable === false || data?.length == 1) return null;

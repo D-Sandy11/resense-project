@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-import { DownloadOutlined } from "@/core/AntdIconsWrappers";
+import { CaretDownOutlined } from "@/core/AntdIconsWrappers";
 import { Button, Dropdown, Input, Menu } from "antd";
 import React, { useRef, useState } from "react";
 
@@ -63,7 +63,7 @@ export const PlaceholderInput: React.FC<IPlaceholderInput> = ({ placeholders, va
       <Input ref={inputRef} value={inputValue} onChange={handleInputChange} onBlur={handleInputBlur} />
       <Dropdown overlay={menu} trigger={["click"]}>
         <Button type="text">
-          Insert Placeholder <DownloadOutlined />
+          Insert Placeholder <CaretDownOutlined />
         </Button>
       </Dropdown>
     </>
