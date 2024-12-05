@@ -8,6 +8,9 @@ import { FORM_KEYS } from "@/features/Settings/Campuses/constants";
 import { bosCodeRegex } from "@/utils/constants/validateConstant";
 import { IEducationalUnitComponent } from "@/features/Settings/Campuses/campuses";
 
+const { Text } = AntdTypography;
+const { Item } = AntdForm;
+
 const { NAME, CODE, ESTABLISHMENTYEAR } = FORM_KEYS;
 
 const CreateCampusModalComponent: React.FC<IEducationalUnitComponent> = ({
@@ -22,29 +25,29 @@ const CreateCampusModalComponent: React.FC<IEducationalUnitComponent> = ({
     <AntdForm layout="vertical" onFinish={handleOnSubmit} name={formName} form={form}>
       {isDeleteAction ? (
         <AntdFlex>
-          <AntdTypography.Text>
+          <Text>
             {translator("deleteConfirmationModalMsg")}
-            <AntdTypography.Text strong>{deleteModalName || ""}</AntdTypography.Text>?
-          </AntdTypography.Text>
+            <Text strong>{deleteModalName || ""}</Text>?
+          </Text>
         </AntdFlex>
       ) : (
         <>
           <AntdRow>
             <AntdCol span={12}>
               <CustomAsteriskMark value={translator("settings.campuses.label.name")} />
-              <AntdForm.Item
+              <Item
                 rules={[{ required: true, message: translator("settings.campuses.required.name") }]}
                 required
                 name={NAME}
               >
                 <AntdInput placeholder={translator("settings.campuses.placeholder.name")} />
-              </AntdForm.Item>
+              </Item>
             </AntdCol>
           </AntdRow>
           <AntdRow>
             <AntdCol span={12}>
               <CustomAsteriskMark value={translator("settings.campuses.label.code")} />
-              <AntdForm.Item
+              <Item
                 rules={[
                   {
                     validator: (_, value) => {
@@ -61,13 +64,13 @@ const CreateCampusModalComponent: React.FC<IEducationalUnitComponent> = ({
                 name={CODE}
               >
                 <AntdInput placeholder={translator("settings.campuses.placeholder.code")} />
-              </AntdForm.Item>
+              </Item>
             </AntdCol>
           </AntdRow>
           <AntdRow>
             <AntdCol span={12}>
               <CustomAsteriskMark value={translator("settings.campuses.label.year")} />
-              <AntdForm.Item
+              <Item
                 rules={[{ required: true, message: translator("settings.campuses.required.year") }]}
                 name={ESTABLISHMENTYEAR}
               >
@@ -75,7 +78,7 @@ const CreateCampusModalComponent: React.FC<IEducationalUnitComponent> = ({
                   options={establishmentYearOptions}
                   placeholder={translator("settings.campuses.placeholder.year")}
                 />
-              </AntdForm.Item>
+              </Item>
             </AntdCol>
           </AntdRow>
         </>

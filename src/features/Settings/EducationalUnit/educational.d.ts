@@ -1,4 +1,5 @@
 import { FormInstance } from "antd";
+
 import { ILabelValueProps } from "../Campuses/campuses";
 
 export interface IEducationalData {

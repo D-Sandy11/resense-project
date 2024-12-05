@@ -2,6 +2,8 @@ import React, { useState, useEffect } from "react";
 import { Link, Navigate, Outlet, Route, Routes, useLocation } from "react-router-dom";
 import HTMLReactParser from "html-react-parser/lib/index";
 
+import Campuses from "./Campuses/containers";
+
 import { useAppSelector } from "@/redux/reduxHooks";
 import { RootState } from "@/redux/store";
 import { AntdFlex, AntdList, AntdTypography, AntdInput } from "@/core/AntdWrappers";
@@ -28,7 +30,6 @@ import { themeConfig } from "@/ThemeConfig";
 import { ROUTES, SETTINGS_ROUTES } from "@/utils/constants/routeConstants";
 
 import { LEFT_ARROW } from "@/assets/all-svg";
-import Campuses from "./Campuses/containers";
 
 const {
   UNI_INSTITUTE_DETAILS,

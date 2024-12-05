@@ -78,7 +78,7 @@ export interface IColumn {
   render?: (item: ICampusActionPopOverProps) => JSX.Element;
 }
 
-export interface OrganisationAttributes {
+export interface IOrganisationAttributes {
   starting_academic_year?: string;
   update_establishment_year_upto?: string;
   establishment_year?: string;
@@ -88,7 +88,7 @@ export interface OrganisationAttributes {
 export interface OrganisationData {
   id: string;
   type: string;
-  attributes: OrganisationAttributes;
+  attributes: IOrganisationAttributes;
 }
 
 export interface OrganisationResponse {
