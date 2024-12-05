@@ -30,7 +30,6 @@ import {
   weeklyOffOptions,
 } from "@/features/Academics/TimeTable/DayFormatSettings/constants";
 import { ICreateDayFormatModal, IRows } from "@/features/Academics/TimeTable/DayFormatSettings/DayformatSettings";
-import { nameRegx } from "@/utils/constants/validateConstant";
 
 const { Text } = AntdTypography;
 const { Item } = AntdForm;
@@ -97,10 +96,6 @@ const CreateDayFormatModal: React.FC<ICreateDayFormatModal> = ({
                 name={NAME}
                 rules={[
                   { required: true, message: translator("dayFormats.required.name") },
-                  {
-                    pattern: nameRegx,
-                    message: translator("settings.academicMasters.programStructure.programStructureNameAlphabetOnly"),
-                  },
                   {
                     max: 40,
                     message: translator("dayFormats.required.nameErrorMax"),
