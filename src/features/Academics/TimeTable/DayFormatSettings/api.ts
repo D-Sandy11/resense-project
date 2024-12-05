@@ -61,7 +61,7 @@ const dayFormatsApi = createApi({
       }),
       invalidatesTags: [DAYFORMAT_SETTINGS],
     }),
-    updateDayFormatSettings: builder.mutation<IDayFormatResponse, { uid: string; payload: ICreateDayFormatPayload }>({
+    updateDayFormatSettings: builder.mutation<IEditModalResponse, { uid: string; payload: ICreateDayFormatPayload }>({
       query: ({ uid, payload }) => ({
         url: `${DAYFORMAT_SETTINGS_URL}/${uid}`,
         method: PUT,

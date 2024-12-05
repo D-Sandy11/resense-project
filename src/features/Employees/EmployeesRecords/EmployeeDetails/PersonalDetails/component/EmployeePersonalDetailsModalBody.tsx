@@ -16,6 +16,7 @@ import translator from "@/i18n/translator";
 import { DATE_FORMAT } from "@/utils/constants/dateConstants";
 import dayjs from "dayjs";
 import { handicappedDropdownData } from "../utils";
+import { numberExp } from "@/utils/constants/validateConstant";
 
 const { Text } = AntdTypography;
 const { Item } = AntdForm;
@@ -207,6 +208,9 @@ const EmployeePersonalDetailsModalBody: React.FC<IEmployeePersonalDetailsModalBo
                     return label.toLowerCase().includes(input.toLowerCase());
                   }}
                   showSearch
+                  onChange={() => {
+                    form.setFieldsValue({ caste_uid: undefined });
+                  }}
                 />
               </Item>
             </AntdCol>
@@ -409,6 +413,10 @@ const EmployeePersonalDetailsModalBody: React.FC<IEmployeePersonalDetailsModalBo
                   ...(employeeFormFields?.height_in_cm?.is_require
                     ? validationSchema().height_in_cm
                     : [validationSchema().height_in_cm[1]]),
+                  {
+                    pattern: numberExp,
+                    message: translator("employee.personalDetails.heightInCmValidation"),
+                  },
                 ]}
               >
                 <AntdInput placeholder={translator("employee.personalDetails.entHeightInCm")} />

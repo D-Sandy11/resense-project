@@ -2,6 +2,7 @@ import React from "react";
 import { AntdButton, AntdCard, AntdFlex, AntdSwitch, AntdTypography } from "@/core/AntdWrappers";
 
 import CreateDayFormatModal from "@/features/Academics/TimeTable/DayFormatSettings/components/CreateDayFormatModal";
+import CustomListWithSearch from "@/features/Academics/TimeTable/DayFormatSettings/containers/CustomListWithSearch";
 
 import { CustomTable } from "@/shared/CustomTable";
 import NewCustomModal from "@/shared/NewCustomModal";
@@ -11,7 +12,6 @@ import translator from "@/i18n/translator";
 import { UNIVERSITY } from "@/features/Settings/constants";
 import { tableColumns } from "@/features/Academics/TimeTable/DayFormatSettings/utils";
 import { ISchemeContentProps } from "@/features/Academics/TimeTable/DayFormatSettings/DayformatSettings";
-import CustomListWithSearch from "@/features/Academics/TimeTable/DayFormatSettings/containers/CustomListWithSearch";
 
 const DayFormatComponent: React.FC<ISchemeContentProps> = ({
   sideBarData,

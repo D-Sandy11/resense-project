@@ -2,8 +2,8 @@ import React from "react";
 
 import { AntdCol, AntdFlex, AntdForm, AntdInput, AntdRow, AntdSelect, AntdTypography } from "@/core/AntdWrappers";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
-
 import translator from "@/i18n/translator";
+
 import { FORM_KEYS } from "@/features/Settings/Campuses/constants";
 import { bosCodeRegex } from "@/utils/constants/validateConstant";
 import { IEducationalUnitComponent } from "@/features/Settings/Campuses/campuses";

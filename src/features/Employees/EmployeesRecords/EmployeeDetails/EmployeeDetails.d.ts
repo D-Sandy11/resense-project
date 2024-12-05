@@ -205,3 +205,25 @@ export interface IUpdateFreezeUnfreezeHashPayload {
     };
   };
 }
+
+export interface IEmployeeDisplayInformationComponent {
+  form: FormInstance;
+  handleOnCancel: () => void;
+  toggleModalOpen: () => void;
+  isModalOpen: boolean;
+  beforeUpload: (file: File) => string | false;
+  onFileChange: (info: UploadChangeParam<UploadFile<File>>) => void;
+  handleFormSubmit: () => void;
+  profilePhotoUrl?: string;
+  // handleFormSubmit: (values: IUpdateEmployeeBasicDetailsPayload) => void;
+}
+
+export interface IEmployeeImageUploadModalBody {
+  formName: string;
+  form: FormInstance;
+  isModalOpen: boolean;
+  toggleModalOpen: () => void;
+  beforeUpload: (file: File) => string | false;
+  onFileChange: (info: UploadChangeParam<UploadFile<File>>) => void;
+  handleFormSubmit: () => void;
+}
