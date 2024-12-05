@@ -41,7 +41,6 @@ interface IAPIContextType {
   uid: string;
 }
 
-// eslint-disable-next-line react-refresh/only-export-components
 export const APIContext = createContext<IAPIContextType | null>(null);
 
 const DepartmentLevel: React.FC = () => {
@@ -118,7 +117,11 @@ const DepartmentLevel: React.FC = () => {
 
   const filterValuesWithUID = (values: Record<string, any[]>) => {
     const filteredValues = Object.fromEntries(
-      Object.entries(values).filter(([_key, array]) => Array.isArray(array) && array.some((item) => item?.uid)),
+      Object.entries(values).filter(([key, array]) => {
+        // TODO : For Removing Eslint Error
+        console.log(key);
+        return Array.isArray(array) && array.some((item) => item?.uid);
+      }),
     );
 
     return filteredValues;

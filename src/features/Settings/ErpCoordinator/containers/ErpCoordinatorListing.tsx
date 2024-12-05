@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+
 import React, { createContext, useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { useFormik } from "formik";
@@ -58,7 +59,6 @@ const defaultContextValue: IFileListContext = {
   handleDeleteFile: () => {},
 };
 
-// eslint-disable-next-line react-refresh/only-export-components
 export const FileListContext = createContext(defaultContextValue);
 
 const ErpCoordinatorsListing: React.FC = () => {
