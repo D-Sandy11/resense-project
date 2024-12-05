@@ -96,12 +96,13 @@ class S3ClientSingleton {
   //   }
   // }
 
-  public async uploadFile(path: string, file: File): Promise<boolean> {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  public async uploadFile(path: string, file: File | any): Promise<boolean> {
     const params = {
       ACL: "private" as ObjectCannedACL,
       Bucket: this.bucketName,
       Key: path,
-      Body: file,
+      Body: (file.originFileObj || file) as File,
       ContentType: file.type, // Set the correct content type of the file
     };
 

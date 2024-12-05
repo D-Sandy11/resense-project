@@ -34,7 +34,7 @@ import {
 import { FORM_KEYS, YES } from "@/features/Settings/AcademicMasters/ProgramStructures/constants";
 
 import "./style.scss";
-import { nameRegx } from "@/utils/constants/validateConstant";
+import { programStructureNameRegx } from "@/utils/constants/validateConstant";
 import ConfirmationModal from "@/shared/ConfirmationModal";
 
 const {
@@ -141,7 +141,7 @@ const ProgramStructureModalBody: React.FC<IProgramStructureModalBody> = ({
                         message: translator("settings.academicMasters.programStructure.programStructureNameRequired"),
                       },
                       {
-                        pattern: nameRegx,
+                        pattern: programStructureNameRegx,
                         message: translator(
                           "settings.academicMasters.programStructure.programStructureNameAlphabetOnly",
                         ),
