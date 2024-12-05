@@ -1590,7 +1590,8 @@
     },
     "required": {
       "name": "Day Format Name is required",
-      "weeklyoff": "Weekly Off is required"
+      "weeklyoff": "Weekly Off is required",
+      "nameErrorMax": "Day Format Name should be less than 40 characters"
     },
     "button": {
       "create": "Create",

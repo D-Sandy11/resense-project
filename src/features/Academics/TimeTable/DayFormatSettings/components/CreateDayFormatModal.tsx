@@ -82,7 +82,7 @@ const CreateDayFormatModal: React.FC<ICreateDayFormatModal> = ({
                 >
                   <AntdInput
                     className="wp100"
-                    style={{ backgroundColor: "#FFF", border: "0px", color: "#000" }}
+                    style={{ backgroundColor: "#FFF", border: "0px", color: "#000", padding: "0px" }}
                     placeholder={translator("academicHolidays.placeholder.selectEducationaList")}
                     value={selectedEducationalUnit.label}
                     disabled
@@ -100,6 +100,10 @@ const CreateDayFormatModal: React.FC<ICreateDayFormatModal> = ({
                   {
                     pattern: nameRegx,
                     message: translator("settings.academicMasters.programStructure.programStructureNameAlphabetOnly"),
+                  },
+                  {
+                    max: 40,
+                    message: translator("dayFormats.required.nameErrorMax"),
                   },
                 ]}
               >

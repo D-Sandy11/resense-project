@@ -15,6 +15,7 @@ interface AcademicYearListProps {
   onYearClick: (id: string) => void;
   defaultSelectedYear?: string;
   setIsSearchEmpty: React.Dispatch<React.SetStateAction<boolean>>;
+  isModalOpen: boolean;
 }
 
 interface IFilteredData {
@@ -29,6 +30,7 @@ const CustomListWithSearch: React.FC<AcademicYearListProps> = ({
   onYearClick,
   defaultSelectedYear,
   setIsSearchEmpty,
+  isModalOpen,
 }) => {
   const academicYearsData = year.map((yr) => ({
     key: yr.value,
@@ -56,17 +58,22 @@ const CustomListWithSearch: React.FC<AcademicYearListProps> = ({
   }, [academicYearsData, onYearClick, selectedYear, academicYearsData.length]);
 
   useEffect(() => {
-    const filteredAcademicYears = academicYearsData.filter((yr) =>
-      yr.academicYearLowerCase.includes(searchTerm.toLowerCase()),
-    );
-    setFilteredData(filteredAcademicYears);
-    if (filteredAcademicYears?.length === 0) {
-      setIsSearchEmpty(true);
+    if (isModalOpen) {
+      setSearchTerm("");
+      const filteredAcademicYears = academicYearsData.filter((yr) => yr.academicYearLowerCase.includes(""));
+      setFilteredData(filteredAcademicYears);
     } else {
-      setIsSearchEmpty(false);
+      const filteredAcademicYears = academicYearsData.filter((yr) =>
+        yr.academicYearLowerCase.includes(searchTerm.toLowerCase()),
+      );
+      setFilteredData(filteredAcademicYears);
+      if (filteredAcademicYears?.length === 0) {
+        setIsSearchEmpty(true);
+      } else {
+        setIsSearchEmpty(false);
+      }
     }
-  }, [searchTerm, year]);
-  console.log(filteredData);
+  }, [searchTerm, year, isModalOpen]);
 
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSearchTerm(e.target.value);
