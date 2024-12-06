@@ -35,7 +35,7 @@ const EmployeeDisplayInformationComponent: React.FC<IEmployeeDisplayInformationC
   const employeeBasicDetails = useContext(EmployeeDetailsContext);
 
   const getInitials = () => {
-    const name = `${employeeBasicDetails?.first_name || "-"} ${employeeBasicDetails?.middle_name || "-"} ${employeeBasicDetails?.last_name || "-"}`;
+    const name = `${employeeBasicDetails?.first_name || ""} ${employeeBasicDetails?.middle_name || ""} ${employeeBasicDetails?.last_name || ""}`;
     return name
       .split(" ")
       .map((word) => word[0]?.toUpperCase())
