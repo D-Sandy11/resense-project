@@ -103,6 +103,14 @@ const CampusesActionPopOverContainer: React.FC<ICampusActionPopOverProps> = ({ i
     if (data?.success) {
       toggleModal();
       form.resetFields();
+    } else {
+      const error = response.error as IErrorResponse;
+
+      const fieldErrors = Object.entries(error.data).map(([field, errorMessages]) => ({
+        name: field,
+        errors: Array.isArray(errorMessages) ? errorMessages : [errorMessages as string],
+      }));
+      form.setFields(fieldErrors);
     }
   };
 

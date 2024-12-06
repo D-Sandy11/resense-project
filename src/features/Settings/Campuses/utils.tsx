@@ -48,7 +48,7 @@ export const getCalendarYearOptions = (startYear: string | undefined, upto?: str
         break;
       }
     }
-    return options;
+    return options?.reverse();
   }
   return [];
 };
