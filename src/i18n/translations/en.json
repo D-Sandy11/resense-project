@@ -1287,7 +1287,8 @@
       "personalEmail": "Personal Email ID",
       "officialEmail": "Official Email ID",
       "personalDetailsTab": "Personal Details",
-      "updateProfilePicture": "Update Profile Picture"
+      "updateProfilePicture": "Update Profile Picture",
+      "draggerDescription": "Click or drag file to this area to upload"
     },
     "personalDetails": {
       "editPersonalDetails": "Edit Personal Details",
@@ -1453,6 +1454,7 @@
     "createButton": "Create",
     "cancelButton": "Cancel",
     "basicInfo": "Basic Info.",
+    "update": "Update",
     "category": {
       "sub_faculty": "Sub-faculty of Study",
       "course_category": "Course Category",
