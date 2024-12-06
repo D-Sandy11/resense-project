@@ -1453,6 +1453,7 @@
     "createButton": "Create",
     "cancelButton": "Cancel",
     "basicInfo": "Basic Info.",
+    "update": "Update",
     "category": {
       "sub_faculty": "Sub-faculty of Study",
       "course_category": "Course Category",

@@ -12,7 +12,7 @@ import { AntdForm } from "@/core/AntdWrappers";
 import { IDocumentsPathArray } from "@/features/Settings/ErpCoordinator/containers/ErpCoordinatorListing";
 
 import { AntdUpload, UploadChangeParam, UploadFile } from "@/core/AntdWrappers";
-import { EMPLOYEE_TYPE } from "../../constants";
+import { EMPLOYEE_TYPE, UNIVERSITY } from "../../constants";
 import { RootState } from "@/redux/store";
 import { SCHEMA_NAMES } from "@/shared/DigitalOceanDocsUtils/constants";
 import { setNotification } from "@/shared/Notification/slice";
@@ -50,12 +50,7 @@ const EmployeeDisplayInformationContainer: React.FC = () => {
     data: { attributes },
   } = useAppSelector((state: RootState) => state.login);
 
-  const hii = sessionStorage.getItem("client_token");
-  console.log("hii", hii);
-
-  const { data } = useAppSelector((state: RootState) => state.login);
-  console.log("data", data);
-  // console.log("data   ", data: { attributes });
+  const isUniversity = attributes.organisation_type === UNIVERSITY;
 
   // Employee uid fetch
   const { uid: employeeParamsUid } = useParams<{ uid: string }>();
@@ -205,6 +200,7 @@ const EmployeeDisplayInformationContainer: React.FC = () => {
       onFileChange={onFileChange}
       handleFormSubmit={handleFormSubmit}
       profilePhotoUrl={profilePhotoUrl}
+      isUniversity={isUniversity}
     />
   );
 };
