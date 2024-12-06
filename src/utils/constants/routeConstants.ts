@@ -31,6 +31,7 @@ export const SETTINGS_ROUTES = {
   MINOR_QUALIFICATION_TITLES: "minor-qualification-titles",
   //term duration
   TERM_DURATION: "term-duration" + "/*",
+  CAMPUSES: "campuses",
 
   // erp coordinator
   ERP_COORDINATOR: "erp-coordinator/*",

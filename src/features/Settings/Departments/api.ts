@@ -6,6 +6,7 @@ import { DEPARTMENTS_ENDPOINTS, SYSTEM_CONSTANTS } from "@/utils/constants/urlCo
 import { DELETE } from "@/features/Settings/constants";
 
 import {
+  ICommencementYearDetails,
   ICreateDepartmentResponce,
   ICreateNewDepartmentRequest,
   IDropdownDataResponse,
@@ -13,7 +14,7 @@ import {
   ISubFacultyListRequest,
   ISubFacultyListResponse,
   IUpdateDepartmentRequest,
-} from "@/features/Settings/Departments/department";
+} from "@/features/Settings/Departments/department2";
 
 const {
   FETCH_DEPARTMENTS_URL,
@@ -95,6 +96,12 @@ const departmentsApi = createApi({
         data,
       }),
     }),
+    fetchCommencementYear: builder.query<ICommencementYearDetails, { uid: string }>({
+      query: ({ uid }) => ({
+        url: `${FETCH_EDU_FACULTY_COMMENCEMENT_YEAR_URL}?type=commencement_year&edu_level=${uid}`,
+        method: GET,
+      }),
+    }),
   }),
 });
 
@@ -107,6 +114,7 @@ export const {
   useDeleteDepartmentMutation,
   useCloseDepartmentMutation,
   useFetchSubFacultyListQuery,
+  useFetchCommencementYearQuery,
 } = departmentsApi;
 
 export default departmentsApi;

@@ -76,7 +76,7 @@ const MinorsContainer: React.FC<IMinorsContainer> = ({ curriculumSchemeData, isB
 
   const [isModalOpenMinors, setIsModalOpenMinors] = useState(false);
 
-  const { data, isSuccess: isEducationalUnitsFetchSuccess } = useFetchEducationalUnitListQuery();
+  const { data, isSuccess: isEducationalUnitsFetchSuccess } = useFetchEducationalUnitListQuery({});
   const educationUnitList = isEducationalUnitsFetchSuccess ? data?.data : [];
 
   const educationalUnitOptions = educationUnitList?.map((unit: IEducationalUnitResponse) => ({
