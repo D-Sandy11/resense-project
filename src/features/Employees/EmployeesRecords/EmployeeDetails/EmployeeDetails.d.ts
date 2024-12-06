@@ -166,6 +166,10 @@ export interface IApprovalsHash {
   spouse_name_approved: boolean;
   display_name_approved: boolean;
   caste_category_approved: boolean;
+  mcim_reg_no_approved: boolean;
+  ncism_reg_no_approved: boolean;
+  dental_council_reg_no_approved: boolean;
+  medical_council_reg_no_approved: boolean;
 }
 
 export interface IFreezeHash {
@@ -185,6 +189,10 @@ export interface IFreezeHash {
   caste_category_freezed: boolean;
   sub_caste_freezed: boolean;
   handicapped_freezed: boolean;
+  mcim_reg_no_freezed: boolean;
+  ncism_reg_no_freezed: boolean;
+  dental_council_reg_no_freezed: boolean;
+  medical_council_reg_no_freezed: boolean;
 }
 
 // Define the type for updating a single key in approvals_hash
@@ -215,6 +223,7 @@ export interface IEmployeeDisplayInformationComponent {
   onFileChange: (info: UploadChangeParam<UploadFile<File>>) => void;
   handleFormSubmit: () => void;
   profilePhotoUrl?: string;
+  isUniversity: boolean;
   // handleFormSubmit: (values: IUpdateEmployeeBasicDetailsPayload) => void;
 }
 
