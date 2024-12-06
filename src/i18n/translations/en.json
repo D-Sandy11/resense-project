@@ -1342,7 +1342,8 @@
       "personalEmail": "Personal Email ID",
       "officialEmail": "Official Email ID",
       "personalDetailsTab": "Personal Details",
-      "updateProfilePicture": "Update Profile Picture"
+      "updateProfilePicture": "Update Profile Picture",
+      "draggerDescription": "Click or drag file to this area to upload"
     },
     "personalDetails": {
       "editPersonalDetails": "Edit Personal Details",

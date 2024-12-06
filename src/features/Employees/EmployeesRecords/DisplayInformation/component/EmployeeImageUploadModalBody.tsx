@@ -28,14 +28,8 @@ const EmployeeImageUploadModalBody: React.FC<IEmployeeImageUploadModalBody> = ({
             valuePropName="fileList" // Binds file list directly to the form
             getValueFromEvent={(e) => (Array.isArray(e.fileList) ? e.fileList.slice(-1) : e.fileList)}
           >
-            <Dragger
-              name="document"
-              onChange={onFileChange}
-              beforeUpload={beforeUpload}
-              accept=".jpg,.jpeg,.png"
-              // disabled={form.getFieldValue("document") && form.getFieldValue("document").length >= 1} // Disable if one file is already present
-            >
-              <p>Click or drag file to this area to upload</p>
+            <Dragger name="document" onChange={onFileChange} beforeUpload={beforeUpload} accept=".jpg,.jpeg,.png">
+              <p>{translator("employee.basicDetails.draggerDescription")}</p>
             </Dragger>
           </Item>
         </AntdFlex>
