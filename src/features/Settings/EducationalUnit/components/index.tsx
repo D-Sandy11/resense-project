@@ -78,7 +78,7 @@ const EducationalUnitComponent: React.FC<IEducationalUnitComponent> = ({
                   <AntdFlex className="pagination-total" gap={15}>
                     <AntdTypography.Text>
                       {translator("employee.employeeRecord.showing")}
-                      <AntdTypography.Text strong>{range[1]}</AntdTypography.Text>{" "}
+                      <AntdTypography.Text strong>{range[1]}</AntdTypography.Text>
                       {translator("employee.employeeRecord.of")} {total}
                     </AntdTypography.Text>
                   </AntdFlex>
