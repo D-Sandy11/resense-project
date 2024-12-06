@@ -41,37 +41,175 @@ const EmployeePersonalDetailsComponent: React.FC<IEmployeePersonalDetailsCompone
         {initialValues?.include_dental_details && (
           <AntdRow gutter={47}>
             <AntdCol span={12}>
-              <AntdFlex>
+              <AntdFlex gap={4} className="my-0.5">
+                {/* Dental council registration no */}
                 <Text type="secondary" className="fs-3 rs-card-label">
                   {translator("employee.personalDetails.maharashtraStateDentalCouncilRegistrationNo")}
                 </Text>
+
+                {/* Tick - untick */}
+                <AntdButton
+                  onClick={() =>
+                    handleToggleVerifiedButton(
+                      "dental_council_reg_no_approved",
+                      !employeeBasicDetails?.approvals_hash?.dental_council_reg_no_approved,
+                    )
+                  }
+                  type="text"
+                  className="p-0"
+                >
+                  {employeeBasicDetails?.approvals_hash?.dental_council_reg_no_approved ? (
+                    <VERIFIED_ICON />
+                  ) : (
+                    <NOT_VERIFIED_ICON />
+                  )}
+                </AntdButton>
+
+                <AntdButton
+                  onClick={() =>
+                    handleToggleLockButton(
+                      "dental_council_reg_no_freezed",
+                      !employeeBasicDetails?.freeze_hash?.dental_council_reg_no_freezed,
+                    )
+                  }
+                  type="text"
+                  className="p-0"
+                >
+                  {employeeBasicDetails?.freeze_hash?.dental_council_reg_no_freezed ? <LOCK_ICON /> : <UNLOCK_ICON />}
+                </AntdButton>
               </AntdFlex>
               <AntdFlex className="fs-3">{employeeBasicDetails?.dental_council_reg_no}</AntdFlex>
             </AntdCol>
+
             <AntdCol span={12}>
-              <Text type="secondary" className="fs-3 rs-card-label">
-                {translator("employee.personalDetails.maharashtraMedicalCouncilRegistrationNo")}
-              </Text>
+              <AntdFlex gap={4} className="my-0.5">
+                <Text type="secondary" className="fs-3 rs-card-label">
+                  {translator("employee.personalDetails.maharashtraMedicalCouncilRegistrationNo")}
+                </Text>
+
+                {/* Tick - untick */}
+                <AntdButton
+                  onClick={() =>
+                    handleToggleVerifiedButton(
+                      "medical_council_reg_no_approved",
+                      !employeeBasicDetails?.approvals_hash?.medical_council_reg_no_approved,
+                    )
+                  }
+                  type="text"
+                  className="p-0"
+                >
+                  {employeeBasicDetails?.approvals_hash?.medical_council_reg_no_approved ? (
+                    <VERIFIED_ICON />
+                  ) : (
+                    <NOT_VERIFIED_ICON />
+                  )}
+                </AntdButton>
+
+                {/* Lock button */}
+                <AntdButton
+                  onClick={() =>
+                    handleToggleLockButton(
+                      "medical_council_reg_no_freezed",
+                      !employeeBasicDetails?.freeze_hash?.medical_council_reg_no_freezed,
+                    )
+                  }
+                  type="text"
+                  className="p-0"
+                >
+                  {employeeBasicDetails?.freeze_hash?.medical_council_reg_no_freezed ? <LOCK_ICON /> : <UNLOCK_ICON />}
+                </AntdButton>
+              </AntdFlex>
+
               <AntdFlex className="fs-3">{employeeBasicDetails?.medical_council_reg_no}</AntdFlex>
             </AntdCol>
           </AntdRow>
         )}
 
-        {initialValues?.medical_council_reg_no && (
+        {initialValues?.include_ayurveda_details && (
           <AntdRow gutter={47}>
             <AntdCol span={12}>
-              <AntdFlex>
+              <AntdFlex gap={4} className="my-0.5">
                 <Text type="secondary" className="fs-3 rs-card-label">
                   {translator("employee.personalDetails.mcimRegistrationNo")}
                 </Text>
+
+                {/* Tick - untick */}
+                <AntdButton
+                  onClick={() =>
+                    handleToggleVerifiedButton(
+                      "mcim_reg_no_approved",
+                      !employeeBasicDetails?.approvals_hash?.mcim_reg_no_approved,
+                    )
+                  }
+                  type="text"
+                  className="p-0"
+                >
+                  {employeeBasicDetails?.approvals_hash?.mcim_reg_no_approved ? (
+                    <VERIFIED_ICON />
+                  ) : (
+                    <NOT_VERIFIED_ICON />
+                  )}
+                </AntdButton>
+
+                {/* Lock button */}
+                <AntdButton
+                  onClick={() =>
+                    handleToggleLockButton(
+                      "mcim_reg_no_freezed",
+                      !employeeBasicDetails?.freeze_hash?.mcim_reg_no_freezed,
+                    )
+                  }
+                  type="text"
+                  className="p-0"
+                >
+                  {employeeBasicDetails?.freeze_hash?.mcim_reg_no_freezed ? <LOCK_ICON /> : <UNLOCK_ICON />}
+                </AntdButton>
               </AntdFlex>
-              <AntdFlex className="fs-3">{employeeBasicDetails?.mcim_reg_no}</AntdFlex>
+
+              <AntdFlex className="fs-3">
+                {employeeBasicDetails?.mcim_reg_no ? employeeBasicDetails?.mcim_reg_no : "-"}
+              </AntdFlex>
             </AntdCol>
 
+            {/* NCISM Teacher Code no */}
             <AntdCol span={12}>
-              <Text type="secondary" className="fs-3 rs-card-label">
-                {translator("employee.personalDetails.ncismTeacherCodeNo")}
-              </Text>
+              <AntdFlex gap={4} className="my-0.5">
+                <Text type="secondary" className="fs-3 rs-card-label">
+                  {translator("employee.personalDetails.ncismTeacherCodeNo")}
+                </Text>
+
+                {/* Tick - untick */}
+                <AntdButton
+                  onClick={() =>
+                    handleToggleVerifiedButton(
+                      "ncism_reg_no_approved",
+                      !employeeBasicDetails?.approvals_hash?.ncism_reg_no_approved,
+                    )
+                  }
+                  type="text"
+                  className="p-0"
+                >
+                  {employeeBasicDetails?.approvals_hash?.ncism_reg_no_approved ? (
+                    <VERIFIED_ICON />
+                  ) : (
+                    <NOT_VERIFIED_ICON />
+                  )}
+                </AntdButton>
+
+                {/* Lock button */}
+                <AntdButton
+                  onClick={() =>
+                    handleToggleLockButton(
+                      "ncism_reg_no_freezed",
+                      !employeeBasicDetails?.freeze_hash?.ncism_reg_no_freezed,
+                    )
+                  }
+                  type="text"
+                  className="p-0"
+                >
+                  {employeeBasicDetails?.freeze_hash?.ncism_reg_no_freezed ? <LOCK_ICON /> : <UNLOCK_ICON />}
+                </AntdButton>
+              </AntdFlex>
               <AntdFlex className="fs-3">{employeeBasicDetails?.ncism_reg_no}</AntdFlex>
             </AntdCol>
           </AntdRow>
@@ -79,7 +217,7 @@ const EmployeePersonalDetailsComponent: React.FC<IEmployeePersonalDetailsCompone
 
         <AntdRow gutter={47} className="my-1">
           <AntdCol span={8}>
-            <AntdFlex>
+            <AntdFlex gap={4} className="my-0.5">
               <Text type="secondary" className="fs-3 rs-card-label">
                 {translator("employee.personalDetails.dateOfBirth")}
               </Text>
@@ -92,7 +230,7 @@ const EmployeePersonalDetailsComponent: React.FC<IEmployeePersonalDetailsCompone
                   )
                 }
                 type="text"
-                className="px-0.5 mb-0.5 mr-16"
+                className="p-0"
               >
                 {employeeBasicDetails?.approvals_hash?.birth_date_approved ? <VERIFIED_ICON /> : <NOT_VERIFIED_ICON />}
               </AntdButton>
@@ -102,11 +240,12 @@ const EmployeePersonalDetailsComponent: React.FC<IEmployeePersonalDetailsCompone
                   handleToggleLockButton("birth_date_freezed", !employeeBasicDetails?.freeze_hash?.birth_date_freezed)
                 }
                 type="text"
-                className="px-0.5 mb-0.5 mr-16"
+                className="p-0"
               >
                 {employeeBasicDetails?.freeze_hash?.birth_date_freezed ? <LOCK_ICON /> : <UNLOCK_ICON />}
               </AntdButton>
             </AntdFlex>
+
             <AntdFlex className="fs-3">{employeeBasicDetails?.birth_date}</AntdFlex>
           </AntdCol>
 
@@ -124,7 +263,7 @@ const EmployeePersonalDetailsComponent: React.FC<IEmployeePersonalDetailsCompone
                   )
                 }
                 type="text"
-                className="px-0.5 mb-0.5 mr-16"
+                className="p-0"
               >
                 {employeeBasicDetails?.approvals_hash?.birth_place_approved ? <VERIFIED_ICON /> : <NOT_VERIFIED_ICON />}
               </AntdButton>
@@ -134,7 +273,7 @@ const EmployeePersonalDetailsComponent: React.FC<IEmployeePersonalDetailsCompone
                   handleToggleLockButton("birth_place_freezed", !employeeBasicDetails?.freeze_hash?.birth_place_freezed)
                 }
                 type="text"
-                className="px-0.5 mb-0.5 mr-16"
+                className="p-0"
               >
                 {employeeBasicDetails?.freeze_hash?.birth_place_freezed ? <LOCK_ICON /> : <UNLOCK_ICON />}
               </AntdButton>
@@ -157,7 +296,7 @@ const EmployeePersonalDetailsComponent: React.FC<IEmployeePersonalDetailsCompone
                   )
                 }
                 type="text"
-                className="px-0.5 mb-0.5 mr-16"
+                className="p-0"
               >
                 {employeeBasicDetails?.approvals_hash?.father_name_approved ? <VERIFIED_ICON /> : <NOT_VERIFIED_ICON />}
               </AntdButton>
@@ -167,7 +306,7 @@ const EmployeePersonalDetailsComponent: React.FC<IEmployeePersonalDetailsCompone
                   handleToggleLockButton("father_name_freezed", !employeeBasicDetails?.freeze_hash?.father_name_freezed)
                 }
                 type="text"
-                className="px-0.5 mb-0.5 mr-16"
+                className="p-0"
               >
                 {employeeBasicDetails?.freeze_hash?.father_name_freezed ? <LOCK_ICON /> : <UNLOCK_ICON />}
               </AntdButton>
@@ -192,7 +331,7 @@ const EmployeePersonalDetailsComponent: React.FC<IEmployeePersonalDetailsCompone
                   )
                 }
                 type="text"
-                className="px-0.5 mb-0.5 mr-16"
+                className="p-0"
               >
                 {employeeBasicDetails?.approvals_hash?.mother_name_approved ? <VERIFIED_ICON /> : <NOT_VERIFIED_ICON />}
               </AntdButton>
@@ -202,7 +341,7 @@ const EmployeePersonalDetailsComponent: React.FC<IEmployeePersonalDetailsCompone
                   handleToggleLockButton("mother_name_freezed", !employeeBasicDetails?.freeze_hash?.mother_name_freezed)
                 }
                 type="text"
-                className="px-0.5 mb-0.5 mr-16"
+                className="p-0"
               >
                 {employeeBasicDetails?.freeze_hash?.mother_name_freezed ? <LOCK_ICON /> : <UNLOCK_ICON />}
               </AntdButton>
@@ -225,7 +364,7 @@ const EmployeePersonalDetailsComponent: React.FC<IEmployeePersonalDetailsCompone
                   )
                 }
                 type="text"
-                className="px-0.5 mb-0.5 mr-16"
+                className="p-0"
               >
                 {employeeBasicDetails?.approvals_hash?.spouse_name_approved ? <VERIFIED_ICON /> : <NOT_VERIFIED_ICON />}
               </AntdButton>
@@ -235,7 +374,7 @@ const EmployeePersonalDetailsComponent: React.FC<IEmployeePersonalDetailsCompone
                   handleToggleLockButton("spouse_name_freezed", !employeeBasicDetails?.freeze_hash?.spouse_name_freezed)
                 }
                 type="text"
-                className="px-0.5 mb-0.5 mr-16"
+                className="p-0"
               >
                 {employeeBasicDetails?.freeze_hash?.spouse_name_freezed ? <LOCK_ICON /> : <UNLOCK_ICON />}
               </AntdButton>
@@ -285,7 +424,7 @@ const EmployeePersonalDetailsComponent: React.FC<IEmployeePersonalDetailsCompone
                   )
                 }
                 type="text"
-                className="px-0.5 mb-0.5 mr-16"
+                className="p-0"
               >
                 {employeeBasicDetails?.approvals_hash?.religion_approved ? <VERIFIED_ICON /> : <NOT_VERIFIED_ICON />}
               </AntdButton>
@@ -295,7 +434,7 @@ const EmployeePersonalDetailsComponent: React.FC<IEmployeePersonalDetailsCompone
                   handleToggleLockButton("religion_freezed", !employeeBasicDetails?.freeze_hash?.religion_freezed)
                 }
                 type="text"
-                className="px-0.5 mb-0.5 mr-16"
+                className="p-0"
               >
                 {employeeBasicDetails?.freeze_hash?.religion_freezed ? <LOCK_ICON /> : <UNLOCK_ICON />}
               </AntdButton>
@@ -317,7 +456,7 @@ const EmployeePersonalDetailsComponent: React.FC<IEmployeePersonalDetailsCompone
                   handleToggleVerifiedButton("caste_approved", !employeeBasicDetails?.approvals_hash?.caste_approved)
                 }
                 type="text"
-                className="px-0.5 mb-0.5 mr-16"
+                className="p-0"
               >
                 {employeeBasicDetails?.approvals_hash?.caste_approved ? <VERIFIED_ICON /> : <NOT_VERIFIED_ICON />}
               </AntdButton>
@@ -327,7 +466,7 @@ const EmployeePersonalDetailsComponent: React.FC<IEmployeePersonalDetailsCompone
                   handleToggleLockButton("caste_freezed", !employeeBasicDetails?.freeze_hash?.caste_freezed)
                 }
                 type="text"
-                className="px-0.5 mb-0.5 mr-16"
+                className="p-0"
               >
                 {employeeBasicDetails?.freeze_hash?.caste_freezed ? <LOCK_ICON /> : <UNLOCK_ICON />}
               </AntdButton>
@@ -351,7 +490,7 @@ const EmployeePersonalDetailsComponent: React.FC<IEmployeePersonalDetailsCompone
                   )
                 }
                 type="text"
-                className="px-0.5 mb-0.5 mr-16"
+                className="p-0"
               >
                 {employeeBasicDetails?.approvals_hash?.caste_category_approved ? (
                   <VERIFIED_ICON />
@@ -368,7 +507,7 @@ const EmployeePersonalDetailsComponent: React.FC<IEmployeePersonalDetailsCompone
                   )
                 }
                 type="text"
-                className="px-0.5 mb-0.5 mr-16"
+                className="p-0"
               >
                 {employeeBasicDetails?.freeze_hash?.caste_category_freezed ? <LOCK_ICON /> : <UNLOCK_ICON />}
               </AntdButton>
@@ -392,7 +531,7 @@ const EmployeePersonalDetailsComponent: React.FC<IEmployeePersonalDetailsCompone
                   )
                 }
                 type="text"
-                className="px-0.5 mb-0.5 mr-16"
+                className="p-0"
               >
                 {employeeBasicDetails?.approvals_hash?.sub_caste_approved ? <VERIFIED_ICON /> : <NOT_VERIFIED_ICON />}
               </AntdButton>
@@ -402,7 +541,7 @@ const EmployeePersonalDetailsComponent: React.FC<IEmployeePersonalDetailsCompone
                   handleToggleLockButton("sub_caste_freezed", !employeeBasicDetails?.freeze_hash?.sub_caste_freezed)
                 }
                 type="text"
-                className="px-0.5 mb-0.5 mr-16"
+                className="p-0"
               >
                 {employeeBasicDetails?.freeze_hash?.sub_caste_freezed ? <LOCK_ICON /> : <UNLOCK_ICON />}
               </AntdButton>
@@ -435,7 +574,7 @@ const EmployeePersonalDetailsComponent: React.FC<IEmployeePersonalDetailsCompone
                   )
                 }
                 type="text"
-                className="px-0.5 mb-0.5 mr-16"
+                className="p-0"
               >
                 {employeeBasicDetails?.approvals_hash?.handicapped_approved ? <VERIFIED_ICON /> : <NOT_VERIFIED_ICON />}
               </AntdButton>
@@ -445,7 +584,7 @@ const EmployeePersonalDetailsComponent: React.FC<IEmployeePersonalDetailsCompone
                   handleToggleLockButton("handicapped_freezed", !employeeBasicDetails?.freeze_hash?.handicapped_freezed)
                 }
                 type="text"
-                className="px-0.5 mb-0.5 mr-16"
+                className="p-0"
               >
                 {employeeBasicDetails?.freeze_hash?.handicapped_freezed ? <LOCK_ICON /> : <UNLOCK_ICON />}
               </AntdButton>
