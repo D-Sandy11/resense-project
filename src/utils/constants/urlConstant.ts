@@ -245,3 +245,4 @@ export const COURSE_MASTERS = {
 export const ADDRESSES_URLS = {
   ADDRESS_URL: "addresses",
 };
+export const DAYFORMAT_SETTINGS_URL = "day_formats";

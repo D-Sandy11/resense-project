@@ -1727,6 +1727,45 @@
   "academics": {
     "title": "ACADEMICS"
   },
+  "dayFormats": {
+    "title": "Day Formats",
+    "noFormatsCreatedYet": "No Day Formats available",
+    "sidebarheading": "Active Formats",
+    "sidebarheadingInactive": "Inactive Formats",
+    "placeholder": {
+      "name": "Please enter Day Format Name",
+      "weeklyoff": "Please Select Weekly Off"
+    },
+    "label": {
+      "active": "Active Day Formats" ,
+      "inActive":"Inactive Day Formats"
+    },
+    "tableHeadings": {
+      "type": "Session/ Recess",
+      "startTime": "Start Time",
+      "endTime": "End Time"
+    },
+    "modal": {
+      "name": "Day Format Name",
+      "weeklyoff": "Weekly Off",
+      "createFormat": "Create Day Format",
+      "editFormat": "Edit Day Format",
+      "deleteDayFormat": "Delete Day Format",
+      "editModalTitle": "Edit Day Format",
+      "deleteModalTitle": "Delete Day Format"
+    },
+    "required": {
+      "name": "Day Format Name is required",
+      "weeklyoff": "Weekly Off is required",
+      "nameErrorMax": "Day Format Name should be less than 40 characters"
+    },
+    "button": {
+      "create": "Create",
+      "cancel": "Cancel",
+      "addSession": "+ Add Session",
+      "addRecess": "+ Add Recess"
+    }
+  },
   "evaluationTools": {
     "title": "Evaluation Tools",
     "parent": "Academics",

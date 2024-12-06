@@ -130,11 +130,13 @@ export const ACADEMICS_ROUTES = {
   NON_BOS: "non-bos" + "/*",
   BATCH_SCHEME: "/academics/program-management/batch-scheme-mapping/*",
   BATCH_SCHEME_MAPPING: "batch-scheme-mapping/*",
+  DAYFORMAT_SETTINGS: "/academics/timetable/dayformat-settings/*",
 };
 
 export const TIMETABLE_ROUTES = {
   ACADEMIC_HOLIDAYS: "academic-hoildays",
   TIME_TABLES: "general-sessions",
+  DAYFORMAT_SETTINGS: "dayformat-settings/*",
 };
 
 export const ACCESS_RIGHTS_ROUTES = {
