@@ -6,7 +6,7 @@ import NewCustomModal from "@/shared/NewCustomModal";
 import { CustomTable } from "@/shared/CustomTable";
 
 import translator from "@/i18n/translator";
-import { AntdButton, AntdFlex, AntdInput, AntdSelect, Typography } from "@/core/AntdWrappers";
+import { AntdButton, AntdFlex, AntdInput, AntdSelect, AntdTypography, Typography } from "@/core/AntdWrappers";
 
 import { columns } from "@/features/Settings/EducationalUnit/utils";
 
@@ -38,12 +38,19 @@ const EducationalUnitComponent: React.FC<IEducationalUnitComponent> = ({
         <Title level={5} className="fw-bold">
           {translator("settings.educationalUnit.title")}
         </Title>
-        <AntdFlex className="wp25">
+        <AntdFlex align="center" className="wp30">
+          <AntdTypography.Text className="fs-3 text-nowrap p-0.75">
+            {translator("settings.educationalUnit.modal.campusLabel") + " "}
+          </AntdTypography.Text>
           <AntdSelect
             placeholder={translator("academicHolidays.placeholder.selectEducationaList")}
             onChange={onCampusSelect}
             value={selectedCampus}
             options={campusList}
+            showSearch
+            filterOption={(input, option) =>
+              typeof option?.label === "string" && option.label.toLowerCase().includes(input.toLowerCase())
+            }
             className="wp100"
           />
         </AntdFlex>

@@ -33,7 +33,7 @@ export const columns: () => IColumn[] = () => [
     key: "establishment_year",
   },
   {
-    title: translator("settings.educationalUnit.table.columnActionTitle"),
+    title: "",
     key: "action",
     render: (item: IEducationalUnitResponse) => <EducationalUnitActionPopOverContainer item={item} />,
   },
@@ -64,7 +64,8 @@ export const educationalActionList = (isDeletable: boolean = false): IAction[] =
 export const getCampusList = (data: IEducationalUnitResponse[]) => {
   const options: { label: string; value: string }[] = [];
   data.map((ele) => {
-    options.push({ label: ele.attributes.name, value: ele.attributes.uid });
+    const label = ele.attributes.code + " - " + ele.attributes.name;
+    options.push({ label, value: ele.attributes.uid });
   });
   return options;
 };

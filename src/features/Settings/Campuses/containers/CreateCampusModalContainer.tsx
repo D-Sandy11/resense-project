@@ -1,14 +1,20 @@
 import { useMemo } from "react";
+
+import CreateCampusModalComponent from "@/features/Settings/Campuses/components/CreateCampusModalComponent";
+
 import { RootState } from "@/redux/store";
 import { useAppSelector } from "@/redux/reduxHooks";
 
-import CreateCampusModalComponent from "../components/CreateCampusModalComponent";
+import { useCreateEducationalUnitMutation } from "@/features/Settings/EducationalUnit/api";
+import { getCalendarYearOptions } from "@/features/Settings/Campuses/utils";
 
-import { useCreateEducationalUnitMutation } from "../../EducationalUnit/api";
-import { getCalendarYearOptions } from "../utils";
-
-import { ICampusActionValues, ICampusModalProps } from "../campuses";
-import { IErrorResponse } from "../../settings";
+import {
+  ICampusActionValues,
+  ICampusModalProps,
+  IUpdateCampusResponse,
+  Queries,
+} from "@/features/Settings/Campuses/campuses";
+import { IErrorResponse } from "@/features/Settings/settings";
 
 const CreateCampusModalContainer: React.FC<ICampusModalProps> = ({
   form,
@@ -17,14 +23,13 @@ const CreateCampusModalContainer: React.FC<ICampusModalProps> = ({
 }: ICampusModalProps) => {
   const [createEducationalUnitMutation] = useCreateEducationalUnitMutation();
 
-  const { queries } = useAppSelector((state: RootState) => state.universitesInstituteApi);
+  const { queries } = useAppSelector((state: RootState) => state.universitesInstituteApi) as { queries: Queries };
 
   const establishmentYearOptions = useMemo(() => {
     const queryKeys = Object.keys(queries);
     if (queryKeys.length > 0) {
       const organisationQuery = queryKeys.find((key) => key.startsWith("fetchOrganisationDetails"));
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      const value: any = queries[organisationQuery as string];
+      const value = queries[organisationQuery as string];
       if (value?.status === "fulfilled") {
         const startYear = value.data?.data?.attributes?.starting_academic_year?.slice(0, 4);
         return getCalendarYearOptions(startYear, "");
@@ -38,8 +43,7 @@ const CreateCampusModalContainer: React.FC<ICampusModalProps> = ({
       edu_unit_type: "campus",
       ...values,
     };
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const response: any = await createEducationalUnitMutation(payload);
+    const response: IUpdateCampusResponse = await createEducationalUnitMutation(payload);
     if (response?.data?.success) {
       toggleModal();
       form.resetFields();

@@ -1,10 +1,12 @@
 import React, { useEffect, useMemo, useState } from "react";
 
-import { AntdForm } from "@/core/AntdWrappers";
-
-import { useAppSelector } from "@/redux/reduxHooks";
 import EducationalUnitModalBody from "@/features/Settings/EducationalUnit/components/EducationalUnitModalBody";
 import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
+
+import { AntdForm } from "@/core/AntdWrappers";
+import { useAppSelector } from "@/redux/reduxHooks";
+import { skipToken } from "@reduxjs/toolkit/query";
+import { RootState } from "@/redux/store";
 import {
   useDeleteEducationalUnitMutation,
   useFetchEducationalUnitListQuery,
@@ -14,6 +16,7 @@ import {
 } from "@/features/Settings/EducationalUnit/api";
 
 import { educationalActionList, getCampusList } from "@/features/Settings/EducationalUnit/utils";
+import { getCalendarYearOptions } from "@/features/Settings/Campuses/utils";
 
 import {
   IEducationalUnitActionPopOverContainer,
@@ -23,10 +26,7 @@ import {
 } from "@/features/Settings/EducationalUnit/educational";
 import { CAMPUS, DELETE } from "@/features/Settings/constants";
 import { IErrorResponse } from "@/features/Settings/settings";
-import { skipToken } from "@reduxjs/toolkit/query";
-import { RootState } from "@/redux/store";
-import { getCalendarYearOptions } from "../../Campuses/utils";
-import { ILabelValueProps } from "../../Campuses/campuses";
+import { ILabelValueProps } from "@/features/Settings/Campuses/campuses";
 
 const EducationalUnitActionPopOverContainer: React.FC<IEducationalUnitActionPopOverContainer> = ({ item }) => {
   const {
@@ -104,6 +104,14 @@ const EducationalUnitActionPopOverContainer: React.FC<IEducationalUnitActionPopO
     if (data?.success) {
       toggleModal();
       form.resetFields();
+    } else {
+      const error = response.error as IErrorResponse;
+
+      const fieldErrors = Object.entries(error.data).map(([field, errorMessages]) => ({
+        name: field,
+        errors: Array.isArray(errorMessages) ? errorMessages : [errorMessages as string],
+      }));
+      form.setFields(fieldErrors);
     }
   };
 

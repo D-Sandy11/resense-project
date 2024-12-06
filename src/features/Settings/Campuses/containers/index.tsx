@@ -1,10 +1,11 @@
 import { useState } from "react";
 
-import CampusesComponent from "../components";
+import CampusesComponent from "@/features/Settings/Campuses/components/index";
 
 import { AntdForm } from "@/core/AntdWrappers";
-import { useFetchEducationalUnitListQuery } from "../../EducationalUnit/api";
-import { CAMPUS } from "../constants";
+import { useFetchEducationalUnitListQuery } from "@/features/Settings/EducationalUnit/api";
+
+import { CAMPUS } from "@/features/Settings/Campuses/constants";
 
 const Campuses = () => {
   const { data, isLoading } = useFetchEducationalUnitListQuery({ type: CAMPUS });

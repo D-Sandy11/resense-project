@@ -22,7 +22,12 @@ const EducationalUnit: React.FC = () => {
   const [AvailableCampuses, setAvailableCampuses] = useState<ILabelValueProps[]>([]);
   const [selectedCampusModalValue, setSelectedCampusModalValue] = useState("");
   const [searchEducationalUnit, setSearchEducationalUnit] = useState("");
-  const toggleModal = () => setIsModalOpen(!isModalOpen);
+
+  const toggleModal = () => {
+    setIsModalOpen(!isModalOpen);
+    form.setFieldsValue({ campus_uid: selectedCampus });
+    setSelectedCampusModalValue(selectedCampus);
+  };
 
   const { data: campusList } = useFetchEducationalUnitListQuery({ type: CAMPUS });
   const {
@@ -90,7 +95,7 @@ const EducationalUnit: React.FC = () => {
     if (campusList) {
       const campuses = getCampusList(campusList.data);
       setAvailableCampuses(campuses);
-      setSelectedCampus(campuses[0].value);
+      setSelectedCampus(campuses[0]?.value);
     }
   }, [campusList]);
 

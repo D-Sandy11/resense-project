@@ -194,7 +194,7 @@
       "required": {
         "name": "Campus Name is a required field",
         "code": "Campus Code should not be empty",
-        "invalidBosCode": "Campus Code should be four alphanumeric characters",
+        "invalidBosCode": "Campus Code must be between 2 to 4 alphanumeric characters.",
         "year": "Establishment Year is a required field"
       }
     },
@@ -504,7 +504,7 @@
         "codeRequired": "Educational unit code is required",
         "EYRequired": "Establishment Year is required",
         "campusRequired": "Campus is required",
-        "codeInvalid": "Educational unit code should be two alphanumeric characters",
+        "codeInvalid": "Educational Unit Code must be between 2 and 6 alphanumeric characters",
         "nameLabel": "Educational Unit Name",
         "codeLabel": "Educational Unit Code",
         "campusLabel": "Campus",

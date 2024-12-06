@@ -73,7 +73,7 @@ const AcademicHolidaysComponent: React.FC<AcademicHolidaysProps> = ({
     <>
       <AntdFlex vertical gap={12} className="flex-1 ovf-y" style={{ padding: "19px" }}>
         <AntdRow style={{ display: "flex", flexDirection: "row", justifyContent: "flex-end" }}>
-          <AntdCol span={9}>
+          <AntdCol span={15}>
             {selectEducationalUnit === UNIVERSITY && (
               <AntdForm.Item required={false} label={translator("academicHolidays.labels.educationalUnit")}>
                 <AntdSelect

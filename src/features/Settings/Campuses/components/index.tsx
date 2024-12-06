@@ -5,9 +5,9 @@ import { CustomTable } from "@/shared/CustomTable";
 import { AntdButton, AntdFlex, Typography } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
 
-import { columns } from "../utils";
-import { createCampusForm } from "../constants";
-import { ICampusContainerProps } from "../campuses";
+import { columns } from "@/features/Settings/Campuses/utils";
+import { createCampusForm } from "@/features/Settings/Campuses/constants";
+import { ICampusContainerProps } from "@/features/Settings/Campuses/campuses";
 
 const { Title } = Typography;
 
@@ -36,9 +36,7 @@ const CampusesComponent: React.FC<ICampusContainerProps> = ({
           <AntdFlex className="flex-column p-rel flex-1 ovf-y">
             <CustomTable
               isLoading={isLoading}
-              isPagination={{
-                pageSize: 100,
-              }}
+              isPagination={false}
               dataSource={educationalUnitList}
               columns={columns()}
               className="rs-org-scroll-table custom-pagination"
@@ -46,21 +44,23 @@ const CampusesComponent: React.FC<ICampusContainerProps> = ({
           </AntdFlex>
         </AntdFlex>
       </AntdFlex>
-      <NewCustomModal
-        form={form}
-        formName={createCampusForm}
-        title={translator("settings.campuses.modal.create")}
-        isOpen={isModalOpen}
-        footer={null}
-        width={1000}
-        closable={false}
-        primaryButtonText={translator("settings.campuses.button.createBtn")}
-        cancelText={translator("settings.campuses.button.cancelBtn")}
-        handleOnCancel={handleOnCancel}
-        className="rs-org-modal rs-org-modal-md"
-      >
-        <CreateCampusModalContainer toggleModal={toggleCreateModal} form={form} formName={createCampusForm} />
-      </NewCustomModal>
+      {isModalOpen && (
+        <NewCustomModal
+          form={form}
+          formName={createCampusForm}
+          title={translator("settings.campuses.modal.create")}
+          isOpen={isModalOpen}
+          footer={null}
+          width={1000}
+          closable={false}
+          primaryButtonText={translator("settings.campuses.button.createBtn")}
+          cancelText={translator("settings.campuses.button.cancelBtn")}
+          handleOnCancel={handleOnCancel}
+          className="rs-org-modal rs-org-modal-md"
+        >
+          <CreateCampusModalContainer toggleModal={toggleCreateModal} form={form} formName={createCampusForm} />
+        </NewCustomModal>
+      )}
     </AntdFlex>
   );
 };
