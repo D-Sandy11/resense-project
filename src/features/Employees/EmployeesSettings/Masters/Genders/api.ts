@@ -10,6 +10,7 @@ import {
   IGenderResponse,
   ApiGendertResponse,
   IShowGenderResponse,
+  IGenderDropdownData,
 } from "@/features/Employees/EmployeesSettings/Masters/employee_masters";
 import { IGendersPayload, IBulkUploadResponse } from "@/features/Employees/EmployeesSettings/Masters/Genders/Genders";
 
@@ -97,6 +98,14 @@ const genderApi = createApi({
         responseType: "blob",
       }),
     }),
+    fetchGendersDropdown: builder.query<IGenderDropdownData, void>({
+      query: (data) => ({
+        url: `${GENDER_URL}/?type=f`,
+        method: GET,
+        data,
+      }),
+      providesTags: ["gender"],
+    }),
   }),
 });
 
@@ -110,6 +119,7 @@ export const {
   useUploadBulkGenderDataMutation,
   useImportBulkGenderDataMutation,
   useDownloadGendersReportMutation,
+  useFetchGendersDropdownQuery,
 } = genderApi;
 
 export default genderApi;

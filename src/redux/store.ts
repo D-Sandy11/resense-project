@@ -57,6 +57,7 @@ import minorQualificationTitlesApi from "@/features/Settings/AcademicMasters/Min
 import batchSchemeMappingApi from "@/features/Academics/ProgramManagement/BatchSchemeMapping/api";
 import bosProgramApi from "@/features/Settings/BoardOfStudies/BosProgram/api";
 import systemConstantsApi from "@/shared/SystemConstant/api";
+import employeeBasicDetailsApi from "@/features/Employees/EmployeesRecords/EmployeeDetails/api";
 
 const preloadedState = {
   login: local.getItem(LOGGED_IN_USER) || initialState,
@@ -118,6 +119,7 @@ const store = configureStore({
       batchSchemeMappingApi.middleware,
       bosProgramApi.middleware,
       systemConstantsApi.middleware,
+      employeeBasicDetailsApi.middleware,
     ]),
   devTools: true,
 });

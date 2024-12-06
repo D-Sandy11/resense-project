@@ -90,6 +90,7 @@ export const EMPLOYEES_ROUTES = {
 
   //employee login
   EMPLOYEE_LOGINS: "employee-logins",
+  EMPLOYEE_DETAILS: ":uid/employeeDetails/*",
 };
 
 export const VISION_AND_MISSION_ROUTES = {
