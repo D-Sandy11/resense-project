@@ -46,10 +46,6 @@ export const settingsMenuOptions = (orgType?: string) => [
     path: ADMINS,
   },
   {
-    title: translator("settings.menuOptions.campuses"),
-    path: CAMPUSES,
-  },
-  {
     title: translator("settings.menuOptions.erpCoordinators"),
     path: ERP_COORDINATOR,
   },

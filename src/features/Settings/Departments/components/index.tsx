@@ -48,8 +48,8 @@ const DepartmentsComponent: React.FC<IDepartmentComponent> = ({
     return (
       <CustomTable
         isPagination={{
-          pageSize: 10,
           showQuickJumper: true,
+          showSizeChanger: true,
           showTotal: (total, range) => (
             <AntdFlex className="pagination-total" gap={15}>
               <AntdTypography.Text>
@@ -71,8 +71,8 @@ const DepartmentsComponent: React.FC<IDepartmentComponent> = ({
     return (
       <CustomTable
         isPagination={{
-          pageSize: 10,
           showQuickJumper: true,
+          showSizeChanger: true,
           showTotal: (total, range) => (
             <AntdFlex className="pagination-total" gap={15}>
               <AntdTypography.Text>
@@ -128,11 +128,22 @@ const DepartmentsComponent: React.FC<IDepartmentComponent> = ({
               </AntdButton>
             </AntdFlex>
             <CustomTable
-              isPagination={false}
+              isPagination={{
+                showQuickJumper: true,
+                showSizeChanger: true,
+                showTotal: (total, range) => (
+                  <AntdFlex className="pagination-total" gap={15}>
+                    <AntdTypography.Text>
+                      {translator("employee.employeeRecord.showing")}
+                      <AntdTypography.Text strong>{range[1]}</AntdTypography.Text>{" "}
+                      {translator("employee.employeeRecord.of")} {total}
+                    </AntdTypography.Text>
+                  </AntdFlex>
+                ),
+              }}
               dataSource={filteredDepartments} // Use filtered data here
               columns={nonAcaDepartmentColumns(organisationType)}
               className="wp100"
-              scroll={{ x: true }}
             />
           </AntdFlex>
         );

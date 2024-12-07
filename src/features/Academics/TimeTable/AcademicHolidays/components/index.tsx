@@ -27,6 +27,8 @@ import { CREATE_FORM } from "../constants";
 
 import { themeConfig } from "@/ThemeConfig";
 
+const { Item } = AntdForm;
+
 const AcademicHolidaysComponent: React.FC<AcademicHolidaysProps> = ({
   handleOnSearch,
   data,
@@ -75,7 +77,7 @@ const AcademicHolidaysComponent: React.FC<AcademicHolidaysProps> = ({
         <AntdRow style={{ display: "flex", flexDirection: "row", justifyContent: "flex-end" }}>
           <AntdCol span={15}>
             {selectEducationalUnit === UNIVERSITY && (
-              <AntdForm.Item required={false} label={translator("academicHolidays.labels.educationalUnit")}>
+              <Item required={false} label={translator("academicHolidays.labels.educationalUnit")}>
                 <AntdSelect
                   placeholder={translator("academicHolidays.placeholder.selectEducationaList")}
                   onChange={handleEducationalUnit}
@@ -85,7 +87,7 @@ const AcademicHolidaysComponent: React.FC<AcademicHolidaysProps> = ({
                   className="wp100"
                   disabled={isEstablishmentYearNull}
                 />
-              </AntdForm.Item>
+              </Item>
             )}
           </AntdCol>
         </AntdRow>
@@ -115,7 +117,7 @@ const AcademicHolidaysComponent: React.FC<AcademicHolidaysProps> = ({
         </AntdFlex>
         <AntdFlex vertical gap="middle" className="rs-card bg-light pl-1">
           <AntdCol>
-            <AntdForm.Item
+            <Item
               label={translator("academicHolidays.labels.calendarYear")}
               required={false}
               labelCol={{ span: 24 }} // Label spans the entire width, creating a new line
@@ -131,7 +133,7 @@ const AcademicHolidaysComponent: React.FC<AcademicHolidaysProps> = ({
                 className="select-input wp10"
                 style={{ width: "300px" }} // Inline styling to set width
               />
-            </AntdForm.Item>
+            </Item>
           </AntdCol>
         </AntdFlex>
         <AntdFlex justify="space-between">
@@ -175,7 +177,15 @@ const AcademicHolidaysComponent: React.FC<AcademicHolidaysProps> = ({
                 showQuickJumper: true,
                 pageSize: pageSize,
                 showSizeChanger: true,
-                pageSizeOptions: ["10", "20", "50", "100", "200", "500"],
+                showTotal: (total, range) => (
+                  <AntdFlex className="pagination-total" gap={15}>
+                    <AntdTypography.Text>
+                      {translator("employee.employeeRecord.showing")}
+                      <AntdTypography.Text strong>{range[1]}</AntdTypography.Text>
+                      {translator("employee.employeeRecord.of")} {total}
+                    </AntdTypography.Text>
+                  </AntdFlex>
+                ),
                 onChange: (page, pageSize) => {
                   setCurrentPage(page);
                   setPageSize(pageSize);

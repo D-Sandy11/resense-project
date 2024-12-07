@@ -101,8 +101,17 @@ const GeneralSessionsComponent: React.FC<IGeneralSessionsComponentProps> = ({
             isPagination={{
               total: totalRecords,
               showQuickJumper: true,
-              pageSize: pageSize,
               showSizeChanger: true,
+              pageSize: pageSize,
+              showTotal: (total, range) => (
+                <AntdFlex className="pagination-total" gap={15}>
+                  <AntdTypography.Text>
+                    {translator("employee.employeeRecord.showing")}
+                    <AntdTypography.Text strong>{range[1]}</AntdTypography.Text>{" "}
+                    {translator("employee.employeeRecord.of")} {total}
+                  </AntdTypography.Text>
+                </AntdFlex>
+              ),
               pageSizeOptions: ["10", "20", "50", "100", "200", "500"],
               onChange: (page, pageSize) => {
                 setCurrentPage(page);
