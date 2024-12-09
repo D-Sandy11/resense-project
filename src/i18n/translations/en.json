@@ -1690,6 +1690,7 @@
       "educationalUnit": "Educational Unit",
       "calendarYear": "Calendar Year",
       "holiday": "Holidays",
+      
       "date": "Date"
     },
     "modal": {
@@ -1709,8 +1710,8 @@
       "date": "Date is required"
     },
     "placeholder": {
-      "selectEducationaList": "Please select educational unit",
-      "selectCalendarYear": "Please select Calendar year",
+      "selectEducationaList": "Please select Educational Unit",
+      "selectCalendarYear": "Please select Calendar Year",
       "searchPlaceholder": "Search by Holiday Name",
       "holidayName": "Enter Holiday Name",
       "date": "Select Date"
@@ -1719,6 +1720,7 @@
       "downloadReport": "Download",
       "createHolidays": "+ Add  Holiday",
       "bulkImport": "Bulk Operations",
+      "importHoliday": "Import Holidays",
       "create": "Add",
       "cancel": "Cancel",
       "import": "Import"
