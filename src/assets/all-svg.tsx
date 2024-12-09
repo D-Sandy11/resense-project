@@ -55,7 +55,14 @@ export const DASHBOARDICON: React.FC = () => (
   </svg>
 );
 
-export const PLUSICON = `<svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"> <rect width="18" height="18" rx="4" fill="#A1ACBD"/> <path d="M9.63788 8.712H12.7739V10.008H9.63788V13.224H8.32588V10.008H5.18988V8.712H8.32588V5.48H9.63788V8.712Z" fill="white"/> </svg>`;
+export const PLUSICON: React.FC = () => (
+  <svg width="18" height="11" viewBox="0 0 8 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path
+      d="M4.63788 3.712H7.77388V5.008H4.63788V8.224H3.32588V5.008H0.189875V3.712H3.32588V0.48H4.63788V3.712Z"
+      fill="white"
+    />
+  </svg>
+);
 // eslint-disable-next-line react-refresh/only-export-components
 export const DELETE_BUTTON: React.FC = () => (
   <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">

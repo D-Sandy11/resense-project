@@ -15,7 +15,6 @@ import {
   AntdRow,
   AntdSpace,
   AntdTypography,
-  AntdCard,
 } from "@/core/AntdWrappers";
 import { DeleteOutlined, DownloadOutlined, EyeOutlined } from "@/core/AntdIconsWrappers";
 
@@ -131,9 +130,9 @@ const DepartmentComponent: React.FC<IDeaprtmentComponentProps> = ({
         </AntdFlex>
 
         {organisation_type === UNIVERSITY ? (
-          <AntdCard>
+          <AntdFlex className="rs-ord-add-card bg-light p-1">
             <AntdRow>
-              <AntdCol span={6}>
+              <AntdCol span={12}>
                 <NewCustomDropdown
                   title={translator("visiosnAndMission.universityOrInstitue.educationalUnit")}
                   mandatory
@@ -142,7 +141,7 @@ const DepartmentComponent: React.FC<IDeaprtmentComponentProps> = ({
                   onChange={(value, option) => handleEduUnitChange(value, option as IEducationalProps)}
                 />
               </AntdCol>
-              <AntdCol span={6}>
+              <AntdCol span={12}>
                 <NewCustomDropdown
                   title={translator("visiosnAndMission.department.departments")}
                   mandatory
@@ -152,11 +151,11 @@ const DepartmentComponent: React.FC<IDeaprtmentComponentProps> = ({
                 />
               </AntdCol>
             </AntdRow>
-          </AntdCard>
+          </AntdFlex>
         ) : (
-          <AntdRow gutter={16}>
-            <AntdCard>
-              <AntdCol span={6}>
+          <AntdFlex className="rs-ord-add-card bg-light p-1">
+            <AntdRow gutter={16}>
+              <AntdCol span={12}>
                 <NewCustomDropdown
                   title={translator("visiosnAndMission.department.departments")}
                   mandatory
@@ -165,8 +164,8 @@ const DepartmentComponent: React.FC<IDeaprtmentComponentProps> = ({
                   onChange={(value, option) => handleDepartmentChange(value, option as IDepartmentListProps)}
                 />
               </AntdCol>
-            </AntdCard>
-          </AntdRow>
+            </AntdRow>
+          </AntdFlex>
         )}
         <AntdFlex justify="end" gap={20}>
           <AntdButton
@@ -205,6 +204,9 @@ const DepartmentComponent: React.FC<IDeaprtmentComponentProps> = ({
                   </AntdFlex>
                 }
                 key={index}
+                style={{
+                  marginTop: index != 0 ? "16px" : "", // Space before the first Panel
+                }}
               >
                 <AntdFlex vertical className="collapse-card-list">
                   <AntdFlex className="collapse-card-head" justify="space-between">

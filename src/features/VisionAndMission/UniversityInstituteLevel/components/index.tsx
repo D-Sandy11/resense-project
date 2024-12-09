@@ -13,7 +13,6 @@ import {
   AntdFlex,
   AntdList,
   AntdRow,
-  AntdCard,
   AntdSpace,
   AntdTypography,
 } from "@/core/AntdWrappers";
@@ -144,9 +143,9 @@ const UniverSityInstituteComponent: React.FC<IUniverSityInstituteComponentProps>
         )}
 
         {organisation_type === UNIVERSITY && (
-          <AntdCard>
+          <AntdFlex className="rs-ord-add-card bg-light p-1">
             <AntdRow>
-              <AntdCol span={6}>
+              <AntdCol span={12}>
                 <NewCustomDropdown
                   title={translator("visiosnAndMission.universityOrInstitue.educationalUnit")}
                   mandatory
@@ -156,7 +155,7 @@ const UniverSityInstituteComponent: React.FC<IUniverSityInstituteComponentProps>
                 />
               </AntdCol>
             </AntdRow>
-          </AntdCard>
+          </AntdFlex>
         )}
         <AntdFlex justify="end" gap={20}>
           <AntdButton
@@ -180,7 +179,7 @@ const UniverSityInstituteComponent: React.FC<IUniverSityInstituteComponentProps>
           )}
         </AntdFlex>
         <AntdFlex vertical className="flex-1 ovf-y">
-          <AntdCollapse accordion className="rs-org-collapse vission-mission-collapse">
+          <AntdCollapse accordion className="rs-org-collapse vission-mission-collapse flex-1 ovf-y">
             {data.map((item, index) => (
               <Panel
                 header={
@@ -194,11 +193,14 @@ const UniverSityInstituteComponent: React.FC<IUniverSityInstituteComponentProps>
                   </AntdFlex>
                 }
                 key={index}
+                style={{
+                  marginTop: index != 0 ? "16px" : "", // Space before the first Panel
+                }}
               >
                 <AntdFlex vertical className="collapse-card-list">
                   <AntdFlex className="collapse-card-head" justify="space-between">
                     <Text className="fs-3 fw-bold">{translator("visiosnAndMission.universityOrInstitue.vision")}</Text>
-                    <Text type="success" className="fs-3 fw-bold">
+                    <Text type="success" className="fs-3 fw-bold text-secondary">
                       {translator("visiosnAndMission.universityOrInstitue.approvedBy")}:
                       {item.attributes.vision_approved_in}
                     </Text>
