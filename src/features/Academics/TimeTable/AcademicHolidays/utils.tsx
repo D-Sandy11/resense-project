@@ -17,6 +17,7 @@ import {
   IColumns,
 } from "./AcademicHolidays";
 import { DELETE, EDIT } from "./constants";
+import { FREEZE } from "@/features/Employees/EmployeesRecords/constants";
 
 const onCellStyle = (minWidth: number) => ({
   onCell: () => ({
@@ -97,7 +98,7 @@ export const getCalendarYearOptions = (startYearString: string) => {
 
 export const academicHolidaysBukColumns: () => IAcademicHolidaysColumns[] = () => [
   {
-    title: translator("academicHolidays.labels.calendarYear"),
+    title: translator("academicHolidays.labels.holiday"),
     dataIndex: ["attributes", "name"],
     key: "general_session",
   },
@@ -108,9 +109,11 @@ export const academicHolidaysBukColumns: () => IAcademicHolidaysColumns[] = () =
   },
   {
     title: "",
-    dataIndex: "action",
-    key: "action",
+    key: "operation",
     fixed: RIGHT,
+    visibility: FREEZE,
+    checked: true,
+    width: 60,
     ...onCellStyle(60),
     render: (_: string, record: IEditResponseData) => {
       if (record) {

@@ -75,7 +75,7 @@ const AcademicHolidaysComponent: React.FC<AcademicHolidaysProps> = ({
     <>
       <AntdFlex vertical gap={12} className="flex-1 ovf-y" style={{ padding: "19px" }}>
         <AntdRow style={{ display: "flex", flexDirection: "row", justifyContent: "flex-end" }}>
-          <AntdCol span={15}>
+          <AntdCol span={6}>
             {selectEducationalUnit === UNIVERSITY && (
               <Item required={false} label={translator("academicHolidays.labels.educationalUnit")}>
                 <AntdSelect
@@ -84,7 +84,7 @@ const AcademicHolidaysComponent: React.FC<AcademicHolidaysProps> = ({
                   value={selectedEducationalUnit}
                   options={educationalUnitData}
                   // onBlur={formik.handleBlur}
-                  className="wp100"
+                  className="wp40"
                   disabled={isEstablishmentYearNull}
                 />
               </Item>
@@ -115,58 +115,54 @@ const AcademicHolidaysComponent: React.FC<AcademicHolidaysProps> = ({
             {translator("academicHolidays.button.createHolidays")}
           </AntdButton>
         </AntdFlex>
-        <AntdFlex vertical gap="middle" className="rs-card bg-light pl-1">
-          <AntdCol>
-            <Item
-              label={translator("academicHolidays.labels.calendarYear")}
-              required={false}
-              labelCol={{ span: 24 }} // Label spans the entire width, creating a new line
-              wrapperCol={{ span: 24 }} // Wrapper spans entire width as well
-              className="form-item"
-            >
-              <AntdSelect
-                placeholder={translator("academicHolidays.placeholder.selectCalendarYear")}
-                onChange={handleEstablishmentYearChange}
-                value={selectedCalendarYear}
-                options={establishmentYearsOptions}
+        <AntdFlex vertical className="rs-card bg-light pl-1">
+          <Item
+            label={translator("academicHolidays.labels.calendarYear")}
+            required={false}
+            labelCol={{ span: 24 }} // Label spans the entire width, creating a new line
+            wrapperCol={{ span: 24 }} // Wrapper spans entire width as well
+            // className="form-item"
+          >
+            <AntdSelect
+              placeholder={translator("academicHolidays.placeholder.selectCalendarYear")}
+              onChange={handleEstablishmentYearChange}
+              value={selectedCalendarYear}
+              options={establishmentYearsOptions}
+              disabled={isEstablishmentYearNull}
+              className="rs-search-box wp-100"
+              style={{ border: "0px" }}
+            />
+          </Item>
+          <AntdFlex className="pb-1" justify="space-between">
+            <AntdInput
+              allowClear
+              className="rs-search-box fs-3 py-0.5 rs-search-box-clear wp-100"
+              placeholder={translator("academicHolidays.placeholder.searchPlaceholder")}
+              disabled={isEstablishmentYearNull}
+              prefix={<SearchOutlined style={{ color: themeConfig.token.secondaryGrey }} />}
+              onChange={(e) => handleOnSearch(e.target.value)}
+            />
+            <AntdFlex>
+              <AntdButton
                 disabled={isEstablishmentYearNull}
-                className="select-input wp10"
-                style={{ width: "300px" }} // Inline styling to set width
-              />
-            </Item>
-          </AntdCol>
-        </AntdFlex>
-        <AntdFlex justify="space-between">
-          <AntdInput
-            allowClear
-            className="rs-search-box fs-3 py-0.5 rs-search-box-clear wp-100"
-            placeholder={translator("academicHolidays.placeholder.searchPlaceholder")}
-            disabled={isEstablishmentYearNull}
-            prefix={<SearchOutlined style={{ color: themeConfig.token.secondaryGrey }} />}
-            onChange={(e) => handleOnSearch(e.target.value)}
-          />
-          <AntdFlex>
-            <AntdButton
-              disabled={isEstablishmentYearNull}
-              type="link"
-              onClick={toggleBulkCreateModal}
-              icon={<DiffOutlined />}
-            >
-              {translator("academicHolidays.button.bulkImport")}
-            </AntdButton>
-            <AntdButton
-              className="rs-org-btn-icon"
-              type="link"
-              disabled={isEstablishmentYearNull}
-              icon={<DownloadOutlined />}
-              onClick={handleOnDownloadReport}
-            >
-              {translator("academicHolidays.button.downloadReport")}
-            </AntdButton>
+                type="link"
+                onClick={toggleBulkCreateModal}
+                icon={<DiffOutlined />}
+              >
+                {translator("academicHolidays.button.importHoliday")}
+              </AntdButton>
+              <AntdButton
+                className="rs-org-btn-icon"
+                type="link"
+                disabled={isEstablishmentYearNull}
+                icon={<DownloadOutlined />}
+                onClick={handleOnDownloadReport}
+              >
+                {translator("academicHolidays.button.downloadReport")}
+              </AntdButton>
+            </AntdFlex>
           </AntdFlex>
-        </AntdFlex>
-        <AntdFlex className="rs-card bg-light pl-1 pb-1 pr-1">
-          <AntdFlex className="mt-1 mr-1">
+          <AntdFlex className="mr-1">
             <CustomTable
               scroll={{ x: "false", y: "true" }}
               dataSource={data}
@@ -197,6 +193,7 @@ const AcademicHolidaysComponent: React.FC<AcademicHolidaysProps> = ({
               className="rs-org-scroll-table custom-pagination"
             />
           </AntdFlex>
+
           {isModalOpen && (
             <NewCustomModal
               form={form}
@@ -225,7 +222,7 @@ const AcademicHolidaysComponent: React.FC<AcademicHolidaysProps> = ({
           {isBulkCreateModalOpen && (
             <CustomModal
               className="full-screen-modal"
-              title={translator("academicHolidays.button.bulkImport")}
+              title={translator("academicHolidays.button.importHoliday")}
               isOpen={isBulkCreateModalOpen}
               footer={null}
               closable={true}

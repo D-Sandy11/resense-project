@@ -202,8 +202,7 @@ const AcademicHolidaysContainer = () => {
   };
 
   const handleOnDownload = async () => {
-    await bulkCreateForm.validateFields(["edu_unit_uid"]);
-    await bulkCreateForm.validateFields(["calendar_year"]);
+    await bulkCreateForm.validateFields(["edu_unit_uid", "calendar_year"]);
     // const edu_unit = educationalUnit ? `edu_unit=${educationalUnit}` : "";
     const response = await triggerDownload().unwrap();
     // Create a Blob URL and download the file
