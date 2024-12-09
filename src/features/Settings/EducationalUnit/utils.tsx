@@ -33,7 +33,7 @@ export const columns: () => IColumn[] = () => [
     key: "establishment_year",
   },
   {
-    title: translator("settings.educationalUnit.table.columnActionTitle"),
+    title: "",
     key: "action",
     render: (item: IEducationalUnitResponse) => <EducationalUnitActionPopOverContainer item={item} />,
   },

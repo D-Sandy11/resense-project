@@ -203,7 +203,7 @@
       "required": {
         "name": "Campus Name is a required field",
         "code": "Campus Code should not be empty",
-        "invalidBosCode": "Campus Code should be four alphanumeric characters",
+        "invalidBosCode": "Campus Code must be between 2 to 4 alphanumeric characters.",
         "year": "Establishment Year is a required field"
       }
     },
@@ -1745,7 +1745,10 @@
       "name": "Please enter Day Format Name",
       "weeklyoff": "Please Select Weekly Off"
     },
-    "label": {},
+    "label": {
+      "active": "Active Day Formats",
+      "inActive": "Inactive Day Formats"
+    },
     "tableHeadings": {
       "type": "Session/ Recess",
       "startTime": "Start Time",

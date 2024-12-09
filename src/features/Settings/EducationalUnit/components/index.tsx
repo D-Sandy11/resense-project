@@ -39,7 +39,10 @@ const EducationalUnitComponent: React.FC<IEducationalUnitComponent> = ({
         <Title level={5} className="fw-bold">
           {translator("settings.educationalUnit.title")}
         </Title>
-        <AntdFlex className="wp25">
+        <AntdFlex align="center" className="wp30">
+          <AntdTypography.Text className="fs-3 text-nowrap p-0.75">
+            {translator("settings.educationalUnit.modal.campusLabel") + " "}
+          </AntdTypography.Text>
           <AntdSelect
             placeholder={translator("academicHolidays.placeholder.selectEducationaList")}
             onChange={onCampusSelect}

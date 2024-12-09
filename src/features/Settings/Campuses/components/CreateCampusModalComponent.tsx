@@ -5,7 +5,7 @@ import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import translator from "@/i18n/translator";
 
 import { FORM_KEYS } from "@/features/Settings/Campuses/constants";
-import { bosCodeRegex } from "@/utils/constants/validateConstant";
+import { campusCodeRegex } from "@/utils/constants/validateConstant";
 import { IEducationalUnitComponent } from "@/features/Settings/Campuses/campuses";
 
 const { Text } = AntdTypography;
@@ -26,7 +26,7 @@ const CreateCampusModalComponent: React.FC<IEducationalUnitComponent> = ({
       {isDeleteAction ? (
         <AntdFlex>
           <Text>
-            {translator("deleteConfirmationModalMsg")}
+            {translator("deleteConfirmationModalMsg") + " "}
             <Text strong>{deleteModalName || ""}</Text>?
           </Text>
         </AntdFlex>
@@ -54,7 +54,7 @@ const CreateCampusModalComponent: React.FC<IEducationalUnitComponent> = ({
                       if (!value) {
                         return Promise.reject(translator("settings.campuses.required.code"));
                       }
-                      if (!bosCodeRegex.test(value)) {
+                      if (!campusCodeRegex.test(value)) {
                         return Promise.reject(translator("settings.campuses.required.invalidBosCode"));
                       }
                       return Promise.resolve();

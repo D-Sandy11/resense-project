@@ -50,7 +50,7 @@ export const departmentColumns = (organisationType: string, isClosedDepartment: 
       render: (item: string) => (item == null ? "-" : item),
     },
     {
-      title: translator("settings.departments.action"),
+      title: "",
       key: "action",
       render: (item: IDepartment) => <ActionPopoverContainer item={item} />,
     },
@@ -93,7 +93,7 @@ export const nonAcaDepartmentColumns = (organisationType: string) => {
       key: "departmentCode",
     },
     {
-      title: translator("settings.departments.action"),
+      title: "",
       key: "action",
       render: (item: IDepartment) => <ActionPopoverContainer item={item} />,
     },

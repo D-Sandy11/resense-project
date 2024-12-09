@@ -2,7 +2,7 @@ import CreateCampusModalContainer from "../containers/CreateCampusModalContainer
 
 import NewCustomModal from "@/shared/NewCustomModal";
 import { CustomTable } from "@/shared/CustomTable";
-import { AntdButton, AntdFlex, Typography } from "@/core/AntdWrappers";
+import { AntdButton, AntdFlex, AntdTypography, Typography } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
 
 import { columns } from "@/features/Settings/Campuses/utils";
@@ -32,13 +32,26 @@ const CampusesComponent: React.FC<ICampusContainerProps> = ({
         </AntdFlex>
       </AntdFlex>
       <AntdFlex className="rs-page-content flex-1 ovf-y flex-column">
-        <AntdFlex className="flex-1 ovf-y">
-          <AntdFlex className="flex-column p-rel flex-1 ovf-y">
+        <AntdFlex className="rs-card bg-light">
+          <AntdFlex className="flex-1 ovf-auto">
             <CustomTable
               isLoading={isLoading}
-              isPagination={false}
+              isPagination={{
+                showQuickJumper: true,
+                showSizeChanger: true,
+                showTotal: (total, range) => (
+                  <AntdFlex className="pagination-total" gap={15}>
+                    <AntdTypography.Text>
+                      {translator("employee.employeeRecord.showing")}
+                      <AntdTypography.Text strong>{range[1]}</AntdTypography.Text>{" "}
+                      {translator("employee.employeeRecord.of")} {total}
+                    </AntdTypography.Text>
+                  </AntdFlex>
+                ),
+              }}
               dataSource={educationalUnitList}
               columns={columns()}
+              className="rs-org-scroll-table custom-pagination p-1"
             />
           </AntdFlex>
         </AntdFlex>

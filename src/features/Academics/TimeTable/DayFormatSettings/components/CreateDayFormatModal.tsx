@@ -184,6 +184,7 @@ const CreateDayFormatModal: React.FC<ICreateDayFormatModal> = ({
                             <AntdButton onClick={() => handleAddRecess(index)} style={{ margin: "0 8px" }}>
                               {translator("dayFormats.button.addRecess")}
                             </AntdButton>
+
                             <AntdButton
                               onClick={() => handleDeleteRow(index)}
                               disabled={

@@ -116,6 +116,7 @@ const EditAcademicDeptModal: React.FC<IEditAcademicModal> = ({
                 <AntdInput
                   name="departmentCode"
                   style={values.showPrefix ? { borderTopLeftRadius: "0px", borderBottomLeftRadius: "0px" } : {}}
+                  disabled={selectedAction == CLOSE_PROGRAM}
                   placeholder={translator("settings.departments.departmentCode")}
                   value={values.departmentCode}
                   onChange={handleChange}

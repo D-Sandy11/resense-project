@@ -58,7 +58,7 @@ const DayFormatComponent: React.FC<ISchemeContentProps> = ({
           style={{ display: "flex", flexDirection: "row", justifyContent: "space-between" }}
         >
           <AntdTypography.Title level={5}>
-            {isActiveDashboard ? "Active Day Formats" : "Inactive Day Formats"}
+            {translator(isActiveDashboard ? "dayFormats.label.active" : "dayFormats.label.inActive")}
           </AntdTypography.Title>
           {isActiveDashboard && (
             <AntdButton

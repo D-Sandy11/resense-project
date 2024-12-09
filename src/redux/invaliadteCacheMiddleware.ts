@@ -79,22 +79,16 @@ const {
   ACADEMIC_HOLIDAYS,
   MINOR_QUAL,
   MINOR_QUAL_LIST,
-  DAYFORMAT_SETTINGS,
+  GENDERS,
+  DESIGNATIONS,
   EMPLOYEE_BASIC_DETAILS,
+  DAYFORMAT_SETTINGS,
 } = API_TAG_TYPES;
 
 // Middleware to watch for changes and invalidate cache
 
-const {
-  DEPARTMENT,
-  UNIVERSITY,
-  ACCESS_RIGHTS_LIST,
-  CURRICULUM_SCHEMES_API,
-  HONORS_API,
-  FETCH_CURRICULUM_SCHEMES,
-  DESIGNATIONS,
-  GENDERS,
-} = API_TAG_TYPES;
+const { DEPARTMENT, UNIVERSITY, ACCESS_RIGHTS_LIST, CURRICULUM_SCHEMES_API, HONORS_API, FETCH_CURRICULUM_SCHEMES } =
+  API_TAG_TYPES;
 
 const invalidateCacheMiddleware = (storeAPI: any) => (next: any) => (action: any) => {
   const result = next(action);

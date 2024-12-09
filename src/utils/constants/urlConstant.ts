@@ -244,8 +244,8 @@ export const COURSE_MASTERS = {
   DOWNLOAD_BULK_COURSE_CATEGORIES: "course_categories/bulk_template",
   UPLOAD_BULK_COURSE_CATEGORIES: "course_categories/bulk_create",
 };
-export const DAYFORMAT_SETTINGS_URL = "day_formats";
 
 export const ADDRESSES_URLS = {
   ADDRESS_URL: "addresses",
 };
+export const DAYFORMAT_SETTINGS_URL = "day_formats";
