@@ -1622,10 +1622,10 @@
   "timetable": {
     "title": "Timetable",
     "parent": "Academics",
-    "childTitle1": "General Session",
+    "childTitle1": "General Sessions",
     "generalSessionTitle": "Create General Session",
     "coulmnTitle": {
-      "generalSession": "General Session",
+      "generalSession": "General Sessions",
       "action": "Action"
     },
     "placeholder": {
@@ -1637,15 +1637,15 @@
       "create": "Create",
       "delete": "Delete",
       "update": "Update",
-      "cancel": "cancel",
+      "cancel": "Cancel",
       "downloadReport": "Download Report",
-      "bulkImport": "Bulk Operations",
-      "createGeneralSession": "+ Create General Session"
+      "bulkImport": "Bulk Import",
+      "createGeneralSession": "+ Create General Sessions"
     },
     "breadcrumb": {
       "parent": "Academics",
       "child": "Timetable",
-      "page": "General Session"
+      "page": "General Sessions"
     },
     "modal": {
       "editModalTitle": "Edit General Session",
