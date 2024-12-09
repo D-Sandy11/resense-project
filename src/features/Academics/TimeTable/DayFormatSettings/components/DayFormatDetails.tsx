@@ -72,7 +72,11 @@ const DayFormatComponent: React.FC<ISchemeContentProps> = ({
         </AntdFlex>
         {sideBarData.length === 0 ? (
           <AntdFlex justify="center" align="middle" className="flex-1">
-            <AntdTypography.Text>{translator("dayFormats.noFormatsCreatedYet")}</AntdTypography.Text>
+            <AntdTypography.Text>
+              {translator(
+                isActiveDashboard ? "dayFormats.noFormatsCreatedYet" : "dayFormats.noInactiveFormatsAvailable",
+              )}
+            </AntdTypography.Text>
           </AntdFlex>
         ) : (
           <AntdFlex>

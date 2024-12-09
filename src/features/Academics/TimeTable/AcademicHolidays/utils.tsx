@@ -8,7 +8,6 @@ import { Rule } from "antd/es/form";
 import translator from "@/i18n/translator";
 
 import { UNIVERSITY } from "@/features/Settings/constants";
-import { RIGHT } from "@/shared/CustomColumnSelector/constants";
 import {
   IAcademicHolidaysColumns,
   ISelctListProps,
@@ -17,7 +16,6 @@ import {
   IColumns,
 } from "./AcademicHolidays";
 import { DELETE, EDIT } from "./constants";
-import { FREEZE } from "@/features/Employees/EmployeesRecords/constants";
 
 const onCellStyle = (minWidth: number) => ({
   onCell: () => ({
@@ -108,12 +106,12 @@ export const academicHolidaysBukColumns: () => IAcademicHolidaysColumns[] = () =
     key: "date",
   },
   {
-    title: "",
+    title: translator("timetable.coulmnTitle.action"),
     key: "operation",
-    fixed: RIGHT,
-    visibility: FREEZE,
-    checked: true,
-    width: 60,
+    // fixed: RIGHT,
+    // visibility: FREEZE,
+    // checked: true,
+    // width: 60,
     ...onCellStyle(60),
     render: (_: string, record: IEditResponseData) => {
       if (record) {

@@ -210,7 +210,16 @@ const AcademicHolidaysContainer = () => {
     const link = document.createElement("a");
     link.href = url;
     const today = dayjs().format("DD-MM-YYYY");
-    const fileNameParts = ["Academic Holidays ", "- Template", ` - ${today}`, ".xlsx"];
+    const fileNameParts = [
+      "Academic Holidays ",
+      bulkYear ? `- ${bulkYear}` : "",
+      bulkEducationalUnit
+        ? ` - ${getLabelFromUid(educationalUnitData!.data.educational_unit_list, bulkEducationalUnit)}`
+        : "",
+      " - Report ",
+      ` - ${today}`,
+      ".xlsx",
+    ];
     link.setAttribute("download", fileNameParts.join(""));
     document.body.appendChild(link);
     link.click();

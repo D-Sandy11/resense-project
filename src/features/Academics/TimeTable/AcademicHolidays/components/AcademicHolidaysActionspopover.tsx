@@ -12,7 +12,6 @@ import {
 } from "@/core/AntdWrappers";
 import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 import translator from "@/i18n/translator";
-import { humanizeText } from "@/utils/textUtils";
 
 import { DATE, EDU_UNIT, NAME, YEAR } from "../constants";
 import { IAcademicHolidaysActionsModal } from "../AcademicHolidays";
@@ -34,7 +33,7 @@ const AcademicHolidaysActionPopoverComponent: React.FC<IAcademicHolidaysActionsM
       {isDeleteAction ? (
         <AntdFlex>
           <Text>
-            {translator("deleteConfirmationModalMsg")} {humanizeText(initialValues?.name || "")} ?
+            {translator("deleteConfirmationModalMsg")} <Text strong>{initialValues?.name || ""}</Text>?
           </Text>
         </AntdFlex>
       ) : (
