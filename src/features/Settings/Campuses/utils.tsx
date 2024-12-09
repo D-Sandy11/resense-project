@@ -26,7 +26,7 @@ export const columns = () => {
       key: "establishment_year",
     },
     {
-      title: "",
+      title: translator("timetable.coulmnTitle.action"),
       key: "action",
       render: (item: ICampusDataFormat) => <CampusesActionPopOverContainer item={item} />,
     },

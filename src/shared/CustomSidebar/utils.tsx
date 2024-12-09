@@ -118,17 +118,19 @@ export const vissionAndMissionMenu = (organisation_type: string): MenuItem[] => 
   {
     key: "VisionMission-Title",
     label: translator("visiosnAndMission.title"),
-  },
-  {
-    key: "univeristyInstitute",
-    label:
-      organisation_type === UNIVERSITY
-        ? translator("visiosnAndMission.univeristy")
-        : translator("visiosnAndMission.institute"),
-  },
-  {
-    key: "department",
-    label: "Department",
+    children: [
+      {
+        key: "univeristyInstitute",
+        label:
+          organisation_type === UNIVERSITY
+            ? translator("visiosnAndMission.univeristy")
+            : translator("visiosnAndMission.institute"),
+      },
+      {
+        key: "department",
+        label: "Department",
+      },
+    ],
   },
 ];
 

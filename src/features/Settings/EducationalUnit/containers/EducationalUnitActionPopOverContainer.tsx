@@ -154,7 +154,7 @@ const EducationalUnitActionPopOverContainer: React.FC<IEducationalUnitActionPopO
     <NewCustomActionPopoverComponent
       formName={formName}
       form={form}
-      actionListArray={educationalActionList(item?.attributes?.is_removable)}
+      actionListArray={educationalActionList(item?.attributes?.is_deletable, item?.attributes?.is_editable)}
       isOpen={isOpen}
       selectedAction={selectedAction || ""}
       togglePopoverOpen={togglePopoverOpen}

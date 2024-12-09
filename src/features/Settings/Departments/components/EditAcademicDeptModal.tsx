@@ -119,6 +119,7 @@ const EditAcademicDeptModal: React.FC<IEditAcademicModal> = ({
                   placeholder={translator("settings.departments.departmentCode")}
                   value={values.departmentCode}
                   onChange={handleChange}
+                  disabled={selectedAction == CLOSE_PROGRAM}
                 />
               </AntdFlex>
               <AntdCheckbox

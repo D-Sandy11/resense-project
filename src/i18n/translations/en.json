@@ -504,7 +504,7 @@
         "codeRequired": "Educational unit code is required",
         "EYRequired": "Establishment Year is required",
         "campusRequired": "Campus is required",
-        "codeInvalid": "Educational Unit Code must be between 2 and 6 alphanumeric characters",
+        "codeInvalid": "Educational Unit Code must be between 2 t 6 alphanumeric characters",
         "nameLabel": "Educational Unit Name",
         "codeLabel": "Educational Unit Code",
         "campusLabel": "Campus",
@@ -1690,7 +1690,7 @@
       "educationalUnit": "Educational Unit",
       "calendarYear": "Calendar Year",
       "holiday": "Holidays",
-      
+
       "date": "Date"
     },
     "modal": {
@@ -1731,7 +1731,8 @@
   },
   "dayFormats": {
     "title": "Day Formats",
-    "noFormatsCreatedYet": "No Day Formats available",
+    "noFormatsCreatedYet": "No Active Day Formats available",
+    "noInactiveFormatsAvailable": "No Inactive Day Formats available",
     "sidebarheading": "Active Formats",
     "sidebarheadingInactive": "Inactive Formats",
     "placeholder": {
