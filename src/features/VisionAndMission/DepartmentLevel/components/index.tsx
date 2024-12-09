@@ -5,6 +5,7 @@ import React, { useState } from "react";
 import DepartmentComponentModal from "@/features/VisionAndMission/DepartmentLevel/components/DepartmentComponentModal";
 import DepartmentActionPopOver from "@/features/VisionAndMission/DepartmentLevel/containers/ActionPopOverContainer";
 import DownloadReportModal from "@/features/VisionAndMission/DepartmentLevel/components/DownloadReportModal";
+import FilesListPopover from "../../Shared/FilesListPopover";
 
 import {
   AntdButton,
@@ -201,6 +202,12 @@ const DepartmentComponent: React.FC<IDeaprtmentComponentProps> = ({
                       <Text className="rs-org-collapse-head-text fs-3 fw-medium">to</Text>
                       <Text className="rs-org-collapse-head-text fs-3 fw-medium">{`${item.attributes.to_year}`}</Text>
                     </AntdSpace>
+                    <FilesListPopover
+                      filesListArray={filesListArray}
+                      item={item}
+                      handleDownloadFile={handleDownloadFile}
+                      handleViewFileClick={handleViewFileClick}
+                    />
                     <DepartmentActionPopOver item={item} />
                   </AntdFlex>
                 }
