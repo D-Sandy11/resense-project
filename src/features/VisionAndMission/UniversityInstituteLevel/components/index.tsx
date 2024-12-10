@@ -5,7 +5,7 @@ import React, { useState } from "react";
 import UniversityComponentModal from "@/features/VisionAndMission/UniversityInstituteLevel/components/UniversityComponentModal";
 import UniversityActionPopOver from "@/features/VisionAndMission/UniversityInstituteLevel/containers/ActionPopOverContainer";
 import DownloadReportModal from "@/features/VisionAndMission/UniversityInstituteLevel/components/DownloadReportModal";
-import FilesListPopover from "../../Shared/FilesListPopover";
+import FilesListPopover from "@/features/VisionAndMission/Shared/FilesListPopover";
 
 import {
   AntdButton,
