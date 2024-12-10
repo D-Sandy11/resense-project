@@ -45,8 +45,6 @@ const DepartmentsComponent: React.FC<IDepartmentComponent> = ({
   handleRunProgram,
   handleFirstYearUGDepartmentChanged,
 }) => {
-  console.log(departmentColumns(organisationType));
-
   const ActiveDepartments = () => {
     return (
       <CustomTable
