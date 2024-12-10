@@ -1,8 +1,14 @@
 import { FormInstance } from "antd";
+import { ILabelValueProps } from "../Campuses/campuses";
+
+import { ILabelValueProps } from "../Campuses/campuses";
 
 export interface IEducationalData {
   name: string;
   code: string;
+  edu_unit_type?: string;
+  establishment_year: string;
+  campus_uid?: string;
 }
 
 export interface IEducationalUnitComponent {
@@ -13,8 +19,14 @@ export interface IEducationalUnitComponent {
   educationalUnitList: IEducationalUnitResponse[];
   isLoading: boolean;
   form: FormInstance;
+  campusList: ILabelValueProps[];
+  onCampusSelect: (val: string) => void;
+  establishmentYearOptions: ILabelValueProps[];
+  selectedCampus: string;
   handleOnSubmit: (values: ICourseCategoryType) => void;
-  initialValues: { name: string; code: string };
+  formName: string;
+  handleCampusChange: (e: string) => void;
+  handleOnSearch: (e: string) => void;
 }
 
 export interface IEducationalUnitModal {
@@ -22,9 +34,12 @@ export interface IEducationalUnitModal {
   form: FormInstance;
   formName: string;
   handleOnSubmit: (values: ICourseCategoryType) => void;
-  initialValues: IEducationalData | undefined;
   isDeleteAction?: boolean;
   orgName?: string;
+  campusList: ILabelValueProps[];
+  establishmentYearList: ILabelValueProps[];
+  handleCampusChange: (e: string) => void;
+  deleteEducationalUnitName?: string;
 }
 
 export interface IEducationalUnitActionPopOverContainer {
@@ -38,16 +53,24 @@ export interface IColumn {
   render?: (item: IEducationalUnitResponse) => JSX.Element;
 }
 
+export interface IAttributes {
+  campus_uid: string | null;
+  code: string;
+  edu_unit_type: string;
+  establishment_year: string | null;
+  is_deletable: boolean;
+  is_editable: boolean;
+  is_removable?: boolean;
+  name: string;
+  uid: string;
+  update_establishment_year_upto: string | null;
+}
+
 //Response
 export interface IEducationalUnitResponse {
   id: string;
   type: string;
-  attributes: {
-    uid: string;
-    name: string;
-    code: string;
-    is_removable?: boolean;
-  };
+  attributes: IAttributes;
 }
 
 export interface IEducationalUnitApiResponse {
@@ -74,4 +97,11 @@ export interface IEducationalUnitResponseData {
 //Request
 export interface IEducationalRequestData {
   educational_unit: IEducationalData;
+}
+
+export interface ICampusesRequestData {
+  name: string;
+  code: string;
+  establishment_year: string;
+  edu_unit_type: string;
 }

@@ -1,6 +1,6 @@
 import React from "react";
 
-import { AntdButton, AntdFlex, AntdInput, Typography } from "@/core/AntdWrappers";
+import { AntdButton, AntdFlex, AntdInput, AntdTypography, Typography } from "@/core/AntdWrappers";
 
 import CustomModal from "@/shared/CustomModal";
 import { CustomTable } from "@/shared/CustomTable";
@@ -12,7 +12,7 @@ import { ACADEMIC, NONACADEMIC } from "@/features/Settings/constants";
 
 import translator from "@/i18n/translator";
 
-import { IDepartmentComponent } from "@/features/Settings/Departments/department";
+import { IDepartmentComponent } from "@/features/Settings/Departments/department2";
 
 import { SETTINGS_ROUTES } from "@/utils/constants/routeConstants";
 import { SearchOutlined } from "@/core/AntdIconsWrappers";
@@ -40,17 +40,29 @@ const DepartmentsComponent: React.FC<IDepartmentComponent> = ({
   onEduUnitChanged,
   selectedClubbedVal,
   handleOnSearch,
+  handleShowPrefix,
+  handleRunProgram,
+  handleFirstYearUGDepartmentChanged,
 }) => {
-  // Update the search term state when the user types in the search bar
-
   const ActiveDepartments = () => {
     return (
       <CustomTable
-        isPagination={false}
+        isPagination={{
+          showQuickJumper: true,
+          showSizeChanger: true,
+          showTotal: (total, range) => (
+            <AntdFlex className="pagination-total" gap={15}>
+              <AntdTypography.Text>
+                {translator("employee.employeeRecord.showing")}
+                <AntdTypography.Text strong>{range[1]}</AntdTypography.Text> {translator("employee.employeeRecord.of")}{" "}
+                {total}
+              </AntdTypography.Text>
+            </AntdFlex>
+          ),
+        }}
         dataSource={filteredDepartments}
         columns={departmentColumns(organisationType)}
-        className="wp100 pt-1"
-        scroll={{ x: true }}
+        className="rs-org-scroll-table custom-pagination pt-1"
       />
     );
   };
@@ -58,11 +70,22 @@ const DepartmentsComponent: React.FC<IDepartmentComponent> = ({
   const ClosedDepartments = () => {
     return (
       <CustomTable
-        isPagination={false}
+        isPagination={{
+          showQuickJumper: true,
+          showSizeChanger: true,
+          showTotal: (total, range) => (
+            <AntdFlex className="pagination-total" gap={15}>
+              <AntdTypography.Text>
+                {translator("employee.employeeRecord.showing")}
+                <AntdTypography.Text strong>{range[1]}</AntdTypography.Text> {translator("employee.employeeRecord.of")}{" "}
+                {total}
+              </AntdTypography.Text>
+            </AntdFlex>
+          ),
+        }}
         dataSource={filteredDepartments}
         columns={departmentColumns(organisationType, true)}
-        className="wp100 pt-1"
-        scroll={{ x: true }}
+        className="rs-org-scroll-table custom-pagination pt-1"
       />
     );
   };
@@ -105,11 +128,22 @@ const DepartmentsComponent: React.FC<IDepartmentComponent> = ({
               </AntdButton>
             </AntdFlex>
             <CustomTable
-              isPagination={false}
+              isPagination={{
+                showQuickJumper: true,
+                showSizeChanger: true,
+                showTotal: (total, range) => (
+                  <AntdFlex className="pagination-total" gap={15}>
+                    <AntdTypography.Text>
+                      {translator("employee.employeeRecord.showing")}
+                      <AntdTypography.Text strong>{range[1]}</AntdTypography.Text>{" "}
+                      {translator("employee.employeeRecord.of")} {total}
+                    </AntdTypography.Text>
+                  </AntdFlex>
+                ),
+              }}
               dataSource={filteredDepartments} // Use filtered data here
               columns={nonAcaDepartmentColumns(organisationType)}
               className="wp100"
-              scroll={{ x: true }}
             />
           </AntdFlex>
         );
@@ -190,6 +224,9 @@ const DepartmentsComponent: React.FC<IDepartmentComponent> = ({
             organisationType={organisationType}
             onEduUnitChanged={onEduUnitChanged}
             selectedClubbedVal={selectedClubbedVal}
+            handleShowPrefix={handleShowPrefix}
+            handleRunProgram={handleRunProgram}
+            handleFirstYearUGDepartmentChanged={handleFirstYearUGDepartmentChanged}
           />
         </CustomModal>
       )}

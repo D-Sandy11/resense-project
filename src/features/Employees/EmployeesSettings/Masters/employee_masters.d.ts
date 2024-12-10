@@ -347,3 +347,16 @@ export interface IErrorResponse {
   status: number;
   data: Record<string, string[] | string>;
 }
+
+export interface IValueLabel {
+  value: string;
+  label: string;
+}
+
+export interface IGenderDropdownData {
+  success: boolean;
+  data: {
+    gender_list: IValueLabel[];
+  };
+  message: string;
+}

@@ -65,3 +65,39 @@ export const CREATE = "create";
 export const UPDATE = "update";
 export const DRAFT = "draft";
 export const SAVEANDNEXT = "save_and_next";
+
+export const DATA_KEYS = {
+  //step 1
+  EDUCATIONAL_UNIT: "edu_unit_uid",
+  PROGRAM_NAME: "name",
+  PROGRAM_TYPE: "program_type",
+  EDUCATION_LEVEL: "edu_level",
+  DEPARTMENT: "dept_uid",
+  MAP_TO_PARENT_PROGRAM: "parent_program_uid",
+  FACULTY_OF_STUDY: "faculty_of_study_uid",
+  SUB_FACULTY_OF_STUDY: "sub_faculty_of_study",
+  INSTITUTE_PROGRAM_CODE: "institute_program_code",
+  BLUNODE_PROGRAM_CODE: "blunode_program_code",
+  IS_BLUNODE_PROGRAM_CODE: "system_generated_blunode_program_code",
+  FY_ACADEMICS_APPLICABLE: "first_year_dept_applicable",
+  BRANCH_TRANSFER_APPLICABLE: "branch_transfer_applicable",
+  COMMENCEMENT_YEAR: "commencement_year",
+  LABEL_STUDENYT_ENROLL_NO: "student_enroll_label",
+  CBCS_OR_ELECTIVE_COURSE: "cbcs_implementation",
+  YEAR_OF_IMPLEMENTATION: "cbcs_implementation_year",
+  DOCUMENT: "documents", //"cbcs_doc_url",
+  CLOSURE_YEAR: "closure_year",
+  IS_MAP_TO_BOS_PROGRAM: "mapped_to_bos_program",
+  BOS_PROGRAM: "bos_program_uid", //"bos_program",
+
+  // step 2
+  PROGRAM_STRUCTURE: "program_structure_uid",
+  TERM_DISPLAY_PREFERENCE: "term_display_pref",
+
+  //Step 3
+  MULTIPLE_EXIT: "multiple_exit",
+  AE_PATTERN: "ae_pattern",
+  HONORS: "honors",
+  DOUBLE_MINOR: "double_minor",
+  YEARS_DATA: "years_data",
+};

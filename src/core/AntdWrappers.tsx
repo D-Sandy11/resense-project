@@ -38,6 +38,7 @@ import {
   Badge,
   Breadcrumb,
   AutoComplete,
+  TimePicker,
 } from "antd";
 
 import {
@@ -75,6 +76,12 @@ const DatePicker: React.FC<DatePickerProps> = (props) => {
   const { className, ...restProps } = props;
   return <AntdDatePicker className={`rs-org-date-picker ${className}`} {...restProps} />;
 };
+
+const AntdTimePicker: React.FC<DatePickerProps> = (props) => {
+  const { className, ...restProps } = props;
+  return <TimePicker className={`rs-org-date-picker ${className}`} {...restProps} />;
+};
+
 // const Select: React.FC<SelectProps> = (props) => <AntdSelect {...props} />;
 const Checkbox: React.FC<CheckboxProps> = (props) => <AntdCheckbox className="rs-org-checkbox" {...props} />;
 // const DatePicker: React.FC<DatePickerProps> = (props) => <AntdDatePicker {...props} />;
@@ -87,6 +94,7 @@ export { Col as AntdCol };
 export { Switch as AntdSwitch };
 export { Checkbox as AntdCheckbox };
 export { DatePicker as AntdDatePicker };
+export { AntdTimePicker };
 export { Form as AntdForm };
 export { Input as AntdInput };
 export { Button as AntdButton };

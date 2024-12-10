@@ -20,6 +20,7 @@ import ProgramInfoModal from "../../Shared/components/ProgramInfoModal";
 
 import { useFetchProgramStructureConstantsQuery } from "@/features/Settings/AcademicMasters/ProgramStructures/api";
 import {
+  useFetchBosProgramDataQuery,
   //programApi
   useFetchCommYearOptionsQuery,
   useFetchEducationalUnitOptionsQuery,
@@ -47,11 +48,14 @@ import { DELETE_BUTTON } from "@/assets/all-svg";
 //import { IUploadedFile } from "../../program";
 import { s3ClientSingleton } from "@/shared/DigitalOceanDocsUtils/Containers/S3Client";
 import { useDeleteDocumentsMutation } from "@/shared/DigitalOceanDocsUtils/api";
+import { processProgramQualTitle, updatedFormValuesOnBosChange } from "../../utils";
 
 const {
   PROGRAM_NAME,
   SUB_FACULTY_OF_STUDY,
   FACULTY_OF_STUDY,
+  EDUCATIONAL_UNIT,
+  DEPARTMENT,
   IS_BLUNODE_PROGRAM_CODE,
   BLUNODE_PROGRAM_CODE,
   EDUCATION_LEVEL,
@@ -144,6 +148,14 @@ const InstituteProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, 
     selectedCommencementYear
       ? {
           year: selectedCommencementYear,
+        }
+      : skipToken,
+  );
+
+  const { data: selectedBosProgramData, isFetching: isBosProgramFetching } = useFetchBosProgramDataQuery(
+    selectedBosProgram
+      ? {
+          uid: selectedBosProgram,
         }
       : skipToken,
   );
@@ -312,6 +324,29 @@ const InstituteProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, 
       toggleDeleteDocModal();
     }
   };
+
+  const updateFormDataOnBosChange = (selectedBosProgramData: any) => {
+    const educationUnits = form.getFieldValue(EDUCATIONAL_UNIT);
+    const department = form.getFieldValue(DEPARTMENT);
+
+    const programData = selectedBosProgramData.data?.attributes;
+    const processedData = processProgramQualTitle(selectedBosProgramData?.data);
+
+    const newInitialValues = updatedFormValuesOnBosChange(programData, processedData);
+
+    if (!isViewMode && !(isActiveStatus || isInactiveStatus)) {
+      form.setFieldsValue(newInitialValues);
+    }
+
+    form.setFieldValue(EDUCATIONAL_UNIT, educationUnits);
+    form.setFieldValue(DEPARTMENT, department);
+  };
+
+  useEffect(() => {
+    if (selectedBosProgramData && !isBosProgramFetching) {
+      updateFormDataOnBosChange(selectedBosProgramData);
+    }
+  }, [selectedBosProgramData, isBosProgramFetching, form]);
 
   // Then modify the function to use attributes:
   const handleRemoveFile = (file: any) => {

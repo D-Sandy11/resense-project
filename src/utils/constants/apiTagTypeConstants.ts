@@ -38,6 +38,7 @@ export const API_TAG_TYPES = {
   FETCH_BOS_MINORS: "fetchBOSMinors",
   BOS_MINORS: "bosMinors",
   MINORS_API: "minors",
+  DAYFORMAT_SETTINGS: "dayformatSettings",
   SINGLE_UPDATE_SCHEME: "singleUpdateScheme",
   BATCH_SCHEME_MAPPING_TAG: "batchSchemeMapping",
   SYSTEM_CONSTANT_LIST: "systemConstantList",
@@ -46,4 +47,5 @@ export const API_TAG_TYPES = {
   GENDERS: "gender",
   DESIGNATIONS: "designation",
   APPOINTMENT_TYPES: "appointment",
+  EMPLOYEE_BASIC_DETAILS: "employeeBasicDetails",
 };

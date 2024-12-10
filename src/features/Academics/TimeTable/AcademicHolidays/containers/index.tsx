@@ -68,10 +68,14 @@ const AcademicHolidaysContainer = () => {
 
   const toggleModal = () => setIsModalOpen(!isModalOpen);
   const { data: educationalUnitData } = useSelectEducationaUnitListQuery(orgType === UNIVERSITY ? null : skipToken);
-  const { data, isLoading } = useGetHolidaysQuery({
-    calendar_year: selectedCalendarYear,
-    edu_unit_uid: selectedEducationalUnit,
-  });
+  const { data, isLoading } = useGetHolidaysQuery(
+    selectedCalendarYear && selectedEducationalUnit
+      ? {
+          calendar_year: selectedCalendarYear,
+          edu_unit_uid: selectedEducationalUnit,
+        }
+      : skipToken,
+  );
   const toggleBulkCreateModal = () => setIsBulkCreateModalOpen(!isBulkCreateModalOpen);
   const handleBulkCreateSelectedStep = () => setIsBulkCreateStep1(!isBulkCreateStep1);
 
@@ -254,7 +258,11 @@ const AcademicHolidaysContainer = () => {
       if (value?.status === "fulfilled") {
         const startYear = value.data?.data?.attributes?.starting_academic_year?.slice(0, 4);
         if (startYear) {
-          setEstablishmentYearsOptions(getCalendarYearOptions(startYear));
+          const calendarYearOptions = getCalendarYearOptions(startYear);
+          setEstablishmentYearsOptions(calendarYearOptions);
+          if (calendarYearOptions?.length) {
+            setSelectedCalendarYear(calendarYearOptions[0].value);
+          }
         } else {
           setIsEstablishmentYearNull(true);
           store.dispatch(setNotification({ type: ERROR, message: translator("academicHolidays.notAvailable") }));
@@ -266,6 +274,10 @@ const AcademicHolidaysContainer = () => {
   useEffect(() => {
     setDateRange(getMinMaxDateRangeBasedOnYear(calendarYear));
   }, [calendarYear]);
+
+  useEffect(() => {
+    if (educationalUnitData) setSelectedEducationalUnit(educationalUnitData.data.educational_unit_list[0].value);
+  }, [educationalUnitData]);
 
   return (
     <AcademicHolidaysComponent

@@ -96,6 +96,7 @@ interface IProgramInfoModal {
   bosProgramOptions?: ISelectOption[];
   isCBCSCheck: boolean;
   form: any;
+  handleOnBosProgramChange?: (value: string) => void;
 }
 const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
   programTypesOptions,
@@ -138,6 +139,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
   bosProgramOptions,
   isCBCSCheck,
   form,
+  handleOnBosProgramChange,
 }) => {
   //To check if FyAcademicsApplicable applicable or not
   const isFyAcademicsApplicable = selectedEducationLevel === UG_KEY;
@@ -344,7 +346,11 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                   ]}
                   validateTrigger={["onBlur", "onChange"]}
                 >
-                  <AntdSelect disabled={isEditMode || isViewMode} options={bosProgramOptions} />
+                  <AntdSelect
+                    disabled={isEditMode || isViewMode}
+                    options={bosProgramOptions}
+                    onChange={handleOnBosProgramChange}
+                  />
                 </AntdForm.Item>
               </AntdCol>
             )}
@@ -542,7 +548,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
                 ]}
               >
                 <AntdRadio.Group
-                  disabled={isEditMode || isViewMode || isMappedWithBosProgram}
+                  disabled={isEditMode || isViewMode}
                   onChange={() => {
                     handleBlunodeProgramChanged();
                   }}
@@ -584,7 +590,7 @@ const ProgramInfoModal: React.FC<IProgramInfoModal> = ({
               >
                 <AntdInput
                   className="mt-1.5"
-                  disabled={isEditMode || isViewMode || isMappedWithBosProgram}
+                  disabled={isEditMode || isViewMode}
                   placeholder={translator("settings.program.programInfo.placeholder.programCode")}
                   onBlur={handleOnManualProgramCode}
                 />

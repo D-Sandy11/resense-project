@@ -92,7 +92,7 @@ export const getCalendarYearOptions = (startYearString: string) => {
   for (let year = startYear; year <= currentYear; year++) {
     yearsArray.push({ label: year.toString(), value: year.toString() });
   }
-  return yearsArray;
+  return yearsArray?.reverse();
 };
 
 export const academicHolidaysBukColumns: () => IAcademicHolidaysColumns[] = () => [

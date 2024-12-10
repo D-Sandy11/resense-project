@@ -6,13 +6,8 @@ import translator from "@/i18n/translator";
 
 import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
 import { DELETE, EDIT } from "@/features/Settings/constants";
-import { IColumn, IEducationalData, IEducationalUnitResponse } from "@/features/Settings/EducationalUnit/educational";
+import { IColumn, IEducationalUnitResponse } from "@/features/Settings/EducationalUnit/educational";
 import { educationalUnitCodeRegex } from "@/utils/constants/validateConstant";
-
-export const initialValues: IEducationalData = {
-  name: "",
-  code: "",
-};
 
 export const validationSchema = Yup.object({
   name: Yup.string().required("settings.educationalUnit.modal.nameRequired"),
@@ -33,7 +28,12 @@ export const columns: () => IColumn[] = () => [
     key: "code",
   },
   {
-    title: translator("settings.educationalUnit.table.columnActionTitle"),
+    title: translator("settings.educationalUnit.table.establishmentYearTitle"),
+    dataIndex: ["attributes", "establishment_year"],
+    key: "establishment_year",
+  },
+  {
+    title: "",
     key: "action",
     render: (item: IEducationalUnitResponse) => <EducationalUnitActionPopOverContainer item={item} />,
   },
@@ -59,4 +59,13 @@ export const educationalActionList = (isDeletable: boolean = false): IAction[] =
   } else {
     return actionList.filter((ele) => ele.key !== DELETE);
   }
+};
+
+export const getCampusList = (data: IEducationalUnitResponse[]) => {
+  const options: { label: string; value: string }[] = [];
+  data.map((ele) => {
+    const label = ele.attributes.code + " - " + ele.attributes.name;
+    options.push({ label, value: ele.attributes.uid });
+  });
+  return options;
 };

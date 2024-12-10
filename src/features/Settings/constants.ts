@@ -26,6 +26,8 @@ export const RESEND_INVITATION = "resendInvitation";
 export const CANCEL_INVITATION = "cancelInvitation";
 export const CLOSE_PROGRAM = "closeProgram";
 export const EDIT_CLOSE_PROGRAM = "editCloseProgram";
+export const CAMPUS = "campus";
+export const EDUCATIONAL_UNIT = "educational_unit";
 
 export const SET = "set";
 export const VIEW = "view";

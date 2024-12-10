@@ -131,3 +131,16 @@ export interface IBulkCreateUploadAndInstructionsModal {
   handleOnDownload: () => Promise<void>;
   handleFileUpload: (info: UploadChangeParam<UploadFile<File>>) => Promise<void>;
 }
+
+export interface IValueLabel {
+  value: string;
+  label: string;
+}
+
+export interface ISalutationDropdownData {
+  success: boolean;
+  data: {
+    salutation_list: IValueLabel[];
+  };
+  message: string;
+}
