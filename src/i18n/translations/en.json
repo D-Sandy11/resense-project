@@ -128,7 +128,7 @@
       "editStartingAcademicYear": "Edit Starting Academic Year",
       "editEducationLevelDetails": "Edit Education Level Details- Active from",
       "eduLevelOffer": "Education Level Offered",
-      "name": "Name",
+      "name": "Name & Logo",
       "uniInstName": "University/Institute Name",
       "displayName": "Display Name",
       "address": "Address",
@@ -1737,8 +1737,8 @@
       "weeklyoff": "Please Select Weekly Off"
     },
     "label": {
-      "active": "Active Day Formats" ,
-      "inActive":"Inactive Day Formats"
+      "active": "Active Day Formats",
+      "inActive": "Inactive Day Formats"
     },
     "tableHeadings": {
       "type": "Session/ Recess",

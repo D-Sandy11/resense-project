@@ -20,7 +20,7 @@ const appLayout = (wrappedComponent: React.ReactNode, isHeader: boolean, isSideb
             <CustomHeader />
           </Header>
         )}
-        <AntdLayout className="d-flex flex-column flex-1 ovf-y">
+        <AntdLayout className="d-flex flex-column flex-1 ovf-y pb-1 px-1">
           {isSidebar && (
             <Sider
               trigger={null}
