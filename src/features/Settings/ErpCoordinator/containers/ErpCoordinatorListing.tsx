@@ -59,7 +59,6 @@ const defaultContextValue: IFileListContext = {
   handleDeleteFile: () => {},
 };
 
-// eslint-disable-next-line react-refresh/only-export-components
 export const FileListContext = createContext(defaultContextValue);
 
 const ErpCoordinatorsListing: React.FC = () => {

@@ -5,6 +5,7 @@ import React, { useState } from "react";
 import UniversityComponentModal from "@/features/VisionAndMission/UniversityInstituteLevel/components/UniversityComponentModal";
 import UniversityActionPopOver from "@/features/VisionAndMission/UniversityInstituteLevel/containers/ActionPopOverContainer";
 import DownloadReportModal from "@/features/VisionAndMission/UniversityInstituteLevel/components/DownloadReportModal";
+import FilesListPopover from "@/features/VisionAndMission/Shared/FilesListPopover";
 
 import {
   AntdButton,
@@ -189,6 +190,12 @@ const UniverSityInstituteComponent: React.FC<IUniverSityInstituteComponentProps>
                       <Text className="rs-org-collapse-head-text fs-3 fw-medium">to</Text>
                       <Text className="rs-org-collapse-head-text fs-3 fw-medium">{`${item.attributes.to_year}`}</Text>
                     </AntdSpace>
+                    <FilesListPopover
+                      filesListArray={filesListArray}
+                      item={item}
+                      handleDownloadFile={handleDownloadFile}
+                      handleViewFileClick={handleViewFileClick}
+                    />
                     <UniversityActionPopOver item={item} />
                   </AntdFlex>
                 }
