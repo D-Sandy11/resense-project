@@ -1410,6 +1410,9 @@
       "createAddress": "Create Address",
       "editAddress": "Edit Address",
       "noAddressPresent": "No address found. Add one to proceed."
+    },
+    "technicalSkill": {
+      "technicalSkill": "Technical Skills"
     }
   },
   "customPreviewAndImport": {
@@ -1737,8 +1740,8 @@
       "weeklyoff": "Please Select Weekly Off"
     },
     "label": {
-      "active": "Active Day Formats" ,
-      "inActive":"Inactive Day Formats"
+      "active": "Active Day Formats",
+      "inActive": "Inactive Day Formats"
     },
     "tableHeadings": {
       "type": "Session/ Recess",

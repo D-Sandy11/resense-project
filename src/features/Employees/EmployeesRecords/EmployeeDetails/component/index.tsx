@@ -16,6 +16,7 @@ const { Title } = AntdTypography;
 const LazyEmployeeBasicDetailsContainer = lazy(() => import("../BasicDetails/container"));
 const LazyEmployeePersonalDetailsContainer = lazy(() => import("../PersonalDetails/container"));
 const LazyEmployeeAddressContainer = lazy(() => import("../Address/container"));
+const LazyTechnicalSkillContainer = lazy(() => import("../TechnicalSkills/Container"));
 
 const EmployeeDetailsComponent: React.FC = () => {
   const navigate = useNavigate();
@@ -56,6 +57,17 @@ const EmployeeDetailsComponent: React.FC = () => {
         <>
           <Suspense fallback={<CustomSpinner />}>
             <LazyEmployeeAddressContainer />
+          </Suspense>
+        </>
+      ),
+    },
+    {
+      key: "technicalSkillTab",
+      label: translator("employee.technicalSkill.technicalSkill"),
+      children: (
+        <>
+          <Suspense fallback={<CustomSpinner />}>
+            <LazyTechnicalSkillContainer />
           </Suspense>
         </>
       ),
