@@ -57,7 +57,7 @@ export const departmentColumns = (organisationType: string, isClosedDepartment: 
   ];
 
   if (isClosedDepartment) {
-    columns.splice(7, 0, {
+    columns.splice(6, 0, {
       title: translator("settings.departments.closureYear"),
       dataIndex: ["attributes", "closure_year"],
       key: "closureYear",
