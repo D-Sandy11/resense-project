@@ -11,6 +11,19 @@ export interface IDepartmentColumn {
   has_program: boolean;
 }
 
+export interface IDeptColumns {
+  key: string;
+  title: string;
+  dataIndex?: string[] | string;
+  fixed?: "left" | "right" | boolean;
+  sorter?: boolean;
+  width?: number;
+  checked?: boolean;
+  visibility?: "default" | "freeze" | "selectable";
+  filters?: { text: string; value: string }[];
+  render?: (item: string | string[]) => JSX.Element[];
+}
+
 export interface INonAcaDemicDepartmentColumn {
   departmentName: string;
 }

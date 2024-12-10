@@ -23,7 +23,7 @@ const educationalUnitApi = createApi({
         url: `${EDUCATIONAL_UNIT_URL}?filter[edu_unit_type]=${type}&campus_uid=${campus_uid}`,
         method: GET,
       }),
-      providesTags: [EDUCATIONAL_UNIT_LIST],
+      providesTags: [EDUCATIONAL_UNIT_LIST, "departmentList"],
     }),
     createEducationalUnit: builder.mutation<void, IEducationalRequestData | ICampusesRequestData>({
       query: (data) => ({

@@ -11,6 +11,15 @@ import { EDIT, DELETE, CLOSE_PROGRAM, ACADEMIC, CLOSED_DEPARMENTS } from "@/feat
 
 import translator from "@/i18n/translator";
 import { departmentCodeRegex } from "@/utils/constants/validateConstant";
+import { FREEZE, RIGHT } from "@/shared/CustomColumnSelector/constants";
+
+const onCellStyle = (minWidth: number) => ({
+  onCell: () => ({
+    style: {
+      minWidth: minWidth,
+    },
+  }),
+});
 
 export const departmentColumns = (organisationType: string, isClosedDepartment: boolean = false) => {
   const columns = [
@@ -50,14 +59,18 @@ export const departmentColumns = (organisationType: string, isClosedDepartment: 
       render: (item: string) => (item == null ? "-" : item),
     },
     {
-      title: "",
+      title: translator("timetable.coulmnTitle.action"),
       key: "action",
+      fixed: RIGHT,
+      visibility: FREEZE,
+      checked: true,
+      ...onCellStyle(1),
       render: (item: IDepartment) => <ActionPopoverContainer item={item} />,
     },
   ];
 
   if (isClosedDepartment) {
-    columns.splice(7, 0, {
+    columns.splice(6, 0, {
       title: translator("settings.departments.closureYear"),
       dataIndex: ["attributes", "closure_year"],
       key: "closureYear",
@@ -93,8 +106,11 @@ export const nonAcaDepartmentColumns = (organisationType: string) => {
       key: "departmentCode",
     },
     {
-      title: "",
+      title: translator("timetable.coulmnTitle.action"),
       key: "action",
+      visibility: FREEZE,
+      checked: true,
+      // fixed: RIGHT,
       render: (item: IDepartment) => <ActionPopoverContainer item={item} />,
     },
   ];

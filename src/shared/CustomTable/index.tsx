@@ -8,7 +8,7 @@ import { IsubFacultyData } from "@/features/Settings/settings";
 import { IAdminColumn, IAdminItem } from "@/features/Settings/Admins/admins";
 import { ITermDataTransformed, ItermDuration } from "@/features/Settings/TermDuration/termDuration";
 import {
-  IDepartmentColumn,
+  IDeptColumns,
   INonAcaDemicDepartmentColumn,
   IDepartment,
   IDepartmentAttributes,
@@ -72,10 +72,9 @@ type ICommonType =
   | IAllAccounts
   | IAcademicDetails
   | IUser
-  | IDepartmentColumn
+  | IDeptColumns
   | INonAcaDemicDepartmentColumn
   | IUser
-  | IDepartmentColumn
   | INonAcaDemicDepartmentColumn
   | IAdminColumn
   | IUser
