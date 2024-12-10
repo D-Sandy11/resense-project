@@ -10,7 +10,6 @@ import { RootState } from "@/redux/store";
 import {
   useDeleteEducationalUnitMutation,
   useFetchEducationalUnitListQuery,
-  useLazyGetCampusDetailQuery,
   useShowEducationalUnitQuery,
   useUpdateEducationalUnitMutation,
 } from "@/features/Settings/EducationalUnit/api";
@@ -40,7 +39,10 @@ const EducationalUnitActionPopOverContainer: React.FC<IEducationalUnitActionPopO
 
   // Create new educational unit modal state and toggle function
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const toggleModal = () => setIsModalOpen(!isModalOpen);
+  const toggleModal = () => {
+    setIsModalOpen(!isModalOpen);
+    // form.resetFields();
+  };
 
   const { data: campusList } = useFetchEducationalUnitListQuery({ type: CAMPUS });
 
@@ -60,9 +62,13 @@ const EducationalUnitActionPopOverContainer: React.FC<IEducationalUnitActionPopO
   // Delete faculty of study mutation
   const [deleteEducationalUnitMutation] = useDeleteEducationalUnitMutation();
 
+  const [educationUnitChanged, setEducationUnitChanged] = useState(item.attributes.uid);
+
   //fetch particular Educational Unit data
-  const { data: educationalUnit } = useShowEducationalUnitQuery(isModalOpen ? { uid: item.attributes.uid } : skipToken);
-  const [triggerCampusFetch, campusData] = useLazyGetCampusDetailQuery();
+  const { data: educationalUnit } = useShowEducationalUnitQuery(
+    isModalOpen ? { uid: educationUnitChanged } : skipToken,
+  );
+  // const [triggerCampusFetch, campusData] = useLazyGetCampusDetailQuery();
 
   // Create a form For Edit instance
   const [form] = AntdForm.useForm();
@@ -71,18 +77,15 @@ const EducationalUnitActionPopOverContainer: React.FC<IEducationalUnitActionPopO
   const isDeleteAction = selectedAction === DELETE;
 
   useEffect(() => {
-    if (educationalUnit) {
+    if (educationalUnit && educationalUnit.data.attributes.campus_uid === item.attributes.campus_uid) {
       form.setFieldsValue({
         name: educationalUnit.data.attributes.name,
         code: educationalUnit.data.attributes.code,
         establishment_year: educationalUnit.data.attributes.establishment_year,
         campus_uid: educationalUnit.data.attributes.campus_uid,
       });
-      if (isModalOpen) {
-        triggerCampusFetch({ uid: educationalUnit.data.attributes.campus_uid as string });
-      }
     }
-  }, [educationalUnit, form, isModalOpen]);
+  }, [educationalUnit]);
 
   //On Update Button Click Event
   const handleOnUpdate = async (values: IEducationalData) => {
@@ -134,27 +137,27 @@ const EducationalUnitActionPopOverContainer: React.FC<IEducationalUnitActionPopO
   };
 
   const handleCampusChange = (e: string) => {
-    triggerCampusFetch({ uid: e });
+    setEducationUnitChanged(e);
     form.setFieldsValue({ establishment_year: "" });
   };
 
   const establishmentYearOptions = useMemo(() => {
     let startDate = "";
     let endDate = "";
-    if (campusData?.data?.data?.attributes) {
-      startDate = (campusData?.data?.data?.attributes?.establishment_year as string)?.slice(0, 4);
-      endDate = (campusData?.data?.data?.attributes?.update_establishment_year_upto as string) || "";
+    if (educationalUnit?.data?.attributes) {
+      startDate = (educationalUnit?.data?.attributes?.establishment_year as string)?.slice(0, 4);
+      endDate = (educationalUnit?.data?.attributes?.update_establishment_year_upto as string) || "";
     } else {
       startDate = (item.attributes.establishment_year as string).slice(0, 4);
     }
     return getCalendarYearOptions(startDate, endDate);
-  }, [campusData]);
+  }, [educationalUnit]);
 
   return (
     <NewCustomActionPopoverComponent
       formName={formName}
       form={form}
-      actionListArray={educationalActionList(item?.attributes?.is_removable)}
+      actionListArray={educationalActionList(item?.attributes?.is_deletable, item?.attributes?.is_editable)}
       isOpen={isOpen}
       selectedAction={selectedAction || ""}
       togglePopoverOpen={togglePopoverOpen}

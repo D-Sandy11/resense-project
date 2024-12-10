@@ -8,7 +8,6 @@ import { Rule } from "antd/es/form";
 import translator from "@/i18n/translator";
 
 import { UNIVERSITY } from "@/features/Settings/constants";
-import { RIGHT } from "@/shared/CustomColumnSelector/constants";
 import {
   IAcademicHolidaysColumns,
   ISelctListProps,
@@ -97,7 +96,7 @@ export const getCalendarYearOptions = (startYearString: string) => {
 
 export const academicHolidaysBukColumns: () => IAcademicHolidaysColumns[] = () => [
   {
-    title: translator("academicHolidays.labels.calendarYear"),
+    title: translator("academicHolidays.labels.holiday"),
     dataIndex: ["attributes", "name"],
     key: "general_session",
   },
@@ -107,10 +106,12 @@ export const academicHolidaysBukColumns: () => IAcademicHolidaysColumns[] = () =
     key: "date",
   },
   {
-    title: "",
-    dataIndex: "action",
-    key: "action",
-    fixed: RIGHT,
+    title: translator("timetable.coulmnTitle.action"),
+    key: "operation",
+    // fixed: RIGHT,
+    // visibility: FREEZE,
+    // checked: true,
+    // width: 60,
     ...onCellStyle(60),
     render: (_: string, record: IEditResponseData) => {
       if (record) {

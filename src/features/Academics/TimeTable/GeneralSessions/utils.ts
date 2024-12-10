@@ -29,7 +29,7 @@ export const categoryColumns: () => IGeneralSessionColumns[] = () => [
     key: "general_session",
   },
   {
-    title: "",
+    title: translator("timetable.coulmnTitle.action"),
     dataIndex: "action",
     key: "action",
     render: (_: string, record: IResponseData) => React.createElement(CourseCategoryActionPopOver, { item: record }),

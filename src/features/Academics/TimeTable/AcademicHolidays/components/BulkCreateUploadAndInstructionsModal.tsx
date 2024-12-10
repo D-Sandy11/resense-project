@@ -113,7 +113,12 @@ const BulkCreateUploadAndInstructionsModal: React.FC<IBulkCreateUploadAndInstruc
                     />
                     <Text className="text-upload">
                       {translator("employee.employeeRecord.modal.uploadDataListText1")}
-                      <AntdButton className="template" type="link" onClick={handleOnDownload}>
+                      <AntdButton
+                        disabled={isImportBtnDisabled}
+                        className="template"
+                        type="link"
+                        onClick={handleOnDownload}
+                      >
                         {translator("employee.employeeRecord.modal.excelTemplateText")}
                       </AntdButton>
                     </Text>
