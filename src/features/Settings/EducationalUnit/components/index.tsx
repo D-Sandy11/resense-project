@@ -68,7 +68,7 @@ const EducationalUnitComponent: React.FC<IEducationalUnitComponent> = ({
         </AntdButton>
       </AntdFlex>
       <AntdFlex className="rs-page-content flex-1 ovf-y flex-column">
-        <AntdFlex className="rs-card bg-light">
+        <AntdFlex className="rs-card bg-light p-1">
           <AntdFlex className="flex-1 ovf-auto">
             <CustomTable
               isLoading={isLoading}
