@@ -11,8 +11,8 @@ import { IDocument } from "../DepartmentLevel/department";
 const { Text } = AntdTypography;
 
 interface IFilesListPopover {
-  filesListArray: any;
-  item: any;
+  filesListArray: any; //TODO
+  item: any; //TODO
   handleDownloadFile: (filePath: string) => void;
   handleViewFileClick: (doc: string) => void;
 }
@@ -30,46 +30,44 @@ const FilesListPopover: React.FC<IFilesListPopover> = ({
   };
 
   return (
-    <div>
-      <Popover
-        placement="topLeft"
-        content={
-          <AntdFlex vertical>
-            {Object.entries(filesListArray)?.map(([f_uid, files]) => {
-              const documents = files as IDocument[];
+    <Popover
+      placement="topLeft"
+      content={
+        <AntdFlex vertical>
+          {Object.entries(filesListArray)?.map(([f_uid, files]) => {
+            const documents = files as IDocument[];
 
-              return documents.map((fileUrl: IDocument) => {
-                if (f_uid !== item?.attributes?.uid) return null;
+            return documents.map((fileUrl: IDocument, index) => {
+              if (f_uid !== item?.attributes?.uid) return null;
 
-                return (
-                  <li key={fileUrl.attributes.url} className="pb-0.5">
-                    <AntdSpace>
-                      <Text
-                        className="fs-3"
-                        style={{ width: 200 }}
-                        ellipsis={{ tooltip: `${fileUrl.attributes.file_name}` }}
-                      >
-                        {fileUrl.attributes.file_name}
-                      </Text>
-                      <AntdButton icon={<EyeOutlined />} onClick={() => handleViewFileClick(fileUrl.attributes.url)} />
-                      <AntdButton
-                        icon={<DownloadOutlined />}
-                        onClick={() => handleDownloadFile(fileUrl.attributes.url)}
-                      />
-                    </AntdSpace>
-                  </li>
-                );
-              });
-            })}
-          </AntdFlex>
-        }
-        trigger="click"
-        open={open}
-        onOpenChange={handleOpenChange}
-      >
-        <PaperClipOutlined />
-      </Popover>
-    </div>
+              return (
+                <li key={fileUrl.attributes.url} className={`${index === documents?.length - 1 ? "" : "pb-0.5"}`}>
+                  <AntdSpace>
+                    <Text
+                      className="fs-2"
+                      style={{ width: 200 }}
+                      ellipsis={{ tooltip: `${fileUrl.attributes.file_name}` }}
+                    >
+                      {fileUrl.attributes.file_name}
+                    </Text>
+                    <AntdButton icon={<EyeOutlined />} onClick={() => handleViewFileClick(fileUrl.attributes.url)} />
+                    <AntdButton
+                      icon={<DownloadOutlined />}
+                      onClick={() => handleDownloadFile(fileUrl.attributes.url)}
+                    />
+                  </AntdSpace>
+                </li>
+              );
+            });
+          })}
+        </AntdFlex>
+      }
+      trigger="click"
+      open={open}
+      onOpenChange={handleOpenChange}
+    >
+      <PaperClipOutlined />
+    </Popover>
   );
 };
 
