@@ -98,7 +98,7 @@ const departmentsApi = createApi({
     }),
     fetchCommencementYear: builder.query<ICommencementYearDetails, { uid: string }>({
       query: ({ uid }) => ({
-        url: `${FETCH_EDU_FACULTY_COMMENCEMENT_YEAR_URL}?type=commencement_year&edu_level=${uid}`,
+        url: `${FETCH_EDU_FACULTY_COMMENCEMENT_YEAR_URL}?type=commencement_year&${uid}`,
         method: GET,
       }),
     }),
