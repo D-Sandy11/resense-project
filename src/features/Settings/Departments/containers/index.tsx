@@ -21,7 +21,7 @@ import {
   mapEduLevels,
   mapFaculty,
 } from "@/features/Settings/Departments/utils";
-import { ACADEMIC, ACTIVE, CLOSED_DEPARMENTS, NONACADEMIC } from "@/features/Settings/constants";
+import { ACADEMIC, ACTIVE, CLOSED_DEPARMENTS, NONACADEMIC, UNIVERSITY } from "@/features/Settings/constants";
 import { mapValuesWithLabelsForDeparments } from "@/utils/mapKeyWithLabels";
 
 import {
@@ -33,13 +33,13 @@ import {
 import { useAppDispatch, useAppSelector } from "@/redux/reduxHooks";
 import { RootState } from "@/redux/store";
 import { skipToken } from "@reduxjs/toolkit/query";
-import { getCalendarYearOptions } from "@/features/Settings/Campuses/utils";
 
 const Departments: React.FC = () => {
   const dispatch = useAppDispatch();
   const {
     data: { attributes },
   } = useAppSelector((state: RootState) => state.login);
+  const orgType = attributes.organisation_type;
 
   const [activeView, setActiveView] = useState(ACADEMIC);
   const [isCreateAcademicModalOpen, setIsCreateAcademicModalOpen] = useState(false);
@@ -49,6 +49,7 @@ const Departments: React.FC = () => {
   const [nonAcademicDeptList, setNonAcademicDeptList] = useState<IDepartment[]>([]);
 
   const [eduLevel, setEduLevel] = useState("");
+  const [eduUnitUid, setEduUnitUid] = useState("");
   const [eduLevelData, seteduLevelData] = useState<Array<{ value: string; label: string }>>([]);
   const [educationalUnitData, setEducationalUnitData] = useState<Array<{ value: string; label: string }>>([]);
   const [facultyData, setFacultyData] = useState<Array<{ value: string; label: string }>>([]);
@@ -75,16 +76,16 @@ const Departments: React.FC = () => {
 
   // query to load commencement data
   const { data: commencementYearDetails } = useFetchCommencementYearQuery(
-    eduLevel
+    eduLevel || eduUnitUid
       ? {
-          uid: eduLevel,
+          uid: orgType !== UNIVERSITY ? `edu_level=${eduLevel}` : `edu_unit_uid=${eduUnitUid}`,
         }
       : skipToken,
   );
 
   const commencementYear = useMemo(() => {
     if (commencementYearDetails) {
-      return getCalendarYearOptions(commencementYearDetails?.data?.commencement_year);
+      return commencementYearDetails?.data?.commencement_year?.map((ele) => ({ label: ele, value: ele }));
     }
     return [];
   }, [commencementYearDetails]);
@@ -206,6 +207,7 @@ const Departments: React.FC = () => {
 
   // This is for changing preFix and  Clearing it.I
   const onEduUnitChanged = (option: IEducationalUnitOption) => {
+    setEduUnitUid(option?.value);
     if (option?.type === "university") {
       formik.setFieldValue("deptCodePreFix", "");
     } else {

@@ -8,6 +8,7 @@ import {
   IEducationalRequestData,
   IEducationalUnitApiResponse,
   IEducationalUnitShowResponse,
+  IRemovableUnitResponse,
 } from "@/features/Settings/EducationalUnit/educational";
 import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
 
@@ -67,6 +68,14 @@ const educationalUnitApi = createApi({
       }),
       providesTags: [EDUCATIONAL_UNIT],
     }),
+    getIsUnitRemovable: builder.query<IRemovableUnitResponse, { uid: string }>({
+      query: ({ uid }) => ({
+        url: `${EDUCATIONAL_UNIT_URL}/check_destroy?id=${uid}`,
+        method: GET,
+        showFailureNotification: false,
+      }),
+      providesTags: [EDUCATIONAL_UNIT],
+    }),
   }),
 });
 
@@ -77,6 +86,7 @@ export const {
   useDeleteEducationalUnitMutation,
   useShowEducationalUnitQuery,
   useLazyGetCampusDetailQuery,
+  useGetIsUnitRemovableQuery,
 } = educationalUnitApi;
 
 export default educationalUnitApi;

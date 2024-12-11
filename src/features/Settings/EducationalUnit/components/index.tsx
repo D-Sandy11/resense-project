@@ -94,28 +94,29 @@ const EducationalUnitComponent: React.FC<IEducationalUnitComponent> = ({
           </AntdFlex>
         </AntdFlex>
       </AntdFlex>
-
-      <NewCustomModal
-        form={form}
-        formName={formName}
-        title={translator("settings.educationalUnit.modalTitle.create")}
-        isOpen={isModalOpen}
-        footer={null}
-        closable={false}
-        primaryButtonText={translator("settings.educationalUnit.modal.createButton")}
-        cancelText={translator("settings.educationalUnit.modal.cancelButton")}
-        handleOnCancel={handleOnCancel}
-        className="rs-org-modal rs-org-modal-sm scrollable-modal"
-      >
-        <EducationalUnitModalBody
+      {isModalOpen && (
+        <NewCustomModal
           form={form}
           formName={formName}
-          handleOnSubmit={handleOnSubmit}
-          handleCampusChange={handleCampusChange}
-          campusList={campusList}
-          establishmentYearList={establishmentYearOptions}
-        />
-      </NewCustomModal>
+          title={translator("settings.educationalUnit.modalTitle.create")}
+          isOpen={isModalOpen}
+          footer={null}
+          closable={false}
+          primaryButtonText={translator("settings.educationalUnit.modal.createButton")}
+          cancelText={translator("settings.educationalUnit.modal.cancelButton")}
+          handleOnCancel={handleOnCancel}
+          className="rs-org-modal rs-org-modal-sm scrollable-modal"
+        >
+          <EducationalUnitModalBody
+            form={form}
+            formName={formName}
+            handleOnSubmit={handleOnSubmit}
+            handleCampusChange={handleCampusChange}
+            campusList={campusList}
+            establishmentYearList={establishmentYearOptions}
+          />
+        </NewCustomModal>
+      )}
     </AntdFlex>
   );
 };

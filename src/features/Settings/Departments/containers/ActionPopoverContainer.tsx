@@ -17,13 +17,12 @@ import departmentsApi, {
 } from "@/features/Settings/Departments/api";
 import employeeApi from "@/features/Employees/EmployeesRecords/api";
 
-import { CLOSE_PROGRAM, CLOSED_DEPARMENTS, DELETE, EDIT } from "@/features/Settings/constants";
+import { CLOSE_PROGRAM, CLOSED_DEPARMENTS, DELETE, EDIT, UNIVERSITY } from "@/features/Settings/constants";
 import {
   editValidationSchema,
   handleActionList,
   mapEduLevels,
   mapFaculty,
-  orgType,
 } from "@/features/Settings/Departments/utils";
 
 import { IAction } from "@/shared/CustomActionPopover/customActionPopover";
@@ -40,11 +39,19 @@ interface IActionPopoverContainer {
   item: IDepartment;
 }
 
+const getCodeFromUID = (data: IEducationalUnitOption[], uid: string) => {
+  if (data?.length && uid) {
+    return (data.find((ele) => ele.value === uid) || {}).code;
+  }
+  return "";
+};
+
 const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => {
   const dispatch = useAppDispatch();
   const {
     data: { attributes },
   } = useAppSelector((state: RootState) => state.login);
+  const orgType = attributes.organisation_type;
 
   // Maintaining list of actions to show in popover
   const [actionList, setActionList] = useState<IAction[]>([]);
@@ -59,6 +66,8 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
   const [facultyData, setFacultyData] = useState<Array<{ value: string; label: string }>>([]);
   const [subFacultyData, setSubFacultyData] = useState<Array<{ value: string; label: string }>>([]);
   const [selectedClubbedVal, setSelectedClubbedVal] = useState("");
+  const [eduLevel, setEduLevel] = useState("");
+  const [eduUnitUid, setEduUnitUid] = useState("");
 
   // Update admin mutation
   const [updateDepartmentMutation] = useUpdateDepartmentMutation();
@@ -68,6 +77,22 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
 
   //clsoe Department
   const [closeDepartmentMutation] = useCloseDepartmentMutation();
+
+  // query to load commencement data
+  const { data: commencementYearDetails } = useFetchCommencementYearQuery(
+    eduLevel || eduUnitUid
+      ? {
+          uid: orgType !== UNIVERSITY ? `edu_level=${eduLevel}` : `edu_unit_uid=${eduUnitUid}`,
+        }
+      : skipToken,
+  );
+
+  const commencementYear = useMemo(() => {
+    if (commencementYearDetails) {
+      return commencementYearDetails?.data?.commencement_year?.map((ele) => ({ label: ele, value: ele }));
+    }
+    return [];
+  }, [commencementYearDetails]);
 
   //Edit Modal state and toggler function
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -122,6 +147,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
 
   // OJ change of
   const handleEduLevelChange = (selectedEduLevelValue: string) => {
+    setEduLevel(selectedEduLevelValue);
     const validValues = ["b_ug", "c_pg", "d_phd"];
     validValues?.includes(selectedEduLevelValue) ? setSelectedClubbedVal("UG/PG/PHD") : setSelectedClubbedVal("");
   };
@@ -208,10 +234,6 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
 
   const editModalInitialValues: IDepartmentAttributes = {
     name: departmentData?.data?.attributes?.name,
-    code:
-      attributes.organisation_type == orgType.UNIVERSITY
-        ? departmentData?.data?.attributes?.code.substring(2, 4)
-        : departmentData?.data?.attributes?.code.substring(0, 2),
     eduUnit: departmentData?.data?.attributes?.edu_unit_uid,
     edu_levels: departmentData?.data?.attributes?.edu_levels,
     faculty_of_study: departmentData?.data?.attributes?.faculty_of_study_uid,
@@ -219,8 +241,10 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
     commencement_year: departmentData?.data?.attributes?.commencement_year,
     closureYear: departmentData?.data?.attributes?.closure_year,
     deptCodePreFix:
-      attributes.organisation_type == orgType.UNIVERSITY ? departmentData?.data?.attributes?.code.substring(0, 2) : "",
-    departmentCode: departmentData?.data?.attributes?.code,
+      attributes.organisation_type == orgType.UNIVERSITY
+        ? getCodeFromUID(educationalUnitData, departmentData?.data?.attributes?.edu_unit_uid)
+        : "",
+    departmentCode: departmentData?.data?.attributes?.department_code_suffix,
     run_programs_under_department: departmentData?.data?.attributes?.run_programs_under_department,
     is_this_first_year_ug_department: departmentData?.data?.attributes?.is_this_first_year_ug_department,
     showPrefix: departmentData?.data?.attributes?.is_code_prefixed_with_edu_unit,
@@ -238,24 +262,9 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
     onSubmit: (values: IDepartmentAttributes) => handleOnSubmit(values),
   });
 
-  // query to load commencement data
-  const { data: commencementYearDetails } = useFetchCommencementYearQuery(
-    formik.getFieldProps("edu_levels").value
-      ? {
-          uid: formik.getFieldProps("edu_levels").value,
-        }
-      : skipToken,
-  );
-
-  const commencementYear = useMemo(() => {
-    if (commencementYearDetails) {
-      return getCalendarYearOptions(commencementYearDetails?.data?.commencement_year);
-    }
-    return [];
-  }, [commencementYearDetails]);
-
   // This is for changing preFix and  Clearing it.I
   const onEduUnitChanged = (option: IEducationalUnitOption) => {
+    setEduUnitUid(option?.value);
     if (option?.type === "university") {
       formik.setFieldValue("deptCodePreFix", "");
     } else {

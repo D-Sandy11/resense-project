@@ -110,7 +110,11 @@ const EditAcademicDeptModal: React.FC<IEditAcademicModal> = ({
                   <AntdInput
                     value={values.deptCodePreFix}
                     disabled
-                    style={{ width: "50px", borderTopRightRadius: "0px", borderBottomRightRadius: "0px" }}
+                    style={{
+                      width: `${(values?.deptCodePreFix?.length || 0) + 3}em`,
+                      borderTopRightRadius: "0px",
+                      borderBottomRightRadius: "0px",
+                    }}
                   />
                 )}
                 <AntdInput
