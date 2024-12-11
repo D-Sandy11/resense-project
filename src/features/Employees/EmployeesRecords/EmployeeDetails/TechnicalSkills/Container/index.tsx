@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-import { AntdButton, AntdFlex, AntdRow } from "@/core/AntdWrappers";
+import { AntdButton, AntdCol, AntdFlex, AntdRow } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
 import { CustomTable } from "@/shared/CustomTable";
 import { technicalSkillsColumns } from "../utils";
@@ -18,8 +18,10 @@ export default function TechnicalSkillContainer() {
         </AntdButton>
       </AntdRow>
       <AntdRow>
-        <CustomTable dataSource={data?.data || []} columns={technicalSkillsColumns()} />
-        <TechnicalSkillComponent isOpenTechnicalSkillModal={isOpenTechnicalSkillModal} />
+        <AntdCol span={23}>
+          <CustomTable isPagination={false} dataSource={data?.data || []} columns={technicalSkillsColumns()} />
+          <TechnicalSkillComponent isOpenTechnicalSkillModal={isOpenTechnicalSkillModal} />
+        </AntdCol>
       </AntdRow>
     </AntdFlex>
   );
