@@ -11,6 +11,13 @@ export interface IEducationalData {
   campus_uid?: string;
 }
 
+export interface IRemovableUnitResponse {
+  success: boolean;
+  errors: {
+    base: string;
+  };
+}
+
 export interface IEducationalUnitComponent {
   isModalOpen: boolean;
   handleCreateClick: () => void;
@@ -40,6 +47,7 @@ export interface IEducationalUnitModal {
   establishmentYearList: ILabelValueProps[];
   handleCampusChange: (e: string) => void;
   deleteEducationalUnitName?: string;
+  isUnitRemovable?: boolean;
 }
 
 export interface IEducationalUnitActionPopOverContainer {
