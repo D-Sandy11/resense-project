@@ -1,3 +1,9 @@
-export default function TechnicalSkillComponent() {
-  return <div>Component</div>;
+import TechnicalSkillCreateEditModal from "./TechnicalSkillCreateEditModal";
+
+export default function TechnicalSkillComponent({ isOpenTechnicalSkillModal }: { isOpenTechnicalSkillModal: boolean }) {
+  return (
+    <div>
+      <TechnicalSkillCreateEditModal isOpenTechnicalSkillModal={isOpenTechnicalSkillModal} />
+    </div>
+  );
 }

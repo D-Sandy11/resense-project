@@ -1412,7 +1412,8 @@
       "noAddressPresent": "No address found. Add one to proceed."
     },
     "technicalSkill": {
-      "technicalSkill": "Technical Skills"
+      "technicalSkill": "Technical Skills",
+      "createButton": "+ Add Technical Skills"
     }
   },
   "customPreviewAndImport": {
