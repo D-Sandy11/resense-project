@@ -6,7 +6,7 @@ import { RootState } from "@/redux/store";
 import CreateCampusModalComponent from "@/features/Settings/Campuses/components/CreateCampusModalComponent";
 
 import { AntdForm } from "@/core/AntdWrappers";
-import { useAppSelector } from "@/redux/reduxHooks";
+import { useAppDispatch, useAppSelector } from "@/redux/reduxHooks";
 import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
 
 import {
@@ -26,8 +26,10 @@ import {
   IUpdateCampusResponse,
   Queries,
 } from "@/features/Settings/Campuses/campuses";
+import departmentsApi from "@/features/Settings/Departments/api";
 
 const CampusesActionPopOverContainer: React.FC<ICampusActionPopOverProps> = ({ item }) => {
+  const dispatch = useAppDispatch();
   const { queries } = useAppSelector((state: RootState) => state.universitesInstituteApi) as { queries: Queries };
 
   const establishmentYearOptions = useMemo(() => {
@@ -132,6 +134,7 @@ const CampusesActionPopOverContainer: React.FC<ICampusActionPopOverProps> = ({ i
     if (data?.success) {
       toggleModal();
       form.resetFields();
+      dispatch(departmentsApi.util.invalidateTags(["deparmentDropdownList"]));
     } else {
       const error = response.error as IErrorResponse;
 
@@ -150,6 +153,7 @@ const CampusesActionPopOverContainer: React.FC<ICampusActionPopOverProps> = ({ i
 
     if (data?.data?.success) {
       form.resetFields();
+      dispatch(departmentsApi.util.invalidateTags(["deparmentDropdownList"]));
     } else {
       const error = response.error as IErrorResponse;
       const fieldErrors = Object.entries(error.data).map(([field, errorMessages]) => ({

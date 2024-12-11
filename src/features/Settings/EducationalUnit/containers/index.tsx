@@ -15,8 +15,11 @@ import { CAMPUS, EDUCATIONAL_UNIT } from "../../constants";
 import { ILabelValueProps } from "../../Campuses/campuses";
 import { getCalendarYearOptions } from "../../Campuses/utils";
 import { createEducationalUnit } from "../constants";
+import departmentsApi from "../../Departments/api";
+import { useAppDispatch } from "@/redux/reduxHooks";
 
 const EducationalUnit: React.FC = () => {
+  const dispatch = useAppDispatch();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedCampus, setSelectedCampus] = useState("");
   const [AvailableCampuses, setAvailableCampuses] = useState<ILabelValueProps[]>([]);
@@ -70,6 +73,7 @@ const EducationalUnit: React.FC = () => {
       toggleModal();
       form.resetFields();
       refetchEduUnitList();
+      dispatch(departmentsApi.util.invalidateTags(["deparmentDropdownList"]));
     } else {
       const error = response.error as IErrorResponse;
 
