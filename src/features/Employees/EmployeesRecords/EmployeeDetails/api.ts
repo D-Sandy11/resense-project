@@ -11,6 +11,8 @@ import {
   IAddressParams,
   IUpdateApprovalsHashPayload,
   IUpdateFreezeUnfreezeHashPayload,
+  IFetchTechnicalSkillsRequest,
+  IFetchTechnicalSkillsResponse,
 } from "./EmployeeDetails";
 
 import { IEmployeeApiResponse } from "@/features/Employees/EmployeesRecords/employeeRecord";
@@ -125,6 +127,12 @@ const employeeBasicDetailsApi = createApi({
       }),
       invalidatesTags: [EMPLOYEE_BASIC_DETAILS],
     }),
+    fetchTechnicalSkillsData: builder.query<IFetchTechnicalSkillsResponse, IFetchTechnicalSkillsRequest>({
+      query: ({ employee_uid }) => ({
+        url: `https://dev-api-org.blunode.in/api/v1/technical_skills?employee_uid=${employee_uid}`,
+        method: GET,
+      }),
+    }),
 
     // updateAddressData: builder.mutation<IAddressUpdatePayload, { uid: string; address: IAddressUpdatePayload }>,({
     //   query: ({ uid, employee }) => ({
@@ -149,6 +157,7 @@ export const {
   useUpdateAddressDataMutation,
   useUpdateToggleVerifiedDataMutation,
   useUpdateToggleFreezeDataMutation,
+  useFetchTechnicalSkillsDataQuery,
 } = employeeBasicDetailsApi;
 
 export default employeeBasicDetailsApi;

@@ -236,3 +236,29 @@ export interface IEmployeeImageUploadModalBody {
   onFileChange: (info: UploadChangeParam<UploadFile<File>>) => void;
   handleFormSubmit: () => void;
 }
+
+export interface IFetchTechnicalSkillsResponse {
+  success: boolean;
+  data: ITechnicalSkillMeta[];
+  message: string;
+}
+
+export interface ITechnicalSkillMeta {
+  id: string;
+  type: string;
+  attributes: ITechnicalSkillData;
+}
+
+export interface ITechnicalSkillData {
+  uid: string;
+  employee_uid: string;
+  name: string;
+  level: string;
+  description: string;
+  is_verified: boolean;
+  is_freeze: boolean;
+}
+
+export interface IFetchTechnicalSkillsRequest {
+  employee_uid: string;
+}

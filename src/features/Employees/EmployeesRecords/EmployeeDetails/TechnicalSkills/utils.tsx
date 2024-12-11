@@ -4,17 +4,17 @@ export const technicalSkillsColumns = () => {
   const baseColumns = [
     {
       title: translator("Skill/Technology"),
-      dataIndex: "skill",
-      key: "skill",
+      dataIndex: ["attributes", "name"],
+      key: "name",
     },
     {
       title: translator("Level"),
-      dataIndex: "level",
+      dataIndex: ["attributes", "level"],
       key: "level",
     },
     {
       title: translator("Description"),
-      dataIndex: "description",
+      dataIndex: ["attributes", "description"],
       key: "description",
     },
     {

@@ -2,29 +2,14 @@ import { useState } from "react";
 
 import { AntdButton, AntdFlex, AntdRow } from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
-// import { CustomTable } from "@/shared/CustomTable";
-// import { technicalSkillsColumns } from "../utils";
+import { CustomTable } from "@/shared/CustomTable";
+import { technicalSkillsColumns } from "../utils";
 import TechnicalSkillComponent from "../Component";
-
-// const data = [
-//   {
-//     skill: "skill",
-//     level: "level",
-//     description: "description",
-//     document: "document",
-//     action: "action",
-//   },
-//   {
-//     skill: "skill",
-//     level: "level",
-//     description: "description",
-//     document: "document",
-//     action: "action",
-//   },
-// ];
+import { useFetchTechnicalSkillsDataQuery } from "../../api";
 
 export default function TechnicalSkillContainer() {
   const [isOpenTechnicalSkillModal, openTechnicalSkillModal] = useState(false);
+  const { data } = useFetchTechnicalSkillsDataQuery({ employee_uid: "67662c5e-5fe2-4695-84a3-888777075258" });
   return (
     <AntdFlex vertical className="wp100">
       <AntdRow>
@@ -33,7 +18,7 @@ export default function TechnicalSkillContainer() {
         </AntdButton>
       </AntdRow>
       <AntdRow>
-        {/* <CustomTable dataSource={data} columns={technicalSkillsColumns()} /> */}
+        <CustomTable dataSource={data?.data || []} columns={technicalSkillsColumns()} />
         <TechnicalSkillComponent isOpenTechnicalSkillModal={isOpenTechnicalSkillModal} />
       </AntdRow>
     </AntdFlex>
