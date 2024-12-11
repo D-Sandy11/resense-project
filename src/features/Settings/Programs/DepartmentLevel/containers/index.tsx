@@ -118,9 +118,7 @@ const DepartmentLevel: React.FC = () => {
   const filterValuesWithUID = (values: Record<string, any[]>) => {
     const filteredValues = Object.fromEntries(
       Object.entries(values).filter(([key, array]) => {
-        // TODO : For Removing Eslint Error
-        console.log(key);
-        return Array.isArray(array) && array.some((item) => item?.uid);
+        return key && Array.isArray(array) && array.some((item) => item?.uid);
       }),
     );
 
@@ -146,7 +144,6 @@ const DepartmentLevel: React.FC = () => {
     const values = form.getFieldsValue(specificFields);
 
     const cleanedValues = filterValuesWithUID(values);
-    console.log("cleaned Values", cleanedValues);
 
     // Handle merging logic for arrays in these fields
     Object.keys(cleanedValues).forEach((key) => {
