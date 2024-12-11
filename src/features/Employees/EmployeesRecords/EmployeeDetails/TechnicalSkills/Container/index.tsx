@@ -20,7 +20,10 @@ export default function TechnicalSkillContainer() {
       <AntdRow>
         <AntdCol span={23}>
           <CustomTable isPagination={false} dataSource={data?.data || []} columns={technicalSkillsColumns()} />
-          <TechnicalSkillComponent isOpenTechnicalSkillModal={isOpenTechnicalSkillModal} />
+          <TechnicalSkillComponent
+            isOpenTechnicalSkillModal={isOpenTechnicalSkillModal}
+            openTechnicalSkillModal={openTechnicalSkillModal}
+          />
         </AntdCol>
       </AntdRow>
     </AntdFlex>

@@ -237,6 +237,7 @@ export interface IEmployeeImageUploadModalBody {
   handleFormSubmit: () => void;
 }
 
+// Technical Skills Interfaces
 export interface IFetchTechnicalSkillsResponse {
   success: boolean;
   data: ITechnicalSkillMeta[];
@@ -262,3 +263,54 @@ export interface ITechnicalSkillData {
 export interface IFetchTechnicalSkillsRequest {
   employee_uid: string;
 }
+
+export interface ITechnicalSkillDetails {
+  name: string;
+  level: string;
+  description: string;
+}
+
+export interface ICreateTechnicalSkillRequest {
+  name: string;
+  level: string;
+  description: string;
+  employee_uid: string | undefined;
+}
+
+export interface ICreateTechnicalSkillResponse {
+  success: boolean;
+  data: {
+    id: string;
+    type: string;
+    attributes: Attributes;
+  };
+  message: string;
+}
+
+export interface Attributes {
+  uid: string;
+  employee_uid: string;
+  name: string;
+  level: string;
+  description: string;
+  is_verified: boolean;
+  is_freeze: boolean;
+}
+export interface IUpdateTechnicalSkillRequest {
+  uid: string;
+  data: ITechnicalSkillDetails;
+}
+
+export interface IUpdateTechnicalSkillResponse extends ICreateTechnicalSkillResponse {}
+
+export interface IDeleteTechnicalSkillRequest {
+  uid: string;
+}
+
+export interface IDeleteTechnicalSkillResponse extends ICreateTechnicalSkillResponse {}
+
+export interface IFetchTechnicalSkillRequest {
+  uid: string;
+}
+
+export interface IFetchTechnicalSkillResponse extends ICreateTechnicalSkillResponse {}

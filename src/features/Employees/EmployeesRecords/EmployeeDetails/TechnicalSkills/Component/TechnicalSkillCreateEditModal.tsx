@@ -2,14 +2,40 @@ import { AntdCol, AntdFlex, AntdForm, AntdInput, AntdRow, AntdSelect } from "@/c
 import translator from "@/i18n/translator";
 
 import NewCustomModal from "@/shared/NewCustomModal";
+import { useCreateTechnicalSkillMutation } from "../../api";
+import { useParams } from "react-router-dom";
+import { ITechnicalSkillDetails } from "../../EmployeeDetails";
 
 const { Item } = AntdForm;
 
-const TechnicalSkillCreateEditModal = ({ isOpenTechnicalSkillModal }: { isOpenTechnicalSkillModal: boolean }) => {
+const TechnicalSkillCreateEditModal = ({
+  isOpenTechnicalSkillModal,
+  openTechnicalSkillModal,
+}: {
+  isOpenTechnicalSkillModal: boolean;
+  openTechnicalSkillModal: (flag: boolean) => void;
+}) => {
   const [form] = AntdForm.useForm();
+  const { uid } = useParams<{ uid: string }>();
+  const [createTechnicalSkill] = useCreateTechnicalSkillMutation();
 
-  const onFinish = (values: unknown) => {
+  const handleOnCreateSubmit = async (values: ITechnicalSkillDetails) => {
+    const payload = {
+      ...values,
+      employee_uid: uid,
+    };
+    const response = await createTechnicalSkill(payload);
+
+    if (response?.data) {
+      // toggleModalOpen();
+      form.resetFields();
+      // dispatch(employeeBasicDetailsApi.util.invalidateTags([EMPLOYEE_BASIC_DETAILS]));
+    }
+  };
+
+  const onFinish = (values: ITechnicalSkillDetails) => {
     console.log(values);
+    handleOnCreateSubmit(values);
   };
 
   return (
@@ -24,7 +50,7 @@ const TechnicalSkillCreateEditModal = ({ isOpenTechnicalSkillModal }: { isOpenTe
           title={translator("Add Skill/Technology")}
           primaryButtonText={translator("employeeMasters.createButton")}
           cancelText={translator("courseMaster.cancelButton")}
-          handleOnCancel={() => {}}
+          handleOnCancel={() => openTechnicalSkillModal(false)}
           className="rs-org-modal rs-org-modal-md scrollable-modal"
           centered={true}
         >
@@ -33,7 +59,7 @@ const TechnicalSkillCreateEditModal = ({ isOpenTechnicalSkillModal }: { isOpenTe
               <AntdFlex vertical={true} gap={2} className="mt-1 mb-0">
                 <AntdRow gutter={152} className="px-0.5 mb-0">
                   <AntdCol span={12} className="mb-0">
-                    <Item name="skill" label="Skill/Technology" rules={[{ required: true }]}>
+                    <Item name="name" label="Skill/Technology" rules={[{ required: true }]}>
                       <AntdInput />
                     </Item>
                   </AntdCol>
@@ -50,8 +76,8 @@ const TechnicalSkillCreateEditModal = ({ isOpenTechnicalSkillModal }: { isOpenTe
                             value: "Associate",
                           },
                           {
-                            label: "Perofessional",
-                            value: "Perofessional",
+                            label: "Professional",
+                            value: "Professional",
                           },
                           {
                             label: "Expert",

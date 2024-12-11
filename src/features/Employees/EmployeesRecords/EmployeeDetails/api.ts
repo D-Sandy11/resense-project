@@ -1,8 +1,8 @@
 import { createApi } from "@reduxjs/toolkit/query/react";
 import axiosBaseQuery from "@/axiosconfig/baseQuery";
 
-import { GET, POST, PUT } from "@/utils/constants/apiConstants";
-import { ADDRESSES_URLS, EMPLOYEES_URL, REGIONS_URL } from "@/utils/constants/urlConstant";
+import { DELETE, GET, POST, PUT } from "@/utils/constants/apiConstants";
+import { ADDRESSES_URLS, EMPLOYEES_URL, REGIONS_URL, TECHNICAL_SKILLS_URL } from "@/utils/constants/urlConstant";
 import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
 import {
   IEmployeeApiResponseData,
@@ -13,6 +13,14 @@ import {
   IUpdateFreezeUnfreezeHashPayload,
   IFetchTechnicalSkillsRequest,
   IFetchTechnicalSkillsResponse,
+  ICreateTechnicalSkillResponse,
+  ICreateTechnicalSkillRequest,
+  IUpdateTechnicalSkillRequest,
+  IUpdateTechnicalSkillResponse,
+  IDeleteTechnicalSkillResponse,
+  IDeleteTechnicalSkillRequest,
+  IFetchTechnicalSkillResponse,
+  IFetchTechnicalSkillRequest,
 } from "./EmployeeDetails";
 
 import { IEmployeeApiResponse } from "@/features/Employees/EmployeesRecords/employeeRecord";
@@ -127,9 +135,44 @@ const employeeBasicDetailsApi = createApi({
       }),
       invalidatesTags: [EMPLOYEE_BASIC_DETAILS],
     }),
+
+    // Technical Skill
     fetchTechnicalSkillsData: builder.query<IFetchTechnicalSkillsResponse, IFetchTechnicalSkillsRequest>({
       query: ({ employee_uid }) => ({
-        url: `https://dev-api-org.blunode.in/api/v1/technical_skills?employee_uid=${employee_uid}`,
+        url: `${TECHNICAL_SKILLS_URL}?employee_uid=${employee_uid}`,
+        method: GET,
+      }),
+    }),
+
+    createTechnicalSkill: builder.mutation<ICreateTechnicalSkillResponse, ICreateTechnicalSkillRequest>({
+      query: (data) => ({
+        url: `${TECHNICAL_SKILLS_URL}`,
+        method: POST,
+        data: data,
+        showSuccesNotification: true,
+      }),
+    }),
+
+    updateTechnicalSkill: builder.mutation<IUpdateTechnicalSkillResponse, IUpdateTechnicalSkillRequest>({
+      query: ({ uid, data }) => ({
+        url: `${TECHNICAL_SKILLS_URL}/${uid}`,
+        method: PUT,
+        data: { technical_skill: data },
+        showSuccesNotification: true,
+      }),
+    }),
+
+    deleteTechnicalSkill: builder.mutation<IDeleteTechnicalSkillResponse, IDeleteTechnicalSkillRequest>({
+      query: ({ uid }) => ({
+        url: `${TECHNICAL_SKILLS_URL}/${uid}`,
+        method: DELETE,
+        showSuccesNotification: true,
+      }),
+    }),
+
+    fetchTechnicalSkill: builder.query<IFetchTechnicalSkillResponse, IFetchTechnicalSkillRequest>({
+      query: ({ uid }) => ({
+        url: `${TECHNICAL_SKILLS_URL}/${uid}`,
         method: GET,
       }),
     }),
@@ -158,6 +201,10 @@ export const {
   useUpdateToggleVerifiedDataMutation,
   useUpdateToggleFreezeDataMutation,
   useFetchTechnicalSkillsDataQuery,
+  useCreateTechnicalSkillMutation,
+  useUpdateTechnicalSkillMutation,
+  useDeleteTechnicalSkillMutation,
+  useFetchTechnicalSkillQuery,
 } = employeeBasicDetailsApi;
 
 export default employeeBasicDetailsApi;

@@ -106,6 +106,9 @@ export const UPLOAD_BULK_CREATE_URL = "employees/bulk_create/upload";
 export const IMPORT_BULK_ACADEMIC_HOLIDAY_URL = "academic_holidays/bulk_create/import";
 export const IMPORT_BULK_CREATE_URL = "employees/bulk_create/import";
 
+// Employee Technical Skills
+export const TECHNICAL_SKILLS_URL = "technical_skills";
+
 //OrgSettings APIs
 export const ORG_SETTING_URL = "org_settings";
 
