@@ -20,16 +20,19 @@ const EducationalUnitModalBody: React.FC<IEducationalUnitModal> = ({
   handleCampusChange,
   isDeleteAction,
   deleteEducationalUnitName,
+  isUnitRemovable,
 }) => {
   return (
     <AntdForm layout="vertical" form={form} name={formName} onFinish={handleOnSubmit}>
       {isDeleteAction ? (
-        <AntdFlex>
-          <AntdTypography.Text>
-            {translator("deleteConfirmationModalMsg")}{" "}
-            <AntdTypography.Text strong>{deleteEducationalUnitName}</AntdTypography.Text>?
-          </AntdTypography.Text>
-        </AntdFlex>
+        isUnitRemovable && (
+          <AntdFlex>
+            <AntdTypography.Text>
+              {translator("deleteConfirmationModalMsg")}
+              <AntdTypography.Text strong>{deleteEducationalUnitName}</AntdTypography.Text>?
+            </AntdTypography.Text>
+          </AntdFlex>
+        )
       ) : (
         <>
           <AntdRow>
@@ -92,6 +95,7 @@ const EducationalUnitModalBody: React.FC<IEducationalUnitModal> = ({
               >
                 <AntdSelect
                   showSearch
+                  disabled
                   filterOption={(input, option) =>
                     typeof option?.label === "string" && option.label.toLowerCase().includes(input.toLowerCase())
                   }

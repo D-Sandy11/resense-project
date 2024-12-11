@@ -11,6 +11,7 @@ import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
 
 import {
   useDeleteEducationalUnitMutation,
+  useGetIsUnitRemovableQuery,
   useShowEducationalUnitQuery,
   useUpdateEducationalUnitMutation,
 } from "@/features/Settings/EducationalUnit/api";
@@ -51,10 +52,29 @@ const CampusesActionPopOverContainer: React.FC<ICampusActionPopOverProps> = ({ i
   // Create new educational unit modal state and toggle function
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [deleteModalName, setDeleteModalName] = useState("");
-  const toggleModal = () => setIsModalOpen(!isModalOpen);
-
-  //state to maintain selected action
   const [selectedAction, setSelectedAction] = useState("");
+  const [isModalLoading, setIsModalLoading] = useState(false); // New loading state
+
+  const toggleModal = () => {
+    if (selectedAction === DELETE) {
+      if (!isModalOpen) {
+        // Start loading and wait for API response
+        setIsModalLoading(true);
+        setIsModalOpen(true); // Open the modal tentatively
+      } else {
+        setIsModalOpen(false);
+      }
+    } else {
+      setIsModalOpen(!isModalOpen); // Handle other actions normally
+    }
+  };
+  //state to maintain selected action
+
+  const { isSuccess, isError, isLoading } = useGetIsUnitRemovableQuery(
+    selectedAction === DELETE && isModalOpen ? { uid: item.attributes.uid } : skipToken,
+  );
+
+  const isDeleteAction = selectedAction === DELETE;
 
   // Update faculty of study mutation
   const [updateEducationalUnitMutation] = useUpdateEducationalUnitMutation();
@@ -70,8 +90,6 @@ const CampusesActionPopOverContainer: React.FC<ICampusActionPopOverProps> = ({ i
   // Create a form For Edit instance
   const [form] = AntdForm.useForm();
 
-  const isDeleteAction = selectedAction === DELETE;
-
   useEffect(() => {
     if (educationalUnit && isModalOpen) {
       form.setFieldsValue({
@@ -81,6 +99,17 @@ const CampusesActionPopOverContainer: React.FC<ICampusActionPopOverProps> = ({ i
       });
     }
   }, [educationalUnit, form, isModalOpen]);
+
+  useEffect(() => {
+    if (!isLoading) {
+      if (isError) {
+        // Close the modal if there's an error
+        setIsModalOpen(false);
+      }
+      // Stop loading after the API call finishes
+      setIsModalLoading(false);
+    }
+  }, [isLoading, isError]);
 
   //On Update Button Click Event
   const handleOnUpdate = async (values: ICampusActionValues) => {
@@ -150,7 +179,7 @@ const CampusesActionPopOverContainer: React.FC<ICampusActionPopOverProps> = ({ i
       togglePopoverOpen={togglePopoverOpen}
       setSelectedAction={setSelectedAction}
       width={600}
-      isModalOpen={isModalOpen}
+      isModalOpen={isDeleteAction ? isModalOpen && !isModalLoading && isSuccess : isModalOpen}
       toggleModal={toggleModal}
       className="rs-org-modal rs-org-modal-md"
     >
