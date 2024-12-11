@@ -464,6 +464,6 @@ export interface ISubFacultyListRequest {
 
 export interface ICommencementYearDetails {
   data: {
-    commencement_year: string;
+    commencement_year: string[];
   };
 }
