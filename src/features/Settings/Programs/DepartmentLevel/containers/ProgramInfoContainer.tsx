@@ -107,6 +107,9 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
   const selectedBosProgram = AntdForm.useWatch(BOS_PROGRAM, form);
   const isCBCSEnabled = AntdForm.useWatch(CBCS_OR_ELECTIVE_COURSE, form);
   const selectedEducationalUnit = AntdForm.useWatch(EDUCATIONAL_UNIT, form);
+  const selectedMapToParentProgram = AntdForm.useWatch(MAP_TO_PARENT_PROGRAM, form);
+
+  const is_child_program = selectedMapToParentProgram == "NA" ? false : true;
 
   // Fetch login details from reducer
   const {
@@ -127,11 +130,15 @@ const ProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, isDraft, 
   const { data: educationLevelAndCommencementYear } = useFetchEduLevelFacultyCommYearOptionsQuery({});
 
   const { data: bosProgramDropdownList } = useFetchProgramListQuery({
-    all_bos_programs: true,
+    // all_bos_programs: true,
     edu_unit_uid: selectedEducationalUnit,
     edu_level: selectedEducationLevel,
     department_uid: selectedDepartment,
-    type: "f",
+    type: "bos_program",
+    ...(is_child_program && {
+      is_child_program: is_child_program,
+      parent_program_uid: selectedMapToParentProgram,
+    }),
   });
 
   // Query to fetch BOS program data
