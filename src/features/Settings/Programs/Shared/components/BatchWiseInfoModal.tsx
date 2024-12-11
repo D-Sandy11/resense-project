@@ -1,25 +1,13 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import React from "react";
-import { AntdDivider, AntdFlex, AntdForm, AntdTypography } from "@/core/AntdWrappers";
+import { AntdFlex, AntdForm, AntdTypography } from "@/core/AntdWrappers";
 import { CustomEditableRowTable } from "@/shared/CustomEditableRowTable";
-import {
-  affiliationTypeColumn,
-  intakeInformationColumn,
-  validateDetailsWithRequiredVal,
-} from "@/features/Settings/Programs/utils";
+import { intakeInformationColumn, validateDetailsWithRequiredVal } from "@/features/Settings/Programs/utils";
 import { FORM_KEYS } from "../../constants";
 
-const { PROGRAM_AFFILIATION, PROGRAM_INTAKE } = FORM_KEYS;
+const { PROGRAM_INTAKE } = FORM_KEYS;
 
-const BatchWiseInfoModal: React.FC<any> = ({
-  form,
-  handleSave,
-  commencementYearData,
-  affiliationTypeData,
-  isViewMode,
-  isDraft,
-  handleDelete,
-}) => {
+const BatchWiseInfoModal: React.FC<any> = ({ form, handleSave, commencementYearData, isViewMode, handleDelete }) => {
   return (
     <>
       <AntdFlex vertical={true} gap={20} className="px-0.5">
@@ -54,7 +42,9 @@ const BatchWiseInfoModal: React.FC<any> = ({
         </AntdForm.Item>
       </AntdFlex>
 
-      <AntdDivider />
+      {/* TODO: Remove this code after testing */}
+
+      {/* <AntdDivider />
 
       <AntdFlex vertical={true} gap={20} className="px-0.5">
         <AntdTypography.Text className="fs-5 fw-medium">Affiliation Type</AntdTypography.Text>
@@ -86,7 +76,7 @@ const BatchWiseInfoModal: React.FC<any> = ({
             isMappedWithBosProgram={false}
           />
         </AntdForm.Item>
-      </AntdFlex>
+      </AntdFlex> */}
     </>
   );
 };

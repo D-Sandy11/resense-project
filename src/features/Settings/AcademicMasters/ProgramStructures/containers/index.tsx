@@ -99,7 +99,7 @@ const ProgramStructures: React.FC = () => {
 
   if (classDetails) {
     const updatedClassDetails = classDetails.map((classItem: IClassDetail) => {
-      if (classItem.final_exam_applicable === "yes" && classItem.final_exam_conduction === "NA") {
+      if (classItem.final_exam_applicable === YES && classItem.final_exam_conduction === NA) {
         return {
           ...classItem,
           final_exam_conduction: "",
@@ -292,7 +292,7 @@ const ProgramStructures: React.FC = () => {
     const updatedDataSource: IClassDetailData[] = formValues.class_details?.map((record: IClassDetailData) => {
       return {
         ...record,
-        class_duration: isAcademicPatternAnnual ? "1" : "1",
+        class_duration: "1",
         no_of_academic_terms: isAcademicPatternAnnual ? 1 : "",
       };
     });

@@ -14,7 +14,7 @@ const CustomConfirmDeleteModal: React.FC<ICustomConfirmDeleteModal> = ({ value }
   return (
     <AntdFlex>
       <Text className="fs-4">
-        {translator("deleteConfirmationModalMsg")} <strong>{value || ""}</strong>?
+        {translator("deleteConfirmationModalMsg")} <Text strong>{value || ""}</Text>?
       </Text>
     </AntdFlex>
   );
