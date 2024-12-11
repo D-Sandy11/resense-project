@@ -42,6 +42,7 @@ export interface IEducationalUnitModal {
   formName: string;
   handleOnSubmit: (values: ICourseCategoryType) => void;
   isDeleteAction?: boolean;
+  isEditAction?: boolean;
   orgName?: string;
   campusList: ILabelValueProps[];
   establishmentYearList: ILabelValueProps[];

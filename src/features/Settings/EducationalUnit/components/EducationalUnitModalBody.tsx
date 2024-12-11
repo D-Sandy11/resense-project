@@ -19,6 +19,7 @@ const EducationalUnitModalBody: React.FC<IEducationalUnitModal> = ({
   establishmentYearList,
   handleCampusChange,
   isDeleteAction,
+  isEditAction,
   deleteEducationalUnitName,
   isUnitRemovable,
 }) => {
@@ -95,7 +96,7 @@ const EducationalUnitModalBody: React.FC<IEducationalUnitModal> = ({
               >
                 <AntdSelect
                   showSearch
-                  disabled
+                  disabled={isEditAction}
                   filterOption={(input, option) =>
                     typeof option?.label === "string" && option.label.toLowerCase().includes(input.toLowerCase())
                   }

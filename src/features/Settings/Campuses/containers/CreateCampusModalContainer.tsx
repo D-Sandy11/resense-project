@@ -3,7 +3,7 @@ import { useMemo } from "react";
 import CreateCampusModalComponent from "@/features/Settings/Campuses/components/CreateCampusModalComponent";
 
 import { RootState } from "@/redux/store";
-import { useAppSelector } from "@/redux/reduxHooks";
+import { useAppDispatch, useAppSelector } from "@/redux/reduxHooks";
 
 import { useCreateEducationalUnitMutation } from "@/features/Settings/EducationalUnit/api";
 import { getCalendarYearOptions } from "@/features/Settings/Campuses/utils";
@@ -15,12 +15,14 @@ import {
   Queries,
 } from "@/features/Settings/Campuses/campuses";
 import { IErrorResponse } from "@/features/Settings/settings";
+import departmentsApi from "@/features/Settings/Departments/api";
 
 const CreateCampusModalContainer: React.FC<ICampusModalProps> = ({
   form,
   formName,
   toggleModal,
 }: ICampusModalProps) => {
+  const dispatch = useAppDispatch();
   const [createEducationalUnitMutation] = useCreateEducationalUnitMutation();
 
   const { queries } = useAppSelector((state: RootState) => state.universitesInstituteApi) as { queries: Queries };
@@ -46,6 +48,7 @@ const CreateCampusModalContainer: React.FC<ICampusModalProps> = ({
     const response: IUpdateCampusResponse = await createEducationalUnitMutation(payload);
     if (response?.data?.success) {
       form.resetFields();
+      dispatch(departmentsApi.util.invalidateTags(["deparmentDropdownList"]));
     } else {
       const error = response.error as IErrorResponse;
       const fieldErrors = Object.entries(error.data).map(([field, errorMessages]) => ({
