@@ -386,7 +386,7 @@ const ApprovalProcessForm: React.FC<IApprovalProcessFormProps> = ({
                     <AntdButton
                       type="text"
                       className="pl-1"
-                      icon={HTMLReactParser(PLUSICON)}
+                      icon={<PLUSICON />}
                       onClick={addApproverLevel}
                       style={{ width: "100%", justifyContent: "left" }}
                     >

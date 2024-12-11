@@ -202,8 +202,7 @@ const AcademicHolidaysContainer = () => {
   };
 
   const handleOnDownload = async () => {
-    await bulkCreateForm.validateFields(["edu_unit_uid"]);
-    await bulkCreateForm.validateFields(["calendar_year"]);
+    await bulkCreateForm.validateFields(["edu_unit_uid", "calendar_year"]);
     // const edu_unit = educationalUnit ? `edu_unit=${educationalUnit}` : "";
     const response = await triggerDownload().unwrap();
     // Create a Blob URL and download the file
@@ -211,7 +210,16 @@ const AcademicHolidaysContainer = () => {
     const link = document.createElement("a");
     link.href = url;
     const today = dayjs().format("DD-MM-YYYY");
-    const fileNameParts = ["Academic Holidays ", "- Template", ` - ${today}`, ".xlsx"];
+    const fileNameParts = [
+      "Academic Holidays ",
+      bulkYear ? `- ${bulkYear}` : "",
+      bulkEducationalUnit
+        ? ` - ${getLabelFromUid(educationalUnitData!.data.educational_unit_list, bulkEducationalUnit)}`
+        : "",
+      " - Report ",
+      ` - ${today}`,
+      ".xlsx",
+    ];
     link.setAttribute("download", fileNameParts.join(""));
     document.body.appendChild(link);
     link.click();

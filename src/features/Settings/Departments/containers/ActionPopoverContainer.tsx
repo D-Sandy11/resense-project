@@ -10,6 +10,7 @@ import CustomActionPopoverComponent from "@/shared/CustomActionPopover";
 import departmentsApi, {
   useCloseDepartmentMutation,
   useDeleteDepartmentMutation,
+  useFetchCommencementYearQuery,
   useFetchDepartmentDetailsQuery,
   useFetchEduLevelFacultyCommYearQuery,
   useUpdateDepartmentMutation,
@@ -30,7 +31,6 @@ import {
   IDepartment,
   IDepartmentAttributes,
   IEducationalUnitOption,
-  IEduLevel,
   IFaculty,
   IHandleEditApiResponse,
 } from "@/features/Settings/Departments/department2";
@@ -54,7 +54,6 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
 
   const isDeleteAction = selectedAction === DELETE;
 
-  const [commencementYearData, setcommencementYearData] = useState<Array<{ value: string; label: string }>>([]);
   const [eduLevelData, seteduLevelData] = useState<Array<{ value: string; label: string }>>([]);
   const [educationalUnitData, setEducationalUnitData] = useState<Array<{ value: string; label: string }>>([]);
   const [facultyData, setFacultyData] = useState<Array<{ value: string; label: string }>>([]);
@@ -125,13 +124,6 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
   const handleEduLevelChange = (selectedEduLevelValue: string) => {
     const validValues = ["b_ug", "c_pg", "d_phd"];
     validValues?.includes(selectedEduLevelValue) ? setSelectedClubbedVal("UG/PG/PHD") : setSelectedClubbedVal("");
-
-    const selectedLevel = dropdownData?.data?.edu_level?.find(
-      (level: IEduLevel) => level.value === selectedEduLevelValue,
-    );
-    if (selectedLevel) {
-      setcommencementYearData(selectedLevel.commencement_years || []);
-    }
   };
 
   // onchange of Faculty, chaging subfaculty
@@ -246,6 +238,22 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
     onSubmit: (values: IDepartmentAttributes) => handleOnSubmit(values),
   });
 
+  // query to load commencement data
+  const { data: commencementYearDetails } = useFetchCommencementYearQuery(
+    formik.getFieldProps("edu_levels").value
+      ? {
+          uid: formik.getFieldProps("edu_levels").value,
+        }
+      : skipToken,
+  );
+
+  const commencementYear = useMemo(() => {
+    if (commencementYearDetails) {
+      return getCalendarYearOptions(commencementYearDetails?.data?.commencement_year);
+    }
+    return [];
+  }, [commencementYearDetails]);
+
   // This is for changing preFix and  Clearing it.I
   const onEduUnitChanged = (option: IEducationalUnitOption) => {
     if (option?.type === "university") {
@@ -304,7 +312,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
         departmentData={departmentData}
         selectedAction={selectedAction}
         eduLevelData={eduLevelData}
-        commencementYearData={commencementYearData}
+        commencementYearData={commencementYear}
         educationalUnitData={educationalUnitData}
         facultyData={facultyData}
         subFacultyData={subFacultyData}

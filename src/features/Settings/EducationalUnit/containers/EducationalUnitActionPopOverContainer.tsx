@@ -62,7 +62,7 @@ const EducationalUnitActionPopOverContainer: React.FC<IEducationalUnitActionPopO
 
   //fetch particular Educational Unit data
   const { data: educationalUnit } = useShowEducationalUnitQuery(isModalOpen ? { uid: item.attributes.uid } : skipToken);
-  const [triggerCampusFetch, campusData] = useLazyGetCampusDetailQuery();
+  const [triggerCampusFetch] = useLazyGetCampusDetailQuery();
 
   // Create a form For Edit instance
   const [form] = AntdForm.useForm();
@@ -141,20 +141,20 @@ const EducationalUnitActionPopOverContainer: React.FC<IEducationalUnitActionPopO
   const establishmentYearOptions = useMemo(() => {
     let startDate = "";
     let endDate = "";
-    if (campusData?.data?.data?.attributes) {
-      startDate = (campusData?.data?.data?.attributes?.establishment_year as string)?.slice(0, 4);
-      endDate = (campusData?.data?.data?.attributes?.update_establishment_year_upto as string) || "";
+    if (educationalUnit?.data?.attributes) {
+      startDate = (educationalUnit?.data?.attributes?.establishment_year as string)?.slice(0, 4);
+      endDate = (educationalUnit?.data?.attributes?.update_establishment_year_upto as string) || "";
     } else {
       startDate = (item.attributes.establishment_year as string).slice(0, 4);
     }
     return getCalendarYearOptions(startDate, endDate);
-  }, [campusData]);
+  }, [educationalUnit]);
 
   return (
     <NewCustomActionPopoverComponent
       formName={formName}
       form={form}
-      actionListArray={educationalActionList(item?.attributes?.is_removable)}
+      actionListArray={educationalActionList(item?.attributes?.is_deletable, item?.attributes?.is_editable)}
       isOpen={isOpen}
       selectedAction={selectedAction || ""}
       togglePopoverOpen={togglePopoverOpen}

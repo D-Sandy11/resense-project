@@ -45,10 +45,12 @@ export interface IEducationalUnitModal {
 export interface IEducationalUnitActionPopOverContainer {
   item: IEducationalUnitResponse;
 }
-
 export interface IColumn {
   title: string;
   dataIndex?: string | string[];
+  visibility?: string;
+  checked?: boolean;
+  width?: number | string;
   key: string;
   render?: (item: IEducationalUnitResponse) => JSX.Element;
 }

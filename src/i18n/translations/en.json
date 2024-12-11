@@ -513,7 +513,7 @@
         "codeRequired": "Educational unit code is required",
         "EYRequired": "Establishment Year is required",
         "campusRequired": "Campus is required",
-        "codeInvalid": "Educational Unit Code must be between 2 and 6 alphanumeric characters",
+        "codeInvalid": "Educational Unit Code must be between 2 t 6 alphanumeric characters",
         "nameLabel": "Educational Unit Name",
         "codeLabel": "Educational Unit Code",
         "campusLabel": "Campus",
@@ -1045,6 +1045,7 @@
       "instituteTitle": "Institute Vision & Mission",
       "downloadReport": "Download Report",
       "createButton": "Create Vision & Mission",
+      "visionMission": "Vision And Mission",
       "vision": "Vision",
       "mission": "Mission",
       "approvedBy": "Approved By",
@@ -1631,10 +1632,10 @@
   "timetable": {
     "title": "Timetable",
     "parent": "Academics",
-    "childTitle1": "General Session",
+    "childTitle1": "General Sessions",
     "generalSessionTitle": "Create General Session",
     "coulmnTitle": {
-      "generalSession": "General Session",
+      "generalSession": "General Sessions",
       "action": "Action"
     },
     "placeholder": {
@@ -1646,15 +1647,15 @@
       "create": "Create",
       "delete": "Delete",
       "update": "Update",
-      "cancel": "cancel",
+      "cancel": "Cancel",
       "downloadReport": "Download Report",
-      "bulkImport": "Bulk Operations",
-      "createGeneralSession": "+ Create General Session"
+      "bulkImport": "Bulk Import",
+      "createGeneralSession": "+ Create General Sessions"
     },
     "breadcrumb": {
       "parent": "Academics",
       "child": "Timetable",
-      "page": "General Session"
+      "page": "General Sessions"
     },
     "modal": {
       "editModalTitle": "Edit General Session",
@@ -1699,6 +1700,7 @@
       "educationalUnit": "Educational Unit",
       "calendarYear": "Calendar Year",
       "holiday": "Holidays",
+
       "date": "Date"
     },
     "modal": {
@@ -1718,8 +1720,8 @@
       "date": "Date is required"
     },
     "placeholder": {
-      "selectEducationaList": "Please select educational unit",
-      "selectCalendarYear": "Please select Calendar year",
+      "selectEducationaList": "Please select Educational Unit",
+      "selectCalendarYear": "Please select Calendar Year",
       "searchPlaceholder": "Search by Holiday Name",
       "holidayName": "Enter Holiday Name",
       "date": "Select Date"
@@ -1728,6 +1730,7 @@
       "downloadReport": "Download",
       "createHolidays": "+ Add  Holiday",
       "bulkImport": "Bulk Operations",
+      "importHoliday": "Import Holidays",
       "create": "Add",
       "cancel": "Cancel",
       "import": "Import"
@@ -1738,7 +1741,8 @@
   },
   "dayFormats": {
     "title": "Day Formats",
-    "noFormatsCreatedYet": "No Day Formats available",
+    "noFormatsCreatedYet": "No Active Day Formats available",
+    "noInactiveFormatsAvailable": "No Inactive Day Formats available",
     "sidebarheading": "Active Formats",
     "sidebarheadingInactive": "Inactive Formats",
     "placeholder": {

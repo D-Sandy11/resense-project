@@ -17,6 +17,7 @@ import { IDepartmentComponent } from "@/features/Settings/Departments/department
 import { SETTINGS_ROUTES } from "@/utils/constants/routeConstants";
 import { SearchOutlined } from "@/core/AntdIconsWrappers";
 import { themeConfig } from "@/ThemeConfig";
+import { IDeptColumns } from "../department";
 
 const { ACTIVE_DEPARTMENTS, CLOSED_DEPARTMENTS } = SETTINGS_ROUTES;
 const { Title } = Typography;
@@ -61,8 +62,9 @@ const DepartmentsComponent: React.FC<IDepartmentComponent> = ({
           ),
         }}
         dataSource={filteredDepartments}
-        columns={departmentColumns(organisationType)}
+        columns={departmentColumns(organisationType) as IDeptColumns[]}
         className="rs-org-scroll-table custom-pagination pt-1"
+        scroll={{ x: true, y: "true" }}
       />
     );
   };
@@ -84,8 +86,9 @@ const DepartmentsComponent: React.FC<IDepartmentComponent> = ({
           ),
         }}
         dataSource={filteredDepartments}
-        columns={departmentColumns(organisationType, true)}
+        columns={departmentColumns(organisationType, true) as IDeptColumns[]}
         className="rs-org-scroll-table custom-pagination pt-1"
+        scroll={{ x: true, y: "true" }}
       />
     );
   };
@@ -143,7 +146,8 @@ const DepartmentsComponent: React.FC<IDepartmentComponent> = ({
               }}
               dataSource={filteredDepartments} // Use filtered data here
               columns={nonAcaDepartmentColumns(organisationType)}
-              className="rs-org-scroll-table custom-pagination pt-1"
+              className="wp100 custom-pagination"
+              scroll={{ x: true, y: "true" }}
             />
           </AntdFlex>
         );

@@ -33,14 +33,14 @@ export const columns: () => IColumn[] = () => [
     key: "establishment_year",
   },
   {
-    title: "",
-    key: "action",
+    title: translator("timetable.coulmnTitle.action"),
+    key: "operation",
     render: (item: IEducationalUnitResponse) => <EducationalUnitActionPopOverContainer item={item} />,
   },
 ];
 
 //Educational action list
-export const educationalActionList = (isDeletable: boolean = false): IAction[] => {
+export const educationalActionList = (isDeletable: boolean = false, isEditable: boolean = false): IAction[] => {
   const actionList: IAction[] = [
     {
       key: EDIT,
@@ -54,10 +54,14 @@ export const educationalActionList = (isDeletable: boolean = false): IAction[] =
     },
   ];
 
-  if (isDeletable) {
+  if (isDeletable && isEditable) {
     return actionList;
-  } else {
+  } else if (!isDeletable && isEditable) {
     return actionList.filter((ele) => ele.key !== DELETE);
+  } else if (!isEditable && isDeletable) {
+    return actionList.filter((ele) => ele.key !== EDIT);
+  } else {
+    return [];
   }
 };
 
