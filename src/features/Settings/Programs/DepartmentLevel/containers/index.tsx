@@ -144,7 +144,6 @@ const DepartmentLevel: React.FC = () => {
     const values = form.getFieldsValue(specificFields);
 
     const cleanedValues = filterValuesWithUID(values);
-    console.log("cleaned Values", cleanedValues);
 
     // Handle merging logic for arrays in these fields
     Object.keys(cleanedValues).forEach((key) => {
