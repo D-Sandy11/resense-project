@@ -33,8 +33,8 @@ const BluNodeDetailsComponent: React.FC<IBluNodeDetailsProps> = ({
 }) => {
   return (
     <AntdFlex vertical>
-      <AntdFlex vertical justify="flex-start" className="py-1.5">
-        <AntdFlex vertical gap={12} className="px-2">
+      <AntdFlex vertical justify="flex-start" className="py-1.5 px-2.5">
+        <AntdFlex vertical gap={12}>
           <AntdFlex>
             <Text className="fs-5 fw-medium">
               {organisation_type == UNIVERSITY
@@ -42,7 +42,7 @@ const BluNodeDetailsComponent: React.FC<IBluNodeDetailsProps> = ({
                 : translator("settings.uniInstDetails.instAndYear")}
             </Text>
           </AntdFlex>
-          <AntdRow gutter={[20, 20]}>
+          <AntdRow gutter={[20, 20]} className="pl-1">
             <AntdCol span={8}>
               <AntdFlex vertical gap="small">
                 <Text className="fs-3 form-label-text">
@@ -59,6 +59,7 @@ const BluNodeDetailsComponent: React.FC<IBluNodeDetailsProps> = ({
                 <AntdFlex gap="small">
                   <Text className="fs-4 form-text">{bluNodeDetailsInitialValues.startingYear}</Text>
                   <AntdButton
+                    className="icon-span"
                     type="text"
                     icon={HTMLReactParser(EDIT)}
                     onClick={() => handleEditClick(bluNodeDetailsInitialValues, bluNodeDetailsModifier.StartingYear)}
@@ -69,14 +70,14 @@ const BluNodeDetailsComponent: React.FC<IBluNodeDetailsProps> = ({
           </AntdRow>
         </AntdFlex>
         <AntdDivider />
-        <AntdFlex vertical gap={12} className="px-2">
+        <AntdFlex vertical gap={12}>
           <AntdFlex gap={12}>
             <Text className="fs-5 fw-medium">{translator("settings.uniInstDetails.eduLevel")}</Text>
             <AntdTooltip title={translator("settings.uniInstDetails.toolTip")}>
               <InfoCircleOutlined style={{ color: themeConfig.token.secondaryGrey }} />
             </AntdTooltip>
           </AntdFlex>
-          <AntdFlex gap={20} vertical>
+          <AntdFlex gap={20} vertical className="pl-1">
             {bluNodeDetailsInitialValues?.edu_level?.map((data: IEduLevelItem, index: number) => (
               <AntdRow gutter={[20, 20]} key={index}>
                 <AntdCol span={8}>
@@ -91,6 +92,7 @@ const BluNodeDetailsComponent: React.FC<IBluNodeDetailsProps> = ({
                     <AntdFlex gap="small">
                       <Text className="fs-4 form-text">{data.attributes.active_from}</Text>
                       <AntdButton
+                        className="icon-span"
                         type="text"
                         icon={HTMLReactParser(EDIT)}
                         onClick={() => handleEditClick(data, bluNodeDetailsModifier.EduLevelOffer)}
@@ -106,7 +108,7 @@ const BluNodeDetailsComponent: React.FC<IBluNodeDetailsProps> = ({
 
         {organisation_type !== UNIVERSITY && (
           <>
-            <AntdFlex vertical gap={12} className="px-2">
+            <AntdFlex vertical gap={12}>
               <AntdFlex gap={12}>
                 <Text className="fs-5 fw-medium">{translator("settings.uniInstDetails.affiliationType")}</Text>
                 <AntdTooltip title={translator("settings.uniInstDetails.toolTip")}>
@@ -115,7 +117,7 @@ const BluNodeDetailsComponent: React.FC<IBluNodeDetailsProps> = ({
               </AntdFlex>
 
               {bluNodeDetailsInitialValues?.affiliation_types?.map((affiliationType: string, index: number) => (
-                <AntdRow gutter={[20, 20]} key={index}>
+                <AntdRow gutter={[20, 20]} key={index} className="pl-1">
                   <AntdCol span={8}>
                     <AntdFlex vertical gap="small">
                       <Text className="fs-3 form-label-text">
@@ -131,14 +133,14 @@ const BluNodeDetailsComponent: React.FC<IBluNodeDetailsProps> = ({
           </>
         )}
 
-        <AntdFlex vertical gap={12} className="px-2">
+        <AntdFlex vertical gap={12}>
           <AntdFlex gap={12}>
             <Text className="fs-5 fw-medium">{translator("settings.uniInstDetails.subFaculty")}</Text>
             <AntdTooltip title={translator("settings.uniInstDetails.toolTip")}>
               <InfoCircleOutlined style={{ color: themeConfig.token.secondaryGrey }} />
             </AntdTooltip>
           </AntdFlex>
-          <AntdFlex>
+          <AntdFlex className="pl-1">
             <AntdRow gutter={[20, 20]} className="wp100">
               <AntdCol span={12}>
                 <CustomTable
