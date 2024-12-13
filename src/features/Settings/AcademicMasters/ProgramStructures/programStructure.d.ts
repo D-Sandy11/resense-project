@@ -23,6 +23,16 @@ export interface IProgramStructureItem {
   attributes: IProgramStructure;
 }
 
+export interface IClassDetail {
+  class_duration?: string;
+  class_name: string;
+  final_exam_applicable?: string;
+  final_exam_conduction?: string;
+  key: number;
+  no_of_academic_terms?: number;
+  uid: number;
+}
+
 interface IEditableCell {
   title: { props: { value: string } };
   editable: boolean;

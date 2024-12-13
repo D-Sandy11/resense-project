@@ -632,8 +632,8 @@
       "programInfo": {
         "programPrimary": "Program Primary Details",
         "parentProgramfacultyTitle": "Parent Program, Faculty and Code Details",
-        "newSystemGenerated": "New - System Generated",
-        "newEnterManually": "New - Enter Manually",
+        "newSystemGenerated": "System Generated",
+        "newEnterManually": "Enter Manually",
         "yes": "Yes",
         "no": "No",
         "applicabilitydetails": "Applicability Details",
@@ -711,7 +711,7 @@
       },
       "qualification": {
         "title1": "Section A - Basic Qualification Title",
-        "title2": "Section B - Advance Qualification Title",
+        "title2": "Section B - Advanced Qualification Title",
         "heading": {
           "multipleExit": "Multiple Exit",
           "honors": "Honors"
@@ -804,7 +804,7 @@
       "mapScheme": "Map"
     }
   },
-  "deleteConfirmationModalMsg": "Are you sure you want to delete ",
+  "deleteConfirmationModalMsg": "Are you sure you want to delete",
   "activateConfirmationModalMsg": "Are you sure you want to activate ",
   "deactivateConfirmationModalMsg": "Are you sure you want to deactivate ",
   "yes": "Yes",
