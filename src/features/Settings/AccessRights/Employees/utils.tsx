@@ -35,13 +35,13 @@ export const employeesColumns = (
     title: translator("employee.employeeRecord.columnTitle.employeeType"),
     dataIndex: ["attributes", "employee_type"],
     key: "employee_type",
-    render: (text: string) => systemConstants.employee_types[text] || "_",
+    render: (text: string) => systemConstants.employee_types?.[text] || "_",
   },
   {
     title: translator("employee.employeeRecord.columnTitle.employmentStatus"),
     dataIndex: ["attributes", "employment_status"],
     key: "employment_status",
-    render: (text: string) => systemConstants.employment_status[text] || "_",
+    render: (text: string) => systemConstants.employment_status?.[text] || "_",
   },
   {
     title: "",

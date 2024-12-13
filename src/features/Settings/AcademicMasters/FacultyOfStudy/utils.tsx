@@ -70,7 +70,7 @@ const facultyColumns = (systemConstants: ISystemConstantsData) => [
       <AntdFlex wrap gap="small">
         {record?.data?.map((subFaculty, index) => (
           <AntdTag key={index} className="m-0">
-            {systemConstants.sub_faculties[subFaculty.attributes.subfaculty_key] || "_"}
+            {systemConstants.sub_faculties?.[subFaculty.attributes.subfaculty_key] || "_"}
           </AntdTag>
         ))}
       </AntdFlex>
