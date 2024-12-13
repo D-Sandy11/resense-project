@@ -76,7 +76,11 @@ const AcademicHolidaysComponent: React.FC<AcademicHolidaysProps> = ({
         <AntdFlex>
           <AntdFlex justify="flex-end" align="center" flex={1} className="bg-light-blu p-0.25">
             {selectEducationalUnit === UNIVERSITY && (
-              <AntdForm.Item required={false} label={translator("academicHolidays.labels.educationalUnit")} className="mb-0">
+              <AntdForm.Item
+                required={false}
+                label={translator("academicHolidays.labels.educationalUnit")}
+                className="mb-0"
+              >
                 <AntdSelect
                   placeholder={translator("academicHolidays.placeholder.selectEducationaList")}
                   onChange={handleEducationalUnit}
