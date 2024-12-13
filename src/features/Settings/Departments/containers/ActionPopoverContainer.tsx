@@ -232,23 +232,25 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
     }
   };
 
-  const editModalInitialValues: IDepartmentAttributes = {
-    name: departmentData?.data?.attributes?.name,
-    eduUnit: departmentData?.data?.attributes?.edu_unit_uid,
-    edu_levels: departmentData?.data?.attributes?.edu_levels,
-    faculty_of_study: departmentData?.data?.attributes?.faculty_of_study_uid,
-    subfaculty_of_study: departmentData?.data?.attributes?.subfaculty_of_study,
-    commencement_year: departmentData?.data?.attributes?.commencement_year,
-    closureYear: departmentData?.data?.attributes?.closure_year,
-    deptCodePreFix:
-      attributes.organisation_type == orgType.UNIVERSITY
-        ? getCodeFromUID(educationalUnitData, departmentData?.data?.attributes?.edu_unit_uid)
-        : "",
-    departmentCode: departmentData?.data?.attributes?.department_code_suffix,
-    run_programs_under_department: departmentData?.data?.attributes?.run_programs_under_department,
-    is_this_first_year_ug_department: departmentData?.data?.attributes?.is_this_first_year_ug_department,
-    showPrefix: departmentData?.data?.attributes?.is_code_prefixed_with_edu_unit,
-  };
+  const editModalInitialValues: IDepartmentAttributes = useMemo(() => {
+    return {
+      name: departmentData?.data?.attributes?.name,
+      eduUnit: departmentData?.data?.attributes?.edu_unit_uid,
+      edu_levels: departmentData?.data?.attributes?.edu_levels,
+      faculty_of_study: departmentData?.data?.attributes?.faculty_of_study_uid,
+      subfaculty_of_study: departmentData?.data?.attributes?.subfaculty_of_study,
+      commencement_year: departmentData?.data?.attributes?.commencement_year,
+      closureYear: departmentData?.data?.attributes?.closure_year,
+      deptCodePreFix:
+        attributes.organisation_type == orgType
+          ? getCodeFromUID(educationalUnitData, departmentData?.data?.attributes?.edu_unit_uid)
+          : "",
+      departmentCode: departmentData?.data?.attributes?.department_code_suffix,
+      run_programs_under_department: departmentData?.data?.attributes?.run_programs_under_department,
+      is_this_first_year_ug_department: departmentData?.data?.attributes?.is_this_first_year_ug_department,
+      showPrefix: departmentData?.data?.attributes?.is_code_prefixed_with_edu_unit,
+    };
+  }, [departmentData]);
 
   const formik = useFormik({
     enableReinitialize: true,
