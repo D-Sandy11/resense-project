@@ -26,7 +26,6 @@ import { CREATE_FORM } from "../constants";
 
 import { themeConfig } from "@/ThemeConfig";
 
-const { Item } = AntdForm;
 
 const AcademicHolidaysComponent: React.FC<AcademicHolidaysProps> = ({
   handleOnSearch,
