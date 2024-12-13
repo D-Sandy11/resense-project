@@ -49,6 +49,7 @@ const CreateCampusModalContainer: React.FC<ICampusModalProps> = ({
     if (response?.data?.success) {
       form.resetFields();
       dispatch(departmentsApi.util.invalidateTags(["deparmentDropdownList"]));
+      toggleModal();
     } else {
       const error = response.error as IErrorResponse;
       const fieldErrors = Object.entries(error.data).map(([field, errorMessages]) => ({
@@ -57,7 +58,6 @@ const CreateCampusModalContainer: React.FC<ICampusModalProps> = ({
       }));
       form.setFields(fieldErrors);
     }
-    toggleModal();
   };
 
   return (

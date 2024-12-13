@@ -128,13 +128,15 @@ const CreateAcademicDeptModal: React.FC<ICreateAcademicModal> = ({
                       onChange={handleChange}
                     />
                   </AntdFlex>
-                  <AntdCheckbox
-                    style={{ marginTop: "6px" }}
-                    onChange={(e) => handleShowPrefix(e.target.checked)}
-                    checked={values.showPrefix}
-                  >
-                    {translator("settings.departments.prefixEducationalUnit")}
-                  </AntdCheckbox>
+                  {organisationType == orgType.UNIVERSITY && (
+                    <AntdCheckbox
+                      style={{ marginTop: "6px" }}
+                      onChange={(e) => handleShowPrefix(e.target.checked)}
+                      checked={values.showPrefix}
+                    >
+                      {translator("settings.departments.prefixEducationalUnit")}
+                    </AntdCheckbox>
+                  )}
                 </AntdForm.Item>
               </AntdCol>
             </AntdRow>
@@ -335,13 +337,15 @@ const CreateAcademicDeptModal: React.FC<ICreateAcademicModal> = ({
                       onChange={handleChange}
                     />
                   </AntdFlex>
-                  <AntdCheckbox
-                    style={{ marginTop: "6px" }}
-                    onChange={(e) => handleShowPrefix(e.target.checked)}
-                    checked={values.showPrefix}
-                  >
-                    {translator("settings.departments.prefixEducationalUnit")}
-                  </AntdCheckbox>
+                  {organisationType == orgType.UNIVERSITY && (
+                    <AntdCheckbox
+                      style={{ marginTop: "6px" }}
+                      onChange={(e) => handleShowPrefix(e.target.checked)}
+                      checked={values.showPrefix}
+                    >
+                      {translator("settings.departments.prefixEducationalUnit")}
+                    </AntdCheckbox>
+                  )}
                 </AntdForm.Item>
               </AntdCol>
             </AntdRow>

@@ -126,14 +126,16 @@ const EditAcademicDeptModal: React.FC<IEditAcademicModal> = ({
                   disabled={selectedAction == CLOSE_PROGRAM}
                 />
               </AntdFlex>
-              <AntdCheckbox
-                style={{ marginTop: "6px" }}
-                onChange={(e) => handleShowPrefix(e.target.checked)}
-                checked={values.showPrefix}
-                disabled={selectedAction == CLOSE_PROGRAM}
-              >
-                {translator("settings.departments.prefixEducationalUnit")}
-              </AntdCheckbox>
+              {organisationType == orgType.UNIVERSITY && (
+                <AntdCheckbox
+                  style={{ marginTop: "6px" }}
+                  onChange={(e) => handleShowPrefix(e.target.checked)}
+                  checked={values.showPrefix}
+                  disabled={selectedAction == CLOSE_PROGRAM}
+                >
+                  {translator("settings.departments.prefixEducationalUnit")}
+                </AntdCheckbox>
+              )}
             </AntdForm.Item>
           </AntdCol>
         </AntdRow>
