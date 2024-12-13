@@ -101,8 +101,7 @@ const ToolsComponent: React.FC<IToolsComponent> = ({
           </AntdTypography.Title>
 
           <Breadcrumb
-            className="ml-0.5  pt-0.5"
-            style={{ fontSize: "12px" }} // Reduce font size
+            className="ml-0.5 pt-0.25 fs-3"
             items={[
               {
                 title: translator("evaluationTools.parent"),
@@ -111,7 +110,7 @@ const ToolsComponent: React.FC<IToolsComponent> = ({
                 title: translator("evaluationTools.title"),
               },
               {
-                title: <span style={{ color: "blue" }}>{translator("evaluationTools.childTitle1")}</span>,
+                title: <span className="text-primary">{translator("evaluationTools.childTitle1")}</span>,
               },
             ]}
           />

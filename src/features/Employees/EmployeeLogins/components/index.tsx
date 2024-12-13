@@ -55,18 +55,13 @@ const EmployeeLoginsComponent: React.FC<IEmployeeLoginsComponentProps> = ({
               {translator("employee.employeeLogin.title")}
             </AntdTypography.Title>
             <Breadcrumb
-              className="ml-1 pt-0.25"
-              style={{ fontSize: "12px" }}
+              className="ml-0.5 pt-0.25 fs-3"
               items={[
                 {
                   title: translator("employee.employeeRecord.parentTitle"),
                 },
                 {
-                  title: (
-                    <Text className="fs-3" style={{ color: "blue" }}>
-                      {translator("employee.employeeLogin.title")}
-                    </Text>
-                  ),
+                  title: <span className="text-primary">{translator("employee.employeeLogin.title")}</span>,
                 },
               ]}
             />

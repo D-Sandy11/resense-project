@@ -118,7 +118,6 @@ const InstituteProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, 
   });
 
   const { data: bosProgramDropdownList } = useFetchProgramListQuery({
-    // all_bos_programs: true,
     edu_unit_uid: selectedEducationalUnit,
     edu_level: selectedEducationLevel,
     type: "bos_program",
@@ -127,6 +126,7 @@ const InstituteProgramInfoContainer: React.FC<IProgramInfoContainer> = ({ form, 
       parent_program_uid: selectedParentProgram,
     }),
   });
+
   // Query to fetch Education level data
   const { data: educationLevelAndCommencementYear } = useFetchEduLevelFacultyCommYearOptionsQuery({});
 

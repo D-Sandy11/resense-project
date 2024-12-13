@@ -41,42 +41,6 @@ const BatchWiseInfoModal: React.FC<any> = ({ form, handleSave, commencementYearD
           />
         </AntdForm.Item>
       </AntdFlex>
-
-      {/* TODO: Remove this code after testing */}
-
-      {/* <AntdDivider />
-
-      <AntdFlex vertical={true} gap={20} className="px-0.5">
-        <AntdTypography.Text className="fs-5 fw-medium">Affiliation Type</AntdTypography.Text>
-        <AntdForm.Item
-          name={PROGRAM_AFFILIATION}
-          rules={
-            isViewMode || isDraft
-              ? []
-              : [
-                  {
-                    validator: validateDetailsWithRequiredVal(
-                      PROGRAM_AFFILIATION,
-                      affiliationTypeColumn(commencementYearData, affiliationTypeData),
-                    ),
-                  },
-                ]
-          }
-        >
-          <CustomEditableRowTable
-            initialDataSource={form.getFieldValue(PROGRAM_AFFILIATION)}
-            dataSource={form.getFieldValue(PROGRAM_AFFILIATION)}
-            columns={affiliationTypeColumn(commencementYearData, affiliationTypeData)}
-            handleSave={(row) => handleSave(row, PROGRAM_AFFILIATION)}
-            handleDelete={(row: any) => handleDelete(row, PROGRAM_AFFILIATION)}
-            showActions={false}
-            enableRowSelection={false}
-            showAddItem={false}
-            isViewMode={isViewMode}
-            isMappedWithBosProgram={false}
-          />
-        </AntdForm.Item>
-      </AntdFlex> */}
     </>
   );
 };

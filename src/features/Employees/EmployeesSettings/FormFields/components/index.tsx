@@ -25,35 +25,29 @@ const FormFieldComponent: React.FC<IFormFieldProps> = ({
   searchText,
 }) => {
   return (
-    <AntdFlex vertical gap={20} className="flex-1 ovf-y">
-      <AntdFlex justify="space-between" align="center" className="mb-0.25">
-        <AntdFlex>
-          <AntdTypography.Title level={5} className="fw-bold">
-            {translator("employeeFormFields.title")}
-          </AntdTypography.Title>
-          <Breadcrumb
-            className="ml-1 pt-0.25"
-            style={{ fontSize: "12px" }}
-            items={[
-              {
-                title: translator("employee.employeeRecord.parentTitle"),
-              },
-              {
-                title: translator("employeeFormFields.settingTitle"),
-              },
-              {
-                title: (
-                  <Text className="fs-3" style={{ color: "blue" }}>
-                    {translator("employeeFormFields.title")}
-                  </Text>
-                ),
-              },
-            ]}
-          />
+    <AntdFlex vertical className="flex-1 ovf-y py-1 px-0.5">
+      <AntdFlex vertical gap={20} className="flex-1 ovf-y pt-0.25 px-0.75">
+        <AntdFlex justify="space-between" align="center" className="mb-0.25">
+          <AntdFlex>
+            <AntdTypography.Title level={5} className="fw-bold">
+              {translator("employeeFormFields.title")}
+            </AntdTypography.Title>
+            <Breadcrumb
+              className="ml-0.5 pt-0.25 fs-3"
+              items={[
+                {
+                  title: translator("employee.employeeRecord.parentTitle"),
+                },
+                {
+                  title: translator("employeeFormFields.settingTitle"),
+                },
+                {
+                  title: <span className="text-primary">{translator("employeeFormFields.title")}</span>,
+                },
+              ]}
+            />
+          </AntdFlex>
         </AntdFlex>
-      </AntdFlex>
-
-      <AntdFlex vertical gap="middle" className="rs-card bg-light flex-1 ovf-y px-1 pt-1">
         <AntdFlex vertical className="fs-2" gap="small">
           <Text className="fs-3" style={{ color: themeConfig.token.secondaryGrey }}>
             {translator("employeeFormFields.noOfForms")} -

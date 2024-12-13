@@ -1042,6 +1042,8 @@
     "institute": "Institute",
     "universityOrInstitue": {
       "title": "University Vision & Mission",
+      "instTitle": "Institute",
+      "univTitle": "University",
       "instituteTitle": "Institute Vision & Mission",
       "downloadReport": "Download Report",
       "createButton": "Create Vision & Mission",
@@ -1088,6 +1090,7 @@
       "departmentList": "Department",
       "departments": "Departments",
       "deptName": "Department Name",
+      "departLevel": "Department-level",
       "selectDepartmentList": "Select Department",
       "createModalTitle": "Create Department Vision & Mission",
       "updateModalTitle": "Update Department Vision & Mission",
@@ -1500,6 +1503,7 @@
     "inactive": "Inactive"
   },
   "courseMaster": {
+    "parent": "Academics",
     "download": "Download",
     "bulkEdit": " Bulk Edit",
     "importData": " Import Data",
