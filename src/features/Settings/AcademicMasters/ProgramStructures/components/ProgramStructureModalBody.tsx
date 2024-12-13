@@ -435,6 +435,7 @@ const ProgramStructureModalBody: React.FC<IProgramStructureModalBody> = ({
           confirmationCancelText={translator("settings.academicMasters.programStructure.confirmationCancelText")}
           isDanger={true}
           className="rs-org-modal rs-org-modal-sm"
+          isDraftButton={true}
         />
       )}
     </>
