@@ -44,11 +44,7 @@ const EducationalUnit: React.FC = () => {
 
   const establishmentYearOptions = useMemo(() => {
     const currentCampusDetails = campusList?.data.find((ele) => ele.attributes.uid === selectedCampusModalValue);
-
-    return getCalendarYearOptions(
-      currentCampusDetails?.attributes.establishment_year?.slice(0, 4),
-      currentCampusDetails?.attributes?.update_establishment_year_upto,
-    );
+    return getCalendarYearOptions(currentCampusDetails?.attributes.establishment_year?.slice(0, 4), "");
   }, [selectedCampusModalValue]);
 
   // Mutation to create new admin

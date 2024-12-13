@@ -99,10 +99,6 @@ const EducationalUnitActionPopOverContainer: React.FC<IEducationalUnitActionPopO
     }
   }, [educationalUnit, form, isModalOpen]);
 
-  // useEffect(() => {
-  //   setSelectedAction("");
-  // }, [item]);
-
   const { isSuccess, isError, isLoading } = useGetIsUnitRemovableQuery(
     selectedAction === DELETE && isModalOpen ? { uid: item.attributes.uid } : skipToken,
   );
