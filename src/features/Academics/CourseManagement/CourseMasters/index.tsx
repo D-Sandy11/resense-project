@@ -4,7 +4,7 @@ import CourseCatgoriesContainer from "@/features/Academics/CourseManagement/Cour
 import ElectiveSpecializationContainer from "@/features/Academics/CourseManagement/CourseMasters/ElectiveSpecialization/containers/index";
 import FinalResultToolTypeContainer from "@/features/Academics/CourseManagement/CourseMasters/FinalResultToolType/containers/index";
 
-import { AntdFlex, AntdTypography } from "@/core/AntdWrappers";
+import { AntdFlex, AntdTypography, Breadcrumb } from "@/core/AntdWrappers";
 import CustomTabs from "@/shared/CustomTab";
 import translator from "@/i18n/translator";
 
@@ -33,10 +33,25 @@ const CourseMaster: React.FC = () => {
 
   return (
     <AntdFlex vertical className="flex-1 ovf-y">
-      <AntdFlex justify="space-between" align="center" className="px-1 pt-0.5">
+      <AntdFlex className="px-1 pt-1">
         <AntdTypography.Title level={5} className="fw-bold">
           {translator("courseMaster.title")}
         </AntdTypography.Title>
+
+        <Breadcrumb
+          className="ml-0.5 pt-0.25 fs-3"
+          items={[
+            {
+              title: translator("courseMaster.parent"),
+            },
+            {
+              title: translator("courseMaster.courseManagment"),
+            },
+            {
+              title: <span className="text-primary">{translator("courseMaster.title")}</span>,
+            },
+          ]}
+        />
       </AntdFlex>
       <AntdFlex className="rs-page-content flex-1 ovf-y flex-column">
         <AntdFlex vertical className="flex-1 ovf-y my-0.5 px-0.375 px-1">

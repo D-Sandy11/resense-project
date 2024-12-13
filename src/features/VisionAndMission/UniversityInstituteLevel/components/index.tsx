@@ -115,12 +115,18 @@ const UniverSityInstituteComponent: React.FC<IUniverSityInstituteComponentProps>
               {translator("visiosnAndMission.universityOrInstitue.title")}
             </Title>
             <Breadcrumb
+              className="ml-0.5 pt-0.25 fs-3"
               items={[
                 {
                   title: "Vision & Mission",
                 },
                 {
-                  title: <a href="">University</a>,
+                  title: (
+                    <span className="text-primary">
+                      {" "}
+                      {translator("visiosnAndMission.universityOrInstitue.univTitle")}
+                    </span>
+                  ),
                 },
               ]}
             />
@@ -131,12 +137,17 @@ const UniverSityInstituteComponent: React.FC<IUniverSityInstituteComponentProps>
               {translator("visiosnAndMission.universityOrInstitue.instituteTitle")}
             </Title>
             <Breadcrumb
+              className="ml-0.5 pt-0.25 fs-3"
               items={[
                 {
                   title: "Vision & Mission",
                 },
                 {
-                  title: <a href="">Institute</a>,
+                  title: (
+                    <span className="text-primary">
+                      {translator("visiosnAndMission.universityOrInstitue.instTitle")}
+                    </span>
+                  ),
                 },
               ]}
             />

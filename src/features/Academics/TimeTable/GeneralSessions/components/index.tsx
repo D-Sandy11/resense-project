@@ -50,7 +50,7 @@ const GeneralSessionsComponent: React.FC<IGeneralSessionsComponentProps> = ({
             {translator("timetable.childTitle1")}
           </AntdTypography.Title>
           <Breadcrumb
-            style={{ fontSize: "12px", marginLeft: "8px", paddingTop: "3px", display: "flex", alignItems: "center" }} // Adjust margin and alignment
+            className="ml-0.5 pt-0.25 fs-3"
             items={[
               {
                 title: translator("timetable.breadcrumb.parent"),
@@ -59,7 +59,7 @@ const GeneralSessionsComponent: React.FC<IGeneralSessionsComponentProps> = ({
                 title: translator("timetable.breadcrumb.child"),
               },
               {
-                title: <span style={{ color: "blue" }}>{translator("timetable.breadcrumb.page")}</span>,
+                title: <span className="text-primary">{translator("timetable.breadcrumb.page")}</span>,
               },
             ]}
           />

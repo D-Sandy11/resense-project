@@ -11,6 +11,7 @@ import {
   AntdInput,
   AntdRow,
   AntdTypography,
+  Breadcrumb,
 } from "@/core/AntdWrappers";
 import { CustomTable } from "@/shared/CustomTable";
 import translator from "@/i18n/translator";
@@ -62,9 +63,23 @@ const QuestionBankComponent: React.FC<IQuestionBankComponent> = ({
     <AntdFlex vertical gap={12} className="flex-1 ovf-y" style={{ padding: "19px" }}>
       {/* Header Section */}
       <AntdFlex justify="space-between" align="center">
-        <AntdTypography.Title level={5} className="fw-bold">
-          {translator("questionBank.title")}
-        </AntdTypography.Title>
+        <AntdFlex>
+          <AntdTypography.Title level={5} className="fw-bold">
+            {translator("questionBank.title")}
+          </AntdTypography.Title>
+          <Breadcrumb
+            className="ml-0.5 pt-0.25 fs-3"
+            items={[
+              {
+                title: translator("evaluationTools.parent"),
+              },
+              {
+                title: <span className="text-primary">{translator("questionBank.title")}</span>,
+              },
+            ]}
+          />
+        </AntdFlex>
+
         <AntdButton type="primary" onClick={handleCreateClick}>
           {translator("questionBank.createButton")}
         </AntdButton>

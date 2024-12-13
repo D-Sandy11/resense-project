@@ -10,7 +10,7 @@ const { MASTER } = ACADEMICS_ROUTES;
 
 const CourseManagement = () => {
   return (
-    <AntdFlex className="flex-1 ovf-y" style={{ padding: "20px" }} gap={12}>
+    <AntdFlex className="flex-1 ovf-y" gap={20}>
       <AntdFlex className="flex-1 ovf-y">
         <Routes>
           <Route index element={<Navigate to={MASTER} replace />} />

@@ -6,7 +6,6 @@ import {
 import {
   AntdCard,
   AntdCol,
-  AntdDivider,
   AntdFlex,
   AntdRow,
   AntdSelect,
@@ -70,14 +69,13 @@ const BatchSchemeMappingComponent: React.FC<IBatchSchemeMappingComponent> = ({
               </AntdTooltip>
             )}
             <Breadcrumb
-              className="ml-1 pt-0.25"
-              style={{ fontSize: "12px" }}
+              className="ml-0.5 pt-0.25 fs-3"
               items={[
                 {
                   title: translator("evaluationTools.parent"),
                 },
                 {
-                  title: <span style={{ color: "blue" }}>{translator("programManagement.childTitle3")}</span>,
+                  title: <span className="text-primary">{translator("programManagement.childTitle3")}</span>,
                 },
               ]}
             />
@@ -85,45 +83,43 @@ const BatchSchemeMappingComponent: React.FC<IBatchSchemeMappingComponent> = ({
         </AntdFlex>
       </AntdFlex>
 
-      <AntdFlex className="wp-100">
-        <AntdFlex className="flex-1 px-1 pt-1">
-          {programListDropdownData.length > 0 && (
-            <AntdCard className="rs-ord-add-card ant-card-body p-0.5" style={{ width: "100%" }}>
-              <AntdRow>
-                <AntdCol span={6}>
-                  <CustomDropdown
-                    column={"program"}
-                    mandatory
-                    options={programListDropdownData}
-                    title={<CustomAsteriskMark value={translator("questionBank.program")} />}
-                    defaultValue={selectedProgram ? selectedProgram : programListDropdownData[0]?.value}
-                    onChange={handleProgramChange}
-                  />
-                </AntdCol>
-
-                <AntdCol>
-                  <AntdDivider type="vertical" className="py-1.5" style={{ height: "100%" }} />
-                </AntdCol>
-              </AntdRow>
-            </AntdCard>
-          )}
+      <AntdFlex vertical className="rs-card bg-light flex-1 ovf-y px-1 pt-1 m-1">
+        <AntdFlex className="wp-100">
+          <AntdFlex className="flex-1 px-1 pt-1">
+            {programListDropdownData.length > 0 && (
+              <AntdCard className="rs-ord-add-card ant-card-body p-0.5" style={{ width: "100%" }}>
+                <AntdRow>
+                  <AntdCol span={6}>
+                    <CustomDropdown
+                      column={"program"}
+                      mandatory
+                      options={programListDropdownData}
+                      title={<CustomAsteriskMark value={translator("questionBank.program")} />}
+                      defaultValue={selectedProgram ? selectedProgram : programListDropdownData[0]?.value}
+                      onChange={handleProgramChange}
+                    />
+                  </AntdCol>
+                </AntdRow>
+              </AntdCard>
+            )}
+          </AntdFlex>
         </AntdFlex>
+
+        {programListDropdownData.length > 0 ? (
+          <AntdFlex className="flex-1 ovf-y m-1">
+            <CustomTable
+              scroll={batchSchemeMappingData && batchSchemeMappingData.length ? { x: true, y: "true" } : { x: true }}
+              dataSource={batchSchemeMappingData}
+              columns={batchSchemeMappingColumns()}
+              className="rs-org-scroll-table"
+            />
+          </AntdFlex>
+        ) : (
+          <AntdFlex vertical justify="center" align="center">
+            No programs created yet
+          </AntdFlex>
+        )}
       </AntdFlex>
-
-      {programListDropdownData.length > 0 ? (
-        <AntdFlex className="flex-1 ovf-y m-1">
-          <CustomTable
-            scroll={batchSchemeMappingData && batchSchemeMappingData.length ? { x: true, y: "true" } : { x: true }}
-            dataSource={batchSchemeMappingData}
-            columns={batchSchemeMappingColumns()}
-            className="rs-org-scroll-table"
-          />
-        </AntdFlex>
-      ) : (
-        <AntdFlex vertical justify="center" align="center">
-          No programs created yet
-        </AntdFlex>
-      )}
     </AntdFlex>
   );
 };
