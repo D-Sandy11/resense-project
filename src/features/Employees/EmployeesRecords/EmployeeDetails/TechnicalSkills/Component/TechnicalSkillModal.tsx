@@ -62,7 +62,7 @@ const TechnicalSkillModal = ({
             <AntdRow gutter={152} className="px-0.5 mb-0">
               <AntdCol span={12} className="mb-0">
                 <CustomAsteriskMark value={translator("employee.technicalSkill.skillOrTechnology")} />
-                <Item name="skill/technology" rules={[{ required: true }]}>
+                <Item name="name" rules={[{ required: true }]}>
                   <AntdInput placeholder={translator("employee.technicalSkill.entSkillsOrTechnology")} />
                 </Item>
               </AntdCol>
