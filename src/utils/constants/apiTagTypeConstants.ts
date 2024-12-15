@@ -48,4 +48,5 @@ export const API_TAG_TYPES = {
   DESIGNATIONS: "designation",
   APPOINTMENT_TYPES: "appointment",
   EMPLOYEE_BASIC_DETAILS: "employeeBasicDetails",
+  TECHNICAL_SKILLS: "technical_skills",
 };

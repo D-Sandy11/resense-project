@@ -50,4 +50,16 @@ export const modalConfig: IModalConfig = {
     primaryButtonText: "modal.buttons.mapScheme",
     primaryButtonType: "Primary",
   },
+  verify: {
+    primaryButtonText: "modal.buttons.verify",
+    primaryButtonType: "Primary",
+  },
+  freeze: {
+    primaryButtonText: "modal.buttons.freeze",
+    primaryButtonType: "Primary",
+  },
+  unfreeze: {
+    primaryButtonText: "modal.buttons.unfreeze",
+    primaryButtonType: "Primary",
+  },
 };

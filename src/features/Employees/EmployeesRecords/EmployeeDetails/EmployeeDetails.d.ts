@@ -258,16 +258,18 @@ export interface ITechnicalSkillData {
   description: string;
   is_verified: boolean;
   is_freeze: boolean;
+  number_of_documents: number;
 }
 
 export interface IFetchTechnicalSkillsRequest {
-  employee_uid: string;
+  employee_uid: string | undefined;
 }
 
 export interface ITechnicalSkillDetails {
   name: string;
   level: string;
   description: string;
+  document: File;
 }
 
 export interface ICreateTechnicalSkillRequest {
@@ -298,7 +300,13 @@ export interface Attributes {
 }
 export interface IUpdateTechnicalSkillRequest {
   uid: string;
-  data: ITechnicalSkillDetails;
+  data: {
+    name?: string;
+    level?: string;
+    description?: string;
+    is_verified?: boolean;
+    is_freeze?: boolean;
+  };
 }
 
 export interface IUpdateTechnicalSkillResponse extends ICreateTechnicalSkillResponse {}
@@ -314,3 +322,20 @@ export interface IFetchTechnicalSkillRequest {
 }
 
 export interface IFetchTechnicalSkillResponse extends ICreateTechnicalSkillResponse {}
+
+export interface IDownloadBulkTechnicalSkillRequest {
+  employee_uid: string | undefined;
+}
+
+export interface ITechnicalSkillFormData {
+  name: string;
+  level: string;
+  description: string;
+  document: File;
+}
+
+export interface ITechnicalSkillCreateUpdateFormData {
+  name: string;
+  level: string;
+  description: string;
+}

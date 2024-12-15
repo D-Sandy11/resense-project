@@ -108,6 +108,10 @@ export const IMPORT_BULK_CREATE_URL = "employees/bulk_create/import";
 
 // Employee Technical Skills
 export const TECHNICAL_SKILLS_URL = "technical_skills";
+export const DOWNLOAD_TECHNICAL_SKILL = "technical_skills/bulk_template/download_report";
+export const DOWNLOAD_TECHNICAL_SKILL_TEMPLATE = "technical_skills/bulk_template/report";
+export const TECHNICAL_SKILLS_BULK_UPLOAD = "technical_skills/bulk_create/upload";
+export const TECHNICAL_SKILLS_BULK_IMPORT = "technical_skills/bulk_create/import";
 
 //OrgSettings APIs
 export const ORG_SETTING_URL = "org_settings";
