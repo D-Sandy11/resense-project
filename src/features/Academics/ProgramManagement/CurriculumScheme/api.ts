@@ -303,6 +303,14 @@ const curriculumSchemesApi = createApi({
       }),
       providesTags: [CURRICULUM_SCHEMES_API, FETCH_CURRICULUM_SCHEMES],
     }),
+
+    fetchCurriculumSchemesListToCloneSchemes: builder.query<ICurriculumSchemeListResponse, IParamsData>({
+      query: ({ edu_level, bos_scheme }) => ({
+        url: `${CURRICULUM_SCHEMES}/${CURRICULUM_SCHEME_LIST}?bos_scheme=${bos_scheme}&edu_level=${edu_level}&is_clone=true`,
+        method: GET,
+      }),
+      providesTags: [CURRICULUM_SCHEMES_API, FETCH_CURRICULUM_SCHEMES],
+    }),
   }),
 });
 
@@ -334,6 +342,7 @@ export const {
   useGetProgramListForCurriculumSchemeHonorsQuery,
   useFetchFirstProgramListQuery,
   useFetchCurriculumSchemesListForBatchesQuery,
+  useFetchCurriculumSchemesListToCloneSchemesQuery,
 } = curriculumSchemesApi;
 
 export default curriculumSchemesApi;
