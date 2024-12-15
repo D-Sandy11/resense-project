@@ -39,6 +39,8 @@ import { ITechnicalSkillDetails, ITechnicalSkillFormData } from "../../EmployeeD
 import { useParams } from "react-router-dom";
 import { LOCK_ICON } from "@/assets/component-icons";
 import { ITechnicalSkillComponent, IVerifyOrFreeze } from "../TechnicalSkill";
+import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
+const { TECHNICAL_SKILLS } = API_TAG_TYPES;
 
 const TechnicalSkillActionPopOver: React.FC<ITechnicalSkillComponent> = ({
   item,
@@ -281,7 +283,7 @@ const TechnicalSkillActionPopOver: React.FC<ITechnicalSkillComponent> = ({
       const response = await uploadDocument(saveDocUrlsToBackendRequestParams);
 
       if (response?.data) {
-        dispatch(employeeBasicDetailsApi.util.invalidateTags(["TECHNICAL_SKILLS"]));
+        dispatch(employeeBasicDetailsApi.util.invalidateTags([TECHNICAL_SKILLS]));
         toggleModal();
         openTechnicalSkillModal && openTechnicalSkillModal(false);
       }

@@ -26,9 +26,7 @@ export const technicalSkillsColumns = () => {
       title: translator("employee.technicalSkill.document"),
       dataIndex: ["attributes", "number_of_documents"],
       key: "number_of_documents",
-      render: (_: string, record: ITechnicalSkillMeta) => {
-        return <>{record?.attributes?.number_of_documents ? <DownloadDocument item={record} /> : "NA"}</>;
-      },
+      render: (_: string, record: ITechnicalSkillMeta) => <DownloadDocument item={record} />,
     },
     {
       title: translator("employee.technicalSkill.action"),

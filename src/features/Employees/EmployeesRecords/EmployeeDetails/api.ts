@@ -52,7 +52,7 @@ const { ADDRESS_URL } = ADDRESSES_URLS;
 const employeeBasicDetailsApi = createApi({
   reducerPath: "employeeBasicDetailsApi",
   baseQuery: axiosBaseQuery(),
-  tagTypes: [EMPLOYEE_BASIC_DETAILS],
+  tagTypes: [EMPLOYEE_BASIC_DETAILS, TECHNICAL_SKILLS],
   endpoints: (builder) => ({
     fetchEmployeeBasicDetails: builder.query<IEmployeeApiResponseData, { employeeUId: string }>({
       query: ({ employeeUId }) => ({

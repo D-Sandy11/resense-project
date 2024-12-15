@@ -1,11 +1,12 @@
 import { DownloadOutlined } from "@/core/AntdIconsWrappers";
-import { AntdButton, AntdFlex } from "@/core/AntdWrappers";
+import { AntdButton, AntdFlex, AntdTypography } from "@/core/AntdWrappers";
 import { useAppSelector } from "@/redux/reduxHooks";
 import { RootState } from "@/redux/store";
 import { useLazyListDocumentsQuery } from "@/shared/DigitalOceanDocsUtils/api";
 import { SCHEMA_NAMES } from "@/shared/DigitalOceanDocsUtils/constants";
 import { s3ClientSingleton } from "@/shared/DigitalOceanDocsUtils/Containers/S3Client";
 import { IDownloadDocumentProps } from "../TechnicalSkill";
+const { Text } = AntdTypography;
 
 const DownloadDocument = ({ item }: IDownloadDocumentProps) => {
   const [documentsListTrigger] = useLazyListDocumentsQuery();
@@ -39,9 +40,13 @@ const DownloadDocument = ({ item }: IDownloadDocumentProps) => {
 
   return (
     <AntdFlex>
-      <AntdButton onClick={() => handleDownloadDocument()}>
-        <DownloadOutlined />
-      </AntdButton>
+      {item?.attributes?.number_of_documents ? (
+        <AntdButton type="link" onClick={() => handleDownloadDocument()}>
+          <DownloadOutlined />
+        </AntdButton>
+      ) : (
+        <Text className="ml-1">NA</Text>
+      )}
     </AntdFlex>
   );
 };

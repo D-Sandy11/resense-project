@@ -58,8 +58,8 @@ const TechnicalSkillModal = ({
       )}
       {isEditAction && (
         <AntdFlex vertical={true}>
-          <AntdFlex vertical={true} gap={2} className="mt-1 mb-0">
-            <AntdRow gutter={152} className="px-0.5 mb-0">
+          <AntdFlex vertical={true} gap={1} className="mt-1 mb-0">
+            <AntdRow gutter={100} className="px-0.5 mb-0">
               <AntdCol span={12} className="mb-0">
                 <CustomAsteriskMark value={translator("employee.technicalSkill.skillOrTechnology")} />
                 <Item name="name" rules={[{ required: true }]}>

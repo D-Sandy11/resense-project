@@ -1,6 +1,14 @@
 import { useState } from "react";
 
-import { AntdButton, AntdCol, AntdFlex, AntdRow, UploadChangeParam, UploadFile } from "@/core/AntdWrappers";
+import {
+  AntdButton,
+  AntdCol,
+  AntdFlex,
+  AntdRow,
+  AntdTypography,
+  UploadChangeParam,
+  UploadFile,
+} from "@/core/AntdWrappers";
 import translator from "@/i18n/translator";
 import { CustomTable } from "@/shared/CustomTable";
 import { tableColumns, technicalSkillsColumns } from "../utils";
@@ -110,33 +118,43 @@ export default function TechnicalSkillContainer() {
   };
 
   return (
-    <AntdFlex vertical className="wp100">
-      <AntdRow>
-        {/* Bulk download button */}
-        <AntdButton type="link" icon={<DownloadOutlined />} onClick={handleOnDownloadReport}>
-          {translator("employee.technicalSkill.downloadReportButton")}
-        </AntdButton>
-        {/* Import button */}
-        <AntdButton type="link" icon={<DiffOutlined />} onClick={toggleBulkCreateModal}>
-          {translator("employee.technicalSkill.importButton")}
-        </AntdButton>
-        {/* Create button */}
-        <AntdButton type="primary" onClick={() => openTechnicalSkillModal(true)}>
-          {translator("employee.technicalSkill.createButton")}
-        </AntdButton>
-      </AntdRow>
-      <AntdRow>
-        <AntdCol span={23}>
-          <CustomTable isPagination={false} dataSource={data?.data || []} columns={technicalSkillsColumns()} />
-          {isOpenTechnicalSkillModal && (
-            <TechnicalSkillActionPopOver
-              isCreateTechnicalSkill={isOpenTechnicalSkillModal}
-              openTechnicalSkillModal={openTechnicalSkillModal}
-            />
-          )}
-        </AntdCol>
-      </AntdRow>
-
+    <AntdFlex vertical gap="middle" className="flex-1 ovf-y p-1">
+      <AntdFlex justify="space-between">
+        <AntdRow>
+          <AntdCol className="mr-1">
+            <AntdFlex gap="small" align="center">
+              <AntdTypography.Text className="fs-5 fw-bold">
+                {translator("employee.technicalSkill.technicalSkill")}
+              </AntdTypography.Text>
+            </AntdFlex>
+          </AntdCol>
+        </AntdRow>
+        <AntdFlex gap="small" align="center">
+          {/* Bulk download button */}
+          <AntdButton type="link" icon={<DownloadOutlined />} onClick={handleOnDownloadReport}>
+            {translator("employee.technicalSkill.downloadReportButton")}
+          </AntdButton>
+          {/* Import button */}
+          <AntdButton type="link" icon={<DiffOutlined />} onClick={toggleBulkCreateModal}>
+            {translator("employee.technicalSkill.importButton")}
+          </AntdButton>
+          {/* Create button */}
+          <AntdButton type="primary" onClick={() => openTechnicalSkillModal(true)}>
+            {translator("employee.technicalSkill.createButton")}
+          </AntdButton>
+        </AntdFlex>
+      </AntdFlex>
+      <AntdFlex justify="space-between" className="flex-1 ovf-y">
+        {/* Skills Table */}
+        <CustomTable isPagination={false} dataSource={data?.data || []} columns={technicalSkillsColumns()} />
+      </AntdFlex>
+      {/* Create Modal */}
+      {isOpenTechnicalSkillModal && (
+        <TechnicalSkillActionPopOver
+          isCreateTechnicalSkill={isOpenTechnicalSkillModal}
+          openTechnicalSkillModal={openTechnicalSkillModal}
+        />
+      )}
       {isBulkCreateModalOpen && (
         <CustomModal
           className="full-screen-modal"
@@ -161,7 +179,6 @@ export default function TechnicalSkillContainer() {
               handleFileUpload={handleFileUpload}
               bulkEmployeeResponse={bulkTechnicalSkillResponse}
               handleBulkCreateSelectedStep={handleBulkCreateSelectedStep}
-              employeesFormFields={undefined}
             />
           )}
         </CustomModal>
