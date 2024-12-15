@@ -8,22 +8,22 @@ import { DELETE, EDIT, FREEZE, VERIFY } from "./constants";
 export const technicalSkillsColumns = () => {
   const baseColumns = [
     {
-      title: translator("Skill/Technology"),
+      title: translator("employee.technicalSkill.skillOrTechnology"),
       dataIndex: ["attributes", "name"],
       key: "name",
     },
     {
-      title: translator("Level"),
+      title: translator("employee.technicalSkill.level"),
       dataIndex: ["attributes", "level"],
       key: "level",
     },
     {
-      title: translator("Description"),
+      title: translator("employee.technicalSkill.description"),
       dataIndex: ["attributes", "description"],
       key: "description",
     },
     {
-      title: translator("Document"),
+      title: translator("employee.technicalSkill.document"),
       dataIndex: ["attributes", "number_of_documents"],
       key: "number_of_documents",
       render: (_: string, record: ITechnicalSkillMeta) => {
@@ -31,7 +31,7 @@ export const technicalSkillsColumns = () => {
       },
     },
     {
-      title: translator("courseMaster.action"),
+      title: translator("employee.technicalSkill.action"),
       dataIndex: "action",
       key: "action",
       render: (_: string, record: ITechnicalSkillMeta) => <TechnicalSkillActionPopOver item={record} />,
@@ -42,24 +42,24 @@ export const technicalSkillsColumns = () => {
 
 export const programActionList = ({ isVerified, isFreeze }: IprogramActionList) => [
   {
-    key: EDIT, //TODO
+    key: EDIT,
     value: "modal.edit",
-    modalTitle: "Update Technical Skill", //TODO
+    modalTitle: "employee.technicalSkill.editModalTitle",
   },
   {
     key: DELETE,
     value: "modal.delete",
-    modalTitle: "Delete Technical Skill", //TODO
+    modalTitle: "employee.technicalSkill.deleteModalTitle",
   },
   {
-    key: VERIFY, //TODO
+    key: VERIFY,
     value: !isVerified ? "modal.verify" : "modal.verified",
-    modalTitle: "Verify Technical Skill", //TODO
+    modalTitle: "employee.technicalSkill.verifyModalTitle",
   },
   {
-    key: FREEZE, //TODO
+    key: FREEZE,
     value: !isFreeze ? "modal.freeze" : "modal.unfreeze",
-    modalTitle: "Freeze Technical Skill", //TODO
+    modalTitle: "employee.technicalSkill.freezeModalTitle",
   },
 ];
 

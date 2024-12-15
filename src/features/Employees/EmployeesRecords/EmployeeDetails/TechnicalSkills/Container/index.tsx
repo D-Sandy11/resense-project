@@ -114,11 +114,11 @@ export default function TechnicalSkillContainer() {
       <AntdRow>
         {/* Bulk download button */}
         <AntdButton type="link" icon={<DownloadOutlined />} onClick={handleOnDownloadReport}>
-          {translator("timetable.button.downloadReport")}
+          {translator("employee.technicalSkill.downloadReportButton")}
         </AntdButton>
         {/* Import button */}
         <AntdButton type="link" icon={<DiffOutlined />} onClick={toggleBulkCreateModal}>
-          {translator("employeeMasters.salutations.import")}
+          {translator("employee.technicalSkill.importButton")}
         </AntdButton>
         {/* Create button */}
         <AntdButton type="primary" onClick={() => openTechnicalSkillModal(true)}>
@@ -140,12 +140,12 @@ export default function TechnicalSkillContainer() {
       {isBulkCreateModalOpen && (
         <CustomModal
           className="full-screen-modal"
-          title={translator("employeeMasters.salutations.createBulkTechnicalSkillsTitle")}
+          title={translator("employee.technicalSkill.createBulkTechnicalSkillsTitle")}
           isOpen={isBulkCreateModalOpen}
           footer={null}
           closable={true}
-          primaryButtonText={translator("employee.employeeRecord.modal.importButton")}
-          cancelText={translator("employee.employeeRecord.modal.cancelButton")}
+          primaryButtonText={translator("employee.technicalSkill.importButton")}
+          cancelText={translator("employee.technicalSkill.cancelButton")}
           handlePrimaryButtonClick={handleOnImportSubmit}
           isPrimaryButtonDisabled={!bulkTechnicalSkillResponse?.can_import}
           handleOnCancel={handleBulkCreateCancel}

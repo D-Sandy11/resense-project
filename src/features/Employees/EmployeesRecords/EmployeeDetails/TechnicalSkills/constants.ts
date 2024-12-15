@@ -22,3 +22,7 @@ export const LEVELS = [
     value: "Expert",
   },
 ];
+
+export const technicalSkillCreateForm = "technicalSkillCreateForm";
+export const technicalSkillEditForm = "technicalSkillEditForm";
+export const technicalSkillDeleteForm = "technicalSkillDeleteForm";

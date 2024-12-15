@@ -12,7 +12,15 @@ import employeeBasicDetailsApi, {
   useUpdateTechnicalSkillMutation,
 } from "../../api";
 import { programActionList } from "../utils";
-import { DELETE, EDIT, FREEZE, VERIFY } from "../constants";
+import {
+  DELETE,
+  EDIT,
+  FREEZE,
+  VERIFY,
+  technicalSkillCreateForm,
+  technicalSkillDeleteForm,
+  technicalSkillEditForm,
+} from "../constants";
 import { useAppDispatch, useAppSelector } from "@/redux/reduxHooks";
 import { RootState } from "@/redux/store";
 import { IDocumentsPathArray } from "@/features/Settings/ErpCoordinator/containers/ErpCoordinatorListing";
@@ -53,7 +61,7 @@ const TechnicalSkillActionPopOver: React.FC<ITechnicalSkillComponent> = ({
   const isVerifyAction = selectedAction === VERIFY;
   const isFreezeAction = selectedAction === FREEZE;
 
-  const formName = isDeleteAction ? "Delete Technical Skill" : "Update Technical Skill";
+  const formName = isDeleteAction ? technicalSkillDeleteForm : technicalSkillEditForm;
 
   const [updateTechnicalSkillMutation] = useUpdateTechnicalSkillMutation();
   const [deleteTechnicalSkillMutation] = useDeleteTechnicalSkillMutation();
@@ -211,7 +219,6 @@ const TechnicalSkillActionPopOver: React.FC<ITechnicalSkillComponent> = ({
       await uploadDocumentToDigitalOcean(uid || "", document[0]);
     } catch (error) {
       console.error("Error in form submission:", error);
-      // dispatch(setNotification({ type: ERROR, message: translator("documents.uploadFailed") }));
     }
   };
 
@@ -235,7 +242,6 @@ const TechnicalSkillActionPopOver: React.FC<ITechnicalSkillComponent> = ({
       }
     } catch (error) {
       console.error("File upload failed:", error);
-      // dispatch(setNotification({ type: ERROR, message: translator("documents.uploadFailed") }));
     }
   };
 
@@ -278,17 +284,14 @@ const TechnicalSkillActionPopOver: React.FC<ITechnicalSkillComponent> = ({
         dispatch(employeeBasicDetailsApi.util.invalidateTags(["TECHNICAL_SKILLS"]));
         toggleModal();
         openTechnicalSkillModal && openTechnicalSkillModal(false);
-        // dispatch(setNotification({ type: SUCCESS, message: translator("documents.documentsUploadSuccess") }));
       }
     } catch (error) {
-      // TODO: add console.error everywhere
       console.log("Error while multiple files api call", error);
     }
   };
 
   const onFileChange = (info: UploadChangeParam<UploadFile<File>>) => {
     const { file } = info;
-
     // Update the single image field in the form
     if (file.status === "done") {
       form.setFieldsValue({ document: file.originFileObj });
@@ -336,7 +339,7 @@ const TechnicalSkillActionPopOver: React.FC<ITechnicalSkillComponent> = ({
               isDeleteAction={isDeleteAction}
               isEditAction={isEditAction}
               formName={formName}
-              title={"technicalSkillForm"}
+              title={translator("employee.technicalSkill.editModalTitle")}
               onFileChange={onFileChange}
               beforeUpload={beforeUpload}
               initialValues={initialValues}
@@ -347,11 +350,11 @@ const TechnicalSkillActionPopOver: React.FC<ITechnicalSkillComponent> = ({
       ) : (
         <NewCustomModal
           form={form}
-          formName={"Hello"}
+          formName={technicalSkillCreateForm}
           isOpen={isCreateTechnicalSkill}
           closable={false}
           footer={null}
-          title={translator("Add Skill/Technology")}
+          title={translator("employee.technicalSkill.createTitle")}
           primaryButtonText={translator("employeeMasters.createButton")}
           cancelText={translator("courseMaster.cancelButton")}
           handleOnCancel={() => openTechnicalSkillModal && openTechnicalSkillModal(false)}
@@ -360,8 +363,8 @@ const TechnicalSkillActionPopOver: React.FC<ITechnicalSkillComponent> = ({
         >
           <TechnicalSkillModal
             form={form}
-            formName={"Hello"}
-            title={translator("Add Skill/Technology")}
+            formName={technicalSkillCreateForm}
+            title={translator("employee.technicalSkill.createTitle")}
             handleFormSubmit={onFinish}
             isEditAction={true}
             onFileChange={onFileChange}

@@ -20,6 +20,7 @@ const { Dragger } = AntdUpload;
 
 const TechnicalSkillModal = ({
   form,
+  title,
   handleFormSubmit,
   isFreezeAction,
   isVerifyAction,
@@ -30,7 +31,7 @@ const TechnicalSkillModal = ({
   beforeUpload,
 }: ITechnicalSkillModalModalProps) => {
   return (
-    <AntdForm form={form} layout="vertical" name={"technicalSkillForm"} onFinish={handleFormSubmit}>
+    <AntdForm form={form} layout="vertical" name={title} onFinish={handleFormSubmit}>
       {isFreezeAction && (
         <AntdFlex>
           <Text>

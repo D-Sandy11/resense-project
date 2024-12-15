@@ -1418,7 +1418,7 @@
     },
     "technicalSkill": {
       "technicalSkill": "Technical Skills",
-      "createButton": "+ Add Technical Skills",
+      "createButton": "+ Create Technical Skill",
       "skillOrTechnology": "Skill/Technology",
       "entSkillsOrTechnology": "Enter Skill/Technology",
       "level": "Level",
@@ -1426,7 +1426,17 @@
       "description": "Description",
       "entDescription": "Enter Description",
       "document": "Document",
-      "draggerDescription": "Click or drag file to this area to upload"
+      "draggerDescription": "Click or drag file to this area to upload",
+      "downloadReportButton": "Download Report",
+      "importButton": "Import",
+      "cancelButton": "Cancel",
+      "createBulkTechnicalSkillsTitle": "Create Bulk Technical Skills",
+      "action": "Action",
+      "createTitle": "Create Technical Skill",
+      "editModalTitle": "Edit Technical Skill",
+      "deleteModalTitle": "Delete Technical Skill",
+      "verifyModalTitle": "Verify Technical Skill",
+      "freezeModalTitle": "Freeze Technical Skill"
     }
   },
   "customPreviewAndImport": {
