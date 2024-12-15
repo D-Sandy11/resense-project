@@ -89,7 +89,7 @@ const Settings: React.FC = () => {
   };
 
   return (
-    <AntdFlex className="flex-1 ovf-y pt-1 px-0.5" gap={16}>
+    <AntdFlex className="flex-1 ovf-y py-1 px-1" gap={16}>
       <AntdFlex className="sub-sidebar flex-1 ovf-y">
         <AntdFlex vertical gap={16} className="wp100">
           <AntdFlex className="rs-sub-page-head">

@@ -14,6 +14,7 @@ import {
 import { classColumns, classData, termTypesData } from "@/features/Settings/AcademicMasters/ProgramStructures/utils";
 import {
   IClassColumns,
+  IClassDetail,
   IClassDetailData,
   IEditableRow,
   IProgramStructure,
@@ -95,6 +96,19 @@ const ProgramStructures: React.FC = () => {
   const academicPattern = AntdForm.useWatch(FORM_KEYS.ACADEMIC_PATTERN, form);
   const promotionAlgo = AntdForm.useWatch(FORM_KEYS.APPLY_PROMOTION_ALGO, form);
   const classDetails = AntdForm.useWatch(FORM_KEYS.CLASS_DETAILS, form);
+
+  if (classDetails) {
+    const updatedClassDetails = classDetails.map((classItem: IClassDetail) => {
+      if (classItem.final_exam_applicable === YES && classItem.final_exam_conduction === NA) {
+        return {
+          ...classItem,
+          final_exam_conduction: "",
+        };
+      }
+      return classItem;
+    });
+    form.setFieldValue(FORM_KEYS.CLASS_DETAILS, updatedClassDetails);
+  }
 
   const isPromotionAlgoNo = promotionAlgo === NO;
 
@@ -261,7 +275,11 @@ const ProgramStructures: React.FC = () => {
     const formValues = form.getFieldsValue();
 
     const selectedClassData = classData(value, formValues.class_details);
-    form.setFieldValue(FORM_KEYS.CLASS_DETAILS, selectedClassData);
+    const updatedClassData = selectedClassData.map((classItem) => ({
+      ...classItem,
+      class_duration: classItem.class_duration ?? "1",
+    }));
+    form.setFieldValue(FORM_KEYS.CLASS_DETAILS, updatedClassData);
   };
 
   //Handle on Academic Pattern change
@@ -274,7 +292,7 @@ const ProgramStructures: React.FC = () => {
     const updatedDataSource: IClassDetailData[] = formValues.class_details?.map((record: IClassDetailData) => {
       return {
         ...record,
-        class_duration: isAcademicPatternAnnual ? "1" : "",
+        class_duration: "1",
         no_of_academic_terms: isAcademicPatternAnnual ? 1 : "",
       };
     });

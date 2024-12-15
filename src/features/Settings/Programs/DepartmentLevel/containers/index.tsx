@@ -117,8 +117,9 @@ const DepartmentLevel: React.FC = () => {
 
   const filterValuesWithUID = (values: Record<string, any[]>) => {
     const filteredValues = Object.fromEntries(
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
-      Object.entries(values).filter(([_key, array]) => Array.isArray(array) && array.some((item) => item?.uid)),
+      Object.entries(values).filter(([key, array]) => {
+        return key && Array.isArray(array) && array.some((item) => item?.uid);
+      }),
     );
 
     return filteredValues;
@@ -143,7 +144,6 @@ const DepartmentLevel: React.FC = () => {
     const values = form.getFieldsValue(specificFields);
 
     const cleanedValues = filterValuesWithUID(values);
-    console.log("cleaned Values", cleanedValues);
 
     // Handle merging logic for arrays in these fields
     Object.keys(cleanedValues).forEach((key) => {

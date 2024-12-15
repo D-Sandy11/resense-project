@@ -3,7 +3,6 @@ import React from "react";
 import { AntdFlex, Typography } from "@/core/AntdWrappers";
 
 import translator from "@/i18n/translator";
-import { humanizeText } from "@/utils/textUtils";
 
 const { Text } = Typography;
 
@@ -15,7 +14,7 @@ const CustomConfirmDeleteModal: React.FC<ICustomConfirmDeleteModal> = ({ value }
   return (
     <AntdFlex>
       <Text className="fs-4">
-        {translator("deleteConfirmationModalMsg")} {humanizeText(value || "")} ?
+        {translator("deleteConfirmationModalMsg")} <Text strong>{value || ""}</Text>?
       </Text>
     </AntdFlex>
   );

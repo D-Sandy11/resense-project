@@ -93,9 +93,8 @@ const InstituteLevel: React.FC = () => {
 
   const filterValuesWithUID = (values: Record<string, any[]>) => {
     const filteredValues = Object.fromEntries(
-      Object.entries(values).filter(([_key, array]) => {
-        console.log("_key", _key);
-        return Array.isArray(array) && array.some((item) => item?.uid);
+      Object.entries(values).filter(([key, array]) => {
+        return key && Array.isArray(array) && array.some((item) => item?.uid);
       }),
     );
 
@@ -241,9 +240,21 @@ const InstituteLevel: React.FC = () => {
         }
       }
 
+      const updatedMergedArray =
+        organisationType === UNIVERSITY
+          ? mergedArray.map(({ uid, ...item }) => {
+              //TODO :- For removing eslint error and futute reference
+              console.log(uid);
+              return {
+                ...item,
+                program_uid: apiContextValue?.uid,
+              };
+            })
+          : mergedArray;
+
       const payLoad = {
         multiple_exit: values.multiple_exit,
-        program_qual_title: mergedArray,
+        program_qual_title: updatedMergedArray,
         action_type: isDraft == true ? DRAFT : SAVEANDNEXT,
       };
 
