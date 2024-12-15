@@ -810,6 +810,8 @@
   "deleteConfirmationModalMsg": "Are you sure you want to delete",
   "activateConfirmationModalMsg": "Are you sure you want to activate ",
   "deactivateConfirmationModalMsg": "Are you sure you want to deactivate ",
+  "freezeConfirmationModalMsg": "Are you sure you want to freeze",
+  "verifyConfirmationModalMsg": "Are you sure you want to verify",
   "yes": "Yes",
   "no": "No",
   "documents": {
@@ -1416,7 +1418,15 @@
     },
     "technicalSkill": {
       "technicalSkill": "Technical Skills",
-      "createButton": "+ Add Technical Skills"
+      "createButton": "+ Add Technical Skills",
+      "skillOrTechnology": "Skill/Technology",
+      "entSkillsOrTechnology": "Enter Skill/Technology",
+      "level": "Level",
+      "selLevel": "Select Level",
+      "description": "Description",
+      "entDescription": "Enter Description",
+      "document": "Document",
+      "draggerDescription": "Click or drag file to this area to upload"
     }
   },
   "customPreviewAndImport": {

@@ -11,6 +11,7 @@ import {
 import translator from "@/i18n/translator";
 import { ITechnicalSkillModalModalProps } from "../TechnicalSkill";
 import { LEVELS } from "../constants";
+import CustomAsteriskMark from "@/shared/CustomAsteriskMark";
 
 const { Text } = AntdTypography;
 const { Item } = AntdForm;
@@ -33,7 +34,7 @@ const TechnicalSkillModal = ({
       {isFreezeAction && (
         <AntdFlex>
           <Text>
-            {translator("Are you sure you want to freeze")}
+            {translator("freezeConfirmationModalMsg")}
             <Text strong> {initialValues?.name || ""}</Text>?
           </Text>
         </AntdFlex>
@@ -41,7 +42,7 @@ const TechnicalSkillModal = ({
       {isVerifyAction && (
         <AntdFlex>
           <Text>
-            {translator("Are you sure you want to verify")}
+            {translator("verifyConfirmationModalMsg")}
             <Text strong> {initialValues?.name || ""}</Text>?
           </Text>
         </AntdFlex>
@@ -59,33 +60,38 @@ const TechnicalSkillModal = ({
           <AntdFlex vertical={true} gap={2} className="mt-1 mb-0">
             <AntdRow gutter={152} className="px-0.5 mb-0">
               <AntdCol span={12} className="mb-0">
-                <Item name="name" label="Skill/Technology" rules={[{ required: true }]}>
-                  <AntdInput />
+                <CustomAsteriskMark value={translator("employee.technicalSkill.skillOrTechnology")} />
+                <Item name="skill/technology" rules={[{ required: true }]}>
+                  <AntdInput placeholder={translator("employee.technicalSkill.entSkillsOrTechnology")} />
                 </Item>
               </AntdCol>
               <AntdCol span={12} className="mb-0">
-                <Item name="level" label="Level" rules={[{ required: true }]}>
-                  <AntdSelect options={LEVELS} placeholder={translator("Level")} />
+                <CustomAsteriskMark value={translator("employee.technicalSkill.level")} />
+                <Item name="level" rules={[{ required: true }]}>
+                  <AntdSelect options={LEVELS} placeholder={translator("employee.technicalSkill.selLevel")} />
                 </Item>
               </AntdCol>
               <AntdCol span={12} className="mb-0">
-                <Item name="description" label="Description">
-                  <TextArea placeholder="Please Enter Description" />
+                <Text className="fs-3 form-label-text d-block mb-0.25">
+                  {translator("employee.technicalSkill.description")}
+                </Text>
+                <Item name="description">
+                  <TextArea rows={6} placeholder={translator("employee.technicalSkill.entDescription")} />
                 </Item>
               </AntdCol>
-              <AntdFlex vertical={true} gap={5} className="mt-1 mb-0">
+              <AntdCol span={12} className="mb-0">
                 <Item
-                  label={translator("erpCoordinator.documents")}
+                  label={translator("employee.technicalSkill.document")}
                   className="rs-file-upload-wrapper"
-                  name="document" // Updated name to "document"
-                  valuePropName="fileList" // Binds file list directly to the form
+                  name="document"
+                  valuePropName="fileList"
                   getValueFromEvent={(e) => (Array.isArray(e.fileList) ? e.fileList.slice(-1) : e.fileList)}
                 >
                   <Dragger name="document" onChange={onFileChange} beforeUpload={beforeUpload} accept=".jpg,.jpeg,.png">
-                    <p>{translator("employee.basicDetails.draggerDescription")}</p>
+                    <p>{translator("employee.technicalSkill.draggerDescription")}</p>
                   </Dragger>
                 </Item>
-              </AntdFlex>
+              </AntdCol>
             </AntdRow>
           </AntdFlex>
         </AntdFlex>
