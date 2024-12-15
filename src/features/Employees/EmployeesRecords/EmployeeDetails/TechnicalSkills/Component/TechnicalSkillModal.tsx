@@ -62,13 +62,29 @@ const TechnicalSkillModal = ({
             <AntdRow gutter={100} className="px-0.5 mb-0">
               <AntdCol span={12} className="mb-0">
                 <CustomAsteriskMark value={translator("employee.technicalSkill.skillOrTechnology")} />
-                <Item name="name" rules={[{ required: true }]}>
+                <Item
+                  name="name"
+                  rules={[
+                    {
+                      required: true,
+                      message: translator("employee.technicalSkill.skillOrTechnologyReq"),
+                    },
+                  ]}
+                >
                   <AntdInput placeholder={translator("employee.technicalSkill.entSkillsOrTechnology")} />
                 </Item>
               </AntdCol>
               <AntdCol span={12} className="mb-0">
                 <CustomAsteriskMark value={translator("employee.technicalSkill.level")} />
-                <Item name="level" rules={[{ required: true }]}>
+                <Item
+                  name="level"
+                  rules={[
+                    {
+                      required: true,
+                      message: translator("employee.technicalSkill.levelReq"),
+                    },
+                  ]}
+                >
                   <AntdSelect options={LEVELS} placeholder={translator("employee.technicalSkill.selLevel")} />
                 </Item>
               </AntdCol>

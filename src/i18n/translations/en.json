@@ -1436,7 +1436,9 @@
       "editModalTitle": "Edit Technical Skill",
       "deleteModalTitle": "Delete Technical Skill",
       "verifyModalTitle": "Verify Technical Skill",
-      "freezeModalTitle": "Freeze Technical Skill"
+      "freezeModalTitle": "Freeze Technical Skill",
+      "skillOrTechnologyReq": "Please enter Skill/Technology",
+      "levelReq": "Please select Level"
     }
   },
   "customPreviewAndImport": {
