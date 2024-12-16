@@ -15,13 +15,8 @@ import { setMessage } from "@/shared/Message/slice";
 
 export interface IError {
   config: { url: string };
-  response: {
-    data: {
-      errors: any;
-      check_destroy: any;
-    };
-    status: number;
-  };
+  response: { data: { errors: any; check_destroy?: any }; status: number };
+
   // Disabled eslint for file because need to handle in future once we change all files for field level.
   // response: { data: { errors: [{ detail: string }] }; status: number };
 }

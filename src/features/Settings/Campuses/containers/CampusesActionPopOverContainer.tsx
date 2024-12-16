@@ -111,7 +111,7 @@ const CampusesActionPopOverContainer: React.FC<ICampusActionPopOverProps> = ({ i
       // Stop loading after the API call finishes
       setIsModalLoading(false);
     }
-  }, [isLoading, isError]);
+  }, [isLoading, isError, isModalOpen]);
 
   //On Update Button Click Event
   const handleOnUpdate = async (values: ICampusActionValues) => {
