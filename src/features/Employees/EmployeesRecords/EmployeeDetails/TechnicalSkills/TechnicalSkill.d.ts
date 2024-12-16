@@ -44,3 +44,19 @@ export interface IVerifyOrFreeze {
   is_verified?: boolean;
   is_freeze?: boolean;
 }
+
+export interface ITechnicalSkillComponentProps {
+  handleOnDownloadReport: () => void;
+  toggleBulkCreateModal: () => void;
+  openTechnicalSkillModal: (open: boolean) => void;
+  isOpenTechnicalSkillModal: boolean;
+  handleOnDownload: () => Promise<void>;
+  handleFileUpload: (info: UploadChangeParam<UploadFile<File>>) => Promise<void>;
+  bulkTechnicalSkillResponse: BulkTechnicalSkillResponse | null;
+  isBulkCreateModalOpen: boolean;
+  isBulkCreateStep1: boolean;
+  handleOnImportSubmit: () => void;
+  handleBulkCreateSelectedStep: () => void;
+  handleBulkCreateCancel: () => void;
+  data: ITechnicalSkillMeta[];
+}
