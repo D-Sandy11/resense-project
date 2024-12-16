@@ -41,7 +41,7 @@ const DownloadDocument = ({ item }: IDownloadDocumentProps) => {
   return (
     <AntdFlex>
       {item?.attributes?.number_of_documents ? (
-        <AntdButton type="link" onClick={() => handleDownloadDocument()}>
+        <AntdButton type="link" onClick={handleDownloadDocument}>
           <DownloadOutlined />
         </AntdButton>
       ) : (
