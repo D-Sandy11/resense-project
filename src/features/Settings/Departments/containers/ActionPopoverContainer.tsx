@@ -68,6 +68,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
   const [selectedClubbedVal, setSelectedClubbedVal] = useState("");
   const [eduLevel, setEduLevel] = useState("");
   const [eduUnitUid, setEduUnitUid] = useState("");
+  const [isOptionTypeUniversity, setIsOptionTypeUniversity] = useState(false);
 
   // Update admin mutation
   const [updateDepartmentMutation] = useUpdateDepartmentMutation();
@@ -150,6 +151,9 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
     setEduLevel(selectedEduLevelValue);
     const validValues = ["b_ug", "c_pg", "d_phd"];
     validValues?.includes(selectedEduLevelValue) ? setSelectedClubbedVal("UG/PG/PHD") : setSelectedClubbedVal("");
+    if (orgType !== UNIVERSITY) {
+      formik.setFieldValue("commencement_year", "");
+    }
   };
 
   // onchange of Faculty, chaging subfaculty
@@ -267,9 +271,14 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
   // This is for changing preFix and  Clearing it.I
   const onEduUnitChanged = (option: IEducationalUnitOption) => {
     setEduUnitUid(option?.value);
+    if (orgType === UNIVERSITY) {
+      formik.setFieldValue("commencement_year", "");
+    }
     if (option?.type === "university") {
       formik.setFieldValue("deptCodePreFix", "");
+      setIsOptionTypeUniversity(true);
     } else {
+      setIsOptionTypeUniversity(false);
       formik.setFieldValue("deptCodePreFix", option?.code);
     }
   };
@@ -336,6 +345,7 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
         handleShowPrefix={handleShowPrefix}
         handleRunProgram={handleRunProgram}
         handleFirstYearUGDepartmentChanged={handleFirstYearUGDepartmentChanged}
+        isOptionTypeUniversity={isOptionTypeUniversity}
       />
     </CustomActionPopoverComponent>
   );

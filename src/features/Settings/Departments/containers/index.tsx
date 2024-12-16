@@ -149,6 +149,9 @@ const Departments: React.FC = () => {
     // Checked with conststants
     const validValues = ["b_ug", "c_pg", "d_phd"];
     validValues?.includes(selectedEduLevelValue) ? setSelectedClubbedVal("UG/PG/PHD") : setSelectedClubbedVal("");
+    if (orgType !== UNIVERSITY) {
+      formik.setFieldValue("commencementYear", "");
+    }
   };
 
   const handleFacultyChange = (selectedFacultyValue: string) => {
@@ -208,6 +211,7 @@ const Departments: React.FC = () => {
   // This is for changing preFix and  Clearing it.I
   const onEduUnitChanged = (option: IEducationalUnitOption) => {
     setEduUnitUid(option?.value);
+    formik.setFieldValue("commencementYear", "");
     if (option?.type === "university") {
       setIsOptionTypeUniversity(true);
       formik.setFieldValue("deptCodePreFix", "");

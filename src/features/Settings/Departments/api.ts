@@ -101,6 +101,7 @@ const departmentsApi = createApi({
         url: `${FETCH_EDU_FACULTY_COMMENCEMENT_YEAR_URL}?type=commencement_year&${uid}`,
         method: GET,
       }),
+      providesTags: ["departmentList"],
     }),
   }),
 });
