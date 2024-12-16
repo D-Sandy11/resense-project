@@ -101,7 +101,7 @@ const CreateAcademicDeptModal: React.FC<ICreateAcademicModal> = ({
                 </AntdForm.Item>
               </AntdCol>
 
-              <AntdCol>
+              <AntdCol span={8}>
                 <CustomAsteriskMark value={translator("settings.departments.departmentCode")} />
                 <AntdForm.Item
                   validateStatus={touched.departmentCode && errors.departmentCode ? "error" : ""}
@@ -122,7 +122,11 @@ const CreateAcademicDeptModal: React.FC<ICreateAcademicModal> = ({
                     )}
                     <AntdInput
                       name="departmentCode"
-                      style={values.showPrefix ? { borderTopLeftRadius: "0px", borderBottomLeftRadius: "0px" } : {}}
+                      style={
+                        values.showPrefix
+                          ? { borderTopLeftRadius: "0px", borderBottomLeftRadius: "0px" }
+                          : { width: "100%" }
+                      }
                       placeholder={translator("settings.departments.departmentCode")}
                       value={values.departmentCode}
                       onChange={handleChange}

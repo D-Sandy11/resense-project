@@ -126,7 +126,7 @@ const EditAcademicDeptModal: React.FC<IEditAcademicModal> = ({
                   disabled={selectedAction == CLOSE_PROGRAM}
                 />
               </AntdFlex>
-              {organisationType == orgType.UNIVERSITY && (
+              {organisationType == orgType.UNIVERSITY && !departmentDetailData?.is_seeded && (
                 <AntdCheckbox
                   style={{ marginTop: "6px" }}
                   onChange={(e) => handleShowPrefix(e.target.checked)}

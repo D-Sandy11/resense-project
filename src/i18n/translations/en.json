@@ -193,7 +193,7 @@
       },
       "required": {
         "name": "Campus Name is a required field",
-        "code": "Campus Code should not be empty",
+        "code": "Campus Code is required",
         "invalidBosCode": "Campus Code must be between 2 to 4 alphanumeric characters.",
         "year": "Establishment Year is a required field"
       }
