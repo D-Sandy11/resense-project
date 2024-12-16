@@ -182,7 +182,7 @@ const EducationalUnitActionPopOverContainer: React.FC<IEducationalUnitActionPopO
       // Stop loading after the API call finishes
       setIsModalLoading(false);
     }
-  }, [isLoading, isError]);
+  }, [isLoading, isError, isModalOpen]);
 
   return (
     <NewCustomActionPopoverComponent

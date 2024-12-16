@@ -164,9 +164,25 @@ export const createAcademicValidationSchema = (organisationType: string, is_seed
             ? Yup.string().required("settings.departments.eduUnitRequired")
             : Yup.string(),
         departmentName: Yup.string().required("settings.departments.departmentRequired"),
+        deptCodePreFix: Yup.string(),
+        showPrefix: Yup.boolean(),
         departmentCode: Yup.string()
           .required("settings.departments.departmentCodeRequired")
-          .matches(departmentCodeRegex, "settings.departments.departmentUniversityCodeCharacter"),
+          .matches(departmentCodeRegex, "settings.departments.departmentUniversityCodeCharacter")
+          .test(
+            "combined-length",
+            "Total length of department name and code should not exceed 10 characters",
+            function (value) {
+              const showPrefix = this.parent.showPrefix;
+              const departmentName = this.parent.deptCodePreFix || "";
+              const departmentCode = value || "";
+              if (showPrefix) {
+                return departmentName.length + departmentCode.length <= 10;
+              } else {
+                return departmentName.length <= 10;
+              }
+            },
+          ),
         eduLevel: Yup.string().required("settings.departments.eduLevelRequired"),
         is_this_first_year_ug_department: Yup.string().required(),
         facultyOfStudy: Yup.string().when("is_this_first_year_ug_department", {

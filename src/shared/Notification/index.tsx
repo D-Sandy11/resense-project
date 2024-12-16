@@ -14,9 +14,14 @@ const Notification: React.FC = () => {
   const dispatch = useAppDispatch();
   const { message } = AppProvider.useApp();
 
+  const onClose = () => {
+    message.destroy();
+    dispatch(resetNotification());
+  };
+
   useEffect(() => {
     if (type === ERROR) {
-      message.open({ type: "error", content: errorMsg || translator("error.errorFallbackMessage") });
+      message.open({ type: "error", content: errorMsg || translator("error.errorFallbackMessage"), onClose: onClose });
     } else if (type === SUCCESS) {
       message.open({ type: "success", content: errorMsg });
     } else {

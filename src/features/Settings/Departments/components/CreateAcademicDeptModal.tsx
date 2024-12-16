@@ -122,7 +122,11 @@ const CreateAcademicDeptModal: React.FC<ICreateAcademicModal> = ({
                     )}
                     <AntdInput
                       name="departmentCode"
-                      style={values.showPrefix ? { borderTopLeftRadius: "0px", borderBottomLeftRadius: "0px" } : {}}
+                      style={
+                        values.showPrefix
+                          ? { borderTopLeftRadius: "0px", borderBottomLeftRadius: "0px" }
+                          : { width: "100%" }
+                      }
                       placeholder={translator("settings.departments.departmentCode")}
                       value={values.departmentCode}
                       onChange={handleChange}

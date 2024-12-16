@@ -126,7 +126,7 @@ const EditAcademicDeptModal: React.FC<IEditAcademicModal> = ({
                   onChange={handleChange}
                 />
               </AntdFlex>
-              {organisationType == orgType.UNIVERSITY && (
+              {organisationType == orgType.UNIVERSITY && !departmentDetailData?.is_seeded && (
                 <AntdCheckbox
                   style={{ marginTop: "6px" }}
                   onChange={(e) => handleShowPrefix(e.target.checked)}

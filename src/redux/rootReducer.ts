@@ -1,6 +1,7 @@
 import { combineReducers } from "@reduxjs/toolkit";
 
 import { notificationReducer } from "@/shared/Notification/slice";
+import { messageReducer } from "@/shared/Message/slice";
 import { loginReducer } from "@/features/LandingPage/slice";
 import loginApi from "@/features/LandingPage/api";
 import bankAccountApi from "@/features/Settings/BankAccounts/api";
@@ -61,6 +62,7 @@ const rootReducer = combineReducers({
   login: loginReducer,
   sidebar: sidebarReducer,
   notification: notificationReducer,
+  message: messageReducer,
   tools: toolsReducer,
   systemConstants: systemConstantsReducer,
   [loginApi.reducerPath]: loginApi.reducer,

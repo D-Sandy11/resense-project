@@ -9,6 +9,7 @@ import RoutesComponent from "@/root/RoutesComponent";
 import { themeConfig } from "./ThemeConfig";
 
 import "./i18n/i18n";
+import Notification from "./shared/Message";
 
 function App() {
   const { i18n } = useTranslation();
@@ -19,6 +20,7 @@ function App() {
         <AppProvider>
           <RoutesComponent />
           <NotificationComponent />
+          <Notification />
         </AppProvider>
       </Provider>
     </ConfigProvider>
