@@ -284,12 +284,12 @@ export interface ICreateTechnicalSkillResponse {
   data: {
     id: string;
     type: string;
-    attributes: Attributes;
+    attributes: IAttributes;
   };
   message: string;
 }
 
-export interface Attributes {
+export interface IAttributes {
   uid: string;
   employee_uid: string;
   name: string;
