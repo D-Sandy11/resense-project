@@ -493,7 +493,7 @@
       "activeDepartments": "Active Departments",
       "closedDepartments": "Closed Departments",
       "create": "Create",
-      "departmentUniversityCodeCharacter": "Department Code must be Ten alphanumeric characters",
+      "departmentUniversityCodeCharacter": "Department Code must be between 2 to 10 alphanumeric characters",
       "searchPlaceholder": "Search Department",
       "prefixEducationalUnit": "Prefix Educational Unit",
       "runUnderDepartment": "Run Program under this department",

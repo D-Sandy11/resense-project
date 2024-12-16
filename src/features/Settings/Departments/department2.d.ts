@@ -77,6 +77,7 @@ export interface ICreateAcademicModal {
   handleShowPrefix: (e: boolean) => void;
   handleRunProgram: (e: string) => void;
   handleFirstYearUGDepartmentChanged: (e: string) => void;
+  isOptionTypeUniversity: boolean;
 }
 
 export interface IEditAcademicModal {
@@ -101,6 +102,7 @@ export interface IEditAcademicModal {
   handleShowPrefix: (e: boolean) => void;
   handleRunProgram: (e: string) => void;
   handleFirstYearUGDepartmentChanged: (e: string) => void;
+  isOptionTypeUniversity: boolean;
 }
 
 export type IUpdateAdminRequest =
@@ -261,6 +263,7 @@ export interface IDepartmentComponent {
   handleShowPrefix: (e: boolean) => void;
   handleRunProgram: (e: string) => void;
   handleFirstYearUGDepartmentChanged: (e: string) => void;
+  isOptionTypeUniversity: boolean;
 }
 
 interface IRequestDepartment {
@@ -428,6 +431,7 @@ export interface IDepartmentBodyProps {
   handleShowPrefix: (e: boolean) => void;
   handleRunProgram: (e: string) => void;
   handleFirstYearUGDepartmentChanged: (e: string) => void;
+  isOptionTypeUniversity: boolean;
 }
 
 interface ICreateDepartmentResponce {

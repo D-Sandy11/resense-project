@@ -44,6 +44,7 @@ const DepartmentsComponent: React.FC<IDepartmentComponent> = ({
   handleShowPrefix,
   handleRunProgram,
   handleFirstYearUGDepartmentChanged,
+  isOptionTypeUniversity,
 }) => {
   const ActiveDepartments = () => {
     return (
@@ -231,6 +232,7 @@ const DepartmentsComponent: React.FC<IDepartmentComponent> = ({
             handleShowPrefix={handleShowPrefix}
             handleRunProgram={handleRunProgram}
             handleFirstYearUGDepartmentChanged={handleFirstYearUGDepartmentChanged}
+            isOptionTypeUniversity={isOptionTypeUniversity}
           />
         </CustomModal>
       )}

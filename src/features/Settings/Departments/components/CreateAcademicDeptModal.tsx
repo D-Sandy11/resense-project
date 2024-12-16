@@ -44,6 +44,7 @@ const CreateAcademicDeptModal: React.FC<ICreateAcademicModal> = ({
   handleShowPrefix,
   handleRunProgram,
   handleFirstYearUGDepartmentChanged,
+  isOptionTypeUniversity,
 }) => {
   return (
     <>
@@ -132,7 +133,7 @@ const CreateAcademicDeptModal: React.FC<ICreateAcademicModal> = ({
                       onChange={handleChange}
                     />
                   </AntdFlex>
-                  {organisationType == orgType.UNIVERSITY && (
+                  {organisationType == orgType.UNIVERSITY && !isOptionTypeUniversity && (
                     <AntdCheckbox
                       style={{ marginTop: "6px" }}
                       onChange={(e) => handleShowPrefix(e.target.checked)}
