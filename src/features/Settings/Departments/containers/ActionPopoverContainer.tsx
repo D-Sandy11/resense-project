@@ -237,6 +237,9 @@ const ActionPopoverContainer: React.FC<IActionPopoverContainer> = ({ item }) => 
   const editModalInitialValues: IDepartmentAttributes = useMemo(() => {
     setEduUnitUid(departmentData?.data?.attributes?.edu_unit_uid);
     setEduLevel(departmentData?.data?.attributes?.edu_levels);
+    if (departmentData?.data?.attributes?.is_seeded) {
+      setIsOptionTypeUniversity(true);
+    }
     return {
       name: departmentData?.data?.attributes?.name,
       eduUnit: departmentData?.data?.attributes?.edu_unit_uid,

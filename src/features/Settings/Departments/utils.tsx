@@ -157,6 +157,22 @@ export const createAcademicValidationSchema = (organisationType: string, is_seed
   is_seeded
     ? Yup.object().shape({
         departmentName: Yup.string().required("settings.departments.departmentRequired"),
+        deptCodePreFix: Yup.string(),
+        showPrefix: Yup.boolean(),
+        departmentCode: Yup.string()
+          .required("settings.departments.departmentCodeRequired")
+          .test("combined-length", "settings.departments.departmentUniversityCodeCharacter", function (value) {
+            const showPrefix = this.parent.showPrefix;
+            const prefixCode = this.parent.deptCodePreFix || "";
+            const departmentCode = value || "";
+            if (showPrefix) {
+              return (
+                prefixCode.length + departmentCode.length <= 10 && departmentCodeRegex.test(prefixCode + departmentCode)
+              );
+            } else {
+              return departmentCode.length <= 10 && departmentCodeRegex.test(departmentCode);
+            }
+          }),
       })
     : Yup.object().shape({
         eduUnit:
