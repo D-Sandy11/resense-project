@@ -1,8 +1,17 @@
 import { createApi } from "@reduxjs/toolkit/query/react";
 import axiosBaseQuery from "@/axiosconfig/baseQuery";
 
-import { GET, POST, PUT } from "@/utils/constants/apiConstants";
-import { ADDRESSES_URLS, EMPLOYEES_URL, REGIONS_URL } from "@/utils/constants/urlConstant";
+import { DELETE, GET, POST, PUT } from "@/utils/constants/apiConstants";
+import {
+  ADDRESSES_URLS,
+  DOWNLOAD_TECHNICAL_SKILL,
+  DOWNLOAD_TECHNICAL_SKILL_TEMPLATE,
+  EMPLOYEES_URL,
+  REGIONS_URL,
+  TECHNICAL_SKILLS_BULK_IMPORT,
+  TECHNICAL_SKILLS_BULK_UPLOAD,
+  TECHNICAL_SKILLS_URL,
+} from "@/utils/constants/urlConstant";
 import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
 import {
   IEmployeeApiResponseData,
@@ -11,9 +20,20 @@ import {
   IAddressParams,
   IUpdateApprovalsHashPayload,
   IUpdateFreezeUnfreezeHashPayload,
+  IFetchTechnicalSkillsRequest,
+  IFetchTechnicalSkillsResponse,
+  ICreateTechnicalSkillResponse,
+  ICreateTechnicalSkillRequest,
+  IUpdateTechnicalSkillRequest,
+  IUpdateTechnicalSkillResponse,
+  IDeleteTechnicalSkillResponse,
+  IDeleteTechnicalSkillRequest,
+  IFetchTechnicalSkillResponse,
+  IFetchTechnicalSkillRequest,
+  IDownloadBulkTechnicalSkillRequest,
 } from "./EmployeeDetails";
 
-import { IEmployeeApiResponse } from "@/features/Employees/EmployeesRecords/employeeRecord";
+import { IBulkUploadResponse, IEmployeeApiResponse } from "@/features/Employees/EmployeesRecords/employeeRecord";
 import {
   IAddressCreatePayload,
   IAddressUpdatePayload,
@@ -26,13 +46,13 @@ import {
   IFetchStatesResponse,
 } from "@/features/Settings/UniversityOrInstitute/universityOrInstitute";
 
-const { EMPLOYEE_BASIC_DETAILS } = API_TAG_TYPES;
+const { EMPLOYEE_BASIC_DETAILS, TECHNICAL_SKILLS } = API_TAG_TYPES;
 const { ADDRESS_URL } = ADDRESSES_URLS;
 
 const employeeBasicDetailsApi = createApi({
   reducerPath: "employeeBasicDetailsApi",
   baseQuery: axiosBaseQuery(),
-  tagTypes: [EMPLOYEE_BASIC_DETAILS],
+  tagTypes: [EMPLOYEE_BASIC_DETAILS, TECHNICAL_SKILLS],
   endpoints: (builder) => ({
     fetchEmployeeBasicDetails: builder.query<IEmployeeApiResponseData, { employeeUId: string }>({
       query: ({ employeeUId }) => ({
@@ -126,6 +146,86 @@ const employeeBasicDetailsApi = createApi({
       invalidatesTags: [EMPLOYEE_BASIC_DETAILS],
     }),
 
+    // Technical Skill
+    fetchTechnicalSkillsData: builder.query<IFetchTechnicalSkillsResponse, IFetchTechnicalSkillsRequest>({
+      query: ({ employee_uid }) => ({
+        url: `${TECHNICAL_SKILLS_URL}?employee_uid=${employee_uid}`,
+        method: GET,
+      }),
+      providesTags: [TECHNICAL_SKILLS],
+    }),
+
+    createTechnicalSkill: builder.mutation<ICreateTechnicalSkillResponse, ICreateTechnicalSkillRequest>({
+      query: (data) => ({
+        url: `${TECHNICAL_SKILLS_URL}`,
+        method: POST,
+        data: data,
+        showSuccesNotification: true,
+      }),
+      invalidatesTags: [TECHNICAL_SKILLS],
+    }),
+
+    updateTechnicalSkill: builder.mutation<IUpdateTechnicalSkillResponse, IUpdateTechnicalSkillRequest>({
+      query: ({ uid, data }) => ({
+        url: `${TECHNICAL_SKILLS_URL}/${uid}`,
+        method: PUT,
+        data: { technical_skill: data },
+        showSuccesNotification: true,
+      }),
+      invalidatesTags: [TECHNICAL_SKILLS],
+    }),
+
+    deleteTechnicalSkill: builder.mutation<IDeleteTechnicalSkillResponse, IDeleteTechnicalSkillRequest>({
+      query: ({ uid }) => ({
+        url: `${TECHNICAL_SKILLS_URL}/${uid}`,
+        method: DELETE,
+        showSuccesNotification: true,
+      }),
+      invalidatesTags: [TECHNICAL_SKILLS],
+    }),
+
+    fetchTechnicalSkill: builder.query<IFetchTechnicalSkillResponse, IFetchTechnicalSkillRequest>({
+      query: ({ uid }) => ({
+        url: `${TECHNICAL_SKILLS_URL}/${uid}`,
+        method: GET,
+      }),
+    }),
+
+    downloadBulkTechnicalSkills: builder.query<Blob, IDownloadBulkTechnicalSkillRequest>({
+      query: ({ employee_uid }) => ({
+        url: `${DOWNLOAD_TECHNICAL_SKILL}?employee_uid=${employee_uid}`,
+        method: GET,
+        responseType: "blob",
+      }),
+    }),
+
+    downloadBulkTechnicalSkillCreateTemplate: builder.query<Blob, void>({
+      query: () => ({
+        url: `${DOWNLOAD_TECHNICAL_SKILL_TEMPLATE}`,
+        method: GET,
+        responseType: "blob",
+      }),
+    }),
+
+    uploadBulkTechnicalSkillsData: builder.mutation<IBulkUploadResponse, { formData: FormData; employee_uid: string }>({
+      query: ({ formData, employee_uid }) => ({
+        url: `${TECHNICAL_SKILLS_BULK_UPLOAD}?employee_uid=${employee_uid}`,
+        method: POST,
+        data: formData,
+        showSuccesNotification: true,
+      }),
+    }),
+
+    importBulkTechnicalSkillsData: builder.mutation<IBulkUploadResponse, { formData: FormData; employee_uid: string }>({
+      query: ({ formData, employee_uid }) => ({
+        url: `${TECHNICAL_SKILLS_BULK_IMPORT}?employee_uid=${employee_uid}`,
+        method: POST,
+        data: formData,
+        showSuccesNotification: true,
+      }),
+      invalidatesTags: [TECHNICAL_SKILLS],
+    }),
+
     // updateAddressData: builder.mutation<IAddressUpdatePayload, { uid: string; address: IAddressUpdatePayload }>,({
     //   query: ({ uid, employee }) => ({
     //     url: `${EMPLOYEES_URL}/${uid}`,
@@ -149,6 +249,15 @@ export const {
   useUpdateAddressDataMutation,
   useUpdateToggleVerifiedDataMutation,
   useUpdateToggleFreezeDataMutation,
+  useFetchTechnicalSkillsDataQuery,
+  useCreateTechnicalSkillMutation,
+  useUpdateTechnicalSkillMutation,
+  useDeleteTechnicalSkillMutation,
+  useFetchTechnicalSkillQuery,
+  useLazyDownloadBulkTechnicalSkillsQuery,
+  useLazyDownloadBulkTechnicalSkillCreateTemplateQuery,
+  useUploadBulkTechnicalSkillsDataMutation,
+  useImportBulkTechnicalSkillsDataMutation,
 } = employeeBasicDetailsApi;
 
 export default employeeBasicDetailsApi;

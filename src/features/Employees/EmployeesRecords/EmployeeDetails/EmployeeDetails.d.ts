@@ -236,3 +236,106 @@ export interface IEmployeeImageUploadModalBody {
   onFileChange: (info: UploadChangeParam<UploadFile<File>>) => void;
   handleFormSubmit: () => void;
 }
+
+// Technical Skills Interfaces
+export interface IFetchTechnicalSkillsResponse {
+  success: boolean;
+  data: ITechnicalSkillMeta[];
+  message: string;
+}
+
+export interface ITechnicalSkillMeta {
+  id: string;
+  type: string;
+  attributes: ITechnicalSkillData;
+}
+
+export interface ITechnicalSkillData {
+  uid: string;
+  employee_uid: string;
+  name: string;
+  level: string;
+  description: string;
+  is_verified: boolean;
+  is_freeze: boolean;
+  number_of_documents: number;
+}
+
+export interface IFetchTechnicalSkillsRequest {
+  employee_uid: string | undefined;
+}
+
+export interface ITechnicalSkillDetails {
+  name: string;
+  level: string;
+  description: string;
+  document: File;
+}
+
+export interface ICreateTechnicalSkillRequest {
+  name: string;
+  level: string;
+  description: string;
+  employee_uid: string | undefined;
+}
+
+export interface ICreateTechnicalSkillResponse {
+  success: boolean;
+  data: {
+    id: string;
+    type: string;
+    attributes: IAttributes;
+  };
+  message: string;
+}
+
+export interface IAttributes {
+  uid: string;
+  employee_uid: string;
+  name: string;
+  level: string;
+  description: string;
+  is_verified: boolean;
+  is_freeze: boolean;
+}
+export interface IUpdateTechnicalSkillRequest {
+  uid: string;
+  data: {
+    name?: string;
+    level?: string;
+    description?: string;
+    is_verified?: boolean;
+    is_freeze?: boolean;
+  };
+}
+
+export interface IUpdateTechnicalSkillResponse extends ICreateTechnicalSkillResponse {}
+
+export interface IDeleteTechnicalSkillRequest {
+  uid: string;
+}
+
+export interface IDeleteTechnicalSkillResponse extends ICreateTechnicalSkillResponse {}
+
+export interface IFetchTechnicalSkillRequest {
+  uid: string;
+}
+
+export interface IFetchTechnicalSkillResponse extends ICreateTechnicalSkillResponse {}
+
+export interface IDownloadBulkTechnicalSkillRequest {
+  employee_uid: string | undefined;
+}
+
+export interface ITechnicalSkillFormData {
+  name: string;
+  level: string;
+  description: string;
+  document: File;
+}
+
+export interface ITechnicalSkillCreateUpdateFormData {
+  name: string;
+  level: string;
+  description: string;
+}
