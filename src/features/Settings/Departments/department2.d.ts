@@ -77,6 +77,7 @@ export interface ICreateAcademicModal {
   handleShowPrefix: (e: boolean) => void;
   handleRunProgram: (e: string) => void;
   handleFirstYearUGDepartmentChanged: (e: string) => void;
+  isOptionTypeUniversity: boolean;
 }
 
 export interface IEditAcademicModal {
@@ -261,6 +262,7 @@ export interface IDepartmentComponent {
   handleShowPrefix: (e: boolean) => void;
   handleRunProgram: (e: string) => void;
   handleFirstYearUGDepartmentChanged: (e: string) => void;
+  isOptionTypeUniversity: boolean;
 }
 
 interface IRequestDepartment {

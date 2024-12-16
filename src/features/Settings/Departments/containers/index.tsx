@@ -55,6 +55,7 @@ const Departments: React.FC = () => {
   const [facultyData, setFacultyData] = useState<Array<{ value: string; label: string }>>([]);
   const [subFacultyData, setSubFacultyData] = useState<Array<{ value: string; label: string }>>([]);
   const [selectedClubbedVal, setSelectedClubbedVal] = useState("");
+  const [isOptionTypeUniversity, setIsOptionTypeUniversity] = useState(false);
 
   const [searchTerm, setSearchTerm] = useState(""); // Search term state
   const [filteredDepartments, setFilteredDepartments] = useState<IDepartment[]>([]); // Filtered departments
@@ -208,8 +209,10 @@ const Departments: React.FC = () => {
   const onEduUnitChanged = (option: IEducationalUnitOption) => {
     setEduUnitUid(option?.value);
     if (option?.type === "university") {
+      setIsOptionTypeUniversity(true);
       formik.setFieldValue("deptCodePreFix", "");
     } else {
+      setIsOptionTypeUniversity(false);
       formik.setFieldValue("deptCodePreFix", option?.code);
     }
   };
@@ -286,6 +289,7 @@ const Departments: React.FC = () => {
           handleShowPrefix={handleShowPrefix}
           handleRunProgram={handleRunProgram}
           handleFirstYearUGDepartmentChanged={handleFirstYearUGDepartmentChanged}
+          isOptionTypeUniversity={isOptionTypeUniversity}
         />
       )}
     </>
