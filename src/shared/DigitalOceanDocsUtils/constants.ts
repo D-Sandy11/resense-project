@@ -5,6 +5,7 @@ export const SCHEMA_NAMES = {
   VISION_AND_MISSION: "VisionAndMission",
   PROGRAM: "program",
   EMPLOYEE: "employee",
+  TECHNICAL_SKILL: "TechnicalSkill",
 };
 
 export const MAX_FILE_SIZE_IN_MB = 5;
