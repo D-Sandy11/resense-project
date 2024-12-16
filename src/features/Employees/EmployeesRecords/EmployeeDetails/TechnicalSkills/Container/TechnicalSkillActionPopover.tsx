@@ -144,6 +144,7 @@ const TechnicalSkillActionPopOver: React.FC<ITechnicalSkillComponent> = ({
     const { data } = response;
 
     if (data?.success) {
+      await deleteExistingProfilePhoto();
       toggleModal();
     }
   };
@@ -195,6 +196,7 @@ const TechnicalSkillActionPopOver: React.FC<ITechnicalSkillComponent> = ({
     if (!item?.attributes?.uid) {
       return; // return if item or item.attributes.uid is undefined
     }
+
     const response = await updateTechnicalSkillMutation({
       uid: item.attributes.uid,
       data: values,
@@ -202,6 +204,10 @@ const TechnicalSkillActionPopOver: React.FC<ITechnicalSkillComponent> = ({
     const { data } = response;
 
     if (data?.success) {
+      if (!values.document && image.uid) {
+        await deleteExistingProfilePhoto();
+        return;
+      }
       if (isEditAction) {
         if (!values.document) {
           //if no document then close the modal
@@ -264,6 +270,8 @@ const TechnicalSkillActionPopOver: React.FC<ITechnicalSkillComponent> = ({
           // Also delete from Digital Ocean
           if (result) {
             await s3ClientSingleton.deleteFile(image.url);
+            dispatch(employeeBasicDetailsApi.util.invalidateTags([TECHNICAL_SKILLS]));
+            setIsModalOpen(false);
           }
         }
       } catch (error) {
