@@ -2,7 +2,15 @@ import React, { useEffect, useState } from "react";
 
 import NewCustomActionPopoverComponent from "@/shared/NewCustomActionPopover";
 
-import { AntdFlex, AntdForm, AntdRow, AntdUpload, UploadChangeParam, UploadFile } from "@/core/AntdWrappers";
+import {
+  AntdButton,
+  AntdFlex,
+  AntdForm,
+  AntdRow,
+  AntdUpload,
+  UploadChangeParam,
+  UploadFile,
+} from "@/core/AntdWrappers";
 
 import translator from "@/i18n/translator";
 import employeeBasicDetailsApi, {
@@ -37,7 +45,7 @@ import TechnicalSkillModal from "../Component/TechnicalSkillModal";
 import NewCustomModal from "@/shared/NewCustomModal";
 import { ITechnicalSkillDetails, ITechnicalSkillFormData } from "../../EmployeeDetails";
 import { useParams } from "react-router-dom";
-import { LOCK_ICON } from "@/assets/component-icons";
+import { LOCK_ICON, NOT_VERIFIED_ICON, VERIFIED_ICON, UNLOCK_ICON } from "@/assets/component-icons";
 import { ITechnicalSkillComponent, IVerifyOrFreeze } from "../TechnicalSkill";
 import { API_TAG_TYPES } from "@/utils/constants/apiTagTypeConstants";
 const { TECHNICAL_SKILLS } = API_TAG_TYPES;
@@ -174,9 +182,8 @@ const TechnicalSkillActionPopOver: React.FC<ITechnicalSkillComponent> = ({
       uid: item.attributes.uid,
       data: values,
     });
-    const { data } = response;
-    if (data?.success) {
-      toggleModal();
+    if (response?.data) {
+      dispatch(employeeBasicDetailsApi.util.invalidateTags([TECHNICAL_SKILLS]));
     }
   };
 
@@ -313,6 +320,18 @@ const TechnicalSkillActionPopOver: React.FC<ITechnicalSkillComponent> = ({
     return false; // Prevent auto-upload
   };
 
+  const handleToggleVerifiedButton = () => {
+    if (item) {
+      return handleVerityOrFreezeSkill({ is_verified: !item.attributes.is_verified });
+    }
+  };
+
+  const handleToggleFreezeButton = () => {
+    if (item) {
+      return handleVerityOrFreezeSkill({ is_freeze: !item.attributes.is_freeze });
+    }
+  };
+
   return (
     <>
       {!isCreateTechnicalSkill ? (
@@ -320,10 +339,7 @@ const TechnicalSkillActionPopOver: React.FC<ITechnicalSkillComponent> = ({
           <NewCustomActionPopoverComponent
             formName={formName}
             form={form}
-            actionListArray={programActionList({
-              isVerified: item?.attributes?.is_verified || false,
-              isFreeze: item?.attributes?.is_freeze || false,
-            })}
+            actionListArray={programActionList()}
             isOpen={isOpen}
             selectedAction={selectedAction}
             togglePopoverOpen={togglePopoverOpen}
@@ -347,7 +363,16 @@ const TechnicalSkillActionPopOver: React.FC<ITechnicalSkillComponent> = ({
               initialValues={initialValues}
             />
           </NewCustomActionPopoverComponent>
-          <AntdRow className="ml-0.5">{item?.attributes.is_freeze && <LOCK_ICON />}</AntdRow>
+          <AntdRow className="ml-0.5">
+            <AntdButton onClick={() => handleToggleVerifiedButton()} type="text" className="p-0">
+              {item?.attributes?.is_verified ? <VERIFIED_ICON /> : <NOT_VERIFIED_ICON />}
+            </AntdButton>
+          </AntdRow>
+          <AntdRow className="ml-0.5">
+            <AntdButton onClick={() => handleToggleFreezeButton()} type="text" className="p-0">
+              {item?.attributes.is_freeze ? <LOCK_ICON /> : <UNLOCK_ICON />}
+            </AntdButton>
+          </AntdRow>
         </AntdFlex>
       ) : (
         <NewCustomModal

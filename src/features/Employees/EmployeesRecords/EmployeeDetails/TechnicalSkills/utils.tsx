@@ -2,8 +2,7 @@ import translator from "@/i18n/translator";
 import TechnicalSkillActionPopOver from "./Container/TechnicalSkillActionPopover";
 import DownloadDocument from "./Component/DownloadDocument";
 import { ITechnicalSkillMeta } from "../EmployeeDetails";
-import { IprogramActionList } from "./TechnicalSkill";
-import { DELETE, EDIT, FREEZE, VERIFY } from "./constants";
+import { DELETE, EDIT } from "./constants";
 
 export const technicalSkillsColumns = () => {
   const baseColumns = [
@@ -38,7 +37,7 @@ export const technicalSkillsColumns = () => {
   return baseColumns;
 };
 
-export const programActionList = ({ isVerified, isFreeze }: IprogramActionList) => [
+export const programActionList = () => [
   {
     key: EDIT,
     value: "modal.edit",
@@ -49,16 +48,17 @@ export const programActionList = ({ isVerified, isFreeze }: IprogramActionList) 
     value: "modal.delete",
     modalTitle: "employee.technicalSkill.deleteModalTitle",
   },
-  {
-    key: VERIFY,
-    value: !isVerified ? "modal.verify" : "modal.verified",
-    modalTitle: "employee.technicalSkill.verifyModalTitle",
-  },
-  {
-    key: FREEZE,
-    value: !isFreeze ? "modal.freeze" : "modal.unfreeze",
-    modalTitle: "employee.technicalSkill.freezeModalTitle",
-  },
+  // future purpose
+  // {
+  //   key: VERIFY,
+  //   value: !isVerified ? "modal.verify" : "modal.verified",
+  //   modalTitle: "employee.technicalSkill.verifyModalTitle",
+  // },
+  // {
+  //   key: FREEZE,
+  //   value: !isFreeze ? "modal.freeze" : "modal.unfreeze",
+  //   modalTitle: "employee.technicalSkill.freezeModalTitle",
+  // },
 ];
 
 export const tableColumns = [
