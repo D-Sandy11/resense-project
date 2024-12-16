@@ -5,10 +5,10 @@ import { CLONE_CURRICULUM_SCHEME } from "@/features/Academics/ProgramManagement/
 import translator from "@/i18n/translator";
 import curriculumSchemesApi, {
   useCreateCurriculumSchemeMutation,
-  useFetchCurriculumSchemesListQuery,
   useFetchCurriculumSchemesQuery,
   useFetchFirstProgramListQuery,
   useFetchProgramListQuery,
+  useFetchCurriculumSchemesListToCloneSchemesQuery,
 } from "@/features/Academics/ProgramManagement/CurriculumScheme/api";
 import CloneSchemeModalBody from "@/features/Academics/ProgramManagement/CurriculumScheme/component/CloneSchemeModalBody";
 import {
@@ -61,10 +61,12 @@ const CloneCurriculumSchemeContainer: React.FC<ICloneCurriculumSchemeContainer> 
   );
 
   // fetch curriculum schemes list, in clone scheme
-  const { data: curriculumSchemesAndProgramsListDataForCloneScheme } = useFetchCurriculumSchemesListQuery({
-    edu_level: cloneEduLevel,
-    bos_scheme: isBosScheme,
-  });
+  const { data: curriculumSchemesAndProgramsListDataForCloneScheme } = useFetchCurriculumSchemesListToCloneSchemesQuery(
+    {
+      edu_level: cloneEduLevel,
+      bos_scheme: isBosScheme,
+    },
+  );
 
   const curriculumSchemeOptionsForCloneData = useMemo(() => {
     return (
